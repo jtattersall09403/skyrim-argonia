@@ -1,0 +1,899 @@
+"""The kit's side of `python -m tools.places layout`: run by the kit's own python from a kit work folder, never
+imported by us. It places a whole room's things the way the owner's city kit places its own parts, and then judges
+the room the way the kit's agents judge theirs, with the kit's own code (`clearance`, `roomcheck`, Recast).
+
+The kit never types a position and never searches for one: each part is put by its relation to something already
+there, in that thing's frame, from the measured sizes of both (kits/blackwood/homestead.py: a bay on its wall, the
+stair at its datum, a check point half a tread in). Here a thing is placed the same way: by a relation to the room's
+real faces or to another thing, and the position is computed where the real triangles of the two meet. The kit
+reserves a box for a thing it has not chosen; we have the chosen piece, so every thing is placed, judged, walked
+round and drawn as its real triangles, never the box round it.
+
+stdin: {"shell" (a kit room) or "name" + "tris" + "arrival" (any other room), "things": [...], "shapes": npz of each
+thing's own triangles in metres about its footprint's middle and underside (by id), "extra": npz of what already
+stands there, "keep_free", "work", "out", "plan"}. A thing carries exactly one relation:
+
+    "fills": "<role>"                       the kit's own reserve of that role: its place and turn
+    "walls": {"n": 0.0} or two walls        backed to the wall (n, e, s, w), that far off it; two walls is a corner
+        "near": "<datum>", "run": "nearest" | "centre"    which free run of the wall: the free run for this thing's
+                                            own shape nearest the datum, or the middle of that run
+    "at": {"of": "<thing>", "side": "s", "gap": 0.0}    at that side of another thing, drawn in to its real shape
+    "on": "<thing>", "where": [u, v] | "before": "<thing>"   resting on its real top: fractions across it (west to
+                                            east, south to north), or at the edge before a seat
+    "from": {"of": "<datum>", "d": [dx, dy]}    free-standing, that far from a datum
+
+A datum is "arrival", "check:<name>", "kit:<role>", "view:<name>", "centre" or a thing's id. "facing": n, e, s, w or
+a thing's id turns its front that way (a wall thing faces off its wall, an `at` thing faces its neighbour, unless
+said); "front": "+y" where a piece's front is its +Y side. "users": ["front", "n", ...] where its users stand.
+"""
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, "src")
+import clearance as C  # noqa: E402 - the kit's own
+import roomcheck as nav  # noqa: E402
+from headroom import HEIGHT, RADIUS  # noqa: E402
+
+job = json.load(sys.stdin)
+shell = job.get("shell") or job["name"]
+city = None
+if job.get("shell"):   # a room the kit built: its own baked triangles (drawn and collision) and its own programme
+    root = Path("atlas/rooms")
+    room = next(r for r in nav.read(root / "index.json").values() if r["shell"] == shell)
+    atlas = root / shell / "atlas"
+    city = nav.read(atlas / "city.json")
+    T = {m: np.asarray(nav.geometry(atlas, city, m)) for m in ("render", "collision")}
+else:   # any other room: its real triangles as our scene holds them, its doors' arrivals the stations
+    T = {"render": np.load(job["tris"])["tris"].astype("f")}
+    room = dict(arrival=job["arrival"], checks=job.get("checks") or {}, routes={}, reserves=[])
+if job.get("extra"):
+    got = np.load(job["extra"])["tris"].astype("f")
+    if len(got):
+        T["render"] = np.concatenate((T["render"], got))
+B = {m: (t.min(1), t.max(1)) for m, t in T.items()}
+SHAPES = np.load(job["shapes"]) if job.get("shapes") else {}
+
+
+def cloud(tri, step=0.03):
+    """Points over the triangles' faces, about a step apart."""
+    e = np.maximum(np.linalg.norm(tri[:, 1] - tri[:, 0], axis=1), np.linalg.norm(tri[:, 2] - tri[:, 0], axis=1))
+    n = np.clip(np.ceil(e / step).astype(int), 1, 60)
+    out = []
+    for k in np.unique(n):
+        G = tri[n == k]
+        ij = [(i / k, j / k) for i in range(k + 1) for j in range(k + 1 - i)]
+        u = np.array([a for a, _ in ij])[None, :, None]
+        v = np.array([b for _, b in ij])[None, :, None]
+        out.append((G[:, None, 0] * (1 - u - v) + G[:, None, 1] * u + G[:, None, 2] * v).reshape(-1, 3))
+    return np.concatenate(out) if out else np.zeros((0, 3))
+
+
+def rays_of(tri):
+    """The kit's ray caster (Embree, as kits/core/ground_dress.reach uses it) over a set of triangles."""
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+    sc = EmbreeScene()
+    TriangleMesh(sc, np.ascontiguousarray(tri, "f"))
+    return sc
+
+
+def sight(sc, origins, d, limit):
+    """How far each point sees along d before a face, infinity past the limit."""
+    o = np.ascontiguousarray(origins, "f")
+    h = sc.run(o, np.ascontiguousarray(np.tile(np.asarray(d, "f"), (len(o), 1))), output=1)
+    t = np.where(h["geomID"] >= 0, h["tfar"], np.inf)
+    t[t > limit] = np.inf
+    return t
+
+
+ROOM = rays_of(np.concatenate(list(T.values())))
+SEEN: dict = {}   # each placed thing's own triangles, for rays
+BASE = 0.003   # the kit's own allowance for an uneven floor under a volume
+TOL = 0.012    # an edge this far through a face on both sides crosses it; a thing resting on a face does not
+DIRS = {"n": (0.0, 1.0), "e": (1.0, 0.0), "s": (0.0, -1.0), "w": (-1.0, 0.0)}
+OWN = {"-y": (0.0, -1.0), "+x": (1.0, 0.0), "+y": (0.0, 1.0), "-x": (-1.0, 0.0)}   # a thing's own sides
+
+
+def turned(v, a):
+    """A direction of a thing's own frame as it stands in the room."""
+    c, sn = math.cos(a), math.sin(a)
+    return (c * v[0] - sn * v[1], sn * v[0] + c * v[1])
+
+
+def world(s):
+    """The thing's real triangles in the room, from its position."""
+    x, y, z, a = s["position"]
+    c, sn = math.cos(a), math.sin(a)
+    R = np.array([[c, -sn, 0], [sn, c, 0], [0, 0, 1]])
+    return (s["local"].reshape(-1, 3) @ R.T + [x, y, z]).reshape(-1, 3, 3)
+
+
+def around(lo3, hi3, reach):
+    """The room's triangles within reach of a box of space: work near one spot reads these, not the whole room."""
+    out = {}
+    for m, t in T.items():
+        lo, hi = B[m]
+        ids = np.flatnonzero(((lo <= hi3 + reach) & (hi >= lo3 - reach)).all(1))
+        out[m] = t[ids]
+    return out
+
+
+def pierce(E0, E1, tri, tol):
+    """How many edges E0->E1 pass through a triangle of tri with both ends at least tol off its plane: one mesh's edge
+    through another's face, never a face lying on a face."""
+    if not len(E0) or not len(tri):
+        return 0
+    a, b, c = tri[:, 0], tri[:, 1], tri[:, 2]
+    N = np.cross(b - a, c - a)
+    L = np.linalg.norm(N, axis=1)
+    ok = L > 1e-12
+    a, b, c, N = a[ok], b[ok], c[ok], N[ok] / L[ok][:, None]
+    n = 0
+    for s in range(0, len(E0), 512):
+        p0, p1 = E0[s:s + 512], E1[s:s + 512]
+        d0 = np.einsum("ijk,jk->ij", p0[:, None, :] - a[None], N)
+        d1 = np.einsum("ijk,jk->ij", p1[:, None, :] - a[None], N)
+        cand = (d0 * d1 < 0) & (np.minimum(np.abs(d0), np.abs(d1)) >= tol)
+        if not cand.any():
+            continue
+        i, j = np.nonzero(cand)
+        t = d0[i, j] / (d0[i, j] - d1[i, j])
+        X = p0[i] + t[:, None] * (p1[i] - p0[i])
+        v0, v1, v2 = c[j] - a[j], b[j] - a[j], X - a[j]
+        d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
+        d02, d12 = (v0 * v2).sum(1), (v1 * v2).sum(1)
+        den = np.maximum(d00 * d11 - d01 * d01, 1e-18)
+        u, w = (d11 * d02 - d01 * d12) / den, (d00 * d12 - d01 * d02) / den
+        n += int(((u >= 0) & (w >= 0) & (u + w <= 1)).sum())
+    return n
+
+
+def edges(tri):
+    return (np.concatenate([tri[:, 0], tri[:, 1], tri[:, 2]]), np.concatenate([tri[:, 1], tri[:, 2], tri[:, 0]]))
+
+
+def cross(ta, tb, tol=TOL, floor=None):
+    """Edges of either mesh through a face of the other, within their shared box. `floor`: what lies under this
+    height is the face the thing rests on, and is not counted."""
+    lo = np.maximum(ta.reshape(-1, 3).min(0), tb.reshape(-1, 3).min(0)) - tol
+    hi = np.minimum(ta.reshape(-1, 3).max(0), tb.reshape(-1, 3).max(0)) + tol
+    if floor is not None:
+        lo[2] = max(lo[2], floor)
+    if (lo > hi).any():
+        return 0
+    A = ta[((ta.max(1) >= lo) & (ta.min(1) <= hi)).all(1)]
+    Bt = tb[((tb.max(1) >= lo) & (tb.min(1) <= hi)).all(1)]
+    if floor is not None:
+        A = A[A[:, :, 2].max(1) > floor]
+        Bt = Bt[Bt[:, :, 2].max(1) > floor]
+    if not len(A) or not len(Bt):
+        return 0
+    return pierce(*edges(A), Bt, tol) + pierce(*edges(Bt), A, tol)
+
+
+def buried(tri, near):
+    """Room triangles inside the middle of the thing (its box shrunk to half): a thing stood whole inside a block
+    crosses no face of it, and is caught here by the kit's own box test."""
+    P = tri.reshape(-1, 3)
+    c, r = (P.min(0) + P.max(0)) / 2, (P.max(0) - P.min(0)) / 4
+    n = 0
+    for t in near.values():
+        if len(t):
+            t = t[((t.max(1) >= c - r) & (t.min(1) <= c + r)).all(1)]
+            n += int(C.triangles(t - c, r).sum()) if len(t) else 0
+    return n
+
+
+def hits_room(s, near=None):
+    """The thing's real triangles through the room's fabric and what already stands there."""
+    tri = world(s)
+    P = tri.reshape(-1, 3)
+    lo, hi = P.min(0) - 0.05, P.max(0) + 0.05
+    if near is None:
+        near = around(lo, hi, 0.0)
+    else:   # only what reaches the thing's own box is read
+        near = {m: t[((t.max(1) >= lo) & (t.min(1) <= hi)).all(1)] for m, t in near.items()}
+    floor = s["position"][2] + 0.02
+    return sum(cross(tri, t, floor=floor) for t in near.values() if len(t)) + buried(tri, near)
+
+
+def box_hits(slot, base=BASE):
+    """Room triangles inside a box (the kit's test, clearance.triangles): a person's standing room."""
+    c, r, R = C.box(slot)
+    r = r - C.EPS
+    bounds = np.abs(R) @ r
+    n = 0
+    for m, t in T.items():
+        lo, hi = B[m]
+        ids = np.flatnonzero(((lo <= c + bounds) & (hi >= c - bounds)).all(1))
+        if not len(ids):
+            continue
+        local = (t[ids] - c) @ R
+        fl = min(base, 2 * r[2])
+        d = np.array([0, 0, 0.5 * fl])
+        n += int(C.triangles(local - d, r - d).sum())
+    return n
+
+
+def surface(t, x, y, z, w, d, a):
+    """The highest face of t under the footprint's centre and four inner corners, none over 0.3 m above z."""
+    lo, hi = t.min(1), t.max(1)
+    c, s = math.cos(a), math.sin(a)
+    r = math.hypot(w, d) / 2
+    ids = np.flatnonzero((lo[:, 0] <= x + r) & (hi[:, 0] >= x - r) & (lo[:, 1] <= y + r) & (hi[:, 1] >= y - r)
+                         & (lo[:, 2] <= z + 0.3) & (hi[:, 2] >= z - 0.6))
+    A, Bv, Cv = t[ids, 0], t[ids, 1], t[ids, 2]
+    e1, e2 = Bv - A, Cv - A
+    det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]
+    ok = np.abs(det) > 1e-12
+    det = np.where(ok, det, 1.0)
+    out = []
+    for i, j in ((0, 0), (-0.3, -0.3), (0.3, -0.3), (0.3, 0.3), (-0.3, 0.3)):
+        px, py = x + c * i * w - s * j * d, y + s * i * w + c * j * d
+        u = ((px - A[:, 0]) * e2[:, 1] - (py - A[:, 1]) * e2[:, 0]) / det
+        v = (e1[:, 0] * (py - A[:, 1]) - e1[:, 1] * (px - A[:, 0])) / det
+        h = A[:, 2] + u * e1[:, 2] + v * e2[:, 2]
+        zs = h[ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (h <= z + 0.3)]
+        out.append(float(zs.max()) if len(zs) else None)
+    return out
+
+
+FLOOR = None
+
+
+def under(x, y, z, w, d, a):
+    """The room's floor under a footprint."""
+    global FLOOR
+    if FLOOR is None:   # the faces that look up: a floor, a slab, a tread, a counter's top
+        t = T["render"]
+        n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+        FLOOR = t[np.abs(n[:, 2]) > 0.7 * np.linalg.norm(n, axis=1).clip(1e-12)]
+    return surface(FLOOR, x, y, z, w, d, a)
+
+
+def person(name, p):
+    return dict(id=name, role=name, position=[float(p[0]), float(p[1]), float(p[2]) + 0.03, 0.0],
+                extent=[2 * RADIUS, 2 * RADIUS, HEIGHT - 0.06], kind="actor", advisory=True, sillLift=0)
+
+
+def in_box(tri, q):
+    """The thing's real triangles inside a person's or a reserve's box (the kit's box and triangle test)."""
+    c, r, R = C.box(q)
+    r = r - C.EPS
+    return int(C.triangles((tri - c) @ R, r).sum()) if len(tri) else 0
+
+
+def box_mesh(w, d, h):
+    """A thing with no piece chosen yet: the box of the size given, as triangles."""
+    import itertools
+    cube = np.array(list(itertools.product([-.5, .5], repeat=3))) * [w, d, h] + [0, 0, h / 2]
+    f = [(0, 2, 6, 4), (1, 5, 7, 3), (2, 3, 7, 6), (0, 4, 5, 1), (0, 1, 3, 2), (4, 6, 7, 5)]
+    return np.array([[cube[i] for i in t] for a, b, c, d2 in f for t in ((a, b, c), (c, d2, a))])
+
+
+# ---- the room's fixed volumes: the kit's reserves, where people stand and walk, where the kit looks from
+kit = [dict(q, id="kit:" + q["role"]) for q in C.reservations(room)] if room.get("reserves") else []
+stations = [person("kit: arrival", room["arrival"])] + [person("kit: check " + k, v)
+                                                         for k, v in room.get("checks", {}).items()]
+for k, line in room.get("routes", {}).items():
+    for p, q in zip(line, line[1:]):
+        n = max(1, int(math.dist(p[:2], q[:2]) / 0.4))
+        stations += [person(f"kit: route {k}", [p[j] + (q[j] - p[j]) * t / n for j in range(3)]) for t in range(n + 1)]
+for k, v in (room.get("views") or {}).items():   # the kit judges the room from these eyes: nothing stands in one
+    sup = [h for h in under(v[0][0], v[0][1], v[0][2] - 1.3, 0.3, 0.3, 0) if h is not None]
+    if sup:
+        q = person("kit: view " + k, [v[0][0], v[0][1], min(sup)])
+        q["extent"] = [0.3, 0.3, v[0][2] - min(sup) + 0.15]
+        stations.append(q)
+for p in job.get("keep_free") or []:
+    stations.append(person("way: " + str(p.get("name") or "way"), p["at"]))
+RLO, RHI = T["render"].reshape(-1, 3).min(0), T["render"].reshape(-1, 3).max(0)
+WINDOWS = []   # the kit's own daylight sockets: where its windows are
+if city is not None:
+    for key, x, y, z, a, *_ in city["layout"]:
+        c0, s0 = math.cos(a), math.sin(a)
+        for role, *pose in city["pieces"][key].get("sockets", []):
+            if role == "daylight":
+                WINDOWS.append([x + c0 * pose[0] - s0 * pose[1], y + s0 * pose[0] + c0 * pose[1], z + pose[2]])
+
+
+def before_window(s, d):
+    """Whether the thing, backed along d, stands before a window and reaches above its sill."""
+    x, y, z, _ = s["position"]
+    tx, ty = -d[1], d[0]
+    w = (s["extent"][0] if abs(d[1]) > abs(d[0]) else s["extent"][1]) / 2
+    for wx, wy, wz in WINDOWS:
+        along, out = (wx - x) * tx + (wy - y) * ty, (wx - x) * d[0] + (wy - y) * d[1]
+        if abs(along) < w + 0.45 and 0 < out < 1.6 and z + s["extent"][2] > wz - 0.75 and z < wz + 0.6:
+            return True
+    return False
+
+slots: list[dict] = []
+users: list[dict] = []
+WT: dict[str, np.ndarray] = {}
+BY: dict[str, dict] = {}
+
+
+def own(s, o):
+    """Volumes a thing may share space with: what it stands on, what stands on it, the reserve it fills."""
+    return s.get("on") == o["id"] or o.get("on") == s["id"] or "kit:" + str(s.get("fills")) == o["id"]
+
+
+def clashes(s, tri=None, first=False, people=True, skip=()):
+    """What the thing's real triangles meet: other placed things' real triangles, and the boxes kept for people."""
+    tri = WT[s["id"]] if tri is None else tri
+    lo, hi = tri.reshape(-1, 3).min(0), tri.reshape(-1, 3).max(0)
+    out = []
+    for o in slots:
+        if o["id"] == s["id"] or o["id"] in skip:
+            continue
+        ot = WT[o["id"]]
+        if (ot.reshape(-1, 3).min(0) > hi).any() or (ot.reshape(-1, 3).max(0) < lo).any():
+            continue
+        floor = max(s["position"][2], o["position"][2]) + 0.02 if own(s, o) else None
+        n = cross(tri, ot, floor=floor)
+        if n:
+            out.append((o["id"], n))
+            if first:
+                return out
+    for q in (kit + users + stations) if people else ():
+        if own(s, q) or q["id"].startswith(s["id"] + " user"):
+            continue
+        qx, qy, qz, _ = q["position"]
+        qr = math.hypot(q["extent"][0], q["extent"][1]) / 2
+        if qx - qr > hi[0] or qx + qr < lo[0] or qy - qr > hi[1] or qy + qr < lo[1] or qz > hi[2] \
+                or qz + q["extent"][2] < lo[2]:
+            continue
+        n = in_box(tri, q)
+        if n:
+            out.append((q["id"], n))
+            if first:
+                return out
+    return out
+
+
+def datum(name):
+    """A named point of the room or of a placed thing: [x, y, z]."""
+    name = str(name)
+    if name in BY:
+        return list(BY[name]["position"][:3])
+    if name in ("arrival", "door"):
+        return [float(v) for v in room["arrival"][:3]]
+    if name == "centre":
+        return [float((RLO[0] + RHI[0]) / 2), float((RLO[1] + RHI[1]) / 2), float(room["arrival"][2])]
+    kind, _, key = name.partition(":")
+    if kind == "check" and key in room.get("checks", {}):
+        return [float(v) for v in room["checks"][key][:3]]
+    if kind == "kit":
+        q = next((q for q in kit if q["role"] == key), None)
+        if q:
+            return list(q["position"][:3])
+    if kind == "view" and key in (room.get("views") or {}):
+        v = room["views"][key][0]
+        return [v[0], v[1], v[2] - 1.5]
+    raise SystemExit(f"layout: no datum '{name}' (arrival, centre, check:<name>, kit:<role>, view:<name> or a thing "
+                     f"placed before this one; this room's checks {sorted(room.get('checks', {}))}, reserves "
+                     f"{sorted(q['role'] for q in kit)})")
+
+
+def seat(s):
+    """The thing's underside set on the floor under its footprint; notes on what it stands over."""
+    x, y, z, a = s["position"]
+    sup = under(x, y, z + 0.1, s["extent"][0], s["extent"][1], a)
+    ok = [v for v in sup if v is not None]
+    if not ok:
+        return ["nothing under it"]
+    s["position"][2] = max(v for v in ok if v <= min(ok) + 0.03) + 0.004
+    if len(ok) < 5:
+        return ["part of it stands over nothing"]
+    return ["stands by a step"] if max(ok) - min(ok) > 0.03 else []
+
+
+def stands(s):
+    x, y, z, a = s["position"]
+    sup = under(x, y, z + 0.1, s["extent"][0], s["extent"][1], a)
+    return all(v is not None and abs(v - (z - 0.004)) <= 0.03 for v in sup)
+
+
+def points(s):
+    """Points over the thing's real shape where it stands, its feet's last 2 cm left out (they rest on the floor)."""
+    if "cloud" not in s:
+        c = cloud(s["local"], 0.03)
+        if len(c) > 9000:
+            c = c[np.random.default_rng(7).choice(len(c), 9000, replace=False)]
+        s["cloud"] = np.concatenate((c, s["local"].reshape(-1, 3)))
+    x, y, z, a = s["position"]
+    c, sn = math.cos(a), math.sin(a)
+    P = s["cloud"] @ np.array([[c, -sn, 0], [sn, c, 0], [0, 0, 1]]).T + [x, y, z]
+    return P[P[:, 2] > z + 0.02]
+
+
+def travel(s, d, things=True, only=None, reach=8.0):
+    """How far the thing's real shape can go along d before it meets the room (and, with `things`, what is placed;
+    `only`: that one thing alone): every point of it looks along d, and the nearest face seen is where it meets.
+    The kit seats its own stock the same way, by rays to the wall behind (ground_dress.furnish)."""
+    P = points(s)
+    d3 = (d[0], d[1], 0.0)
+    if only is not None:
+        return float(sight(SEEN[only], P, d3, reach).min())
+    k = float(sight(ROOM, P, d3, reach).min())
+    if things:
+        for oid, sc in SEEN.items():
+            if oid != s["id"] and oid != s.get("on"):
+                k = min(k, float(sight(sc, P, d3, reach).min()))
+    return k
+
+
+def push(s, d, near=None, things=True, only=None, reach=8.0):
+    """The thing moved along d until its real shape meets what is there, left a centimetre short: the place where
+    the two faces meet, measured, not chosen. Returns how far it went, or None where nothing is met."""
+    k = travel(s, d, things, only, reach)
+    if not np.isfinite(k):
+        return None
+    k = max(0.0, k - 0.01)
+    s["position"][0] += d[0] * k
+    s["position"][1] += d[1] * k
+    return k
+
+
+def backing(s, d, reach=8.0):
+    """The wall behind the thing, as the kit reads the wall behind a seat: six rays from its middle plane, at three
+    places across its width and two heights. Standing fabric, flat to 40 mm, or it is no backing (a window bay, a
+    doorway, a post beside a recess)."""
+    x, y, z, _ = s["position"]
+    w = s["extent"][0] if abs(d[1]) > abs(d[0]) else s["extent"][1]
+    h = s["extent"][2]
+    tx, ty = -d[1], d[0]
+    o = [[x + tx * u * w, y + ty * u * w, z + f * h] for u in (-0.35, 0.0, 0.35) for f in (0.3, 0.8)]
+    wall = sight(ROOM, np.array(o), (d[0], d[1], 0.0), reach)
+    return bool(np.isfinite(wall).all() and np.ptp(wall) <= 0.04)
+
+
+def near_of(s, reach):
+    W = world(s).reshape(-1, 3)
+    return around(W.min(0) - [reach, reach, 0], W.max(0) + [reach, reach, 0], 0.05)
+
+
+def free(s, near=None):
+    return stands(s) and not clashes(s, world(s), first=True)
+
+
+def group_ok(it, c):
+    """Whether everything placed at this thing (its arrangement) fits with it standing as c: an arrangement moves
+    as one, and a spot that holds the table but not its chairs is no spot."""
+    members = [t for t in job["things"] if (t.get("at") or {}).get("of") == it["id"] and not t.get("loose")]
+    if not members:
+        return True
+    keep = (BY.get(c["id"]), WT.get(c["id"]), SEEN.get(c["id"]))
+    BY[c["id"]], WT[c["id"]] = c, world(c)
+    SEEN[c["id"]] = rays_of(WT[c["id"]])
+    made, ok = [], True
+    try:
+        for t in members:
+            m = new_slot(t)
+            place(dict(t), m)
+            if not stands(m) or hits_room(m) or clashes(m, world(m), first=True, skip=(c["id"],)):
+                ok = False
+                break
+            BY[m["id"]], WT[m["id"]] = m, world(m)
+            slots.append(m)
+            made.append(m)
+    finally:
+        for m in made:
+            slots.remove(m)
+            BY.pop(m["id"], None)
+            WT.pop(m["id"], None)
+        for d_, v in zip((BY, WT, SEEN), keep):
+            if v is None:
+                d_.pop(c["id"], None)
+            else:
+                d_[c["id"]] = v
+    return ok
+
+
+def yaw_to(d, front):
+    """The turn that points the piece's front (its -Y side, or +Y) along d."""
+    return math.atan2(d[0], -d[1]) if front != "+y" else math.atan2(-d[0], d[1])
+
+
+def place(it, s):
+    """The thing put by its relation. Returns notes; s['position'] is set."""
+    notes = []
+    front = it.get("front") or "-y"
+    face = it.get("facing")
+
+    def turn(d):
+        s["position"][3] = yaw_to(d, front) if not it.get("yaw_set") else s["position"][3]
+        P = world(dict(s, position=[0, 0, 0, s["position"][3]])).reshape(-1, 3)
+        s["extent"] = (P.max(0) - P.min(0)).tolist()   # its footprint as it now stands, along the room's axes
+    if face in DIRS:
+        turn(DIRS[face])
+    if it.get("fills"):
+        q = next((q for q in kit if q["role"] == it["fills"]), None)
+        if q is None:
+            raise SystemExit(f"layout: {it['id']} fills '{it['fills']}', and the kit reserved no such role here "
+                             f"({sorted(q['role'] for q in kit)})")
+        P0 = s["local"].reshape(-1, 3)
+        e0 = P0.max(0) - P0.min(0)
+        quarter = math.pi / 2 if (e0[0] > e0[1]) != (q["extent"][0] > q["extent"][1]) else 0.0
+        s["position"] = [q["position"][0], q["position"][1], q["position"][2], q["position"][3] + quarter
+                         + math.radians(float(it.get("turn") or 0.0))]   # its long side along the reserve's
+        P = world(dict(s, position=[0, 0, 0, s["position"][3]])).reshape(-1, 3)
+        s["extent"] = (P.max(0) - P.min(0)).tolist()
+        notes += seat(s)
+        if min(s["extent"][:2]) > min(q["extent"][:2]) + 0.12 or max(s["extent"][:2]) > max(q["extent"][:2]) + 0.2:
+            notes.append(f"could not fit the reserve ({q['extent'][0]:.2f} x {q['extent'][1]:.2f} m): a smaller piece")
+        return notes
+    if it.get("on"):
+        o = BY[it["on"]]
+        ot = WT[o["id"]]
+        P = ot.reshape(-1, 3)
+        lo, hi = P.min(0), P.max(0)
+        if it.get("before"):   # at the top's edge before a seat: a place laid for its sitter
+            b = BY[it["before"]]["position"]
+            d = np.array([b[0] - o["position"][0], b[1] - o["position"][1]])
+            d = d / max(np.linalg.norm(d), 1e-9)
+            ax = int(abs(d[1]) > abs(d[0]))
+            e0 = s["extent"]
+            if it.get("yaw") is None and (e0[ax] > e0[1 - ax]):   # its long side along the edge it is laid at
+                s["position"][3] += math.pi / 2
+                Pq = world(dict(s, position=[0, 0, 0, s["position"][3]])).reshape(-1, 3)
+                s["extent"] = (Pq.max(0) - Pq.min(0)).tolist()
+            half = (hi[ax] - lo[ax]) / 2 - s["extent"][ax] / 2 - float(it.get("inset") or 0.12)
+            c = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2])
+            c[ax] += math.copysign(half, d[ax])
+            c[1 - ax] = min(max(b[1 - ax], lo[1 - ax] + 0.2), hi[1 - ax] - 0.2) + float(it.get("along") or 0.0)
+            x, y = float(c[0]), float(c[1])
+        elif it.get("where_own"):   # across the supporter's own top, as a maker laid it (furniture_kit)
+            L = o["local"].reshape(-1, 3)
+            e = L.max(0) - L.min(0)
+            u, v = it["where_own"]
+            ox, oy = turned(((u - 0.5) * e[0], (v - 0.5) * e[1]), o["position"][3])
+            x, y = o["position"][0] + ox, o["position"][1] + oy
+        else:
+            u, v = it.get("where") or [0.5, 0.5]
+            x, y = float(lo[0] + u * (hi[0] - lo[0])), float(lo[1] + v * (hi[1] - lo[1]))
+        if it.get("turn_own") is not None:
+            s["position"][3] = o["position"][3] + math.radians(float(it["turn_own"]))
+        if it.get("up") is not None:
+            it = dict(it, z=o["position"][2] + float(it["up"]) + 0.05)
+        if face in BY:
+            turn((BY[face]["position"][0] - x, BY[face]["position"][1] - y))
+        elif it.get("yaw") is not None:
+            s["position"][3] = math.radians(float(it["yaw"]))
+        top = it.get("z", float(hi[2]))   # the face of it nearest this height: a shelf board, or the top
+        sup = [h for h in surface(ot, x, y, top, s["extent"][0], s["extent"][1], s["position"][3]) if h is not None]
+        if not sup:
+            s["position"][:3] = [x, y, float(hi[2])]
+            return ["nothing of it under this spot"]
+        s["position"][:3] = [x, y, max(sup) + 0.003]
+        if len(sup) < 5:
+            notes.append("overhangs its edge")
+        return notes
+    if it.get("at"):
+        r = it["at"]
+        o = BY[r["of"]]
+        d = turned(OWN[r["side"]], o["position"][3]) if r["side"] in OWN else DIRS[r["side"]]
+        P = WT[o["id"]].reshape(-1, 3)
+        lo, hi = P.min(0), P.max(0)
+        if it.get("turn_own") is not None:   # turned against its anchor as its maker turned it
+            s["position"][3] = o["position"][3] + math.radians(float(it["turn_own"]))
+            Pq = world(dict(s, position=[0, 0, 0, s["position"][3]])).reshape(-1, 3)
+            s["extent"] = (Pq.max(0) - Pq.min(0)).tolist()
+        elif face is None:
+            turn((-d[0], -d[1]))   # facing its neighbour
+        if face in BY:
+            turn((BY[face]["position"][0] - o["position"][0], BY[face]["position"][1] - o["position"][1]))
+        off = float(r.get("along") or 0.0)
+        start = max(hi[0] - lo[0], hi[1] - lo[1]) / 2 + max(s["extent"][:2]) / 2 + 0.3
+        s["position"][0] = o["position"][0] + d[0] * start + (-d[1]) * off
+        s["position"][1] = o["position"][1] + d[1] * start + d[0] * off
+        s["position"][2] = o["position"][2] if not o.get("on") else s["position"][2]
+        notes += seat(s)
+        k = push(s, (-d[0], -d[1]), only=o["id"], reach=start + 1.0)   # drawn in to its neighbour's real shape
+        gap = float(r.get("gap") or 0.0)
+        s["position"][0] += d[0] * gap
+        s["position"][1] += d[1] * gap
+        for w, dist in (it.get("walls") or {}).items():   # and kept to the wall they share
+            push(s, DIRS[w], things=False)
+            s["position"][0] -= DIRS[w][0] * float(dist)
+            s["position"][1] -= DIRS[w][1] * float(dist)
+        if k is None:
+            notes.append("could not be drawn clear of its neighbour")
+        return notes
+    if it.get("walls"):
+        walls = list(it["walls"].items())
+        d0 = DIRS[walls[0][0]]
+        if face is None:
+            turn((-d0[0], -d0[1]))   # its back to the wall named first
+        p = datum(it.get("near") or "centre")
+        s["position"][:3] = [p[0], p[1], p[2]]
+        notes += seat(s)
+        if len(walls) == 2:   # a corner: to one wall, to the other, and to the first again
+            (w1, g1), (w2, g2) = walls
+            aim = (DIRS[w1][0] + DIRS[w2][0], DIRS[w1][1] + DIRS[w2][1])
+            best = None
+            for start in (p, [p[0] - aim[0] * 0.8, p[1] - aim[1] * 0.8, p[2]]):
+                for order in ((w1, w2, w1), (w2, w1, w2)):
+                    c = dict(s, position=[start[0], start[1], s["position"][2], s["position"][3]])
+                    if not stands(c) or any(push(c, DIRS[w]) is None for w in order):
+                        continue
+                    for w, g in walls:
+                        c["position"][0] -= DIRS[w][0] * float(g)
+                        c["position"][1] -= DIRS[w][1] * float(g)
+                    deep = c["position"][0] * aim[0] + c["position"][1] * aim[1]
+                    if free(c) and (best is None or deep > best[0]) and group_ok(it, c):
+                        best = (deep, c["position"])
+            if best is None:
+                return notes + ["NO FREE corner there for its shape: another corner, a smaller piece, or leave it out"]
+            s["position"] = list(best[1])
+            return notes
+        # one wall: the free runs for this thing's own shape are found first, then it is put in one
+        tx, ty = -d0[1], d0[0]
+        dist = float(walls[0][1])
+        base = list(s["position"])
+
+        any_back = it.get("backing") == "any"
+
+        def at_t(t):
+            c = dict(s, position=[base[0] + tx * t, base[1] + ty * t, base[2], base[3]])
+            if not stands(c) or push(c, d0, things=False) is None:
+                return None
+            if not any_back and (not backing(c, d0) or before_window(c, d0)):
+                return None
+            c["position"][0] -= d0[0] * dist
+            c["position"][1] -= d0[1] * dist
+            return c if free(c) and group_ok(it, c) else None
+        got, t_at = None, 0.0
+        for k in range(0, 131):
+            for t in ((0.0,) if k == 0 else (k * 0.05, -k * 0.05)):
+                got = at_t(t)
+                if got is not None:
+                    t_at = t
+                    break
+            if got is not None:
+                break
+        if got is None:
+            push(s, d0, things=False)
+            return notes + ["NO FREE RUN on this wall for its shape: another wall, a smaller piece, or leave it out"]
+        if it.get("run") == "centre":   # the run's two ends found, and the thing stood in its middle
+            ends = []
+            for sign in (1, -1):
+                t = t_at
+                while abs(t - t_at) < 5.0 and at_t(t + sign * 0.05) is not None:
+                    t += sign * 0.05
+                ends.append(t)
+            mid = at_t((ends[0] + ends[1]) / 2)
+            if mid is not None:
+                got = mid
+                notes.append(f"middle of a free run {abs(ends[0] - ends[1]) + got['extent'][int(abs(ty) > 0.5)]:.2f} m long")
+        s["position"] = got["position"]
+        if abs(t_at) > 0.05:
+            notes.append(f"free run {abs(t_at):.2f} m from {it.get('near') or 'centre'}")
+        return notes
+    if it.get("from"):
+        p = datum(it["from"]["of"])
+        dx, dy = it["from"].get("d") or [0, 0]
+        s["position"][:3] = [p[0] + dx, p[1] + dy, p[2]]
+        if face in BY:
+            turn((BY[face]["position"][0] - s["position"][0], BY[face]["position"][1] - s["position"][1]))
+        return notes + seat(s)
+    raise SystemExit(f"layout: {it['id']} has no relation (fills, walls, at, on or from)")
+
+
+def user_spot(it, s, name):
+    """Where a user of the thing stands: before its front, or at a side of it, a person's width off its real shape."""
+    if isinstance(name, (list, tuple)):
+        return [float(name[0]), float(name[1]), s["position"][2]]
+    a = s["position"][3]
+    if name == "front":
+        f = (math.sin(a), -math.cos(a)) if (it.get("front") or "-y") != "+y" else (-math.sin(a), math.cos(a))
+    else:
+        f = DIRS[name]
+    P = WT[s["id"]].reshape(-1, 3)
+    lo, hi = P.min(0), P.max(0)
+    half = (hi[0] - lo[0]) / 2 if abs(f[0]) > abs(f[1]) else (hi[1] - lo[1]) / 2
+    c = ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2)
+    r = half + RADIUS + 0.06
+    return [c[0] + f[0] * r, c[1] + f[1] * r, s["position"][2]]
+
+
+# ---- every thing placed, each after what it is placed by
+todo = list(job["things"])
+ids = {t["id"] for t in todo}
+
+
+def needs(t):
+    out = {t.get("on"), (t.get("at") or {}).get("of"), (t.get("from") or {}).get("of"), t.get("near"),
+           t.get("facing"), t.get("before")}
+    return {n for n in out if n in ids}
+
+
+def new_slot(it):
+    local = SHAPES[it["id"]].astype(float) if it["id"] in SHAPES else box_mesh(*it["extent"])
+    P = local.reshape(-1, 3)
+    s = dict(id=it["id"], role=it.get("role") or it["id"], position=[0.0, 0.0, 0.0, 0.0],
+             extent=(P.max(0) - P.min(0)).tolist(), local=local, kind="object", advisory=False, sillLift=0,
+             on=it.get("on"), fills=it.get("fills"))
+    if it.get("yaw") is not None:
+        s["position"][3] = math.radians(float(it["yaw"]))
+        it["yaw_set"] = True
+        P = world(s).reshape(-1, 3)
+        s["extent"] = (P.max(0) - P.min(0)).tolist()
+    return s
+
+
+report = []
+while todo:
+    ready = [t for t in todo if needs(t) <= set(BY)]
+    if not ready:
+        raise SystemExit(f"layout: {[t['id'] for t in todo]} are placed by each other in a ring")
+    it = ready[0]
+    todo.remove(it)
+    s = new_slot(it)
+    t0 = time.time()
+    gone = [n for n in needs(it) if n in BY and n not in WT]
+    notes = [f"NO FREE place: {gone[0]}, which it is placed by, was not placed"] if gone else place(it, s)
+    k = 0
+    while not it.get("on") and not any(n.startswith("NO FREE") for n in notes) and hits_room(s) and k < 8:
+        k += 1   # rays are 3 cm apart: a thin edge between them is cleared a centimetre at a time, off its wall
+        for w in (it.get("walls") or {}):
+            s["position"][0] -= DIRS[w][0] * 0.01
+            s["position"][1] -= DIRS[w][1] * 0.01
+        if not it.get("walls"):
+            break
+    print(f"{it['id']}: placed in {time.time() - t0:.1f} s", file=sys.stderr, flush=True)
+    s["position"] = [round(float(v), 4) for v in s["position"]]
+    report.append(dict(id=s["id"], role=s["role"], position=s["position"], extent=s["extent"], notes=notes))
+    if any(n.startswith("NO FREE") for n in notes):
+        report[-1]["unplaced"] = True
+        BY[s["id"]] = s   # still a datum for what is placed by it
+        continue
+    slots.append(s)
+    BY[s["id"]] = s
+    WT[s["id"]] = world(s)
+    SEEN[s["id"]] = rays_of(WT[s["id"]])
+    for n, name in enumerate(it.get("users") or []):
+        q = person(f"{s['id']} user {n + 1}", user_spot(it, s, name))
+        sup = [v for v in under(q["position"][0], q["position"][1], q["position"][2], 0.9, 0.9, 0) if v is not None]
+        if sup:
+            q["position"][2] = round(max(v for v in sup if v <= min(sup) + 0.03) + 0.03, 4)
+        users.append(q)
+
+# ---- the whole room judged at once, as the kit's agents judge theirs
+for r in report:
+    r["contacts"] = 0 if r.get("unplaced") else hits_room(BY[r["id"]])
+pairs, seen = [], set()
+for s in slots:
+    for oid, n in clashes(s):
+        key = frozenset((s["id"], oid))
+        if key not in seen:
+            seen.add(key)
+            pairs.append(dict(a=s["id"], b=oid, edges=n))
+badly = {p["a"] for p in pairs} | {p["b"] for p in pairs}
+blocked_users = [dict(id=q["id"], contacts=n) for q in users if (n := box_hits(q, base=0.02))]
+for q in users:   # a user's standing room is also kept clear of every thing's real shape
+    for s in slots:
+        if not q["id"].startswith(s["id"] + " user") and in_box(WT[s["id"]], q):
+            blocked_users.append(dict(id=q["id"], by=s["id"]))
+res = dict(shell=shell, things=report, pairs=pairs, users=[dict(id=q["id"], position=q["position"]) for q in users],
+           blocked_users=blocked_users, arrival=room["arrival"])
+
+# the kit's own walking validator (Recast) with every floor-standing thing's real triangles solid
+solid = [WT[s["id"]] for s in slots if not s.get("on")]
+mesh = np.ascontiguousarray(np.concatenate([T["render"]] + solid), dtype="f")
+if city is not None:
+    marks, lines = nav.programme(room, city)
+    for q in kit:
+        if q["kind"] == "actor" and not any(np.allclose(p, q["position"][:3], atol=1e-6) for p in marks.values()):
+            marks[q["id"]] = list(q["position"][:3])
+else:
+    marks, lines = {"arrival": [float(v) for v in room["arrival"][:3]]}, {}
+    marks.update({k: [float(x) for x in v[:3]] for k, v in room.get("checks", {}).items()})
+marks.update({q["id"]: [q["position"][0], q["position"][1], q["position"][2] - 0.03] for q in users})
+marks.update({"way: " + str(p.get("name") or n): [float(x) for x in p["at"][:3]]
+              for n, p in enumerate(job.get("keep_free") or [])})
+try:
+    _, driver = nav.recast(Path(job["work"]))
+    scan = nav.validate(mesh, driver, 4, marks, lines, shell)
+    res["walking"] = dict(status="every station reached" if not scan["issues"] else "review", issues=scan["issues"],
+                          stations=len(marks))
+except Exception as e:   # said, never passed over
+    res["walking"] = dict(status="not run", why=f"{type(e).__name__}: {e}"[:400])
+Path(job["out"]).write_text(json.dumps(res, indent=1))
+
+if job.get("plan"):   # the measured plan: what is solid at knee and at chest height on each floor, every real shape
+    from PIL import Image, ImageDraw
+
+    P = cloud(T["render"])
+    # the room is what joins the way in: a stray piece far off (a view prop outside a window) is not drawn
+    az = float(room["arrival"][2])
+    cell = np.floor(P[:, :2]).astype(int)
+    band = (P[:, 2] > az + 0.3) & (P[:, 2] < az + 1.9)   # walls and furniture at a person's height, not a far plane
+    occ = {tuple(c) for c in np.unique(cell[band], axis=0)}
+    start = tuple(np.floor(np.asarray(room["arrival"][:2], float)).astype(int))
+    seen, stack = set(), [min(occ, key=lambda c: (c[0] - start[0]) ** 2 + (c[1] - start[1]) ** 2)]
+    while stack:
+        c = stack.pop()
+        if c in seen:
+            continue
+        seen.add(c)
+        stack += [(c[0] + i, c[1] + j) for i in (-1, 0, 1) for j in (-1, 0, 1) if (c[0] + i, c[1] + j) in occ]
+    xs, ys = [c[0] for c in seen], [c[1] for c in seen]
+    keep = (cell[:, 0] >= min(xs) - 1) & (cell[:, 0] <= max(xs) + 1) & (cell[:, 1] >= min(ys) - 1) \
+        & (cell[:, 1] <= max(ys) + 1)
+    P = P[keep]
+    lo, hi = P.min(0), P.max(0)
+    levels = sorted({round(float(q["position"][2]) * 2) / 2 for q in kit + [s for s in slots if not s.get("on")]}
+                    | {round((float(q["position"][2]) - 0.03) * 2) / 2 for q in stations
+                       if "route" not in q["id"]})
+    floors = []
+    for f in levels:   # a floor is a level a storey above the last
+        if not floors or f - floors[-1] > 1.5:
+            floors.append(f)
+    S, pad = 110, 0.4
+    W, H = int((hi[0] - lo[0] + 2 * pad) * S), int((hi[1] - lo[1] + 2 * pad) * S)
+
+    def xy(x, y):
+        return (x - lo[0] + pad) * S, H - (y - lo[1] + pad) * S
+
+    def stamp(arr, Q, col):
+        X = ((Q[:, 0] - lo[0] + pad) * S).astype(int)
+        Y = (H - (Q[:, 1] - lo[1] + pad) * S).astype(int)
+        ok = (X >= 0) & (X < W) & (Y >= 0) & (Y < H)
+        arr[Y[ok], X[ok]] = col
+    bad = {r["id"] for r in report if r["contacts"]} | badly
+    sheet = Image.new("RGB", (W, H * len(floors)), "white")
+    for fi, fz in enumerate(floors):
+        arr = np.full((H, W, 3), 255, np.uint8)
+        for a0, b0, col in ((fz - 0.15, fz + 0.2, (238, 228, 205)), (fz + 0.25, fz + 0.9, (175, 175, 175)),
+                            (fz + 0.9, fz + 1.9, (70, 70, 70))):
+            stamp(arr, P[(P[:, 2] > a0) & (P[:, 2] < b0)], col)
+        here = [s for s in slots if fz - 0.4 <= s["position"][2] < fz + 2.6]
+        for s in sorted(here, key=lambda s: s["position"][2]):   # each thing as its real shape seen from above
+            col = (225, 60, 60) if s["id"] in bad else ((70, 95, 200) if not s.get("on") else (20, 150, 150))
+            stamp(arr, cloud(WT[s["id"]], 0.012), col)
+        im = Image.fromarray(arr)
+        d = ImageDraw.Draw(im)
+        for gx in range(math.floor(lo[0]), math.ceil(hi[0]) + 1):
+            d.line([xy(gx, lo[1] - pad), xy(gx, hi[1] + pad)], fill=(205, 222, 255))
+            d.text(xy(gx + 0.03, hi[1] + pad - 0.02), str(gx), fill=(0, 0, 200))
+        for gy in range(math.floor(lo[1]), math.ceil(hi[1]) + 1):
+            d.line([xy(lo[0] - pad, gy), xy(hi[0] + pad, gy)], fill=(205, 222, 255))
+            d.text(xy(lo[0] - pad + 0.03, gy + 0.2), str(gy), fill=(0, 0, 200))
+
+        def box(q, col, label, fz=fz, d=d):
+            x, y, z, a = q["position"]
+            if not fz - 0.4 <= z < fz + 2.6:
+                return
+            w, dd, _ = q["extent"]
+            c, s_ = math.cos(a), math.sin(a)
+            cs = [xy(x + c * i * w / 2 - s_ * j * dd / 2, y + s_ * i * w / 2 + c * j * dd / 2)
+                  for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            d.polygon(cs, outline=col)
+            d.text((min(p[0] for p in cs) + 2, min(p[1] for p in cs) + 2), label, fill=col)
+        for q in kit:
+            box(q, (0, 140, 0), q["role"])
+        for q in users:
+            box(q, (230, 140, 0), "")
+        for q in stations:
+            x, y, z, _ = q["position"]
+            if fz - 0.4 <= z < fz + 2.6:
+                a0, b0 = xy(x, y)
+                d.ellipse([a0 - 4, b0 - 4, a0 + 4, b0 + 4], outline=(160, 0, 160))
+        for s in here:
+            if s.get("on"):
+                continue
+            x, y, z, a = s["position"]
+            d.text((xy(x, y)[0] - 20, xy(x, y)[1] - 5), s["role"], fill=(0, 0, 0))
+        d.text((6, 6), f"{shell}, floor at {fz} m. Cream: floor. Light grey: solid 0.25 to 0.9 m up. Dark: 0.9 to "
+               "1.9 m. Blue: each thing's real shape from above (teal: on another; red: to mend). Green: the kit's "
+               "reserves. Orange: a user's standing room. Purple: kept free. North up, a square a metre.",
+               fill=(0, 0, 0))
+        sheet.paste(im, (0, fi * H))
+    sheet.save(job["plan"])

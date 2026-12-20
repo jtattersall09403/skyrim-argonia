@@ -1,0 +1,264 @@
+"""`python -m tools.places layout`: a room's things placed the way the owner's city kit places its own parts.
+
+The kit never types a position and never searches for one: every part is put by its relation to something already
+there, in that thing's frame, from the measured sizes of both (a bay on its wall, the stair at its datum), and its
+checks afterwards confirm the whole room at once. This verb is that for furniture and every other thing, in a room
+the kit built or any other room: each thing is given a relation, the tool computes the position where the real
+triangles of the two meet, and then the whole room is judged at once with the kit's own code.
+
+    layout plan  <place> <room> [--out DIR]                 the room measured: DIR/plan.png, the kit's reserves
+    layout check <place> <room> <layout.json> [--out DIR]   every thing placed and the room judged; DIR gets
+                                                            solved.json, plan.png and ops.json (one studio stroke)
+
+A layout is {"things": [...], "keep_free": [{"name", "at": [x, y, z]}]}. A thing is a held piece (`base`), its role,
+why it is there, and exactly one relation; it never carries a position:
+
+    {"id": "cupboard", "base": "Skyrim.esm:024CA4", "walls": {"e": 0}, "near": "arrival", "users": ["front"]}
+    {"id": "barrel",   "base": "...", "walls": {"n": 0, "w": 0}}                       a corner
+    {"id": "table",    "base": "...", "walls": {"n": 0}, "near": "check:landing0", "run": "centre"}
+    {"id": "chair",    "base": "...", "at": {"of": "table", "side": "s"}}              drawn in to the table
+    {"id": "plate",    "base": "...", "on": "table", "before": "chair"}               laid before its sitter
+    {"id": "bowl",     "base": "...", "on": "table", "where": [0.7, 0.6]}             across its top
+    {"id": "bed",      "base": "...", "fills": "berth"}                               the kit's own reserve
+    {"id": "stool",    "base": "...", "from": {"of": "kit:baking station", "d": [0.6, 0]}}
+
+`walls`: n, e, s or w and how far off it (0 is touching); one wall takes the free run for the thing's own shape
+nearest the datum `near` (or the middle of that run, `run: centre`); two walls is the corner, reached from `near`.
+`near` and `from` take a datum: arrival, centre, check:<name>, kit:<role>, view:<name> or a thing's id. `facing`
+(n, e, s, w or a thing's id) turns its front; a wall thing faces off its wall and an `at` thing faces its neighbour
+unless said. `users`: where each person using it stands (front, or a side), kept free. The kit's reserves, arrival,
+check points, routes and viewing spots are kept free without being asked.
+
+Nothing is written to the place: `ops.json` goes in by `python -m tools.places look <place> in <room> op
+<DIR>/ops.json` and is looked at before it is committed.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+UNITS = 70.0
+KIT_SIDE = Path(__file__).with_name("layout_kit.py")
+RELATIONS = ("fills", "walls", "at", "on", "from")
+
+
+def kit_python() -> tuple[Path, Path]:
+    """A kit work folder holding the kit's code, and the kit's own python."""
+    from tools.places import kit_intake
+    py = kit_intake.KIT_REPO / ".venv/bin/python"
+    work = next((d for d in sorted((kit_intake.KIT_REPO / "work").glob("*")) if (d / "src/clearance.py").exists()), None)
+    if not py.exists() or work is None:
+        raise SystemExit(f"layout: the kit is not staged on this machine ({kit_intake.KIT_REPO}: its .venv and "
+                         "a work/<City>/src)")
+    return work, py
+
+
+def kit_work(place: str, room: str) -> tuple[Path | None, Path]:
+    """The kit's work folder of a kit-built room (None for any other room) and the kit's python."""
+    from tools.places import kit_intake
+    rd = kit_intake.room_dir(place, room)
+    work, py = kit_python()
+    return (rd.parents[2] if rd is not None else None), py
+
+
+def standing(place: str, room: str, own: set[str], kit: bool, session: bool = False):
+    """What already stands in the room, as triangles in metres: every piece of our scene but the layout's own from an
+    earlier run, soft things (a rug is walked on) and, in a kit room, the kit's shell (the kit's baked triangles are
+    read for that). Also where the room's doors land a person, in metres."""
+    import numpy as np
+
+    from tools.places import interiors
+    from tools.places.look import outline
+    from tools.places.look.scene import Scene
+    ops = None
+    if session:
+        from tools.places.look.daemon import flat, load_session
+        ops = flat(load_session(place)["strokes"])
+    sc = Scene(place, ops, space=room)
+    out = []
+    for p in sc.pieces:
+        if p["id"] in own or p["id"].split(".")[-1] in own or not p.get("model") or interiors.soft(p):
+            continue
+        if kit and str(p.get("base", "")).startswith("ArgoniaOwn.esp") and p.get("kind") in ("static", "door"):
+            continue
+        t = outline.model_tris(p["model"])
+        if t is None or not len(t):
+            continue
+        M = np.asarray(p["m"], float)
+        out.append(((np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / UNITS).reshape(-1, 3, 3))
+    arrivals = [[v / UNITS for v in pos[:3]] for pos, _ in interiors._arrivals(sc)]
+    return (np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals
+
+
+def measure(base: str) -> dict:
+    """A base's real triangles in its own frame, and their reach: lo and hi in game units."""
+    import numpy as np
+
+    from tools.places.draft_bundle import catalogue
+    from tools.places.look import outline
+    row = catalogue().get(base)
+    if row is None:
+        raise SystemExit(f"layout: {base} is no base the catalogue holds; give its form key (Plugin.esp:XXXXXX)")
+    t = outline.model_tris(row.get("model"))
+    if t is None or not len(t):
+        raise SystemExit(f"layout: {base} ({row.get('edid')}) has no model this machine can read; choose another")
+    P = np.asarray(t, float).reshape(-1, 3)
+    return {"edid": row.get("edid"), "kind": row.get("kind"), "model": row.get("model"), "tris": np.asarray(t, float),
+            "lo": P.min(0), "hi": P.max(0)}
+
+
+def to_thing(t: dict) -> dict:
+    """A thing as the kit side reads it: its relation and words passed through, a position never."""
+    if "pos" in t or ("at" in t and not isinstance(t["at"], dict)):
+        raise SystemExit(f"layout: {t.get('id')} gives a position; a thing is placed by a relation "
+                         f"({', '.join(RELATIONS)}), and the tool computes where the real faces meet")
+    if not any(t.get(k) for k in RELATIONS):
+        raise SystemExit(f"layout: {t.get('id')} has no relation ({', '.join(RELATIONS)})")
+    if not t.get("base") and not t.get("extent"):
+        raise SystemExit(f"layout: {t.get('id')} needs a base (or an extent [w, d, h] while no piece is chosen)")
+    keep = ("id", "role", "fills", "turn", "walls", "near", "run", "at", "on", "where", "before", "inset", "along",
+            "from", "facing", "front", "yaw", "users", "extent", "z")
+    return {k: t[k] for k in keep if t.get(k) is not None}
+
+
+def shape_of(m: dict):
+    """The piece's own triangles in metres about its footprint's middle and underside: what the kit side places."""
+    c = (m["lo"] + m["hi"]) / 2.0
+    return ((m["tris"].reshape(-1, 3) - [c[0], c[1], m["lo"][2]]) / UNITS).reshape(-1, 3, 3)
+
+
+def ref_of(t: dict, s: dict, m: dict) -> dict:
+    """A placed thing as a ref of ours: the piece's own origin and turn in game units (our turn runs clockwise, the
+    kit's counter-clockwise), so its real triangles stand exactly where the kit side placed them."""
+    x, y, z, a = s["position"]
+    c = (m["lo"] + m["hi"]) / 2.0 / UNITS
+    ox = x - (math.cos(a) * c[0] - math.sin(a) * c[1])
+    oy = y - (math.sin(a) * c[0] + math.cos(a) * c[1])
+    oz = z - float(m["lo"][2]) / UNITS
+    return {"base": t["base"], "kind": t.get("kind") or m.get("kind") or "static",
+            "pos": [round(ox * UNITS, 2), round(oy * UNITS, 2), round(oz * UNITS, 2)],
+            "rot": [0.0, 0.0, round((-a) % (2 * math.pi), 5)], "scale": 1.0}
+
+
+def world_tris(ref: dict, m: dict):
+    """The ref's real triangles in the room's metres."""
+    import numpy as np
+
+    from tools.places import xform
+    M = np.asarray(xform.matrix(ref["pos"], ref["rot"], ref["scale"]), float)
+    return ((m["tris"].reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / UNITS).reshape(-1, 3, 3)
+
+
+def run_kit(work: Path, py: Path, job: dict) -> dict:
+    got = subprocess.run([str(py), str(KIT_SIDE)], cwd=work, input=json.dumps(job), text=True, stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE if not job.get("timing") else None)
+    if got.returncode:
+        last = ((got.stderr or "").strip().splitlines() or [""])[-1]
+        raise SystemExit(last if last.startswith("layout:") else f"layout: the kit's side failed:\n{(got.stderr or '')[-2500:]}")
+    return json.loads(Path(job["out"]).read_text())
+
+
+def ref_id(room: str, tid: str) -> str:
+    return f"LAY{hashlib.sha1(f'{room}/{tid}'.encode()).hexdigest()[:10].upper()}PLACE"
+
+
+FAULT_NOTES = ("NO FREE", "nothing", "could not", "part of it stands over nothing", "overhangs")
+
+
+def check(place: str, room: str, layout: dict, out: Path, session: bool = False) -> dict:
+    import numpy as np
+    kwork, py = kit_work(place, room)
+    work = kwork or kit_python()[0]
+    out.mkdir(parents=True, exist_ok=True)
+    things = layout.get("things") or []
+    if len({t["id"] for t in things}) != len(things):
+        raise SystemExit("layout: two things share an id")
+    meas = {t["id"]: measure(t["base"]) for t in things if t.get("base")}
+    there, arrivals = standing(place, room, {ref_id(room, t["id"]) for t in things}, kwork is not None, session)
+    with tempfile.TemporaryDirectory(prefix="layout-") as td:
+        tmp = Path(td)
+        np.savez(tmp / "shapes.npz", **{tid: shape_of(m).astype("f") for tid, m in meas.items()})
+        job = {"things": [to_thing(t) for t in things], "shapes": str(tmp / "shapes.npz"),
+               "keep_free": layout.get("keep_free") or [], "work": str(tmp), "out": str(tmp / "out.json"),
+               "plan": str(out / "plan.png"), "timing": bool(layout.get("timing"))}
+        if kwork is not None:
+            np.savez(tmp / "there.npz", tris=there.astype("f"))
+            job.update(shell=room, extra=str(tmp / "there.npz"))
+        else:   # a room the kit did not build: all of it is our scene's triangles
+            if not arrivals and not job["keep_free"]:
+                raise SystemExit(f"layout: {room} has no door landing in it; give keep_free its way in")
+            np.savez(tmp / "room.npz", tris=there.astype("f"))
+            job.update(name=room, tris=str(tmp / "room.npz"),
+                       arrival=arrivals[0] if arrivals else job["keep_free"][0]["at"],
+                       checks={f"door {n + 2}": a for n, a in enumerate(arrivals[1:])})
+        res = run_kit(work, py, job)
+    by = {t["id"]: t for t in things}
+    reports, pairs, blocked_users, walk = res["things"], res["pairs"], res["blocked_users"], res["walking"]
+    refs = {r["id"]: ref_of(by[r["id"]], r, meas[r["id"]]) for r in reports
+            if r["id"] in meas and not r.get("unplaced")}
+    bad = [r for r in reports if r["contacts"] or any(n.startswith(FAULT_NOTES) for n in r["notes"])]
+    verdict = "clear" if not bad and not pairs and not blocked_users and not walk.get("issues") \
+        and walk.get("status") != "not run" else "to mend"
+    ops = []
+    for t in things:
+        if t["id"] not in refs:
+            continue
+        ops.append({"op": "ref.add", "space": room, "call": "fault", "ref": {
+            "id": ref_id(room, t["id"]), **refs[t["id"]], "layer": "place", "flags": [],
+            "seat": {"mode": "free", "dz": 0.0}, "why": t.get("why") or t.get("role") or t["id"],
+            "tier": "AGENT_INVENTED"}})
+    (out / "ops.json").write_text(json.dumps(ops, indent=1))
+    full = {"place": place, "room": room, "verdict": verdict, "things": reports, "overlaps": pairs,
+            "users_blocked": blocked_users, "walking": walk, "plan": str(out / "plan.png"),
+            "ops": str(out / "ops.json"), "placed": len(ops)}
+    (out / "solved.json").write_text(json.dumps(full, indent=1))
+    return full
+
+
+def show(full: dict) -> None:
+    for r in full["things"]:
+        flag = "NOT PLACED" if r.get("unplaced") else "clear" if not r["contacts"] else f"THROUGH THE ROOM'S FABRIC ({r['contacts']})"
+        p, e = r["position"], r["extent"]
+        print(f"{r['id']:<16} {flag:<32} at {p[0]:.2f},{p[1]:.2f} z {p[2]:.2f} turn {math.degrees(p[3]) % 360:.0f}  "
+              f"{e[0]:.2f}x{e[1]:.2f}x{e[2]:.2f} m  {'; '.join(r['notes'])}")
+    for p in full["overlaps"]:
+        print(f"MEET  {p['a']}  and  {p['b']}  ({p['edges']})")
+    for u in full["users_blocked"]:
+        print(f"NO ROOM TO STAND  {u['id']}" + (f" (in {u['by']})" if u.get("by") else ""))
+    w = full["walking"]
+    print(f"walking (the kit's own check, every floor thing's real shape solid): {w.get('status')}"
+          + (f", {w['stations']} stations" if w.get("stations") else "")
+          + (f"; cut off: {', '.join(w['issues'])}" if w.get("issues") else "")
+          + (f"; {w.get('why')}" if w.get("why") else ""))
+    print(f"verdict: {full['verdict']}; plan {full['plan']}; {full['placed']} pieces in {full['ops']}")
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 3 or argv[0] not in ("plan", "check"):
+        print(__doc__)
+        return 2
+    place, room = argv[1], argv[2]
+    rest = argv[3:]
+    out = Path(rest[rest.index("--out") + 1]) if "--out" in rest else None
+    if argv[0] == "plan":
+        d = out or Path(tempfile.gettempdir()) / f"{place}-{room}-plan"
+        check(place, room, {"things": []}, d, "--session" in rest)
+        print(d / "plan.png")
+        return 0
+    if not rest or rest[0].startswith("--"):
+        print("layout check <place> <room> <layout.json> [--out DIR]")
+        return 2
+    src = Path(rest[0])
+    full = check(place, room, json.loads(src.read_text()), out or src.with_suffix(""), "--session" in rest)
+    show(full)
+    return 0 if full["verdict"] == "clear" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
