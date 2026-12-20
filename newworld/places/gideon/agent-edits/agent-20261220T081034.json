@@ -1,0 +1,75 @@
+{
+ "save_id": "agent-20261220T081034",
+ "place_id": "gideon",
+ "name": "fixes",
+ "at": "2026-12-20T08:10:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK128BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK128BQPLACE",
+    "base": "King of the Murkmire.esp:08EAE1",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     40.0,
+     13.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a crate of parcels for the road, Faendir, road courier (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:10:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home23",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK153BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     152.0,
+     -80.0,
+     18.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of parcels for the road, Faendir, road courier (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T08:10:34Z"
+  }
+ ]
+}

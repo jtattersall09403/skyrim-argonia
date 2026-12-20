@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261220T080909",
+ "place_id": "gideon",
+ "name": "the barrel off the bench",
+ "at": "2026-12-20T08:09:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home41",
+   "id": "gideon.LOOK146BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     300.0,
+     -50.0,
+     16.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     300.0,
+     -50.0,
+     28.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:09:09Z"
+  }
+ ]
+}
