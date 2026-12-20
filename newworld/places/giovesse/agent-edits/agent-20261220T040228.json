@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261220T040228",
+ "place_id": "giovesse",
+ "name": "Giovesse: ferns tight against the reed court's west face",
+ "at": "2026-12-20T04:02:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK689DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -235082.0,
+     3490.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     60.91199
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern tight against the reed court's west face, where the slab stands 0.3 m over the settled ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T04:02:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK690DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -235082.0,
+     3530.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     61.61012
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern tight against the reed court's west face, where the slab stands 0.3 m over the settled ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T04:02:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK691DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -235082.0,
+     3600.0,
+     913.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     62.83185
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern tight against the reed court's west face, where the slab stands 0.3 m over the settled ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T04:02:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK692DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -235082.0,
+     3680.0,
+     916.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     64.22812
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern tight against the reed court's west face, where the slab stands 0.3 m over the settled ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T04:02:28Z"
+  }
+ ]
+}

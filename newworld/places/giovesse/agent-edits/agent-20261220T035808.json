@@ -1,0 +1,109 @@
+{
+ "save_id": "agent-20261220T035808",
+ "place_id": "giovesse",
+ "name": "Giovesse: three stone piles at the court's west face that sat inside the corner heap removed",
+ "at": "2026-12-20T03:58:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK681DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK681DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -235092.0,
+     3480.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     60.73746
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "mossy stones tight against the reed court's west face, where the slab still showed bare between the corner pile and the stones to the north",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T03:58:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK674DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK674DHPLACE",
+    "base": "King of the Murkmire.esp:03A8A9",
+    "kind": "rock",
+    "pos": [
+     -235110.0,
+     3600.0,
+     913.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     62.83185
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a mossy stone pile against the reed court's west face near its south corner, where the slab stands 0.3 to 0.6 m over the marsh and the ferns sit below its lip",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T03:58:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK675DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK675DHPLACE",
+    "base": "King of the Murkmire.esp:03A8A9",
+    "kind": "rock",
+    "pos": [
+     -235110.0,
+     3690.0,
+     918.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     64.40265
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a mossy stone pile against the reed court's west face near its south corner, where the slab stands 0.3 to 0.6 m over the marsh and the ferns sit below its lip",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T03:58:08Z"
+  }
+ ]
+}
