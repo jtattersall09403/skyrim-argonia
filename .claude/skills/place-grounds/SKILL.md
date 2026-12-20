@@ -20,9 +20,14 @@ line drawn on the land: held plants, grasses, mud and dirt decals, stones or rub
 ground, varied along the run (never one piece repeated at a fixed spacing), each seated by its triangles on the ground
 and the piece's foot (`place-look`), kept clear of walks, doors and gateways. This holds for kit-built and carried
 places alike: at a kit place, the outside of its curtain wall, every building's foot and every edge of its kit roads.
-`python -m tools.places seams <place> --all` walks each structure's footprint outline from its mesh, leaves out what
-is kept clear before doors and along walks, and lists each piece's seam, how much of it has nothing dressed within
-2 m, and the share; it fails a piece whose bare share is over its limit. Dress, then run it again.
+Dress a seam stretch by stretch: one `edge` run on one side or stretch (`place-look`, "A run along a seam"), with a
+palette mixed for that stretch (mostly rubble and stone at a ruin, scree or scarp; grass and fern at a hut; grass,
+fern and stone elsewhere); then look at the run from eye height and move, swap or delete pieces by hand where it
+reads as a row or a piece stands wrong; then the next stretch. `python -m tools.places seams <place> --all` walks
+each structure's footprint outline from its mesh, leaves out what is kept clear before doors and along walks, and
+lists each piece's seam, how much of it has nothing dressed within its reach, and the share; it fails a piece whose
+bare share is over its limit. The bar is a reach of 1 m: a seam passes when no more than a quarter of it has nothing
+dressed within a metre.
 
 **No grass through it.** The game grows grass from the land texture, not from placed plants, so clearing plants never keeps it from growing up
 through a deck's planks, a stair's treads, a fire or a bedroll. `python3 -m tools.places draft bare <place>` paints

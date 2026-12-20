@@ -19,7 +19,7 @@ from tools.game_units import say
 
 VIEWS = ("at", "orbit", "walk", "section", "overview", "along", "strip")
 PACE = 160.0   # a walk in a room ends this far short of its end, so its last frame shows where it arrived
-HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "flush", "op", "land", "paint",
+HANDS = ("edge", "move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "flush", "op", "land", "paint",
          "seatdoor", "restoredoor", "fitleaf")
 
 
@@ -1934,7 +1934,10 @@ def _hand(sc, verb, args, sess) -> list[dict]:
                           "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False, "level": True,
                           "grade": False, "width": True, "shoulder": True, "ends": True, "on": True, "radius": True,
                           "height": True, "roof": False, "sink": True, "roll": True, "face": True, "along": True,
-                          "frame": True, "with-touching": False, "shown": True})
+                          "frame": True, "with-touching": False, "shown": True, "palette": True, "every": True,
+                          "side": True, "from": True, "to": True, "seed": True})
+    if verb == "edge":
+        return _edge(sc, pos, o, sess)
     if verb == "flush":
         return _flush(sc, pos, o, sess)
     if verb == "steps":
@@ -2380,6 +2383,47 @@ def _source_scale(base: str) -> float:
         return scales.source_scale(base) or 1.0
     except OSError:
         return 1.0
+
+
+def _edge(sc, pos, o, sess) -> list[dict]:
+    """`edge <structure> --side n|e|s|w | --from x,y --to x,y --palette <groups|form keys> --every <m> --why "<why>"`:
+    one run of dressing along one stretch of the structure's seam (tools/places/look/edge.py)."""
+    from tools.places import settle
+    from tools.places.look import edge
+    if sc.space != "exterior":
+        raise ValueError("edge dresses a structure's foot on the ground: outside only")
+    if not hasattr(sc, "walks"):
+        import json as _j
+        from tools.places import placemap
+        try:
+            sc.walks = [p.get("points") or [] for p in _j.loads((placemap.MAPS / f"{sc.place_id}.json").read_text()).get("paths") or []]
+        except (OSError, ValueError):
+            sc.walks = []
+    hard = [p for p in sc.pieces if p.get("model") and p.get("kind") not in ("light", "marker", "other", "actor")]
+
+    def place_one(base, x, y, rot, scale):
+        return _place(sc, [base, f"{x:.2f},{y:.2f}"], {"above": 0, "on": "ground", "rot": rot, "scale": scale,
+                                                         "why": o["why"]}, sess)
+
+    def clear(got):
+        r = got[0]["ref"]
+        g = sc.ground.height(r["pos"][0], r["pos"][1]) if sc.ground is not None else None
+        p = sc.piece(dict(r, pos=[r["pos"][0], r["pos"][1], g if g is not None else r["pos"][2]]))
+        if not p or not p.get("model"):
+            return f"{r['base']} has no mesh to judge"
+        depth, into = settle.cut(p, [q for q in hard + edge_laid(sc) if q["id"] != r["id"]])
+        if depth <= settle.CLEAR:
+            sc._edge_laid = edge_laid(sc) + [p]
+            return ""
+        q = next(q for q in hard + edge_laid(sc) if q["id"] == into)
+        far = math.hypot(p["m"][0][3] - q["m"][0][3], p["m"][1][3] - q["m"][1][3])
+        return f"{r['base']} cuts {depth:.0f} into {into} ({q.get('kind')}, {far:.0f} away in plan)"
+    sc._edge_laid = []
+    return edge.run(sc, pos, o, sess, place_one, clear)
+
+
+def edge_laid(sc) -> list[dict]:
+    return list(getattr(sc, "_edge_laid", None) or [])
 
 
 def _place(sc, pos, o, sess) -> list[dict]:

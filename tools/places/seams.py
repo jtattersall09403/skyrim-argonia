@@ -18,7 +18,7 @@ import math
 import sys
 
 STEP = 70.0           # 1 m
-REACH = 140.0         # 2 m: a dressing piece this near the seam covers it
+REACH = 70.0          # 1 m: a dressing piece this near the seam covers it (set from the stills of Giovesse's proved stretch)
 DOOR_CLEAR = 140.0    # 2 m kept clear before a door
 WALK_CLEAR = 70.0     # 1 m kept clear of a walk's line
 STRUCT_AREA = 4 * 4900.0   # a footprint of 4 m2 or more is a structure, smaller is dressing
@@ -36,6 +36,26 @@ def _seg(p, a, b) -> float:
 def _to_world(ring, pos, rz, scale):
     c, s = math.cos(rz), math.sin(rz)
     return [(pos[0] + scale * (u * c + v * s), pos[1] + scale * (-u * s + v * c)) for u, v in ring]
+
+
+def walk(W, doors, walks, step: float = STEP):
+    """The seam of one world ring W, every `step`: (point, its length, the outward normal) of each point kept, a door
+    within DOOR_CLEAR or a walk's line within WALK_CLEAR left out (the `edge` verb lays its runs on these points)."""
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(W, W[1:] + W[:1]))
+    sgn = 1.0 if area > 0 else -1.0     # counter-clockwise: outward is the edge's right
+    for a, b in zip(W, W[1:] + W[:1]):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        if L == 0:
+            continue
+        n = max(1, int(L // step))
+        out = (sgn * (b[1] - a[1]) / L, -sgn * (b[0] - a[0]) / L)
+        for k in range(n):
+            p = (a[0] + (b[0] - a[0]) * (k + .5) / n, a[1] + (b[1] - a[1]) * (k + .5) / n)
+            if any(math.dist(p, d) <= DOOR_CLEAR for d in doors):
+                continue
+            if any(_seg(p, w[i], w[i + 1]) <= WALK_CLEAR for w in walks for i in range(len(w) - 1)):
+                continue
+            yield p, L / n, out
 
 
 def measure(M: dict) -> list[dict]:
@@ -56,18 +76,10 @@ def measure(M: dict) -> list[dict]:
         seam = bare = 0.0
         for g in rings:
             W = _to_world(g, r["pos"], float((r.get("rot") or [0, 0, 0])[2]), float(r.get("scale") or 1))
-            for a, b in zip(W, W[1:] + W[:1]):
-                n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) // STEP))
-                for k in range(n):
-                    p = (a[0] + (b[0] - a[0]) * (k + .5) / n, a[1] + (b[1] - a[1]) * (k + .5) / n)
-                    if any(math.dist(p, d) <= DOOR_CLEAR for d in doors):
-                        continue
-                    if any(_seg(p, w[i], w[i + 1]) <= WALK_CLEAR for w in walks for i in range(len(w) - 1)):
-                        continue
-                    seg = math.hypot(b[0] - a[0], b[1] - a[1]) / n
-                    seam += seg
-                    if not any(math.dist(p, d) <= REACH for d in dressing):
-                        bare += seg
+            for p, seg, _n in walk(W, doors, walks):
+                seam += seg
+                if not any(math.dist(p, d) <= REACH for d in dressing):
+                    bare += seg
         if seam >= MIN_SEAM:
             out.append({"ref": r["id"], "model": bm.get(r.get("base")), "seam_m": round(seam / 70, 1),
                         "bare_m": round(bare / 70, 1), "share": round(bare / seam, 2)})
@@ -76,7 +88,7 @@ def measure(M: dict) -> list[dict]:
 
 def faults(M: dict) -> list[str]:
     return [f"seams: {x['ref']} ({(x['model'] or '').rsplit('/', 1)[-1]}) meets the ground along {x['seam_m']} m, "
-            f"{x['bare_m']} m of it ({x['share']:.0%}) with nothing dressed within 2 m: dress the seam's full length "
+            f"{x['bare_m']} m of it ({x['share']:.0%}) with nothing dressed within {REACH / 70:g} m: dress the seam's full length "
             f"(place-grounds, Bare ground)" for x in measure(M) if x["share"] > MAX_BARE]
 
 

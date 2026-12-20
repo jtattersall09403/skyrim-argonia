@@ -168,6 +168,18 @@ real triangles at the moment it is placed, never by a typed or copied height.
    gives on the ground or deck under it); `probe` and `interiors check` show the same numbers while you work.
 
 
+### A run along a seam
+
+`look <place> edge <structure> --side n|e|s|w --palette <groups or form keys> --every <m> --why "<why>"` (or
+`--from x,y --to x,y` for a stretch between two points) lays one run of dressing along one stretch of the structure's
+foot: the outline the `seams` tool walks, from the mesh's triangles. A piece goes every `--every` metres (never under
+1 m), half a metre out from the foot, the bases drawn from the palette in a seeded shuffled order (`--seed k` for
+another), turned and sized at random. A point with dressing within a metre is skipped, doors and walks are left
+clear, and each piece is laid on the ground and cleared from the triangles; one that cuts a neighbour is tried as
+the next base, then refused with the neighbour and its distance. The answer lists what it laid, what was already
+dressed and what it refused. Palette groups: `grass`, `fern`, `stone`, `rubble`. One stretch a call, never a place,
+and never `place` looped by a script.
+
 ### Laying a thing on a surface
 
 **Lay each thing as it rests under gravity.** A fish, a blade, a tool or a feather lies on its side, its thinnest
