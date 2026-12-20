@@ -26,7 +26,7 @@ UPM = 70.0
 PRODUCERS = ("roads", "roadkit", "roadverge")
 NO_LAND = False  # --no-land: the world file's ground alone, without the road-kit's patches
 NO_ALT = False   # --no-alt: draw every base with its model's own textures (to tell a texture swap's fault apart)
-PATCHES = ROOT / "newworld" / "sources" / "ground_patches.jsonl"
+PATCHES = ROOT / "out" / "newworld" / "roadkit" / "ground_patches.jsonl"   # the kit roads' bed cut (roadkit patches)
 
 
 def spot_id(x: float, y: float) -> str:
@@ -122,7 +122,7 @@ def prepare(x: float, y: float, radius_m: float, refs_dirs: list[Path], base: Pa
                               "".join(json.dumps(r) + "\n" for r in rows))
     # the road-kit's ground patches, which the world file does not hold until the next world run
     cells = {tuple(c["cell"]) for c in json.loads((gsrc / "spaces" / "exterior" / "terrain.json").read_text())["cells"]}
-    land = [r for r in (json.loads(ln) for ln in PATCHES.read_text().splitlines() if ln.strip())
+    land = [r for r in (json.loads(ln) for ln in (PATCHES.read_text() if PATCHES.exists() else "").splitlines() if ln.strip())
             if tuple(r["cell"]) in cells and r["id"].startswith("roadkit.") and not NO_LAND]
     srcview._write_if_changed(pdir / "land.jsonl", "".join(json.dumps(r) + "\n" for r in land))
     # the world file's ground round the spot, less its own road pieces: the world file holds the road stages' rows as

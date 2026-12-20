@@ -144,6 +144,7 @@ FLORA = "out:newworld/plugin/refs/flora/manifest.json#key,shard_sha256"      # t
 FLORA_SPOTS = ("out:newworld/plugin/refs/flora/cy*.jsonl#x,y,cls,base,cell,key", "out:newworld/plugin/refs/flora/bases.json")
 EDITS_FILE = "newworld/sources/placed_edits.jsonl"                           # those edits, one row each
 GROUND_PATCHES = "newworld/sources/ground_patches.jsonl"   # the world's own local patches of ground, one row each
+ROAD_PATCHES = "out/newworld/roadkit/ground_patches.jsonl"  # the kit roads' bed cut, generated from their level lines
 PATCH_TEX = "out:newworld/plugin/patch/tex/manifest.json"  # the road paint patch's record: the quadrants repainted, the base's key
 PATCH_RELIEF_TEX = "out:newworld/plugin/patch/relief-tex/manifest.json"  # the relief paint patch's record (relief_paint.py)
 # what the road paint reads of it: which rows and cells it painted, and their bytes; never its relief key or its run's
@@ -396,11 +397,24 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/world/relief_check.py"),
           writes=("out:newworld/relief/manifest.json", "out:newworld/relief/delta.npy", "out:newworld/relief/roads.npz"),
           gb=0.7, minutes=2.5),
+    Stage("road-levels", "the kit roads' beds: each route's committed level line (newworld/sources/roads/levels) cut "
+                         "into the ground as the kit cuts its roadbeds before it lays, a generated layer of patch rows "
+                         "the ground-patch stage lays beside the hand patches (tools/newworld/roadkit.py patches)",
+          cmds=((PY, "-m", "tools.newworld.roadkit", "patches"),),
+          # the land read is the patched land less this layer as last laid (patch_dz): base, relief and hand patches
+          reads=(LAND, "out:newworld/relief/manifest.json#content,enabled", f"src:{GROUND_PATCHES}",
+                 "src:newworld/sources/roads/levels/*.json", "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m",
+                 "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
+                 "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
+                 "src:tools/places/__init__.py", "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",
+                 "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py"),
+          writes=(f"out:{ROAD_PATCHES[4:]}",),
+          gb=0.8, minutes=0.5),
     Stage("ground-patch", "the local patches of ground laid over the fixed base: only the cells a patch reaches, rewritten "
                           "in rows of their own beside the base's (tools/newworld/world/patches.py)",
-          cmds=((PY, "-m", "tools.newworld.world.patches", "apply", "--plugin", PLUGIN, "--patches", GROUND_PATCHES),),
-          checks=((PY, "-m", "tools.newworld.world.patches", "check", "--plugin", PLUGIN, "--patches", GROUND_PATCHES),),
-          reads=(LAND, f"src:{GROUND_PATCHES}", "out:newworld/relief/manifest.json#content,enabled", "out:newworld/relief/delta.npy",
+          cmds=((PY, "-m", "tools.newworld.world.patches", "apply", "--plugin", PLUGIN, "--patches", GROUND_PATCHES, ROAD_PATCHES),),
+          checks=((PY, "-m", "tools.newworld.world.patches", "check", "--plugin", PLUGIN, "--patches", GROUND_PATCHES, ROAD_PATCHES),),
+          reads=(LAND, f"src:{GROUND_PATCHES}", f"out:{ROAD_PATCHES[4:]}", "out:newworld/relief/manifest.json#content,enabled", "out:newworld/relief/delta.npy",
                  "src:tools/newworld/world/patches.py", "src:tools/newworld/world/land.py",
                  "src:tools/newworld/world/quantize.py", "src:tools/newworld/world/units.py",
                  "src:tools/newworld/world/relief_read.py", "src:tools/newworld/world/relief_derive.py",
@@ -513,6 +527,7 @@ STAGES: tuple[Stage, ...] = (
           checks=((PY, "-m", "tools.newworld.roadkit", "check", "out/newworld/roadkit", "--out", PLUGIN),),
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
+                 "src:newworld/sources/roads/levels/*.json",
                  "src:tools/newworld/roadkit.py", "src:tools/newworld/roadkit_kit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py",
                  "src:tools/places/__init__.py", "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py", "src:tools/newworld/place/texsets.py",
@@ -529,7 +544,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m",
                  "out:newworld/plugin/refs/roadkit/manifest.json", "out:newworld/plugin/refs/flora/bases.json",
-                 "src:newworld/sources/ground_patches.jsonl",
+                 f"out:{ROAD_PATCHES[4:]}",
                  "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/places/__init__.py", "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",

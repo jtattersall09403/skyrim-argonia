@@ -18,8 +18,9 @@ bounded area:
 
 - a place's own ground (its carried ground, `land.jsonl`, `paint.jsonl`, its paths) is patched by its place build
   (the skills `place-site` and `place-change`), in the place layer, over the cells the place covers;
-- ground outside any place (a road's bed, a landing) is a row of `newworld/sources/ground_patches.jsonl`, laid by
-  the `ground-patch` stage over the base's land, only in the cells the row reaches (section 3);
+- ground outside any place (a landing, a bank a walk fault names) is a row of `newworld/sources/ground_patches.jsonl`,
+  laid by the `ground-patch` stage over the base's land, only in the cells the row reaches (section 3); a kit road's
+  bed is generated from its committed level line, never a committed row (section on the Imperial roads);
 - new hills over the whole province (the owner's ask of 2026-12-15) are one added layer of height, never negative, laid by the
   `relief-layer` stage (`tools/newworld/world/relief_layer.py`) from `newworld/sources/relief/` and added to the base by
   `ground-patch` under its rows, only in the cells it lifts. It keeps every built place's ground and every water edge to
@@ -110,15 +111,21 @@ bounded area:
   meet the lane in line; the road follows the land (`roadkit_kit.settle`: each station 4 m apart at the land's level
   plus the kit's lift, graded to the kit's limit by the middle of its highest and lowest allowed profiles, so cut
   and fill balance and nothing stands over a slope steeper than the limit); the land is raised only where a stretch
-  still stands half a step over it (a dip shorter than the grade can follow), never over water; its cut and fill are ground patches kept per route (`patch.json`, keyed by the route's laid
-  rows and the code of `route_asks`). Each route end that meets a road of the other stages runs 3 m on into it
+  still stands half a step over it (a dip shorter than the grade can follow), never over water. The kit's order holds:
+  levels first, then the bed cut to them, then the pieces laid on the finished ground. A route's levels are set once:
+  its first build writes `level.json`, `roadkit levels out/newworld/roadkit` commits it to
+  `newworld/sources/roads/levels/<id>.json` (keyed by the route's plan line), and every later build lays the route on
+  that line as the kit's surveyed stations with its declared spans, so no run settles it again on ground its own cut
+  changed. The `road-levels` stage (`roadkit patches`) derives each route's bed from its committed line into a
+  generated layer, `out/newworld/roadkit/ground_patches.jsonl` (never committed; a route's rows go stale only with
+  its line), reading the land less that layer as last laid; `ground-patch` lays it beside the hand patches. A new
+  route or a moved plan line: build, `levels`, commit the line, then the world run. Each route end that meets a road of the other stages runs 3 m on into it
   (`run_on`, only onto dry land within 0.15 m of the end's level; never into another kit route, which the kit already
   joins), so the paving overlaps the meeting road's pieces. The kit's wear takes earth for mud (its silt tiles at 600 m
   and draws one flat colour on a road); a route's markers hold the shim's key, so a change of the shim rebuilds every
   route and nothing else. `roadkit check` fails a stretch whose top stands over a step (32 units, the walking
   mesh's climb) above the higher land just past either edge, outside spans, water and a joining end, and any wall on
-  dry land: run it before `navmesh`. Seat a laid road against the patches it was graded with: lay again after `patches` before
-  reading `check`. The `road-verge` stage then dresses each kit road's edges along their length
+  dry land: run it before `navmesh`. The `road-verge` stage then dresses each kit road's edges along their length
   with held ground cover of the world's flora set (`VERGE_DRY`, `VERGE_WET` where the land is wet), each piece just
   past the edge found from the road's own triangles, the palette drifting along the run; its check fails a route whose
   edge outside the places is bare past the seams tool's share (`tools/places/seams.py` MAX_BARE). The places' own
@@ -347,7 +354,7 @@ A change of ground is a patch, never a change to a base stage's rule or source:
 - **At a place**: the place's own files, by its place build (the skills `place-site`, `place-change`). A place's
   footprint, a pad, a bank, a sap hollow, a path's paint: all are the place's patches, built into the place layer
   over the cells the place covers. The world rebuild does not read them as ground.
-- **Outside any place** (a road's bed, a landing, a bank a walk fault names): one row of
+- **Outside any place** (a landing, a bank a walk fault names): one row of
   `newworld/sources/ground_patches.jsonl`, in a place's `land.jsonl` form with an id and a reason:
 
       {"id": "patch.0001", "by": "agent", "why": "...", "cell": [cx, cy], "verts": [[row, col, dz], ...]}

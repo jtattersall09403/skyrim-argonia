@@ -43,10 +43,12 @@ class PatchError(ValueError):
     """A patch row that cannot be applied."""
 
 
-def read_rows(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    rows = [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+def read_rows(paths) -> list[dict]:
+    """The rows of every patch file given (the committed hand patches and the road stage's generated layer); a
+    missing file has none."""
+    paths = [paths] if isinstance(paths, (str, Path)) else list(paths)
+    rows = [json.loads(ln) for p in map(Path, paths) if p.exists()
+            for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
     for r in rows:
         if not isinstance(r.get("id"), str) or not r["id"]:
             raise PatchError("a patch row needs an id")
@@ -155,7 +157,7 @@ def _atomic(p: Path, data: bytes) -> None:
     os.replace(tmp, p)
 
 
-def apply(plugin: Path, patches: Path) -> dict:
+def apply(plugin: Path, patches) -> dict:
     rows = read_rows(patches)
     _, man = _grid(plugin)
     delta, dcells = relief_delta(plugin)
@@ -173,7 +175,7 @@ def apply(plugin: Path, patches: Path) -> dict:
     rm = json.loads((plugin.parent / "relief/manifest.json").read_text()) if delta is not None else None
     rk = (rm.get("content") or rm["key"]) if rm else None     # the heights' digest: unchanged heights, unchanged record
     doc = {"base_key": man["key"], "relief_key": rk, "patches": [r["id"] for r in rows],
-           "patches_sha256": hashlib.sha256(patches.read_bytes()).hexdigest() if patches.exists() else None,
+           "patches_sha256": hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest(),
            "cells": [list(c) for c in sorted(cells)], "shards": sorted(shards)}
     _atomic(out / "manifest.json", json.dumps(doc, indent=1).encode())
     from tools.newworld.world import relief_derive
@@ -183,7 +185,7 @@ def apply(plugin: Path, patches: Path) -> dict:
     return doc
 
 
-def check(plugin: Path, patches: Path) -> list[str]:
+def check(plugin: Path, patches) -> list[str]:
     """Faults: a written row that differs from the base outside the cells the patches reach, a cell changed outside
     their reach, a row on disk the patches do not write, or a second application that writes other bytes."""
     rows = read_rows(patches)
@@ -222,7 +224,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=("apply", "check"))
     ap.add_argument("--plugin", type=Path, default=Path("out/newworld/plugin"))
-    ap.add_argument("--patches", type=Path, default=Path("newworld/sources/ground_patches.jsonl"))
+    ap.add_argument("--patches", type=Path, nargs="+", default=[Path("newworld/sources/ground_patches.jsonl")])
     a = ap.parse_args(argv)
     try:
         if a.cmd == "apply":

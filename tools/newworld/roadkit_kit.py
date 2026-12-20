@@ -188,8 +188,13 @@ def settle(line, width, ground, **k):
     st = np.asarray(st, float)
     limit, lift = k.get("limit", .08), k.get("lift", .15)
     c = roadway.chain(st)
-    s = np.unique(np.r_[c, np.arange(0, c[-1], FOLLOW)])
-    s = s[np.r_[True, np.diff(s) >= .5]]
+    lands = np.array([v for kk in cr for v in (kk["from"], kk["to"])], float)   # each crossing's landings: stations
+    def clear_of(v, of):        # the values of v at least half a metre from every value of `of` (the kit's spacing)
+        return v[np.min(np.abs(v[:, None] - of[None, :]), axis=1) >= .5] if len(of) and len(v) else v
+    plan = clear_of(c, lands)                        # a plan station on a landing gives way to the landing
+    plan = plan[np.r_[True, np.diff(plan) >= .5]] if len(plan) else plan
+    marks_at = np.unique(np.r_[plan, lands])
+    s = np.unique(np.r_[marks_at, clear_of(np.arange(0, c[-1], FOLLOW), marks_at)])
     q, n = roadway.along(st, s)
     z0 = np.interp(s, c, st[:, 2])
     held = np.zeros(len(s), bool)
@@ -207,12 +212,29 @@ def settle(line, width, ground, **k):
         z = np.clip(z, np.max((z0[held])[None, :] - d[:, held], axis=1), np.min((z0[held])[None, :] + d[:, held], axis=1))
     z[held] = z0[held]
     keep = np.ones(len(s), bool)
-    marks = {round(float(v), 4) for v in c}
+    marks = {round(float(v), 4) for v in marks_at}
     for i in range(1, len(s) - 1):
         if round(float(s[i]), 4) not in marks and keep[i - 1] and \
                 abs(z[i] - np.interp(s[i], [s[i - 1], s[i + 1]], [z[i - 1], z[i + 1]])) < .012:
             keep[i] = False
-    return np.column_stack((q[keep, :2], z[keep])).round(4).tolist(), cr
+    stations = np.column_stack((q[keep, :2], z[keep])).round(4).tolist()
+    # the level line: what roadkit commits (newworld/sources/roads/levels) and lays again as surveyed stations. The
+    # kit lays a span as the straight chord between its landings, its length the stock length (to - from): so no
+    # station is kept inside a span, and the far landing stands that stock length from the near one along the chord
+    ks = list(s[keep])
+    lv = [list(v) for v in stations]
+    for x in cr:
+        i, j = int(np.argmin(np.abs(np.asarray(ks) - x["from"]))), int(np.argmin(np.abs(np.asarray(ks) - x["to"])))
+        a, b = np.asarray(lv[i][:2]), np.asarray(lv[j][:2])
+        d = (b - a) / max(float(np.hypot(*(b - a))), 1e-9)
+        lv[j][:2] = (a + d * (x["to"] - x["from"])).round(4).tolist()
+        del lv[i + 1:j], ks[i + 1:j]
+    kc = roadway.chain(np.asarray(lv))
+    def at(v):
+        return round(float(kc[int(np.argmin(np.abs(np.asarray(ks) - v)))]), 4)
+    (route / "level.json").write_text(json.dumps({"stations": lv, "spans": [
+        {"from": at(x["from"]), "to": at(x["to"]), "kind": x["kind"]} for x in cr]}))
+    return stations, cr
 
 
 roadway.settle = settle
