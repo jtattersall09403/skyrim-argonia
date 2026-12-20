@@ -391,9 +391,10 @@ READ_BRIEF = """You read a list of game pieces once and keep what suits a profil
    picture later, a miss loses the piece for good. Plain common ware (chests, barrels, crates, sacks, baskets, satchels, buckets, jugs, bowls, plates, bread and food, hung game and
    herbs, shelves, pegs) suits every profile that would use it. Leave out only what plainly does not suit: another
    people's marked style, the wrong wealth by far, and what is not a placeable thing (architecture, terrain,
-   effects, creatures, weapons and armour, quest-only items). These are placeable and kept: Hearth Fires
-   `HouseInteriorPart` pieces (furniture, racks, mounted heads and fish), hung herb bunches and hung game, and a
-   painting, banner or tapestry whose words do not say a culture (unsure, never left out on a guess).
+   effects such as fire and mist, creatures, weapons and armour, quest-only items). These are placeable and kept:
+   Hearth Fires `HouseInteriorPart` pieces (furniture, racks, mounted heads and fish), hung herb bunches and hung
+   game, ropes and rope coils, cobwebs and spider webs for any place left to damp or neglect, and a painting,
+   banner or tapestry whose words do not say a culture (unsure, never left out on a guess).
    Line: the row's number (first column)<TAB>keep or unsure<TAB>where (wall, floor, surface, ceiling, hearth)<TAB>why in at most six words
 3. Return only the output path and its line count.
 
