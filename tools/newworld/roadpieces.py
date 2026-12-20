@@ -860,7 +860,9 @@ def patch(G, P, skin, rid, spine, i: int, j: int, out: list, faults: list, bare:
             c = p + nrm * off
             sc_ = float(R.uniform(*P["scale"]))
             h = math.atan2(q[1], q[0]) + float(R.uniform(-TURN, TURN)) + math.pi * int(R.integers(0, 2))
-            origin, rot, hover, _ = seat(G, ch, c, h, sc_)
+            # seated on the land the bed leaves (a kit road's end is cut under its level): on the raw land the paving
+            # stood proud of the finished ground as separate slabs
+            origin, rot, hover, _ = seat(FIN.setdefault(id(G), finished(G)), ch, c, h, sc_)
             if hover > HOVER:
                 bare.append([rid, round(float(c[0])), round(float(c[1])), round(hover / UPM, 2)])
                 continue
