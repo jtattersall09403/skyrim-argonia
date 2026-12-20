@@ -167,3 +167,56 @@ def test_a_thing_in_a_pitch_steps_clear_of_kept_ground_by_how_far_it_reached_and
     step = site.step_clear(table, sh.box(-0.7, 1.7, 0.7, 2.6))
     assert abs(step[0]) < 1e-6 and 0.1 < step[1] < 0.13      # straight off it, by what it reached in
     assert site.step_clear(table, sh.box(-0.7, 1.7, 0.7, 2.45)) is None   # no room in the pitch: refused, not forced
+
+
+def _lay(tid, room="Room", **more):
+    return {"id": layout.ref_id(room, tid), "base": "X", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], **more}
+
+
+def test_a_layout_owns_only_its_own_earlier_pieces():
+    mine, theirs, legacy = _lay("a", layout="kitchen"), _lay("b", layout="loft"), _lay("c")
+    hand = {"id": "gideon.LOOK230BQPLACE", "pos": [0, 0, 0]}
+    refs = [mine, theirs, legacy, hand]
+    assert layout.owned(refs, "kitchen", True, set(), None) == [mine]
+    assert layout.owned(refs, "Room", False, set(), None) == [legacy]   # the room's unnamed layout: the unmarked ones
+    # a piece this layout writes again is its own whatever its mark; one outside an outdoor layout's box is not
+    assert layout.owned(refs, "kitchen", True, {legacy["id"]}, None) == [mine, legacy]
+    far = _lay("d", pos=[900.0, 0.0, 0.0])
+    assert layout.owned([legacy, far], "exterior@0,0", False, set(), [-10, -10, 10, 10]) == [legacy]
+    assert layout.owned([_lay("e", layout="exterior@0,0", pos=[900.0, 0, 0])], "exterior@0,0", False, set(),
+                        [-10, -10, 10, 10])   # a marked piece is its layout's wherever the box now lies
+
+
+def test_a_height_of_nought_is_a_height():
+    assert layout.height_at(lambda x, y: 0.0, [0, 0, 50.0], [1.0, 2.0]) == 0.0
+    assert layout.height_at(lambda x, y: None, [0, 0, 50.0], [1.0, 2.0]) == 50.0
+    assert layout.height_at(None, [0, 0, 50.0], [1.0, 2.0, 0.0]) == 0.0
+
+
+def _stub(monkeypatch, tmp_path, old):
+    seen = {}
+
+    def standing(place, room, own, kit, ops=None, box=None, site=None, owner=None, named=False):
+        seen.update(ops=ops, owner=owner)
+        return np.zeros((0, 3, 3)), [[0.0, 0.0, 0.0]], old, np.zeros(3), None, (np.zeros(0, np.int32), [], None, np.zeros(0, np.int32)), []
+    monkeypatch.setattr(layout, "kit_work", lambda place, room: (None, tmp_path))
+    monkeypatch.setattr(layout, "kit_python", lambda: (tmp_path, tmp_path))
+    monkeypatch.setattr(layout, "standing", standing)
+    monkeypatch.setattr(layout, "session_ops", lambda place: [{"op": "a stroke of the session"}])
+    monkeypatch.setattr(layout, "run_kit", lambda work, py, job: {
+        "things": [], "pairs": [], "blocked_users": [], "walking": {"status": "clear"}, "datums": {}})
+    return seen
+
+
+def test_a_plan_is_read_only_and_writes_no_strokes(monkeypatch, tmp_path):
+    _stub(monkeypatch, tmp_path, [_lay("a")])
+    assert layout.main(["plan", "p", "Room", "--out", str(tmp_path / "o")]) == 0
+    assert not (tmp_path / "o" / "ops.json").exists()
+
+
+def test_a_check_is_made_against_the_session_as_it_stands_and_marks_what_it_writes(monkeypatch, tmp_path):
+    seen = _stub(monkeypatch, tmp_path, [_lay("a")])
+    full = layout.check("p", "Room", {"things": []}, tmp_path / "o")
+    assert seen["ops"] == [{"op": "a stroke of the session"}] and seen["owner"] == "Room"
+    ops = __import__("json").loads((tmp_path / "o" / "ops.json").read_text())
+    assert [o["op"] for o in ops] == ["ref.remove"] and full["layout"] == "Room"

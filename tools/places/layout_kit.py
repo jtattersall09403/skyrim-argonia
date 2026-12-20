@@ -51,17 +51,24 @@ if job.get("shell"):   # a room the kit built: its own baked triangles (drawn an
 else:   # any other room: its real triangles as our scene holds them, its doors' arrivals the stations
     _room = np.load(job["tris"])
     T = {"render": _room["tris"].astype("f")}
+    OBJ = _room["obj"] if "obj" in _room else None   # per triangle: which piece of the scene it is
     LABEL = _room["label"] if "label" in _room else None   # per triangle: 0 a bed, else a kept piece's number
     N_SHELL = int(_room["n_shell"]) if "n_shell" in _room else None   # its architecture comes first, then what stands
     room = dict(arrival=job["arrival"], checks=job.get("checks") or {}, routes={}, reserves=[])
 if job.get("shell"):
-    LABEL = N_SHELL = None
+    LABEL = N_SHELL = OBJ = None
 # the room's own fabric, before what stands in it: a kit room's baked shell; any other room's architecture
 N_ROOM = len(T["render"]) if N_SHELL is None else N_SHELL
 if job.get("extra"):
-    got = np.load(job["extra"])["tris"].astype("f")
+    _extra = np.load(job["extra"])
+    got = _extra["tris"].astype("f")
     if len(got):
+        OBJ = np.concatenate((np.zeros(len(T["render"]), np.int32),
+                              (_extra["obj"] + 1) if "obj" in _extra else np.ones(len(got), np.int32)))
         T["render"] = np.concatenate((T["render"], got))
+if OBJ is None or len(OBJ) != len(T["render"]):   # no piece told apart: all that stands is one
+    OBJ = np.ones(len(T["render"]), np.int32)
+OBJ = np.where(np.arange(len(T["render"])) < N_ROOM, 0, OBJ + 1)   # 0: the room's own fabric
 B = {m: (t.min(1), t.max(1)) for m, t in T.items()}
 SHAPES = np.load(job["shapes"]) if job.get("shapes") else {}
 
@@ -93,7 +100,9 @@ def sight(sc, origins, d, limit):
     """How far each point sees along d before a face, infinity past the limit."""
     o = np.ascontiguousarray(origins, "f")
     h = sc.run(o, np.ascontiguousarray(np.tile(np.asarray(d, "f"), (len(o), 1))), output=1)
-    t = np.where(h["geomID"] >= 0, h["tfar"], np.inf)
+    ng = h["Ng"]
+    edge_on = np.abs(ng @ np.asarray(d, "f")) < 0.05 * np.linalg.norm(ng, axis=1).clip(1e-12)
+    t = np.where((h["geomID"] >= 0) & ~edge_on, h["tfar"], np.inf)   # a face slid along is not a face met
     t[t > limit] = np.inf
     return t
 
@@ -102,6 +111,9 @@ ROOM = rays_of(np.concatenate(list(T.values())))
 # the shell alone, for surveying its wall faces: a face is the same face whatever stands before it
 BARE = ROOM if N_ROOM == len(T["render"]) else rays_of(np.concatenate(
     [T["render"][:N_ROOM]] + [t for m, t in T.items() if m != "render"]))
+# what stands in the room, piece by piece, alone: a thing put inside one crosses no face of it
+STOOD = rays_of(T["render"][N_ROOM:]) if N_ROOM < len(T["render"]) else None
+SIX = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], "f")
 SEEN: dict = {}   # each placed thing's own triangles, for rays
 BASE = 0.003   # the kit's own allowance for an uneven floor under a volume
 TOL = 0.012    # an edge this far through a face on both sides crosses it; a thing resting on a face does not
@@ -234,6 +246,27 @@ def buried(tri, near):
     return n
 
 
+def inside(s):
+    """How many of the thing's points lie inside a piece that stands in the room: a point that sees the same piece
+    on five sides or all six. Over half of them, or none: a thing in a cupboard, a crate or a vat is not placed."""
+    if STOOD is None:
+        return 0
+    P = points(s)
+    P = np.ascontiguousarray(P[np.linspace(0, len(P) - 1, min(len(P), 60)).astype(int)], "f")
+    if not len(P):
+        return 0
+    seen = np.zeros((len(P), 6), np.int64)
+    for k, d in enumerate(SIX):
+        h = STOOD.run(P, np.ascontiguousarray(np.tile(d, (len(P), 1)), "f"), output=1)
+        hit = (h["geomID"] >= 0) & (h["tfar"] <= 6.0)
+        seen[:, k] = np.where(hit, OBJ[N_ROOM:][np.where(hit, h["primID"], 0)], -1 - k)
+    n = 0
+    for row in seen:
+        ids, counts = np.unique(row[row > 0], return_counts=True)
+        n += bool(len(counts) and counts.max() >= 5)
+    return n if n > 0.5 * len(P) else 0
+
+
 def hits_room(s, near=None):
     """The thing's real triangles through the room's fabric and what already stands there."""
     tri = world(s)
@@ -244,7 +277,7 @@ def hits_room(s, near=None):
     else:   # only what reaches the thing's own box is read
         near = {m: t[((t.max(1) >= lo) & (t.min(1) <= hi)).all(1)] for m, t in near.items()}
     floor = s["position"][2] + 0.02
-    return sum(cross(tri, t, floor=floor) for t in near.values() if len(t)) + buried(tri, near)
+    return sum(cross(tri, t, floor=floor) for t in near.values() if len(t)) + buried(tri, near) + inside(s)
 
 
 def box_hits(slot, base=BASE):
@@ -406,7 +439,8 @@ OPEN: dict = {}
 
 def open_space(lv):
     """The room's free space at one floor level, found first, from the shell's real triangles: a 5 cm plan grid of
-    where there is floor within 0.3 m of the level and nothing of the shell from the shin (0.25 m) to 1.7 m, kept
+    where there is floor within 0.3 m of the level and nothing of the shell from the shin (0.25 m) to 0.9 m (a thing
+    stands under a stair's soffit where a person does not; a thing too tall for it is refused by its own shape), kept
     where it joins a spot a person stands at on that level (the arrival, a check point, a route). Returns the grid
     and its corner."""
     if lv in OPEN:
@@ -423,8 +457,8 @@ def open_space(lv):
             g[ij[:, 0], ij[:, 1]] = True
         return g
     z0, z1 = t[:, :, 2].min(1), t[:, :, 2].max(1)
-    P = cloud(t[(z1 > lv + 0.25) & (z0 < lv + 1.7)], 0.03, most=4000)
-    solid = grid(P[(P[:, 2] > lv + 0.25) & (P[:, 2] < lv + 1.7)])
+    P = cloud(t[(z1 > lv + 0.25) & (z0 < lv + 0.9)], 0.03, most=4000)
+    solid = grid(P[(P[:, 2] > lv + 0.25) & (P[:, 2] < lv + 0.9)])
     n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
     up = (np.abs(n[:, 2]) > 0.7 * np.linalg.norm(n, axis=1).clip(1e-12)) & (z1 > lv - 0.3) & (z0 < lv + 0.3)
     P = cloud(t[up], 0.03, most=4000)
@@ -544,11 +578,11 @@ def wall_faces():
                     if s1 - s0 < 0.6 or zb - za < 0.9:
                         continue
                     for sg in (1, -1):   # the side that looks into the room, read every quarter metre along it:
-                        def read(q, sg=sg):   # floor before it and the face's own front behind, or None
+                        def read(q, sg=sg, wall_only=False):   # floor before it and the face's own front, or None
                             fx = tx * q + nx * d_off + sg * 0.35 * nx
                             fy = ty * q + ny * d_off + sg * 0.35 * ny
-                            sup = [v for v in surface(floor, fx, fy, lv + 0.3, 0.2, 0.2, 0.0, floor_b)
-                                   if v is not None]
+                            sup = [lv] if wall_only else [v for v in surface(floor, fx, fy, lv + 0.3, 0.2, 0.2, 0.0,
+                                                                             floor_b) if v is not None]
                             o = np.ascontiguousarray([[fx, fy, lv + h] for h in (0.3, 1.0, 1.6)], "f")
                             dv = np.ascontiguousarray(np.tile((-sg * nx, -sg * ny, 0.0), (3, 1)), "f")
                             h = BARE.run(o, dv, output=1)
@@ -557,7 +591,7 @@ def wall_faces():
                             # and its front, seen from the room: never a face looked at from inside the wall's solid
                             # the spot before it is the room's free space, joined to where people stand: never a
                             # face looked at from inside a wall's solid, a breast or the wall it runs into
-                            front = np.isfinite(r) and open_at(lv, fx, fy)
+                            front = np.isfinite(r) and (wall_only or open_at(lv, fx, fy))
                             if sup and abs(max(sup) - lv) <= 0.3 and np.isfinite(rr[:2]).all() and front \
                                     and abs(r - 0.35) <= 0.12 and abs(float(rr[0]) - r) <= 0.2:
                                 return (float(q), r, bool(np.isfinite(rr[2]) and abs(float(rr[2]) - r) <= 0.2))
@@ -578,12 +612,44 @@ def wall_faces():
                                 cur = []
                         if cur:
                             runs.append(cur)
+                        def on(e, way):   # a sample reads 0.2 wide: the end goes on its last 0.1 m only where
+                            fx = tx * e + nx * d_off + sg * 0.35 * nx   # the wall itself goes on (never over a
+                            fy = ty * e + ny * d_off + sg * 0.35 * ny   # post or a jamb, never into a side wall)
+                            h = BARE.run(np.ascontiguousarray([[fx, fy, lv + 0.6]], "f"),
+                                         np.ascontiguousarray([[way * tx, way * ty, 0.0]], "f"), output=1)
+                            far = float(h["tfar"][0]) if h["geomID"][0] >= 0 else 1.0
+                            for k in range(min(10, int(far / 0.01)), 0, -1):
+                                if all(read(e + way * 0.01 * j, wall_only=True) for j in range(1, k + 1)):
+                                    return e + way * 0.01 * k
+                            return e
+                        def parts(q0, q1, sg=sg):   # the run cut where a post or a pier too narrow for the
+                            qs = np.arange(q0 + 0.02, q1 - 0.01, 0.04)   # quarter-metre reading stands proud of it
+                            if not len(qs):
+                                return [(q0, q1)]
+                            o = np.ascontiguousarray([[tx * q + nx * d_off + sg * 0.35 * nx,
+                                                       ty * q + ny * d_off + sg * 0.35 * ny, lv + 1.0] for q in qs], "f")
+                            dv = np.ascontiguousarray(np.tile((-sg * nx, -sg * ny, 0.0), (len(qs), 1)), "f")
+                            h = BARE.run(o, dv, output=1)
+                            ok = (h["geomID"] >= 0) & (np.abs(h["tfar"] - 0.35) <= 0.12)
+                            out, a0 = [], None
+                            for q, good in zip(qs, ok):
+                                if good and a0 is None:
+                                    a0 = q0 if q == qs[0] else float(q) - 0.02
+                                elif not good and a0 is not None:
+                                    out.append((a0, float(q) - 0.02))
+                                    a0 = None
+                            if a0 is not None:
+                                out.append((a0, q1))
+                            return out
+                        spans = []
                         for run in runs:
-                            q0 = end(run[0][0], max(run[0][0] - 0.25, s0 - 0.02)) - 0.1   # a sample reads 0.2 wide
-                            q1 = end(run[-1][0], min(run[-1][0] + 0.25, s1 + 0.02)) + 0.1
+                            q0 = on(end(run[0][0], max(run[0][0] - 0.25, s0 - 0.02)), -1)
+                            q1 = on(end(run[-1][0], min(run[-1][0] + 0.25, s1 + 0.02)), 1)
                             q0, q1 = max(q0, s0), min(q1, s1)
-                            if q1 - q0 < 0.6:
-                                continue
+                            for q0, q1 in parts(q0, q1):
+                                if q1 - q0 >= 0.6:
+                                    spans.append((q0, q1, run))
+                        for q0, q1, run in spans:
                             off = d_off + sg * (0.35 - float(np.median([r for _, r, _ in run])))
                             sm = (q0 + q1) / 2
                             found.append(dict(level=round(lv, 2), into=(-sg * nx, -sg * ny), length=round(q1 - q0, 2),
@@ -661,9 +727,6 @@ def own(s, o):
     """Volumes a thing may share space with: what it stands on, what stands on it, the reserve it fills."""
     return s.get("on") == o["id"] or o.get("on") == s["id"] or "kit:" + str(s.get("fills")) == o["id"] \
         or o["id"] == f"kit: attendant of {s.get('fills')}"   # who attends a filled pitch stands at the thing's own front
-
-
-SIX = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], "f")
 
 
 def nested(s, o):
@@ -1171,7 +1234,13 @@ def place(it, s):
         deep = (s["extent"][0] if abs(d0[0]) > abs(d0[1]) else s["extent"][1]) / 2 + 0.15
         seen = float(sight(ROOM, np.array([[base[0], base[1], base[2] + 0.5 * s["extent"][2]]]),
                            (d0[0], d0[1], 0.0), 8.0).min())
-        if np.isfinite(seen) and seen < deep:
+        if face0 is not None:   # a named face: it starts a hand's width before that face's own plane, found from
+            P0 = world(dict(s, position=base)).reshape(-1, 3)   # the survey, wherever its datum lies in the room
+            back = float(((P0[:, :2] - base[:2]) @ np.array(d0)).max())
+            gap = (face0["mid"][0] - base[0]) * d0[0] + (face0["mid"][1] - base[1]) * d0[1] - back - 0.05
+            base[0] += d0[0] * gap
+            base[1] += d0[1] * gap
+        elif np.isfinite(seen) and seen < deep:
             base[0] -= d0[0] * (deep - seen)
             base[1] -= d0[1] * (deep - seen)
 
@@ -1183,6 +1252,8 @@ def place(it, s):
             seat(c)   # each spot is seated on its own floor: a floor steps and falls along a wall
             if not stands(c):
                 why = "no floor"
+            elif face0 is not None and hits_room(c):   # it starts before the face's own plane: that place is free
+                why = "something stands before the face"
             elif (kf := kept_free(it, c)):
                 why = "kept free: " + kf.split(" (")[0].replace("it would stand on ", "").replace(
                     "it stands in the clear ground of ", "")

@@ -152,34 +152,70 @@ def ground_tris(ground, box, step: float = 64.0):
     return np.asarray(out, float).reshape(-1, 3, 3)
 
 
-def standing(place: str, room: str, own: set[str], kit: bool, session: bool = False, box=None, site=None):
+def session_ops(place: str) -> list[dict]:
+    """The strokes of this checkout's look session: a layout is checked against the scene its strokes will be applied
+    to, which is the place files with the session's strokes on them."""
+    from tools.places.look.daemon import flat, load_session
+    return flat(load_session(place)["strokes"])
+
+
+def owned(refs: list[dict], owner: str, named: bool, ids: set[str], box=None) -> list[dict]:
+    """The earlier pieces that are this layout's own to replace. A piece a layout wrote is marked with the layout's
+    name and is that layout's alone, wherever it stands; a piece this run writes again is its own. An unmarked piece
+    (written before pieces were marked) is the room's unnamed layout's, outdoors where it stands in the layout's
+    box. No other layout's piece and no hand-placed piece is ever touched."""
+    out = []
+    for r in refs:
+        rid = r["id"].split(".")[-1]
+        if not OURS.search(rid) or r.get("removed"):
+            continue
+        if r.get("layout") is not None:
+            mine = r["layout"] == owner
+        elif rid in ids:
+            mine = True
+        else:
+            mine = not named and (box is None or (box[0] <= r["pos"][0] <= box[2] and box[1] <= r["pos"][1] <= box[3]))
+        if mine or rid in ids:
+            out.append(r)
+    return out
+
+
+def height_at(ground, origin, p) -> float:
+    """The height of a layout file's point: its own where it gives one, else the land's there, else the origin's."""
+    if len(p) > 2:
+        return p[2]
+    z = ground(p[0], p[1]) if ground else None
+    return origin[2] if z is None else z
+
+
+def standing(place: str, room: str, own: set[str], kit: bool, ops=None, box=None, site=None, owner=None,
+             named: bool = False):
     """What already stands in the room, as triangles in metres: every piece of our scene but the layout's own from an
-    earlier run, soft things (a rug is walked on) and, in a kit room, the kit's shell (the kit's baked triangles are
-    read for that). Also where the room's doors land a person, in metres."""
+    earlier run, soft things (a rug is walked on) and, in a kit room, the pieces the kit's intake wrote (the kit's
+    baked triangles are read for those). Also where the room's doors land a person, in metres, and every piece whose
+    shape could not be read."""
     import numpy as np
 
     from tools.places import interiors
     from tools.places.look import outline
     from tools.places.look.scene import Scene
-    ops = None
-    if session:
-        from tools.places.look.daemon import flat, load_session
-        ops = flat(load_session(place)["strokes"])
-    sc = Scene(place, ops, space=room)
+    sc = Scene(place, ops or None, space=room)
     out, named = [], []   # named: for each run of triangles, what it is where a thing may not bed on it
     built = []            # for each run, whether it is the room's architecture (its wall faces are surveyed from that)
     refs = sc.refs if isinstance(sc.refs, dict) else {r["id"]: r for r in sc.refs}
-    # an earlier layout's pieces in the room: a layout owns its whole output, and a new run replaces it
-    old = [r for i, r in refs.items() if OURS.search(i.split(".")[-1]) and not r.get("removed")]
+    # this layout's earlier pieces: a layout owns its own output and a new run replaces it; every other piece stands
+    old = owned(list(refs.values()), owner or room, named, own, box)
     gone = {r["id"] for r in old}
+    unread = []
     origin = np.zeros(3)
     if box is not None:   # outdoors: what stands in and about the box, and the land under it, about the box's middle
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-        origin = np.array([cx, cy, sc.ground.height(cx, cy) or 0.0])
+        z0 = sc.ground.height(cx, cy)
+        origin = np.array([cx, cy, 0.0 if z0 is None else z0])
         wide = (box[0] - 600, box[1] - 600, box[2] + 600, box[3] + 600)
         out.append((ground_tris(sc.ground, wide) - origin) / UNITS)
         named.append(None)
-    for p in sc.pieces:
+    for p in sc.pieces + (list(sc.world) if box is not None else []):   # outdoors the world's trees and rocks too
         if box is not None:
             M0 = np.asarray(p["m"], float) if p.get("m") is not None else None
             if M0 is None or not (wide[0] <= M0[0, 3] <= wide[2] and wide[1] <= M0[1, 3] <= wide[3]):
@@ -187,10 +223,11 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
         if p["id"] in gone or p["id"] in own or p["id"].split(".")[-1] in own or not p.get("model") \
                 or interiors.soft(p):
             continue
-        if kit and str(p.get("base", "")).startswith("ArgoniaOwn.esp") and p.get("kind") in ("static", "door"):
+        if kit and (p.get("kit") or (refs.get(p["id"]) or {}).get("kit")):   # the kit's own, read from its bake
             continue
         t = outline.model_tris(p["model"])
         if t is None or not len(t):
+            unread.append(f"{p['id']} ({p['model']})")
             continue
         M = np.asarray(p["m"], float)
         out.append((((np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) - origin) / UNITS)
@@ -199,10 +236,6 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
         built.append(architecture(p, out[-1]))
     arrivals = [[(v - o) / UNITS for v, o in zip(pos[:3], origin)] for pos, _ in interiors._arrivals(sc)
                 if box is None or (box[0] <= pos[0] <= box[2] and box[1] <= pos[1] <= box[3])]
-    if box is not None:
-        for r in old[:]:   # only this box's earlier pieces are this layout's to replace
-            if not (box[0] <= r["pos"][0] <= box[2] and box[1] <= r["pos"][1] <= box[3]):
-                old.remove(r)
     ground = (lambda x, y: sc.ground.height(x, y)) if box is not None else None
     n_shell = None
     if box is None and out:   # indoors the architecture is handed over first, then what stands in it
@@ -212,7 +245,9 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
     names = sorted({n for n in named if n})
     label = np.concatenate([np.full(len(t), names.index(n) + 1 if n else 0, np.int32) for t, n in zip(out, named)]) \
         if out else np.zeros(0, np.int32)
-    return (np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals, old, origin, ground, (label, names, n_shell)
+    obj = np.concatenate([np.full(len(t), k, np.int32) for k, t in enumerate(out)]) if out else np.zeros(0, np.int32)
+    return ((np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals, old, origin, ground,
+            (label, names, n_shell, obj), unread)
 
 
 def architecture(p: dict, tris) -> bool:
@@ -374,7 +409,9 @@ def ref_id(room: str, tid: str) -> str:
 
 
 
-def check(place: str, room: str, layout: dict, out: Path, session: bool = False, box=None) -> dict:
+def check(place: str, room: str, layout: dict, out: Path, box=None, plan: bool = False) -> dict:
+    """The layout placed and judged against the scene as this checkout's look session has it, and the strokes that
+    make the scene so (ops.json). A plan (no layout yet) writes no strokes."""
     import numpy as np
     kwork, py = kit_work(place, room)
     work = kwork or kit_python()[0]
@@ -387,15 +424,20 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
     if room == "exterior" and not box:
         raise SystemExit("layout: outdoors needs the space's box: --box x0,y0,x1,y1 in game units (or \"box\" in the "
                          "layout file)")
-    tag = room if box is None else f"exterior@{int(box[0])},{int(box[1])}"
+    owner = room if box is None else f"exterior@{int(box[0])},{int(box[1])}"
+    tag = owner   # a named layout's pieces are its own by name, and its things' ids cannot meet another layout's
+    if layout.get("name"):
+        owner = str(layout["name"])
+        tag = f"{room}#{owner}"
     site = kit_site(place) if box is not None else None
-    there, arrivals, old, origin, ground, (label, names, n_shell) = standing(
-        place, room, {ref_id(tag, t["id"]) for t in things}, kwork is not None, session, box, site)
+    there, arrivals, old, origin, ground, (label, names, n_shell, obj), unread = standing(
+        place, room, {ref_id(tag, t["id"]) for t in things}, kwork is not None, session_ops(place), box, site,
+        owner, bool(layout.get("name")))
     if site and site["dir"]:
         work = Path(site["dir"])
 
     def rel(p):   # a point of the layout file, in game units, as the job's metres
-        z = p[2] if len(p) > 2 else (ground(p[0], p[1]) if ground else origin[2]) or origin[2]
+        z = height_at(ground, origin, p)
         return [(p[0] - origin[0]) / UNITS, (p[1] - origin[1]) / UNITS, (z - origin[2]) / UNITS]
     points = {k: rel(v) for k, v in (layout.get("points") or {}).items()}
     with tempfile.TemporaryDirectory(prefix="layout-") as td:
@@ -406,14 +448,14 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
                "plan": str(out / "plan.png"), "timing": bool(layout.get("timing")),
                "on_ways": layout.get("on_ways") or [], "profile": layout.get("profile")}
         if kwork is not None:
-            np.savez(tmp / "there.npz", tris=there.astype("f"))
+            np.savez(tmp / "there.npz", tris=there.astype("f"), obj=obj)
             job.update(shell=room, extra=str(tmp / "there.npz"))
         else:   # a room the kit did not build: all of it is our scene's triangles
             if box is not None and not arrivals and not job["keep_free"] and "from" not in points:
                 points = {**points, "from": [0.0, 0.0, 0.0]}   # an outdoor space measured before its way in is said
             if not arrivals and not job["keep_free"] and "from" not in points:
                 raise SystemExit(f"layout: {room} has no door landing in it; give keep_free its way in")
-            np.savez(tmp / "room.npz", tris=there.astype("f"), label=label,
+            np.savez(tmp / "room.npz", tris=there.astype("f"), label=label, obj=obj,
                      **({"n_shell": n_shell} if n_shell is not None else {}))
             if box is not None:
                 job.update(kept_names=names, box_m=[(box[0] - origin[0]) / UNITS, (box[1] - origin[1]) / UNITS,
@@ -431,7 +473,7 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
             if r["id"] in meas and r["result"] == "PLACED"}   # only a thing that passed everything is written
     bad = [r for r in reports if r["result"] not in ("PLACED", "OPTIONAL_OMITTED")]
     verdict = "clear" if not bad and not pairs and not blocked_users and not walk.get("issues") \
-        and walk.get("status") != "not run" else "to mend"
+        and walk.get("status") != "not run" and not unread else "to mend"
     from tools.places.look.verbs import _filed
     # only what changed is written: a thing standing where the last run stood it keeps its row untouched
     was = {r["id"].split(".")[-1]: r for r in old}
@@ -449,19 +491,26 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
             continue
         # _free: its place is found already, from the real triangles; the stroke is written as found
         ops.append({"op": "ref.add", "space": room, "call": "fault", "_free": True, "ref": {
-            "id": ref_id(tag, t["id"]), **refs[t["id"]], "layer": "place", "flags": [],
+            "id": ref_id(tag, t["id"]), **refs[t["id"]], "layer": "place", "flags": [], "layout": owner,
             "seat": {"mode": "free", "dz": 0.0}, "why": t.get("why") or t.get("role") or t["id"],
             "tier": "AGENT_INVENTED"}})
-    (out / "ops.json").write_text(json.dumps(ops, indent=1))
-    full = {"place": place, "room": room, "verdict": verdict, "things": reports, "overlaps": pairs,
-            "users_blocked": blocked_users, "walking": walk, "plan": str(out / "plan.png"),
-            "ops": str(out / "ops.json"), "placed": sum(o["op"] == "ref.add" for o in ops), "left_out": left_out,
+    if plan:   # a plan reads; it writes no stroke
+        ops = []
+        (out / "ops.json").unlink(missing_ok=True)
+    else:
+        (out / "ops.json").write_text(json.dumps(ops, indent=1))
+    full = {"place": place, "room": room, "layout": owner, "verdict": verdict, "things": reports, "overlaps": pairs,
+            "users_blocked": blocked_users, "walking": walk, "plan": str(out / "plan.png"), "unread": unread,
+            "ops": None if plan else str(out / "ops.json"), "placed": sum(o["op"] == "ref.add" for o in ops),
+            "left_out": left_out,
             "unchanged": len(same), "datums": res.get("datums")}
     (out / "solved.json").write_text(json.dumps(full, indent=1))
     return full
 
 
 def show(full: dict) -> None:
+    for u in full.get("unread") or []:
+        print(f"NOT READ  {u}: its shape could not be read, so nothing is known to be clear of it")
     for r in full["things"]:
         flag = {"PLACED": "clear", "OPTIONAL_OMITTED": "left out"}.get(
             r["result"], f"NOT PLACED ({', '.join(dict.fromkeys(q['code'] for q in r['reasons']))})")
@@ -495,7 +544,7 @@ def main(argv: list[str]) -> int:
     box = [float(v) for v in rest[rest.index("--box") + 1].split(",")] if "--box" in rest else None
     if argv[0] == "plan":
         d = out or Path(tempfile.gettempdir()) / f"{place}-{room}-plan"
-        check(place, room, {"things": []}, d, "--session" in rest, box)
+        check(place, room, {"things": []}, d, box, plan=True)
         for k, v in (json.loads((d / "solved.json").read_text()).get("datums") or {}).items():
             print(f"{k}: {json.dumps(v)}")   # every datum a relation may take, in the plan's metres
         print(d / "plan.png")
@@ -504,7 +553,7 @@ def main(argv: list[str]) -> int:
         print("layout check <place> <room> <layout.json> [--out DIR]")
         return 2
     src = Path(rest[0])
-    full = check(place, room, json.loads(src.read_text()), out or src.with_suffix(""), "--session" in rest, box)
+    full = check(place, room, json.loads(src.read_text()), out or src.with_suffix(""), box)
     show(full)
     return 0 if full["verdict"] == "clear" else 1
 

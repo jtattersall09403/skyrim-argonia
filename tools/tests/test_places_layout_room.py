@@ -167,3 +167,16 @@ def test_every_thing_has_a_typed_result_and_only_a_placed_thing_is_placed(tmp_pa
     assert by["jug"]["result"] == "UNSUPPORTED" and by["jug"]["unplaced"], by["jug"]
     assert by["press"]["result"] == "UNSATISFIED" and by["press"]["reasons"][0]["code"] == "NO_FREE_RUN", by["press"]
     assert by["bed"]["result"] == "INVALID_INPUT" and by["bed"]["unplaced"], by["bed"]
+
+
+def test_a_face_under_a_low_soffit_is_kept_whole_and_one_broken_by_a_post_ends_at_the_post(tmp_path):
+    # a stair's underside over the south wall's west half (things stand under it, people do not), and a post
+    # 0.12 m wide standing 0.2 m proud of the east wall
+    shell = np.concatenate([SHELL, _box(-3.0, -2.5, 1.2, -0.6, -1.5, 1.35), _box(2.8, -0.06, 0.0, 3.0, 0.06, 2.6)])
+    walls = _run(tmp_path, None, [], shell)["datums"]["walls"]
+    south = [f for f in walls.values() if f["looks"] == 0]
+    assert len(south) == 1 and abs(south[0]["length"] - 6.0) <= 0.06, south
+    east = sorted((f for f in walls.values() if f["looks"] == 270), key=lambda f: f["a"][1])
+    assert len(east) == 2, east
+    ends = sorted(v for f in east for v in (f["a"][1], f["b"][1]))
+    assert abs(ends[1] + 0.06) <= 0.05 and abs(ends[2] - 0.06) <= 0.05, ends   # each stops at the post's own side
