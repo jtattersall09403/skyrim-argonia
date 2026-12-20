@@ -295,14 +295,41 @@ def solid_of(q: dict) -> dict | None:
     return None if _SOLID[m] is None else {**q, "model": _SOLID[m]}
 
 
-def cut(p: dict, others: list[dict]) -> tuple[float, str | None]:
-    """The deepest cut between p and a wall or hard neighbour, as the interiors check measures a bleeder."""
+GROUND_TOL = 2.0   # a mesh point this little over the ground still counts as under it (the seam itself)
+
+
+class Above:
+    """A posed shape seen only above the ground: its surface points (and their normals) over the land there, within
+    the box [lo, hi] in plan; everything else (its columns, outline, box) as the whole shape. Outdoors a kit slab's or
+    a stair's skirt runs on under the ground past its seam, and a plant's roots in it harm nobody."""
+    def __init__(self, S, ground, lo, hi):
+        import numpy as np
+        self._S = S
+        P, N = S.P, S.N
+        m = (P[:, 0] >= lo[0]) & (P[:, 0] <= hi[0]) & (P[:, 1] >= lo[1]) & (P[:, 1] <= hi[1])
+        idx = np.nonzero(m)[0]
+        g = np.array([ground(float(P[i, 0]), float(P[i, 1])) for i in idx], dtype=object)
+        keep = np.array([gi is None or P[i, 2] > float(gi) + GROUND_TOL for i, gi in zip(idx, g)], bool)
+        sel = idx[keep] if len(idx) else idx
+        self.P, self.N = P[sel], (N[sel] if N is not None and len(N) == len(P) else N)
+
+    def __getattr__(self, k):
+        return getattr(self._S, k)
+
+
+def cut(p: dict, others: list[dict], ground=None) -> tuple[float, str | None]:
+    """The deepest cut between p and a wall or hard neighbour, as the interiors check measures a bleeder. With
+    `ground` (x, y -> height or None), outdoors, only what of each stands above the ground there is counted."""
     from tools.places import interiors, shape
     from tools.places.look import capture
-    S = shape.posed(p)
+    S0 = shape.posed(p)
     worst, by = 0.0, None
     for q in filter(None, map(solid_of, others)):
         Q = shape.posed(q)
+        S = S0
+        if ground is not None and not shape.boxes_apart(S0, Q):
+            lo, hi = S0.lo - 8.0, S0.hi + 8.0
+            S, Q = Above(S0, ground, Q.lo - 8.0, Q.hi + 8.0), Above(Q, ground, lo, hi)
         if shape.boxes_apart(S, Q) or interiors.in_its_frame(p, q) or cooks_on(p, q) or cooks_on(q, p):
             continue
         if Q.lo[2] >= max(S.hi[2] - RISE, (S.lo[2] + S.hi[2]) / 2) and not capture.shell(q) and q.get("kind") not in ("building", "rock"):

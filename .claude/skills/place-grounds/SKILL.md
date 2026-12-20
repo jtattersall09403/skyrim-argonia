@@ -24,8 +24,9 @@ Dress a seam stretch by stretch: one `edge` run on one side or stretch (`place-l
 palette mixed for that stretch (mostly rubble and stone at a ruin, scree or scarp; grass and fern at a hut; grass,
 fern and stone elsewhere); then look at the run from eye height and move, swap or delete pieces by hand where it
 reads as a row or a piece stands wrong; then the next stretch. `python -m tools.places seams <place> --all` walks
-each structure's footprint outline from its mesh, leaves out what is kept clear before doors and along walks, and
-lists each piece's seam, how much of it has nothing dressed within its reach, and the share; it fails a piece whose
+each structure's seam where its mesh comes out of the land (a kit slab, stair or apron runs on under the ground past
+its plan outline; the seam is the line its triangles cross the land on), leaves out what is kept clear before doors
+and along walks, and lists each piece's seam, how much of it has nothing dressed within its reach, and the share; it fails a piece whose
 bare share is over its limit. The bar is a reach of 1 m: a seam passes when no more than a quarter of it has nothing
 dressed within a metre.
 

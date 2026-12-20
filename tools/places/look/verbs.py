@@ -735,7 +735,8 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
                 on = "the camera stands on or inside its own subject"
     s = capture.score(scored, r["table"], r["id0"], subj, r.get("wide"), sc._names, ins,
                       ground_needed=not inside and not c.get("ortho"), part=bool(c.get("part")), near=near, on_subject=on,
-                      backdrop=room_shells(sc) if inside else None, eye_in_room=bool(inside and not c.get("ortho")),
+                      backdrop=room_shells(sc) if inside else None,
+                      eye_in_room=bool(inside and not c.get("ortho") and not c.get("clip")),   # a cut-away looks in from outside
                       floor=floor)
     return s, ids
 
@@ -886,8 +887,10 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
     one is good or none is to be had. A tall thing (a great tree, a pyramid) is framed whole, and a second view shows
     its base."""
     t0 = time.time()
+    if inside and height in ("oblique", "eye") and th.get("pieces"):
+        return room_framed(sc, place, th, side if o.get("from") else None, w, h, o, space, faults, plain, shot, t0)
     gz = sc.ground_under(th["lo"], th["hi"])
-    tall = not inside and framing.is_tall(th["lo"], th["hi"]) and height in ("oblique", "eye")
+    tall =not inside and framing.is_tall(th["lo"], th["hi"]) and height in ("oblique", "eye")
     attempts, metas, idl = [], [], []
 
     def first_good(sub, hh0, title, part=False):
@@ -967,6 +970,93 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
 
 
 # ---------- inside a room ----------
+ROOM_SEEN = 0.80    # an eye stand in a room must see this share of the thing's own pixels, else the cut-away is tried
+ROOM_TRIES = 6      # the best stands by the rays, each judged by its id buffer
+LUM_FLOOR = 40.0    # mean luminance (0-255) of the thing's pixels under which the neutral fill is added (measured on
+                    # Gideon's Lodge3 and Lodge6 beds 2026-12-20: 5 in the room's own light, 62 with the fill)
+
+
+def subject_lum(img, r: dict, th: dict) -> float | None:
+    """Mean luminance of the thing's own pixels in a still (its id buffer says which)."""
+    if img is None or "ids_arr" not in r:
+        return None
+    ids = r["ids_arr"]
+    want = [r["id0"] + i for i, row in enumerate(r["table"]) if row[0] in {p["id"] for p in th["pieces"]}]
+    m = np.isin(ids, want)
+    a = np.asarray(img.convert("RGB"), float)
+    if a.shape[:2] != m.shape or not m.any():
+        return None
+    return float((a[..., 0] * 0.2126 + a[..., 1] * 0.7152 + a[..., 2] * 0.0722)[m].mean())
+
+
+def room_framed(sc, place, th, side, w, h, o, space, faults, plain, shot, t0) -> dict:
+    """`at` inside a room: the stand on the room's floor that sees most of the thing whole with no void in the frame
+    (roomstand: rays order the stands, the id buffer judges the best few); where none sees ROOM_SEEN of it, the
+    cut-away from above with the ceiling cut just over the thing, when it shows more, and a finding with the best
+    stand's share. A thing left darker than LUM_FLOOR by the room's own light is drawn again with the neutral fill."""
+    from tools.places.look import roomstand
+    lo, hi = th["lo"], th["hi"]
+    tr = time.time()
+    found = roomstand.stands(sc.ground, sc.everything(), th["pieces"], lo, hi,
+                             geom.SIDES.get(side) if side else None, keep=ROOM_TRIES)
+    rays_s = round(time.time() - tr, 2)
+    tries, best = [], None
+    for s in found[:ROOM_TRIES]:
+        c = roomstand.camera(s["eye"], lo, hi, w, h, space) | {"grass": False}
+        _, r = shot(c | {"ids_only": True}, th)
+        sco = r.get("score") or {}
+        tries.append({"stand": [round(v) for v in s["eye"]], "rays_seen": s["seen"], **{k: sco.get(k) for k in ("subject_seen", "capture", "why")}})
+        if sco.get("capture") == "good" and (best is None or sco["subject_seen"] > best[1]["subject_seen"]):
+            best = (c, sco)
+        if best and best[1]["subject_seen"] >= ROOM_SEEN:
+            break
+    finding = None
+    if best is None or best[1]["subject_seen"] < ROOM_SEEN:
+        cut = room_cam(sc, th, side or "se", "high", w, h, o)
+        cut["clip"] = [[0.0, 0.0, -1.0, float(hi[2]) + 40.0]]   # the ceiling cut just over the thing
+        _, r = shot(cut | {"ids_only": True}, th)
+        sco = r.get("score") or {}
+        tries.append({"stand": "cut-away from above", **{k: sco.get(k) for k in ("subject_seen", "capture", "why")}})
+        eye_seen = best[1]["subject_seen"] if best else 0.0
+        finding = (f"no stand in the room sees {ROOM_SEEN:.0%} of it: the best eye stand sees {eye_seen:.0%}"
+                   + ("" if found else " (no stand on the floor round it is closed in by the room)"))
+        if sco.get("capture") == "good" and sco.get("subject_seen", 0) > eye_seen:
+            best = (cut, sco)
+            finding += f"; shown from above with the ceiling cut over it ({sco['subject_seen']:.0%} seen)"
+    if best is None:
+        raise ValueError(f"no capture of {th['name']} could be made in the room: {finding}")
+    c = best[0]
+    if o.get("lit"):
+        c = c | {"fill": True}
+    img, r = shot(c, th)
+    lum = subject_lum(img, r, th)
+    if lum is not None and lum < LUM_FLOOR and not c.get("fill"):
+        c = c | {"fill": True}
+        img, r = shot(c, th)
+        lum2 = subject_lum(img, r, th)
+        c["lum"] = {"own_light": round(lum, 1), "with_fill": None if lum2 is None else round(lum2, 1)}
+    sco = r.get("score") or {"capture": "good"}
+    view_ = "eye" if not c.get("clip") else "cut-away"
+    if not plain:
+        cap = f"{th['name']} from {','.join(f'{v:.0f}' for v in c['pos'])} ({view_})"
+        if c.get("lum"):
+            cap += f"; fill light added (the room's own light left it at {c['lum']['own_light']:.0f}/255)"
+        img, _ = draw.annotate(img, c, sc, th, faults, cap, grid=bool(o.get("grid")))
+        img = mark(img, sco)
+    att = {"view": view_, **sco}
+    out = {"thing": th["name"], "kind": th["kind"], "side": side or "room", "views": [att], "img": img, "cam": c, "meta": c,
+           "ids": [{"ids": r["ids_arr"], "table": r["table"], "id0": r["id0"]}] if "ids_arr" in r else None,
+           "timing": {"tries": len(tries) + 1, "rays_s": rays_s, "rays": dict(roomstand.SPENT), "framed_s": round(time.time() - t0, 2)},
+           "capture": sco.get("capture", "good"), "stand": c["pos"], "room_tries": tries}
+    if finding:
+        out["finding"] = finding
+    if c.get("lum"):
+        out["light"] = c["lum"]
+    if sco.get("capture") == "failed":
+        out["why"] = sco.get("why")
+    return out
+
+
 def _floor_at(sc, x, y, z=None):
     g = sc.ground.height(x, y)
     return sc.ground.floor if g is None else g
@@ -2411,7 +2501,8 @@ def _edge(sc, pos, o, sess) -> list[dict]:
         p = sc.piece(dict(r, pos=[r["pos"][0], r["pos"][1], g if g is not None else r["pos"][2]]))
         if not p or not p.get("model"):
             return f"{r['base']} has no mesh to judge"
-        depth, into = settle.cut(p, [q for q in hard + edge_laid(sc) if q["id"] != r["id"]])
+        depth, into = settle.cut(p, [q for q in hard + edge_laid(sc) if q["id"] != r["id"]],
+                                 ground=sc.ground.height if sc.ground is not None else None)   # only above the land
         if depth <= settle.CLEAR:
             sc._edge_laid = edge_laid(sc) + [p]
             return ""

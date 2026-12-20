@@ -1,10 +1,13 @@
 """Where a built piece meets the ground, is the seam dressed along its length (skill place-grounds, Bare ground)?
 
-    python -m tools.places seams <place> [--all]      each structure's seam: its length, how much has nothing dressed
-                                                      near it, the share; the faults over MAX_BARE (--all every piece)
+    python -m tools.places seams <place> [--all] [--outline]   each structure's seam: its length, how much has nothing
+                                                      dressed near it, the share; the faults over MAX_BARE (--all every piece)
 
-A seam is the outline of what a structure stands on (its footprint's `feet` rings from the mesh's columns, else its
-rings: tools/places/placemap.footprint, never its box), walked every STEP units. A point is left out where a door
+A seam is the line where a structure's mesh meets the land (`ground_line`: the crossing of its real triangles with
+the ground, kept where the land half a metre out lies open), cut every STEP units: a kit slab, stair or apron runs on
+under the ground past its plan outline, and the seam is where it comes out of the land. `--outline` (and a structure
+with no mesh in the scene) uses the outline of what it stands on (its footprint's `feet` rings from the mesh's
+columns, else its rings: tools/places/placemap.footprint, never its box) instead. A point is left out where a door
 stands within DOOR_CLEAR or a walk (the map's paths) within WALK_CLEAR: those are kept clear. A point is dressed when a
 piece that is not a structure (a plant, a grass clump, a stone, a decal, rubble) stands within REACH of it. The place's
 map (out/places/maps/<place>.json, `placemap`) is the input, made level first; the map is made at a refresh, so the
@@ -16,6 +19,8 @@ from __future__ import annotations
 import json
 import math
 import sys
+
+import numpy as np
 
 STEP = 70.0           # 1 m
 REACH = 70.0          # 1 m: a dressing piece this near the seam covers it (set from the stills of Giovesse's proved stretch)
@@ -58,7 +63,100 @@ def walk(W, doors, walks, step: float = STEP):
             yield p, L / n, out
 
 
-def measure(M: dict) -> list[dict]:
+GROUND_TOL = 2.0      # a mesh point within this of the land is on it
+OUT_PROBE = 35.0      # half a metre out from a seam point the land must lie open (nothing of the piece over it)
+
+
+def _ground_z(ground, xy) -> np.ndarray:
+    return np.array([np.nan if (g := ground(float(x), float(y))) is None else float(g) for x, y in xy])
+
+
+def _top_over(T: np.ndarray, Q: np.ndarray) -> np.ndarray:
+    """The highest point of the triangles T over each plan point of Q (nan where none lies over it)."""
+    out = np.full(len(Q), np.nan)
+    lo, hi = T[:, :, :2].min(1), T[:, :, :2].max(1)
+    for k, q in enumerate(Q):
+        i = np.nonzero((lo[:, 0] <= q[0]) & (q[0] <= hi[:, 0]) & (lo[:, 1] <= q[1]) & (q[1] <= hi[:, 1]))[0]
+        if not len(i):
+            continue
+        a, b, c = T[i, 0], T[i, 1], T[i, 2]
+        v0, v1 = b[:, :2] - a[:, :2], c[:, :2] - a[:, :2]
+        v2 = q[None] - a[:, :2]
+        den = v0[:, 0] * v1[:, 1] - v1[:, 0] * v0[:, 1]
+        ok = np.abs(den) > 1e-9
+        den = np.where(ok, den, 1.0)
+        u = (v2[:, 0] * v1[:, 1] - v1[:, 0] * v2[:, 1]) / den
+        v = (v0[:, 0] * v2[:, 1] - v2[:, 0] * v0[:, 1]) / den
+        inn = ok & (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+        if inn.any():
+            z = a[:, 2] + u * (b[:, 2] - a[:, 2]) + v * (c[:, 2] - a[:, 2])
+            out[k] = float(z[inn].max())
+    return out
+
+
+def ground_line(T: np.ndarray, ground, step: float = STEP) -> list:
+    """Where a piece's mesh (world triangles T) meets the land (ground: x, y -> height or None), as Bethesda's and
+    the kit's slabs, stairs and aprons carry on under the ground past it: the line each triangle crosses the land on,
+    kept where the land half a metre out from it lies open, cut in lengths of at most `step`, ordered round the
+    piece. Rows (point, its length, the outward normal in plan), as `walk` gives for an outline."""
+    T = np.asarray(T, float).reshape(-1, 3, 3)
+    if not len(T):
+        return []
+    V, inv = np.unique(np.round(T.reshape(-1, 3), 2), axis=0, return_inverse=True)
+    H = (V[:, 2] - _ground_z(ground, V[:, :2]))[inv.ravel()].reshape(-1, 3)
+    mixed = np.nonzero((np.nanmax(H, 1) > 0) & (np.nanmin(H, 1) < 0))[0]
+    centre = T.reshape(-1, 3)[:, :2].mean(0)
+    segs = []
+    for i in mixed:
+        cr = []
+        for j, k in ((0, 1), (1, 2), (2, 0)):
+            a, b = H[i, j], H[i, k]
+            if (a > 0) != (b > 0) and not (np.isnan(a) or np.isnan(b)):
+                t = a / (a - b)
+                cr.append(T[i, j] + t * (T[i, k] - T[i, j]))
+        if len(cr) != 2 or math.dist(cr[0][:2], cr[1][:2]) < 1.0:
+            continue
+        d = cr[1][:2] - cr[0][:2]
+        n = np.array([d[1], -d[0]]) / max(float(np.hypot(*d)), 1e-9)   # across the line in plan; its side set below
+        segs.append((cr[0][:2], cr[1][:2], n))
+    rows = []
+    for a, b, n in segs:
+        L = math.dist(a, b)
+        m = max(1, int(math.ceil(L / step)))
+        for k in range(m):
+            rows.append((a + (b - a) * (k + .5) / m, L / m, n))
+    if not rows:
+        return []
+    P = np.array([r[0] for r in rows])
+    N = np.array([r[2] for r in rows])
+    outs = []
+    for sgn in (1.0, -1.0):   # the land open on one side of the line: that side is out
+        Q = P + sgn * N * OUT_PROBE
+        top, g = _top_over(T, Q), _ground_z(ground, Q)
+        outs.append(np.isnan(top) | (top <= g + GROUND_TOL))
+    keep = outs[0] ^ outs[1]
+    out = [((float(P[k, 0]), float(P[k, 1])), rows[k][1], tuple(float(v) for v in (N[k] if outs[0][k] else -N[k])))
+           for k in np.nonzero(keep)[0]]
+    out.sort(key=lambda r: math.atan2(r[0][1] - centre[1], r[0][0] - centre[0]))
+    return out
+
+
+def thin(rows: list, step: float) -> list:
+    """The rows at least `step` apart in plan (a run lays one piece a point)."""
+    got = []
+    for r in rows:
+        if all(math.dist(r[0], g[0]) >= step for g in got):
+            got.append(r)
+    return got
+
+
+def clear_of(rows: list, doors, walks) -> list:
+    """The rows with a door within DOOR_CLEAR or a walk's line within WALK_CLEAR left out."""
+    return [r for r in rows if not any(math.dist(r[0], d) <= DOOR_CLEAR for d in doors)
+            and not any(_seg(r[0], w[i], w[i + 1]) <= WALK_CLEAR for w in walks for i in range(len(w) - 1))]
+
+
+def measure(M: dict, lines: dict | None = None) -> list[dict]:
     """One row per structure: {ref, model, seam_m, bare_m, share}."""
     models, bm = M.get("models") or {}, M.get("base_models") or {}
     refs = [r for r in M.get("refs") or [] if r.get("kind") not in ("marker", "light")]
@@ -72,24 +170,28 @@ def measure(M: dict) -> list[dict]:
         if r["id"] not in big or r.get("kind") == "door":
             continue
         f = fp[r["id"]]
-        rings = f.get("feet") or f.get("rings") or []
         seam = bare = 0.0
-        for g in rings:
-            W = _to_world(g, r["pos"], float((r.get("rot") or [0, 0, 0])[2]), float(r.get("scale") or 1))
-            for p, seg, _n in walk(W, doors, walks):
-                seam += seg
-                if not any(math.dist(p, d) <= REACH for d in dressing):
-                    bare += seg
+        if lines and lines.get(r["id"]):   # where its mesh meets the land
+            pts = clear_of(lines[r["id"]], doors, walks)
+        else:   # its foot outline, read from the map
+            pts = []
+            for g in f.get("feet") or f.get("rings") or []:
+                W = _to_world(g, r["pos"], float((r.get("rot") or [0, 0, 0])[2]), float(r.get("scale") or 1))
+                pts += list(walk(W, doors, walks))
+        for p, seg, _n in pts:
+            seam += seg
+            if not any(math.dist(p, d) <= REACH for d in dressing):
+                bare += seg
         if seam >= MIN_SEAM:
             out.append({"ref": r["id"], "model": bm.get(r.get("base")), "seam_m": round(seam / 70, 1),
                         "bare_m": round(bare / 70, 1), "share": round(bare / seam, 2)})
     return out
 
 
-def faults(M: dict) -> list[str]:
+def faults(M: dict, lines: dict | None = None) -> list[str]:
     return [f"seams: {x['ref']} ({(x['model'] or '').rsplit('/', 1)[-1]}) meets the ground along {x['seam_m']} m, "
             f"{x['bare_m']} m of it ({x['share']:.0%}) with nothing dressed within {REACH / 70:g} m: dress the seam's full length "
-            f"(place-grounds, Bare ground)" for x in measure(M) if x["share"] > MAX_BARE]
+            f"(place-grounds, Bare ground)" for x in measure(M, lines) if x["share"] > MAX_BARE]
 
 
 def with_place_rows(M: dict, rows: list[dict]) -> dict:
@@ -109,6 +211,17 @@ def with_place_rows(M: dict, rows: list[dict]) -> dict:
     return dict(M, refs=out)
 
 
+def land_lines(pid: str, M: dict) -> dict:
+    """{structure ref id: its ground_line} from the look tool's scene of the place (its posed meshes and its land)."""
+    from tools.places.look import rays
+    from tools.places.look.scene import Scene
+    models, bm = M.get("models") or {}, M.get("base_models") or {}
+    big = {r["id"] for r in M.get("refs") or [] if r.get("kind") not in ("marker", "light", "door")
+           and float((models.get(bm.get(r.get("base")) or "") or {}).get("area") or 0) >= STRUCT_AREA}
+    sc = Scene(pid)
+    return {p["id"]: ground_line(rays.world_tris(p), sc.ground.height) for p in sc.pieces if p["id"] in big and p.get("model")}
+
+
 def main(argv: list[str]) -> int:
     from tools.places import placemap
     from tools.places.draft import io
@@ -116,10 +229,11 @@ def main(argv: list[str]) -> int:
     placemap.ensure(pid)
     M = json.loads((placemap.MAPS / f"{pid}.json").read_text())
     M = with_place_rows(M, io.read_jsonl(io.PLACES / pid / "spaces" / "exterior" / "refs.jsonl"))
+    lines = None if "--outline" in argv else land_lines(pid, M)
     if "--all" in argv:
-        for x in measure(M):
+        for x in measure(M, lines):
             print(f"{x['share']:>5.0%}  {x['bare_m']:>6} of {x['seam_m']:>6} m  {x['ref']}  {x['model']}")
-    bad = faults(M)
+    bad = faults(M, lines)
     print("\n".join(bad) or "seams: PASS")
     return 1 if bad else 0
 

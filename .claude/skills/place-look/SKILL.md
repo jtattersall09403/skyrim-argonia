@@ -181,11 +181,12 @@ real triangles at the moment it is placed, never by a typed or copied height.
 
 `look <place> edge <structure> --side n|e|s|w --palette <groups or form keys> --every <m> --why "<why>"` (or
 `--from x,y --to x,y` for a stretch between two points) lays one run of dressing along one stretch of the structure's
-foot: the outline the `seams` tool walks, from the mesh's triangles. A piece goes every `--every` metres (never under
-1 m), half a metre out from the foot, the bases drawn from the palette in a seeded shuffled order (`--seed k` for
-another), turned and sized at random. A point with dressing within a metre is skipped, doors and walks are left
-clear, and each piece is laid on the ground and cleared from the triangles; one that cuts a neighbour is tried as
-the next base, then refused with the neighbour and its distance. The answer lists what it laid, what was already
+seam: the line the `seams` tool walks, where the mesh's triangles come out of the land. A piece goes every `--every`
+metres (never under 1 m), half a metre out from the seam, the bases drawn from the palette in a seeded shuffled order
+(`--seed k` for another), turned and sized at random. A point with dressing within a metre is skipped, doors and walks
+are left clear, and each piece is laid on the ground and cleared from the triangles above the land (its roots in a
+kit piece's buried skirt cut nothing); one that cuts a neighbour above the land is tried as the next base, then
+refused with the neighbour and its distance. The answer lists what it laid, what was already
 dressed and what it refused. Palette groups: `grass`, `fern`, `stone`, `rubble`. One stretch a call, never a place,
 and never `place` looped by a script.
 
@@ -307,7 +308,14 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
    floor under it): floating and unresolved pieces, a door with no floor, and every **opening onto the
    void** (a cut room's edge left open, a hole in the shell), each with the side it lies to and where. An opening
    seen only from floor behind a closed door is one the player meets only by opening it: say which.
-3. `in <room> at <thing> --eye` for what a player sees; `in <room> walk door <thing>` from the way in.
+3. `in <room> at <thing>` for what a player sees: the camera stands on the room's floor at eye height (or a tall
+   person's, over a rail or bars) round the thing, at the stand from which rays to the thing's own triangles meet
+   least of the shell, partitions and bars and the eye is closed in by the room, judged by the still's id buffer;
+   `--from <side>` keeps the stands to that side. Where no stand sees 80% of it, the answer's `finding` says so
+   with the best share, and the still is the cut-away from above with the ceiling cut just over the thing when that
+   shows more. A thing left near black by the room's own light is drawn again with the neutral fill, said in the
+   caption and the answer's `light`: the fill is for seeing the thing's shape, never for judging how dark the room
+   is. `--high` and `--top` look down on it with the ceiling cut. `in <room> walk door <thing>` from the way in.
 4. The hands work there as outside; a copy keeps its height.
 5. `python -m tools.places interiors <place> check --space <room> --session` (it loads that room alone): floaters, hard things cut into
    another or into a wall, loose things alone, ruled rows, scale against the rule, picked-up things sunk into a
