@@ -802,7 +802,9 @@ def _placement(fm: Form):
         p = r["placement"]
         if "existing" in p:
             continue
-        if r["kind"] == "door":   # a new door ref has no pair: an auto-load door with no teleport (MN05, #126)
+        # a new door ref has no pair: an auto-load door with no teleport (MN05, #126); the proving ground's stations
+        # stand their own test pieces (station 36's locked trapdoor opens onto nothing by design)
+        if r["kind"] == "door" and (p.get("anchor") or {}).get("place") != "proving-ground":
             out.append(("door-new", f"ref {r['id']}: a quest never places a door ({(p.get('base') or {}).get('id')} at "
                                     f"{(p.get('anchor') or {}).get('place')}): point it at the place's own door by its "
                                     "formKey (<place>:door:<key>)"))
@@ -1045,7 +1047,8 @@ def _sought(fm: Form):
     objective is shown (`waits` over its stages), as Bethesda's quest-givers do (TG01's Brynjolf, MG02's Tolfdir): a new
     person at a place has no routine the player can be told, only a sandbox round her spot (MN05's Keel-Raa, #128 item
     75); the proving ground's keepers stand on a test ground walked straight after they are placed, and the retired
-    Black Marsh & Valenwood version's places (`bmv.`) are never worked on (CLAUDE.md, Goal)."""
+    Black Marsh & Valenwood version's places (`bmv.`) are never worked on (CLAUDE.md, Goal); a sketch's places
+    (`sketch:`) are words, with no post to wait at until the quest is written on a place."""
     out = []
     for o in fm.f["objectives"]:
         live = [n for n in o["shown_at"] if n not in o["completed_at"]]
@@ -1053,7 +1056,7 @@ def _sought(fm: Form):
             r = fm.refs.get(t)
             if (not r or r["kind"] != "person" or "existing" in r["placement"] or r.get("held") or r.get("hostile")
                     or (place := (r["placement"].get("anchor") or {}).get("place")) in (None, "proving-ground")
-                    or str(place).startswith("bmv.")
+                    or str(place).startswith(("bmv.", "sketch:"))
                     or not any(ln["speaker"] == t and ln["first_stage"] <= n <= ln["last_stage"]
                                for ln in fm.lines for n in live)):
                 continue
