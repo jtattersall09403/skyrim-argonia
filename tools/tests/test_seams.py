@@ -51,3 +51,14 @@ def test_thin_keeps_both_faces_of_a_narrow_piece():
            [((x, 70.0), 35.0, (0.0, 1.0)) for x in range(0, 400, 35)]
     got = S.thin(rows, 105.0)
     assert {g[2] for g in got} == {(0.0, -1.0), (0.0, 1.0)} and len(got) == 2 * len({g[0][0] for g in got if g[2][1] < 0})
+
+
+def test_a_wide_dressing_piece_covers_the_seam_within_reach_of_its_edge():
+    """A rock pile three metres across whose middle is two metres off the seam covers the stretch beside it."""
+    M = _map([])
+    M["refs"].append({"id": "rocks", "kind": "static", "base": "B:rocks", "pos": [0, -350 - 140], "scale": 1})
+    M["base_models"]["B:rocks"] = "landscape/rocks/rockpiles01.nif"
+    M["models"]["landscape/rocks/rockpiles01.nif"] = {"area": 210.0 ** 2, "rings": []}
+    bare = S.measure(M)[0]["bare_m"]
+    M["models"]["landscape/rocks/rockpiles01.nif"]["area"] = 0.0
+    assert bare < S.measure(M)[0]["bare_m"]

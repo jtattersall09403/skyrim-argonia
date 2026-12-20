@@ -123,10 +123,12 @@ def run(sc, pos, o, sess, place_one, clear) -> list[dict]:
     big = {rid}
     near = [tuple(q["m"][i][3] for i in (0, 1)) for q in sc.pieces
             if q["id"] not in big and q.get("kind") not in ("door", "marker", "light") and small(q)]
+    width = {pt: half(q) for q in sc.pieces if q["id"] not in big and q.get("kind") not in ("door", "marker", "light")
+             and small(q) for pt in [tuple(q["m"][i][3] for i in (0, 1))]}
     laid, refused, skipped, ops = [], [], 0, []
     for p, _seg, n in pts:
         x, y = p[0] + n[0] * OFFSET, p[1] + n[1] * OFFSET
-        if any(math.dist(p, q) <= seams.REACH or math.dist((x, y), q) < SPACING / 2 for q in near):
+        if any(math.dist(p, q) <= seams.REACH + width.get(q, 0.0) or math.dist((x, y), q) < SPACING / 2 for q in near):
             skipped += 1   # dressed as the seams check counts it (a piece within its reach of the seam), or taken
             continue
         why, done = "", False
@@ -153,6 +155,13 @@ def run(sc, pos, o, sess, place_one, clear) -> list[dict]:
         return ops
     raise ValueError(f"edge: nothing laid on {rid} ({len(pts)} points, {skipped} already dressed); refused: "
                      + "; ".join(refused[:10]))
+
+
+def half(q) -> float:
+    """A dressing piece's half-width in plan, as the seams check reads it from its footprint (sqrt of its area, halved)."""
+    from tools.places import shape
+    S = shape.posed(q)
+    return math.sqrt(max(float((S.hi[0] - S.lo[0]) * (S.hi[1] - S.lo[1])), 0.0)) / 2
 
 
 def small(q) -> bool:

@@ -188,13 +188,19 @@ def clear_of(rows: list, doors, walks) -> list:
             and not any(_seg(r[0], w[i], w[i + 1]) <= WALK_CLEAR for w in walks for i in range(len(w) - 1))]
 
 
+def half_width(f: dict | None, r: dict) -> float:
+    """A dressing piece's half-width in plan from its footprint's area (a rock pile two metres across covers the seam
+    within REACH of its edge, not of its middle); a plant or a piece with no footprint, 0."""
+    return math.sqrt(float((f or {}).get("area") or 0)) / 2 * float(r.get("scale") or 1)
+
+
 def measure(M: dict, lines: dict | None = None) -> list[dict]:
     """One row per structure: {ref, model, seam_m, bare_m, share}."""
     models, bm = M.get("models") or {}, M.get("base_models") or {}
     refs = [r for r in M.get("refs") or [] if r.get("kind") not in ("marker", "light")]
     fp = {r["id"]: models.get(bm.get(r.get("base")) or "") for r in refs}
     big = structures(M)
-    dressing = [r["pos"][:2] for r in refs if r["id"] not in big and r.get("kind") != "door"]
+    dressing = [(r["pos"][:2], half_width(fp[r["id"]], r)) for r in refs if r["id"] not in big and r.get("kind") != "door"]
     doors = [r["pos"][:2] for r in refs if r.get("kind") == "door"]
     walks = [p.get("points") or [] for p in M.get("paths") or []]
     out = []
@@ -212,7 +218,7 @@ def measure(M: dict, lines: dict | None = None) -> list[dict]:
                 pts += list(walk(W, doors, walks))
         for p, seg, _n in pts:
             seam += seg
-            if not any(math.dist(p, d) <= REACH for d in dressing):
+            if not any(math.dist(p, d) <= REACH + w for d, w in dressing):
                 bare += seg
         if seam >= MIN_SEAM:
             out.append({"ref": r["id"], "model": bm.get(r.get("base")), "seam_m": round(seam / 70, 1),
