@@ -1,0 +1,39 @@
+{
+ "idea": "A walled Imperial city on the marsh: the Blackwood Road comes over the East Bridge to the Coach Gate, and Blackwood Way runs west from it past the arena and its market yards to the temple, the baths and the harbour quay.",
+ "heart": [
+  -244566,
+  -3933
+ ],
+ "landmarks": [
+  {
+   "id": "gate",
+   "name": "the Coach Gate at the west end of the East Bridge",
+   "refs": [
+    "gideon.XVW1DDNYCHANB9F6GBGR11MMZ5",
+    "gideon.MZSZK11QA6VDSNFC2WV2DXZP89"
+   ]
+  },
+  {
+   "id": "arena",
+   "name": "the arena's south market yard, with Ovinius Calo's stall",
+   "refs": [
+    "gideon.2D1BNXKHVFKW3EZB56WZZ9RW37",
+    "gideon.V6N1S3D1J0V1NETCA5Z9HZJ0YM"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "road",
+   "name": "the Blackwood Road over the East Bridge to the Coach Gate",
+   "kind": "road",
+   "threshold": [
+    -236850,
+    -3515
+   ],
+   "why": "The city's main way in (design.md, Ways in), where fast travel lands (arrival.json). Measured on foot (tools.places reach, 2026-12-20): from the threshold 25 m outside the Coach Gate to the arena's south yard stall 137 m, steepest step 0.21 m.",
+   "landmark": "gate",
+   "road": "Blackwood"
+  }
+ ]
+}
