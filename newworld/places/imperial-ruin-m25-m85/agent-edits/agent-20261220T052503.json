@@ -1,0 +1,232 @@
+{
+ "save_id": "agent-20261220T052503",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "Reach shrubs at the seams swapped for marsh grass",
+ "at": "2026-12-20T05:25:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1210XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0E9622",
+    "pos": [
+     -233075.0,
+     -14150.0,
+     23.25
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade's foot where it meets the land (owner #131: seams along full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "pos": [
+     -233075.0,
+     -14150.0,
+     -464.856
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T05:25:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1215XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0E9622",
+    "pos": [
+     -232782.0,
+     -14169.0,
+     191.94
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade's foot where it meets the land (owner #131: seams along full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "pos": [
+     -232782.0,
+     -14169.0,
+     -296.166
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T05:25:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1219XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0E9622",
+    "pos": [
+     -232800.0,
+     -13867.0,
+     140.69
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade's foot where it meets the land (owner #131: seams along full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "pos": [
+     -232800.0,
+     -13867.0,
+     -347.416
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T05:25:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1224XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0E9622",
+    "pos": [
+     -232408.0,
+     -14149.0,
+     266.19
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade's foot where it meets the land (owner #131: seams along full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "pos": [
+     -232408.0,
+     -14149.0,
+     -221.916
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T05:25:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1229XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0E9622",
+    "pos": [
+     -232238.0,
+     -13867.0,
+     381.31
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade's foot where it meets the land (owner #131: seams along full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "pos": [
+     -232238.0,
+     -13867.0,
+     -106.796
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T05:25:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1235XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0E9622",
+    "pos": [
+     -231427.0,
+     -13653.0,
+     488.0
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the drum's foot where it meets the land (owner #131: seams along full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "pos": [
+     -231427.0,
+     -13653.0,
+     -0.106
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T05:25:03Z"
+  }
+ ]
+}
