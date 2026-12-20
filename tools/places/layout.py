@@ -522,6 +522,7 @@ def check(place: str, room: str, layout: dict, out: Path, box=None, plan: bool =
         (out / "ops.json").write_text(json.dumps(ops, indent=1))
     full = {"place": place, "room": room, "layout": owner, "verdict": verdict, "things": reports, "overlaps": pairs,
             "users_blocked": blocked_users, "walking": walk, "plan": str(out / "plan.png"), "unread": unread,
+            "shell_said": res.get("shell_said") or "",
             "ops": None if plan else str(out / "ops.json"), "placed": sum(o["op"] == "ref.add" for o in ops),
             "left_out": left_out,
             "unchanged": len(same), "datums": res.get("datums")}
@@ -530,6 +531,8 @@ def check(place: str, room: str, layout: dict, out: Path, box=None, plan: bool =
 
 
 def show(full: dict) -> None:
+    if full.get("shell_said"):
+        print("NOTE  " + full["shell_said"])
     for u in full.get("unread") or []:
         print(f"NOT READ  {u}: its shape could not be read, so nothing is known to be clear of it")
     for r in full["things"]:
