@@ -76,11 +76,18 @@ the makers' own rooms of that kind, the same way as the counts, never invented.
 
 Read the household or the holder (`place-people`): how many sleep or work here and who they are to each other; the
 trade and whether it is done here or elsewhere (then only what comes home with the worker is here); the wealth
-band; the culture of the place and the race and origin of the people (ware by the place's culture, their own
-people's things beside it); their line of story and any quest that uses the room (`place-story`). A piece is in the
+band; their line of story and any quest that uses the room (`place-story`). A piece is in the
 plan because a named person uses it for a named thing. A piece nobody here would use is left out, however well it
 would fill a corner; a piece we do not hold is left out and written down as a lack, never stood in for by a wrong
 thing.
+
+The culture of a room is decided in this order, and written into the plan with its source. First the building:
+who built it and in what style (a kit's Imperial town house is furnished as an Imperial town house). Then what the
+lore says of this person's people in this place, read in the place's lore file, never taken from race alone:
+Gideon's Argonians are Lukiul, "accustomed to Cyrodiilic customs and trade" (`story/lore/gideon.md`), so a Gideon
+Argonian's home holds Cyrodilic town ware, and marsh or tribal ware belongs to a person the records say lives that
+way. Then the person: only what their own row and story give them that differs from their neighbours. The ware,
+the pieces and the rooms measured for how groups are laid all come from that culture's makers.
 
 Wealth changes how much and how good, never whether: a poor room is the same room with fewer, plainer, mended
 things and one or two better ones kept with care; a rich room is fuller at every level, not only in its metal.
