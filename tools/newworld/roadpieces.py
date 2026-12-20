@@ -421,7 +421,8 @@ def patch(G, P, skin, rid, spine, i: int, j: int, out: list, faults: list, bare:
         sc_ = float(R.uniform(*P["scale"]))
         origin, rot, hover, _ = seat(G, ch, c, h, sc_)
         if hover <= HOVER:
-            out.append(ref(skin["chunks"][key], ch["model"], origin, rot, sc_, "road_chunk", rid))
+            out.append(ref(skin["chunks"][key], ch["model"], origin, rot, sc_, "road_chunk", rid,
+                           floor=True))   # walked over, never cut round: a lump the mesh could not climb onto
         end_cover(G, rid, p, u * sgn, nrm, R, out)
 
 
