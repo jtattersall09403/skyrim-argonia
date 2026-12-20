@@ -5,7 +5,7 @@ back, what joins it and how its assemblies go together. A piece of Skyrim's or a
 down, so it is measured here from every source interior we hold (out/places/bundles/src.*): each piece as its maker
 stood it, read from its real triangles.
 
-    furniture_kit build [--limit N]          every source interior read; writes out/places/furniture_kit/
+    furniture_kit build [--limit N]          every source interior read; writes ~/.argonia/cache/furniture_kit/
                                              pieces.json (a piece's measured properties) and assemblies.jsonl
                                              (every arrangement a maker composed, whole, with its relative places)
     furniture_kit show <words of an editor id, or a form key>
@@ -20,7 +20,7 @@ at it. An arrangement is one anchor (a table, a bed, a counter, a shelf, a heart
 turned how): the composition of a level designer, kept whole. `layout` places an arrangement as one group.
 
 Sides are the piece's own: -y, +y, -x, +x of its model. Lengths are metres. The files are derived from game and mod
-data and stay in out/, never committed.
+data and stay on the machine, never committed.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLES = ROOT / "out/places/bundles"
-OUT = ROOT / "out/places/furniture_kit"
+OUT = Path.home() / ".argonia/cache/furniture_kit"   # one copy a machine, shared by every worktree
 UNITS = 70.0
 SIDES = ("-y", "+x", "+y", "-x")
 NORMAL = {"-y": (0.0, -1.0), "+x": (1.0, 0.0), "+y": (0.0, 1.0), "-x": (-1.0, 0.0)}
