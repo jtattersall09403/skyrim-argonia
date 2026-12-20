@@ -55,6 +55,8 @@ class Placer:
         self.tried: dict = {}   # thing id -> {reason words: how many places}, for what a refusal says
         self.blockers: dict = {}   # thing id -> ids of placed things that stood in its way
         self.last: dict = {}       # thing id -> the Why its own words could not be met by
+        self.banned: dict = {}     # thing id -> [(place, how near, the proof's words)]: places the proof refused
+        self.use = None            # the room's judge asked of one thing where it is proposed (run.Use), or None
         self.partial: dict = {}    # root id -> (context, rows) with the root at its first place and the members
         #                            that can stand there, when no place lets every required member stand
 
@@ -158,6 +160,9 @@ class Placer:
         placed before it, a box kept clear."""
         sp = self.space
         lo, hi = p.box()
+        for at, near, words in self.banned.get(t.id, ()):
+            if float(np.linalg.norm(p.at - at)) <= near:
+                return no("PROOF", words)
         for oid, o in ctx.placed.items():
             if oid == t.id:
                 continue
@@ -706,6 +711,10 @@ class Placer:
         users = self.user_spots(t, p, c)
         if isinstance(users, Why):
             return users
+        if self.use is not None:   # the judge's own test of whether a person can use it, and what it leaves usable
+            why = self.use(t, p, c)
+            if why is not None:
+                return why
         c.placed[t.id] = p
         c.on[t.id] = on
         c.users += users

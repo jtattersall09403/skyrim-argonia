@@ -17,7 +17,9 @@ bodies = {}
 for t in L['things']:
     key = 'shape:' + t['id']
     bodies[t['id']] = Body.measure(t['id'], A[key]) if key in A else Body.box(t['id'], *t['extent'])
-res = solver.solve(sp, L['things'], bodies)
+banned = {k: [(np.array(at), near, 'its proof failed there: a way is cut') for at, near in v]
+          for k, v in L.get('banned', {}).items()}
+res = solver.solve(sp, L['things'], bodies, banned=banned)
 out = dict(search=res['search'], faces={f.label: f.to_json() for f in sp.survey.faces}, things=[
     dict(id=r['id'], result=r['result'], codes=[w.code for w in r['reasons']], text=[w.text for w in r['reasons']],
          at=None if r['pose'] is None else [round(float(v), 3) for v in r['pose'].at],
@@ -27,9 +29,9 @@ out = dict(search=res['search'], faces={f.label: f.to_json() for f in sp.survey.
 """
 
 
-def run(tmp_path, things, shell=None, pieces=None, shapes=None, checks=None):
+def run(tmp_path, things, shell=None, pieces=None, shapes=None, checks=None, banned=None):
     arrays = {"shell": room(6.0, 5.0) if shell is None else shell,
-              "layout": np.array(json.dumps({"things": things, "checks": checks or {}}))}
+              "layout": np.array(json.dumps({"things": things, "checks": checks or {}, "banned": banned or {}}))}
     arrays.update({"piece:" + k: v for k, v in (pieces or {}).items()})
     arrays.update({"shape:" + k: v for k, v in (shapes or {}).items()})
     res = kit_eval(tmp_path, CODE, **arrays)
@@ -121,3 +123,19 @@ def test_a_thing_is_placed_by_a_piece_that_already_stands_and_never_through_one(
     assert abs(by["bowl"]["at"][2] - 0.753) < 0.004 and by["stool"]["box"][1][0] <= -0.7 + 0.01, (by["bowl"], by["stool"])
     r = by["rack"]["box"]
     assert r[1][0] <= -0.5 + 0.006 or r[0][0] >= 0.5 - 0.006, r   # beside the old cupboard, never in it
+
+
+@needs_kit
+def test_a_place_the_proof_refused_is_not_taken_again(tmp_path):
+    # the proof (the room's judge, the kit's walking check) refuses a thing where it stood; solved again, the thing
+    # and what is set by it stand elsewhere on the same wall, and where no other place is, the proof's words are told
+    things = [{"id": "chest", "extent": [1.0, 0.6, 0.5], "walls": {"n": 0}, "near": "arrival"},
+              {"id": "stool", "extent": [0.4, 0.4, 0.45], "at": {"of": "chest", "side": "e"}}]
+    _, first = run(tmp_path, things)
+    at = first["chest"]["at"]
+    _, by = run(tmp_path, things, banned={"chest": [(at, 0.5)]})
+    assert by["chest"]["result"] == "PLACED" and 0.5 < abs(by["chest"]["at"][0] - at[0]) < 0.62, by["chest"]
+    assert abs(by["chest"]["box"][1][1] - 2.5) < 0.006   # still flush to its wall
+    assert abs(by["stool"]["box"][0][0] - by["chest"]["box"][1][0]) < 0.01, by["stool"]
+    _, by = run(tmp_path, things, banned={"chest": [(at, 9.0)]})
+    assert by["chest"]["result"] == "UNSATISFIED" and "its proof failed there: a way is cut" in by["chest"]["text"][-1]
