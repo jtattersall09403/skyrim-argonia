@@ -1,0 +1,130 @@
+{
+ "save_id": "agent-20261220T083541",
+ "place_id": "gideon",
+ "name": "vary",
+ "at": "2026-12-20T08:35:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home37",
+   "id": "gideon.LOOK134BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -240.0,
+     40.0,
+     9.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -240.0,
+     40.0,
+     9.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:35:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home37",
+   "id": "gideon.LOOK134BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -240.0,
+     40.0,
+     9.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -208.0,
+     40.0,
+     27.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T08:35:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home38",
+   "id": "gideon.LOOK139BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK139BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "furniture",
+    "pos": [
+     -240.0,
+     40.0,
+     0.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an eel dealer's rough Argonian tally table and stool, not an Imperial table",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02136C"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T08:35:41Z"
+  }
+ ]
+}

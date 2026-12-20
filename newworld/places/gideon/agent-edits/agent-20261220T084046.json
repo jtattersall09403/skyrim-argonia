@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261220T084046",
+ "place_id": "gideon",
+ "name": "vary",
+ "at": "2026-12-20T08:40:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home37",
+   "id": "gideon.LOOK138BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK138BQPLACE",
+    "base": "King of the Murkmire.esp:0AD638",
+    "kind": "armor",
+    "pos": [
+     -230.0,
+     50.0,
+     66.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a pair of sandals he is mending, Uta-Meeh, cobbler of the east wall (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:40:46Z"
+  }
+ ]
+}

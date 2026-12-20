@@ -1,0 +1,465 @@
+{
+ "save_id": "agent-20261220T083104",
+ "place_id": "gideon",
+ "name": "varied",
+ "at": "2026-12-20T08:31:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK125BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK125BQPLACE",
+    "base": "Skyrim.esm:02136C",
+    "kind": "furniture",
+    "pos": [
+     -240.0,
+     40.0,
+     0.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his table, Faendir, road courier (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK126BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK126BQPLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     -235.32,
+     -48.54,
+     -6.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his chair, Faendir, road courier (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home23",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK188BQPLACE",
+    "base": "Skyrim.esm:021374",
+    "kind": "furniture",
+    "pos": [
+     -245.46,
+     12.54,
+     0.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a courier keeps no writing table: he packs on the floor and sits on a bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home38",
+   "id": "gideon.LOOK139BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02136C",
+    "pos": [
+     -240.0,
+     40.0,
+     0.99
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his tally table, Tavius Sharp-Tooth, quay eel dealer (design row)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAC6",
+    "pos": [
+     -240.0,
+     40.0,
+     0.99
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an eel dealer's rough Argonian tally table and stool, not an Imperial table",
+    "swapped_from": "Skyrim.esm:02136C"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home38",
+   "id": "gideon.LOOK140BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:021375",
+    "pos": [
+     -240.0,
+     -25.0,
+     0.83
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his chair, Tavius Sharp-Tooth, quay eel dealer (design row)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAD5",
+    "pos": [
+     -240.0,
+     -25.0,
+     -6.25
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an eel dealer's rough Argonian tally table and stool, not an Imperial table",
+    "swapped_from": "Skyrim.esm:021375"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home37",
+   "id": "gideon.LOOK134BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02136C",
+    "pos": [
+     -240.0,
+     40.0,
+     4.82
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his cobbler's bench by the kit's stool and leatherwork spot, Uta-Meeh, cobbler of the east wall (design row)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAC6",
+    "pos": [
+     -240.0,
+     40.0,
+     9.64
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cobbler's rough work table",
+    "swapped_from": "Skyrim.esm:02136C"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home26",
+   "id": "gideon.LOOK166BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02136C",
+    "pos": [
+     -211.77,
+     62.34,
+     0.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his sorting table, Vibius Tsaxi, seed sorter of the garden ward (design row)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAC6",
+    "pos": [
+     -211.77,
+     62.34,
+     12.48
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a seed sorter's rough table and stool",
+    "swapped_from": "Skyrim.esm:02136C"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home26",
+   "id": "gideon.LOOK167BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:021375",
+    "pos": [
+     -193.33,
+     -24.96,
+     -3.28
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his chair, Vibius Tsaxi, seed sorter of the garden ward (design row)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAD5",
+    "pos": [
+     -193.33,
+     -24.96,
+     -0.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a seed sorter's rough table and stool",
+    "swapped_from": "Skyrim.esm:021375"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home34",
+   "id": "gideon.LOOK183BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02136C",
+    "pos": [
+     -211.77,
+     62.34,
+     0.66
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her weaving table by the kit's stool, Neeta Kur, herb-basket weaver (design row)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAC6",
+    "pos": [
+     -211.77,
+     62.34,
+     12.69
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket weaver's rough work table",
+    "swapped_from": "Skyrim.esm:02136C"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home21",
+   "id": "gideon.LOOK160BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02136C",
+    "pos": [
+     -211.77,
+     62.34,
+     0.79
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his kneading table, Pullus Deeh, arcade baker, at the kit's baking station (design row)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAC6",
+    "pos": [
+     -211.77,
+     62.34,
+     41.56
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a baker's rough kneading table",
+    "swapped_from": "Skyrim.esm:02136C"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home19",
+   "id": "gideon.LOOK154BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK154BQPLACE",
+    "base": "Skyrim.esm:02136C",
+    "kind": "furniture",
+    "pos": [
+     -211.77,
+     62.34,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her table, Ysolde Marrec, the temple's bard and singer (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home19",
+   "id": "gideon.LOOK155BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK155BQPLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     -200.0,
+     -5.0,
+     0.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her chair, Ysolde Marrec, the temple's bard and singer (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-20T08:31:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home19",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK189BQPLACE",
+    "base": "Skyrim.esm:021374",
+    "kind": "furniture",
+    "pos": [
+     -212.0,
+     62.0,
+     0.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bard keeps no table: a bench to sit and play",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-20T08:31:04Z"
+  }
+ ]
+}

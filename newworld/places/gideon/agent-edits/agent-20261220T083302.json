@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261220T083302",
+ "place_id": "gideon",
+ "name": "the rough table stood on the floor",
+ "at": "2026-12-20T08:33:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home34",
+   "id": "gideon.LOOK183BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -211.77,
+     62.34,
+     12.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -211.77,
+     62.34,
+     28.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:33:02Z"
+  }
+ ]
+}
