@@ -155,8 +155,15 @@ def light_of(plan: str, lines: list[str], fittings: list[str] = ()) -> str:
     light section, the held pieces and the room's fittings; or dark, and why, where the plan says nobody tends a
     flame."""
     said = _section(plan, "light")
-    if said and any(w in said.lower() for w in DARK):
+    # a space is dark only where its light section names nothing burning: "the brazier burns ... the bypass is
+    # dark" is a lit space with one dark part, and its own words are the light (2026-12-20: such a cellar's prompt
+    # said "dark" and its fires went unasked)
+    burning = bool(said) and re.search(r"\b(burns?|burning|lit|alight|aflame)\b", re.sub(r"\bunlit\b", "", said.lower()))
+    if said and any(w in said.lower() for w in DARK) and not burning:
         return f"dark: {notes_out(said).rstrip('. ')}. Only what the image's own openings let in."
+    if said and burning:
+        return (f"{notes_out(said).rstrip('. ')}. Every fire and lamp named burning is lit, with its flame showing. "
+                "Wood, pots and tools that belong to a fire stand beside it or hang over it, never in its mouth.")
     words = " ".join([without_lacks(plan).lower(), *(ln.lower() for ln in lines), *(f.lower() for f in fittings)])
     def said(w: str) -> bool:   # a whole word, its plural too: "oven" is not in "woven"
         return re.search(rf"\b{w}e?s?\b", words) is not None

@@ -38,8 +38,10 @@ Checks (last): refresh sw-place18 24/26 (land: seams against the neighbours' old
   in the lane plugin), lanecheck PASS, make land green. 16 promises green (p12 tower-top loot).
 MN06 build: tally and chest settled to 173/200: QuestForm.Seat's Surfaces finds only the kit rooms' roof tops, not
   their floors (section: floor -73 under both spots). Questform lane's reader, not the spots.
-Rooms: WatchCellar and the lantern floor are to be mended through the interiors loop (whole-place plan, studies);
-  not before the lead says the loop is proven.
-Blocked: the refresh build stops at the group navmesh (main's world file places refs its refs shards lack); main's
-  world run cures it. Owed after it: reach along the pier past the landed goods; the wildlife check.
-Next: shared-edge seams cure when Gideon and Giovesse take their rows; then the walk.
+2026-12-20 (c23b3c9bd): no plant deep in water (7 to the shallows, 16 removed, p16 63); pier walkable to Marus's
+  post (reach yes 72 m, no squeeze); seam dressing out of walks, stair mouths and door ground.
+Draft check: this place's findings 0; left are main's (land tears in Gideon's and Giovesse's cells, Giovesse's
+  levelled sack, world-file links): ~/.argonia/state/main-findings-not-south-watch.md.
+Rooms: whole-place plan, room plans, held list, studies (Hall, Piers, Cache) and layouts as relations (cellar 44
+  things, lantern floor 6) in ~/.argonia/state/southwatch-room-plans/. Not placed. `layout check` of the cellar
+  refuses 39 of 44: its floor survey covers only 4 x 4 m round the ladder (plan.png); placing tool's to cure.

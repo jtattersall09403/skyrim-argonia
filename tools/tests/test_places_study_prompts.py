@@ -29,6 +29,14 @@ def test_a_dark_place_says_dark():
     assert "Light: dark" in study.prompts(plan, HELD, "a hold")["full"]
 
 
+def test_a_lit_space_with_a_dark_part_is_lit_by_its_own_words():
+    """2026-12-20: a cellar whose braziers burn and whose bypass is dark was studied as dark."""
+    plan = ("# Cellar\n## In plain words\nA store.\n## Light\nBoth iron fire baskets burn, the brazier burns. The bypass "
+            "is dark: nobody goes there. The old candle is out.\n")
+    full = study.prompts(plan, HELD, "a cellar")["full"]
+    assert "Light: dark" not in full and "the brazier burns" in full and "flame showing" in full
+
+
 def test_every_prompt_carries_the_place_its_users_and_mood():
     plan = ("# Gate\n## In plain words\nThe grand stair up to the ducal gate.\n"
             "## The whole place\nA ruined Imperial castle, haunted; its ward belongs to the dead.\n"
