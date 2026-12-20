@@ -59,8 +59,8 @@ def group(pid: str, places: Path, ring: int) -> list[str]:
     `pid` among them; [] when `pid` is not a kit place or stands alone."""
     if not is_kit(places / pid):
         return []
-    kits = {p.parent.name: place_cells(p.parent) for p in sorted(places.glob("*/place.json"))
-            if "@" not in p.parent.name and is_kit(p.parent)}
+    from tools.places import variant
+    kits = {q: place_cells(places / q) for q in variant.game_places(places) if is_kit(places / q)}
     near = lambda a, b: any(max(abs(x - u), abs(y - v)) <= ring for x, y in kits[a] for u, v in kits[b])
     got, todo = {pid}, [pid]
     while todo:
