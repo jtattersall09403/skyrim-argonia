@@ -1197,3 +1197,4 @@
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "afb1990c3: Placing in a room finds the free pose first, as the owner's city kit does: room strokes write the finder's pose (kit spo", "at": "2026-12-20T09:55:53Z"}
 {"item": "ask:i131-45:landed", "state": "done", "evidence": "5d06a160a", "at": "2026-12-20T10:05:22Z"}
 {"item": "ask:i131-46:landed", "state": "done", "evidence": "5d06a160a", "at": "2026-12-20T10:05:22Z"}
+{"item": "ask:i131-41", "state": "start", "by": "encounters agent ad692456549e167a7", "evidence": "encounters agent ad692456549e167a7", "at": "2026-12-20T10:30:28Z"}
