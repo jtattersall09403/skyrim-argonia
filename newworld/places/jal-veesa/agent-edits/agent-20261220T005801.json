@@ -1,0 +1,184 @@
+{
+ "save_id": "agent-20261220T005801",
+ "place_id": "jal-veesa",
+ "name": "signs: the elders' banner set (rod, cloth, two ties) moved 7 south so the rod's back lets into the hut's wall it was 6 off; the cloth and ties moved with --force past the cut guard, which read the tree FA36 400 units away as 895 deep",
+ "at": "2026-12-20T00:58:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83820.0,
+     173470.7,
+     1305.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.536,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.547KQNCSANA2V5E1EFAVBH64YD"
+    }
+   },
+   "after": {
+    "pos": [
+     -83820.0,
+     173463.7,
+     1305.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.536,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.547KQNCSANA2V5E1EFAVBH64YD"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T00:58:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSTIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83796.61,
+     173478.88,
+     1311.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.253,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83796.61,
+     173471.88,
+     1311.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.253,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T00:58:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83820.0,
+     173474.29,
+     1304.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83820.0,
+     173467.29,
+     1304.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T00:58:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSTIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83843.39,
+     173478.88,
+     1311.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.253,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83843.39,
+     173471.88,
+     1311.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.253,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T00:58:01Z"
+  }
+ ]
+}
