@@ -5,7 +5,8 @@ against the room's triangles), measured as `interiors check` measures it, from t
 
 - a floater: a thing of ours with no surface under its foot that holds it (interiors.check_space `floaters`);
 - a bleeder: a thing of ours cut into another piece, the room's own shell among them (a chest sunk into the bench the
-  kit built into the hut), deeper than contact (interiors.bleeders).
+  kit built into the hut), deeper than contact (interiors.bleeders);
+- furniture a person cannot use: its use space taken, no way in, or its feet not held (use_space.faults).
 
 Ours: the room's rows the hand placed, moved or swapped (interiors.hand_made), never the kit's own pieces (`kit`
 rows: the owner's city kit placed them as built) and never a source room's own arrangement. The cure is the room's
@@ -31,6 +32,11 @@ def room_faults(place_id: str, space: str, places: Path | None = None) -> list[s
     out += [f"{b['id']} ({b.get('edid')}) cuts {b['depth']:.0f} units into {b['into']} ({b.get('into_edid')}) in room "
             f"{space}: settle it (python -m tools.places interiors {place_id} settle --space {space} --ids {b['id']})"
             for b in r["bleeders"]]
+    from tools.places import use_space
+    out += [f"{p['id']} ({p.get('edid')}) in room {space} cannot be used: {u}: place it again "
+            f"(python -m tools.places interiors {place_id} settle --space {space} --ids {p['id']})"
+            for p in sc.pieces if p["id"] in mine and p.get("kind") == "furniture"
+            for u in use_space.faults(p, sc.pieces)]
     return out
 
 

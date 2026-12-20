@@ -1,0 +1,84 @@
+"""Furniture a person uses keeps its use space, a way in and its feet held (tools/places/use_space.py).
+
+The real test reads Gideon's Home23 room shell and the bed the stills showed with a timber through it (the pose of
+2026-12-20, 73c6d59e5) from the local game data at run time; it is skipped where that data is absent (nothing
+converted is committed)."""
+import numpy as np
+import pytest
+
+from tools.places import settle, shape, use_space, xform
+
+SHELL = "Argonia/Gideon/ARGGidHome23.nif"
+BEDM = "clutter/upperclass/upperbedsingle01.nif"
+POSE = [[0.0, 1.0, 0.0, -219.66], [-1.0, 0.0, 0.0, -68.95], [0.0, 0.0, 1.0, 237.97], [0.0, 0.0, 0.0, 1.0]]
+
+
+@pytest.fixture
+def real():
+    was = shape.REAL
+    shape.REAL = True
+    yield
+    shape.REAL = was
+
+
+def _box(p):
+    P = np.asarray(shape.model(p["model"]).P, float)
+    return p | {"lo": P.min(0).tolist(), "hi": P.max(0).tolist()}
+
+
+def test_home23_bed_with_a_timber_through_it_is_caught(real):
+    try:
+        ok = len(shape.model(SHELL).P) and len(shape.model(BEDM).P) and use_space.markers(BEDM)
+    except Exception:  # noqa: BLE001 - no local game data on this machine
+        ok = False
+    if not ok:
+        pytest.skip("the game's meshes are not on this machine")
+    shell = _box({"id": "shell", "model": SHELL, "kind": "static", "m": np.eye(4).tolist()})
+    bed = _box({"id": "bed", "model": BEDM, "kind": "furniture", "m": POSE})
+    assert settle.cut(bed, [shell])[0] > 12        # the stroke's cut (0 before 897ca00b3)
+    assert use_space.use_space(bed, [shell])[0] > 12
+    assert any("sleeping place" in f for f in use_space.faults(bed, [shell]))
+
+
+def _reg(name, boxes, kind="static"):
+    t = np.concatenate([np.asarray(shape.box_tris(lo, hi), float).reshape(-1, 3, 3) for lo, hi in boxes])
+    shape.register(name, t.reshape(-1, 3), np.arange(len(t) * 3).reshape(-1, 3))
+    return _box({"id": name, "model": name, "kind": kind, "m": xform.matrix([0, 0, 0], [0, 0, 0], 1.0)})
+
+
+def _bed(name):
+    # a bed 100 wide (x) and 200 long (y), mattress top at 40, sleep marker entered from both long sides
+    b = _reg(name, [([-50, -100, 0], [50, 100, 40])], "furniture")
+    use_space.register(name, [(0.0, 0.0, 40.0, 0.0, use_space.SLEEP, 4 | 8)])
+    return b
+
+
+FLOOR = ([-400, -400, -10], [400, 400, 0])
+
+
+def test_a_wall_over_the_mattress_takes_the_sleepers_place():
+    bed = _bed("test/use/bed1.nif")
+    room = _reg("test/use/room1.nif", [FLOOR, ([25, -400, 0], [40, 400, 300])])    # a wall 25 into the bed
+    assert use_space.use_space(bed, [room])[0] > use_space.DEPTH
+    assert use_space.faults(bed, [room])
+
+
+def test_a_wall_touching_the_beds_side_is_contact():
+    bed = _bed("test/use/bed2.nif")
+    room = _reg("test/use/room2.nif", [FLOOR, ([45, -400, 0], [60, 400, 300])])    # its face 5 inside the bounds
+    assert use_space.use_space(bed, [room])[0] <= use_space.DEPTH
+    assert use_space.faults(bed, [room]) == []
+
+
+def test_a_bed_boxed_in_on_both_entry_sides_has_no_way_in():
+    bed = _bed("test/use/bed3.nif")
+    room = _reg("test/use/room3.nif", [FLOOR, ([52, -400, 0], [70, 400, 300]), ([-70, -400, 0], [-52, 400, 300])])
+    assert not any(e["clear"] for e in use_space.entries(bed, [room]))
+    assert any("no way in" in f for f in use_space.faults(bed, [room]))
+
+
+def test_a_bed_hung_half_off_a_platform_is_not_held():
+    bed = _bed("test/use/bed4.nif")
+    room = _reg("test/use/room4.nif", [([-400, -400, -10], [400, 0, 0])])       # the platform ends under its middle
+    assert use_space.held(bed, [room]) < use_space.HELD
+    assert any("feet" in f for f in use_space.faults(bed, [room]))

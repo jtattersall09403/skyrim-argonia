@@ -108,6 +108,10 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    on, then `python -m tools.places reach <place> --space <room>` from the door to each bed. The interiors check's `blocking` names furniture at a stair's head or foot, a doorway or
    an arrival (each with its distance in units and metres), and a bed standing free of every wall; each is moved
    until the check is quiet.
+   Every bed, bedroll, chair and bench is set where a person can use it: its use space clear (a bed's mattress with
+   nothing of the room standing over it), one way in from a side its markers allow, out of a door's swing, and its
+   feet on the floor or platform all along, never half off an edge (`place-look`, Placing a thing, says how the verb
+   judges it); the rooms rule names each one that fails, and it is placed again in the room, never forced.
 9. **Settle the seats** of the whole room once its pieces are in (`place-look`, Settling a room).
 10. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
    floater, every hard thing cut into another or into a wall, every piece of ours whose real triangles pass through

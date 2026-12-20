@@ -135,6 +135,13 @@ real triangles at the moment it is placed, never by a typed or copied height.
    - in a room, each loose thing is settled (`settle`: onto the surface truly under its mesh, the least way out of a
      wall or neighbour it cuts, its heading kept) and the answer's `_seated` says how far it went; a thing settle
      cannot seat is refused with why, and is moved by hand or given another spot or base;
+   - furniture a person uses (a bed, a bedroll, a chair, a bench) is also judged for use (`use_space`, from the
+     furniture markers in its own mesh): its **use space**, a bed's plan inset 12 along its length from the mattress
+     top (the sleep marker's height) to 40 above it, holds nothing of the room or another piece deeper than 12 inside
+     the plan (a wall face against its side or head is contact); at least one entry side its markers allow has
+     standing room and no door's leaf sweeps it; and its feet stand on something over 95% of their plan. A piece that
+     fails is left and named (`cannot be used: ...`): give it another spot in the room, turned to the spot's long
+     side, never forced; chairs and benches get the way in and the feet, since a chair stands pushed under its table;
    - outdoors, its seat rule sets its height on the ground or deck under it (`place-site`, `--above`, `--on`), and a
      piece of furniture, a container or clutter that cuts a hard neighbour deeper than contact is refused;
    - `--force` writes a stroke as typed, only for a thing let in or hung by design that the tests cannot tell (a

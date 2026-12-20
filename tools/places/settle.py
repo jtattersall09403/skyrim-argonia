@@ -403,8 +403,11 @@ def settle(pieces: list[dict], ids: list[str], held: dict[str, str] | None = Non
             said.append(f"moved {math.hypot(dx, dy):.1f} out of {by} (cut {depth:.1f})")
         now[i] = q
         moved = abs(dx) + abs(dy) + abs(dz) > 0
-        out.append(row | {"dx": round(dx, 2), "dy": round(dy, 2), "dz": round(dz, 2), "on": on, "left": False,
-                          "did": "; ".join(said) if moved else f"already seated on {on}"})
+        from tools.places import use_space
+        use = use_space.faults(q, list(now.values()))   # furniture a person uses: its use space, a way in, its feet
+        out.append(row | {"dx": round(dx, 2), "dy": round(dy, 2), "dz": round(dz, 2), "on": on, "left": bool(use),
+                          "did": "; ".join(said + [f"cannot be used: {u}" for u in use]) if moved or use
+                          else f"already seated on {on}"})
     rank = {i: n for n, i in enumerate(ids)}
     return sorted(out, key=lambda r: rank.get(r["id"], 0))
 
