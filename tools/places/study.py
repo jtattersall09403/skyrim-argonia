@@ -128,7 +128,7 @@ def light_of(plan: str, lines: list[str], fittings: list[str] = ()) -> str:
     flame."""
     said = _section(plan, "light")
     if said and any(w in said.lower() for w in DARK):
-        return f"dark: {notes_out(said)}. Only what the image's own openings let in."
+        return f"dark: {notes_out(said).rstrip('. ')}. Only what the image's own openings let in."
     words = " ".join([plan.lower(), *(ln.lower() for ln in lines), *(f.lower() for f in fittings)])
     out = [f"a fire burning in the {f}" for f in FIRES if f in words]
     out += [f"every {lamp} lit" for lamp in LAMPS if lamp in words]
