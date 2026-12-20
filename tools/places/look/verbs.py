@@ -163,6 +163,17 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
         own = maker_spots.matching(got, thing or {})
         return {"place": place, "space": space, "role": maker_spots.role_of(thing or {}),
                 "spots": own or maker_spots.learnt(sc, thing or {})[:12]}
+    if verb == "walls":   # in <room> walls [--height H] [--z Z]: the free runs along the room's walls (freespace)
+        from tools.places import freespace
+        _, o_ = _opts(list(args), {"height": True, "z": True})
+        sc = d.scene(place, sess["strokes"], space)
+        z = float(o_.get("z") or 0.0)
+        f = sc.ground.height_below(0.0, 0.0, z) if hasattr(sc.ground, "height_below") else None
+        level = z if f is None or abs(f - z) > 16.0 else f
+        fr = freespace.Room(sc.pieces, level)
+        return {"place": place, "space": space, "level": round(level, 1),
+                "runs": freespace.wall_runs(fr, sc.pieces, float(o_.get("height") or 150.0),
+                                            walked=lambda x, y: sc.ground.height_below(x, y, level) is not None)}
     if verb == "view":   # in <room> view <Name> | <eye x,y,z>:<target x,y,z> [--empty]: a room's judging view
         from tools.places import kit_intake
         rd = kit_intake.room_dir(place, space) if space != "exterior" else None

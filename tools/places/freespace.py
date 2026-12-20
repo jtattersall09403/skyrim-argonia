@@ -169,3 +169,49 @@ def backed(room: Room, thing: Thing, x: float, y: float, yaw: float, gap: float 
         if hit is not None and float(hit.mean()) >= share:
             return True
     return False
+
+
+def wall_runs(room: Room, pieces: list[dict], height: float = 150.0, min_len: float = 24.0, walked=None) -> list[dict]:
+    """The free runs along the room's walls at its floor: plan cells with no solid under `height`, on floor, beside a
+    cell solid from low down (a wall, a stair's side, a standing piece). Each run: its middle, length, the side its wall is on
+    (+x east, -x west, +y north, -y south), the clear height over it, and the nearest pieces at its two ends (what stops it)."""
+    from scipy import ndimage
+    wall = room.low < room.floor + 60.0
+    clear = np.where(np.isfinite(room.low), room.low - room.floor, 1e9)
+    free = (clear > height) & np.isfinite(room.ground)
+    named = [(p["id"], p.get("edid") or "", np.asarray(p["m"], float)[:2, 3]) for p in pieces
+             if p.get("m") is not None and p.get("kind") not in SKIP]
+
+    def near(e):
+        d = [(float(np.hypot(*(q - e))), i, ed) for i, ed, q in named]
+        d = [x for x in d if x[0] < 120.0]
+        return f"{min(d)[1]} ({min(d)[2]})" if d else "the room's own shell"
+    out = []
+    # one wall face at a time: the free cells with solid just past them on one side (+x, -x, +y, -y), each run straight
+    for (di, dj), face in (((1, 0), 0.0), ((-1, 0), 180.0), ((0, 1), 90.0), ((0, -1), 270.0)):
+        nb = np.zeros_like(wall)
+        for k in (1, 2):   # the wall within two cells
+            sh = np.roll(wall, (-di * k, -dj * k), axis=(0, 1))
+            nb |= sh
+        edge = free & nb
+        lab, n = ndimage.label(edge, structure=np.ones((3, 3), bool))
+        for k in range(1, n + 1):
+            ij = np.argwhere(lab == k)
+            xy = room.lo + (ij + 0.5) * CELL
+            along = 1 if di else 0          # a wall on +-x runs along y
+            t = xy[:, along]
+            length = float(t.max() - t.min()) + CELL
+            if length < min_len:
+                continue
+            c = xy.mean(0)
+            if walked is not None and sum(walked(float(x), float(y)) for x, y in xy[::max(1, len(xy) // 8)]) \
+                    < 0.5 * len(xy[::max(1, len(xy) // 8)]):
+                continue   # off the room's walked floor: past its walls, under its eaves
+            a, b = xy[np.argmin(t)], xy[np.argmax(t)]
+            h = float(np.min(np.minimum(clear[ij[:, 0], ij[:, 1]], 1e4)))
+            out.append({"middle": [round(float(c[0])), round(float(c[1]))], "length": round(length),
+                        "wall_at": {0.0: "+x (east)", 180.0: "-x (west)", 90.0: "+y (north)", 270.0: "-y (south)"}[face],
+                        "clear_height": None if h >= 1e4 else round(h),
+                        "from": [round(float(v)) for v in a], "to": [round(float(v)) for v in b],
+                        "stopped_by": [near(a), near(b)]})
+    return sorted(out, key=lambda r: -r["length"])
