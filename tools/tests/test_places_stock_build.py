@@ -350,3 +350,15 @@ def test_a_door_locked_by_hand_gets_one_key_a_copy_with_each_keeper():
     assert problems and "key holders" in problems[0]
     _out, _d, _people, problems = _door(key={"name": "K", "person": "t.head"})
     assert problems and "no lock" in problems[0]
+
+
+def test_a_locked_chest_is_owned_unless_a_loot_promise_names_it():
+    """Only bodies, the wild and the ruined are nobody's (place-stock): a locked chest of nobody in a friendly place
+    fails, the boss chest a loot promise (`boss-chest`) is delivered by passes."""
+    X = copy.deepcopy(SF.stock())
+    X["containers"][0].update(owner_household=None, security="S3")
+    X["built"]["containers"][("house", "X.esm:000009")].update(owner=None)
+    assert [b for b in verify.check_stock({"stock": X, "plan": {"refs": []}}) if "but nobody's" in b]
+    X["deliveries"].append({"give_seq": 0, "kind": "boss-chest", "detail": "", "status": "delivered", "by": "container",
+                            "person": None, "ref": "X.esm:000009", "why": "the gaoler's chest"})
+    assert not [b for b in verify.check_stock({"stock": X, "plan": {"refs": []}}) if "but nobody's" in b]

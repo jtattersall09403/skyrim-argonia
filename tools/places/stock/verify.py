@@ -237,6 +237,7 @@ def check_stock(ctx) -> list[str]:
     bad: list[str] = []
     B, R = X["built"], X["tier_rank"]
     rows = {(c["space"], c["ref"]): c for c in X["containers"]}
+    loot = {d["ref"] for d in X.get("deliveries", []) if d.get("kind") == "boss-chest" and d.get("by") == "container"}
     unique_items = {u["item"] for u in X["unique"] if u["place"] == X["pid"]}
     top = R[X["ceiling"]]
 
@@ -274,7 +275,8 @@ def check_stock(ctx) -> list[str]:
         fk, who = _owner_want(X, row["owner_person"], row["owner_household"], row["owner_faction"])
         if (b["owner"] or None) != fk:
             bad.append(f"owner: {holder}: built owner {b['owner'] or 'none'}, its row's {who} ({fk})")
-        if fk is None and row["security"] != "S0" and not X.get("hostile"):   # a hostile place's loot is no one's
+        if fk is None and row["security"] != "S0" and not X.get("hostile") and key[1] not in loot:
+            # a hostile place's loot is no one's, and so is a boss chest a loot promise names (a ruin's store)
             bad.append(f"owner: {holder}: {row['security']} but nobody's (only S0 things and the wild are unowned)")
         if (X.get("exceptions") or {}).get(key):
             continue       # the owner's own call on this container: its tier and value stand as he asked
