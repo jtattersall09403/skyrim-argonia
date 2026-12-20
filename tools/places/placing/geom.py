@@ -88,3 +88,24 @@ def gaps(values: np.ndarray, gap: float) -> np.ndarray:
     if len(values):
         g[order] = np.concatenate(([0], np.cumsum(np.diff(values[order]) > gap)))
     return g
+
+
+def tris_in_box(tri: np.ndarray, centre, half, yaw_deg: float = 0.0) -> int:
+    """How many triangles reach into a box (its middle, its half sizes, its turn about the upright axis): the
+    separating-axis test the owner's city kit uses (review/clearance.triangles), either winding."""
+    if not len(tri):
+        return 0
+    a = math.radians(yaw_deg)
+    R = np.array([[math.cos(a), -math.sin(a), 0.0], [math.sin(a), math.cos(a), 0.0], [0.0, 0.0, 1.0]])
+    t = (np.asarray(tri, float) - np.asarray(centre, float)) @ R
+    r = np.asarray(half, float)
+    mask = ((t.min(1) <= r) & (t.max(1) >= -r)).all(1)
+    if mask.any():
+        v = t[mask]
+        e = np.roll(v, 1, axis=1) - v
+        axes = np.concatenate((np.cross(e[:, :, None, :], np.eye(3)[None, None, :, :]).reshape(len(v), 9, 3),
+                               np.cross(e[:, 0], e[:, 1])[:, None, :]), axis=1)
+        span = np.abs(axes) @ r
+        q = v @ axes.transpose(0, 2, 1)
+        mask[mask] = ((q.min(1) <= span) & (q.max(1) >= -span)).all(1)
+    return int(mask.sum())
