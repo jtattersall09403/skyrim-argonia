@@ -1,0 +1,369 @@
+{
+ "save_id": "agent-20261220T123809",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "South Watch pier: the landed goods laid along the pier's edges, staggered, so the way along it stays open",
+ "at": "2026-12-20T12:38:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK003PNPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -233144.0,
+     -13976.0,
+     99.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    }
+   },
+   "after": {
+    "pos": [
+     -233144.0,
+     -13976.0,
+     99.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T12:38:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK003PNPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK003PNPLACE",
+    "base": "Skyrim.esm:07A60B",
+    "kind": "clutter",
+    "pos": [
+     -233144.0,
+     -13976.0,
+     99.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    },
+    "why": "tonight's landed goods at the pier's root, waiting to be carried up the flights to the hatch (the band's moon sugar and brandy run)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T12:38:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK008PNPLACE",
+    "base": "Skyrim.esm:07A60B",
+    "kind": "clutter",
+    "pos": [
+     -233290.0,
+     -13950.0,
+     99.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    },
+    "why": "tonight's landed goods: a long crate laid along the pier's north edge, clear of the way, waiting to be carried up to the hatch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T12:38:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK008PNPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK008PNPLACE",
+    "base": "Skyrim.esm:07A60B",
+    "kind": "clutter",
+    "pos": [
+     -233290.0,
+     -13950.0,
+     99.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    },
+    "why": "tonight's landed goods: a long crate laid along the pier's north edge, clear of the way, waiting to be carried up to the hatch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T12:38:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK009PNPLACE",
+    "base": "Skyrim.esm:07A60B",
+    "kind": "clutter",
+    "pos": [
+     -233300.0,
+     -13945.0,
+     99.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    },
+    "why": "tonight's landed goods: a long crate laid along the pier's north edge, clear of the way, waiting to be carried up to the hatch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T12:38:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK005PNPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -233198.0,
+     -13965.0,
+     80.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    }
+   },
+   "after": {
+    "pos": [
+     -233498.0,
+     -13960.0,
+     80.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T12:38:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK009PNPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -233300.0,
+     -13945.0,
+     99.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    }
+   },
+   "after": {
+    "pos": [
+     -233300.0,
+     -13945.0,
+     99.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T12:38:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK004PNPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -233208.0,
+     -14050.0,
+     105.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    }
+   },
+   "after": {
+    "pos": [
+     -233588.0,
+     -14050.0,
+     105.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T12:38:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK004PNPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -233588.0,
+     -14050.0,
+     105.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    }
+   },
+   "after": {
+    "pos": [
+     -233388.0,
+     -14050.0,
+     105.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T12:38:09Z"
+  }
+ ]
+}
