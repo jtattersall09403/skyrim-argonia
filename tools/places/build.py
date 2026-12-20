@@ -2160,7 +2160,7 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
     while True:
         box = (min(xs) - reach, min(ys) - reach, max(xs) + reach, max(ys) + reach)
         was = stitch.STACKED, meshes.PROFILE
-        stitch.STACKED = True  # decks and steps on a cell line: seams split and linked by height too (the world's off)
+        stitch.STACKED = True  # decks and steps on a cell line: seams split and linked by height too
         meshes.PROFILE = "NewWorld"  # the world's placed meshes are found by the new world's mod order
         try:
             res = nav.build(out, box, WORLD_DIR, run_check=False, objects=objects, heights=heights, polylines=polylines, land=land,

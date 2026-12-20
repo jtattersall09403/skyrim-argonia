@@ -95,7 +95,10 @@ bounded area:
   over it; the ground is read again whenever the world file, the job or the extractor changes). An eye still stood on a
   kit piece does not draw that piece: judge a kit road's surface and its joins from `--high`, its edges at eye height
   from beside it. Decks are marked `floor`: the
-  navmesh walks on their up-facing faces (`tools/navmesh/floors.py`) and never cuts round them. The stage's check
+  navmesh walks on their up-facing faces (`tools/navmesh/floors.py`) and never cuts round them. A deck or span
+  crosses cell lines at any slant: the stitch splits and links seam edges by height as well as plan (`stitch.STACKED`,
+  on for the world and the places), so a deck joins only the deck across the line, and the seam check counts an
+  overlap as a fault only on the same surface (within SEAM_DZ). The stage's check
   seats every piece again on the land's two triangulations. A change to a rule or a table here runs this stage, then
   `navmesh` and the world file.
 - the Imperial roads are the owner's city kit's own roadway, built route by route by the `road-kit` stage

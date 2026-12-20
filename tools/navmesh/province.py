@@ -315,7 +315,7 @@ def seam_audit(edges_by: dict) -> dict:
     for c, es in edges_by.items():
         for (side, key) in es:
             ax = 0 if side in "SN" else 1
-            by_side.setdefault((c, side), []).append((key[0][ax], key[1][ax], key))
+            by_side.setdefault((c, side), []).append((key[0][ax], key[1][ax], key, es[(side, key)][1:]))
     for (x, y), es in edges_by.items():
         for (side, key), (lk, z0, z1) in es.items():
             dx, dy = stitch.STEP[side]
@@ -335,7 +335,10 @@ def seam_audit(edges_by: dict) -> dict:
                 continue
             ax = 0 if side in "SN" else 1
             a, b = key[0][ax], key[1][ax]
-            if any(max(a, p) < min(b, q) for p, q, _ in by_side.get(((x + dx, y + dy), stitch.OPP[side]), ())):
+            # an overlap in plan on another surface (a deck over the water or ground at the seam) is no fault
+            lo, hi = min(z0, z1) - params.SEAM_DZ, max(z0, z1) + params.SEAM_DZ
+            if any(max(a, p) < min(b, q) and min(oz) <= hi and max(oz) >= lo
+                   for p, q, _, oz in by_side.get(((x + dx, y + dy), stitch.OPP[side]), ())):
                 unmatched += 1  # counted from both sides: each side's edge that the other does not share
                 if len(unm_at) < 10:
                     unm_at.append([x, y, side, [list(map(float, k)) for k in key], [z0, z1]])

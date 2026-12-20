@@ -43,11 +43,10 @@ NAVM_FIRST = 0x600000
 WATER, ROAD = 1, 2  # ArgoniaNav's area ids (63 is ground)
 EPS = 0.5  # units: a vertex this close to an open edge in plan lies on it
 MIN_PLAN_AREA = EPS * EPS / 2  # units^2: a split never makes a triangle smaller than this in plan
-# Stacked surfaces at a seam (a deck or step over ground on the cell line): split and link seam edges by height as
-# well as plan, so a neighbour's point is never snapped to a vertex of another surface at the same plan spot and two
-# edges with the same plan ends at different heights are both linked. Off for the world's build (its bytes stay as
-# deployed); the place layer (tools/places/build.py) turns it on for its navmesh window.
-STACKED = False
+# Stacked surfaces at a seam (a deck or step over ground or water on the cell line): split and link seam edges by
+# height as well as plan, so a neighbour's point is never snapped to a vertex of another surface at the same plan spot
+# and two edges with the same plan ends at different heights are each linked only to their own surface.
+STACKED = True
 
 
 def fid(local: int) -> int:
