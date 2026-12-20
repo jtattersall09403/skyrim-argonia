@@ -79,7 +79,7 @@ bounded area:
   either it stays painted (`bare` in the manifest); a road crosses water and wet ground only where some of the ground
   under the stretch lies under the water (a wet stretch standing all over the water is walked on the ground), on dock
   modules at one deck height laid only where the land lies under the deck, so each end module meets its bank at the
-  deck's height, or on one plank bridge whose two ends rest on dry banks and whose span crosses open water; the check
+  deck's height, or on one plank bridge whose two ends rest on dry banks and whose span crosses open water, its deck judged over its whole collision end to end and across (never only between its resting points), lifted where a bank reaches it so the top stands 0.2 m over the land; the check
   refuses a deck the land stands over and a bridge over dry land. Judge a stage's pieces in place by eye with
   `python -m tools.places look --world x,y [--refs <laid copy>] at x,y --stand x,y --face deg --eye --plain --clear`
   (the world file's ground and plants, less its own road pieces, with the stages' rows and the road-kit's patches drawn
