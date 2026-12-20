@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261220T054947",
+ "place_id": "giovesse",
+ "name": "Giovesse: seams dressed by the edge verb, second pass",
+ "at": "2026-12-20T05:49:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK2469DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -234997.01,
+     5765.07,
+     1244.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65655
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "an open wall foot: ferns, grass and low stones along the seam the seams check measures (owner: dress the seam along its full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T05:49:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK2472DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -232300.03,
+     4308.71,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.24819
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "an open wall foot: ferns, grass and low stones along the seam the seams check measures (owner: dress the seam along its full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T05:49:47Z"
+  }
+ ]
+}
