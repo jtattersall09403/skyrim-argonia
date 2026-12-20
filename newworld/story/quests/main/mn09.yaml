@@ -605,3 +605,18 @@ review:
     - facts.fact.mn09.question
     finding: The question is left open.
     answer: 'sourced: main-plot.md §3; owner-bar (a mystery keeps its question open)'
+rumours:
+- place: gideon
+  person: gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61
+  text: North of the city stands Eurydike, the old hall of the Kothringi knights. The Kothringi were a people of this
+    country who are long dead. The roof of the hall has fallen in. People in the city say that the dead knights walk its
+    barracks wing.
+- place: gideon
+  person: gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61
+  text: I hear that a party of the Unbound went up to Eurydike some days ago. What they want with the dead knights, I do
+    not know.
+- place: gideon
+  person: gideon.0V6CSWM5X5HMQX0A542143TC3Y
+  text: Some of the diggers who come before me have said that the Unbound were asking them the way to Eurydike. Eurydike
+    is a Kothringi ruin out in the mangroves. Kothringi knights once served in this city's Imperial garrison. Their
+    captain lies buried there. The diggers stay away from it. They say the dead knights still walk its barracks.

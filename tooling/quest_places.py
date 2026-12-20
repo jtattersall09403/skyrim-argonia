@@ -11,6 +11,9 @@ from __future__ import annotations
 
 import re
 import sys
+from pathlib import Path
+
+PLACES = Path("newworld/places")
 
 QUEST_FILES = re.compile(
     r"^newworld/places/(?P<place>[^/]+)/(quests\.jsonl|promises\.jsonl|people\.jsonl|states\.jsonl"
@@ -39,12 +42,14 @@ def placed_in(record: str) -> set[str]:
     return out
 
 
-def quest_places(paths) -> list[str]:
+def quest_places(paths, places: Path = PLACES) -> list[str]:
+    """A record's placement into a place with no draft yet (no place.json) counts for nothing: there is nothing of it to
+    build, and refresh cannot make it."""
     paths = [p.strip() for p in paths]
     found = {m["place"] for p in paths if (m := QUEST_FILES.match(p))}
     for p in paths:
         if QUEST_RECORD.match(p):
-            found |= placed_in(p)
+            found |= {pid for pid in placed_in(p) if (places / pid / "place.json").exists()}
     return sorted(found)
 
 

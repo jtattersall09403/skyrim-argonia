@@ -15,3 +15,13 @@ def test_only_files_a_quest_reads_make_a_place_count():
 
 def test_no_place_file_no_place():
     assert qp.quest_places(["tools/questform/compile.py"]) == []
+
+
+def test_a_record_placing_into_a_place_with_no_draft_counts_only_the_drafted_places(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    rec = Path("newworld/story/quests/main/mn99.yaml")
+    rec.parent.mkdir(parents=True)
+    rec.write_text("placements:\n- anchor: {place: drafted}\n- anchor: {place: undrafted-ruin}\n")
+    Path("newworld/places/drafted").mkdir(parents=True)
+    Path("newworld/places/drafted/place.json").write_text("{}")
+    assert qp.quest_places([str(rec)]) == ["drafted"]
