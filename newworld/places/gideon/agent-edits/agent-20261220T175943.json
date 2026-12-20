@@ -1,0 +1,2965 @@
+{
+ "save_id": "agent-20261220T175943",
+ "place_id": "gideon",
+ "name": "Home21 furnished by the layout method (place-interiors step 6), round 35: makers' arrangements by group, the old hand pieces stripped, hangings held back for the hang relation",
+ "at": "2026-12-20T17:59:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK013BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK013BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -207.44,
+     -152.24,
+     238.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home21 (kit_intake spots), for Pullus Deeh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK225BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK225BQPLACE",
+    "base": "Skyrim.esm:024CB9",
+    "kind": "clutter",
+    "pos": [
+     -166.0,
+     -109.0,
+     0.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the baker's work table, the kitchen table of Bethesda's poor Solitude homes, north of his prep spot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK226BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK226BQPLACE",
+    "base": "Skyrim.esm:02F239",
+    "kind": "clutter",
+    "pos": [
+     -260.0,
+     120.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his own table in the alcove beside the hearth, where he eats",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK227BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK227BQPLACE",
+    "base": "Skyrim.esm:02EC1C",
+    "kind": "furniture",
+    "pos": [
+     -244.0,
+     52.0,
+     -0.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his chair at his table, facing it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK228BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK228BQPLACE",
+    "base": "Skyrim.esm:02EC1C",
+    "kind": "furniture",
+    "pos": [
+     -206.0,
+     168.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the visitor's chair at the table's open side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK232BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK232BQPLACE",
+    "base": "Skyrim.esm:09AF19",
+    "kind": "container",
+    "pos": [
+     -258.0,
+     -48.0,
+     237.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his own small chest beside the bed, as Jala keeps hers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK233BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK233BQPLACE",
+    "base": "Skyrim.esm:0CE784",
+    "kind": "clutter",
+    "pos": [
+     160.0,
+     -171.0,
+     0.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an open shelf on the south wall east of the door: bowls, pots and bread to hand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK234BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK234BQPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     240.0,
+     134.0,
+     -2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a food barrel in the north-east store corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK235BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK235BQPLACE",
+    "base": "Skyrim.esm:097F54",
+    "kind": "container",
+    "pos": [
+     169.0,
+     160.0,
+     27.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a large sack of flour beside the barrel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK236BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK236BQPLACE",
+    "base": "Skyrim.esm:0DAE82",
+    "kind": "clutter",
+    "pos": [
+     319.4,
+     -50.6,
+     14.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a crate in the store corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK237BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK237BQPLACE",
+    "base": "Skyrim.esm:097F6C",
+    "kind": "container",
+    "pos": [
+     -60.0,
+     -24.0,
+     28.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a flour sack at the end of the work table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0DDB272CB7PLACE",
+    "base": "Skyrim.esm:024CB9",
+    "kind": "clutter",
+    "pos": [
+     153.99,
+     -71.7,
+     1.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYED28A79480PLACE",
+    "base": "HearthFires.esm:00353A",
+    "kind": "clutter",
+    "pos": [
+     144.44,
+     -85.98,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74199
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD5B460AEA5PLACE",
+    "base": "HearthFires.esm:011801",
+    "kind": "clutter",
+    "pos": [
+     173.34,
+     -78.46,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.51869
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD8E2AB36A8PLACE",
+    "base": "HearthFires.esm:011801",
+    "kind": "clutter",
+    "pos": [
+     191.41,
+     -77.84,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.24109
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB02B2F5670PLACE",
+    "base": "HearthFires.esm:011801",
+    "kind": "clutter",
+    "pos": [
+     174.2,
+     -93.71,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY04565FBC9CPLACE",
+    "base": "HearthFires.esm:011801",
+    "kind": "clutter",
+    "pos": [
+     190.57,
+     -93.91,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.63889
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY830FC9287DPLACE",
+    "base": "HearthFires.esm:011801",
+    "kind": "clutter",
+    "pos": [
+     175.26,
+     -108.97,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04209
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD528C8C04CPLACE",
+    "base": "HearthFires.esm:011801",
+    "kind": "clutter",
+    "pos": [
+     191.2,
+     -108.45,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45039
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2A54F4CDA6PLACE",
+    "base": "HearthFires.esm:00353C",
+    "kind": "clutter",
+    "pos": [
+     73.02,
+     -97.94,
+     67.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.15739
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1C14258A2EPLACE",
+    "base": "HearthFires.esm:003534",
+    "kind": "clutter",
+    "pos": [
+     67.91,
+     -76.7,
+     64.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.64079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA32AA55984PLACE",
+    "base": "Skyrim.esm:034CDF",
+    "kind": "clutter",
+    "pos": [
+     62.6,
+     -105.97,
+     67.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.08579
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus shapes and sets out the bake here, between the oven and the door, the loaves heaped for the eating house; the kit's own counter at the oven is his kneading place. A maker's bakery table (Lilmoth bakery), its Lilmoth table and crate given common Imperial town pieces: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE8C183F31EPLACE",
+    "base": "HearthFires.esm:003538",
+    "kind": "clutter",
+    "pos": [
+     222.03,
+     -71.96,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bag of flour at the oven end of the table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYADFF99DF55PLACE",
+    "base": "HearthFires.esm:003538",
+    "kind": "clutter",
+    "pos": [
+     234.79,
+     -94.63,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second bag leaning by it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY465D306F8DPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     107.24,
+     -94.63,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "today's loaves, a loose heap",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAF64A4967BPLACE",
+    "base": "Skyrim.esm:065C98",
+    "kind": "clutter",
+    "pos": [
+     111.49,
+     -75.05,
+     64.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "today's loaves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB067015C08PLACE",
+    "base": "HearthFires.esm:0009DB",
+    "kind": "clutter",
+    "pos": [
+     143.37,
+     -45.16,
+     67.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "two braided loaves set apart for Sabina Hissel's eating house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY319195FFDAPLACE",
+    "base": "HearthFires.esm:0009DB",
+    "kind": "clutter",
+    "pos": [
+     185.88,
+     -45.16,
+     67.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second braided loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8ED8FB50D1PLACE",
+    "base": "Journey to Baan Malur.esp:0573E2",
+    "kind": "container",
+    "pos": [
+     -297.47,
+     -137.83,
+     1.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's flour by the oven, as a maker set a barrel with its flat sacks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5A0979E6D6PLACE",
+    "base": "Skyrim.esm:097F6A",
+    "kind": "container",
+    "pos": [
+     -299.3,
+     -135.53,
+     86.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.71229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's flour by the oven, as a maker set a barrel with its flat sacks: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0113979F68PLACE",
+    "base": "Skyrim.esm:097F54",
+    "kind": "container",
+    "pos": [
+     -293.59,
+     -91.28,
+     29.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a full sack beside the barrel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY198B44213APLACE",
+    "base": "Skyrim.esm:0185B6",
+    "kind": "clutter",
+    "pos": [
+     -291.53,
+     176.93,
+     2.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "wood for the oven in the north-west corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4BA25279FBPLACE",
+    "base": "Skyrim.esm:02F239",
+    "kind": "clutter",
+    "pos": [
+     202.65,
+     158.04,
+     1.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCEA4133755PLACE",
+    "base": "Skyrim.esm:06D90F",
+    "kind": "furniture",
+    "pos": [
+     118.31,
+     160.14,
+     1.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one: stood as its maker stood it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY790D412549PLACE",
+    "base": "Skyrim.esm:06D911",
+    "kind": "furniture",
+    "pos": [
+     284.19,
+     154.54,
+     1.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one: stood as its maker stood it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY94EC1024C8PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     229.42,
+     155.29,
+     63.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5288
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4138F5BC9DPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     178.54,
+     154.55,
+     63.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFAFE68D3B6PLACE",
+    "base": "Skyrim.esm:0C56C4",
+    "kind": "clutter",
+    "pos": [
+     207.6,
+     185.54,
+     63.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7A514E98E8PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     203.38,
+     130.91,
+     63.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.625
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6E46FC733FPLACE",
+    "base": "Skyrim.esm:064B34",
+    "kind": "clutter",
+    "pos": [
+     202.74,
+     155.38,
+     63.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1486
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1ED0D8C0CEPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     225.61,
+     133.89,
+     63.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.7506
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFA44EDDAA5PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     181.26,
+     133.01,
+     63.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.0823
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY89B69750E7PLACE",
+    "base": "Skyrim.esm:03133C",
+    "kind": "clutter",
+    "pos": [
+     214.29,
+     174.08,
+     63.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.9394
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus eats here by the north window, clear of the work; a maker's table for two, its horn candle given an Imperial one: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3A8CBB36E3PLACE",
+    "base": "Skyrim.esm:024CA4",
+    "kind": "container",
+    "pos": [
+     257.92,
+     -152.55,
+     1.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3FE3559588PLACE",
+    "base": "Skyrim.esm:012FEC",
+    "kind": "clutter",
+    "pos": [
+     139.13,
+     -156.66,
+     1.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: stood as its maker stood it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB6A58B828CPLACE",
+    "base": "Skyrim.esm:012FEA",
+    "kind": "clutter",
+    "pos": [
+     171.33,
+     -140.56,
+     1.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: stood as its maker stood it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAF49CA5C1CPLACE",
+    "base": "Skyrim.esm:031941",
+    "kind": "clutter",
+    "pos": [
+     266.22,
+     -147.53,
+     108.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBFD2A1B866PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     301.36,
+     -152.46,
+     108.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.9304
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY61D4AD26B0PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     227.97,
+     -140.07,
+     108.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1521
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY589DA27312PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     209.9,
+     -136.55,
+     108.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1433
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8F515768ACPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     223.2,
+     -159.58,
+     108.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1381
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF4144A0716PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     235.97,
+     -156.17,
+     108.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1538
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY12823B35B9PLACE",
+    "base": "Skyrim.esm:0318FA",
+    "kind": "clutter",
+    "pos": [
+     301.42,
+     -155.93,
+     63.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.295
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY64DDB6E43APLACE",
+    "base": "Skyrim.esm:0318FB",
+    "kind": "clutter",
+    "pos": [
+     265.41,
+     -153.98,
+     63.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5586
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD107D441AEPLACE",
+    "base": "Skyrim.esm:06717F",
+    "kind": "clutter",
+    "pos": [
+     98.0,
+     -200.35,
+     60.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "he sweeps the flour out of the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC5E2C69834PLACE",
+    "base": "Skyrim.esm:012FDF",
+    "kind": "clutter",
+    "pos": [
+     74.01,
+     -194.75,
+     2.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water by the door for washing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD0FE0F46CDPLACE",
+    "base": "Skyrim.esm:0E2826",
+    "kind": "furniture",
+    "pos": [
+     -216.44,
+     -167.99,
+     238.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Pullus Deeh, a poor Lukiul baker: the kit built his sleeping place as a narrow alcove behind the loft screen (2.05 x 0.86 m); no held bed but a plain cot fits it (ArgoniaBedBare, 2.62 x 1.40 m, refused there and in the loft's free corners, r32-r34)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY89D51268EBPLACE",
+    "base": "Skyrim.esm:024CA6",
+    "kind": "container",
+    "pos": [
+     -288.76,
+     -100.59,
+     238.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "by the bed's head",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA4D8457490PLACE",
+    "base": "Skyrim.esm:0C56C4",
+    "kind": "clutter",
+    "pos": [
+     -288.76,
+     -93.46,
+     300.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his light upstairs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA7BFAF4D6PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -299.56,
+     -116.41,
+     300.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6304AB3ADDPLACE",
+    "base": "Skyrim.esm:09AF19",
+    "kind": "container",
+    "pos": [
+     0.0,
+     -185.03,
+     238.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his few clothes and coin at the bed's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF75409FC4CPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     297.14,
+     -75.32,
+     238.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dry stock of grain in the loft over the oven's warmth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY62CE32DD99PLACE",
+    "base": "Skyrim.esm:097F6A",
+    "kind": "container",
+    "pos": [
+     298.98,
+     -77.62,
+     323.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5707
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dry stock of grain in the loft over the oven's warmth: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY81B83DA37DPLACE",
+    "base": "Skyrim.esm:097F54",
+    "kind": "container",
+    "pos": [
+     293.97,
+     -28.98,
+     266.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack beside the grain barrel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF4D390A001PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -248.85,
+     -190.33,
+     59.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water for the dough at his kneading counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY184AA16F18PLACE",
+    "base": "HearthFires.esm:003538",
+    "kind": "clutter",
+    "pos": [
+     -217.34,
+     -190.33,
+     59.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour at his kneading counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY03EBB81227PLACE",
+    "base": "Skyrim.esm:065C98",
+    "kind": "clutter",
+    "pos": [
+     -168.35,
+     -190.33,
+     59.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a loaf shaped and waiting for the oven",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY51638EBC78PLACE",
+    "base": "HearthFires.esm:009B8A",
+    "kind": "clutter",
+    "pos": [
+     -295.8,
+     194.89,
+     144.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a hanging rack over the oven wood",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY82C27872B3PLACE",
+    "base": "Skyrim.esm:0E2626",
+    "kind": "clutter",
+    "pos": [
+     -0.95,
+     176.55,
+     1.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his plates, bowls and tankards on a low shelf against the stair's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4C0AA58F66PLACE",
+    "base": "Skyrim.esm:031941",
+    "kind": "clutter",
+    "pos": [
+     -29.2,
+     176.55,
+     64.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his plates",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY08775AC48BPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     3.84,
+     177.71,
+     64.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tankards",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY167F74E611PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     15.17,
+     170.66,
+     64.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tankards",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3BD5D476A0PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     32.16,
+     179.26,
+     64.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his own loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY48ECC4A635PLACE",
+    "base": "Skyrim.esm:012FE7",
+    "kind": "clutter",
+    "pos": [
+     54.03,
+     176.55,
+     1.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of bread ends by the shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY452D0E7305PLACE",
+    "base": "HearthFires.esm:00B690",
+    "kind": "clutter",
+    "pos": [
+     -218.79,
+     197.8,
+     122.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shelf of pots and bread over the oven wood, in reach of the oven",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB012AA552EPLACE",
+    "base": "Skyrim.esm:0318FA",
+    "kind": "clutter",
+    "pos": [
+     -231.49,
+     196.52,
+     133.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his pot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9E4A5E7550PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -209.06,
+     196.52,
+     133.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "loaves kept warm by the oven",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC892B3C2F6PLACE",
+    "base": "Skyrim.esm:065C98",
+    "kind": "clutter",
+    "pos": [
+     -189.57,
+     196.53,
+     133.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "loaves kept warm by the oven",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY12AD2882A0PLACE",
+    "base": "Skyrim.esm:05D6E4",
+    "kind": "static",
+    "pos": [
+     -91.0,
+     -213.05,
+     144.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle by the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY13583F46A6PLACE",
+    "base": "Skyrim.esm:05D6E4",
+    "kind": "static",
+    "pos": [
+     324.98,
+     158.04,
+     143.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1e-05
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle by his table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD35EABDC6DPLACE",
+    "base": "Skyrim.esm:012FE7",
+    "kind": "clutter",
+    "pos": [
+     133.0,
+     -194.09,
+     1.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "loaves waiting by the door to go out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD88ED92CFCPLACE",
+    "base": "Skyrim.esm:065C98",
+    "kind": "clutter",
+    "pos": [
+     133.0,
+     -194.09,
+     2.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "loaves in the basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD36FFE6E24PLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     -59.5,
+     -182.53,
+     1.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a barrel by the door, the morning's loaves on its head to go out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY42A2BCC9F7PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -65.07,
+     -182.53,
+     79.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "loaves to go out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB04EEB88C9PLACE",
+    "base": "Skyrim.esm:012FE7",
+    "kind": "clutter",
+    "pos": [
+     -103.9,
+     -191.49,
+     1.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket for carrying the loaves out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7838533495PLACE",
+    "base": "Skyrim.esm:024CA7",
+    "kind": "container",
+    "pos": [
+     296.35,
+     136.52,
+     238.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his clothes upstairs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDB9E33E7F3PLACE",
+    "base": "HearthFires.esm:005A1B",
+    "kind": "clutter",
+    "pos": [
+     81.62,
+     -188.81,
+     280.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "he washes upstairs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA1FA36CFC4PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     -273.69,
+     -114.86,
+     302.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cheap history he reads at night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2F8882765DPLACE",
+    "base": "Skyrim.esm:0D790C",
+    "kind": "plant",
+    "pos": [
+     -302.44,
+     -89.98,
+     300.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his day's takings",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7486C149F7PLACE",
+    "base": "Skyrim.esm:101E9F",
+    "kind": "clutter",
+    "pos": [
+     298.56,
+     -12.75,
+     2.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a maker's hanging rack with its herbs and baskets, so the hung food hangs from something, never bare plaster",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8DF4784BE7PLACE",
+    "base": "Dawn of Skyrim.esp:0F1AB0",
+    "kind": "clutter",
+    "pos": [
+     111.49,
+     -30.73,
+     66.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the peel he loads the oven with",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3FD62197BEPLACE",
+    "base": "Skyrim.esm:093D39",
+    "kind": "clutter",
+    "pos": [
+     -0.0,
+     -47.32,
+     238.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a plain rug in the middle of his loft",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 12,
+   "at": "2026-12-20T17:59:43Z"
+  }
+ ]
+}

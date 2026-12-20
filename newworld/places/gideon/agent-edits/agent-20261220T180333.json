@@ -1,0 +1,272 @@
+{
+ "save_id": "agent-20261220T180333",
+ "place_id": "gideon",
+ "name": "Home21 round 37: the door barrel out of the doorway, the flour sack off the flour barrel's open side (interiors check)",
+ "at": "2026-12-20T18:03:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY0113979F68PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0113979F68PLACE",
+    "base": "Skyrim.esm:097F54",
+    "kind": "container",
+    "pos": [
+     -293.59,
+     -91.28,
+     29.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a full sack beside the barrel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T18:03:33Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY42A2BCC9F7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY42A2BCC9F7PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -65.07,
+     -182.53,
+     79.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "loaves to go out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-20T18:03:33Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY5A0979E6D6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5A0979E6D6PLACE",
+    "base": "Skyrim.esm:097F6A",
+    "kind": "container",
+    "pos": [
+     -299.3,
+     -135.53,
+     86.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.71229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's flour by the oven, as a maker set a barrel with its flat sacks: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-20T18:03:33Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY8ED8FB50D1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8ED8FB50D1PLACE",
+    "base": "Journey to Baan Malur.esp:0573E2",
+    "kind": "container",
+    "pos": [
+     -297.47,
+     -137.83,
+     1.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's flour by the oven, as a maker set a barrel with its flat sacks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-20T18:03:33Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAYB04EEB88C9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB04EEB88C9PLACE",
+    "base": "Skyrim.esm:012FE7",
+    "kind": "clutter",
+    "pos": [
+     -103.9,
+     -191.49,
+     1.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket for carrying the loaves out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-20T18:03:33Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAYD36FFE6E24PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD36FFE6E24PLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     -59.5,
+     -182.53,
+     1.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a barrel by the door, the morning's loaves on its head to go out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-20T18:03:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8ED8FB50D1PLACE",
+    "base": "Journey to Baan Malur.esp:0573E2",
+    "kind": "container",
+    "pos": [
+     -297.05,
+     -123.83,
+     1.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's flour by the oven, as a maker set a barrel with its flat sacks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-20T18:03:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5A0979E6D6PLACE",
+    "base": "Skyrim.esm:097F6A",
+    "kind": "container",
+    "pos": [
+     -298.89,
+     -121.53,
+     86.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.71229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's flour by the oven, as a maker set a barrel with its flat sacks: laid as its maker laid it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-20T18:03:33Z"
+  }
+ ]
+}
