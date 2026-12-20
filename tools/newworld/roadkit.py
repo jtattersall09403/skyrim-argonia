@@ -638,9 +638,10 @@ def stage(kit: Path, at: Path) -> Path:
 # (walked out from the spine until the road ends), and each piece stands just past it on the land as patched.
 VERGE_DRY = (("Black Marsh.esm:01braken", 3), ("Black Marsh.esm:01largefern", 2), ("Black Marsh.esm:01chickweed", 3),
              ("King of the Murkmire.esp:ArgoniaFernCluster02A", 2), ("King of the Murkmire.esp:ArgoniaFernCluster02C", 2),
-             ("King of the Murkmire.esp:ArgoniaFern02", 2), ("King of the Murkmire.esp:ArgoniaRockPileS02Mud", 1))
+             ("King of the Murkmire.esp:ArgoniaFern02", 2))
+# no rock pile: a verge stands where the road's paint may reach, and a collidable piece there cuts the walked road
 VERGE_WET = (("Black Marsh.esm:001reed", 5), ("Black Marsh.esm:01braken", 2),
-             ("King of the Murkmire.esp:ArgoniaBogBeacon01", 1), ("King of the Murkmire.esp:ArgoniaRockPileS02Mud", 1))
+             ("King of the Murkmire.esp:ArgoniaBogBeacon01", 1))
 VERGE_STEP = 1.1 * UPM        # a verge piece about every metre along each edge, its spacing varied
 VERGE_OUT = (0.1 * UPM, 0.8 * UPM)   # how far past the road's edge it stands
 VERGE_WET_OVER = 0.6 * UPM    # land this little over the water takes the wet palette
