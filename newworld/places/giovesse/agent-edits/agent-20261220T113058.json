@@ -1,0 +1,273 @@
+{
+ "save_id": "agent-20261220T113058",
+ "place_id": "giovesse",
+ "name": "rooms stripped of the old method's things for the interiors loop's redo; beds and stocked containers kept (lead, 2026-12-20)",
+ "at": "2026-12-20T11:30:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Outshut1",
+   "id": "giovesse.GTSARBEATCB9GX1G95XCMHE8QZ",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.GTSARBEATCB9GX1G95XCMHE8QZ",
+    "edid": null,
+    "base": "King of the Murkmire.esp:08EAD1",
+    "kind": "furniture",
+    "pos": [
+     -78.44,
+     -64.66,
+     -0.85
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963267948966
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the city kit's reserve 'seat' in Outshut1"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T11:30:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut1",
+   "id": "giovesse.LOOK003DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK003DHPLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     -76.17,
+     -17.17,
+     -0.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the guest hut's lantern on the floor beside the seat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T11:30:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut1",
+   "id": "giovesse.LOOK015DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK015DHPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     130.0,
+     95.0,
+     18.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the guest hut's reed basket for a visitor's things, in the corner past the bedroll",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T11:30:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "giovesse.LOOK001DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK001DHPLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     -60.0,
+     -70.0,
+     5.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the keykeeper's lantern on her desk below the key rail, lit at night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T11:30:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "giovesse.LOOK017DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK017DHPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     75.0,
+     95.0,
+     34.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Gratian's basket of salvaged iron and ghost-hunting odds at the foot of his bedroll's side of the hut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T11:30:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK002DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK002DHPLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     -15.0,
+     57.0,
+     93.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the yam-grower's lantern on the yam rack's shelf beside the basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T11:30:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK018DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK018DHPLACE",
+    "base": "Journey to Baan Malur.esp:0D0B10",
+    "kind": "clutter",
+    "pos": [
+     125.0,
+     85.0,
+     38.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of yams from her beds, ready for Gideon's gate in the morning",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T11:30:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK019DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK019DHPLACE",
+    "base": "Journey to Baan Malur.esp:0D0B12",
+    "kind": "clutter",
+    "pos": [
+     125.0,
+     -85.0,
+     33.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second, emptied yam sack laid flat by the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T11:30:58Z"
+  }
+ ]
+}

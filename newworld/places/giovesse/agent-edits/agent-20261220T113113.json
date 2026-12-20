@@ -1,0 +1,103 @@
+{
+ "save_id": "agent-20261220T113113",
+ "place_id": "giovesse",
+ "name": "the stripped lanterns' lights (no fixture left)",
+ "at": "2026-12-20T11:31:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Outshut1",
+   "id": "giovesse.LOOK003DHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK003DHPLACEL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     -54.97,
+     -23.97,
+     19.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T11:31:13Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "giovesse.LOOK001DHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK001DHPLACEL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     -38.8,
+     -76.8,
+     25.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T11:31:13Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK002DHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK002DHPLACEL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     6.2,
+     50.2,
+     113.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T11:31:13Z"
+  }
+ ]
+}
