@@ -58,6 +58,10 @@ def search_dirs() -> list[str]:
         dirs += sorted(p for p in assets.iterdir() if p.is_dir())
     dirs.append(WORLD_ESM.parent)
     dirs.append(REPO / "out")   # our own plugins as the plugin build writes them (Argonia.esp, ArgoniaQuests.esp, ...)
+    from tools.places.outlink import main_tree
+    main = main_tree(REPO)
+    if main is not None:        # a worktree builds no plugin of ours: it reads the main tree's
+        dirs.append(main / "out")
     # a newworld row's plugin the catalogue unpacked from its archive (a mod whose assets are not laid here yet)
     unpacked = REPO / "out" / "places" / "catalogue" / "plugins"
     if unpacked.is_dir():
@@ -70,8 +74,7 @@ def find_plugin(name: str, dirs: list[str]) -> Path:
         p = Path(d) / name
         if p.exists():
             return p
-    raise FileNotFoundError(f"plugin {name} not found in the search directories (a worktree needs the main tree's "
-                            f"out/places/catalogue linked into its own out/places/: {REPO / 'out/places/catalogue'})")
+    raise FileNotFoundError(f"plugin {name} not found in the search directories: {dirs}")
 
 
 def load_sources() -> dict[str, dict]:
