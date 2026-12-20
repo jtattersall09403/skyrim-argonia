@@ -110,3 +110,24 @@ def test_a_bed_across_a_stair_head_is_not_held_by_the_treads():
     assert use_space.held(bed, [room]) < use_space.HELD
     whole = _reg("test/use/room6.nif", [FLOOR])
     assert use_space.held(bed, [whole]) == 1.0
+
+
+def _sack(name, tilt):
+    # a sack 30 wide, 20 deep and 50 tall as modelled; makers lay it on its side (a quarter turn about its x), here
+    # along y from -25 to 25
+    t = np.asarray(shape.box_tris([-15, -10, 0], [15, 10, 50]), float).reshape(-1, 3, 3)
+    shape.register(name, t.reshape(-1, 3), np.arange(len(t) * 3).reshape(-1, 3))
+    return {"id": name, "model": name, "kind": "container", "edid": "MiscSack02Small",
+            "m": xform.matrix([0, -25, 10] if tilt else [0, 0, 0], [tilt, 0, 0], 1.0)}
+
+
+def test_a_sack_laid_on_its_side_between_its_two_ends_walls_can_be_opened():
+    # laid over, its 50 runs along y: walls 3 past each end, its long sides (x) open; heights are read over the floor,
+    # never along the sack's own z (Giovesse's produce sack, 2026-12-20: refused on an open floor)
+    room = _reg("test/use/room7.nif", [FLOOR, ([-400, 28, 0], [400, 40, 300]), ([-400, -40, 0], [400, -28, 300])])
+    assert use_space.container_faults(_sack("test/use/sack1.nif", 1.5708), [room]) == []
+
+
+def test_a_sack_laid_on_its_side_between_two_walls_cannot_be_opened():
+    room = _reg("test/use/room8.nif", [FLOOR, ([18, -400, 0], [30, 400, 300]), ([-30, -400, 0], [-18, 400, 300])])
+    assert any("no side to open" in f for f in use_space.container_faults(_sack("test/use/sack2.nif", 1.5708), [room]))

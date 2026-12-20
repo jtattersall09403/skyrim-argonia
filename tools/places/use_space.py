@@ -94,6 +94,24 @@ def _local(pts: np.ndarray, p: dict) -> np.ndarray:
     return ((pts - o) @ R) / s
 
 
+def _upright(p: dict):
+    """The frame a person's heights are read in about p: its own frame while it stands upright; for a piece laid over
+    (a sack on its side, as makers lay MiscSack02Small), world up with its long axis across the floor, so knee and
+    head are heights over the floor and never along the piece's own z. Returns (to_frame(pts), lo, hi)."""
+    from tools.places import shape
+    o, R, s = _frame(p)
+    if abs(R[2, 2]) > 0.99:
+        P = np.asarray(shape.model(p["model"]).P, float)
+        return (lambda pts: ((pts - o) @ R) / s), P.min(0), P.max(0)
+    W = np.asarray(shape.posed(p).P, float)
+    xy = W[:, :2] - W[:, :2].mean(0)
+    _, vec = np.linalg.eigh(xy.T @ xy)
+    a = vec[:, -1]
+    F = np.array([[a[0], -a[1], 0.0], [a[1], a[0], 0.0], [0.0, 0.0, 1.0]])   # columns: long axis, across, up
+    L = (W - o) @ F
+    return (lambda pts: (pts - o) @ F), L.min(0), L.max(0)
+
+
 def _others(p: dict, pieces: list[dict]):
     from tools.places import shape
     S = shape.posed(p)
@@ -252,13 +270,13 @@ def container_faults(p: dict, pieces: list[dict]) -> list[str]:
     P = np.asarray(shape.model(p["model"]).P, float)
     if not len(P):
         return []
-    lo, hi = P.min(0), P.max(0)
+    to, lo, hi = _upright(p)
     near = list(_others(p, pieces))
     out = []
     if re.search(LID_WORDS, (p.get("edid") or "") + " " + str(p["model"]), re.I):
         lift = float(min(hi[0] - lo[0], hi[1] - lo[1]))
         for q, Q in near:
-            L = _local(Q.P, p)
+            L = to(Q.P)
             k = ((L[:, 0] > lo[0] + 4) & (L[:, 0] < hi[0] - 4) & (L[:, 1] > lo[1] + 4) & (L[:, 1] < hi[1] - 4)
                  & (L[:, 2] > hi[2] + 2) & (L[:, 2] < hi[2] + lift))
             if k.sum() >= 3:
@@ -278,7 +296,7 @@ def container_faults(p: dict, pieces: list[dict]) -> list[str]:
             if q.get("kind") == "door" and _swings_over(q, Q, p, spot, half):
                 by = q["id"]
                 break
-            L = _local(Q.P, p)
+            L = to(Q.P)
             k = ((np.abs(L[:, 0] - spot[0]) < half[0]) & (np.abs(L[:, 1] - spot[1]) < half[1])
                  & (L[:, 2] > lo[2] + KNEE) & (L[:, 2] < lo[2] + HEAD))
             if k.sum() >= 3:

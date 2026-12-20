@@ -1,0 +1,92 @@
+{
+ "save_id": "agent-20261220T152247",
+ "place_id": "giovesse",
+ "name": "Outshut3 produce sack laid on its side as makers lay MiscSack02Small (source rot x -1.07..1.56), on the floor before the produce bench: main's finding, no side to open it from (it stood on its tip on the bench under the shelf)",
+ "at": "2026-12-20T15:22:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Outshut3",
+   "id": "giovesse.259HQPY8PP7P0R48ZKBKDZ6Z5W",
+   "call": "fault",
+   "before": {
+    "pos": [
+     36.4,
+     57.19,
+     64.21
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     36.4,
+     12.19,
+     16.38
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T15:22:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut3",
+   "id": "giovesse.259HQPY8PP7P0R48ZKBKDZ6Z5W",
+   "call": "fault",
+   "before": {
+    "pos": [
+     36.4,
+     12.19,
+     16.38
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     36.4,
+     12.19,
+     11.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T15:22:47Z"
+  }
+ ]
+}
