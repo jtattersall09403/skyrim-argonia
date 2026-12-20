@@ -46,7 +46,8 @@ def schedule(line, body, freeboard=0.3, seat=1.2, ends=12.0, rest=1.0, foot=12.4
     q, n = roadway.along(p, fine)
     across = np.array([sampler(*(q + n * o).T) for o in np.linspace(-body / 2, body / 2, 9)])
     g = across.min(axis=0)
-    wet = (g < freeboard) & (fine > ends) & (fine < total - ends)
+    # a crossing is where the road's own line is wet; the body's whole width only sets its landings back
+    wet = (across[len(across) // 2] < freeboard) & (fine > ends) & (fine < total - ends)
     # a landing stands where the land under the whole skirt rests within `rest` of the land at the centre: a bank's
     # wall beside the road (a gorge's edge running obliquely) is still the crossing, never under a piece's skirt
     # a hillside the road climbs out of the water is cut to the road (the bed), so a side fall counts only on the low
@@ -58,9 +59,10 @@ def schedule(line, body, freeboard=0.3, seat=1.2, ends=12.0, rest=1.0, foot=12.4
     for i, j in zip(edges[::2], edges[1::2]):
         # each landing set back until the next body's whole footprint (its length and its skirt's reach past its
         # end, across the skirt's width) lies on land: the span takes the difference in bays or stretch
-        while i > 0 and fine[i] > ends and bad[(fine >= fine[i] - foot) & (fine < fine[i])].any():
+        i0, j0 = fine[i], fine[j - 1]          # set back by at most a body's footprint past the water's edge
+        while i > 0 and fine[i] > ends and i0 - fine[i] < foot and bad[(fine >= fine[i] - foot) & (fine < fine[i])].any():
             i -= 1
-        while j < len(fine) - 1 and fine[j] < total - ends and bad[(fine > fine[j]) & (fine <= fine[j] + foot)].any():
+        while j < len(fine) - 1 and fine[j] < total - ends and fine[j] - j0 < foot and bad[(fine > fine[j]) & (fine <= fine[j] + foot)].any():
             j += 1
         a, b = fine[i] - seat, fine[j - 1] + seat
         if found and a - found[-1]["to"] < 2 * seat + 3.3:
