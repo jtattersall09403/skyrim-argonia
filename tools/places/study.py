@@ -136,6 +136,20 @@ def prose(text: str) -> str:
     return re.sub(r"\s+", " ", text).replace(" ,", ",").strip(" -")
 
 
+LACK_HEADS = ("lack", "left out", "not held")
+
+
+def without_lacks(plan: str) -> str:
+    """The plan without its sections of lacks: a fire or a lamp named there is one the room does not have."""
+    out, skip = [], False
+    for line in plan.splitlines():
+        if line.startswith("#"):
+            skip = line.lstrip("# ").lower().startswith(LACK_HEADS)
+        if not skip:
+            out.append(line)
+    return "\n".join(out)
+
+
 def light_of(plan: str, lines: list[str], fittings: list[str] = ()) -> str:
     """The light section: every fire and lamp a user would have burning, said lit in plain words, from the plan's own
     light section, the held pieces and the room's fittings; or dark, and why, where the plan says nobody tends a
@@ -143,7 +157,7 @@ def light_of(plan: str, lines: list[str], fittings: list[str] = ()) -> str:
     said = _section(plan, "light")
     if said and any(w in said.lower() for w in DARK):
         return f"dark: {notes_out(said).rstrip('. ')}. Only what the image's own openings let in."
-    words = " ".join([plan.lower(), *(ln.lower() for ln in lines), *(f.lower() for f in fittings)])
+    words = " ".join([without_lacks(plan).lower(), *(ln.lower() for ln in lines), *(f.lower() for f in fittings)])
     def said(w: str) -> bool:   # a whole word, its plural too: "oven" is not in "woven"
         return re.search(rf"\b{w}e?s?\b", words) is not None
     out = [f"a fire burning in the {f}" for f in FIRES if said(f)]

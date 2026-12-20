@@ -74,3 +74,9 @@ def test_light_is_the_spaces_own_whole_words():
     full = study.prompts("# Court\n## In plain words\nA gate court.\n", held, "a court", outdoor=True, whole=whole)["full"]
     assert "oven" not in full.split("Light:")[1] and "candle" not in full.split("Light:")[1]
     assert "Warm." in full
+
+
+def test_a_fire_named_only_among_the_lacks_is_not_said_lit():
+    """Giovesse's Gaol: 'a dead brazier' listed as a lack made the prompt say 'a fire burning in the brazier'."""
+    plan = "# Gaol\n\n## Parts\nA desk and a bench.\n\n## Lacks (held nowhere)\nShackles and a dead brazier.\n"
+    assert "brazier" not in study.light_of(plan, [])
