@@ -7,12 +7,12 @@ description: A place's outdoors beyond its buildings - each outdoor space planne
 
 Stages: `sap`, `stations`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); each stage runs on the place as it stands and is then looked at.
 
-Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
+Every thing is put in position as the owner's city kit places: said by its relation to what is there, its place computed from the real triangles, the space judged whole (`place-interiors` step 6, the layout).
 
 ## Dressing the outdoors
 
 A place's outdoors is dressed by the loop of `place-interiors` (whole place, each space's plan, held pieces, studies
-where they serve, design, place by the finder, inspect, loop, pictures to the lead), with the same rules for how a
+where they serve, design, place as one layout, inspect, loop, pictures to the lead), with the same rules for how a
 thing is set (its setting-things reference). What differs outside:
 
 - **The spaces.** The whole-place plan splits the outdoors into its spaces (a square, a market, a court, a yard, a
@@ -22,10 +22,14 @@ thing is set (its setting-things reference). What differs outside:
   `spaces`, arrivals and reserves); its signs, doors and lights stay exactly as the kit built them.
 - **The views** are the ways a player walks, at eye height: each way in from its arrival, each space from where
   its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`).
-- **Placing.** One batch per level, as indoors: `look <place> in exterior batch @wants.jsonl`, each want `at` a
-  spot of its space or `on` a deck or wall top; `edge` along a seam (Bare ground); outdoors the things of one batch do not yet block each other, so wants in a
-  batch stand at least a thing's width apart; every walk, road, door's swing and
-  arrival kept clear by the verb.
+- **Placing.** Each space is one layout file, as a room is (`place-interiors` step 6), with a `box` (the space's
+  corners in game units, drawn tight: the read costs memory by its area) and `points` (named spots of the space:
+  `from` is where a walker enters it; the others are the datums its things are placed by, each standing in the
+  open, off any wall). `python -m tools.places layout check <place> exterior <space>.layout.json`. Land, paving,
+  decks and steps are the floor; a wall is asked for as `wall` (the standing wall nearest the datum, at whatever
+  angle it runs, its plinth allowed for); makers' arrangements (`like`), `at`, `on`, `hung` and `from` serve as
+  indoors. Every walk, road, door's swing, arrival, drain and gully is kept free: a road or walk through the
+  space is given as a point of its own so the walking check proves it. A seam is dressed by `edge` (Bare ground).
 - **Inspecting** adds the outdoor measures: `seams <place> --all` (below) and `draft bare` for grass through what
   is built.
 - **Light** first: every outdoor fitting already there lit (`place-light`, The fittings already there).
