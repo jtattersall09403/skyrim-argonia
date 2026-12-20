@@ -247,6 +247,15 @@ class Library(unittest.TestCase):
                 s = A.build(workers=1)
             self.assertEqual((s["measured_this_run"], calls), (1, ["test/pl_chair.nif"]))
             self.assertEqual(A.asset("T.esp:000001").key, "k2")
+            # while what a model is made from stands, a rerun does not even look its key up
+            looked = []
+            with mock.patch.object(A, "made_from", lambda m: ["loose", m, 1]), \
+                    mock.patch.object(A, "source", lambda m: (looked.append(m), ("k2", None) if m in tris else (None, "no such file"))[1]):
+                A.build(workers=1)
+                self.assertEqual(sorted(set(looked)), ["test/pl_chair.nif", "test/pl_gone.nif"])
+                looked.clear()
+                s = A.build(workers=1)
+                self.assertEqual((looked, s["measured_this_run"], s["bases"], s["excluded_total"]), ([], 0, 2, 8))
             # a record written whole or not at all: a half-written npz is no record
             (Path(d) / "x").write_text("")
             self.assertFalse(list((A.root() / "models").glob("*.tmp*")))

@@ -677,7 +677,11 @@ def build_cell(cell: str, src: Path, sp: Path) -> dict:
     fp = fingerprint(src, sp)
     if f.exists() and meta_f.exists():
         meta = json.loads(meta_f.read_text())
-        if meta.get("key") == fp and all(assets.source(m)[0] == k for m, k in (meta.get("models") or {}).items()):
+        if meta.get("key") == fp and all(assets.key_now(m, (meta.get("from") or {}).get(m), k) == k
+                                         for m, k in (meta.get("models") or {}).items()):
+            if "from" not in meta:       # read before what a model is made from was kept: kept now, nothing reread
+                meta["from"] = {m: json.loads(json.dumps(assets.made_from(m))) for m in meta.get("models") or {}}
+                assets._write(meta_f, json.dumps(meta, separators=(",", ":")))
             return meta | {"made": False}
     bases, _ = _bases(src)
     refs = [json.loads(line) for line in (sp / "refs.jsonl").read_text().splitlines() if line.strip()]
@@ -718,6 +722,7 @@ def build_cell(cell: str, src: Path, sp: Path) -> dict:
     meta = {"cell": cell, "file": _file(cell), "key": fp, "rows": len(rows), "ok": len(rows) - sum(fails.values()),
             "fails": dict(fails), "things": len(things), "shell": len(shell), "left": dict(left),
             "walls_read": rays is not None, "models": {p["model"]: p["m"]["key"] for p in things},
+            "from": {p["model"]: json.loads(json.dumps(assets.made_from(p["model"]))) for p in things},
             "usage": usage_of(things, rays), "seconds": round(time.time() - t0, 2)}
     assets._write(f, "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows))
     assets._write(meta_f, json.dumps(meta, separators=(",", ":")))
@@ -749,6 +754,11 @@ def build(cells_: list[str] | None = None, workers: int = 2, limit: int | None =
             made += bool(m.get("made"))
         if say and n % 25 == 0:
             say(f"assemblies: {n} of {len(jobs)} cells, {made} read, {time.time() - t0:.0f} s")
+    for c, src, sp in jobs:          # what each cell was made from is looked at once here, each model once
+        mf = root() / f"{_file(c)}.meta.json"
+        if mf.exists():
+            for m in json.loads(mf.read_text()).get("models") or {}:
+                assets.made_from(m)
     if workers > 1 and len(jobs) > 1:
         import multiprocessing as mp
         with mp.get_context("fork").Pool(workers, maxtasksperchild=40) as pool:
