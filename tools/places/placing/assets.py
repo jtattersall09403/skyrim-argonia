@@ -601,22 +601,53 @@ def source(model: str) -> tuple[str | None, str | None]:
     return shape._glb_key(model.lower())
 
 
+_MADE: dict = {}
+_KNOWN: dict = {}      # model -> {key, why, from}: what the last build read, trusted while `from` stands
+
+
+def made_from(model: str):
+    """What the model's converted key is made from now (its source file's identity and the converter's version:
+    shape._made_from), read without the model's bytes; None when it cannot be said."""
+    m = model.lower()
+    if m not in _MADE:
+        from tools.places import shape
+        try:
+            _MADE[m] = shape._made_from(m)
+        except Exception:  # noqa: BLE001
+            _MADE[m] = None
+    return _MADE[m]
+
+
+def key_now(model: str, was_from=None, was_key: str | None = None) -> str | None:
+    """The model's key now: the known one while what it was made from stands (3 ms), else looked up again."""
+    made = made_from(model)
+    if made is not None and was_from is not None and json.loads(json.dumps(made)) == was_from:
+        return was_key
+    return source(model)[0]
+
+
 def build_model(model: str) -> dict:
-    """One model's record written (whole or not at all); returns {model, key, why, seconds, made}."""
+    """One model's record written (whole or not at all); returns {model, key, why, from, seconds, made}."""
     t0 = time.time()
     model = model.lower()
-    key, why = source(model)
+    made = made_from(model)
+    known = _KNOWN.get(model)
+    if known and made is not None and known.get("from") == json.loads(json.dumps(made)):
+        key, why = known.get("key"), known.get("why")     # its source stands as it was read: no model is opened
+    else:
+        key, why = source(model)
     if not key:
-        return {"model": model, "key": None, "why": why or "unreadable", "seconds": time.time() - t0, "made": False}
+        return {"model": model, "key": None, "why": why or "unreadable", "from": made, "seconds": time.time() - t0,
+                "made": False}
     d = root() / "models"
     if (d / f"{key}.json").exists():
-        return {"model": model, "key": key, "why": None, "seconds": time.time() - t0, "made": False}
+        return {"model": model, "key": key, "why": None, "from": made, "seconds": time.time() - t0, "made": False}
     from tools.places import use_space
     from tools.places.look import outline
     try:
         t = outline.model_tris(model)
         if t is None or not len(t):
-            return {"model": model, "key": None, "why": "the converted model has no triangles",
+            return {"model": model, "key": None, "why": "the converted model has no triangles", "from": made,
                     "seconds": time.time() - t0, "made": False}
         render = np.asarray(t, float) / UNITS
         state = "none"
@@ -631,8 +662,8 @@ def build_model(model: str) -> dict:
         rec = measure(render, col, use_space.markers(model), model, key)
         rec["collision"] = state if state != "own" else "own"
     except Exception as e:  # noqa: BLE001 - one model that cannot be measured is said, never stops the rest
-        return {"model": model, "key": None, "why": f"{type(e).__name__}: {e}"[:200], "seconds": time.time() - t0,
-                "made": False}
+        return {"model": model, "key": None, "why": f"{type(e).__name__}: {e}"[:200], "from": made,
+                "seconds": time.time() - t0, "made": False}
     d.mkdir(parents=True, exist_ok=True)
     tmp = d / f".{key}.{os.getpid()}.tmp.npz"
     arrays = {"render": render.astype(np.float32)}
@@ -642,7 +673,7 @@ def build_model(model: str) -> dict:
     os.replace(tmp, d / f"{key}.npz")
     rec["seconds"] = round(time.time() - t0, 2)
     _write(d / f"{key}.json", json.dumps(rec, separators=(",", ":")))     # the record last: it is the mark of done
-    return {"model": model, "key": key, "why": None, "seconds": time.time() - t0, "made": True}
+    return {"model": model, "key": key, "why": None, "from": made, "seconds": time.time() - t0, "made": True}
 
 
 BIG = (8.0, 7.0)     # a record whose own bounds run past this in plan or height (m) is no furnishing
@@ -703,7 +734,8 @@ def _work(model: str) -> dict:
     try:
         return build_model(model)
     except Exception as e:  # noqa: BLE001
-        return {"model": model, "key": None, "why": f"{type(e).__name__}: {e}"[:200], "seconds": 0.0, "made": False}
+        return {"model": model, "key": None, "why": f"{type(e).__name__}: {e}"[:200], "from": None, "seconds": 0.0,
+                "made": False}
 
 
 def build(bases: list[str] | None = None, workers: int = 2, limit: int | None = None, say=None) -> dict:
@@ -733,6 +765,10 @@ def build(bases: list[str] | None = None, workers: int = 2, limit: int | None = 
     index = json.loads(idx_f.read_text()) if idx_f.exists() else {}
     unread = dict(index.get("unread") or {})
     keys = dict(index.get("keys") or {})
+    froms = dict(index.get("from") or {})
+    _KNOWN.clear()
+    _KNOWN.update({m: {"key": keys.get(m), "why": unread.get(m), "from": f} for m, f in froms.items()
+                   if f is not None and (m in keys or m in unread)})
     todo = want[:limit] if limit else want
     made = 0
     log = (root() / "timing.jsonl")
@@ -746,12 +782,13 @@ def build(bases: list[str] | None = None, workers: int = 2, limit: int | None = 
         else:
             unread[got["model"]] = got["why"]
             keys.pop(got["model"], None)
+        froms[got["model"]] = got.get("from")
         if got["made"]:
             made += 1
             with log.open("a") as fh:
                 fh.write(json.dumps({"model": got["model"], "seconds": round(got["seconds"], 2)}) + "\n")
         if n % 200 == 0:
-            _write(idx_f, json.dumps({"keys": keys, "unread": unread}))
+            _write(idx_f, json.dumps({"keys": keys, "unread": unread, "from": froms}))
             if say:
                 say(f"assets: {n} of {len(todo)} models, {made} measured, {time.time() - t0:.0f} s")
     if workers > 1 and len(todo) > 1:
@@ -762,7 +799,7 @@ def build(bases: list[str] | None = None, workers: int = 2, limit: int | None = 
     else:
         for n, m in enumerate(todo, 1):
             take(_work(m), n)
-    _write(idx_f, json.dumps({"keys": keys, "unread": unread}))
+    _write(idx_f, json.dumps({"keys": keys, "unread": unread, "from": froms}))
     seen = usage_seen()
     rows, waiting = [], 0
     for r in offered:
