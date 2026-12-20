@@ -220,6 +220,7 @@ class Assemblies(unittest.TestCase):
         got = self.S.merge_usage([u])
         self.assertEqual(got["T:02"]["back"], {"side": "+y", "conf": 1.0, "n": 6, "gap": 0.05})
         self.assertEqual(got["T:07"]["rests"][0]["n"], 3)
+        self.assertEqual(got["T:02"]["walled"], {"side": "+y", "share": 1.0, "n": 6})
         few = self.S.merge_usage([{"T:02": dict(u["T:02"], floor=4, seen=4)}])
         self.assertNotIn("back", few["T:02"])                 # under five uses: makers have not said
 
