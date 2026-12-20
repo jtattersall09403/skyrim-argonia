@@ -65,3 +65,33 @@ def test_a_fast_update_takes_an_unnamed_plan_of_the_same_files_whatever_code_mad
     assert B.key_stands(old, pdir, "w", "", shard, code_free=True) == "w|newcode||beta"
     monkeypatch.setenv(B.ANY_CODE_ENV, "1")
     assert B.any_code()
+
+
+def test_a_group_member_planned_in_this_tree_is_taken_by_a_draft_checks_own_out(tmp_path, monkeypatch):
+    """2026-12-20: a draft check builds into its own out dir; `build gideon` run in the tree, as the refusal told,
+    planned Gideon in the tree's out, and the write still refused. A member's plan of the same place files in the
+    tree's own out is now taken."""
+    import json
+    from tools.places import build as B, navgroup
+    root = tmp_path / "places"
+    (root / "south").mkdir(parents=True)
+    (root / "gid").mkdir(parents=True)
+    (root / "gid" / "place.json").write_text("{}")
+    files = B.built_files(root / "gid")
+    tree_out = tmp_path / "out"
+    sh = tree_out / "shards" / "gid"
+    sh.mkdir(parents=True)
+    (sh / "plan.json").write_text("{}")
+    (sh / "files.json").write_text(json.dumps(files))
+    check_out = tmp_path / "draft_check"
+    (check_out / "shards").mkdir(parents=True)
+    monkeypatch.setattr(B, "OUT", tree_out)
+    monkeypatch.setattr(navgroup, "MAIN_OUT", tmp_path / "main")
+    monkeypatch.setattr(navgroup, "READY_OUT", tmp_path / "ready")
+    monkeypatch.setattr(navgroup, "group", lambda pid, r, ring: ["south", "gid"])
+    monkeypatch.setattr(navgroup, "refresh_plan", lambda plan, out: False)
+    (check_out / "shards" / "south").mkdir()
+    (check_out / "shards" / "south" / "plan.json").write_text("{}")
+    games = B.group_shards(check_out, root, ["south"], ["south"])
+    assert (check_out / "shards" / "gid" / "plan.json").exists()
+    assert "gid" in games

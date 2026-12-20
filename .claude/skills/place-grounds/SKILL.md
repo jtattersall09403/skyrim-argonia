@@ -66,8 +66,14 @@ walked or lit on, and no hard line where a built piece meets the land.
 paving and road edges, stairs, piers, a bridge's landings) is dressed along its full length, so it never reads as a
 line drawn on the land: held plants, grasses, mud and dirt decals, stones or rubble chosen for the place's culture and
 ground, varied along the run (never one piece repeated at a fixed spacing), each seated by its triangles on the ground
-and the piece's foot (`place-look`), kept clear of walks, doors and gateways. This holds for kit-built and carried
-places alike: at a kit place, the outside of its curtain wall, every building's foot and every edge of its kit roads.
+and the piece's foot (`place-look`). No piece stands within a walker's width of a walk's line, on a stair's treads or
+in its mouth at either end, or on a door's or gateway's ground: a seam beside a walk is dressed on its far side, a
+stair's along its side walls. By water a seam is dressed at the waterline: reeds and cattails stand where the bed is no
+more than about 40 units under the surface, ferns, grass and shrubs only where the land stands above it, measured
+from the land and water heights at the spot (`seat.Ground`: `height` and `water`), never judged from a still; a seam
+that stands in deeper water (a pile, a pier's foot, a wreck) has no ground seam and is left bare. This holds for
+kit-built and carried places alike: at a kit place, the outside of its curtain wall, every building's foot and every
+edge of its kit roads.
 Dress a seam stretch by stretch: one `edge` run on one side or stretch (`place-look`, "A run along a seam"), with a
 palette mixed for that stretch (mostly rubble and stone at a ruin, scree or scarp; grass and fern at a hut; grass,
 fern and stone elsewhere); then look at the run from eye height and move, swap or delete pieces by hand where it

@@ -3325,8 +3325,9 @@ def alone_here(a) -> bool:
 def group_shards(out: Path, root: Path, named, games: list[str]) -> list[str]:
     """Every member of a named place's navmesh group is written with it (its cells are carried by one member each),
     and each member's plan takes its exterior rows from the group's store as it stands now. A member with no plan
-    here takes main's or the shared test's plan when that was made from the same place files; with none, the write
-    refuses, naming the build to run."""
+    here takes this tree's own (`build <member>` run in the tree, which a draft check's out dir does not see), main's or
+    the shared test's plan when that was made from the same place files; with none, the write refuses, naming the build
+    to run."""
     import shutil
     from tools.places import navgroup
     need = set()
@@ -3337,7 +3338,7 @@ def group_shards(out: Path, root: Path, named, games: list[str]) -> list[str]:
         if (sh / "plan.json").exists():
             continue
         files = built_files(root / q)
-        got = next((o / "shards" / q for o in (navgroup.MAIN_OUT, navgroup.READY_OUT)
+        got = next((o / "shards" / q for o in (OUT, navgroup.MAIN_OUT, navgroup.READY_OUT)   # OUT: this tree's own build, which a draft check's own out dir does not see
                     if o.resolve() != out.resolve() and (o / "shards" / q / "plan.json").exists()
                     and _read_json(o / "shards" / q / "files.json") == files), None)
         if got is None:
