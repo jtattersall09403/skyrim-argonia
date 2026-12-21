@@ -1,0 +1,403 @@
+{
+  "Riana separated": {
+    "exit": 0,
+    "things": [
+      {
+        "id": "bookTrial",
+        "role": "bookTrial",
+        "position": [
+          -2.8475,
+          -3.91,
+          1.0072,
+          3.1416
+        ],
+        "extent": [
+          0.2,
+          0.12,
+          0.045
+        ],
+        "notes": [],
+        "optional": false,
+        "result": "PLACED",
+        "reasons": [],
+        "contacts": 0
+      },
+      {
+        "id": "bookTrial2",
+        "role": "bookTrial2",
+        "position": [
+          -3.5525,
+          -3.91,
+          1.0072,
+          3.159
+        ],
+        "extent": [
+          0.2,
+          0.12,
+          0.045
+        ],
+        "notes": [],
+        "optional": false,
+        "result": "PLACED",
+        "reasons": [],
+        "contacts": 0
+      }
+    ],
+    "pairs": [],
+    "blockedUsers": [],
+    "walking": {
+      "status": "every station reached",
+      "stations": 9,
+      "issues": []
+    },
+    "responseSHA256": "0dc59a31c6b9a4124af20a887d7894ad50080a93f40f6bf1c37daf3420454c45",
+    "jobSHA256": "638ccd263758ec640fa4ace7ec368cbae7258978e1f746628cce92f959307a25",
+    "purpose": "Actual workshop geometry, synthetic book boxes, no actual native item/base records.",
+    "adapterAudit": {
+      "bookTrial": {
+        "polygon": 1,
+        "where": [
+          0.25,
+          0.5
+        ],
+        "xy": [
+          -2.8475,
+          -3.91
+        ],
+        "angle": 3.141592653589793,
+        "size": [
+          0.2,
+          0.12,
+          0.045
+        ]
+      },
+      "bookTrial2": {
+        "polygon": 1,
+        "where": [
+          0.75,
+          0.5
+        ],
+        "xy": [
+          -3.5525,
+          -3.91
+        ],
+        "angle": 3.159045946109736,
+        "size": [
+          0.2,
+          0.12,
+          0.045
+        ]
+      }
+    }
+  },
+  "Riana overlap": {
+    "exit": 0,
+    "things": [
+      {
+        "id": "bookTrial",
+        "role": "bookTrial",
+        "position": [
+          -2.8475,
+          -3.91,
+          1.0072,
+          3.1416
+        ],
+        "extent": [
+          0.2,
+          0.12,
+          0.045
+        ],
+        "notes": [],
+        "optional": false,
+        "result": "PLACED",
+        "reasons": [],
+        "contacts": 0
+      },
+      {
+        "id": "bookTrial2",
+        "role": "bookTrial2",
+        "position": [
+          -2.8475,
+          -3.91,
+          1.0072,
+          3.159
+        ],
+        "extent": [
+          0.2,
+          0.12,
+          0.045
+        ],
+        "notes": [
+          "NO FREE place: something is there"
+        ],
+        "optional": false,
+        "result": "UNSATISFIED",
+        "reasons": [
+          {
+            "code": "TAKEN",
+            "kind": "refused",
+            "text": "NO FREE place: something is there"
+          }
+        ],
+        "unplaced": true,
+        "contacts": 0
+      }
+    ],
+    "pairs": [],
+    "blockedUsers": [],
+    "walking": {
+      "status": "every station reached",
+      "stations": 9,
+      "issues": []
+    },
+    "responseSHA256": "32323b476822bde6f12e024170b18b70c0413198b0ce1cd2dac0ee32a8316cda",
+    "jobSHA256": "548a2b0558c83a2883c5ed0834a4c9bc75664c759667caa84d0ab7d25549ef77",
+    "purpose": "Actual workshop geometry, synthetic book boxes, no actual native item/base records.",
+    "adapterAudit": {
+      "bookTrial": {
+        "polygon": 1,
+        "where": [
+          0.25,
+          0.5
+        ],
+        "xy": [
+          -2.8475,
+          -3.91
+        ],
+        "angle": 3.141592653589793,
+        "size": [
+          0.2,
+          0.12,
+          0.045
+        ]
+      },
+      "bookTrial2": {
+        "polygon": 1,
+        "where": [
+          0.25,
+          0.5
+        ],
+        "xy": [
+          -2.8475,
+          -3.91
+        ],
+        "angle": 3.159045946109736,
+        "size": [
+          0.2,
+          0.12,
+          0.045
+        ]
+      }
+    }
+  },
+  "Ulvarys separated": {
+    "exit": 0,
+    "things": [
+      {
+        "id": "bookTrial",
+        "role": "bookTrial",
+        "position": [
+          7.12,
+          -2.9025,
+          4.3943,
+          -1.5708
+        ],
+        "extent": [
+          0.2,
+          0.12,
+          0.045
+        ],
+        "notes": [],
+        "optional": false,
+        "result": "PLACED",
+        "reasons": [],
+        "contacts": 0
+      },
+      {
+        "id": "bookTrial2",
+        "role": "bookTrial2",
+        "position": [
+          7.12,
+          -3.4975,
+          4.3943,
+          -1.5533
+        ],
+        "extent": [
+          0.2,
+          0.12,
+          0.045
+        ],
+        "notes": [],
+        "optional": false,
+        "result": "PLACED",
+        "reasons": [],
+        "contacts": 0
+      }
+    ],
+    "pairs": [],
+    "blockedUsers": [],
+    "walking": {
+      "status": "every station reached",
+      "stations": 15,
+      "issues": []
+    },
+    "responseSHA256": "268b940ef58bd4c5971b5ead30c7e4800e51615c48d5059d4a34784f48ce28df",
+    "jobSHA256": "3144952796859f594c4f91df39be3acbf4f33c31fa2791324d33f2728a500115",
+    "purpose": "Actual workshop geometry, synthetic book boxes, no actual native item/base records.",
+    "adapterAudit": {
+      "bookTrial": {
+        "polygon": 1,
+        "where": [
+          0.25,
+          0.5
+        ],
+        "xy": [
+          7.12,
+          -2.9025000000000003
+        ],
+        "angle": -1.5707963267948966,
+        "size": [
+          0.2,
+          0.12,
+          0.045
+        ]
+      },
+      "bookTrial2": {
+        "polygon": 1,
+        "where": [
+          0.75,
+          0.5
+        ],
+        "xy": [
+          7.12,
+          -3.4975
+        ],
+        "angle": -1.5533430342749532,
+        "size": [
+          0.2,
+          0.12,
+          0.045
+        ]
+      }
+    }
+  },
+  "Ulvarys first plan enabled": {
+    "exit": -9,
+    "reason": "Process killed after complete solver JSON was written, before plan image completion. Memory is suspected, not proved by a resource receipt.",
+    "things": [
+      {
+        "id": "bookTrial",
+        "role": "bookTrial",
+        "position": [
+          7.12,
+          -2.9025,
+          4.3943,
+          -1.5708
+        ],
+        "extent": [
+          0.2,
+          0.12,
+          0.045
+        ],
+        "notes": [],
+        "optional": false,
+        "result": "PLACED",
+        "reasons": [],
+        "contacts": 0
+      },
+      {
+        "id": "bookTrial2",
+        "role": "bookTrial2",
+        "position": [
+          7.12,
+          -3.4975,
+          4.3943,
+          -1.5533
+        ],
+        "extent": [
+          0.2,
+          0.12,
+          0.045
+        ],
+        "notes": [],
+        "optional": false,
+        "result": "PLACED",
+        "reasons": [],
+        "contacts": 0
+      }
+    ],
+    "walking": {
+      "status": "every station reached",
+      "stations": 15,
+      "issues": []
+    },
+    "responseSHA256": "268b940ef58bd4c5971b5ead30c7e4800e51615c48d5059d4a34784f48ce28df",
+    "published": false
+  },
+  "neighboringSurfaceRefusal": {
+    "original": {
+      "id": "bookTrial",
+      "role": "bookTrial",
+      "position": [
+        -2.8475,
+        -3.91,
+        1.0072,
+        3.1416
+      ],
+      "extent": [
+        0.2,
+        0.12,
+        0.045
+      ],
+      "notes": [],
+      "optional": false,
+      "result": "PLACED",
+      "reasons": [],
+      "contacts": 0
+    },
+    "changed": {
+      "id": "bookTrial",
+      "role": "bookTrial",
+      "position": [
+        -3.2,
+        -3.6593333333333335,
+        1.0072,
+        3.1416
+      ],
+      "extent": [
+        0.2,
+        0.12,
+        0.045
+      ],
+      "notes": [],
+      "optional": false,
+      "result": "PLACED",
+      "reasons": [],
+      "contacts": 0
+    },
+    "reason": "bookTrial: returned pose left reviewed support",
+    "geometry": "actual workshop Riana support polygons and actual solve result; modified output solely to test refusal"
+  },
+  "roomProvenance": {
+    "Riana": {
+      "sourceAtlas": "981236185cc71e113c5e3daa4f5b5d1360dfaf17fdf873caecba1724c3b3596a",
+      "compositeRoomRevision": "faa2e7115abd8383289e9fddc4bc34e4ab0071d77e04f16b668014f4e8bec101",
+      "nativeNif": "9c508f499df67ece707ba6c68ef7440b458c72698e222da34261fe502d0b89f9",
+      "roomSupportZ": 1.0041865983605385,
+      "datum": "check:counter reading edge access",
+      "nativeBinding": null
+    },
+    "Ulvarys": {
+      "sourceAtlas": "41d58b7199bc94983b9d9468f7f873d6745707cda7e873d0c0ea136e7f74f0eb",
+      "compositeRoomRevision": "985895d715c6576c2aa2ae4c9d071706f4598703482de6cd827314a7509b45c4",
+      "nativeNif": "07de62824fd05459fb7614cfc4f6795e7e3ed48f4b289a8096981ef191c25e05",
+      "roomSupportZ": 4.391268005371094,
+      "datum": "check:trial loft ledger access",
+      "nativeBinding": null
+    }
+  },
+  "gameTip": "2589308339187aa43bcaa71a7ccac192957b0e7f",
+  "gameMainReadOnly": "ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
+  "layout_kitBlob": "8b7bfd41c1391317e0e1185d5c612a13bef3425c",
+  "tests": "11 unittest tests passed, stage rejection with machine dependencies mocked; real game runtime unavailable"
+}
