@@ -1,0 +1,815 @@
+{
+  "parentIntegration": "7d69476bf83b9baa94d09755b14da89fb28b57f5",
+  "mainRead": "ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
+  "kernelSha256": "f0ef7883ff4b6faaae773fdfbab516f277ade38aa261635c2352f72a9cf0e339",
+  "actualRechecks": {
+    "Riana": {
+      "atlasRevision": "faa2e7115abd8383289e9fddc4bc34e4ab0071d77e04f16b668014f4e8bec101",
+      "things": [
+        {
+          "id": "bookTrial",
+          "role": "bookTrial",
+          "position": [
+            -2.8475,
+            -3.91,
+            1.0072,
+            3.1416
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "bookTrial2",
+          "role": "bookTrial2",
+          "position": [
+            -3.5525,
+            -3.91,
+            1.0072,
+            3.159
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        }
+      ],
+      "walkingStatus": "every station reached",
+      "walkingStations": 9,
+      "walkingIssues": [],
+      "pairs": [],
+      "blockedUsers": [],
+      "verdict": "clear",
+      "actualFormsUnresolved": true
+    },
+    "Ulvarys": {
+      "atlasRevision": "985895d715c6576c2aa2ae4c9d071706f4598703482de6cd827314a7509b45c4",
+      "things": [
+        {
+          "id": "bookTrial",
+          "role": "bookTrial",
+          "position": [
+            7.12,
+            -2.9025,
+            4.3943,
+            -1.5708
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "bookTrial2",
+          "role": "bookTrial2",
+          "position": [
+            7.12,
+            -3.4975,
+            4.3943,
+            -1.5533
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        }
+      ],
+      "walkingStatus": "every station reached",
+      "walkingStations": 15,
+      "walkingIssues": [],
+      "pairs": [],
+      "blockedUsers": [],
+      "verdict": "clear",
+      "actualFormsUnresolved": true
+    }
+  },
+  "syntheticRoom": {
+    "clear": {
+      "things": [
+        {
+          "id": "book",
+          "role": "book",
+          "position": [
+            7.12,
+            -2.9025,
+            4.3943,
+            -1.5708
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "book2",
+          "role": "book2",
+          "position": [
+            7.12,
+            -3.4975,
+            4.3943,
+            -1.5533
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "another-book",
+          "role": "another-book",
+          "position": [
+            0.2975,
+            -3.2,
+            4.3943,
+            3.1416
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "another-book2",
+          "role": "another-book2",
+          "position": [
+            -0.2975,
+            -3.2,
+            4.3943,
+            3.159
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        }
+      ],
+      "pairs": [],
+      "blocked_users": [],
+      "walking": {
+        "status": "every station reached",
+        "issues": [],
+        "stations": 3,
+        "detail": {
+          "triangles": 36,
+          "spans": 16523,
+          "public": {
+            "islands": 1,
+            "arrivalSpans": 16523
+          },
+          "ok": true,
+          "corridors": {},
+          "direct": {
+            "arrival": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                3.5,
+                -0.3,
+                3.4013
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "counter ledger access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                6.266,
+                -3.2,
+                3.4013
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "second counter access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.0,
+                -2.346,
+                3.4013
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "route/counter ledger access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 48,
+              "worst": [
+                3.4857,
+                -0.2857,
+                3.4143
+              ],
+              "missing": 0,
+              "floorError": -0.013
+            },
+            "route/second counter access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 48,
+              "worst": [
+                3.4857,
+                -0.2857,
+                3.4143
+              ],
+              "missing": 0,
+              "floorError": -0.013
+            }
+          }
+        },
+        "routes": {
+          "arrival": {
+            "error": 0.024,
+            "connected": true,
+            "at": [
+              3.4857,
+              -0.2857,
+              3.4143
+            ]
+          },
+          "counter ledger access": {
+            "error": 0.0396,
+            "connected": true,
+            "at": [
+              6.2286,
+              -3.2,
+              3.4143
+            ]
+          },
+          "second counter access": {
+            "error": 0.0134,
+            "connected": true,
+            "at": [
+              0.0,
+              -2.3429,
+              3.4143
+            ]
+          }
+        },
+        "marks": {
+          "arrival": [
+            3.5,
+            -0.3,
+            3.4
+          ],
+          "counter ledger access": [
+            6.27,
+            -3.2,
+            3.4
+          ],
+          "second counter access": [
+            0.0,
+            -2.35,
+            3.4
+          ]
+        }
+      },
+      "verdict": "clear",
+      "planProduced": true,
+      "authoredRequest": {
+        "room": "HomeTrial",
+        "place": "thorn",
+        "scope": "synthetic proof only",
+        "assets": {
+          "book": {
+            "type": "BOOK",
+            "use": "take",
+            "words": [
+              "book"
+            ]
+          }
+        },
+        "supports": [
+          {
+            "fixture": "DresLedgerCounter-1",
+            "surface": "writing-top",
+            "things": [
+              {
+                "id": "book",
+                "asset": "book",
+                "owner": "test custody",
+                "why": "review",
+                "polygon": 0,
+                "where": [
+                  0.25,
+                  0.5
+                ],
+                "turn_own": 0
+              },
+              {
+                "id": "book2",
+                "asset": "book",
+                "owner": "test custody",
+                "why": "review",
+                "polygon": 0,
+                "where": [
+                  0.75,
+                  0.5
+                ],
+                "turn_own": 1
+              }
+            ]
+          },
+          {
+            "fixture": "DresReadingCounter-2",
+            "surface": "writing-top",
+            "things": [
+              {
+                "id": "another-book",
+                "asset": "book",
+                "owner": "test custody",
+                "why": "review",
+                "polygon": 0,
+                "where": [
+                  0.25,
+                  0.5
+                ],
+                "turn_own": 0
+              },
+              {
+                "id": "another-book2",
+                "asset": "book",
+                "owner": "test custody",
+                "why": "review",
+                "polygon": 0,
+                "where": [
+                  0.75,
+                  0.5
+                ],
+                "turn_own": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "overlap": {
+      "things": [
+        {
+          "id": "book",
+          "role": "book",
+          "position": [
+            7.12,
+            -2.9025,
+            4.3943,
+            -1.5708
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "book2",
+          "role": "book2",
+          "position": [
+            7.12,
+            -3.4975,
+            4.3943,
+            -1.5533
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "another-book",
+          "role": "another-book",
+          "position": [
+            0.2975,
+            -3.2,
+            4.3943,
+            3.1416
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "another-book2",
+          "role": "another-book2",
+          "position": [
+            0.2975,
+            -3.2,
+            4.3943,
+            3.159
+          ],
+          "extent": [
+            0.2,
+            0.12,
+            0.045
+          ],
+          "notes": [
+            "NO FREE place: something is there"
+          ],
+          "optional": false,
+          "result": "UNSATISFIED",
+          "reasons": [
+            {
+              "code": "TAKEN",
+              "kind": "refused",
+              "text": "NO FREE place: something is there"
+            }
+          ],
+          "unplaced": true,
+          "contacts": 0
+        }
+      ],
+      "pairs": [],
+      "blocked_users": [],
+      "walking": {
+        "status": "every station reached",
+        "issues": [],
+        "stations": 3,
+        "detail": {
+          "triangles": 36,
+          "spans": 16523,
+          "public": {
+            "islands": 1,
+            "arrivalSpans": 16523
+          },
+          "ok": true,
+          "corridors": {},
+          "direct": {
+            "arrival": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                3.5,
+                -0.3,
+                3.4013
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "counter ledger access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                6.266,
+                -3.2,
+                3.4013
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "second counter access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.0,
+                -2.346,
+                3.4013
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "route/counter ledger access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 48,
+              "worst": [
+                3.4857,
+                -0.2857,
+                3.4143
+              ],
+              "missing": 0,
+              "floorError": -0.013
+            },
+            "route/second counter access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 48,
+              "worst": [
+                3.4857,
+                -0.2857,
+                3.4143
+              ],
+              "missing": 0,
+              "floorError": -0.013
+            }
+          }
+        },
+        "routes": {
+          "arrival": {
+            "error": 0.024,
+            "connected": true,
+            "at": [
+              3.4857,
+              -0.2857,
+              3.4143
+            ]
+          },
+          "counter ledger access": {
+            "error": 0.0396,
+            "connected": true,
+            "at": [
+              6.2286,
+              -3.2,
+              3.4143
+            ]
+          },
+          "second counter access": {
+            "error": 0.0134,
+            "connected": true,
+            "at": [
+              0.0,
+              -2.3429,
+              3.4143
+            ]
+          }
+        },
+        "marks": {
+          "arrival": [
+            3.5,
+            -0.3,
+            3.4
+          ],
+          "counter ledger access": [
+            6.27,
+            -3.2,
+            3.4
+          ],
+          "second counter access": [
+            0.0,
+            -2.35,
+            3.4
+          ]
+        }
+      },
+      "verdict": "to mend",
+      "planProduced": true,
+      "authoredRequest": {
+        "room": "HomeTrial",
+        "place": "thorn",
+        "scope": "synthetic proof only",
+        "assets": {
+          "book": {
+            "type": "BOOK",
+            "use": "take",
+            "words": [
+              "book"
+            ]
+          }
+        },
+        "supports": [
+          {
+            "fixture": "DresLedgerCounter-1",
+            "surface": "writing-top",
+            "things": [
+              {
+                "id": "book",
+                "asset": "book",
+                "owner": "test custody",
+                "why": "review",
+                "polygon": 0,
+                "where": [
+                  0.25,
+                  0.5
+                ],
+                "turn_own": 0
+              },
+              {
+                "id": "book2",
+                "asset": "book",
+                "owner": "test custody",
+                "why": "review",
+                "polygon": 0,
+                "where": [
+                  0.75,
+                  0.5
+                ],
+                "turn_own": 1
+              }
+            ]
+          },
+          {
+            "fixture": "DresReadingCounter-2",
+            "surface": "writing-top",
+            "things": [
+              {
+                "id": "another-book",
+                "asset": "book",
+                "owner": "test custody",
+                "why": "review",
+                "polygon": 0,
+                "where": [
+                  0.25,
+                  0.5
+                ],
+                "turn_own": 0
+              },
+              {
+                "id": "another-book2",
+                "asset": "book",
+                "owner": "test custody",
+                "why": "review",
+                "polygon": 0,
+                "where": [
+                  0.25,
+                  0.5
+                ],
+                "turn_own": 1
+              }
+            ]
+          }
+        ]
+      },
+      "adapterRefusal": "layout not clear or missing/extra items"
+    },
+    "scope": "Two real triangle boxes simulating inert counters, four synthetic book boxes, no live native assets",
+    "checks": {
+      "counter ledger access": [
+        6.266,
+        -3.2,
+        3.4012680053710938
+      ],
+      "second counter access": [
+        0.0,
+        -2.346,
+        3.4012680053710938
+      ]
+    },
+    "piecePoses": [
+      [
+        7.12,
+        -3.2,
+        3.4012680053710938,
+        -1.5707963267948966
+      ],
+      [
+        0.0,
+        -3.2,
+        3.4012680053710938,
+        3.141592653589793
+      ]
+    ],
+    "compiledDoc": {
+      "schema": 1,
+      "place": "thorn",
+      "scope": "synthetic proof only",
+      "assets": {
+        "book": {
+          "type": "BOOK",
+          "use": "take",
+          "words": [
+            "book"
+          ]
+        }
+      },
+      "spaces": {
+        "HomeTrial": {
+          "things": [
+            {
+              "id": "book",
+              "asset": "book",
+              "owner": "test custody",
+              "why": "review",
+              "on": "room",
+              "near": "check:counter ledger access",
+              "d": [
+                0.8540000000000001,
+                0.2974999999999999
+              ],
+              "height": 0.9900000000000002,
+              "support_z_m": 4.391268005371094,
+              "turn": -90.0
+            },
+            {
+              "id": "book2",
+              "asset": "book",
+              "owner": "test custody",
+              "why": "review",
+              "on": "room",
+              "near": "check:counter ledger access",
+              "d": [
+                0.8540000000000001,
+                -0.2974999999999999
+              ],
+              "height": 0.9900000000000002,
+              "support_z_m": 4.391268005371094,
+              "turn": -89.0
+            },
+            {
+              "id": "another-book",
+              "asset": "book",
+              "owner": "test custody",
+              "why": "review",
+              "on": "room",
+              "near": "check:second counter access",
+              "d": [
+                0.2975,
+                -0.8540000000000001
+              ],
+              "height": 0.9900000000000002,
+              "support_z_m": 4.391268005371094,
+              "turn": 180.0
+            },
+            {
+              "id": "another-book2",
+              "asset": "book",
+              "owner": "test custody",
+              "why": "review",
+              "on": "room",
+              "near": "check:second counter access",
+              "d": [
+                -0.2975,
+                -0.8540000000000001
+              ],
+              "height": 0.9900000000000002,
+              "support_z_m": 4.391268005371094,
+              "turn": 181.0
+            }
+          ]
+        }
+      }
+    },
+    "layoutTriHash": "ded0d9dd1df323d275cd7f4388d67e92bb552eb3a2516b77d5d4d1a601848db1"
+  }
+}

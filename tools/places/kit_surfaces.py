@@ -7,7 +7,7 @@ resolved and measured before generation of any staged edits.
 
 This module owns no geometry solver, asset discovery, plugin write or game
 activation. It compiles a relation, reuses finish_items/layout and checks the
-result on the chosen support. See docs/kit-surfaces.md.
+result on the chosen support. See docs/design/kit-surfaces.md.
 """
 from __future__ import annotations
 
@@ -87,22 +87,47 @@ def _inside(q, points, margin=EDGE_MARGIN):
     return bool(np.all(d >= margin) or np.all(d <= -margin))
 
 
-def inspect(room_dir, fixture, readback):
-    """Inspect the actual built room and its measurement receipt, read-only.
-
-    This intentionally cannot stage references. Stale atlas bytes, ambiguous
-    fixture pose, invalid floor, unsupported top, incomplete native readback
-    or nonmatching handoff all refuse before the ordinary layout check.
-    """
+def _room_context(room_dir):
+    """Read both room records and hash each actual atlas stream once per gate."""
     room_dir = Path(room_dir)
     atlas = room_dir / "atlas"
     paths = [atlas / name for name in ("city.json", "city0.bin", "city1.bin")]
-    room, city = _read(room_dir / "room.json"), _read(paths[0])
+    room = _read(room_dir / "room.json")
+    city_bytes = paths[0].read_bytes()
+    city = json.loads(city_bytes)
     # layout_kit reads index.json, while the intake exposes room.json.
-    # Both must describe exactly this current room.
     indexed = [r for r in _read(room_dir.parent / "index.json").values() if r["shell"] == room["shell"]]
     _require(indexed == [room], "room index stale or ambiguous")
-    _require(room.get("revision") == _hash(*paths), "room revision changed; rebuild and remeasure")
+    combined = hashlib.sha256(city_bytes)
+    hashes = [hashlib.sha256(city_bytes).hexdigest()]
+    for path in paths[1:]:
+        digest = hashlib.sha256()
+        with path.open("rb") as f:
+            for data in iter(lambda: f.read(1 << 20), b""):
+                combined.update(data)
+                digest.update(data)
+        hashes.append(digest.hexdigest())
+    _require(room.get("revision") == combined.hexdigest(), "room revision changed; rebuild and remeasure")
+    return room, city, hashes
+
+
+def _piece_at(city, fixture):
+    pose = _array(fixture["pose"], (4,), "non-finite fixture pose")
+    rows = [r for r in city["layout"] if _near(r[1:5], pose)]
+    _require(len(rows) == 1 and _near(rows[0][6:9], [1, 1, 1]), "fixture pose/scale differs from atlas")
+    piece = rows[0][0]
+    _require(piece in city["pieces"], "fixture missing from atlas")
+    return piece, pose
+
+
+def inspect(room_dir, fixture, readback):
+    """Inspect the actual built room and its measurement receipt, read-only."""
+    return _inspect(_room_context(room_dir), fixture, readback)
+
+
+def _inspect(context, fixture, readback, *, require_piece=False):
+    """Validate a fixture using the shared, hashed room context."""
+    room, city, hashes = context
     fixtures = [row for row in room.get("fixedFurnishings", []) if row["id"] == fixture["id"]]
     _require(fixtures == [fixture], "stale or ambiguous fixed furniture handoff")
     # sourceAtlas is the city.json *before* the fixture was added by the
@@ -110,12 +135,8 @@ def inspect(room_dir, fixture, readback):
     # provenance; current room/mesh bytes are verified independently above
     # and against the native export receipt below.
     _require(fixture["geometry"] == "STAT" and _hex(fixture["sourceAtlas"]), "unproved fixed support")
-    pose = _array(fixture["pose"], (4,), "non-finite fixture pose")
     # Local origin is the actual seated stock origin; no centred bounds guess.
-    rows = [r for r in city["layout"] if _near(r[1:5], pose)]
-    _require(len(rows) == 1 and _near(rows[0][6:9], [1, 1, 1]), "fixture pose/scale differs from atlas")
-    piece = rows[0][0]
-    _require(piece in city["pieces"], "fixture missing from atlas")
+    piece, pose = _piece_at(city, fixture)
 
     surface = fixture["surface"]
     _require(surface["signature"] == "STAT" and not surface["movingParts"]
@@ -150,10 +171,10 @@ def inspect(room_dir, fixture, readback):
                  and head >= clear - 1e-6, "invalid floor bearing, planar top or headroom")
 
     # Use the exact native export receipt; a near mesh must retain collision.
-    atlas_hash, mesh_hash = _hash(paths[0]), _hash(paths[1])
+    atlas_hash, mesh_hash = hashes[:2]
     candidates = [r for r in readback["meshes"].values()
                   if r["atlas"] == atlas_hash and r["mesh"] == mesh_hash
-                  and r.get("piece", piece) == piece
+                  and r.get("piece", None if require_piece else piece) == piece
                   and r["collisionTriangles"] > 0]
     _require(len(candidates) == 1, "missing/ambiguous near SSE readback for built room")
     native = candidates[0]
@@ -209,14 +230,16 @@ def compile_room(support, request, locks):
     _require(request["room"] == support["room"] and request["fixture"] == support["fixture"]["id"],
              "wrong room or fixture request")
     _require(request["surface"] == support["fixture"]["surface"]["id"], "unknown support")
-    _require(request["things"] and set(locks) == set(request["assets"]), "missing or extra asset choices")
+    _require(request["things"] and set(locks) == set(request["assets"])
+             == {r["asset"] for r in request["things"]}, "missing or extra asset choices")
     pose, R = support["pose"], _yaw(support["pose"][3])
     items, audit = [], {}
     for row in request["things"]:
         _require(set(row) <= {"id", "asset", "owner", "why", "polygon", "where", "turn_own"},
                  "unsupported fields; specify polygon, relative fractions and turn")
         key = row["id"]
-        _require(key not in audit and row["owner"] and row["why"], "duplicate item or unresolved purpose/custody")
+        _require(isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9_-]+", key)
+                 and key not in audit and row["owner"] and row["why"], "duplicate/invalid item or unresolved purpose/custody")
         ix = row["polygon"]
         _require(type(ix) is int and 0 <= ix < len(support["local"]), "unknown polygon")
         spec = request["assets"][row["asset"]]
@@ -262,7 +285,100 @@ def check_solved(support, audit, solved):
                  f"{r['id']}: returned pose left reviewed support")
 
 
-def stage(request, handoff, readback, locks, binding, output):
+def _batch_groups(request):
+    """Check shape of the whole-room authoring request before compiling it."""
+    _require(set(request) == {"place", "room", "scope", "assets", "supports"},
+             "invalid room batch fields")
+    for k in ("place", "room"):
+        _require(isinstance(request[k], str) and re.fullmatch(r"[A-Za-z0-9_-]+", request[k]),
+                 f"invalid {k}")
+    _require(isinstance(request["scope"], str) and request["scope"].strip(), "missing authored scope")
+    _require(isinstance(request["assets"], dict) and request["assets"]
+             and isinstance(request["supports"], list) and request["supports"], "empty room batch")
+    groups, ids, aliases = {}, set(), set()
+    for g in request["supports"]:
+        _require(isinstance(g, dict) and set(g) == {"fixture", "surface", "things"},
+                 "invalid support group")
+        f = g["fixture"]
+        _require(isinstance(f, str) and f and f not in groups and isinstance(g["surface"], str)
+                 and g["surface"] and isinstance(g["things"], list) and g["things"], "empty/duplicate support group")
+        for row in g["things"]:
+            key = row["id"]
+            _require(isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9_-]+", key)
+                     and key not in ids, "duplicate/invalid item id across supports")
+            ids.add(key)
+            aliases.add(row["asset"])
+        groups[f] = g
+    _require(aliases == set(request["assets"]), "missing or unused asset in room batch")
+    return groups
+
+
+def inspect_batch(room_dir, request, handoffs, readback):
+    """One room context, exact selected fixture set, many independently proved supports."""
+    groups = _batch_groups(request)
+    _require(isinstance(handoffs, dict) and set(handoffs) == set(groups), "missing or extra fixture handoffs")
+    _require(all(handoffs[f]["id"] == f for f in groups), "mismatched handoff id")
+    context = _room_context(room_dir)
+    _require(context[0]["shell"] == request["room"], "wrong room for support batch")
+    # Multiple distinct pieces in a single atlas share atlas/mesh hashes;
+    # expect explicit piece-labelled native rows to disambiguate them.
+    instances = [_piece_at(context[1], h) for h in handoffs.values()]
+    for n, (_, pose) in enumerate(instances):
+        _require(not any(_near(pose, earlier) for _, earlier in instances[:n]), "duplicate fixture pose")
+    labelled = len({piece for piece, _ in instances}) > 1
+    return {f: _inspect(context, handoffs[f], readback, require_piece=labelled) for f in groups}
+
+
+def compile_batch(supports, request, locks):
+    """Reuse the per-support compiler; one complete standard room manifest."""
+    groups = _batch_groups(request)
+    _require(set(supports) == set(groups) and set(locks) == set(request["assets"]),
+             "missing or extra support/asset choices")
+    items, audit = [], {}
+    for f, group in groups.items():
+        assets = sorted({t["asset"] for t in group["things"]})
+        local_req = {**group, **{k: request[k] for k in ("place", "room", "scope")},
+                     "assets": {a: request["assets"][a] for a in assets}}
+        doc, check = compile_room(supports[f], local_req, {a: locks[a] for a in assets})
+        items.extend(doc["spaces"][request["room"]]["things"])
+        audit[f] = check
+    return dict(schema=1, place=request["place"], scope=request["scope"], assets=request["assets"],
+                spaces={request["room"]: dict(things=items)}), audit
+
+
+def check_batch(supports, audit, solved):
+    """Every item must be present exactly once, on its own named support."""
+    expected = {i for a in audit.values() for i in a}
+    _require(set(supports) == set(audit) and expected and sum(map(len, audit.values())) == len(expected),
+             "invalid support audit")
+    rows = solved["things"]
+    _require(solved["verdict"] == "clear" and len(rows) == len(expected)
+             and {r["id"] for r in rows} == expected, "layout not clear or missing/extra items")
+    by_id = {r["id"]: r for r in rows}
+    for f, check in audit.items():
+        check_solved(supports[f], check, dict(solved, things=[by_id[i] for i in check]))
+
+
+def _binding_choices(groups, bindings):
+    _require(isinstance(bindings, dict) and set(bindings) == set(groups), "missing or extra fixed STAT bindings")
+    refs = []
+    for f, b in bindings.items():
+        _require(isinstance(b, dict) and isinstance(b.get("ref"), str) and b["ref"].strip()
+                 and isinstance(b.get("choice"), dict) and b["choice"].get("base")
+                 and isinstance(b["choice"].get("measured"), dict)
+                 and _hex(b["choice"]["measured"].get("nif_sha256")), f"{f}: unresolved fixed STAT binding")
+        refs.append(b["ref"])
+    _require(len(set(refs)) == len(refs), "two fixture bindings use the same native reference")
+    return {f: b["choice"] for f, b in bindings.items()}
+
+
+def stage_room(request, handoffs, readback, locks, bindings, output, *, legacy=False):
+    """Stage the whole room once; no fixture-specific session or partial batch."""
+    groups = _batch_groups(request)
+    fixed_choices = _binding_choices(groups, bindings)
+    target = Path(output)
+    _require(target.parent.is_dir(), "output parent must exist")
+    _require(not target.exists() and not target.is_symlink(), "choose a fresh output")
     # Heavy machine-specific imports are lazy so receipt inspection and unit
     # tests need no installed game assets, catalogue, or live studio.
     from tools.places import draft_bundle, kit_bindings, kit_intake, layout, use_space
@@ -272,53 +388,80 @@ def stage(request, handoff, readback, locks, binding, output):
     # Import the existing city-side stager; do not implement another one.
     sys.path.insert(0, str(kit_intake.KIT_REPO / "tools"))
     import finish_items
-    target = Path(output)
-    _require(target.parent.is_dir(), "output parent must exist")
-    _require(not target.exists() and not target.is_symlink(), "choose a fresh output")
     with heavy_lock("places layout kit fixed surfaces"):
         roomdir = kit_intake.room_dir(request["place"], request["room"])
         _require(roomdir is not None, "kit room isn't staged")
-        support = inspect(roomdir, handoff, readback)
+        supports = inspect_batch(roomdir, request, handoffs, readback)
         catalogue = draft_bundle.catalogue()
-        kit_bindings.verify(locks, catalogue)
-        kit_bindings.verify({"fixed-STAT": binding["choice"]}, catalogue)
+        kit_bindings.verify(fixed_choices, catalogue)
+        place, room = request["place"], request["room"]
 
-        def verify_scene():
-            sc = Scene(request["place"], layout.session_ops(request["place"]) or None, space=request["room"])
+        def verify_scene(proof, cat, ops):
+            sc = Scene(place, ops or None, space=room)
             refs = sc.refs if isinstance(sc.refs, dict) else {r["id"]: r for r in sc.refs}
-            verify_native(support, binding, catalogue, refs)
-        verify_scene()
-        doc, audit = compile_room(support, request, locks)
-        finish_items.validate(doc, request["place"], layout)
+            for f, support in proof.items():
+                verify_native(support, bindings[f], cat, refs)
+
+        before = layout.session_ops(place)
+        snapshot = finish_items.digest(before)
+        verify_scene(supports, catalogue, before)
+        # finish_items.stage verifies measured loose choices against the
+        # catalogue before invoking layout.check. Compile budgets only.
+        doc, audit = compile_batch(supports, request, locks)
+        finish_items.validate(doc, place, layout)
         session = SimpleNamespace(catalogue=draft_bundle.catalogue, markers=use_space.markers,
                                   verify=kit_bindings.verify)
-        # The normal stager's review is provisional until the exact support
-        # is checked. Publish only a complete directory; never write studio.
+        # The normal stager's review is provisional until every exact
+        # support is checked. Publish only one complete, nonempty directory.
         with tempfile.TemporaryDirectory(dir=target.parent) as td:
             tmp = Path(td) / "complete"
             tmp.mkdir()
             finish_items.stage(doc, locks, layout, tmp, session, kit_intake.room_dir)
-            check_solved(support, audit, _read(tmp / request["room"] / "solved.json"))
-            inspect(roomdir, handoff, readback)
-            verify_scene()
-            # Verify the exact scene snapshot used by the standard stager.
-            _require(finish_items.digest(layout.session_ops(request["place"])) ==
-                     _read(tmp / "review.json")["session"], "studio changed after layout")
-            kit_bindings.verify(locks, draft_bundle.catalogue())
-            kit_bindings.verify({"fixed-STAT": binding["choice"]}, draft_bundle.catalogue())
-            (tmp / "surface.json").write_text(json.dumps(dict(handoff=handoff, binding=binding,
-                atlas_revision=support["revision"], audit=audit), indent=2, allow_nan=False)+"\n")
+            check_batch(supports, audit, _read(tmp / room / "solved.json"))
+            review = _read(tmp / "review.json")
+            _require(len(review["spaces"]) == 1 and review["spaces"][0]["space"] == room
+                     and any(op["op"] == "ref.add" for op in review["spaces"][0]["ops"]),
+                     "no new room edits; no stage published")
+            after = inspect_batch(roomdir, request, handoffs, readback)
+            _require(all(after[f]["revision"] == supports[f]["revision"] for f in groups),
+                     "room atlas changed during layout")
+            fresh = draft_bundle.catalogue()
+            kit_bindings.verify(locks, fresh)
+            kit_bindings.verify(fixed_choices, fresh)
+            ops = layout.session_ops(place)
+            verify_scene(after, fresh, ops)
+            _require(finish_items.digest(ops) == review["session"] == snapshot, "studio changed during layout")
+            revisions = {s["revision"] for s in supports.values()}
+            receipt = dict(handoffs=handoffs, bindings=bindings, atlas_revision=revisions.pop(), audit=audit)
+            if legacy:
+                f, = groups
+                receipt = dict(handoff=handoffs[f], binding=bindings[f],
+                               atlas_revision=supports[f]["revision"], audit=audit[f])
+            (tmp / "surface.json").write_text(json.dumps(receipt, indent=2, allow_nan=False)+"\n")
             _require(not target.exists() and not target.is_symlink(), "output appeared during solve")
             tmp.rename(target)
 
 
+def stage(request, handoff, readback, locks, binding, output):
+    """Compatibility wrapper for a single fixture; multi-fixture maps use supports."""
+    if "supports" in request:
+        stage_room(request, handoff, readback, locks, binding, output)
+    else:
+        _require(set(request) == {"place", "room", "scope", "assets", "fixture", "surface", "things"},
+                 "invalid single support request")
+        group = {k: request[k] for k in ("fixture", "surface", "things")}
+        batch = {k: request[k] for k in ("place", "room", "scope", "assets")}
+        batch["supports"] = [group]
+        f = group["fixture"]
+        stage_room(batch, {f: handoff}, readback, locks, {f: binding}, output, legacy=True)
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("request", type=Path)
-    p.add_argument("handoff", type=Path, help="one unchanged fixedFurnishing record")
+    p.add_argument("handoff", type=Path, help="one unchanged fixedFurnishing record, or object keyed by fixture id")
     p.add_argument("readback", type=Path)
     p.add_argument("bindings", type=Path, help="reviewed loose-item choices, measured by kit_bindings")
-    p.add_argument("fixture_binding", type=Path, help="reviewed STAT choice and existing imported ref id")
+    p.add_argument("fixture_binding", type=Path, help="reviewed STAT choice and existing imported ref id, or object keyed by fixture id")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args(argv)
     try:
@@ -330,3 +473,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+

@@ -4,8 +4,8 @@ A workshop can build permanent desks, shelf/counter surfaces and other inert
 STATs. It retains the exact placed fixture, walking clearance, support
 polygon(s), support plane height, room transform and measured overhead.
 The game can then use its existing native assets for the desired loose goods
-without the planner guessing game-unit positions. This adapter covers an inert
-horizontal counter, with explicitly selected native objects and bounded
+without the planner guessing game-unit positions. This adapter covers one or more inert
+horizontal counters in a single complete room batch, with explicitly selected native objects and bounded
 polygon-relative positions. It calls the existing kit_bindings and
 city-workshop finish_items/layout path; no second placement solver.
 
@@ -16,16 +16,16 @@ city-workshop finish_items/layout path; no second placement solver.
    both complete workshop atlas geometry and the game scene. No edits are
    made by this tool. Runtime activation and owner/lock/contents policies
    remain normal game-author rules.
-2. Copy one exact `fixedFurnishings` record from the workshop room.json or
-   the matching handoff receipt (Riana/Ulvarys in the workshop's L1-01
-   fixed-counter review). Keep `actualForm`, `ownerForm`, unknown references,
+2. Copy each used fixture's exact `fixedFurnishings` record from the workshop
+   room.json or matching handoff receipt (Riana/Ulvarys in the workshop's
+   L1-01 fixed-counter review). Keep `actualForm`, `ownerForm`, unknown references,
    original pose, polygons, clear-height and all measurements unchanged.
    Retain the native SSE export readback of this same atlas and mesh.
 3. Use the normal finish_items catalogue choices for each loose item. Select
    a genuine exact record for each desired object; e.g. BOOK, ALCH, MISC.
    `python -m tools.places.kit_bindings selected.json --out measured.json`
    pins the winning record/NIF, layout triangles and dimensions.
-4. Independently select the already-imported fixed STAT from the actual
+4. Independently select each already-imported fixed STAT from the actual
    catalogue, measure its choice by the same kit_bindings command, and form
    a small JSON object with `ref` equal to the actual placed scene reference
    id and `choice` equal to that measured selection. The tool verifies this
@@ -33,7 +33,7 @@ city-workshop finish_items/layout path; no second placement solver.
    ref, position, rotation and scale. Never fabricate a form or ref; the
    earlier handoff's null reference remains null. Record the actual binding
    separately here. An unresolved or missing fixture cannot stage edits.
-5. Author desired objects relative to one exact surface polygon, using
+5. Author each desired object relative to one exact surface polygon, using
    the actual handoff's room and fixture names. Fractions range 0..1 in the
    authored four-corner local polygon, and turn_own is in degrees relative
    to the fixture's rotation. Name purpose and custody explicitly.
@@ -80,15 +80,69 @@ actual recorded support plane within 2 mm. It publishes the standard
 finish_items review and audit only if all pass, with a repeated native
 choice, current geometry and scene check before publishing.
 
-This narrow CLI is only for a single inert horizontal fixture and its
-entire loose-item batch within a room. The normal finish_items layout name
-is room-wide and the standard staging path rejects unexpected removals.
-Do not apply repeated fixture-specific batches into the same room. For
-multi-fixture/furniture rooms the next integration increment is a complete
-room manifest combining the compiled relations and retaining each fixture's
-post-solve checks. There is no automatic asset selection, item pose from
-text alone, arbitrary shelf tilt, physics simulation, runtime ownership
-application, or container/furniture animation support in this module.
+## Multiple supports in a single room
+
+Author the entire room's intended loose goods together. Use `supports` in
+place of the single `fixture`, `surface` and `things` fields. Each group
+contains one exact fixture id and its one named surface, plus nonempty item
+list. An item ID is globally unique in the room. Asset choices are shared
+across groups by alias; every declared alias is used and measured.
+
+Illustrative request for synthetic room supports (all names and custody
+are examples only, no actual native records):
+
+```json
+{
+  "place": "thorn", "room": "HomeTrial", "scope": "Synthetic reading room",
+  "assets": {"book": {"type": "BOOK", "use": "take", "words": ["book"]}},
+  "supports": [
+    {"fixture": "DresLedgerCounter-1", "surface": "writing-top", "things": [
+      {"id": "ledger-book", "asset": "book", "owner": "REVIEW_CUSTODY",
+       "why": "reading", "polygon": 0, "where": [0.25, 0.5]}
+    ]},
+    {"fixture": "DresReadingCounter-2", "surface": "writing-top", "things": [
+      {"id": "reading-book", "asset": "book", "owner": "REVIEW_CUSTODY",
+       "why": "reading", "polygon": 0, "where": [0.75, 0.5]}
+    ]}
+  ]
+}
+```
+
+Supply a JSON object keyed by exactly those fixture IDs as the `handoff`
+argument. Its values are the corresponding complete, unchanged
+`fixedFurnishings` records. Supply another object keyed by the same IDs as
+the `fixture_binding` argument. Its values are the `{ref, choice}` records
+from step 4. Every imported native reference ID is unique, even when the
+same stock model repeats. The loose bindings argument still maps asset
+aliases to native choices. No extra, unresolved, duplicated or moved
+support is allowed. Do not use example IDs as actual bindings.
+
+The same command works for the whole-room request. The adapter reads both
+room records and hashes the atlas streams once per initial gate and once
+per final gate, compiles all groups into one ordinary room manifest and
+calls the standard `finish_items.stage` exactly once. The room's geometry
+solver considers all goods and walking together. Every solved item is
+then matched to its own exact support polygon; a fit at the same height
+on another counter cannot substitute for the authored fit. Native and live
+scene checks, atlas revision and studio snapshot are repeated before the
+complete stage is published. A fully unchanged room produces no new
+staging directory. An allocated temporary output is removed on failure.
+
+For a room containing two or more **distinct used stock pieces**, each
+matching `stock-readback.json` `meshes` row must explicitly include `piece`
+with the actual name in `atlas/city.json` (`layout` and `pieces`). This is
+needed because different stock exports in the same room record the same
+atlas/mesh hash. A native NIF digest, near/collision counts and measured
+plane must match the correct row. Repeated instances of the same unchanged
+stock piece use one readback row and separate exact native placements. The
+old single-piece readbacks remain supported without a `piece` label.
+
+The normal `finish_items` layout name is room-wide and rejects unexpected
+removals. Do not accumulate successive partial fixture-specific stages in
+the same room. This narrow module handles supported loose goods; mixed
+free-floor items, automatic asset selection, item pose from text alone,
+arbitrary shelf tilt, physics simulation, runtime ownership application
+and container/furniture animation support are outside its current scope.
 Conservative one-polygon bounding rectangles refuse goods extending across
 board grooves, even when more detailed contact measurement might prove
 safe. This protects the authored support and avoids a false pass.
@@ -98,7 +152,7 @@ safe. This protects the authored support and avoids a false pass.
 From this game branch:
 
 ```sh
-python -m unittest tools.tests.test_places_kit_surfaces tools.tests.test_places_kit_bindings
+python -m unittest tools.tests.test_places_kit_surface_batch tools.tests.test_places_kit_surfaces tools.tests.test_places_kit_bindings
 ```
 
 Tests include rotated room-frame conversion, exact reference/pose checking,
@@ -151,3 +205,34 @@ of stale atlas, moved or wrong native STAT, mismatched NIF digest, existing
 output and nonexistent output parent. Its asset-machine collaborators were
 mocked in these refusal tests; the native choice measurement module's own
 six tests also ran. No positive asset-machine native staging/runtime claim.
+
+
+### Whole-room increment proof, 21 December 2026
+
+[Batch proof receipt](kit-surface-batch-proof.json) records the unmodified
+game layout kernel tested from integration tip
+`7d69476bf83b9baa94d09755b14da89fb28b57f5`. Main was only read at
+`ba5dc3afb28ac248a4a1ccd096787cce285bf86b`.
+
+- Current multi-support compiler and checker replayed the previously
+  recorded actual Riana and Ulvarys counter solves, rehashed their current
+  atlases and independently confirmed the exact existing handoffs.
+- A minimal synthetic room with two real triangle-mesh counters and four
+  synthetic book boxes produced one merged manifest and one actual solver
+  pass; all four placed, no contacts, no pairs, no blocked users, all three
+  stations reached, and a plan image generated. An authored overlapping
+  fourth item returned `TAKEN` on the second counter. The whole-room
+  adapter refused the batch. This tests the existing kernel, no installed
+  native Skyrim goods are involved.
+- All 16 targeted unit tests passed. They include repeated stock instances,
+  distinct native piece labels, exact fixture/asset coverage, malformed and
+  empty requests, invalid/stale/moved native support, same-height
+  destination swapping, global item coverage, changed room/scene during
+  solve, no-op refusal and exactly one staged solver call per room. The
+  stage wrapper's game-machine collaborators remain mocked in these tests.
+
+Positive asset-machine native staging, interactive bindings and engine
+checks remain outstanding. The earlier actual Ulvarys plan-enabled failure
+(exit -9 after solve JSON) remains recorded; no diagnosis or repair of that
+resource-sensitive operation is claimed. The two-support synthetic plan
+was generated successfully.

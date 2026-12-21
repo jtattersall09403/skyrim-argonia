@@ -216,7 +216,7 @@ class KitSurfaces(unittest.TestCase):
                     "layout":NS(session_ops=lambda p:[]),
                     "use_space":NS(markers=Mock()),
                 }
-                stager=NS(stage=Mock(),validate=Mock())
+                stager=NS(stage=Mock(),validate=Mock(),digest=lambda _: "test snapshot")
                 with patch.multiple(package,create=True,**modules), patch.dict(sys.modules,{
                     "tools.places.look.scene":NS(Scene=lambda *a,**k:NS(refs={row["id"]:row})),
                     "tools.places.heavy_lock":NS(heavy_lock=lambda name:nullcontext()),
@@ -230,3 +230,4 @@ class KitSurfaces(unittest.TestCase):
                     self.assertEqual(list(out.iterdir()),[out/"keep"])
                 else:
                     self.assertFalse(out.exists())
+
