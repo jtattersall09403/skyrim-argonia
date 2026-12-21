@@ -1,5 +1,6 @@
 """Receipt/pose boundary tests; no installed game assets or native IDs."""
 from copy import deepcopy
+import hashlib
 import json
 import math
 
@@ -9,6 +10,32 @@ import unittest
 from pathlib import Path
 
 from tools.places import kit_surfaces as ks
+
+
+def synthetic_guard(room, atlas, readback):
+    """Simulate the workshop producer using only synthetic test inputs."""
+    def digest(value):
+        encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        return hashlib.sha256(encoded.encode()).hexdigest()
+
+    fixtures = {}
+    near = {}
+    pieces = ks._read(atlas/"city.json")["layout"]
+    for key, row in list(readback["meshes"].items()):
+        if not row["collisionTriangles"]:
+            continue
+        piece = row.setdefault("piece", pieces[-1][0])
+        row.update(room=room["shell"], roomRevision=room["revision"])
+        near[piece] = row
+        item = next(h for h in room["fixedFurnishings"]
+                    if any(p[0] == piece and p[1:5] == h["pose"] for p in pieces))
+        readback["meshes"]["mid-"+key] = dict(row, collisionTriangles=0, sha256="5"*64,
+            mesh=ks._hash(atlas/"city1.bin"), triangles=item["measurements"]["assembled"]["1"]["triangles"])
+    for h in room["fixedFurnishings"]:
+        piece, = (p[0] for p in pieces if p[1:5] == h["pose"])
+        fixtures[room["shell"]+"/"+h["id"]] = dict(piece=piece, revision=room["revision"],
+            fixtureSHA256=digest(h), near=near[piece]["sha256"], mid="5"*64)
+    return dict(schema=1, fixtures=fixtures, readbackSHA256=digest(readback))
 
 
 def fixture(tmp_path):
@@ -22,7 +49,7 @@ def fixture(tmp_path):
                   [.595, .103333333333333, .99], [-.595, .103333333333333, .99]])
     user = [6.266, -3.2, pose[2], math.pi/2]
     modes = ("0", "1", "collision")
-    handoff = dict(id="DresLedgerCounter-1", geometry="STAT", actualForm=None,
+    handoff = dict(id="DresLedgerCounter-1", geometry="STAT", actualForm=None, additionalUseConfirmed=True,
                    sourceAtlas="1"*64, pose=pose, user=user, userFacingRoomXYZ=[1, 0, 0],
                    surface=dict(id="writing-top", signature="STAT", fixtureAnimation=None,
                                 movingParts=[], supportZ=.99, roomSupportZ=pose[2]+.99,
@@ -58,9 +85,10 @@ def fixture(tmp_path):
         things=[dict(id="book",asset="book",owner="test custody",why="review",
                      polygon=0,where=[.25,.5],turn_own=0)])
     locks={"book":{"measured":{"size_m":[.20,.12,.045]}}}
+    guard=synthetic_guard(room,atlas,readback)
     def inspect():
-        return ks.inspect(roomdir,handoff,readback)
-    return dict(roomdir=roomdir,atlas=atlas,handoff=handoff,room=room,write=write,
+        return ks.inspect(roomdir,handoff,readback,guard=guard)
+    return dict(guard=guard,roomdir=roomdir,atlas=atlas,handoff=handoff,room=room,write=write,
                 readback=readback,request=request,locks=locks,inspect=inspect)
 
 
@@ -223,7 +251,7 @@ class KitSurfaces(unittest.TestCase):
                     "finish_items":stager,
                 }), patch.object(sys,"path",list(sys.path)):
                     with self.assertRaises(ValueError):
-                        ks.stage(f["request"],f["handoff"],f["readback"],f["locks"],binding,out)
+                        ks.stage(f["request"],f["handoff"],f["readback"],f["locks"],binding,out,guard=f["guard"])
                 stager.stage.assert_not_called()
                 if fault=="existing":
                     self.assertEqual((out/"keep").read_text(),"untouched")

@@ -19,6 +19,7 @@ import unittest
 import numpy as np
 
 from tools.places import kit_surfaces as ks, layout
+from tools.tests.test_places_kit_surfaces import synthetic_guard
 
 MODES=("0","1","collision")
 IDS=("ledger-low","ledger-middle","ledger-high")
@@ -95,7 +96,7 @@ def fixture(root, width=1.60, yaw=math.pi/6):
             "book":boxes([hull([0,0,.0225],[.20,.12,.045])]).astype("f")}
     origin=np.asarray(pose[:3])
     user=(origin+R@[0,-.88,0]).tolist()+[yaw]
-    hf=dict(id="DresLedgerShelf-1",geometry="STAT",actualForm=None,ownerForm=None,
+    hf=dict(id="DresLedgerShelf-1",geometry="STAT",actualForm=None,ownerForm=None,additionalUseConfirmed=True,
             pose=pose,sourceAtlas="1"*64,user=user,userFacingRoomXYZ=(R@[0,1,0]).tolist(),
             surfaces=[])
     dim=width/2-.12
@@ -160,19 +161,20 @@ def fixture(root, width=1.60, yaw=math.pi/6):
             "triangles":len(stock),"collisionTriangles":len(stock),"sha256":"2"*64,
             "maxSupportDeltaMetres":max(delta.values()),"supportDeltasMetres":delta}}}
     readback=write()
+    guard=synthetic_guard(room,atlas,readback)
     types={"book":"BOOK","folia":"MISC","vial":"ALCH"}
     assets={a:dict(type=types[a],use="take",words=["synthetic"]) for a in shapes}
     locks={a:dict(measured=dict(size_m=size(s))) for a,s in shapes.items()}
     groups=[dict(fixture=hf["id"],surface=sid,things=[dict(id=f"trial-{a}",asset=a,owner="test only",
         why="test exact board",polygon=0,where=[.5,.5],turn_own=7.)]) for sid,a in zip(IDS,("vial","book","folia"))]
     request=dict(place="thorn",room=roomdir.name,scope="synthetic shelves",assets=assets,supports=groups)
-    return dict(root=root,roomdir=roomdir,handoff=hf,handoffs={hf["id"]:hf},readback=readback,
+    return dict(guard=guard,root=root,roomdir=roomdir,handoff=hf,handoffs={hf["id"]:hf},readback=readback,
                 request=request,locks=locks,shapes=shapes,write=write,room=room,atlas=atlas,
                 triangles=len(stock),pose=pose)
 
 
 def compile(f):
-    support=ks.inspect_batch(f["roomdir"],f["request"],f["handoffs"],f["readback"])
+    support=ks.inspect_batch(f["roomdir"],f["request"],f["handoffs"],f["readback"],guard=f["guard"])
     doc,audit=ks.compile_batch(support,f["request"],f["locks"])
     return support,doc,audit
 
@@ -202,6 +204,51 @@ class Shelf(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"left reviewed support"):
                 ks.check_batch(supports,audit,wrong)
             self.assertEqual(layout.to_thing(dict(things[0],base="trial"))["support_z_m"],.34)
+
+    def test_outdated_handoff_and_matching_room_metadata_fail_together(self):
+        with tempfile.TemporaryDirectory() as td:
+            f=fixture(Path(td),width=1.08,yaw=-math.pi/2)
+            compile(f)
+            revision=f["room"]["revision"]
+            # Both room copies and the handoff name the wider polygon. All
+            # other measurements and the three atlas streams still agree.
+            h=f["handoff"]
+            board=h["surfaces"][0]
+            local=np.asarray(board["polygons"][0])
+            local[:,0]+=np.sign(local[:,0])*.018
+            board["polygons"]=[local.tolist()]
+            board["roomPolygons"]=[(local@ks._yaw(h["pose"][3]).T+h["pose"][:3]).tolist()]
+            f["write"]()
+            self.assertEqual(f["room"]["revision"],revision)
+            with self.assertRaisesRegex(ValueError,"stale guarded fixture"):
+                compile(f)
+
+    def test_guard_checks_both_cuts_and_all_measurements(self):
+        for fault in ("schema","absent","near","mid","missingMid","collisionMid","swappedAtlas",
+                      "revision","readback","overhead","pose","nonfinite"):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as td:
+                f=fixture(Path(td))
+                g=f["guard"]
+                entry=next(iter(g["fixtures"].values()))
+                meshes=f["readback"]["meshes"]
+                mid=meshes["mid-synthetic-shelf.nif"]
+                if fault=="schema":g["schema"]=True
+                if fault=="absent":f["guard"]=None
+                if fault in ("near","mid","revision"):entry[fault]="9"*64
+                if fault=="readback":g["readbackSHA256"]="0"*64
+                if fault=="missingMid":del meshes["mid-synthetic-shelf.nif"]
+                if fault=="collisionMid":mid["collisionTriangles"]=12
+                if fault=="swappedAtlas":mid["mesh"]="8"*64
+                if fault in ("missingMid","collisionMid","swappedAtlas"):
+                    g["readbackSHA256"]=ks._record_hash(f["readback"])
+                if fault in ("overhead","pose","nonfinite"):
+                    h=f["handoff"]
+                    if fault=="overhead":h["surfaces"][1]["clearHeightMetres"]-=.01
+                    if fault=="pose":h["pose"][0]+=.0000001
+                    if fault=="nonfinite":h["extra"]=float("nan")
+                    f["write"]()
+                with self.assertRaises(ValueError):
+                    compile(f)
 
     def test_narrow_and_rotated_shelf(self):
         with tempfile.TemporaryDirectory() as td:
@@ -247,7 +294,7 @@ class Shelf(unittest.TestCase):
                 "tools.places.look.scene":NS(Scene=scene),
                 "tools.places.heavy_lock":NS(heavy_lock=lambda name:nullcontext()),
                 "finish_items":stager}),patch.object(sys,"path",list(sys.path)),                patch.object(ks,"verify_native",wraps=ks.verify_native) as verify_native:
-                ks.stage(*args)
+                ks.stage(*args,guard=f["guard"])
                 verify_native.assert_called()
                 self.assertEqual(verify_native.call_count,2)
                 stager.stage.assert_called_once()

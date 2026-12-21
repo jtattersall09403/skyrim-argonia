@@ -13,7 +13,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 
 from tools.places import kit_surfaces as ks
-from tools.tests.test_places_kit_surfaces import fixture
+from tools.tests.test_places_kit_surfaces import fixture, synthetic_guard
 
 
 def two_supports(path, repeated_piece=False):
@@ -41,6 +41,7 @@ def two_supports(path, repeated_piece=False):
     r["piece"] = "DresLedgerCounter"
     if not repeated_piece:
         f["readback"]["meshes"]["trial-other.nif"] = dict(r, piece=other_piece, sha256="3"*64)
+    f["guard"]=synthetic_guard(f["room"], f["atlas"], f["readback"])
     request = {k: f["request"][k] for k in ("room", "place", "scope", "assets")}
     group = {k: f["request"][k] for k in ("fixture", "surface", "things")}
     second_group = deepcopy(group)
@@ -62,7 +63,7 @@ def two_supports(path, repeated_piece=False):
 
 
 def compile_trial(f):
-    supports = ks.inspect_batch(f["roomdir"], f["request"], f["handoffs"], f["readback"])
+    supports = ks.inspect_batch(f["roomdir"], f["request"], f["handoffs"], f["readback"], guard=f["guard"])
     doc, audit = ks.compile_batch(supports, f["request"], f["locks"])
     return supports, doc, audit
 
@@ -102,8 +103,47 @@ class KitSurfaceBatch(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             f=two_supports(Path(td))
             del f["readback"]["meshes"]["trial-other.nif"]["piece"]
+            # Isolate piece identification from the earlier receipt digest gate.
+            f["guard"]["readbackSHA256"] = ks._record_hash(f["readback"])
             with self.assertRaisesRegex(ValueError,"near SSE readback"):
                 compile_trial(f)
+
+    def test_guard_distinguishes_repeated_piece_instances(self):
+        with tempfile.TemporaryDirectory() as td:
+            f=two_supports(Path(td), repeated_piece=True)
+            entries=f["guard"]["fixtures"]
+            first, second=entries
+            entries[first],entries[second]=entries[second],entries[first]
+            with self.assertRaisesRegex(ValueError,"stale guarded fixture"):
+                compile_trial(f)
+
+    def test_older_city_keeps_unlabelled_single_cut_receipt(self):
+        with tempfile.TemporaryDirectory() as td:
+            f=two_supports(Path(td), repeated_piece=True)
+            first=f["readback"]["meshes"]["trial.nif"]
+            for field in ("piece","room","roomRevision"):
+                del first[field]
+            legacy={"meshes":{"trial.nif":first}}
+            with self.assertRaisesRegex(ValueError,"guard"):
+                ks.inspect_batch(f["roomdir"],f["request"],f["handoffs"],legacy)
+            req=dict(f["request"],place="gideon")
+            supports=ks.inspect_batch(f["roomdir"],req,f["handoffs"],legacy)
+            ks.compile_batch(supports,req,f["locks"])
+            with self.assertRaisesRegex(ValueError,"unguarded"):
+                ks.compile_batch(supports,f["request"],f["locks"])
+
+    def test_thorn_stage_disallows_trial_or_missing_approval(self):
+        with tempfile.TemporaryDirectory() as td:
+            f=two_supports(Path(td))
+            first=f["handoff"]
+            for value in (False, 1, None):
+                if value is None:
+                    del first["additionalUseConfirmed"]
+                else:
+                    first["additionalUseConfirmed"]=value
+                with self.assertRaisesRegex(ValueError,"trial fixtures"):
+                    ks.stage(f["request"],f["handoffs"],f["readback"],f["locks"],f["bindings"],
+                             Path(td)/"out",guard=f["guard"])
 
     def test_invalid_or_empty_whole_room_inputs_are_refused(self):
         for bad in ("empty","emptyGroup","duplicateFixture","duplicateItem","missingHandoff","extraHandoff",
@@ -194,14 +234,15 @@ class KitSurfaceBatch(unittest.TestCase):
                 }), patch.object(sys,"path",list(sys.path)):
                     args=(f["request"], f["handoffs"], f["readback"], f["locks"], f["bindings"], out)
                     if fault=="clear":
-                        ks.stage(*args)
+                        ks.stage(*args, guard=f["guard"])
                     else:
                         with self.assertRaises(ValueError):
-                            ks.stage(*args)
+                            ks.stage(*args, guard=f["guard"])
                 if fault=="clear":
                     stager.stage.assert_called_once()
                     self.assertEqual(scene.call_count,2)
                     result=ks._read(out/"surface.json")
+                    self.assertEqual(result["fixtureGuardSHA256"],ks._record_hash(f["guard"]))
                     self.assertEqual(result["handoffs"], f["handoffs"])
                     self.assertEqual(result["bindings"], f["bindings"])
                     self.assertEqual(set(result["audit"]),set(f["handoffs"]))

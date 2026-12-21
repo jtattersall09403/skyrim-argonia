@@ -131,12 +131,42 @@ def _surface_rows(fixture):
     return dict(zip(names, rows))
 
 
-def inspect(room_dir, fixture, readback, surface_id=None):
+def _thorn_room(shell):
+    return shell.casefold().startswith(("homethorn_", "thorn_"))
+
+
+def _record_hash(record):
+    data = json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def _check_guard(context, fixture, piece, native, readback, guard):
+    """Verify the workshop's independently archived fixture and both exported cuts."""
+    room, _, hashes = context
+    _require(isinstance(guard, dict) and type(guard.get("schema")) is int and guard["schema"] == 1
+             and isinstance(guard.get("fixtures"), dict), "missing or invalid workshop fixture guard")
+    _require(guard.get("readbackSHA256") == _record_hash(readback), "stale guarded native readback")
+    shell, revision = room["shell"], room["revision"]
+    mid = [r for r in readback["meshes"].values()
+           if r.get("room") == shell and r.get("roomRevision") == revision and r.get("piece") == piece
+           and r["atlas"] == hashes[0] and r["mesh"] == hashes[2] and r["collisionTriangles"] == 0]
+    _require(native.get("room") == shell and native.get("roomRevision") == revision
+             and native.get("piece") == piece and len(mid) == 1 and _hex(mid[0]["sha256"])
+             and mid[0]["triangles"] == fixture["measurements"]["assembled"]["1"]["triangles"],
+             "missing or mismatched guarded near/mid pair")
+    digest = _record_hash(fixture)
+    entry = guard["fixtures"].get(shell + "/" + fixture["id"])
+    _require(entry == dict(piece=piece, revision=revision, fixtureSHA256=digest,
+                           near=native["sha256"], mid=mid[0]["sha256"]), "stale guarded fixture or export")
+    return digest
+
+
+def inspect(room_dir, fixture, readback, surface_id=None, *, guard=None):
     """Inspect the actual built room and selected measurement receipt, read-only."""
-    return _inspect(_room_context(room_dir), fixture, readback, surface_id=surface_id)
+    return _inspect(_room_context(room_dir), fixture, readback, surface_id=surface_id, guard=guard)
 
 
-def _inspect(context, fixture, readback, *, require_piece=False, surface_id=None):
+def _inspect(context, fixture, readback, *, require_piece=False, surface_id=None, guard=None):
     """Validate a fixture using the shared, hashed room context."""
     room, city, hashes = context
     fixtures = [row for row in room.get("fixedFurnishings", []) if row["id"] == fixture["id"]]
@@ -192,6 +222,7 @@ def _inspect(context, fixture, readback, *, require_piece=False, surface_id=None
     atlas_hash, mesh_hash = hashes[:2]
     candidates = [r for r in readback["meshes"].values()
                   if r["atlas"] == atlas_hash and r["mesh"] == mesh_hash
+                  and (guard is None or r.get("room") == room["shell"])
                   and r.get("piece", None if require_piece else piece) == piece
                   and r["collisionTriangles"] > 0]
     _require(len(candidates) == 1, "missing/ambiguous near SSE readback for built room")
@@ -212,7 +243,12 @@ def _inspect(context, fixture, readback, *, require_piece=False, surface_id=None
     checks = [k for k, v in room["checks"].items() if _near(v[:3], user[:3])]
     _require(len(checks) == 1, "missing/ambiguous fixture access datum")
     _require(abs(user[2] - pose[2]) <= SEAT_TOL, "access is not seated at fixture level")
+    fixture_hash = None
+    if guard is not None or _thorn_room(room["shell"]):
+        fixture_hash = _check_guard(context, fixture, piece, native, readback, guard)
+        _require(fixture_hash == _record_hash(fixtures[0]), "guarded room fixture differs from handoff")
     return dict(room=room["shell"], revision=room["revision"], fixture=fixture, surface=surface_id,
+                fixture_sha256=fixture_hash,
                 piece=piece, pose=pose, local=local, world=world, top=pose[2] + top,
                 clear=clear, datum="check:" + checks[0], datum_xyz=user[:3],
                 nif_sha256=native["sha256"])
@@ -252,6 +288,8 @@ def compile_room(support, request, locks):
     """
     _require(request["room"] == support["room"] and request["fixture"] == support["fixture"]["id"],
              "wrong room or fixture request")
+    if request["place"].casefold() == "thorn" or support.get("fixture_sha256") is not None:
+        _require(support.get("fixture_sha256") == _record_hash(support["fixture"]), "unguarded or stale fixture")
     _require(request["surface"] == support["surface"], "unknown support")
     _require(request["things"] and set(locks) == set(request["assets"])
              == {r["asset"] for r in request["things"]}, "missing or extra asset choices")
@@ -341,9 +379,10 @@ def _batch_groups(request):
     return {f if counts[f] == 1 else f + ":" + surface: g for (f, surface), g in pairs.items()}
 
 
-def inspect_batch(room_dir, request, handoffs, readback):
+def inspect_batch(room_dir, request, handoffs, readback, *, guard=None):
     """One room context, exact selected fixture set, many independently proved supports."""
     groups = _batch_groups(request)
+    _require(request["place"].casefold() != "thorn" or guard is not None, "Thorn requires a workshop fixture guard")
     fixtures = {g["fixture"] for g in groups.values()}
     _require(isinstance(handoffs, dict) and set(handoffs) == fixtures, "missing or extra fixture handoffs")
     _require(all(handoffs[f]["id"] == f for f in fixtures), "mismatched handoff id")
@@ -356,7 +395,7 @@ def inspect_batch(room_dir, request, handoffs, readback):
         _require(not any(_near(pose, earlier) for _, earlier in instances[:n]), "duplicate fixture pose")
     labelled = len({piece for piece, _ in instances}) > 1
     return {key: _inspect(context, handoffs[g["fixture"]], readback, require_piece=labelled,
-                          surface_id=g["surface"]) for key, g in groups.items()}
+                          surface_id=g["surface"], guard=guard) for key, g in groups.items()}
 
 
 def compile_batch(supports, request, locks):
@@ -403,9 +442,14 @@ def _binding_choices(groups, bindings):
     return {f: b["choice"] for f, b in bindings.items()}
 
 
-def stage_room(request, handoffs, readback, locks, bindings, output, *, legacy=False):
+def stage_room(request, handoffs, readback, locks, bindings, output, *, legacy=False, guard=None):
     """Stage the whole room once; no fixture-specific session or partial batch."""
     groups = _batch_groups(request)
+    if request["place"].casefold() == "thorn" or _thorn_room(request["room"]):
+        _require(guard is not None, "Thorn requires a workshop fixture guard")
+        _require(isinstance(handoffs, dict) and handoffs
+                 and all(isinstance(h, dict) and h.get("additionalUseConfirmed") is True for h in handoffs.values()),
+                 "Thorn trial fixtures may be measured but cannot stage placements")
     fixed_choices = _binding_choices(groups, bindings)
     target = Path(output)
     _require(target.parent.is_dir(), "output parent must exist")
@@ -422,7 +466,7 @@ def stage_room(request, handoffs, readback, locks, bindings, output, *, legacy=F
     with heavy_lock("places layout kit fixed surfaces"):
         roomdir = kit_intake.room_dir(request["place"], request["room"])
         _require(roomdir is not None, "kit room isn't staged")
-        supports = inspect_batch(roomdir, request, handoffs, readback)
+        supports = inspect_batch(roomdir, request, handoffs, readback, guard=guard)
         catalogue = draft_bundle.catalogue()
         kit_bindings.verify(fixed_choices, catalogue)
         place, room = request["place"], request["room"]
@@ -457,7 +501,7 @@ def stage_room(request, handoffs, readback, locks, bindings, output, *, legacy=F
             _require(len(review["spaces"]) == 1 and review["spaces"][0]["space"] == room
                      and any(op["op"] == "ref.add" for op in review["spaces"][0]["ops"]),
                      "no new room edits; no stage published")
-            after = inspect_batch(roomdir, request, handoffs, readback)
+            after = inspect_batch(roomdir, request, handoffs, readback, guard=guard)
             _require(all(after[f]["revision"] == supports[f]["revision"] for f in groups),
                      "room atlas changed during layout")
             fresh = draft_bundle.catalogue()
@@ -472,15 +516,17 @@ def stage_room(request, handoffs, readback, locks, bindings, output, *, legacy=F
                 f, = groups
                 receipt = dict(handoff=handoffs[f], binding=bindings[f],
                                atlas_revision=supports[f]["revision"], audit=audit[f])
+            if guard is not None:
+                receipt["fixtureGuardSHA256"] = _record_hash(guard)
             (tmp / "surface.json").write_text(json.dumps(receipt, indent=2, allow_nan=False)+"\n")
             _require(not target.exists() and not target.is_symlink(), "output appeared during solve")
             tmp.rename(target)
 
 
-def stage(request, handoff, readback, locks, binding, output):
+def stage(request, handoff, readback, locks, binding, output, *, guard=None):
     """Compatibility wrapper for a single fixture; multi-fixture maps use supports."""
     if "supports" in request:
-        stage_room(request, handoff, readback, locks, binding, output)
+        stage_room(request, handoff, readback, locks, binding, output, guard=guard)
     else:
         _require(set(request) == {"place", "room", "scope", "assets", "fixture", "surface", "things"},
                  "invalid single support request")
@@ -488,7 +534,7 @@ def stage(request, handoff, readback, locks, binding, output):
         batch = {k: request[k] for k in ("place", "room", "scope", "assets")}
         batch["supports"] = [group]
         f = group["fixture"]
-        stage_room(batch, {f: handoff}, readback, locks, {f: binding}, output, legacy=True)
+        stage_room(batch, {f: handoff}, readback, locks, {f: binding}, output, legacy=True, guard=guard)
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
@@ -497,11 +543,12 @@ def main(argv=None):
     p.add_argument("readback", type=Path)
     p.add_argument("bindings", type=Path, help="reviewed loose-item choices, measured by kit_bindings")
     p.add_argument("fixture_binding", type=Path, help="reviewed STAT choice and existing imported ref id, or object keyed by fixture id")
+    p.add_argument("--guard", type=Path, help="independent workshop fixture guard JSON, required for Thorn")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args(argv)
     try:
         stage(_read(a.request), _read(a.handoff), _read(a.readback), _read(a.bindings),
-              _read(a.fixture_binding), a.out)
+              _read(a.fixture_binding), a.out, guard=_read(a.guard) if a.guard else None)
     except (ValueError, OSError, TypeError, KeyError) as e:
         p.error(str(e))
 

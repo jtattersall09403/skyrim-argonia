@@ -9,6 +9,71 @@ horizontal counters and shelves in a single complete room batch, with explicitly
 polygon-relative positions. It calls the existing kit_bindings and
 city-workshop finish_items/layout path; no second placement solver.
 
+## Thorn fixture guard
+
+The usable area of a shelf can change while all six exported mesh files
+remain byte-identical. Comparing a copied handoff with the same stale record
+in room.json and the room index cannot catch that error. Thorn requires
+an independent guard from the measured workshop release. Preserve it
+separately from any cached room. Never create a new guard from the cached
+data during import.
+
+Pass `--guard guard.json` on the command line or `guard=guard` on
+`inspect`, `inspect_batch` and `stage`. Other cities retain their previous
+interface. Supplying a guard opts those rooms into the same receipt checks.
+The live Thorn staging path requires `additionalUseConfirmed` to be the
+JSON boolean true on each guarded fixture. A trial can be inspected and
+tested with synthetic goods. It cannot be staged by editing the handoff.
+A confirmed placement needs a fresh measured export and a new guard.
+
+The workshop writes schema 1 from the final reviewed room and stock receipts.
+Use SHA-256 of the UTF-8 bytes of Python
+`json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)`.
+Hash each entire fixed fixture record, including the pose, instance id,
+user, surfaces, world polygons, measurements and any null references.
+The guard has three fields.
+
+* `schema` is the integer 1.
+* `readbackSHA256` covers the complete parsed native readback JSON.
+* `fixtures` maps each `<room shell>/<fixture id>` to exactly `piece`,
+  `revision`, `fixtureSHA256`, `near` and `mid`. The revision is the
+  assembled room atlas hash. The final two values are the SHA-256 digests
+  of the near and mid NIF files. Repeated stock instances share mesh rows
+  and carry distinct fixture entries.
+
+Both native rows identify `piece`, `room`, `roomRevision`, `atlas` and
+`mesh`. The last two are the digests of city.json and the respective near
+or mid binary stream. Each row gives `sha256`, `triangles` and
+`collisionTriangles`. The near row retains collision and the measured top
+fields. The mid geometry has no separate collision. Keep both cuts in the
+readback even for one fixture. The staged surface.json records
+`fixtureGuardSHA256` for later review. This is a consistency check. Release
+selection and verification of the independent guard remain the caller's
+responsibility.
+
+### Offline measurement replay
+
+Use the rebuilt room folder and the archived workshop sidecar. The original
+unguarded comparison scripts require the historical game checkout at
+`2d8c1e3c69cfefe363b5738b956d042b3c8a214f`. Keep that checkout separate.
+Run the current guarded comparison from the integration checkout with
+WORKSHOP pointing to the workshop, TRIAL pointing to the rebuilt shelf trial
+and the workshop dependencies already on PYTHONPATH.
+
+```sh
+PHYSICAL="$WORKSHOP/cities/thorn/research/Physical"
+PROOF="$PHYSICAL/stock-batches-20261221/furnishing/adapter"
+OLD="$PHYSICAL/L1-01/Indoor/DresLedgerShelf/grain-20261221/adapter"
+python -B "$PROOF/check.py" "$OLD"
+python -B "$PROOF/guard.py" "$OLD"
+PYTHONPATH="$PWD:$PYTHONPATH" python -B "$PROOF/guarded_replay.py" --rooms "$TRIAL/revised" --prior "$OLD"
+```
+
+The last check recompiles the two measured synthetic batches and verifies
+their archived solved poses. It also exercises the old matched handoff and
+room metadata against the independent current guard on each board. It
+makes no game edits and does not rerun navigation.
+
 ## Inputs on the game asset machine
 
 1. Stage the current kit release under ARGONIA_KIT, integrate its room and
@@ -17,10 +82,12 @@ city-workshop finish_items/layout path; no second placement solver.
    made by this tool. Runtime activation and owner/lock/contents policies
    remain normal game-author rules.
 2. Copy each used fixture's exact `fixedFurnishings` record from the workshop
-   room.json or matching handoff receipt (Riana/Ulvarys in the workshop's
-   L1-01 fixed-counter review). Keep `actualForm`, `ownerForm`, unknown references,
+   room.json or matching release handoff receipt. Keep `actualForm`, `ownerForm`, unknown references,
    original pose, polygons, clear-height and all measurements unchanged.
    Retain the native SSE export readback of this same atlas and mesh.
+   For Thorn, also retain the independently archived workshop guard.json.
+   Use a confirmed current placement. Earlier Riana and Ulvarys trials are
+   measurement controls only.
 3. Use the normal finish_items catalogue choices for each loose item. Select
    a genuine exact record for each desired object; e.g. BOOK, ALCH, MISC.
    `python -m tools.places.kit_bindings selected.json --out measured.json`
@@ -59,12 +126,12 @@ examples for shape checks and do not select any game base:
 }
 ```
 
-Then use the actual local files:
+Run the adapter with the corresponding local release files.
 
 ```sh
 python -m tools.places.kit_surfaces request.json fixed-record.json \
     stock-readback.json measured.json measured-stat-ref.json \
-    --out temp/fixed-room-review
+    --guard guard.json --out temp/fixed-room-review
 ```
 
 The support importer verifies current atlas/index/room revision, exact
@@ -136,7 +203,7 @@ needed because different stock exports in the same room record the same
 atlas/mesh hash. A native NIF digest, near/collision counts and measured
 plane must match the correct row. Repeated instances of the same unchanged
 stock piece use one readback row and separate exact native placements. The
-old single-piece readbacks remain supported without a `piece` label.
+legacy single-piece readbacks for other cities remain supported without a `piece` label.
 
 The normal `finish_items` layout name is room-wide and rejects unexpected
 removals. Do not accumulate successive partial fixture-specific stages in
