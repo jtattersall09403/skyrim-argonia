@@ -110,7 +110,7 @@ class Records:
         self.kw: dict[str, str] = {}
 
     @classmethod
-    def load(cls, plugins: list[str | Path], dirs: list[str] | None = None) -> "Records":
+    def load(cls, plugins: list[str | Path], dirs: list[str] | None = None, *, extra_sigs=()) -> "Records":
         from tools.places.extract import find_plugin, search_dirs
         dirs = dirs or search_dirs()
         self = cls()
@@ -119,7 +119,7 @@ class Records:
             if Path(name).name == OWN:          # our own bases' pseudo-plugin: written by the place layer, no file
                 continue
             path = Path(name) if Path(name).is_absolute() else find_plugin(str(name), dirs)
-            p = esm.Plugin.read(path, SIGS)
+            p = esm.Plugin.read(path, SIGS | set(extra_sigs))
             own = Path(name).name.lower() in asset_only_plugins()
             for rec in p.records():
                 k = place_key(rec.key)
@@ -295,3 +295,4 @@ class Records:
         for _lvl, k, n in ok:
             out += self.expand(k, level, count * n, live * share, _depth + 1)
         return out
+

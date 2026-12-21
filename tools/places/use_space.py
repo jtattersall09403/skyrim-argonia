@@ -147,10 +147,10 @@ def use_space(p: dict, pieces: list[dict]) -> tuple[float, str | None]:
     return worst, by
 
 
-def entries(p: dict, pieces: list[dict]) -> list[dict]:
+def entries(p: dict, pieces: list[dict], *, indexed=False) -> list[dict]:
     """Each entry side of each marker: {way, clear, by}; `by` what stands in its standing room or the door at it."""
     from tools.places import shape
-    marks = [m for m in markers(p.get("model")) if m[4] in (SLEEP, SIT)]
+    marks = [(i, m) for i, m in enumerate(markers(p.get("model"))) if m[4] in (SLEEP, SIT)]
     if not marks:
         return []
     P = np.asarray(shape.model(p["model"]).P, float)
@@ -158,7 +158,7 @@ def entries(p: dict, pieces: list[dict]) -> list[dict]:
     near = list(_others(p, pieces))
     o, R, s = _frame(p)
     out = []
-    for (mx, my, mz, h, kind, e) in marks:
+    for index, (mx, my, mz, h, kind, e) in marks:
         c, sn = math.cos(h), math.sin(h)
         for bit, (ax, ay) in SIDES.items():
             if not e & bit:
@@ -183,7 +183,7 @@ def entries(p: dict, pieces: list[dict]) -> list[dict]:
                     by = q["id"]
                     break
             way = {1: "front", 2: "behind", 4: "right", 8: "left"}[bit]
-            out.append({"way": way, "clear": by is None, "by": by})
+            out.append({"way": way, "clear": by is None, "by": by, **({"marker": index} if indexed else {})})
     return out
 
 
@@ -259,21 +259,24 @@ def held(p: dict, pieces: list[dict]) -> float:
 LID_WORDS = r"chest|trunk|coffer|strongbox|footlocker|lockbox"
 
 
-def container_faults(p: dict, pieces: list[dict]) -> list[str]:
+def container_faults(p: dict, pieces: list[dict], *, front=None, lid=False) -> list[str]:
     """What stops a person opening a container: a chest's lid has no room to swing (anything of the room standing over
     its top, within its own depth above it), or no long side has standing room (STAND deep, KNEE to HEAD) to open it
     from. Its front is not assumed: either long side will do, as either is where a person may kneel at it."""
     import re
     from tools.places import interiors, shape
     if p.get("kind") != "container" or not p.get("model") or interiors.soft(p):
-        return []
-    P = np.asarray(shape.model(p["model"]).P, float)
-    if not len(P):
-        return []
+        return ["no measurable native rigid container"] if front is not None else []
+    model = shape.model(p["model"])
+    P = np.asarray(model.P, float)
+    if not len(P) or (front is not None and not model.mesh):
+        return ["unreadable container mesh"] if front is not None else []
+    if front is not None and abs(_frame(p)[1][2, 2] - 1.0) >= 0.01:
+        return ["authored front requires an upright rigid container"]
     to, lo, hi = _upright(p)
     near = list(_others(p, pieces))
     out = []
-    if re.search(LID_WORDS, (p.get("edid") or "") + " " + str(p["model"]), re.I):
+    if lid or re.search(LID_WORDS, (p.get("edid") or "") + " " + str(p["model"]), re.I):
         lift = float(min(hi[0] - lo[0], hi[1] - lo[1]))
         for q, Q in near:
             L = to(Q.P)
@@ -284,6 +287,9 @@ def container_faults(p: dict, pieces: list[dict]) -> list[str]:
                 break
     long_x = (hi[0] - lo[0]) >= (hi[1] - lo[1])
     clear = []
+    sides = ("+y", "-y") if long_x else ("+x", "-x")
+    if front is not None and front not in sides:
+        return out + ["authored front is not a screened long side"]
     for sgn in (1, -1):
         if long_x:
             edge = hi[1] if sgn > 0 else lo[1]
@@ -303,7 +309,11 @@ def container_faults(p: dict, pieces: list[dict]) -> list[str]:
                 by = q["id"]
                 break
         clear.append(by)
-    if all(clear):
+    if front is not None:
+        by = clear[sides.index(front)]
+        if by:
+            out.append(f"authored front {front} is blocked by {by}")
+    elif all(clear):
         out.append(f"no side to open it from: {clear[0]} and {clear[1]} stand at its two long sides")
     return out
 
@@ -325,4 +335,33 @@ def faults(p: dict, pieces: list[dict]) -> list[str]:
     if h < HELD:
         out.append(f"only {h:.0%} of its footprint has floor under it at its own height (it hangs off an edge or "
                    f"lies over a stair)")
+    return out
+
+
+
+def kit_marker_faults(p: dict, pieces: list[dict], kind: int, required: list[int]) -> list[str]:
+    """Strict kit-only screen for every intended sit/sleep marker.
+
+    Indices are the zero-based order in the measured NIF, not an ordinal
+    among only the markers of one kind. The base's enabled-marker flags
+    and animation/motion still need independent record and engine checks.
+    """
+    from tools.places import shape
+    marks = markers(p.get("model"))
+    if (not p.get("model") or not shape.model(p["model"]).mesh or not len(shape.model(p["model"]).P) or not required
+            or len(required) != len(set(required)) or kind not in (SIT, SLEEP)
+            or any(type(i) is not int or i < 0 or i >= len(marks) or marks[i][4] != kind for i in required)):
+        return ["missing, invalid or unmeasurable required marker"]
+    out = []
+    es = entries(p, pieces, indexed=True)
+    for i in required:
+        if not any(r["marker"] == i and r["clear"] for r in es):
+            out.append(f"marker {i} has no screened clear entry")
+    if kind == SLEEP:
+        d, by = use_space(p, pieces)
+        if d > DEPTH:
+            out.append(f"{by} intrudes into sleeping space ({d:.1f})")
+    h = held(p, pieces)
+    if h < HELD:
+        out.append(f"only {h:.0%} of furniture footprint held")
     return out
