@@ -270,6 +270,18 @@ def test_catalogue_fields():
     assert "stilt hut" in t and "static object" in t and "Black Marsh" in t and "4.0 by 4.0 m" in t
 
 
+def test_saltrice_flora_in_a_clutter_folder_stays_a_harvestable_plant():
+    model = "creationclub/bgssse037/clutter/pancake/morrowind/saltrice.nif"
+    for edid in ("ArgoniaDomesticSaltrice01", "ArgoniaWildSaltrice01"):
+        row = {"type": "FLOR", "edid": edid, "model": model}
+        assert catalogue.kind(row) == "plant"
+        assert not catalogue.is_nordic(row)
+        assert "harvestable plant" in catalogue.descriptor(row, "King of the Murkmire")
+        assert catalogue.is_nordic(dict(row, model="landscape/ice/saltrice.nif"))
+        assert catalogue.is_nordic(dict(row, edid=edid + "Ice"))
+        assert catalogue.kind(dict(row, type="MISC")) == "clutter"
+
+
 def test_a_converted_source_is_not_read_again_and_a_passing_failure_is_not_kept(tmp_path, monkeypatch):
     monkeypatch.setenv("PLACES_OUT", str(tmp_path))
     import tools.places.assets as A
