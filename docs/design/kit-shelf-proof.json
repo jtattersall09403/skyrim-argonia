@@ -1,0 +1,1852 @@
+{
+  "scope": "synthetic triangle geometry, no native forms or NIF export",
+  "cases": {
+    "clear": {
+      "things": [
+        {
+          "id": "trial-vial",
+          "role": "trial-vial",
+          "position": [
+            0.003,
+            1.1448,
+            0.343,
+            0.6458
+          ],
+          "extent": [
+            0.15600000321865082,
+            0.15600000321865082,
+            0.3199999928474426
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-book",
+          "role": "trial-book",
+          "position": [
+            0.003,
+            1.1448,
+            0.863,
+            0.6458
+          ],
+          "extent": [
+            0.20000000298023224,
+            0.11999999731779099,
+            0.04500000178813934
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-folia",
+          "role": "trial-folia",
+          "position": [
+            0.003,
+            1.1448,
+            1.403,
+            0.6458
+          ],
+          "extent": [
+            0.1899999976158142,
+            0.1899999976158142,
+            0.3799999952316284
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        }
+      ],
+      "pairs": [],
+      "blocked_users": [],
+      "walking": {
+        "status": "every station reached",
+        "issues": [],
+        "stations": 3,
+        "detail": {
+          "triangles": 120,
+          "spans": 13762,
+          "public": {
+            "islands": 1,
+            "arrivalSpans": 13762
+          },
+          "ok": true,
+          "corridors": {},
+          "direct": {
+            "arrival": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.44,
+                0.3879,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "route/shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 27,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            },
+            "route/side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 35,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            }
+          }
+        },
+        "routes": {
+          "arrival": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              0.0,
+              -2.0,
+              0.0143
+            ]
+          },
+          "shelf access": {
+            "error": 0.0254,
+            "connected": true,
+            "at": [
+              0.4571,
+              0.4,
+              0.0143
+            ]
+          },
+          "side route": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              -2.0,
+              0.0,
+              0.0143
+            ]
+          }
+        },
+        "marks": {
+          "arrival": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "shelf access": [
+            0.44,
+            0.39,
+            0.0
+          ],
+          "side route": [
+            -2.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "verdict": "clear",
+      "triAtlasDigest": "de20f066bf7365d5a77b38963f0d0582d431214c92b9e9b16273c7f6a837bcf0"
+    },
+    "raised-free": {
+      "things": [
+        {
+          "id": "trial-vial",
+          "role": "trial-vial",
+          "position": [
+            0.003,
+            1.1448,
+            0.343,
+            0.6458
+          ],
+          "extent": [
+            0.15600000321865082,
+            0.15600000321865082,
+            0.3199999928474426
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-book",
+          "role": "trial-book",
+          "position": [
+            0.003,
+            1.1448,
+            0.863,
+            0.6458
+          ],
+          "extent": [
+            0.20000000298023224,
+            0.11999999731779099,
+            0.04500000178813934
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-folia",
+          "role": "trial-folia",
+          "position": [
+            0.003,
+            1.1448,
+            1.403,
+            0.6458
+          ],
+          "extent": [
+            0.1899999976158142,
+            0.1899999976158142,
+            0.3799999952316284
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        }
+      ],
+      "pairs": [],
+      "blocked_users": [],
+      "walking": {
+        "status": "every station reached",
+        "issues": [],
+        "stations": 3,
+        "detail": {
+          "triangles": 132,
+          "spans": 13762,
+          "public": {
+            "islands": 1,
+            "arrivalSpans": 13762
+          },
+          "ok": true,
+          "corridors": {},
+          "direct": {
+            "arrival": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.44,
+                0.3879,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "route/shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 27,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            },
+            "route/side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 35,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            }
+          }
+        },
+        "routes": {
+          "arrival": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              0.0,
+              -2.0,
+              0.0143
+            ]
+          },
+          "shelf access": {
+            "error": 0.0254,
+            "connected": true,
+            "at": [
+              0.4571,
+              0.4,
+              0.0143
+            ]
+          },
+          "side route": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              -2.0,
+              0.0,
+              0.0143
+            ]
+          }
+        },
+        "marks": {
+          "arrival": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "shelf access": [
+            0.44,
+            0.39,
+            0.0
+          ],
+          "side route": [
+            -2.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "verdict": "clear",
+      "triAtlasDigest": "47efe948e5ca105f69439cc43e3f61d01dbe1a0e8b12413652e20ff84f417463"
+    },
+    "raised-legacy": {
+      "things": [
+        {
+          "id": "trial-vial",
+          "role": "trial-vial",
+          "position": [
+            0.003,
+            1.1448,
+            0.343,
+            0.6458
+          ],
+          "extent": [
+            0.15600000321865082,
+            0.15600000321865082,
+            0.3199999928474426
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-book",
+          "role": "trial-book",
+          "position": [
+            0.003,
+            1.1448,
+            0.993,
+            0.6458
+          ],
+          "extent": [
+            0.20000000298023224,
+            0.11999999731779099,
+            0.04500000178813934
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-folia",
+          "role": "trial-folia",
+          "position": [
+            0.003,
+            1.1448,
+            1.403,
+            0.6458
+          ],
+          "extent": [
+            0.1899999976158142,
+            0.1899999976158142,
+            0.3799999952316284
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        }
+      ],
+      "pairs": [],
+      "blocked_users": [],
+      "walking": {
+        "status": "every station reached",
+        "issues": [],
+        "stations": 3,
+        "detail": {
+          "triangles": 132,
+          "spans": 13762,
+          "public": {
+            "islands": 1,
+            "arrivalSpans": 13762
+          },
+          "ok": true,
+          "corridors": {},
+          "direct": {
+            "arrival": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.44,
+                0.3879,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "route/shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 27,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            },
+            "route/side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 35,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            }
+          }
+        },
+        "routes": {
+          "arrival": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              0.0,
+              -2.0,
+              0.0143
+            ]
+          },
+          "shelf access": {
+            "error": 0.0254,
+            "connected": true,
+            "at": [
+              0.4571,
+              0.4,
+              0.0143
+            ]
+          },
+          "side route": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              -2.0,
+              0.0,
+              0.0143
+            ]
+          }
+        },
+        "marks": {
+          "arrival": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "shelf access": [
+            0.44,
+            0.39,
+            0.0
+          ],
+          "side route": [
+            -2.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "verdict": "clear",
+      "triAtlasDigest": "47efe948e5ca105f69439cc43e3f61d01dbe1a0e8b12413652e20ff84f417463",
+      "adapterRefusal": "trial-book: returned pose left reviewed support"
+    },
+    "missing-mid": {
+      "things": [
+        {
+          "id": "trial-vial",
+          "role": "trial-vial",
+          "position": [
+            0.003,
+            1.1448,
+            0.343,
+            0.6458
+          ],
+          "extent": [
+            0.15600000321865082,
+            0.15600000321865082,
+            0.3199999928474426
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-book",
+          "role": "trial-book",
+          "position": [
+            0.003,
+            1.1448,
+            0.86,
+            0.6458
+          ],
+          "extent": [
+            0.20000000298023224,
+            0.11999999731779099,
+            0.04500000178813934
+          ],
+          "notes": [
+            "NO FREE place: render does not bear on the specified measured board"
+          ],
+          "optional": false,
+          "result": "UNSATISFIED",
+          "reasons": [
+            {
+              "code": "WRONG_SUPPORT",
+              "kind": "refused",
+              "text": "NO FREE place: render does not bear on the specified measured board"
+            }
+          ],
+          "unplaced": true,
+          "contacts": 0
+        },
+        {
+          "id": "trial-folia",
+          "role": "trial-folia",
+          "position": [
+            0.003,
+            1.1448,
+            1.403,
+            0.6458
+          ],
+          "extent": [
+            0.1899999976158142,
+            0.1899999976158142,
+            0.3799999952316284
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        }
+      ],
+      "pairs": [],
+      "blocked_users": [],
+      "walking": {
+        "status": "every station reached",
+        "issues": [],
+        "stations": 3,
+        "detail": {
+          "triangles": 108,
+          "spans": 13762,
+          "public": {
+            "islands": 1,
+            "arrivalSpans": 13762
+          },
+          "ok": true,
+          "corridors": {},
+          "direct": {
+            "arrival": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.44,
+                0.3879,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "route/shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 27,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            },
+            "route/side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 35,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            }
+          }
+        },
+        "routes": {
+          "arrival": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              0.0,
+              -2.0,
+              0.0143
+            ]
+          },
+          "shelf access": {
+            "error": 0.0254,
+            "connected": true,
+            "at": [
+              0.4571,
+              0.4,
+              0.0143
+            ]
+          },
+          "side route": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              -2.0,
+              0.0,
+              0.0143
+            ]
+          }
+        },
+        "marks": {
+          "arrival": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "shelf access": [
+            0.44,
+            0.39,
+            0.0
+          ],
+          "side route": [
+            -2.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "verdict": "to mend",
+      "triAtlasDigest": "639889664e2dbff00f1e2247a67454a2dec2df71c829327d6a720811f8860ccf",
+      "adapterRefusal": "layout not clear or missing/extra items"
+    },
+    "missing-collision": {
+      "things": [
+        {
+          "id": "trial-vial",
+          "role": "trial-vial",
+          "position": [
+            0.003,
+            1.1448,
+            0.343,
+            0.6458
+          ],
+          "extent": [
+            0.15600000321865082,
+            0.15600000321865082,
+            0.3199999928474426
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-book",
+          "role": "trial-book",
+          "position": [
+            0.003,
+            1.1448,
+            0.86,
+            0.6458
+          ],
+          "extent": [
+            0.20000000298023224,
+            0.11999999731779099,
+            0.04500000178813934
+          ],
+          "notes": [
+            "NO FREE place: collision does not bear on the specified measured board"
+          ],
+          "optional": false,
+          "result": "UNSATISFIED",
+          "reasons": [
+            {
+              "code": "WRONG_SUPPORT",
+              "kind": "refused",
+              "text": "NO FREE place: collision does not bear on the specified measured board"
+            }
+          ],
+          "unplaced": true,
+          "contacts": 0
+        },
+        {
+          "id": "trial-folia",
+          "role": "trial-folia",
+          "position": [
+            0.003,
+            1.1448,
+            1.403,
+            0.6458
+          ],
+          "extent": [
+            0.1899999976158142,
+            0.1899999976158142,
+            0.3799999952316284
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        }
+      ],
+      "pairs": [],
+      "blocked_users": [],
+      "walking": {
+        "status": "every station reached",
+        "issues": [],
+        "stations": 3,
+        "detail": {
+          "triangles": 120,
+          "spans": 13762,
+          "public": {
+            "islands": 1,
+            "arrivalSpans": 13762
+          },
+          "ok": true,
+          "corridors": {},
+          "direct": {
+            "arrival": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.44,
+                0.3879,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "route/shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 27,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            },
+            "route/side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 35,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            }
+          }
+        },
+        "routes": {
+          "arrival": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              0.0,
+              -2.0,
+              0.0143
+            ]
+          },
+          "shelf access": {
+            "error": 0.0254,
+            "connected": true,
+            "at": [
+              0.4571,
+              0.4,
+              0.0143
+            ]
+          },
+          "side route": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              -2.0,
+              0.0,
+              0.0143
+            ]
+          }
+        },
+        "marks": {
+          "arrival": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "shelf access": [
+            0.44,
+            0.39,
+            0.0
+          ],
+          "side route": [
+            -2.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "verdict": "to mend",
+      "triAtlasDigest": "dc3d80a79eec835c25cc498805b257d76d39e0456697951dbcc51afff547c2ea",
+      "adapterRefusal": "layout not clear or missing/extra items"
+    },
+    "obstructed-high": {
+      "things": [
+        {
+          "id": "trial-vial",
+          "role": "trial-vial",
+          "position": [
+            0.003,
+            1.1448,
+            0.343,
+            0.6458
+          ],
+          "extent": [
+            0.15600000321865082,
+            0.15600000321865082,
+            0.3199999928474426
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-book",
+          "role": "trial-book",
+          "position": [
+            0.003,
+            1.1448,
+            0.863,
+            0.6458
+          ],
+          "extent": [
+            0.20000000298023224,
+            0.11999999731779099,
+            0.04500000178813934
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-folia",
+          "role": "trial-folia",
+          "position": [
+            0.003,
+            1.1448,
+            1.403,
+            0.6458
+          ],
+          "extent": [
+            0.1899999976158142,
+            0.1899999976158142,
+            0.3799999952316284
+          ],
+          "notes": [
+            "NO FREE place: it cuts the room here (a jamb, a hood, a wall): a smaller piece or another spot"
+          ],
+          "optional": false,
+          "result": "UNSATISFIED",
+          "reasons": [
+            {
+              "code": "CUTS_ROOM",
+              "kind": "refused",
+              "text": "NO FREE place: it cuts the room here (a jamb, a hood, a wall): a smaller piece or another spot"
+            }
+          ],
+          "unplaced": true,
+          "contacts": 0
+        }
+      ],
+      "pairs": [],
+      "blocked_users": [],
+      "walking": {
+        "status": "every station reached",
+        "issues": [],
+        "stations": 3,
+        "detail": {
+          "triangles": 132,
+          "spans": 13762,
+          "public": {
+            "islands": 1,
+            "arrivalSpans": 13762
+          },
+          "ok": true,
+          "corridors": {},
+          "direct": {
+            "arrival": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.44,
+                0.3879,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "route/shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 27,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            },
+            "route/side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 35,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            }
+          }
+        },
+        "routes": {
+          "arrival": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              0.0,
+              -2.0,
+              0.0143
+            ]
+          },
+          "shelf access": {
+            "error": 0.0254,
+            "connected": true,
+            "at": [
+              0.4571,
+              0.4,
+              0.0143
+            ]
+          },
+          "side route": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              -2.0,
+              0.0,
+              0.0143
+            ]
+          }
+        },
+        "marks": {
+          "arrival": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "shelf access": [
+            0.44,
+            0.39,
+            0.0
+          ],
+          "side route": [
+            -2.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "verdict": "to mend",
+      "triAtlasDigest": "d4889af815a045edb20a06a1488acbd3a84116d276f852f74a3e5b0833f76aff",
+      "adapterRefusal": "layout not clear or missing/extra items"
+    },
+    "overlap": {
+      "things": [
+        {
+          "id": "trial-vial",
+          "role": "trial-vial",
+          "position": [
+            0.003,
+            1.1448,
+            0.343,
+            0.6458
+          ],
+          "extent": [
+            0.15600000321865082,
+            0.15600000321865082,
+            0.3199999928474426
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-book",
+          "role": "trial-book",
+          "position": [
+            0.003,
+            1.1448,
+            0.863,
+            0.6458
+          ],
+          "extent": [
+            0.20000000298023224,
+            0.11999999731779099,
+            0.04500000178813934
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        },
+        {
+          "id": "trial-second-book",
+          "role": "trial-second-book",
+          "position": [
+            0.003,
+            1.1448,
+            0.863,
+            0.6458
+          ],
+          "extent": [
+            0.20000000298023224,
+            0.11999999731779099,
+            0.04500000178813934
+          ],
+          "notes": [
+            "NO FREE place: something is there"
+          ],
+          "optional": false,
+          "result": "UNSATISFIED",
+          "reasons": [
+            {
+              "code": "TAKEN",
+              "kind": "refused",
+              "text": "NO FREE place: something is there"
+            }
+          ],
+          "unplaced": true,
+          "contacts": 0
+        },
+        {
+          "id": "trial-folia",
+          "role": "trial-folia",
+          "position": [
+            0.003,
+            1.1448,
+            1.403,
+            0.6458
+          ],
+          "extent": [
+            0.1899999976158142,
+            0.1899999976158142,
+            0.3799999952316284
+          ],
+          "notes": [],
+          "optional": false,
+          "result": "PLACED",
+          "reasons": [],
+          "contacts": 0
+        }
+      ],
+      "pairs": [],
+      "blocked_users": [],
+      "walking": {
+        "status": "every station reached",
+        "issues": [],
+        "stations": 3,
+        "detail": {
+          "triangles": 120,
+          "spans": 13762,
+          "public": {
+            "islands": 1,
+            "arrivalSpans": 13762
+          },
+          "ok": true,
+          "corridors": {},
+          "direct": {
+            "arrival": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                0.44,
+                0.3879,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 2,
+              "worst": [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              "missing": 0,
+              "floorError": 0.0
+            },
+            "route/shelf access": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 27,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            },
+            "route/side route": {
+              "clear": true,
+              "supported": true,
+              "contacts": [],
+              "stations": 35,
+              "worst": [
+                0.0,
+                -2.0,
+                0.0143
+              ],
+              "missing": 0,
+              "floorError": -0.0143
+            }
+          }
+        },
+        "routes": {
+          "arrival": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              0.0,
+              -2.0,
+              0.0143
+            ]
+          },
+          "shelf access": {
+            "error": 0.0254,
+            "connected": true,
+            "at": [
+              0.4571,
+              0.4,
+              0.0143
+            ]
+          },
+          "side route": {
+            "error": 0.0143,
+            "connected": true,
+            "at": [
+              -2.0,
+              0.0,
+              0.0143
+            ]
+          }
+        },
+        "marks": {
+          "arrival": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "shelf access": [
+            0.44,
+            0.39,
+            0.0
+          ],
+          "side route": [
+            -2.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "verdict": "to mend",
+      "triAtlasDigest": "de20f066bf7365d5a77b38963f0d0582d431214c92b9e9b16273c7f6a837bcf0",
+      "adapterRefusal": "layout not clear or missing/extra items"
+    }
+  },
+  "room": "HomeLedgerTrial",
+  "surfaces": [
+    {
+      "id": "ledger-low",
+      "signature": "STAT",
+      "fixtureAnimation": null,
+      "movingParts": [],
+      "supportZ": 0.34,
+      "roomSupportZ": 0.34,
+      "polygons": [
+        [
+          [
+            -0.68,
+            -0.186,
+            0.34
+          ],
+          [
+            0.68,
+            -0.186,
+            0.34
+          ],
+          [
+            0.68,
+            0.174,
+            0.34
+          ],
+          [
+            -0.68,
+            0.174,
+            0.34
+          ]
+        ]
+      ],
+      "roomPolygons": [
+        [
+          [
+            -0.49589727457341837,
+            0.6489192748960944,
+            0.34
+          ],
+          [
+            0.6818972745734183,
+            1.3289192748960943,
+            0.34
+          ],
+          [
+            0.5018972745734184,
+            1.6406884202584922,
+            0.34
+          ],
+          [
+            -0.6758972745734183,
+            0.9606884202584922,
+            0.34
+          ]
+        ]
+      ],
+      "clearHeightMetres": 0.46500000715255735,
+      "topRayRanges": {
+        "0": {
+          "topSamples": 81,
+          "maxTopDelta": 3.576278662098531e-09
+        },
+        "1": {
+          "topSamples": 81,
+          "maxTopDelta": 3.576278662098531e-09
+        },
+        "collision": {
+          "topSamples": 81,
+          "maxTopDelta": 3.576278662098531e-09
+        }
+      },
+      "overheadRayRanges": {
+        "0": {
+          "samples": 81,
+          "minClearHeight": 0.46500000715255735
+        },
+        "1": {
+          "samples": 81,
+          "minClearHeight": 0.46500000715255735
+        },
+        "collision": {
+          "samples": 81,
+          "minClearHeight": 0.46500000715255735
+        }
+      }
+    },
+    {
+      "id": "ledger-middle",
+      "signature": "STAT",
+      "fixtureAnimation": null,
+      "movingParts": [],
+      "supportZ": 0.86,
+      "roomSupportZ": 0.86,
+      "polygons": [
+        [
+          [
+            -0.68,
+            -0.186,
+            0.86
+          ],
+          [
+            0.68,
+            -0.186,
+            0.86
+          ],
+          [
+            0.68,
+            0.174,
+            0.86
+          ],
+          [
+            -0.68,
+            0.174,
+            0.86
+          ]
+        ]
+      ],
+      "roomPolygons": [
+        [
+          [
+            -0.49589727457341837,
+            0.6489192748960944,
+            0.86
+          ],
+          [
+            0.6818972745734183,
+            1.3289192748960943,
+            0.86
+          ],
+          [
+            0.5018972745734184,
+            1.6406884202584922,
+            0.86
+          ],
+          [
+            -0.6758972745734183,
+            0.9606884202584922,
+            0.86
+          ]
+        ]
+      ],
+      "clearHeightMetres": 0.4850000286102295,
+      "topRayRanges": {
+        "0": {
+          "topSamples": 81,
+          "maxTopDelta": 1.4305114759416426e-08
+        },
+        "1": {
+          "topSamples": 81,
+          "maxTopDelta": 1.4305114759416426e-08
+        },
+        "collision": {
+          "topSamples": 81,
+          "maxTopDelta": 1.4305114759416426e-08
+        }
+      },
+      "overheadRayRanges": {
+        "0": {
+          "samples": 81,
+          "minClearHeight": 0.4850000286102295
+        },
+        "1": {
+          "samples": 81,
+          "minClearHeight": 0.4850000286102295
+        },
+        "collision": {
+          "samples": 81,
+          "minClearHeight": 0.4850000286102295
+        }
+      }
+    },
+    {
+      "id": "ledger-high",
+      "signature": "STAT",
+      "fixtureAnimation": null,
+      "movingParts": [],
+      "supportZ": 1.4,
+      "roomSupportZ": 1.4,
+      "polygons": [
+        [
+          [
+            -0.68,
+            -0.186,
+            1.4
+          ],
+          [
+            0.68,
+            -0.186,
+            1.4
+          ],
+          [
+            0.68,
+            0.174,
+            1.4
+          ],
+          [
+            -0.68,
+            0.174,
+            1.4
+          ]
+        ]
+      ],
+      "roomPolygons": [
+        [
+          [
+            -0.49589727457341837,
+            0.6489192748960944,
+            1.4
+          ],
+          [
+            0.6818972745734183,
+            1.3289192748960943,
+            1.4
+          ],
+          [
+            0.5018972745734184,
+            1.6406884202584922,
+            1.4
+          ],
+          [
+            -0.6758972745734183,
+            0.9606884202584922,
+            1.4
+          ]
+        ]
+      ],
+      "clearHeightMetres": 0.5800000190734864,
+      "topRayRanges": {
+        "0": {
+          "topSamples": 81,
+          "maxTopDelta": 2.3841857821338408e-08
+        },
+        "1": {
+          "topSamples": 81,
+          "maxTopDelta": 2.3841857821338408e-08
+        },
+        "collision": {
+          "topSamples": 81,
+          "maxTopDelta": 2.3841857821338408e-08
+        }
+      },
+      "overheadRayRanges": {
+        "0": {
+          "samples": 81,
+          "minClearHeight": 0.5800000190734864
+        },
+        "1": {
+          "samples": 81,
+          "minClearHeight": 0.5800000190734864
+        },
+        "collision": {
+          "samples": 81,
+          "minClearHeight": 0.5800000190734864
+        }
+      }
+    }
+  ],
+  "shapeBounds": {
+    "folia": [
+      0.1899999976158142,
+      0.1899999976158142,
+      0.3799999952316284
+    ],
+    "vial": [
+      0.15600000321865082,
+      0.15600000321865082,
+      0.3199999928474426
+    ],
+    "book": [
+      0.20000000298023224,
+      0.11999999731779099,
+      0.04500000178813934
+    ]
+  },
+  "kernelSha256": "7be99cea443ea86d62cf5629f11d00e6b95167586be7f9c1c460d609a4c27946",
+  "existingCounterReplays": {
+    "Riana": {
+      "room": "HomeThorn_Riana",
+      "revision": "faa2e7115abd8383289e9fddc4bc34e4ab0071d77e04f16b668014f4e8bec101",
+      "sampledExactSupports": {
+        "render": [
+          {
+            "item": "bookTrial",
+            "heights": [
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531
+            ]
+          },
+          {
+            "item": "bookTrial2",
+            "heights": [
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531
+            ]
+          }
+        ],
+        "collision": [
+          {
+            "item": "bookTrial",
+            "heights": [
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531
+            ]
+          },
+          {
+            "item": "bookTrial2",
+            "heights": [
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531,
+              1.0041999816894531
+            ]
+          }
+        ]
+      },
+      "oldPoses": [
+        [
+          -2.8475,
+          -3.91,
+          1.0072,
+          3.1416
+        ],
+        [
+          -3.5525,
+          -3.91,
+          1.0072,
+          3.159
+        ]
+      ],
+      "unboundNative": true,
+      "exactKernelReplay": true,
+      "walkingStatus": "every station reached",
+      "walkingStations": 9,
+      "samePosesAsPrior": true
+    },
+    "Ulvarys": {
+      "room": "HomeThorn_Ulvarys",
+      "revision": "985895d715c6576c2aa2ae4c9d071706f4598703482de6cd827314a7509b45c4",
+      "sampledExactSupports": {
+        "render": [
+          {
+            "item": "bookTrial",
+            "heights": [
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016
+            ]
+          },
+          {
+            "item": "bookTrial2",
+            "heights": [
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016
+            ]
+          }
+        ],
+        "collision": [
+          {
+            "item": "bookTrial",
+            "heights": [
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016
+            ]
+          },
+          {
+            "item": "bookTrial2",
+            "heights": [
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016,
+              4.391300201416016
+            ]
+          }
+        ]
+      },
+      "oldPoses": [
+        [
+          7.12,
+          -2.9025,
+          4.3943,
+          -1.5708
+        ],
+        [
+          7.12,
+          -3.4975,
+          4.3943,
+          -1.5533
+        ]
+      ],
+      "unboundNative": true,
+      "exactKernelReplay": false,
+      "scopeLimit": "Full exact-kernel replay terminated without a result in shared memory pressure; actual render/collision nearest support primitive independently rechecked. Prior complete walking evidence remains separate."
+    }
+  }
+}

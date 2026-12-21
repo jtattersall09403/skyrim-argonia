@@ -1160,10 +1160,27 @@ def place(it, s):
             turn((BY[face]["position"][0] - x, BY[face]["position"][1] - y))
         elif it.get("turn") is not None:
             s["position"][3] = math.radians(float(it["turn"]))
-        sup = [h for h in under(x, y, p[2] + float(it.get("height") or 1.0) + 0.05, *own_size(s), s["position"][3])
-               if h is not None]
-        s["position"][:3] = [x, y, max(sup) + 0.003 if sup else p[2]]
-        if len(sup) < 5 or max(sup) < p[2] + 0.15:
+        if "support_z_m" in it:
+            # Bound to a particular measured room shelf surface. Do not
+            # silently choose a different board within the legacy height band.
+            z = float(it["support_z_m"])
+            h = float(it["height"])
+            if not math.isfinite(z) or not math.isfinite(h) or abs(z - (p[2] + h)) > .002 or z <= p[2]:
+                raise SystemExit("inconsistent exact support height")
+            w, d = own_size(s)
+            sup = []
+            for mode, tris in T.items():
+                heights = surface(tris, x, y, z, w, d, s["position"][3], B[mode], nearest=True)
+                if any(q is None or abs(q - z) > .0015 for q in heights):
+                    s["position"][:3] = [x, y, z]
+                    return [no("WRONG_SUPPORT", f"NO FREE place: {mode} does not bear on the specified measured board")]
+                sup.extend(heights)
+            s["position"][:3] = [x, y, max(sup) + .003]
+        else:
+            sup = [h for h in under(x, y, p[2] + float(it.get("height") or 1.0) + 0.05, *own_size(s), s["position"][3])
+                   if h is not None]
+            s["position"][:3] = [x, y, max(sup) + 0.003 if sup else p[2]]
+        if len(sup) < 5 or ("support_z_m" not in it and max(sup) < p[2] + 0.15):
             return [no("NO_TOP", "NO FREE place: the room has no top under this whole spot below that height")]
         if max(sup) - min(sup) > 0.03:
             return [no("TOP_NOT_LEVEL", "NO FREE place: the top is not level under it here")]

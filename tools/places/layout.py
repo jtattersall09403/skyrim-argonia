@@ -56,7 +56,9 @@ any other place the pieces named as a way (lane, road, kerb, bridge, stoop, stai
 lane, cargo on a deck).
 `wall` in place of a name is the standing wall nearest the datum, at whatever angle it runs. `hung` is a
 thing on a wall at a height over the datum's floor. `on: room` is a top the room itself has (a counter, a kerb, a
-sill) under the datum plus `d`, the highest below `height`. `where` runs across the supporter as it stands in the
+sill) under the datum plus `d`, the highest below `height`. On a measured named board, specify its local
+room elevation as `support_z_m` as well; both render and available collision must meet that plane.
+`where` runs across the supporter as it stands in the
 room; `where_own` across the supporter's own top, as makers' members are given. An `at` thing that cannot stand
 within `tolerance` (0.3 m) of its neighbour is refused. `layout plan` prints every datum with its place.
 `near` and `from` take a datum: arrival, centre, check:<name>, kit:<role>, view:<name> or a thing's id. `facing`
@@ -308,8 +310,10 @@ def to_thing(t: dict) -> dict:
         raise SystemExit(f"layout: {t.get('id')} has no relation ({', '.join(RELATIONS)})")
     if not t.get("base") and not t.get("extent"):
         raise SystemExit(f"layout: {t.get('id')} needs a base (or an extent [w, d, h] while no piece is chosen)")
+    if "support_z_m" in t and t.get("on") != "room":
+        raise SystemExit("layout: support_z_m requires on: room")
     keep = ("id", "role", "fills", "takes", "turn", "walls", "near", "run", "at", "on", "where", "before", "inset", "along",
-            "from", "facing", "front", "yaw", "users", "extent", "z", "where_own", "turn_own", "up", "loose", "backing", "optional", "hung", "d", "height", "tolerance")
+            "from", "facing", "front", "yaw", "users", "extent", "z", "where_own", "turn_own", "up", "loose", "backing", "optional", "hung", "d", "height", "tolerance", "support_z_m")
     return {k: t[k] for k in keep if t.get(k) is not None}
 
 

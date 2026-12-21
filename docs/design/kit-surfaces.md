@@ -5,7 +5,7 @@ STATs. It retains the exact placed fixture, walking clearance, support
 polygon(s), support plane height, room transform and measured overhead.
 The game can then use its existing native assets for the desired loose goods
 without the planner guessing game-unit positions. This adapter covers one or more inert
-horizontal counters in a single complete room batch, with explicitly selected native objects and bounded
+horizontal counters and shelves in a single complete room batch, with explicitly selected native objects and bounded
 polygon-relative positions. It calls the existing kit_bindings and
 city-workshop finish_items/layout path; no second placement solver.
 
@@ -72,7 +72,8 @@ fixture receipt, bearing under near/mid/collision, measured overhead and
 plane, actual native readback hash, and its exact live reference. It checks
 the rotated measured object footprint against a chosen finite face with
 5 mm edge margin. It converts the local fractions to the existing
-`on: room` / `near: check:...` / `d` / `height` relation. The solver derives
+`on: room` / `near: check:...` / `d` / `height` relation and passes the
+measured exact `support_z_m` plane. The solver derives
 actual bearing from real triangles and judges its whole room for contacts,
 overlaps and walking. The adapter checks every returned pose stays inside
 the designated polygon, retains the chosen angle and seats 3 mm above the
@@ -84,7 +85,7 @@ choice, current geometry and scene check before publishing.
 
 Author the entire room's intended loose goods together. Use `supports` in
 place of the single `fixture`, `surface` and `things` fields. Each group
-contains one exact fixture id and its one named surface, plus nonempty item
+contains one exact fixture id and one of its named surfaces, plus nonempty item
 list. An item ID is globally unique in the room. Asset choices are shared
 across groups by alias; every declared alias is used and measured.
 
@@ -147,12 +148,76 @@ Conservative one-polygon bounding rectangles refuse goods extending across
 board grooves, even when more detailed contact measurement might prove
 safe. This protects the authored support and avoids a false pass.
 
+## Several boards of one fixed shelf
+
+A fixed shelf remains one inert STAT reference. Its room handoff uses a
+`surfaces` array instead of the single `surface` object. Both keys together
+are refused. Each board uses the existing surface object fields (unique
+`id`, `signature`, `fixtureAnimation`, `movingParts`, `supportZ`,
+`roomSupportZ`, `polygons`, `roomPolygons`, `clearHeightMetres` and
+`overheadRayRanges`). Add a `topRayRanges` object keyed as follows:
+
+```json
+{
+  "0": {"topSamples": 81, "maxTopDelta": 0.0001},
+  "1": {"topSamples": 81, "maxTopDelta": 0.0001},
+  "collision": {"topSamples": 81, "maxTopDelta": 0.0001}
+}
+```
+
+These numbers illustrate the schema. Measure the actual assembled stock
+at the current room pose. For each board measure the horizontal support
+plane in near, mid and collision and the minimum clear distance above it
+from that board to the next obstruction. Keep `clearHeightMetres` at or
+below the shortest verified reach. The shared fixture's `measurements`
+retain actual floor-bearing/access and mesh triangle counts; its
+`assembled[mode].maxTopDelta` is the worst of all board deltas, and
+`assembled[mode].topSamples` the aggregate sample count. A low headroom
+board can host goods when the measured bounding volume plus 5 mm fits
+the measured overhead; the old minimum .65 m remains for single-surface
+legacy records. All selected board support deltas must be at most 1.5 mm.
+The native near SSE readback row adds the per-board
+`supportDeltasMetres` map keyed by all exact surface IDs of that fixture;
+`maxSupportDeltaMetres` remains the worst measured native delta. The
+readback and actual imported NIF digest are still shared across its boards.
+No fake native readbacks are acceptable for a real shelf.
+
+Thorn's example authoring scope uses:
+- `ledger-low` at .34 m;
+- `ledger-middle` at .86 m;
+- `ledger-high` at 1.40 m.
+
+Actual installed room registration, stock dimensions, available polygon(s)
+and clear heights are always read from the measured fixture record. Add
+one support group per selected (fixture, surface) pair to the ordinary
+room request, as in the multiple-support example above. The same fixture
+ID may appear in three groups with these three different surface IDs.
+Item IDs stay globally unique. Supply the handoff and the reviewed fixed
+STAT binding once, keyed by fixture ID. Validate one native binding before
+the solve and again before publishing. The audit keys for a fixture used
+by multiple support groups are `<fixture-id>:<surface-id>`; a fixture used
+by one group retains its previous key.
+
+The exact `support_z_m` relation is optional in the ordinary layout
+solver and mandatory in this measured adapter. It names the room-local
+support plane associated with the relative datum/height, and must agree
+with it within 2 mm. The solver checks every legacy five-point bearing
+sample against that exact plane to 1.5 mm in render and any available
+collision stream, seats from the actual measured heights, and does the
+existing whole-room triangle, overlap and route checks. The old
+height-band search remains unchanged for requests without this constraint.
+The workshop companion change in `tools/finish_items.py` passes the
+existing authored `support_z_m` field to this solver instead of using it
+only as a post-solve check. Both updates are needed for the exact target
+constraint throughout the production pipeline; the post-solve polygon and
+height audits remain.
+
 ## Tests
 
 From this game branch:
 
 ```sh
-python -m unittest tools.tests.test_places_kit_surface_batch tools.tests.test_places_kit_surfaces tools.tests.test_places_kit_bindings
+python -m unittest tools.tests.test_places_kit_surface_batch tools.tests.test_places_kit_surfaces tools.tests.test_places_kit_bindings tools.tests.test_places_kit_shelf
 ```
 
 Tests include rotated room-frame conversion, exact reference/pose checking,
@@ -236,3 +301,53 @@ checks remain outstanding. The earlier actual Ulvarys plan-enabled failure
 (exit -9 after solve JSON) remains recorded; no diagnosis or repair of that
 resource-sensitive operation is claimed. The two-support synthetic plan
 was generated successfully.
+
+### Multi-board increment proof, 21 December 2026
+
+Parent game branch tip: `9218c7124a0d0a8172a1e8f0b17beaf00940c833`.
+The changed baseline source files were matched to fetched Git blobs before
+editing. [Shelf proof](kit-shelf-proof.json) retains exact synthetic room
+atlas digests, measured synthetic slot polygons, triangle shapes, results,
+and real older-counter checks. The fixture exercises .34, .86 and 1.40 m
+board heights using separate actual render triangle streams and collision
+hulls, with a lathed closed jar profile and a book. Both synthetic shelf
+widths (1.60 m and 1.32 m) and different room-frame turns are exercised in
+adapter tests. No installed Skyrim goods or native NIF is claimed.
+
+The actual solver integration test is opt-in to the measured workshop
+environment:
+
+```sh
+ARGONIA_KIT=/path/to/city-workshop RECAST=/path/to/pinned/recast python -m unittest tools.tests.test_places_kit_shelf.ShelfGeometry
+```
+
+- All three same-horizontal-position goods seated at .343, .863 and
+  1.403 m in one whole-room solve. All walking stations were reached.
+- On adding a free board .13 m above the middle surface, the ordinary
+  unconstrained height band put the book at .993 m. The exact relation
+  kept it seated at .863 m, with unobstructed space. The exact post-solve
+  adapter refuses the legacy wrong-board output.
+- Missing middle render and missing middle collision each produced
+  `WRONG_SUPPORT`. A solid overhanging obstruction penetrated by the
+  jar produced `CUTS_ROOM`. The extra overlapping book produced `TAKEN`.
+  Each whole-room batch was refused. These deliberately changed actual
+  triangle variants exercise the solver gate; a stale real atlas is
+  refused earlier by the adapter itself.
+- Seven actual-triangle scenarios passed their acceptance assertions. The
+  14 adapter/batch methods pass including one native reference for three
+  surface groups, one whole-room stage call, before/after native checks,
+  short-board height refusal, wrong-board output, stale/missing native
+  and board measurements and reversed use direction. The workshop
+  companion passes all 11 finish-items tests, including the field bridge.
+- Riana: the measured actual room was solved using the new exact support
+  relation. Two synthetic book positions matched the earlier result and all
+  nine stations remained reachable. Ulvarys: both old book locations'
+  actual render and collision planes passed the new exact bearing
+  primitive directly. A full repeated Ulvarys kernel process terminated
+  without a solve result during shared memory pressure; its prior walking
+  proof remains a separate receipt, and the new complete replay is open.
+
+Actual shelf stock readback, current final room fit, native asset-machine
+stage, authoritative custody binding, and in-game runtime remain outstanding.
+The synthetic witness uses exact triangle geometry with synthetic fixture
+measurements and deliberately unresolved native references.

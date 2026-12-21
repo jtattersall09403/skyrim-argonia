@@ -120,12 +120,23 @@ def _piece_at(city, fixture):
     return piece, pose
 
 
-def inspect(room_dir, fixture, readback):
-    """Inspect the actual built room and its measurement receipt, read-only."""
-    return _inspect(_room_context(room_dir), fixture, readback)
+def _surface_rows(fixture):
+    """One legacy top or several individually identified board surfaces."""
+    _require(("surface" in fixture) != ("surfaces" in fixture), "ambiguous fixture surfaces")
+    rows = fixture["surfaces"] if "surfaces" in fixture else [fixture["surface"]]
+    _require(isinstance(rows, list) and rows, "fixture has no named surfaces")
+    names = [r["id"] for r in rows]
+    _require(all(isinstance(n, str) and re.fullmatch(r"[A-Za-z0-9_-]+", n) for n in names)
+             and len(names) == len(set(names)), "invalid or duplicate surface IDs")
+    return dict(zip(names, rows))
 
 
-def _inspect(context, fixture, readback, *, require_piece=False):
+def inspect(room_dir, fixture, readback, surface_id=None):
+    """Inspect the actual built room and selected measurement receipt, read-only."""
+    return _inspect(_room_context(room_dir), fixture, readback, surface_id=surface_id)
+
+
+def _inspect(context, fixture, readback, *, require_piece=False, surface_id=None):
     """Validate a fixture using the shared, hashed room context."""
     room, city, hashes = context
     fixtures = [row for row in room.get("fixedFurnishings", []) if row["id"] == fixture["id"]]
@@ -138,12 +149,18 @@ def _inspect(context, fixture, readback, *, require_piece=False):
     # Local origin is the actual seated stock origin; no centred bounds guess.
     piece, pose = _piece_at(city, fixture)
 
-    surface = fixture["surface"]
+    surfaces = _surface_rows(fixture)
+    multiple = "surfaces" in fixture
+    if surface_id is None:
+        _require(len(surfaces) == 1, "select a named support surface")
+        surface_id = next(iter(surfaces))
+    _require(surface_id in surfaces, "unknown support")
+    surface = surfaces[surface_id]
     _require(surface["signature"] == "STAT" and not surface["movingParts"]
              and surface["fixtureAnimation"] is None, "unsupported moving or interactive fixture")
     top = float(surface["supportZ"])
     clear = float(surface["clearHeightMetres"])
-    _require(math.isfinite(top) and top > 0 and math.isfinite(clear) and clear >= .65,
+    _require(math.isfinite(top) and top > 0 and math.isfinite(clear) and clear >= (.02 if multiple else .65),
              "unsupported surface height/headroom")
     _require(_near(surface["roomSupportZ"], pose[2] + top), "support height differs from fixture frame")
     R = _yaw(pose[3])
@@ -161,13 +178,14 @@ def _inspect(context, fixture, readback, *, require_piece=False):
     _require(proof["clearance"] == "clear", "fixture does not have clear access")
     for mode in ("0", "1", "collision"):
         f, m, above = proof["floors"][mode], proof["assembled"][mode], surface["overheadRayRanges"][mode]
-        nums = _array([f["min"], f["max"], m["maxTopDelta"], m["maxPossibleFootGap"],
-                       above["minClearHeight"]], (5,), "nonfinite support measurement")
-        lo, hi, delta, gap, head = nums
-        _require(f["samples"] >= 5 and m["footSamples"] >= 5 and m["topSamples"] >= 5
+        t = surface["topRayRanges"][mode] if multiple else m
+        nums = _array([f["min"], f["max"], t["maxTopDelta"], m["maxPossibleFootGap"],
+                       above["minClearHeight"], m["maxTopDelta"]], (6,), "nonfinite support measurement")
+        lo, hi, delta, gap, head, worst = nums
+        _require(f["samples"] >= 5 and m["footSamples"] >= 5 and t["topSamples"] >= 5
                  and above["samples"] >= 5 and lo <= hi and lo <= pose[2] + SEAT_TOL
                  and hi <= pose[2] + SEAT_TOL and pose[2] - lo <= .028
-                 and 0 <= delta <= TOP_TOL and -.028 <= gap <= SEAT_TOL
+                 and 0 <= delta <= worst + 1e-9 and 0 <= worst <= TOP_TOL and -.028 <= gap <= SEAT_TOL
                  and head >= clear - 1e-6, "invalid floor bearing, planar top or headroom")
 
     # Use the exact native export receipt; a near mesh must retain collision.
@@ -182,6 +200,11 @@ def _inspect(context, fixture, readback, *, require_piece=False):
              and native["collisionTriangles"] == proof["assembled"]["collision"]["triangles"]
              and math.isfinite(native["maxSupportDeltaMetres"])
              and 0 <= native["maxSupportDeltaMetres"] <= TOP_TOL, "changed native static/readback top")
+    if multiple:
+        deltas = native.get("supportDeltasMetres")
+        _require(isinstance(deltas, dict) and set(deltas) == set(surfaces)
+                 and all(math.isfinite(v) and 0 <= v <= native["maxSupportDeltaMetres"] + 1e-9
+                         for v in deltas.values()), "missing/invalid per-board native readback")
     user = _array(fixture["user"], (4,), "invalid user station")
     facing = _array(fixture["userFacingRoomXYZ"], (3,), "invalid user direction")
     _require(_near(facing, R @ [0, 1, 0]), "stale use direction")
@@ -189,7 +212,7 @@ def _inspect(context, fixture, readback, *, require_piece=False):
     checks = [k for k, v in room["checks"].items() if _near(v[:3], user[:3])]
     _require(len(checks) == 1, "missing/ambiguous fixture access datum")
     _require(abs(user[2] - pose[2]) <= SEAT_TOL, "access is not seated at fixture level")
-    return dict(room=room["shell"], revision=room["revision"], fixture=fixture,
+    return dict(room=room["shell"], revision=room["revision"], fixture=fixture, surface=surface_id,
                 piece=piece, pose=pose, local=local, world=world, top=pose[2] + top,
                 clear=clear, datum="check:" + checks[0], datum_xyz=user[:3],
                 nif_sha256=native["sha256"])
@@ -229,7 +252,7 @@ def compile_room(support, request, locks):
     """
     _require(request["room"] == support["room"] and request["fixture"] == support["fixture"]["id"],
              "wrong room or fixture request")
-    _require(request["surface"] == support["fixture"]["surface"]["id"], "unknown support")
+    _require(request["surface"] == support["surface"], "unknown support")
     _require(request["things"] and set(locks) == set(request["assets"])
              == {r["asset"] for r in request["things"]}, "missing or extra asset choices")
     pose, R = support["pose"], _yaw(support["pose"][3])
@@ -295,29 +318,35 @@ def _batch_groups(request):
     _require(isinstance(request["scope"], str) and request["scope"].strip(), "missing authored scope")
     _require(isinstance(request["assets"], dict) and request["assets"]
              and isinstance(request["supports"], list) and request["supports"], "empty room batch")
-    groups, ids, aliases = {}, set(), set()
+    pairs, ids, aliases = {}, set(), set()
     for g in request["supports"]:
         _require(isinstance(g, dict) and set(g) == {"fixture", "surface", "things"},
                  "invalid support group")
         f = g["fixture"]
-        _require(isinstance(f, str) and f and f not in groups and isinstance(g["surface"], str)
-                 and g["surface"] and isinstance(g["things"], list) and g["things"], "empty/duplicate support group")
+        surface = g["surface"]
+        _require(isinstance(f, str) and re.fullmatch(r"[A-Za-z0-9_-]+", f)
+                 and isinstance(surface, str) and re.fullmatch(r"[A-Za-z0-9_-]+", surface)
+                 and (f, surface) not in pairs and isinstance(g["things"], list)
+                 and g["things"], "empty/duplicate support group")
         for row in g["things"]:
             key = row["id"]
             _require(isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9_-]+", key)
                      and key not in ids, "duplicate/invalid item id across supports")
             ids.add(key)
             aliases.add(row["asset"])
-        groups[f] = g
+        pairs[(f, surface)] = g
     _require(aliases == set(request["assets"]), "missing or unused asset in room batch")
-    return groups
+    from collections import Counter
+    counts = Counter(f for f, _ in pairs)
+    return {f if counts[f] == 1 else f + ":" + surface: g for (f, surface), g in pairs.items()}
 
 
 def inspect_batch(room_dir, request, handoffs, readback):
     """One room context, exact selected fixture set, many independently proved supports."""
     groups = _batch_groups(request)
-    _require(isinstance(handoffs, dict) and set(handoffs) == set(groups), "missing or extra fixture handoffs")
-    _require(all(handoffs[f]["id"] == f for f in groups), "mismatched handoff id")
+    fixtures = {g["fixture"] for g in groups.values()}
+    _require(isinstance(handoffs, dict) and set(handoffs) == fixtures, "missing or extra fixture handoffs")
+    _require(all(handoffs[f]["id"] == f for f in fixtures), "mismatched handoff id")
     context = _room_context(room_dir)
     _require(context[0]["shell"] == request["room"], "wrong room for support batch")
     # Multiple distinct pieces in a single atlas share atlas/mesh hashes;
@@ -326,7 +355,8 @@ def inspect_batch(room_dir, request, handoffs, readback):
     for n, (_, pose) in enumerate(instances):
         _require(not any(_near(pose, earlier) for _, earlier in instances[:n]), "duplicate fixture pose")
     labelled = len({piece for piece, _ in instances}) > 1
-    return {f: _inspect(context, handoffs[f], readback, require_piece=labelled) for f in groups}
+    return {key: _inspect(context, handoffs[g["fixture"]], readback, require_piece=labelled,
+                          surface_id=g["surface"]) for key, g in groups.items()}
 
 
 def compile_batch(supports, request, locks):
@@ -360,7 +390,8 @@ def check_batch(supports, audit, solved):
 
 
 def _binding_choices(groups, bindings):
-    _require(isinstance(bindings, dict) and set(bindings) == set(groups), "missing or extra fixed STAT bindings")
+    _require(isinstance(bindings, dict) and set(bindings) == {g["fixture"] for g in groups.values()},
+             "missing or extra fixed STAT bindings")
     refs = []
     for f, b in bindings.items():
         _require(isinstance(b, dict) and isinstance(b.get("ref"), str) and b["ref"].strip()
@@ -399,8 +430,12 @@ def stage_room(request, handoffs, readback, locks, bindings, output, *, legacy=F
         def verify_scene(proof, cat, ops):
             sc = Scene(place, ops or None, space=room)
             refs = sc.refs if isinstance(sc.refs, dict) else {r["id"]: r for r in sc.refs}
-            for f, support in proof.items():
-                verify_native(support, bindings[f], cat, refs)
+            seen = set()
+            for support in proof.values():
+                f = support["fixture"]["id"]
+                if f not in seen:
+                    verify_native(support, bindings[f], cat, refs)
+                    seen.add(f)
 
         before = layout.session_ops(place)
         snapshot = finish_items.digest(before)
