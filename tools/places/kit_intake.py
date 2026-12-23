@@ -162,6 +162,39 @@ def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[st
     return sorted(rows, key=lambda q: q["id"])
 
 
+def changed(work: Path, place_id: str, namespace: str, origin: tuple[float, float]) -> tuple[int, int, int]:
+    """A change to a taken-in city's own code (the kit's tools/changed.py) brought in alone: its models over ours, its
+    new pieces as rows, the rows it took away gone, every other row as it is. `origin` is the city's own 0, 0 in our
+    world. Returns (models, new rows, rows gone)."""
+    from tools.places.draft.io import mint
+    from tools.places.hands import write_rows
+    rec = json.loads((work / "changed.json").read_text())
+    data(work, namespace)
+    table = room_statics(work, namespace, placed=rec["new"]) if rec["new"] else load()
+    keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
+    f = ROOT / "newworld" / "places" / place_id / "spaces" / "exterior" / "refs.jsonl"
+    rows = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
+    at = lambda p: [round(p[0] + origin[0], 3), round(p[1] + origin[1], 3), round(p[2], 3)]   # noqa: E731
+    gone = set()
+    for key, x, y, z, *_ in rec["gone"]:
+        q = at([x * UNITS, y * UNITS, z * UNITS])
+        hit = [r["id"] for r in rows if table.get(r["base"], {}).get("kit", "").startswith(f"ARGGid{key}")
+               and max(abs(a - b) for a, b in zip(r["pos"], q)) < .5]
+        gone |= set(hit)
+    new = []
+    for p in rec["new"]:
+        kit = f"{namespace}/changed/{p['mesh']}/" + "/".join(str(round(v)) for v in p["position"])
+        row = {"id": mint(place_id, "kit", kit), "edid": None, "base": keys[p["mesh"]],
+               "kind": "door" if p["type"] == "DOOR" else "static", "pos": at(p["position"]), "rot": [0, 0, p["yaw"]],
+               "scale": p["scale"], "layer": "place", "flags": [], "seat": {"mode": "free"},
+               "kit": {"id": kit, "section": p["section"]}}
+        row["kit"]["pose"] = pose_key(row)
+        new.append(row)
+    ids = {r["id"] for r in new}
+    write_rows(f, [r for r in rows if r["id"] not in gone | ids] + new)
+    return len(rec["made"]), len(new), len(gone)
+
+
 def room_statics(room: Path, namespace: str, path: Path = KIT_FILE, placed: list[dict] | None = None) -> dict:
     """A kit room's models as kit statics (bounds read from each NIF), keys kept as `statics` keeps them."""
     from tools.navmesh.nif_bounds import bounds
@@ -479,11 +512,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rooms", nargs="+", required=True)
     p.add_argument("--copy-of", default="Skyrim.esm/WhiterunAmrensHouse", help="the header cell")
     p.add_argument("--namespace", required=True)
+    p = sub.add_parser("changed", help="what a change to a taken-in city's own code changed, alone")
+    p.add_argument("work", type=Path, help="the folder the kit's tools/changed.py ran in")
+    p.add_argument("place")
+    p.add_argument("--origin", type=float, nargs=2, required=True, help="the city's own 0, 0 in our world")
+    p.add_argument("--namespace", default="gideon")
     p = sub.add_parser("spots", help="a kit room's reserved spots, read only")
     p.add_argument("room", type=Path, help="a kit room's game folder (RoomDraft-*/<Shell>)")
     p = sub.add_parser("ways", help="write every kit door pair's ways through of a place already taken in")
     p.add_argument("place")
     a = ap.parse_args(argv)
+    if a.cmd == "changed":
+        print("{} models, {} new rows, {} gone".format(*changed(a.work, a.place, a.namespace, tuple(a.origin))))
+        return 0
     if a.cmd == "ways":
         from tools.places.hands import write_rows
         pdir = ROOT / "newworld" / "places" / a.place

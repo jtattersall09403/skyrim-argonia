@@ -18695,6 +18695,158 @@
   "kit": "ARGGidVesting",
   "namespace": "gideon"
  },
+ "ArgoniaOwn.esp:0E03D8": {
+  "edid": "ArgoniaKitGideon_ARGGidRail_91ad449eb",
+  "model": "Argonia/Gideon/ARGGidRail_91ad449eb.nif",
+  "bounds": [
+   [
+    -108,
+    -15,
+    0
+   ],
+   [
+    108,
+    15,
+    74
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidRail_91ad449eb",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E03D9": {
+  "edid": "ArgoniaKitGideon_ARGGidRail_93a9ba06a",
+  "model": "Argonia/Gideon/ARGGidRail_93a9ba06a.nif",
+  "bounds": [
+   [
+    -140,
+    -15,
+    0
+   ],
+   [
+    140,
+    15,
+    74
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidRail_93a9ba06a",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E03DA": {
+  "edid": "ArgoniaKitGideon_ARGGidRoadWall402ac3c676",
+  "model": "Argonia/Gideon/ARGGidRoadWall402ac3c676.nif",
+  "bounds": [
+   [
+    -439,
+    -669,
+    134
+   ],
+   [
+    225,
+    716,
+    464
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidRoadWall402ac3c676",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E03DB": {
+  "edid": "ArgoniaKitGideon_ARGGidRoadWall5b8b194f6c",
+  "model": "Argonia/Gideon/ARGGidRoadWall5b8b194f6c.nif",
+  "bounds": [
+   [
+    -348,
+    -929,
+    135
+   ],
+   [
+    260,
+    872,
+    809
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidRoadWall5b8b194f6c",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E03DC": {
+  "edid": "ArgoniaKitGideon_ARGGidRoadWall7f0380a8e4",
+  "model": "Argonia/Gideon/ARGGidRoadWall7f0380a8e4.nif",
+  "bounds": [
+   [
+    -87,
+    -83,
+    135
+   ],
+   [
+    118,
+    95,
+    491
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidRoadWall7f0380a8e4",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E03DD": {
+  "edid": "ArgoniaKitGideon_ARGGidRoadWallbf958540c7",
+  "model": "Argonia/Gideon/ARGGidRoadWallbf958540c7.nif",
+  "bounds": [
+   [
+    -466,
+    -853,
+    131
+   ],
+   [
+    284,
+    834,
+    518
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidRoadWallbf958540c7",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E03DE": {
+  "edid": "ArgoniaKitGideon_ARGGidTerrace_91ad449eb",
+  "model": "Argonia/Gideon/ARGGidTerrace_91ad449eb.nif",
+  "bounds": [
+   [
+    -108,
+    -57,
+    -661
+   ],
+   [
+    108,
+    43,
+    5
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidTerrace_91ad449eb",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E03DF": {
+  "edid": "ArgoniaKitGideon_ARGGidTerrace_93a9ba06a",
+  "model": "Argonia/Gideon/ARGGidTerrace_93a9ba06a.nif",
+  "bounds": [
+   [
+    -140,
+    -57,
+    -661
+   ],
+   [
+    140,
+    43,
+    5
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidTerrace_93a9ba06a",
+  "namespace": "gideon"
+ },
  "ArgoniaOwn.esp:0F0000": {
   "edid": "ArgoniaKitTownware_ApronRail",
   "model": "Argonia/Townware/ApronRail.nif",
