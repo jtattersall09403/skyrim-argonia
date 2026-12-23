@@ -53,7 +53,9 @@ def admitted(locks: Path = LOCKS) -> set[int]:
     out = set()
     for f in (locks / "running").glob("*"):
         try:
-            out.add(int(json.loads(f.read_text())["pid"]))
+            e = json.loads(f.read_text())
+            if not e.get("stray"):      # booked by the admission when it was caught outside: still owed by its lane
+                out.add(int(e["pid"]))
         except (OSError, ValueError, KeyError):
             continue
     return out

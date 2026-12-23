@@ -1277,3 +1277,42 @@ def test_a_first_lanes_job_stands_at_the_head_of_the_queue(tmp_path, monkeypatch
     out = [subprocess.run([sys.executable, "-c", code], cwd=c, env=env, capture_output=True, text=True).stdout.split()[-1]
            for c in (lane, tmp_path)]
     assert out == ["0-", "1-"]
+
+
+def test_a_python_outside_the_admission_is_booked_once_and_told(tmp_path):
+    """2026-12-23: scratch scripts held 1 GB each beside admitted jobs, unknown to the admission that filled their room."""
+    from tools.places import heavy_lock as HL
+    d = tmp_path / "pool"
+    (d / "running").mkdir(parents=True)
+    (d / "queue").mkdir()
+    me, told = os.getpid(), []
+    lane = str(Path.home() / ".argonia/scratch/lane-x")
+    py = [{"pid": me, "argv": ["python3", "sh.py", "a"], "cwd": lane, "rss": 1.0 * HL.GB}]
+    kinds = HL.catch(d, py, lambda p, k: told.append(k))
+    assert kinds == told == ["script lane-x sh.py a"]
+    assert HL.catch(d, py, lambda p, k: told.append(k)) == [] and len(told) == 1       # booked once
+    e = HL._entries(d, "running")[0][1]
+    assert e["stray"] and HL.charge(e) >= 1.0 * HL.GB and HL.estimate(d, kinds[0]) == HL.GB
+    for small in ({**py[0], "rss": 0.4 * HL.GB},
+                  {**py[0], "argv": ["python", "-m", "tools.places", "studio", "--host", "127.0.0.1", "--port", "8765"]}):
+        for f, _ in HL._entries(d, "running"):
+            f.unlink()
+        assert HL.catch(d, [small], lambda p, k: told.append(k)) == []
+
+
+def test_what_an_admitted_job_starts_is_never_a_stray(tmp_path):
+    from tools.places import heavy_lock as HL
+    d = tmp_path / "pool"
+    (d / "running").mkdir(parents=True)
+    (d / "running" / f"1-1-{os.getppid()}").write_text(json.dumps({"kind": "k", "pid": os.getppid(), "est": 1.0}))
+    assert HL.catch(d, [{"pid": os.getpid(), "argv": ["python3", "x.py"], "cwd": "/", "rss": 2 * HL.GB}], print) == []
+
+
+def test_heavy_without_a_command_says_how_and_never_a_traceback(tmp_path):
+    env = {**_env(tmp_path / "h.lock", 100), "PYTHONPATH": str(ROOT)}
+    p = subprocess.run([sys.executable, str(ROOT / "tools/places/heavy_lock.py"), "run", "--", "--nonsense"], env=env,
+                       capture_output=True, text=True)
+    assert p.returncode == 127 and "no such command" in p.stderr and "Traceback" not in p.stderr
+    p = subprocess.run([sys.executable, str(ROOT / "tooling/heavy"), "--list"], capture_output=True, text=True,
+                       env={**env, "ARGONIA_HEAVY_LIB": str(ROOT / "tools/places")})
+    assert p.returncode == 0 and "admission " in p.stdout and "Traceback" not in p.stderr

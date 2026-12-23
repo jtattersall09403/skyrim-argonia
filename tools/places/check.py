@@ -2719,6 +2719,7 @@ def check_parity(ctx) -> list[str]:
             bad.append(f"{rid}: scale {sc:g} is outside {lo:g} to {hi:g} for a {got.get('base_type')}")
     bad += _parity_footing(ctx, built, rows)
     bad += _parity_reverse(ctx, rows, place, every)
+    bad += _parity_occlusion(ctx)
     return bad
 
 
@@ -2737,12 +2738,13 @@ def others_refs(pdir: Path) -> set[str]:
     return out
 
 
-CULLERS = re.compile(r"roommarker|portalmarker|occlusion|multibound", re.I)   # what hides other things by where one stands
+CULLERS = re.compile(r"roommarker|portalmarker|multibound", re.I)   # what hides other things by where one stands
 
 
 def _parity_reverse(ctx, rows: dict, place: dict, every: dict) -> list[str]:
     """The other way: every reference the plugin puts in the place's cells and rooms is a row the studio draws, at the
-    same world pose; no room marker, portal, occlusion plane or multibound stands in the open world."""
+    same world pose; no room marker, portal or multibound stands in the open world (an occlusion plane
+    may, inside closed solid mass: `_parity_occlusion`)."""
     plan = ctx["plan"]
     cells = {(c["x"], c["y"]) for c in plan.get("cells") or []}
     rooms = {I.get("fk") for I in plan.get("interiors") or []} | {I.get("edid") for I in plan.get("interiors") or []}
@@ -2776,6 +2778,34 @@ def _parity_reverse(ctx, rows: dict, place: dict, every: dict) -> list[str]:
             bad.append(f"{row.get('id')}: built {say(d)}, {math.degrees(drot):.1f} degrees or {dsc:.2f} in scale "
                        f"from where the studio draws it")
     return bad
+
+
+def _parity_occlusion(ctx) -> list[str]:
+    """Each occlusion plane outside stands upright and wholly inside closed solid mass (tools/places/occlusion.py), at
+    the poses the game has; its row carries the primitive Skyrim's own have."""
+    from tools.places import occlusion
+    m = mine(ctx)
+    planes, built = [], {}
+    for fk, got in m["refs"].items():
+        row = m["rows"].get(fk)
+        if not row or row.get("space") != "exterior":
+            continue
+        pose = {"pos": list(got["pos"]), "rot": list(got.get("rot") or row.get("rot") or [0, 0, 0]),
+                "scale": got.get("scale") or row.get("scale") or 1.0}
+        if row.get("base") == occlusion.PLANE:
+            planes.append({"id": row["id"], "primitive": got.get("primitive") or row.get("primitive"), **pose})
+        else:
+            built[row["id"]] = pose
+    if not planes:
+        return []
+    if "occlusion_tris" in ctx:            # a test's solids
+        return occlusion.faults(planes, ctx["occlusion_tris"], ctx.get("ground_fn"))
+    from tools.places import footing
+    from tools.places.interiors import _solid_tris
+    pieces, _world, _studio = footing.scene_pieces(ctx["place_id"], built)
+    tris = [t for p in pieces if p["id"] in built and p.get("kind") != "door" and p.get("model") and p.get("m") is not None
+            and (t := _solid_tris(p)) is not None]
+    return occlusion.faults(planes, np.concatenate(tris) if tris else np.zeros((0, 3, 3)), ctx.get("ground_fn") or ground(ctx)[0])
 
 
 def _piece(r: dict) -> dict:

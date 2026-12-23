@@ -90,7 +90,8 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    profile, a load door has its teleport, a scale suits its kind (a door, seat or chest 0.75 to 1.35), a `free` row's
    mesh reaches the ground by its lowest feet or touches another piece, and an added door stands at a building. The
    other way round: every reference built in the place's cells and rooms is a row the studio draws, at the studio's
-   position, rotation and scale, and no room marker, portal, occlusion plane or multibound stands in the open world.
+   position, rotation and scale, and no room marker, portal or multibound stands in the open world; an
+   occlusion plane only wholly inside closed solid mass (`tools/places/occlusion.py`: upright, 45 at most in 25 cells).
    `draft check` reports overlaps by the game files' own overlap rule and the same `draft.accepted_checks` rows. Mend the row by the skill that owns
    it (`place-site` footing, `place-doors` doors, `place-interiors` textures and scale), or accept a finding after
    looking.

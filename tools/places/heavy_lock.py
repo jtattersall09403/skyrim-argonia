@@ -41,6 +41,7 @@ import fcntl
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -958,6 +959,109 @@ def release_by() -> str:
 _RULES: dict = {}
 
 
+STRAY = 0.5 * GB        # the lane rules' line: a job over half a gigabyte runs through the admission
+STRAY_EVERY_S = 5.0
+
+
+def _pythons() -> list[dict]:
+    """Every python on the machine: {pid, argv, cwd, rss}."""
+    out = []
+    page = os.sysconf("SC_PAGE_SIZE")
+    for p in Path("/proc").iterdir():
+        if not p.name.isdigit():
+            continue
+        try:
+            argv = [a for a in (p / "cmdline").read_bytes().decode(errors="replace").split("\0") if a]
+            if not argv or not argv[0].rsplit("/", 1)[-1].startswith("python"):
+                continue
+            rss = int((p / "statm").read_text().split()[1]) * page
+            out.append({"pid": int(p.name), "argv": argv, "cwd": os.readlink(p / "cwd"), "rss": rss})
+        except (OSError, ValueError, IndexError):
+            continue
+    return out
+
+
+def stray_kind(argv: list[str], cwd: str) -> str:
+    """The kind a stray is booked under: the one the same command has through `heavy`; code read from stdin, its lane's."""
+    scratch = str(Path.home() / ".argonia" / "scratch") + "/"
+    if len(argv) < 2 or argv[1] == "-":
+        lane = cwd[len(scratch):].split("/")[0] if (cwd + "/").startswith(scratch) else Path(cwd).name
+        return f"script {lane} stdin"
+    at = next((i for i, a in enumerate(argv[1:], 1) if not a.startswith("-")), None)
+    if at is not None and "-m" not in argv[1:at] and "-c" not in argv[1:at]:
+        argv = [*argv[:at], os.path.normpath(os.path.join(cwd, argv[at])), *argv[at + 1:]]
+    return command_kind(argv)
+
+
+def _look(d: Path) -> None:
+    """A running or waiting job's look for strays, by the rule installed now; never one that ends the job that looks."""
+    if _testing() or "PYTEST_CURRENT_TEST" in os.environ:
+        return
+    try:
+        if hasattr(_rules(), "catch"):
+            _rules().catch(d)
+    except Exception:   # noqa: BLE001
+        pass
+
+
+def catch(d: Path | None = None, pythons=None, say=None) -> list[str]:
+    """Book every python that holds over STRAY and never came through the admission: it is charged there from now on
+    (nothing is admitted into its room), its kind is known from then, and it is told so on its own stderr and in
+    ~/.argonia/state/heavy-bypass.log. Looked for by every running and waiting job, STRAY_EVERY_S apart. -> the kinds."""
+    d = d or lock_dir()
+    if not (d / "running").is_dir():
+        return []
+    mark = d / "stray-look"
+    try:
+        if pythons is None and time.time() - mark.stat().st_mtime < STRAY_EVERY_S:
+            return []
+    except OSError:
+        pass
+    with open(mark, "w") as m:
+        try:
+            fcntl.flock(m, fcntl.LOCK_EX | fcntl.LOCK_NB)      # one look at a time: a python is booked once
+        except OSError:
+            return []
+        os.utime(mark)
+        return _catch(d, _pythons() if pythons is None else pythons, say or _tell)
+
+
+def _catch(d: Path, pythons: list[dict], say) -> list[str]:
+    inside = {e["pid"] for _, e in _entries(d, "running")}
+    out = []
+    for p in sorted(pythons, key=lambda p: p["pid"]):      # a parent before what it started
+        words = " ".join(p["argv"])
+        if p["rss"] <= STRAY or "studio --port 8765" in words or "studio --host 127.0.0.1 --port 8765" in words:
+            continue                                      # the owner's own studio is never queued for him
+        if inside & {p["pid"], *ancestors(p["pid"])}:
+            continue
+        kind = stray_kind(p["argv"], p["cwd"])
+        (d / "running" / f"1-{time.time_ns():020d}-{p['pid']}").write_text(json.dumps(
+            {"kind": kind, "pid": p["pid"], "cwd": p["cwd"], "world": "none", "admission": VERSION, "stray": True,
+             "est": p["rss"] * MARGIN, "held_peak": p["rss"], "t0": time.time(), "since": time.strftime("%H:%M:%S")}))
+        record(d, kind, p["rss"])
+        out.append(kind)
+        inside.add(p["pid"])
+        say(p, kind)
+    return out
+
+
+def _tell(p: dict, kind: str) -> None:
+    words = " ".join(p["argv"])
+    try:
+        with open(f"/proc/{p['pid']}/fd/2", "a") as h:    # the lane reads it where it reads its own errors
+            h.write(f"\nheavy: this python holds {p['rss'] / GB:.1f} GB and did not come through the machine's admission. "
+                    f"It is booked there now as `{kind}`; run it as `~/.argonia/bin/heavy {words[:300]}`\n\n")
+    except OSError:
+        pass
+    try:
+        with open(Path.home() / ".argonia" / "state" / "heavy-bypass.log", "a") as h:
+            h.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} pid {p['pid']} {p['rss'] / GB:.1f} GB outside the admission in "
+                    f"{p['cwd']}: {words[:160]}\n")
+    except OSError:
+        pass
+
+
 def installed() -> Path:
     """The one copy of the admission every process on the machine runs, whatever tree it runs from: written from
     origin/main by `install` (tooling/level_main.sh and tooling/land.sh), outside every worktree."""
@@ -1003,6 +1107,9 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
         # a light kind never measured is charged what its caller declares, never its family's largest peak (a
         # fraction-of-a-second audit waited 21 minutes for 7.6 GB); its run is measured all the same
         fixed = declared
+    for f, e in _entries(d, "running"):   # booked as a stray before it asked: from here its own entry stands for it
+        if e.get("stray") and e["pid"] == os.getpid():
+            f.unlink(missing_ok=True)
     rules = _rules()
     first_lane = hasattr(rules, "is_first") and rules.is_first({"kind": kind, "cwd": os.getcwd()})
     # a first lane's job stands at the head of the queue; a daemon of its keeps its place (it holds memory for hours)
@@ -1095,6 +1202,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
             if head != said:
                 print(f"heavy: waiting: {line}", flush=True)
                 said = head
+            _look(d)
             time.sleep(2.0)
     finally:
         ticket.unlink(missing_ok=True)
@@ -1215,6 +1323,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                 window, last_w = [], 0.0
                 while not stop.wait(2.0):
                     now_rss = own_rss(os.getpid())
+                    _look(lock_dir())
                     if now_rss > peak[0]:
                         tpeak[0] = time.time() - t_run
                     peak[0] = max(peak[0], now_rss)
@@ -1429,6 +1538,10 @@ def main(argv=None) -> int:
         print(heap_bound(d, a.kind))
         return 0
     cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
+    if not cmd or cmd[0].startswith("-") or not (shutil.which(cmd[0]) or Path(cmd[0]).is_file()):
+        print(f"heavy: no such command: {' '.join(cmd) or '(none given)'}. `heavy status` (or `heavy --list`) shows what "
+              "runs and waits; `heavy <command...>` runs one", file=sys.stderr)
+        return 127
     if a.children:
         os.environ[CHILDREN] = "1"
     kind = command_kind(cmd) if a.kind == "heavy" else a.kind
