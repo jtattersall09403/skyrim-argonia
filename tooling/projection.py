@@ -92,7 +92,7 @@ def load_faults(places: Path, void: list[tuple[int, int]] | None = None) -> list
         for line in f.read_text().splitlines():
             if line.strip():
                 r = json.loads(line)
-                log = r.get("log", [])
+                log = (r.get("log") or [])
                 if log and isvoid(log[0]):
                     continue                                 # a row opened by a void walk
                 r["place"] = f.parent.name
@@ -128,12 +128,12 @@ def churn_faults(repo: Path) -> list[dict] | None:
     raw = []
     for f in sorted(places.glob("*/walk-faults.jsonl")):
         raw += [(f.parent.name, json.loads(l)) for l in f.read_text().splitlines() if l.strip()]
-    if not any(e.get("void") for _, r in raw for e in r.get("log", [])):
+    if not any(e.get("void") for _, r in raw for e in (r.get("log") or [])):
         return None
     rows = []
     for place, r in raw:
         # a log entry that is only a note (no time, no state) is no event
-        live = [e for e in r.get("log", []) if not e.get("void") and "at" in e and "state" in e]
+        live = [e for e in (r.get("log") or []) if not e.get("void") and "at" in e and "state" in e]
         if live:
             rows.append({**r, "place": place, "events": [(ts(e["at"]), e["state"]) for e in live]})
     return rows
@@ -1179,7 +1179,7 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         title, where = (r.get("what") or "").strip(), f"{place_label(r['place'])}, fault {r.get('id')}"
         when = max(e[0] for e in r["events"] if e[0] <= t)
         if st in ("seen", "not-a-fault", "accepted", "void"):
-            still = next((e.get("still") for e in reversed(r.get("log", [])) if e.get("state") == "seen"
+            still = next((e.get("still") for e in reversed((r.get("log") or [])) if e.get("state") == "seen"
                           and e.get("still") is not None and not e.get("void")), None)
             line = {"seen": f"seen fixed in the game{f', still {still}' if still is not None else ''}",
                     "not-a-fault": "ruled not a fault", "void": "set aside: its walk saw old game files",
