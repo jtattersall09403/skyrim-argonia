@@ -3,8 +3,10 @@
 (one JSON line per image: file, at, title, note). `gallery.py build --out DIR` writes DIR/index.html (newest
 first, a lane filter, click to enlarge, no external requests) and copies the images to DIR/img/<lane>/, then
 prints the files as JSON rows {"as", "path"} for the lead's publish_files call: only images new since the last
-build (and index.html) unless --all. The owner asked to see the work unfolding (chat, 2026-12-23)."""
+build (and index.html) unless --all. A caption line that fails to parse or names a missing file is skipped and
+said on stderr, so stdout stays the JSON list. The owner asked to see the work unfolding (chat, 2026-12-23)."""
 import argparse
+import datetime
 import html
 import json
 import os
@@ -13,6 +15,22 @@ import sys
 
 ROOT = os.path.expanduser("~/.argonia/state/gallery")
 SEEN = ".published.json"
+SEARCH = ("A gallery of work-in-progress images from a game world build: studies, renders and stills of its places, rooms "
+          "and building kits. The newest images come first, each with a title, the time it was made and a sentence on "
+          "what it shows. A menu at the top filters the images by the lane of work that made them.")
+
+
+def when(at):
+    """The caption's time as a sortable number; one that is not a time sorts last."""
+    try:
+        t = datetime.datetime.fromisoformat(at.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return 0.0
+    return (t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)).timestamp()
+
+
+def skip(cap, n, why):
+    print(f"skipped {cap}:{n}: {why}", file=sys.stderr)
 
 
 def collect(root):
@@ -23,19 +41,27 @@ def collect(root):
         cap = os.path.join(root, lane, "captions.jsonl")
         if not os.path.isfile(cap):
             continue
-        for line in open(cap, encoding="utf-8"):
+        with open(cap, encoding="utf-8", errors="replace") as fh:
+            lines = fh.readlines()
+        for n, line in enumerate(lines, 1):
             line = line.strip()
             if not line:
                 continue
             try:
                 row = json.loads(line)
-            except ValueError:
+            except ValueError as err:
+                skip(cap, n, f"not JSON ({err})")
+                continue
+            if not isinstance(row, dict):
+                skip(cap, n, "not a JSON object")
                 continue
             src = os.path.join(root, lane, os.path.basename(str(row.get("file", ""))))
             if os.path.isfile(src):
                 items.append({"lane": lane, "file": os.path.basename(src), "src": src, "at": str(row.get("at", "")),
                               "title": str(row.get("title", "")), "note": str(row.get("note", ""))})
-    items.sort(key=lambda r: r["at"], reverse=True)
+            else:
+                skip(cap, n, f"no file {row.get('file')!r}")
+    items.sort(key=lambda r: when(r["at"]), reverse=True)
     return items
 
 
@@ -50,6 +76,7 @@ def page(items):
         f'<br>{e(r["note"])}</figcaption></figure>' for r in items)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Work in progress</title>
+<meta name="claude:search" content="{e(SEARCH)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>body{{font-family:system-ui,sans-serif;margin:1rem;background:#f6f5f2;color:#222}}
 main{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}}

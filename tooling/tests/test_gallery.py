@@ -26,3 +26,30 @@ def test_build_newest_first_and_only_new(tmp_path):
     rows = gallery.build(str(out), str(root))
     assert [r["as"] for r in rows] == ["index.html", "img/kits/c.jpg"]
     assert len(gallery.build(str(out), str(root), all_=True)) == 4
+
+
+def test_search_description_follows_the_title(tmp_path):
+    gallery.build(str(tmp_path / "out"), str(tmp_path / "none"))
+    text = (tmp_path / "out" / "index.html").read_text()
+    assert '</title>\n<meta name="claude:search" content="' + gallery.SEARCH + '">' in text
+    assert len(gallery.SEARCH) < 600 and 2 <= gallery.SEARCH.count(".") <= 4
+
+
+def test_bad_caption_lines_are_skipped_and_said(tmp_path, capsys):
+    root = tmp_path / "g"
+    _drop(root, "kits", "a.jpg", "2026-12-23T10:00Z")
+    with open(root / "kits" / "captions.jsonl", "a") as fh:
+        fh.write('{"file": "a.jpg", \n[1]\n{"file": "gone.jpg"}\n{"title": "no file"}\n')
+    _drop(root, "kits", "b.jpg", "not a time")
+    assert gallery.main(["build", "--root", str(root), "--out", str(tmp_path / "out")]) == 0
+    said = capsys.readouterr()
+    assert [r["as"] for r in json.loads(said.out)] == ["index.html", "img/kits/a.jpg", "img/kits/b.jpg"]
+    assert [f"captions.jsonl:{n}:" in said.err for n in range(1, 7)] == [False, True, True, True, True, False]
+
+
+def test_newest_first_across_lanes_whatever_the_time_format(tmp_path):
+    root = tmp_path / "g"
+    _drop(root, "kits", "a.jpg", "2026-12-23T10:00:30Z")
+    _drop(root, "rooms", "b.jpg", "2026-12-23 11:00")
+    _drop(root, "places", "c.jpg", "2026-12-23T12:30+02:00")
+    assert [r["file"] for r in gallery.collect(str(root))] == ["b.jpg", "c.jpg", "a.jpg"]
