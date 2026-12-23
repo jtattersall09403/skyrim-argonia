@@ -137,7 +137,7 @@ designs; never edited by hand. The measure and the pass marks are in [province-s
 | Hutan-Aru | palisade | mast-group | a black bone mast with a scorched tip | river bank | Hutan-Veel, 0.76 |
 | Hutan-Ketu | palisade | fang | a totem split from top to bottom | river bank | Ashiit Den, 0.67 |
 | Hutan-Veel | palisade | palisade | a gate-post carved as a serpent with its mouth open | wooded landing | Hutan-Aru, 0.76 |
-| Ixu-Maan | palisade | mound | one great lamp on a tall timber frame at the crest | staked rise | Percar Scar, 0.66 |
+| Ixu-Maan | palisade | mound | one great lamp on a tall timber frame at the crest | staked rise | Echo Deep, 0.71 |
 | Jarecai | palisade | frame | a mine headframe of burnt timber with a fire in it | river water | Xanuc Diggings, 0.68 |
 | Kharaxos | palisade | tower-group | four black timber towers with no two the same height | shore channel | Lujei, 0.53 |
 | Seeku Farm | palisade | ring | a gate made of one guar skull and two tusks | firm grass | Mnemosa, 0.74 |

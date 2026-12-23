@@ -280,7 +280,7 @@ Each is held to the bar of section 2 when its maker writes its brief; the counts
 - **13. Woven reed.** **Zones**: the great house, the bridge and weir, the field of reed stooks, the screens. A frame of
   bent poles with a skin of thatch in four curves (dome, hump, cone, tunnel), open screens and leaves, turf skins, and
   the **Shell set** (white shell heaped over a timber room) for Shalaia. About 70 pieces and one inside for each curve.
-  **Set pieces**: Luntoc's great house; Siluo's bridge; Fort Gysilla's thatched keep. **Unlike any other kit**: buildings as
+  **Set pieces**: Luntoc's great house; Sakeepa's bridge; Fort Gysilla's thatched keep. **Unlike any other kit**: buildings as
   large as a hall and as light as a basket.
 - **14. Canopy and hung rooms.** **Zones**: the deck in a crown, the hung rooms, the trunk house, the perches. Trunks and
   boughs to stand things on, round and ring decks, ball and basket rooms with a door and a floor inside, rope bridges

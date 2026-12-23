@@ -782,8 +782,8 @@ Blackrose's garrison is placed hostile, and the gate's toll, persuasion or yield
   which Vel-Sapha Stand no longer has; Sedge-Kal Camp lost the barge; Jal-Veesa's blessing names the Argonian's
   blessing; the Grey Tooth and the Stormwidow carry quest 11's hooks.
 - *Place records still to correct to it:* Fort Chalkmoth (the store of sap by the stair), Teku-Sul Spire (the
-  Root beyond the gate), Thul-Kesh Spire (no sealed door), Karsh-Naal Camp (the Unbound), Bell Station (an islet; no
-  diving bell) and the Kelp Lantern (a wreck, not a brass sphere).
+  Root beyond the gate), Thul-Kesh Spire (no sealed door), Karsh-Naal Camp (the Unbound), Bell Station (an islet; its
+  diving bell is never worked) and the Kelp Lantern (a wreck, not a brass sphere).
 - *Names.* The rulers are the Xeech-Leel and the order is the Toh-Reel-Ka (owner, #74); the ranks and the other
   renamed terms follow `story/design/retired-names.json`. Alten Corimont (the place
   that was Yulca) is not a stop of the hunt. The map of quest 10 already leads to Skeith Isle, and a second sea-chart

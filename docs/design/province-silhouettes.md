@@ -48,10 +48,10 @@ No place of this pass changed its kind, so every map marker, service and quest r
 
 | Pass mark | Pairs it applies to | Why |
 |---|---|---|
-| at most 0.80 | every pair in the province | Before the redesign 81 pairs were above it, and read side by side they were the same place twice. Below it the mass or the roof line differs plainly. |
+| at most 0.80 | every pair in the province | In the first draft of these outlines 81 pairs were above it, and read side by side they were the same place twice. Below it the mass or the roof line differs plainly. |
 | at most 0.70 | each place and its eight nearest | These are seen on one journey, one after the other, so they are held to more. |
 
-**Result on 2026-12-23**: 259 places, 33,411 pairs. None is above 0.80 (81 were), 49 are above 0.75 and 215 above
+**Result on 2026-12-23**: 259 places, 33,411 pairs. None is above 0.80 (81 were in the first draft of the outlines), 49 are above 0.75 and 215 above
 0.70. Of the 1,228 pairs of near neighbours none is above 0.70 and 29 are above 0.65. The villages of small huts on a
 deck, compared with each other with their posts and rails removed: Oju and Truowa 0.75, Oju and Toklea 0.71, Toklea and
 Truowa 0.69, Karketa and Nundi 0.54, every other pair below 0.50. The whole table is
