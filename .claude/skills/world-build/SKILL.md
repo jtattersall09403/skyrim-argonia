@@ -71,20 +71,28 @@ bounded area:
 - the pieces a road is laid in follow its builder and class, laid by the `road-pieces` patch stage
   (`tools/newworld/roadpieces.py`; docs/design/roads-by-builder.md) into `refs/roads`: who built each road and its
   class are rows of `newworld/sources/roads/builders.jsonl` (each with its lore line), each builder's pieces and
-  skins `newworld/sources/roads/pieces.json` (a skin is put on its own copy of a base, so two skins never share a base;
+  skins `newworld/sources/roads/pieces.json` (a skin is put on its own copy of a base, so two skins never share a base; its skirt is the ground its stones are
+  set in, the pair read from a mod's own record of the piece, or the model's stone-by-stone cut shows as steps;
   a builder another stage lays is named under `elsewhere`). Main roads take Skyrim's road bodies centre to centre at
   the line the kit's own `roadway.settle` gives the route (`roadpieces.kit_level`, our measured stock in
   `roadway.STOCK`, the kit's 8% grade held station to station; docs/design/roads-by-builder.md section 3): a crossing
   wherever any of nine samples across the body's 6.9 m lies under the water or 1 m under the centre; each deck at its
   lower bank's land plus the lift, each landing at the bank's lip and one bay on, so the end module lies on the bank;
   a dock module a bay, a sunk piling under each leg over the bed (never ending in water), a plank bridge where one
-  spans the chord. The bodies go centre to centre on the settled line, laid only where the whole rim, skirt included,
+  spans the chord. The bodies go centre to centre on the settled line, the run's length shared out among them: the
+  lap (or gap) nearest none at which the closing body lies no further over its neighbour than the others, within what
+  Skyrim's own neighbours show (`LAP_MAX`, `GAP_MAX`); a body in a run too short to share out lies 4 units lower than
+  the one it laps, so no two like surfaces share a height. A body is laid only where the whole rim, skirt included,
   has land under it (beside a landing moved onto the bank up to one bay; zero hanging rim points is the check); the
   land is cut to the level under the carriageway and brought 0.05 m past the skirt beside it, never raised under the
   water. Where no body lies the stretch is paved with the large chunks along the road's line; where none lies either
-  it stays painted (`bare`). Long sections per route (each crossing zoomed 25 m past its landings) are read before
+  it stays painted (`bare`). An edge chunk lies wholly inside its run, its steep side on a body and never past the
+  last one. The stage's check judges the pieces on the land with the roads' bed laid (`finished`), the land they were
+  seated on. Long sections per route (each crossing zoomed 25 m past its landings) are read before
   a route is called laid. Nothing of the plant layer stands on a laid piece: the stage writes `refs/roads/clear.json`,
-  every thing of the plant patch (patch/flora: plants and the painted roads' verge shrubs, flowers, rocks and cairns) whose foot lies under a walked piece's own top triangles, and the `edits` stage drops
+  every thing of the plant patch (patch/flora: plants and the painted roads' verge shrubs, flowers, rocks and cairns)
+  whose own point lies under a walked piece's top triangles, or three tenths of whose foot does (its mesh near the
+  road's height: an undergrowth piece's stems stand up to 7 m from its point), and the `edits` stage drops
   them where it writes the placed refs; the margin off the piece's edge is none, as Skyrim's roads set their densest
   shrubs and ferns right at the edge (docs/research/skyrim/roads.md section 4); `roadclear refs` judges the same rule. A main road's end that meets a kit road paves 4 m on over the kit road's end, and a
   lone body between chunk-paved stretches is paved too. The check refuses a deck the land stands over, a deck end
@@ -94,7 +102,7 @@ bounded area:
   `roadpieces count` lays in memory and compares each road's rows with the standing output's: the roads and cells the
   stages after it must redo. Judge a stage's pieces in place by eye with
   `python -m tools.places look --world x,y [--refs <laid copy>] at x,y --stand x,y --face deg --eye --plain --clear`
-  (the world file's ground and plants, less its own road pieces, with the stages' rows and the road-kit's patches drawn
+  (the world file's ground and plants, less its own road pieces and the plants `clear.json` names, with the stages' rows and the road-kit's patches drawn
   over it; the ground is read again whenever the world file, the job or the extractor changes). An eye still stood on a
   kit piece does not draw that piece: judge a kit road's surface and its joins from `--high`, its edges at eye height
   from beside it. Decks, a bridge's steps and a road's paving chunks are marked `floor`: the
@@ -211,7 +219,9 @@ bounded area:
   lane that changes a row, an op, a kind's name or a rule the ecology reads (a region's roster in
   `newworld/sources/ecology/regions/` among them) runs `python -m tools.newworld.ecology.patch lane` under
   `tooling/job_guard.sh` before it lands: the stage and every one of those checks over its rows, into a scratch
-  plugin folder beside main's, main's game files untouched; it lands only on all PASS. A region's roster also names
+  plugin folder beside main's, main's game files untouched; it lands only on all PASS. New `remove` rows alone, put together just before the first `foes` row, take
+  creatures out and share none out, so they are proved with no lay: `lane --removes` runs every check on main's standing
+  output less those creatures and fails on any fault main's output has not already (about three minutes). A region's roster also names
   the soundscape's insects and birds, so the same lane runs `python -m tools.newworld.soundscape design` and commits
   `newworld/sources/soundscape/regions.json` with the roster. A count of what was
   laid proves nothing the checks hold (bands, caps, the prey gap, the roster). An op that lays or moves a creature

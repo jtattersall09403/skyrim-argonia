@@ -20,11 +20,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+from tools.places.assets import WORLD_COPY, cache, world_swaps_file
 from tools.places.look import srcview
 from tools.places.look.scene import ROOT, data_out
 
 UPM = 70.0
 PRODUCERS = ("roads", "roadkit", "roadverge")
+WORLD_REFS = ROOT / "out" / "newworld" / "plugin" / "refs"
+FLORA = ROOT / "out" / "newworld" / "plugin" / "patch" / "flora"   # the plants as the world file's writer was given them
 NO_LAND = False  # --no-land: the world file's ground alone, without the road-kit's patches
 NO_ALT = False   # --no-alt: draw every base with its model's own textures (to tell a texture swap's fault apart)
 # the kit roads' bed cut (roadkit patches); NW_ROADS_LAYER: a lane's own generated layer, for a look at its change
@@ -106,16 +109,18 @@ def own_rows(refs_dirs: list[Path], x: float, y: float, r_units: float) -> tuple
                     r = json.loads(ln)
                     if math.hypot(r["x"] - x, r["y"] - y) > r_units:
                         continue
-                    key = r["base"]
+                    ref = r["base"]
+                    skin = ref in alts and not NO_ALT
+                    key = ref + WORLD_COPY if skin else ref
                     if key not in bases:
-                        b = {"key": key, "edid": key.split(":")[-1], "type": "Static", "kind": "static", "name": None,
-                             "model": r["model"].replace("\\", "/"), "plugin": key.split(":")[0], "nordic": False}
-                        if key in stat and stat[key].get("bounds"):
-                            b["bounds"] = stat[key]["bounds"]
-                        if key in alts and not NO_ALT:
-                            b["alt_tex"] = [{"shape": a["shape"].split(":")[0], "index": a["index"],
+                        b = {"key": key, "edid": ref.split(":")[-1], "type": "Static", "kind": "static", "name": None,
+                             "model": r["model"].replace("\\", "/"), "plugin": ref.split(":")[0], "nordic": False}
+                        if ref in stat and stat[ref].get("bounds"):
+                            b["bounds"] = stat[ref]["bounds"]
+                        if skin:
+                            b["alt_tex"] = [{"shape": a["shape"], "index": a["index"],
                                              "textures": {"diffuse": a["slots"][0], "normal": a["slots"][1] or None}}
-                                            for a in alts[key]]
+                                            for a in alts[ref]]
                         bases[key] = b
                     rows.append({"id": f"{prod}.{Path(f).stem}.{n}", "base": key, "kind": "static",
                                  "pos": [r["x"], r["y"], r["z"]],
@@ -123,6 +128,15 @@ def own_rows(refs_dirs: list[Path], x: float, y: float, r_units: float) -> tuple
                                  "scale": r.get("scale", 1.0), "layer": "place", "flags": [], "src": prod,
                                  "seat": {"mode": "free", "dz": 0.0}, "cluster": r.get("cls") or prod})
     return rows, list(bases.values())
+
+
+def keep_swaps(bases: list[dict]) -> None:
+    """The world copies' alternate textures where the model converter reads them (assets.swap_of)."""
+    f = world_swaps_file()
+    was = json.loads(f.read_text()) if f.exists() else {}
+    now = was | {b["key"]: b["alt_tex"] for b in bases if b["key"].endswith(WORLD_COPY)}
+    if now != was:
+        cache.write(f, json.dumps(now, sort_keys=True).encode())
 
 
 def prepare(x: float, y: float, radius_m: float, refs_dirs: list[Path], base: Path = srcview.BASE) -> str:
@@ -142,6 +156,7 @@ def prepare(x: float, y: float, radius_m: float, refs_dirs: list[Path], base: Pa
         if (gsrc / "spaces" / "exterior" / f).exists():
             shutil.copyfile(gsrc / "spaces" / "exterior" / f, sdir / "spaces" / "exterior" / f)
     rows, bases = own_rows(refs_dirs, x, y, radius_m * UPM)
+    keep_swaps(bases)
     (sdir / "spaces" / "exterior" / "refs.jsonl").write_text("")
     (sdir / "bases.jsonl").write_text("".join(json.dumps(b) + "\n" for b in bases))
     (sdir / "npcs.jsonl").write_text("")
@@ -159,23 +174,36 @@ def prepare(x: float, y: float, radius_m: float, refs_dirs: list[Path], base: Pa
     cells = {tuple(c["cell"]) for c in json.loads((gsrc / "spaces" / "exterior" / "terrain.json").read_text())["cells"]}
     land = [] if NO_LAND else [r for r in road_bed_rows() if tuple(r["cell"]) in cells]
     srcview._write_if_changed(pdir / "land.jsonl", "".join(json.dumps(r) + "\n" for r in land))
-    # the world file's ground round the spot, less its own road pieces: the world file holds the road stages' rows as
-    # they were at the last world run, and the rows drawn here (the stages' newer output) take their place
+    # the world file's ground round the spot, less its own road pieces and the plants the road stage clears: the
+    # world file holds the road stages' rows as they were at the last world run, and the rows drawn here (the stages'
+    # newer output) take their place
     gown = data / "bundles" / gsrc.name
     if gown.is_symlink() or gown.is_file():
         gown.unlink()
     elif gown.exists():
         shutil.rmtree(gown)
     shutil.copytree(gsrc, gown, symlinks=True)
-    stale = stale_roads(gsrc, rows, bases)
+    stale = stale_roads(gsrc, rows, bases) | cleared(refs_dirs)
     f = gown / "spaces" / "exterior" / "refs.jsonl"
     f.write_text("".join(ln + "\n" for ln in f.read_text().splitlines() if ln.strip() and json.loads(ln)["id"] not in stale))
     return pid
 
 
+def spot(x: float, y: float) -> tuple:
+    return round(x), round(y)
+
+
+def written_spots() -> set:
+    """Where the road stages' rows stood when the world file was written (the world's own refs/<producer> output)."""
+    return {spot(r["x"], r["y"]) for prod in PRODUCERS for f in sorted((WORLD_REFS / prod).glob("cy*.jsonl"))
+            for r in map(json.loads, filter(str.strip, f.read_text(encoding="utf-8").splitlines()))}
+
+
 def stale_roads(gsrc: Path, rows: list[dict], bases: list[dict]) -> set:
-    """The ids of the world file's own road pieces in the ground bundle (Skyrim's road meshes and the models the road
-    stages lay). The verge's plants are left alone: the world's own plants share their models."""
+    """The ids of the world file's own road stages' things in the ground bundle: Skyrim's road meshes, the models the
+    road stages lay, and by its spot every plant those stages laid (a paving end's cover, a verge: the world's own
+    plants share their models, so a model alone does not tell them)."""
+    was = written_spots()
     laid = {r["base"] for r in rows if r.get("src") in ("roads", "roadkit")}
     ours = {str(b.get("model", "")).lower().replace("\\", "/") for b in bases if b["key"] in laid}
     model = {}
@@ -189,8 +217,24 @@ def stale_roads(gsrc: Path, rows: list[dict], bases: list[dict]) -> set:
             continue
         r = json.loads(ln)
         m = model.get(r["base"], "")
-        if m and (m.startswith("landscape/roads/") or m in ours):
+        if m and (m.startswith("landscape/roads/") or m in ours) or spot(*r["pos"][:2]) in was:
             out.add(r["id"])
+    return out
+
+
+def cleared(refs_dirs: list[Path]) -> set:
+    """The ids of the world file's plants the road-pieces stage found standing on its laid pieces (refs/roads/clear.json
+    of the last folder that holds roads; {id: shard row}): the edits stage drops them at the next world run, so a still
+    of the laid copy never shows them on the road. A thing's record in the world file is its row's own form id."""
+    d = next((d for d in reversed(refs_dirs) if (d / "roads" / "clear.json").exists()), None)
+    want = json.loads((d / "roads" / "clear.json").read_text())["rows"] if d else {}
+    out = set()
+    for cy in sorted(set(want.values())):
+        f = FLORA / f"cy{cy:+04d}.jsonl"
+        for ln in f.read_text(encoding="utf-8").splitlines() if f.exists() else ():
+            r = json.loads(ln) if ln.strip() else {}
+            if r.get("id") in want and r.get("fid"):
+                out.add(f"ArgoniaNewWorld.esm:{r['fid'].upper()}")
     return out
 
 
@@ -200,7 +244,7 @@ def main(argv: list[str]) -> int:
         return 2
     x, y = (float(v) for v in argv[0].split(","))
     rest = argv[1:]
-    radius, refs = 120.0, [ROOT / "out" / "newworld" / "plugin" / "refs"]
+    radius, refs = 120.0, [WORLD_REFS]
     if "--radius" in rest:
         i = rest.index("--radius")
         radius = float(rest[i + 1])

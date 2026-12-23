@@ -11,6 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 
+WORLD_LOOK = "world."   # a spot of the world drawn by `look --world`: a view, never a place whose land the game holds
 _cache: dict[str, tuple[int, list[dict]]] = {}
 
 
@@ -33,7 +34,8 @@ def rows_for(place_id: str, cells, places: Path) -> list[dict]:
     out = []
     for f in sorted(places.glob("*/land.jsonl")):
         other = f.parent.name
-        if other == place_id:
+        # each spot's bed rows are the whole change there: two looks at one road, laid over each other, drew it under a hill
+        if other == place_id or other.startswith(WORLD_LOOK):
             continue
         for r in _rows(f):
             if (int(r["cell"][0]), int(r["cell"][1])) in near:

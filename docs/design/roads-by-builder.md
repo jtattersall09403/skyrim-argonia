@@ -60,10 +60,12 @@ builders file, the patched land, the water and wetness, the places' footprints a
   bank's land plus the lift; each landing moves out to the bank's lip (where the land reaches the deck less the lift)
   and one bay further, so the end module lies on the bank, and the span takes the bays. A route the kit refuses is
   listed, never forced.
-- **The pieces on the settled line**: Skyrim's Road* bodies (marsh-mud skin; Dragonborn's ash skin for Dunmer)
-  centre to centre on the settled line, lifted by any sag over a crest; a body is laid only where its whole rim,
+- **The pieces on the settled line**: Skyrim's Road* bodies (marsh-mud skin; Dragonborn's ash skin for Dunmer; a skin's skirt is always the ground its stones are set in, as the
+  records pair them, since the model cuts its stone surface stone by stone with no blend: ash stones on volcanic ash)
+  centre to centre on the settled line, lifted by any sag over a crest, the run's length shared out among them within
+  Skyrim's own laps and gaps (docs/research/skyrim/roads.md A2); a body is laid only where its whole rim,
   skirt included, has land under it: beside a landing it moves onto the bank up to one bay; a body no length fits is
-  listed in `owed`. Edge chunks in slots along each side, a slot the land cannot take listed in `unmet`.
+  listed in `owed`. Edge chunks in slots along each side, each wholly inside its run, a slot the land cannot take listed in `unmet`.
 - **Crossings**: a plank (stockade) bridge where one spans the chord with a footing on each bank; otherwise a dock
   module a bay at the deck level, and under each leg whose foot stands over the bed a piling (MurkmirePlatformPillar02,
   8.4 m, never scaled) lapping the leg 0.15 m and sunk into the bed's triangles, never ending in water; Dunmer

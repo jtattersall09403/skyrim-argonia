@@ -101,3 +101,15 @@ def test_a_run_lays_again_only_the_roads_whose_key_moved(tmp_path, monkeypatch):
     del sp["10"]                                                      # a road gone leaves no store behind
     R.lay(None, {}, builders, store=store)
     assert sorted(f.stem for f in store.glob("*.json")) == ["1", "2"]
+
+
+# the ground each road texture's stones are set in, as the records that use it pair them on RoadStraight01's surface and
+# skirt (Dragonborn.esm:031B39, _ResourcePack.esl:000131): under any other skirt the model's stone-by-stone cut shows
+SET_IN = {"dlc2road01ash01.dds": "volcanic_ash_01.dds", "road01marshmud02_d.dds": "marshmud02_d.dds"}
+
+
+def test_a_skins_skirt_is_the_ground_its_stones_are_set_in():
+    skins = json.loads(RP.PIECES.read_text())["skins"]
+    for name, s in skins.items():
+        surface, skirt = (s[k][0].split("\\")[-1] for k in ("surface", "skirt"))
+        assert SET_IN[surface] == skirt, name

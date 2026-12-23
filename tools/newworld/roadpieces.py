@@ -743,17 +743,47 @@ def levels(out_dir: Path = LEVELS) -> list:
 
 FIN: dict = {}     # the finished land (base and the roads' bed) a lay judges its bodies on, one per Ground
 LANDING_SHIFT = int(3.7 * UPM / STEP)   # a body moves onto the land this far past a landing at most: one dock bay
+LAP_MAX, GAP_MAX = 2.0 * UPM, 1.3 * UPM   # how far neighbouring bodies lap or part (Skyrim's 573 pairs, p5 and p75:
+                                          # docs/research/skyrim/roads.md A2)
+SHARE_STEP = 0.1 * UPM   # the laps tried, one from the next
+CHUNK_IN = 1.0 * UPM     # how far inside the run an edge chunk ends: its steep side falls on the last body, not past it
+LAP_SINK = 4.0     # units: a body that must lie further over its neighbour than LAP_MAX lies this far under it
 OWED: list = []    # (road, x, y, hover, sunk) a body no stock length fits across its width: a patch the land owes
 UNMET: list = []   # (road, x, y, what): a slot the land or a laid piece left no room in, returned, never forced
 
 
-def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list, faults: list, L: dict):
-    """Bodies made to the level line, centre to centre at their length along spine[i0:i1]: the longest whose chord
-    keeps to the spine, pitched to the line, its surface's middle on the line (the land under it is cut to the line
-    by the bed layer); then the edge chunks in candidate slots along each side, each kept only where the finished
-    land takes it, an unmet slot returned."""
+def body_on(G, b: dict, rid: str, spine: np.ndarray, i: int, j: int, scale: float, L: dict) -> tuple:
+    """The body `b` from station i to station j on the level line: (origin, rotation, how far it stands off the
+    finished land, how far that land stands over it)."""
+    a, c = spine[i], spine[j]
+    za, zc = level_z(L, np.array([a, c]))
+    run_ = float(np.hypot(*(c - a)))
+    heading = math.atan2(c[1] - a[1], c[0] - a[0])
+    pitch = math.atan2(float(zc - za), max(run_, 1e-6))
+    u = np.array([math.cos(heading), math.sin(heading)])
+    rot = pose_for(heading, np.array([-math.sin(pitch) * u[0], -math.sin(pitch) * u[1], math.cos(pitch)]))
+    mid = (a + c) / 2
+    sfc = surface_world(b, np.array([mid[0], mid[1], 0.0]), rot, scale)
+    origin = np.array([mid[0], mid[1], (za + zc) / 2 - float(np.median(sfc[:, 2]))])
+    # over a crest the straight body sags under the line between its ends: it is lifted by the sag, so its
+    # surface never lies under the line the land is cut to
+    f_ = np.linspace(0.0, 1.0, 9)
+    zl = level_z(L, a[None, :] + f_[:, None] * (c - a)[None, :])
+    origin[2] += max(0.0, float(np.max(zl - (za + (zc - za) * f_))))
+    s_ = surface_world(b, origin, rot, scale)
+    Fin = FIN.setdefault(id(G), finished(G))       # judged on the land the bed leaves, as the check judges it
+    hi_, _ = Fin.tri(s_[:, 0], s_[:, 1])
+    return origin, rot, misfit(Fin, b, origin, rot, scale, s_), float((hi_ - s_[:, 2]).max())
+
+
+def body_run(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: int, L: dict, share: float, seen: dict) -> tuple:
+    """One try at a run's bodies along spine[i0:i1], each starting `share` steps before the end of the one before it (a
+    gap where negative; a part step is saved up until it makes a whole one): (refs, owed, the steps the closing body
+    lies over the one before it past LAP_MAX, 0 when it does not). A body that must lie further over is set LAP_SINK
+    lower, so two like surfaces never share one height. `seen` holds the bodies the tries before measured."""
     bodies = sorted(P["bodies"], key=lambda b: -b["length"])
-    i = i0
+    got, owed = [], []
+    i, end = i0, None        # end: the station the body before ends on
     pull = 0                 # steps the run's last body is pulled back from a landing to find land under its rim
     while i < i1 - 1:
         i_ = i
@@ -771,28 +801,14 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
                 i = max(i0, j - max(2, int(round(b["length"] * UPM * scale / STEP))))
             if not last and not chord_ok(spine, i, j):
                 continue
-            a, c = spine[i], spine[j]
-            za, zc = level_z(L, np.array([a, c]))
-            run_ = float(np.hypot(*(c - a)))
-            heading = math.atan2(c[1] - a[1], c[0] - a[0])
-            pitch = math.atan2(float(zc - za), max(run_, 1e-6))
-            u = np.array([math.cos(heading), math.sin(heading)])
-            rot = pose_for(heading, np.array([-math.sin(pitch) * u[0], -math.sin(pitch) * u[1], math.cos(pitch)]))
-            mid = (a + c) / 2
-            sfc = surface_world(b, np.array([mid[0], mid[1], 0.0]), rot, scale)
-            origin = np.array([mid[0], mid[1], (za + zc) / 2 - float(np.median(sfc[:, 2]))])
-            # over a crest the straight body sags under the line between its ends: it is lifted by the sag, so its
-            # surface never lies under the line the land is cut to
-            f_ = np.linspace(0.0, 1.0, 9)
-            zl = level_z(L, a[None, :] + f_[:, None] * (c - a)[None, :])
-            origin[2] += max(0.0, float(np.max(zl - (za + (zc - za) * f_))))
+            k = (b["key"], i, j, scale)
+            if k not in seen:
+                seen[k] = body_on(G, b, rid, spine, i, j, scale, L)
+            origin, rot, off, sunk = seen[k]
             # the whole body against the finished land across its own width (the level line is set across the kit's
             # narrower carriageway): a body an edge of which hangs or is buried past its skirt gives way to a shorter
             # one, and the shortest that still cannot is laid and its spot listed as a patch the land owes
-            s_ = surface_world(b, origin, rot, scale)
-            Fin = FIN.setdefault(id(G), finished(G))       # judged on the land the bed leaves, as the check judges it
-            hi_, _ = Fin.tri(s_[:, 0], s_[:, 1])
-            if misfit(Fin, b, origin, rot, scale, s_) > HOVER + 1 or float((hi_ - s_[:, 2]).max()) > SINK + 1:
+            if off > HOVER + 1 or sunk > SINK + 1:
                 if not last:
                     continue
                 # next to a landing the deck's last bay lies on the bank: the body starts (or ends) further onto the
@@ -804,23 +820,54 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
                 if i - i0 < LANDING_SHIFT and j != i1 - 1 - pull:
                     i += 2
                     break
-                OWED.append([rid, round(float(mid[0])), round(float(mid[1])),
-                             round(misfit(Fin, b, origin, rot, scale, s_) / UPM, 2), round(float((hi_ - s_[:, 2]).max()) / UPM, 2)])
-            out.append(ref(skin["bodies"][b["key"]], b["model"], origin, rot, scale, "road_body", rid))
-            i = i1 - 1 if j == i1 - 1 - pull else j    # the run's end body closes the run
+                owed.append([rid, round(float(origin[0])), round(float(origin[1])), round(off / UPM, 2), round(sunk / UPM, 2)])
+            over = 0 if end is None else end - i       # the steps this body lies over the one before it
+            low = LAP_SINK if over * STEP > LAP_MAX else 0.0
+            got.append(ref(skin["bodies"][b["key"]], b["model"], origin - [0.0, 0.0, low], rot, scale, "road_body", rid))
+            if j == i1 - 1 - pull:                     # the run's end body closes the run
+                return got, owed, over if low else 0
+            n = len(got)
+            i, end = max(i_ + 1, j - (round(n * share) - round((n - 1) * share))), j
             break
+    return got, owed, 0
+
+
+def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list, faults: list, L: dict):
+    """Bodies made to the level line, centre to centre at their length along spine[i0:i1]: the longest whose chord
+    keeps to the spine, pitched to the line, its surface's middle on the line (the land under it is cut to the line
+    by the bed layer); then the edge chunks in candidate slots along each side, each kept only where the finished
+    land takes it, an unmet slot returned."""
+    # the run's own length is shared out among its bodies as the kit shares a span among whole bays: the lap nearest
+    # none, inside what Skyrim's own neighbours show, at which the closing body needs no longer lap than the others
+    tries = sorted(np.arange(-GAP_MAX, LAP_MAX + 1, SHARE_STEP) / STEP, key=lambda k: (abs(k), k))
+    best, seen = None, {}
+    for share in tries:
+        t = body_run(G, P, skin, rid, spine, i0, i1, L, float(share), seen)
+        if best is None or (len(t[1]), t[2]) < (len(best[1]), best[2]):
+            best = t
+        if not best[1] and not best[2]:
+            break
+    out.extend(best[0])
+    OWED.extend(best[1])
     keys = sorted(skin["chunks"])
     seg = spine[i0:i1]
     sc = np.r_[0, np.cumsum(np.hypot(*np.diff(seg, axis=0).T))]
     for k, t in enumerate(np.arange(SLOT / 2, sc[-1], SLOT)):
         R = rng(rid, i0, k, "slot")
         side = 1 if k % 2 else -1
-        p0 = at_len(seg, sc, t + float(R.uniform(-0.3, 0.3)) * SLOT)
+        t0 = t + float(R.uniform(-0.3, 0.3)) * SLOT
         q = at_len(seg, sc, min(sc[-1], t + 1)) - at_len(seg, sc, max(0.0, t - 1))
         nrm = np.array([-q[1], q[0]]) / max(1e-6, float(np.hypot(*q)))
         key = keys[int(R.integers(0, len(keys)))]
         ch = next(c for c in P["chunks"] if c["key"] == key)
         scale = float(R.uniform(*P["scale"]))
+        # a chunk lies wholly between the run's ends: past a road's last body its steep side stood as a bank of earth
+        # across the way (route 335), where the body's own long skirt runs out into the land
+        half = scale * float(np.abs(rim(ch["model"])[:, :2]).max()) + CHUNK_IN
+        if sc[-1] < 2 * half:
+            UNMET.append([rid, round(float(seg[0][0])), round(float(seg[0][1])), "the run is shorter than the chunk"])
+            continue
+        p0 = at_len(seg, sc, min(max(t0, half), sc[-1] - half))
         p = p0 + side * (WIDTH_M / 2 * UPM - float(R.uniform(0.2, 1.0)) * UPM) * nrm
         if G.wet(p[0], p[1])[0] or G.built(p[0], p[1])[0]:
             UNMET.append([rid, round(float(p[0])), round(float(p[1])), "wet or built"])
@@ -1412,15 +1459,53 @@ def plants_on(out: Path, refs: list[dict]) -> dict:
         if f.exists():
             pl += [json.loads(ln) for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip()]
     res: dict = {"roads": {}, "rows": {}}
+    cy_of = {o["id"]: o["cell"][1] for o in pl}
     for i, rid in plants_on_refs(pl, floor).items():
         res["roads"].setdefault(rid, []).append(i)
-        res["rows"][i] = next(o["cell"][1] for o in pl if o["id"] == i)
+        res["rows"][i] = cy_of[i]
     res["roads"] = {k: sorted(v) for k, v in res["roads"].items()}
     return res
 
 
+FOOT_ON = 0.3          # a thing stands on the road when this share of its own foot does (a rock lapping the edge stays)
+FOOT_BAND = 25.0       # units: its foot is its mesh this near the road's height
+FOOT_REACH = 8.0 * UPM  # how far a thing's stems stand from its own point (the undergrowth pieces: up to 7 m)
+
+
+@lru_cache(maxsize=None)
+def _verts(model: str) -> np.ndarray:
+    """A model's own vertices, at most about 600 of them."""
+    from tools.newworld import roadkit as rk
+    try:
+        v = rk.placed_tris(dict(model=model, x=0.0, y=0.0, z=0.0, rx=0.0, ry=0.0, rz=0.0, scale=1.0)).reshape(-1, 3)
+    except Exception:           # a model with no triangles of its own (an effect): its point alone is judged
+        return np.zeros((0, 3))
+    return v[::max(1, len(v) // 600)]
+
+
+def foot_share(o: dict, t: np.ndarray, lo: np.ndarray, hi: np.ndarray) -> float:
+    """The share of the thing's own foot (its mesh within FOOT_BAND of the road's height on the side it stands) that
+    lies in plan under the piece's triangles t, whose bounds are lo and hi."""
+    v = _verts(o["model"]) if o.get("model") else np.zeros((0, 3))
+    p = np.array([o["x"], o["y"]])
+    off = float(np.hypot(*np.maximum(0.0, np.maximum(lo[:2] - p, p - hi[:2]))))
+    if not len(v) or off > float(np.hypot(v[:, 0], v[:, 1]).max()) * o.get("scale", 1.0):     # out of its own reach
+        return 0.0
+    w = (rotation(o["rx"], o["ry"], o["rz"]) @ (v * o.get("scale", 1.0)).T).T + [o["x"], o["y"], o["z"]]
+    way = p + np.linspace(0.0, 1.0, 12)[:, None] * ((lo[:2] + hi[:2]) / 2 - p)
+    z = tops(t, way)
+    z = z[~np.isnan(z)]
+    if not len(z):
+        return 0.0
+    zt = float(z[min(1, len(z) - 1)])
+    foot = w[np.abs(w[:, 2] - zt) < FOOT_BAND][:, :2]
+    return float((~np.isnan(tops(t, foot))).mean()) if len(foot) else 0.0
+
+
 def plants_on_refs(pl: list[dict], laid: list[dict]) -> dict:
-    """{plant id: road} for each plant whose foot lies under a laid walked piece's own top triangles in plan."""
+    """{plant id: road} for each plant that stands on a laid walked piece: its point under the piece's own top
+    triangles in plan, or FOOT_ON of its own foot there (a clump's stems stand metres from its point: a bush whose
+    point lay beside route 335 grew in the middle of it)."""
     from scipy.spatial import cKDTree
     from tools.newworld import roadkit as rk
     floor = [r for r in laid if r["cls"] in FLOOR_CLS]
@@ -1432,11 +1517,13 @@ def plants_on_refs(pl: list[dict], laid: list[dict]) -> dict:
     for r in floor:
         t = rk.placed_tris(r)
         lo, hi = t.reshape(-1, 3).min(0), t.reshape(-1, 3).max(0)
-        k = np.array(T.query_ball_point(((lo[:2] + hi[:2]) / 2), float(np.hypot(*(hi[:2] - lo[:2]))) / 2 + 1), int)
+        k = np.array(T.query_ball_point(((lo[:2] + hi[:2]) / 2), float(np.hypot(*(hi[:2] - lo[:2]))) / 2 + FOOT_REACH), int)
         if not len(k):
             continue
-        for i in k[~np.isnan(tops(t, xy[k]))]:
-            res.setdefault(pl[i]["id"], r["road"].split(".")[0])
+        on = ~np.isnan(tops(t, xy[k]))
+        for i, yes in zip(k, on):
+            if pl[i]["id"] not in res and (yes or foot_share(pl[i], t, lo, hi) >= FOOT_ON):
+                res[pl[i]["id"]] = r["road"].split(".")[0]
     return res
 
 
@@ -1613,8 +1700,8 @@ def join_faults(G, refs: list[dict], kit: Path | None) -> list[str]:
 
 def check(out: Path = OUT, kit: Path | None = None) -> int:
     P, _ = tables()
-    G = Ground()
-    refs = read_refs(out)
+    G = finished(Ground())      # the land with the roads' bed laid, as the lay seats its pieces: the raw land stands
+    refs = read_refs(out)       # over a cutting and under a bank, and fails a road laid right
     fl = check_faults(G, P, refs)
     fl += join_faults(G, refs, kit or out / "refs/roadkit")
     man = json.loads((out / "refs/roads/manifest.json").read_text(encoding="utf-8"))

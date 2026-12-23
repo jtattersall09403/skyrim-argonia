@@ -44,3 +44,12 @@ def test_ground_takes_own_and_neighbour_rows_the_builds_way():
 
 def test_cells_of_reads_a_ground_bundle_meta():
     assert neighbour_land.cells_of({"cells": [[-1, 2], {"cell": [3, 4]}]}) == [(-1, 2), (3, 4)]
+
+
+def test_another_look_at_the_world_is_no_neighbour(tmp_path):
+    """The folders `look --world` leaves beside each other hold one road's bed each: they never add up."""
+    for pid in ("world.100_200", "world.100_300", "village"):
+        d = tmp_path / pid
+        d.mkdir()
+        (d / "land.jsonl").write_text('{"cell": [0, 0], "verts": [[1, 1, 113]]}\n')
+    assert [r["place"] for r in neighbour_land.rows_for("world.100_200", [(0, 0)], tmp_path)] == ["village"]

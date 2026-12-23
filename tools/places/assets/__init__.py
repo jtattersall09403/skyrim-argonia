@@ -58,6 +58,15 @@ def _source(k: str, version: int) -> tuple[str | None, bytes | None]:
     return key, raw
 
 
+WORLD_COPY = "@world"     # a base key of `look --world`: the world file's own copy of a base, under its stage's skin
+
+
+def world_swaps_file() -> Path:
+    """The world copies' alternate textures by base key, as `look --world` wrote them (worldview.own_rows): the
+    catalogue holds the mods' bases alone, so without this file a road was drawn in its model's own textures."""
+    return cache.root() / "world_swaps.json"
+
+
 def swap_of(base_key: str | None) -> list[dict] | None:
     """A base's alternate textures (the catalogue's alt_tex, with our plugin's replacements: own_bases.alt_tex) as the
     converter applies them: [{shape, index, null (the engine's NullTextureSet),
@@ -65,7 +74,10 @@ def swap_of(base_key: str | None) -> list[dict] | None:
     if not base_key:
         return None
     from tools.places import draft_bundle, own_bases
-    alt = own_bases.alt_tex(base_key, (draft_bundle.catalogue().get(base_key) or {}).get("alt_tex"))
+    if base_key.endswith(WORLD_COPY):
+        alt = json.loads(world_swaps_file().read_text()).get(base_key) if world_swaps_file().exists() else None
+    else:
+        alt = own_bases.alt_tex(base_key, (draft_bundle.catalogue().get(base_key) or {}).get("alt_tex"))
     if not alt:
         return None
     return sorted(({"shape": a.get("shape") or "", "index": a.get("index"), "null": bool(a.get("null_set")),

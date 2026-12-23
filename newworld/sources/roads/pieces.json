@@ -239,8 +239,8 @@
     "dlc02\\landscape\\dlc2road01ash01_n.dds"
    ],
    "skirt": [
-    "_resourcepack\\landscape\\marshmud02_d.dds",
-    "_resourcepack\\landscape\\marshmud02_n.dds"
+    "dlc02\\landscape\\volcanic_ash_01.dds",
+    "dlc02\\landscape\\volcanic_ash_01_n.dds"
    ],
    "wet": "dagonfel",
    "bodies": {
