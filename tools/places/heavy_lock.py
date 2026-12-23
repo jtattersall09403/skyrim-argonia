@@ -26,7 +26,7 @@ once: what the play machine waits on and the first lanes' jobs (class 0), a step
 daemon (an agent waits on its every answer).
 
 The class is the processor priority too (cpu_class): a class 0 job runs in a control group of its own whose share of a
-busy core is FIRST_WEIGHT to everything else's 100 and is never niced; it takes the cores it can use and leaves the
+busy core is PLAY_WEIGHT (what the play machine waits on) or FIRST_WEIGHT (a first lane) to everything else's 100 and is never niced; it takes the cores it can use and leaves the
 rest. A measurement or the background (classes 2 and 3) runs niced below work. The first lanes are named in
 ~/.argonia/state/first-lanes.json (`first add`, `first drop`, `first`), each by a piece of its worktree's or scratch
 folder's name. No count of lanes or jobs decides.
@@ -795,6 +795,7 @@ def cpu_fits(d: Path, kind: str, waited: float = 0.0) -> tuple[bool, str]:
                 f"{kind} keeps {need:.1f} busy")
 
 
+PLAY_WEIGHT = 5000    # what the play machine waits on, ahead of the first lanes too (job_guard starts the update with it)
 FIRST_WEIGHT = 1000   # a first lane's job against 100 for the group every other process of ours is in (cpu.weight's default)
 CPU_WAIT_S = BG_AGE_S   # past this wait a job starts as soon as any core is unspoken for, whatever it needs
 
@@ -816,7 +817,7 @@ def is_first(e: dict) -> bool:
 
 
 def first_share(pid: int) -> bool:
-    """Put a first lane's job in a control group of its own with FIRST_WEIGHT of a busy core to the others' 100, by the
+    """Put a class 0 job in a control group of its own with its weight of a busy core to the others' 100, by the
     user's systemd (what it starts is in the group with it). A nice level cannot do this: it can only be raised, so
     every other process of the machine would have to be slowed for good to let this one through."""
     if os.environ.get("PYTEST_CURRENT_TEST"):
@@ -829,15 +830,16 @@ def first_share(pid: int) -> bool:
         return False
 
 
-def share_call(pid: int, unit: str) -> list[str]:
+def share_call(pid: int, unit: str, weight: int | None = None) -> list[str]:
     """The call that gives a job its share. A job_guard job has a control group already: its weight is raised where it
     is, so `job_guard.sh stop` still ends the whole job; any other process moves into a group of its own."""
+    weight = str(weight or (PLAY_WEIGHT if os.environ.get("ARGONIA_HEAVY_PRIORITY") == "1" else FIRST_WEIGHT))
     call = ["busctl", "--user", "call", "org.freedesktop.systemd1", "/org/freedesktop/systemd1",
             "org.freedesktop.systemd1.Manager"]
     if unit.startswith("jg-") and unit.endswith(".service"):
-        return [*call, "SetUnitProperties", "sba(sv)", unit, "true", "1", "CPUWeight", "t", str(FIRST_WEIGHT)]
+        return [*call, "SetUnitProperties", "sba(sv)", unit, "true", "1", "CPUWeight", "t", weight]
     return [*call, "StartTransientUnit", "ssa(sv)a(sa(sv))", f"argonia-first-{pid}-{time.time_ns()}.scope", "fail", "2",
-            "PIDs", "au", "1", str(pid), "CPUWeight", "t", str(FIRST_WEIGHT), "0"]
+            "PIDs", "au", "1", str(pid), "CPUWeight", "t", weight, "0"]
 
 
 def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[bool, str]:

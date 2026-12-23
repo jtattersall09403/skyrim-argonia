@@ -1305,6 +1305,12 @@ def test_the_admissions_class_is_the_processor_priority_too(monkeypatch):
     # a job_guard job keeps its own control group, so stopping the job still ends all of it
     assert "SetUnitProperties" in HL.share_call(5, "jg-update-play-1.service")
     assert "StartTransientUnit" in HL.share_call(5, "tmux-spawn-1.scope")
+    # the play machine's update goes ahead of the first lanes, from its start and at each of its steps
+    monkeypatch.delenv("ARGONIA_HEAVY_PRIORITY", raising=False)
+    assert "1000" in HL.share_call(5, "x.scope")
+    monkeypatch.setenv("ARGONIA_HEAVY_PRIORITY", "1")
+    assert str(HL.PLAY_WEIGHT) in HL.share_call(5, "jg-update-play-1.service")
+    assert f"low=(--property=CPUWeight={HL.PLAY_WEIGHT})" in (ROOT / "tooling/job_guard.sh").read_text()
 
 
 def test_a_status_reads_each_kinds_record_once(tmp_path):
