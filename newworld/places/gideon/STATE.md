@@ -14,7 +14,7 @@ built. The design is `design.md`.
   coaster are marked to be seen from afar.
 
 **Last checks, 2026-12-23.** ties PASS; services_match 0; identities 0; talk_check names 0, store 0; prose lint 0 hard.
-Promises 11 open (below). `life check` 19 faults, all placing work: 17 bedrolls, seats 2, idle markers 0; and no point
+Promises: 2 open (p006, p008). `life check` 19 faults, all placing work: 17 bedrolls, seats 2, idle markers 0; and no point
 sounds.
 
 **Decisions.**
@@ -32,4 +32,6 @@ sounds.
 5. Seats, idle markers, point sounds; a day insect spawner within 20.5 m of the arrival and of the way in at
    -236850,-3515. No wild animals inside the city's ground.
 6. p006 the Hist cutting in the Hist garden; p008 the forced cellar door.
-7. p117 to p124: eight people's ties to other places, which their talk does not say yet (the talk step at finalise).
+7. Talk of eight people's ties to other places (p009, p040, p041, p044, p045, p055, p057): the talk step at finalise.
+8. Midday meals in the Water District Cookhouse: its floor narrows to 16 units by the seats, under a body's 41, so its
+   furnishing settles it first. Okeel-Wan's knives, tubs and baskets in the Fish Cutting Room.
