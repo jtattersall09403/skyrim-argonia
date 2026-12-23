@@ -169,11 +169,11 @@ writer make them, read back after writing. 70 units a metre.
   `guide-skyrim-se.md`) was never measured. The measured figures are in section 1; 8,000 is the far end, not a middle.
 - Texel density "150 to 500 a metre" (`skyrim-asset-pipeline.md`) was a guess. Measured: towns 481 to 644.
 - 2K or 4K: 2048. Four thousand is for ground and rock only.
-- "Generated buildings are cut no lower than 30,000 triangles" (owner, 2026-11-29) and the medians here count different
-  things. His floor is for one whole building made by an image-to-3D generator, a single skin whose round roots go
-  angular when cut further. The 284 to 1,583 are single kit pieces; the like figure for a whole building is 5,091 at
-  the middle and 39,493 at the most. So a generated building at 30,000 costs what a Solitude landmark costs: a place
-  can hold one or two inside the budget, and a town's ordinary houses are kit-built. His ruling stands as it is.
+- A building made by an image-to-3D generator has no floor and no allowance of its own: it meets the whole-building
+  budget in section 1 like any other, its round parts carried by the outline and its surface by the normal map. The
+  one bar is high visual quality at Skyrim's own measured cost, by Skyrim's methods.
+- A single kit piece (middle 284 to 1,583) and a whole building of one mesh (middle 5,091, most 39,493) are different
+  things: compare like with like.
 
 ## 4. Gideon against the budget (2026-12-23, as it stands in our place files)
 
