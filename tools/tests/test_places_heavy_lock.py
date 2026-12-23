@@ -1237,3 +1237,43 @@ def test_tree_counts_a_forked_childs_shared_pages_once():
         os.waitpid(pid, 0)
     assert big.sum() > 0
     assert after - before < 100 * 1024 * 1024, (before, after)
+
+
+def _first(tmp_path, monkeypatch, load):
+    from tools.places import heavy_lock as HL
+    f = tmp_path / "first.json"
+    f.write_text(json.dumps([{"match": "agent-bakery", "why": "the proof"}]))
+    monkeypatch.setenv("ARGONIA_FIRST_LANES", str(f))
+    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", str(load))
+    d = tmp_path / "pool"
+    (d / "running").mkdir(parents=True)
+    (d / "queue").mkdir()
+    return HL, d
+
+
+def test_another_lanes_picture_waits_for_a_first_lanes_run_only_while_the_processors_are_full(tmp_path, monkeypatch):
+    """2026-12-23: the bakery proof got 9% of the cores of ten measured minutes, a roads scan 41% and texture sheets 22%."""
+    full, idle = 4 * (os.cpu_count() or 1), 0
+    HL, d = _first(tmp_path, monkeypatch, full)
+    pic = {"kind": "script kit-lessons sheets.py", "pid": os.getpid(), "cwd": "/w/agent-kits"}
+    work = {"kind": "places build gideon", "pid": os.getpid(), "cwd": "/w/agent-roads"}
+    proof = {"kind": "tools.places.placing check gideon", "pid": os.getpid(), "cwd": "/w/agent-bakery1"}
+    assert HL.cpu_turn(d, pic, [], 0) == (True, "")                       # nothing of a first lane: it runs
+    (d / "running" / f"0-1-{os.getpid()}").write_text(json.dumps(proof))
+    ok, why = HL.cpu_turn(d, pic, [], 0)
+    assert not ok and "processors are full" in why and "placing check gideon" in why
+    assert HL.cpu_turn(d, pic, [], HL.CPU_WAIT_S)[0]                      # never longer than its wait
+    assert HL.cpu_turn(d, work, [], 0)[0] and HL.cpu_turn(d, proof, [], 0)[0]
+    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", str(idle))
+    assert HL.cpu_turn(d, pic, [], 0)[0]                                  # room on the processors: beside it
+
+
+def test_a_first_lanes_job_stands_at_the_head_of_the_queue(tmp_path, monkeypatch):
+    HL, _ = _first(tmp_path, monkeypatch, 0)
+    lane = tmp_path / "agent-bakery1"
+    lane.mkdir()
+    env = {**_env(tmp_path / "h.lock", 100), "PYTHONPATH": str(ROOT), "PYTEST_CURRENT_TEST": "x"}
+    code = "import os\nfrom tools.places import heavy_lock as H\nwith H.heavy_lock('k'):\n    print(H._held.name[:2])\n"
+    out = [subprocess.run([sys.executable, "-c", code], cwd=c, env=env, capture_output=True, text=True).stdout.split()[-1]
+           for c in (lane, tmp_path)]
+    assert out == ["0-", "1-"]

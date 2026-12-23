@@ -47,7 +47,7 @@ start, mark and stop; every fault ledger write; every work-status mark; the
 play machine's update starting and ending) calls `tooling/board_refresh.py poke`, which returns at once; one detached
 runner, once the marks have stopped for ten seconds, makes the board's data again by origin/main's own code from
 origin/main's ledgers (`projection.py --board-only`: board.json and its one-file publish list pp-board.json, no
-history row) in the folder named in ~/.argonia/state/board-publish-dir (else ~/.argonia/projection) and, when the
+history row) in `~/.argonia/scratch/board` and, when the
 board changed, wakes the lead ("job board: board changed: republish board.json ... made from origin/main at <commit>",
 with "stale by N commit(s)" when the main tree holds marks not yet on origin); a burst makes one wake a minute. On that wake the lead publishes the one file
 (`mcp__claude-artifacts__publish_files` with the slug, base_version from get_artifact, mode patch, the files in
@@ -118,10 +118,10 @@ stills from the game (side by side on a wide screen when it has both), each with
 
 ## Running it
 
-    tooling/projection_run.sh --out ~/.argonia/projection
+    tooling/projection_run.sh
 
 which runs `tooling/projection.py` from origin/main as it is, in a detached checkout of its own, so it never waits
-on the main tree levelling; with `--out` a folder the session may attach files from (its scratchpad), it writes
+on the main tree levelling; in `~/.argonia/scratch/board` (or the folder `--out` names) it writes
 `index.html` and the places' stills under `stills/`; publish every file of that folder to the dashboard artifact
 (slug in `SLUG`, mode replace; the command prints the call)
 and commit `docs/projection-history.jsonl`. `--dry-run` prints the counts and writes nothing.

@@ -2,8 +2,7 @@
 """Keep the dashboard's board true by itself: every event that moves a card or the play machine calls `poke`, which
 marks the board stale and returns at once; one detached runner makes the board's data again once the marks stop
 coming (QUIET), by origin/main's code from origin/main's ledgers (tooling/projection.py --board-only: the board
-alone, no history row), into the folder named in ~/.argonia/state/board-publish-dir (else ~/.argonia/projection),
-and, when it changed, wakes the lead to send that one file to the page, saying which commit it was made from and
+alone, no history row), into ~/.argonia/scratch/board, which every session's lead can publish from, and, when it changed, wakes the lead to send that one file to the page, saying which commit it was made from and
 whether the main tree holds marks not yet on origin.
 
     python3 tooling/board_refresh.py poke [why]   from a hook: never fails, never waits (a runner does the work)
@@ -31,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
-DEFAULT_OUT = Path.home() / ".argonia" / "projection"
+DEFAULT_OUT = Path.home() / ".argonia" / "scratch" / "board"
 WAKE_EVERY = float(os.environ.get("BOARD_WAKE_EVERY", "600"))   # the lead is woken to republish at most this often
 # a burst of marks (ten starts in a row, a walk's seen marks) is remade once, after this long with no new mark
 QUIET = float(os.environ.get("BOARD_QUIET", "10"))
@@ -43,13 +42,8 @@ SLUG = "6e2b67f7-82be-4394-b96e-06113fae2e48"
 
 
 def out_dir() -> Path:
-    """Where board.json and pp-board.json go: BOARD_OUT, else the folder named in state/board-publish-dir (the one
-    the lead's session may publish from), else ~/.argonia/projection."""
-    if os.environ.get("BOARD_OUT"):
-        return Path(os.environ["BOARD_OUT"])
-    f = STATE / "board-publish-dir"
-    named = f.read_text().strip() if f.exists() else ""
-    return Path(named).expanduser() if named else DEFAULT_OUT
+    """Where board.json and pp-board.json go: BOARD_OUT, else the one folder no session owns (DEFAULT_OUT)."""
+    return Path(os.environ.get("BOARD_OUT") or DEFAULT_OUT)
 
 
 def make(out: Path) -> Path:

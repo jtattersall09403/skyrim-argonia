@@ -17,6 +17,13 @@ reader is not admitted while a writer runs, nor after an older writer that waits
 of memory bars no reader). A job started inside a world grant (`ARGONIA_WORLD_GRANT`, set for the holder's children)
 declares no world of its own: its parent's covers it, and it waits for memory alone.
 
+The processors: the lanes everything else waits on are named in ~/.argonia/state/first-lanes.json (`first add`, `first
+drop`, `first`), each by a piece of its worktree's or scratch folder's name. A job of theirs goes to the head of the
+queue and runs in a control group of its own whose share of a busy core is FIRST_WEIGHT to everything else's 100
+(first_share): it takes the cores it can use and leaves the rest, and nothing else is slowed when it runs nothing. While
+one runs or waits and the processors are measured full (cpu_fits), another lane's picture or measuring run waits for it
+(cpu_turn), CPU_WAIT_S at most; other work starts at once, at a lower priority. No count of lanes or jobs decides.
+
 RESERVE (1.0 GB) is the growth of what runs outside the lock: a studio scene load doubles its server (0.8 GB,
 measured 2026-12-05); MemAvailable already leaves out what every process holds now, so the reserve is that growth
 alone, not the 2.4 GB those processes hold.
@@ -24,6 +31,7 @@ alone, not the 2.4 GB those processes hold.
     with heavy_lock("place build"):            # in Python; re-entrant within one process
     python3 -m tools.places.heavy_lock run --kind seed-forms -- <command...>    # from a script (plugin.sh)
     python3 -m tools.places.heavy_lock bound --kind K   # the heap bound plugin.sh gives a kind: its estimate and a quarter
+    python3 -m tools.places.heavy_lock first add agent-a562d4 --why "the bakery's proof"   # a lane whose jobs go first
     python3 -m tools.places.heavy_lock status   # running, waiting, and each kind's estimate
 """
 from __future__ import annotations
@@ -32,6 +40,7 @@ import argparse
 import fcntl
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -766,6 +775,56 @@ def cpu_fits(d: Path, kind: str) -> tuple[bool, str]:
                 f"{need:.1f} busy (room up to {2 * cores})")
 
 
+FIRST_WEIGHT = 1000   # a first lane's job against 100 for the group every other process of ours is in (cpu.weight's default)
+CPU_WAIT_S = BG_AGE_S   # a picture or a measuring run of another lane waits for the first lanes at most this long
+# pictures and measuring runs: a scratch script (a lane's own one-off), and any command named for drawing or measuring
+PICTURES = re.compile(r"^script |render|picture|sheet|paint|photo|gallery|shot|study|measure|bench|survey|\bcmp\b", re.I)
+
+
+def first_lanes() -> list[dict]:
+    """The lanes whose jobs go first: rows {match, why} of ~/.argonia/state/first-lanes.json."""
+    f = Path(os.environ.get("ARGONIA_FIRST_LANES") or Path.home() / ".argonia" / "state" / "first-lanes.json")
+    try:
+        return [r for r in json.loads(f.read_text()) if r.get("match")]
+    except (OSError, ValueError):
+        return []
+
+
+def is_first(e: dict) -> bool:
+    """Whether a job is a first lane's: the lane's name stands in the folder it runs in or in its kind (a scratch
+    script's kind says its lane)."""
+    where = f"{e.get('cwd') or ''} {e.get('kind') or ''}"
+    return any(r["match"] in where for r in first_lanes())
+
+
+def first_share(pid: int) -> bool:
+    """Put a first lane's job in a control group of its own with FIRST_WEIGHT of a busy core to the others' 100, by the
+    user's systemd (what it starts is in the group with it). A nice level cannot do this: it can only be raised, so
+    every other process of the machine would have to be slowed for good to let this one through."""
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return False
+    try:
+        return subprocess.run(
+            ["busctl", "--user", "call", "org.freedesktop.systemd1", "/org/freedesktop/systemd1",
+             "org.freedesktop.systemd1.Manager", "StartTransientUnit", "ssa(sv)a(sa(sv))",
+             f"argonia-first-{pid}-{time.time_ns()}.scope", "fail", "2", "PIDs", "au", "1", str(pid),
+             "CPUWeight", "t", str(FIRST_WEIGHT), "0"], capture_output=True, timeout=10).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def cpu_turn(d: Path, me: dict, q: list, waited: float) -> tuple[bool, str]:
+    """Whether the processors are this job's to use now: no only for a picture or measuring run of a lane that is not
+    first, while a first lane's job runs or waits and the processors are measured full, for CPU_WAIT_S at most."""
+    if waited >= CPU_WAIT_S or not PICTURES.search(me["kind"]) or long_lived(me["kind"]) or is_first(me):
+        return True, ""
+    ahead = [e for _, e in _entries(d, "running") + q if is_first(e) and not long_lived(e.get("kind"))]
+    if not ahead:
+        return True, ""
+    ok, why = cpu_fits(d, me["kind"])
+    return ok, ("" if ok else f"{why}; {ahead[0]['kind']} of a first lane goes ahead, {CPU_WAIT_S - waited:.0f} s more at most")
+
+
 def place_size(pid: str) -> int | None:
     """A place's size for a charge: its rows of things (every space's refs) and its land cells, from the asking
     checkout's place files (known_places' roots); None when it has no files."""
@@ -944,7 +1003,10 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
         # a light kind never measured is charged what its caller declares, never its family's largest peak (a
         # fraction-of-a-second audit waited 21 minutes for 7.6 GB); its run is measured all the same
         fixed = declared
-    name = f"{prio}-{time.time_ns():020d}-{os.getpid()}"
+    rules = _rules()
+    first_lane = hasattr(rules, "is_first") and rules.is_first({"kind": kind, "cwd": os.getcwd()})
+    # a first lane's job stands at the head of the queue; a daemon of its keeps its place (it holds memory for hours)
+    name = f"{'0' if first_lane and not long_lived(kind) else prio}-{time.time_ns():020d}-{os.getpid()}"
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
           "ancestors": ancestors(os.getpid()), **({"holds_children": True} if os.environ.get(CHILDREN) == "1" else {}),
           **({"fixed": fixed} if fixed is not None else {})}
@@ -999,7 +1061,11 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                                 h.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} job heavy_lock: {c}\n")
                         except OSError:
                             pass
-                if rules.may_run(d, ticket, kind, q, ok, now):
+                run_now = rules.may_run(d, ticket, kind, q, ok, now)
+                if run_now and hasattr(rules, "cpu_turn"):
+                    run_now, turn = rules.cpu_turn(d, me, q, time.time() - t0)
+                    why = turn or why
+                if run_now:
                     est = (rules.admit_estimate(d, kind) if hasattr(rules, "admit_estimate") else estimate(d, kind)) \
                         if fixed is None else fixed
                     first = est is None
@@ -1009,9 +1075,11 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                     run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
                                                "since": time.strftime("%H:%M:%S"), **({"measuring": True} if first else {})}))
                     WAITED += time.time() - t0
+                    if first_lane:
+                        rules.first_share(os.getpid())
                     # an agent waits on a look daemon's every answer: it keeps the normal priority (a niced daemon and
                     # its browser rendered at batch speed, 2026-12-15: 2.5 of 4 cores were niced work)
-                    if hasattr(rules, "cpu_fits") and not kind.startswith("look daemon") and not rules.cpu_fits(d, kind)[0]:
+                    elif hasattr(rules, "cpu_fits") and not kind.startswith("look daemon") and not rules.cpu_fits(d, kind)[0]:
                         try:   # the processors are full: it starts at once, at a lower priority, never waits for them
                             os.setpriority(os.PRIO_PROCESS, 0, min(19, os.getpriority(os.PRIO_PROCESS, 0) + 10))
                         except OSError:
@@ -1305,6 +1373,10 @@ def main(argv=None) -> int:
                    help="its children queue for memory themselves, covered by its world grant (a parent that only "
                         "holds the world: the shared test's pass); else they are the command and never queue")
     r.add_argument("command", nargs=argparse.REMAINDER)
+    fi = sub.add_parser("first", help="the lanes whose jobs go first; add or drop one")
+    fi.add_argument("what", nargs="?", choices=("add", "drop"))
+    fi.add_argument("match", nargs="?", help="a piece of its worktree's or scratch folder's name")
+    fi.add_argument("--why")
     sub.add_parser("status", help="running and waiting jobs, and each kind's estimate")
     ins = sub.add_parser("install", help="write this checkout's file (or --from FILE) over the machine's installed copy")
     ins.add_argument("--from", dest="src")
@@ -1312,7 +1384,23 @@ def main(argv=None) -> int:
     b.add_argument("--kind", required=True)
     a = ap.parse_args(argv)
     d = lock_dir()
+    if a.cmd == "first":
+        f = Path(os.environ.get("ARGONIA_FIRST_LANES") or Path.home() / ".argonia" / "state" / "first-lanes.json")
+        rows = first_lanes()
+        if a.what == "add":
+            if not a.match or not a.why:
+                raise SystemExit("heavy: first add <a piece of the lane's worktree or scratch name> --why <what waits on it>")
+            rows = [x for x in rows if x["match"] != a.match] + [{"match": a.match, "why": a.why}]
+        elif a.what == "drop":
+            rows = [x for x in rows if x["match"] != a.match]
+        if a.what:
+            f.write_text(json.dumps(rows, indent=1) + "\n")
+        for x in rows:
+            print(f"first: {x['match']} ({x.get('why')})")
+        return 0
     if a.cmd == "status":
+        for x in first_lanes():
+            print(f"first: {x['match']} ({x.get('why')})")
         print(f"admission {VERSION} ({__file__}); available {mem_available() / GB:.1f} GB, reserve {RESERVE / GB:.1f} GB")
         for _, e in _entries(d, "running") if (d / "running").is_dir() else []:
             print(f"running: {e['kind']} pid {e['pid']} in {e['cwd']}: charged {charge(e) / GB:.1f} GB, holds "
@@ -1323,7 +1411,8 @@ def main(argv=None) -> int:
             ok, why = _fits_entry(d, e)
             waited = now - int(f.name.split("-")[1]) / 1e9
             wok, wwhy = world_free(d, f, e, q)
-            state = "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
+            tok, twhy = cpu_turn(d, e, q, waited)
+            state = twhy if not tok else "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
                 why if not ok else wwhy if not wok else f"fits, but waits its turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}")
             print(f"queue: {e['kind']} pid {e['pid']} (class {f.name[0]}, waited {waited:.0f} s): {state.split('; running:')[0]}")
         for line in [stalled(d)] + cycles(d, q, now):

@@ -74,12 +74,12 @@ def test_a_poke_inside_a_test_run_does_nothing(tmp_path, monkeypatch):
     assert B.poke("x") == 0 and not state.exists()
 
 
-def test_the_board_goes_to_the_folder_the_state_file_names(tmp_path, monkeypatch):
+def test_the_board_goes_to_a_folder_no_session_owns(tmp_path, monkeypatch):
+    """2026-12-23: the wake pointed at a past session's scratchpad, which the next lead could not publish from."""
     monkeypatch.delenv("BOARD_OUT", raising=False)
     monkeypatch.setattr(B, "STATE", tmp_path)
-    assert B.out_dir() == B.DEFAULT_OUT
     (tmp_path / "board-publish-dir").write_text("/tmp/x/projection-page\n")
-    assert B.out_dir() == Path("/tmp/x/projection-page")
+    assert B.out_dir() == Path.home() / ".argonia/scratch/board"
 
 
 def test_a_burst_of_marks_is_made_once_after_it(tmp_path, monkeypatch):

@@ -14,7 +14,9 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
   `READY_IN_TREE=1 ~/.argonia/venv/bin/python -m pytest -q <your test files>`.
 
 - Any script of yours that may hold over about 1 GB (a scratch audit over several places, a loop of builds) runs
-  inside the machine's memory admission: `python3 -m tools.places.heavy_lock run --kind <a name for it> -- <command>`.
+  inside the machine's memory admission: `python3 -m tools.places.heavy_lock run --kind <a name for it> -- <command>`. When
+  the processors are full, a picture or a measuring run waits for the lanes the lead has put first (`python3
+  ~/.argonia/lib/heavy_lock/heavy_lock.py first` lists them), ten minutes at most.
   Outside it, it can push the whole machine into swap.
 
 - Two keys of one place on one form id (two lanes adding pieces to one place side by side) make the plugin's write fail
@@ -250,6 +252,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   row is red until the lead ends the walk (`python3 -m tools.ingame.walklist end`) and runs the compile.
 
 - A tool the game files check runs imports only what the build VM's Python holds (`~/.argonia/venv`, its extra packages pinned in `infra/build-vm/studio-install.sh`): a new import adds its pin there in the same change, and is tried with `~/.argonia/venv/bin/python -m <tool>` before it joins main.
+
+- A landing marks every ask it names anywhere in its message (`ask:<slug>`, `#131 item 41`, `#131 items 50, 52`). A
+  change that does only part of one says so on a line of its own, `Open: <card> - <what remains>`, and it stays open.
 
 - A change from a branch that started cards names each in a commit message: `Cures: <card>` when this change fixes it (the landing marks it), `Open: <card> - <why>` when it does not (the board then reads it fixed, unproven, until it is reopened or a lane marks it started again); `make land` refuses one that names neither; a change that works on no card says `Cards: none - <why>` (`python3 tooling/card_marks.py check origin/main` before it). The card a `Cures:` line names is one that exists (an ask, quest, talk or station card of the board, a fault row of the place's walk): `make land` refuses a card no ledger holds; never invent one for a commit.
 
