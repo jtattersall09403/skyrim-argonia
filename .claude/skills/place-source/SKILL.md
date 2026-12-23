@@ -26,15 +26,24 @@ to 8 run far enough to grade one).
    grades good on look, good or fair on site and about half kept, the place is custom from kits after all.
 2. Not allowed: the place is custom from kits. Write sections 1 and 2 (what the place is, the test list), which are
    the kit build's brief; sections 3 to 8 are not run.
-3. Read what the kits offer for the place's kind (`newworld/places/kits.jsonl`, each module's docstring in
-   `kits/blackwood/` and `kits/core/`, the places already built from them). Code is reused, never another place's look:
-   - A new place's kit is a light kit (`docs/light-kit.md` in the kit repository: the one mesh, export and hand-over,
-     and the budgets), costed as Skyrim's own by every one of its methods, never by triangles alone.
-   - Its timber, stone, plaster, metal and cloth, their wear and their weather come from the shared recipes
-     (`docs/materials-and-methods.md` there), each given this place's own kind, colour, working and age. A builder who
-     solves something another place will meet writes it in the city's `lessons.md`, from where it joins that page.
-   - What the place needs and no kit gives is a held piece or a made one, as `docs/design/skyrim-asset-methods.md` (when
-     a piece is worth making) decides, a made piece or kit by its methods, nothing Nordic in it.
+3. Start its kit from the register of kits, which lists every kit and what each may take from the others
+   (`docs/kits.md` in the kit repository; our copy is `newworld/places/kits.jsonl`). Code is reused, never another
+   place's look:
+   - **Find the row**: `python tools/register.py show <kit>` in the kit repository. The place's design says which
+     families it is built from. A place with a kit of its own gets a row before any work starts: its look in one line, its
+     family, branch, folders and places.
+   - **Take what is shared**: all the code of a light kit and its budgets (`docs/light-kit.md` there, "Starting a
+     kit"), costed as Skyrim's own by every one of its methods, never by triangles alone; the recipes for timber,
+     stone, plaster, metal, reed, cloth and weather and the methods for joints, cranes, roofs and rooms
+     (`docs/materials-and-methods.md` there), each given this place's own kind, colour, working and age; and the parts of
+     its own family.
+   - **Declare what is its own** in the row's `own`: what gives this place its outline and character. No other kit
+     uses it, and this one uses nobody else's.
+   - **What is held is used**: every Hist tree, every loose thing, and any piece that already looks right. What no kit
+     gives and nobody has is made, as `docs/design/skyrim-asset-methods.md` (when a piece is worth making) decides,
+     nothing Nordic in it.
+   - `python tools/register.py check <kit>` passes before each push of the kit. A builder who solves something another
+     place will meet writes it in the city's `lessons.md`, from where it joins the shared page.
 4. Write the place's programme first ([place-programme](../../../docs/design/place-programme.md)): what its people,
    stories, services and law need of each building, room and street, exported to the kit repository's main before
    anything is designed. Then write the brief from the place's design (its row of `newworld/sources/styles/place_designs.jsonl`: its

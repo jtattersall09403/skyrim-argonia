@@ -219,7 +219,7 @@ Front half common to all [K unless marked]:
 | Skin weights | Blender Data Transfer; Outfit Studio (GUI) | Blender yes | |
 | DDS write | DirectXTex texconv (Linux build), Compressonator, texconv-custom-dll; Pillow BC1/BC3 only [V] | build | none here |
 | DDS read | Pillow (dds.py) [V] | yes | have |
-| Normal map | Skyrim `_n` tangent-space, green = up (OpenGL), same as glTF; DirectX packs need G flipped; specular in alpha [K, confirm by a test render] | | |
+| Normal map | Skyrim `_n` tangent-space, green runs down, the opposite of glTF and Blender (measured on 271 of Skyrim's own: 242 down, 23 up, 6 undecided); the light kit's `dds.pack` turns a sheet painted the other way; specular in alpha | | |
 | glTF PBR to Skyrim | base colour -> diffuse (de-light), normal -> `_n`, metal/rough -> spec in alpha approx [K]; True PBR needs CS plugin, no row [V] | | |
 | De-light | ask for unlit albedo; else high-pass/numpy heuristics or re-bake onto clean UV; numpy/scipy/skimage present [V] | yes | |
 | NIF optimise | Cathedral Assets Optimizer, SSE NIF Optimizer (Windows); not needed with clean writer; never on trees | Wine/Windows | |

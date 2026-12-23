@@ -11,7 +11,10 @@ building style (stylesdb), its look and source notes (build_db) and the kits' li
     python3 -m tools.newworld.place_designs closest [-n 20]     the closest pairs, and the closest among neighbours
     python3 -m tools.newworld.place_designs table --out F.md    the table of every place's outline and its nearest likeness
     python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>   the finished place against its design
-    python3 -m tools.newworld.place_designs kits                each kit's list of places in newworld/places/kits.jsonl
+    python3 -m tools.newworld.place_designs kits [--from register.json]
+                                                               newworld/places/kits.jsonl again: our copy of the register
+                                                               of kits (kits/register.json on the kit repository's main),
+                                                               each family of kits with the places whose designs use it
     python3 -m tools.newworld.place_designs sheets --out DIR    the outlines drawn, a sheet for each family, at one scale
 """
 from __future__ import annotations
@@ -20,6 +23,7 @@ import argparse
 import json
 import math
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -29,6 +33,7 @@ from tools.newworld import outlines
 
 DESIGNS = f.ROOT / "sources" / "styles" / "place_designs.jsonl"
 KITS = f.ROOT / "places" / "kits.jsonl"
+KIT_REPO = Path.home() / "codex-city-kit-builder"
 PLACES = f.ROOT / "story" / "data" / "db" / "place.jsonl"
 METHODS = ("kit", "source", "drafted", "owner")
 OURS = ("kit", "source")                                       # the rows that carry a whole design
@@ -92,19 +97,27 @@ def kit_places(designs: list[dict], kits: list[dict]) -> dict[str, list[str]]:
     """Each kit's places: every kit-built place whose design uses it, and the others (drafted, the owner's, a source
     place) that the kit's row lists already."""
     built = {d["place_id"] for d in designs if d["method"] == "kit"}
-    uses = {k["id"]: {p for p in k["places"] if p not in built} for k in kits}
+    uses = {k["id"]: {p for p in k["places"] if p not in built or k.get("kind", "family") != "family"} for k in kits}
     for d in designs:
         for k in {re.sub(r" \(.*", "", k) for k in _kits(d)} & set(uses):
             uses[k].add(d["place_id"])
     return {k: sorted(v) for k, v in uses.items()}
 
 
-def sync_kits(designs: list[dict], path: Path = KITS) -> int:
-    kits = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+def register(file: Path | None = None) -> list[dict]:
+    """The rows of the register of kits: a file of it, or the kit repository's main as last fetched."""
+    text = file.read_text(encoding="utf-8") if file else subprocess.run(
+        ["git", "-C", str(KIT_REPO), "show", "origin/main:kits/register.json"], capture_output=True, text=True, check=True).stdout
+    return json.loads(text)["kits"]
+
+
+def sync_kits(designs: list[dict], kits: list[dict], path: Path = KITS) -> int:
+    """Write our copy of the register. The count of rows that changed."""
+    was = {k["id"]: k for k in rows(path)}
     want = kit_places(designs, kits)
-    n = sum(k["places"] != want[k["id"]] for k in kits)
-    path.write_text("".join(json.dumps(k | {"places": want[k["id"]]}, ensure_ascii=False) + "\n" for k in kits), encoding="utf-8")
-    return n
+    new = [{f: v for f, v in k.items() if f not in ("owed", "borrows", "picture")} | {"places": want[k["id"]]} for k in kits]
+    path.write_text("".join(json.dumps(k, ensure_ascii=False) + "\n" for k in new), encoding="utf-8")
+    return sum(was.get(k["id"]) != k for k in new) + len(was.keys() - {k["id"] for k in new})
 
 
 def style_row(d: dict) -> dict:
@@ -215,6 +228,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("do", choices=("check", "closest", "table", "sheets", "kits", "built"))
     ap.add_argument("place", nargs="?")
     ap.add_argument("--mesh", type=Path)
+    ap.add_argument("--from", dest="register", type=Path, help="kits: the register to copy, when not the kit repository's main")
     ap.add_argument("--up", choices=("z", "y"), default="z")
     ap.add_argument("--metre", type=float, default=1.0, help="the mesh file's units in a metre")
     ap.add_argument("-n", type=int, default=20)
@@ -238,7 +252,7 @@ def main(argv: list[str]) -> int:
         print("\n".join(said + errs))
         return 1 if errs else 0
     if a.do == "kits":
-        print(f"{sync_kits(designs)} kit rows changed")
+        print(f"{sync_kits(designs, register(a.register))} kit rows changed")
         return 0
     if not a.out:
         ap.error("--out is needed")

@@ -92,7 +92,7 @@ Use now is read from the record: lived-in, worked, abandoned, hostile, natural. 
 
 Every kit planned or building (#130, #131 items 11-15) and the zones it makes; each zone's rooms fall in the family of the kind it serves.
 
-- Imperial frontier (the Gideon kit): zones: walled town, civic quarter, trades, harbour, castle and undercroft, watch tower and cellar, water district, Ayleid ruin below; 529 pieces, 61 interiors; to add: fort set (40), ruin set (about 90), drowned set (30)
+- Imperial frontier: zones: walled town, civic quarter, trades, harbour, castle and undercroft, watch tower and cellar, water district, Ayleid ruin below; 529 pieces, 61 interiors; to add: fort set (40), ruin set (about 90), drowned set (30)
 - Argonian stilt and reed: zones: water-town, root-town, market raft, tribal post, fishing edge; about 224 pieces in 11 families; sets: Leviathan (20), Storm Mast (12), Lamp-Line (8), Chime-Keepers (16); interiors per house shell with the Argonian room kit
 - Red-clay mound: zones: mound-top, terraced slope, kiln ground, flood edge; about 116 pieces in 9 families; clay interiors, 3 sizes x 2 plans
 - Xanmeer stone: the owner's Tsonac kit as built (45 pieces, weathering, moss and plant layers, light rules); grows the Calendar (8), Broken (20), Silted (14) sets, the six root-overgrown pieces (nw-art A13), 3 house pieces and 6 inner pieces for 4 chambers; about 105 pieces

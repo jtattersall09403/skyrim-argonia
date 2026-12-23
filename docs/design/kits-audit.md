@@ -363,8 +363,9 @@ So, by name and why:
 A place is built custom from kits; a source place is used only where the owner allows it for that place (owner, #131,
 2026-12-23). The skill `place-source`, section 0, settles which. The design:
 
-1. **One ledger of kits**, `newworld/places/kits.jsonl` (section 6 gives its fields). Each kit
-   row lists the places it serves, from section 1.
+1. **One register of kits**, `kits/register.json` on the kit repository's main, with a row for every kit: families of
+   buildings, cities, furnishing and roads. `newworld/places/kits.jsonl` is our copy (section 6). Each family's row
+   lists the places it serves, from their designs.
 2. **One column for the choice.** A place's way of being built is a kit, or a source place where the owner allows it
    (carried whole, or placed by hand from its components). The `JUDGED` table gets a third kind, `kit:<kit id>`, so the place's record, the match and the
    checks all read the same answer. The test that no two cities share a base source
@@ -386,31 +387,40 @@ A place is built custom from kits; a source place is used only where the owner a
 
 ## 6. How kit work is tracked
 
-**The ledger** `newworld/places/kits.jsonl`, one row per kit:
+**The register** `kits/register.json` in the kit repository, shown with pictures on its page `docs/kits.md`. One row a kit:
 
 | Field | What it holds |
 |---|---|
-| `id`, `name` | the kit's id and plain name |
-| `styles` | the style rows it builds (`culture.*`, `kind.*`, `place.*`) |
-| `repo`, `path`, `commit` | where it lives and the commit last read |
-| `status` | `to-build`, `building`, `drafted` (pieces and a first place laid out, not yet in the game), `in-game` (a place built from it has passed its walk), `retired` |
-| `must_contain` | the zones and piece families of section 3 |
-| `places` | the place ids it serves |
-| `first_place` | the place that proves it |
-| `repo_progress` | counts read from the repo's own tracker (below) |
-| `updated`, `by`, `evidence` | when, who, and the file or commit that shows it |
+| `id`, `name`, `kind` | the kit's id and plain name; `family`, `city`, `furnishing` or `roads` |
+| `state` | `planned`, `in work`, `exported` (its files are handed over), `taken in` (they are in our place files), `in game` (a place built from it has passed its walk), `retired` |
+| `look`, `picture` | what it looks like, in one line and one picture |
+| `family`, `parts` | the families it belongs to; for a family, the folders its own kits may share |
+| `branch`, `folders`, `session` | where its code is and who works on it |
+| `own` | what gives its places their outline and character, which no other kit may use |
+| `held` | what it uses as it is, never made (every Hist tree, every loose thing) |
+| `cost` | measured on its exported files |
+| `owed` | old copies of shared code it has still to convert |
+| `places`, `first_place`, `must_contain`, `styles` | the places it serves, the one that proves it, the zones and piece families of section 3, the style rows it builds |
+| `updated`, `by`, `evidence` | when, who, and what shows it |
 
-**Who updates it**: the agent that reads a kit's repo writes the row; `place-kit-build` moves a kit to `in-game`
-when its first place's walk passes. The lead reads the rows at the two-hourly check.
+**Six levels of sharing**: code that every kit uses, recipes with a kit's own settings, methods, parts inside one
+family, a place's own pieces, and held pieces. What a kit takes at the first three is read from its code, never
+declared. In the kit repository, `python tools/register.py check` fails when a kit writes its own copy of shared code,
+uses another kit's own piece or has no whole row; `uptake` lists what it still makes itself that a shared recipe
+does; `show <kit>` prints a row with what the kit takes; `page` writes the page.
 
-**Where he sees it**: each kit is a card on the work board, `kit:<id>`, with the steps designed, built, first place
-in the game. A kit row's `status` and the card's steps move in the same commit.
+**Who updates it**: whoever changes a kit writes its row there, in the same push. After a change of our designs,
+`python tools/register.py places <our place_designs.jsonl>` writes each family's places. On our side
+`python3 -m tools.newworld.place_designs kits` writes our copy again, at each intake and after each change of the
+designs; nobody edits the copy. The intake sets `taken in`, and the first place's passed walk sets `in game`.
+
+**Where he sees it**: the page `docs/kits.md` in the kit repository, and a card for each kit on the work board,
+`kit:<id>`, with the steps designed, built, first place in the game.
 
 **His repo's own tracker** is `cities/gideon/work.json`: 56 items at three levels (materials and pieces, modular
 kits, Gideon itself), each `queued`, `active`, `retest`, `paused`, `blocked` or `verified`. At commit `8906367`:
 level 1 has 17 items (12 active, 5 retest), level 2 has 15 (all active), level 3 has 24 (14 paused, 6 retest, 3
-queued, 1 blocked); none is verified. The ledger copies these counts into `repo_progress` when it is read, and never
-duplicates the items themselves.
+queued, 1 blocked); none is verified. The register never repeats those items.
 
 ## 7. Places made from a source place
 

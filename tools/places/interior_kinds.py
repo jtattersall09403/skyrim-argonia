@@ -191,7 +191,7 @@ def census_counts() -> dict[str, int]:
 
 
 def kit_zones() -> list[str]:
-    return [f"{k['name']}: {k.get('must_contain', '')}" for k in map(json.loads, KITS.open())]
+    return [f"{k['name']}: {k['must_contain']}" for k in map(json.loads, KITS.open()) if k.get("must_contain")]
 
 
 def table(kinds: dict[str, dict]) -> list[str]:

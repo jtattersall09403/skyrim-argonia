@@ -39,6 +39,17 @@ def test_a_place_without_a_design_is_caught():
     assert "b: no design" in pd.check([design("a", "d0,20,9")], at("a", "b"), set())
 
 
+def test_our_copy_of_the_register_takes_its_rows_and_our_places(tmp_path):
+    kits = [{"id": "x", "name": "Ex", "kind": "family", "places": ["gone", "drawn"], "owed": [1], "state": "planned"},
+            {"id": "town", "name": "Town", "kind": "city", "places": ["new"]}]
+    d = [design("new", "d0,20,9", method="kit", kit="x (the z set)"), design("gone", "d0,20,9", method="kit", kit="y")]
+    out = tmp_path / "kits.jsonl"
+    assert pd.sync_kits(d, kits, out) == 2 and pd.sync_kits(d, kits, out) == 0
+    x, town = pd.rows(out)
+    assert x == {"id": "x", "name": "Ex", "kind": "family", "places": ["drawn", "new"], "state": "planned"}
+    assert town["places"] == ["new"]                             # a city's row says its own places
+
+
 def test_a_kit_places_notes_come_from_its_design():
     d = design("a", "d0,20,9", form="F.", landmark="L.", kit="x, y (z set)")
     assert pd.look(d) == "s F. L."
