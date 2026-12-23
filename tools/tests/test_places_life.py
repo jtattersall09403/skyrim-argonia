@@ -306,3 +306,15 @@ def test_a_seller_whose_walk_to_her_stall_runs_past_its_opening_fails():
     seller["routine"].insert(1, {"start": 6, "hours": 1, "kind": "eat", "at": {"space": "exterior", "ref": "p.HOME"}})
     seller["routine"][0]["hours"] = 8
     assert life.day_walk_faults(place)[0] == []      # the hour before opening spent on the way and at the stall
+
+
+def test_a_day_with_two_stops_at_one_hour_or_none_is_a_fault():
+    day = [{"start": 21, "hours": 8, "kind": "sleep"}, {"start": 5, "hours": 10, "kind": "eat"},
+           {"start": 15, "hours": 7, "kind": "work"}, {"start": 22, "hours": 23, "kind": "wander"}]
+    who = {"id": "p.O", "name": "Ovinius", "routine": day}
+    assert "two stops at 0:00" in life.clock_faults(P([who]))[0]
+    day[2]["hours"] = 5
+    day[3].update(start=20, hours=1)
+    assert life.clock_faults(P([who])) == []
+    day.pop()
+    assert "no stop at 20:00" in life.clock_faults(P([who]))[0]

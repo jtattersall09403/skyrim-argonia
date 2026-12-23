@@ -137,6 +137,23 @@ def count_faults(P: dict, kind: str | None) -> tuple[list[str], list[str]]:
     return [], []
 
 
+def clock_faults(P: dict) -> list[str]:
+    """A day covers each of its 24 hours once: two stops at one hour leave the game to pick (its first package wins, so
+    a sleeper never leaves the later stop), and an hour with none leaves the person standing where they were."""
+    out = []
+    for p in P["folk"]:
+        day = p.get("routine") or []
+        if not day:
+            continue
+        n = Counter((int(s["start"]) + h) % 24 for s in day for h in range(int(s["hours"])))
+        twice, none = [h for h in range(24) if n[h] > 1], [h for h in range(24) if not n[h]]
+        if twice or none:
+            out.append(f"R31 clock: {p['name']} has " + " and ".join(
+                ([f"two stops at {', '.join(f'{h}:00' for h in twice)}"] if twice else [])
+                + ([f"no stop at {', '.join(f'{h}:00' for h in none)}"] if none else [])))
+    return out
+
+
 def sync_faults(P: dict) -> list[str]:
     """Rule 31: no more than 40% of the place's sleepers (a shared bed counted once) share one rest (start, length)."""
     seen = {}
@@ -429,8 +446,8 @@ def day_walk_faults(P: dict) -> tuple[list[str], list[str]]:
 def faults(P: dict, kind: str | None = None) -> tuple[list[str], list[str]]:
     """Every rule's faults for one place, and the warnings."""
     f, w = count_faults(P, kind)
-    f += sync_faults(P) + shop_faults(P) + target_faults(P) + bed_faults(P, kind) + bedroll_faults(P) + marker_faults(P) \
-        + floor_faults(P)
+    f += clock_faults(P) + sync_faults(P) + shop_faults(P) + target_faults(P) + bed_faults(P, kind) \
+        + bedroll_faults(P) + marker_faults(P) + floor_faults(P)
     df, dn = day_walk_faults(P)
     sf, sw = owed_spots(P, spot_faults(P))
     return f + df + sf, w + dn + sw + sound_warnings(P, kind) + bedtime_warnings(P)
