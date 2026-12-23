@@ -2,7 +2,7 @@
 {"place_id":"abandoned-village-2-m104","seq":1,"give_kind_id":"combat-boss","detail":"a large crocodile under the minder's platform","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"abandoned-village-2-m104","seq":2,"give_kind_id":"boss-chest","detail":"the raiders' leavings, sunk under the minder's platform","count":1}
 {"place_id":"abandoned-village-2-m104","seq":3,"give_kind_id":"harvest-common","detail":"reed bundles and mudcrabs in the shallows","count":1}
-{"place_id":"abandoned-village-9-m97","seq":0,"give_kind_id":"combat-creature","detail":"giant snakes nesting under the rotten platform","count":4,"reward_kind_id":"boss-chest"}
+{"place_id":"abandoned-village-9-m97","seq":0,"give_kind_id":"combat-creature","detail":"giant snakes nesting under the fallen hall roof","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"abandoned-village-9-m97","seq":1,"give_kind_id":"combat-boss","detail":"a wamasu in the salt paddy","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"abandoned-village-9-m97","seq":2,"give_kind_id":"boss-chest","detail":"the half-buried granary's locked bin","count":1}
 {"place_id":"abandoned-village-9-m97","seq":3,"give_kind_id":"harvest-common","detail":"wild rice at the paddy edges","count":1}
@@ -72,7 +72,7 @@
 {"place_id":"armanias","seq":4,"give_kind_id":"free-bed","detail":"a bench bed in the caravan rest-house","count":1}
 {"place_id":"arorha","seq":0,"give_kind_id":"boat-stop","detail":"a flat-boat at the quay","count":1}
 {"place_id":"arorha","seq":1,"give_kind_id":"trader-general","detail":"the pot-painter elder's store on the quay: fired pots and stoppered jars, the Dunmer buyers' salt-cured food, ochre and madder for the alchemist, iron tools and fishing spears; 750 gold","count":1}
-{"place_id":"arorha","seq":2,"give_kind_id":"harvest-common","detail":"red clay and ochre pits (clay, ochre dye) by the kilns","count":3}
+{"place_id":"arorha","seq":2,"give_kind_id":"harvest-common","detail":"red clay and ochre in the clay pit at the middle of the ring of mounds (clay, ochre dye)","count":3}
 {"place_id":"arorha","seq":3,"give_kind_id":"cooking-pot","detail":"village cook-fire on the quay","count":1}
 {"place_id":"arorha","seq":4,"give_kind_id":"combat-creature","detail":"mudcrab swarms and giant snakes on the shore road to the north","count":4,"reward_kind_id":"treasure"}
 {"place_id":"arorha","seq":5,"give_kind_id":"treasure","detail":"smugglers' dropped goods in a shore cache","count":1}
@@ -102,7 +102,7 @@
 {"place_id":"ayleid-ruin-m18-m71","seq":2,"give_kind_id":"combat-boss","detail":"a ghost-knight in the drowned hall","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"ayleid-ruin-m18-m71","seq":3,"give_kind_id":"boss-chest","detail":"in the drowned hall, reached by swimming","count":1}
 {"place_id":"ayleid-ruin-m8-m65","seq":0,"give_kind_id":"combat-creature","detail":"giant snakes in the reeds","count":2,"reward_kind_id":"boss-chest"}
-{"place_id":"ayleid-ruin-m8-m65","seq":1,"give_kind_id":"combat-foes","detail":"Ayleid skeletons below the arch","count":3,"reward_kind_id":"boss-chest"}
+{"place_id":"ayleid-ruin-m8-m65","seq":1,"give_kind_id":"combat-foes","detail":"Ayleid skeletons in the undercroft","count":3,"reward_kind_id":"boss-chest"}
 {"place_id":"ayleid-ruin-m8-m65","seq":2,"give_kind_id":"combat-boss","detail":"a drowned Ayleid guardian in the undercroft","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"ayleid-ruin-m8-m65","seq":3,"give_kind_id":"boss-chest","detail":"the undercroft, reached by swimming","count":1}
 {"place_id":"ayleid-ruin-m8-m65","seq":4,"give_kind_id":"harvest-rare","detail":"nirnroot at the water's edge","count":2}
@@ -440,7 +440,7 @@
 {"place_id":"imperial-ruin-14-m109","seq":5,"give_kind_id":"harvest-common","detail":"marsh plants and reeds in the roofless yard","count":3}
 {"place_id":"imperial-ruin-18-m112","seq":0,"give_kind_id":"combat-foes","detail":"smugglers guarding the cache in the sea-cave","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"imperial-ruin-18-m112","seq":1,"give_kind_id":"combat-boss","detail":"the smugglers' cache-master","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"imperial-ruin-18-m112","seq":2,"give_kind_id":"combat-creature","detail":"snakes in the tower rubble and slaughterfish in the cave pool","count":3,"reward_kind_id":"treasure"}
+{"place_id":"imperial-ruin-18-m112","seq":2,"give_kind_id":"combat-creature","detail":"snakes in the fallen tower and slaughterfish in the cave pool","count":3,"reward_kind_id":"treasure"}
 {"place_id":"imperial-ruin-18-m112","seq":3,"give_kind_id":"boss-chest","detail":"boss chest at the back of the sea-cave","count":1}
 {"place_id":"imperial-ruin-18-m112","seq":4,"give_kind_id":"treasure","detail":"the bonded strongbox and scavenged lamp brass","count":2}
 {"place_id":"imperial-ruin-18-m112","seq":5,"give_kind_id":"harvest-common","detail":"clams and sea-grass on the shore below the shed","count":3}
@@ -458,7 +458,7 @@
 {"place_id":"imperial-ruin-m17-m113","seq":2,"give_kind_id":"combat-boss","detail":"the smugglers' signal-keeper","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"imperial-ruin-m17-m113","seq":3,"give_kind_id":"boss-chest","detail":"the smugglers' chest in the tower base","count":1}
 {"place_id":"imperial-ruin-m19-m74","seq":0,"give_kind_id":"combat-creature","detail":"giant spiders in the thicket","count":3,"reward_kind_id":"boss-chest"}
-{"place_id":"imperial-ruin-m19-m74","seq":1,"give_kind_id":"combat-boss","detail":"a hackwing nesting on the tower stump","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"imperial-ruin-m19-m74","seq":1,"give_kind_id":"combat-boss","detail":"a hackwing nesting on the tower's cut top","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"imperial-ruin-m19-m74","seq":2,"give_kind_id":"boss-chest","detail":"the courier's strongbox","count":1}
 {"place_id":"imperial-ruin-m19-m82","seq":0,"give_kind_id":"combat-foes","detail":"road bandits with archers on the tower top","count":1,"reward_kind_id":"treasure"}
 {"place_id":"imperial-ruin-m19-m82","seq":1,"give_kind_id":"combat-boss","detail":"the bandit leader in the tower's upper room","count":1,"reward_kind_id":"boss-chest"}
@@ -618,7 +618,7 @@
 {"place_id":"kothringi-ruin-m23-m76","seq":2,"give_kind_id":"combat-boss","detail":"the raiders' leader","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"kothringi-ruin-m23-m76","seq":3,"give_kind_id":"boss-chest","detail":"the raiders' trench","count":1}
 {"place_id":"kothringi-ruin-m23-m76","seq":4,"give_kind_id":"treasure","detail":"unbroken Kothringi bowls and coloured glass","count":2}
-{"place_id":"kothringi-ruin-m23-m76","seq":5,"give_kind_id":"harvest-common","detail":"clay from the pottery heap by the stream","count":1}
+{"place_id":"kothringi-ruin-m23-m76","seq":5,"give_kind_id":"harvest-common","detail":"clay from the potsherd cairns","count":1}
 {"place_id":"kothringi-ruin-m24-m89","seq":0,"give_kind_id":"combat-foes","detail":"Kothringi dead and ghost lights in the root-choked shrine","count":1,"reward_kind_id":"treasure"}
 {"place_id":"kothringi-ruin-m24-m89","seq":1,"give_kind_id":"combat-boss","detail":"the ghost of the shrine's last caretaker, at the altar","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"kothringi-ruin-m24-m89","seq":2,"give_kind_id":"boss-chest","detail":"an offering chest at the altar slab","count":1}
@@ -718,7 +718,7 @@
 {"place_id":"logging-camp-m19-m101","seq":2,"give_kind_id":"free-bed","detail":"a logger's bunk","count":1}
 {"place_id":"logging-camp-m19-m101","seq":3,"give_kind_id":"cooking-pot","detail":"the camp fire","count":1}
 {"place_id":"logging-camp-m19-m101","seq":4,"give_kind_id":"combat-creature","detail":"crocodiles and giant snakes in the stand","count":1,"reward_kind_id":"treasure"}
-{"place_id":"logging-camp-m19-m101","seq":5,"give_kind_id":"treasure","detail":"a chest in the foreman's hut","count":1}
+{"place_id":"logging-camp-m19-m101","seq":5,"give_kind_id":"treasure","detail":"a chest in the foreman's room in the log stack","count":1}
 {"place_id":"logging-camp-m20-m107","seq":0,"give_kind_id":"trader-general","detail":"the camp's foreman sells firewood and tools","count":1}
 {"place_id":"logging-camp-m20-m107","seq":1,"give_kind_id":"cooking-pot","detail":"the camp cooking pot","count":1}
 {"place_id":"logging-camp-m20-m107","seq":2,"give_kind_id":"tanning-rack","detail":"tanning rack by the bunkhouse","count":1}
@@ -1011,7 +1011,7 @@
 {"place_id":"outpost-m16-m68","seq":0,"give_kind_id":"shrine-blessing","detail":"the young Hist's blessing of resist poison, given by its tenders","count":1}
 {"place_id":"outpost-m16-m68","seq":1,"give_kind_id":"trader-apothecary","detail":"a sap-gatherer selling Hist sap, swamp fungus and eggshells","count":1}
 {"place_id":"outpost-m16-m68","seq":2,"give_kind_id":"trainer","detail":"Adept Alchemy trainer, the stand's sap-gatherer","count":1}
-{"place_id":"outpost-m16-m68","seq":3,"give_kind_id":"alchemy-lab","detail":"a sap bench under a hide tent","count":1}
+{"place_id":"outpost-m16-m68","seq":3,"give_kind_id":"alchemy-lab","detail":"a sap bench in the root room","count":1}
 {"place_id":"outpost-m16-m68","seq":4,"give_kind_id":"harvest-rare","detail":"Hist sap at the tapping cuts","count":1}
 {"place_id":"outpost-m16-m68","seq":5,"give_kind_id":"communion","detail":"the Hist's communion, Call Vipers (two tree vipers fight for the player for 60 seconds), given once by the stand's tenders for a deed. A giant snake in the reeds west of the stand takes the egg-tenders' catch, and the deed is to track it and kill it.","count":1}
 {"place_id":"outpost-m16-m87","seq":0,"give_kind_id":"trainer","detail":"Journeyman Light Armor trainer, the watch-leader","count":1}
@@ -1100,7 +1100,7 @@
 {"place_id":"oxayo","seq":0,"give_kind_id":"trader-general","detail":"the watch-elder's family sells food, mended quarry picks and tools, and hunting bows and arrows for the Sarpa road","count":1}
 {"place_id":"oxayo","seq":1,"give_kind_id":"grindstone","detail":"where the quarry tools are mended","count":1}
 {"place_id":"oxayo","seq":2,"give_kind_id":"fishing","detail":"from the riverbank","count":1}
-{"place_id":"oxayo","seq":3,"give_kind_id":"free-bed","detail":"a bed in the watch-elder's house","count":1}
+{"place_id":"oxayo","seq":3,"give_kind_id":"free-bed","detail":"a bed on the watch-elder's floor of the tower","count":1}
 {"place_id":"peak-39-m79","seq":0,"give_kind_id":"combat-foes","detail":"pirate lookouts on the south path and summit","count":3,"reward_kind_id":"boss-chest"}
 {"place_id":"peak-39-m79","seq":1,"give_kind_id":"combat-creature","detail":"nesting hackwings on the crags","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"peak-39-m79","seq":2,"give_kind_id":"boss-chest","detail":"buried cache under the cairn","count":1}
@@ -1164,7 +1164,7 @@
 {"place_id":"shalaia","seq":5,"give_kind_id":"combat-creature","detail":"Mud-crabs and slaughterfish on the flats","count":2,"reward_kind_id":"treasure"}
 {"place_id":"shalaia","seq":6,"give_kind_id":"treasure","detail":"Velothi beads and coin in the old midden","count":1}
 {"place_id":"shipwreck-0-m111","seq":0,"give_kind_id":"combat-creature","detail":"slaughterfish and a sea-drake over the wreck","count":4,"reward_kind_id":"boss-chest"}
-{"place_id":"shipwreck-0-m111","seq":1,"give_kind_id":"combat-boss","detail":"a sea-drake that lairs in the broken hold","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"shipwreck-0-m111","seq":1,"give_kind_id":"combat-boss","detail":"a sea-drake that lairs in the whole lower hull","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"shipwreck-0-m111","seq":2,"give_kind_id":"boss-chest","detail":"the captain's locked chest in the stern","count":1}
 {"place_id":"shipwreck-0-m111","seq":3,"give_kind_id":"harvest-common","detail":"salt from the broken casks","count":1}
 {"place_id":"shipwreck-25-m111","seq":0,"give_kind_id":"combat-creature","detail":"Slaughterfish shoal over the wreck","count":4,"reward_kind_id":"treasure"}
@@ -1387,7 +1387,7 @@
 {"place_id":"tribal-camp-m16-m82","seq":4,"give_kind_id":"combat-creature","detail":"swamp crocodiles and snakes in the reeds near the camp","count":1,"reward_kind_id":"treasure"}
 {"place_id":"tribal-camp-m16-m82","seq":5,"give_kind_id":"treasure","detail":"a hunter's cache of hides and coin on a reed platform","count":1}
 {"place_id":"tribal-camp-m18-m91","seq":0,"give_kind_id":"trader-hunter","detail":"a Paatru hunter who buys hides and meat","count":1}
-{"place_id":"tribal-camp-m18-m91","seq":1,"give_kind_id":"tanning-rack","detail":"beside the lean-tos","count":1}
+{"place_id":"tribal-camp-m18-m91","seq":1,"give_kind_id":"tanning-rack","detail":"beside the hoop shelters","count":1}
 {"place_id":"tribal-camp-m18-m91","seq":2,"give_kind_id":"cooking-pot","detail":"the camp fire","count":1}
 {"place_id":"tribal-camp-m18-m91","seq":3,"give_kind_id":"harvest-common","detail":"marsh-bird eggs and swamp herbs on the dry ground","count":1}
 {"place_id":"tribal-camp-m18-m91","seq":4,"give_kind_id":"combat-creature","detail":"basin crocodiles and giant snakes on the camp's edge","count":1,"reward_kind_id":"treasure"}
@@ -1496,7 +1496,7 @@
 {"place_id":"velothi-ruin-23-m73","seq":3,"give_kind_id":"combat-boss","detail":"the household's lord, a Velothi wraith in the vault opened by the bronze key","count":1,"reward_kind_id":"gold-hoard"}
 {"place_id":"velothi-ruin-23-m73","seq":4,"give_kind_id":"boss-chest","detail":"boss chest in the vault","count":1}
 {"place_id":"velothi-ruin-23-m73","seq":5,"give_kind_id":"gold-hoard","detail":"the household's hoard in the vault","count":1}
-{"place_id":"velothi-ruin-23-m97","seq":0,"give_kind_id":"combat-foes","detail":"Velothi ancestor ghosts and undead guards in the lower rooms","count":4,"reward_kind_id":"boss-chest"}
+{"place_id":"velothi-ruin-23-m97","seq":0,"give_kind_id":"combat-foes","detail":"Velothi ancestor ghosts and undead guards in the outer and middle walks","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"velothi-ruin-23-m97","seq":1,"give_kind_id":"combat-boss","detail":"the ghost of the shrine's custodian in the inner dome","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"velothi-ruin-23-m97","seq":2,"give_kind_id":"boss-chest","detail":"boss chest in the inner dome","count":1}
 {"place_id":"velothi-ruin-23-m97","seq":3,"give_kind_id":"harvest-rare","detail":"nightshade growing on the mound","count":3}
@@ -1530,7 +1530,7 @@
 {"place_id":"xi-inou","seq":1,"give_kind_id":"trader-innkeeper","detail":"the pilot's widow's lantern house: food, drink and a bed rented by the night","count":1}
 {"place_id":"xi-inou","seq":2,"give_kind_id":"inn-room","detail":"a bunk above the lantern house","count":1}
 {"place_id":"xi-inou","seq":3,"give_kind_id":"fishing","detail":"estuary fishing from the plank landing","count":1}
-{"place_id":"xibcan","seq":0,"give_kind_id":"trader-bookseller","detail":"a small shelf of Maran books and tomes","count":1}
+{"place_id":"xibcan","seq":0,"give_kind_id":"trader-bookseller","detail":"the library tent's Maran books and tomes","count":1}
 {"place_id":"xibcan","seq":1,"give_kind_id":"trader-spells","detail":"Illusion tomes to Novice, scrolls","count":1}
 {"place_id":"xibcan","seq":2,"give_kind_id":"skill-book","detail":"one Illusion skill book on the shelf","count":1}
 {"place_id":"xibcan","seq":3,"give_kind_id":"fishing","detail":"eels and marsh fish","count":1}
@@ -1545,7 +1545,7 @@
 {"place_id":"yina","seq":0,"give_kind_id":"trader-spells","detail":"Illusion tomes to Novice, scrolls","count":1}
 {"place_id":"yina","seq":1,"give_kind_id":"trader-general","detail":"the eldest's trade: ash-glass shards from the upper halls, sharp enough to work into blades, scrolls the Agaceph copy, lake fish","count":1}
 {"place_id":"yina","seq":2,"give_kind_id":"fishing","detail":"river fish","count":1}
-{"place_id":"yina","seq":3,"give_kind_id":"free-bed","detail":"a pallet in a stilt-house, offered to a guest","count":1}
+{"place_id":"yina","seq":3,"give_kind_id":"free-bed","detail":"a pallet in a raft-house, offered to a guest","count":1}
 {"place_id":"yina","seq":4,"give_kind_id":"combat-creature","detail":"river crocodiles at the landings","count":1,"reward_kind_id":"treasure"}
 {"place_id":"yina","seq":5,"give_kind_id":"treasure","detail":"a raiders' dropped satchel","count":1}
 {"place_id":"ysan","seq":0,"give_kind_id":"trader-general","detail":"a Tsonac stone-trader's store at the landing: hide armour and hunting bows from Tsonac's hunters, iron tools and picks, Hist-sap and jungle ingredients carried down the river, with the landing's own cut stone and lime shipped out to Thorn; 750 gold","count":1}

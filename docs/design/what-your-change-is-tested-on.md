@@ -78,7 +78,11 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   are judged by the life rule at the lane check and by the built checks after landing.
 - A seller's give in a place record names goods the player can use, a general trader two beyond food and plain
   wares (**sellers' goods**): `python3 -m tools.newworld.seller_lint` (seconds), run by `make land` on every record change.
-- A building style is stored only in `newworld/sources/styles/building_styles.jsonl`, and every city, town, village,
+- Every place has a design whose outline is no other place's: at most 0.80 alike in the province and 0.70 among its eight
+  nearest, no mass in the air, every field written (**place designs**): `python3 -m tools.newworld.place_designs check`
+  (about half a minute), run by `make land` on a change to the designs or the place records. A pair too alike is cured by the mass, height
+  or roof line of one, never by ornament ([province-silhouettes](province-silhouettes.md)).
+- A building style is stored only in `newworld/sources/styles/building_styles.jsonl` (a designed place's in `place_designs.jsonl`), and every city, town, village,
   fort and keep's record look agrees with the style it resolves to (**building style**): `python3 -m
   tools.newworld.stylesdb check` (seconds), run by `make land` on a change to a record, the styles or the WFC table;
   a look that disagrees is cured by correcting its culture's row, or by the place's own row from its record's words.

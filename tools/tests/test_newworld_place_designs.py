@@ -1,0 +1,61 @@
+"""tools/newworld/place_designs.py: every place's outline is its own, and each way of breaking that is caught."""
+import json
+
+import pytest
+
+from tools.newworld import outlines, place_designs as pd
+
+
+def design(pid, outline, **kw):
+    return {"place_id": pid, "method": "drafted", "family": "f", "shape": "dome", "crown": pid, "stance": "s", "silhouette": "s",
+            "outline": outline, **kw}
+
+
+def at(*ids):
+    return {i: {"id": i, "name": i, "world_x": n * 1000.0, "world_y": 0.0} for n, i in enumerate(ids)}
+
+
+def test_every_place_has_a_design_and_no_two_are_alike():
+    assert pd.check() == []
+
+
+def test_each_kit_lists_the_places_whose_designs_use_it():
+    kits = [json.loads(x) for x in pd.KITS.read_text().splitlines() if x.strip()]
+    assert {k["id"]: k["places"] for k in kits} == pd.kit_places(pd.rows(), kits)
+
+
+def test_a_copy_with_other_ornament_is_caught():
+    a, b = design("a", "d0,20,9"), design("b", "d0,30,13.5;p0,20;p5,16")
+    assert any("alike" in e for e in pd.check([a, b], at("a", "b"), set()))
+    assert not any("alike" in e for e in pd.check([a, design("b", "b0,6,30")], at("a", "b"), set()))
+
+
+def test_a_mass_in_the_air_and_a_bad_outline_are_caught():
+    assert any("hang in the air" in e for e in pd.check([design("a", "b0,9,4;b0,9,4,20")], at("a"), set()))
+    assert any("outline part" in e for e in pd.check([design("a", "?0,9,4")], at("a"), set()))
+
+
+def test_a_place_without_a_design_is_caught():
+    assert "b: no design" in pd.check([design("a", "d0,20,9")], at("a", "b"), set())
+
+
+def test_a_kit_places_notes_come_from_its_design():
+    d = design("a", "d0,20,9", form="F.", landmark="L.", kit="x, y (z set)")
+    assert pd.look(d) == "s F. L."
+    assert pd.source_note(d, {"x": "Ex", "y": "Why"}).startswith("Built custom from the kits Ex and Why with its z set")
+
+
+@pytest.mark.parametrize("up", ["z", "y"])
+def test_a_built_place_is_compared_with_its_design(tmp_path, up):
+    """A box 6 wide and 30 high is the tower it was designed as; the same box lying down is not."""
+    def box(w, h):
+        c = [(x, y, z) for x in (0, w) for y in (0, w) for z in (0, h)]
+        v = c if up == "z" else [(x, z, -y) for x, y, z in c]
+        f = [(1, 2, 4, 3), (5, 6, 8, 7), (1, 2, 6, 5), (3, 4, 8, 7), (1, 3, 7, 5), (2, 4, 8, 6)]
+        p = tmp_path / f"{w}.obj"
+        p.write_text("".join(f"v {x} {y} {z}\n" for x, y, z in v) + "".join("f " + " ".join(map(str, q)) + "\n" for q in f))
+        return p
+    ds, where = [design("a", "b0,6,30"), design("b", "b0,40,6")], at("a", "b")
+    assert pd.built(ds, where, "a", box(6, 30), up, 1.0)[1] == []
+    assert pd.built(ds, where, "a", box(40, 6), up, 1.0)[1]
+    assert outlines.floating("b0,6,30") == 0

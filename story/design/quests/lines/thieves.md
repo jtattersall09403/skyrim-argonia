@@ -4,10 +4,10 @@ This page is the plot of the Eelskins, the thieves' guild of the south, written 
 [the factions overhaul](../../../../docs/phases/nw-05c-factions-overhaul.md) and revised on
 2026-11-17 to his story explorer notes. The Eelskins have two rivals, the Lampbearers ([lamps](lamps.md)) and the
 Shadowscales ([shadowscales](shadowscales.md)). Each of the three lines tells its own late story; the rivals appear
-in it with the same leaders and the same seats. Every quest is set in a place whose source holds what the quest
-needs, and a bracket says which source place gives it and how we know. We know it from that source's buildings, interiors and placed pieces. Everything is
-inside the quest ceiling ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the blocks listed
-in section 8.
+in it with the same leaders and the same seats. Every quest is set in a place whose design holds what the quest
+needs, and a bracket says which part of the place's design gives it and how we know. We know it from what the design
+builds. Everything is inside the quest ceiling ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)),
+with the blocks listed in section 8.
 
 **Words.** *The Eelskins*: the thieves' guild of the south, named for the eel-slime that keeps Lilmoth's ripper eels
 off a swimmer. *Ripper eels*: eels that bite any swimmer among them. *Eel-slime*: the slime a thief rubs on to swim
@@ -119,7 +119,8 @@ share. Each job pays less for every person killed, and the journal says so.
 ### Act I: the outpost
 
 **1. The Hulk at the Boardwalk** (Blackrose, the lake-island city where three rivers meet). The key opens the deck
-hatch of the hulk moored at the boardwalks (checked: Blackrose's source is Black Rose from Black Marsh North, a town of 222 buildings over water with a ship among its interiors, so the ship's pieces and interior serve as the hulk and the outpost below its hatch, and an enchanting table of Skyrim's is set in the outpost). Below,
+hatch of the hulk moored at the boardwalks (the design has boardwalk districts ending in landings; the hulk with the
+outpost below its hatch is added, and Skyrim's enchanting table is set in the outpost). Below,
 Corso Delling runs the outpost: a fence, a bed and an Eelskin or two. He sets the first test. The canoe-men's
 toll-taker at the landing of the island core carries the day's tolls in a purse. The journal says: "Take the
 toll-taker's purse at the landing of the island core." The marker leads to the landing. The player lifts the purse
@@ -128,17 +129,19 @@ new character with a lockpick can do it. *Leads on:* Corso pays 75 gold, makes t
 Reedfall Farm, which the journal marks, a short walk east along the channel.
 
 **2. The Rice Shed** (Reedfall Farm, a rice farm on the channel east of Blackrose). The family keeps the season's
-rice money in a strongbox in the rice shed (checked: Reedfall's source is Pinewood Farm from Nyhus, a farm of 158 buildings with two interiors, which serve as the stilted house and the rice shed, and the paddies and reed beds are added). Marsh beasts come up the channel bank at night, so one of the family is always awake on watch (the record's
-dangers). The journal says the player may sneak in or take the key, and the marker leads to the shed. The player
-waits for the watcher to walk to the landing and slips into the shed (Sneak), then picks the strongbox (a Novice
-lock). Or the player lifts the key from the eldest son, who sleeps in the stilted house (Pickpocket). *Leads on:*
-Corso pays the player's share. He has an Adept pocket for them at Natai, and the journal marks the salvagers'
-longhouse.
+rice money in a strongbox in the rice shed (the design has a stilted farmhouse and a rice shed under one great
+sloping drying roof; the paddies and reed beds are added). Marsh beasts come up the channel bank at night, so one of
+the family is always awake on watch (the record's dangers). The journal says the player may sneak in or take the
+key, and the marker leads to the shed. The player waits for the watcher to walk to the landing and slips into the
+shed (Sneak), then picks the strongbox (a Novice lock). Or the player lifts the key from the eldest son, who sleeps
+in the stilted house (Pickpocket). *Leads on:* Corso pays the player's share. He has an Adept pocket for them at
+Natai, and the journal marks the salvagers' longhouse.
 
 **3. Light Fingers** (Natai, a salvagers' village at the southern edge of the washes). Corso teaches the player to
 enchant. He gives them an old Eelskin ring of Fortify Pickpocket and a petty soul gem. At the outpost's enchanter the
 player breaks the ring to learn its enchantment and puts it on a pair of gloves. At Natai, the salvager who strips
-the wreck off the beach carries a gold pearl in his pocket (checked: Natai's source is King of the Murkmire's Seekhat Yol, Argonian stilt huts with dock pieces whose fisher's hut and accommodation hut serve as the salvagers' longhouse, and the wreck off the beach is an addition of Skyrim's wrecked ship pieces, as at Pilgrims Trench). The journal says: "Find the
+the wreck off the beach carries a gold pearl in his pocket (the design has houses framed with ships' ribs and walled
+with sailcloth, the longhouse with the most ribs, and the wreck off the beach is added). The journal says: "Find the
 salvager in the longhouse." The pocket is Adept. The gloves bring a new thief's Pickpocket to it. The player can
 instead pick his sea-chest in the longhouse at night (an Apprentice lock), or dive to the wreck for the other pearls
 past the sea-drake that hunts off the shore (the record's sea-drakes). *Leads on:* Corso has heard a Lampbearer
@@ -146,7 +149,8 @@ asking about the hulk. The journal marks Ka-Asei.
 
 **4. The Lampbearer's Man** (Blackrose; Ka-Asei, a stilt village a day from Blackrose). A man called Bolus Matius
 lodges in Ka-Asei's longhouse and has been asking canoe-men about the hulk. Corso wants the sketch of it from his
-strongbox (an Apprentice lock). Bandits moor their boats under the stilts at night (checked: Ka-Asei's source is Keeba Hollow from King of the Murkmire, an Argonian stilt village whose fisher's hut and crafter's hut serve as the longhouse and whose dock pieces make the moorings under the stilts, where the bandits' boats are placed), so
+strongbox (an Apprentice lock). Bandits moor their boats under the stilts at night (the design has the longhouse
+platform at half the height of the houses, with the boats moored below), so
 the walk from the landing to the longhouse passes them. The journal says: "Take Matius's sketch from his lodging in
 the longhouse." When the player has the sketch, Matius speaks first. He says he is a Lampbearer, and offers 300 gold
 to learn where the Eelskins' hall is. The player can refuse him. They can take the gold and give him a false place
@@ -161,17 +165,20 @@ marks it.
 
 **5. Eel-Slime** (Brackwater Waystation, a ruined customs shed east of Lilmoth; Lilmoth, the rebuilt stilt city).
 Smugglers guard their cache in the sea-cave under the shed, entered by a hatch in the shed floor, and they keep
-ripper eels in its deep pool to render slime (checked: Brackwater's source is Old Laboratory from King of the Murkmire, a small Imperial ruin on the water with one interior that serves as the sea-cave, while the shed above it, the hatch in its floor and the deep pool in the cave are added, with Skyrim's slaughterfish placed in the pool). The journal says the player may
+ripper eels in its deep pool to render slime (the design has a fallen signal tower lying across the shore and a low
+brick shed; the hatch in the shed floor, the sea-cave below it and its deep pool are added, with Skyrim's
+slaughterfish placed in the pool). The journal says the player may
 fight the smugglers or go quietly. The player fights them, sneaks past them to the pool (Sneak, with Muffle from
 Lilmoth's dock mage), or buys a jar from their cache-master (Speech and 150 gold). With the slime on, the player
 opens the hatch on Pusbottom's walkways and swims the cistern below it, where the hall's own ripper eels leave them
-alone (checked: Lilmoth's source is King of the Murkmire's Lilmoth, whose sewers have a hideout room that serves as the hall under Pusbottom, entered through a hatch door that we set on the walkways, and whose first sewer room, the Surface Cisterns, serves as the cistern behind it). Without the slime
-the eels attack. At the far end is the hall, and its people, who attack a stranger, let a member pass. Its watchers
-take the player to Swims-Without-Ripples. *Leads on:* she sets the player to work. Her first job is at the delta
-ferry.
+alone (Pusbottom is the lowest deck, just above the water; the hatch on its walkways, the hall and the cistern
+behind it are added). Without the slime the eels attack. At the far end is the hall, and its people, who attack a
+stranger, let a member pass. Its watchers take the player to Swims-Without-Ripples. *Leads on:* she sets the player
+to work. Her first job is at the delta ferry.
 
 **6. The Marked Sack** (Delta Ferry, the crossing east of Blackrose). A Lilmoth council merchant ships pearls across
-the delta, hidden in a marked rice sack (checked: Delta Ferry's source is Alten Meerhleel from King of the Murkmire, a small Argonian dock with a moored ship, whose dock pieces make the plank landing, while the raft, the lamp post and the rice sacks are added). The sack lies overnight on the raft moored at the
+the delta, hidden in a marked rice sack (the design has a ferry-house on a raft moored at a plank landing; the lamp
+post and the rice sacks are added). The sack lies overnight on the raft moored at the
 landing, with the pearl box tied on top of the load, and the merchant's two guards stand on the plank landing between
 the shore and the raft. The journal says: "Take the pearl box from the merchant's raft." The marker leads to the
 landing. Swims teaches the player Telekinesis, and from the reeds on the far bank the player lifts the box off the
@@ -181,9 +188,10 @@ Swims has a bigger cellar for them.
 
 **7. The Locked Strongroom** (Fort Swiftmoth, an empty keep inland from Archon). Smugglers of Bramman's Brethren,
 the pirates, cache their goods in the keep's locked strongroom off the lower hall, with a watch of four and their
-captain (checked: Fort Swiftmoth's source is Mistwatch from Skyrim, a ruined Imperial fort round a tall stair-tower with three interiors that are the tower's halls one above another, so its lowest hall serves as the lower hall, a side room of it as the strongroom behind a door that we lock, and its top hall as the dry upper floor). The Topal Bay Company's 11, The Scroll Store, raids the same strongroom for the
-scrolls in it. Each of the two quests switches on its own watch and its own store when it starts, so they can be
-played in either order. Aroxhu
+captain (the design has a keep whole and dry on its upper floor, with the
+smugglers' stores in the lower hall; the strongroom behind a locked door is added). The Topal Bay Company's 11, The
+Scroll Store, raids the same strongroom for the scrolls in it. Each of the two quests switches on its own watch and
+its own store when it starts, so they can be played in either order. Aroxhu
 families rest in the dry upper floor and are to be left alone. The journal says: "Empty the strongroom off the lower
 hall." The captain carries the strongroom key, and the player can lift it (Pickpocket, an Expert pocket), pick the
 strongroom (an Expert lock), or fight the watch to reach it. Mud-crocodiles lie in the ditch round the rise. *Leads
@@ -192,7 +200,8 @@ from Fort Gysilla.
 
 **8. The Toll Chest** (Fort Gysilla, an Archwarden toll fort on a lake island; Truowa, the lake harbour). The first
 heist. A Truowa council merchant, who will not pay Gysilla's toll, pays the Eelskins to take it (the record's quarrel
-between the council and the fort). The tolls lie in an iron chest in the garrison's barracks (checked: Fort Gysilla's walls come from Fort Tulis in Journey to Baan Malur, a ruined Imperial fort with no interior, and its barracks interior comes from Cracked Tusk, an Imperial fort from Skyrim with two keep interiors). The player chooses the way in. They can
+between the council and the fort). The tolls lie in an iron chest in the garrison's barracks (the design has a round
+curtain wall on an islet round a keep). The player chooses the way in. They can
 swim to the islet by night and climb the curtain wall (FreeClimb, or a scroll). They can ride in a rice crate on the
 garrison's supply boat, which takes a bribe of 200 gold to its boatman at Truowa's quay or an Expert Speech check
 (75). The screen fades, and the player stands on the fort's landing. Or they can force the gate, and the journal
@@ -227,7 +236,9 @@ The player does any two of these, and then Swims calls the plan set. Each one re
 - *The treasurer's key.* The council's treasurer carries the strongroom's key on his belt when he walks Helstrom's
   market by day. The journal says: "Lift the treasurer's key in Helstrom's market." The player lifts it (Pickpocket,
   an Expert pocket). With it, the iron door opens without its Master lock.
-- *Silent feet.* The bull crocodile of Rushiit Den wears a golden ring in its nest chamber (checked: Rushiit Den's tunnels come from Huluxinoag of King of the Murkmire, an Argonian ruin with one interior of cave pieces that serves as the tunnels and the nest chamber, and the golden ring is an added item). The ring carries Muffle. The player kills the
+- *Silent feet.* The bull crocodile of Rushiit Den wears a golden ring in its nest chamber (the design has
+  three den mounds dug into one by crocodiles, with passages ending in the nest chamber; the golden ring is an added
+  item). The ring carries Muffle. The player kills the
   beast, or lifts the ring while it sleeps, breaks the ring at the hall's enchanter and puts Muffle on their own
   boots. With them, the wardens never hear the player's feet.
 - *The raft out.* A raft-master at Helstrom's city landing (the record's raft-masters) takes 300 gold, or an Expert
@@ -245,10 +256,9 @@ Lilmothiit ruin of the Banujha Basin). This quest holds the line's choice, writt
    A Swims sent to the Owing robs nobody. Two offers have come through the guild's fences. The journal says: "Hear
    the Shadowscale at Black-Tongue Brews and Marcella Dovi at the Lamp-Hall in Soulrest, then give one of them your
    word." Markers lead to both doors.
-2. *At Black-Tongue Brews* (checked: Black-Tongue Brews is a named interior of King of the Murkmire's Lilmoth, a city of 46 interiors),
-   Hulee-Tah speaks first. The Lampbearers hunt his Eldest for three killings. If the Eelskins help end the
-   Lampbearers, a Shadowscale will kill Marcella Dovi, and the player is to kill J'zahri and her two Lampbearers at
-   Truowa and take her case chest. Then the two orders share the south.
+2. *At Black-Tongue Brews*, Hulee-Tah speaks first. The Lampbearers hunt his Eldest for three killings. If the
+   Eelskins help end the Lampbearers, a Shadowscale will kill Marcella Dovi, and the player is to kill J'zahri and
+   her two Lampbearers at Truowa and take her case chest. Then the two orders share the south.
 3. *At the Lamp-Hall*, Marcella Dovi speaks first. She cannot find the Shadowscales' Eldest. If the Eelskins find
    his den and help her Lampbearers take him, she will order J'zahri to drop the Gysilla case and take no case against
    an Eelskin again.
@@ -334,7 +344,7 @@ enchantment made for this line (no Chameleon spell exists).
 
 | Place | The thing | Quest | What happens there | How the player knows it |
 |---|---|---|---|---|
-| Blackrose | a hulk moored at the boardwalks with a locked deck hatch (the source town's ship interior), and in it Corso, a fence, a bed and an arcane enchanter | joining; 1 to 4 | The player joins and proves themselves. | Sees-Nothing names it in his talk; a marker; the hatch is named |
+| Blackrose | a hulk moored at the boardwalks with a locked deck hatch, and in it Corso, a fence, a bed and an arcane enchanter | joining; 1 to 4 | The player joins and proves themselves. | Sees-Nothing names it in his talk; a marker; the hatch is named |
 | Blackrose | the canoe-men's toll-taker with a purse at the landing of the island core; his toll-box in a shelter (a Novice lock) | 1. The Hulk at the Boardwalk | The first theft for the guild. | Corso tells them; a marker on the landing |
 | Reedfall Farm | a strongbox with a Novice lock in the rice shed, its key on the eldest son in the stilted house, and one watcher on the channel bank | 2. The Rice Shed | The player takes the rice money. | Corso tells them; a marker on the shed |
 | Natai | the salvager with a gold pearl in his pocket, his sea-chest in the longhouse (an Apprentice lock) | 3. Light Fingers | The player lifts the pearl. | a marker on the longhouse; the pearl is a named thing |

@@ -1,4 +1,4 @@
-# Kits: every place by building style, the twelve kits, and how kits are steered and tracked
+# Kits: every place by building style, the eighteen kits, and how kits are steered and tracked
 
 Owner #128, item 78 (2026-12-18). His words: "audit our proposed full set of places. How many different architectural
 styles do we have, and therefore what is the list of kits we think we will eventually need? What other places could
@@ -16,6 +16,11 @@ with the rules for joining them, from which many different places are laid out. 
 [codex-city-kit-builder](https://github.com/jtattersall09403/codex-city-kit-builder) (read at commit `8906367`) is the
 first: it holds Gideon, Castle Giovesse and Gideon South Watch as data and the pieces they are made of. A **source
 place** is a whole place from Skyrim or a mod that we carry over and adapt (decision 0041).
+
+Owner #131, item 55 (2026-12-23): every place is told apart by its silhouette alone. The design of each place, its outline
+and the kits it is built from are in [province-silhouettes](province-silhouettes.md) and its data; the six kits that those
+designs add are kits 13 to 18 below, and each kit's list of places is written from the designs into
+`newworld/places/kits.jsonl`.
 
 ## How this was measured
 
@@ -55,10 +60,10 @@ Rainbreaker Keep. Imperial and Argonian together is Soulrest and the Topal Coast
 Coast (rose, 16), Blackrose (olive, 6) and Archon (gold, 1). Argonian stilt and reed is the Root-Folk of Helstrom (21),
 the Mine-Burners (8), the Spray-Folk of Seafalls (5), the Three Waters Tribe (6), the Sedge-Wardens (7), the
 Agaceph (4), the Hutan-Tzel (3), the Naka-Desh (7), the abandoned stilt villages (8) and two outlaw camps of Skeith
-Isle. Every place is listed by name in the appendix.
+Isle. 
 
 Each style above ground has its kit (kits 1 to 6 in section 3); the Ayleid and Velothi ruins and the wild places
-rest on held sources. Every place is listed by kit in the appendix.
+rest on held sources. 
 
 ## 2. The bar every kit is held to, measured from the Gideon kit
 
@@ -86,9 +91,9 @@ player would screenshot; **interiors of its own**; a **weathering and overgrowth
 
 ## 3. The kits
 
-Twelve kits: six for the styles of the places above ground (kits 1 to 6), five for the delves
-([underground](underground.md); kits 7 to 11) and one for a wonder that is a building in itself (kit 12,
-[wonders](wonders.md)).
+Eighteen kits: six for the styles of the places above ground (kits 1 to 6), five for the delves
+([underground](underground.md); kits 7 to 11), one for a wonder that is a building in itself (kit 12,
+[wonders](wonders.md)) and six that the places' own outlines need (kits 13 to 18).
 
 ### Kit 1. Imperial frontier (the Gideon kit, in his repo)
 
@@ -103,7 +108,7 @@ drainage everywhere, the water district built against its walls. **To add for th
 keeps; a **ruin set** (each Imperial piece in three states of collapse, with roots through it; about 90 pieces made
 by breaking the existing ones) for the twelve Imperial ruins; a **drowned set** (houses and villas standing in water to
 the upper windows, a roof-walk, the Organ Lord's shrine with its pipes; 30 pieces) for Lilmoth's old quarter and
-Truowa. **Serves**: 80 places (section 7).
+Truowa. **Serves**: 48 places.
 
 ### Kit 2. Argonian stilt and reed
 
@@ -123,7 +128,7 @@ set** (stone footings, round quays, chimes on every eave; 16) for their eight to
 hall four floors high round a living Hist; a market of house-rafts; the Leviathan Ribs. **Interiors**: one-room and
 two-room interiors of each house shell, joined to the Argonian room kit we hold (nw-art A15, A22). **Weathering**: new
 reed to black rot; dry season to flood (the water line on every pile). **Unlike any other kit**: a town that is never
-on the ground: everything is reached by walks, ladders and boats, at three heights. **Serves**: 118 places.
+on the ground: everything is reached by walks, ladders and boats, at three heights. **Serves**: 69 places.
 
 ### Kit 3. Red-clay mound
 
@@ -268,22 +273,55 @@ grown doorways, open and closed (6); inner rooms in the grain (8); spore lights 
 **Set pieces**: three trees on the skyline; a doorway that the tree grows shut. **Unlike any other kit**: buildings
 that are alive and let people in. **Serves**: Orji-Hael.
 
-### The twelve at a glance
+### Kits 13 to 18: what the places' own outlines need
+
+Each is held to the bar of section 2 when its maker writes its brief; the counts here are the design's.
+
+- **13. Woven reed.** **Zones**: the great house, the bridge and weir, the field of reed stooks, the screens. A frame of
+  bent poles with a skin of thatch in four curves (dome, hump, cone, tunnel), open screens and leaves, turf skins, and
+  the **Shell set** (white shell heaped over a timber room) for Shalaia. About 70 pieces and one inside for each curve.
+  **Set pieces**: Luntoc's great house; Siluo's bridge; Fort Gysilla's thatched keep. **Unlike any other kit**: buildings as
+  large as a hall and as light as a basket.
+- **14. Canopy and hung rooms.** **Zones**: the deck in a crown, the hung rooms, the trunk house, the perches. Trunks and
+  boughs to stand things on, round and ring decks, ball and basket rooms with a door and a floor inside, rope bridges
+  and ladders, and the **Roost set** (a giant nest of sticks, perch poles, hung tents) for the Sarpa. About 70 pieces.
+  **Set pieces**: Guxal, whose houses hang; the Hanaxi roost. **Unlike any other kit**: a village with nothing on the ground.
+- **15. Floating villages.** **Zones**: the raft street, the ring of rafts, the rice beds, the screens, the ferry. Raft
+  bases in five sizes that lie still at the height of the water, reed and timber houses to stand on them, floating beds
+  of rice, moorings, a ferry house, and the **screen set** (painted screens, hooped tents, book shelves) for the Agaceph.
+  About 75 pieces. **Set pieces**: Uluo from the water; the library tent of Xibcan; the lantern house of Xi-Inou.
+- **16. Wreck timber.** **Zones**: the hull as a house, the stern as a house, the ribs as a house, the deck camp. Upturned
+  hulls in three sizes with doors, a stern front, rib frames with sailcloth and reed, masts, lamps and rails; whole
+  ships and wrecks are cut and weathered from the ship models we have. About 60 pieces. **Set pieces**: Natai's
+  upturned hulls; Chasepoint's stern; the five chained hulks of Marque Landing.
+- **17. Velothi stone.** **Zones**: the keep, the circle of tombs, the terraces, the causeway hold. Black stone walls,
+  scalloped tops, stepped domes, buttresses, doors and stairs, each whole and in two states of collapse, with halls
+  inside. About 110 pieces for twelve ruins of twelve plans.
+- **18. Ayleid white stone.** **Zones**: the arch and colonnade, the amphitheatre, the sunken court, the halls. White
+  arches, columns whole and broken, curved tiers of seats and light wells that join the Ayleid pieces we have. About 60 pieces.
+
+### The kits at a glance
 
 | Kit | Pieces (design) | Zones | Set pieces | Interiors | Places |
 |---|---|---|---|---|---|
-| 1 Imperial frontier | 529 measured, about 690 with the fort, ruin and drowned sets | 8 | 3+ | 61 and more | 80 |
-| 2 Stilt and reed | about 280 with its sets | 5 | 3 | per house shell | 118 |
-| 3 Red-clay mound | about 116 | 4 | 3 | 6 plans | 14 |
-| 4 Xanmeer stone (the Tsonac kit) | 45 built, about 105 grown | 4 | 3 | 4 chambers | 9 and every xanmeer |
-| 5 Kothringi stone | about 164 | 6 | 3 | 7 | 17 |
-| 6 Lilmothiit den | about 80 | 4 | 2 | the warren | 9 |
-| 7 Root and Sap | about 102 | 4 | 3 | it is all inside | 5 delves and the stations |
-| 8 Drowned Xanmeer | about 78 | 4 | 3 | it is all inside | 7 |
+| 1 Imperial frontier | 529 measured, about 690 with the fort, ruin and drowned sets | 8 | 3+ | 61 and more | 48 |
+| 2 Stilt and reed | about 280 with its sets | 5 | 3 | per house shell | 69 |
+| 3 Red-clay mound | about 116 | 4 | 3 | 6 plans | 19 |
+| 4 Xanmeer stone (the Tsonac kit) | 45 built, about 105 grown | 4 | 3 | 4 chambers | 19 |
+| 5 Kothringi stone | about 164 | 6 | 3 | 7 | 19 |
+| 6 Lilmothiit den | about 80 | 4 | 2 | the warren | 10 |
+| 7 Root and Sap | about 102 | 4 | 3 | it is all inside | 13 |
+| 8 Drowned Xanmeer | about 78 | 4 | 3 | it is all inside | 8 |
 | 9 Kothringi Deep | about 76 | 4 | 3 | it is all inside | 8 |
-| 10 Imperial Workings | about 78 | 4 | 3 | it is all inside | about 20 |
-| 11 Wild Deep | about 108 | 6 | 3 | it is all inside | about 12 |
+| 10 Imperial Workings | about 78 | 4 | 3 | it is all inside | 20 |
+| 11 Wild Deep | about 108 | 6 | 3 | it is all inside | 23 |
 | 12 Spore Tree | about 58 | 4 | 2 | 8 | 1 |
+| 13 Woven reed | about 70 | 4 | 3 | one for each curve | 28 |
+| 14 Canopy and hung rooms | about 70 | 4 | 2 | each hung room | 13 |
+| 15 Floating villages | about 75 | 5 | 3 | each house | 12 |
+| 16 Wreck timber | about 60 | 4 | 3 | each hull | 26 |
+| 17 Velothi stone | about 110 | 4 | one for each ruin | halls | 12 |
+| 18 Ayleid white stone | about 60 | 4 | one for each ruin | halls | 9 |
 
 ## 4. What else the Gideon kit could build
 
@@ -318,7 +356,7 @@ So, by name and why:
 - **Thorn's Imperial quarter**, "a walled keep town" in its style row: the walls and keep pieces beside its Dunmer
   and Imperial source (Baan Malur and Cormaris, as he ruled on #125).
 - **The stone parts of the coast's farms, estates, quarries and mines** (Dunhallow Plantation, Mereweather Estate,
-  Silt-Orrel Estate, Redbank and Stonecut Quarries, Old Goldseam, Ninth Shaft and the rest of the 39 in the appendix).
+  Silt-Orrel Estate, Redbank and Stonecut Quarries, Old Goldseam, Ninth Shaft).
 
 ## 5. How agents are steered to the kits
 
@@ -374,38 +412,11 @@ level 1 has 17 items (12 active, 5 retest), level 2 has 15 (all active), level 3
 queued, 1 blocked); none is verified. The ledger copies these counts into `repo_progress` when it is read, and never
 duplicates the items themselves.
 
-## 7. Places an existing source place serves well
+## 7. Places made from a source place
 
-A source serves a place well when it matches the place's culture and kind, and is not used so widely that the places
-built from it would look the same (his words: "I just don't want two cities to be clones of each other"). Measured
-from `place_source.jsonl`:
-
-- **The places with no architecture (26)**: the sea spires, caves, peaks and shipwrecks. They need no kit.
-- **Ruins with a held modular kit or source (19)**: the Ayleid ruins (Gandranen, Loriasel, Gemin, Anutasil, Mirasel,
-  Nenria, Orimel) have two Ayleid building-kit mods in their style row (`cc-ayleid-resources`,
-  `ayleid-ruins-building-kit`); the Velothi ruins (Anvadas, Bala Karag, Kaochalit, Kornakim, Mazurath, the Shrine of
-  Nyrath-Ven, Sethiral, Virtluush, Vorannuhl, Balormaak, Kharraluhl, Ovezza) have the Dunmer sets of Solstheim and the
-  restored Bloodmoon dungeons. Their insides are rooms that `place-kit-rooms` already makes from held dungeon pieces.
-- **The Shadowfen border (15)**: Stormhold and its farms and posts rest on held Dunmer town mods
-  (`dunmer-settlements-solstheim`, `project-aho`, `morrowind-hlaalu-architecture`); Karsh-Naal Camp and Ashgate
-  Landing are already drafted from sources.
-- **Places already drafted from a source (7)**: Helstrom, Jal-Veesa, Tsonac and four camps and outposts (Karsh-Naal
-  Camp, Ashgate Landing, Reed-Sill Weir, Teel-Fen Weir). They stay as drafted; a kit may later give them donors.
-- **A few single places with a good source used only once or twice**: Fort Swiftmoth (Mistwatch), Brackwater
-  Waystation and Mudmoth (Old Laboratory), Khariton and Lujei (Keeba Hollow), Redtimber and Redgum Camps, Tailhollow,
-  Hollow Tide Camp and Marque Landing.
-
-**What the sources do not cover**: for the Argonian stilt and reed places, 56 of 71 have a source that matches the
-culture, but 34 of those 56 have the same best one (Ree-An-Wo, King of the Murkmire), and only 7 different sources
-serve all 56. Of the Imperial and Argonian places, 18 of 39 have a matching source and 12 of those 18 share one
-(Seek-Hatyol). The red-clay mound, Xanmeer, Kothringi and Lilmothiit places likewise share two to four sources between
-them. Built from sources, these places would be near copies; this is where kits make places truly different.
-
-**How far this cuts the kits**: without sources, the nine styles would each want a kit, and the ruins and wild places
-their own. The sources cover the Shadowfen border, the Ayleid and Velothi ruins and the wild places above ground, so
-**six kits above ground** remain, and two of them (the Gideon kit and the stilt-and-reed kit) serve 159 of the 260
-places. Below ground no source serves (section 1 of [underground](underground.md)): five delve kits, and one more for
-the spore trees.
+Nenria and Urvyn Farm, where the owner allows it (2026-12-23), and the places already drafted from one (Helstrom, Jal-Veesa,
+Karsh-Naal Camp, Ashgate Landing, Reed-Sill Weir, Teel-Fen Weir, the Calvian Waystation). Every other place is built
+custom from its kits, and the match of source places (`newworld/sources/source_match/`) has no row for it.
 
 ## 8. What the Gideon repo cannot yet do (read at 8906367)
 
@@ -441,49 +452,8 @@ sheet nw-art schedules for it (rows A27 to A30). Kits are made and iterated free
 and in what order, the three levels kept. The bar is the look, the cost is Skyrim's own by all its methods, and the
 loop has no long bake or batch run (owner, chat, 2026-12-23).
 
-## Appendix: every place above ground by kit
+## Every place by kit
 
-Kit 1, Imperial frontier (41): Gideon, Thorn, Blackrose Prison, Rainbreaker Keep, Bell Station, Echo Deep, Fort
-Chalkmoth, Fort Reedmoth, Fort Rustmoth, Fort Shellmoth, Fort Silvermoth, Fort Swiftmoth, Fort Thornmoth, Fort
-Willowmoth, Gul-Tej, Slough Point, Southwatch Keep, Umpholo, Aphon Signal Tower, Armanias, Brackwater Waystation,
-Coldbrine Mine, Fort Gysilla, Fort Lowmoth, Fort Sallowmoth, Gideon South Watch, Giovesse, Hixinoag, Marshgate Watch,
-Mistfall Light, Mudmoth, Nine Reeds Waystation, Olvani, Zeeraxun Roost, Agia Nero, Aldanus Watchtower, Calvian
-Waystation, Cutbank Camp, Mistwatch, Thornway Watch, Wrackmoth.
-
-Kits 1 and 2, Imperial and Argonian together (39): Archon, Blackrose, Lilmoth, Soulrest, Truowa, Bramman's Watch,
-Mir-Xal, Percar Scar, Acra-Tiin, Amalaja, Chasepoint, Delta Ferry, Ka-Asei, Karketa, Lujei, Lujei Ferry, Natai,
-Naxan, Nundi, Oju, Old Goldseam, Sal-Axan, Salaxul, Tei-Kur, Ashfall Cut, Blackdrift, Dunhallow Plantation, Ixa-Ruu
-Farm, Mereweather Estate, Ninth Shaft, Redbank Quarry, Redgum Camp, Redtimber Camp, Reedfall Farm, Seeku Farm,
-Silt-Orrel Estate, Stonecut Quarry, Tal-Neesh Farm, Wattle-Pool Farm.
-
-Kit 2, Argonian stilt and reed (71): Helstrom (drafted), Jarecai, Seafalls, Uluo, Ixu-Maan, Jal-Veesa (drafted),
-Kharaxos, Marque Landing, Tarak Shan, Bucalos, Dry-Fang Camp, Gaxu-Reet, Hirecan, Hollow Tide Camp, Hutan-Aru,
-Hutan-Veel, Icalca, Inoio, Khariton, Meris-Keth, Mud-Croak Camp, Reek-Anu, Salt-Tooth Camp, Seafalls Lighthouse,
-Shalaia, Siluo, Tapauo, Tazhul, Tseli-Oon, Tzel-Haar, Ushaan Camp, Xal-Tarek, Xi-Inou, Xibcan, Yina, Yuva-Goli,
-Banu-Veeth Post, Brineflat Farm, Deshaa Post, Guxal, Hiss-Bank Camp, Ixha-Neeth Camp, Jal-Resh Post, Nahk-Zeel
-Station, Neexa-Lul, Nul-Sakeesh Camp, Nuxhal, Olaxa Station, Orji-Hael, Oru-Neel, Reed-Sill Weir (drafted),
-Reeka-Veesa, Sakeepa Station, Saltmeadow Farm, Sarth-Hul Station, Sedge-Kal Camp, Sedgeweir, Sheh-Ara, Teel-Fen Weir
-(drafted), Teth-Kasa Station, Tidewatch Homestead, Ukeel Station, Uzu-Tegh, Vel-Sapha Stand, Veshu-Taal Camp,
-Xul-Banu Post, Xuvagol, Yuvexa, Zeh-Orun, Zul-Etha, Zul-Meeka Station.
-
-Kits 2 and 5, the Chime-Keepers (8): Korydon, Toklea, Oeneas, Myroleon, Nacydes, Nemeon, Tumnatu Cattail Camp,
-Tydeos.
-
-Kit 3, red-clay mound (14): Aroxhu, Alten Corimont, Arorha, Inoja, Gaweja, Joxhi, Khiar, Noota Nara, Renhu,
-Vicrium, Badal, Marzai, Redclay Watch, Seth-Alaxh Roost.
-
-Kit 4, Xanmeer stone (9): Tsonac (drafted), Ayiin, Chalkmoth Pit, Hanaxi Roost, Kalaxo Cut, Oxayo, Tselan, Xanuc
-Diggings, Ysan.
-
-Kit 5, Kothringi stone (9): Orestheia, Aithros, Calyphe, Dorianth, Eurydike, Kyrenos, Meliton, Mnemosa, Pelaxis.
-
-Kit 6, Lilmothiit den (9): Ashiit Den, Kitsa Burrow, Reknaa-iit Mound, Rushiit Den, Tailfall Mound, Brushmound, Kit
-Mounds, Ra'tal Den, Tailhollow.
-
-From sources, no new kit (60): the Shadowfen border (15: Stormhold, Karsh-Naal Camp (drafted), Surkina, Tenmal, Tenmal
-Pits, Ashgate Landing (drafted), Causeway-Head Post, Julo, Luntoc, Ranvos Landing, Tumnatu Reed Camp, Urvyn Farm,
-Vandrel Farm, Yalugo, Proving Ground); the Velothi ruins (12) and Ayleid ruins (7) named in section 5; the wild places
-(26: Haxtil-Meht, Naxiil-Ru, Okhu-Thteel, Teku-Sul, Thul-Kesh, Va-Seeth and Zeshul-Tha Spires, Hokal-Ush, Hutan-Ketu,
-Kelp-Mouth Cave, Sahlpesh Cave, The Kelp Lantern, Vesh-Aneel, Aunike Crown, Nacydes Watch, The Grey Heron, The Grey
-Tooth, The Sallow Anne, and the wrecks of the Brindle Gull, Brine Gull, Pale Harvest, Resolute Crest, Salt Heron, Silt
-Bride, Stormwidow and Tidewarden).
+Each kit's places are in its row of `newworld/places/kits.jsonl`, written from the designs by
+`python3 -m tools.newworld.place_designs kits`; each place's kits are in its row of
+`newworld/sources/styles/place_designs.jsonl`.

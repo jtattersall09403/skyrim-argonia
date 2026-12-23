@@ -314,33 +314,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "From the river junction at Gaxu-Reet the traveller sees a broken stone causeway running away through drowned trees to a gate of carved stone, cut all over with the three-legged triskelion. Behind the gate lies the lower town: round stone houses with fallen domed roofs, overgrown, along streets that climb to a square. A long barracks hall stands on the square. Beyond it a stepped stone terrace rises to the royal hall's doors. Below the round Kothringi work the stone changes, and the halls under the terrace are pale, arched Ayleid stone.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -4,-1 (not marked on the map: ours)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the story lane's needs for the capital and Kyrenos",
-       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "the Kothringi dossier",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The knights' restless dead walk the streets in twos and threes and attack on sight. The Unbound rearguard guards the royal hall. A wrong chime at the great door wakes the dead who lie on biers in the side hall. Below, the chime galleries hold more of the dead, the undercroft is half flooded with slaughterfish in its deep water, and the knight-captain's wraith stands in the kings' vault.",
      "tier": "EXTRAPOLATED",
@@ -391,18 +364,6 @@
        "kind": "dossier",
        "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
        "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Orestheia is placed by hand from components. Its round houses and the long barracks are Curse of Cipactli's Kothringi huts and greathouse (as at Toil's End), roofless where the ruin needs it; the causeway is Keel-Sakka Bridge's stone (King of the Murkmire). Below, the royal hall is Feren Tarn's Ayleid hall (King of the Murkmire), the chime galleries are Ranmora's two Ayleid interiors (Nyhus), and the drowned undercroft is Loreisian's Ayleid interior by water (King of the Murkmire); the kings' vault and the way back up are grown from the same Ayleid pieces by place-kit-rooms. Still to add: the gate with its triskelions, the terrace, the four chimes and the door, the biers of the side hall and the one-way door from the vault to the lower town. The round stone houses would be better made from one of the owner's new building kits.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places (source_place.jsonl)",
-       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }

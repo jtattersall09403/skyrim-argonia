@@ -65,7 +65,8 @@ names. Rebuild after writing: `/home/ubuntu/.argonia/venv/bin/python -m tools.ne
 
 Every place carries every field above (aliases and terrain needs may be empty lists), and one note for each of
 these aspects: `overview`, `history`, `present`, `people`, `economy`, `faith`, `look`, `dangers`, `hooks`
-(1-3 sentences each; a ruin's `economy` says what it once was and what draws people now) and `source` (2-5
+(1-3 sentences each; `look` and `source` only for a place without a design of its own: for the others both are written by
+the build from the place's row in `newworld/sources/styles/place_designs.jsonl`; a ruin's `economy` says what it once was and what draws people now) and `source` (2-5
 sentences: the main source place and its mod, what it holds that matters (its buildings, each interior by what it
 is, doors, water, notable containers), how it serves this place and what must be added or changed for the record to
 be true; where it does not fit, say so and name the better-fitting alternate source; read from
@@ -169,8 +170,8 @@ and weather, light and sound records. The engine does not have these, so no note
 - Creatures: no herds that migrate and no breeding. Foes respawn only when a cell resets.
 - Building: nothing is built or destroyed during play except by enabling and disabling placed references. No
   machine works: no winch, crane, diving bell, lift or moving ship.
-- Structure: every building, interior, cellar, tunnel or flooded hall a note names is in the place's source places
-  or is named in its `source` note as added, from which mod's pieces; nothing contradicts the record's `siting`.
+- Structure: every building, interior, cellar, tunnel or flooded hall a note names is in the place's design
+  (`place_designs.jsonl`) and can be made from its kits, or is in its source place; nothing contradicts the record's `siting`.
 
 ## Region record (`regions/<batch>.json`)
 

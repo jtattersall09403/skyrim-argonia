@@ -28,9 +28,11 @@ for a place the owner allows it for by name; Nenria and Urvyn Farm are allowed.
    `kits/blackwood/` and `kits/core/`, the places already built from them). Code and pieces are reused; what the place
    needs and no kit gives is a held piece or a made one, as `docs/design/skyrim-asset-methods.md` (when a piece is
    worth making) decides, a made piece or kit by its methods, nothing Nordic in it.
-4. Write the brief: the form of the place on its ground, its landmark, and its **silhouette**, the outline a player
-   sees from each way in, said in one sentence and set against its neighbours, the other places of its culture and
-   those built from the same kit; where two would read alike in outline, this one's form changes. The inside is as
+4. Write the brief from the place's design (its row of `newworld/sources/styles/place_designs.jsonl`: its
+   **silhouette**, outline, form, landmark and kits). Where the ground or the story asks for another form, change the row
+   first, the mass before the words, until `python3 -m tools.newworld.place_designs check` is clean
+   (`docs/design/province-silhouettes.md`, section 7). When the kit has laid the place out, compare it with its design:
+   `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`. The inside is as
    much its own as the outside. Then what the kit makes, and the role and gives it must serve (`place-design`).
    Everything promised is something the kit can build.
 5. Write the choice and its reason in the place's design (`newworld/places/<place>/design.md`, first section): custom
@@ -61,14 +63,14 @@ candidates were seen.
    record are rough; a source is never ruled in or out by a size alone.
 2. **Culture and look.** What the place's people build: `python -m tools.places style <place_id>` prints its
    building style (what they build, materials, form, reference, the held mods that carry it, and its grounding),
-   read from the place's own row, else its kind's (a ruin's builders), its culture's, else its region's
-   (`newworld/sources/styles/building_styles.jsonl`). Then what the region reads like: `region_note` (aspect look),
+   read from the place's design (`place_designs.jsonl`), else its kind's (a ruin's builders), its culture's, else its
+   region's row (`newworld/sources/styles/building_styles.jsonl`). Then what the region reads like: `region_note` (aspect look),
    `region_material.jsonl`, `region_atmosphere.jsonl`, and the owner's rulings on the place or region
    (`tooling/rulings_recall.py "<place> <region> look architecture"`, the place's `rulings.jsonl`). Write the look in
    words he could test against a still: materials, roof forms, the landmark building, what stands at the centre
    (for an Argonian temple town, a Xanmeer and a Hist on its square). The style's held mods are the first search
    for buildings (section 3). Where a ruling or the record makes this place build otherwise than its style says,
-   its own row is added to the styles file (`place-research`), never written only here.
+   its design is changed (`place-research`), never written only here.
 
 Any candidate whose buildings read as another culture (Nordic halls for an Argonian town, Imperial stone for a
 Xanmeer city) is rejected as a base at once, however good its rooms; it may still give donors whose look fits. The

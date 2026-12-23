@@ -158,7 +158,7 @@ joke, and to whom, places a speaker politically in one word.
 **Where it stands** `EXTRAPOLATED`. Its legitimacy is real in the north and the
 interior, where it was born, and thin on the coasts. **Gideon** and **Lilmoth**, the
 two cities the An-Xileel's weapon killed, cheered the fall and keep the Xeech-Leel at
-arm's length: they pay its customs and refuse its wardens inside their walls. They
+arm's length: they pay its customs and refuse its wardens inside their towns. They
 are the cities that would be first to see what it is becoming.
 
 ### Where its seat is — `EXTRAPOLATED`
@@ -838,11 +838,12 @@ spine reads this as the Shadowscales' own title for the empty Scalded Throne (§
   no census. **No navy and no cutters** (§2.3): on the water the state's arm is the chartered privateer of the
   Archon coast. Their open writ ends at the water's edge, the fort's walls and the port's quay. The party's hidden
   arm, the **Toh-Reel-Ka** (§2.5), goes where it likes and is named by no place.
-- **City governments** (§4): Helstrom, an assembly of naheesh and tree-minders; Stormhold and Thorn, Vicecanons
-  (Thorn's with the saltrice field-holders); Gideon, a civic council in the Governor's Mansion; Lilmoth, Archon and
-  Soulrest, merchant councils (Soulrest's contested); Blackrose, whoever holds the island core; Alten Corimont, a
-  captain of the port. **Gideon and Lilmoth keep the Xeech-Leel at arm's length** and refuse their wardens inside
-  their walls; the others deal with them as much as they must. No place in 4E 201 is held by the An-Xileel.
+- **City governments** (§4): Helstrom, an assembly of naheesh and tree-minders; Stormhold and Thorn,
+  Vicecanons (Thorn's with the saltrice field-holders); Gideon, a civic council in the Governor's Mansion; Lilmoth,
+  Archon and Soulrest, merchant councils (Soulrest's contested); Blackrose, whoever holds the island core; Alten
+  Corimont, a captain of the port. **Gideon and Lilmoth keep the Xeech-Leel at arm's length** and refuse their
+  wardens inside their towns; the others deal with them as much as they must. No place in 4E 201 is held by the
+  An-Xileel.
 - **Tribes** rule everything else, through tree-minders, naheesh and a Hist (§2.1, §3). The interior was never
   emptied by Umbriel: its tribes did not "return", they stayed.
 - **The Empire is absent** since the secession: no Legion, no fleet, no governor, no Company. Imperial *people*

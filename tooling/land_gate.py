@@ -982,7 +982,7 @@ def main(argv=None) -> int:
         ok = step("goods on show at every trader's stand", [_py(), "-m", "tools.places.displays"],
                   "python -m tools.places.displays names each piece: take out what the trader does not sell, or lay "
                   "what they do (place-stock, Goods on show)")
-    if ok and any(p.startswith("newworld/sources/research/") and p.endswith(".json") for p in paths):
+    if ok and any(p.startswith(("newworld/sources/research/", "newworld/sources/styles/place_designs")) for p in paths):
         # the record prose this change wrote: the linter's mechanical bans on new and changed fields only (rows not
         # yet rewritten are listed by --all, never blocking); every other writing rule is a reader agent's
         ok = step("record prose (new and changed fields)", [_py(), "-m", "tools.newworld.prose_lint", "--base", a.base or "HEAD"],
@@ -992,6 +992,11 @@ def main(argv=None) -> int:
         ok = step("sellers' goods (every trader row)", [_py(), "-m", "tools.newworld.seller_lint"],
                   "python -m tools.newworld.seller_lint lists each row: name goods the player can use "
                   "(place-research, step 8)")
+    if ok and any(p in ("newworld/sources/styles/place_designs.jsonl", "tools/newworld/place_designs.py", "tools/newworld/outlines.py",
+                        "newworld/story/data/db/place.jsonl") for p in paths):
+        ok = step("every place designed, no two outlines alike", [_py(), "-m", "tools.newworld.place_designs", "check"],
+                  "python -m tools.newworld.place_designs check lists each pair: change the mass, height or roof line of "
+                  "one (docs/design/province-silhouettes.md, section 7)")
     if ok and any(p.startswith(("newworld/sources/research/", "newworld/sources/styles/", "newworld/sources/wfc/"))
                   for p in paths):
         ok = step("building style in one home, agreeing with every town's look", [_py(), "-m", "tools.newworld.stylesdb", "check"],

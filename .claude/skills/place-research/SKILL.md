@@ -24,7 +24,10 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    px left = 1640 + 40x, top = -1920 - 40(y + 1)): the river or coast, the roads, the neighbours.
 3. Read how it is made before writing a word ([place-source](../place-source/SKILL.md), section 0). Custom from kits:
    what the kits build and can be given (`newworld/places/kits.jsonl`, `docs/design/kits-audit.md`), so the record
-   describes what a kit can make and a silhouette no other place has. A source place the owner allows: what it and its
+   describes what a kit can make and an outline no other place has. The place's design is its row of
+   `newworld/sources/styles/place_designs.jsonl` (`docs/design/province-silhouettes.md`: its fields, what each people
+   builds, what a place in the water can promise, how a design is changed): how it is built, its look and what it is
+   built from are written there and nowhere in the record. A source place the owner allows: what it and its
    alternates hold (`python3 -m tools.newworld.place_card --mined <place>`: buildings, each interior by what it is,
    doors, water, containers) and their rough layout, so the record describes what they can become.
 4. Read its culture (`research/cultures.json`), its region and its kind (`key.json`), and reason from all of them
@@ -33,12 +36,9 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    place follows by extrapolation from the lore, its kind, its culture, its region and its neighbours on the map.
    A neighbouring province may be drawn on with the reason (a wreck out of Morrowind, Cyrodiil, Elsweyr or
    Valenwood). Every extrapolation agrees with the one story and timeline in `story/lore/extrapolation/`.
-   How it builds lives only in `newworld/sources/styles/building_styles.jsonl`, the one home of builds,
-   materials, form, reference and kits; a place reads it through `python -m tools.places style <place>` (its own
-   row, else its kind's, its culture's or its region's). The record's look note is research text (setting,
-   landmarks, the buildings seen) and agrees with that style. Where it does not: if the look is the culture's way
-   (most of its places say it), correct the culture's row, which describes its towns and villages alike; else give
-   the place its own row from the record's words, citing file and line. A culture row never restates one town. A new
+   How it builds is read through `python -m tools.places style <place>`: from its design, else its kind's, its
+   culture's or its region's row in `newworld/sources/styles/building_styles.jsonl`. The notes of the record say what is
+   true of the place (its people, trade, dangers, what is under it) and agree with the design. A new
    culture, region or ruin kind gets its row, grounded as LORE (file and line), OWNER (his words) or EXTRAPOLATED
    (what it rests on: the region's look, its local materials, its neighbours), with the held mods that carry it.
    Who holds it is written twice over: `held_by` in plain words, and `influences` (FORMAT.md, Influences), one row
@@ -52,7 +52,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    present without running anything is `presence`. A camp, an outpost, a ruin or a wreck needs its `governs` row
    alone. What the Xeech-Leel and the Toh-Reel-Ka are at the place (`the_state`) is written by its drafter when the
    place is drafted (place-design, The state here).
-5. Write the record: every field, every aspect FORMAT.md requires (its `source` note among them), and its terrain
+5. Write the record: every field, every aspect FORMAT.md requires (`look` and `source` only for a place without a design), and its terrain
    needs. Every sentence is written to the writing rules (the "Writing" section of `story/design/owner-bar.md` and
    `story/design/text/style-core.md`, read whole first) and passes the linter before it is saved: a town, hall, fort,
    source or place by name never does a person's act or is the doer of a passive (its elders, merchants or wardens
@@ -156,6 +156,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
 2. Build (`python3 -m tools.newworld.build_db`) and check: no note text appears twice across all research files,
    nor the same sentence with only names swapped; the build runs with no place left unresearched;
    `python3 -m tools.newworld.place_danger check`, `python3 -m tools.newworld.travel check`,
+   `python3 -m tools.newworld.place_designs check` (every place designed, no two outlines alike),
    `python3 -m tools.newworld.stylesdb check` (every place resolves to a building style, every town-like look
    agrees with its style, no other source file stores a style's columns) and
    `python3 -m tools.newworld.record_check` (the consistency checker's place rules: population against its tier and, for villages and up, its peers, water words and siting against the

@@ -53,6 +53,7 @@ import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from tools.newworld import place_designs
 from tools.places import variant
 from tools.places.handover import built_check_current, code_only_stale, current_check, main_owes, out_root  # noqa: F401  the draft rule's home
 
@@ -126,6 +127,9 @@ def load(root: Path = REPO, out: Path | None = None) -> dict:
     for r, ev in T["place_source"]:
         ps[r["place_id"]].append(dict(r, _ev=ev))
     ctx["place_source"] = ps
+    designs = place_designs.rows()
+    ctx["kit_built"] = {d["place_id"] for d in designs if d["method"] == "kit"}
+    ctx["designs"] = {d["place_id"]: " ".join(d.get(k) or "" for k in ("environment", "reason", "offers", "role")) for d in designs}
     ctx["source_place"] = {r["id"]: r for r, _ in T["source_place"]}
     ctx["tiers"] = {r["id"]: r for r, _ in T["settlement_tier"]}
     ctx["symbols"] = {r["id"]: r for r, _ in T["symbol"]}
@@ -408,6 +412,8 @@ def check_ground(ctx, R: Report, only=None):
         if only and pid != only:
             continue
         T = texts(ctx, pid)
+        if ctx.get("designs", {}).get(pid):
+            T["design"] = (ctx["designs"][pid], "newworld/sources/styles/place_designs.jsonl")
         # Hist pools are sap (no raster needed): worded as water anywhere, or named where the record never says sap
         says_sap = any(re.search(r"\bsap\b", v, re.I) for v, _ in T.values())
         hard, soft = [], []
@@ -432,7 +438,7 @@ def check_ground(ctx, R: Report, only=None):
             near = min(d[x] for x in grps)
             if near <= lim:
                 continue
-            for a in ("look", "overview", "present", "summary", "gives", "dangers", "economy"):
+            for a in ("look", "design", "overview", "present", "summary", "gives", "dangers", "economy"):
                 v, e = T.get(a, ("", ""))
                 hit = None
                 for s in sentences(v):
@@ -498,6 +504,10 @@ def check_source(ctx, R: Report, only=None):
             continue
         rows = [r for r in ctx["place_source"].get(pid, []) if r["rank"] == 0]
         note, nev = ctx["notes"].get(pid, {}).get("source", ("", ctx["place_ev"][pid]))
+        if pid in ctx.get("kit_built", ()):
+            if rows:
+                R.add("source", "a kit-built place with an allocated source", pid, rows[0]["source_place_id"], rows[0]["_ev"])
+            continue
         if not rows:
             R.add("source", "no allocated source", pid, "no place_source rank 0", ctx["place_ev"][pid])
             continue
@@ -740,6 +750,8 @@ def check_redraft(ctx, R: Report, pid: str, d: dict):
     carries place.json `redraft` {source_id: the allocated source, why}: listed as owed, never failing, until it is
     redrafted; a draft of another source with no such mark, or a mark naming another source, fails."""
     pl, rel = d["place"], d["rel"]
+    if (d["place"].get("source_id") or "").startswith("kit."):
+        return                                       # laid out by a kit: it has no source place to be compared with
     alloc = next((r["source_place_id"] for r in ctx["place_source"].get(pid, []) if r["rank"] == 0), None)
     src, red = pl.get("source_id"), pl.get("redraft")
     if red is not None and not (isinstance(red, dict) and red.get("source_id") and len(red.get("why") or "") >= 20):

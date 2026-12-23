@@ -1,4 +1,5 @@
-"""The prose of the place, region and culture records, listed and linted (newworld/sources/research).
+"""The prose of the place, region and culture records and of the place designs, listed and linted
+(newworld/sources/research, newworld/sources/styles/place_designs.jsonl).
 
     python3 -m tools.newworld.prose_lint --all [--out FILE]     # every prose field, with its hard hits and warnings
     python3 -m tools.newworld.prose_lint --base origin/main      # only fields new or changed since BASE: 1 on a hard hit
@@ -20,6 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RESEARCH = "newworld/sources/research"
+DESIGNS = "newworld/sources/styles/place_designs.jsonl"
+DESIGN_FIELDS = ("tradition", "silhouette", "form", "landmark", "environment", "reason", "offers", "role", "story_needs", "builds")
 LINT = ROOT / ".claude/skills/dialogue-write/lint.py"
 
 
@@ -33,11 +36,18 @@ def _lint():
 def files(root: Path = ROOT) -> list[str]:
     r = root / RESEARCH
     return sorted(str(p.relative_to(root)) for p in [*r.glob("places/*.json"), *r.glob("regions/*.json"),
-                                                     r / "cultures.json"] if p.exists())
+                                                     r / "cultures.json", root / DESIGNS] if p.exists())
+
+
+def read(path: str, text: str) -> dict:
+    """A research file as it stands; the designs' lines as records."""
+    return {"records": [json.loads(ln) for ln in text.splitlines() if ln.strip()]} if path.endswith(".jsonl") else json.loads(text)
 
 
 def fields(path: str, doc: dict) -> list[tuple[str, str]]:
-    """Every prose field of one research file, as (key, text)."""
+    """Every prose field of one research file, or of the designs, as (key, text)."""
+    if path == DESIGNS:
+        return [(f"{path}|{d['place_id']}|{k}", d[k]) for d in doc["records"] for k in DESIGN_FIELDS if d.get(k)]
     out = []
     for rec in doc.get("records", []):
         rid = rec.get("id", "?")
@@ -59,7 +69,7 @@ def fields(path: str, doc: dict) -> list[tuple[str, str]]:
 
 
 def all_fields(root: Path = ROOT) -> dict[str, str]:
-    return {k: t for p in files(root) for k, t in fields(p, json.loads((root / p).read_text()))}
+    return {k: t for p in files(root) for k, t in fields(p, read(p, (root / p).read_text()))}
 
 
 def base_fields(base: str) -> dict[str, str]:
@@ -67,7 +77,7 @@ def base_fields(base: str) -> dict[str, str]:
     for p in files():
         r = subprocess.run(["git", "-C", str(ROOT), "show", f"{base}:{p}"], capture_output=True, text=True)
         if r.returncode == 0:
-            out.update(dict(fields(p, json.loads(r.stdout))))
+            out.update(dict(fields(p, read(p, r.stdout))))
     return out
 
 

@@ -410,7 +410,7 @@ class World:
     def source_text(self, pid: str) -> tuple[str, list[str]]:
         rows = self.place_sources.get(pid, [])
         if not rows:
-            return f"What it will be built from: {SILENT}.", []
+            return "", []
         main = [r for r in rows if r["rank"] == 0]
         alts = [r for r in rows if r["rank"] > 0]
         out, cites = [], []
@@ -761,7 +761,7 @@ def place_section(W: World, pid: str) -> list[str]:
     L += [quote(W, n, ("overview", "present", "people", "history"), f"place_note:{pid}"), ""]
     L += [quote(W, n, ("look", "economy", "faith"), f"place_note:{pid}"), ""]
     if n.get("source"):
-        L += ["Built from: " + quote(W, n, ("source",), f"place_note:{pid}"), ""]
+        L += [("" if n["source"].startswith("Built custom") else "Built from: ") + quote(W, n, ("source",), f"place_note:{pid}"), ""]
     # promises
     gs = W.gives[pid]
     if gs:

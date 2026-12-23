@@ -1,8 +1,9 @@
 """How the new world builds, into its database (table building_style; schema.sql) and read back for one place.
 
 Source (committed, the single truth): `newworld/sources/styles/building_styles.jsonl`, one row a line, keyed by
-exactly one of culture_id, region_id, place_kind_id or place_id. A place's style is resolved, first to last, from:
-its own row (only where its record or a ruling says so), its kind's (ruins, wrecks, caves: the builders are long gone),
+exactly one of culture_id, region_id, place_kind_id or place_id, and, for each place with a whole design of its own,
+`newworld/sources/styles/place_designs.jsonl` (tools/newworld/place_designs.py). A place's style is resolved, first to
+last, from: its own row (its design, or a row of its own where a ruling says so), its kind's (ruins, wrecks, caves: the builders are long gone),
 its culture's, then its region's. Every region and every culture has a row, so every place resolves.
 
     python3 -m tools.newworld.stylesdb load            # rewrite the table alone (build_db does it with the rest)
@@ -24,6 +25,7 @@ from pathlib import Path
 
 from tools.argonia_world import db
 from tools.newworld import frame as f
+from tools.newworld import place_designs
 
 STYLES = f.ROOT / "sources" / "styles" / "building_styles.jsonl"
 DEPENDENCIES = f.ROOT.parent / "mods" / "dependencies.json"
@@ -54,9 +56,12 @@ STRUCTURED = {"builds", "materials", "form", "kits"}
 
 
 def rows(path: Path = STYLES) -> list[dict]:
+    """The style rows, each designed place's among them (from the place_designs.jsonl beside the table)."""
     if not path.exists():
         return []
-    return [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    own = [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    designs = place_designs.rows(path.with_name(place_designs.DESIGNS.name))
+    return own + [place_designs.style_row(d) for d in designs if d["method"] in place_designs.OURS]
 
 
 def load(w, path: Path = STYLES) -> None:
@@ -111,6 +116,7 @@ def check(w=None, styles: list[dict] | None = None) -> list[str]:
     w = w or db.open(f.ROOT)
     styles = rows() if styles is None else styles
     idx, errs = index(styles), []
+    errs += [f"{i}: {n} style rows; a designed place's row is its design alone" for i, n in Counter(r["id"] for r in styles).items() if n > 1]
     held = held_mods()
     for r in styles:
         if sum(1 for k in KEYS if r.get(k)) != 1:
@@ -154,6 +160,8 @@ def looks(path: Path = RECORDS) -> dict[str, str]:
             for n in r.get("notes", []):
                 if n.get("aspect") == "look":
                     out[r["id"]] = n["text"]
+    if path == RECORDS:
+        out |= {d["place_id"]: place_designs.look(d) for d in place_designs.rows() if d["method"] in place_designs.OURS}
     return out
 
 
@@ -174,7 +182,7 @@ def second_copies(root: Path = SOURCES) -> list[str]:
             return len(STRUCTURED & set(o)) >= 2 or any(has(v) for v in o.values())
         return isinstance(o, list) and any(has(v) for v in o)
     for fp in sorted(list(root.rglob("*.json")) + list(root.rglob("*.jsonl"))):
-        if fp.resolve() == STYLES.resolve():
+        if fp.resolve() in (STYLES.resolve(), place_designs.DESIGNS.resolve()):
             continue
         try:
             txt = fp.read_text(encoding="utf-8")

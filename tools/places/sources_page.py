@@ -59,6 +59,7 @@ def main(argv: list[str]) -> int:
     by = defaultdict(dict)
     for r in match:
         by[r["place_id"]][r["rank"]] = r
+    places = {p: r for p, r in places.items() if p in by}          # a kit-built place takes no source
     a0 = [by[p][0] for p in places]
     imp = {p: places[p]["importance"] for p in places}
     out = []

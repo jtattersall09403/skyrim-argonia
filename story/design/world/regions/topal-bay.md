@@ -42,9 +42,9 @@ A fort, about 80 m across, sited on coast, of The Warden Marches. In 4E 201 it i
 
 A small stone fort at the mouth of Topal Bay near Soulrest, one of the '-moth' forts. <!-- place_note:fort-shellmoth/overview --> Eight soldiers log shipping and collect tolls; they co-operate with Soulrest's merchant council. <!-- place_note:fort-shellmoth/present --> Argonian soldiers of Archein descent garrison the fort, with a Khajiit pilot. <!-- place_note:fort-shellmoth/people --> The Legion built it to guard the harbour approach to Soulrest. Its Imperial garrison left at the secession, and since then Archein families have garrisoned it in the Archwardens' name. <!-- place_note:fort-shellmoth/history -->
 
-Grey stone walls on the shore, a signal tower and a sea-gate. <!-- place_note:fort-shellmoth/look --> The garrison collects tolls and runs a ferry for its own needs. <!-- place_note:fort-shellmoth/economy --> The soldiers honour Sithis and tend a small shrine to the Nine. <!-- place_note:fort-shellmoth/faith -->
+Shellmoth is a low wall across the water on three arches, with an iron gate hanging in the middle one and a tower at the landward end. The fort is the wall: barracks, forge and bunks are rooms inside its thickness, and the garrison lives in a corridor over the sea. Shellfish have covered the arches to a man's height above the water, so the bottom half of the fort is white and the top half grey. <!-- place_note:fort-shellmoth/look --> The garrison collects tolls and runs a ferry for its own needs. <!-- place_note:fort-shellmoth/economy --> The soldiers honour Sithis and tend a small shrine to the Nine. <!-- place_note:fort-shellmoth/faith -->
 
-Built from: Its main source, Whiterun Watchtower (Skyrim), is a small fort with twenty people and no interior. Its Nordic pieces are replaced, but its walls and tower are used. The barracks, the quartermaster's store and the forge room come from the two keep interiors of Cracked Tusk (Skyrim), a fort of Imperial pieces. The dock pieces for the landing are from Forth Isle (Journey to Baan Malur). Still to add: the signal tower, the sea-gate and the shrine to the Nine. <!-- place_note:fort-shellmoth/source -->
+Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:fort-shellmoth/source -->
 
 It promises the player: Blacksmith trader: the garrison quartermaster: arrows, steel weapons and armour; Forge: the fort's forge and anvil; Free bed: a barracks bunk; Skill trainer: Journeyman Heavy Armor trainer, the fort sergeant. <!-- place_give:fort-shellmoth/0; place_give:fort-shellmoth/1; place_give:fort-shellmoth/2; place_give:fort-shellmoth/3 -->
 
@@ -52,7 +52,6 @@ Law: foreign law, with cells at Fort Shellmoth. It meets a visitor as friendly (
 
 The nearest stop is the boat stop at Soulrest, 210 m away across the marsh on foot. Roads run from it to Acra-Tiin (cart road, 840 m south-east), Redbank Quarry (cart road, 1.6 km east), Chasepoint (cart road, 1.7 km east), Redgum Camp (cart road, 1.7 km east), Blackdrift (cart road, 1.9 km east) and Mistwatch (track, 2.0 km south-east). <!-- travel_approach:fort-shellmoth; road_node:place=fort-shellmoth -->
 
-It is to be built from Whiterun Watchtower in Skyrim.esm (a fort: 48 buildings, 0 interiors, 20 residents, 3 hostile, about 101 m across). The source reads: "Whiterun Watchtower: a fort built in imperial and nordic style with ruin, mine, camp pieces. 20 people live there, 3 hostile. By water." Similar sources: Forth Isle (fort, 24 buildings, 1 interior), Cracked Tusk (fort, 254 buildings, 2 interiors) and Kintyra's Wall (fort, 16 buildings, 0 interiors). <!-- place_source:fort-shellmoth/0; source_place:skyrim.marker.whiterunwatchtowermapmarker; place_source:fort-shellmoth/1; place_source:fort-shellmoth/2; place_source:fort-shellmoth/3 -->
 
 ### The Grey Heron
 
@@ -60,9 +59,9 @@ A shipwreck, about 60 m across, sited on seabed, whose culture the data does not
 
 The Grey Heron is a Leyawiin merchantman that sank off Gideon's estuary and now lies on the floor of Topal Bay. <!-- place_note:shipwreck-m30-m91/overview --> Olvani's divers have worked the wreck and hauled up the wine casks and iron bars they could reach. Part of the cargo is still in the hold, behind beams too heavy to shift. <!-- place_note:shipwreck-m30-m91/present --> It is uninhabited. Two of Olvani's divers come out by punt, and the fishers mark the spot with a float. <!-- place_note:shipwreck-m30-m91/people --> The Grey Heron carried wine and iron across Topal Bay from Leyawiin to Gideon in the last years of Imperial shipping before the secession. It struck the sand-bar off the estuary in a gale and went down with most of its cargo. <!-- place_note:shipwreck-m30-m91/history -->
 
-A broken hull lies on the sand under green water, its ribs hung with weed and its stern post still standing. Small fish move among the beams. <!-- place_note:shipwreck-m30-m91/look --> Cyrodiilic wine casks and iron bars still lie in the ship's hold, and the divers have brought up a few. <!-- place_note:shipwreck-m30-m91/economy --> A Nibenese sailor's Dibella charm of shell and copper is tied to the stern post, where the last of the crew left it. <!-- place_note:shipwreck-m30-m91/faith -->
+The Grey Heron is a low broken hull on white sand. Only a stern post stands, curved and thin, with a heron's head. The merchantman opened along her keel and sank low. Her stern cabin and one hold still have air in them behind fallen beams, and the rest of her cargo lies in the sand between the two halves in the order in which it was loaded. The wine casks have not burst. <!-- place_note:shipwreck-m30-m91/look --> Cyrodiilic wine casks and iron bars still lie in the ship's hold, and the divers have brought up a few. <!-- place_note:shipwreck-m30-m91/economy --> A Nibenese sailor's Dibella charm of shell and copper is tied to the stern post, where the last of the crew left it. <!-- place_note:shipwreck-m30-m91/faith -->
 
-Built from: Its main source, Wreck of the Winter Sparrow (Wyrmstooth), is a bare wreck of nineteen ship pieces with no interior, and its broken hull and ribs are used. Icerunner (Skyrim) is a larger wreck of 214 ship pieces with a ship's hold interior, which serves as the hold and the stern cabin; its Nordic ship pieces are replaced. Still to add: the weed on the ribs, the stern post with the Dibella charm, the casks, the iron bars and the captain's chest. <!-- place_note:shipwreck-m30-m91/source -->
+Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-m30-m91/source -->
 
 It promises the player: Dangerous wildlife: slaughterfish in the hold; Lesser treasure: Cyrodiilic wine casks and iron ingots in the hold (x3); Fish and clams: clams on the sand round the hull. <!-- place_give:shipwreck-m30-m91/0; place_give:shipwreck-m30-m91/1; place_give:shipwreck-m30-m91/2 -->
 
@@ -70,7 +69,6 @@ Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever
 
 The nearest stop is the boat stop at Olvani, 210 m away by diving. <!-- travel_approach:shipwreck-m30-m91 -->
 
-It is to be built from Wreck of the Winter Sparrow in Wyrmstooth.esp (a shipwreck: 1 building, 0 interiors, 1 resident, 1 hostile, about 0 m across). The source reads: "Wreck of the Winter Sparrow: a shipwreck with ship, ruin pieces. 1 people live there, 1 hostile. By water." Similar sources: Icerunner (shipwreck, 25 buildings, 2 interiors), Wreck of the Serpent's Wake (shipwreck, 2 buildings, 0 interiors) and Winter War (shipwreck, 11 buildings, 0 interiors). <!-- place_source:shipwreck-m30-m91/0; source_place:wyrmstooth.marker.wreck-of-the-winter-sparrow; place_source:shipwreck-m30-m91/1; place_source:shipwreck-m30-m91/2; place_source:shipwreck-m30-m91/3 -->
 
 ## What ranges it
 

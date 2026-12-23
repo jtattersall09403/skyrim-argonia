@@ -4,8 +4,9 @@ This page is the plot of the Dunmer necromancers of Thorn. It was written on 202
 [the factions overhaul](../../../../docs/phases/nw-05c-factions-overhaul.md), under the name the
 Rothalen house, and revised on 2026-11-17 to the name the owner chose (#74) and to his story explorer notes on the
 other lines. Its rival's plot is [the Sisei-Xul](sisei-xul.md). The two pages tell one war from its two sides. Every
-quest is set in a place whose record and source place give what it needs. Each thing a quest asks of a place is marked in brackets with the source place that gives it and how we know: what that source place's buildings, interiors and placed pieces
-really are, and which pieces are added to it because the source has none. Everything is inside the quest ceiling
+quest is set in a place whose record and design give what it needs. Each thing a quest asks of a place is marked in
+brackets with the part of the place's design that gives it and how we know: what the design builds, and which pieces
+are added to it because the design has none. Everything is inside the quest ceiling
 ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the additions listed in section 9.
 
 **Words.** *House Cardruhn*: a Dunmer trading family of Thorn, and the necromancers who run it. *Cardruhn* is
@@ -148,9 +149,8 @@ boat stop, from Arorha's or Inoja's, or from the rootworm at Aroxhu or Helstrom;
 **1. The Demonstration** (Thorn, the grassland border city; Coldbrine Mine, a rock-salt working south-west of it).
 Ervyn watches the player cast and sends them to Coldbrine, a short walk south-west of Thorn, to the brine-pool hollow
 behind the mine. Neeja waits there by a hole in the rock that the old giant mudcrab dug into the far end of the walled
-gallery (Coldbrine's older shaft takes its interior from Whistling Mine in Skyrim, a mine by water whose one interior
-is timbered galleries, and the walled gallery is that interior's far end; Whistling Mine has no second way in, so the
-hole is one door added in the rock of the hollow, built from the mine's own cave pieces). She speaks first and tells
+gallery (the design has two shafts cut in rock salt, a headframe and a long pan-house; the
+hole is one door added in the rock of the hollow). She speaks first and tells
 the player what the house is in a few plain words. A digger of the house went in and raised the salt-kept dead of the
 walled gallery and lost them, and they killed him. Neeja teaches Command Lesser Undead (Magic Expanded). The dead are
 loose in the gallery (King of the Murkmire's Argonian skeletons, under our name), with the giant mudcrab, unless the
@@ -166,9 +166,9 @@ guard at Fort Thornmoth lets the house's cart through untouched every few days (
 the sergeant has found out a warden of his own taking pay to let boats through, and means to report both men to Fort
 Thornmoth. (Bramman's Brethren pay that warden in their 8, The Hollow Tide Run.) Neeja teaches Conjure Flame Atronach.
 The sergeant stands at the toll bar on the ditch road, where crocodiles and giant snakes hunt the ditch (Curse of
-Cipactli's). His report lies in a chest in the watch's blockhouse (none of Marshgate Watch's sources has a blockhouse
-or any interior, so the blockhouse is a small interior added from Black Marsh & Valenwood's Imperial stone and timber
-pieces, as the record lists). The player kills him there with a conjured atronach, or picks the chest (an easy lock)
+Cipactli's). His report lies in a chest in the watch's blockhouse
+(the design has a square blockhouse on a mud-brick plinth with its bunks below and the watch floor under the tank).
+The player kills him there with a conjured atronach, or picks the chest (an easy lock)
 and takes the report, or pays him 300 gold of their own to tear it up. If the Brethren's 8 has already killed the
 watch, the report still lies in the chest, and the player takes it. *Leads on:* Ervyn pays the player 150 gold, and
 300 more if they paid the sergeant. He gives them a buyer's errand, the house's relic trade at its plainest: Kornakim,
@@ -176,10 +176,9 @@ a Velothi watch-hold a walk south-east down the bight.
 
 **3. The Fire-Stone** (Kornakim, a ruined Velothi watch-hold on Hatandros Bight). Neeja teaches Soul Trap. A brazier
 at the top of Kornakim's tower holds a spell-lit fire that has never gone out, because a soul is bound in its
-fire-stone (a Skyrim black soul gem mesh under our name). Ervyn wants the stone (Kornakim's main source, Frossel in
-Dragonborn, is a Dunmer and Nordic ruin whose one interior is an ice cave, so the inner hall is taken from Fort
-Blacklight's bulwark in Journey to Baan Malur, Dunmer brick halls and tower walls with a stair; the shrine niches,
-the broken tower and the brazier are added). Household ghosts walk the inner hall, and the
+fire-stone (a Skyrim black soul gem mesh under our name). Ervyn wants the stone (the design has a chain of low round
+rooms, a curved broken tower, and the inner hall with the ancestors' niches beside the
+courtyard at the tower's foot; the brazier is added). Household ghosts walk the inner hall, and the
 watch-captain's ghost stands on the tower stair (Velothi ghosts, section 9; the captain is the record's boss). The
 journal says the player may fight the ghosts or sneak past them. On the stair they kill the captain's ghost with Soul
 Trap on him, so that his soul goes into their gem, and take the fire-stone from the brazier. A hole in the courtyard
@@ -192,16 +191,15 @@ the Argonian dead of Tazhul.
 
 **4. The Pulled Stakes** (Tazhul, a Root-Folk egg station west of Inoja; Joxhi, a clay-diggers' village north of
 Inoja). Inoja's boat stop is a walk east of Tazhul. Tazhul's dead are staked along its trap-line path (the stakes are
-a stand-in, Curse of Cipactli's carved Xanmeer post under our name; Tazhul's main source, a small Argonian camp of
-huts and posts near Loreisian in King of the Murkmire, has no interior, so the path is open ground and its trap line
-is added), and the stakes belong to Tazhul, and its Root-Folk hunters attack anyone they see pulling one. Neeja teaches
-Conjure Ghost (Conjuration 35, Magic Expanded). The journal says "pull three stakes on the trap-line path" and that
-the player may fight the hunters or go quietly. The player sends a ghost through the reeds to draw the hunters off, or
+a stand-in, Curse of Cipactli's carved Xanmeer post under our name; the design has the lodges under the roots and
+the trap-line path running north from them), and the stakes belong to Tazhul, and its Root-Folk hunters attack
+anyone they see pulling one. Neeja teaches Conjure Ghost (Conjuration 35, Magic Expanded). The journal says "pull
+three stakes on the trap-line path" and that the player may fight the hunters or go quietly. The player sends a
+ghost through the reeds to draw the hunters off, or
 fights them. They pull three stakes, and the bog blights that rise from the graves (Curse of Cipactli's bog blight)
 they fight or leave. The house's diggers come for the bodies after. The stakes go to the house's store, the buried
-Ayleid hall at Joxhi that the village's diggers broke into and will not go back down (Joxhi's source is Root Whisper
-Village in King of the Murkmire, which has Ayleid ruin pieces and an Ayleid hall interior, Vakka Bok, a hall of carved
-stone walls, balconies and busts that serves as the buried hall). This quest shuts the Sisei-Xul's door to the player.
+Ayleid hall at Joxhi that the village's diggers broke into and will not go back down (the design has houses dug into
+the ledges of an open clay pit). This quest shuts the Sisei-Xul's door to the player.
 *Leads on:* in the buried hall, the house's man pays the player 200 gold and says Ervyn wants them for an ancestor's
 urn.
 
@@ -211,9 +209,9 @@ our name). The lord's ghost and the ghosts of his halls strike with frost, as Sk
 player a ring of Resist Frost to break at the arcane enchanter of the Conclave of the One in Thorn, which teaches them
 the enchantment (Enchanting; Thorn's own source has only a ship interior, so the Conclave of the One is an interior
 added from Imperial and Dunmer pieces, as Thorn's record lists). The player enchants their own armour against frost.
-Bala Karag is a walk south of Thorn and across the stone causeway to the rock (Bala Karag's main source, Fort Dulan
-in Journey to Baan Malur, is a Velothi fort by the water, so the rock and its stone causeway are added, as the record
-lists). The lord's ghost carries the key to the lowest hall, behind a barred door, where knee-deep water has trapped
+Bala Karag is a walk south of Thorn and across the stone causeway to the rock (the design has a rising basalt
+causeway-hold on a rocky island, ending in a broken tower). The lord's ghost carries the key to the lowest hall,
+behind a barred door, where knee-deep water has trapped
 slaughterfish (Fort Dulan's one interior of Velothi halls, pillared rooms and barred cells serves as the upper halls
 and the lowest hall, with the barred door and the knee-deep still water added).
 (Runaways hide in the upper halls in the Chainbreakers' line, and the lord's chest is their reward too.) The player
@@ -223,10 +221,9 @@ the slaughterfish to the chest that holds the urn. *Leads on:* Ervyn sells the u
 wants. Tsonac is a boat ride up the river from Thorn.
 
 **6. The Mason's Stone** (Tsonac, the Stone-Sleepers' terraced city; Tselan, a stone hamlet west of it). The quarry
-gang at Tselan has broken into a sealed Velothi chamber, and a welkynd stone is set in its wall (Tselan's sources have
-no interior but the elder's hut, so the chamber is a small interior added from the Velothi tomb pieces of Redeyn
-Ancestral Tomb in Journey to Baan Malur; Skyrim's welkynd stone sits in an Ayleid welkynd holder from Black Marsh &
-Valenwood, added in the chamber). Akeeta-Sul of the Sisei-Xul has come from Tsonac to seal it, and stands at its door
+gang at Tselan has broken into a sealed Velothi chamber, and a welkynd stone is set in its wall (the chamber is an
+added interior of Velothi corridors, altars, ash pits and bones; Skyrim's welkynd stone sits in an Ayleid welkynd
+holder added in the chamber). Akeeta-Sul of the Sisei-Xul has come from Tsonac to seal it, and stands at its door
 with two quarrymen. Tselan is a walk west of Tsonac along the river. Dalvela teaches Paralysis Rune (Magic Expanded).
 The player gets in by laying the rune in the minder's path and passing her while she is held, or by killing her and
 the quarrymen. Inside, the chamber's skeletons are up (Skyrim's skeletons). The player takes the stone.
@@ -256,15 +253,14 @@ of Thorn.
 
 **8. Below the Spider** (Ovezza, a ruined Velothi town on the bay). Ovezza's ghosts walk the market square and
 slaughterfish swim in the water over the drowned quay. Behind the market, the key opens the cellar door with Mephala's
-spider carved on it (Ovezza's cellar is Raven Rock's Ulen Ancestral Tomb in Dragonborn, a small Dunmer tomb of
-Redoran halls, ash pits and burial urns that serves as the barred cellar and the house's hall, behind a door whose
-spider carving is added). Inside is the house's hall, where the bound dead stand in rows and let a member pass. The wraith that guards
-the inner door (the record's boss, a Velothi ghost) has slipped its binding and killed two of the house. Dalvela
-teaches Sun Fire (Dawnguard's), a spell against the undead that a necromancer turns on a rival's dead. The player puts
-the wraith down with it, or with fire and blade. In the inner room Morvayn waits. He takes the log from the player,
-reads his own name in it and says it will go into the fire. He tells the player plainly what he did when he was young,
-and why he thinks the dead owe the living nothing. *Leads on:* Morvayn gives the player Neeja's errand: an urn from
-the Sisei-Xul's hall in Helstrom. Neeja will meet them at Hiss-Bank Camp with the house's boat.
+spider carved on it (the design has the cellar door carved with a spider, barred from inside, with the Cardruhn hall
+below it). Inside is the house's hall, where the bound dead stand in rows and let a member pass. The wraith that
+guards the inner door (the record's boss, a Velothi ghost) has slipped its binding and killed two of the house.
+Dalvela teaches Sun Fire (Dawnguard's), a spell against the undead that a necromancer turns on a rival's dead. The
+player puts the wraith down with it, or with fire and blade. In the inner room Morvayn waits. He takes the log from
+the player, reads his own name in it and says it will go into the fire. He tells the player plainly what he did when
+he was young, and why he thinks the dead owe the living nothing. *Leads on:* Morvayn gives the player Neeja's
+errand: an urn from the Sisei-Xul's hall in Helstrom. Neeja will meet them at Hiss-Bank Camp with the house's boat.
 
 **9. The Urn** (Helstrom, the interior capital; Hiss-Bank Camp, a Naga camp on the western river bank). Neeja teaches
 Necromantic Healing, which heals the player's thralls. Helstrom is a rootworm ride from Aroxhu. This quest brings the
@@ -278,8 +274,8 @@ line's first choice, and the player meets it in this order.
   takes the urn unseen and picks the case (Sneak, Lockpicking), or walks in with a thrall and fights. A fight or a
   seen theft gives the player a bounty in Helstrom, which they can pay at the levy's post, so the city stays open to
   them.
-- *At Hiss-Bank Camp*, a walk west along the river bank (Hiss-Bank's main source is Brucas Leap Redoubt in Skyrim, a
-  Forsworn camp of cave and mine pieces, and the landing and the house's boat, a Skyrim rowboat, are added), the
+- *At Hiss-Bank Camp*, a walk west along the river bank (the design has a
+  landing on the river bank at the foot of the arch, where the house's boat ties up), the
   house's hired Naga let a member pass. Neeja waits at the landing by the house's boat, and speaks first. The urn
   holds her grandfather, Keel-Vaxa, who sold Morvayn the Owings of forty of his own people and was bound by the First
   Grave-Singer herself. She asks the player to let her break it.
@@ -296,9 +292,8 @@ for a quiet errand that Dalvela must not hear of.
 **10. The Steward's Ring** (Virtluush, a ruined Velothi river-fort inland of the bight). Ervyn wants the ring of the
 lord's house that the steward's ghost still wears. He says it is for a buyer. Virtluush is a walk north of Arorha's
 boat stop. Dalvela has bound that ghost as a guard for her own store, and an apprentice of hers tends it with her
-raised dead (Virtluush's main source, Thirsk in Dragonborn, carries camp and farm pieces and seven living people that
-a haunted ruin does not need, so its halls come from Raven Rock's Morvayn Ancestral Tomb in Dragonborn, a small
-Dunmer tomb whose Redoran halls serve as the lower halls and the vault; the steward's ghost is the record's boss). A Sarpa lookout (King of
+raised dead (the design has three nested stone courts round a tower that
+stands over a cistern of dark water; the steward's ghost is the record's boss). A Sarpa lookout (King of
 the Murkmire's raider, as the ecology binds the Sarpa) shoots at anyone on the reed-path. The journal says the player
 may shoot the lookout or pass him by stealth. Inside, the cistern is a water-filled hall that the player swims across
 to reach the lower halls (the tomb has no flooded hall, so the cistern is a still water plane added in one of its
@@ -317,8 +312,8 @@ order first.
 **11. The Night at Ixu-Maan** (Ixu-Maan, the wardens' post south of Helstrom, the last lamp before the heart of the marsh). Dalvela teaches Command Greater
 Undead (Conjuration 75, Magic Expanded). Ixu-Maan is a walk south of Helstrom. The house's Naga from Salt-Tooth Camp
 (Curse of Cipactli's Naga) and Dalvela's dead go into the order's grave-ground with the player, placed beside them.
-Okan-Zeel and two grave-singers stand at the clay nest-pit (Ixu-Maan's source is a Nordic and Dwemer homestead with
-one watch-hut interior and no nest-pit, so the clay nest-pit is added, as the record lists). The player leads the
+Okan-Zeel and two grave-singers stand at the clay nest-pit (the design has the clay nest-pit between the
+second and third rings of stakes). The player leads the
 raid. They raise the grave-singers who fall against the order, fight beside the Naga, and kill the First Grave-Singer.
 With her dead the order is beaten. Its grave-singers leave the hall at Helstrom and its teachers stop teaching. *Leads
 on:* Morvayn makes the player a Bone-Master. The same night he falls in the hall under the well and cannot rise.
@@ -332,10 +327,9 @@ house's last choice, and the player meets it in this order.
   guard the dead that wait there for the ship. The journal marks both the ship and Kharraluhl.
 2. At Thorn's quay, Ervyn stands by the ship and asks the player to kill Dalvela instead. With her, he says, the house
   is a war that will bring the Vicecanon and Morrowind down on it; with him it is a trade that pays everyone.
-3. The player chooses by whom they kill. Kharraluhl is a walk west of Thorn. Its upper walls are Dalvela's diggers'
-  camp and bound dead stand in rows in its lower halls (Kharraluhl's main source is Sathil in Solstheim Expand, a
-  ruined Dunmer town of 327 buildings whose interiors include Sathil Manor and Sathil Ancestral Tomb, which serve as
-  the lower halls and the household shrine). The player fights through her diggers and her dead to her at the
+3. The player chooses by whom they kill. Kharraluhl is a walk west of Thorn. Its upper walls are Dalvela's
+  diggers' camp and bound dead stand in rows in its lower halls (the design has shell-roofed stone houses reduced to
+  their ribs round a plaza). The player fights through her diggers and her dead to her at the
   household shrine. Or they go aboard the *Saltrice Queen* (Thorn's main source, Thorn in Black Marsh North, has one
   interior, a ship with a hold of barrels, a strongbox and an apothecary's satchel, which serves as her, and the
   master lock on its door is added) and fight past Ervyn's crew of three to him.
@@ -345,10 +339,10 @@ house's last choice, and the player meets it in this order.
 stop.
 
 **13. The Old Master** (Kaochalit, a ruined Velothi settlement on the mesa south of Tsonac). The herbalist of the
-outer tomb lets a member through (Kaochalit's source has only one interior, so the outer tomb with the herbalist's
-bench is a small interior added from Redoran tomb pieces). Morvayn has raised a priestess of Mephala to guard the hall
-under the well, and he waits there (Kaochalit's lower halls are Raven Rock's Temple Ancestral Tomb in Dragonborn, a
-Dunmer tomb of Redoran halls, ash pits and burial urns with the hall under the well at its far end; the priestess is
+outer tomb lets a member through (the design has the outer tomb as the one house that keeps its roof, with the
+herbalist in it). Morvayn has raised a priestess of Mephala to guard the hall
+under the well, and he waits there (the design has the stair under the well-house going down to Velothi tomb halls,
+with the hall under the well at their end; the priestess is
 the record's boss, a Velothi ghost). He tells the player he chose them as heir the night they brought him
 his log, and that he will raise an heir he cannot trust rather than leave none. The player fights the priestess, then
 Morvayn, who raises the fallen again and again until he dies (his combat spells, Skyrim's reanimation). With him dead,

@@ -46,7 +46,7 @@ def test_every_place_says_what_it_promises_is_built_from_and_whether_built(made)
         text = (out / "regions" / f"{p['region_id']}.md").read_text()
         sec = text.split(f"<!-- place:{p['id']} -->", 1)[1].split("\n### ", 1)[0]
         assert "It promises the player" in sec, p["id"]
-        assert "to be built from" in sec or "will be built from" in sec, p["id"]
+        assert re.search(r"(to|will) be built from|Built custom from the kits? ", sec), p["id"]
 
 
 def test_every_cited_place_note_exists(made):

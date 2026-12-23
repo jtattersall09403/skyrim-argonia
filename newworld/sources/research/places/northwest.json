@@ -150,25 +150,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A city on a mountainside: Dunmer ornate stone, stone roads, light posts and long wooden bridges over ravines, with large Argonian mud huts on the mounds between and a waterfall running down through the old Ayleid compound.",
-     "tier": "CANON_EXPLICIT",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Stormhold",
-       "locator": "Lore:Stormhold",
-       "url": "https://en.uesp.net/wiki/Lore:Stormhold",
-       "section": "Layout & Geography"
-      },
-      {
-       "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Inside the walls it is safe; guards see to order there. Outside the gate lie crocodile-infested ravines and sunken marsh. Below the city, outlaws use the Silyanorn tunnels and a sunken Ayleid ruin as a refuge.",
      "tier": "CANON_EXPLICIT",
@@ -206,17 +187,6 @@
        "kind": "extrapolation",
        "title": "settlement-register.md",
        "locator": "story/lore/extrapolation/settlement-register.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Markarth (Skyrim), is a stone city on a mountainside with a waterfall, thirty interiors and a mine beneath, and is the closest match in size and shape. Its Dwemer and Nordic pieces are replaced with Dunmer stone, Argonian mud huts and white Ayleid stone. Its temple and halls serve as the Vicecanons' hall and the trading halls, and its mine and Nchuand-Zel serve as the Silyanorn tunnels and crystal galleries. Lilmoth (King of the Murkmire) lends Argonian huts and a dock for the west quarter and the quay. Still to add: the Hist tree in its pond ringed by pillars, the sunken Ayleid well-room under the tunnels and the customs office.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -834,27 +804,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A squat grey Imperial stone fort with a gate, a yard and a watch-tower. Moss grows on the walls. The old Imperial relief is still over the gate. A wooden jetty and toll-bar stand on the road outside.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Fort Willowmoth beside Stormhold on the border road east",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "'-moth' Legion fort names and the Xeech-Leel's frontier screen (cultures.json crimson-red)"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The garrison guards the post. Outside the gate there are wild animals by the road and the odd thief.",
      "tier": "EXTRAPOLATED",
@@ -893,17 +842,6 @@
        "kind": "extrapolation",
        "title": "argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Dawnguard Valley01 (Dawnguard), gives the fort's walls, yard and tower on the riverbank, a layout of the right size; its Nordic and Dwemer pieces are replaced with Imperial stone. Its cave and hall interiors are left out, and the interiors are built from the pool. The keep hall of Cracked Tusk (Skyrim) serves as the barracks and the captain's hall, and its vault of barred gates serves as the fort's cellar, with its orc pieces swapped for Imperial stone. Still to add: the moss on the walls, the Imperial relief over the gate, the toll-bar and the timber jetty on the road outside.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1120,32 +1058,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Low stone-footed houses with mud-plaster walls and reed roofs on raised platforms; stone causeways between the mounds and drying frames in the yards.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Surkina and Tenmal in the stone-causeway country south-east of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "stone-grey culture: farmsteads and villages in the Stormhold manner"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Wildlife on the causeway; crocodiles lie in the drowned stretch and take the odd goat.",
      "tier": "EXTRAPOLATED",
@@ -1194,17 +1106,6 @@
       {
        "kind": "reasoning",
        "title": "stone-grey culture: farmsteads and villages in the Stormhold manner"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Left Hand Mine (Skyrim), gives the village layout of the right size with its interiors for the homes; its mine pieces and Nordic, Dwemer and Imperial pieces are replaced. The Argonian houses come from the pool. Seekhat Yol (King of the Murkmire) lends its houses, whose interiors serve as the headman's house and the farm wife's kitchen, and Dres village (Black Marsh North) gives the Dunmer stone-footed houses. Still to add: the raised mounds, the stone causeway with its drowned lower stretch, the saltrice paddies, the drying frames and the Hist-shoot shrine at the causeway head.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1406,32 +1307,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Stone-footed stilt houses along the bank, a landing of timber stages, a long wayhouse with a stone chimney.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Surkina and Tenmal in the stone-causeway country south-east of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "stone-grey culture: farmsteads and villages in the Stormhold manner"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Wildlife threatens travellers on the river road east of Stormhold, and the crystal pits above the village are worse, with rockfall traps and the wildlife in the old workings.",
      "tier": "EXTRAPOLATED",
@@ -1480,17 +1355,6 @@
       {
        "kind": "reasoning",
        "title": "stone-grey culture: farmsteads and villages in the Stormhold manner"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Stendarr's Outpost (Wyrmstooth), gives a small riverside hamlet layout with one interior as the wayhouse; its Nordic pieces are replaced. The place is built from the pool for the rest. Seekhat Yol (King of the Murkmire), a riverside Argonian village with a dock, lends the stilt houses and the landing, and its guides' quarters serve as the long wayhouse with its rooms. Still to add: the timber landing stages, the stone chimney on the wayhouse, the Hist-shoot shrine and the ancestor stones.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1697,32 +1561,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A long stone barn and a two-storey mud-plaster house on a mound ringed by paddy dikes and a stone causeway.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "south-east and east of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "farm raised stone habit"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Crocodiles lie in the irrigation ditch. A thief sometimes comes up the valley road at night. Stormhold's patrols ride past the farm.",
      "tier": "EXTRAPOLATED",
@@ -1771,17 +1609,6 @@
       {
        "kind": "reasoning",
        "title": "farm raised stone habit"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Ruined Farmhouse (Journey to Baan Malur), is a Dunmer farm of four people and one interior, and serves as the farmhouse once its ruin pieces are swapped for whole walls. The Storehouse of Farmhouse (Journey to Baan Malur) serves as the stone barn: hay, barrels, urns and shelves. Its Nordic fences and timber sheds are replaced with the Dunmer stone walls of Cormar Crossing (Journey to Baan Malur). Still to add: a bed in a loft over the barn's hay, the raised mound, the paddy dikes, the causeway, the ancestor stones by the door and the Hist shoot in its clay pot.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1877,7 +1704,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few hide tents on cypress platforms and a drying-rack yard on the bank, with a boat landing and a weir across the creek.",
+     "text": "A woven dome-house over the weir across the creek, with a drying-rack yard and a boat landing on the bank.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1964,28 +1791,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Pale hide tents on cypress platforms on a mud bank, a woven fish-weir across the creek, mats and fish drying on racks.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "green triangle (jade) at (1,-67)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Crocodiles lie around the weir and hackwings swarm over the drying racks, though the camp itself is safe for the wardens' families.",
      "tier": "EXTRAPOLATED",
@@ -2026,17 +1831,6 @@
        "kind": "extrapolation",
        "title": "argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Imperial Camp (Wyrmstooth), has a small military camp layout of tents and a fire on the mud bank, with no interior. The record contains no more than that. Its Imperial pieces are replaced, and the weir-wardens' homes are built from the pool. Ree-An-Wo (King of the Murkmire) has cypress walkways and platforms on posts, hide tents and hide fences, the same pieces from which its own camp by water is made. Still to add: the woven weir of stakes across the creek, the boat landing, the drying racks, the small Hist-shoot shrine and the drowned strongbox below the weir.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2142,7 +1936,7 @@
     },
     {
      "aspect": "present",
-     "text": "One family has a flat barge moored at the bank and runs a roadhouse. They also sell directions south.",
+     "text": "One family has a flat barge moored under the water end of the roadhouse and runs it. They also sell directions south.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2249,33 +2043,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A timber landing, a flat barge moored beside it and a long low house of stone and reed.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "south-east and east of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "map",
-       "title": "[Outpost] dot (2,-68) beside the Naga camp (-2,-68)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The country around the post is wild, with predators in the sedge. A Naga camp lies a short way south. Its raiders watch the road.",
      "tier": "EXTRAPOLATED",
@@ -2326,17 +2093,6 @@
        "kind": "map",
        "title": "[Outpost] dot (2,-68) beside the Naga camp (-2,-68)",
        "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, near Katlas Farm (Skyrim), gives only a spot and a one-building camp beside the water; its Nordic pieces are replaced. The rest is built from the pool. Velothi Victuals (Nyhus), a Dunmer roadside hamlet, lends its one interior as the roadhouse with its room, and Ree-An-Wo (King of the Murkmire) lends the hide tents the Argonian crew sleep in. Still to add: the timber landing, the flat barge moored beside it, the row of grave-stakes on the rise and the smoked-meat rack.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2421,7 +2177,7 @@
     },
     {
      "aspect": "present",
-     "text": "A small stone hut and a bar across the road, with a shed for the reeve and room for a cart.",
+     "text": "A thick stone arch with a toll-house in one leg and a stall in the other, a timber bar across the road, and a lean-to for the guards with room for a cart.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2508,28 +2264,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A low stone toll-house with a lamp post and a wooden bar across a causeway.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "south-east and east of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Highway wildlife and the odd thief are the only threats at this small guarded toll-house at the head of the causeway.",
      "tier": "EXTRAPOLATED",
@@ -2570,17 +2304,6 @@
        "kind": "extrapolation",
        "title": "argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Doomstone Tower (Skyrim), is a Nordic tower with no interior, so its Nordic pieces are replaced with a low Imperial-style stone hut. The record needs no interior, so the hut is an outside prop and the reeve and guards work in the open. Ree-An-Wo (King of the Murkmire) lends its glowing bog beacons for the lamp and its rustic tables and chests for the stall. Still to add: the bar across the causeway, the lamp post, the reeve's shed, the reeve's stall, the grave-stake and the Dunmer ancestor stone.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2748,17 +2471,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Reed-thatched lean-tos on a mud bank, bundled reed stacked like haystacks and flat boats pulled up at the landing.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The camp is safe. Mudcrabs work the mud bank, and one young crocodile lies in the cut channels.",
      "tier": "EXTRAPOLATED",
@@ -2789,17 +2501,6 @@
        "kind": "dossier",
        "title": "the Owing, the marsh's sentence of owed work",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Military Camp Winterhold Sons (Skyrim), is a Nordic camp of fourteen buildings with no interior, and its Nordic pieces are replaced with hide tents from Ree-An-Wo (King of the Murkmire) that serve as the lean-tos, with reed thatch laid over their roofs. Still to add: the mud bank, the bundled reed stacks, the flat boats, the work barge with a locking hatch on its hold, the gang-master's lean-to with its strongbox and the Hist-shoot on its post.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2998,29 +2699,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A timber-propped adit in a hillside, a tipping-yard of spoil and a few huts.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "mine icon (5,-64)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Stormhold Crystal",
-       "locator": "Lore:Stormhold Crystal",
-       "url": "https://en.uesp.net/wiki/Lore:Stormhold_Crystal"
-      },
-      {
-       "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Rockfall traps in the timber-propped galleries. Giant spiders nest in the old walled-off galleries deeper in.",
      "tier": "EXTRAPOLATED",
@@ -3063,17 +2741,6 @@
        "kind": "dossier",
        "title": "stormhold.md",
        "locator": "story/lore/stormhold.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Whistling Mine (Skyrim), is a small mine of one interior and eight people, with timber-propped galleries and cave pieces, and it fits the adit. Its interior serves as the galleries, and a wall piece placed across one gallery makes the walled-off section. Still to add: the tipping-yard of spoil, the huts, the smelter, the ancestor shrine at the mouth and the geode and iron veins.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -3266,28 +2933,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "White stone arches and fallen columns half-covered with vine on a reed-ringed mound; black water in the undercroft.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Ayleid-ruin icon (-3,-66)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The flooded undercroft is the danger. Giant snakes lie in the drowned cellar and Ayleid dead stand at the broken arch. The mound top is open ground, and the way in from the Urvyn Farm side is the dry one.",
      "tier": "EXTRAPOLATED",
@@ -3328,17 +2973,6 @@
        "kind": "dossier",
        "title": "shadowfen.md",
        "locator": "story/lore/regions/shadowfen.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Ranmora (Nyhus), is a small Ayleid ruin of two interiors, the Lower Sanctum and the Crown Sanctum, and fits the hall and its undercroft. Its Dwemer and Imperial pieces are replaced with white Ayleid stone, and the Lower Sanctum is given a water level to make the flooded undercroft. Still to add: the mound in the reeds, the broken arch, the ring of Veesa-Teeleel ward-stakes and the Welkynd stones in the sconces. Judged against the record, Ranmora has a hall and a lower room, the two rooms the record gives Nenria, and its white Ayleid stone suits a Barsaebic ruin, so it was kept over a larger ruin that would need cutting down.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -3925,7 +3559,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A frontier village at the old border crossing, built round the Imperial census-and-excise post beside a black river. The river's white bridge has lost its middle span. The villagers make their living from the Blackwood Road trade and from the toll fort beside the village.",
+   "summary": "A frontier village at the old border crossing, built along the standing half of the Imperial bridge beside a black river, with the census-and-excise post at the landward end. The river's white bridge has lost its middle span. The villagers make their living from the Blackwood Road trade and from the toll fort beside the village.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3973,7 +3607,7 @@
     },
     {
      "aspect": "present",
-     "text": "A village around the old customs house and the bridge. The bridge's low middle span lies under the black water. A rope ferry stage with a moored boat stands where the road meets the water. The garrison of Fort Rustmoth next door collects the toll.",
+     "text": "A village along the standing half of the bridge, with the old customs house at its landward end. The middle of the bridge is gone, and the other half stands empty across the gap. A rope ferry stage with a moored boat and a freight crane stands at the broken end. The garrison of Fort Rustmoth next door collects the toll.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4100,38 +3734,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A long white bridge broken in the middle over a black river; a stone customs house with weathered Imperial eagles; mud huts, thatched huts on raised plank platforms and a few Cyrodiilic gables; hackwing-chewed guards.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "blackwood-and-gloommire.md",
-       "locator": "story/lore/regions/blackwood-and-gloommire.md"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Blackwood",
-       "locator": "Lore:Blackwood",
-       "url": "https://en.uesp.net/wiki/Lore:Blackwood"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "A guarded crossing; hackwings in clouds, crocodiles in the river, the odd smuggler.",
      "tier": "EXTRAPOLATED",
@@ -4192,17 +3794,6 @@
        "title": "Lore:Blackwood",
        "locator": "Lore:Blackwood",
        "url": "https://en.uesp.net/wiki/Lore:Blackwood"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Cyrodiil Morrowind Border (Nyhus), is an Imperial border village of eleven people with one interior, a guard house, which becomes the old customs house. Cyrodiilic gables replace its Nordic pieces. The mud huts come from Root Whisper Village (King of the Murkmire). The thatched huts on raised plank platforms come from Seekhat Yol (King of the Murkmire), and Seekhat Yol's accommodation hut of beds, tables and benches becomes the ferry tavern with its room. Still to add: the black river, the weathered Imperial eagles on the customs house, the white bridge missing its middle span, the Dibella shrine and the rope ferry stage with its moored boat.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -4391,28 +3982,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A square stone keep with corner towers and a yard, the Imperial eagle over the gate, a moat that is now a reed pond.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "keep icon (-13,-69)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "settlement-register.md",
-       "locator": "story/lore/extrapolation/settlement-register.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The fort is guarded and safe inside; wildlife and hackwings are the hazard on the Blackwood Road outside its walls.",
      "tier": "EXTRAPOLATED",
@@ -4453,17 +4022,6 @@
        "kind": "extrapolation",
        "title": "argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Ashfallow (Dragonborn), gives the Imperial citadel layout of walls, towers and a yard, and its one great interior serves as the keep hall; its Nordic pieces are replaced with Imperial stone. The toll fort's smaller rooms are built from the pool. Fort Tulis (Journey to Baan Malur) lends its main hall of beds, shelves and crates as the barracks, its warden's tower as the captain's tower and its prison block of hay, barrels and cells as the storeroom. Still to add: the Imperial eagle over the gate, the reed pond in place of the moat and the yard's forge with its anvil, grindstone and armour workbench, placed from Skyrim's crafting furniture.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -4646,29 +4204,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A collapsed stone vault entrance in a slope of reeds; half-sunk columns, flooded halls and rune-marked walls.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Ayleid-ruin icon labelled Gemin at (-11,-59)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Vaults of Gemin",
-       "locator": "Lore:Vaults of Gemin",
-       "url": "https://en.uesp.net/wiki/Lore:Vaults_of_Gemin"
-      },
-      {
-       "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Undead walk the flooded halls of the sunken vaults, and crocodiles and giant snakes lurk in the water. Rockfall traps are set in the lower halls.",
      "tier": "EXTRAPOLATED",
@@ -4711,17 +4246,6 @@
        "kind": "dossier",
        "title": "stormhold.md",
        "locator": "story/lore/stormhold.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Feren Tarn (King of the Murkmire), is a sunken Ayleid ruin with one interior of ruin, cave and Argonian pieces, and fits the vaults. That interior serves as the vaults, with water set at its lower levels so the lowest hall is drowned. Still to add: the collapsed vault entrance on a slope of reeds, rockfall traps in the lower halls, the seal-stone with its cut tablet and the Conclave's vault store.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -4916,29 +4440,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A hilltop amphitheatre with a ring of ruined seats, an inner bailey and tomb wings below; pale stone and dead trees.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Ayleid-ruin icon labelled Loriasel at (-12,-66)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Loriasel",
-       "locator": "Lore:Loriasel",
-       "url": "https://en.uesp.net/wiki/Lore:Loriasel"
-      },
-      {
-       "kind": "dossier",
-       "title": "shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Lamias, undead knights and wards fed by the keystones guard the citadel and the caverns beneath it. The hill is deadly to all who enter.",
      "tier": "EXTRAPOLATED",
@@ -4981,17 +4482,6 @@
        "kind": "dossier",
        "title": "shadowfen.md",
        "locator": "story/lore/regions/shadowfen.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, BlackMarsh 5,0 (Black Marsh), is a small Ayleid ruin with little above ground. Its one interior of narrow stone passages lined with urns becomes the tomb wings and their grave goods. Its Nordic pieces are replaced. The rest comes from the pool. White Ayleid ruin pieces make the hilltop amphitheatre, its ring of seats and the inner bailey. Ayleid hall and cave interior pieces, joined below, make the keystone hall and the lamia caverns. Still to add: the ring of ruined seats, the inner bailey, the dead trees, the Enchanter's workbench and the Hist-shoot outside the walls.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5180,29 +4670,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A half-sunk pale-stone ruin on a reed island among black water; shelf-lined halls in the dry part. Below the library, round galleries of grey Kothringi fieldstone wrap the older pale Ayleid halls, and from the deepest hall comes the sound of stone being cut.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Ayleid-ruin icon labelled Gandranen at (-9,-68)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Gandranen Ruins",
-       "locator": "Lore:Gandranen Ruins",
-       "url": "https://en.uesp.net/wiki/Lore:Gandranen_Ruins"
-      },
-      {
-       "kind": "dossier",
-       "title": "shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The Fenlord's undead slave-guardians walk the tomb halls. The library's own wards guard its shelves. In the deepest hall the Fenlord's undead Argonian slaves still cut and carry stone for him, and turn on any living person who stops their work.",
      "tier": "EXTRAPOLATED",
@@ -5245,17 +4712,6 @@
        "kind": "dossier",
        "title": "shadowfen.md",
        "locator": "story/lore/regions/shadowfen.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Loreisian (King of the Murkmire), is an Ayleid ruin with one large interior of ruin and Ayleid pieces, which serves as the library halls and the Fenlord's tomb. Its few Nordic pieces are replaced. Still to add: the reed island and black water round the half-sunk ruin, the shelves of books with their reading stand and the Fenlord's sarcophagus and vault. The Kothringi galleries are built from the Kothringi Deep kit when that kit exists (docs/design/kits-audit.md, kit 9).",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5354,7 +4810,7 @@
     },
     {
      "aspect": "present",
-     "text": "Roofless walls, a tower stump and a yard of tall reeds; a scavenger camp in the corner.",
+     "text": "Roofless walls, a tower stump with a tree in it and a yard sunk a storey in set mud under tall reeds; a scavenger camp in the corner.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5421,23 +4877,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A broken stone wall, a stump of a tower and an archway half-buried in mud.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Imperial ruin icon (-15,-67)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "foreign-powers.md",
-       "locator": "story/lore/topics/foreign-powers.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Wildlife and the odd thief are the dangers of the ruin, which stands on high ground west of Loriasel.",
      "tier": "EXTRAPOLATED",
@@ -5468,17 +4907,6 @@
        "kind": "dossier",
        "title": "foreign-powers.md",
        "locator": "story/lore/topics/foreign-powers.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Tamriel 18,35 (Depths of Skyrim), is a small sunken Imperial fort of ten ruin pieces standing in the water, with no interior, a good fit for a broken road post whose yard has gone under. The smugglers' cache under the tower is a cellar added from one other source's Imperial interior. Plain Imperial rubble replaces the Nordic pieces. Fort Sallowmoth and Mudmoth come from the same fort, but Agia Nero stands on high ground with its yard sunk. Of the fort's pieces, only the tower stump and one arch are used here. Still to add: the tower stump, the half-buried arch, the worn plinth and the scavenger corner in the yard.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5520,7 +4948,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A small Barsaebic Ayleid ruin on a sedge island east of Loriasel, with white arches in the reeds and a flooded undercroft.",
+   "summary": "A small Barsaebic Ayleid ruin on a sedge island east of Loriasel, with a ring of white column stumps round a pool and a flooded undercroft.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5656,30 +5084,8 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "White arches stand in sedge with a fallen column lying across a black pool; the undercroft stairs go down into the water.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Ayleid-ruin icon (-8,-65)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
-     "text": "Giant snakes in the reeds and undead guardians below the arch; the undercroft stairs go down under black water.",
+     "text": "Giant snakes in the reeds and undead guardians in the undercroft; the undercroft stairs go down under black water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5720,17 +5126,6 @@
        "locator": "story/lore/regions/shadowfen.md"
       }
      ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, ArgoniaWorld -33,-26 (King of the Murkmire), gives the small exterior Ayleid ruin of arches mixed with Argonian pieces, and it has no interior. The undercroft is built from the pool. The one interior of Black Marsh 5,0 (Black Marsh and Valenwood), a run of narrow stone passages lined with urns, is given a water level and reached by a stair down from the arches. Still to add: the sedge island, the fallen column over the pool, the altar under its vine, the ring of ward-stakes and the nirnroot at the water's edge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
-      }
-     ]
     }
    ],
    "terrain_needs": [
@@ -5749,7 +5144,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "Ayleid skeletons below the arch",
+     "detail": "Ayleid skeletons in the undercroft",
      "count": 3,
      "reward": "boss-chest"
     },
@@ -5781,7 +5176,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A small Barsaebic Ayleid ruin on the high ground north-west of Slough Point, with white arches in the reeds and a flooded undercroft.",
+   "summary": "A small Barsaebic Ayleid ruin on the high ground north-west of Slough Point, with one tall white arch in the reeds and a flooded undercroft.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5916,28 +5311,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "White arches rise from the reeds on the high ground, with vines over the fallen columns and black water in the lower rooms. The Rustmoth track runs below.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Ayleid-ruin icon (-15,-69)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Undead guardians in the arch and snakes in the reed edge. The lower rooms are flooded and the track below is the only safe ground.",
      "tier": "EXTRAPOLATED",
@@ -5978,17 +5351,6 @@
        "kind": "dossier",
        "title": "shadowfen.md",
        "locator": "story/lore/regions/shadowfen.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, the ruin near Teeth of Sithis (King of the Murkmire), is a small exterior Ayleid ruin of arches and Argonian pieces with no interior. The flooded lower rooms are the interior of Loreisian (King of the Murkmire), given a water level and entered by a stair. Still to add: the high-ground mound, the cracked shrine-stone at its top, the ring of leaning ward-stakes and the Welkynd stones in the arches.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -6687,7 +6049,7 @@
     },
     {
      "aspect": "present",
-     "text": "Hide tents on cypress platforms stand in a ring around a young Hist sapling, with sap-tapping and egg-tending going on beneath the canopy.",
+     "text": "A cage of roots taller than a house stands at the lake edge with a young Hist sapling growing from its top, and the tenders live and tap sap in the room inside it, under the canopy.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6764,28 +6126,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Hide tents on cypress platforms sit under a thick canopy on the Barsaebica edge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "dark-green triangle (-16,-68)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "hist-placement.md",
-       "locator": "story/lore/topics/hist-placement.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Wildlife roams the swamp around the stand. The Root-Folk are wary of strangers.",
      "tier": "EXTRAPOLATED",
@@ -6805,17 +6145,6 @@
        "kind": "dossier",
        "title": "hist-and-sap.md",
        "locator": "story/lore/topics/hist-and-sap.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Vel-Sapha Stand is built from the pool. Its main source, Riverside Shack (Skyrim), is a homestead of one shack with farm pieces, so it gives only a small clearing's layout and its pieces are dropped. The hide tents on cypress platforms under the canopy are loose King of the Murkmire tent and platform pieces, set as a ring round the sapling rather than any camp's layout, so it repeats neither Reed-Sill Weir nor Tazhul. Still to add: the young Hist tree in its pool of Hist sap, the sap bench under a hide tent, the tapping cuts on the trunk and the thick canopy of the Barsaebica edge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -6845,7 +6174,7 @@
     },
     {
      "kind": "alchemy-lab",
-     "detail": "a sap bench under a hide tent",
+     "detail": "a sap bench in the root room",
      "count": 1
     },
     {
@@ -7298,28 +6627,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A timber barn and a timber house stand on a mound above the flooded fields. From the top of the mound a walker sees Jal-Veesa's grey Hist to the north and the young tree of Teel-Fen Weir to the south.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "[Farm] dot (-6,-64)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Mudcrabs and eels in the field ditches are the only danger at the farm itself. The family has watched strangers carrying jars pass south along the road at dusk. The farmer bars the barn door at night.",
      "tier": "EXTRAPOLATED",
@@ -7360,17 +6667,6 @@
        "kind": "extrapolation",
        "title": "argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its source, by the owner's choice (#131, 2026-12-20), is Katlas Farm as Tropical Skyrim leaves it, carried whole: its two farmhouses, silo, sheds, porches and woven fences as their maker placed them, and its two interiors, which serve as the timber house and the barn. Hlaalu Farm (Skyrim) is smaller with one interior and is not used. Still to add: cloth sleeping mats in the barn loft, the mound, the flooded fields, the ancestor stones, the Hist shoot and the eel racks.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7472,7 +6768,7 @@
     },
     {
      "aspect": "present",
-     "text": "Hide tents hung with bones ring a fire pit in the marsh south of Gandranen.",
+     "text": "Hides stretched between driven spears stand round a fire pit and a trophy pole in the marsh south of Gandranen.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7563,29 +6859,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Hide tents hung with bones stand around the fire, and a pole hung with trophies marks the camp.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "[Naga Camp] icon (-9,-70)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Naga",
-       "locator": "Lore:Naga",
-       "url": "https://en.uesp.net/wiki/Lore:Naga"
-      },
-      {
-       "kind": "dossier",
-       "title": "tribes.md",
-       "locator": "story/lore/tribes.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Naga warbands camp here and strike travellers on the road. The marsh around the camp is dangerous.",
      "tier": "EXTRAPOLATED",
@@ -7610,7 +6883,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The band has taken a Khajiit trader captive and wants a ransom for the trader. One of the Naga wants to leave the camp and will open the stockade at night for a price.",
+     "text": "The band has taken a Khajiit trader captive and wants a ransom for the trader. One of the Naga wants to leave the camp and will pull the spears of the thicket aside at night for a price.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7628,17 +6901,6 @@
        "kind": "dossier",
        "title": "tribes.md",
        "locator": "story/lore/tribes.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Narzulbur (Skyrim), is an orc camp with a longhouse and a basement. The longhouse interior becomes the leader's hut, with its chest. Hide tents hung with bones from Ree-An-Wo take the place of its orc pieces. The bone shrine is made from the ring of standing stones and scattered bones of the Argonian camp near Loreisian (both King of the Murkmire). Still to add: the fire pit, the pole of trophies, the palisade of stakes round the camp and the stockade door that one Naga can open.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7681,7 +6943,7 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "A river village at the disused stone chapel of the Maran mission, in the far west. Its people live around a church that swamp plants overgrew two centuries ago.",
+   "summary": "A river village at the disused stone chapel of the Maran mission, in the far west. Its people live in and against a roofless church that swamp plants overgrew two centuries ago.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7795,29 +7057,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The chapel to Mara is empty. Beside it the river folk have a Hist-shoot shrine. They say Dibella's name as the people of Gideon say it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "south-west of Slough Point, the far west of the province",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "blackwood-and-gloommire.md",
-       "locator": "story/lore/regions/blackwood-and-gloommire.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "A vine-covered stone chapel with a fallen roof. Stilt houses stand along the bank.",
+     "text": "Stilt houses fill the chapel to Mara, and one family lifts a board over its old altar on Mara's day and leaves a fish. Beside it the river folk have a Hist-shoot shrine. They say Dibella's name as the people of Gideon say it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7878,17 +7118,6 @@
        "kind": "extrapolation",
        "title": "argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Dres village (Black Marsh North), has the riverside line of Dunmer stone houses along the bank, but no interior. The stripped chapel is made from pieces in the pool. Argonian stilt houses and shrine pieces come from Root Whisper Village (King of the Murkmire), whose hall interior becomes the inside of the chapel. Still to add: the fallen chapel roof with vines over the stone, the silver amulet under the floor, the Hist-shoot shrine beside it and the potter's stall.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7988,7 +7217,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few hide tents stand inside a palisade of dark posts, with a totem carved in runes among them.",
+     "text": "A few hide tents stand inside a palisade of dark posts round a wamasu-bone mast, with a totem carved in runes at the gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8071,27 +7300,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A rune-carved totem and a few hide tents inside a palisade of dark posts, with a landing on the river branch.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "magenta triangle (-15,-73)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "cultures.json magenta"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The Hutan-Tzel tell strangers that beasts come for whoever touches a totem, so travellers do not touch the carvings.",
      "tier": "EXTRAPOLATED",
@@ -8130,17 +7338,6 @@
       {
        "kind": "reasoning",
        "title": "cultures.json magenta"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Military Camp Falkreath Imperial (Skyrim), is an Imperial camp of twelve people with no interior. Dark palisade posts take the place of its Imperial pieces. The hide tents that serve as the huts come from Ree-An-Wo and the camp near Loreisian (King of the Murkmire). The carved Argonian busts and standing stones that become the totem come from the same two camps. Still to add: the palisade, the landing on the river branch, the runes cut into the totem, the tanning rack and the cooking pot by the totem.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -8231,7 +7428,7 @@
     },
     {
      "aspect": "present",
-     "text": "A rune-carved totem stands inside a palisade of dark posts on the Cyrodiil border.",
+     "text": "A rune-carved totem stands at the mouth-gate of a curved line of leaning dark stakes on the Cyrodiil border.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8298,23 +7495,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "At the far-west edge of the marsh, a dark palisade stands above a landing.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "magenta triangle (-21,-74)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "tribes.md",
-       "locator": "story/lore/tribes.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The guards warn strangers that beasts will follow a traveller who disturbs a totem. For that reason, travellers do not meddle with the runes.",
      "tier": "EXTRAPOLATED",
@@ -8345,17 +7525,6 @@
        "kind": "dossier",
        "title": "tribes.md",
        "locator": "story/lore/tribes.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Apocrypa Miraaks Tower (Dragonborn). Its book stacks and tentacles are Daedric, so the border post stands on its spot at the marsh edge and has none of its pieces. The post is made of pieces from the pool and has no interior. Ree-An-Wo (King of the Murkmire) has the hide tents for it. The camp near Loreisian has the carved Argonian busts and standing stones. Still to add: the dark palisade, the totem made from a carved bust, the landing and the cooking pot inside.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -8442,7 +7611,7 @@
     },
     {
      "aspect": "present",
-     "text": "On the border hills, the stump of a tower and a length of wall stand in a thicket.",
+     "text": "On the border hills, half a round tower stands open beside its fallen half in a thicket.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8509,23 +7678,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A broken tower and a wall stand in a thicket on the far-west hills.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Imperial ruin icon (-19,-74)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "foreign-powers.md",
-       "locator": "story/lore/topics/foreign-powers.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The animals of the thicket around the ruined tower are the main danger.",
      "tier": "EXTRAPOLATED",
@@ -8558,17 +7710,6 @@
        "locator": "story/lore/topics/foreign-powers.md"
       }
      ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Bloodlet Throne (Skyrim). The place stands on its spot on the far-west hills. The source has a ruined fort's broken walls and towers. Of these, only the single tower stump and one length of wall stay, while Imperial ruin stone and rubble stand where its Nordic and Dwemer pieces were. Its cave interior has no part in the place. The rest comes from the pool. The exterior of Old Laboratory (King of the Murkmire) has a ruined Imperial tower, broken ruin walls and rubble on cypress ground. Brackwater Waystation and Gideon South Watch use the Old Laboratory's dock and interior on the water, but at Aldanus Watchtower only its tower and walls appear, dry on the far-west hills. Still to add: the thicket, the shrine niche in the tower base, the rubble and the courier's strongbox.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
-      }
-     ]
     }
    ],
    "terrain_needs": [
@@ -8587,7 +7728,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "a hackwing nesting on the tower stump",
+     "detail": "a hackwing nesting on the tower's cut top",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -8644,7 +7785,7 @@
     },
     {
      "aspect": "history",
-     "text": "Meliton was a Kothringi town in the western hills, one of many such towns in the Kothringi homeland. The Knahaten Flu of 2E 560 left it empty. Its people laid their dead in the cairns outside it.",
+     "text": "Meliton was a Kothringi town in the western hills, one of many such towns in the Kothringi homeland. The Knahaten Flu of 2E 560 left it empty. Its people laid their dead in the cairns among its rings of houses.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8667,7 +7808,7 @@
     },
     {
      "aspect": "present",
-     "text": "Cairns, footings and two standing walls on a hill-shoulder above Hutan-Aru, where Naka-Desh come now and then to hang chimes for the dead.",
+     "text": "Cairns and seven rings of round-house footings on a round hill above Hutan-Aru, where Naka-Desh come now and then to hang chimes for the dead.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8736,30 +7877,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Kothringi honoured Z'en, Dibella, Mara and Kynareth. Bead strings still lie on their cairns. Naka-Desh chimes hang in a lone thorn tree beside the largest cairn.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Kothringi-ruin icon (-14,-71)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
-      },
-      {
-       "kind": "dossier",
-       "title": "lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "Rings of stone footings stand on a hill, with cairns heaped with glass beads around a thorn tree hung with chimes at the centre. To the north rises the smoke of Hutan-Aru's fires. Under the largest cairn a stair of fieldstone goes down to a cairn hall, its walls set with the glass beads of the dead, and a whole moonstone statue standing at its far end.",
+     "text": "The Kothringi honoured Z'en, Dibella, Mara and Kynareth. Bead strings still lie on their cairns. Naka-Desh chimes hang in a lone thorn tree at the centre of the rings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8823,17 +7941,6 @@
        "kind": "dossier",
        "title": "lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is JaphetsFollyWorld -1,-1 (Skyrim). The ruined hamlet there has a ring of broken walls. The stone footings on the hill follow that ring. Its two interiors are not used, as this open town has no rooms. Argonian ruin pieces from the pool stand where its Imperial and Nordic pieces were. They come from Root Whisper Village (King of the Murkmire), whose shrine pieces also make the cairns and the centre. Pieces from Root Whisper Village also stand at Meris-Keth, Aithros and Noota Nara, but unlike those places, Meliton's layout on the hill is the hamlet's ring of walls, with a thorn tree in the middle. Still to add: the stone footings, the cairns heaped with beads, the thorn tree hung with chimes and the diggers' trench. The cairn hall below is built from the Kothringi Deep kit when that kit exists (docs/design/kits-audit.md, kit 9).",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -9014,30 +8121,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Kothringi's four powers are marked by four small cairns at the town's centre, each with a different colour of glass. Naka-Desh chimes hang from one tin frame.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Kothringi-ruin icon (-23,-76)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
-      },
-      {
-       "kind": "dossier",
-       "title": "lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "Stone footings in a loose ring around four coloured cairns, with a tin chime-frame and a pottery heap by the stream. The border road is a day to the north. Behind the chime-frame a passage goes down into the hill, and below the town a chasm is crossed by a Kothringi bridge of metal-strand rope that has never rotted, leading to pale Ayleid halls on the far side.",
+     "text": "The Kothringi's four powers are marked by four great cairns of glazed potsherds in a square at the town's centre, each of a different colour. Naka-Desh chimes hang from one tin frame.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9083,7 +8167,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A pottery heap has unbroken Kothringi bowls in it, for which a buyer in Nahk-Zeel pays well. A raider left his tools in the trench. The rope bridge is still sound after four hundred years; a rope-maker in Gideon would pay for a length of it.",
+     "text": "The potsherd cairns have unbroken Kothringi bowls in them, for which a buyer in Nahk-Zeel pays well. A raider left his tools in the trench. The rope bridge is still sound after four hundred years; a rope-maker in Gideon would pay for a length of it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9101,17 +8185,6 @@
        "kind": "dossier",
        "title": "lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Molten Depths (CavesofMorrowind), a large mine-and-cave interior. This dead town is open ground, so little of the source is used beyond its spot. Its Dunmer and Dwemer pieces stay out. The place is made of pieces from the pool. Root Whisper Village (King of the Murkmire) has the shrine pieces and Argonian ruin walls for the loose ring of footings and the cairns. There is no interior. Meris-Keth, Meliton and Noota Nara also use pieces from Root Whisper Village, but Aithros is a loose ring of footings above a stream, with four cairns hung with glass. Still to add: the footings in a loose ring, the four cairns with coloured glass, the tin chime-frame, the pottery heap and the raiders' trench. The passage, the chasm and the halls are built from the Kothringi Deep kit on held Ayleid pieces when that kit exists (docs/design/kits-audit.md, kit 9).",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -9154,7 +8227,7 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "clay from the pottery heap by the stream",
+     "detail": "clay from the potsherd cairns",
      "count": 1
     }
    ]
@@ -9212,7 +8285,7 @@
     },
     {
      "aspect": "present",
-     "text": "The ruin in the western marsh is half-flooded. The people who live nearby avoid it.",
+     "text": "The hall of the ruin in the western marsh is sunk under the water. The people who live nearby avoid it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9229,7 +8302,7 @@
     },
     {
      "aspect": "people",
-     "text": "Anutasil has no residents. Umpholo reed-cutters see its arches from their flats and stay away from it. Now and then a traveller bound for Meliton sleeps in its dry corner.",
+     "text": "Anutasil has no residents. Umpholo reed-cutters see its arches from their flats and stay away from it. Now and then a traveller bound for Meliton sleeps in the wood on top of its arches.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9246,7 +8319,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The old Ayleid hall now stands unused in the reeds, half under water.",
+     "text": "The old Ayleid hall now lies unused under the black water, its roof an arm's length below the surface.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9263,24 +8336,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Fragments of an Ayleid shrine lie among the fallen arches and the vines.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Ayleid-ruin icon (-18,-71)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "dossier",
-       "title": "lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "White arches stand half-covered in vine above black water in the western marsh.",
+     "text": "Fragments of an Ayleid shrine lie among the standing arches and the roots of the trees on top of them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9326,17 +8382,6 @@
        "kind": "dossier",
        "title": "lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, BlackMarshNorth -16,16 (Black Marsh North), is a bandit shack camp with a few broken ruin columns, one mossy arch and bone piles. It has no interior. The white arches are the arch columns and ring arches of the exterior of Loreisian (King of the Murkmire). The drowned hall is the interior of Loreisian, with a water level set in it and a stair as its way in. Loreisian's arch columns stand where the camp's Nordic shacks and bone piles were, so nothing of the bandits' camp is left. Still to add: the white arches in the reeds, the vines, the shrine fragments and the Welkynd stone on the stair.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }

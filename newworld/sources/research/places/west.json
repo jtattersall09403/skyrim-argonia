@@ -793,7 +793,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A village of thatched huts on raised plank platforms and house-rafts moored to stakes on the northern caravan road above Gideon. The ring of rafts has been moored where it is for years.",
+     "text": "A village of thatched huts on reed rafts roped end to end in a wheel round a rest-house, on the northern caravan road above Gideon. The wheel has been moored where it is for years.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -916,27 +916,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Thatched huts on raised plank platforms, reed rafts roped end to end, black water, crows on the roof-poles and a long causeway of laid planks running out to the road.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace for 'Hixinoag' found no page (2026-11-08): a Project Tamriel name"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/blackwood-and-gloommire.md",
-       "locator": "story/lore/regions/blackwood-and-gloommire.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -24,-79"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Hackwings hunt in the reeds on both sides of the causeway. A crocodile lies under the ferry stage. The villagers watch strangers closely but do not harm them.",
      "tier": "EXTRAPOLATED",
@@ -957,17 +936,6 @@
        "kind": "reasoning",
        "title": "a raft village with clan channel rights on a caravan road",
        "locator": "reasoning"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Dragon Bridge (Skyrim), with its bridge-town layout and its interiors. Its Nordic pieces are replaced, so Hixinoag is built from the pool. Seekhat Yol (King of the Murkmire) has Argonian thatched huts on plank platforms, raised on posts and joined by plank walkways, and the interiors of those huts; both are used here. The accommodation hut of beds, tables and partition walls becomes the rest-house. The fisher's hut becomes the house of the rest-house host. Still to add: the house-rafts roped end to end, the causeway of laid planks, the ferry stage, the raft shrine to Sithis and the sleeping platform.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1167,27 +1135,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Stilt houses on a long mudflat, drying racks, upturned punts, grey light off the bay and a smell of brine and smoke.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace for 'Olvani' found no page (2026-11-08): a Project Tamriel name"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -27,-87"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Bay pirates come ashore at night when no fighters are home. Slaughterfish crowd the deep channel off the end of the jetty and bite the villagers who swim out after lost nets.",
      "tier": "EXTRAPOLATED",
@@ -1218,17 +1165,6 @@
        "kind": "reasoning",
        "title": "the ferry to Aphon; Khajiit moon-sugar smuggling through Topal Bay (spine 10.3)",
        "locator": "reasoning"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Morthal (Skyrim), whose marsh-town layout and interiors are used; its inn becomes the fish-seller's alehouse. Argonian pieces from the pool replace its Nordic and farm pieces. The Argonian huts on dock pieces for the landing come from Seekhat Yol (King of the Murkmire). Still to add: the mudflat of stilt houses, the drying racks, the upturned punts, the jetty and the shrine to the drowned.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1420,32 +1356,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Grey stone walls and a tower at a road bend, moss on the parapet, a toll chain across the road, reeds all around and a flag of the Xeech-Leel.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/settlement-register.md",
-       "locator": "story/lore/extrapolation/settlement-register.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/blackwood-and-gloommire.md",
-       "locator": "story/lore/regions/blackwood-and-gloommire.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace for 'Fort Silvermoth' found no page (2026-11-08): a Project Tamriel name"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -23,-87"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Safe on the road; the fort has been attacked by Naga raiders and bay pirates. The captain closes the road to a traveller who gives a wrong word.",
      "tier": "EXTRAPOLATED",
@@ -1485,17 +1395,6 @@
        "kind": "reasoning",
        "title": "a Warden toll fort beside Gideon, which keeps the Xeech-Leel at arm's length",
        "locator": "reasoning"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Cracked Tusk (Skyrim), is an Imperial fort of 254 pieces with two keep interiors; these become the barracks hall and the quartermaster's store with the forge. Imperial wall pieces and reed-cord awnings from Ree-An-Wo (King of the Murkmire) replace its Nordic and Orc pieces, the hide tents and longhouse fittings. Blackrose Prison is also made from this fort, as a hostile chief's hall with a vault, but Silvermoth is a working toll station. Its gate opens on the road. Inside its keep are a quartermaster and a forge. The yard is cut down to one stockade. Still to add: the toll chain across the road, the saltrice paddy, the stockade for the smuggler in custody, the shrine to Zenithar, moss on the parapet and the flag of the Xeech-Leel.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1608,7 +1507,7 @@
     },
     {
      "aspect": "present",
-     "text": "About eight people live in clay-walled thatched huts, some raised on platforms. They fire their pots in the kilns by the road and send the best to Gideon's market.",
+     "text": "About eight people live in the ribbed clay cones, two rows of them along the road, half of them houses and half kilns. They fire their pots in the kilns by the road and send the best to Gideon's market.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1683,27 +1582,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Round clay kilns smoking along the road, red mud, drying pots on racks, thatched huts on raised platforms beyond.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace for 'Armanias' found no page (2026-11-08): a Project Tamriel name"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -22,-90"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The village itself is safe, but swamp predators raid the paddies at night.",
      "tier": "EXTRAPOLATED",
@@ -1742,17 +1620,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -22,-90"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Ancient Gold Mine (Here There Be Monsters - Curse of Cipactli), has only its spot and a mine entrance with one interior, so Armanias is built from the pool. Seekhat Yol (King of the Murkmire) has thatched huts on raised plank platforms and walkways, and Argonian hut interiors (a smithy, a carpenter's, a fisher's, a treeminder's hung with pottery and an accommodation hut of beds and tables); these interiors become the potter's house and the caravan rest-house. Seekhat Yol's reed thatch and plank walkways replace the mine's Nordic timber props and sheds, so the mine mouth is all that is seen of the source. Still to add: the round clay kilns along the road, the drying racks, the rice paddies and the red-clay pits.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1921,27 +1788,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A plank market on a river fork, reed-thatched stalls, red mud, boats tied in rows and chimes on the eaves.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace for 'Gul-Tej' found no page (2026-11-08): a Project Tamriel name"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/blackwood-and-gloommire.md",
-       "locator": "story/lore/regions/blackwood-and-gloommire.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -17,-77"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Safe in town; the roads are wild and Paatru camps lie west of the river.",
      "tier": "EXTRAPOLATED",
@@ -1980,17 +1826,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -17,-77"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Ivarstead (Skyrim), is a river town of twenty people and three interiors (an inn, a farm, a house); thirteen people live in ours. Plank and reed stalls replace its Nordic and farm pieces. The inn becomes the cook-house with its loft. Alten Meerhleel (King of the Murkmire) fits the style better. It is an Argonian dock town with three interiors and with dock pieces for the market landing. Still to add: the plank market, the caravan yard, the tanning rack and the Dibella wayside shrine.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2202,29 +2037,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Leaf-carved grey stone sunk to the lintels in black mud, with mangrove roots arched over the altar and the broken pillars. Chimes tick in the branches over it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -24,-89"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Mangrove crocodiles and mudcrabs lie in the channel at the landing, and the pools round the altar are deep enough to drown in. Gideon's diggers say ghost lights over the pools draw the careless into them.",
      "tier": "EXTRAPOLATED",
@@ -2256,17 +2068,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -24,-89"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, near Swampy Grotto (Here There Be Monsters - Curse of Cipactli), is a small ruin of three people and a few ruin bridge and building pieces beside a swamp pool, with no interior, which fits a half-sunk shrine without needing a room. Still to add: the leaf-carved altar slab, the mangrove roots over the broken pillars, the pools, the landing and the chimes.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2450,29 +2251,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A long low hall of grey-white stone with its roof gone, a row of broken columns down the middle and a tumbled barracks wing at the back. A rusted shield-hook still hangs from one wall.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -25,-80"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Restless dead of the knights walk the barracks at night, and wild boars and wolves den in the roofless nave. The tomb steps are narrow and dark.",
      "tier": "EXTRAPOLATED",
@@ -2510,17 +2288,6 @@
        "kind": "reasoning",
        "title": "Kothringi knights' tombs",
        "locator": "reasoning"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Driftshade Sanctuary (Skyrim), is an Imperial ruin of 960 Imperial pieces with two interiors. The interior of rubble, shelves, tables and benches becomes the rooms of the barracks wing. The interior of barrels and ruin halls becomes the knight-captain's tomb behind the sealed stone door. Grey-white Imperial ruin stone replaces Driftshade's Nordic banners and wooden scaffolds. Still to add: the roofless hall of grey-white stone, the row of broken columns, the gable that carters steer by, the shield-hook and the socket for the keystone.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2717,31 +2484,8 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Stepped terraces of grave-stones set in a ring of weathered chime-posts, with the posts hung with green-crusted tin and copper. Reeds have taken the lowest step and a shallow pool sits in the middle.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -21,-84"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
-     "text": "The dead of the terrace stir at night and the pool is deep with mudcrabs. Naka-Desh watchers will shoot at a looter who disturbs the graves.",
+     "text": "The dead of the terrace stir at night and the shallow pool is full of mudcrabs. Naka-Desh watchers will shoot at a looter who disturbs the graves.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2782,17 +2526,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -21,-84"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, near Karthspire (UWRL_UnderWaterSkyrimRiversAndLakes), is a bare ruin marker with no pieces and no interior. The terraces and chime-posts are built from the ruin blocks, walls and arch supports of Nightcaller Temple (Skyrim), whose one interior of ruin halls, jail walls, shelves and barrels serves as the great tomb. Still to add: the burial slabs of the great tomb, the stepped grave-stones, the ring of posts hung with tin and copper chimes, the middle pool and the nightshade.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2988,29 +2721,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A stone quay with mooring posts sunk in the bank, a long boat-house with its roof half gone and a launching slip with a half-built hull still on it. Weed hangs from the quay edge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -17,-86"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The planking is rotten and the slip ends over deep water where slaughterfish feed. Crocodiles lie below the quay in the shade of the boat-house.",
      "tier": "EXTRAPOLATED",
@@ -3042,17 +2752,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -17,-86"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, ArgoniaWorld -2,-45 (King of the Murkmire), gives its spot and a few Imperial ruin pieces, with no interior, so the quay and boat-house are built from the pool. Japhet's Folly (Skyrim) lends plank shacks, stockade scaffolds and ship planks, and its tower storehouse of hay, barrels, crates and shelves serves as the boat-house floor. The Nordic pieces of both sources are replaced with Imperial ruin stone for the quay and with Alten Meerhleel's plank sheds (King of the Murkmire) for the boat-house. Still to add: the stone quay, the launching slip with its half-built hull, the sunken lower shed in the shallows and the Kynareth wind-chime.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -3227,18 +2926,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A long hall of pale stone with a carved leviathan horn over its doorway, a hearth at the end and a fallen roof-beam across the middle. Reeds grow through the floor flags.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "a Kothringi longhouse ruin",
-       "locator": "reasoning"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Giant snakes nest in the back room behind the broken roof-beam, and the Paatru will challenge strangers who use the hearth. A pressure plate in the strongroom passage still drops a spiked grate.",
      "tier": "EXTRAPOLATED",
@@ -3270,17 +2957,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -19,-79"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Provision Cellar (Nyhus), is a small ruin of mine and Imperial pieces with two interiors. Its provision cellar of barrels, cupboards and food becomes the back room with the snake nest. Its hideout of coffins, a metal cage and a table becomes the strongroom behind the iron door. Imperial ruin pieces from the pool replace its Nordic pieces. Still to add: the long pale-stone hall above ground from Imperial ruin pieces, the leviathan horn on the lintel, the hearth, the fallen roof-beam and the spiked grate.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -3466,28 +3142,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "From the basin path the traveller sees a long row of tall stone columns against the sky, each with an iron arm at the top; a few chimes still turn on them and sound in the wind. The floor is deep in drifted leaves. Steps behind the stage go down to the crypt, where an empty chime-frame stands at the near end, the tune cut into its beam, and a mallet lies at the far end beyond the dead.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -16,-10"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the story lane's needs for the capital and Kyrenos",
-       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "the Kothringi dossier",
-       "locator": "story/lore/topics/kothringi.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The hall's dead walk the colonnade at night and attack on sight. In the crypt, Thalia's four dead players walk between her frame and the far end, hostile to the living. Two of the tall columns lean over the floor with their footings cracked.",
      "tier": "EXTRAPOLATED",
@@ -3528,18 +3182,6 @@
        "kind": "extrapolation",
        "title": "the Kothringi dossier",
        "locator": "story/lore/topics/kothringi.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Teeth of Sithis (King of the Murkmire), is a long hall of columns in old stone; the music-hall's ring of tall columns under open sky comes from it. The crypt below the stage is the single interior of Nightcaller Temple (Skyrim), a hall of rubble, shelves and barrels in Imperial pieces, its jail walls pruned. Teku-Sul Spire also comes from Teeth of Sithis and uses its three halls below the sea; this hall uses only the ring of columns above ground. Still to add: the iron arms and chimes on the columns, the drifted leaves, Thalia's chime-frame with the tune cut in its beam and her chime-hammer.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places (source_place.jsonl)",
-       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -3721,28 +3363,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A square stone tower with a fallen roof, a granary block at its foot and a hearth platform on the top where the signal fire stood. Nine tall reeds grow in a ring where the well was.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/settlement-register.md",
-       "locator": "story/lore/extrapolation/settlement-register.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-82"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Bandits camp in it and post archers on the tower top to watch the road. The granary floor is rotten. Smugglers have set traps in the cellar.",
      "tier": "EXTRAPOLATED",
@@ -3773,17 +3393,6 @@
        "kind": "reasoning",
        "title": "an Imperial road waystation abandoned at the secession, now a bandit hold",
        "locator": "reasoning"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, near Dark Brotherhood Sanctuary (Wyrmstooth), gives only its spot and a few Imperial ruin pieces, with no interior, so the waystation is built from the pool. Driftshade Sanctuary (Skyrim) lends its Imperial ruin pieces and two interiors, one serving as the tower's rooms and the other as the smugglers' cellar. Still to add: the square tower with its fallen roof, the granary block, the hearth platform, the ring of reeds and the broken shrine.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -4261,28 +3870,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A tall tower of grey stone on a bare rock crest, with the lamp-room blackened by old fires and a stair that winds up outside the wall. Gulls nest in its broken parapet.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/settlement-register.md",
-       "locator": "story/lore/extrapolation/settlement-register.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -34,-96"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The climb is steep and open to the wind. The lookouts shoot strangers on the stair. Mudcrabs crowd the rocks around its base. The lookouts let members of Bramman's Brethren through. Once a newcomer joins the Brethren, the crews are at peace with them.",
      "tier": "EXTRAPOLATED",
@@ -4323,22 +3910,6 @@
        "kind": "reasoning",
        "title": "the tower paired with the Warden watch at Fort Shellmoth",
        "locator": "reasoning"
-      },
-      {
-       "kind": "reasoning",
-       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
-       "locator": "story/design/quests/lines/pirates.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Ash Crypt (SolsthDungeonPack), has a crypt interior, which becomes the dug-out base of the tower; Imperial pieces replace its Dunmer and cave pieces. Ash Crypt has no tower, so the tower is built from the pool. The Imperial ruin pieces for the tower walls come from Old Laboratory (King of the Murkmire). Still to add: the tall tower on the rock crest, the outside stair, the blackened lamp-room, the open dig and the lookouts' bedrolls.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       },
       {
        "kind": "reasoning",
@@ -4520,28 +4091,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Lean-tos of reed and hide among tall reeds, a smoke-rack by the bank and a boat drawn up on the mud. The ground is trampled flat around a hearth pit.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/helstrom.md",
-       "locator": "story/lore/helstrom.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -16,-82"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Hunters on the bank challenge strangers within bow-range. Swamp crocodiles and snakes use the same reeds.",
      "tier": "EXTRAPOLATED",
@@ -4582,17 +4131,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -16,-82"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Stonehill Bluff (Skyrim), gives its spot and a bare giants' camp of bones, skewers and stone slabs, with no people and no interior, so the camp is built from the pool. Near Loreisian (King of the Murkmire) lends its Argonian tribal camp pieces: bog beacons, cypress knees, a stone circle and a few Xanmeer busts. No room inside is needed. Still to add: the reed and hide lean-tos, the smoke-rack, the drawn-up boat, the hearth pit and the feather charms and the reed platform for the hunter's cache.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -4777,28 +4315,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A ring of reed shelters on dry ground at the edge of the basin, a smoke-rack and a stack of drying hides. A boundary stone with a few bones on it stands at the south side.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/helstrom.md",
-       "locator": "story/lore/helstrom.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -18,-91"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Hunters watch the camp from the reeds and Mine-Burner watchers are close. Basin crocodiles and giant snakes use the same ground.",
      "tier": "EXTRAPOLATED",
@@ -4841,17 +4357,6 @@
        "locator": "cell -18,-91"
       }
      ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Talking Stone Camp (Skyrim), gives its spot and a bare giants' camp of stone slabs, spits and hanging bones, with no people and no interior, so the camp is built from the pool. Near Loreisian (King of the Murkmire) lends its Argonian tribal camp pieces: bog beacons, a stone circle and a few Xanmeer busts. No room inside is needed. Still to add: the ring of reed shelters, the smoke-rack, the stack of hides, the reed mound for the dead and the boundary stone with bones.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
-      }
-     ]
     }
    ],
    "terrain_needs": [
@@ -4869,7 +4374,7 @@
     },
     {
      "kind": "tanning-rack",
-     "detail": "beside the lean-tos",
+     "detail": "beside the hoop shelters",
      "count": 1
     },
     {
@@ -5034,28 +4539,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Hide and reed shelters built up against a broken Kothringi wall, a hearth pit in the open and a smoke-rack in the lee. Chimes hang from the ruin's lintel.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/helstrom.md",
-       "locator": "story/lore/helstrom.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -22,-83"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The ruin is haunted by the Kothringi dead, and the hunters shoot at trespassers. Swamp beasts come to the hide-racks at night.",
      "tier": "EXTRAPOLATED",
@@ -5096,17 +4579,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -22,-83"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Dragon Bridge Overlook (Skyrim), is a hagraven camp site of fences, sticks and two small huts, with no interior. The ruin's inner rooms come from Narzulbur (Skyrim), a tribal camp whose basement of stockade beams, mead barrels, sacks and shelves in cave walls serves as the inner rooms with the urns and whose longhouse of partitions, hay, pelts and beds serves as the roofed room; both are re-dressed in grey-white ruin stone. Still to add: the broken Kothringi wall, the hide and reed shelters, the smoke-rack, the hearth pit and the chimes on the lintel.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5169,7 +4641,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ukeel Station is a reed-thatched plank platform raised on posts above the Banujha, with a fish-rack, a net-drying frame and a boat landing. Five Naka-Desh run it.",
+     "text": "Ukeel Station is a humped reed house thatched to the ground on the bank of the Banujha, with a fish-rack, a net-drying frame and a boat landing. Five Naka-Desh run it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5196,7 +4668,7 @@
     },
     {
      "aspect": "history",
-     "text": "Ukeel Station is a net-mending landing on the Banujha, where the Naka-Desh river-folk meet the Mine-Burners of the basin. The same few families have lived there for generations and rebuild its stilts when they rot.",
+     "text": "Ukeel Station is a net-mending landing on the Banujha, where the Naka-Desh river-folk meet the Mine-Burners of the basin. The same few families have lived there for generations and rebuild its hoops and thatch when they rot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5309,29 +4781,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A plank platform raised on posts and thatched with reed above the Banujha, a fish-rack, a net-drying frame and a boat landing with a chime-post at the end. Fish scales glitter on the planks.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naka-Desh"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -14,-89"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Crocodiles lie at the landing, and strangers who mock the Naka-Desh may be turned away by arrow. Mine-Burner watchers are close at hand.",
      "tier": "EXTRAPOLATED",
@@ -5368,17 +4817,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -14,-89"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Military Camp Haafingar Sons (Skyrim), is a camp of thirteen people with 27 camp pieces and no interior. Its tents and racks are used, with its Nordic pieces replaced. Black Rose (Black Marsh & Valenwood) is a hamlet of three people with ruin pieces and is too bare. The platform comes from Ree-An-Wo (King of the Murkmire), an Argonian camp of sixteen people with cypress platforms on posts, ramps and hide tents. Still to add: the reed thatch over the raised platform, the fish-rack, the net-drying frame, the landing and the chime-post.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5436,7 +4874,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sakeepa Station is a reed-thatched plank platform raised on posts at a bend of the Nha Enasa channel, with a long boat-landing and poled barges moored beneath. Five Naka-Desh live there and run it.",
+     "text": "Sakeepa Station is a reed-thatched bridge-house arched over a bend of the Nha Enasa channel, with a boat-landing at one end and poled barges moored beneath. Five Naka-Desh live there and run it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5565,29 +5003,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A reed-thatched plank platform raised on posts at the channel's edge, a long boat-landing, a fish-rack and a chime-post with a signal lamp. Poled barges lie moored beneath.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naka-Desh"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -18,-84"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Crocodiles and snakes lurk under the landing. The river-folk watch unfamiliar boats and turn them away with arrows when they come in anger.",
      "tier": "EXTRAPOLATED",
@@ -5630,17 +5045,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -18,-84"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Military Camp Winterhold Imperial (Skyrim), is a camp of eleven people with 29 camp pieces and no interior; its tents and bedrolls are used. Ree-An-Wo (King of the Murkmire) has the platform. It is an Argonian camp of sixteen people with cypress platforms on posts, ramps and hide tents. The station needs no room inside. Still to add: the reed thatch over the raised platform, the long landing, the fish-rack, the chime-post with its signal lamp and the moored barges.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5693,7 +5097,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Nahk-Zeel Station is a reed-covered plank platform raised on posts with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh live there and tend a lamp for passing boats.",
+     "text": "Nahk-Zeel Station is a humped reed house at the foot of three masts of drying hides, with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh live there and tend a lamp for passing boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5833,29 +5237,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A reed-covered plank platform raised on posts at the channel's northern edge, with a lamp-post, a fish-rack and a boat landing. Hides hang drying on a frame beside the landing.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naka-Desh"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -20,-77"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Giant snakes and crocodiles near the landing. A Paatru hunter who takes offence is dangerous, and so is the open north reach beyond the lamp.",
      "tier": "EXTRAPOLATED",
@@ -5898,17 +5279,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -20,-77"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Military Camp Reach Sons (Skyrim), gives its spot and a small camp layout with no interior; its Dwemer and Nordic pieces are replaced with Argonian ones, so the station is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the cypress platforms on posts, ramps and hide tents; no room inside is needed. Still to add: the reed cover for the raised platform, the lamp-post, the fish-rack, the hide-drying frame and the chime-post.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5966,7 +5336,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Teth-Kasa Station is a platform on stilts among mangrove roots, with a rope-walk and a hidden landing. Five Naka-Desh live there and make sure it cannot be seen from the sea.",
+     "text": "Teth-Kasa Station is a net-roofed rope-walk through the mangrove roots, with a hammock landing at one end and a hidden boat landing. Four Naka-Desh live there and make sure it cannot be seen from the sea.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6107,29 +5477,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A platform on stilts among mangrove roots, a rope-walk, a fish-rack and a hidden boat landing. Reed bundles and coils of rope are piled under the thatch.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naka-Desh"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -25,-90"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Mangrove crocodiles, snakes and mudcrabs lie along every channel and the channels look so alike that strangers lose their way among them.",
      "tier": "EXTRAPOLATED",
@@ -6166,17 +5513,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -25,-90"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Hag's Perch (Wyrmstooth), gives only its spot, being a Nordic tower with no interior whose Nordic pieces are replaced, so the station is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the Argonian platform and hamlet pieces; no room inside is needed. Still to add: the stilt platform among the mangrove roots, the rope-walk, the hidden landing and the chime-post.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -6227,14 +5563,14 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Sarth-Hul Station is a small Root-Folk hunting and egg-tending station in the Nha Enasa. It lies deep in Nha Enasa's reeds, a raised plank post where hunters tend a Hist sapling and a clutch of eggs.",
+   "summary": "Sarth-Hul Station is a small Root-Folk hunting and egg-tending station in the Nha Enasa. It lies deep in Nha Enasa's reeds, a bowl-shaped woven nest where hunters tend a Hist sapling and a clutch of eggs.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sarth-Hul Station is a plank platform raised on posts in the reed-beds, with an egg-hut and a young Hist sapling ringed with stones. Four Saxhleel live there.",
+     "text": "Sarth-Hul Station is a bowl-shaped woven reed nest in the reed-beds, with the eggs under its low rim of roof and a young Hist sapling ringed with stones. Four Saxhleel live there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6260,7 +5596,7 @@
     },
     {
      "aspect": "history",
-     "text": "Sarth-Hul Station is a stilt post deep in the Nha Enasa's reeds, where the Root-Folk of Helstrom tend a Hist sapling grown from a cutting of their forest trees. They planted it here so that hunters far from the great forest still have a tree to hatch under.",
+     "text": "Sarth-Hul Station is a woven reed nest deep in the Nha Enasa's reeds, where the Root-Folk of Helstrom tend a Hist sapling grown from a cutting of their forest trees. They planted it here so that hunters far from the great forest still have a tree to hatch under.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6371,28 +5707,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A plank platform raised on posts in the reed-beds, with a drying rack, an egg-hut and a young Hist sapling with a ring of stones round it. The reeds are tall enough to hide the whole post.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -23,-80"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Crocodiles and snakes lie hidden in the reeds. The four who live at the post challenge strangers and shoot at any who touch the sapling. Few outsiders can find the post.",
      "tier": "EXTRAPOLATED",
@@ -6433,17 +5747,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -23,-80"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is CWAttacker Camp Whiterun (Skyrim), which has its spot and a small camp layout with no interior. Its Nordic pieces are replaced, so the station is built from the pool. Ree-An-Wo (King of the Murkmire) has the cypress platforms on posts, ramps and hide tents that the station uses, and the egg-hut's room is added as the Egg Tender's Quarters interior from Seekhat Yol (King of the Murkmire). Still to add: the drying rack and the young Hist sapling ringed with stones.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -6499,14 +5802,14 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Olaxa Station is a small Root-Folk hunting and egg-tending station in the Banujha Basin. It lies in the basin's northern reeds, a raised plank post with a drying rack and an egg-hut.",
+   "summary": "Olaxa Station is a small Root-Folk hunting and egg-tending station in the Banujha Basin. It lies in the basin's northern reeds, a woven basket house on a cypress stump with a drying rack and an egg-hut.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Olaxa Station is a plank platform raised on posts, with a long drying rack, a thatched egg-hut and a landing hidden in the grass. Four Saxhleel live and work there.",
+     "text": "Olaxa Station is a woven basket house on a cypress stump, with hanging egg-baskets, a long drying rack, an egg-hut and a landing hidden in the grass. Four Saxhleel live and work there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6532,7 +5835,7 @@
     },
     {
      "aspect": "history",
-     "text": "Olaxa Station is a Root-Folk stilt post in the northern reeds of the Banujha Basin, near the Mine-Burners' land. The interior tribes never left these reeds. The Root-Folk have had a post here for as long as they have traded fish for the Mine-Burners' metal.",
+     "text": "Olaxa Station is a Root-Folk post in the northern reeds of the Banujha Basin, near the Mine-Burners' land. The interior tribes never left these reeds. The Root-Folk have had a post here for as long as they have traded fish for the Mine-Burners' metal.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6648,28 +5951,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A plank platform raised on posts in the northern reeds with a long drying rack, an egg-hut with a thatch roof and a boat landing hidden in the grass. Smoke from the fish-rack hangs over it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -17,-97"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Basin crocodiles, giant snakes on the dry ground and the Mine-Burners' suspicion of outsiders. The reeds are easy to get lost in.",
      "tier": "EXTRAPOLATED",
@@ -6710,17 +5991,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -17,-97"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Saerings Watch (Dragonborn), is a Nordic tower; only its spot is used, because its Nordic pieces are replaced and Olaxa Station is built from the pool. The cypress platforms on posts come from Ree-An-Wo (King of the Murkmire), and the egg-hut's room is added as the Egg Tender's Quarters interior from Seekhat Yol (King of the Murkmire). Still to add: the thatch roof of the egg-hut from Seekhat Yol's thatch house piece, the long drying rack and the hidden landing.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -6778,7 +6048,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Zul-Meeka Station is a plank platform raised on posts at the swamp's edge, with an egg-hut and a lookout post. Four Saxhleel are stationed there.",
+     "text": "Zul-Meeka Station is a hut hung in the loop of a trained Hist root at the swamp's edge, with an egg-hut beneath it, from which a lookout watches the path. Four Saxhleel are stationed there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6923,28 +6193,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A plank platform raised on posts on the basin's south-east edge, an egg-hut, a lookout post and a boat landing. The abandoned village's roofs show through the reeds nearby.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -9,-99"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Giant snakes hunt round the post. The smugglers at Meris-Keth challenge strangers and shoot at those who come too near.",
      "tier": "EXTRAPOLATED",
@@ -6986,17 +6234,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -9,-99"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Meekos Shack (Skyrim). Only its spot and a tiny homestead hut with no interior come from it, so the station is built from the pool. Ree-An-Wo (King of the Murkmire) has the Argonian cypress platforms on posts, and the egg-hut's room is added as the Egg Tender's Quarters interior from Seekhat Yol (King of the Murkmire). Still to add: the egg-hut, the lookout post and the landing.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7054,7 +6291,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Banu-Veeth Post is a plank watch-post raised on posts with a lookout platform, a long boat-landing and a toll chain across the channel. Six Mine-Burner watchers live on it.",
+     "text": "Banu-Veeth Post is a great X of two crossed tree-trunks standing in the channel, with a watch hut and lookout in its upper fork, a long boat-landing and a toll chain across the channel. Six Mine-Burner watchers live on it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7185,28 +6422,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A plank watch-post raised on posts on the water with a lookout platform and a long boat-landing, with a toll chain across the channel. A heap of salt sacks sits under a lean-to.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -11,-102"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Watchers with bows cover the channel, and a toll chain stretches across it. Crocodiles use the same channel.",
      "tier": "EXTRAPOLATED",
@@ -7243,17 +6458,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -11,-102"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Military Camp Pale Sons (Skyrim), has the spot and a small camp layout with no interior. Its Nordic pieces are replaced, so the post is built from the pool. The cypress platforms on posts are from Ree-An-Wo (King of the Murkmire), and the plank walkways and platform bridges come from Seekhat Yol (King of the Murkmire). The post needs no room inside. Still to add: the lookout platform, the long landing, the toll chain, the lean-to of salt sacks and the fang charm.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7306,7 +6510,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Jal-Resh Post is a plank post raised on posts at a channel bend, with a lookout tower, a signal horn and two war-canoes drawn up at the landing. Six Mine-Burners stand watch here.",
+     "text": "Jal-Resh Post is a two-room stilt tower at a channel bend, with a signal horn on its roof and two war-canoes hung under its lower floor. Six Mine-Burners stand watch here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7437,30 +6641,8 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A plank post raised on posts at a channel bend, a lookout tower with a signal horn and a landing with two war-canoes drawn up. The ruined cities show faintly through the haze on either side.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -13,-96"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
-     "text": "Watchers with bows stand over the channel, and a signal horn hangs at the lookout tower. The watchers shoot ruin-diggers who ignore the warning.",
+     "text": "Watchers with bows stand over the channel, and a signal horn lies along the tower's roof. The watchers shoot ruin-diggers who ignore the warning.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7495,17 +6677,6 @@
        "title": "Lore:Soulrest",
        "locator": "Lore:Soulrest",
        "url": "https://en.uesp.net/wiki/Lore:Soulrest"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Military Camp Hjaalmarch Sons (Skyrim), with its spot and a small camp layout but no interior. Because its Nordic pieces are replaced, the post is built from the pool. The Argonian cypress platforms on posts at the channel bend come from Ree-An-Wo (King of the Murkmire), and the post needs no room inside. Still to add: the lookout tower with its signal horn, the landing and the two war-canoes.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7558,7 +6729,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Xul-Banu Post is a plank post raised on posts with a gate-tower and a trading float tied beside the landing. Six Mine-Burners stand the watch.",
+     "text": "Xul-Banu Post is a tall gate of two leaning mine props with a plank room across its top and a trading float tied between its feet. Six Mine-Burners stand the watch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7699,28 +6870,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A plank post raised on posts on the basin's north-west edge, a gate-tower facing Nha Enasa and a trading float tied beside the landing. Hides and baskets lie stacked on the float.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -16,-87"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The watchers are armed and treat strangers as suspects. Crocodiles and marsh snakes lie on both sides of the border water.",
      "tier": "EXTRAPOLATED",
@@ -7757,17 +6906,6 @@
        "title": "Lore:Soulrest",
        "locator": "Lore:Soulrest",
        "url": "https://en.uesp.net/wiki/Lore:Soulrest"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Military Camp Reach Imperial (Skyrim), is a small Imperial camp with sixteen people, camp pieces and a fort piece, and no interior. The gate-tower ground comes from it. No room inside is needed. Ree-An-Wo (King of the Murkmire) is the alternate, with the cypress platforms on posts. Still to add: the gate-tower, the trading float, the burn-marks on the gate and the cache under the platform.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7820,7 +6958,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Deshaa Post is a plank post raised on posts with a toll gate, a lookout and a wagon yard beside a raised causeway. Six Mine-Burners man it.",
+     "text": "Deshaa Post is a trestle watch room bridging the road, with an Imperial wagon on its roof as a lookout and the toll gate beneath, beside a raised causeway. Six Mine-Burners man it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7951,28 +7089,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A plank post raised on posts at the basin's edge where the road turns toward the coast, with a toll gate, a lookout and a wagon yard. The road runs in a raised causeway beside it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-103"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Watchers with bows cover the road. Bandits sometimes test the post at night, and giant snakes cross the causeway.",
      "tier": "EXTRAPOLATED",
@@ -8013,17 +7129,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -19,-103"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Military Camp Rift Imperial (Skyrim), a camp of thirteen people with mine and camp pieces and no interior. Although the camp is Imperial, its pieces are of Skyrim's Nordic make, and they are replaced. Ree-An-Wo (King of the Murkmire) fits as the alternate for the Argonian cypress platforms on posts. No room inside is needed. Still to add: the toll gate, the lookout, the wagon yard, the raised causeway and the fang-charm over the gate.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -8227,33 +7332,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Tiered timber halls on stilts, a palisade of burned stakes, black-scorched mine timbers used as posts, boats at every landing and smoke over the water.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md",
-       "section": "Soulrest"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-95"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace for 'Jarecai' found no page (2026-11-08): a Project Tamriel name"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The town is safe for the tribes' friends. The townsfolk challenge strangers from the coast, question them and sometimes lock them up. The watchers at the outlying posts are hostile.",
      "tier": "EXTRAPOLATED",
@@ -8301,17 +7379,6 @@
        "title": "Lore:Hist",
        "locator": "Lore:Hist",
        "url": "https://en.uesp.net/wiki/Lore:Hist"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Nyhus (Nyhus), a walled town of 340 buildings with ten interiors, among them a fort, a smithy, an inn and houses. From Nyhus come the fortified ground, the council hall (the fort) and the smith's yard. Its Imperial and Nordic pieces are replaced with Argonian stilt halls from King of the Murkmire, and Murkwood (Black Marsh & Valenwood) is the alternate for the landings. Still to add: the tiered stilt halls, the stake palisade, the scorched mine timbers and the Hist.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -8408,7 +7475,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A fortified town of stilt halls on the basin's eastern shore. From here the tribes travel on to the towns of the Chime-Keepers toward Blackrose.",
+     "text": "A fortified town of four tall plank towers standing in the water on the basin's eastern shore. From here the tribes travel on to the towns of the Chime-Keepers toward Blackrose.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8566,33 +7633,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Dark timber halls on stilts, a black-scorched palisade, tin chimes from Oeneas on the market posts.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md",
-       "section": "Soulrest"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -6,-95"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace for 'Kharaxos' found no page (2026-11-08): a Project Tamriel name"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Safe in town; war-bands are heavily armed and the east road is wild.",
      "tier": "EXTRAPOLATED",
@@ -8643,17 +7683,6 @@
       {
        "kind": "reasoning",
        "title": "UESP search of the Lore namespace for 'Kharaxos' found no page (2026-11-08): a Project Tamriel name"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Murkwood (Black Marsh & Valenwood), is a town of thirty people with 116 dock pieces. It has one ship interior, a ship's hold of crates and barrels, which serves as the metal-trader's store. Alten Meerhleel (King of the Murkmire) is the alternate. It has painted plank houses raised over the water, which serve as the stilt halls, and three interiors (a dockmaster's house, a general store and a bunkhouse). Murkwood's Nordic houses are replaced with Alten Meerhleel's painted plank stilt houses. Its Orc pieces are replaced with the cypress palisade of Root Whisper Village (King of the Murkmire), scorched. Still to add: the stilt halls, the scorched palisade, the tin chimes on the market posts, the spoil heaps and the smelter.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -8725,7 +7754,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A hamlet of stilt houses with stone footings, home to Argonians who resettled Kothringi-named places after 2E 560.",
+     "text": "A hamlet in one round stone hall on Kothringi footings under a green copper roof, home to Argonians who resettled Kothringi-named places after 2E 560.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8878,32 +7907,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Stone footings under stilt houses, tin and copper chimes on every eave and a long landing.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -9,-92"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace for 'Oeneas' found no page (2026-11-08): a Project Tamriel name"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The hamlet is safe, but the reeds of the basin around it are wild.",
      "tier": "EXTRAPOLATED",
@@ -8952,17 +7955,6 @@
       {
        "kind": "reasoning",
        "title": "UESP search of the Lore namespace for 'Oeneas' found no page (2026-11-08): a Project Tamriel name"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Brodir Grove (Dragonborn), has its spot, a few mine pieces and one person, and no interior. Its Nordic pieces are replaced, so Oeneas is built from the pool. The Argonian hamlet pieces are from Ree-An-Wo (King of the Murkmire), and the chime-smith's hut interior is added from Root Whisper Village (King of the Murkmire). Still to add: the stilt houses, from the painted plank houses of Alten Meerhleel (King of the Murkmire), set on stone footings, the long landing, the forge and the chimes on every eave.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -9019,7 +8011,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A logging camp of a few huts and a log-landing. The loggers cut timber for Soulrest's merchant council.",
+     "text": "A logging camp of one stack-house of red logs and a log-landing. The loggers cut timber for Soulrest's merchant council.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9150,33 +8142,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Log huts, a skid-road, piled red logs and a landing on the channel.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md",
-       "section": "Soulrest"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-101"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the map's [Logging Camp] label; name AGENT_INVENTED"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Crocodiles and giant snakes prowl the stand, and the Mine-Burners come with bows when the camp's fee is late.",
      "tier": "EXTRAPOLATED",
@@ -9220,17 +8185,6 @@
        "title": "the map's [Logging Camp] label; name AGENT_INVENTED"
       }
      ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Solitude Sawmill (Skyrim), a Nordic sawmill with one interior and five people. Its Nordic pieces are replaced, but its lumber mill and water-wheel pieces are used, and its one interior, of sawmill wall and column pieces and crates, serves as the foreman's hut. The Lady Padomay (King of the Murkmire) fits the style better, though it is no mill. It is a plank travel ship with cabin interiors of crates, barrels and a table, and it has dock and platform pieces. Still to add: the log huts, the skid-road, the piled red logs and the chest in the foreman's hut.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
-      }
-     ]
     }
    ],
    "terrain_needs": [
@@ -9270,7 +8224,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "a chest in the foreman's hut",
+     "detail": "a chest in the foreman's room in the log stack",
      "count": 1
     }
    ]
@@ -9453,39 +8407,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "From the water, the first thing that a traveller sees is grey timber halls leaning on their stilts over black water, joined by sagging walkways, a smugglers' lamp in one window and the leafless Hist in the middle. A hole in the root-hut's floor opens into the root-hollow, a cave of grey roots standing in water where the unstaked dead lie.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -14,-17"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the cast of lethal places, owner #128 item 62",
-       "locator": "docs/design/d5-places.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/design/quests/lines/lamps.md",
-       "locator": "story/design/quests/lines/lamps.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the rules lethal places are authored by",
-       "locator": "docs/research/world/late-game-dangerous-places.md",
-       "section": "9"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The smugglers fight every stranger who comes near their stores. At night the unstaked dead rise from the water under the walkways, and slaughterfish feed in the deep water there. In the root-hollow the first of the dead, the village's old headman, rises against every intruder who touches the roots.",
      "tier": "EXTRAPOLATED",
@@ -9542,18 +8463,6 @@
        "kind": "extrapolation",
        "title": "story/design/quests/lines/lamps.md",
        "locator": "story/design/quests/lines/lamps.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Root Whisper Village (King of the Murkmire), is an Argonian village of eight hut interiors on tiers joined by walkways; the village stands empty and rotting, its treeminder's hut serving as the headman's hall. The root-hollow under the Hist is the interior of Huluxinoag (King of the Murkmire), a Hist's roots with glands, some dead. Still to add: the leafless Hist in its root-hut, the hole into the hollow, the smugglers' sacks and the clan totem. Noota Nara also comes from Root Whisper, lived in behind rebuilt walls; Meris-Keth has no palisade and no living Hist.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
-       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -9625,7 +8534,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ra'tal Den is a ruined turf-and-leaf dome of the Lilmothiit on dry ground in the Banujha Basin. Behind its hearth chamber is a hidden warren where the fox-folk once hid their kits.",
+     "text": "Ra'tal Den is an unbroken low dome of turf and leaf, built by the Lilmothiit, on dry ground in the Banujha Basin. Behind its hearth chamber is a hidden warren where the fox-folk once hid their kits.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9816,46 +8725,8 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "From the path, the first thing that a traveller sees is a low grass-covered dome with orange paper charms fluttering in the dark of its mouth, and the claw-marks of a great crab gouged in the turf round it. Inside, low passages lead to a hearth chamber; behind a false wall of woven roots the warren winds on, narrow and set with traps, to the hidden kit-cache.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -10,-14"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the cast of lethal places, owner #128 item 62",
-       "locator": "docs/design/d5-places.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/design/quests/lines/shadowscales.md",
-       "locator": "story/design/quests/lines/shadowscales.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/design/quests/lines/lamps.md",
-       "locator": "story/design/quests/lines/lamps.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the rules lethal places are authored by",
-       "locator": "docs/research/world/late-game-dangerous-places.md",
-       "section": "9"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
-     "text": "The turf roof has fallen in at the back and the dome's low passages are dark and narrow. Mudcrabs and a giant crab den in the hearth chamber, and crocodiles lie in the pools round the mound. The warren beyond is set with the Shadowscales' traps: swinging blades, pressure plates and darts.",
+     "text": "The dome's low passages are dark and narrow. Mudcrabs and a giant crab den in the hearth chamber, and crocodiles lie in the pools round the mound. The warren beyond is set with the Shadowscales' traps: swinging blades, pressure plates and darts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9920,18 +8791,6 @@
        "kind": "extrapolation",
        "title": "story/design/quests/lines/lamps.md",
        "locator": "story/design/quests/lines/lamps.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Haj-Uxith (King of the Murkmire), is a small Argonian ruin whose one interior serves as the dome's passages and hearth chamber, as the Lampbearers' and Shadowscales' lines say. Still to add: the grass-covered dome above it from Argonian camp pieces, the hearth ring, the orange paper charms, the pools, the false wall and the warren with its traps (Skyrim's own trap pieces). The warren would be better made from one of the owner's new building kits.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
-       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -10173,37 +9032,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A white-washed house with a verandah on the island's rise, a stair of rough stone down to a stone tower on the water, and boats at the tower's foot.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace for 'Aphon Belvedere' found no page (2026-11-08): a Project Tamriel name"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -35,-92"
-      },
-      {
-       "kind": "reasoning",
-       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
-       "locator": "story/design/quests/lines/pirates.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The crews attack strangers who land without the Brethren's word. They let members of Bramman's Brethren come ashore. When the player joins the Brethren, the crews make peace with the player.",
      "tier": "EXTRAPOLATED",
@@ -10248,22 +9076,6 @@
        "kind": "reasoning",
        "title": "a Warden customs watch on Topal Bay; the smugglers' cave on the same isle",
        "locator": "reasoning"
-      },
-      {
-       "kind": "reasoning",
-       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
-       "locator": "story/design/quests/lines/pirates.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Waylayer's Watch (Wyrmstooth), is a small Imperial tower on the water with camp pieces, fifteen people and no interior. It suits the pirates' tower and their camp on the island's rise. Stendarrs Beacon (Skyrim) is a bare Imperial tower with shrine pieces and serves for the old Nine shrine. The view-house, the captain's house, needs one room, added as a hut interior from Seekhat Yol (King of the Murkmire). The Nordic timber and camp pieces of Waylayer's Watch are replaced: for the tower with the Imperial wall and tower pieces of Cracked Tusk (Skyrim), and for the pirates' camp with Seekhat Yol's plank platforms. Still to add: the view-house with its verandah, the stair of rough stone, the figurehead at its head and the landing for the Brethren's boat.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       },
       {
        "kind": "reasoning",
@@ -10548,40 +9360,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A low black cave mouth hung with kelp, a dry rock chamber with the crew's bedrolls and an inner pool with a green light on the water.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "§10 the spine"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Soulrest",
-       "locator": "Lore:Soulrest",
-       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Black Marsh",
-       "locator": "Lore:Black Marsh",
-       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Khajiit seafarers and moon-sugar smuggling through Topal Bay (spine 10.3; Lore:Black Marsh: most Southern Sea seafarers are Khajiit); a Warden customs watch at Fort Shellmoth, off the isle (Bramman's Watch)",
-       "locator": "reasoning"
-      },
-      {
-       "kind": "reasoning",
-       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
-       "locator": "story/design/quests/lines/pirates.md"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The crew who guard the store fight intruders who come in without the Brethren's word. The flooded inner chamber is a long swim, with slaughterfish in the water. The crew let members of Bramman's Brethren in. After the player joins the Brethren, the crews are at peace with the player.",
      "tier": "EXTRAPOLATED",
@@ -10641,22 +9419,6 @@
        "kind": "reasoning",
        "title": "Khajiit seafarers and moon-sugar smuggling through Topal Bay (spine 10.3; Lore:Black Marsh: most Southern Sea seafarers are Khajiit); a Warden customs watch at Fort Shellmoth, off the isle (Bramman's Watch)",
        "locator": "reasoning"
-      },
-      {
-       "kind": "reasoning",
-       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
-       "locator": "story/design/quests/lines/pirates.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Wajeem-Krona (King of the Murkmire), is an Argonian cave of one interior, an open cavern of palms, undergrowth and hanging moss with waist-deep still water and nine placed foes. The interior serves as the cave, its inner water deepened to a pool for the player to swim, with the store chest set in it. Still to add: a dry rock shelf of cave wall pieces at the mouth for the outer chamber, the kelp hung at the mouth, the crew's bedrolls and packs and the Khajiit shell charm.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       },
       {
        "kind": "reasoning",
@@ -10936,41 +9698,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A broken hull lies on the sand under green water, its ribs hung with weed and its stern post still standing. Small fish move among the beams.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "§10 the spine"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Gideon",
-       "locator": "Lore:Gideon",
-       "url": "https://en.uesp.net/wiki/Lore:Gideon"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Leyawiin",
-       "locator": "Lore:Leyawiin",
-       "url": "https://en.uesp.net/wiki/Lore:Leyawiin"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Fourth Era",
-       "locator": "Lore:Fourth Era",
-       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Leyawiin and Gideon both lie on Topal Bay; Imperial and Company ships sailed here only before the secession (spine 10.3)",
-       "locator": "reasoning"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Slaughterfish nest in the hold, and a diver caught among the fallen beams runs out of breath before finding the way back up.",
      "tier": "EXTRAPOLATED",
@@ -11037,17 +9764,6 @@
        "kind": "reasoning",
        "title": "Leyawiin and Gideon both lie on Topal Bay; Imperial and Company ships sailed here only before the secession (spine 10.3)",
        "locator": "reasoning"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Wreck of the Winter Sparrow (Wyrmstooth), is a bare wreck of nineteen ship pieces with no interior, and its broken hull and ribs are used. Icerunner (Skyrim) is a larger wreck of 214 ship pieces with a ship's hold interior, which serves as the hold and the stern cabin; its Nordic ship pieces are replaced. Still to add: the weed on the ribs, the stern post with the Dibella charm, the casks, the iron bars and the captain's chest.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -11249,29 +9965,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A narrow hull jammed into a rock cleft, its mast snapped short and kelp netted over the open deck. Silver fish flicker in the shadow beneath.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "§10 the spine"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Black Marsh",
-       "locator": "Lore:Black Marsh",
-       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Khajiit crews and moon-sugar smuggling by sea from Senchal; Valenwood silk by sea (spine 10.3); no Argonian navy, so a smuggler runs from a rival crew (spine-conflicts)",
-       "locator": "reasoning"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Slaughterfish rest in the shade of the cleft. The way into the hold is long enough for a diver to drown.",
      "tier": "EXTRAPOLATED",
@@ -11314,17 +10007,6 @@
        "kind": "reasoning",
        "title": "Khajiit crews and moon-sugar smuggling by sea from Senchal; Valenwood silk by sea (spine 10.3); no Argonian navy, so a smuggler runs from a rival crew (spine-conflicts)",
        "locator": "reasoning"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Icerunner (Skyrim), is a wrecked ship whose one interior of ship beams and walls, crates, sacks and hay serves as the sloop's hold; its Nordic ship pieces are replaced. Wreck of the Winter Sparrow (Wyrmstooth) is a bare nineteen-piece hull and fits the smaller sloop outside. The Wreck of the Stormwidow uses the whole of Icerunner, with its sand-filled hold and stern cabin. The Sallow Anne uses only the hold, under a smaller sloop's hull wedged in a rock cleft. Still to add: the rock cleft from rock pieces, the snapped mast, the kelp on the deck, the tin cup of coins and the strongbox in the cleft.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -11508,32 +10190,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Grey stone walls on the shore, a signal tower and a sea-gate.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/settlement-register.md",
-       "locator": "story/lore/extrapolation/settlement-register.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace for 'Fort Shellmoth' found no page (2026-11-08): a Project Tamriel name"
-      },
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -26,-108"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Bay pirates test the fort's landing at night, and slaughterfish crowd the rocks below its sea wall.",
      "tier": "EXTRAPOLATED",
@@ -11568,17 +10224,6 @@
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
        "locator": "cell -26,-108"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Whiterun Watchtower (Skyrim), is a small fort with twenty people and no interior. Its Nordic pieces are replaced, but its walls and tower are used. The barracks, the quartermaster's store and the forge room come from the two keep interiors of Cracked Tusk (Skyrim), a fort of Imperial pieces. The dock pieces for the landing are from Forth Isle (Journey to Baan Malur). Still to add: the signal tower, the sea-gate and the shrine to the Nine.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }

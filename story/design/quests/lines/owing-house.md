@@ -64,12 +64,12 @@ the factor pays him in gold for it.
 ## Where it sits
 
 The family's seat in Thorn is its counting-house, a saltrice store by the quay (Thorn's own source has only a ship
-interior, so the store is the Plantation Storehouse of Lilmoth from King of the Murkmire, a raised timber hall of
-saltrice baskets, dressers and partition rooms, which Thorn borrows). Its country seat is the estate at Julo, a hamlet where the river braid enters Lake Ulaish (its source is Honningbrew
-Meadery from Skyrim, a hamlet of farm buildings with a meadery hall, a boilery and a cellar basement, whose Nordic
-walls the record replaces with stone footings and reed and mud; the ferry and the saltrice paddies are added by the
-record). A Naga band hunts the delta and crocodiles lie in
-the braid, so the estate is hard to reach (Julo's place record, strength D4). The family's factor has a stall in Stormhold's old Ayleid compound (the record gives a merchant there, in white Ayleid stone added to Markarth, Stormhold's source city).
+interior, so the store is a raised timber hall of saltrice baskets, dressers and partition rooms, which Thorn
+borrows). Its country seat is the estate at Julo, a hamlet where the river braid enters Lake Ulaish (the design has
+six low houses with stone footings and reed-and-mud walls, the sixth the hall with a cellar under it; the ferry and
+the saltrice paddies are added). A Naga band hunts the delta and crocodiles lie in
+the braid, so the estate is hard to reach (Julo's place record, strength D4). The family's factor has a stall in
+Stormhold's old Ayleid compound (the record gives a merchant there, in the white Ayleid stone of Silyanorn).
 
 ## How it makes the Owing pay
 

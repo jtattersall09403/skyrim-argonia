@@ -142,28 +142,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A port behind its gates: stone Imperial quarter at the peninsula's neck, timber and stilt wharves below, mangrove inlets to the south, xanmeers etched with wraxu and burn-scarred dead ground and gas vents on its landward edge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Soulrest",
-       "locator": "Lore:Soulrest",
-       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
-      },
-      {
-       "kind": "dossier",
-       "title": "Soulrest dossier",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "metropolis on Cape Percar, umber culture, Soulrest 4E 201 state"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Guards police the streets inside the gates. The threats there are theft, smugglers' feuds and carrying the wrong cargo. On the landward side lies a burn-scar of gas and dead timber. The inland tribes are hostile to officials from the coast.",
      "tier": "EXTRAPOLATED",
@@ -203,17 +181,6 @@
       {
        "kind": "reasoning",
        "title": "metropolis on Cape Percar, umber culture, Soulrest 4E 201 state"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Solitude (Skyrim), is a Nordic and Imperial capital of 31 interiors, among them an inn, a smithy, an apothecary, a clothier, a temple, a lighthouse, a jail and a palace. Its stone Imperial quarter, gate and shop interiors serve the Imperial quarter here. Its Nordic pieces are replaced with Imperial and Argonian ones from Lilmoth (King of the Murkmire), whose harbour, wharves and sewer interiors give the stilt wharves and the smugglers' landing. Still to add: the harbour smelter, Skyrim's smelter set at the quay, the shrine of the Nine, the half-empty government quarter in the palace halls, the mangrove creeks and the burn-scar gas vents on the landward edge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -492,28 +459,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A walled island core of stone, most of the city over the lake on stilt and boardwalk districts raised well above the water, shore quarters at the feeder mouths, canoes everywhere, mist over the water.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "Blackrose dossier",
-       "locator": "story/lore/blackrose.md"
-      },
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "large city in the Tulmek Washes, olive culture, Blackrose 4E 201 state"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The city is guarded and watchful inside. Gar and crocodilians live along the lake margins. The feuds on the boardwalks are real. In the marsh around the city lie rebel earthworks and Lilmothiit dens. Outlaws bred at the Rose are on the roads.",
      "tier": "EXTRAPOLATED",
@@ -553,17 +498,6 @@
       {
        "kind": "reasoning",
        "title": "large city in the Tulmek Washes, olive culture, Blackrose 4E 201 state"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Black Rose (Black Marsh North), is a town of 222 buildings over water with 64 people but only a house and a ship for interiors, too few for a city. Lilmoth (King of the Murkmire) lends the Argonian stilt houses, the tavern, the apothecary, the ironworks and a Hist-root interior, and its three sewer interiors serve as the Lilmothiit foundations under the island core. Its dock pieces make the boardwalks and its stone ruin pieces make the walled core. Black Rose's Nordic houses are replaced with Lilmoth's Argonian stilt houses, so only the source's boardwalks, docks and layout remain. Still to add: Skyrim's enchanting table in the beached hulk, the drowned Hist as a placed tree and shrine on the lake floor, the earthworks in the marsh and the toll gate on the core's landing.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -842,28 +776,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A grey stone fortress of Lilmothiit rubble, part-flooded, with bastions that stand in marsh water and Blackguard banners and fires on the upper wall.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "The prison province",
-       "locator": "story/lore/topics/prisons.md"
-      },
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Blackguard bands above, Naga and undead below and a sanctum path left open to test challengers.",
      "tier": "EXTRAPOLATED",
@@ -903,17 +815,6 @@
       {
        "kind": "reasoning",
        "title": "prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Cracked Tusk (Skyrim), is a walled stone fort with two keep interiors and three doors. One keep serves as the raj-kaal's hall and the other as the main quest's lower cells. Its Orc and Nordic pieces (totems, banners, hide awnings) are replaced, and its walls are refaced with grey Lilmothiit rubble from the pool, part-sunk so the bastions stand in marsh water. Fort Silvermoth also uses Cracked Tusk, dry and whole; Blackrose Prison is its flooded, rubble-faced prison. Still to add: a water plane in the lower cells to flood them, the Blackguard banners and fires on the upper wall, the yard forge, the prison gate where the map marker stands, and the warden's office with its vault.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -981,7 +882,7 @@
    "siting": "riverbank",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Toklea is a Kothringi-named town on a stone footing where the river forks, resettled by Argonians after 2E 560. It is a tidy, chime-hung trading town on the road between Blackrose and Helstrom.",
+   "summary": "Toklea is a Kothringi-named town on round stone footings round a river fork, resettled by Argonians after 2E 560. It is a tidy, chime-hung trading town on the road between Blackrose and Helstrom.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1099,28 +1000,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Stilt houses on stone footings, chimes of tin and copper hanging from every eave, boardwalks, neat rope-walks and a boatyard on the channel.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "town in the Tulmek Washes, oxblood Chime-Keepers culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Safe inside. Large predators roam the surrounding washes. Outlaws from the Rose watch the roads east.",
      "tier": "EXTRAPOLATED",
@@ -1150,17 +1029,6 @@
       {
        "kind": "reasoning",
        "title": "town in the Tulmek Washes, oxblood Chime-Keepers culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Toil's End (Here There Be Monsters, Curse of Cipactli), is a Kothringi town of 173 buildings with dock pieces and one interior, the Kothringi Greathouse, so it fits the name, with its huts raised on docks and poles. Alten Meerhleel (King of the Murkmire) adds Argonian stilt houses and three interiors, a market and a lodging house among them, for the inn and the chime-smith's trading room. Its Nordic pieces are replaced. Still to add: the stone footings under the houses, tin and copper chimes on the eaves, the rope-walks and the boatyard on the channel.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1242,7 +1110,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A pentagon town on the road between Soulrest and the Blackrose lakes, on the only broad dry rise in the washes.",
+     "text": "A ridge-street town on the road between Soulrest and the Blackrose lakes, on the only dry ridge in the washes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1359,23 +1227,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Timber and reed buildings on raised ground, a toll gate on the road, a warehouse quay, red clay tracks.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "town in the Tulmek Washes on the Soulrest road, umber culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Safe in town; the surrounding marsh roads carry bandits and the wild washes have predators.",
      "tier": "EXTRAPOLATED",
@@ -1410,17 +1261,6 @@
       {
        "kind": "reasoning",
        "title": "town in the Tulmek Washes on the Soulrest road, umber culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Fort Frostmoth Lost Quarters (Bloodmoon Dungeons Restored, Fort Frostmoth Expansion), is an Imperial walled town of 394 buildings with two interiors, which suits the toll gate and the pentagon of walls on the rise. Its two interiors serve as the toll house and the guards' quarters. Alten Meerhleel (King of the Murkmire) supplies the timber and reed buildings, a market house and a lodging house for the stage inn. Fort Frostmoth's Nordic timber halls and banners are replaced with Alten Meerhleel's timber and reed buildings inside the Imperial walls. Still to add: the warehouse quay on the river, the teamsters' yard, the small Sithis shrines on the main street and the red clay tracks.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1624,23 +1464,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Stilt houses on a muddy shore, a fish-drying rack frame, a lantern post at the landing, a tarred pole-boat yard.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "village in the Tulmek Washes around Blackrose, olive culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Gar and crocodilians in the channel; bandits on the track; the washes beyond are wild.",
      "tier": "EXTRAPOLATED",
@@ -1675,17 +1498,6 @@
       {
        "kind": "reasoning",
        "title": "village in the Tulmek Washes around Blackrose, olive culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Keeba Hollow (King of the Murkmire), is an Argonian stilt village with nine hut interiors. Among them is a fisher's hut, which becomes the ferry families' cookhouse. A few of its huts on stilts are set on the muddy lakeshore and the rest are dropped. Keeba Hollow is also the source for Arorha, where it is built up on red clay mounds. At Lujei the stilts stand low over mud with no mounds or kilns added, and the village is a third the size. Its Nordic pieces are replaced with King of the Murkmire's reed and plank. Keeba Hollow is a source for the Proving Ground too, but only Teiba's Hut comes from it there, set alone in a clearing of its own with no village round it. Still to add: the fish-drying rack frame, the lantern post at the landing and the tarred pole-boat yard.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -1747,7 +1559,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A ferry landing on the channel, with a moored raft, a landing hut and a waiting shelter.",
+     "text": "A ferry landing on the channel, with a cable raft, a winding-wheel under a thatched hood and a waiting shelter.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1834,7 +1646,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A knot of eel-skin, a Sithis-token, is tied to the landing post and the polemen touch it before a night crossing.",
+     "text": "A knot of eel-skin, a Sithis-token, is tied to the landing post and the wheel-walkers touch it before a night crossing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1846,23 +1658,6 @@
       {
        "kind": "reasoning",
        "title": "Argonians worship Sithis (Lore:Sithis); a ferry crew on a predator-filled channel asks for a safe crossing"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "A plank landing, a cable post, a lantern pole, a thatched shelter on stilts.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ferry in the Tulmek Washes, olive culture, Blackrose approach"
       }
      ]
     },
@@ -1896,17 +1691,6 @@
       {
        "kind": "reasoning",
        "title": "ferry in the Tulmek Washes, olive culture, Blackrose approach"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Northshore Landing (Dragonborn), is a dock of 24 buildings with no interior. A ferry landing has no room inside, so the dock is used as it stands. Its Nordic pieces are replaced with Argonian stilt and dock pieces from Alten Meerhleel (King of the Murkmire), a four-building Argonian dock. Still to add: the plank landing, the landing hut and thatched shelter on stilts, a raft moored at the post, the lantern pole and the eel-skin knot on the landing post.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2081,23 +1865,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Low stilt houses along the beach, salt pans, drying racks, weathered salvage timber.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "village in the Tulmek Washes around Blackrose, olive culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Off the shore there are sea-drakes and surf. Scavengers come for the wreck's cargo.",
      "tier": "EXTRAPOLATED",
@@ -2132,17 +1899,6 @@
       {
        "kind": "reasoning",
        "title": "village in the Tulmek Washes around Blackrose, olive culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Seekhat Yol (King of the Murkmire), is an Argonian village with seven hut interiors. Here a handful of its low stilt huts are strung in one line along the beach on its dock pieces; its accommodation hut becomes the salvagers' longhouse. Seafalls has Seekhat Yol's cliff-and-shoal village, and Jal-Veesa has its ring of houses round an inland Hist. Natai is the flat, salt-white beach version, with no platforms climbing the slope and weathered salvage timber patched into every wall. Its Nordic pieces are replaced. Still to add: the wreck offshore from Skyrim's sunken ship pieces, the salt pans, the drying racks, the driftwood shrine above the beach and the salvage store.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2331,23 +2087,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Houses on tall stilts joined by rope bridges, boats moored below, nets drying on the walkways.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "village in the Tulmek Washes around Blackrose, olive culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Gar in the channel, bandit boats at night and drowning under the stilts.",
      "tier": "EXTRAPOLATED",
@@ -2382,17 +2121,6 @@
       {
        "kind": "reasoning",
        "title": "village in the Tulmek Washes around Blackrose, olive culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Pale Trading Post (Skyrim Trading Posts), gives the long thin shape along the lakeshore, with a small post and no interior; its Nordic pieces are replaced. The stilt village is built from the pool. Keeba Hollow (King of the Murkmire) lends Argonian stilt huts, and its fisher's hut and crafter's hut serve as the longhouse and the boatwright's workshop, while its dock pieces make the moorings. Still to add: the rope bridges between the stilt houses, the fish traps at the channel mouth and the cord of knots under the longhouse eaves.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2566,23 +2294,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Reed houses on a sandy headland, rice sacks under tarps, a line of fishing boats on the beach.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "village in the Tulmek Washes around Blackrose, olive culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Sea-drakes offshore, unlit coast at night, raiders from the delta channels.",
      "tier": "EXTRAPOLATED",
@@ -2617,17 +2328,6 @@
       {
        "kind": "reasoning",
        "title": "village in the Tulmek Washes around Blackrose, olive culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Hjaalmarch Trading Post (Skyrim Trading Posts), is a post of four buildings with eight people and no interior, close to the size of the headland. Its Nordic pieces are replaced with Argonian reed huts from Seekhat Yol (King of the Murkmire), whose interiors give the fish-and-rice seller's room. Still to add: the rice-straw shrine on the dune, the rice sacks under tarps and the line of fishing boats on the beach.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -2801,23 +2501,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Paddies in shallow terraces, thatched huts on raised platforms with rice stores, a boardwalk road.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "village in the Tulmek Washes toward Lilmoth, rose culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Marsh predators haunt the paddy edges and the channels. Bandits from the delta come by water at night.",
      "tier": "EXTRAPOLATED",
@@ -2847,17 +2530,6 @@
       {
        "kind": "reasoning",
        "title": "village in the Tulmek Washes toward Lilmoth, rose culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Cormaris (Journey to Baan Malur), gives the farm hamlet's layout and its one small interior, with its Dunmer, Imperial and Nordic pieces replaced, and its farm pieces make the rice stores. The Argonian huts are built from the pool. Seekhat Yol (King of the Murkmire) lends thatched huts on raised plank platforms, and its egg-tenders' quarters, a hut of shelves, baskets and chests, serve as the granary. Still to add: the terraced paddies, the boardwalk road and the channel fish traps.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -3028,23 +2700,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A plank landing runs out to a moored raft. A lamp burns on a post at the end so that the crossing can be found after dark.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ferry in the Tulmek Washes, rose culture, Lilmoth road"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Crocodilians lie in the delta channel beside the raft. Outlaws watch the road on either approach to the landing.",
      "tier": "EXTRAPOLATED",
@@ -3074,17 +2729,6 @@
       {
        "kind": "reasoning",
        "title": "ferry in the Tulmek Washes, rose culture, Lilmoth road"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Alten Meerhleel (King of the Murkmire), is a small Argonian dock of four buildings with a moored ship, The Lady Padomay, whose hold is an interior. That hold becomes the ferry house. Its dock and Argonian hut pieces are used for the landing and the ferrymen's huts. At Bell Station the same islet is built out into a bunkhouse and store for eight, but at Delta Ferry only the landing and the moored hold are carried. Still to add: a raft moored at the landing post, the lamp post at the end, the carved gar-tooth on the post and the rice sacks.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -3236,23 +2880,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A stilted house stands above the paddies on the channel bank, with a rice shed beside it for the harvest.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "farm in the Tulmek Washes, rose culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Marsh predators come up the channel bank to the paddies and the boat landing, so the family stand watch at night.",
      "tier": "EXTRAPOLATED",
@@ -3282,17 +2909,6 @@
       {
        "kind": "reasoning",
        "title": "farm in the Tulmek Washes, rose culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Pinewood Farm (Nyhus), is a Nordic and Imperial farm of 158 buildings with two interiors named Farm, which serve as the stilted house and the rice shed. Its Nordic pieces are replaced with Argonian stilt pieces from Seekhat Yol (King of the Murkmire). Still to add: the rice paddies, the reed beds that lean over the landing and the family's boat at the landing.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -3458,23 +3074,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A wooden jetty runs out from the shore, with drying racks above the beach, low thatched huts on raised platforms and a salt pan behind them.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "village in the Tulmek Washes on the south coast, umber culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Sea-drakes patrol the shallows and pirates work the Sea of Mists offshore. Slaughterfish live in the deep creeks behind the village.",
      "tier": "EXTRAPOLATED",
@@ -3510,17 +3109,6 @@
       {
        "kind": "reasoning",
        "title": "village in the Tulmek Washes on the south coast, umber culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Alten Merihall (Black Marsh & Valenwood), is a hamlet of 38 buildings with dock and ship pieces and no interior. Salaxul is a landing without rooms, so no interior has to be added. Its Nordic pieces are replaced with Argonian thatched huts on raised plank platforms from Seekhat Yol (King of the Murkmire). Still to add: the salt pan behind the houses, the drying racks above the beach, the shrine of piled conch shells and the wooden jetty from the dock pieces.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -3588,7 +3176,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Khariton is a dozen rotted stilt houses on stone footings, with tin chimes rusting in the reeds. It stood on the Ka-Asei channel.",
+     "text": "Khariton is two rows of whole thatch roofs sunk to their eaves in silt over stone footings, with tin chimes rusting in the reeds. It stood on the Ka-Asei channel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3637,7 +3225,7 @@
     },
     {
      "aspect": "present",
-     "text": "A dozen stilt houses on stone footings stand rotted, chimes still hung from some eaves.",
+     "text": "Two rows of whole roofs lie sunk to their eaves in silt over stone footings, chimes still hung from some eaves.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3659,7 +3247,7 @@
     },
     {
      "aspect": "people",
-     "text": "Khariton is uninhabited. Delta Ferry hunters shelter under its few sound roofs on long hunts, and scavengers strip the last pegs from its stilt halls.",
+     "text": "Khariton is uninhabited. Delta Ferry hunters shelter under its whole roofs on long hunts, and scavengers strip the last pegs from its roofs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3708,23 +3296,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Stone footings under collapsed stilt houses, tin chimes rusting in the reeds.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Marsh predators and a Blackguard watch post that has been seen at night.",
      "tier": "EXTRAPOLATED",
@@ -3754,17 +3325,6 @@
       {
        "kind": "reasoning",
        "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, ArgoniaWorld -10,-44 (King of the Murkmire), is a small Argonian ruin by water with no interior, whose stone footings carry the dead stilt town. Its stilt halls are built from Keeba Hollow's stilt-hall pieces (King of the Murkmire), roofless and leaning, and the one house to enter is an empty hut interior from Keeba Hollow. Still to add: the rusted tin chimes in the central tree, the Blackguard watch post of hide tents from Ree-An-Wo (King of the Murkmire) and the stash chest set among the footings.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -3823,7 +3383,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Bucalos is a Kothringi-named ruined town of stone footings beside Toklea, abandoned when its people moved into the larger town.",
+   "summary": "Bucalos is a Kothringi-named ruined town of stone footings built against a half-fallen xanmeer beside Toklea, abandoned when its people moved into the larger town.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3879,7 +3439,7 @@
     },
     {
      "aspect": "present",
-     "text": "Stone footings and a collapsed hall; Toklea's people quarry its stone.",
+     "text": "Stone footings, a half-fallen hall and half a pyramid; Toklea's people quarry the footings but not the pyramid.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3950,23 +3510,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Stone footings, a half-fallen hall, rusted chimes and green moss.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Wild predators roam the empty footings. Scavengers from Toklea's rival towns raid the footings for stone and metal.",
      "tier": "EXTRAPOLATED",
@@ -3996,17 +3539,6 @@
       {
        "kind": "reasoning",
        "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Pilgrim Pass (Nyhus), is a Nordic hamlet of 16 buildings with ruin and shrine pieces and no interior, small enough for a few footings and a fallen hall. Its Nordic pieces are replaced with the stone footings and fallen halls of Root Whisper Village's Xanmeer ruin pieces (King of the Murkmire). Still to add: the moss, the rusted chimes, the bead cords on the doorposts and the Kothringi cache chest set among the footings.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -4078,7 +3610,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Tarak Shan is a ring of broken tiered halls on the water, covered in lichen, with a flooded stockade and a sunken landing. People in the washes tell a legend of a feather-serpent there.",
+     "text": "Tarak Shan is five stacked rings of broken halls standing in the water, covered in lichen, with a Legion ramp up to the third ring, a flooded stockade and a sunken landing. People in the washes tell a legend of a feather-serpent there.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -4143,7 +3675,7 @@
     },
     {
      "aspect": "present",
-     "text": "Collapsed stilt halls, a flooded stockade, a sunken landing.",
+     "text": "Five stacked rings of broken halls, a Legion ramp to the third ring, a flooded stockade, a sunken landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4214,23 +3746,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Tarak Shan is a ring of tiered halls standing on the water, broken by the old assault and covered in lichen.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Feather-serpents, undead of the old assault and deep water around the halls.",
      "tier": "EXTRAPOLATED",
@@ -4260,17 +3775,6 @@
       {
        "kind": "reasoning",
        "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its spot and the hamlet's one cave interior come from its main source, Grondal Passage (Nyhus); the source's Dwemer, Nordic and Imperial pieces are replaced. The ring of tiered halls is built from the pool, with halls from Teeth of Sithis (King of the Murkmire), an Argonian ruin with tiered halls, three interiors and a large footprint. Its halls interior becomes the serpent's den in the great hall. Still to add: the stockade and landing set under water by a water plane, the lichen, the Legion banner and the pile of rusted arms.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -4341,7 +3845,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sheh-Ara has two halls on leaning posts above a flooded yard, on the ferry channel east of Lujei. It stood outside the island core's protection, and the Rose's raiders emptied it.",
+     "text": "Sheh-Ara is a ring of burnt posts above a flooded yard, where one round hall stood, on the ferry channel east of Lujei. It stood outside the island core's protection, and the Rose's raiders emptied it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4405,7 +3909,7 @@
     },
     {
      "aspect": "present",
-     "text": "Two halls still stand on leaning posts above a flooded yard, and the tree-minder's platform has slipped to a lean toward the lake. Lujei boatmen pass without stopping.",
+     "text": "A ring of burnt posts stands above a flooded yard, and the tree-minder's platform alone still has a floor, leaning toward the lake. Lujei boatmen pass without stopping.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4444,7 +3948,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Lujei salvagers strip its roof timbers and pull reed bundles from the flooded yards. Little is left to take.",
+     "text": "Lujei salvagers strip its burnt post-tops and pull reed bundles from the flooded yards. Little is left to take.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4461,30 +3965,13 @@
     },
     {
      "aspect": "faith",
-     "text": "The minder's platform is rotted, but Lujei's ferry families still drop a token of thread into the water here when they pass at dusk. It served the Blackrose tree.",
+     "text": "The minder's platform is old and leaning, but Lujei's ferry families still drop a token of thread into the water here when they pass at dusk. It served the Blackrose tree.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
        "title": "Lost peoples",
        "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "Black posts stand in a ring where a hall was, with a dead sapling tree on a mud spit and a rotting ladder going into the water. A ferry channel from Lujei runs close beside.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
        "kind": "reasoning",
@@ -4522,17 +4009,6 @@
       {
        "kind": "reasoning",
        "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, a hamlet near Thorn (Black Marsh North), is 13 buildings of camp pieces with no interior, which suits a village where the record asks for no room. Keeba Hollow (King of the Murkmire) gives the Argonian stilt halls and posts. Still to add: the leaning halls above the flooded yard, the minder's platform, the rotting ladder, the dead sapling on the mud spit and the sunk chest under the platform.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -4587,7 +4063,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Oru-Neel is a ring of grey posts in an empty paddy, with a tilted hall platform and sluice gates hanging from a broken dyke. Salt water stands where its rice grew.",
+     "text": "Oru-Neel is a village of grey posts, all leaning one way, in an empty paddy behind a broken dyke, with its hall roof lying upside down in the mud and its sluice gates hanging open. Salt water stands where its rice grew.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4663,7 +4139,7 @@
     },
     {
      "aspect": "present",
-     "text": "The raised platform of the hall is cracked and tilted, and brown water sits where the paddies were. Farm families from Reedfall use the dry corner to dry nets.",
+     "text": "The hall roof lies upside down in the mud, and brown water sits where the paddies were. Farm families from Reedfall use the dry corner to dry nets.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4734,25 +4210,8 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A ring of grey posts stands in an empty paddy, with a collapsed hall roof in the mud and sluice gates still hanging from the old dyke. Wild rice stands around them.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
-     "text": "Snake nests under the rotten platform and stinging midges at dusk, with silt that hides deep holes. A stranger is likelier to be hurt by the ground than by a person.",
+     "text": "Snake nests under the fallen hall roof and stinging midges at dusk, with silt that hides deep holes. A stranger is likelier to be hurt by the ground than by a person.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4782,17 +4241,6 @@
        "title": "abandoned village in the Tulmek Washes"
       }
      ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, a hamlet near Way to Ruins (Black Marsh & Valenwood), shows outside only a mud house's door and window among ferns; its one interior of beds, pelts and lanterns serves as the half-buried granary with its locked bin. The ring of grey posts comes from the platform posts of Seekhat Yol (King of the Murkmire). Its Nordic house walls and roofs are replaced with the reed-thatched stilt-hut pieces of Seekhat Yol, and its Dunmer and Imperial pieces survive only as rubble round the footings. It is now the one place on this hamlet. Meris-Keth and Khariton, once drafted from its neighbouring cells, have their own sources. Still to add: the broken dyke with its hanging sluice gates, the tilted hall platform and the brown water in the empty paddy.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
-      }
-     ]
     }
    ],
    "terrain_needs": [
@@ -4806,7 +4254,7 @@
    "gives": [
     {
      "kind": "combat-creature",
-     "detail": "giant snakes nesting under the rotten platform",
+     "detail": "giant snakes nesting under the fallen hall roof",
      "count": 4,
      "reward": "boss-chest"
     },
@@ -4980,23 +4428,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Three roof peaks stand out of green water beside a leaning platform. Where the lanes were, a line of stumps runs through the water. The drowned posts of the old street stand in a straight line.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Deep water hides the old lanes and house floors, and crocodiles lie among the roof peaks. Drowning is a greater danger than any person.",
      "tier": "EXTRAPOLATED",
@@ -5026,17 +4457,6 @@
       {
        "kind": "reasoning",
        "title": "abandoned village in the Tulmek Washes"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Zul-Etha is built from the pool. Its allocated source, Kagrumez (Dragonborn), is a Dwemer ruin and gives it nothing but its spot, so every Dwemer and Nordic piece of it is replaced. Three of King of the Murkmire's thatched stilt huts are sunk to their roof peaks in the drowned street, one plank platform is tilted beside them, and a line of cut cypress stumps marks the old lane; no Seekhat Yol layout is copied, so it shares nothing with Seafalls or Natai but loose hut pieces. Still to add: the drowned posts along the old street, the fish-bone shrine on the highest roof and the chest under water in the street that the main quest sends the player to.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5212,23 +4632,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A broken stone tower and wall on a mud rise, creepers over its Imperial crest.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Imperial ruin in the southern washes"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Outlaws sleep in the cellars, marsh predators come in from the washes and the lower cellars stand flooded.",
      "tier": "EXTRAPOLATED",
@@ -5269,17 +4672,6 @@
       {
        "kind": "reasoning",
        "title": "an Imperial ruin on the map on the Soulrest-Blackrose road in the washes; the Imperial posts were left at the secession (spine 10.4); Mir-Xal now takes the road toll for Soulrest, so the Archwardens never re-held it"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Tamriel 18,35 (DepthsOfSkyrim), gives the bare Imperial ruin of broken stone pieces on the mud rise, with no interior and no cellar. The cellars are built from the pool. Old Laboratory (King of the Murkmire), an Imperial and Argonian ruin on the water with a dock and one interior, lends that interior as the cellars where outlaws sleep, its lower part set under water. Still to add: the broken stone tower and wall, the creepers over the Imperial crest, the cold forge in the yard and the outlaws' stash. Unlike Agia Nero and Fort Sallowmoth on the same fort, it is a road station on a mud rise in the southern washes, with a tower, a toll yard and a cold forge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5440,35 +4832,13 @@
     },
     {
      "aspect": "faith",
-     "text": "Fox-kite tokens hang in a ring of three burrows facing south, spirit tokens for the fox-folk dead. Some are fresh, left by people who do not say who they are.",
+     "text": "Fox-kite tokens hang along the row of three domes, spirit tokens for the fox-folk dead. Some are fresh, left by people who do not say who they are.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
        "title": "Lost peoples",
        "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Lilmothiit ruin in the Tulmek Washes"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "Three low turf domes with doorways no taller than a seated Argonian, leaf-lined and flooded to the knee. A line of rotting fox-kite poles runs between them, pointing toward Mudmoth.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
        "kind": "reasoning",
@@ -5511,17 +4881,6 @@
       {
        "kind": "reasoning",
        "title": "Lilmothiit ruin in the Tulmek Washes"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Xocei-Tluthek (King of the Murkmire), has the Argonian ruin's spot in the swamp and its ruin pieces. Only a few of those pieces are used, since three low domes take far fewer; its Dwemer and Nordic pieces are replaced. The domes are built from the pool. Huluxinoag (King of the Murkmire), a small Argonian ruin, has the cave pieces for the domes; its one root interior becomes the third dome with its grave goods. Still to add: the three low turf domes, the sedge, the flooded burrows and the fox-kite poles.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5692,28 +5051,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A thorn-wrapped mound of turf with three burrow mouths and a bramble canopy so thick that the roofs look like a single hill. A ferry track runs past it on the east.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Lilmothiit ruin in the Tulmek Washes"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Thorn tangles that hold a person like a net, venomous snakes in the burrow roofs and plague-dead on the crown. The brambles are the worst of it.",
      "tier": "EXTRAPOLATED",
@@ -5748,17 +5085,6 @@
       {
        "kind": "reasoning",
        "title": "Lilmothiit ruin in the Tulmek Washes"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Ixtaxh-Thtithil-Meht (King of the Murkmire), is an Argonian ruin of 1952 buildings on a compact footprint, with one interior that serves as the central burrow. Haj-Uxith (King of the Murkmire) is a smaller alternate with two doors. Its Nordic pieces are replaced with Haj-Uxith's mud domes and woven walls. Still to add: the thorn canopy as placed bramble plants, the three burrow mouths, the spirit stones with their notches and the ferry cache chest.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -5929,30 +5255,8 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A roofless turf hollow with its tunnel mouths half under water and a ring of black stumps around it. Fox-kite poles lie fallen across the mud.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Lilmothiit ruin in the Tulmek Washes"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
-     "text": "The lower tunnels lie wholly under water with no air pocket, snakes nest in the fallen roof and plague-dead wait in the lower burrow. A swimmer who goes too far into the tunnels drowns.",
+     "text": "All the lower tunnels but one lie wholly under water, snakes nest in the fallen roof and plague-dead wait in the lower burrow. A swimmer who goes too far into the tunnels drowns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5985,17 +5289,6 @@
       {
        "kind": "reasoning",
        "title": "Lilmothiit ruin in the Tulmek Washes"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Avanchnzel (Skyrim), gives only its spot in the swamp, since it is a Dwemer ruin; its Dwemer and Imperial pieces are not used. The flooded den is built from the pool. Huluxinoag (King of the Murkmire), a small Argonian ruin with cave pieces and one root interior, lends the cave pieces for the turf hollow and its interior as the drowned lower burrow, with a water plane set in it. Still to add: the fallen roof, the ring of black stumps, the fox-kite poles and cloth, and the hunter's blind.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -6056,7 +5349,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The Salt Heron is a Khajiit coaster from Senchal lying off the south shore of the washes, a short boat ride from Natai.",
+     "text": "The Salt Heron is a Khajiit coaster from Senchal lying off the south shore of the washes, a short wade from Natai at low tide.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6089,7 +5382,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Salt Heron was running to Soulrest on a night of fog when she struck the shoals off Natai. She broke up where she struck. Her crew were Khajiit, as most Southern Sea crews are. Two of them came ashore alive.",
+     "text": "The Salt Heron was running to Soulrest on a night of fog when she struck the shoals off Natai. She stuck fast on the bar, and Natai has stripped her planks above the waterline since. Her crew were Khajiit, as most Southern Sea crews are. Two of them came ashore alive.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6205,23 +5498,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A broken hull on a sand bar, its ribs standing up through green water.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "shipwreck off Natai"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Sea-drakes hunt the shallows over the wreck, divers can drown in the hull and broken timbers are sharp.",
      "tier": "EXTRAPOLATED",
@@ -6270,17 +5546,6 @@
        "title": "a wreck on the map off Natai; most Southern Sea seafarers are Khajiit and Senchal trades through Topal Bay, moon sugar among it (Lore:Black Marsh; spine 10.3)"
       }
      ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, The Lair of Ymir (Here There Be Monsters), gives the broken hull from its ship pieces on the sand bar, with no interior and no hold. The hold is built from the pool. Icerunner (Skyrim), a wreck whose one interior is a hold of crates, barrels, hay and benches, serves as the hold, and its Nordic hull pieces are replaced with a Khajiit coaster's. Still to add: the stern cabin, a small interior built from Skyrim's ship pieces behind its own door on the stern deck, the broken ribs on the sand bar, the casks of salt with a false bottom, the captain's locked chest and the fish laid on the bow.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
-      }
-     ]
     }
    ],
    "terrain_needs": [
@@ -6299,7 +5564,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "a sea-drake that lairs in the broken hold",
+     "detail": "a sea-drake that lairs in the whole lower hull",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -6332,7 +5597,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Chasepoint is a spit of timber and stone stilt houses with carts under sheds and a salvage yard of ship timber. Soulrest's merchant council rules it and takes its toll.",
+     "text": "Chasepoint is a roadside town of sawn ships' ends, with an inn in a galleon's stern, a smithy in a bow and carts under sheds of ribs and sailcloth, and a salvage yard of ship timber. Soulrest's merchant council rules it and takes its toll.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6459,23 +5724,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Timber and stone stilt houses on a spit, carts under sheds, a salvage yard of ship timber.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Cape Percar hinterland of Soulrest, umber culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Highwaymen on the Percar road, burn-scar gas east of the village.",
      "tier": "EXTRAPOLATED",
@@ -6510,17 +5758,6 @@
       {
        "kind": "reasoning",
        "title": "Cape Percar hinterland of Soulrest, umber culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Docks (Black Marsh & Valenwood), is a town of 482 buildings with ship pieces and three interiors, a ship and two cabins, which serve as the inn and the yard smithy. Its ship pieces make the salvage yard of ship timber. Its Nordic pieces are replaced with Imperial and Argonian ones from Seekhat Yol (King of the Murkmire). Still to add: the carts under sheds, the plain stone shrine slab and the toll post.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -6592,7 +5829,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Acra-Tiin is a row of low stilt houses with drying racks and a boat slip. A reeve runs it for Soulrest's council.",
+     "text": "Acra-Tiin is a row of upturned boat hulls on low stone walls, lived in, with drying racks and a boat slip. A reeve runs it for Soulrest's council.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6714,23 +5951,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Low stilt houses stand along the shore with drying racks beside them and a boat slip at the water's edge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Cape Percar hinterland of Soulrest, umber culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Sea-drakes work the water off the village, wreckers lurk along the shore and hidden rocks lie off the landing.",
      "tier": "EXTRAPOLATED",
@@ -6765,17 +5985,6 @@
       {
        "kind": "reasoning",
        "title": "Cape Percar hinterland of Soulrest, umber culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Longmont (Black Marsh and Valenwood), gives the place its spot on the shore and a thin line of houses with no interior. The fishing village is built from the pool. Seekhat Yol (King of the Murkmire) lends Argonian stilt houses, dock pieces and a fisher's hut that serves as the fish-and-salt seller's room. Still to add: the drying racks, the boat slip, the salt-white shrine stone at the landing and the wreckers' cache in the dunes.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -6832,7 +6041,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Naxan has timber stilt houses, a log landing and drying racks at the western end of the Topal Bay road. A reeve governs it for Soulrest, and the ruined fort of Wrackmoth lies on the same coast.",
+     "text": "Naxan has one long timber stilt longhouse behind a fence of standing logs, a log landing and drying racks at the western end of the Topal Bay road. A reeve governs it for Soulrest, and the ruined fort of Wrackmoth lies on the same coast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6954,23 +6163,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Timber stilt houses stand on the shore, with a log landing at the water and drying racks for the catch.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Cape Percar hinterland of Soulrest, umber culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Pirates of the bay raid the coast boats. River predators prowl the channels near the village.",
      "tier": "EXTRAPOLATED",
@@ -7005,17 +6197,6 @@
       {
        "kind": "reasoning",
        "title": "Cape Percar hinterland of Soulrest, umber culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Silversand Trading Post (Skyrim Trading Posts), gives the shore spot and a small post with no interior; its Nordic pieces are replaced. The village is built from the pool. Seekhat Yol (King of the Murkmire) lends Argonian stilt houses and dock pieces, and its accommodation hut serves as the longhouse. Still to add: the log landing, the drying racks, the ring of pale stones on the headland and the tanning rack.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7077,7 +6258,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Old Goldseam is a run of rusted rails, collapsed timber props and a broken sluice, with flooded shafts and a ruined winch house. Outlaws from the Percar hills shelter in the mine mouth.",
+     "text": "Old Goldseam is a high timber trestle of rusted rails that comes out of the hill, crosses half a valley and stops where the sluice stood, with collapsed timber props, flooded shafts and a ruined winch house over the mine mouth. Outlaws from the Percar hills shelter in the mine mouth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7196,23 +6377,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Rusted rails run from the mine mouth past collapsed timber props to a broken sluice. In the lowest gallery a wall of newer Imperial brick seals off a natural cavern; the wall has been broken from the far side.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The lower shafts stand full of black water, rotten props have dropped stone across two galleries and predators and outlaws shelter in the workings. Beyond the broken seal lies a river cavern with crocodiles in its pools.",
      "tier": "EXTRAPOLATED",
@@ -7247,17 +6411,6 @@
       {
        "kind": "reasoning",
        "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Darklight Tower (Skyrim), gives only its spot, since it is an Imperial ruin tower; its Imperial, Nordic and Dwemer pieces are replaced with plain timbered mine pieces. The mine is built from the pool. Gloombound Mine (Skyrim), a small mine with one interior, lends that interior as the galleries, and the Flooded Mine Shaft (UWRL Underwater Skyrim Rivers and Lakes) lends its shaft interior for the flooded lower galleries. Still to add: the rusted rails, the broken sluice, the winch house as a plain ruined shed, the chief's chest and the Hist-token on its pole. The sealed cavern is built from the Imperial Workings and Wild Deep kits when they exist (docs/design/kits-audit.md, kits 10 and 11).",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7324,7 +6477,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Blackdrift is a mine of black-scorched timbers and a collapsed portal, with a scavenger camp at the portal. Its miners cut timber and gold-bearing ore together.",
+     "text": "Blackdrift is a mine of black-scorched timbers fallen into their own shaft, with a collapsed portal and a scavenger camp at the portal. Its miners cut timber and gold-bearing ore together.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7433,23 +6586,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Black-scorched timbers lean over a collapsed portal, and the old overseer's shed stands crooked beside it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Gas gathers in the fallen galleries, rotten props lean over the passages and scavengers at the portal are armed.",
      "tier": "EXTRAPOLATED",
@@ -7484,17 +6620,6 @@
       {
        "kind": "reasoning",
        "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, the Flooded Mine Shaft (UWRL Underwater Skyrim Rivers and Lakes), is a mine of 31 buildings with one flooded interior, which serves as the burned galleries. Gloombound Mine (Skyrim) is an alternate with a dry interior. Still to add: the black-scorched timbers, the collapsed portal, the overseer's crooked shed, the scavenger camp and the overseers' gold chest behind placed fallen stone.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7664,23 +6789,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A timber headframe stands over a wide shaft mouth, black with old fire and rotted at the base. The flooded lowest gallery opens into a sinkhole cavern, where daylight falls down a shaft onto an underground lake.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The unwary drown in the flooded galleries. The smugglers who store goods in the mine are not friendly to strangers.",
      "tier": "EXTRAPOLATED",
@@ -7715,17 +6823,6 @@
       {
        "kind": "reasoning",
        "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Ilinaltas Deep (Skyrim), gives its spot and ruined stone pieces, with its Imperial and Nordic pieces replaced. The mine itself is built from the pool. Bilegulch Mine (Skyrim), an Orc mine with one interior, lends that interior as the upper levels and the lower galleries, the lower part set under water, with its orc pieces swapped for plain timber. Still to add: the timber headframe over the shaft mouth, the cracked Imperial votive niche and the smugglers' store. The sinkhole cavern is built from the Wild Deep kit when it exists (docs/design/kits-audit.md, kit 11).",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -7781,7 +6878,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ashfall Cut is a black pit with gas shimmering over it. Redtimber loggers cut through it on the way to Naxan.",
+     "text": "Ashfall Cut is a black pit with gas shimmering over it. Redtimber loggers pass along its rim on the way to Naxan.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7835,7 +6932,7 @@
     },
     {
      "aspect": "people",
-     "text": "Ashfall Cut is empty of residents. Redtimber loggers cut through it on the way to Naxan, and scavengers camp in the lee of the cut.",
+     "text": "Ashfall Cut is empty of residents. Redtimber loggers pass along its rim on the way to Naxan, and scavengers camp in the lee of the cut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7890,23 +6987,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "The cut is a black pit with gas shimmering over it, ringed by ash-grey slopes where the timber has burned away.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Gas collects in the pit, vents in the burned floor burn with open flame and fire-scarred undead wander the floor of the cut.",
      "tier": "EXTRAPOLATED",
@@ -7941,17 +7021,6 @@
       {
        "kind": "reasoning",
        "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Bilegulch Mine (Skyrim), is an Orc mine of 90 buildings with one interior, which serves as the burned passages that the vent shaft leads to. Its Orc pieces are replaced with scorched Imperial timber. Still to add: the open black cut with its gas vents, the ash-grey slopes, the charred post with its Hist-token and the grave goods at the vent shaft.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -8012,7 +7081,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Stonecut Quarry is a terraced cut with a stone sled track beside the Percar road. Its grey blocks go to Soulrest's harbour works and the coast road.",
+     "text": "Stonecut Quarry is a terraced cut with a stone sled track beside the Percar road. Its pale blocks go to Soulrest's harbour works and the coast road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8049,7 +7118,7 @@
     },
     {
      "aspect": "present",
-     "text": "A crew of three, kin to one Soulrest-quarter family, works the Percar road face for the merchant council, cutting grey blocks for the harbour works and the coast road.",
+     "text": "A crew of three, kin to one Soulrest-quarter family, works the Percar road face for the merchant council, cutting pale blocks for the harbour works and the coast road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8066,7 +7135,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three Argonian quarrymen work the Stonecut face, living in a shed by the Percar road.",
+     "text": "Three Argonian quarrymen work the Stonecut face, living in a shelter cut square into the third bench.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8105,24 +7174,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The crew has a small Sithis niche in the cutting shed. For each month without a death, they leave a rock chip on its ledge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "A terraced cut climbs the hillside, with a stone sled track running down to the Percar road.",
+     "text": "The crew has a small Sithis niche in their shelter cut into the third bench. For each month without a death, they leave a rock chip on its ledge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8172,17 +7224,6 @@
       {
        "kind": "reasoning",
        "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Frostmoon Crag (Dragonborn), is an open mine area with no building or interior, which gives the open ground of the quarry and its rock faces to cut the terraces from. If the strata find needs a room, a short mine interior is built from the pool from Gloombound Mine's timbered gallery pieces (Skyrim). Still to add: the terraced cut, the stone sled track, the cutting shed with its Sithis niche and the stacked grey blocks.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -8334,24 +7375,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The crew has cut a niche for a Sithis shrine into the face itself. For each new bench, the foreman marks its first block with red for the shrine.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "A red-stained cut opens in the hillside, with a sled track running down to the shore.",
+     "text": "The crew has cut a niche for a Sithis shrine into the face itself. For each new stage, the foreman marks its first block with red for the shrine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8401,17 +7425,6 @@
       {
        "kind": "reasoning",
        "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Ironrock Mine (ExploreSkyrim-ES). That mine is enclosed, not an open cut. Its interior is not used, so the quarry stands only on its spot on the hillside. The quarry is built from the pool. Frostmoon Crag (Dragonborn), an open area with no building or interior, has the mine and camp pieces that make the cut and the crew's shed. Still to add: the red-stained cut, the sled track to the shore, the crew's shed and the niche cut into the face.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -8572,23 +7585,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A clearing in the forest has a bunk house, a log yard stacked with red gum and the start of a haul track.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Cape Percar hinterland of Soulrest, umber culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Predators prowl the forest around the clearing.",
      "tier": "EXTRAPOLATED",
@@ -8618,17 +7614,6 @@
       {
        "kind": "reasoning",
        "title": "Cape Percar hinterland of Soulrest, umber culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is The Lady Padomay (King of the Murkmire), a moored ship. The camp is a forest clearing, so only the ship's spot and its Argonian pieces are used. The camp is built from the pool. Chillwater Mill (Wyrmstooth) has the lumber pieces. Its one interior becomes the bunk house, with its Nordic farm pieces replaced. Still to add: the log yard of red gum, the felling-post with its gar jaw, the haul track and the tanning rack.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -8773,7 +7758,7 @@
     },
     {
      "aspect": "people",
-     "text": "Mistwatch has no residents. Xal-Tarek's patrols pass by, and sea-wreckers sometimes light a fire in the tower stump.",
+     "text": "Mistwatch has no residents. Xal-Tarek's patrols pass by, and sea-wreckers sometimes light a fire in the driftwood frame on the tower stump.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8828,25 +7813,8 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A broken stone tower stands on a rise above the shore, open to the weather at the top.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
-     "text": "Smugglers use the tower and post their own guard on it. Sea-birds nest in the broken top.",
+     "text": "Smugglers use the tower and post their own guard on it. Sea-birds nest in the driftwood frame on the broken top.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8863,7 +7831,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "At night the smugglers light a signal lamp in the tower. The lamp-tenders of Mistfall Light want the old watch's brass signal mirror, which is still bolted to the top.",
+     "text": "At night the smugglers light a signal lamp in the tower. The lamp-tenders of Mistfall Light want the old watch's brass signal mirror, which is still bolted to the driftwood frame at the top.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8879,17 +7847,6 @@
       {
        "kind": "reasoning",
        "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Highpoint Tower (Dragonborn), an Imperial fort tower of 537 buildings with one interior; that interior becomes the tower base with its niche and chest. Its Nordic pieces are replaced. Still to add: the broken top open to the weather, the Divines' niche with its bowl, the brass signal mirror bolted to the top and the signal lamp.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -9081,23 +8038,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Stone walls are grown over with creepers. The gate stands open to the flooded yard.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Outlaws camp in the yard and predators come in through the flooded gate.",
      "tier": "EXTRAPOLATED",
@@ -9132,17 +8072,6 @@
       {
        "kind": "reasoning",
        "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Morvunskar (Skyrim), an Imperial fort with two interiors. These become the gatehouse and the iron-doored strongroom. The yard and gate are set in standing water. Its Nordic pieces (banners, hide awnings, carved posts) are replaced with weathered Imperial stone and Legion fittings from the pool. Still to add: the creepers on the walls, the weathered standard-shrine, the Legion forge and the outlaws' stash.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -9206,7 +8135,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A mud-hut village on the cape abandoned after the 3E 427 uprisings.",
+   "summary": "A village of timber halls on the cape abandoned after the 3E 427 uprisings.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9256,7 +8185,7 @@
     },
     {
      "aspect": "present",
-     "text": "Only rotted walkway posts remain, with the halls beside them sagging and open to the weather.",
+     "text": "Sagging plank walks still join the doors of the halls, which stand open to the weather under their creepers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9328,23 +8257,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A ring of rotted halls stands among the trees on ground gone soft, joined by sagging plank walkways, with creepers climbing the old walls.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Predators den under the empty halls. Scavengers sleep in the dry ones and are wary of strangers.",
      "tier": "EXTRAPOLATED",
@@ -9363,7 +8275,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The miners buried their gold under a hall floor when the tribes came in 3E 427, and it has never been dug up. A Salaxul hunter has seen a wamasu denning under the largest hall.",
+     "text": "The miners buried their gold under a hall floor when the tribes came in 3E 427, and it has never been dug up. A Salaxul hunter has seen a wamasu denning in the largest hall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9379,17 +8291,6 @@
       {
        "kind": "reasoning",
        "title": "ruin on Cape Percar"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Irkngthand (Skyrim), a Dwemer ruin, so only its spot among the trees is used; its Dwemer and Falmer pieces are replaced. The ring of rotted halls is built from the pool. Keeba Hollow (King of the Murkmire) has Argonian mud huts with reed roofs and raised plank walkways, whose interiors become the dry halls where scavengers sleep. The mine crews' barracks come from Left Hand Mine (Skyrim). Still to add: the creepers on the old walls, the hollow stump shrine with its bird bones and the buried gold chest under a hall floor.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -9444,7 +8345,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A watch post of the mine-burning tribes, on stilts at the water's edge.",
+     "text": "A watch post of the mine-burning tribes, on a warship's mast stepped in the sea shallows.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9552,23 +8453,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A tall stilt platform rises from the water with a lookout at the top and a boat tied below.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "outpost on Cape Percar, steel-blue culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The watchers are hostile to Imperial-descended visitors and turn them away from the platform.",
      "tier": "EXTRAPOLATED",
@@ -9597,17 +8481,6 @@
       {
        "kind": "reasoning",
        "title": "outpost on Cape Percar, steel-blue culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, near Shrineof Boethiah (Skyrim), is a dry camp, so only its spot is used; its Imperial and Nordic pieces are replaced. The stilt platform is built from the pool. The platform and the watchers' tents, with no interior, come from Ree-An-Wo (King of the Murkmire), an Argonian camp on the water with cypress walkways, platforms on posts, hide tents and hide fences. Still to add: the tall lookout platform, the boat tied below, the Banujha tree-token shrine and the watch leader's chest.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -9662,7 +8535,7 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Reek-Anu is a Naka-Desh river station at the northwest edge of the cape. It is a small group of huts on the riverbank, whose people tend fish gars and watch the water.",
+   "summary": "Reek-Anu is a Naka-Desh river station at the northwest edge of the cape. It is three humped reed houses in a line in the river, joined by a weir walk, whose people tend fish gars and watch the water.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9707,7 +8580,7 @@
     },
     {
      "aspect": "present",
-     "text": "A group of huts stands on the bank beside a fishing weir that traps gar in the river.",
+     "text": "Three reed houses stand in the river itself, joined by a fishing weir that traps gar and is also the path.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9771,23 +8644,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A small group of hide tents on cypress platforms stands on a river bank, with fishing weirs running out into the water.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "outpost on Cape Percar, indigo culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "The Naka-Desh let a stranger pass if he trades them a good riddle. They are hostile to those who will not.",
      "tier": "EXTRAPOLATED",
@@ -9816,17 +8672,6 @@
       {
        "kind": "reasoning",
        "title": "outpost on Cape Percar, indigo culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is The Reaver's Respite (Journey to Baan Malur). The river station stands on its spot and follows its layout. Its ship pieces make the landing. One of its two interiors, a room of crates, shelves and fish barrels, becomes the riddle trading room. Its Nordic pieces are replaced. The tents are built from the pool, with the cypress platforms on posts, hide tents and hide fences of Ree-An-Wo (King of the Murkmire). Still to add: the fishing weir from dock pieces and the elder's chest.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -10004,28 +8849,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "Black ground and white ash stretch away, with dead snags standing among the gas vents.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "Soulrest dossier",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "landmark on Cape Percar, Great Burn"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Gas pools in the hollows, fire vents burn from the glassy crust and fire-undead walk the vents.",
      "tier": "EXTRAPOLATED",
@@ -10054,17 +8877,6 @@
       {
        "kind": "reasoning",
        "title": "landmark on Cape Percar, Great Burn"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is DLC01FalmerValley 3,0 (Dawnguard), a landmark of cave and mine pieces over a dead valley floor. Its Falmer pieces are replaced by plain rock. It has no interior, so the vent shaft and the deepest vent are an added cave interior built from the pool, with mine and cave pieces from Gloombound Mine (Skyrim). Still to add: the glassy black ground, the white ash, the dead snags, the gas and fire vents and the fire salts.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -10162,7 +8974,7 @@
     },
     {
      "aspect": "present",
-     "text": "A family lives in the mud house at the base and tends the lamp each night.",
+     "text": "A family lives in the mud house on the lower horn across the rope bridge, and one of them crosses to tend the lamp each night.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10226,23 +9038,6 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A stone tower on a rock, with the lamp-tenders' reed-roofed mud house beside it, all rimed with sea salt.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "lighthouse on the Sea of Mists, Warden Marches culture"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
      "text": "Shoals lie off the point. Sea-drakes work the water below the rock.",
      "tier": "EXTRAPOLATED",
@@ -10272,17 +9067,6 @@
       {
        "kind": "reasoning",
        "title": "lighthouse on the Sea of Mists, Warden Marches culture"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Abandoned Lighthouse (Wyrmstooth), a lighthouse of 44 buildings with one interior, which becomes the tower stair and lamp room. Its Nordic pieces are replaced with stone. The family's house is a reed-roofed mud hut from Keeba Hollow (King of the Murkmire), with one of its hut interiors. Still to add: the net-knot token on the stair, the rock under the tower and the shore rocks for the wreckers' takings.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }
@@ -10378,7 +9162,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Brine Gull was bound for Soulrest when she struck a reef off the cape in the dark and sank with her hull mostly whole. Her Bosmer crew drowned with her.",
+     "text": "The Brine Gull was bound for Soulrest when she struck a reef off the cape in the dark and sank, and her grown planking has since dissolved, leaving her keel, ribs and stern cabin. Her Bosmer crew drowned with her.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10494,25 +9278,8 @@
      ]
     },
     {
-     "aspect": "look",
-     "text": "A dark hull lies on the sea floor in blue water, with weed trailing from her ribs.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "shipwreck on the Sea of Mists"
-      }
-     ]
-    },
-    {
      "aspect": "dangers",
-     "text": "Sea-drakes hunt over the wreck. Divers can drown inside the hull.",
+     "text": "Sea-drakes hunt over the wreck. Divers can be caught in the weed among her ribs and drown.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10557,17 +9324,6 @@
       {
        "kind": "reasoning",
        "title": "a wreck on the map off the cape's south-west; Bosmer coasters sail the Southern Sea to Soulrest with silk and timber the Green Pact forbids Bosmer to fell (spine 10.3)"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source is Wreck of the Serpent's Wake (Northwatch Coast). Its ship pieces on the sea floor make the hull, but it has no interior and no cargo hold. The cargo hold is built from the pool. Icerunner (Skyrim) is a wreck whose one interior is a cargo hold of crates, barrels, hay and benches; that interior becomes the Brine Gull's cargo hold. Icerunner's Nordic hull pieces are replaced with a Bosmer coaster's. Still to add: the stern cabin (a small interior built from Skyrim's ship pieces, behind its own door on the stern deck), the dark hull on the sea floor, the trailing weed, the captain's chest and the oilcloth bundles of silk and bows.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
     }

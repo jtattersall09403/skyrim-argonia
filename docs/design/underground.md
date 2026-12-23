@@ -130,7 +130,7 @@ most because it is the deep marsh of the lethal band (#128). Every other region 
 ## 6. The records to reauthor
 
 By the skill `place-research`, each record's look, present and dangers say what is below, how it is reached and what
-is found, and its source note says which kit builds it:
+is found; the kit that builds it is in the place's design ([province-silhouettes](province-silhouettes.md)):
 
 - **Reauthored with this plan**: Echo Deep, Old Goldseam, Ninth Shaft, Teku-Sul Spire, Thul-Kesh Spire, Xanuc
   Diggings, Meliton, Aithros, Gandranen.

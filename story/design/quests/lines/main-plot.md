@@ -1,9 +1,9 @@
 # The Eye and the Root: the plot
 
 This page is the main quest's plot. It was rewritten on 2026-11-17 to the owner's story explorer notes of that day,
-and brought up to his notes of 2026-11-18. Every quest is set in a place whose source place holds what the quest
+and brought up to his notes of 2026-11-18. Every quest is set in a place whose design holds what the quest
 needs. Where a quest relies on something major of a place, an item or a creature, the text says what was checked and
-how we know: which source place has it and what that source holds, or which mod or Skyrim record gives the thing.
+how we know: which part of the place's design has it, or which mod or Skyrim record gives the thing.
 Everything is inside the quest ceiling ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the
 additions listed in section 9.
 
@@ -309,9 +309,9 @@ She marks the wreck. She already knows that two Unbound asked after the glass Ey
 **7. The Pale Harvest** (the Wreck of the Pale Harvest, a shipwreck in Hatandros Bight). The wreck lies in shallow
 water off Ysan's jetty, a short dive past slaughterfish. Air has stayed inside the hull. The drowned crew walk the
 hold, and their captain stands beside his strongbox. The player fights them and takes the key from the captain, or
-steals past and picks the strongbox's Adept lock; the drowned attack whoever they see. The wreck is built from
-Katariah, the large Imperial ship of Skyrim, whose one interior is a hold full of crates and chests, entered here by a
-door in the hull; the drowned crew are Skyrim's draugr. Inside is a keystone on a chain, of Kothringi
+steals past and picks the strongbox's Adept lock; the drowned attack whoever they see. The wreck is a round-bellied
+freighter upright on the sea floor, whose hold is full of rotted sacks, crates and chests, entered by a
+door in her hull; the drowned crew are Skyrim's draugr. Inside is a keystone on a chain, of Kothringi
 make (Here There Be Monsters' Kothringi keystone amulet; as the key to quest 9's door it is a key record that uses
 the amulet's mesh). *Leads on:* Nesh-Deeka does not know the keystone. She knows that the Unbound lost the trail at
 Gideon and have not found the wreck. The Chime-Keepers of Toklea keep the Kothringi lore that survives, she says. She
@@ -320,12 +320,11 @@ marks their town.
 **8. The Drowned Street** (Toklea, a Chime-Keepers town in the Tulmek Washes; Zul-Etha, a drowned village). The
 Chime-Keepers' elder, Hums-the-Long-Note, knows the keystone and names her price. Her family's grave-stake (King of
 the Murkmire's carved grave-stake, as a thing to carry) lies in a chest in the drowned street of Zul-Etha, and she
-wants it raised. Toklea is built from Toil's End, a Kothringi town in Here There Be Monsters whose one interior is
-named the Kothringi Greathouse, where the elder stands. Zul-Etha is built from Seekhat Yol, an Argonian stilt village
-of King of the Murkmire, its huts set low so that three roof peaks stand out of the water; the chest in the drowned
-street is ours to add. Crocodiles lie on the roof peaks, with an old bull among them. The player kills them from a
-roof or from range, calms them with Illusion or swims under them unseen to the chest, which is not locked; crocodiles
-that see the player in the water attack. *Leads on:* the
+wants it raised. Toklea has a bent colonnaded greathouse, the Kothringi Greathouse, where the elder stands. Zul-Etha
+is a drowned village of gabled houses along a sunken street, with three roof peaks standing out of the water; the
+chest in the drowned street is ours to add. Crocodiles lie on the roof peaks, with an old bull among them. The
+player kills them from a roof or from range, calms them with Illusion or swims under them unseen to the chest, which
+is not locked; crocodiles that see the player in the water attack. *Leads on:* the
 elder says the keystone opens the tomb of the knight-captain at Eurydike. The Kothringi knights of Gideon were the
 last to guard the kings' road to the Root. She marks the ruin. The player reports to Nesh-Deeka, who already knows
 that the Unbound have been asking Gideon's diggers about Eurydike.
@@ -368,8 +367,8 @@ switched on when this quest starts, so a player of Bramman's Brethren who comes 
 in the small cave on its north face. The player fights them or passes them by stealth; the men attack a player they
 see, and the cave has no door to lock. In the cave the player finds an empty niche and their
 master's rubbing of the stone that stood in it (a note under our name), which says that the Stormwidow's captain
-carried the stone off to his ship. The crag is built from Mount Moesring of Dragonborn, a bare peak with no building
-and no interior, so the small cave on its north face is an addition of ours from Skyrim's cave pieces, named in the
+carried the stone off to his ship. The crag has no building
+and no interior, and the small cave high in its north face is named in the
 place's record. The quest leaves the cairn and its cache alone. They belong to Bramman's Brethren's line. At the wreck
 on the beach, Unbound scouts have camped in the sand-filled hold and are searching its ballast crates. The player
 fights them or slips past them; scouts who see the player attack, and the hold's door is not locked. In a crate lies
@@ -385,10 +384,9 @@ a fort like any other. The journal sets a second objective, to see the cellar fo
 done in either order.
 
 **12. The Cellar Door** (Fort Chalkmoth, an Archwarden fort on the Chixathe Mesa). The player goes to see the
-cellar on their own account, and it takes four stages. The fort is built from Fort Neugrad, an Imperial fort of
-Skyrim with two interiors, which serve as the keep and as the prison below it, the cellar. Skyrim's own records for
-Fort Neugrad include a jail key and a library key, so the fort has a locked prison and a locked room of its own; the
-locked room serves as the quartermaster's store, and a door out of the prison is set as the trapdoor in the yard.
+cellar on their own account, and it takes four stages. The fort has a keep with the old prison below it, the cellar,
+and a locked room that serves as the quartermaster's store; a door out of the prison is set as the trapdoor in the
+yard.
 
 - *The captain's price.* The wall captain stands at the gate under a marker. He tells the player his terms when they
   ask. A Toh-Wo of the Toh-Reel-Ka may sleep in the barracks, but the keep is closed to strangers until the Sarpa
@@ -430,20 +428,18 @@ The ghost of a priest of the old kings, Sul-Xeeth, stands before it and speaks f
 what the Eye is. He says that a seal-stone belongs in each socket. He names where each was taken when the last king
 fell: the warden's vault in Blackrose Prison, where a thief who died in its cells had carried one; Orestheia, the
 Kothringi capital in the heart of Murkwood, where the kings' Kothringi knights carried the second stone home and sealed
-it behind a door that only their music opens; and the deepest hall of Vorannuhl. The tower is
-built from Teeth of Sithis, an Argonian ruin in King of the Murkmire with three interiors named Teeth of Sithis East
-Xanmeer, Teeth of Sithis Halls and Teeth of Sithis West Xanmeer: the East Xanmeer serves as the east halls, the Halls
-as the gallery and the gate, and the West Xanmeer as the guardian's hall and the Root's chamber beyond the gate. *Leads
-on:* the player goes back to Helstrom, where Never-Writes-Twice makes them a Reel-Ka, the order's third rank. Her
-orders are to take all three stones before the Unbound do and bring them to her before anyone goes near the gate.
-The journal marks all three places. They can be done in
+it behind a door that only their music opens; and the deepest hall of Vorannuhl. The tower's stair spirals down to
+halls that still have air in them, the east halls, the gallery and the gate, and beyond the gate lie the guardian's
+hall and the Root's chamber. *Leads on:* the player goes back to Helstrom, where Never-Writes-Twice makes them a
+Reel-Ka, the order's third rank. Her orders are to take all three stones before the Unbound do and bring them to her
+before anyone goes near the gate. The journal marks all three places. They can be done in
 any order. Orestheia is the biggest and deepest place of the hunt.
 
 **14. The Thief's Stone** (Blackrose Prison, in the Tulmek Washes). A masked thief who sought the Eye died in the
 Rose's cells, and his stone lies in the warden's vault. The Blackguards' heirs live in the prison under a Naga chief,
 who carries the vault's key. The garrison is hostile to strangers and attacks on sight. The gate-captain stands
-outside the gate, apart from them. Blackrose Prison is built from Cracked Tusk, an Imperial and Orc fort of Skyrim
-with two keep interiors, which serve as the chief's hall and the drowned lower cells. The warden's vault is not in it
+outside the gate, apart from them. Blackrose Prison has the chief's hall on the upper floor of its central drum and
+its lower cells drowned. The warden's vault is not in it
 and is added as a locked room off the hall, from Skyrim's Imperial fort pieces. The player has three ways in.
 
 - *At the gate.* The gate-captain stops the player and speaks first. The player pays a toll of 300 gold, persuades
@@ -489,20 +485,18 @@ King of the Murkmire's, under our name). It tells the player, in plain words, wh
 uses the Eye where it sits sends strength down every root, and whoever lifts it parts the trees. The kings trusted
 neither act to one hand. A player who reaches the door before Kyrenos finds it shut and the chimes silent; the journal
 sends them to Kyrenos. Orestheia is a new place, one of "the vast complicated ruins of the Kothringi capitals" that canon puts in the deep interior
-(`topics/lost-peoples.md:17`, `regions/middle-argonia.md:87`); its source is for the place's build to choose, with
-halls grown by the kit-rooms skill where the source has too few. Kyrenos is built from Teeth of Sithis, a long hall
-of columns in King of the Murkmire, with Skyrim's Nightcaller Temple interior as the crypt below the stage.
+(`topics/lost-peoples.md:17`, `regions/middle-argonia.md:87`); it is built by kit, to its design. Kyrenos is a
+roofless music-hall of rising rows of columns before a stage, with the crypt below the stage.
 *Leads on:* the journal marks the last stone.
 
 **16. The Deepest Hall** (Vorannuhl, a Velothi ruin on the Chixathe Mesa). The third stone lies in a vault that a
 bronze key opens. A band of Sarpa raiders (King of the Murkmire's Argonian raiders, tied in our ecology to the Sarpa) shelters in the outer yard, and one of them, Hesh-Var, carries the key. The player lifts it from him or
 kills him for it; raiders who catch the player at his belt all attack. The vault's bronze door takes only its key. The
 plague-dead of the old household walk the deep halls, and its lord, a wraith, guards the vault; they attack whoever
-they see. Vorannuhl's deep halls are the Desecrated Ancestral Tomb from Caves of Morrowind, a large Dunmer tomb
-of Redoran halls and rough cave passages, with the vault behind one of its doors, which is locked so that only the
-bronze key opens it. It is the hunt's hardest single fight or sneak. *Leads on:* whichever stone the player takes
-last, the journal sends the player with all three to Never-Writes-Twice in Helstrom, who ordered them brought to her
-first.
+they see. Vorannuhl's deep halls lie behind the yard, half sunk in the slope, with the vault behind one of its
+doors, which is locked so that only the bronze key opens it. It is the hunt's hardest single fight or sneak. *Leads
+on:* whichever stone the player takes last, the journal sends the player with all three to Never-Writes-Twice in
+Helstrom, who ordered them brought to her first.
 
 ### Act III: the gate
 
@@ -713,7 +707,7 @@ swims about 240 m from there to the wreck.
 ### What each quest needs of its places
 
 What each place must have for its quest, named as a player would call it on sight, with how the player knows it.
-Each row says which part of the place's source is used. A marker backs up every row. The place studio shows each
+Each row says which part of the place's design is used. A marker backs up every row. The place studio shows each
 place its rows, and the place is built to them.
 
 | Place | The thing | Quest | What happens there | How the player knows it |
@@ -735,24 +729,23 @@ place its rows, and the place is built to them.
 | Helstrom | the Unbound go-between, Keel-Raa, lodging at the Boatmen's Lodge, the city's inn (the source's ship interior), among the crates at the far end of the hold, with his two hired men beside him, and his pack (his own knapsack, Skyrim's container) on the crates behind them with a jar of stolen sap in it | 5. The Handler | The player lifts the jar from the pack unseen, buys it (he gives them the pack) or fights the three for it. | Nesh-Deeka tells them; markers; the pack and the jar are named things |
 | Gideon | a relic dealer's stall in the market with a glass Eye for sale (the source city's market stalls) | 6. The Glass Eye | The player learns the Eye is glass and where its setting went. | the dealer shows it; a marker |
 | Gideon South Watch | the smugglers' locked chest in the inner room, with the Eye's old setting and the Collector's note (the cellar's strongroom, under a hidden hatch) | 6. The Glass Eye | The player takes the setting by force or by stealth. | a marker; the setting and the note are named things |
-| Wreck of the Pale Harvest | a ship that can be entered, with air inside, the drowned crew in the hold and the captain's locked strongbox, its key on the captain (the source ship's hold) | 7. The Pale Harvest | The player swims out from Ysan's jetty and opens the strongbox. | the game names the wreck and the strongbox; a marker |
-| Toklea | the Chime-Keepers' elder, in the town's greathouse (the source town's one interior) | 8. The Drowned Street | The elder trades the keystone's story for her family's grave-stake. | she speaks of the keystone; a marker |
+| Wreck of the Pale Harvest | a ship that can be entered, with air inside, the drowned crew in the hold and the captain's locked strongbox, its key on the captain | 7. The Pale Harvest | The player swims out from Ysan's jetty and opens the strongbox. | the game names the wreck and the strongbox; a marker |
+| Toklea | the Chime-Keepers' elder, in the town's greathouse | 8. The Drowned Street | The elder trades the keystone's story for her family's grave-stake. | she speaks of the keystone; a marker |
 | Zul-Etha | a chest under water in the drowned street, holding the grave-stake, with crocodiles on the roof peaks above (the record has the chest and the crocodiles) | 8. The Drowned Street | The player kills, calms or swims under the crocodiles to the chest. | a marker; the stake is a named thing |
-| Eurydike | the knight-captain's tomb behind a sealed door that the keystone opens (the source's second interior behind its door), with the bronze disc inside | 9. The Knights' Tomb | The player goes past the dead and the Unbound and opens the tomb. | the door is named; a marker |
+| Eurydike | the knight-captain's tomb behind a sealed door that the keystone opens, with the bronze disc inside | 9. The Knights' Tomb | The player goes past the dead and the Unbound and opens the tomb. | the door is named; a marker |
 | Eurydike | the Unbound's packs in the barracks, with bottles of paralysis poison | 9. The Knights' Tomb | The player learns what the grey paste is. | the game names the bottles |
-| Vicrium | a locked timber door from the upper galleries to the lower, its key on the gallery-boss; the old lower adit on the creek bank with water in its first passage; the knights' strongbox past the smugglers (the main source is one dry interior; the second source's interior and its door out are added as the lower galleries and the adit) | 10. Down into Vicrium | The player gets the key or swims the adit, and takes the parchment map. | the gallery-boss tells them of the door; markers; the map is a named thing |
-| The Grey Tooth | the Collector's men camped at the foot of the goat-path, and their dig in the small cave on the north face with a rubbing beside the empty niche (the cave is added to the bare source crag) | 11. The Grey Tooth | The player gets past the Collector's men and reads the rubbing. | a marker; the rubbing is a named thing |
-| Wreck of the Stormwidow | Unbound scouts camped in the sand-filled hold, a ballast crate with the kings' marker stone, the seal's recipe with three bottles, and a wounded scout on the beach below the bow (the second source's hold interior) | 11. The Grey Tooth | The player takes the stone and the recipe and hears of the cellar. | markers; the stone and the recipe are named things |
+| Vicrium | a locked timber door from the upper galleries to the lower, its key on the gallery-boss; the old lower adit on the creek bank with water in its first passage; the knights' strongbox past the smugglers | 10. Down into Vicrium | The player gets the key or swims the adit, and takes the parchment map. | the gallery-boss tells them of the door; markers; the map is a named thing |
+| The Grey Tooth | the Collector's men camped at the foot of the goat-path, and their dig in the small cave on the north face with a rubbing beside the empty niche (the design has a small cave high in the north face) | 11. The Grey Tooth | The player gets past the Collector's men and reads the rubbing. | a marker; the rubbing is a named thing |
+| Wreck of the Stormwidow | Unbound scouts camped in the sand-filled hold, a ballast crate with the kings' marker stone, the seal's recipe with three bottles, and a wounded scout on the beach below the bow | 11. The Grey Tooth | The player takes the stone and the recipe and hears of the cellar. | markers; the stone and the recipe are named things |
 | Fort Chalkmoth | the wall captain at the gate, who carries the keep's key; three Sarpa raiders on the western approach; the keep, whose door opens only to that key, with the quartermaster's store behind an Adept lock, its key on the quartermaster, jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker (Fort Neugrad's keep and prison interiors, and a door out of its prison) | 12. The Cellar Door | The player kills the raiders or sneaks in, opens the store by lock, key, words or gold, faces the gaoler and hears the moaning. | the gaoler speaks first; the captain answers when asked; markers |
 | Fort Chalkmoth | the keep with its trainer, smith, bed and benches (in the place's record) | the Use ending | The keep becomes the player's house. | Never-Writes-Twice gives it to them |
 | Bell Station | the station's steward, who sells potions of waterbreathing, and a head diver who knows the towers | 13. The Kings' Gate | The steward names Teku-Sul and marks it. | she speaks of the towers; a marker |
-| Teku-Sul Spire | east halls with air in them, a great gate with three sockets, the ghost of a priest before it, a great hall beyond the gate and a last chamber with a plinth (the source's East Xanmeer, Halls and West Xanmeer) | 13, 17, 18 and 19 | The ghost names where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
-| Blackrose Prison | a gate-captain outside the gate, a hostile garrison in the yard, the chief's hall, the warden's vault behind an Expert lock off the hall, and the Collector in the hall (the second source's two keep interiors; the vault added) | 14. The Thief's Stone | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
+| Teku-Sul Spire | east halls with air in them, a great gate with three sockets, the ghost of a priest before it, a great hall beyond the gate and a last chamber with a plinth | 13, 17, 18 and 19 | The ghost names where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
+| Blackrose Prison | a gate-captain outside the gate, a hostile garrison in the yard, the chief's hall, the warden's vault behind an Expert lock off the hall, and the Collector in the hall | 14. The Thief's Stone | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
 | Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end (Teeth of Sithis's hall of columns; Nightcaller Temple's interior as the crypt) | 15. The Singing Door | The player lays the players to rest or brings the hammer, and she sings the door's order. | she speaks first; the hammer is a named thing; markers |
-| Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone and the kings' tablet in the lowest hall, guarded by the knights' captain's wraith (a new place; source chosen by its build) | 15. The Singing Door | The player strikes the chimes in the sung order, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
-| Vorannuhl | the third seal-stone in the vault that a bronze key opens, the key on a Sarpa raider in the outer yard (the second source's tomb interior and its locked door) | 16. The Deepest Hall | The player takes the key and the stone in the hunt's hardest place. | markers; the stone is a named thing |
+| Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone and the kings' tablet in the lowest hall, guarded by the knights' captain's wraith | 15. The Singing Door | The player strikes the chimes in the sung order, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
+| Vorannuhl | the third seal-stone in the vault that a bronze key opens, the key on a Sarpa raider in the outer yard | 16. The Deepest Hall | The player takes the key and the stone in the hunt's hardest place. | markers; the stone is a named thing |
 
-One source place does not yet fit and is for the place's build to settle: Blackrose Prison's first source is one shack.
 
 ### What it asks of the ceiling
 

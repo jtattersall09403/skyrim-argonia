@@ -42,7 +42,7 @@ from tools.newworld import frame as f
 from tools.newworld import place_danger
 from tools.newworld import place_law
 from tools.newworld import stockdb
-from tools.newworld import stylesdb
+from tools.newworld import place_designs, stylesdb
 from tools.newworld import tiesdb
 from tools.newworld import wfcdb
 from tools.newworld.water_db import terrain_and_water
@@ -275,6 +275,7 @@ def build() -> db.World:
     cultures_r = {r["id"]: r for r in load_json_dir(RESEARCH / "cultures.json")}
     regions_r = {r["id"]: r for r in load_json_dir(RESEARCH / "regions" / "*.json")}
     places_r = {r["id"]: r for r in load_json_dir(RESEARCH / "places" / "*.json")}
+    designs = {d["place_id"]: d for d in place_designs.rows()}
 
     for cid, fill, tint in CULTURE_COLOURS:
         r = cultures_r.get(cid, {})
@@ -343,7 +344,7 @@ def build() -> db.World:
             src = al.get("source")
             w.insert("place_alias", place_id=p["id"], alias=al["alias"],
                      source_id=source(src["kind"], src["title"], src.get("locator"), src.get("url")) if src else None)
-        write_notes(w, "place", p["id"], r, source)
+        write_notes(w, "place", p["id"], designed_notes(p["id"], r, designs), source)
         w.insert_many("place_influence", place_influences(p["id"], r))
         st, stp = place_state(p["id"], r)
         w.insert_many("place_state", st)
@@ -481,6 +482,23 @@ def place_state(pid: str, r: dict) -> tuple[list[dict], list[dict]]:
             people.append({"place_id": pid, "body": body, "name": who["name"].strip(), "job": who["job"].strip(),
                            "trade": who["trade"].strip(), "household": who.get("household")})
     return rows, people
+
+
+def designed_notes(pid: str, r: dict, designs: dict[str, dict]) -> dict:
+    """The record with the look and source notes its design gives it. A place with a whole design
+    (place_designs.jsonl) says how it is built there and nowhere else."""
+    d = designs.get(pid)
+    if d is None or d["method"] not in place_designs.OURS:
+        return r
+    twice = [n["aspect"] for n in r.get("notes", []) if n["aspect"] in ("look", "source")]
+    if twice:
+        raise ValueError(f"{pid}: its research record has a {' and a '.join(twice)} note, and its design is their one home "
+                         f"({place_designs.DESIGNS.name})")
+    cite = [{"kind": "reasoning", "title": "the place's design", "locator": "newworld/sources/styles/place_designs.jsonl"},
+            {"kind": "extrapolation", "title": "How every place of the province is told apart", "locator": "docs/design/province-silhouettes.md"}]
+    made = [{"aspect": a, "text": t, "tier": "EXTRAPOLATED", "sources": cite}
+            for a, t in (("look", place_designs.look(d)), ("source", place_designs.source_note(d, place_designs.kit_names())))]
+    return r | {"notes": [*r.get("notes", []), *made]}
 
 
 def write_notes(w: db.World, kind: str, rid: str, r: dict, source) -> None:
