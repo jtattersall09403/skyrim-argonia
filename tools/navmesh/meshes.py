@@ -47,6 +47,20 @@ def shared(data: Path) -> "Resolver":
     return _RESOLVERS[k]
 
 
+def let_go() -> None:
+    """The collision every resolver holds dropped, and the memory given back to the machine: called when a build has
+    read what is placed and starts a step that needs the room (ArgoniaNav). What is asked again comes from the disk."""
+    import ctypes
+    import gc
+    Resolver.read.cache_clear()
+    Resolver.collision.cache_clear()
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass
+
+
 class Resolver:
     def __init__(self, data: Path, stack: Path = STACK):
         self.data = data
@@ -94,7 +108,7 @@ class Resolver:
                 return n
         return None
 
-    @lru_cache(maxsize=None)
+    @lru_cache(maxsize=4)      # the last few only: a mesh is read once for its collision, and every mesh held is gigabytes
     def read(self, modl: str) -> bytes | None:
         key = "meshes/" + modl.replace("\\", "/").lower().lstrip("/")
         if key in self._loose:

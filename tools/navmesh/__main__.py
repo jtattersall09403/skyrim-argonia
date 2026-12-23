@@ -186,6 +186,8 @@ def _build(out: Path, box=None, plugin: Path = world.PLUGIN, run_check: bool = T
     (out / "in" / "cells.json").write_text(json.dumps(sorted(cells)))
     if after_inputs:  # a test's hook: edit the rasters before the cells are read
         after_inputs(out / "in")
+    from tools.navmesh import meshes
+    meshes.let_go()     # what was placed is written: ArgoniaNav needs the room its collision took
     t["inputs_s"] = round(time.time() - t0, 1)
     t0 = time.time()
     env = dict(DOTNET_ENV, DOTNET_GCHeapHardLimit="0xC0000000")

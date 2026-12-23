@@ -354,6 +354,27 @@ def row_key(code: str, window, frame, h: np.ndarray, sample: int, s: int, xs: li
     return hk.hexdigest()
 
 
+class _Packed(dict):
+    """Each cell row's things as pickled runs, opened a row at a time: a million references held as dicts are over a
+    gigabyte, and every forked worker that walked them copied its share."""
+
+    def add(self, s: int, xs: list[dict]) -> None:
+        import pickle
+        self.setdefault(s, []).append(pickle.dumps(xs, protocol=5))
+
+    def __getitem__(self, s: int) -> list[dict]:
+        import pickle
+        return [x for b in super().__getitem__(s) for x in pickle.loads(b)]
+
+
+def _kept_runs(path: Path) -> np.ndarray:
+    """A kept row's runs, read from its file as they are asked for (an empty one cannot be mapped)."""
+    try:
+        return np.load(path, mmap_mode="r")
+    except ValueError:
+        return np.load(path)
+
+
 def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, frame, cache: Path | None = None, resolver=None,
                sample: int = 8, workers: int | None = None, exclude: Cleared | None = None, dry: bool = False) -> dict:
     """The new world's placed collision for the cells of `box`, reduced to the voxel columns it blocks (solid.py):
@@ -393,7 +414,7 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
     per_base: dict[str, int] = {}
     reach: dict[str, float] = {}
     digest: dict[str, bytes] = {}
-    rows: dict[int, list[dict]] = {}
+    rows = _Packed()
     far = 0.0
     for path in shard_files(refs_dir):
         row = shard_row(path)
@@ -403,6 +424,7 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
         models.learn(refs)
         name = path.parent.name if path.parent != refs_dir else ""
         who = tally["producers"].setdefault(name, {"refs": 0, "fed": 0})
+        mine: dict[int, list[dict]] = {}
         for x in refs:
             inside = x0 <= x["pos"][0] // CELL <= x1 and y0 <= x["pos"][1] // CELL <= y1
             k = x["base"] or x["edid"]
@@ -428,8 +450,11 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
             if px + r < window[0] * cs or px - r > window[1] * cs or py + r < window[2] * cs or py - r > window[3] * cs:
                 continue  # it cannot reach a cell of the box
             far = max(far, r)
-            rows.setdefault(int(py // CELL), []).append({"k": k, "pos": x["pos"], "rot": x["rot"], "scale": x.get("scale"), "box": x.get("box"),
+            mine.setdefault(int(py // CELL), []).append({"k": k, "pos": x["pos"], "rot": x["rot"], "scale": x.get("scale"), "box": x.get("box"),
                                                          "inside": bool(inside), "who": name, "reach": r})
+        for s, xs in mine.items():
+            rows.add(s, xs)
+        del refs, mine
     if far > REACH_ROWS * CELL - bcols * cs:  # then one in a row not read could reach the box as well
         raise ValueError(f"navmesh: a placed thing reaches {far:.0f} units, past the {REACH_ROWS} cell rows of shards read either side of the box")
     # the collidable references counted the other way, by base: every reference of a base whose mesh has collision
@@ -439,8 +464,8 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
     h = np.ascontiguousarray(heights, np.float32)
     code, code_old = row_code_key(), row_code_key(legacy=True)
     keys = {}
-    for s, xs in rows.items():
-        keys[s] = row_key(code, window, (x0u, ytop, step), h, sample, s, xs, digest)
+    for s in rows:
+        keys[s] = row_key(code, window, (x0u, ytop, step), h, sample, s, rows[s], digest)
     built: dict[int, tuple] = {}
     stale = []
     if cache is not None and not dry:
@@ -457,13 +482,27 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
                 rec["key"] = keys[s]          # kept under the older whole-file key of this same code: rekeyed
                 (cache / f"cy{s:+04d}.json.tmp").write_text(json.dumps(rec, sort_keys=True) + "\n")
                 (cache / f"cy{s:+04d}.json.tmp").replace(cache / f"cy{s:+04d}.json")
-            built[s] = (np.load(cache / f"cy{s:+04d}.npy"), rec)
+            built[s] = (_kept_runs(cache / f"cy{s:+04d}.npy"), rec)
         except (OSError, ValueError, KeyError, TypeError):
             stale.append(s)
     reused = len(built)
     if dry:   # the counter's answer: which rows a build would make again, nothing built or written
         return {"stale_rows": sorted(stale), "rows": len(rows)}
     _JOB.update(h=h, frame=(x0u, ytop, step), window=window, rows=rows, tris=models.tris, sample=sample)
+
+    def keep(got) -> None:      # each row kept as it is made: a build cut short takes up where it was, and holds no row's runs
+        s, runs, rec = got
+        rec["key"] = keys[s]
+        if cache is not None:
+            tmp = cache / f"cy{s:+04d}.npy.tmp"
+            with open(tmp, "wb") as fh:
+                np.save(fh, runs)
+            tmp.replace(cache / f"cy{s:+04d}.npy")
+            (cache / f"cy{s:+04d}.json.tmp").write_text(json.dumps(rec, sort_keys=True) + "\n")
+            (cache / f"cy{s:+04d}.json.tmp").replace(cache / f"cy{s:+04d}.json")
+            runs = _kept_runs(cache / f"cy{s:+04d}.npy")
+        built[s] = (runs, rec)
+
     n_proc = workers if workers is not None else min(4, os.cpu_count() or 1)
     try:
         if n_proc > 1 and len(stale) > 2:
@@ -475,23 +514,15 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
             gc.freeze()
             try:
                 with mp.get_context("fork").Pool(n_proc) as pool:
-                    done = list(pool.imap_unordered(_row_job, stale))
+                    for got in pool.imap_unordered(_row_job, stale):
+                        keep(got)
             finally:
                 gc.unfreeze()
         else:
-            done = [_row_job(s) for s in stale]
+            for s in stale:
+                keep(_row_job(s))
     finally:
         _JOB.clear()
-    for s, runs, rec in done:
-        rec["key"] = keys[s]
-        built[s] = (runs, rec)
-        if cache is not None:
-            tmp = cache / f"cy{s:+04d}.npy.tmp"
-            with open(tmp, "wb") as fh:
-                np.save(fh, runs)
-            tmp.replace(cache / f"cy{s:+04d}.npy")
-            (cache / f"cy{s:+04d}.json.tmp").write_text(json.dumps(rec, sort_keys=True) + "\n")
-            (cache / f"cy{s:+04d}.json.tmp").replace(cache / f"cy{s:+04d}.json")
     probe = []
     for s in sorted(built):
         rec = built[s][1]
@@ -521,7 +552,7 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
                     continue
             except (OSError, ValueError, KeyError):
                 pass
-        parts = [a[(a[:, 0] >= ja) & (a[:, 0] < jb)] for s in sorted(built) for a in [built[s][0]] if len(a)]
+        parts = [a[(a[:, 0] >= ja) & (a[:, 0] < jb)] for s in sorted(built) if abs(s - r) <= REACH_ROWS + 1 for a in [built[s][0]] if len(a)]
         parts = [a for a in parts if len(a)]
         if not parts:
             continue

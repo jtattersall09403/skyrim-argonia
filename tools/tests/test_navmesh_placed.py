@@ -108,6 +108,34 @@ def test_a_row_kept_under_other_code_is_built_again(tmp_path, monkeypatch, capsy
     assert run() == {"built": 0, "reused": 2}
 
 
+def test_a_build_cut_short_takes_up_where_it_was_and_holds_no_row_whole(tmp_path, monkeypatch, capsys):
+    """2026-12-23: a whole build held every reference as a dict and every row's columns until the last row was done:
+    over a gigabyte in the parent, copied by each worker, and seventeen minutes lost when it was stopped."""
+    write_refs(tmp_path / "refs", ROCK)
+    job, held = placed._row_job, []
+
+    def dies(s):
+        held.append(type(placed._JOB["rows"]))
+        if len(held) == 2:
+            raise KeyboardInterrupt
+        return job(s)
+    kw = dict(cache=tmp_path / "rows", resolver=Resolver(), sample=1)
+    run = lambda **k: placed.write_rows(tmp_path / "refs", tmp_path, tmp_path / "objects", BOX, ground(), FRAME, **kw, **k)
+    monkeypatch.setattr(placed, "_row_job", dies)
+    with pytest.raises(KeyboardInterrupt):
+        run()
+    assert held == [placed._Packed] * 2
+    monkeypatch.setattr(placed, "_row_job", job)
+    t = run()
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["placed rows"] == {"built": 1, "reused": 1}
+    kw["cache"] = None            # and the answer is that of a build made in one piece, nothing kept
+    assert run() == t
+    p = placed._Packed()
+    p.add(4, [{"a": 1}])
+    p.add(4, [{"a": 0.1}])
+    assert p[4] == [{"a": 1}, {"a": 0.1}] and all(isinstance(b, bytes) for b in p.get(4))
+
+
 def test_what_blocks_a_column():
     h = np.zeros((40, 40), np.float32)
     def cols(t):

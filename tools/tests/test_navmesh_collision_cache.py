@@ -30,3 +30,19 @@ def test_a_mesh_is_parsed_once_across_runs(tmp_path, monkeypatch):
     assert len(reads) == 1
     assert np.array_equal(first.layers, [1, 1, 2, 4]) and np.array_equal(first.tris, again.tris)
     assert np.array_equal(first.layers, again.layers)
+
+
+def test_a_run_holds_no_meshs_bytes_and_lets_its_collision_go(tmp_path, monkeypatch):
+    """2026-12-23: every mesh a build read stayed in memory whole, through the steps that never ask for it."""
+    monkeypatch.setattr(meshes, "COLLISION_CACHE", tmp_path / "coll")
+    monkeypatch.setattr(nif, "collision", lambda b: nif.Collision(TRIS, np.ones(6, np.uint8), {}))
+    r = meshes.Resolver.__new__(meshes.Resolver)
+    r._loose, r.archives = {}, []
+    for k in range(9):
+        f = tmp_path / f"{k}.nif"
+        f.write_bytes(bytes([k]))
+        r._loose[f"meshes/{k}.nif"] = ("mod", f)
+        assert len(r.collision(f"{k}.nif").tris) == 6
+    assert meshes.Resolver.read.cache_info().currsize <= 4 and meshes.Resolver.collision.cache_info().currsize >= 9
+    meshes.let_go()
+    assert meshes.Resolver.read.cache_info().currsize == meshes.Resolver.collision.cache_info().currsize == 0
