@@ -1311,3 +1311,4 @@
 {"item": "ask:i131-25:landed", "state": "done", "evidence": "708e2c60d: lod: the far mangroves keep their leaves and are measured against the ground (owner #131 item 25)", "at": "2026-12-23T19:59:51Z"}
 {"item": "ask:i131-roads-kit-method", "state": "start", "by": "lead: built and on main; reaches the game files at the one world run of the close (~/.argonia/state/roads-131-stale.md)", "evidence": "lead: built and on main; reaches the game files at the one world run of the close (~/.argonia/state/roads-131-stale.md)", "at": "2026-12-23T20:17:32Z"}
 {"item": "ask:i131-52:landed", "state": "done", "evidence": "5000aade9: Kits: a banner is whole or gone, thatch fringes stay, and a check that finds every hole the cut leaves", "at": "2026-12-23T21:24:39Z"}
+{"item": "ask:i131-52:landed", "state": "done", "evidence": "7ae610880: Kit cities: the cliff at the moat is a bank, and the country grows up to the walls", "at": "2026-12-23T22:23:24Z"}
