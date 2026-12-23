@@ -93,7 +93,8 @@ that reads `built`, are being written now. Write both fields from the start, bec
 
 ## Lights
 
-Mark each fixed light by the reserve role `light`, with its position at the flame. At most six lights reach any one
+Write each fire, lamp and candle fixture as a row of `fires` (`docs/fire-kit.md` in the kit repository), its light
+with it, and mark its spot by the reserve role `light`. At most six lights reach any one
 spot, and at most four of them cast shadows. Leave two of the six for the furnishing: a lantern over the work and a
 candle at the bed. Every part a person uses after dark has a fixed light or a hearth.
 

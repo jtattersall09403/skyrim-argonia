@@ -57,6 +57,7 @@ SHIP = re.compile(r"ship|barge|boat|galley", re.I)   # a room whose name or sour
 # the bowl's 125-unit rim
 BURNER_SCALE, FIRE_SCALE, FIRE_UP = 1.1, 0.49, 45.0
 BED = 40.0            # a flame model's ember bed: its triangles within this of its lowest point, in its own units
+BED_RADIUS = 38.0     # the coals of Skyrim's flames at scale 1, half across (a hearth's logs flame 48, its outer 10 sparks)
 BED_GAP = 6.0         # a bed's middle gap over the hearth's triangles under it, at most: the maker's beds lie 0.4 to 3.7
                       # over their burner's bowl or oven's floor (seven fires measured), a floating one 8 to 20
 BED_PAST = 0.085      # the share of a bed's points past its hearth's outline, at most: a few spark quads of the maker's
@@ -146,6 +147,8 @@ def faults(refs: list[dict], bases: dict, G, room: str | None = None, on_ship: b
     decks = None
     out = []
     for f in flames:
+        if (f.get("kit") or {}).get("fire"):      # on the kit's own fixture: judged below, by what lies under it
+            continue
         p = np.asarray(f["pos"], float)
         h = min(hearths, key=lambda r: math.dist(middle(r, bases)[:2], p[:2]), default=None)
         if h is not None and math.dist(middle(h, bases)[:2], p[:2]) > REACH:
@@ -241,6 +244,9 @@ def cook_faults(live: list[dict], bases: dict, where: str = "", on_ship: bool = 
         if on_ship and (is_flame(r, bases) or OPEN.search(e)):
             out.append(f"fire {r['id']}{where}: a fire aboard a ship (no ship of Skyrim's burns below deck)")
             continue
+        if is_flame(r, bases) and (r.get("kit") or {}).get("fire"):
+            out += kit_fire_faults(r, live, bases, where)
+            continue
         if is_flame(r, bases):
             hb = min(hearths, key=lambda h: math.dist(h["pos"][:2], r["pos"][:2]), default=None)
             if hb is not None and math.dist(hb["pos"][:2], r["pos"][:2]) <= 130:
@@ -314,6 +320,40 @@ def bed_faults(f: dict, h: dict, bases: dict, where: str = "") -> list[str]:
         out.append(f"fire {f['id']}{where}: its ember bed floats {float(np.median(gaps)) - 1.0:.0f} units over its "
                    f"hearth {h['id']} (the maker's lie within {BED_GAP:g}): set it on the hearth's floor")
     return out
+
+
+def kit_fire_faults(f: dict, live: list[dict], bases: dict, where: str = "") -> list[str]:
+    """A kit's fire (tools/places/kit_fires.py) lies on what the kit built for it, a fixture or a part of a whole
+    building, by the real triangles of everything about it: its bed neither over the surface nor sunk in it by more than
+    BED_GAP, and no more than an eighth of the bed's rim past the edge of what holds it."""
+    from tools.places import xform
+    from tools.places.signhang import _ray_mesh
+    p, r = np.asarray(f["pos"], float), BED_RADIUS * float(f.get("scale") or 1.0)
+    near = []
+    for q in live:
+        b = (bases.get(q.get("base")) or {}).get("bounds")
+        if q is f or q.get("kind") in ("light", "sound", "marker", "actor") or is_flame(q, bases) or not b:
+            continue
+        m = np.asarray(xform.matrix(q["pos"], q.get("rot") or [0, 0, 0], q.get("scale", 1.0)), float)
+        c = np.array([[b[i][0], b[j][1], b[k][2]] for i in (0, 1) for j in (0, 1) for k in (0, 1)], float) @ m[:3, :3].T + m[:3, 3]
+        if (c.min(0) - 8 <= p + [r, r, 0]).all() and (c.max(0) + 8 >= p - [r, r, 0]).all():
+            W = _world(q, bases)
+            if W is not None:
+                lo, hi = W.min(1), W.max(1)
+                near.append(W[((lo[:, :2] <= p[:2] + r) & (hi[:, :2] >= p[:2] - r)).all(1)])
+    W = np.concatenate(near) if near else np.zeros((0, 3, 3))
+    if not len(W):
+        return [f"fire {f['id']}{where}: nothing under it"]
+    spots = [p] + [p + [r * s * math.cos(a), r * s * math.sin(a), 0] for s in (.5, 1.0) for a in np.arange(8) * math.pi / 4]
+    up = [None if t is None else 14.0 - t for t in (_ray_mesh(s + [0, 0, 14.0], np.array([0.0, 0.0, -1.0]), W) for s in spots)]
+    past = sum(u is None or u < -3 * BED_GAP for u in up[9:])
+    held = [u for u in up if u is not None]
+    mid = float(np.median(held)) if held else -math.inf
+    if mid < -BED_GAP or mid > BED_GAP:
+        return [f"fire {f['id']}{where}: its bed lies {abs(mid):.0f} units {'over' if mid < 0 else 'inside'} what the kit built "
+                f"for it; `at` in the kit's `fires` is the surface of the bed"]
+    return [f"fire {f['id']}{where}: its bed is wider than what holds it ({past} of 8 points of its rim hang free); the kit's "
+            f"`width` is measured inside the rim"] if past > 1 else []
 
 
 def cook_fire(place_id: str, tag: str, at, ground_z: float, heading: float, bases: dict, pot_base: str) -> list[dict]:

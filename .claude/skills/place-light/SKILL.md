@@ -13,15 +13,18 @@ Every thing is put in position by the one recipe, `place-look`, Placing a thing,
 
 The first step of lighting any place, indoors and out, kit-built or carried, before a light is added:
 
-1. **List every fitting already there**: the kit's own lamps, lanterns, sconces, braziers, hearths and candles, a
+1. **A kit's fires come first.** In a place built from a kit, the intake lays the flame and the light of every hearth,
+   bowl, forge, candle and lamp the kit built (`place-kit-intake`, Interiors). They are changed in the kit's row and laid
+   again, never by hand here, and they count in the six lights to a spot.
+2. **List every fitting already there**: the kit's own lamps, lanterns, sconces, braziers, hearths and candles, a
    carried room's maker's, a source's street lights; `python -m tools.places fittings <place> [<space>...]` lists each (its base, where, `lit_form`, and `light`: the
    placed light within 128 units, or null), with a tally; `--unlit` lists only those lacking either.
-2. **Light each one its users would have burning, in both senses.** It looks lit: the lit form of its base (the
+3. **Light each one its users would have burning, in both senses.** It looks lit: the lit form of its base (the
    flame, glow or lit-candle piece its maker uses, never the unlit mesh). It gives light: the light Skyrim pairs
    with that fixture, at its measured offset (`light_pairs.json`, below).
-3. **Leave one unlit only for a reason the plan gives** (an abandoned place, a wreck, a store by day), written on its
+4. **Leave one unlit only for a reason the plan gives** (an abandoned place, a wreck, a store by day), written on its
    row.
-4. **Then add** new lights where the plan still needs them (Lights, A room's light, A fork by night).
+5. **Then add** new lights where the plan still needs them (Lights, A room's light, A fork by night).
 
 The check is `fittings` again: it exits 1 while a fitting lacks its lit form or its light; each one left so for the
 plan's reason is written in the plan, none unaccounted.
@@ -137,7 +140,8 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
 - **The hearth.** A base that reads as a hearth: a ring of stones, the burner `ALPAFurnWoodBurner01`, the oven
   `ALPAFurnWoodBurner02`, or Bethesda's `Campfire01LandBurning` or `Campfire01Burning`, which carry their own rocks,
   logs and flame.
-- **The flame in its hearth.** A flame stands only in its burner, hearth, ring or fixture, never against a bare wall
+- **The flame in its hearth.** A kit's own hearth or bowl has its flame from the intake (above); this is for a held
+  hearth we place. A flame stands only in its burner, hearth, ring or fixture, never against a bare wall
   and never under cloth (a banner, an awning) within its flame's height. A flame model carries an ember disc at its
   foot, and the disc lies in its hearth: on
   the burner's bowl or the oven's floor, never wider than the hearth and never floating over it. Take the flame's
@@ -178,6 +182,7 @@ past its hearth's outline (more than 8.5 of its points in a hundred: the maker's
 or floats more than 6 units over the hearth's triangles under it (the maker's lie within 4), a fire with nothing
 under it (its base more than 24 units over the ground or a deck), a camp fire's light or embers with no flame
 beside it, and a standing lamp (a brazier) with a foot on nothing, by its real triangles. A lamp's own flame is
-tested by the lamp's feet, not as a fire. A place's `cooks_owed.jsonl` lists the pots and fires its own agent
+tested by the lamp's feet, not as a fire. A kit's fire is tested by what lies under its bed, whatever model that is
+part of: the bed within 6 units of the surface, and its rim held all round. A place's `cooks_owed.jsonl` lists the pots and fires its own agent
 still owes to the Skyrim way: relay each with `fires.cook_fire` and strike its row; the check says a row whose pot is
 relaid.

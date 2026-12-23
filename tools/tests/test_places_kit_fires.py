@@ -1,0 +1,63 @@
+"""A kit's fires at the intake (tools/places/kit_fires.py) and the check that each lies on what the kit built for it."""
+import math
+
+import numpy as np
+import pytest
+
+from tools.places import kit_fires
+from tools.places.draft import fires, lights
+
+HEARTH = {"id": "h", "kind": "hearth", "at": [2.0, 1.0, 0.5], "width": 1.1, "light": True, "shadow": True, "fixture": "Oven"}
+
+
+def by_part(rows):
+    return {("light" if r["kind"] == "light" else "flame"): r for r in rows}
+
+
+def test_a_hearth_becomes_skyrims_flame_and_light():
+    got = by_part(kit_fires.rows([HEARTH], "p", "Inn"))
+    assert got["flame"]["base"] == "Skyrim.esm:04318B" and got["flame"]["pos"] == [140.0, 70.0, 35.0]
+    assert got["flame"]["scale"] == pytest.approx(1.1 * 70 / 96, abs=.001)
+    assert got["light"]["base"] == "Skyrim.esm:059B71" and got["light"]["pos"][2] > 60
+    plain = by_part(kit_fires.rows([{**HEARTH, "shadow": False}], "p", "Inn"))
+    assert plain["light"]["base"] == "Skyrim.esm:0CD065"
+    assert [r["id"] for r in kit_fires.rows([HEARTH], "p", "Inn")] == [r["id"] for r in kit_fires.rows([HEARTH], "p", "Inn")]
+    logs = by_part(kit_fires.rows([{**HEARTH, "own_logs": True}], "p", "Inn"))
+    assert logs["flame"]["base"] == "Skyrim.esm:033DA4"
+
+
+def test_the_outside_is_in_world_units_with_its_own_lights():
+    bowl = {"id": "b", "kind": "brazier", "at": [1000.0, 2000.0, 90.0], "width": .85, "light": True, "light_at": [1000.0, 2010.0, 150.0]}
+    got = by_part(kit_fires.rows([bowl], "p", "exterior"))
+    assert got["flame"]["pos"] == [1000.0, 2000.0, 90.0] and got["light"]["base"] == "Skyrim.esm:0C9F38"
+    assert got["light"]["pos"] == [1000.0, 2010.0, 150.0]
+
+
+def test_a_lantern_is_a_light_alone_smoke_a_plume_alone_and_a_torch_faces_out():
+    a = kit_fires.rows([{"id": "l", "kind": "lantern", "at": [0, 0, 2], "light": True}, {"id": "s", "kind": "smoke", "at": [0, 0, 6]}], "p", "Inn")
+    assert [r["kind"] for r in a] == ["light", "other"]
+    t = by_part(kit_fires.rows([{"id": "t", "kind": "torch", "at": [0, 0, 2], "out": [1, 0], "light": True}], "p", "Inn"))
+    assert t["flame"]["rot"][2] == pytest.approx(math.pi / 2, abs=1e-4) and t["light"]["pos"][:2] == [70.0, 0.0]
+
+
+@pytest.mark.parametrize("row, words", [({**HEARTH, "kind": "bonfire"}, "no flame of Skyrim's"), ({**HEARTH, "width": 4.0}, "needs the flame at"),
+                                        ({**HEARTH, "light": False}, "says no reason"), ({"id": "t", "kind": "torch", "at": [0, 0, 1], "light": True}, "out from its wall")])
+def test_a_fire_it_cannot_map_stops_the_intake(row, words):
+    with pytest.raises(SystemExit, match=words):
+        kit_fires.rows([row], "p", "Inn")
+
+
+def slab(z, half):
+    return np.array([[[-half, -half, z], [half, -half, z], [half, half, z]], [[-half, -half, z], [half, half, z], [-half, half, z]]], float)
+
+
+@pytest.mark.parametrize("z, half, words", [(35, 60, None), (15, 60, "over what"), (45, 60, "inside what"), (35, 22, "wider than")])
+def test_a_kits_flame_lies_on_its_bed(monkeypatch, z, half, words):
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: slab(z, half) if m == "house.nif" else None)
+    bases = {"house": {"edid": "ArgoniaKitTsonac_House", "model": "house.nif", "bounds": [[-60, -60, 0], [60, 60, 60]]},
+             "Skyrim.esm:033DA4": {"edid": "FXfireWithEmbersHeavy", "model": "fx.nif"}}
+    fire = {"id": "b", "kind": "brazier", "at": [0, 0, .5], "width": .9, "light": False, "why": "a test"}
+    live = [{"id": "p.house", "base": "house", "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0]}, *kit_fires.rows([fire], "p", "Inn")]
+    got = fires.faults(live, bases, None, room="Inn")
+    assert (not got) if words is None else (len(got) == 1 and words in got[0])
+    assert lights.station_lights("p", live, {}) == []      # a fire the kit leaves without a light gets none

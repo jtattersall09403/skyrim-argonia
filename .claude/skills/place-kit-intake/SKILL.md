@@ -27,7 +27,7 @@ agents before the intake; a soft one is settled by changing our records to what 
 
 A city built on the light kit is remade by the commands in its own `cities/<city>/draft/handover.md`, and hands over
 what `docs/light-kit.md` in the kit repository (section 4) lists: models and bases, placements, doors by slot, rooms,
-lights, ground, far models, reserved spots, spaces, expected counts and its cost against the budget. Read the handover
+fires, lights, ground, far models, reserved spots, spaces, expected counts and its cost against the budget. Read the handover
 against that list first; a thing that is missing goes back to the kit agents, never made up here. The remake takes one
 to four minutes. `statics` and `refs` below read a light kit's one `refs.jsonl` as they read the first kit's
 `refs/cy*.jsonl`. Its suggested plants (`planting.jsonl`) are a guide to where and how big, filled with held plants by
@@ -138,9 +138,20 @@ so it goes there with the city's own intake.
 A room is ready to furnish when it offers what
 [rooms made to be furnished](../../../docs/design/rooms-for-furnishing.md) lists: its free walls and clear floor by use,
 every fixed fitting built in, nothing loose standing in it, and in `room.json` its arrival, checks, routes, views,
-reserves, `uses` and `built`. A room of a new kit that lacks one goes back to the kit agents before it is furnished.
+reserves, `uses`, `built` and `fires`. A room of a new kit that lacks one goes back to the kit agents before it is furnished.
 
-The kit's `reserves` (a bed, a chest, a seat, a sentry's or a follower's spot, a cell's gate) and `lights` in
+The kit models each hearth, fire bowl, forge, candle and lamp with its bed bare, and says in one row where it burns
+(`docs/fire-kit.md` in the kit repository: `fires.json` for the outside, `fires` in a `room.json`). `refs`, `room` and
+`rooms` turn each row into Skyrim's own flame for that kind of fire, sized to the bed, and Skyrim's light for it; the
+flame brings its crackle, so no sound is placed. After the kit changes a row, lay a place's fires again, alone:
+
+`python -m tools.places.kit_fires <place> [--draft <the kit's draft folder>] [--rooms A,B] --write`
+
+A kind or a bed that no flame of Skyrim's fits stops the intake: the row goes back to the kit agents, and no flame is
+picked by hand for it. A kit city with fixtures and no `fires` goes back the same way. The studio draws a stand-in for
+each flame; the game draws the real one.
+
+The kit's `reserves` (a bed, a chest, a seat, a sentry's or a follower's spot, a cell's gate) in
 `room.json` are the kit's spots for things of ours; they make nothing by themselves. `python -m tools.places.kit_intake
 spots <room dir>` lists a room's spots, read only: each role, where the thing's underside stands (the kit's reserve
 height is an underside, never an origin), its turn and its extent. Each spot is filled from what is

@@ -184,6 +184,8 @@ def station_lights(place_id: str, rows: list[dict], stations: dict, own=frozense
     for r in rows:
         if r.get("src") or r.get("layer") != "place" or r["id"] in done or r["id"] in lit_on or r.get("removed"):
             continue
+        if (r.get("kit") or {}).get("fire"):     # a kit's fire: the kit says whether it lights, and kit_fires laid its light
+            continue
         if r.get("kind") != "light" and any(math.dist(r["pos"], p) <= BIND for p in free):
             continue
         row = light_row(r, io.mint(place_id, "light", r["id"]))
