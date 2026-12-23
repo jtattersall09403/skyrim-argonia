@@ -79,3 +79,16 @@ def test_a_big_texture_gives_up_only_its_largest_copy():
     assert struct.unpack_from("<II", got, 12) == (8, 8) and struct.unpack_from("<I", got, 28)[0] == 4
     assert got[128:] == b"".join(bytes([i]) * n for i, n in enumerate(sizes) if i)
     assert T.smaller(got, 8) is None
+
+
+def test_a_pane_behind_a_cross_of_bars_is_seen_by_its_corners():
+    pytest.importorskip("embreex")
+    from tools.kits.economy import blocks as K
+    pane = np.array([[[0, 0, 0], [0, .4, 0], [0, 0, .4]], [[0, .4, 0], [0, .4, .4], [0, 0, .4]]], "f4")
+    if np.cross(pane[0, 1] - pane[0, 0], pane[0, 2] - pane[0, 0])[0] < 0:
+        pane = pane[:, ::-1]
+    mid = pane.mean(1)                                       # a stud before the middle of each half
+    stud = np.stack([mid + [.02, -.03, -.03], mid + [.02, .03, -.03], mid + [.02, 0, .04]], 1)
+    T = np.concatenate([pane, stud]).astype("f4")
+    eye = np.array([[3, .2, .2]], "f4")
+    assert np.isfinite(K.seen(T, np.arange(2), np.zeros(4, bool), eye)).all()

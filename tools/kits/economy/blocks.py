@@ -36,6 +36,7 @@ FIRST = 0.004                                   # metres: the once-a-model cut
 FINE = {"straw": .0015}                         # ... of what is made of strands no thicker than that
 LEAFY = ("leaf", "moss")
 TILES, FLAT = {"fired", "smoked"}, {"clay", "umber"}     # single roof tiles, and the tiled picture the far roofs wear
+UNDER = TILES | {"shadow"}                              # the tiles and the black sheet that shuts the joints beneath them
 # materials that are grain all over: a new face may take its picture from any old face it lies along. The others (a course
 # of stones, a cloth, a sign, the end of a log) must stay in register with the faces beside them
 GRAIN = {"amber", "basalt", "bronze", "cedar", "cord", "drift", "fired", "freestone", "glaze", "greyoak", "iron", "ivory",
@@ -199,7 +200,7 @@ def seen(T, mine, leafy, E) -> np.ndarray:
     a = np.linalg.norm(n, axis=1)
     n = (n / np.maximum(a, 1e-12)[:, None]).astype("f4")
     c, X, I = W.mean(1), [W.mean(1)], [np.arange(len(W))]
-    big = a / 2 > .25
+    big = a / 2 > .005             # a pane behind a cross of bars has its middle hidden, not its corners
     for k in range(3):
         X.append((c + .8 * (W[:, k] - c))[big])
         I.append(np.flatnonzero(big))
@@ -286,7 +287,8 @@ def cut(P, U, J, d, name: str, o: dict):
     size, D, leaf = np.linalg.norm(hi - lo, axis=1), np.maximum(D, o["near"]), name in LEAFY
     e = np.clip(o["px"] * D, o["low"], o["high"])
     thin = M.thinness(P, J, part, n)
-    e = (np.maximum(e, np.minimum(size * .2, .05)) if leaf
+    round_ = np.bincount(part, M.face(P, J)[1], n) / np.maximum(size, 1e-6)     # a thread: its length much its girth
+    e = (np.where((round_ < .1 * size) & (thin > .004), np.maximum(round_ * .1, D * .0004), np.maximum(e, np.minimum(size * .2, .05))) if leaf
          else np.minimum(np.minimum(e, np.maximum(size * o["small"], o["low"] * .5)), np.maximum(thin * .3, .002)))
     stays = (size > np.maximum(o["drop"] * D, o["least"]))[part]
     step = np.clip(np.ceil(np.log(e / o["low"]) / math.log(1.35) - 1e-6), -20, None).astype(int)[part]
@@ -336,9 +338,10 @@ def join(work) -> tuple[dict, Counter]:
             see = d[q:(q := q + len(J))]
             if z["flat"][i]:
                 see = np.full(len(J), 60., "f4")
-            elif name_ in TILES and z["flat"].any():       # single tiles only where a walker can tell; else the flat roof
+            elif name_ in UNDER and z["flat"].any():       # single tiles only where a walker can tell; else the flat roof
                 see = np.where(see < 60, see, np.inf)
-            P, U, J = cut(z[f"P{i}"] * scale, z[f"U{i}"], J, see, name_, o)
+            # a folded sheet's two sides would cross if each were fitted alone; the flat roof is few triangles as it is
+            P, U, J = (z[f"P{i}"] * scale, z[f"U{i}"], J) if z["flat"][i] else cut(z[f"P{i}"] * scale, z[f"U{i}"], J, see, name_, o)
             if len(J):
                 P, U, N, I = M.finish(P / scale, U, J)
                 out[t].append((str(z["donor"][i]), (P @ R.T + p - mid).astype("f4"), U,
@@ -392,7 +395,7 @@ def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
             own = set(mine)
             use = mine + [i for i in range(len(rows)) if i not in own and (box[i, 0, :2] < hi).all() and (box[i, 1, :2] > lo).all()]
             near = E[((E[:, :2] > lo) & (E[:, :2] < hi)).all(1)]
-            f = CACHE / "seen-{}.npy".format(short("s3", near.round(1).tobytes(), *(
+            f = CACHE / "seen-{}.npy".format(short("s4", near.round(1).tobytes(), *(
                 (A[rows[i][2].name].name, at[i][0].round(3).tobytes(), at[i][1].round(4).tobytes()) for i in use)))
             if not f.exists():
                 later.append((f, len(mine), [(A[rows[i][2].name], *at[i]) for i in use], near))
