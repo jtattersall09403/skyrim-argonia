@@ -161,18 +161,27 @@ first level and 14,263 at the second; a thing under 512 units gets none (`docs/d
 of detail inside the loaded cells: a full model is drawn whole at any distance up to that edge. This is why the full
 model must be cheap, and why the kit's "distant" cut saves nothing near the player.
 
-### 2.8 Fewer draws: merged statics and big single pieces
+### 2.8 Fewer draws: whole blocks as one model
 
-Skyrim ships a house as one mesh of nine shapes, never as forty placed parts, so a house is nine draws. It does not
-merge a street. The city kit's `pack.py` merges neighbours inside a cell and is the same method; it is on by default.
-The cheaper way is earlier: join shapes of one material in a building before export, keep a building to 9 materials,
-and put small materials on one shared sheet. A shape is at most 65,535 corners (the format's limit; the kit cuts at 60,000).
+Skyrim ships a house as one model, never as forty placed parts, and a street of them as one model too. Its five
+walled towns hold 178 to 367 building pieces each and draw 1,051 to 1,439 shapes of them. Windhelm's stone quarter is
+one model of 45 shapes and 8,188 triangles, its grey quarter one of 35 and 10,556, Solitude's castle one of 71 and
+32,833. The middle piece has 2 to 4 shapes, nine in ten under 5 to 15.
+
+So a kit may author as many small parts as it likes, and the game files join them: every part in one block of about
+20 m of ground becomes one drawn model, one shape a material. Doors stay their own pieces. A shape is at most 65,535
+corners (the format's limit). Before that, the cheaper way: join the shapes of one material in a building, use 9
+materials at most in it, and put small materials on one shared sheet.
 
 ### 2.9 Not drawing what cannot be seen
 
-- Outside: occlusion planes set inside solid walls and hills. The walled cities' heaviest squares hold 38 to 45;
-  open country's middle square none. A kit city has long solid runs (curtain wall, terraces, the arena), each worth
-  one. Gideon has none: owed with its intake.
+- Outside: occlusion planes, upright, wholly inside closed solid mass. Skyrim sets them in its walled cities (26 to
+  45 in each) and in the open world alike: 525 in Tamriel, at most 21 in one cell and 31 in 25 cells, and 53 on
+  Solstheim, at most 22 in 25 cells. In Tamriel 370 of the 525 have their middle inside the box of a big placed
+  model: mountains and rocks, fort towers, farmhouses and inns. The middle plane there is 13 m wide and 21 m high; in
+  the cities 8 to 18 m wide and 17 to 38 m high. So: one in each long solid run (curtain wall, terrace, stepped
+  temple, closed house), the biggest first, and no more than 45 in any 25 cells.
+  A plane is right when no level or rising line from any point of it gets out to the open air.
 - Inside: room and portal boxes. 244 of 558 interiors have them; those have 973 placed things at the middle and
   12 rooms. A home has none and needs none; a hall, a ruin or a dungeon over about 900 things gets one box a room.
 
@@ -221,7 +230,7 @@ writer make them, read back after writing. 70 units a metre.
 | placed things | 2,604 | 1,095 to 1,188 | 2.2 |
 | models | 763 | 254 to 356 | 2 to 3 |
 | textures, and their memory | 84, 576 MB | 304 to 338, 437 to 540 MB | 1.1, before any dressing |
-| occlusion planes | 0 | 38 to 45 | |
+| occlusion planes | 0 | up to 45, one in each long solid run | |
 | vertex colours | none | nearly every mesh | |
 
 Where the triangles are, outside, of 63.4 million placed in Gideon and Giovesse: oak 10.1 million, dressed stone 9.3,
