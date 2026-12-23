@@ -8,7 +8,8 @@ Matches every place of ours (newworld/story/data/db/place.jsonl) to the mined ca
   ranks 1-3 the next most similar (may be shared), each with its score and the score's parts; rank 0 also carries
   the record's population (never the source's residents; decision 0040)
 - newworld/places/sources_mined.jsonl                each of those sources as an extractor row, so
-  `python -m tools.places extract <source_id>` (or `source <place_id>`) writes its bundle on demand
+  `python -m tools.places extract <source_id>` (or `source <place_id>`) writes its bundle on demand; the row of a
+  source a drafted place stands on stays, matched or not (sources_in_use.py)
 - out/newworld/sources/ranked.json                   the top ten per place and the run's numbers, for the page
 
 Similarity is a weighted sum of explainable parts (WEIGHTS): kind (KIND_FIT), the text of the summary against the
@@ -30,6 +31,7 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.places import sources_in_use
 from tools.places.bundle import REPO
 from tools.places.sources_mine import GROUPS, OUT as MINED
 
@@ -823,10 +825,17 @@ def pin(place_ids: list[str]) -> int:
                 ext[sid] = e
     write_jsonl(MATCH / "place_source.jsonl", out)
     write_jsonl(MATCH / "source_place.jsonl", [src[s] for s in sorted(src) if s in still])
-    write_jsonl(ROWS, [ext[s] for s in sorted(ext) if s in still])
+    write_rows(ext, still)
     for x in place_ids:
         print(f"{x}: {alloc[x]} (score {new[x][0]['score']})")
     return 0
+
+
+def write_rows(ext: dict[str, dict], matched: set[str]) -> None:
+    """The extractor rows: every matched source's, and every source a drafted place is made from or copies a room of,
+    matched or not (sources_in_use.py: Helstrom's plan failed on main when a match let two of its rooms' sources go)."""
+    keep = matched | set(sources_in_use.in_use(ROWS.parent))
+    write_jsonl(ROWS, [ext[s] for s in sorted(ext) if s in keep])
 
 
 def main(argv: list[str]) -> int:
@@ -876,7 +885,8 @@ def main(argv: list[str]) -> int:
             ext_rows.append(e)
     write_jsonl(MATCH / "source_place.jsonl", src_rows)
     write_jsonl(MATCH / "place_source.jsonl", match_rows)
-    write_jsonl(ROWS, ext_rows)
+    standing = {json.loads(line)["source_id"]: json.loads(line) for line in ROWS.open() if line.strip()} if ROWS.exists() else {}
+    write_rows({**standing, **{r["source_id"]: r for r in ext_rows}}, {r["source_id"] for r in ext_rows})
     RANKED.parent.mkdir(parents=True, exist_ok=True)
     RANKED.write_text(json.dumps({
         "dropped": dropped, "candidates": len(cands),

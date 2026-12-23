@@ -84,6 +84,10 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   nearest, no mass in the air, every field written (**place designs**): `python3 -m tools.newworld.place_designs check`
   (about half a minute), run by `make land` on a change to the designs or the place records. A pair too alike is cured by the mass, height
   or roof line of one, never by ornament ([province-silhouettes](province-silhouettes.md)).
+- Every source a drafted place is made from, or copies a room of, has its row in `newworld/places/sources.jsonl` or
+  `sources_mined.jsonl` (**sources in use**): `python3 -m tools.places.sources_in_use` (under a second), run by `make land`
+  on any change under `newworld/places/`; without the row the place's plan fails and stops an update of the play machine.
+  `sources-match` never drops such a row; one it names is put back.
 - A building style is stored only in `newworld/sources/styles/building_styles.jsonl` (a designed place's in `place_designs.jsonl`), and every city, town, village,
   fort and keep's record look agrees with the style it resolves to (**building style**): `python3 -m
   tools.newworld.stylesdb check` (seconds), run by `make land` on a change to a record, the styles or the WFC table;

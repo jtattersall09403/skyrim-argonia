@@ -195,5 +195,6 @@ only, and nothing comes near them.
    roof line of one of them; ornament does not cure it.
 3. Run `python3 -m tools.newworld.place_designs kits` if its kits changed.
 4. Change the place's research record where it says something the new design makes untrue: who lives there, what they do,
-   where a thing is. Then build the database (`python3 -m tools.newworld.build_db`) and run
+   where a thing is. A place that becomes kit-built leaves the match of source places, but a source one of its rooms is
+   copied from keeps its row: `python3 -m tools.places.sources_in_use`. Then build the database (`python3 -m tools.newworld.build_db`) and run
    `python3 -m tools.newworld.consistency --place <id>`.

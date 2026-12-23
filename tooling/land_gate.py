@@ -826,6 +826,11 @@ def main(argv=None) -> int:
                                     "sys.exit(0 if G.skse_compiled() else 1)"],
                   "infra/gpu-box/skse_build.sh build in this lane (it starts the play machine; refused while a walk is "
                   "live: compile after it ends), then make land again")
+    if ok and any(p.startswith("newworld/places/") for p in paths):
+        # a source row cleared while a drafted place's room is copied from it fails that place's plan and the plugin that
+        # must hold it; a fifth of a second
+        ok = step("sources in use", [_py(), "-m", "tools.places.sources_in_use"],
+                  "put back the row it names: a source leaves the list only when no drafted place names it")
     if ok and any(p in BANNER_SOURCES for p in paths):
         # a banner made or changed lands with its emblem shown on its cloth, as the shared test reads it
         ok = step("banners check", [_py(), "-m", "tools.newart.banners", "check"],

@@ -247,8 +247,10 @@ Reply with the letter, or say what to change.
 Where the owner has ruled, or the choice is the drafter's call (a minor place), pin it:
 
 1. Add the place to the `JUDGED` table in `tools/places/sources_match.py` with the reason, then
-   `python -m tools.places sources-match --pin <place_id>`; set `place.json` `source_id`. Never edit the match files
-   by hand. A major city's base is checked against `JUDGED` before it is pinned
+   `python -m tools.places sources-match --pin <place_id>`; set `place.json` `source_id`. The match files are written
+   by that tool alone, never by hand: it lets a source's row go only when no drafted place is made from it or copies a
+   room of it, a kit-built place's rooms included, and `python3 -m tools.places.sources_in_use` proves it in under a
+   second after any change of the match, the designs or a room's `copy_of`. A major city's base is checked against `JUDGED` before it is pinned
    (`test_major_cities_never_share_a_source`). For the hand-placed option, pin the source of its main components and
    write `hand-placed` in the plan's `source` line. A chosen mod gets its dependency and register rows.
 2. The plan's `source` line (`place-plan`, section 4) carries the source, why, its grades, the share kept, the
