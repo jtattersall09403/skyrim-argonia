@@ -58,3 +58,26 @@ def test_a_red_shared_test_wakes_even_while_someone_waits_on_the_run(tmp_path):
     line = "2026-12-07T16:28:33Z job ready-build-red: main at 5dc57f9 red: reach; log L\n"
     (tmp_path / "jobs").mkdir(exist_ok=True); (tmp_path / "jobs" / "ready-build.waited").touch()
     assert dry(tmp_path, pending=line).startswith("would wake: job ready-build-red")
+
+
+def test_the_prompt_goes_to_the_pane_claude_runs_in_never_to_a_bare_shell(tmp_path):
+    """The session's one window was number 1 and the wake looked for 0: 34 wakes of 2026-12-23 were never typed."""
+    b = tmp_path / "bin"
+    b.mkdir()
+    for name, body in {"tmux": 'echo "$@" >> "$OUT"; [ "$1" = list-panes ] && printf "argonia:1.0 /dev/pts/7\\nargonia:3.0 /dev/pts/9\\n"; exit 0',
+                       "ps": 'echo "pts/7 bash"; [ -n "$CLAUDE_IN" ] && echo "pts/9 claude --model x"; exit 0',
+                       "pgrep": "exit 0", "logger": "exit 0"}.items():
+        (b / name).write_text(f"#!/bin/bash\n{body}\n")
+        (b / name).chmod(0o755)
+    st, jobs = tmp_path / "state", tmp_path / "jobs"
+    st.mkdir(); jobs.mkdir()
+    (st / "agent-wake-pending").write_text("2026-12-05T14:10:00Z job places-deploy: ended rc=0\n")
+    home = tmp_path / "home"
+    (home / ".local").mkdir(parents=True)
+    (home / ".local/bin").symlink_to(b)
+    env = {**os.environ, "HOME": str(home), "OWNER_WAKE_REPO": str(REPO), "OWNER_WAKE_STATE": str(st), "JOBS_DIR": str(jobs),
+           "OWNER_WAKE_INBOX": "true", "OUT": str(tmp_path / "sent")}
+    r = subprocess.run(["bash", str(SH)], capture_output=True, text=True, env={**env, "CLAUDE_IN": ""})
+    assert "nothing typed" in r.stdout and "send-keys" not in (tmp_path / "sent").read_text() and not (st / "owner-wake-sent").exists()
+    r = subprocess.run(["bash", str(SH)], capture_output=True, text=True, env={**env, "CLAUDE_IN": "1"})
+    assert r.returncode == 0 and "send-keys -t argonia:3.0" in (tmp_path / "sent").read_text() and (st / "owner-wake-sent").exists()

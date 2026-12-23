@@ -292,3 +292,21 @@ def test_a_cures_card_not_on_the_board_or_in_the_walk_is_refused():
     assert CM.unknown(["ask:i131-gideon-cast", "fault:jal-veesa:F001"], root) == []
     bad = CM.unknown(["ask:i131-no-such-card", "fault:jal-veesa:F999"], root)
     assert len(bad) == 2 and "not a card of the board" in bad[0]
+
+
+def test_a_landing_marks_the_asks_it_names_anywhere_in_its_message(tmp_path, monkeypatch):
+    r = repo(tmp_path)
+    (r / "docs/owner-items.jsonl").write_text("".join(json.dumps({"kind": "item", "issue": 131, "k": k, "state": "open"}) + "\n" for k in (50, 52, 53)))
+    monkeypatch.setattr(CM, "_fix_steps", lambda card, cwd: [f"{card}:landed"] if card.startswith("ask:") else [])
+    sh(r, f"echo a > a && git add -A && {G} commit -qm 'How Skyrim makes its assets (#131 items 50, 52); ask:room-look-speed' "
+          "-m 'Open: item:131.53 - the kit is not cut yet' -m 'towards #131 item 53'")
+    sh(r, f"echo '{{}}' >> docs/asks.jsonl && git add -A && {G} commit -qm 'Owner #131 item 54 recorded, i131-55 started'")   # a record only
+    got = CM.mark("origin/main", r)
+    assert set(got) == {"ask:i131-50", "ask:i131-52", "item:131.50", "item:131.52", "ask:room-look-speed"}
+    assert CM.mentioned("origin/main", r) == {}      # settled: named again, never marked again
+
+
+def test_a_range_of_items_or_another_number_is_no_card(tmp_path):
+    r = repo(tmp_path)
+    sh(r, f"echo a > a && git add -A && {G} commit -qm 'Rulings on #131 items 47-56 and #131 reconciled; 131 items checked'")
+    assert CM.mentioned("origin/main", r) == {}

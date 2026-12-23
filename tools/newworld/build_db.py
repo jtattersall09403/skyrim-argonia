@@ -227,9 +227,9 @@ def build() -> db.World:
     root = f.ROOT
     dbdir = root / "story" / "data" / "db"
     dbdir.mkdir(parents=True, exist_ok=True)
-    for p in dbdir.glob("*.jsonl"):
-        p.unlink()
-    w = db.open(root, cache=False)
+    # begun from no rows at all, the tables on disk left whole until `save` has written every new one beside them: a
+    # build that fails, or is still running, deletes nothing (127 tables were left deleted, 2026-12-23)
+    w = db.load(root, db_dir=dbdir / "none")
 
     for table in ("statement_tier", "settlement_tier", "place_kind", "symbol", "road_class", "danger_band",
                   "terrain_need", "note_aspect", "water_kind", "disposition", "law"):
@@ -374,9 +374,12 @@ def build() -> db.World:
 
 
 def save_whole(w: db.World) -> list[str]:
-    """Every table of the schema written back, a table with no rows as its empty file: the build starts from no
-    files, and a table another phase fills later keeps its place in the repository."""
-    return w.save(sorted(w.tables))
+    """Every table of the schema written back, a table with no rows as its empty file: a table another phase fills later keeps its place in the repository."""
+    names = w.save(sorted(w.tables))
+    for p in (w.root / db.DB_DIR).glob("*.jsonl"):   # a table the schema has dropped
+        if p.stem not in w.tables:
+            p.unlink()
+    return names
 
 
 GIVE_KINDS = RESEARCH / "give_kinds.json"

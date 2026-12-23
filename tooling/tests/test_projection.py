@@ -585,3 +585,11 @@ def test_every_tab_has_one_shape_and_the_page_one_tab_template():
     page = P.PAGE.read_text()
     assert re.findall(r'data-sec="(\w+)"', page) == ["tiles", "progress", "board"]   # drawn once, inside tabPanel
     assert page.count("function tabPanel(") == 1 and 'role="tabpanel" id="p-' not in page.split("<script>")[0]
+
+
+def test_a_page_run_goes_to_the_projects_python_and_a_count_stays(tmp_path):
+    import projection as P
+    (tmp_path / "bin").mkdir()
+    (tmp_path / "bin/python").write_text("")
+    assert P.venv_to_run(["--out", "d"], "/usr", tmp_path) == tmp_path / "bin/python"
+    assert P.venv_to_run(["--dry-run"], "/usr", tmp_path) is None and P.venv_to_run(["--out=d"], str(tmp_path), tmp_path) is None

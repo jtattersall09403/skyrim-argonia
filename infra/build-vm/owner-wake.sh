@@ -35,11 +35,21 @@ if [ -z "$latest" ] || [ ! "$latest" \> "$sent" ]; then [ $DRY = 1 ] && echo "no
 prompt="Woken by: $why. $(tr '\n' ' ' < infra/build-vm/prompts/wake.md)"
 [ "${kind:-}" = job ] && prompt="Woken by: $why. (state/agent-wake-pending holds it; delete the file once read.)"
 [ $DRY = 1 ] && { echo "would wake: $why"; [ -n "${OWNER_WAKE_SHOW_PROMPT:-}" ] && echo "prompt: $prompt"; exit 0; }
-if pgrep -u "$(id -u)" -f '(^|/)claude( |$)' >/dev/null && tmux has-session -t argonia 2>/dev/null; then
-  what="wake prompt typed into tmux argonia:0"
-  if [ $DRY = 0 ]; then
-    tmux send-keys -t argonia:0 -l "$prompt"; tmux send-keys -t argonia:0 Enter
-  fi
+# the pane Claude Code itself runs in, found by its terminal: windows are renumbered, and a prompt typed into a pane
+# with a bare shell would be run as a command
+pane=""
+if [ $DRY = 0 ]; then
+  ttys=$(ps -u "$(id -u)" -o tty=,args= | awk '$2 ~ /(^|\/)claude$/ && $1 != "?" {print "/dev/" $1}')
+  while read -r p tty; do
+    if grep -qxF "$tty" <<<"$ttys"; then pane=$p; break; fi
+  done < <(tmux list-panes -s -t argonia -F '#{session_name}:#{window_index}.#{pane_index} #{pane_tty}' 2>/dev/null || true)
+fi
+if [ -n "$pane" ]; then
+  what="wake prompt typed into tmux $pane"
+  tmux send-keys -t "$pane" -l "$prompt"; tmux send-keys -t "$pane" Enter
+elif pgrep -u "$(id -u)" -f '(^|/)claude( |$)' >/dev/null; then
+  echo "$why ($latest): Claude Code runs in no pane of tmux argonia: nothing typed, tried again at the next round"
+  exit 0
 else
   what="no Claude Code: resume.sh"
   [ $DRY = 0 ] && "$REPO/infra/build-vm/resume.sh"

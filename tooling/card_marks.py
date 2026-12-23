@@ -7,6 +7,8 @@ The owner, chat, 2026-12-08: "Why do the cards keep not getting marked? Can we m
 A commit names what it does to the board's cards in trailer lines of its message:
     Cures: fault:helstrom:F039, ask:helstrom-local-map, item:118.31
     Open: fault:helstrom:F040 - the frame still cuts the room; next change
+A card named anywhere else in the message, by its id or as the owner's item ("#131 items 50, 52"), is marked too; a change
+that does part of a card says so: `Open: <card> - <what remains>`.
 `land.sh` reads them over the commits it is about to put on main and writes the marks into the same push (an ask's or
 quest's fix steps done, a fault row cured with the commit as its cure, an owner item given its commit), so a card is
 marked fixed the moment its fix is on main. Only the cards named are marked: never from the paths a change touches.
@@ -256,6 +258,37 @@ def trailers(base: str, cwd: Path = ROOT) -> tuple[dict[str, str], dict[str, str
     return cures, opens
 
 
+# files that only say what is asked, ruled or marked: a commit of these alone records a card, it does not fix it
+RECORDS = re.compile(r"docs/(?:work-status|asks|owner-items|work-dropped|projection-history|rulings-index)\.jsonl$|docs/owner-rulings\.md$")
+NAMED = re.compile(r"\bask:([a-z0-9-]+)|\b(i\d+-[a-z0-9-]+)\b")
+ITEMS = re.compile(r"#(\d+)[,:]? items? (\d+(?:(?:, | and |, and )\d+)*)(?![\d-]| to )", re.I)
+
+
+def mentioned(base: str, cwd: Path = ROOT) -> dict[str, str]:
+    """{card: the commit} of every ask a commit of base..HEAD names anywhere in its message, by its id (`ask:i131-50`,
+    `i131-50`) or as the owner's item (`#131 items 50, 52`: its ask and its ledger row). Not a card on an `Open:` line of
+    the change, nor one in a commit that only records (RECORDS). A dozen landings of 2026-12-23 named their items so and
+    left the cards open."""
+    _, opens = trailers(base, cwd)
+    got: dict[str, str] = {}
+    for sha in _git("log", "--reverse", "--format=%H", f"{base}..HEAD", cwd=cwd).split():
+        files = _git("show", "--format=", "--name-only", sha, cwd=cwd).split("\n")
+        if all(RECORDS.search(x) for x in files if x):
+            continue
+        body = "\n".join(ln for ln in _git("show", "-s", "--format=%B", sha, cwd=cwd).splitlines()
+                         if not re.match(r"\s*(Open|Cures|Caused-by|Came-from|Cards):", ln))
+        cards = [f"ask:{a or b}" for a, b in NAMED.findall(body)]
+        for issue, ks in ITEMS.findall(body):
+            for k in re.findall(r"\d+", ks):
+                cards += [f"ask:i{issue}-{k}", f"item:{issue}.{k}"]
+        for c in cards:
+            if c not in opens and (m := re.match(r"ask:i(\d+)-(\d+)$", c)) and f"item:{m[1]}.{m[2]}" in opens:
+                continue
+            if c not in opens and not settled(c, cwd):
+                got[c] = sha
+    return got
+
+
 def _ts(s: str) -> float:
     return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
 
@@ -425,6 +458,7 @@ def born_fixed(base: str, opens: dict, cwd: Path = ROOT) -> list[str]:
 def mark(base: str, cwd: Path = ROOT) -> list[str]:
     """Write the marks of every card a `Cures:` line names; return what was marked."""
     cures, opens = trailers(base, cwd)
+    cures = {**mentioned(base, cwd), **cures}
     done = []
     # started too: a card first named by this change (Cures or Open) has its start row, with the branch as its lane
     branch = _git("rev-parse", "--abbrev-ref", "HEAD", cwd=cwd).strip()

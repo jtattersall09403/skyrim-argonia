@@ -1767,5 +1767,14 @@ def main(argv=None) -> int:
     return 0
 
 
+def venv_to_run(argv: list[str], prefix: str = sys.prefix, venv: Path = Path.home() / ".argonia" / "venv") -> Path | None:
+    """The project's python for a run that writes the page: its stills and films need packages the system's python
+    has not got, and the run died on them after its counts and its history row were written."""
+    py = venv / "bin" / "python"
+    return py if any(a.split("=")[0] == "--out" for a in argv) and py.is_file() and Path(prefix).resolve() != venv.resolve() else None
+
+
 if __name__ == "__main__":
+    if _py := venv_to_run(sys.argv[1:]):
+        os.execv(str(_py), [str(_py), *sys.argv])
     raise SystemExit(main())
