@@ -517,8 +517,9 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                 if len(pt) > 2:
                     raise
                 from tools.places.look import standpoint
-                got = standpoint.find(ps_, gr_, standpoint.subject(
-                    th["pieces"], ground=gr_, point=None if th["pieces"] else (np.asarray(th["lo"], float) + th["hi"]) / 2), start=pt, near=True,
+                sub_ = standpoint.subject(th["pieces"], ground=gr_) if th["pieces"] else \
+                    {**standpoint.subject([], point=th["point"]), "radius": (th["hi"][0] - th["lo"][0]) / 2}   # a bare point: the space about it
+                got = standpoint.find(ps_, gr_, sub_, start=pt, near=True,
                                       mesh=stand_mesh(sc, space))
                 if got["stand"] is None:
                     raise ValueError(f"{e}; {got['why']}") from None

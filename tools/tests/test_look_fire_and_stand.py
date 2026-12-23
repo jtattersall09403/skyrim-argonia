@@ -64,3 +64,17 @@ def test_a_trees_crown_never_holds_a_camera_inside_a_room():
     shape.register("test/ff_tree.nif", *_solid(40, 40, 900))
     tree = _piece("tree", "test/ff_tree.nif", "tree", 0, [-600, -600, 0], [600, 600, 1200], "TreeSwamp01")
     assert capture.camera_inside([300, 300, 1000], [tree], None, room=True) is None
+
+
+def test_a_stand_over_deep_water_looks_from_its_surface_never_from_the_bed():
+    """Gideon's river, 2026-12-23: an eye 160 under the water drew the bed's grass as a meadow over the river."""
+    class River:
+        def height(self, x, y):
+            return -280.0 if x < 100 else -60.0
+
+        def water(self, x, y):
+            return 0.0
+    deep = framing.stand_camera([], River(), [0, 0], [500, 0, 0], [600, 100, 100], 400, 300)
+    assert deep["pos"][2] == framing.SWIM_EYE and deep["stood"]["on"] == "the water"
+    wade = framing.stand_camera([], River(), [200, 0], [500, 0, 0], [600, 100, 100], 400, 300)
+    assert wade["pos"][2] == -60 + framing.STAND_EYE and wade["stood"]["on"] == "ground"

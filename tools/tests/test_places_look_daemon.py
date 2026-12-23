@@ -478,3 +478,13 @@ def test_a_studio_server_that_ended_is_started_again_before_a_render(monkeypatch
     monkeypatch.setattr(d, "start_browser", lambda: started.append("browser"))
     d.up()
     assert started == ["server", "browser"] and d.page is None and d.place is None
+
+
+def test_a_change_of_the_pages_own_script_is_a_change_of_code(tmp_path):
+    """The page is loaded once: a daemon that did not see its script change went on drawing by the old one."""
+    js = tmp_path / "tools/places/studio/web/js"
+    js.mkdir(parents=True)
+    (js / "agent.js").write_text("a")
+    was = daemon.code_stamp(tmp_path)
+    (js / "agent.js").write_text("ab")
+    assert daemon.code_stamp(tmp_path) != was

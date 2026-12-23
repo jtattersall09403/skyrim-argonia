@@ -112,6 +112,7 @@ def blocker(pieces: list[dict], ground) -> callable:
 
 
 STAND_EYE = 120.0   # `at --stand x,y`: the eye this far over the surface under the point
+SWIM_EYE = 24.0     # and over water deeper than he is tall: this far over the surface, a swimmer's head
 HEADROOM = 1.4 * geom.PERSON   # `--stand`: room over a surface for it to be stood on (a deck 1.2 m over a rock is not)
 
 
@@ -201,7 +202,7 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
                  eye_over: bool = False, walk=None) -> dict:
     """`at <subject> --stand x,y[,z]`: a camera at the eye (STAND_EYE) over the surface under (x, y) (stand_surface;
     in a room with `walk`, its walking floor, the floor a player walks there, never a cavity under a ramp);
-    with z, at z; with z and `eye_over` (--eye: z names the floor), STAND_EYE over the floor truly under the point on
+    over deep water, SWIM_EYE over its surface; with z, at z; with z and `eye_over` (--eye: z names the floor), STAND_EYE over the floor truly under the point on
     z's level (floor_under: a split-level room's lower floor when z is over it; in a room, `walk` given, always so:
     the eye is a standing person's, never a hand over the planks), else over z, looking at the
     subject box's middle; with `face` (compass degrees, 0 north, 90 east, as the game's setangle z) looking level
@@ -228,6 +229,9 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
         if z is None:
             raise ValueError(f"--stand {x:.0f},{y:.0f}: no ground or deck under the point")
         eye, on = [x, y, float(z) + STAND_EYE], on or "ground"
+        level = ground.water(x, y) if hasattr(ground, "water") else None
+        if level is not None and eye[2] < float(level) + SWIM_EYE:   # over his depth he swims: never an eye on the bed
+            eye, on = [x, y, float(level) + SWIM_EYE], "the water"
     hit = inside_mesh(pieces, eye)
     if hit:
         raise ValueError(f"--stand {','.join(f'{v:.0f}' for v in eye)} is inside the mesh of {hit}: stand elsewhere")

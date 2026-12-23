@@ -627,11 +627,13 @@ def needs_readmit(place: str, room: str | None = None) -> str | None:
 
 
 def code_stamp(root: Path = ROOT) -> str:
-    """The look's code as it stands on disk (tools/places and its look, the times and sizes of their modules): a
-    daemon started before a change answers with old code (an old warning, an old rule) until it restarts."""
+    """The look's code as it stands on disk (tools/places, its look, the studio's server and the page's scripts; the
+    times and sizes of their files): a daemon started before a change answers with old code (an old warning, an old
+    rule, a page drawn by the old script) until it restarts."""
     parts = []
-    for d in (root / "tools" / "places", root / "tools" / "places" / "look"):
-        for f in sorted(d.glob("*.py")) if d.is_dir() else []:
+    pl = root / "tools" / "places"
+    for d, kind in ((pl, "*.py"), (pl / "look", "*.py"), (pl / "studio", "*.py"), (pl / "studio" / "web" / "js", "*.js")):
+        for f in sorted(d.glob(kind)) if d.is_dir() else []:
             st = f.stat()
             parts.append(f"{f.name}:{st.st_size}:{st.st_mtime_ns}")
     return "|".join(parts)

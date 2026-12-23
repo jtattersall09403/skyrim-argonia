@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { pendingModels, drainAll } from './objects.js';
 import { shotPin } from './grass_rules.js';
+import { isWater } from './water_look.js';
 import { cutsCanopy } from './canopy.js';
 import { subjectBox, boxPlanes } from './land_clip.js';
 import { findState, defaultState } from './states.js';
@@ -97,9 +98,25 @@ function readIds(r, sc, c, w, h) {
   return buf;
 }
 const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+// The scene's water alone, with its lights, drawn over what the current target holds; false when the scene has none.
+const WATER_LAYER = 9;
+function overlayWater(r, scene, c) {
+  let any = false; const on = [];
+  scene.traverse((o) => { const w = isWater(o); if (w || o.isLight) { o.layers.enable(WATER_LAYER); on.push(o); any ||= w; } });
+  if (any) {
+    const mask = c.layers.mask, bg = scene.background, auto = r.autoClear;
+    c.layers.set(WATER_LAYER); scene.background = null; r.autoClear = false;
+    r.render(scene, c);
+    c.layers.mask = mask; scene.background = bg; r.autoClear = auto;
+  }
+  for (const o of on) o.layers.disable(WATER_LAYER);
+  return any;
+}
 // The grass of a shot at half the size, over the full-size picture `pix` (RGBA rows from the bottom, as read back):
 // the scene's depth drawn first at half size with no colour, then the grass alone tested against it on a clear
 // ground, then laid over each pixel of the picture by its coverage (the half-size pixels under it, bilinear).
+// The water is see-through and leaves no depth, so grass on a river's bed is drawn with the water over it, as the
+// scene draws the bed itself: the coverage is read before the water is drawn, the colour after.
 function grassOver(r, scene, root, c, w, h, pix) {
   const hw = Math.ceil(w / 2), hh = Math.ceil(h / 2);
   const rt = new THREE.WebGLRenderTarget(hw, hh, { samples: 0, colorSpace: THREE.SRGBColorSpace });
@@ -112,6 +129,10 @@ function grassOver(r, scene, root, c, w, h, pix) {
   root.visible = true;
   const auto = r.autoClear; r.autoClear = false; r.render(root, c); r.autoClear = auto;
   const g = new Uint8Array(hw * hh * 4); r.readRenderTargetPixels(rt, 0, 0, hw, hh, g);
+  if (overlayWater(r, scene, c)) {
+    const wet = new Uint8Array(g.length); r.readRenderTargetPixels(rt, 0, 0, hw, hh, wet);
+    for (let i = 0; i < g.length; i += 4) if (g[i + 3]) { g[i] = wet[i]; g[i + 1] = wet[i + 1]; g[i + 2] = wet[i + 2]; }
+  }
   r.setRenderTarget(null); rt.dispose(); r.setClearColor(clear, alpha);
   // a blade's pixel is drawn or not (the cut): coverage 1 where any grass was drawn, so a blade's colour is never thinned
   for (let i = 3; i < g.length; i += 4) g[i] = g[i] ? 1 : 0;

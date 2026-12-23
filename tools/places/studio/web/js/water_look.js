@@ -79,3 +79,8 @@ export function rippleNormals(n = 128) {
   }
   return out;
 }
+
+// Whether a mesh of the scene is water: the land's own cell water (marked on the mesh) or a placed one (on its material).
+export function isWater(o) {
+  return !!o.isMesh && !!(o.userData.water || [o.material].flat().some((m) => m?.userData?.water));
+}

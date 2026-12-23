@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEPTH_MAX, INLAND_UNIT, depthGrid, isPlacedWater, rippleNormals, waterLook } from '../js/water_look.js';
+import { DEPTH_MAX, INLAND_UNIT, depthGrid, isPlacedWater, isWater, rippleNormals, waterLook } from '../js/water_look.js';
 
 const SAP = { edid: 'DefaultHistSapWater', shallow: [162, 82, 2], deep: [141, 60, 5], opacity: 100, reflect: [135, 77, 12], reflectivity: 0.79, fresnel: 0.07, fog_far: 140 };
 
@@ -68,4 +68,10 @@ test('the ripple is a faint swell with no lattice: low slopes, and no repeat ins
     return num / Math.sqrt(d1 * d2);
   };
   for (const sh of [n / 2, n / 4, n / 8, n / 16]) assert.ok(Math.abs(corr(sh)) < 0.5, `shift ${sh}: ${corr(sh)}`);
+});
+
+test("the land's water and a placed water are told as water, a wall and a light are not", () => {
+  assert.ok(isWater({ isMesh: true, userData: { water: { height: 0 } }, material: {} }));
+  assert.ok(isWater({ isMesh: true, userData: {}, material: [{ userData: {} }, { userData: { water: true } }] }));
+  assert.ok(!isWater({ isMesh: true, userData: {}, material: { userData: {} } }) && !isWater({ isLight: true, userData: {} }));
 });
