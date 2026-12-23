@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Everything that can stop a fast update of the play machine, read before anything is built.
+
+    python3 tooling/update_preflight.py [--base <set folder>] [--machine running|stopped|...] [place ...]
+
+One line per step, `ok` or `STOP`, and exit 1 on a STOP. Reads only. Run by `update_play_machine.sh --fast` in its dry
+run and again at the start of the real one (2026-12-23: a fast update of Gideon stopped four times, each stop found
+only by running into it).
+  - plans: each place the one write needs (the base set's places, the named places' walking mesh group) with no
+    standing plan; they are planned first, so this is said and stops nothing
+  - form ids: each place's committed ids are the files' (an id given and not committed is lost to the plugin)
+  - mods: the archives a stage would unpack, and their size against the free disk
+  - the play machine: running, or started now beside the build
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(REPO / "infra" / "gpu-box"), str(REPO)]
+GB = 1 << 30
+
+
+def mods_line(owed: list[dict], free: int, reserve: int) -> tuple[bool, str]:
+    """An archive and its unpacked copy are on the disk together; a small row may go below the reserve (stack.room)."""
+    need = 4 * sum(m.get("size_kb", 0) * 1024 for m in owed)
+    names = " ".join(m["id"] for m in owed) or "none"
+    ok = need <= 2 * GB or free - need >= reserve
+    return ok, f"mods to unpack: {names}; about {need / GB:.1f} GB needed, {free / GB:.1f} GB free"
+
+
+def ids_line(dirty: list[str]) -> tuple[bool, str]:
+    return not dirty, ("form ids: as committed" if not dirty else
+                       f"form ids given and not committed: {' '.join(dirty)}: level the main tree (tooling/level_main.sh)")
+
+
+def machine_line(state: str) -> tuple[bool, str]:
+    if state == "streaming":
+        return False, "the play machine: the owner is watching it"
+    return True, f"the play machine: {state or 'not read'}" + ("" if state == "idle" else "; started beside the build")
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base")
+    ap.add_argument("--machine", default="")
+    ap.add_argument("places", nargs="*")
+    a = ap.parse_args(argv)
+    import stack
+    lines = []
+    if a.base and a.places:
+        from tools.places.plugin_places import owed_plans
+        owed = owed_plans(json.loads((Path(a.base) / "places/plugin/build.json").read_text()), a.places)
+        lines.append((True, f"plans to make first: {' '.join(owed) or 'none'}"))
+    dirty = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", "HEAD", "--", "newworld/places/*/formids*.json"],
+                           capture_output=True, text=True).stdout.split()
+    lines.append(ids_line(dirty))
+    doc = stack.manifest()
+    owed = stack.fetch_owed(doc)
+    lines.append(mods_line([m for m in doc["mods"] if m["id"] in owed], shutil.disk_usage(stack.HOME).free, stack.RESERVE))
+    lines.append(machine_line(a.machine))
+    for ok, text in lines:
+        print(f"{'ok  ' if ok else 'STOP'} {text}")
+    return 0 if all(ok for ok, _ in lines) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

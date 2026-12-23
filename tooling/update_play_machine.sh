@@ -121,6 +121,16 @@ if [ $fast = 1 ]; then
   [ -f "$state/copyable.json" ] && mark=$state/copyable.json
   ready=$(ready_field commit); build=$(ready_field build); seal=0
   [ "$ready" = "$tip" ] && [ -n "$build" ] && [ -d "$state/seals/$build" ] && whole 2>/dev/null && seal=1
+  # everything that can stop it, read before anything is built (tooling/update_preflight.py); the machine is started
+  # beside the build: it stops itself after 15 idle minutes, and its boot would stand between the build and the copy
+  mstate=${FAST_MACHINE_STATE:-$(timeout 60 "$gpu/run.sh" streaming 2>/dev/null)}
+  fbase=$(python3 "$repo/tooling/update_base.py" base 2>/dev/null)
+  pf=$(ARGONIA_PLACES_ANY_CODE=1 ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places \
+    "$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)" "$repo/tooling/update_preflight.py" \
+    ${fbase:+--base "$state/seals/$fbase"} --machine "$mstate" ${places//,/ }); pfrc=$?
+  while IFS= read -r l; do [ -z "$l" ] || say "before anything is built: $l"; done <<<"$pf"
+  if [ $pfrc != 0 ]; then say "Nothing changed on the play machine: a step above would stop the update."; finish 1; fi
+  if [ $dry = 0 ]; then "$gpu/run.sh" up >/dev/null 2>&1 & fi
   # the named places, built from this commit with only the checks chosen for them (tooling/fast_places.sh)
   if [ -n "$carry" ]; then
     [ -z "$places" ] || say "SKIPPED for the places ${places}: the shared test, every other place's checks, and their own checks but the door check, the plugin's links, the studio-to-game check and the draft check."
@@ -194,7 +204,6 @@ PY
       || fail "Our SKSE plugins were not packed ($pk); nothing was copied."
     tick "SKSE pack"
   else say "SKSE plugins: the recorded pack is of this source: nothing compiled."; fi
-  cp "$rt/mods/dependencies.json" "$state/play-machine-deps.json"
   # staged from a tree at main's newest commit (never behind main), not the ready one: stage without --ready
   if [ "$rows" = skse ]; then
     (cd "$rt" && python3 infra/gpu-box/stack.py fetch --only argonia-skse && python3 infra/gpu-box/stack.py stage \
@@ -206,6 +215,7 @@ PY
     say "Mods: the mod list moved beyond argonia-skse: every changed mod copied."
   fi
   rm -f "$state/update-lays"
+  cp "$rt/mods/dependencies.json" "$state/play-machine-deps.json"   # only now: a run stopped before the push owes them still
   sha256sum < "$state/play-machine-deps.json" | cut -c1-16 > "$state/play-machine-mods.key"
   tick "mods"
   if [ -n "$places" ] && map_moved; then
@@ -360,12 +370,13 @@ if mods_moved || [ -n "$skse_why" ]; then
         || fail "Our SKSE plugins compiled but were not packed ($pk); nothing was copied."
       rebuilt=1
     fi
-    cp "$rt/mods/dependencies.json" "$state/play-machine-deps.json"
-    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --owed && cmp -s mods/dependencies.json "$state/play-machine-deps.json" \
+    cp "$rt/mods/dependencies.json" "$state/play-machine-deps.next"   # the record itself only once they are pushed
+    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --owed && cmp -s mods/dependencies.json "$state/play-machine-deps.next" \
         && ARGONIA_COPY_COMMIT=${bo:+$ready} python3 infra/gpu-box/stack.py stage --ready && python3 infra/gpu-box/stack.py push) \
       || fail "The mods could not be copied (above); nothing else was copied, so the machine is as it was."
     git worktree remove --force "$rt" 2>/dev/null
     rm -f "$state/update-lays"
+    mv "$state/play-machine-deps.next" "$state/play-machine-deps.json"
     sha256sum < "$state/play-machine-deps.json" | cut -c1-16 > "$state/play-machine-mods.key"
     say "Mods: the changed mods and the game profile were copied."
     if [ $rebuilt = 1 ]; then

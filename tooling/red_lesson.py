@@ -300,6 +300,7 @@ def main(argv=None) -> int:
     p.add_argument("--cure")
     p.add_argument("--guard")
     p.add_argument("--skill")
+    p.add_argument("--caused-by", help="the skill step that produced the fault, or: no skill step - <why>")
     p = sub.add_parser("check", help="each cure row's fields against the ledger's rules")
     p.add_argument("what", nargs="*")
     p = sub.add_parser("branch")
@@ -344,7 +345,7 @@ def main(argv=None) -> int:
     if a.cmd == "cure":
         return cure_after(a.card, a.cure, a.guard, a.skill)
     if a.cmd == "amend":
-        return amend(a.what, a.why, a.cure, a.guard, a.skill)
+        return amend(a.what, a.why, a.cure, a.guard, a.skill, caused_by=a.caused_by)
     if a.cmd == "check":
         rows = [r for r in load() if r.get("kind") == "cure" and (not a.what or r["id"] in a.what)]
         n = 0
@@ -383,11 +384,11 @@ def cure_problems(sha: str, guard: str, skill: str, cwd: Path | None = None, on_
 
 
 def amend(row_id: str, why: str, cure: str | None = None, guard: str | None = None, skill: str | None = None,
-          cwd: Path | None = None) -> int:
+          cwd: Path | None = None, caused_by: str | None = None) -> int:
     """A cure row corrected by the tool (a wrong commit, a guard found later), never by hand: the new fields pass the
     same rules as a new row, and the row keeps each change with its why and what stood before."""
-    if not why.strip() or not (cure or guard or skill):
-        raise SystemExit("red_lesson: amend <row id> --why \"<why>\" and at least one of --cure, --guard, --skill")
+    if not why.strip() or not (cure or guard or skill or caused_by):
+        raise SystemExit("red_lesson: amend <row id> --why \"<why>\" and at least one of --cure, --guard, --skill, --caused-by")
     rows = load()
     r = find(rows, row_id)
     if r.get("kind") != "cure":
@@ -399,6 +400,8 @@ def amend(row_id: str, why: str, cure: str | None = None, guard: str | None = No
     before = {k: r.get(k) for k in ("cure", "guard", "skill") if (k == "cure" and cure) or (k == "guard" and guard)
               or (k == "skill" and skill)}
     r.update({k: v for k, v in new.items() if k in before})
+    if caused_by:
+        before["caused_by"], r["caused_by"] = r.get("caused_by"), caused_by.strip()
     r.setdefault("amended", []).append({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "why": why.strip(),
                                         "before": before})
     save(rows)

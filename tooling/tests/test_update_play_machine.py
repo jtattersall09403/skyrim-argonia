@@ -55,7 +55,7 @@ def _fast_dry(tmp_path, machine_key):
     key = subprocess.run(["python3", str(repo / "infra/gpu-box/skse_source.py"), "key", tip], capture_output=True,
                          text=True).stdout.strip()
     env = {**os.environ, "ARGONIA_MAIN": str(repo), "ARGONIA_STATE": str(tmp_path), "FAST_TIP": tip,
-           "FAST_MACHINE_SKSE_KEY": key if machine_key else "0000"}
+           "FAST_MACHINE_SKSE_KEY": key if machine_key else "0000", "FAST_MACHINE_STATE": "stopped"}
     r = subprocess.run(["bash", str(SH), "--fast", "--dry-run"], capture_output=True, text=True, env=env)
     assert r.returncode == 0, r.stdout + r.stderr
     return r.stdout
@@ -115,3 +115,29 @@ def test_fast_quests_build_with_frozen_ids_and_only_the_chosen_checks():
     assert q.index("fast: seeded") < q.index('many_rc "$tmp/qc.txt"')
     r = subprocess.run(["bash", str(SH), "--quests", "--dry-run"], capture_output=True, text=True)
     assert r.returncode == 2
+
+
+def test_the_mods_are_recorded_as_sent_only_after_the_push():
+    """2026-12-23: a run stopped during its downloads had already recorded two changed mods as on the machine, so the
+    next run sent neither."""
+    s = SH.read_text()
+    i = s.index('"$state/play-machine-deps.json"   # only now')
+    assert s.index("stack.py push --only argonia-skse") < i < s.index('tick "mods"')
+    assert s.rindex("stack.py push)") < s.index('mv "$state/play-machine-deps.next"')
+    assert s.count('dependencies.json" "$state/play-machine-deps.json"') == 1
+
+
+def test_a_fast_update_reads_what_can_stop_it_before_it_builds():
+    s = SH.read_text()
+    assert s.index("/tooling/update_preflight.py") < s.index('/fast_places.sh" "$tip"')
+
+
+def test_the_preflight_stops_on_a_full_disk_lost_ids_and_the_owner_watching():
+    import sys
+    sys.path.insert(0, str(SH.parent))
+    import update_preflight as U
+    gb = 1 << 30
+    assert not U.mods_line([{"id": "bmv", "size_kb": 9 << 20}], 12 * gb, 10 * gb)[0]
+    assert U.mods_line([], gb, 10 * gb)[0]
+    assert not U.ids_line(["newworld/places/gideon/formids.json"])[0] and U.ids_line([])[0]
+    assert not U.machine_line("streaming")[0] and U.machine_line("stopped")[0]

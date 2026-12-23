@@ -11,11 +11,18 @@ Step 11a of the place path ([place-system](../place-system/SKILL.md)). Before: t
 ## The loop
 
 Every known item is fixed first; only then is the play machine updated once, with everything
-(`tooling/update_play_machine.sh`); then one session walks every new-shape card the update carries (a card its owner marked a proven
-shape, `work_status.py proven <card> --by <block or skill>`, is done once on the play machine and is never listed), and each card is kept open or marked done. Each fault's fix is started as soon as the walk records
-it, by the agent that owns that kind of work; nothing goes to the play machine until the walk is over and every known
-fix is in; then the loop goes round again. The play machine is off between; nothing starts it for part of a batch, and the walk agent never
-waits on a reader: readers work while it walks the next place. The closing steps (the far view and the other final
+(`tooling/update_play_machine.sh`). Where the owner asks for a fast update of named places it is
+`tooling/update_play_machine.sh --fast --places=<a,b>`, run first with `--dry-run`: each line "before anything is built"
+(the plans, the form ids, the mods against the free disk, the machine) must say `ok`, and what a line names is put right
+before the update starts. The people it prints as unbaked have no face of their own until the bake after the walk, so
+their faces are no fault of the walk.
+
+Then one session walks every new-shape card the update carries (a card its owner marked a proven shape,
+`work_status.py proven <card> --by <block or skill>`, is done once on the play machine and is never listed), and each
+card is kept open or marked done. Each fault's fix is started as soon as the walk records it, by the agent that owns
+that kind of work; nothing goes to the play machine until the walk is over and every known fix is in; then the loop goes
+round again. The play machine is off between; nothing starts it for part of a batch, and the walk agent never waits on a
+reader: readers work while it walks the next place. The closing steps (the far view and the other final
 tickets) come once, when every card is confirmed done, never in front of an update. The recipe for driving the game by
 hand, its rules and its tools is [agent-walks](../../../docs/design/agent-walks.md), read whole before a walk.
 
