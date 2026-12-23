@@ -270,3 +270,19 @@ def test_new_remove_rows_are_checked_over_the_standing_output(tmp_path, monkeypa
         monkeypatch.setattr(EP, "rows", lambda path=None, bad=bad: bad)
         with pytest.raises(SystemExit):
             EP.removes_over(was)
+
+
+def test_a_remove_row_takes_a_critter_spawner_with_its_landing_markers_and_an_idle_row_is_named(tmp_path, monkeypatch):
+    """2026-12-23: a remove row of a mudskipper spawner took nothing and said "0 creatures" without failing."""
+    b = _base(tmp_path)
+    (b / "critters/cy+000.jsonl").write_text("".join(json.dumps(
+        {"base": s, "cell": [i, 0], "fid": f"F0010{i}", "id": f"c{i}", "x": i * 4096.0, "y": 0.0, "z": 0.0}) + "\n"
+        for i, s in enumerate(("A.esp:Bug", "A.esp:Bug", "A.esp:Fish"))))
+    land = {"op": "landing", "marker": "M", "spawners": ["A.esp:Bug"], "per": 2, "why": "w", "by": "t"}
+    gone = {"op": "remove", "base": "A.esp:Bug", "cells": [[0, 0]], "why": "w", "by": "t"}
+    idle = {"op": "remove", "base": "A.esp:Fish", "cells": [[0, 0]], "why": "w", "by": "t"}
+    got = E.patch(b, [land, gone, idle], log=lambda *_: None)
+    ids = {json.loads(ln)["id"] for ls in got["shards"].values() for ln in ls if ln}
+    assert "c0" not in ids and {"c1", "c2", "c1/landing/0", "c1/landing/1"} <= ids and not any(i.startswith("c0/") for i in ids)
+    assert E.idle_rows([land, gone, idle], [land], got["tally"]) == [idle]
+    assert E.idle_rows([land, gone, idle], [land, idle], got["tally"]) == []

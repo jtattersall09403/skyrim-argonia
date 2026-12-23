@@ -320,8 +320,12 @@ fills each cell short of its target over the fixed base:
 
 - **What fills it:** groups of the region's own calm kinds whose ground the cell holds (the plan's rows, never a kind
   the plan does not give the place), group sizes from the row's range, every creature already there kept, at most the
-  band's cap a cell. A region's shortfall runs on from cell to cell, so a cell with no ground for a kind hands its
-  share to the next.
+  band's cap a cell. A cell's share is recorded in `newworld/sources/ecology/thicken_shares.json`: when the
+  province was laid a region's shortfall ran on from cell to cell, so a cell with no ground for a kind handed its share
+  to the next, and each cell has kept what it was given since. An animal taken out or added anywhere therefore moves no
+  other cell's. A cell with no record is given its own shortfall, the part under one animal by its own draw. The
+  shares are laid out again (`python -m tools.newworld.ecology.patch shares`) only when the owner asks for the
+  countryside to be laid again.
 - **Where never:** on a road's centre line, within 20 m of what a built place set or carried, in a cell whose ground a
   place carries itself, within 30 m of a hostile animal (across a cell's edge too), past its band's cap of every
   actor in the cell, or in the country round built places: the walked country (2 km) and the cells within two of the

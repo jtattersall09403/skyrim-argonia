@@ -10,7 +10,9 @@ everything after it reads. A row is one of:
 - {"op": "relabel", "kind": K, "hostile": true|false[, "base": SRC]}: every creature of kind K (of record SRC only,
   when named) counted hostile or calm, as its
   author made it (a kind the plan called calm whose records attack);
-- {"op": "remove", "base": SRC}: every creature of that base taken out (ids freed, nothing put in its place);
+- {"op": "remove", "base": SRC}: every creature of that record, or every critter spawner of that base with its landing
+  markers, taken out (ids freed, nothing put in its place); a row that takes nothing out says so, and fails the lane
+  when the row is new;
 - {"op": "replace", "cells": [[cx, cy], ...]}: those cells placed again by today's rules (a place change's cells);
   a thing the rules put where the base had it keeps its form id, a new one takes a free one;
 - {"op": "landing", "marker": SRC, "spawners": [SRC, ...], "per": N, "ring": [near, far], "lift": U}: N of Skyrim's
@@ -24,7 +26,8 @@ everything after it reads. A row is one of:
   moved to open ground of its habitat nearby, same identity and form id (tools/newworld/ecology/seen.py);
 - {"op": "thicken"}: the countryside's calm animals at the province's own density, each cell short of Skyrim's calm
   animals per cell of its like class times its habitat's ratio given groups of its region's own calm kinds
-  (tools/newworld/ecology/thicken.py; docs/design/ecology.md, The countryside's density);
+  (tools/newworld/ecology/thicken.py; docs/design/ecology.md, The countryside's density), each cell by its own recorded
+  share (newworld/sources/ecology/thicken_shares.json), so one cell's animals never move another's;
 - {"op": "approach", "places": "built"}: calm animals and critter spawners round every built place's ways in and
   along the roads near it, and no hostile near a way in, at Skyrim's numbers round its villages
   (tools/newworld/ecology/approach.py);
@@ -44,6 +47,7 @@ ecology is the base, byte for byte.
     python3 -m tools.newworld.ecology.patch adopt    # the ecology stage's fresh output becomes the base (owner's ask only)
     python3 -m tools.newworld.ecology.patch plan     # per row: refs swapped, removed; per replaced cell kept/added/removed
     python3 -m tools.newworld.ecology.patch apply    # prints the plan, then writes the patched ecology
+    python3 -m tools.newworld.ecology.patch shares   # the countryside shared out anew into thicken_shares.json (owner's ask only)
     python3 -m tools.newworld.ecology.patch check    # untouched rows the base's to the byte; form ids given once
 """
 from __future__ import annotations
@@ -103,9 +107,38 @@ def _cells(r: dict) -> set | None:
     return {(int(c[0]), int(c[1])) for c in r["cells"]} if r.get("cells") else None
 
 
+def row_key(r: dict) -> str:
+    """A patch row's own name: what it does and why, never its cells or its place in the file."""
+    return hashlib.sha256(json.dumps({k: v for k, v in r.items() if k != "cells"}, sort_keys=True).encode()).hexdigest()[:12]
+
+
 def src_of(actor: str) -> str:
     """The source record of a band actor's name (`plugin:edid@band[/size...]`, a kit `~` or cast `+` tag kept off)."""
     return actor.rsplit("@", 1)[0].split("~")[0].split("+")[0]
+
+
+def takes(r: dict, o: dict) -> bool:
+    """Whether remove row `r` takes thing `o`: a creature by its source record, a critter spawner (a thing with no
+    actor) by its own base."""
+    where = _cells(r)
+    return (src_of(o["actor"]) if "actor" in o else o.get("base")) == r["base"] and (not where or tuple(o["cell"]) in where)
+
+
+def unland(shards: dict, gone: set, taken: set | None = None) -> int:
+    """The landing markers of the spawners `gone` (ids) taken out with them, their form ids freed."""
+    n = 0
+    for rel in [k for k in shards if k.startswith("landing/")]:
+        keep = []
+        for ln in shards[rel]:
+            o = json.loads(ln) if ln else {}
+            if o and o["id"].rsplit("/landing/", 1)[0] in gone:
+                n += 1
+                if taken is not None:
+                    taken.discard(o["fid"])
+            else:
+                keep.append(ln)
+        shards[rel] = keep
+    return n
 
 
 def _shard_files(root: Path) -> list[Path]:
@@ -202,7 +235,7 @@ def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str 
     actors = {a["name"]: a for a in json.loads((base / "actors.json").read_text())["actors"]}
     taken = {json.loads(ln)["fid"] for lines in shards.values() for ln in lines if ln}
     tally = []
-    state = {"actors": actors}
+    state = {"actors": actors, "turn": ("row", None)}       # which pass of the thicken row this is, and its cells
 
     def again(r: dict, cells: set) -> None:
         """Row r applied again after a replace placed `cells` anew: inside them whatever it does; outside them only
@@ -261,7 +294,8 @@ def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str 
         elif r["op"] == "thicken":
             from tools.newworld.ecology import thicken
             n.update({f"{k}:added": v for k, v in thicken.lay(shards, actors, taken, Path(base).parents[1], say,
-                                                                     [(x["base"], _cells(x)) for x in pats if x["op"] == "remove"]).items()})
+                                                                     [(x["base"], _cells(x)) for x in pats if x["op"] == "remove"],
+                                                                     *state["turn"]).items()})
         elif r["op"] == "relook":
             from tools.newworld.ecology import looks, place as _PL
             n["relooked"] = looks.relook(shards, actors, json.loads((_PL.SRC / "bindings.json").read_text()), src_of,
@@ -311,17 +345,20 @@ def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str 
             say(f"ecology patch: replace {len(where)} cells: {n['kept']} kept, {n['added']} added, {n['removed']} removed")
         else:
             src = r["from"] if r["op"] == "swap" else r["base"]
+            gone: set = set()
             for rel, lines in shards.items():
                 out = []
                 for ln in lines:
                     if not ln:
                         continue
                     o = json.loads(ln)
-                    if "actor" not in o or src_of(o["actor"]) != src or (where and tuple(o["cell"]) not in where):
+                    if not (takes(r, o) if r["op"] == "remove" else "actor" in o and src_of(o["actor"]) == src
+                            and (not where or tuple(o["cell"]) in where)):
                         out.append(ln)
                         continue
                     if r["op"] == "remove":
                         taken.discard(o["fid"])
+                        gone.add(o["id"])
                         n["removed"] += 1
                         continue
                     old = actors[o["actor"]]
@@ -337,13 +374,18 @@ def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str 
                     n["swapped"] += 1
                     out.append(json.dumps(o, sort_keys=True))
                 shards[rel] = out
+            if gone:
+                unland(shards, gone, taken)
             say(f"ecology patch: {r['op']} {src}{' -> ' + r['to'] if r['op'] == 'swap' else ''}: "
-                f"{n['swapped'] or n['removed']} creatures{' in ' + str(len(where)) + ' cells' if where else ''}")
+                f"{n['swapped'] or n['removed']} creatures{' in ' + str(len(where)) + ' cells' if where else ''}"
+                + (": THE ROW TAKES NOTHING OUT" if r["op"] == "remove" and not n["removed"] else ""))
         if r["op"] == "replace":
             # the rows before it are applied again inside its cells: today's rules' rows carry none of their work
+            state["turn"] = (row_key(r), where)
             for q in done:
                 if q["op"] != "replace":
                     again(q, where)
+            state["turn"] = ("row", None)
         state["actors"] = actors
 
     done: list[dict] = []
@@ -671,7 +713,8 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
     pats = rows(patches)
     faults = []
     replaced = set().union(*[_cells(r) for r in pats if r["op"] == "replace"] or [set()])
-    srcs = {(r.get("from") or r.get("base")): _cells(r) for r in pats if r["op"] in ("swap", "remove")}
+    swaps = [(r["from"], _cells(r)) for r in pats if r["op"] == "swap"]
+    removes = [r for r in pats if r["op"] == "remove"]
     gone = None
     if any(r["op"] == "approach" for r in pats):
         from tools.newworld.ecology import approach
@@ -693,8 +736,8 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
             return True
         if tuple(o["cell"]) in replaced or (gone and gone(o)) or any(o.get("kind") == k and "actor" in o and (not b or src_of(o["actor"]) == b) for k, b in relabelled):
             return True
-        s = src_of(o["actor"]) if "actor" in o else None
-        return s in srcs and (srcs[s] is None or tuple(o["cell"]) in srcs[s])
+        return any(takes(r, o) for r in removes) or ("actor" in o and any(
+            src_of(o["actor"]) == s and (w is None or tuple(o["cell"]) in w) for s, w in swaps))
 
     fids, names = set(), {a["name"] for a in json.loads((out / "actors.json").read_text())["actors"]}
     for f in _shard_files(base):
@@ -785,22 +828,43 @@ def _faults(eco: Path) -> dict:
 
 def lay_removes(eco: Path, new: list[dict], log=print) -> int:
     """The new remove rows laid on a standing output in place, every other line left to the byte."""
-    n = 0
-    for f in _shard_files(eco):
-        keep, gone = [], 0
-        for ln in f.read_text(encoding="utf-8").splitlines():
+    shards = {str(f.relative_to(eco)): f.read_text(encoding="utf-8").splitlines() for f in _shard_files(eco)}
+    was, took, gone = {rel: list(lines) for rel, lines in shards.items()}, [0] * len(new), set()
+    for rel, lines in shards.items():
+        keep = []
+        for ln in lines:
             o = json.loads(ln) if ln else {}
-            if "actor" in o and any(src_of(o["actor"]) == r["base"] and (_cells(r) is None or tuple(o["cell"]) in _cells(r))
-                                    for r in new):
-                gone += 1
-                log(f"  taken out: {o['id']} {o['actor']} in {o['cell']}")
-            else:
+            by = next((i for i, r in enumerate(new) if o and not rel.startswith("landing/") and takes(r, o)), None)
+            if by is None:
                 keep.append(ln)
-        if gone:
-            f.write_text("\n".join(keep) + ("\n" if keep else ""), encoding="utf-8")
-            n += gone
-    log(f"ecology patch: {len(new)} remove rows over the standing output: {n} creatures")
-    return n
+                continue
+            took[by] += 1
+            gone.add(o["id"])
+            log(f"  taken out: {o['id']} {o.get('actor') or o['base']} in {o['cell']}")
+        shards[rel] = keep
+    marks = unland(shards, gone)
+    for rel, lines in shards.items():
+        if lines != was[rel]:
+            (eco / rel).write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    idle = [r for r, k in zip(new, took) if not k]
+    if idle:
+        raise SystemExit("ecology patch lane --removes: takes nothing out: " + "; ".join(
+            f"{r['base']} in {r.get('cells', 'every cell')}" for r in idle))
+    log(f"ecology patch: {len(new)} remove rows over the standing output: {sum(took)} things, {marks} landing markers with them")
+    return sum(took)
+
+
+def main_rows() -> list[dict]:
+    """The patch rows as origin/main has them."""
+    import subprocess
+    text = subprocess.run(["git", "-C", str(REPO), "show", f"origin/main:{PATCHES.relative_to(REPO)}"],
+                          capture_output=True, text=True, check=True).stdout
+    return [json.loads(ln) for ln in text.splitlines() if ln.strip()]
+
+
+def idle_rows(now: list[dict], was: list[dict], tally: list[dict]) -> list[dict]:
+    """The remove rows new to main that took nothing out: a wrong base, a wrong cell, or a thing already gone."""
+    return [r for r, n in zip(now, tally) if r["op"] == "remove" and r not in was and not n.get("removed")]
 
 
 def lane(scratch: Path, log=print, removes: bool = False) -> int:
@@ -822,18 +886,20 @@ def lane(scratch: Path, log=print, removes: bool = False) -> int:
     land = any(r["op"] in ("landing", "swarm") for r in rows())
     ground = world_ground() if land else None
     if removes:      # new remove rows alone: main's standing output less those rows, and every check, with no lay
-        text = subprocess.run(["git", "-C", str(REPO), "show", f"origin/main:{PATCHES.relative_to(REPO)}"],
-                              capture_output=True, text=True, check=True).stdout
-        (scratch / "main-rows.jsonl").write_text(text, encoding="utf-8")
-        new = removes_over(rows(scratch / "main-rows.jsonl"))
+        new = removes_over(main_rows())
         shutil.copytree((PLUGIN / "ecology").resolve(), scratch / "ecology")
         place.check(scratch), harvest.check(scratch)
         stood = _faults(scratch / "ecology")
         lay_removes(scratch / "ecology", new, log)
     else:
         apply(out=scratch / "ecology", log=log, ground=ground)
+        idle = idle_rows(rows(), main_rows(), json.loads((scratch / "ecology/manifest.json").read_text()).get("patched", []))
+        for r in idle:
+            log(f"FAIL the new row takes nothing out: remove {r['base']} in {r.get('cells', 'every cell')}")
     rc = {"patch": check(out=scratch / "ecology", log=log, ground=ground),
           "placer": place.check(scratch), "harvest": harvest.check(scratch), "roster": roster_check.main([])}
+    if not removes:
+        rc["rows"] = 1 if idle else 0
     if removes:      # a fault main's output already has is main's: the change is judged by what it adds
         now = _faults(scratch / "ecology")
         for k in ("placer", "harvest"):
@@ -848,7 +914,7 @@ def lane(scratch: Path, log=print, removes: bool = False) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="tools.newworld.ecology.patch")
-    ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane", "count"))
+    ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane", "count", "shares"))
     ap.add_argument("--scratch", help="lane: the folder the patched plugin is written to (default ~/.argonia/scratch/eco-lane)")
     ap.add_argument("--removes", action="store_true", help="lane: the change is new remove rows alone, just before the "
                     "foes rows: check main's standing output less those rows, laying nothing")
@@ -857,6 +923,13 @@ def main(argv: list[str] | None = None) -> int:
         return lane(Path(a.scratch or Path.home() / ".argonia/scratch/eco-lane"), removes=a.removes)
     if a.step == "adopt":
         adopt()
+        return 0
+    if a.step == "shares":     # the countryside shared out anew: only when the owner asks for it to be laid again
+        from tools.newworld.ecology import thicken
+        pats, thicken.RECORDED = rows(), {}
+        first = next((i for i, r in enumerate(pats) if r["op"] == "foes"), len(pats))
+        patch(BASE, pats[:first], ground=world_ground())
+        thicken.write_shares(thicken.RECORDED)
         return 0
     if a.step == "count":      # rebuild.py's counter: the rows a run would run
         print(json.dumps(count()))

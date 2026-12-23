@@ -55,6 +55,51 @@ def target(habitat: str | None, skyrim: dict) -> float:
     return skyrim.get(k, 0.0) * ratio
 
 
+SHARES = P.REPO / "newworld/sources/ecology/thicken_shares.json"
+RECORDED: dict | None = None      # `patch shares` sets this to {} and the run fills it: pass -> {cell: share}
+
+
+def own_share(c: tuple, owed: float) -> int:
+    """What a cell with no recorded share is given: its own shortfall, the part under one animal rounded by the
+    cell's own draw, so no other cell's count ever moves it."""
+    u = int(hashlib.sha256(f"thicken/share/{c[0]},{c[1]}".encode()).hexdigest()[:8], 16) / 2 ** 32
+    return int(owed + u)
+
+
+def share_of(c: tuple, short_by: float, known: dict | None, within: set | None) -> int:
+    """The most animals cell `c` may be given: its recorded share, else its own shortfall, else (in a pass over the
+    cells `within`, for a cell outside them) none. Nothing of any other cell is in it."""
+    if known and c in known:
+        return known[c]
+    return own_share(c, short_by) if within is None or c in within else 0
+
+
+def shares(path: Path = SHARES) -> dict:
+    """The recorded shares: pass -> {cell: animals its group may hold, 0 where it is given none}. A pass is "row" (the
+    thicken row itself) or a replace row's key (patch.row_key), after which the row is applied again."""
+    if not path.exists():
+        return {}
+    return {name: {(x0 + i, int(cy)): int(v) for cy, runs in rows.items() for x0, text in runs
+                   for i, v in enumerate(text.split(","))} for name, rows in json.loads(path.read_text())["passes"].items()}
+
+
+def write_shares(got: dict, path: Path = SHARES) -> None:
+    doc = {"about": "The countryside's calm animals (thicken.py): the share each cell was given when the province was "
+                    "laid, by pass. A cell keeps its own share whatever changes elsewhere, so a change of one place's "
+                    "animals moves no other's. Written by `python3 -m tools.newworld.ecology.patch shares`, run only "
+                    "when the owner asks for the countryside to be laid again.", "passes": {}}
+    for name, cells in got.items():
+        rows: dict = defaultdict(list)
+        for x, y in sorted(cells, key=lambda c: (c[1], c[0])):
+            runs = rows[str(y)]
+            if runs and runs[-1][0] + len(runs[-1][1]) == x:
+                runs[-1][1].append(str(cells[(x, y)]))
+            else:
+                runs.append([x, [str(cells[(x, y)])]])
+        doc["passes"][name] = {y: [[x0, ",".join(v)] for x0, v in runs] for y, runs in rows.items()}
+    path.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
+
+
 GRACE_UNDER = 10      # a target under ten animals is allowed one short of nine tenths: on so few, one animal is noise
 BODY = 100.0      # a creature this far under the ground at its x, y is inside it (the patch check's)
 _GROUND = []
@@ -92,8 +137,11 @@ def near_foes(foes: dict, c: tuple):
             yield from foes.get((c[0] + dx, c[1] + dy), [])
 
 
-def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: list | None = None) -> dict:
-    """Thicken every cell short of its target, region by region, in place. -> {region: added}. `removed`: the patch's
+def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: list | None = None,
+        turn: str = "row", within: set | None = None) -> dict:
+    """Thicken every cell short of its target, in place, each by its own recorded share (SHARES). -> {region: added}.
+    `turn`: which pass this is; `within`: the cells a replace row placed again, the only ones an again pass gives a
+    share it has no record of. `removed`: the patch's
     remove rows as (record, cells or None); a record a row took out of a cell is never laid there again (the
     fellrunners taken from Helstrom's ways in)."""
     def recs_for(kind: str, c: tuple) -> list:
@@ -204,15 +252,23 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
                 if lay_group(v, ok, r, c, reg, band, rng, r["group"][1]):
                     log(f"ecology patch: thicken: {r['kind']} given to {reg}, which its plan names and the base drew none of")
                     break
-    owe = defaultdict(float)     # a region's running shortfall: groups go where it has grown to one
+    known = shares().get(turn) if RECORDED is None else None
+    rec = None if RECORDED is None else RECORDED.setdefault(turn, {})
+    owe = defaultdict(float)     # recording: a region's running shortfall, groups going where it has grown to one
     for c, info in cells:
         reg, band = info["region_id"], info["danger_band_id"]
         v0 = world.view(*c)
         if v0 is None:
             continue
         hab = cell_class([str(h) for h in np.asarray(v0.hab[:32, :32]).ravel()])
-        owe[reg] += max(0.0, target(hab, sk) - calm[c])
-        if owe[reg] < 1.0 or every[c] >= P.CAP[band]:
+        short_by = max(0.0, target(hab, sk) - calm[c])
+        if rec is not None:
+            rec[c] = 0
+            owe[reg] += short_by
+            most = int(owe[reg])
+        else:
+            most = share_of(c, short_by, known, within)
+        if most < 1 or every[c] >= P.CAP[band]:
             continue
         v, ok = ready(c)
         cands = [r for r in rows.get(reg, []) if r["hostility"] != "hostile" and r["kind"] in bind["kinds"]
@@ -223,7 +279,10 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
         rng = np.random.default_rng((0x7A1C, seed))
         wts = np.array([P.SIZE_WEIGHT[band][r["size_class"]] * (2 if r.get("signature") else 1) for r in cands], float)
         r = cands[int(rng.choice(len(cands), p=wts / wts.sum()))]
-        owe[reg] -= lay_group(v, ok, r, c, reg, band, rng, int(owe[reg]))
+        laid = lay_group(v, ok, r, c, reg, band, rng, most)
+        if rec is not None:
+            owe[reg] -= laid
+            rec[c] = most if laid else 0
     log(f"ecology patch: thicken: {sum(added.values())} calm animals added over {len(added)} regions "
         f"(Skyrim's per class times the habitat's ratio)")
     return dict(added)
