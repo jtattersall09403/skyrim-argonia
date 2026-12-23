@@ -145,11 +145,24 @@ static class Own
             if (kind == "furniture")   // a copy of a mod's furniture, every field kept (the hammock bed, a cloth bed: its pelt parts' alternate textures our cloth)
             {
                 var src = C.Fk(r.GetProperty("copy").GetString()!);
-                var f = MakeFurniture(ctx.Fc.Plugin(src.ModKey.FileName).Furniture.First(x => x.FormKey == src), fk,
+                // the load order's winner of the record, so a fix a later plugin makes to it is kept
+                var f = MakeFurniture(Cache.TryResolve<IFurnitureGetter>(src, out var fwin) ? fwin : ctx.Fc.Plugin(src.ModKey.FileName).Furniture.First(x => x.FormKey == src), fk,
                     r.GetProperty("edid").GetString()!, r.TryGetProperty("swaps", out var sw) ? sw : null,
                     r.TryGetProperty("model_file", out var mf) ? mf.GetString() : null);
                 ctx.Localize(f);
                 ctx.Mod.Furniture.Add(f);
+                continue;
+            }
+            if (kind == "container")   // a held container with our model; what is in it is the place's stock's to say
+            {
+                var src = C.Fk(r.GetProperty("copy").GetString()!);
+                var c = (Container)(Cache.TryResolve<IContainerGetter>(src, out var cw) ? cw : ctx.Fc.Plugin(src.ModKey.FileName).Containers.First(x => x.FormKey == src)).Duplicate(fk);
+                c.EditorID = r.GetProperty("edid").GetString();
+                c.Model = new Model { File = MeshRel(r.GetProperty("model_file").GetString()!) };
+                c.Items?.Clear();
+                ctx.Localize(c);
+                ctx.Mod.Containers.Add(c);
+                ctx.Fc.Copies[fk] = c;
                 continue;
             }
             if (kind == "material")   // a copy of a mod's directional material (by editor id) with members set

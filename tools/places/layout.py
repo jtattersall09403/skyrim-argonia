@@ -383,16 +383,42 @@ def expand(things: list[dict]) -> tuple[list[dict], list[str]]:
     return out, left
 
 
-def shape_of(m: dict):
+def tipped(m: dict, tip=None):
+    """The piece's points as it is laid (`tip` [rx, ry, rz] degrees turns its model before it is placed: a peel leant
+    on a wall, a loaf on its side), the turn, and the point of that shape the placing stands it by."""
+    import numpy as np
+    P, R = m["tris"].reshape(-1, 3), np.eye(3)
+    if tip:
+        from tools.places.placing.body import rot
+        R = rot([float(v) for v in tip])
+        P = P @ R.T
+    lo, hi = P.min(0), P.max(0)
+    return P, R, np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]])
+
+
+def shape_of(m: dict, tip=None):
     """The piece's own triangles in metres about its footprint's middle and underside: what the kit side places."""
-    c = (m["lo"] + m["hi"]) / 2.0
-    return ((m["tris"].reshape(-1, 3) - [c[0], c[1], m["lo"][2]]) / UNITS).reshape(-1, 3, 3)
+    P, _, c = tipped(m, tip)
+    return ((P - c) / UNITS).reshape(-1, 3, 3)
 
 
 def ref_of(t: dict, s: dict, m: dict, origin=(0.0, 0.0, 0.0)) -> dict:
     """A placed thing as a ref of ours: the piece's own origin and turn in game units (our turn runs clockwise, the
     kit's counter-clockwise), so its real triangles stand exactly where the kit side placed them."""
     x, y, z, a = s["position"]
+    if t.get("tip"):
+        import numpy as np
+
+        from tools.places import xform
+        _, R0, c = tipped(m, t["tip"])
+        ca, sa = math.cos(a), math.sin(a)
+        Rz = np.array([[ca, -sa, 0.0], [sa, ca, 0.0], [0.0, 0.0, 1.0]])
+        pos = np.array([x, y, z]) * UNITS - Rz @ c + np.asarray(origin, float)
+        R = Rz @ R0
+        rot = xform.decompose([[*map(float, R[i]), 0.0] for i in range(3)] + [[0, 0, 0, 1.0]])[1]
+        kind = t.get("kind") or m.get("kind") or "static"
+        return {"base": t["base"], "kind": "static" if kind == "building" else kind, "pos": [round(float(v), 2) for v in pos],
+                "rot": [round(v % (2 * math.pi), 5) for v in rot], "scale": 1.0}
     c = (m["lo"] + m["hi"]) / 2.0 / UNITS
     ox = x - (math.cos(a) * c[0] - math.sin(a) * c[1])
     oy = y - (math.sin(a) * c[0] + math.cos(a) * c[1])

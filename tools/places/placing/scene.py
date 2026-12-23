@@ -149,7 +149,8 @@ def gather(place: str, room: str, ops=None, without=()) -> Scene:
     gone = set(without)
     pieces, unread, said = [], [], []
     for p in sc.pieces:
-        if p["id"] in gone or p["id"].split(".")[-1] in gone or not p.get("model") or interiors.soft(p):
+        if p["id"] in gone or p["id"].split(".")[-1] in gone or not p.get("model") or interiors.soft(p) \
+                or str(p.get("edid") or "").lower().startswith("fx"):     # a flame or a smoke is no body
             continue
         ref = refs.get(p["id"]) or {}
         if rd is not None and (p.get("kit") or ref.get("kit")):   # the kit's own: read from its bake below

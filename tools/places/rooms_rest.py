@@ -75,7 +75,7 @@ def after(sc, ops: list[dict]):
         if r is None:
             continue
         p = have.get(i)
-        p = sc.piece(r) if p is None or not p.get("model") else dict(
+        p = sc.piece(r) if p is None or not p.get("model") or (sc.refs.get(i) or {}).get("base") != r.get("base") else dict(
             p, m=xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1)), seat=r.get("seat"))
         if p:
             pieces.append(p)

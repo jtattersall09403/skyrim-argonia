@@ -1,0 +1,878 @@
+{
+ "bakers table": {
+  "about": "the bake is kneaded, weighed and shaped here",
+  "anchor": {
+   "role": "work table",
+   "users": [
+    "front"
+   ]
+  },
+  "parts": [
+   {
+    "part": "trough",
+    "role": "trough",
+    "put": {
+     "on": "@",
+     "where": [
+      0.17,
+      0.62
+     ],
+     "turn": 4
+    }
+   },
+   {
+    "part": "dough",
+    "role": "dough board",
+    "put": {
+     "on": "@",
+     "where": [
+      0.46,
+      0.42
+     ],
+     "turn": -6
+    }
+   },
+   {
+    "part": "pin",
+    "role": "rolling pin",
+    "put": {
+     "on": "@",
+     "where": [
+      0.45,
+      0.14
+     ],
+     "turn": 8
+    }
+   },
+   {
+    "part": "flour",
+    "role": "flour bowl",
+    "put": {
+     "on": "@",
+     "where": [
+      0.67,
+      0.66
+     ]
+    }
+   },
+   {
+    "part": "bowl",
+    "role": "bowl",
+    "put": {
+     "on": "@",
+     "where": [
+      0.66,
+      0.26
+     ]
+    },
+    "chance": 0.8
+   },
+   {
+    "part": "jug",
+    "role": "jug",
+    "put": {
+     "on": "@",
+     "where": [
+      0.78,
+      0.8
+     ],
+     "turn": 40
+    }
+   },
+   {
+    "part": "jar",
+    "role": "lidded jar",
+    "put": {
+     "on": "@",
+     "where": [
+      0.92,
+      0.76
+     ]
+    }
+   },
+   {
+    "part": "crate",
+    "role": "crate",
+    "put": {
+     "on": "@",
+     "board": 0,
+     "where": [
+      0.25,
+      0.5
+     ],
+     "turn": 3
+    },
+    "lay": [
+     {
+      "of": "tin",
+      "how": "stack",
+      "on": "in",
+      "n": [
+       2,
+       3
+      ],
+      "where": [
+       0.32,
+       0.5
+      ],
+      "turn": 90
+     },
+     {
+      "of": "tin",
+      "how": "stack",
+      "on": "in",
+      "n": [
+       1,
+       2
+      ],
+      "where": [
+       0.68,
+       0.5
+      ],
+      "turn": 90
+     }
+    ]
+   },
+   {
+    "part": "basket",
+    "role": "bread basket",
+    "put": {
+     "on": "@",
+     "board": 0,
+     "where": [
+      0.6,
+      0.5
+     ],
+     "turn": -5
+    },
+    "lay": [
+     {
+      "of": "loaf",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       3,
+       5
+      ]
+     }
+    ]
+   },
+   {
+    "part": "spare",
+    "role": "empty trough",
+    "put": {
+     "on": "@",
+     "board": 0,
+     "where": [
+      0.84,
+      0.5
+     ],
+     "turn": 88
+    },
+    "chance": 0.8
+   },
+   {
+    "part": "scoop",
+    "role": "scoop",
+    "put": {
+     "on": "@",
+     "where": [
+      0.8,
+      0.22
+     ],
+     "turn": 60
+    }
+   },
+   {
+    "part": "cup",
+    "role": "cup",
+    "put": {
+     "on": "@",
+     "where": [
+      0.86,
+      0.55
+     ]
+    }
+   },
+   {
+    "part": "spilt1",
+    "role": "flour drift",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "along": -0.7,
+     "off": -0.35
+    },
+    "turn": 0,
+    "optional": true
+   },
+   {
+    "part": "spilt2",
+    "role": "flour drift",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "along": 0.55,
+     "off": -0.35
+    },
+    "turn": 70,
+    "optional": true
+   },
+   {
+    "part": "spilt3",
+    "role": "flour drift",
+    "at": {
+     "of": "@",
+     "side": "+y",
+     "along": 0.2,
+     "off": -0.35
+    },
+    "turn": 140,
+    "optional": true
+   },
+   {
+    "part": "over1",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      -1.25,
+      0.0
+     ],
+     "snap": 0.7
+    },
+    "turn": -45,
+    "optional": true
+   },
+   {
+    "part": "over2",
+    "role": "garlic",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.92,
+      0.0
+     ],
+     "snap": 0.7
+    },
+    "turn": -8,
+    "optional": true
+   },
+   {
+    "part": "over3",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.6,
+      0.0
+     ],
+     "snap": 0.7
+    },
+    "turn": 29,
+    "optional": true
+   },
+   {
+    "part": "over4",
+    "role": "hung lantern",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.15,
+      0.0
+     ],
+     "snap": 0.7
+    },
+    "turn": -24,
+    "optional": true
+   },
+   {
+    "part": "over5",
+    "role": "garlic",
+    "over": {
+     "of": "@",
+     "own": [
+      0.25,
+      0.0
+     ],
+     "snap": 0.7
+    },
+    "turn": 13,
+    "optional": true
+   },
+   {
+    "part": "over6",
+    "role": "fish",
+    "over": {
+     "of": "@",
+     "own": [
+      0.6,
+      0.0
+     ],
+     "snap": 0.7
+    },
+    "turn": -40,
+    "optional": true
+   },
+   {
+    "part": "over7",
+    "role": "hung basket",
+    "over": {
+     "of": "@",
+     "own": [
+      1.0,
+      0.0
+     ],
+     "snap": 0.7
+    },
+    "turn": -3,
+    "optional": true
+   },
+   {
+    "part": "over8",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      1.35,
+      0.0
+     ],
+     "snap": 0.7
+    },
+    "turn": 34,
+    "optional": true
+   },
+   {
+    "part": "beyond1",
+    "role": "hung pan",
+    "over": {
+     "of": "@",
+     "own": [
+      -1.2,
+      0.65
+     ],
+     "snap": 0.7
+    },
+    "turn": -45,
+    "optional": true
+   },
+   {
+    "part": "beyond2",
+    "role": "ladles",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.8,
+      0.65
+     ],
+     "snap": 0.7
+    },
+    "turn": 8,
+    "optional": true
+   },
+   {
+    "part": "beyond3",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.35,
+      0.65
+     ],
+     "snap": 0.7
+    },
+    "turn": -29,
+    "optional": true
+   },
+   {
+    "part": "beyond4",
+    "role": "fowl",
+    "over": {
+     "of": "@",
+     "own": [
+      0.1,
+      0.65
+     ],
+     "snap": 0.7
+    },
+    "turn": 24,
+    "optional": true
+   },
+   {
+    "part": "beyond5",
+    "role": "hung pan",
+    "over": {
+     "of": "@",
+     "own": [
+      0.55,
+      0.65
+     ],
+     "snap": 0.7
+    },
+    "turn": -13,
+    "optional": true
+   },
+   {
+    "part": "beyond6",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      1.0,
+      0.65
+     ],
+     "snap": 0.7
+    },
+    "turn": 40,
+    "optional": true
+   }
+  ]
+ },
+ "loaf rack": {
+  "about": "the morning's bake cooling in the draught",
+  "anchor": {
+   "role": "loaf rack",
+   "lay": [
+    {
+     "of": [
+      "loaf",
+      "braid",
+      "loaf"
+     ],
+     "how": "row",
+     "on": "boards",
+     "fill": [
+      0.75,
+      1.0
+     ],
+     "untidy": 0.7
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "basket",
+    "role": "lined basket",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.06
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "loaf",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       4,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "part": "crate",
+    "role": "crate",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.06
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "loaf",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       3,
+       4
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "dry store": {
+  "about": "flour and grain for the week, off the wet floor and out of the way",
+  "anchor": {
+   "role": "flour barrel",
+   "backing": "any"
+  },
+  "parts": [
+   {
+    "part": "stack",
+    "role": "laid sack",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.07
+    },
+    "lay": [
+     {
+      "of": "laid sack",
+      "how": "stack",
+      "on": "in",
+      "n": [
+       2,
+       3
+      ],
+      "untidy": 0.5
+     }
+    ]
+   },
+   {
+    "part": "barrel",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.03
+    },
+    "walls": {
+     "@wall": 0
+    },
+    "optional": true
+   },
+   {
+    "part": "open",
+    "role": "open sack",
+    "at": {
+     "of": "@tied",
+     "side": "-y",
+     "gap": 0.05
+    },
+    "optional": true
+   },
+   {
+    "part": "tied",
+    "role": "store sack",
+    "at": {
+     "of": "@stack",
+     "side": "@free",
+     "gap": 0.04
+    },
+    "walls": {
+     "@wall": 0.05
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "flour basket",
+    "at": {
+     "of": "@tied",
+     "side": "@free",
+     "gap": 0.04
+    },
+    "walls": {
+     "@wall": 0.05
+    },
+    "optional": true
+   }
+  ]
+ },
+ "stocked dresser": {
+  "about": "his ware and dry goods",
+  "anchor": {
+   "role": "dresser",
+   "users": [
+    "front"
+   ],
+   "lay": [
+    {
+     "of": "shelf goods",
+     "how": "row",
+     "on": "boards",
+     "fill": [
+      0.75,
+      0.98
+     ],
+     "deep": 2,
+     "untidy": 0.7
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "hamper",
+    "role": "hamper",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.02
+    },
+    "optional": true
+   }
+  ]
+ },
+ "table for two": {
+  "about": "a meal at the window",
+  "anchor": {
+   "role": "small table"
+  },
+  "parts": [
+   {
+    "part": "chair1",
+    "role": "chair",
+    "at": {
+     "of": "@",
+     "side": "+x"
+    }
+   },
+   {
+    "part": "chair2",
+    "role": "chair",
+    "at": {
+     "of": "@",
+     "side": "-x"
+    }
+   },
+   {
+    "part": "jug",
+    "role": "jug",
+    "put": {
+     "on": "@",
+     "where": [
+      0.55,
+      0.72
+     ],
+     "turn": 120
+    }
+   },
+   {
+    "part": "candle",
+    "role": "candle",
+    "put": {
+     "on": "@",
+     "where": [
+      0.38,
+      0.66
+     ],
+     "turn": 200
+    }
+   },
+   {
+    "part": "plate1",
+    "role": "bowl",
+    "put": {
+     "on": "@",
+     "where": [
+      0.8,
+      0.42
+     ]
+    }
+   },
+   {
+    "part": "plate2",
+    "role": "bowl",
+    "put": {
+     "on": "@",
+     "where": [
+      0.22,
+      0.36
+     ]
+    }
+   },
+   {
+    "part": "loaf",
+    "role": "loaf",
+    "put": {
+     "on": "@",
+     "where": [
+      0.52,
+      0.28
+     ]
+    }
+   },
+   {
+    "part": "cup1",
+    "role": "cup",
+    "put": {
+     "on": "@",
+     "where": [
+      0.74,
+      0.62
+     ]
+    }
+   },
+   {
+    "part": "cup2",
+    "role": "cup",
+    "put": {
+     "on": "@",
+     "where": [
+      0.28,
+      0.6
+     ]
+    }
+   }
+  ]
+ },
+ "shelf of jars": {
+  "about": "what is wanted at hand",
+  "anchor": {
+   "role": "wall shelf",
+   "lay": [
+    {
+     "of": "shelf goods",
+     "how": "row",
+     "on": "top",
+     "deep": 1,
+     "fill": [
+      0.8,
+      0.97
+     ],
+     "untidy": 0.6
+    }
+   ]
+  },
+  "parts": []
+ },
+ "oven tools": {
+  "about": "the peels and the ash bucket by the oven's mouth",
+  "anchor": {
+   "role": "peel"
+  },
+  "parts": []
+ },
+ "door side": {
+  "about": "what is put on and taken up on the way out",
+  "anchor": {
+   "role": "apron rail"
+  },
+  "parts": []
+ },
+ "bedside": {
+  "about": "his light and his few things by the bed",
+  "anchor": {
+   "role": "stool"
+  },
+  "parts": [
+   {
+    "part": "candle",
+    "role": "candle",
+    "put": {
+     "on": "@",
+     "where": [
+      0.5,
+      0.6
+     ],
+     "turn": 60
+    }
+   },
+   {
+    "part": "book",
+    "role": "book",
+    "put": {
+     "on": "@",
+     "where": [
+      0.45,
+      0.25
+     ],
+     "turn": 15
+    },
+    "chance": 0.6
+   }
+  ]
+ },
+ "wash corner": {
+  "about": "water to wash in",
+  "anchor": {
+   "role": "washstand",
+   "users": [
+    "front"
+   ]
+  },
+  "parts": []
+ },
+ "low cupboard": {
+  "about": "what he cooks and eats with, at hand",
+  "anchor": {
+   "role": "low cupboard",
+   "users": [
+    "front"
+   ],
+   "lay": [
+    {
+     "of": "shelf goods",
+     "how": "row",
+     "on": "top",
+     "deep": 2,
+     "fill": [
+      0.8,
+      0.95
+     ],
+     "untidy": 0.7
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "sack",
+    "role": "bean sack",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "round basket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true
+   }
+  ]
+ },
+ "counter side": {
+  "about": "the day's flour, by the kneading counter",
+  "anchor": {
+   "role": "open sack"
+  },
+  "parts": [
+   {
+    "part": "basket",
+    "role": "flour basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.03
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true
+   },
+   {
+    "part": "basket2",
+    "role": "deep basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.04,
+     "along": 0.15
+    },
+    "optional": true
+   }
+  ]
+ }
+}

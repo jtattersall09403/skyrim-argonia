@@ -1,0 +1,128 @@
+{
+ "marsh town": {
+  "roles": {
+   "work table": "ware:WorkTable",
+   "small table": "ware:SmallTable",
+   "loaf rack": "ware:LoafRack",
+   "dresser": "ware:Dresser",
+   "wall shelf": "ware:WallShelf",
+   "stool": "ware:MilkingStool",
+   "trough": "ware:DoughTroughFull",
+   "empty trough": "ware:DoughTrough",
+   "dough board": "ware:DoughBoard",
+   "rolling pin": "ware:RollingPin",
+   "flour bowl": "ware:FlourBowl",
+   "bowl": "Skyrim.esm:03199A",
+   "jug": "ware:ClayJug",
+   "jar": "ware:ClayJar",
+   "lidded jar": "ware:LiddedJar",
+   "tin": "ware:LoafTin",
+   "crate": "ware:OpenCrate",
+   "hamper": "ware:LiddedHamper",
+   "bread basket": "ware:BreadBasket",
+   "lined basket": "ware:BreadBasketLinen",
+   "round basket": "ware:RoundBasket",
+   "flour basket": "ware:DeepBasketFlour",
+   "deep basket": "ware:DeepBasket",
+   "open sack": "ware:FlourSack",
+   "bean sack": "ware:BeanSack",
+   "full sack": "ware:TiedSack",
+   "laid sack": "ware:LaidSack",
+   "peel": {
+    "base": "ware:BreadPeel",
+    "tip": [
+     -9,
+     0,
+     0
+    ]
+   },
+   "broom": {
+    "base": "ware:Besom",
+    "tip": [
+     -10,
+     0,
+     0
+    ]
+   },
+   "apron rail": "ware:ApronRail",
+   "mat": "ware:RushRug",
+   "candle": "ware:CandleDish",
+   "coverlet": "ware:PatchedCoverlet",
+   "herbs": [
+    "Skyrim.esm:034D2D",
+    "Skyrim.esm:034D2C"
+   ],
+   "hung basket": "ware:HungBasket",
+   "hung pan": "ware:HungPan",
+   "loaf": [
+    "Skyrim.esm:065C97",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:065C98"
+   ],
+   "braid": "HearthFires.esm:0009DB",
+   "flat loaf": "Journey to Baan Malur.esp:1E4814",
+   "plate": "Skyrim.esm:031941",
+   "tankard": "Skyrim.esm:0319E3",
+   "ladle": "Skyrim.esm:0319E5",
+   "pot": "Skyrim.esm:0318FA",
+   "bucket": "ware:OakPail",
+   "barrel": "ware:OakBarrel",
+   "flour barrel": "ware:OakBarrelStore",
+   "firewood": "ware:SplitLogs",
+   "chair": "ware:RushChair",
+   "bedside": "Skyrim.esm:024CA6",
+   "chest": "Skyrim.esm:09AF19",
+   "washstand": "HearthFires.esm:005A1B",
+   "book": "Skyrim.esm:01ACB9",
+   "hung lantern": "ware:HungLantern",
+   "low cupboard": "ware:LowCupboard",
+   "garlic": "Skyrim.esm:034D30",
+   "ladles": "ware:HungLadles",
+   "fish": "Valenwood.esp:091DC9",
+   "cup": "Skyrim.esm:0319E3",
+   "bottle": "ware:GlazedBottle",
+   "pot of preserve": "ware:TiedPot",
+   "scoop": "ware:Scoop",
+   "flour drift": "ware:FlourDrift",
+   "shelf goods": [
+    "ware:LiddedJar",
+    "ware:TiedPot",
+    "ware:ClayJug",
+    "ware:TiedPot",
+    "ware:GlazedBottle",
+    "ware:ClayCup",
+    "ware:LiddedJar",
+    "ware:ClayBowl"
+   ],
+   "small goods": [
+    "ware:TiedPot",
+    "ware:ClayCup",
+    "ware:ClayCup",
+    "ware:GlazedBottle",
+    "ware:TiedPot",
+    "ware:LiddedJar"
+   ],
+   "fowl": [
+    "Journey to Baan Malur.esp:000836",
+    "Skyrim.esm:038B0D"
+   ],
+   "game": [
+    "Skyrim.esm:038B0F",
+    "Skyrim.esm:038B0E"
+   ],
+   "store barrel": "ware:OakBarrelStore",
+   "store sack": "ware:TiedSackStore",
+   "washing line": [
+    "Dawn of Skyrim.esp:0F2229"
+   ]
+  }
+ },
+ "imperial poor": {
+  "takes": [
+   "marsh town"
+  ],
+  "roles": {
+   "cot": "Skyrim.esm:0E2826"
+  }
+ }
+}

@@ -17,7 +17,7 @@ from .proposal import Ctx, Placer
 from .relations import compile_layout
 from .result import INTERNAL_ERROR, PLACED, Why, no, result_of
 
-FREEDOM = {"fills": 0, "from": 1, "on_room": 1, "on": 1, "at": 1, "walls": 2, "hung": 3}
+FREEDOM = {"fills": 0, "from": 1, "on_room": 1, "on": 1, "at": 1, "walls": 2, "hung": 3, "over": 4}
 BUDGET = 4000        # proposals one room may weigh before the search says it is not resolved
 SECONDS = 240.0      # and how long it may go on moving accepted groups to make room
 PAIR = 80            # the places of an accepted group gone through to make room for one that has none
@@ -160,5 +160,5 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | 
             res = INTERNAL_ERROR
         out.append(dict(id=tid, result=res, reasons=row["whys"], pose=row["pose"], on=row.get("on"),
                         notes=row.get("notes") or []))
-    return dict(things=out, ctx=final, walls=walls, compiled=things, search=dict(proposals=spent, went_back=jumps, unresolved=spent >= budget or time.time() - t0 > SECONDS,
+    return dict(things=out, ctx=final, placer=placer, walls=walls, compiled=things, search=dict(proposals=spent, went_back=jumps, unresolved=spent >= budget or time.time() - t0 > SECONDS,
                                                   seconds=round(time.time() - t0, 2), order=order))

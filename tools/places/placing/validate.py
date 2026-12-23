@@ -39,7 +39,7 @@ def walk(space, ctx, things: dict, taken=()) -> dict:
     here = os.getcwd()
     try:
         _c, nav = scene_mod.kit(sc.work)
-        floor = [tid for tid, p in ctx.placed.items() if ctx.on.get(tid) is None and things[tid].kind != "hung"
+        floor = [tid for tid, p in ctx.placed.items() if ctx.on.get(tid) is None and things[tid].kind not in ("hung", "over")
                  and not p.body.flat and not p.body.soft]
         room = [np.asarray(sc.fabric, "f")] + [np.asarray(p.render, "f") for p in sc.pieces]
         marks = {k: list(v) for k, v in sc.marks.items()}

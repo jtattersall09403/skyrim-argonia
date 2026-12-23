@@ -586,7 +586,7 @@ def own_rows() -> list[dict]:
          "plugin": PLUGIN, "keywords": []} for k, t in TWINS.items()] + [
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": None,
          "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t)} for k, t in STATICS.items() if t.get("own")] + [
-        {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": t.get("name"),
+        {"key": k, "edid": t["edid"], "type": t["sig"] if t.get("sig") in ("FURN", "CONT") else "STAT", "model": t["model"], "bounds": t["bounds"], "name": t.get("name"),
          "plugin": PLUGIN, "keywords": []} for k, t in PACK_STATICS.items()] + [
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": t["name"],
          "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t),
@@ -753,6 +753,10 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
         if t.get("sig") == "DOOR":   # a kit's door leaf: a door record of ours over its model, the sounds of KIT_DOOR_COPY
             out.append({"kind": "modeldoor", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"],
                         "bounds": t["bounds"], "copy": t.get("copy") or KIT_DOOR_COPY})
+            continue
+        if t.get("sig") in ("FURN", "CONT"):    # a new look of a usable thing: a copy of the held record, our model
+            out.append({"kind": "furniture" if t["sig"] == "FURN" else "container", "fk": fk[k], "edid": f"{t['edid']}_{tag}",
+                        "copy": t["copy"], "model_file": t["model"]})
             continue
         out.append({"kind": "modelstatic", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"], "bounds": t["bounds"]})
     for k in [u for u in used if u in BANNERS or u in SIGNS]:

@@ -22,6 +22,7 @@ from .space import RADIUS, UNDER, Kept, Space, person
 
 STEP = 0.05          # how far apart the places along a wall face are tried
 FAR, NEAREST = 9.0, 10   # a side of the room, or `wall`: its faces within this of the datum, at most this many
+AIR = ("hung", "over")   # nothing under it holds it
 BESIDE = 0.3         # how far from its neighbour a thing set `at` it may end up
 
 
@@ -177,8 +178,8 @@ class Placer:
                 continue   # under its table's top, in its basket: where its own relation puts it
             if got:
                 return no("MEETS", f"it meets {oid}", by=oid, how=got[0])
-            if not kin and not either and not p.body.flat and not o.body.flat and on is None and t.kind != "hung" \
-                    and ctx.on.get(oid) is None and self.things[oid].kind != "hung" and abs(olo[2] - lo[2]) < 0.15 \
+            if not kin and not either and not p.body.flat and not o.body.flat and on is None and t.kind not in AIR \
+                    and ctx.on.get(oid) is None and self.things[oid].kind not in AIR and abs(olo[2] - lo[2]) < 0.15 \
                     and not ((olo[:2] > hi[:2]).any() or (ohi[:2] < lo[:2]).any()) and clash.shadow(p, o) > UNDER:
                 return no("MEETS", f"it would stand under or over {oid}, in its leg room", by=oid, how="under")
         allow = set(allow) | {k.id for k in ctx.users if k.of == t.id}
@@ -196,7 +197,7 @@ class Placer:
             return no("KEPT_FREE", f"it stands {words}: {k.id}", by=k.of or k.id)
         if p.body.furniture and (w := sp.in_way(p)):
             return no("IN_A_WAY", f"it stands in {w}")
-        if (m := sp.meets_standing(p, floor=on is None and t.kind != "hung")):
+        if (m := sp.meets_standing(p, floor=on is None and t.kind not in AIR)):
             return no("TAKEN", f"{m[0]} stands there" if m[1] != "under" else
                       f"it would stand under or over {m[0]}, in its leg room", by=m[0], how=m[1])
         if (c := sp.cuts(p, floor, against)):
@@ -665,6 +666,51 @@ class Placer:
         for f in fs:
             yield from self._wall_thing(t, ctx, f, [near[0], near[1], f.floor], float(r["hung"].get("height") or 1.5))
 
+    def _over(self, t: Thing, ctx: Ctx):
+        """Hung from what is overhead: from a beam, a joist, a rack's rail. What is over the spot is read upward from
+        the real triangles; the lowest of it within `snap` is what a hand would tie to, and the thing hangs with its
+        own highest point on it. `of` a placed thing hangs it under that thing's own rail."""
+        r = t.raw["over"]
+        d = self._datum(r["of"], ctx)
+        dx, dy = r.get("d") or [0, 0]
+        spot = np.array([d[0] + dx, d[1] + dy])
+        if r.get("own") and r["of"] in ctx.placed:     # so far along that thing's own sides, however it stands
+            spot = spot + np.asarray(ctx.placed[r["of"]].world([*map(float, r["own"]), 0.0]))[:2] - ctx.placed[r["of"]].at[:2]
+        snap = float(r.get("snap", 0.5))
+        k = np.arange(-round(snap / 0.03), round(snap / 0.03) + 1) * 0.03
+        g = np.stack(np.meshgrid(k, k, indexing="ij"), -1).reshape(-1, 2)
+        rail = ctx.placed.get(r["of"]) if r.get("rail") else None
+        z0 = d[2] + (0.05 if rail is not None else float(r.get("above", 1.7)))
+        rays = rail.rays() if rail is not None else self.space.fab_rays
+        tt, _, _ = rays.cast(np.column_stack((spot + g, np.full(len(g), z0))), (0.0, 0.0, 1.0), 3.5)
+        ok = np.isfinite(tt)
+        if not ok.any():
+            raise Unplaced(no("NOTHING_OVERHEAD", f"nothing overhead within {snap:.2f} m of the spot to hang it from"))
+        low = float(tt[ok].min())
+        tie = ok & (tt <= low + 0.03)
+        q, zs = g[tie], z0 + tt[tie]
+        near = (q ** 2).sum(1)
+        flat = not r.get("rail") and len(q) > 0.75 * len(g)      # one flat ceiling: the spot itself
+        P = t.body.tris.reshape(-1, 3)
+        tip = P[P[:, 2] > t.body.hi[2] - 0.02][:, :2].mean(0)
+        yaw = self._yaw(t, ctx, spot, float(t.raw.get("turn") or 0.0))
+        a = math.radians(yaw)
+        off = np.array([tip[0] * math.cos(a) - tip[1] * math.sin(a), tip[0] * math.sin(a) + tip[1] * math.cos(a)])
+        done: list = []
+        for i in np.argsort(near, kind="stable"):       # the nearest place it can be tied, then the next along
+            if any(((q[i] - d) ** 2).sum() < 0.12 ** 2 for d in done):
+                continue
+            done.append(q[i])
+            n = i
+            if not flat:                                # the middle of the beam's width there
+                mate = q[((q - q[i]) ** 2).sum(1) <= 0.2 ** 2]
+                c = mate[np.abs(mate - q[i]).min(1) < 0.02].mean(0)
+                n = int(np.argmin(((q - c) ** 2).sum(1)))
+            at = spot + q[n] - off
+            yield self._posed(t, (at[0], at[1], float(zs[n]) - t.body.hi[2] + 0.006), yaw), None, [], self._allow(t, ctx)
+            if len(done) >= 24:
+                return
+
     # ------------------------------------------------------------------ a whole group
     def propose(self, root: str, ctx: Ctx):
         """Each way the root and everything placed by it can stand together, best first: (the context with them
@@ -705,7 +751,7 @@ class Placer:
 
     def _accept(self, t: Thing, p: Posed, on, notes, allow, c: Ctx):
         """The thing checked where its relation put it and taken into the context, or the Why that stops it."""
-        hung = t.kind == "hung"
+        hung = t.kind in AIR
         against = next((v for k, v in notes if k == "against"), ())
         if t.kind not in ("walls", "hung"):   # a wall thing's places are checked as they are found
             why = self.check(t, p, c, on=on, floor=not hung, against=against, allow=allow)

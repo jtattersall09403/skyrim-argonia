@@ -16,12 +16,12 @@ from pathlib import Path
 
 import numpy as np
 
-from . import scene, solver, validate
-from .body import SIDES, Body
+from . import compose, scene, solver, validate
+from .body import SIDES, Body, Posed
 from .space import Space
 
 
-def bodies_of(things: list) -> tuple[dict, dict, dict]:
+def bodies_of(things: list, seen: dict | None = None) -> tuple[dict, dict, dict]:
     """Each thing's real shape ({id: Body}), its measure ({id: layout.measure's row}) and what could not be read
     ({id: words}). A thing with no piece chosen yet is the box of the size it gives."""
     from tools.places import interiors, layout, use_space
@@ -32,11 +32,15 @@ def bodies_of(things: list) -> tuple[dict, dict, dict]:
         tid = t.get("id")
         try:
             if t.get("base"):
-                if t["base"] not in shapes:
+                key = (t["base"], tuple(t["tip"]) if t.get("tip") else None)
+                if key not in shapes:
                     m = layout.measure(t["base"])
-                    shapes[t["base"]] = (m, layout.shape_of(m))
-                m, tri = shapes[t["base"]]
+                    shapes[key] = (m, layout.shape_of(m, key[1]))
+                m, tri = shapes[key]
                 meas[tid] = m
+                if t.get("laid") and seen and key in seen:   # measured already when it was laid
+                    bodies[tid] = seen[key]
+                    continue
                 # a seat or a bed set to a wall turns a side a person gets onto it from to the room: its entry
                 # sides are read from its own markers (the judge's reading), and its front is one of them
                 ways = _entries(m.get("model"), use_space)
@@ -49,7 +53,7 @@ def bodies_of(things: list) -> tuple[dict, dict, dict]:
                 bodies[tid] = Body.measure(str(m.get("edid") or t["base"]), tri, front=t.get("front"))
                 bodies[tid].moving = bool(m.get("model") and falls.moving(m["model"]))
                 row = {"m": 1, "kind": m.get("kind"), "edid": m.get("edid"), "model": m.get("model")}
-                bodies[tid].furniture = bool(interiors.furniture_like(row))
+                bodies[tid].furniture = bool(interiors.furniture_like(row)) and not bodies[tid].flat
                 bodies[tid].soft = bool(interiors.soft(row))
             elif t.get("extent"):
                 bodies[tid] = Body.box(str(tid), *[float(v) for v in t["extent"]], front=t.get("front"))
@@ -148,26 +152,29 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
 
     from .result import PLACED, UNSATISFIED, UNVERIFIED, Why
     t0 = time.time()
-    things, left_out = layout.expand(lay.get("things") or [])
+    things, unlaid, seen = compose.expand(lay, room)
+    things, left_out = layout.expand(things)
+    left_out = unlaid + left_out
     owner = str(lay.get("name") or room)
     tag = room if not lay.get("name") else f"{room}#{lay['name']}"
     rid = {t["id"]: layout.ref_id(tag, t["id"]) for t in things if t.get("id")}
     session = layout.session_ops(place)
-    sc = scene.gather(place, room, session, without=set(rid.values()) | set(lay.get("replaces") or ()))
+    old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
+    sc = scene.gather(place, room, session, without=set(rid.values()) | {r["id"] for r in old})
     t1 = time.time()
     sp = Space(sc)
     lost = sp.name_faces(lay.get("faces"))
     t2 = time.time()
-    bodies, meas, wrong = bodies_of(things)
+    bodies, meas, wrong = bodies_of(things, seen)
     t3 = time.time()
     raws = [t for t in things if t.get("id") in bodies]
     by_raw = {t["id"]: t for t in things if t.get("id")}
     banned: dict = {}
     rounds, proofs, walking = 0, {}, dict(status="not run", why="no proof asked")
-    old = _old(place, room, session, set(rid.values()), owner if lay.get("name") else None, lay.get("replaces") or ())
     use = Use(sc, meas, by_raw, rid, layout)
     while True:
-        res = solver.solve(sp, raws, bodies, banned=banned, use=use)
+        res = solver.solve(sp, [t for t in raws if not t.get("laid")], bodies, banned=banned, use=use)
+        lay_on(res, [t for t in raws if t.get("laid")], bodies, banned)
         by = {r["id"]: r for r in res["things"]}
         refs = {tid: layout.ref_of(by_raw[tid], {"position": [*map(float, r["pose"].at), float(np.radians(r["pose"].yaw))]},
                                    meas[tid], sc.origin)
@@ -252,7 +259,41 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     return full
 
 
-def _old(place: str, room: str, session, ids: set, owner: str | None, replaces=()) -> list:
+def lay_on(res: dict, laid: list, bodies: dict, banned: dict) -> None:
+    """What was laid on a thing, stood where that thing was given its place: its pose in the thing's own frame was
+    computed from both real shapes when the room file was read (lay.py), so it holds wherever the thing stands. It is
+    left out where the room, or another thing, is in the way there."""
+    from .proposal import Thing
+    from .result import PLACED, no
+    by = {r["id"]: r for r in res["things"]}
+    ctx, placer = res["ctx"], res["placer"]
+    for t in laid:
+        on = by.get(t["on"])
+        row = dict(id=t["id"], result="OPTIONAL_OMITTED", reasons=[], pose=None, on=t["on"], notes=[])
+        by[t["id"]] = row
+        res["things"].append(row)
+        if on is None or on["pose"] is None:
+            row["reasons"] = [no("DATUM_NOT_PLACED", f"{t['on']}, which it lies on, was not placed")]
+            continue
+        if banned.get(t["id"]):
+            row["reasons"] = [no("PROOF", banned[t["id"]][-1][2])]
+            continue
+        o = on["pose"]
+        x, y, z, yaw = t["laid"]
+        p = Posed(bodies[t["id"]], o.world([x, y, z]), o.yaw + yaw, t["id"])
+        th = placer.things[t["id"]] = Thing(t["id"], t, "on", parent=t["on"], optional=True, body=bodies[t["id"]])
+        kin = {k for k, q in ctx.on.items() if q == t["on"] and placer.things[k].raw.get("laid")}
+        hold = {k: ctx.placed.pop(k) for k in kin}      # laid together: each was let down onto the others
+        why = placer.check(th, p, ctx, on=t["on"], floor=True)
+        ctx.placed.update(hold)
+        if why is not None:
+            row["reasons"] = [why]
+            continue
+        ctx.placed[t["id"]], ctx.on[t["id"]] = p, t["on"]
+        row.update(result=PLACED, pose=p)
+
+
+def _old(place: str, room: str, session, ids: set, owner: str, replaces=()) -> list:
     """The rows an earlier run of this layout left in the room, and the rows the layout says it replaces."""
     from tools.places.look.scene import Scene as Look
     sc = Look(place, session or None, space=room)
@@ -260,7 +301,7 @@ def _old(place: str, room: str, session, ids: set, owner: str | None, replaces=(
     gone = set(replaces) | {str(r).split(".")[-1] for r in replaces}
     return [r for r in refs if r.get("space", room) == room and (
         r["id"].split(".")[-1] in ids or r["id"] in gone or r["id"].split(".")[-1] in gone
-        or (owner is not None and r.get("layout") == owner))]
+        or r.get("layout") == owner)]
 
 
 def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -> list:
@@ -271,7 +312,7 @@ def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -
     for tid, n in refs.items():
         w = was.get(rid[tid])
         if w and w.get("base") == n["base"] and max(abs(a - b) for a, b in zip(w["pos"], n["pos"])) <= 0.5 \
-                and abs((w["rot"][2] - n["rot"][2] + math.pi) % (2 * math.pi) - math.pi) <= 0.002:
+                and all(abs((a - b + math.pi) % (2 * math.pi) - math.pi) <= 0.002 for a, b in zip(w["rot"], n["rot"])):
             same.add(tid)
     kept = {rid[i] for i in same}
     ops = [{"op": "ref.remove", "space": room, "id": r["id"], "call": "fault", "before": filed(r)} for r in old

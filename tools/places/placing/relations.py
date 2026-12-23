@@ -1,5 +1,5 @@
 """A layout compiled: each thing with the one relation that places it, what it is placed by, and what must stand
-before it can be. The words are the layout's own (fills, hung, on, at, walls, from; near, d, users, takes,
+before it can be. The words are the layout's own (fills, hung, over, on, at, walls, from; near, d, users, takes,
 optional); nothing is added and nothing is loosened here."""
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 from .result import Why, bad
 
-KINDS = ("fills", "hung", "on_room", "on", "at", "walls", "from")
+KINDS = ("fills", "hung", "over", "on_room", "on", "at", "walls", "from")
 COMPASS = {"n": (0.0, 1.0), "e": (1.0, 0.0), "s": (0.0, -1.0), "w": (-1.0, 0.0)}
 
 
@@ -34,6 +34,8 @@ def kind_of(raw: dict) -> str | None:
         return "fills"
     if raw.get("hung"):
         return "hung"
+    if raw.get("over"):
+        return "over"
     if raw.get("on") == "room":
         return "on_room"
     for k in ("on", "at", "walls", "from"):
@@ -54,7 +56,7 @@ def compile_layout(raws: list, standing=()) -> tuple[dict, list, dict]:
             continue
         k = kind_of(r)
         if k is None:
-            wrong[tid] = bad("NO_RELATION", "it has no relation (fills, hung, on, at, walls or from)")
+            wrong[tid] = bad("NO_RELATION", "it has no relation (fills, hung, over, on, at, walls or from)")
             continue
         users = r.get("users") or []
         users = [users] if isinstance(users, str) else list(users)
@@ -76,7 +78,8 @@ def compile_layout(raws: list, standing=()) -> tuple[dict, list, dict]:
     for t in things.values():
         r = t.raw
         named = {t.parent, r.get("near"), r.get("facing"), r.get("before"), (r.get("from") or {}).get("of")
-                 if isinstance(r.get("from"), dict) else None}
+                 if isinstance(r.get("from"), dict) else None, (r.get("over") or {}).get("of")
+                 if isinstance(r.get("over"), dict) else None}
         t.needs = {n for n in named if n in things and n != t.id}
         if t.parent is not None and t.parent not in things and t.parent not in standing:
             wrong[t.id] = bad("NO_SUCH_THING", f"'{t.parent}', which it is placed by, is neither a thing of this "

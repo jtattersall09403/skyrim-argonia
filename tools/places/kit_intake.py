@@ -49,6 +49,8 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
         lo, hi = b["obnd"][:3], b["obnd"][3:]
         row = {"edid": f"ArgoniaKit{namespace.title()}_{kit_key}", "model": b["model"].replace("\\", "/"),
                "bounds": [lo, hi], "sig": b["sig"], "kit": kit_key, "namespace": namespace}
+        # a usable thing: the held record it copies, whose every field but its model it keeps
+        row.update({f: b[f] for f in ("copy", "name") if b.get(f)})
         k = by_kit.get((namespace, kit_key))
         if k is None:
             if nxt > KIT_END:

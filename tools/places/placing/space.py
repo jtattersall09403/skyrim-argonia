@@ -143,8 +143,9 @@ class Space:
             h = self.heights(np.array([[eye[0], eye[1]]]), eye[2] - 1.3)[0]
             if np.isfinite(h):
                 top = eye[2] + 0.15
-                self.kept.append(Kept(f"kit: view {name}", "view", np.array([eye[0], eye[1], (h + top) / 2]),
-                                      np.array([0.15, 0.15, (top - h) / 2])))
+                low = max(h, eye[2] - 0.55)      # what stands well under an eye is looked over
+                self.kept.append(Kept(f"kit: view {name}", "view", np.array([eye[0], eye[1], (low + top) / 2]),
+                                      np.array([0.15, 0.15, (top - low) / 2])))
 
     def name_faces(self, faces: dict) -> list:
         """A layout's own names for walls, each given where it runs (a, b, the bearing it looks): the wall along
@@ -380,7 +381,10 @@ class Space:
         return deep
 
     def kept_hit(self, p: Posed, allow=()):
-        """A box kept clear that the thing reaches into, or None. `allow`: ids it may share space with."""
+        """A box kept clear that the thing reaches into, or None. `allow`: ids it may share space with. A mat keeps
+        nobody out: it lies under whoever stands there."""
+        if p.body.flat:
+            return None
         lo, hi = p.box()
         t = p.tris()
         for k in self.kept:
