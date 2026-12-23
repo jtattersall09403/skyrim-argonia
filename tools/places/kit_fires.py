@@ -9,7 +9,8 @@ the outside's (`fires.json`, world units); each room's come from its room.json (
 KINDS, measured in Skyrim.esm on 2026-12-23 (693,333 placed things): the flame laid most often on that kind of fixture;
 `bed`, how wide its coals are at scale 1, in units, so the scale is the kit's bed over it; `scale`, the least and most
 Skyrim lays it at in nineteen of twenty; the lights bound to that fire most often, plain, casting shadows and out of
-doors; `up`, the light's height over the flame. The flame's record carries its own sound and no hazard, so neither is
+doors; `up`, the light's height over the flame;
+`high`, the flame's height at scale 1, which the draft check needs clear above it. The flame's record carries its own sound and no hazard, so neither is
 placed. A lantern and a shut oven have no flame, a torch is Skyrim's whole one. A kind or a size this table lacks stops the
 intake."""
 from __future__ import annotations
@@ -26,11 +27,11 @@ FIRESIDE = {"plain": TORCH, "shadow": "Skyrim.esm:088242", "out": STREET}     # 
 KINDS = {
     # FXfireWithEmbersLogs01 (201 placed): logs, coals and a camp fire's crackle. FarmInteriorFireLight01 by 66 of 87 lit
     # home fireplaces; LightCampFire01 by 96 of 100 lit camp fires
-    "hearth": {"flame": "Skyrim.esm:04318B", "bed": 96, "scale": (.62, 1.71), "up": 46,
+    "hearth": {"flame": "Skyrim.esm:04318B", "bed": 96, "high": 67, "scale": (.62, 1.71), "up": 46,
                "plain": "Skyrim.esm:0CD065", "shadow": "Skyrim.esm:059B71", "out": "Skyrim.esm:0AF8BA"},
-    "brazier": {"flame": "Skyrim.esm:033DA4", "bed": 76, "scale": (.54, 1.45), "up": 55, **FIRESIDE},     # FXfireWithEmbersHeavy (1,217)
-    "cook": {"flame": "Skyrim.esm:033DA9", "bed": 76, "scale": (.51, 1.64), "up": 42, **FIRESIDE},        # FXfireWithEmbersLight (1,106)
-    "forge": {"flame": "Skyrim.esm:033DA4", "bed": 76, "scale": (.54, 1.45), "up": 63,                    # LightForgeFire01
+    "brazier": {"flame": "Skyrim.esm:033DA4", "bed": 76, "high": 66, "scale": (.54, 1.45), "up": 55, **FIRESIDE},     # FXfireWithEmbersHeavy (1,217)
+    "cook": {"flame": "Skyrim.esm:033DA9", "bed": 76, "high": 27, "scale": (.51, 1.64), "up": 42, **FIRESIDE},        # FXfireWithEmbersLight (1,106)
+    "forge": {"flame": "Skyrim.esm:033DA4", "bed": 76, "high": 66, "scale": (.54, 1.45), "up": 63,                    # LightForgeFire01
               "plain": "Skyrim.esm:0B15EE", "shadow": "Skyrim.esm:0B15EE", "out": "Skyrim.esm:0B15EE"},
     "coals": {"flame": "Skyrim.esm:03BD2E", "bed": 76, "scale": (.51, 1.72), "up": 42, **FIRESIDE},       # FXfireWithEmbersOut (437)
     # TESTCandleFlame01: the one candle flame Skyrim places by itself; its candles carry the same one inside their model
@@ -55,7 +56,7 @@ def rows(fires: list[dict], place: str, space: str) -> list[dict]:
             bad.append(f"{who}: no flame of Skyrim's is known for the kind {f.get('kind')!r} ({', '.join(KINDS)})")
             continue
         if f["kind"] == "hearth" and f.get("own_logs"):
-            k = {**k, **{x: KINDS[LOGS_OF_ITS_OWN][x] for x in ("flame", "bed", "scale")}}
+            k = {**k, **{x: KINDS[LOGS_OF_ITS_OWN][x] for x in ("flame", "bed", "high", "scale")}}
         size = 1.0
         if "bed" in k:
             size = float(f.get("width") or 0) * UNITS / k["bed"]

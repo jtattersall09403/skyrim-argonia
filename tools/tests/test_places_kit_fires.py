@@ -79,3 +79,16 @@ def test_a_bed_against_a_hearths_back_wall_and_a_candle_on_its_wax_are_held(monk
     live = [{"id": "p.h", "base": "hearth", "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0]},
             {"id": "p.w", "base": "wax", "kind": "static", "pos": [350, 350, 0], "rot": [0, 0, 0]}, *kit_fires.rows(burn, "p", "Inn")]
     assert fires.faults(live, bases, None, room="Inn") == []
+
+
+@pytest.mark.parametrize("kind, width, bad", [("brazier", .9, True), ("cook", .9, False)])
+def test_a_flame_taller_than_its_oven_is_refused(monkeypatch, kind, width, bad):
+    oven = np.concatenate([slab(35, 60), slab(80, 60)])
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: oven if m == "oven.nif" else None)
+    bases = {"oven": {"edid": "ArgoniaKitTsonac_Oven", "model": "oven.nif", "bounds": [[-60, -60, 0], [60, 60, 80]]},
+             "Skyrim.esm:033DA4": {"edid": "FXfireWithEmbersHeavy", "model": "fx.nif"},
+             "Skyrim.esm:033DA9": {"edid": "FXfireWithEmbersLight", "model": "fxl.nif"}}
+    fire = {"id": "b", "kind": kind, "at": [0, 0, .5], "width": width, "light": False, "why": "a test"}
+    live = [{"id": "p.o", "base": "oven", "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0]}, *kit_fires.rows([fire], "p", "Inn")]
+    got = fires.faults(live, bases, None, room="Inn")
+    assert (len(got) == 1 and "comes out through" in got[0]) if bad else not got
