@@ -144,8 +144,12 @@ class KeptGround(Kept):
         inside = ((ij >= 0) & (ij < g.kind.shape)).all(1)
         q = ij[inside]
         k = g.kind[q[:, 0], q[:, 1]]
-        bad = (k != BED) & (k != PAVEMENT) & ~g.graze()[q[:, 0], q[:, 1]]
-        n = int(bad.sum()) + int((~inside).sum())
+        bad = (k == KEPT) | (k == WATER)
+        foot = np.floor((np.asarray(body.feet, float)[:, :2] @ np.array([[c, n], [-n, c]]) + np.asarray(at[:2]) - g.lo) / g.cell).astype(int)
+        foot = foot[((foot >= 0) & (foot < g.kind.shape)).all(1)]
+        fi, fj = foot[:, 0], foot[:, 1]
+        off = foot[(g.kind[fi, fj] == NONE) & ~g.graze()[fi, fj]]     # no ground at all: only its feet need some, for its belly may lean over a plinth
+        n = int(bad.sum()) + int((~inside).sum()) + len(off)
         if n and len(at) > 2 and len(q):
             z = g.z[q[:, 0], q[:, 1]]
             up = at[2] + body.lo[2] - (float(np.nanmedian(z)) if np.isfinite(z).any() else 0.0)

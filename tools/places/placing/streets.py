@@ -1,6 +1,8 @@
 """Every outdoor space of a place filled in one run, from one short list.
 
-    <kit python> -m tools.places.placing.streets <place> [<space> ...] [--out DIR] [--jobs N] [--people] [--again]
+    python -m tools.places.placing streets <place> [<space> ...] [--out DIR] [--jobs N] [--people] [--again]
+    python -m tools.places.placing streets <place> <space> ... --ground      a picture of what is underfoot in each: what
+                                                                             may bear a thing, and what is kept, by whom
 
 The list is newworld/places/<place>/outdoors.json: `defaults` (palette, fronts), then a row a space: its zones, why it is
 as it is, and its sets by word. A word may carry `@<pitch>` (the pitch it fills) and the row says no position. Houses are
@@ -135,11 +137,43 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
     return got
 
 
+def picture(place: str, row: dict, f: Path) -> dict:
+    """What is underfoot over a space, a colour a kind of ground with its name: why a thing finds no room there."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    from . import outdoors
+    g = outdoors.read(outdoors.gather(place, row)).ground
+    known = np.isfinite(g.z)
+    size = np.bincount(g.name[known], minlength=len(g.names)) * g.cell ** 2
+    hue = np.random.default_rng(3).integers(60, 230, (len(g.names), 3)).astype(np.uint8)
+    im = np.where(known[..., None], hue[g.name], 0).astype(np.uint8)
+    im[known & (g.kind == outdoors.KEPT)] //= 2        # dark: kept; bright: a thing may stand there
+    im = Image.fromarray(im.swapaxes(0, 1)[::-1])
+    k = max(1, int(1100 / max(im.size)))
+    im = im.resize((im.width * k, im.height * k), 0)
+    d = ImageDraw.Draw(im)
+    for n, i in enumerate(np.argsort(-size)[:22]):
+        if size[i] < 0.2:
+            break
+        d.rectangle((4, 4 + 14 * n, 16, 15 + 14 * n), fill=tuple(int(v) for v in hue[i]))
+        d.text((20, 4 + 14 * n), f"{g.names[i]} {size[i]:.0f} m2", fill="white")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    im.save(f)
+    return {g.names[i]: round(float(size[i]), 1) for i in np.argsort(-size) if size[i] >= 0.2}
+
+
 def main(argv: list) -> int:
     def of(k, d):
         return argv[argv.index(k) + 1] if k in argv else d
     out, jobs = Path(of("--out", str(ROOT / "out/places/outdoors"))), int(of("--jobs", "3"))
     words = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--jobs"))]
+    if "--ground" in argv:
+        for r in spaces(words[0]):
+            if r["space"] in words[1:]:
+                f = out / words[0] / slug(r["space"]) / "ground.png"
+                print(r["space"], json.dumps(picture(words[0], r, f)), f)
+        return 0
     got = fill(words[0], words[1:], out / words[0] if "--out" not in argv else out, jobs, "--people" in argv, "--again" in argv)
     bad = [k for k, v in got["spaces"].items() if v["verdict"] != "clear"]
     print(f"{len(got['spaces'])} spaces, {got['strokes']} strokes, {got['wall']} s; not clear: {bad or 'none'}; zones no row names: {got['unlisted'] or 'none'}")

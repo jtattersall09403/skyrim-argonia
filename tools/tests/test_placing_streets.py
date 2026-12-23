@@ -45,9 +45,14 @@ class Fronts(unittest.TestCase):
     def test_neighbours_do_not_start_alike(self):
         last = None
         for n in range(30):
-            common = [r["set"] for r in fronts.rows_of(who(f"p{n}"), TABLE, "s", last)]
+            common = [r["set"] for r in fronts.rows_of(who(f"p{n}"), dict(TABLE, each=[1, 1]), "s", last)]
             self.assertNotEqual(common[0], last)
             last = common[0]
+
+    def test_about_half_the_doors_stand_bare_as_in_skyrims_cities(self):
+        got = [len(fronts.rows_of(who(f"p{n}"), TABLE, "s", None)) for n in range(200)]
+        self.assertTrue(0.3 < got.count(0) / 200 < 0.65)
+        self.assertLessEqual(max(got), 1)
 
 
 class Lists(unittest.TestCase):
@@ -119,6 +124,22 @@ class Draft(unittest.TestCase):
         self.assertTrue(r["built"])
         self.assertAlmostEqual(r["position"][3], -1.5708)        # a draft's turn is clockwise from above
         self.assertGreater(actor[0], r["position"][0])           # its keeper stands behind, its buyer before
+
+    def test_merged_paving_is_known_from_its_steps_and_kerbs(self):
+        from types import SimpleNamespace
+
+        from tools.places.placing.outdoors import _level
+        g = SimpleNamespace(cell=0.1, kind=np.zeros((120, 60)))
+        z = np.zeros((120, 60))
+        for i in range(60, 90):
+            z[i] = ((i - 60) // 3 + 1) * 0.17       # treads 0.3 m deep
+        z[90:] = 1.7
+        z[:, 55:] += 0.15                           # a kerb half a metre wide
+        ij = np.argwhere(z > -1)
+        got = _level(ij, z[ij[:, 0], ij[:, 1]], g).reshape(z.shape)
+        self.assertTrue(got[10:50, 5:48].all() and got[95:115, 5:48].all())
+        self.assertLess(got[63:88].mean(), 0.05)
+        self.assertFalse(got[10:50, 56:].any())
 
     def test_the_stall_is_cut_from_the_paving_it_was_built_with(self):
         from tools.places.placing.drafted import frame_of

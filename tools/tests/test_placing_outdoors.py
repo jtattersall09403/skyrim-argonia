@@ -53,6 +53,32 @@ class Ways(unittest.TestCase):
         self.assertEqual(got["status"], "review")
         self.assertEqual(list(got["cut_by"]), ["stall"])
 
+    def test_a_long_stall_is_not_cut_by_the_falling_ground_it_settles_into(self):
+        sp = court(0.04)
+        sp.fall = 0.06
+        z, why = sp.rest(stood(2.6, 1.9, 2.7, (0.0, 0.0)), -0.24)
+        self.assertIsNone(why)
+        self.assertIsNone(sp.cuts(stood(2.6, 1.9, 2.7, (0.0, 0.0)).moved((0.0, 0.0, z))))
+
+    def test_a_belly_may_lean_over_a_plinth_and_a_foot_may_not(self):
+        from tools.places.placing import outdoors
+        from tools.places.placing.body import Body
+        g = court().ground
+        g.kind[:, :20] = 0                 # a wall's plinth stands on the south metre
+        keg = Body.measure("keg", np.concatenate((box((-0.25, -0.25, 0.0), (0.25, 0.25, 0.4)), box((-0.33, -0.33, 0.4), (0.33, 0.33, 0.6)))))
+        kept = outdoors.KeptGround(g)
+        self.assertEqual(kept.holds_body(keg, (0.0, -2.72, 0.0), 0.0), 0)
+        self.assertGreater(kept.holds_body(keg, (0.0, -2.85, 0.0), 0.0), 0)
+        g.kind[:, :20] = outdoors.KEPT     # ground that is kept is kept from all of it
+        self.assertGreater(kept.holds_body(keg, (0.0, -2.72, 0.0), 0.0), 0)
+
+    def test_a_long_wall_on_falling_ground_is_used_all_along(self):
+        sp = court(0.05)
+        self.assertEqual(sp.foot((5.0, 0.0), -0.2), -0.2)          # in a room the wall's own foot is the floor
+        sp.fall = 0.06
+        self.assertAlmostEqual(sp.foot((5.0, 0.0), -0.2), -0.55, delta=0.02)
+        self.assertAlmostEqual(sp.foot((-5.0, 0.0), -0.2), -0.05, delta=0.02)
+
     def test_a_way_made_too_narrow_for_two_is_a_way_lost(self):
         from tools.places.placing import outdoors
         got = outdoors.walk_proof(court(), {"stall": stood(1.0, 7.0, 1.1, (0.0, 0.5))})       # 1.0 m is left
@@ -151,6 +177,12 @@ class Stalls(unittest.TestCase):
     def test_a_pitched_cloth_is_no_top_and_the_counter_under_it_is(self):
         from tools.places.placing import lay
         self.assertEqual([round(float(g.z), 2) for g in lay.boards(self.booth())], [0.8])
+
+    def test_a_flat_roof_is_no_shelf(self):
+        from tools.places.placing import lay
+        from tools.places.placing.body import Body
+        b = Body.measure("roofed", np.concatenate((box((-1.2, -0.6, 0.0), (1.2, 0.1, 0.8)), box((-1.2, -0.6, 3.1), (1.2, 0.6, 3.2)))))
+        self.assertEqual([round(float(g.z), 2) for g in lay.boards(b)], [0.8])
 
     def test_a_hook_over_a_counter_does_not_shut_it(self):
         from tools.places.placing import lay

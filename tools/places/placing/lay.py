@@ -21,6 +21,7 @@ CELL = 0.01
 TOUCH = 0.006        # heights this near are touching
 LOW = 0.012          # what is this near a thing's lowest point is its low side
 RIM = 0.012          # how far a thing stays from a board's edge
+HAND = 2.2           # nobody lays a thing higher than this over the foot of what holds it: a stall's roof is no shelf
 
 
 def number(*parts) -> float:
@@ -234,10 +235,10 @@ def boards(body: Body) -> list[Ground]:
 
 
 def _boards(body: Body) -> list[Ground]:
-    big = max(t.area for t in body.tops)
+    big = max((t.area for t in body.tops if t.z - float(body.lo[2]) <= HAND), default=0.0)
     out = []
     for t in body.tops:
-        if t.area < 0.35 * big or t.head < 0.09 or not _open(body, t):
+        if t.area < 0.35 * big or t.head < 0.09 or t.z - float(body.lo[2]) > HAND or not _open(body, t):
             continue
         if out and abs(out[-1].z - t.z) < 0.03:      # one board read in two pieces: a shelf with a joint
             g = out[-1]

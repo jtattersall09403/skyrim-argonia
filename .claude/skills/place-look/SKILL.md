@@ -120,7 +120,8 @@ how to tell the viewer from a real fault in one step; a question marked for the 
 
 A room's furnishing and dressing is laid out whole, never thing by thing: `place-interiors`, step 6 (`python -m
 tools.places layout`: each thing by a relation to a wall, a corner or another thing, makers' whole arrangements from
-`furniture_kit`, the room judged at once, applied as one stroke with `op`). The verbs below are the hand's way to
+`furniture_kit`, the room judged at once, applied as one stroke with `op`). An outdoor space is filled the same way,
+from the place's one outdoor list (`place-grounds`, Placing). The verbs below are the hand's way to
 mend or add a single thing outside a layout (a maker's piece in a carried room, a sign, a plant, a story thing, a
 thing outdoors): the hand says what and roughly where, and the verb finds the free pose from the real triangles of
 everything there and writes that, or writes nothing. A pose is never typed and then tested, and never forced.

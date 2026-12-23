@@ -287,6 +287,15 @@ class Space:
                 return float(h.min()) - b.bed_z + 0.003, None
         return None, best[1]
 
+    def foot(self, xy, z: float) -> float:
+        """The height of the floor at a plan point near a wall whose foot is read at `z`: open ground falls along it."""
+        g = getattr(self, "ground", None)
+        if g is None or not self.fall:
+            return z
+        here = np.asarray(xy, float)[:2] + 0.05 * np.stack(np.meshgrid(range(-3, 4), range(-3, 4)), -1).reshape(-1, 2)
+        at = g.level(here)
+        return at if at > -1e8 and abs(at - z) < 2.5 else z
+
     def sunk(self, p: Posed) -> float:
         """How far the high side of a thing may go into ground that falls under it, its low side standing."""
         return min(self.fall * float(np.linalg.norm(np.ptp(p.feet()[:, :2], axis=0))), 0.15) if self.fall else 0.0
@@ -342,7 +351,7 @@ class Space:
         c0, half = (lo + hi) / 2, ((hi - lo) / 2).clip(1e-6)
         core = c0 + (pts - c0) * ((half - 0.07).clip(0.0) / half)
         if floor:
-            core = core[core[:, 2] > lo[2] + 0.05]
+            core = core[core[:, 2] > lo[2] + 0.05 + self.sunk(p)]
         for q, into in against:
             core = core[(core[:, :2] - np.asarray(q)[:2]) @ np.asarray(into) > 0.06]
         sv = self.survey

@@ -1,8 +1,8 @@
 {
  "about": "What stands before a house, by who lives there (fronts.py). `when` reads household facts as homes.json does. `each`: how many sets a house has; what its trade leaves there comes on top of none. Skyrim's own doors (sources/life/skyrim_fronts.json) have 0.7 things each in Markarth and 1.7 in Solitude, most of them none and one in eight a heap: so few sets a house, each a heap of its own.",
  "each": [
-  1,
-  3
+  0,
+  1
  ],
  "trades": [
   {

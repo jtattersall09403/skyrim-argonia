@@ -229,6 +229,8 @@ class Placer:
                     good = k
                     break
                 by.append(what)
+            if good is None and t.raw.get("built"):       # its builder left its keeper what room there is
+                continue
             if good is None:
                 return no("NO_ROOM_TO_USE", f"no room for a person to stand at its {name}: " + " and ".join(
                     dict.fromkeys(by)) + (" stand there" if len(set(by)) > 1 else " stands there"),
@@ -610,7 +612,8 @@ class Placer:
             proud = max([b["depth"] for b in f.proud if b["z"][0] < z0 - f.floor + height and b["z"][1] > z0 - f.floor
                          and b["along"][0] < u + half and b["along"][1] > u - half], default=0.0)
             xy = a + tan * u + into * (back + proud + 0.25)
-            p = p0.moved((xy[0], xy[1], z0))
+            low = z0 if hung is not None else self.space.foot(xy, z0)
+            p = p0.moved((xy[0], xy[1], low))
             pts, tt = self._to_wall(p, into)
             if not np.isfinite(tt).any():
                 return None, "no wall behind it"
@@ -628,9 +631,9 @@ class Placer:
                 if self.space.before_panes(pts, into):
                     return None, "it would stand before a window's panes"
             xy = xy - into * (tmin - 0.003 - gap)
-            p = p.moved((xy[0], xy[1], z0))
+            p = p.moved((xy[0], xy[1], low))
             if hung is None:
-                zz, why = self.space.rest(p, f.floor)
+                zz, why = self.space.rest(p, low)
                 if zz is None:
                     return None, why
                 p = p.moved((xy[0], xy[1], zz))

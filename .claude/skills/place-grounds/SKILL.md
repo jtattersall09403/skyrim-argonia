@@ -7,7 +7,7 @@ description: A place's outdoors beyond its buildings - each outdoor space planne
 
 Stages: `sap`, `stations`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); each stage runs on the place as it stands and is then looked at.
 
-Every thing is put in position as the owner's city kit places: said by its relation to what is there, its place computed from the real triangles, the space judged whole (`place-interiors` step 6, the layout).
+Every thing is put in position as the owner's city kit places: said by its relation to what is there, its place computed from the real triangles, the space judged whole.
 
 ## Dressing the outdoors
 
@@ -28,7 +28,7 @@ thing is set (its setting-things reference). What differs outside:
   place's spaces and their uses are the kit's (its zones, `spaces`, arrivals and reserves); its signs, doors and
   lights stay exactly as the kit built them.
 - **Covered and open-sided spaces** (an arcade, an open-sided hall or room, a porch, a market stall under its awning)
-  are a kind of space of their own, each with its own plan and layout file in the outdoor cell. Under the cover it is
+  are a kind of space of their own, each with its own row in the outdoor list (Placing, below). Under the cover it is
   planned as a room: who uses it, its groups along the back wall and round the posts, its light, what hangs from the
   beams. At each open side it is a street: the way past and the way in stay clear, and it is judged from outside as
   well as from under the cover. Goods that rain spoils (bread, cloth, paper, salt, spices) are laid only under a
@@ -36,32 +36,34 @@ thing is set (its setting-things reference). What differs outside:
   Goods on show), the seller's spot behind and the buyer's before it.
 - **The views** are the ways a player walks, at eye height: each way in from its arrival, each space from where
   its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`).
-- **Placing.** Each space is one layout file, as a room is (`place-interiors` step 6), with a `box` (the space's
-  corners in game units, drawn tight: the read costs memory by its area; a court of 14 m costs about 30 s and
-  1.5 GB) and `points` (named spots of the space: `from` is where a walker enters it; the others are datums its
-  things are placed by, each standing in the open, off any wall). First `python -m tools.places layout plan <place>
-  exterior --box x0,y0,x1,y1 --out <dir>` and read its drawing: the green wash is the open ground where a thing
-  may stand, the pink wash is ground no thing beds on, the red lines ring what is kept clear, and each green box is
-  a pitch. Then `layout check <place> exterior <space>.layout.json`.
-  - Where things stand. At a kit-built place the tool reads the kit's own survey. A thing beds only on a yard's or
-    court's own paving, a quay apron or open ground: never on a street's section (its cartway, its kerbs and its
-    raised pavement out to the house fronts), a stoop, a stair, a walk, a bridge, a door's flags or a cover. Its
-    real outline also stays clear of what the kit keeps free, by the kit's own clearances: each street, walk,
-    arrival, door's ground, font, seat, drain, gully and hatch. A refused thing says which of these it met; put it
-    by another relation on the green ground, never nearer the street. At any other place a piece named as a way (a
-    lane, a road, a kerb, a bridge, a stoop, a stair) is kept free the same way.
-  - Trade things (a stall, a cart, a table with its goods) go on the kit's pitches: `layout plan` lists them under
-    `reserves` with their size and zone; the thing `fills` the pitch by its role (the kit's attendant stands at its
-    open side, which is the thing's front), and its goods stand `at` it. A pitch listed under
-    `pitches_not_for_use` is one the kit set on a pavement: it is left empty, and its trade goes to the nearest
-    court that has a pitch or green ground, the place's design saying where. The kit's named spaces are datums
-    (`zone:<name>`, the spot a person arrives at, itself kept clear).
-  - `on_ways: [ids]` in the layout file lets a named thing stand on kept ground only where the place's design
-    writes the reason (a market stall on a lane closed for the market, cargo on a boat's deck).
-  - A wall is asked for as `wall` (the standing wall nearest the datum, at whatever angle it runs, its plinth
-    allowed for); makers' arrangements (`like`), `at`, `on`, `hung` and `from` serve as indoors. A road or walk
-    through the space is given as a point of its own so the walking check proves it stays open. A seam is dressed
-    by `edge` (Bare ground).
+- **Placing.** One list for the whole place, `newworld/places/<place>/outdoors.json`, and one run that fills every
+  space of it. No row holds a position.
+  1. **Write the list.** `defaults` says the `palette` (the city's own pieces by word,
+     `tools/places/placing/palettes_outdoors.json`) and `"fronts": true`. Then a row a space: its `zones` (the kit's
+     names), `why` (who uses it and what for, from the programme and the people) and its `sets` by word
+     (`sets_outdoors.json`: casks, a wall bench, a stall of fish). `"casks@crate stack"` stands on the kit's pitch
+     of that role. A stall says its `holder`, and its goods are what the traders' list says that person sells. A
+     counter the kit built itself is said under `standing` (`{role: ref id}`), and goods are laid on it. A space left
+     as it is says `"bare": true` and why. The run names every zone no row holds.
+  2. **House fronts are not listed.** `fronts` finds each house whose door opens on the space and who lives there,
+     and `fronts.json` gives what a trade leaves at its door; about half of the other houses have one set and half
+     have none, as in Skyrim's own cities (`newworld/sources/life/skyrim_fronts.json`). A trade it does not know
+     gets a row there, once, for every place.
+  3. **Run it.** `python -m tools.places.placing streets <place>` under `tooling/job_guard.sh`: a minute or two of
+     processor a space, and only spaces whose row, sets or pieces changed are placed again (`--again` after a change of the
+     code). Each thing is placed by its real shape against the walls and ground that are there. It never stands in a
+     cartway, on a stoop or a stair, on a door's ground or on what the kit keeps clear, and it stands on a pavement
+     only where the way past stays open. Every space's ways are walked after it is filled.
+  4. **Read what was left out.** The space's `log.txt` says for each thing why it found no room. `streets <place>
+     <space> --ground` draws what is underfoot there, bright where a thing may stand. Cure by class: a set that fits
+     nowhere gets a smaller piece or another way to stand, a kind of ground read wrongly is the tool's, and only what
+     is true of this one space is its row's.
+  5. **Apply and look.** `look <place> op out/places/outdoors/<place>/ops.json`, one still of each space from where
+     its people come in, each read cold, then `look <place> commit`. `streets <place> --people` stands each seller
+     behind the stall as it was placed.
+- **What a place asks of its builder** so that this works is [spaces for dressing](../../../docs/design/spaces-for-dressing.md).
+- **One thing alone outdoors** (a story thing, a sign, a plant at a seam) goes in by the hand's verbs (`place-look`,
+  Placing a thing).
 - **Inspecting** adds the outdoor measures: `seams <place> --all` (below) and `draft bare` for grass through what
   is built.
 - **Light** first: every outdoor fitting already there lit (`place-light`, The fittings already there).

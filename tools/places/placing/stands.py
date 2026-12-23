@@ -237,8 +237,8 @@ def candidates(placer, t, ctx, dice: float) -> list:
         allow = placer._allow(t, ctx)
         holds = {v: _held(space, ctx, v, allow) for v in zs}
         for f in space.survey.faces:
-            z = next((i for i, v in enumerate(zs) if abs(v - f.floor) < 0.1), None)
-            held = holds[zs[z]] if z is not None and as_ != "hung" else np.zeros((0, 4))
+            z = 0 if space.fall else next((i for i, v in enumerate(zs) if abs(v - f.floor) < 0.1), None)     # open ground has one floor, falling
+            held = np.zeros((0, 4)) if z is None or as_ == "hung" else _held(space, ctx, f.floor, allow) if space.fall else holds[zs[z]]
             if z is None or f.low or (as_ != "hung" and f.length < min(w, 0.5) * 0.6):
                 continue
             a, tan, into = np.asarray(f.a), np.asarray(f.tan), np.asarray(f.into)

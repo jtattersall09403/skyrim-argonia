@@ -55,7 +55,7 @@ def rows_of(f: dict, table: dict, seed: str, before: str | None) -> list:
         pool.append(pool.pop(0))
     lo, hi = table["each"]
     n = lo + int(number(seed, f["seed"], "how many") * (hi - lo + 1))
-    return own + pool[:max(1, n - len(own))]
+    return own + pool[:max(0, n - len(own))]
 
 
 def add(lay: dict, place: str, houses: list, sets: dict, table: dict | None = None) -> dict:

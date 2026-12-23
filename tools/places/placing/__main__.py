@@ -25,6 +25,8 @@ the machine's admission tool.
         it, change a set where the records say more than the table knew, then `check` it
     python -m tools.places.placing check <place> <room> <layout.json> [--out DIR]
         the layout placed whole and proved; ops.json only when every required thing stands
+    python -m tools.places.placing streets <place> [<space> ...] [--jobs N] [--again] [--people] [--ground]
+        every outdoor space of the place's outdoors.json filled in one run (streets.py)
 """
 from __future__ import annotations
 
@@ -44,7 +46,8 @@ def _opt(rest: list, name: str, many: bool = False):
 
 
 def main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "space", "cell", "count"):
+    if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "space", "cell", "count",
+                                   "streets"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # it starts each room's own run, and each comes through admission by itself
@@ -58,10 +61,13 @@ def main(argv: list[str]) -> int:
             print(f"the kit's interpreter is not at {KIT_PY}: the placing tool runs in it (ARGONIA_KIT says where)")
             return 2
         cmd = [str(KIT_PY), "-m", "tools.places.placing", *argv]
-        if HEAVY.exists() and argv[0] not in ("place", "sizes", "describe"):
+        if HEAVY.exists() and argv[0] not in ("place", "sizes", "describe") and (argv[0] != "streets" or "--ground" in argv):   # streets asks for each space itself
             cmd = [str(HEAVY), *cmd]
         os.execvpe(cmd[0], cmd, dict(os.environ, PLACING_IN_KIT="1"))
     verb, rest = argv[0], argv[1:]
+    if verb == "streets":
+        from . import streets
+        return streets.main(rest)
     if verb == "sizes":
         from . import queries
         for r in queries.sizes([dict(id=b, base=b) for b in rest if not b.startswith("--")]):
