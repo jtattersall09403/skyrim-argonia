@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[3]
 CACHE = Path.home() / ".argonia" / "cache" / "kit-blocks"
 UNITS = 70.0
 FIRST = 0.004                                   # metres: the once-a-model cut
+FINE = {"straw": .0015}                         # ... of what is made of strands no thicker than that
 LEAFY = ("leaf", "moss")
 TILES, FLAT = {"fired", "smoked"}, {"clay", "umber"}     # single roof tiles, and the tiled picture the far roofs wear
 # materials that are grain all over: a new face may take its picture from any old face it lies along. The others (a course
@@ -79,18 +80,18 @@ def shapes(f: Path) -> dict:
 
 def once(f: Path) -> tuple[str, Path]:
     st = f.stat()
-    out = CACHE / f"{f.stem}-{short('c5', st.st_mtime_ns, st.st_size, FIRST)}.npz"
+    out = CACHE / f"{f.stem}-{short('c6', st.st_mtime_ns, st.st_size, FIRST)}.npz"
     if out.exists():
         return f.name, out
     far_file, near, arr, tex, donor = f.with_name(f.stem + "_lod_0.nif"), shapes(f), {}, [], []
     todo = [(t, f.name, *x) for t, x in near.items()]
     if far_file.is_file() and any(Path(t).stem in TILES for t in near):
-        todo += [(t, far_file.name, *x) for t, x in shapes(far_file).items() if Path(t).stem in FLAT and t not in near]
+        todo += [(t, far_file.name, *x) for t, x in shapes(far_file).items() if Path(t).stem in FLAT]
     for t, file, i, P, U, I in todo:
         name = Path(t).stem
         P, U, J = M.unwrap(P, U, I)
         if name not in LEAFY:
-            J = M.simplify(P, U, J, FIRST)
+            J = M.simplify(P, U, J, FINE.get(name, FIRST))
         elif "Ivy" in f.stem or "Creeper" in f.stem:
             P, U, J = M.leaves(P, U, J)
         if name in LAID and len(J):
@@ -210,7 +211,8 @@ def seen(T, mine, leafy, E) -> np.ndarray:
     X, I = np.concatenate(X).astype("f4"), np.concatenate(I)
     best, both = np.full(len(X), np.inf, "f4"), leafy[mine][I]
     few = E[np.random.default_rng(1).random(len(E)) < .06]
-    for eye, k, far in ((E, 12, 25.), (few, 16, 60.)):
+    # the nearest eyes to a roof stand under its eaves: the last are strewn so thin that some stand well back
+    for eye, k, far in ((E, 12, 25.), (few, 16, 60.), (few[::12], 24, 60.)):
         if not len(eye):
             continue
         tree, eye = cKDTree(eye), eye.astype("f4")
@@ -368,7 +370,7 @@ def origin(place: str) -> np.ndarray:
     return np.array([round(pin["world_x"] / UNITS / 20) * 20., round(pin["world_y"] / UNITS / 20) * 20., 0.])
 
 
-def make(places: list[str], o: dict, jobs: int = 3, plugin: Path | None = None,
+def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
          only: set | None = None) -> tuple[dict, np.ndarray]:
     """{(place, square): (middle, {texture: ...}, [rows])}, the origin all is about (metres)"""
     t0, table = time.time(), load()
@@ -390,7 +392,7 @@ def make(places: list[str], o: dict, jobs: int = 3, plugin: Path | None = None,
             own = set(mine)
             use = mine + [i for i in range(len(rows)) if i not in own and (box[i, 0, :2] < hi).all() and (box[i, 1, :2] > lo).all()]
             near = E[((E[:, :2] > lo) & (E[:, :2] < hi)).all(1)]
-            f = CACHE / "seen-{}.npy".format(short("s2", near.round(1).tobytes(), *(
+            f = CACHE / "seen-{}.npy".format(short("s3", near.round(1).tobytes(), *(
                 (A[rows[i][2].name].name, at[i][0].round(3).tobytes(), at[i][1].round(4).tobytes()) for i in use)))
             if not f.exists():
                 later.append((f, len(mine), [(A[rows[i][2].name], *at[i]) for i in use], near))
@@ -468,7 +470,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--set", nargs="*", default=[], help="name=value of " + ", ".join(SET))
     a.add_argument("--navmesh", type=Path, help="a built places plugin that holds these places (else the main tree's)")
     a.add_argument("--only", help="only these squares, by name (2_-3,...): a quick trial, never with --write")
-    a.add_argument("--jobs", type=int, default=3)
+    a.add_argument("--jobs", type=int, default=2, help="2 is 6 GB while the rays are cast")
     q = a.parse_args(argv)
     if q.only and q.write:
         a.error("--write takes the whole place")

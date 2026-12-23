@@ -168,12 +168,23 @@ walled towns hold 178 to 367 building pieces each and draw 1,051 to 1,439 shapes
 one model of 45 shapes and 8,188 triangles, its grey quarter one of 35 and 10,556, Solitude's castle one of 71 and
 32,833. The middle piece has 2 to 4 shapes, nine in ten under 5 to 15.
 
-So a kit may author as many small parts as it likes, and the game files join them: every part in one block of about
-20 m of ground becomes one drawn model, one shape a material. Doors stay their own pieces. A shape is at most 65,535
+So a kit may author as many small parts as it likes, and the game files join them: every part in one block of
+40 m of ground becomes one drawn model, one shape a material (Gideon: 13,526 draws as built, 1,993 by blocks of 20 m, 861
+by 40 m; Skyrim's own single pieces of a city span 80 to 160 m). Doors stay their own pieces. A shape is at most 65,535
 corners (the format's limit). Before that, the cheaper way: join the shapes of one material in a building, use 9
 materials at most in it, and put small materials on one shared sheet.
 
-### 2.9 Not drawing what cannot be seen
+### 2.9 A city by night
+
+Measured in Skyrim.esm on its five walled cities. A street lantern is a light record beside the lantern, not in it:
+Solitude's `SLightCandleStreet01` and Whiterun's `WRLightFireStreet01`, radius 512, 24 to 30 lights in a city, none with a
+shadow, the light 21 to 108 units from the lantern (57 in the middle). 29 of Solitude's 30 take their strength by the hour
+from the region `FXLightRegionInvertLightsWhiterun` (Skyrim.esm:08282B): 83, 60, 34 by day and 238, 184, 70 by night. The
+glass shines by its own shader: own emission, colour 1, .804, .463. A window lit from inside is the glow shader (type 2)
+with a glow picture, multiple 2 to 2.5, and all 76 such pieces in the cities take the hour from a region the same way.
+A kit's lantern glass is one material of its own, and so is a window's pane, or neither can be lit.
+
+### 2.10 Not drawing what cannot be seen
 
 - Outside: occlusion planes, upright, wholly inside closed solid mass. Skyrim sets them in its walled cities (26 to
   45 in each) and in the open world alike: 525 in Tamriel, at most 21 in one cell and 31 in 25 cells, and 53 on

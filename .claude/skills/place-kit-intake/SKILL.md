@@ -72,10 +72,16 @@ touches and rerun only the steps of sections 2 to 7 that read them; a kit change
    never given to another model, so a rerun after a kit rebuild keeps every id. The build writes a STAT row as a
    static of ours and a DOOR row as a door of ours over the kit's leaf, with the sounds and name of Skyrim's Imperial
    "Wooden Door" (`own_bases.KIT_DOOR_COPY`, as the load order's winner has it).
-3. Measure the collision before the refs go in: read every near model with `tools.navmesh.nif.collision` and list
-   the models with none. Walls, stairs, bridges, quays and floors carry it; roofs, chimneys, creepers, drains and
-   paving laid on the ground need none (the walk over paving is the ground under it). A wall or floor without
-   collision is a kit fault for the lead, with its model's name.
+3. Everything a person walks on is solid, the paving with the rest: the game stands a person on what is solid, so over
+   paving without collision they wade to the shins in it, and the walking mesh is cut on the land beneath. Once the
+   pieces are placed and the walking mesh is built, `python -m tools.kits.economy.walked <place[,place]>` (two minutes)
+   lists each piece under a walked point that has none, and `--write` gives it the shape people see, as flat stone
+   prisms, so the walking mesh is then cut on the paving. It also lists each bank steeper than a stair that rises from
+   where people walk: a town's ground meets a height with a wall or a stair, so a bank goes back to the kit agents, who
+   change the city's own code and export that change alone (`tools/changed.py` in the kit repository), taken in by
+   `python -m tools.places.kit_intake changed <the folder it ran in> <place> --origin X Y` with every other row as it is.
+   Walls, stairs, bridges and quays come with collision from the kit; one without is a kit fault. Roofs, chimneys,
+   creepers and drains need none.
 
 ## 3. Placements
 
@@ -151,6 +157,12 @@ A kind or a bed that no flame of Skyrim's fits stops the intake: the row goes ba
 picked by hand for it. A kit city with fixtures and no `fires` goes back the same way. The studio draws a stand-in for
 each flame; the game draws the real one.
 
+The kit's `lights` in `room.json` (daylight at a window, a lamp) go in with the room, round
+the fires' own: `python -m
+tools.places.kit_lights <place>` prints each room's count and with `--write` places them as Skyrim's own lights of a
+Solitude or Whiterun house, never more than six reaching a spot; it says which rooms have no light at all, and that is
+none when a place is handed on. A light the furnishing already set where the kit's would stand counts as the kit's.
+
 The kit's `reserves` (a bed, a chest, a seat, a sentry's or a follower's spot, a cell's gate) in
 `room.json` are the kit's spots for things of ours; they make nothing by themselves. `python -m tools.places.kit_intake
 spots <room dir>` lists a room's spots, read only: each role, where the thing's underside stands (the kit's reserve
@@ -197,6 +209,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    `python -m tools.places seat <place>` for each place whose rows changed, so what stands on the moved ground keeps
    its seat rule, and `tooling/check_my_place.sh <place>` for each; a thing that dropped far was dressing ground
    that is gone, and is looked at and moved or deleted by the place's agent.
+   No land stands over the paving: `python -m tools.places.kit_land <place[,place]> --write`, all the places whose ground
+   meets in one run, lowers the land under every yard, lane and square to lie just under it, and without `--write` it
+   is the check (nought points).
 6. Test the ground before writing it: at the feet of every kit piece the ground meets the foot or stands over it. A
    foot that stands clear of a bed under the water is met by stone, never by raised ground, which would turn the water's
    edge dry: a course of the kit's own long blocks (Gideon's `ARGGidProcessionSeat`, 406 by 84 by 47 units) along the
@@ -249,6 +264,17 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    the neighbour places' rows loaded, since each place's studio shows only its own rows and a neighbour's kit cell
    looks unpatched there.
 
+## 5a. Its lanterns, and its streets at Skyrim's cost
+
+1. `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the glow Skyrim gives
+   a lit window and sets Solitude's street light at the glass itself, brighter by night. The glass is the kit's texture
+   for it (`--glass`, Gideon's `amber`). It fails on a lantern left dark.
+2. Last, once every piece, floor and light above is right: `python -m tools.kits.economy.blocks <place[,place]> --write`
+   draws the streets as one model for each 40 m of ground, each part cut to the nearest spot a walker can see it from,
+   and writes the place's `kit_blocks.json`; `tools.kits.shot` compares it with the uncut city from the same stands (an
+   outline change under 0.2 in 100, nothing seen from behind, and a reader who cannot tell which is which). A piece
+   changed later is drawn alone, right but dear, until this step runs again.
+
 ## 6. Records to what is built
 
 Read the kit's own list of differences (its site docs) and our records of each place; where they disagree, the
@@ -279,4 +305,5 @@ kit table and the place's ground on demand, so every tool reads a kit place as i
 
 ## Tested on
 
-`python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py`; then the place's build and `draft check` (`place-check`).
+`python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py tools/tests/test_kit_lights.py
+tools/tests/test_kit_ground_walked.py tools/tests/test_kit_economy.py`; then the place's build and `draft check` (`place-check`).

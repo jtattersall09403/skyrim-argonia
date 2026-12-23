@@ -89,8 +89,30 @@ static void floored() {
 	filesystem::rename(next, path);
 }
 
+// A lantern's glass lit as Skyrim lights a window: the glow shader, its own picture the glow map, the candle lantern's colour.
+static void glow() {
+	string path = text(), glass = text(); NifFile f; if (f.Load(filesystem::path(path))) throw runtime_error("load "+path);
+	auto ours = [&](NifFile& m, NiShape* s) { string t; m.GetTextureSlot(s, t, 0); for (auto& c : t) c = tolower(c); return t.find("\\"+glass+".dds") != string::npos; };
+	unsigned lit = 0;
+	for (auto* s : f.GetShapes()) {
+		if (!ours(f, s)) continue;
+		auto* sh = dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s)); if (!sh) throw runtime_error("shader "+path);
+		sh->SetShaderType(2); sh->shaderFlags1 |= SLSF1_OWN_EMIT; sh->shaderFlags2 |= SLSF2_GLOW_MAP;
+		sh->SetEmissiveColor(Color4(1.f, .804f, .463f, 1.f)); sh->SetEmissiveMultiple(2.f);
+		string t; f.GetTextureSlot(s, t, 0); f.SetTextureSlot(s, t, 2); lit++;
+	}
+	if (!lit) throw runtime_error("no "+glass+" in "+path);
+	string next = path + ".new"; unsigned had = solids(f), shapes = f.GetShapes().size(); if (f.Save(filesystem::path(next))) throw runtime_error("save "+path);
+	NifFile c; if (c.Load(filesystem::path(next)) || c.GetShapes().size() != shapes || solids(c) != had) throw runtime_error("lost "+path);
+	for (auto* s : c.GetShapes()) if (ours(c, s)) {
+		auto* sh = dynamic_cast<BSLightingShaderProperty*>(c.GetShader(s)); string t; c.GetTextureSlot(s, t, 2);
+		if (!sh || sh->bslspShaderType != 2 || t.empty() || sh->GetEmissiveMultiple() != 2.f) throw runtime_error("glow not kept "+path);
+	}
+	filesystem::rename(next, path);
+}
+
 int main(int argc, char** argv) {
-	try { string how = argc > 1 ? argv[1] : ""; if (how != "join" && how != "solid" && how != "floor") return 2;
-		unsigned n = num(); for (unsigned i = 0; i < n; i++) how == "join" ? join() : how == "solid" ? solid() : floored(); return 0;
+	try { string how = argc > 1 ? argv[1] : ""; if (how != "join" && how != "solid" && how != "floor" && how != "glow") return 2;
+		unsigned n = num(); for (unsigned i = 0; i < n; i++) how == "join" ? join() : how == "solid" ? solid() : how == "glow" ? glow() : floored(); return 0;
 	} catch (const exception& e) { cerr << e.what() << "\n"; return 1; }
 }

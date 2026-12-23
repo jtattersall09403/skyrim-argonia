@@ -1,13 +1,18 @@
 """The lights a kit built into its rooms, placed as Skyrim lights a room of its kind.
 
     python -m tools.places.kit_lights <place> [--rooms A,B] [--write]     (the intake runs it for each room it takes in)
+    python -m tools.places.kit_lights <place> --outside [--write]         (its lanterns outdoors)
 
 A kit room's room.json gives each light it was drawn by: daylight at a window, a lamp, a fire. Each becomes a light of
 Skyrim's own Solitude and Whiterun houses, the pair of kinds measured there most often at a window, a candle and a hearth
 (134 rooms of the five walled towns: 12 lights a room in the middle, 62 at most). Lights of one kind closer than 2.2 m are
 one. Fires and lamps go in first, then windows, brightest first, and none where a spot of the room would be reached by more
 than six, or by more than four before a window's: the furnishing brings its own candles. A light the room already has
-within 0.8 m stands for the kit's."""
+within 0.8 m stands for the kit's.
+
+Outside, every pane of lantern glass in a placed piece carries Solitude's street light at the glass itself (radius 512; 29
+of its 30 street lights take their strength by the hour from Skyrim's street light region, as these do), and the glass
+shines by itself. The check fails on a lantern whose glass does not, or that has no light."""
 from __future__ import annotations
 
 import argparse
@@ -73,6 +78,62 @@ def rows(rec: dict, place: str, space: str, there: list[dict], radius=lambda bas
             for i, (kind, p) in enumerate(chosen(read(rec), held))]
 
 
+GLASS = "amber"            # the picture a kit's lantern glass wears; a kit with another says so with --glass
+STREET = {"base": "Skyrim.esm:0B735D", "emittance": "Skyrim.esm:08282B"}   # SLightCandleStreet01, by the street lights' region
+
+
+def panes(model: Path, glass: str) -> list[np.ndarray]:
+    """The middle of each lantern's glass in a model, metres: panes within 0.7 m of each other are one lantern."""
+    from scipy.cluster.hierarchy import fcluster, linkage
+
+    from tools.kits.economy import blocks as K
+    got = [np.concatenate([P[i] for _, P, _, i in [v]]) for t, v in K.shapes(model).items() if Path(t).stem.lower() == glass]
+    if not got:
+        return []
+    C = np.unique(np.concatenate(got).mean(1).round(2), axis=0)
+    k = fcluster(linkage(C, "single"), .7, "distance") if len(C) > 1 else np.ones(1, int)
+    return [(C[k == i].min(0) + C[k == i].max(0)) / 2 for i in np.unique(k)]
+
+
+def glows(model: Path, glass: str) -> bool:
+    """Whether the glass wears a picture to glow by: its file named twice in the model, as picture and as glow map."""
+    return model.read_bytes().lower().count(f"\\{glass}.dds".encode()) >= 2
+
+
+def outside(place: str, glass: str = GLASS, write: bool = False) -> int:
+    """Each lantern of the place outdoors given its light and its shine. Returns the lanterns left dark."""
+    from tools.kits.economy import blocks as K
+    from tools.kits.economy import nifs
+    from tools.places.draft.io import mint
+    from tools.places.hands import write_rows
+    from tools.places.kit_intake import load
+    f = ROOT / "newworld" / "places" / place / "spaces" / "exterior" / "refs.jsonl"
+    rows, table = [json.loads(line) for line in f.read_text().splitlines() if line.strip()], load()
+    lamps, seen, new = {r["id"]: r for r in K.rows_of(place)}, {}, []
+    for r in lamps.values():
+        m = K.model_file(r, table)
+        if m not in seen:
+            seen[m] = panes(m, glass)
+        for i, p in enumerate(seen[m]):
+            at = K.turn(*r["rot"]) @ (p * r["scale"]) * UNITS + r["pos"]
+            new.append({"id": mint(place, "kit-lantern", r["id"], str(i)), "edid": None, "base": STREET["base"], "kind": "light",
+                        "pos": [round(float(v), 2) for v in at], "rot": [0, 0, 0], "scale": 1, "layer": "place", "flags": [],
+                        "emittance": STREET["emittance"], "seat": {"mode": "on", "on": r["id"], "dz": round(float(at[2] - r["pos"][2]), 1)},
+                        "kit": {"light": "lantern"}})
+    old = [r for r in rows if r.get("kind") == "light" and ((r.get("seat") or {}).get("on") in lamps or (r.get("kit") or {}).get("light"))]
+    dark = [m for m, p in seen.items() if p and not glows(m, glass)]
+    lit = {r["seat"].get("on") for r in old if r["base"] == STREET["base"]}
+    bare = [r for r in new if r["seat"]["on"] not in lit]
+    if write:
+        nifs.write_glow(dark, glass)
+        gone = {r["id"] for r in old}
+        write_rows(f, [r for r in rows if r["id"] not in gone] + new)
+        dark, bare = [m for m in dark if not glows(m, glass)], []
+    print(f"{place}: {len(new)} lanterns in {sum(bool(p) for p in seen.values())} models; {len(old)} lights stood at them; "
+          f"{len(dark)} models whose glass is dark, {len(bare)} lanterns with no light")
+    return len(dark) + len(bare)
+
+
 def main(argv: list[str] | None = None) -> int:
     from tools.places.hands import write_rows
     a = argparse.ArgumentParser(prog="python -m tools.places.kit_lights", description=__doc__,
@@ -80,7 +141,11 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("place")
     a.add_argument("--rooms")
     a.add_argument("--write", action="store_true")
+    a.add_argument("--outside", action="store_true")
+    a.add_argument("--glass", default=GLASS)
     q = a.parse_args(argv)
+    if q.outside:
+        return bool(outside(q.place, q.glass, q.write))
     f = ROOT / "out" / "places" / "catalogue" / "lights.jsonl"
     size = {r["key"]: r["light"].get("radius") for r in map(json.loads, f.read_text().splitlines())} if f.exists() else {}
     dark, total = [], 0

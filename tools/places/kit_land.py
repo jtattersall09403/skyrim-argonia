@@ -1,0 +1,135 @@
+"""No land stands above a kit city's paving: the check, and the cure in the place's own land patch.
+
+    python -m tools.places.kit_land gideon,giovesse [--write]
+
+Every upward face of the city's paving (its yards, lanes, squares and streets) is sampled each half metre and the land under
+it read both ways its square may be split. Land less than 4 units under the paving, or over it, shows through as a patch
+of earth or is walked on in the paving's stead. --write lowers the vertices round each such spot by the least that puts
+the land under and never deeper than the paving there, on the land's own 8-unit step, as rows `by: "agent"` of the place that already writes the cell (the
+first place named where none does); it never raises. Exits 1 while a spot is left."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import defaultdict
+
+import numpy as np
+
+from tools.kits.economy import blocks as K
+from tools.places.kit_intake import ROOT, UNITS, load
+
+GROUND = re.compile(r"(Yard|Lane|Pav|Street|Plaza|Path|Road|Setts|Flags)(?!.*(Wall|Rail|Lamp|Sign))")
+CLEAR, STEP, WHY = 4.0, 128, ("the land lowered to lie under the kit's paving (python -m tools.places.kit_land)")
+
+
+def paving(places: list[str]) -> np.ndarray:
+    """Points on the paving's upward faces, world units."""
+    table, geo, out = load(), {}, []
+    for r in (r for p in places for r in K.rows_of(p)):
+        name = table.get(r["base"], {}).get("kit", "")
+        if not GROUND.search(name):
+            continue
+        f = K.model_file(r, table)
+        if f not in geo:
+            t, leaf = K.faces(K.once(f)[1])
+            n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+            geo[f] = t[~leaf & (n[:, 2] > .7 * np.linalg.norm(n, axis=1).clip(1e-12))]
+        if len(geo[f]):
+            t = geo[f] @ (K.turn(*r["rot"]) * r["scale"]).T
+            # a hair in from each edge, so a kerb's own face never speaks for the step beside it
+            t = t + (t.mean(1, keepdims=True) - t) * .02
+            out.append(np.concatenate([K.spread(t.astype("f8"), .5)[0], t.reshape(-1, 3)]) * UNITS + r["pos"])
+    return np.concatenate(out)
+
+
+def weights(P: np.ndarray) -> list[tuple[np.ndarray, np.ndarray]]:
+    """[(vertices (n, 3, 2), weights (n, 3))] of the land triangle over each point, for each way its square is split."""
+    g = np.floor(P[:, :2] / STEP).astype(int)
+    u, v = (P[:, :2] / STEP - g).T
+    o = np.ones_like(u)
+    a = np.where((u >= v)[:, None, None], [[0, 0], [1, 0], [1, 1]], [[0, 0], [0, 1], [1, 1]])
+    wa = np.where((u >= v)[:, None], np.column_stack([o - u, u - v, v]), np.column_stack([o - v, v - u, u]))
+    b = np.where((u + v <= 1)[:, None, None], [[0, 0], [1, 0], [0, 1]], [[1, 1], [0, 1], [1, 0]])
+    wb = np.where((u + v <= 1)[:, None], np.column_stack([o - u - v, u, v]), np.column_stack([u + v - 1, o - u, o - v]))
+    return [(g[:, None] + a, wa), (g[:, None] + b, wb)]
+
+
+def lowered(P: np.ndarray, height, clear: float = CLEAR) -> tuple[dict, int]:
+    """({(gx, gy): change in units, a multiple of 8}, points the land stood over) that puts `height(gx, gy)` under P."""
+    W = weights(P)
+    V = np.concatenate([w[0].reshape(-1, 2) for w in W])
+    keys, back = np.unique(V, axis=0, return_inverse=True)
+    was = np.array([height(int(x), int(y)) for x, y in keys], float)
+    n = len(P)
+    I = [back.ravel()[i * 3 * n:(i + 1) * 3 * n].reshape(n, 3) for i in range(2)]   # noqa: E741
+    z, over = was.copy(), np.zeros(n, bool)
+    for turn in range(400):
+        worst = np.zeros(len(keys))
+        for i, (_, w) in zip(I, W):
+            e = (z[i] * w).sum(1) - (P[:, 2] - clear)
+            k = e > .01
+            if not turn:
+                over |= k
+            # no vertex goes deeper than the paving itself asks: a bed just under it, never a pit beside it
+            room = (z[i][k] - P[k, 2:] + clear).clip(0)
+            q = w[k] * (room > 0)
+            step = np.minimum(e[k, None] * q / (q ** 2).sum(1, keepdims=True).clip(1e-12), room)
+            np.maximum.at(worst, i[k].ravel(), step.ravel())
+        if not worst.any():
+            break
+        z -= worst
+    d = np.floor((z - was + 1e-6) / 8) * 8
+    return {tuple(map(int, k)): float(x) for k, x in zip(keys, d) if x < 0}, int(over.sum())
+
+
+def patched(places: list[str]) -> tuple[dict, dict]:
+    """({vertex: every place's change there, the first place named speaking first}, {cell: (the place that writes it, its
+    rows' changes)}): a cell's ground is written by one place alone (draft check, landshare)"""
+    from tools.places.build import jsonl, summed_land
+    total, cells = {}, {}
+    names = [d.name for d in sorted((ROOT / "newworld" / "places").iterdir())]
+    for p in [*places, *(n for n in names if n not in places)]:
+        for (cx, cy), verts in summed_land(jsonl(ROOT / "newworld" / "places" / p / "land.jsonl")).items():
+            cells.setdefault((cx, cy), (p, verts))
+            for (row, col), dz in verts.items():
+                total.setdefault((cx * 32 + col, cy * 32 + row), dz)
+    return total, cells
+
+
+def main(argv: list[str] | None = None) -> int:
+    from tools.navmesh import world
+    from tools.places.build import WORLD_DIR
+    ap = argparse.ArgumentParser(prog="python -m tools.places.kit_land", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("places")
+    ap.add_argument("--write", action="store_true")
+    a = ap.parse_args(argv)
+    places = a.places.split(",")
+    total, held = patched(places)
+    L = world.Land.load(WORLD_DIR)
+    H, g = L.heights(), L.grid
+    P = paving(places)
+    change, n = lowered(P, lambda x, y: float(H[g.cy_top * 32 + 32 - y, x - g.cx0 * 32]) + total.get((x, y), 0.0))
+    print(f"{len(P)} points of paving; the land over it at {n}; {len(change)} vertices to lower, by up to {-min(change.values(), default=0):.0f} units")
+    if a.write and change:
+        cells: dict = defaultdict(lambda: defaultdict(list))
+        for (x, y), d in change.items():
+            for cx in {x // 32, (x - 1) // 32}:
+                for cy in {y // 32, (y - 1) // 32}:
+                    p, own = held.get((cx, cy), (places[0], {}))
+                    v = (y - cy * 32, x - cx * 32)
+                    more = total.get((x, y), 0.0) + d - own.get(v, 0.0)
+                    if more:
+                        cells[p][cx, cy].append([*v, more])
+        for p, by in cells.items():
+            f = ROOT / "newworld" / "places" / p / "land.jsonl"
+            text = f.read_text() if f.exists() else ""
+            f.write_text(text + "".join(json.dumps({"cell": list(c), "verts": sorted(v), "by": "agent", "why": WHY},
+                                                   separators=(",", ":")) + "\n" for c, v in sorted(by.items())))
+            print(p, len(by), "cells")
+    return bool(n)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
