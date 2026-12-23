@@ -18,10 +18,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from tools.kits import block as K
-from tools.kits.economy.blocks import LEAFY, UNITS, struck, turn
+from tools.kits.economy.blocks import LEAFY, UNITS, origin, short, struck, turn
+from tools.places.kit_blocks import SQUARE
 from tools.places.kit_intake import DERIVED
 
-STANDS = ["Street", "Row", "Rise", "Climb", "Court", "Shop", "StreetCompany", "Customs", "Quay", "Lodge1", "Arena", "Heights"]
+STANDS = ["Street", "Pivot", "Rise", "Climb", "Court", "Shop", "StreetCompany", "Customs", "Quay", "Lodge1", "Arena", "Heights"]
 _tex: dict = {}
 
 
@@ -57,15 +58,22 @@ def sample(copies, uv, level):
 def scene(kind: str, places: list[str], eye, at, reach: float):
     """[(texture, P, U, N, I)] in the site's metres, and the draws they make."""
     base = np.array(K.SITES[places[0]][0])
+    org = origin(places[0])
+
+    def close(p):      # by whole squares of ground, so before and after show the same things
+        return min(np.hypot(*(np.asarray(p)[:2] - np.array(v)[:2])) for v in (eye, at)) < reach
     near, out = [base + np.array(v) * UNITS for v in (eye, at)], []
     folder = None if kind == "now" else Path(kind).expanduser()
     if folder and (folder / "blocks.json").exists():
         for name, (org, *_) in json.loads((folder / "blocks.json").read_text()).items():
             o = np.array(org) - base / UNITS
-            if min(np.hypot(*(o[:2] - np.array(v)[:2])) for v in (eye, at)) < reach + 14:
+            if close(o):
                 z = np.load(folder / f"{name}.npz")
                 out += [(str(t), z[f"P{i}"] + o, z[f"U{i}"], z[f"N{i}"], z[f"I{i}"]) for i, t in enumerate(z["tex"])]
-    for model, r, ns in K.rows_near(places, near, reach):
+    for model, r, ns in K.rows_near(places, near, reach + SQUARE):
+        w = np.array(r["pos"][:2]) / UNITS - org[:2]
+        if not close((np.floor(w / SQUARE) + .5) * SQUARE + org[:2] - base[:2] / UNITS):
+            continue
         if folder and (folder / "blocks.json").exists() and r["kind"] != "door":
             continue
         f = DERIVED / f"argonia-{ns}" / "meshes" / model
@@ -76,7 +84,22 @@ def scene(kind: str, places: list[str], eye, at, reach: float):
     return out
 
 
-def shoot(kind: str, places: list[str], eye, at, lens: float, wide: int, reach: float = 45, wire: bool = False, fine: int = 2):
+def shoot(kind: str, places: list[str], eye, at, lens: float, wide: int, reach: float = 45, wire: bool = False):
+    """`draw`, a place as its files stand drawn once and remembered."""
+    if kind != "now":
+        return draw(kind, places, eye, at, lens, wide, reach, wire)
+    rows = [(m, r["pos"], r["rot"], r["scale"]) for m, r, _ in K.rows_near(places, [np.array(K.SITES[places[0]][0]) + np.array(v) * UNITS
+                                                                              for v in (eye, at)], reach + SQUARE)]
+    f = K.CACHE / "shots" / f"{short('p1', rows, eye, at, lens, wide, reach, wire)}.npz"
+    if not f.exists():
+        got = draw(kind, places, eye, at, lens, wide, reach, wire)
+        f.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(f, im=got[0], sky=got[1], rest=np.array(got[2:]))
+    z = np.load(f)
+    return z["im"], z["sky"], int(z["rest"][0]), int(z["rest"][1]), float(z["rest"][2])
+
+
+def draw(kind: str, places: list[str], eye, at, lens: float, wide: int, reach: float = 45, wire: bool = False, fine: int = 2):
     """The picture, where it shows sky, and its triangles, draws and share of faces seen from behind."""
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene

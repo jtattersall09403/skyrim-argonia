@@ -34,7 +34,12 @@ CACHE = Path.home() / ".argonia" / "cache" / "kit-blocks"
 UNITS = 70.0
 FIRST = 0.004                                   # metres: the once-a-model cut
 LEAFY = ("leaf", "moss")
-ROOF = {"fired", "smoked", "worn", "wet", "clay", "umber"}
+TILES, FLAT = {"fired", "smoked"}, {"clay", "umber"}     # single roof tiles, and the tiled picture the far roofs wear
+# materials that are grain all over: a new face may take its picture from any old face it lies along. The others (a course
+# of stones, a cloth, a sign, the end of a log) must stay in register with the faces beside them
+GRAIN = {"amber", "basalt", "bronze", "cedar", "cord", "drift", "fired", "freestone", "glaze", "greyoak", "iron", "ivory",
+         "madder", "oak", "patina", "plaster", "ochre", "rush", "shadow", "smoked", "straw", "wet", "worn"}
+LAID = {"damp": "flags", "splash": "flags"}              # a wall with water runs, laid as ground, is paved instead
 TILE, ROUND = 120.0, 60.0                       # metres: a tile of rays and what stands round it
 SET = dict(px=.006, low=.02, high=.16, small=.15, drop=.012, least=.03, near=2.)
 
@@ -73,44 +78,46 @@ def shapes(f: Path) -> dict:
 
 def once(f: Path) -> tuple[str, Path]:
     st = f.stat()
-    out = CACHE / f"{f.stem}-{short('c1', st.st_mtime_ns, st.st_size, FIRST)}.npz"
+    out = CACHE / f"{f.stem}-{short('c5', st.st_mtime_ns, st.st_size, FIRST)}.npz"
     if out.exists():
         return f.name, out
-    far_file, arr, tex, donor = f.with_name(f.stem + "_lod_0.nif"), {}, [], []
-    far = shapes(far_file) if far_file.is_file() else {}
-    flat_roof = any(Path(t).stem in ROOF for t in far)
-    for t, (i, P, U, I) in shapes(f).items():
+    far_file, near, arr, tex, donor = f.with_name(f.stem + "_lod_0.nif"), shapes(f), {}, [], []
+    todo = [(t, f.name, *x) for t, x in near.items()]
+    if far_file.is_file() and any(Path(t).stem in TILES for t in near):
+        todo += [(t, far_file.name, *x) for t, x in shapes(far_file).items() if Path(t).stem in FLAT and t not in near]
+    for t, file, i, P, U, I in todo:
         name = Path(t).stem
-        if flat_roof and name in ROOF:
-            if t not in far:
-                continue
-            P, U, J = M.unwrap(*far[t][1:])
+        P, U, J = M.unwrap(P, U, I)
+        if name not in LEAFY:
+            J = M.simplify(P, U, J, FIRST)
+        elif "Ivy" in f.stem or "Creeper" in f.stem:
+            P, U, J = M.leaves(P, U, J)
+        if name in LAID and len(J):
+            up = M.face(P, J)[0][:, 2] > .75
+            groups = [(t, J[~up]), (t.replace(f"{name}.dds", f"{LAID[name]}.dds"), J[up])]
         else:
-            P, U, J = M.unwrap(P, U, I)
-            if name not in LEAFY:
-                J = M.simplify(P, U, J, FIRST)
-            elif "Ivy" in f.stem or "Creeper" in f.stem:
-                P, U, J = M.leaves(P, U, J)
-        if len(J):
-            w, j = np.unique(J, return_inverse=True)
-            k = len(tex)
-            arr[f"P{k}"], arr[f"U{k}"], arr[f"J{k}"] = P[w].astype("f4"), U[w].astype("f4"), j.reshape(-1, 3).astype("i4")
-            tex.append(t)
-            donor.append(i)
+            groups = [(t, J)]
+        for t_, J in groups:
+            if len(J):
+                w, j = np.unique(J, return_inverse=True)
+                k = len(tex)
+                arr[f"P{k}"], arr[f"U{k}"], arr[f"J{k}"] = P[w].astype("f4"), U[w].astype("f4"), j.reshape(-1, 3).astype("i4")
+                tex.append(t_)
+                donor.append(f"{file}|{i}" if t_ == t else "")
     out.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(out, tex=np.array(tex), donor=np.array(donor), **arr)
+    np.savez(out, tex=np.array(tex), donor=np.array(donor), flat=np.array(["_lod_0" in x for x in donor]), **arr)
     return f.name, out
 
 
 # ---- 2. what is seen, and from how near ------------------------------------------------------------------------------
 
-def eyes(places: list[str], org) -> np.ndarray:
+def eyes(places: list[str], org, plugin: Path | None = None) -> np.ndarray:
     """Every half metre a walker's eye can be: 1.7 m over each walking mesh of the built plugin that joins 40 others."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
 
     from tools.places import check, outlink, reach
-    out = (outlink.main_tree(ROOT) or ROOT) / "out" / "places" / "plugin" / check.B.PLUGIN
+    out = plugin or (outlink.main_tree(ROOT) or ROOT) / "out" / "places" / "plugin" / check.B.PLUGIN
     at = [np.array(r["pos"][:2]) for p in places for r in rows_of(p)]
     lo, hi = np.min(at, 0) - 60 * UNITS, np.max(at, 0) + 60 * UNITS
     f = CACHE / f"eyes-{short(out.stat().st_mtime_ns, out.stat().st_size, places, lo.tolist(), hi.tolist())}.npy"
@@ -129,6 +136,8 @@ def eyes(places: list[str], org) -> np.ndarray:
             ok = np.array([(n.fk, i) in num and big[num[n.fk, i]] for i in range(len(n.tri))])
             if ok.any():
                 got.append(spread((v[np.asarray(n.tri, int).reshape(-1, 3)[ok]] / UNITS).astype("f4"), 1.)[0])
+        if not got:
+            raise SystemExit(f"{out} holds no walking mesh at {places}: give a plugin they are built in (--navmesh)")
         f.parent.mkdir(parents=True, exist_ok=True)
         np.save(f, np.unique(np.round(np.concatenate(got) * 2) / 2, axis=0) + [0, 0, 1.7])
     return np.load(f) - org
@@ -221,6 +230,22 @@ def seen(T, mine, leafy, E) -> np.ndarray:
     return out
 
 
+def faces(f: Path):
+    """A model's triangles after the first cut, and which are leaves. A flat roof under its tiles hides nothing."""
+    z = np.load(f)
+    return (np.concatenate([z[f"P{i}"][z[f"J{i}"]] * (0 if z["flat"][i] else 1) for i in range(len(z["tex"]))]),
+            np.concatenate([np.full(len(z[f"J{i}"]), Path(str(t)).stem in LEAFY) for i, t in enumerate(z["tex"])]))
+
+
+def look(work) -> None:
+    """One tile's `seen`, written to its file."""
+    f, mine, use, near = work
+    G = [(faces(a), p, R) for a, p, R in use]
+    d = seen(np.concatenate([(t @ R.T + p).astype("f4") for (t, _), p, R in G]), np.arange(sum(len(t) for (t, _), *_ in G[:mine])),
+             np.concatenate([leaf for (_, leaf), *_ in G]), near)
+    np.save(f, d)
+
+
 # ---- 3. each copy to its own eye, a square joined ---------------------------------------------------------------------
 
 def cut(P, U, J, d, name: str, o: dict):
@@ -243,25 +268,34 @@ def cut(P, U, J, d, name: str, o: dict):
     np.minimum.at(D, part, np.where(np.isfinite(d), d, 60))
     size, D, leaf = np.linalg.norm(hi - lo, axis=1), np.maximum(D, o["near"]), name in LEAFY
     e = np.clip(o["px"] * D, o["low"], o["high"])
-    e = np.maximum(e, np.minimum(size * .2, .05)) if leaf else np.minimum(e, np.maximum(size * o["small"], o["low"] * .5))
+    thin = M.thinness(P, J, part, n)
+    e = (np.maximum(e, np.minimum(size * .2, .05)) if leaf
+         else np.minimum(np.minimum(e, np.maximum(size * o["small"], o["low"] * .5)), np.maximum(thin * .3, .002)))
     stays = (size > np.maximum(o["drop"] * D, o["least"]))[part]
-    step = np.clip(np.ceil(np.log(e / o["low"]) / math.log(1.35) - 1e-6), 0, None).astype(int)[part]
-    thin, got = M.thinness(P, J, part, n), []
+    step = np.clip(np.ceil(np.log(e / o["low"]) / math.log(1.35) - 1e-6), -20, None).astype(int)[part]
+    got = []
     few = (np.bincount(part, minlength=n)[part] <= 4) if leaf else np.zeros(len(J), bool)
     if (few & stays).any():
         got.append((P, U, J[few & stays]))
     for s in np.unique(step[stays & ~few]):
         err = float(o["low"] * 1.35 ** s)
         q = stays & ~few & (step == s)
-        f = q & (thin[part] > 3 * err) & (not leaf)
+        f = q & (thin[part] > 2.2 * err) & (not leaf)
         if f.any():
             W, uv, F, c, bad = M.by_shape(P, U, J[f], part[f], err)
+            bad = [] if name in GRAIN else bad
             ok = ~np.isin(c, bad)
+            ok[ok] = M.still_seen(W, F[ok], c[ok], P, J[f], part[f], np.isfinite(d[f]), err, n)
             F, uv = F[ok], uv[ok]
             got.append((W[F.ravel()], uv.reshape(-1, 2).astype("f4"), np.arange(len(F) * 3).reshape(-1, 3)))
             q &= ~f | np.isin(part, bad)
         if q.any():
-            got.append((P, U, M.simplify(P, U, J[q], err)))
+            F = M.simplify(P, U, J[q], err)
+            if len(F) and not leaf:
+                own = np.zeros(len(P), int)
+                own[J[q].ravel()] = np.repeat(part[q], 3)
+                F = F[M.still_seen(P, F, own[F[:, 0]], P, J[q], part[q], np.isfinite(d[q]), err, n)]
+            got.append((P, U, F))
     got = [x for x in got if len(x[2])]
     if not got:
         return P, U, J[:0]
@@ -270,23 +304,28 @@ def cut(P, U, J, d, name: str, o: dict):
 
 
 def join(work) -> tuple[dict, Counter]:
-    """One square: {texture: (donor model, donor shape, P, U, N, I)} about its own middle, and triangles by model."""
+    """One square: {texture: (donor "model|shape", P, U, N, I)} about its own middle, and triangles by model."""
     copies, mid, o = work
     out, by = defaultdict(list), Counter()
     for name, f, p, R, d in copies:
         z, q, scale = np.load(f), 0, np.linalg.norm(R[0])
         for i, t in enumerate(map(str, z["tex"])):
-            J = z[f"J{i}"]
-            P, U, J = cut(z[f"P{i}"] * scale, z[f"U{i}"], J, d[q:(q := q + len(J))], Path(t).stem, o)
+            J, name_ = z[f"J{i}"], Path(t).stem
+            see = d[q:(q := q + len(J))]
+            if z["flat"][i]:
+                see = np.full(len(J), 60., "f4")
+            elif name_ in TILES and z["flat"].any():       # single tiles only where a walker can tell; else the flat roof
+                see = np.where(see < 60, see, np.inf)
+            P, U, J = cut(z[f"P{i}"] * scale, z[f"U{i}"], J, see, name_, o)
             if len(J):
                 P, U, N, I = M.finish(P / scale, U, J)
-                out[t].append(((name, int(z["donor"][i])), (P @ R.T + p - mid).astype("f4"), U,
+                out[t].append((str(z["donor"][i]), (P @ R.T + p - mid).astype("f4"), U,
                                (N @ R.T / scale).astype("f4"), I))
                 by[name] += len(I)
     done = {}
     for t, v in out.items():
         at = np.cumsum([0] + [len(x[1]) for x in v[:-1]])
-        done[t] = (*v[0][0], *(np.concatenate([x[k] for x in v]) for k in (1, 2, 3)), np.concatenate([x[4] + a for x, a in zip(v, at)]))
+        done[t] = (next((x[0] for x in v if x[0]), ""), *(np.concatenate([x[k] for x in v]) for k in (1, 2, 3)), np.concatenate([x[4] + a for x, a in zip(v, at)]))
     return done, by
 
 
@@ -302,51 +341,60 @@ def model_file(row: dict, table: dict) -> Path:
     return DERIVED / f"argonia-{t['namespace']}" / "meshes" / t["model"].removeprefix("meshes/")
 
 
-def make(places: list[str], o: dict, jobs: int = 3) -> tuple[dict, np.ndarray]:
+def origin(place: str) -> np.ndarray:
+    """The corner of the squares nearest the place's pin, in metres: fixed while the pin is."""
+    pin = next(r for r in map(json.loads, (ROOT / "newworld/story/data/db/place.jsonl").read_text().splitlines())
+               if r.get("id") == place)
+    return np.array([round(pin["world_x"] / UNITS / B.SQUARE) * B.SQUARE, round(pin["world_y"] / UNITS / B.SQUARE) * B.SQUARE, 0.])
+
+
+def make(places: list[str], o: dict, jobs: int = 3, plugin: Path | None = None,
+         only: set | None = None) -> tuple[dict, np.ndarray]:
     """{(place, square): (middle, {texture: ...}, [rows])}, the origin all is about (metres)"""
     t0, table = time.time(), load()
     rows = [(p, r, model_file(r, table)) for p in places for r in rows_of(p)]
-    pin = next(r for r in map(json.loads, (ROOT / "newworld/story/data/db/place.jsonl").read_text().splitlines())
-               if r.get("id") == places[0])
-    org = np.array([round(pin["world_x"] / UNITS / B.SQUARE) * B.SQUARE, round(pin["world_y"] / UNITS / B.SQUARE) * B.SQUARE, 0.])
+    org = origin(places[0])
     with ProcessPoolExecutor(jobs) as pool:
         A = dict(pool.map(once, sorted({f for *_, f in rows}), chunksize=4))
-        geo = {n: np.concatenate([z[f"P{i}"][z[f"J{i}"]] for i in range(len(z["tex"]))]) for n, f in A.items() for z in [np.load(f)]}
-        leafy = {n: np.concatenate([np.full(len(z[f"J{i}"]), Path(str(t)).stem in LEAFY) for i, t in enumerate(z["tex"])])
-                 for n, f in A.items() for z in [np.load(f)]}
+        geo = {n: faces(f)[0] for n, f in A.items()}
         at = [(np.array(r["pos"]) / UNITS - org, turn(*r["rot"]) * r["scale"]) for _, r, _ in rows]
         box = np.array([[(x := geo[f.name] @ R.T + p).min((0, 1)), x.max((0, 1))] for (*_, f), (p, R) in zip(rows, at)])
         print(f"{len(rows)} pieces, {sum(len(geo[f.name]) for *_, f in rows):,} triangles after the first cut, {time.time() - t0:.0f}s", flush=True)
-        E, D = eyes(places, org), {}
+        E, D = eyes(places, org, plugin), {}
         tiles = defaultdict(list)
         for i, (p, _) in enumerate(at):
             tiles[tuple((p[:2] // TILE).astype(int))].append(i)
+        later = []
         for tile, mine in sorted(tiles.items()):
             lo, hi = np.array(tile) * TILE - ROUND, (np.array(tile) + 1) * TILE + ROUND
-            also = [i for i in range(len(rows)) if i not in set(mine) and (box[i, 0, :2] < hi).all() and (box[i, 1, :2] > lo).all()]
-            use = mine + also
-            f = CACHE / "seen-{}.npy".format(short("s1", E[((E[:, :2] > lo) & (E[:, :2] < hi)).all(1)].round(1).tobytes(),
-                                                   *((A[rows[i][2].name].name, at[i][0].round(3).tobytes(), at[i][1].round(4).tobytes()) for i in use)))
-            size = [len(geo[rows[i][2].name]) for i in use]
+            own = set(mine)
+            use = mine + [i for i in range(len(rows)) if i not in own and (box[i, 0, :2] < hi).all() and (box[i, 1, :2] > lo).all()]
+            near = E[((E[:, :2] > lo) & (E[:, :2] < hi)).all(1)]
+            f = CACHE / "seen-{}.npy".format(short("s2", near.round(1).tobytes(), *(
+                (A[rows[i][2].name].name, at[i][0].round(3).tobytes(), at[i][1].round(4).tobytes()) for i in use)))
             if not f.exists():
-                T = np.concatenate([(geo[rows[i][2].name] @ at[i][1].T + at[i][0]).astype("f4") for i in use])
-                L = np.concatenate([leafy[rows[i][2].name] for i in use])
-                np.save(f, seen(T, np.arange(sum(size[:len(mine)])), L, E))
+                later.append((f, len(mine), [(A[rows[i][2].name], *at[i]) for i in use], near))
+            D[tile] = (f, mine)
+        print(f"{len(tiles)} tiles, {len(later)} to be looked at again", flush=True)
+        for _ in pool.map(look, later):
+            pass
+        for f, mine in list(D.values()):
             d, q = np.load(f), 0
-            for i, n in zip(mine, size):
+            for i in mine:
+                n = len(geo[rows[i][2].name])
                 D[i], q = d[q:q + n], q + n
         print(f"seen from {len(E):,} eyes, {len(tiles)} tiles, {time.time() - t0:.0f}s", flush=True)
         squares = defaultdict(list)
         for i, (p, r, f) in enumerate(rows):
             squares[p, tuple((at[i][0][:2] // B.SQUARE).astype(int))].append(i)
-        keys = sorted(squares)
+        keys = sorted(k for k in squares if not only or f"{k[1][0]}_{k[1][1]}" in only)
         mids = [np.array([(k[1][0] + .5) * B.SQUARE, (k[1][1] + .5) * B.SQUARE, 0]) for k in keys]
         work = [([(rows[i][2].name, A[rows[i][2].name], *at[i], D[i]) for i in squares[k]], m, o) for k, m in zip(keys, mids)]
         out, by = {}, Counter()
         for k, m, (g, c) in zip(keys, mids, pool.map(join, work, chunksize=2)):
             out[k] = (m, g, [rows[i][1] for i in squares[k]])
             by += c
-    tris = sum(len(x[5]) for _, g, _ in out.values() for x in g.values())
+    tris = sum(len(x[4]) for _, g, _ in out.values() for x in g.values())
     print(f"{len(out)} blocks, {tris:,} triangles, {sum(len(g) for _, g, _ in out.values()):,} draws, {time.time() - t0:.0f}s")
     print("most:", ", ".join(f"{n.removesuffix('.nif')} {c:,}" for n, c in by.most_common(12)))
     return out, org
@@ -356,6 +404,7 @@ def write(places: list[str], got: dict, org, jobs: int = 3) -> None:
     """The game models and each place's kit_blocks.json."""
     from tools.kits.economy import nifs
     table, models, solids, lists = load(), [], {}, {p: [] for p in places}
+    donors = {t: g[0] for _, groups, _ in got.values() for t, g in groups.items() if g[0]}
     for (place, sq), (mid, groups, rows) in got.items():
         t = table[rows[0]["base"]]
         folder, home = t["model"].rpartition("/")[0], DERIVED / f"argonia-{t['namespace']}" / "meshes"
@@ -363,8 +412,8 @@ def write(places: list[str], got: dict, org, jobs: int = 3) -> None:
             continue
         name = f"{sq[0]}_{sq[1]}"
         model = f"{folder}/blocks/{place}_{name.replace('-', 'm')}.nif"
-        P = np.concatenate([g[2] for g in groups.values()]) * UNITS
-        models.append(dict(path=home / model, name=f"{place}_{name}", groups=[(home / folder / g[0], *g[1:]) for g in groups.values()]))
+        P = np.concatenate([g[1] for g in groups.values()]) * UNITS
+        models.append(dict(path=home / model, name=f"{place}_{name}", groups=[(home / folder / (d := (g[0] or donors[t]).split("|"))[0], int(d[1]), *g[1:]) for t, g in groups.items()]))
         for r in rows:
             m = table[r["base"]]["model"].removeprefix("meshes/")
             solids[m] = (home / m, home / B.solid_model(m))
@@ -386,8 +435,8 @@ def leave(got: dict, org, out: Path) -> None:
     for (place, sq), (mid, groups, rows) in got.items():
         name = f"{place}_{sq[0]}_{sq[1]}"
         np.savez(out / f"{name}.npz", tex=np.array(list(groups)),
-                 **{f"{k}{i}": x for i, g in enumerate(groups.values()) for k, x in zip("PUNI", g[2:])})
-        listed[name] = [(mid + org).tolist(), sum(len(g[5]) for g in groups.values()), len(groups), len(rows)]
+                 **{f"{k}{i}": x for i, g in enumerate(groups.values()) for k, x in zip("PUNI", g[1:])})
+        listed[name] = [(mid + org).tolist(), sum(len(g[4]) for g in groups.values()), len(groups), len(rows)]
     (out / "blocks.json").write_text(json.dumps(listed))
 
 
@@ -397,10 +446,15 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--write", action="store_true")
     a.add_argument("--out", type=Path)
     a.add_argument("--set", nargs="*", default=[], help="name=value of " + ", ".join(SET))
+    a.add_argument("--navmesh", type=Path, help="a built places plugin that holds these places (else the main tree's)")
+    a.add_argument("--only", help="only these squares, by name (2_-3,...): a quick trial, never with --write")
     a.add_argument("--jobs", type=int, default=3)
     q = a.parse_args(argv)
+    if q.only and q.write:
+        a.error("--write takes the whole place")
     places = q.places.split(",")
-    got, org = make(places, SET | {k: float(v) for k, _, v in (s.partition("=") for s in q.set)}, q.jobs)
+    got, org = make(places, SET | {k: float(v) for k, _, v in (s.partition("=") for s in q.set)}, q.jobs, q.navmesh,
+                    set(q.only.split(",")) if q.only else None)
     if q.out:
         leave(got, org, q.out)
     if q.write:

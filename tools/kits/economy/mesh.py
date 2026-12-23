@@ -198,6 +198,29 @@ def by_shape(P, U, J, part, error: float):
     return W, uv, K, c, np.unique(c[~ok | (off > .03)])
 
 
+@njit(cache=True)
+def _still_seen(A, n, part, C, m, start, tol):
+    out = np.zeros(len(A), np.bool_)
+    for k in range(len(A)):
+        for q in range(start[part[k]], start[part[k] + 1]):
+            if n[k, 0] * m[q, 0] + n[k, 1] * m[q, 1] + n[k, 2] * m[q, 2] < .6:
+                continue
+            if abs((C[q, 0] - A[k, 0]) * n[k, 0] + (C[q, 1] - A[k, 1]) * n[k, 1] + (C[q, 2] - A[k, 2]) * n[k, 2]) < tol:
+                out[k] = True
+                break
+    return out
+
+
+def still_seen(W, F, part_new, P, J, part, lit, error: float, n: int):
+    """Of new faces, those that lie along an old face of the same part that something sees: the back of a stone goes once
+    the stone is a plain block."""
+    J, part = J[lit], part[lit]
+    o = np.argsort(part, kind="stable")
+    J, part = J[o], part[o]
+    return _still_seen(W[F].astype(float).mean(1), face(W, F)[0], part_new.astype(np.int64), P[J].astype(float).mean(1), face(P, J)[0],
+                       np.searchsorted(part, np.arange(n + 1)), 2 * error + .01)
+
+
 def thinness(P, J, part, n: int):
     """Each part's least thickness: a cloth or a sheet is never cut by shape, which would eat its edge."""
     o = np.argsort(part, kind="stable")
