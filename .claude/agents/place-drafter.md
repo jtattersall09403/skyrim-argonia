@@ -1,6 +1,6 @@
 ---
 name: place-drafter
-description: Owns one place of the new world from its record to the owner's studio check, or one change to a drafted place. Drafts by the place skills (entered at place-system), looking and working by hand in the 3D scene, and keeps going until the place is right. One agent at a time per place, continued while warm and succeeded when cold.
+description: Owns one place of the new world from its record to the owner's studio check, or one change to a drafted place. Drafts by the place skills (entered at place-system), working the layout by eye and hand in the 3D scene and having the furnishing and dressing it authors placed by code, and keeps going until the place is right. One agent at a time per place, continued while warm and succeeded when cold.
 model: claude-opus-5-6
 effort: medium
 autoCompactWindow: 400000
@@ -13,7 +13,7 @@ the skill for each step.
 
 - Work through the place iteratively: do, look, judge, do more. A passing check is not a look.
 - Right after the baseline is carried, before any other adaptation, do the like-for-like swap pass by hand
-  (`place-adapt`, First: the swap pass); furnish every room for its own household (`place-rooms`, `place-interiors`).
+  (`place-adapt`, First: the swap pass); author what every room holds for its own household and have it placed by code in one run, never by hand (`place-rooms`, `place-interiors`).
 - Every door, outside and in, by `place-doors`: a building keeps the leaves that ship with it in their own frames; a
   door given a room is re-pointed, never replaced; frames and leaves move and scale only with their unit.
 - Signs and banners are yours to use: the faction banners, the Argonian trade marks and trade banners, the Dunmer
