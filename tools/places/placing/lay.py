@@ -18,6 +18,7 @@ from .body import Body
 
 CELL = 0.01
 TOUCH = 0.006        # heights this near are touching
+LOW = 0.012          # what is this near a thing's lowest point is its low side
 RIM = 0.012          # how far a thing stays from a board's edge
 
 
@@ -66,18 +67,26 @@ class Ground:
         self.z = z
         self.roof = math.inf if not math.isfinite(head) else z + head
         top = float(body.hi[2]) + 0.05 if not math.isfinite(head) else self.roof - 0.005
-        t, _, nn = body.rays().cast(np.column_stack((xy, np.full(len(xy), top))), (0.0, 0.0, -1.0), 1e3)
-        h = np.where(np.isfinite(t), top - t, -np.inf)
-        if z is not None:            # a board: what is under it is no part of it
-            h = np.where(h < z - 0.03, -np.inf, h)
-        h = h.reshape(n)
-        if math.isfinite(self.roof):   # a post or a cheek standing through the board: its skin, for a ray let down
-            from .geom import in_parts   # inside it meets nothing
+        ceil = np.full(tuple(n), self.roof)       # what hangs or reaches over each cell: a hook, a rail, a brace
+        post = np.zeros(tuple(n), bool)
+        if math.isfinite(self.roof):
+            from .geom import in_parts
             q = np.concatenate([p.reshape(-1, 3) for _, p in in_parts(body.tris, step=CELL / 2)])
             q = q[(q[:, 2] > z + 0.02) & (q[:, 2] < self.roof - 0.02)]
             ij = np.floor(q[:, :2] / CELL).astype(int) - self.lo
-            ij = ij[((ij >= 0) & (ij < n)).all(1)]
-            h[ij[:, 0], ij[:, 1]] = self.roof
+            ok = ((ij >= 0) & (ij < n)).all(1)
+            np.minimum.at(ceil, tuple(ij[ok].T), q[ok, 2])
+            post = ceil < z + 0.06        # it stands on the board: its skin, for a ray let down inside it meets nothing
+            from scipy import ndimage
+            ceil = np.where(post, ceil, ndimage.minimum_filter(np.where(post, np.inf, ceil), 3))      # a thin brace misses a cell here and there
+        start = np.where(post, top, np.minimum(ceil - 0.005, top)).ravel()
+        t, _, nn = body.rays().cast(np.column_stack((xy, start)), (0.0, 0.0, -1.0), 1e3)
+        h = np.where(np.isfinite(t), start - t, -np.inf)
+        if z is not None:            # a board: what is under it is no part of it
+            h = np.where(h < z - 0.03, -np.inf, h)
+        h = h.reshape(n)
+        h[post] = self.roof
+        self.ceil = ceil
         # a post, a rim or a back is kept a finger's breadth off: what stands well over a cell bars its neighbours too
         from scipy import ndimage
         tall = ndimage.maximum_filter(h, 3)
@@ -95,11 +104,11 @@ class Ground:
         H = self.h[o[0]:e[0], o[1]:e[1]]
         gap = np.where(f.mask, H - f.under, -np.inf)
         z = float(gap.max())
-        if not math.isfinite(z) or z + float(f.over[f.mask].max()) > self.roof:
+        if not math.isfinite(z) or (z + f.over[f.mask] > self.ceil[o[0]:e[0], o[1]:e[1]][f.mask]).any():
             return None
-        near = f.mask & (gap >= z - TOUCH)
-        foot = f.mask & (f.under <= f.under[f.mask].min() + 0.012)
-        share = float((near & foot).sum() / max(foot.sum(), 1))
+        near = f.mask & (gap >= z - LOW)          # a round fish touches with its belly and is borne all the same
+        foot = f.mask & (f.under <= f.under[f.mask].min() + LOW)
+        share = float((foot & (gap >= z - LOW - TOUCH)).sum() / max(foot.sum(), 1))
         ij = np.argwhere(near)
         return z, share, _within(f.mid, ij)
 

@@ -25,6 +25,7 @@ from .space import HEADWAY, WAY
 
 STEP = 0.15          # how far apart the places along a wall are scored
 GRID = 0.2           # and over a floor
+WIDE = 40.0          # a floor bigger than this (m2) is asked at wider steps, so that time does not grow with area
 ROUND = 0.75         # the room to work or pass that is wanted round a thing standing free
 APART = 0.45         # two places nearer than this are one place asked about twice: the second waits its turn
 NUDGE = (0.1, 0.2, 0.3)     # how far a bed may stand off the kit's own place for one
@@ -216,10 +217,11 @@ def candidates(placer, t, ctx, number) -> list:
                     up, _p, _n = space.fab_rays.cast(np.column_stack((space.survey.centre(sf.ij), sf.zs + 1.7)), (0.0, 0.0, 1.0), 6.0)
                     foot = np.full(m.shape, np.inf)
                     foot[ij[:, 0], ij[:, 1]] = up + 1.7 - _h
-                step = max(1, round(GRID / 0.05))
+                step = max(1, round(min(0.5, GRID * max(1.0, (sf.area / WIDE) ** 0.5)) / 0.05))     # a yard is not asked every hand's width
                 pick = ((sf.ij % step) == 0).all(1) & sf.stood
                 long_x = np.ptp(sf.ij[:, 0]) >= np.ptp(sf.ij[:, 1])
                 turns = (0, 90, 180, 270) if t.users or t.raw.get("front") else (0, 90)
+                square = getattr(space, "square_to", None)       # outdoors: the line a thing there is set square to
                 for c, g, z in zip(space.survey.centre(sf.ij[pick]), ij[pick], sf.zs[pick]):
                     room = float(far[g[0], g[1]])
                     pull = _pull(wants, c, v) - 1.2 * i - (0 if t.body.flat else 0.5 * _way(space, c, v))
@@ -233,9 +235,14 @@ def candidates(placer, t, ctx, number) -> list:
                         continue
                     if room < min(w, d) / 2:
                         continue
+                    line = square(c) if square else 0.0
                     for yaw in turns:
                         along = (yaw % 180 == 0) == long_x if w >= d else (yaw % 180 == 0) != long_x
                         e = np.array([w, d] if yaw % 180 == 0 else [d, w]) / 2 - 0.02
+                        if line:
+                            yaw += line
+                            cs, sn = abs(np.cos(np.radians(yaw))), abs(np.sin(np.radians(yaw)))
+                            e = np.array([w * cs + d * sn, w * sn + d * cs]) / 2 - 0.02
                         if not t.body.flat and ((held[:, 0] < c[0] + e[0]) & (held[:, 2] > c[0] - e[0])
                                                 & (held[:, 1] < c[1] + e[1]) & (held[:, 3] > c[1] - e[1])).any():
                             continue
@@ -252,8 +259,16 @@ def candidates(placer, t, ctx, number) -> list:
                                     ([float(c[0]), float(c[1]), float(z)], float(yaw))))
     out.sort(key=lambda r: -r[0])
     first, rest, seen = [], [], []
+    clear = getattr(space, "clear_of", None) if not t.body.flat else None      # outdoors: the ground kept free, known cell by cell
     for r in out:
         how, w_ = r[1], r[2]
+        if clear and how in ("wall", "free") and as_ != "hung":
+            f = w_[0]
+            why = clear(t.body, *((np.asarray(f.a) + np.asarray(f.tan) * w_[1] + np.asarray(f.into) * (d / 2 + 0.02),
+                                   np.degrees(np.arctan2(f.into[1], f.into[0])) + 90.0) if how == "wall" else (f[:2], w_[1])))
+            if why:
+                placer._why(t, f"it would stand {why}")
+                continue
         at = np.array([*(np.asarray(w_[0].a) + np.asarray(w_[0].tan) * w_[1]), w_[0].floor] if how == "wall" else w_[0][:3])
         turn = np.arctan2(w_[0].into[1], w_[0].into[0]) if how == "wall" else np.radians(w_[1]) if how == "free" else 0.0
         key = np.r_[at, np.cos(turn), np.sin(turn)]

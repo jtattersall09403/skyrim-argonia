@@ -886,3 +886,6 @@ CORDS = tuple(range(25, 401, 25))      # what a lantern or a bunch hangs on wher
 for _cm in CORDS:
     piece(f"a plain hanging cord, {_cm} cm", kind="ware",
           why="the held lanterns hang on chains of one length each, made for one ceiling, and a high roof leaves them out of reach")(_cord(_cm))
+
+
+from . import market  # noqa: E402,F401  (its pieces register themselves)

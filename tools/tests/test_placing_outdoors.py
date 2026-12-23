@@ -1,0 +1,188 @@
+"""Open ground read and proved, on a made-up court (run in the kit's interpreter:
+`<kit>/.venv/bin/python -m unittest tools.tests.test_placing_outdoors`; skipped where Embree is not)."""
+import json
+import math
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+try:
+    import embreex  # noqa: F401
+    import shapely  # noqa: F401
+    HAVE = True
+except ImportError:
+    HAVE = False
+
+from tools.tests.test_placing_assets import box
+
+
+def court(fall=0.0):
+    """A court twelve metres by eight, its ways in at the west and the east end, falling to the east."""
+    from tools.places.placing import outdoors, scene
+    from tools.places.placing.space import Space
+    a, b, c, d = [(-6, -4, 0), (6, -4, -12 * fall), (6, 4, -12 * fall), (-6, 4, 0)]
+    sc = scene.synthetic(np.array([[a, b, c], [a, c, d]], "f"), marks={"arrival": [-5.0, 0.0, 0.0]})
+    sc.features = {"way in": [[-5.5, 0.0, 0.0], [5.5, 0.0, -11.5 * fall]]}
+    sp = Space(sc)
+    g = sp.ground = outdoors.Ground((-6.0, -4.0), (240, 160), 0.05)
+    g.kind[:] = outdoors.BED
+    x = -6.0 + (np.arange(240) + 0.5) * 0.05
+    g.z[:] = (-(x + 6.0) * fall)[:, None]
+    sp.walked = np.ones(g.kind.shape, bool)
+    return sp
+
+
+def stood(w, d, h, at, yaw=0.0, name="it"):
+    from tools.places.placing.body import Body, Posed
+    return Posed(Body.measure(name, box((-w / 2, -d / 2, 0.0), (w / 2, d / 2, h))), (*at, 0.0), yaw, name)
+
+
+@unittest.skipUnless(HAVE, "run in the kit's interpreter")
+class Ways(unittest.TestCase):
+    def test_every_way_stays_open_past_a_stall(self):
+        from tools.places.placing import outdoors
+        got = outdoors.walk_proof(court(), {"stall": stood(3.0, 1.2, 1.1, (0.0, 2.5))})
+        self.assertEqual(got["status"], "every way stays open")
+        self.assertEqual(got["joined"], 1)
+
+    def test_a_row_across_the_court_is_caught_and_the_thing_named(self):
+        from tools.places.placing import outdoors
+        row = {"stall": stood(1.0, 7.8, 1.1, (0.0, 0.0)), "barrel": stood(0.6, 0.6, 1.0, (3.0, 3.0))}
+        got = outdoors.walk_proof(court(), row)
+        self.assertEqual(got["status"], "review")
+        self.assertEqual(list(got["cut_by"]), ["stall"])
+
+    def test_a_way_made_too_narrow_for_two_is_a_way_lost(self):
+        from tools.places.placing import outdoors
+        got = outdoors.walk_proof(court(), {"stall": stood(1.0, 7.0, 1.1, (0.0, 0.5))})       # 1.0 m is left
+        self.assertEqual(got["status"], "review")
+
+    def test_the_same_is_refused_before_it_is_placed(self):
+        from tools.places.placing import outdoors
+        shuts = outdoors._shuts(court())
+        self.assertIsNone(shuts([stood(3.0, 1.2, 1.1, (0.0, 2.5))]))
+        self.assertIn("way in 2 from way in 1", shuts([stood(1.0, 7.8, 1.1, (0.0, 0.0))]))
+        self.assertIsNotNone(shuts([stood(1.0, 7.8, 1.1, (0.0, 0.0), yaw=30.0)]) or shuts([stood(1.0, 9.6, 1.1, (0.0, 0.0), yaw=30.0)]))
+
+    def test_a_mat_shuts_nothing(self):
+        from tools.places.placing import outdoors
+        self.assertEqual(outdoors.walk_proof(court(), {"mat": stood(1.5, 7.9, 0.01, (0.0, 0.0))})["status"], "every way stays open")
+
+
+@unittest.skipUnless(HAVE, "run in the kit's interpreter")
+class KeptGround(unittest.TestCase):
+    def test_the_real_outline_is_asked_not_its_box(self):
+        from tools.places.placing import outdoors
+        sp = court()
+        g = sp.ground
+        g.kind[200:, 120:] = outdoors.KEPT                                      # the north east corner, x over 4, y over 2
+        g.name[200:, 120:] = g.call("the walk to the well")
+        k = outdoors.KeptGround(g)
+        slant = stood(4.0, 0.3, 1.0, (3.0, 1.5), yaw=-45.0)                      # its box reaches the corner, itself never
+        self.assertFalse(k.holds_body(slant.body, slant.at, slant.yaw))
+        self.assertTrue(k.holds_body(slant.body, (4.5, 2.5, 0.0), 0.0))
+        self.assertEqual(k.words, "on the walk to the well")
+        self.assertTrue(k.holds_body(slant.body, (5.5, 0.0, 0.0), 0.0))          # and over the edge of the space
+
+    def test_what_hangs_over_kept_ground_is_not_on_it(self):
+        from tools.places.placing import outdoors
+        sp = court()
+        sp.ground.kind[:] = outdoors.KEPT
+        k = outdoors.KeptGround(sp.ground)
+        sign = stood(0.6, 0.1, 0.5, (0.0, 0.0))
+        self.assertFalse(k.holds_body(sign.body, (0.0, 0.0, 2.6), 0.0))
+        self.assertTrue(k.holds_body(sign.body, (0.0, 0.0, 0.0), 0.0))
+
+
+@unittest.skipUnless(HAVE, "run in the kit's interpreter")
+class Fall(unittest.TestCase):
+    def test_a_stall_settles_to_its_lowest_foot_on_the_kits_fall(self):
+        from tools.places.placing.body import Body, Posed
+        legs = [box((x, y, 0.0), (x + 0.1, y + 0.1, 0.8)) for x in (-1.5, 1.4) for y in (-0.6, 0.5)]
+        table = Posed(Body.measure("table", np.concatenate(legs + [box((-1.5, -0.6, 0.8), (1.5, 0.6, 0.85))])), (0.0, 0.0, 0.0), 0.0, "table")
+        sp = court(0.02)                                                     # six centimetres from foot to foot
+        self.assertIsNone(sp.rest(table, -0.12)[0])                          # a room's floor has no fall
+        sp.fall = 0.06
+        self.assertAlmostEqual(sp.rest(table, -0.12)[0], -0.15, delta=0.01)
+        sp.fall = 0.01
+        self.assertIsNone(sp.rest(table, -0.12)[0])                          # steeper than the ground is let be
+
+
+@unittest.skipUnless(HAVE, "run in the kit's interpreter")
+class Reading(unittest.TestCase):
+    def test_a_triangle_is_cut_to_the_box_and_keeps_its_plane(self):
+        from tools.places.placing import outdoors
+        t = np.array([[(-10, -10, 0), (10, -10, 0), (0, 10, 5)]], float)
+        cut, own = outdoors.clip(t, np.array([7]), np.array([-1.0, -1.0, -9.0]), np.array([1.0, 1.0, 9.0]))
+        self.assertTrue((np.abs(cut[:, :, :2]) <= 1 + 1e-9).all())
+        self.assertTrue(np.allclose(cut[:, :, 2], (cut[:, :, 1] + 10) / 4))
+        self.assertEqual(set(own.tolist()), {7})
+        area = np.linalg.norm(np.cross(cut[:, 1] - cut[:, 0], cut[:, 2] - cut[:, 0]), axis=1).sum() / 2
+        self.assertAlmostEqual(area, 4 * math.sqrt(1 + 1 / 16), places=6)
+
+    def test_a_stall_sells_its_own_sellers_stock(self):
+        from tools.places.placing import outdoors
+        rows = [json.loads(x) for x in (Path(__file__).parents[2] / "newworld/story/data/db/trader_item.jsonl").read_text().splitlines() if x]
+        who = rows[0]["person_id"]
+        got = outdoors.with_stock({"things": [{"set": "fish stall", "holder": who}, "hand cart"]}, "p")["things"]
+        self.assertEqual(got[0]["cast"]["stock"], [r["item_id"] for r in rows if r["person_id"] == who])
+        self.assertEqual(got[1], "hand cart")
+        with self.assertRaises(SystemExit):
+            outdoors.with_stock({"things": [{"set": "fish stall", "holder": "nobody"}]}, "p")
+
+
+class Written(unittest.TestCase):
+    def test_a_space_file_gives_no_place(self):
+        for f in (Path(__file__).parents[2] / "newworld/places").glob("*/outdoors/*.json"):
+            for t in json.loads(f.read_text())["things"]:
+                self.assertFalse(set(t) & {"at", "from", "yaw", "position", "d", "turn"} if isinstance(t, dict) else None, f"{f.name}: {t}")
+
+
+@unittest.skipUnless(HAVE, "run in the kit's interpreter")
+class Stalls(unittest.TestCase):
+    """A counter under a pitched cloth, with a rail of hooks over it."""
+    def booth(self):
+        from tools.places.placing.body import Body
+        a, b, c, d = [(-1.2, -1.0, 2.1), (1.2, -1.0, 2.1), (1.2, 1.0, 2.8), (-1.2, 1.0, 2.8)]
+        cloth = np.array([[a, b, c], [a, c, d]], float)
+        return Body.measure("booth", np.concatenate((box((-1.2, -0.6, 0.0), (1.2, 0.1, 0.8)), cloth, box((-0.3, -0.3, 2.0), (-0.28, -0.28, 2.06)))))
+
+    def test_a_pitched_cloth_is_no_top_and_the_counter_under_it_is(self):
+        from tools.places.placing import lay
+        self.assertEqual([round(float(g.z), 2) for g in lay.boards(self.booth())], [0.8])
+
+    def test_a_hook_over_a_counter_does_not_shut_it(self):
+        from tools.places.placing import lay
+        from tools.places.placing.body import Body
+        g = lay.boards(self.booth())[0]
+        self.assertIsNotNone(lay.one(g, Body.measure("tray", box((-0.3, -0.2, 0.0), (0.3, 0.2, 0.1))), (-0.3, -0.28), 0.0))
+
+    def test_a_round_fish_is_borne(self):
+        from tools.places.placing import lay
+        from tools.places.placing.body import Body
+        t = np.linspace(0, 2 * math.pi, 25)
+        y, z = 0.05 * np.cos(t), 0.05 + 0.05 * np.sin(t)
+        q = [[(x0, y[i], z[i]), (x1, y[i], z[i]), (x1, y[i + 1], z[i + 1])] for i in range(24) for x0, x1 in ((-0.3, 0.3), (0.3, -0.3))]
+        self.assertIsNotNone(lay.one(lay.boards(self.booth())[0], Body.measure("fish", np.array(q)), (0.4, -0.25), 0.0))
+
+    def test_a_yard_stops_at_the_street_and_goes_on_behind(self):
+        import shapely as sh
+        from tools.places.placing import outdoors
+        got = outdoors.yard(sh.box(-5, -2, 5, 0), [[(-3, 2, 0), (3, 2, 0)]])
+        self.assertLess(got.bounds[3], 2.0)
+        self.assertLess(got.bounds[1], -6.0)
+
+    def test_pitches_turn_to_the_street_with_their_sellers_behind(self):
+        from types import SimpleNamespace
+
+        import shapely as sh
+        from tools.places.placing import outdoors
+        r = dict(kind="object", role="stall", position=[0.0, 0.0, 0.0, 0.0], access=[0.0, 1.0, 0.0])      # it looks to -y
+        outdoors._face_street(SimpleNamespace(site=SimpleNamespace(kept=[("road/a", sh.LineString([(-9, 5), (9, 5)]), 0.1)]), programme=dict(reserves=[r])))
+        self.assertAlmostEqual(r["position"][3], math.pi)
+        self.assertEqual(r["access"][1], -1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()

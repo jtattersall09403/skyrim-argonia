@@ -1,0 +1,609 @@
+{
+ "source": "Skyrim.esm",
+ "unit": "metres",
+ "stalls": [
+  {
+   "city": "Windhelm",
+   "stall": "WHMarketStall01",
+   "long": 3.05,
+   "deep": 1.84,
+   "long_side": "x",
+   "clear": {
+    "+x": 8.02,
+    "-x": 6.22,
+    "+y": 2.39,
+    "-y": 12.0
+   },
+   "next_stall": 1.53,
+   "roofed": 0.95,
+   "goods": {
+    "hung": 8,
+    "counter": 15
+   },
+   "beside": {
+    "+x": 1,
+    "under": 3,
+    "-y": 1
+   },
+   "kinds": {
+    "DeadSalmon": 5,
+    "FoodBeef": 2,
+    "FoodHorseMeat": 2,
+    "HangingRabbit": 2,
+    "FoodGoatMeat": 2,
+    "FoodHorkerMeat": 2,
+    "FoodDogMeat": 2,
+    "FoodMead": 1
+   }
+  },
+  {
+   "city": "Windhelm",
+   "stall": "WHMarketStall01",
+   "long": 3.0,
+   "deep": 1.98,
+   "long_side": "x",
+   "clear": {
+    "+x": 5.11,
+    "-x": 2.66,
+    "+y": 3.24,
+    "-y": 11.12
+   },
+   "next_stall": 0.64,
+   "roofed": 0.96,
+   "goods": {
+    "counter": 10,
+    "hung": 5
+   },
+   "beside": {
+    "+y": 1
+   },
+   "kinds": {
+    "IronDagger": 2,
+    "IronGreatsword": 2,
+    "IronSword": 1,
+    "SteelWarAxe": 1,
+    "ArmorSteelGauntletsA": 1,
+    "ArmorIronHelmet": 1,
+    "ArmorHideHelmet": 1,
+    "ArmorSteelHelmetA": 1
+   }
+  },
+  {
+   "city": "Windhelm",
+   "stall": "WHMarketStall01",
+   "long": 2.96,
+   "deep": 1.92,
+   "long_side": "x",
+   "clear": {
+    "+x": 4.94,
+    "-x": 7.83,
+    "+y": 2.05,
+    "-y": 12.0
+   },
+   "next_stall": 0.4,
+   "roofed": 0.95,
+   "goods": {
+    "counter": 27
+   },
+   "beside": {
+    "under": 6,
+    "-x": 11,
+    "+y": 4
+   },
+   "kinds": {
+    "FoodCarrot": 6,
+    "FoodBread01A": 4,
+    "FoodBread01B": 3,
+    "MiscSack02SmallFlat": 3,
+    "FoodCheeseWedge": 2,
+    "FoodCheeseWheel01A": 1,
+    "FoodCheeseWheel02A": 1,
+    "FoodGourd": 1
+   }
+  },
+  {
+   "city": "Windhelm",
+   "stall": "WHMarketStall02",
+   "long": 2.24,
+   "deep": 1.92,
+   "long_side": "x",
+   "clear": {
+    "+x": 8.3,
+    "-x": 5.19,
+    "+y": 2.94,
+    "-y": 12.0
+   },
+   "next_stall": 0.4,
+   "roofed": 0.97,
+   "goods": {
+    "counter": 27
+   },
+   "beside": {
+    "under": 11,
+    "+y": 3,
+    "+x": 3,
+    "-y": 1
+   },
+   "kinds": {
+    "FoodTomato": 7,
+    "FoodApple": 6,
+    "Garlic": 5,
+    "FoodLeek": 4,
+    "FoodPotato": 4,
+    "FoodCabbage": 1
+   }
+  },
+  {
+   "city": "Windhelm",
+   "stall": "WHMarketStall02",
+   "long": 2.24,
+   "deep": 1.92,
+   "long_side": "x",
+   "clear": {
+    "+x": 8.43,
+    "-x": 12.0,
+    "+y": 0.49,
+    "-y": 12.0
+   },
+   "next_stall": 0.64,
+   "roofed": 1.0,
+   "goods": {
+    "hung": 1,
+    "counter": 4
+   },
+   "beside": {
+    "-x": 3,
+    "+y": 1
+   },
+   "kinds": {
+    "ArmorSteelShield": 1,
+    "ArmorIronCuirass": 1,
+    "ArmorIronBandedShield": 1,
+    "HuntingBow": 1,
+    "ArmorIronShield": 1
+   }
+  },
+  {
+   "city": "Riften",
+   "stall": "RTMarketStall01",
+   "long": 2.09,
+   "deep": 1.41,
+   "long_side": "x",
+   "clear": {
+    "+x": 9.85,
+    "-x": 12.0,
+    "+y": 3.66,
+    "-y": 1.62
+   },
+   "next_stall": 6.88,
+   "roofed": 0.9,
+   "goods": {
+    "counter": 3
+   },
+   "beside": {
+    "+x": 4,
+    "under": 1,
+    "-x": 1,
+    "+y": 1
+   },
+   "kinds": {
+    "FoodWineAlto": 1,
+    "FoodWineBottle02A": 1,
+    "FoodWineBottle": 1
+   }
+  },
+  {
+   "city": "Riften",
+   "stall": "RTMarketStall01",
+   "long": 2.09,
+   "deep": 1.41,
+   "long_side": "x",
+   "clear": {
+    "+x": 12.0,
+    "-x": 12.0,
+    "+y": 3.47,
+    "-y": 1.81
+   },
+   "next_stall": 6.88,
+   "roofed": 0.9,
+   "goods": {
+    "counter": 7
+   },
+   "beside": {
+    "under": 2,
+    "-x": 1
+   },
+   "kinds": {
+    "JewelryNecklaceSilverEmerald": 2,
+    "Rug": 1,
+    "JewelryRingSilverGarnet": 1,
+    "JewelryRingSilver": 1,
+    "JewelryNecklaceSilverSapphire": 1,
+    "JewelryNecklaceSilver": 1
+   }
+  },
+  {
+   "city": "Riften",
+   "stall": "RTMarketStall01",
+   "long": 2.09,
+   "deep": 1.41,
+   "long_side": "x",
+   "clear": {
+    "+x": 12.0,
+    "-x": 12.0,
+    "+y": 3.71,
+    "-y": 1.58
+   },
+   "next_stall": 6.88,
+   "roofed": 0.9,
+   "goods": {
+    "counter": 5
+   },
+   "beside": {
+    "+x": 2,
+    "under": 4
+   },
+   "kinds": {
+    "Rug": 1,
+    "DummyBoots": 1,
+    "DummyGauntlets": 1,
+    "DummyHelmet": 1,
+    "DummyCuirass": 1
+   }
+  },
+  {
+   "city": "Riften",
+   "stall": "TG00BrynjolfStall",
+   "long": 2.61,
+   "deep": 1.54,
+   "long_side": "x",
+   "clear": {
+    "+x": 1.18,
+    "-x": 8.88,
+    "+y": 2.13,
+    "-y": 7.63
+   },
+   "next_stall": 6.88,
+   "roofed": 0.51,
+   "goods": {
+    "counter": 5
+   },
+   "beside": {
+    "+y": 1,
+    "+x": 1,
+    "under": 1
+   },
+   "kinds": {
+    "TG00FalmerbloodStatic": 4,
+    "RiftenBrynjolfSatchel": 1
+   }
+  },
+  {
+   "city": "Markarth",
+   "stall": "MrkMarketStall01",
+   "long": 2.13,
+   "deep": 1.46,
+   "long_side": "x",
+   "clear": {
+    "+x": 10.18,
+    "-x": 6.77,
+    "+y": 12.0,
+    "-y": 11.16
+   },
+   "next_stall": 2.66,
+   "roofed": 0.0,
+   "goods": {
+    "counter": 8
+   },
+   "beside": {
+    "-x": 1,
+    "+x": 2,
+    "-y": 1,
+    "under": 1,
+    "+y": 2
+   },
+   "kinds": {
+    "FoodHorseMeat": 1,
+    "BasicKnife": 1,
+    "BasicFork": 1,
+    "Hook": 1,
+    "Rag": 1,
+    "FoodRabbit": 1,
+    "FoodSalmon": 1,
+    "FoodHorkerMeat": 1
+   }
+  },
+  {
+   "city": "Markarth",
+   "stall": "MrkMarketStall01",
+   "long": 2.15,
+   "deep": 1.45,
+   "long_side": "x",
+   "clear": {
+    "+x": 12.0,
+    "-x": 9.72,
+    "+y": 9.77,
+    "-y": 3.08
+   },
+   "next_stall": 2.66,
+   "roofed": 0.99,
+   "goods": {
+    "counter": 8
+   },
+   "beside": {
+    "-x": 1
+   },
+   "kinds": {
+    "SilverBowl": 1,
+    "SilverGoblet": 1,
+    "JewelryRingSilverAmethyst": 1,
+    "JewelryRingSilver": 1,
+    "JewelryNecklaceSilver": 1,
+    "JewelryNecklaceSilverEmerald": 1,
+    "JewelryNecklaceSilverGems": 1,
+    "JewelryRingSilverGarnet": 1
+   }
+  },
+  {
+   "city": "Whiterun",
+   "stall": "WRMarketStand03",
+   "long": 5.49,
+   "deep": 2.16,
+   "long_side": "x",
+   "clear": {
+    "+x": 4.15,
+    "-x": 9.98,
+    "+y": 4.85,
+    "-y": 12.0
+   },
+   "next_stall": 1.28,
+   "roofed": 0.63,
+   "goods": {
+    "counter": 9,
+    "hung": 4
+   },
+   "beside": {
+    "under": 1,
+    "-x": 1,
+    "+x": 2
+   },
+   "kinds": {
+    "DeadSalmon": 3,
+    "GlazedPlate": 2,
+    "FoodBeef": 2,
+    "FoodVenison": 2,
+    "HangingRabbit": 1,
+    "FoodDogMeat": 1,
+    "FoodGoatMeat": 1,
+    "GlazedBowl": 1
+   }
+  },
+  {
+   "city": "Whiterun",
+   "stall": "WRMarketStand02",
+   "long": 3.38,
+   "deep": 1.85,
+   "long_side": "x",
+   "clear": {
+    "+x": 9.57,
+    "-x": 11.72,
+    "+y": 3.0,
+    "-y": 12.0
+   },
+   "next_stall": 1.28,
+   "roofed": 0.88,
+   "goods": {
+    "counter": 11,
+    "hung": 2
+   },
+   "beside": {
+    "-y": 1,
+    "-x": 1,
+    "+y": 2
+   },
+   "kinds": {
+    "JewelryNecklaceSilver": 4,
+    "JewelryNecklaceSilverGems": 1,
+    "JewelryRingSilver": 1,
+    "IronMace": 1,
+    "IronDagger": 1,
+    "SilverJug": 1,
+    "SilverBowl": 1,
+    "SilverGoblet": 1
+   }
+  },
+  {
+   "city": "Whiterun",
+   "stall": "WRMarketStand01",
+   "long": 6.21,
+   "deep": 1.87,
+   "long_side": "x",
+   "clear": {
+    "+x": 12.0,
+    "-x": 12.0,
+    "+y": 3.34,
+    "-y": 12.0
+   },
+   "next_stall": 5.72,
+   "roofed": 0.93,
+   "goods": {
+    "counter": 19,
+    "hung": 7
+   },
+   "beside": {
+    "+x": 1,
+    "-x": 2,
+    "-y": 11
+   },
+   "kinds": {
+    "FoodPotato": 7,
+    "FoodCabbage": 4,
+    "HangingElvesEar": 3,
+    "HangingGarlicBraid": 2,
+    "FoodCheeseWedge": 2,
+    "BasketClosed": 1,
+    "FoodCheeseWheel01A": 1,
+    "CastIronPotSmall": 1
+   }
+  },
+  {
+   "city": "Solitude",
+   "stall": "SMarketStall01",
+   "long": 3.46,
+   "deep": 1.46,
+   "long_side": "x",
+   "clear": {
+    "+x": 12.0,
+    "-x": 7.04,
+    "+y": 12.0,
+    "-y": 5.75
+   },
+   "next_stall": 2.01,
+   "roofed": 0.4,
+   "goods": {
+    "counter": 16,
+    "hung": 3
+   },
+   "beside": {
+    "under": 4,
+    "+y": 8,
+    "-x": 8,
+    "+x": 1
+   },
+   "kinds": {
+    "FoodPotato": 6,
+    "FoodCarrot": 4,
+    "FoodLeek": 3,
+    "HangingGarlicBraid": 3,
+    "FoodGourd": 2,
+    "CommonCrate": 1
+   }
+  },
+  {
+   "city": "Solitude",
+   "stall": "SMarketStall01",
+   "long": 3.44,
+   "deep": 1.48,
+   "long_side": "x",
+   "clear": {
+    "+x": 12.0,
+    "-x": 8.69,
+    "+y": 12.0,
+    "-y": 9.73
+   },
+   "next_stall": 2.01,
+   "roofed": 0.59,
+   "goods": {
+    "counter": 16,
+    "hung": 8
+   },
+   "beside": {
+    "+x": 1,
+    "under": 1,
+    "-x": 2,
+    "+y": 2
+   },
+   "kinds": {
+    "DeadSalmon": 6,
+    "FoodSalmon": 4,
+    "FoodSlaughterfishCooked": 3,
+    "DeadSalmon01NoNail": 2,
+    "DeadSalmon02NoNail": 2,
+    "BasicKnife": 2,
+    "FoodSalmonCooked": 2,
+    "HangingAnimalsRing": 2
+   }
+  },
+  {
+   "city": "Solitude",
+   "stall": "SMarketStall01",
+   "long": 3.44,
+   "deep": 1.49,
+   "long_side": "x",
+   "clear": {
+    "+x": 8.8,
+    "-x": 11.68,
+    "+y": 12.0,
+    "-y": 4.7
+   },
+   "next_stall": 2.53,
+   "roofed": 0.39,
+   "goods": {
+    "counter": 7
+   },
+   "beside": {
+    "+x": 3,
+    "-x": 1,
+    "under": 2
+   },
+   "kinds": {
+    "FoodSolitudeSpicedWine": 4,
+    "WineSolitudeSpicedBottleEmpty": 1,
+    "MeadBarrel": 1,
+    "FoodWineAlto": 1
+   }
+  }
+ ],
+ "said": {
+  "stocked_goods_a_metre": {
+   "n": 11,
+   "low": 3.72,
+   "middle": 5.0,
+   "high": 9.12
+  },
+  "along_the_front": {
+   "n": 17,
+   "low": 3.69,
+   "middle": 12.0,
+   "high": 12.0
+  },
+  "behind": {
+   "n": 17,
+   "low": 1.6,
+   "middle": 3.0,
+   "high": 7.34
+  },
+  "tightest_side": {
+   "n": 17,
+   "low": 1.42,
+   "middle": 2.94,
+   "high": 6.16
+  },
+  "widest_side": {
+   "n": 17,
+   "low": 11.65,
+   "middle": 12.0,
+   "high": 12.0
+  },
+  "next_stall": {
+   "n": 17,
+   "low": 0.54,
+   "middle": 2.01,
+   "high": 6.88
+  },
+  "goods_a_metre": {
+   "n": 17,
+   "low": 1.99,
+   "middle": 3.76,
+   "high": 8.17
+  },
+  "hung": {
+   "n": 17,
+   "low": 0.0,
+   "middle": 0.0,
+   "high": 7.4
+  },
+  "on_the_ground_within_2m": {
+   "n": 17,
+   "low": 2.2,
+   "middle": 6.0,
+   "high": 19.2
+  },
+  "roofed": {
+   "n": 17,
+   "low": 0.4,
+   "middle": 0.9,
+   "high": 0.98
+  }
+ }
+}

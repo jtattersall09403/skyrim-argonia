@@ -1,0 +1,43 @@
+{
+ "imperial quay": {
+  "takes": [
+   "marsh town"
+  ],
+  "roles": {
+   "market stall": [
+    "ware:MarketStallRed",
+    "ware:MarketStallOchre"
+   ],
+   "fish tub": "ccBGSSSE001-Fish.esm:000D6E",
+   "fish barrel": "Skyrim.esm:10CD5B",
+   "fish hamper": "King of the Murkmire.esp:08EADB",
+   "net basket": "ccBGSSSE001-Fish.esm:000D6F",
+   "wall net": [
+    "ccBGSSSE001-Fish.esm:000D6A",
+    "ccBGSSSE001-Fish.esm:000D71",
+    "ccBGSSSE001-Fish.esm:000D72"
+   ],
+   "net rack": "Skyrim.esm:0A56FD",
+   "rope coil": [
+    "ArgoniaOwn.esp:00C006",
+    "ArgoniaOwn.esp:00C007"
+   ],
+   "gutting table": "ccBGSSSE001-Fish.esm:0008F5",
+   "hand cart": "Skyrim.esm:01C0C0",
+   "leaf tray": "ware:LeafTray",
+   "scales": "ware:HungScales",
+   "whole fish": [
+    "Skyrim.esm:0F5ECA",
+    "Skyrim.esm:0F5ECB"
+   ],
+   "fish string": [
+    "Skyrim.esm:0176CD",
+    "Skyrim.esm:0176B2",
+    "Valenwood.esp:091DC9"
+   ],
+   "fish frame": "ArgonianLakeHouse.esl:000036",
+   "basket": "ware:RoundBasket",
+   "bench": "King of the Murkmire.esp:08EAC9"
+  }
+ }
+}

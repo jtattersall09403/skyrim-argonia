@@ -17,6 +17,7 @@ import numpy as np
 from .geom import Rays, in_parts, normals
 
 GRID = 0.02
+CLIMB = 0.12           # a surface that rises more than this from one part to another is a slope, no top
 SIDES = {"-y": (0.0, -1.0), "+x": (1.0, 0.0), "+y": (0.0, 1.0), "-x": (-1.0, 0.0)}
 
 
@@ -128,7 +129,6 @@ class Body:
         order = np.argsort(pts[:, 2])
         pts = pts[order]
         grp = np.concatenate(([0], np.cumsum(np.diff(pts[:, 2]) > 0.025)))
-        every = self.tris.reshape(-1, 3)
         found = []
         for g in np.unique(grp):
             q = pts[grp == g]
@@ -142,10 +142,14 @@ class Body:
                 area = len(ij) * GRID * GRID
                 if area < 0.01:
                     continue
+                own = lab[tuple((np.floor((q[:, :2] - self.lo[:2]) / GRID).astype(int)).T)] == i
+                if np.subtract(*np.percentile(q[own, 2], (92, 8))) > CLIMB:      # a pitched roof or an awning: nothing lies on it
+                    continue
                 xy = self.lo[:2] + (ij + 0.5) * GRID
-                over = every[(every[:, 2] > z + 0.03) & (every[:, 0] >= xy[:, 0].min()) & (every[:, 0] <= xy[:, 0].max())
-                             & (every[:, 1] >= xy[:, 1].min()) & (every[:, 1] <= xy[:, 1].max())]
-                head = float(over[:, 2].min() - z) if len(over) else math.inf
+                # the clear air over it, asked of its own cells: a post or a brace over a few of them is no roof
+                up_, _, _ = self.rays().cast(np.column_stack((xy, np.full(len(xy), z + 0.03))), (0.0, 0.0, 1.0), 1e3)
+                hit = up_[np.isfinite(up_)]
+                head = float(np.percentile(hit, 10)) + 0.03 if len(hit) > 0.15 * len(xy) else math.inf
                 found.append((z, xy, area, head))
         found.sort(key=lambda f: (round(f[0], 2), -f[2]))
         self.tops = [Top(f"t{k}", z, xy, area, head, tuple(xy.min(0) - GRID / 2), tuple(xy.max(0) + GRID / 2))

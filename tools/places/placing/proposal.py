@@ -24,6 +24,7 @@ from .space import RADIUS, UNDER, Kept, Space, person
 
 STEP = 0.05          # how far apart the places along a wall face are tried
 FAR, NEAREST = 9.0, 10   # a side of the room, or `wall`: its faces within this of the datum, at most this many
+PITCH = (0.2, 0.4, 0.7, 1.0)      # how far a stall may stand off the middle of a pitch in the open
 CORDS = tuple(range(25, 401, 25))      # the lengths a cord is made in (ware/pieces.py), in centimetres
 NEAR = 1.7               # how far from its set a part may stand when its own side there is taken
 AIR = ("hung", "over")   # nothing under it holds it
@@ -177,7 +178,7 @@ class Placer:
             olo, ohi = o.box()
             if (olo[:2] > hi[:2] + 0.02).any() or (ohi[:2] < lo[:2] - 0.02).any():
                 continue
-            rest = on == oid or ctx.on.get(oid) == t.id
+            rest = on == oid or ctx.on.get(oid) == t.id or (t.kind == "over" and t.raw["over"].get("rail") and t.parent == oid)
             either = p.body.soft or o.body.soft
             kin = rest or t.parent == oid or self.things[oid].parent == t.id
             got = clash.meets(p, o, resting=rest, soft=either)
@@ -189,7 +190,8 @@ class Placer:
                     and ctx.on.get(oid) is None and self.things[oid].kind not in AIR and abs(olo[2] - lo[2]) < 0.15 \
                     and not ((olo[:2] > hi[:2]).any() or (ohi[:2] < lo[:2]).any()) and clash.shadow(p, o) > UNDER:
                 return no("MEETS", f"it would stand under or over {oid}, in its leg room", by=oid, how="under")
-        allow = set(allow) | {k.id for k in ctx.users if k.of == t.id}
+        allow = set(allow) | {k.id for k in ctx.users if k.of == t.id} \
+            | {q["kept"].id for q in sp.reserves if q.get("open") and q["id"] in ctx.filled}      # a pitch taken is no longer kept
         k = sp.kept_hit(p, allow)
         if k is None:
             for u in ctx.users:
@@ -318,7 +320,7 @@ class Placer:
             raise Unplaced(no("RESERVE_TAKEN", f"the reserve '{role}' is filled already: one thing fills a reserve"))
         w, d, _h = t.body.size
         ew, ed = q["extent"][:2]
-        if min(w, d) > min(ew, ed) + 0.12 or max(w, d) > max(ew, ed) + 0.2:
+        if not q.get("open") and (min(w, d) > min(ew, ed) + 0.12 or max(w, d) > max(ew, ed) + 0.2):
             raise Unplaced(no("RESERVE_TOO_SMALL", f"it is {max(w, d):.2f} x {min(w, d):.2f} m and the reserve "
                               f"{max(ew, ed):.2f} x {min(ew, ed):.2f} m: a piece that size, or this one on a wall "
                               f"face near it with `takes: {role}`", thing=[w, d], reserve=[ew, ed]))
@@ -327,6 +329,13 @@ class Placer:
         p = self._posed(t, q["position"][:3], yaw)
         p = self._rest(t, p, q["position"][2])
         yield p, None, [("slot", q["id"])], self._allow(t, ctx)
+        for off in PITCH if q.get("open") else ():      # a pitch in the open is a spot, not a slot: as near it as the
+            for a in range(0, 360, 45):                 # real ground about it takes this piece
+                at = [p.at[0] + off * math.cos(math.radians(a)), p.at[1] + off * math.sin(math.radians(a)), q["position"][2]]
+                try:
+                    yield self._rest(t, self._posed(t, at, yaw), at[2]), None, [("slot", q["id"])], self._allow(t, ctx)
+                except Unplaced as e:
+                    self._why(t, e.why.text)
 
     def _on_room(self, t: Thing, ctx: Ctx):
         r = t.raw
@@ -711,14 +720,14 @@ class Placer:
         k = np.arange(-round(snap / 0.03), round(snap / 0.03) + 1) * 0.03
         g = np.stack(np.meshgrid(k, k, indexing="ij"), -1).reshape(-1, 2)
         rail = ctx.placed.get(r["of"]) if r.get("rail") else None
-        z0 = d[2] + (0.05 if rail is not None else float(r.get("above", 1.7)))
+        z0 = d[2] + float(r.get("above", 0.05 if rail is not None else 1.7))
         rays = rail.rays() if rail is not None else self.space.fab_rays
         tt, _, _ = rays.cast(np.column_stack((spot + g, np.full(len(g), z0))), (0.0, 0.0, 1.0), 6.0)
         ok = np.isfinite(tt)
         if not ok.any():
             raise Unplaced(no("NOTHING_OVERHEAD", f"nothing overhead within {snap:.2f} m of the spot to hang it from"))
         low = float(tt[ok].min())
-        tie = ok & (tt <= low + 0.03)
+        tie = ok & (tt <= low + (0.03 if rail is None else 0.012))      # a rack's hooks, not the rail they are in
         q, zs = g[tie], z0 + tt[tie]
         near = (q ** 2).sum(1)
         flat = not r.get("rail") and len(q) > 0.75 * len(g)      # one flat ceiling: the spot itself
@@ -738,12 +747,13 @@ class Placer:
                 c = mate[np.abs(mate - q[i]).min(1) < 0.02].mean(0)
                 n = int(np.argmin(((q - c) ** 2).sum(1)))
             at = spot + q[n] - off
-            z = float(zs[n]) - t.body.hi[2] + 0.006
+            z = float(zs[n]) - t.body.hi[2] + (0.006 if rail is None else -0.006)      # under a hook, not through it
             cord = 0
             if r.get("foot") is not None:               # a high roof: let down on a cord to where it lights and is reached
                 cord = max((k for k in CORDS if z + t.body.lo[2] - k / 100 >= d[2] + r["foot"]), default=0)
             p = self._posed(t, (at[0], at[1], z - cord / 100), yaw)
-            why = self.space.low_over_way(p, ctx.placed) or self._crowds(p, ctx)
+            # what hangs within a rack or a stall is over no way: the rack stands there itself
+            why = (None if rail is not None and _within(p, rail) else self.space.low_over_way(p, ctx.placed)) or self._crowds(p, ctx)
             if why is not None:
                 self._why(t, why)
                 continue
@@ -963,3 +973,7 @@ class Unplaced(Exception):
         self.why = why
 
 
+def _within(p: Posed, o: Posed) -> bool:
+    """Whether a thing is, in plan, inside another's own footprint."""
+    q = o.local(p.points())[:, :2]
+    return bool(((q >= o.body.lo[:2] - 0.05) & (q <= o.body.hi[:2] + 0.05)).all())

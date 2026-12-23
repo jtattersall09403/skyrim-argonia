@@ -81,6 +81,7 @@ class Space:
         self.standing = {p.id: Posed(Body.measure(p.name, p.render), (0, 0, 0), 0.0, p.id) for p in scene.pieces}
         self._reached = self._ground = None
         self._panes = None
+        self.fall = 0.0         # how steep a fall a thing may stand on, sunk to its lowest foot: none in a room
         self.kept: list[Kept] = []
         self.reserves: list[dict] = []
         self.uses: list[dict] = list(scene.programme.get("uses") or [])
@@ -279,7 +280,14 @@ class Space:
             if not len(under):
                 break
             top = float(under.max())
+        if self.fall and got.all() and on is None:      # open ground falls: what is heavy settles to its lowest foot
+            if float(np.ptp(h)) <= self.sunk(p):
+                return float(h.min()) - b.bed_z + 0.003, None
         return None, best[1]
+
+    def sunk(self, p: Posed) -> float:
+        """How far the high side of a thing may go into ground that falls under it, its low side standing."""
+        return min(self.fall * float(np.linalg.norm(np.ptp(p.feet()[:, :2], axis=0))), 0.15) if self.fall else 0.0
 
     def _bears(self, b, h, got, top, on_thing: bool = False):
         """Whether the level `top` bears the thing: (the height its origin takes, None, share) or (None, why,
@@ -315,7 +323,7 @@ class Space:
         what is under it, which is not counted. `against`: [(point, into)] wall planes it is set to, whose own
         surface is not counted."""
         lo, hi = p.box()
-        fl = lo[2] + 0.02 if floor else None
+        fl = lo[2] + 0.02 + self.sunk(p) if floor else None
         if p.body.soft:
             return None if self.in_room(p) else "it would lie within the room's own fabric"
         if clash.through(p.tris(), self.fab_rays, floor=fl):
@@ -508,7 +516,7 @@ class Space:
         for k in self.kept:
             if k.id in allow or (k.key and k.key in allow) or not k.near(lo, hi):
                 continue
-            if k.holds(t):
+            if k.holds_body(p.body, p.at, p.yaw) if hasattr(k, "holds_body") else k.holds(t):
                 return k
         return None
 

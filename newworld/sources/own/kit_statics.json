@@ -20055,5 +20055,81 @@
   "namespace": "townware",
   "copy": "Skyrim.esm:030091",
   "name": "Bed"
+ },
+ "ArgoniaOwn.esp:0F0047": {
+  "edid": "ArgoniaKitTownware_HungScales",
+  "model": "Argonia/Townware/HungScales.nif",
+  "bounds": [
+   [
+    -23,
+    -8,
+    -36
+   ],
+   [
+    23,
+    8,
+    1
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "HungScales",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0048": {
+  "edid": "ArgoniaKitTownware_LeafTray",
+  "model": "Argonia/Townware/LeafTray.nif",
+  "bounds": [
+   [
+    -24,
+    -17,
+    0
+   ],
+   [
+    24,
+    17,
+    7
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "LeafTray",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0049": {
+  "edid": "ArgoniaKitTownware_MarketStallOchre",
+  "model": "Argonia/Townware/MarketStallOchre.nif",
+  "bounds": [
+   [
+    -92,
+    -68,
+    -1
+   ],
+   [
+    92,
+    70,
+    195
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "MarketStallOchre",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F004A": {
+  "edid": "ArgoniaKitTownware_MarketStallRed",
+  "model": "Argonia/Townware/MarketStallRed.nif",
+  "bounds": [
+   [
+    -92,
+    -68,
+    -1
+   ],
+   [
+    92,
+    70,
+    195
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "MarketStallRed",
+  "namespace": "townware"
  }
 }

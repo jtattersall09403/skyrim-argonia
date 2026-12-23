@@ -153,6 +153,10 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
 
     from .result import PLACED, UNSATISFIED, UNVERIFIED, Why, no
     t0, cpu0 = time.time(), time.process_time()
+    out_ = "space" in lay         # an outdoor space's description: its ground, its ways and its proof are read outdoors
+    if out_:
+        from . import outdoors
+        lay = outdoors.with_stock(lay, place)
     things, unlaid, seen = compose.expand(lay, room)
     things, left_out = layout.expand(things)
     left_out = unlaid + left_out
@@ -165,9 +169,10 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     rid.update({c: layout.ref_id(tag, c) for c in cord_of})
     session = layout.session_ops(place)
     old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
-    sc = scene.gather(place, room, session, without=set(rid.values()) | {r["id"] for r in old})
+    without = set(rid.values()) | {r["id"] for r in old}
+    sc = outdoors.gather(place, lay, session, without=without) if out_ else scene.gather(place, room, session, without=without)
     t1 = time.time()
-    sp = Space(sc)
+    sp = outdoors.read(sc) if out_ else Space(sc)
     lost = sp.name_faces(lay.get("faces"))
     t2 = time.time()
     bodies, meas, wrong = bodies_of(things, seen)
@@ -201,10 +206,11 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         if not proof or not refs:
             break
         ops = _ops(place, room, owner, rid, refs, by_raw, old, set(), layout, _filed, lay)
-        proofs = validate.judge(place, room, session, ops, {rid[t] for t in refs})
+        proofs = {} if out_ else validate.judge(place, room, session, ops, {rid[t] for t in refs})
         taken = {x for t in raws for x in ([t["takes"]] if isinstance(t.get("takes"), str) else t.get("takes") or [])
                  if by[t["id"]]["pose"] is not None}
-        walking = validate.walk(sp, res["ctx"], res["compiled"], taken)
+        walking = outdoors.walk_proof(sp, res["ctx"].placed) if out_ else \
+            validate.walk(sp, res["ctx"], res["compiled"], taken)
         back = {v: cord_of.get(k, k) for k, v in rid.items()}
         # a thing with no surface that holds it is not helped by another place of the same kind: it is said at once
         bad = {back[i]: (0.12, " ; ".join(use.plain(f["text"].split(": settle it")[0].split(": place it again")[0])

@@ -1,0 +1,68 @@
+{
+ "space": "fish court",
+ "name": "fish court",
+ "zones": [
+  "Fish court"
+ ],
+ "palette": "imperial quay",
+ "household": {
+  "seed": "the fish court"
+ },
+ "why": "the landings' fish court: two licensed stalls that sell what comes up from the quay (place record, gives 21 and 22)",
+ "looks_to": "street",
+ "ground": "the yard about it",
+ "things": [
+  {
+   "set": "fish stall",
+   "id": "smoker",
+   "holder": "gideon.Z6PEPKXD510V8SKSGFF6T0NT8F",
+   "fills": "fish stall",
+   "cast": {
+    "market stall": "ware:MarketStallOchre"
+   }
+  },
+  {
+   "set": "fish stall",
+   "id": "eels",
+   "holder": "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3",
+   "fills": "fish stall 2",
+   "cast": {
+    "market stall": "ware:MarketStallRed"
+   }
+  },
+  {
+   "set": "gutting table",
+   "holder": "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3",
+   "optional": true
+  },
+  {
+   "set": "fish frame",
+   "holder": "gideon.Z6PEPKXD510V8SKSGFF6T0NT8F",
+   "optional": true
+  },
+  {
+   "set": "brine casks",
+   "optional": true
+  },
+  {
+   "set": "waiting bench",
+   "optional": true
+  },
+  {
+   "set": "hand cart",
+   "optional": true
+  },
+  {
+   "set": "empty crates",
+   "optional": true
+  },
+  {
+   "set": "traps and rope",
+   "optional": true
+  },
+  {
+   "set": "drying net",
+   "optional": true
+  }
+ ]
+}

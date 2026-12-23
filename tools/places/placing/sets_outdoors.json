@@ -1,0 +1,696 @@
+{
+ "fish stall": {
+  "about": "the day's fish, sold over the counter",
+  "anchor": {
+   "role": "market stall",
+   "users": [
+    "back"
+   ],
+   "lay": [
+    {
+     "of": "whole fish",
+     "how": "row",
+     "on": 1,
+     "zone": [
+      0.01,
+      0.02,
+      0.36,
+      0.98
+     ],
+     "deep": 4,
+     "layers": 2,
+     "fill": [
+      0.95,
+      1.0
+     ],
+     "untidy": 0.15
+    },
+    {
+     "of": "stock 3",
+     "how": "row",
+     "on": 2,
+     "zone": [
+      0.03,
+      0.0,
+      0.47,
+      1.0
+     ],
+     "deep": 2,
+     "layers": 2,
+     "fill": [
+      0.9,
+      1.0
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "stock 4",
+     "how": "row",
+     "on": 2,
+     "zone": [
+      0.53,
+      0.0,
+      0.97,
+      1.0
+     ],
+     "deep": 2,
+     "layers": 2,
+     "fill": [
+      0.8,
+      1.0
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "basket",
+     "how": "row",
+     "on": 0,
+     "zone": [
+      0.05,
+      0.0,
+      0.95,
+      1.0
+     ],
+     "deep": 1,
+     "fill": [
+      0.4,
+      0.7
+     ],
+     "untidy": 0.8
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "tray1",
+    "role": "leaf tray",
+    "put": {
+     "on": "@",
+     "board": 1,
+     "where": [
+      0.51,
+      0.5
+     ],
+     "untidy": 6
+    },
+    "lay": [
+     {
+      "of": "stock 1",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       7,
+       11
+      ]
+     }
+    ]
+   },
+   {
+    "part": "tray2",
+    "role": "leaf tray",
+    "put": {
+     "on": "@",
+     "board": 1,
+     "where": [
+      0.8,
+      0.5
+     ],
+     "untidy": 6
+    },
+    "lay": [
+     {
+      "of": "stock 2",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       7,
+       11
+      ]
+     }
+    ]
+   },
+   {
+    "part": "string1",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.5,
+     "own": [
+      -0.86,
+      -0.1
+     ],
+     "snap": 0.2
+    },
+    "optional": true,
+    "chance": 1
+   },
+   {
+    "part": "string2",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.5,
+     "own": [
+      -0.66,
+      -0.1
+     ],
+     "snap": 0.2
+    },
+    "optional": true,
+    "chance": 1
+   },
+   {
+    "part": "string3",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.5,
+     "own": [
+      -0.36,
+      -0.1
+     ],
+     "snap": 0.2
+    },
+    "optional": true,
+    "chance": 0.8
+   },
+   {
+    "part": "string4",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.5,
+     "own": [
+      0.86,
+      -0.1
+     ],
+     "snap": 0.2
+    },
+    "optional": true,
+    "chance": 1
+   },
+   {
+    "part": "scales",
+    "role": "scales",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.5,
+     "own": [
+      0.4,
+      -0.1
+     ],
+     "snap": 0.2
+    },
+    "optional": true
+   },
+   {
+    "part": "tub",
+    "role": "fish tub",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05,
+     "along": -0.7
+    },
+    "optional": true
+   },
+   {
+    "part": "hamper",
+    "role": "fish hamper",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.05
+    },
+    "optional": true
+   },
+   {
+    "part": "tub2",
+    "role": "fish tub",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05,
+     "along": 0.72
+    },
+    "optional": true,
+    "chance": 0.7
+   },
+   {
+    "part": "barrel",
+    "role": "fish barrel",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.05
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@barrel",
+     "side": "+y",
+     "gap": 0.05
+    },
+    "optional": true
+   }
+  ]
+ },
+ "brine casks": {
+  "about": "fish put down in brine, out of the sun against the wall",
+  "anchor": {
+   "role": "fish barrel",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "behind a stall": 0.8,
+     "seam": 0.2,
+     "door": -0.5,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "second",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.04
+    },
+    "optional": true
+   },
+   {
+    "part": "hamper",
+    "role": "fish hamper",
+    "at": {
+     "of": "@second",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.05
+    },
+    "optional": true
+   },
+   {
+    "part": "tub",
+    "role": "fish tub",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.07
+    },
+    "optional": true,
+    "chance": 0.8
+   },
+   {
+    "part": "coil",
+    "role": "rope coil",
+    "put": {
+     "on": "@second",
+     "where": [
+      0.5,
+      0.5
+     ]
+    },
+    "chance": 0.6
+   }
+  ]
+ },
+ "gutting table": {
+  "about": "the catch is cleaned here before it is sold",
+  "anchor": {
+   "role": "gutting table",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "behind a stall": 1.0,
+     "way in": -0.4,
+     "door": -0.4
+    }
+   },
+   "lay": [
+    {
+     "of": "whole fish",
+     "how": "row",
+     "on": "top",
+     "zone": [
+      0.05,
+      0.1,
+      0.95,
+      0.9
+     ],
+     "deep": 2,
+     "fill": [
+      0.6,
+      0.9
+     ],
+     "untidy": 0.8
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "tub",
+    "role": "fish tub",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.05
+    },
+    "optional": true
+   }
+  ]
+ },
+ "drying net": {
+  "about": "a net hung up to dry and be mended",
+  "anchor": {
+   "role": "wall net",
+   "stands": {
+    "as": "hung",
+    "height": 0.55,
+    "floor": "any",
+    "like": {
+     "pitch": 0.5,
+     "door": -0.6
+    }
+   }
+  },
+  "parts": []
+ },
+ "traps and rope": {
+  "about": "fish traps and line, put down where the boats' people left them",
+  "anchor": {
+   "role": "net basket",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "water edge": 0.8,
+     "seam": 0.4,
+     "way in": -0.3,
+     "door": -0.5
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "second",
+    "role": "net basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "coil",
+    "role": "rope coil",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.08
+    },
+    "optional": true
+   },
+   {
+    "part": "hamper",
+    "role": "fish hamper",
+    "at": {
+     "of": "@second",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "optional": true,
+    "chance": 0.6
+   }
+  ]
+ },
+ "hand cart": {
+  "about": "the catch comes up from the boats on it",
+  "anchor": {
+   "role": "hand cart",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "behind a stall": 0.5,
+     "house wall": 0.4,
+     "door": -0.5,
+     "way in": -0.2
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "tub",
+    "role": "fish tub",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.1
+    },
+    "optional": true
+   }
+  ]
+ },
+ "empty crates": {
+  "about": "empties waiting to go back to the boats",
+  "anchor": {
+   "role": "crate",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "behind a stall": 0.4,
+     "door": -0.4
+    }
+   },
+   "lay": [
+    {
+     "of": "crate",
+     "how": "stack",
+     "on": "in",
+     "n": [
+      1,
+      2
+     ],
+     "untidy": 0.8
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "second",
+    "role": "crate",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "optional": true
+   }
+  ]
+ },
+ "fish frame": {
+  "about": "split fish hung to dry in the air behind the stalls",
+  "anchor": {
+   "role": "fish frame",
+   "users": [],
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "behind a stall": 0.9,
+     "way in": -0.5,
+     "door": -0.5
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "fish1",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.9,
+     "own": [
+      0.0,
+      -0.9
+     ],
+     "snap": 0.15
+    },
+    "optional": true,
+    "chance": 0.9
+   },
+   {
+    "part": "fish2",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.9,
+     "own": [
+      0.0,
+      -0.6
+     ],
+     "snap": 0.15
+    },
+    "optional": true,
+    "chance": 0.9
+   },
+   {
+    "part": "fish3",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.9,
+     "own": [
+      0.0,
+      -0.3
+     ],
+     "snap": 0.15
+    },
+    "optional": true,
+    "chance": 0.9
+   },
+   {
+    "part": "fish4",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.9,
+     "own": [
+      0.0,
+      0.0
+     ],
+     "snap": 0.15
+    },
+    "optional": true,
+    "chance": 0.9
+   },
+   {
+    "part": "fish5",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.9,
+     "own": [
+      0.0,
+      0.3
+     ],
+     "snap": 0.15
+    },
+    "optional": true,
+    "chance": 0.9
+   },
+   {
+    "part": "fish6",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.9,
+     "own": [
+      0.0,
+      0.6
+     ],
+     "snap": 0.15
+    },
+    "optional": true,
+    "chance": 0.9
+   },
+   {
+    "part": "fish7",
+    "role": "fish string",
+    "over": {
+     "of": "@",
+     "rail": true,
+     "above": 1.9,
+     "own": [
+      0.0,
+      0.9
+     ],
+     "snap": 0.15
+    },
+    "optional": true,
+    "chance": 0.9
+   },
+   {
+    "part": "tub",
+    "role": "fish tub",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.1
+    },
+    "optional": true
+   }
+  ]
+ },
+ "waiting bench": {
+  "about": "where the sellers eat at noon and buyers wait",
+  "anchor": {
+   "role": "bench",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "way in": 0.2,
+     "pitch": 0.3,
+     "door": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "cask",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.05
+    },
+    "optional": true
+   }
+  ]
+ }
+}

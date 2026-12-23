@@ -24,6 +24,7 @@ The room file's own words on a set go to its anchor.
 """
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 
@@ -38,11 +39,11 @@ OWN = ("set", "with", "lay", "chance", "when", "part", "tip")
 
 
 def palettes() -> dict:
-    return json.loads((HERE / "palettes.json").read_text())
+    return {**json.loads((HERE / "palettes.json").read_text()), **json.loads((HERE / "palettes_outdoors.json").read_text())}
 
 
 def sets() -> dict:
-    return json.loads((HERE / "sets.json").read_text())
+    return {**json.loads((HERE / "sets.json").read_text()), **json.loads((HERE / "sets_outdoors.json").read_text())}
 
 
 def palette(name: str, table: dict | None = None) -> dict:
@@ -110,7 +111,10 @@ class Room:
                 used[w] = used.get(w, 0) + 1
                 if used[w] > 1 and not t.get("id"):
                     t = dict(t, id=f"{w}{used[w]}")
-                self._set(t)
+                roles = self.roles                     # what this one set is cast with: a stall's own seller's stock
+                self.roles = {**roles, **(t.get("cast") or {})}
+                self._set({k: v for k, v in t.items() if k != "cast"})
+                self.roles = roles
             else:
                 self._thing(dict(t), t.get("id"), t.get("lay"))
         return self.out
@@ -196,7 +200,11 @@ class Room:
             self._g = {}
         if tid not in self._g:
             b = self.body((t["base"], tuple(t["tip"]) if t.get("tip") else None))
-            self._g[tid] = dict(boards=lay.boards(b), vessel=None, body=b)
+            if not hasattr(self, "_read"):
+                self._read = {}
+            if id(b) not in self._read:            # one reading a model: each thing of it is laid on its own copy
+                self._read[id(b)] = lay.boards(b)
+            self._g[tid] = dict(boards=copy.deepcopy(self._read[id(b)]), vessel=None, body=b)
         g = self._g[tid]
         if on == "in":
             g["vessel"] = g["vessel"] or lay.vessel(g["body"])
