@@ -30,6 +30,7 @@
   },
   "gate.alive": {
    "used_by": [
+    "MN07",
     "MN19"
    ],
    "planned_by": [
@@ -43,7 +44,9 @@
   },
   "gate.dead": {
    "used_by": [
-    "MN12"
+    "MN07",
+    "MN12",
+    "MN15"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -72,6 +75,7 @@
     "MN09",
     "MN10",
     "MN11",
+    "MN15",
     "MN17",
     "MN19"
    ],
@@ -101,7 +105,9 @@
    ]
   },
   "gate.stage": {
-   "used_by": [],
+   "used_by": [
+    "MN07"
+   ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
    ]
@@ -115,7 +121,8 @@
    "used_by": [
     "MN01",
     "MN03",
-    "MN04"
+    "MN04",
+    "MN15"
    ]
   },
   "line.results": {
@@ -123,6 +130,7 @@
     "MN01",
     "MN04",
     "MN14",
+    "MN15",
     "MN17",
     "MN18"
    ]
@@ -161,11 +169,13 @@
     "MN10",
     "MN11",
     "MN12",
-    "MN13"
+    "MN13",
+    "MN15"
    ]
   },
   "objective.marker:activator": {
    "used_by": [
+    "MN15",
     "MN18",
     "MN19"
    ]
@@ -178,7 +188,6 @@
   "objective.marker:container": {
    "used_by": [
     "MN06",
-    "MN07",
     "MN08",
     "MN09",
     "MN10",
@@ -195,6 +204,7 @@
   "objective.marker:door": {
    "used_by": [
     "MN04",
+    "MN07",
     "MN09",
     "MN11",
     "MN12",
@@ -208,7 +218,9 @@
   "objective.marker:marker": {
    "used_by": [
     "MN04",
-    "MN11"
+    "MN07",
+    "MN11",
+    "MN15"
    ]
   },
   "objective.marker:person": {
@@ -227,6 +239,7 @@
     "MN12",
     "MN13",
     "MN14",
+    "MN15",
     "MN16",
     "MN17",
     "MN19"
@@ -541,6 +554,7 @@
   "result.switch_off:person@outside": {
    "used_by": [
     "MN04",
+    "MN15",
     "MN18",
     "MN19"
    ],
@@ -573,6 +587,7 @@
   "result.switch_on:person@outside": {
    "used_by": [
     "MN11",
+    "MN15",
     "MN17"
    ],
    "planned_by": [
@@ -600,6 +615,7 @@
     "MN05",
     "MN08",
     "MN11",
+    "MN15",
     "MN18",
     "MN19"
    ],
@@ -628,6 +644,7 @@
    "used_by": [
     "MN01",
     "MN05",
+    "MN15",
     "MN18"
    ],
    "planned_by": [
@@ -635,7 +652,9 @@
    ]
   },
   "stage.told": {
-   "used_by": [],
+   "used_by": [
+    "MN05"
+   ],
    "planned_by": [
     "docs/design/blocks.md \"Ask around\": hint, then tell (persuade, bribe or leave; the telling's `told` stage)"
    ]
@@ -699,7 +718,8 @@
   },
   "trigger.arrive:marker@outside": {
    "used_by": [
-    "MN04"
+    "MN04",
+    "MN07"
    ]
   },
   "trigger.cast:person@outside": {
@@ -733,6 +753,7 @@
   },
   "trigger.death:person@outside": {
    "used_by": [
+    "MN07",
     "MN14",
     "MN17",
     "MN19"
@@ -787,12 +808,15 @@
     "MN02",
     "MN03",
     "MN04",
+    "MN05",
     "MN06",
+    "MN07",
     "MN10",
     "MN11",
     "MN12",
     "MN13",
     "MN14",
+    "MN15",
     "MN17",
     "MN19"
    ]
@@ -839,6 +863,7 @@
    "used_by": [
     "MN02",
     "MN03",
+    "MN06",
     "MN12",
     "MN15",
     "MN16"
@@ -870,6 +895,7 @@
   },
   "trigger.use:activator@outside": {
    "used_by": [
+    "MN15",
     "MN18"
    ],
    "planned_by": [
@@ -917,7 +943,6 @@
   },
   "trigger.use:read:book@outside": {
    "used_by": [
-    "MN06",
     "MN11"
    ]
   },
@@ -1008,14 +1033,30 @@
     "newworld/story/scenes/*.yaml: a hearing heard the first time the player comes in (scenes.py, start: first_entry)"
    ]
   },
+  "trigger.arrive:marker@outside > trigger.arrive:marker@outside": {
+   "used_by": [
+    "MN07"
+   ]
+  },
+  "trigger.arrive:marker@outside > trigger.death:person@outside": {
+   "used_by": [
+    "MN07"
+   ]
+  },
   "trigger.arrive:marker@outside > trigger.line:topic:person@outside": {
    "used_by": [
-    "MN04"
+    "MN04",
+    "MN07"
    ]
   },
   "trigger.arrive:marker@outside > trigger.open:door@outside": {
    "used_by": [
     "MN04"
+   ]
+  },
+  "trigger.arrive:marker@outside > trigger.take:container@outside": {
+   "used_by": [
+    "MN07"
    ]
   },
   "trigger.cast:person@outside > trigger.take:thing@outside": {
@@ -1028,6 +1069,16 @@
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.death:person@outside > trigger.arrive:marker@outside": {
+   "used_by": [
+    "MN07"
+   ]
+  },
+  "trigger.death:person@outside > trigger.take:container@outside": {
+   "used_by": [
+    "MN07"
    ]
   },
   "trigger.death:person@outside > trigger.take:thing@outside": {
@@ -1057,6 +1108,16 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
+  "trigger.line:topic:person@inside > trigger.arrive:marker@outside": {
+   "used_by": [
+    "MN07"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.death:person@outside": {
+   "used_by": [
+    "MN07"
+   ]
+  },
   "trigger.line:topic:person@inside > trigger.line:topic:person@inside": {
    "used_by": [
     "MN01",
@@ -1072,19 +1133,32 @@
     "MN01",
     "MN02",
     "MN03",
-    "MN04"
+    "MN04",
+    "MN06",
+    "MN07"
    ]
   },
   "trigger.line:topic:person@inside > trigger.take:container@outside": {
    "used_by": [
     "MN05",
+    "MN07",
     "MN08"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.take:thing@outside": {
+   "used_by": [
+    "MN06"
    ]
   },
   "trigger.line:topic:person@outside > result.learn_power": {
    "used_by": [],
    "planned_by": [
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.arrive:marker@outside": {
+   "used_by": [
+    "MN07"
    ]
   },
   "trigger.line:topic:person@outside > trigger.death:person@outside": {
@@ -1107,20 +1181,24 @@
   "trigger.line:topic:person@outside > trigger.line:topic:person@inside": {
    "used_by": [
     "MN02",
-    "MN04"
+    "MN04",
+    "MN05"
    ]
   },
   "trigger.line:topic:person@outside > trigger.line:topic:person@outside": {
    "used_by": [
+    "MN06",
     "MN11",
     "MN12",
     "MN14",
+    "MN15",
     "MN17"
    ]
   },
   "trigger.line:topic:person@outside > trigger.take:container@outside": {
    "used_by": [
     "MN06",
+    "MN07",
     "MN10"
    ]
   },
@@ -1200,7 +1278,8 @@
   },
   "trigger.take:thing@outside > trigger.line:topic:person@outside": {
    "used_by": [
-    "MN03"
+    "MN03",
+    "MN06"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -1208,6 +1287,7 @@
   },
   "trigger.take:thing@outside > trigger.take:container@outside": {
    "used_by": [
+    "MN06",
     "MN16"
    ]
   },
@@ -1276,7 +1356,6 @@
   },
   "trigger.use:read:book@outside > trigger.take:container@outside": {
    "used_by": [
-    "MN06",
     "MN11"
    ]
   },
