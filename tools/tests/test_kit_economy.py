@@ -122,3 +122,17 @@ def test_a_missing_face_or_one_turned_over_is_a_hole():
     assert holes.through(wall, wall, o, d, soft)[1].tolist() == [False, False]
     assert holes.through(wall, wall[:1], o, d, soft)[1].tolist() == [False, True]
     assert holes.through(wall, wall[:, ::-1], o, d, soft)[1].all()
+
+
+def test_a_piece_the_hole_check_saw_through_is_left_whole(tmp_path):
+    from tools.kits.economy import blocks as K
+    P = np.array([[x, 0, z] for x in (0, 1) for z in (0, 1)] + [[x + 3, 0, z] for x in (0, 1) for z in (0, 1)], "f4")
+    J = np.array([[0, 2, 3], [0, 3, 1], [4, 6, 7], [4, 7, 5]])
+    np.savez(tmp_path / "m.npz", tex=np.array(["t/basalt.dds"]), flat=np.array([False]), donor=np.array(["m|0"]), P0=P, U0=P[:, ::2], J0=J)
+    d = np.array([5, 5, np.inf, np.inf], "f4")            # the second panel is one no eye saw
+
+    def area(leaks):
+        got, _ = K.join(([("m", tmp_path / "m.npz", np.zeros(3), np.eye(3), d, leaks)], np.zeros(3), dict(K.SET)))
+        _, V, _, _, F = got["t/basalt.dds"]
+        return M.face(V, F)[1].sum()
+    assert abs(area(()) - 1) < .02 and abs(area(["basalt"]) - 2) < .02

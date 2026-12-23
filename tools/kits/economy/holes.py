@@ -4,7 +4,8 @@
 
 Rays go from walkers' eyes all over the city into the pieces as they were made and into the street blocks. A ray that
 flies on through the cut city, or strikes a face from behind, has found a hole. Each is charged to the piece it should
-have struck; a piece that lets through more than one in twenty of the glances it met is listed, and fails the cut."""
+have struck; a piece that lets through more than one in twenty of the glances it met is listed, and fails the cut. The list is left in the folder as leaks.json:
+`blocks ... --mend <folder>/leaks.json` makes the cut again with those pieces whole, in under three minutes."""
 from __future__ import annotations
 
 import argparse
@@ -107,6 +108,11 @@ def main(argv: list[str] | None = None) -> int:
     met, lost, where, rows = look(q.places.split(","), q.folder, q.navmesh, q.eyes, q.rays)
     bad = sorted((k for k in lost if lost[k] >= LEAST and lost[k] > SHARE * met[k]), key=lambda k: -lost[k])
     print(f"{sum(met.values()):,} glances, {sum(lost.values()):,} through the cut ({100 * sum(lost.values()) / max(sum(met.values()), 1):.2f} in 100)")
+    f = q.folder / "leaks.json"                        # what `blocks --mend` leaves whole; it only ever grows
+    leaks = defaultdict(set, {k: set(v) for k, v in (json.loads(f.read_text()) if f.exists() else {}).items()})
+    for _, tex, i in bad:
+        leaks[rows[i]["id"]].add(tex)
+    f.write_text(json.dumps({k: sorted(v) for k, v in sorted(leaks.items())}, indent=0))
     kinds = defaultdict(lambda: [0, 0, 0])
     for k in bad:
         v = kinds[k[:2]]

@@ -281,14 +281,21 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
 1. `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the glow Skyrim gives
    a lit window and sets Solitude's street light at the glass itself, brighter by night. The glass is the kit's texture
    for it (`--glass`, Gideon's `amber`). It fails on a lantern left dark.
-2. Last, once every piece, floor and light above is right: `python -m tools.kits.economy.blocks <place[,place]>
-   --out <folder>` draws the streets as one model for each 40 m of ground, each part cut to the nearest spot a walker can
-   see it from. `python -m tools.kits.economy.holes <place[,place]> <folder>` then sends glances from walkers' eyes all
-   over the city into the pieces and into the blocks, and lists each piece that lets them through: cure those in the
-   cutting code, once for every city. Then `tools.kits.shot` compares both from the same stands (an outline change under
-   0.2 in 100, nothing seen from behind, and a reader who cannot tell which is which). When all three are clean, run
-   `blocks` again with `--write`: it makes the game models and the place's `kit_blocks.json`. A piece changed later is
-   drawn alone, right but dear, until this step runs again.
+2. Last, once every piece, floor and light above is right, the streets are drawn as one model for each 40 m of ground,
+   each part cut to the nearest spot a walker can see it from. A picture from a stand shows only what that stand sees,
+   so the cut is proved by glances first and looked at second:
+   a. `python -m tools.kits.economy.blocks <place[,place]> --out <folder>` makes the cut and changes nothing.
+   b. `python -m tools.kits.economy.holes <place[,place]> <folder>` sends some 1.5 million glances from walkers' eyes all
+      over the city into the pieces and into the blocks. It lists each piece that lets more than one in twenty through
+      and writes them to `<folder>/leaks.json`.
+   c. `blocks` again with `--mend <folder>/leaks.json` leaves those pieces whole; then b again, until it lists none. A
+      kind of thing on the list everywhere (hung cloth, thatch, panes, hanging moss) is a fault of the cutting code,
+      cured there once for every city (`CLOTH`, `FIBRE`, `LEAFY` in `blocks.py`), never by mending each.
+   d. `tools.kits.shot` compares both from the same stands: an outline change under 0.2 in 100, nothing seen from
+      behind, and a reader who cannot tell which is which. The stands include a banner, a lit lantern, a thatched roof
+      and a tree's moss close to, since those are what a cut spoils.
+   e. `blocks` with the same `--mend` and `--write` makes the game models and the place's `kit_blocks.json`. A piece
+      changed later is drawn alone, right but dear, until this step runs again.
 
 ## 6. Records to what is built
 

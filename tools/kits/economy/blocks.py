@@ -336,17 +336,19 @@ def join(work) -> tuple[dict, Counter]:
     """One square: {texture: (donor "model|shape", P, U, N, I)} about its own middle, and triangles by model."""
     copies, mid, o = work
     out, by = defaultdict(list), Counter()
-    for name, f, p, R, d in copies:
+    for name, f, p, R, d, leaks in copies:
         z, q, scale = np.load(f), 0, np.linalg.norm(R[0])
         for i, t in enumerate(map(str, z["tex"])):
             J, name_ = z[f"J{i}"], Path(t).stem
-            see = d[q:(q := q + len(J))]
+            see, fit = d[q:(q := q + len(J))], o
+            if name_ in leaks:                 # the hole check saw through this one: nothing of it goes, half the error
+                see, fit = np.minimum(see, 59.), o | {k: o[k] / 2 for k in ("px", "low", "high", "small", "drop")}
             if z["flat"][i]:
                 see = np.full(len(J), 60., "f4")
             elif name_ in UNDER and z["flat"].any():       # single tiles only where a walker can tell; else the flat roof
                 see = np.where(see < 60, see, np.inf)
             # a folded sheet's two sides would cross if each were fitted alone; the flat roof is few triangles as it is
-            P, U, J = (z[f"P{i}"] * scale, z[f"U{i}"], J) if z["flat"][i] else cut(z[f"P{i}"] * scale, z[f"U{i}"], J, see, name_, o)
+            P, U, J = (z[f"P{i}"] * scale, z[f"U{i}"], J) if z["flat"][i] else cut(z[f"P{i}"] * scale, z[f"U{i}"], J, see, name_, fit)
             if len(J):
                 P, U, N, I = M.finish(P / scale, U, J)
                 out[t].append((str(z["donor"][i]), (P @ R.T + p - mid).astype("f4"), U,
@@ -379,7 +381,7 @@ def origin(place: str) -> np.ndarray:
 
 
 def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
-         only: set | None = None) -> tuple[dict, np.ndarray]:
+         only: set | None = None, leaks: dict | None = None) -> tuple[dict, np.ndarray]:
     """{(place, square): (middle, {texture: ...}, [rows])}, the origin all is about (metres)"""
     t0, table = time.time(), load()
     rows = [(p, r, model_file(r, table)) for p in places for r in rows_of(p)]
@@ -419,7 +421,7 @@ def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
             squares[p, tuple((at[i][0][:2] // B.SQUARE).astype(int))].append(i)
         keys = sorted(k for k in squares if not only or f"{k[1][0]}_{k[1][1]}" in only)
         mids = [np.array([(k[1][0] + .5) * B.SQUARE, (k[1][1] + .5) * B.SQUARE, 0]) for k in keys]
-        work = [([(rows[i][2].name, A[rows[i][2].name], *at[i], D[i]) for i in squares[k]], m, o) for k, m in zip(keys, mids)]
+        work = [([(rows[i][2].name, A[rows[i][2].name], *at[i], D[i], (leaks or {}).get(rows[i][1]["id"], ())) for i in squares[k]], m, o) for k, m in zip(keys, mids)]
         out, by = {}, Counter()
         for k, m, (g, c) in zip(keys, mids, pool.map(join, work, chunksize=2)):
             out[k] = (m, g, [rows[i][1] for i in squares[k]])
@@ -478,13 +480,14 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--set", nargs="*", default=[], help="name=value of " + ", ".join(SET))
     a.add_argument("--navmesh", type=Path, help="a built places plugin that holds these places (else the main tree's)")
     a.add_argument("--only", help="only these squares, by name (2_-3,...): a quick trial, never with --write")
+    a.add_argument("--mend", type=Path, help="leaks.json of the hole check: these pieces' materials are left whole and cut half as far")
     a.add_argument("--jobs", type=int, default=2, help="2 is 6 GB while the rays are cast")
     q = a.parse_args(argv)
     if q.only and q.write:
         a.error("--write takes the whole place")
     places = q.places.split(",")
     got, org = make(places, SET | {k: float(v) for k, _, v in (s.partition("=") for s in q.set)}, q.jobs, q.navmesh,
-                    set(q.only.split(",")) if q.only else None)
+                    set(q.only.split(",")) if q.only else None, json.loads(q.mend.read_text()) if q.mend else None)
     if q.out:
         leave(got, org, q.out)
     if q.write:
