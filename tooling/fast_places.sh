@@ -79,6 +79,11 @@ if [ -n "$gen" ]; then
   tooling/lane_commit.sh -m "fast update: the form ids the build of $places gave" -- $gen || stop "the form ids could not be committed"
   tip=$(git rev-parse HEAD)
 fi
+# the plugin's ids are the ones main now holds, or the next build gives its new things other ids than the game has
+for p in $places; do
+  "$py" -c 'import sys; from tools.places import build as B; sys.exit(not B.ids_stand(B.PLACES / sys.argv[1], B.OUT / "shards" / sys.argv[1]))' "$p" \
+    || stop "the form ids of $p in the plugin just written are not the committed ones (newworld/places/$p/formids.json changed under the build)"
+done
 esp=out/places/plugin/ArgoniaNWPlaces.esp; seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq
 if [ -n "$places" ]; then
   dotnet=("$HOME/.dotnet/dotnet"); [ -x "${dotnet[0]}" ] || dotnet=(dotnet)

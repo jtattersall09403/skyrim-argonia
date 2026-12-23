@@ -280,6 +280,23 @@ def test_form_ids_a_failed_check_gave_never_block_what_landed(scene):
     assert (main / f).read_text() == "{\"a\": \"0x1\", \"b\": \"0x2\"}\n"
 
 
+def test_form_ids_a_running_job_gave_are_left_for_it_to_commit(scene, request):
+    """2026-12-23: a level between an update's build and its commit took the ids of the plugin it had just written."""
+    env, main, other, tmp = scene
+    f = "newworld/places/p1/formids.json"
+    commit_in(env, other, {f: "{\"a\": 1}\n"}, "form ids")
+    g(env, main, "pull", "-q", "origin", "main")
+    gate = tmp / "release"
+    request.addfinalizer(lambda: gate.write_text(""))
+    job = f"import os,time\nt=time.time()\nwhile not os.path.exists({str(gate)!r}) and time.time()-t<60: time.sleep(0.05)"
+    subprocess.run([str(main / "tooling/job_guard.sh"), "run", "walk-update", "--", sys.executable, "-c", job], cwd=main,
+                   env=env, check=True, capture_output=True)
+    (main / f).write_text("{\"a\": 1, \"b\": 2}\n")
+    for how in (["--auto"], []):
+        level(env, main, *how)
+        assert (main / f).read_text() == "{\"a\": 1, \"b\": 2}\n"
+
+
 def test_a_ledger_copy_whose_lines_are_all_on_origin_is_stale_in_any_order(scene):
     """2026-12-08: docs/work-status.jsonl staged with nine rows origin already held in another order held the tree."""
     env, main, other, tmp = scene

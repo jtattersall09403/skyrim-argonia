@@ -386,8 +386,11 @@ def drop_landed(tree: Path, target: str) -> list[str]:
                 git(tree, "reset", "-q", "--", f)
         done.append(f"dropped {len(cherry)} local commit(s) already on origin")
     # form ids a game-files check gave and never committed (its run failed or stopped): the next run gives them again
-    # from what is committed, so they never stand in the way of what landed
-    for f in out(tree, "diff", "--name-only", "HEAD").splitlines():
+    # from what is committed, so they never stand in the way of what landed. While a job runs from the tree they are
+    # that job's, about to be committed: an update of the play machine lost the ids of the plugin it had just written
+    # to a level made between its build and its commit (2026-12-23)
+    given = [] if running_jobs(tree) else out(tree, "diff", "--name-only", "HEAD").splitlines()
+    for f in given:
         if GENERATED.match(f) and git(tree, "rev-parse", f"HEAD:{f}", check=False).returncode == 0:
             (tree / f).write_bytes(git(tree, "show", f"HEAD:{f}", binary=True).stdout)
             git(tree, "reset", "-q", "--", f)
