@@ -126,7 +126,7 @@ class Run:
                 time.sleep(COMMIT_WAIT_S * (attempt + 1))
         else:
             self.git("add", "--", *rel)
-            self.git("commit", "-q", "-m", msg + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+            self.git("commit", "-q", "-m", msg + "\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
                      "--", *rel)
         return self.git("rev-parse", "HEAD")
 
@@ -544,7 +544,7 @@ def commit_skill(run: Run, msg: str, paths: list[Path]) -> str | None:
     if not file_git(run.skill, "status", "--porcelain", "--", *rel):
         return None
     file_git(run.skill, "add", "--", *rel)
-    file_git(run.skill, "commit", "-q", "-m", msg + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    file_git(run.skill, "commit", "-q", "-m", msg + "\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
              "--", *rel)
     return file_git(run.skill, "rev-parse", "HEAD").strip()
 

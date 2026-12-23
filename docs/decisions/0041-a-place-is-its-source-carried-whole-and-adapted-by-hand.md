@@ -1,6 +1,11 @@
-# 0041 A place is its source carried whole and adapted by hand, or placed by hand from components
+# 0041 Where the owner allows a source place, it is carried whole and adapted by hand
 
-Date: 2026-11-21 (#80, #82); 2026-12-14 (owner, chat). Status: accepted.
+Date: 2026-11-21 (#80, #82); 2026-12-14 (owner, chat); 2026-12-23 (owner, #131). Status: accepted, as the exception.
+
+Places are built custom from kits ([0043](0043-a-place-may-be-built-whole-by-the-owners-city-kit.md)). This method is
+used only for a place the owner allows it for: Nenria (the Ayleid ruin) and Urvyn Farm (owner, #131, 2026-12-23: "You
+can use/adapt the source place method for the ayleid ruin and the farm in this slice"). Places already drafted by it
+stand as they are and are changed narrowly.
 
 ## Context
 
@@ -18,12 +23,13 @@ adapted by hand (issue #82).
 
 The pipeline took apart a place that already worked and spent its effort putting back what it broke (fitted groups
 pulled apart so bridges and stairs no longer met; streets and meshes rebuilt where the source's worked). The owner
-saw the comparison, took the places over in the studio and ruled the carried-whole method the way places are built
-(docs/owner-rulings.md, 2026-11-21), with one agent owning a place.
+saw the comparison, took the places over in the studio and ruled that a source is carried
+whole (docs/owner-rulings.md, 2026-11-21), with one agent owning a place.
 
 ## Decision
 
-1. The source is found and judged by the skill `place-source`: site and plan graded apart from buildings, each option
+1. The skill `place-source` settles first whether the owner allows a source for the place; then the source is found
+   and judged by it: site and plan graded apart from buildings, each option
    a base plus donors, no two major cities on one base. Where most of any source would be thrown away, the place is
    designed and placed by hand from components of mods and vanilla: "lifting whole buildings with their door pairs,
    furnished interiors, etc. It would be placing things, treating them in the way their authors treated them, not
@@ -42,7 +48,7 @@ saw the comparison, took the places over in the studio and ruled the carried-who
 
 ## Consequences
 
-- The place skills are one recipe for this method (`place-system` and its sub-skills; `place-source` owns the choice).
+- `place-system` routes both ways a place is made; `place-source` owns the choice and this method's search.
 - The pipeline's fitting, seating, piece-dropping and street-laying stages stay only for the four drafts made with
   them (Helstrom and three outposts) and go when the last is redrafted (docs/design/place-studio.md, Stages kept
   only for drafts awaiting redraft).

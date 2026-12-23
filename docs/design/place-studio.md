@@ -1,8 +1,11 @@
 # Places: source, draft, studio, build
 
-How a place of the new world is built: its source place carried whole onto our ground and adapted by hand by one
-agent (decision [0041](../decisions/0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md), skill
-`place-system`), edited by the owner in the studio, and built into the place layer. A place is a row, never a
+How a place of the new world is built: custom from kits and taken in as built (decision
+[0043](../decisions/0043-a-place-may-be-built-whole-by-the-owners-city-kit.md)), or, where the owner allows it, its
+source place carried whole onto our ground and adapted by hand (decision
+[0041](../decisions/0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md)), by one agent (skill
+`place-system`), edited by the owner in the studio, and built into the place layer. The pipeline below is the carried
+place's; a kit-built place's intake is [kit-built-places](kit-built-places.md). A place is a row, never a
 special case.
 The phase is [nw-03](../phases/nw-03-build-helstrom.md); the rulings are in
 [owner-rulings](../owner-rulings.md) (2026-11-09).

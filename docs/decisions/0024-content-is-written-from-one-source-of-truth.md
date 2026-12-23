@@ -31,7 +31,7 @@ quest has skill-based action, led by faction profile). Applies to the new world 
    an action plan drawn from the skill-use catalogue (`quest-write/skill-uses.yaml`), weighted by its line's or
    faction's profile (`profiles.yaml`) and away from what its line and region already use. A chain of
    conversations alone is not a quest (`quest-write/principles/actions.md`).
-8. **Fable writes the overall story** (the main quest and each major faction's line), inside the quest ceiling and
+8. **The lead, on Fable, writes the overall story** (the main quest and each major faction's line), inside the quest ceiling and
    to the owner's bar ([owner-bar](../../story/design/owner-bar.md)).
 
 ## Consequences

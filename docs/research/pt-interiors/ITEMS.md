@@ -199,7 +199,7 @@ Earlier measures of furnishing (docs/research/new-art/interior-dressing.md, 112 
 | # | Rule | Verdict | Where / why |
 |---|---|---|---|
 | G77 | Never use assets in vastly unintended ways (chairs as a shelf, rocks as a stair) | ADD | PD 164; KR 48 |
-| G78 | Where a piece is lacking, ask for the asset instead | CHANGED | we make no art: take another held piece or name the gap to the lead (PD 164, KR 48) |
+| G78 | Where a piece is lacking, ask for the asset instead | CHANGED | take another held piece, or have the piece made by a kit (0006, point 6) |
 
 ### Mixing Styles
 

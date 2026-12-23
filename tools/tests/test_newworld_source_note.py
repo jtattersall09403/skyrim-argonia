@@ -21,7 +21,7 @@ def test_every_place_has_a_source_note():
 
 def test_source_note_agrees_with_the_allocated_source():
     """The note is a first-idea plan for its rank-0 source (decision 0040, 4): it names that source or says the place
-    is built from the pool, never that the source does not fit, and ends with what is still to add."""
+    is built from the pool, or that it is built custom from kits or placed by hand (decision 0043), never that the source does not fit, and ends with what is still to add."""
     import re
     match = DB.parents[2] / "sources" / "source_match"
     names = {}
@@ -43,6 +43,8 @@ def test_source_note_agrees_with_the_allocated_source():
         if r["aspect_id"] != "source" or r["place_id"] not in r0:
             continue
         t = r["text"]
+        if re.search(r"built (custom )?from the .{0,60}\bkits?\b|placed by hand from", t):
+            continue
         if (re.search(r"(does|do) not (fit|suit)|fits? better|suits? better|not fit well", t)
                 or (norm(names.get(r0[r["place_id"]], "")) not in norm(t) and "from the pool" not in t)
                 or "Still to add" not in t):

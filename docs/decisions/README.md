@@ -6,7 +6,7 @@ made redundant and deleted; their text is in git history.
 
 - [0002](0002-one-pinned-skyrim-runtime.md) One pinned Skyrim runtime (1.7.104, SKSE 2.3.1)
 - [0003](0003-nothing-shipped-that-players-do-not-own.md) The repo is public and ships only our own code and data
-- [0006](0006-black-marsh-immersion-nothing-we-add-is-nordic.md) Nothing we add is Nordic, and we make no art but music
+- [0006](0006-black-marsh-immersion-nothing-we-add-is-nordic.md) Nothing we add is Nordic; new art and kits are ours to make
 - [0007](0007-the-owner-plays-by-browser-streaming.md) The owner plays by browser streaming from an AWS GPU machine
 - [0008](0008-infrastructure-aws-under-150-a-month.md) Infrastructure: AWS, build VM and play machine on demand, under $150 a month
 - [0012](0012-vanilla-skyrim-is-quarantined.md) Vanilla Skyrim's systems are shut down: the list and the method
@@ -21,6 +21,6 @@ made redundant and deleted; their text is in git history.
 - [0037](0037-work-is-interrupt-proof.md) Work is interrupt-proof
 - [0039](0039-the-play-machine-is-a-g4dn-on-demand.md) The play machine is a g4dn.xlarge on demand
 - [0040](0040-records-fit-the-story-and-the-ground.md) Place records fit the story and the ground; sources serve the record
-- [0041](0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md) A place is its source carried whole and adapted by hand
+- [0041](0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md) Where the owner allows a source place, it is carried whole and adapted by hand
 - [0042](0042-the-new-world-is-the-project.md) The new world is the project; BM&V is a mod we depend on
-- [0043](0043-a-place-may-be-built-whole-by-the-owners-city-kit.md) A place may be built whole by the owner's city kit and taken in as built
+- [0043](0043-a-place-may-be-built-whole-by-the-owners-city-kit.md) A place is built custom from kits and taken in as built

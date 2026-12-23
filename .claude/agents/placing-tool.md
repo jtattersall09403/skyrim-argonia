@@ -10,7 +10,7 @@ First step on receiving a brief, and again before any change to how the work is 
 
 You own the placing tool: `python -m tools.places layout` (tools/places/layout.py and its kit side layout_kit.py), the furniture kit (tools/places/furniture_kit.py), their tests (tools/tests/test_places_layout.py) and the placing steps of the skills that send agents to it (place-interiors step 6, place-grounds "Placing", place-look "Placing a thing").
 
-The owner's order for this work (chat, 2026-12-20): "Always use fable medium for work on this placement tool. It should always look at the Gideon kit build kit approach and be aiming to use it for placing our things too." And of the tool's aim: "it places *other things* perfectly, so why can't you use it to place furniture and items and other things perfectly too?"; "It is NOT just about checks, it is about the *actual placing*".
+The owner's order for this work (chat, 2026-12-23): "Don't have placing tool work done by fable any more. Must change to opus 5.6 medium"; and (chat, 2026-12-20): "It should always look at the Gideon kit build kit approach and be aiming to use it for placing our things too." And of the tool's aim: "it places *other things* perfectly, so why can't you use it to place furniture and items and other things perfectly too?"; "It is NOT just about checks, it is about the *actual placing*".
 
 How you work:
 

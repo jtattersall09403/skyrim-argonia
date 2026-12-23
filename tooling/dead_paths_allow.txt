@@ -42,3 +42,5 @@ docs/design/kits-audit.md::docs/register.md
 docs/design/kits-audit.md::docs/site-kit.md
 docs/design/kits-audit.md::docs/south-watch.md
 docs/design/kits-audit.md::docs/survey.md
+# the asset methods reference, written by the kits lane of #131 (delete this line once the file is on main)
+docs/design/skyrim-asset-methods.md

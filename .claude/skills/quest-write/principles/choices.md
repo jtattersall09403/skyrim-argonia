@@ -30,7 +30,7 @@ player knows the trade before choosing [OB bar; CC P1].
 9. **Fixed and in proportion.** Every reward is a fixed number or a fixed thing (nothing scales with the player's
    level), sized to the work and to the strongest of its kind already in the stack; a power never trivialises the
    next quest [CC P9; OB shape; decision 0035].
-10. **A unique thing is an existing model under our name.** We make no art: a reward worth remembering is a
+10. **A unique thing is an existing model under our name.** A reward worth remembering is a
     `template_item` on a load-order item whose model reads as what it is called, with that item's fixed enchantment,
     and a name of ours; a power is a load-order spell under our name (`teach_spell`) [GK; quest-form "New items"].
 11. **A faction's ending reaches as far as its own people and places.** It opens or shuts its own traders, doors,

@@ -85,7 +85,7 @@ give `getpos x` and `getpos y` from the console). A screenshot helps. Each check
       mangroves and swamp trees are drawn far off as flat cut-outs and no longer appear from nothing as you come
       near; cliffs are drawn far off too. Told plainly: most fallen logs, stumps and boulders still appear only
       within about 100 to 150 metres, because their full shapes are too heavy to draw far off and no lighter shape of
-      them exists (we make no art); small plants, ferns, reeds, grass and small stones also appear only near you, as
+      them exists; small plants, ferns, reeds, grass and small stones also appear only near you, as
       in Skyrim, though from further than before.
 - [ ] **I. Roads.** (Your note: triangular patches, hard joins, harsh dark flat roads.) Walk the road out of
       `coc ANWLilmoth`, `coc ANWGideon` and `coc ANWUmpholo` (where a main road meets a path): one continuous, lighter

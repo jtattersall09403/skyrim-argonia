@@ -21,8 +21,8 @@ stage (`tools/newworld/signposts.py`).
 | What the post says | A town's name painted on each board; nothing under the crosshair | The post and each arm are named activators. On the post, at eye height, the crosshair lists the nearest ways that fit in 36 characters: "Teel-Fen Weir east, Jal-Veesa north". On an arm it shows "To Helstrom". The boards themselves are plain wood |
 
 We have to differ on what the arm says. Skyrim's boards have its own towns' names painted on, and Journey to Baan
-Malur's have its towns'. Neither can name our places, and we make no art (CLAUDE.md, "Never make art"). The owner's
-ruling sets how our signs speak: "Signs and banners say what they are under the crosshair, as road signs do". So
+Malur's have its towns'. Neither can name our places, and a sign in
+our world speaks under the crosshair. The owner's ruling sets how our signs speak: "Signs and banners say what they are under the crosshair, as road signs do". So
 the post and each arm are named activators with no script, built the same way as the place signs (`tools/places/own_bases.py`
 `shown_name`; `Own.cs` `modelactivator`).
 

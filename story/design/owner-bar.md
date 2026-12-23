@@ -163,6 +163,12 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - Not absolutely none: "at most a very small amount across the board. Might be some particular people or factions
   or contexts where it's appropriate. Use your judgment" (OR 2026-11-13).
 - The province's mood is written up, cited to the lore, in [province-vibe](province-vibe.md).
+- Every place is its own: "Every place (city, town, fort, ruin etc) must look and feel unique inside and out", and
+  "everywhere should be designed such that it will be distinguishable from other places by silhouette alone" (#131,
+  2026-12-23). A story describes a place by what is its own, never by huts that could stand anywhere.
+- The minor places are reauthored province-wide for this: "You have full freedom to change them completely including
+  their type, as long as you obey all my rulings and work towards achieving all my goals and update all the records
+  and data correctly" (#131, 2026-12-23). A place is a discovery, and promises only what our kits can build.
 
 ## Shape of a quest and a line of quests
 

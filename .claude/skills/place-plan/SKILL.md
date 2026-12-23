@@ -1,6 +1,6 @@
 ---
 name: place-plan
-description: Start a place draft of the new world - read the place record as the brief, make the promise list (everything the record, its people and its quests promise of the place, each quest state among them), pass the choice of source to place-source (a kit-built place has none: place-kit-intake takes it in), then write draft.plan and the differs and new-art duties of the pinned source (look, gives, structures kept, relabelled or pruned). Use before a place's first draft, and again when its source or plan changes.
+description: Start a place draft of the new world - read the place record as the brief, make the promise list (everything the record, its people and its quests promise of the place, each quest state among them), pass the choice of how the place is made to place-source (custom from kits, taken in by place-kit-intake, or a source the owner allows), then write draft.plan and the differs and new-art duties of the pinned source (look, gives, structures kept, relabelled or pruned). Use before a place's first draft, and again when its source or plan changes.
 ---
 
 # The record and the source
@@ -90,12 +90,13 @@ Before any source is looked at, list everything the place is promised to be: `ne
    person or quest text changes, `--gather --new` shows the new sentences and the check names the rows whose words
    went.
 
-## 3. The source, chosen by place-source
+## 3. How the place is made, settled by place-source
 
-A kit-built place (`place.json` `kind: "kit"`) has no source to choose: it is taken in by
-[place-kit-intake](../place-kit-intake/SKILL.md), and this section does not apply to it.
+[place-source](../place-source/SKILL.md), section 0, settles it: a place is built custom from kits
+(`place.json` `kind: "kit"`) and taken in by [place-kit-intake](../place-kit-intake/SKILL.md), and of this section only
+step 2 applies to it; a source is used where the owner allows it for the place.
 
-The source is found, judged, compared with the option of a place placed by hand from components, put to the owner
+An allowed source is found, judged, compared with the option of a place placed by hand from components, put to the owner
 where it is his call, and pinned by [place-source](../place-source/SKILL.md), against this section's record and promise
 list. What follows here is what the plan does once a source is pinned.
 
@@ -106,13 +107,13 @@ list. What follows here is what the plan does once a source is pinned.
    <middle> --top` and eye-level views) and at the source (`look --source`). The baseline is laid to it (`pivot` and
    turn chosen by it): `draft wholesale` refuses without it, and `draft check` and the build's `promises` check fail a
    missing entry or the same part of the source at the same turn (`tools/places/draft/differs.py`).
-2. **New art owed here.** Once the source is pinned, run `python3 -m tools.newart.at_draft <place_id>`. It lists the
+2. **New art owed here.** Once the kit's brief is written or the source is pinned, run `python3 -m tools.newart.at_draft <place_id>`. It lists the
    new art this place is the moment for (`newworld/sources/art/at-draft.json`, keyed on the record: a Xanmeer's
    overgrown ruin pieces, a chamber or a carving the record names, and music: a row naming a `skill`, such as
    `hall-music` for a place's seat of rule, is made by that skill once the room it plays in is known, and the
    promise list carries it until then). For each art row it lists, stop here: make the pieces
-   by the new-art recipe (`docs/research/new-art/PROPOSAL.md`, sections 9 and 10, inside the budget of
-   `docs/phases/nw-art.md`), lay them in this place's draft beside the held pieces they would replace, capture them at
+   by the new-art recipe (`docs/research/new-art/PROPOSAL.md`, sections 9 and 10, inside the session's Fal
+   credit), lay them in this place's draft beside the held pieces they would replace, capture them at
    2, 8 and 30 m, and where the row has an `owner_check` return its question with the captures to the lead, naming the owner's issue it belongs on
    (the art approval, `tooling/owner_inbox.py --items`), for the lead to post there the same hour. Carry on drafting with the held pieces meanwhile; his answer is written to the row
    (`ruling`, or `made` with the asset id) and the place takes the made pieces then. Nothing listed means nothing is

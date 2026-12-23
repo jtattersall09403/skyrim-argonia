@@ -1,6 +1,7 @@
-# 0043 A place may be built whole by the owner's city kit and taken in as built
+# 0043 A place is built custom from kits and taken in as built
 
-Date: 2026-12-19 (owner, #131). Status: accepted. Beside [0041](0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md).
+Date: 2026-12-19, 2026-12-23 (owner, #131). Status: accepted, the way places are made. The exception is
+[0041](0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md), a source place where the owner allows one.
 
 ## Context
 
@@ -11,12 +12,18 @@ walks between 620 goals, door pairs, headroom, packing, object LOD). He ruled: "
 You are patching our terrain and using what the below agent has built to put Gideon in our world, you should barely
 need to 'adapt' it at all, it is like 95% perfect in terms of the physical build", "You may update/change the place
 records and data to fit what has been built", and asked for the skills to be rewritten for it with a copy of the old
-ones kept "in case this doesn't work and we need to go back to the source-place-adapt method" (#131, 2026-12-19).
+ones kept "in case this doesn't work and we need to go back to the source-place-adapt method" (#131, 2026-12-19). On
+2026-12-23 he made it the way for every place: "I am planning to largely abandon the 'source place' type approach and
+go for custom built kits going forward"; "Every place (city, town, fort, ruin etc) must look and feel unique inside
+and out so we can reuse code across kits but do things flexibly enough to achieve this uniqueness. And everywhere
+should be designed such that it will be distinguishable from other places by silhouette alone" (#131).
 
 ## Decision
 
-1. A place's physical build is one of two kinds, and its `place.json` `kind` says which: `kit` (built whole by the
-   city kit and taken in) or carried from a source (0041). The skill `place-system` routes both; the kit-built place's
+1. A place is built custom from kits (`place.json` `kind`: `kit`), new kits and pieces made as it needs them (0006,
+   point 6). A source place (0041) is used only where the owner allows it for that place; the choice and its reason
+   are written in the place's design (`place-source`, section 0). Every place looks and feels unique inside and out
+   and is told apart from every other by its silhouette alone; code is reused across kits, the places are not alike. The skill `place-system` routes both; the kit-built place's
    intake is the skill `place-kit-intake`.
 2. A kit-built place is taken in as built: its models are files made on the machine (decision 0014), never committed;
    each model is a static or door of ours (`newworld/sources/own/kit_statics.json`, keys stable for life); its

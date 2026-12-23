@@ -221,13 +221,11 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   enchanted ring of about the strength and use of Fargoth's ring in Morrowind (Skyrim's Ring of Minor Health), not
   a ring of our own (2026-11-19).
 - A place is drafted to its record (the place card the Atlas shows: summary, look, promises, the `source` note's
-  replacements and additions); the source place is carried whole and adapted by hand (2026-11-20), and any source
-  structure the record does not support is dropped (the Karsh-Naal mine; Jal-Veesa's stone terrace). Jal-Veesa's
+  replacements and additions); where the owner allows it a source place (2026-12-23), that is carried whole and
+  adapted by hand (2026-11-20), and any source structure the record does not support is dropped (the Karsh-Naal mine; Jal-Veesa's stone terrace). Jal-Veesa's
   terrace goes and its houses stay (2026-11-19, #80).
-- A source place is there to make a place easier to build: the record's "built from" note is a first idea the
-  drafter rethinks; places the main quest uses get their closest-match source; a place with no close match is
-  built from the whole asset pool, taking only what a source gives cheaply. The allocation is not redone from
-  scratch (2026-11-19, #80).
+- The record's "built from" note is a first idea the drafter rethinks (2026-11-19, #80): places are built custom from
+  kits, and a source place is used only where the owner allows it (2026-12-23, #131).
 - A Hist pool is always a pool of Hist sap (the sap stage's pool), never plain water (2026-11-19, #80).
 - No place is moved: where a record clashes with the ground, the record changes (Jal-Veesa). Fixes are made at
   the root cause, as one decision that keeps the Atlas, the records, the sources, the story and the quests
@@ -245,11 +243,11 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - A quest's people and things at a place get first positions in every place draft without being asked, drafted
   as their real records and models, shown in the studio's Quests layer for the owner to move and note
   (2026-11-19, #80).
-- A place is drafted by starting from its source place as a connected whole and then reshaping, pruning and
+- A place the owner allows a source place (2026-12-23, #131) is drafted by starting from it as a connected whole and then reshaping, pruning and
   adding: the modder's arrangement, the connections between structures, patrols, daily routines, ownership and the
   rest of the wiring are carried over where the source has them; structures move as whole chunks and are put where
   our ground matches theirs (2026-11-20, #80). Where the skill place-source shows that most of any source would be
-  thrown away, the place is instead designed and placed by hand from components (owner, chat, 2026-12-14: "When I
+  thrown away, the place is instead built custom from kits, or designed and placed by hand from components (owner, chat, 2026-12-14: "When I
   say build from scratch, I mean the agent would use components from mods & vanilla - including lifting whole
   buildings with their door pairs, furnished interiors, etc. It would be placing things, treating them in the way
   their authors treated them, not literally creating new buildings"); never loose source pieces scattered.
@@ -695,8 +693,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   rules though and Morrowind level scripting so it doesn't write an overall story that is undeliverable. The art
   really is in achieving what Morrowind achieved: beautiful storytelling, deep world building, compelling narrative
   lines, moral ambiguity, genuinely interesting conflict (of various kinds) all within the constraints of minimal
-  scripting". The main quest's and each major faction's overall story is written by Fable where available, else Opus
-  5.5 at medium effort (2026-11-13, 2026-11-16), with the quest rules and the Morrowind-level ceiling in its brief;
+  scripting". The main quest's and each major faction's overall story is written by the lead, on Fable,
+  itself, never by a subagent on Fable (2026-12-23), with the quest rules and the Morrowind-level ceiling in its brief;
   delivery lanes build quests from that story; each agent's model lives in `.claude/agents/` frontmatter.
 - 2026-11-12 (in session, walk 6, the skills learn from the paper players): "the feedback from these agent players
   should be used to improve the skills as we go along (obeying the other rules about always having them simply as
@@ -846,7 +844,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   the recipe is a reward. Every "cutting" and "cutter" goes. (d) The handler does not want the Eye for the Toh-Reel-Ka:
   it must stay locked and guarded where it is. A Toh-Reel-Ka officer was the enemy's captor and lies about her. (e) The
   Collector stays in the hunt and out of the ending. (f) Quest places must fit the danger band of their point in
-  the line (Nenria is D4), and this goes into the skills. (g) Stories are written from each place's source place.
+  the line (Nenria is D4), and this goes into the skills. (g) Stories are written from how each place is built (its kits,
+  or the source place the owner allows).
   (h) Blackrose's branches are worked through as he set out (stopped at the gate: pay, persuade or duel to a
   yield). (i) Divers tell the way; nobody is followed. (j) The final guardian is the hydra of Nexus mod 63082,
   with custom boss music. (k) Side quest rewards include attacking scrolls and spell tomes. (l) Taking the Eye is
@@ -862,7 +861,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   quest; a Dunmer house of Owing-profiteers that cannot be joined), with as many quests as Morrowind's and
   Skyrim's guilds, his earlier faction rulings found and used, the lessons of the main quest's overhaul put into
   the skills first, the old faction stories and quests deleted, the plots written first with no reader or player
-  loops, by Opus 5.5 at medium effort. Every faction's line climbs an objective ladder of difficulty with
+  loops. Every faction's line climbs an objective ladder of difficulty with
   hand-made rewards in proportion. Recorded in owner-bar the same day.
 - 2026-11-16, reward gear: "Yes to the Reed rank armour. Find unique interesting reward items for the other factions too if you can. I am happy to auto approve. You decide for me." Stormhold Warrior Armor (Nexus 96559) is the Toh-Reel-Ka's rank armour; six more asset-only reward mods were chosen and added as rows and credits without asking (each row also needs the dated reading of its page for an AI-use term, 2026-11-29); the table is story/design/quests/reward-gear.md.
 - 2026-11-16, tests: "Are there any tests that aren't necessary? Either unnecessary for this work specifically (in which case skip them for this work), or unnecessary in general and leftover from some legacy thing, in which case we can delete them?" and "can you make it so future work only runs the tests it needs, automatically, without me having to remember to ask". `make land` (also `make check`) is the lane check, under two minutes, and runs only the checks a change reaches; `make check-all WHY=deploy|phase-close` runs everything, once before a deploy and at a phase's close, never for a landing (2026-12-04, 2026-12-05). No test was found guarding dead code, so none was deleted.
@@ -915,8 +914,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   hostile initially ... but also made so that attacking them is not a crime". Recorded in owner-bar.
 - 2026-11-17 (story explorer note on the main plot's guardian): "We do make music, we've made music already using
   Fal. Change whatever rule says we can't, I am very happy to make music and we should for this final boss fight. It
-  should be in the same style as our existing music." The rule against making art no longer covers music; the
-  guardian's boss track is ours, made with Fal in the style of our existing music (CLAUDE.md "Never").
+  should be in the same style as our existing music." Music is made with Fal; the guardian's boss track
+  is ours, in the style of our existing music.
 - 2026-11-17 (the reconciliation call, issue #75): "I don't think the faction names call *is* still open - I answered
   it conclusively here [#74]." Every sale of a person in 4E 201 is a sale of an Owing (no Telvanni buyers now); the
   Toh-Reel-Ka do not know the Shadowscales survive and offered them no charter; no tree-minder knows of the dreamers.
@@ -946,7 +945,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   the travel network at each build, and the deploy check fails while the published Atlas is behind the network.
 - 2026-11-18 (in session): "change default model type to opus 5.5 medium effort for planner sessions (I'm out of fable
   usage for this week)". The lead session runs Fable 5.2 at medium effort by default (2026-11-24); sessions started by
-  the build VM's wake (infra/build-vm/resume.sh) and the queued next session (tooling/next_session.sh) run on Opus 5.5
+  the build VM's wake (infra/build-vm/resume.sh) and the queued next session (tooling/next_session.sh) run on Opus 5.6
   at medium effort only when Fable usage is out.
 
 - 2026-11-18 (#78): "Currently the place edit studio is served from the build machine. I would like to be able to use
@@ -2094,7 +2093,7 @@ The output of `python -m tools.places site` is notes on our ground at a position
 
 "I wouldn't mind paying a small amount if there's a good site for these ... An option to use tripo through fal to create some simple solid pieces as well if there were a smart design for that ... a kit with a relatively small number of pieces but that can be combined together to make many different composite things, and dressed cheaply with retextures/moss/plants"
 
-He is open to generally available asset packs, paying a small amount where a good site sells them, and to a small kit of simple solid pieces generated with Tripo through Fal, combined into many composite things and dressed cheaply with retextures, moss and plants. Feasibility is under research (report ~/.argonia/state/assets-beyond-mods.md). Nothing is bought or made until he approves; any art we make stays under the art rule (art only as nw-art schedules it, with the owner's approval).
+He is open to generally available asset packs, paying a small amount where a good site sells them, and to a small kit of simple solid pieces generated with Tripo through Fal, combined into many composite things and dressed cheaply with retextures, moss and plants. Feasibility is under research (report ~/.argonia/state/assets-beyond-mods.md). Nothing is bought until he approves; pieces and kits of ours are made freely within the Fal credit he gives (2026-12-23, #131).
 
 ## 2026-12-14: the Proving Ground is no place for the relief work (owner, chat)
 
@@ -2275,7 +2274,7 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - Directions to key quest places are kept in the journal.
 - Marsh trade names come from the lore or UESP; otherwise the classic TES class names return.
 - Gideon, Castle Giovesse and Gideon South Watch are put into the world from the kit builder's draft, not adapted from a source place; the place skills are rewritten, and the old source-adapt skills are kept as a copy in case of a return (his exception to delete-never-archive).
-- The Eye of Argonia art is made by the Fal and Tripo approach as nw-art schedules, with no review by him.
+- The Eye of Argonia art is made by the Fal and Tripo approach, with no review by him.
 - Map markers: our new designs, the 'between' edge thickness, a narrower glow, fewer interior lines so the fill colour reads when zoomed out.
 - Kits are far more ambitious (the Gideon kit's variety and detail or beyond): dungeons, Kothringi ruins, their underground places and capital, and Argonia's own otherworldly architecture; the Tsonac Xanmeer stone kit is reused and expanded.
 

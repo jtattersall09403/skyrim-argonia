@@ -322,23 +322,21 @@ So, by name and why:
 
 ## 5. How agents are steered to the kits
 
-Today a place's way of being built is chosen by the skill `place-source`, which ends in a pinned source
-(`tools/places/sources_match.py`, the `JUDGED` table) or a place placed by hand from components; there is no row that
-says "this place is built from a kit". The design:
+A place is built custom from kits; a source place is used only where the owner allows it for that place (owner, #131,
+2026-12-23). The skill `place-source`, section 0, settles which. The design:
 
 1. **One ledger of kits**, `newworld/places/kits.jsonl` (section 6 gives its fields). Each kit
    row lists the places it serves, from section 1.
-2. **One column for the choice.** A place's way of being built is one of three: a source place, placed by hand from
-   components, or a kit. The `JUDGED` table gets a third kind, `kit:<kit id>`, so the place's record, the match and the
+2. **One column for the choice.** A place's way of being built is a kit, or a source place where the owner allows it
+   (carried whole, or placed by hand from its components). The `JUDGED` table gets a third kind, `kit:<kit id>`, so the place's record, the match and the
    checks all read the same answer. The test that no two cities share a base source
    (`test_major_cities_never_share_a_source`) then ignores kit-built places. Until that is made, Gideon's and South
    Watch's pins keep their old source ids with a reason that says they are kit-built (`sources_match.py`), so the
    match does not choose another base.
-3. **`place-source` routes first to a kit.** Its first step reads the place's style and the kit ledger. Where a kit
-   serves the place and is at least "drafted" (section 6), the answer is "built from kit X" and no source search is
-   run; where the kit is still to build, the place is held for it or given a source for now, and the choice is put to
-   the owner in the skill's one fixed form beside the kit option.
-4. **One new skill, `place-kit-build`**, owns "lay a place out from a kit": read the kit's own recipe in its repo
+3. **`place-source` routes first to a kit.** Its first step reads the place's style and the kit ledger. The answer is
+   "built from kit X" and no source search is run; where the kit is still to build or lacks what the place's own
+   silhouette needs, the kit is made or grown for it.
+4. **The skill `place-kit-intake`** owns taking a place laid out from a kit into our world: read the kit's own recipe in its repo
    (for the Gideon kit, the repo's `skills/build-with-gideon` and `docs/argonia.md`), bring its staged output
    (`ProjectDraft`: placed pieces by cell, door slots, furniture and container reservations, a height suggestion) into
    the place files, pair every door with its room, and hand on to the same skills a carried place uses: people,
@@ -438,8 +436,8 @@ the spore trees.
 
 Each kit is made in the owner's kit repos by their own skills (`skills/derive-architecture-kit` in the Gideon repo,
 Part B of `skill/temple-city-kit` in the Tsonac repo), from a brief our side writes from this section and the concept
-sheet nw-art schedules for it (rows A27 to A30). Building from a kit is a trial the owner judges by its results; the
-rule against new buildings in a real place stands until he does (rulings index, the new-building trials).
+sheet nw-art schedules for it (rows A27 to A30). Kits are made and iterated freely and go into real places (owner,
+#131, 2026-12-23); the kit agents may change how kits are built and in what order, the three levels kept.
 
 ## Appendix: every place above ground by kit
 

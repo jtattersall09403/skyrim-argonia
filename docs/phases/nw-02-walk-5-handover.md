@@ -113,5 +113,5 @@ The build machine is shared: world builds and place builds write under `out/`; r
 
 `docs/owner-rulings.md`, entries of 2026-11-09 and 2026-11-10: no "worth a look" lists (fix it); no timing or
 frame-rate measurement on the build machine; nothing proven is proved again; the owner judges look; a place is
-changed narrowly; delivery lanes on Opus 5.5 at medium effort and code review on Fable 5.2 at medium, the lead
+changed narrowly; each agent on the model of its `.claude/agents/` frontmatter, the lead
 planning and orchestrating; the build machine is never left idle and the play machine stops itself.

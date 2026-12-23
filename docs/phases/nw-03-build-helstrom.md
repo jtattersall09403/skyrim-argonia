@@ -157,8 +157,8 @@ text above as follows.
   extractor, assets, server, studio), its faults fixed, its speed improved by reasoning (on the tablet above all)
   and never by timing runs; nothing proven is proved again; no "worth a look" lists. The skills are kept current
   with everything found, as clean recipes.
-- **Lanes and models (owner, 2026-11-10).** The lead plans and orchestrates. Delivery lanes run on Opus 5.5 at
-  medium effort, code review on Fable 5.2 at medium effort.
+- **Lanes and models (owner, 2026-11-10).** The lead plans and orchestrates. Each agent's model and
+  effort are its `.claude/agents/` frontmatter's (CLAUDE.md, Agents).
 - **After this phase.** The owner's walk feedback on the built world (water edges, level of detail, the map,
   roads, grass, atmosphere, water kinds and flow, relief) is handed over to its own session with the dependencies
   on this phase written down: a change of relief or water near a built place means a redraft of that place.

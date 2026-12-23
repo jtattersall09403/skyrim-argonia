@@ -1,7 +1,7 @@
 # Town character: how a place is given an identity and a life
 
-A place of the new world is its source carried whole and adapted by hand (decision 0041). This is how it is also
-given a character: one idea, written first into the place's record, which every later layer answers to. The study
+A place of the new world is built custom from kits (decision 0043), or carried from a source place where the owner
+allows it (0041). This is how it is also given a character: one idea, written first into the place's record, which every later layer answers to. The study
 behind it is [living-towns](../research/skyrim/living-towns.md); it sits on the place skills (entered at
 `place-system`), the quest skills (entered at `quest-system`) and `talk-write`, and adds no path of its own.
 The people's numbers and days are [town-life](../research/skyrim/town-life.md) rules 28 to 38; the ways in, streets,

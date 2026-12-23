@@ -15,10 +15,13 @@ dependencies, made of:
    258 places, its ground, water, plants, creatures, weather and distant view. A new game starts in it through a
    start quest of our own, and the vanilla systems that would still fire are shut down
    ([0012](decisions/0012-vanilla-skyrim-is-quarantined.md)).
-3. **Places carried from source places.** Each of our places has one source place in a mod we depend on (Black
-   Marsh & Valenwood, King of the Murkmire) or in Skyrim, carried whole onto our ground and adapted by hand
-   ([0041](decisions/0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md)), then edited by the owner
-   in the place studio. We make no art except music.
+3. **Places built custom from kits.** Each of our places is built from kits of our own making and taken onto our
+   ground as built ([0043](decisions/0043-a-place-may-be-built-whole-by-the-owners-city-kit.md)), unique inside and
+   out and told apart from every other by its silhouette alone, then edited by the owner in the place studio. A
+   source place from a mod or Skyrim is carried and adapted only where he allows it
+   ([0041](decisions/0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md)). New art and new kits are ours
+   to make, the way Skyrim makes its own; music is made with Fal
+   ([0006](decisions/0006-black-marsh-immersion-nothing-we-add-is-nordic.md)).
 4. **Soulslike combat** from the Nexus collection
    [xyf1u3 "Soulsborne Combat"](https://www.nexusmods.com/games/skyrimspecialedition/collections/xyf1u3), plus
    **FreeClimb**, and magic on Skyrim's five schools (what magic we add: [nw-magic](phases/nw-magic.md), #105).
@@ -80,7 +83,7 @@ Each phase is one file in [phases/](phases/README.md) and ends when the owner sa
 | [nw-02](phases/nw-02-textures-plants-scatter-water.md) | the world textured, planted, watered, navmeshed and with LOD, walkable in game |
 | [nw-03](phases/nw-03-build-helstrom.md) | Helstrom drafted from its source, and the place studio |
 | [nw-03b](phases/nw-03b-ecology-creatures.md) | ecology: creatures, hostile people, harvestables |
-| [nw-04](phases/nw-04-mine-similar-places.md) | a source place mined and matched for every place |
+| [nw-04](phases/nw-04-mine-similar-places.md) | a source place mined and matched for every place, used where the owner allows a source place |
 | [nw-05c](phases/nw-05c-factions-overhaul.md) | the main plot, the main quest's records and the faction plots |
 | [nw-06](phases/nw-06-build-slice-places.md) | the slice places: the opening act's places and one of each type in the opening region |
 | [nw-07](phases/nw-07-build-opening-act.md) | the opening act built |
@@ -104,7 +107,9 @@ for reporting.
 The world's LOD (far terrain, trees, objects and the map) is not part of any phase's close. It is built once, at
 the very end, when the walks are done and place changes have stopped, by the skill `world-lod`.
 
-New art is the owner's approved programme ([research/new-art/PROPOSAL.md](research/new-art/PROPOSAL.md)), delivered by [nw-art](phases/nw-art.md).
+New art and new kits are made as places and quests need them. The programme of #94
+([research/new-art/PROPOSAL.md](research/new-art/PROPOSAL.md)) is delivered by [nw-art](phases/nw-art.md); the kits by
+[kits-audit](design/kits-audit.md).
 
 ## 5. Risks, named
 

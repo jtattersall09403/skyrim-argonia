@@ -1,6 +1,6 @@
 ---
 name: place-kit-intake
-description: Take a place built whole by the owner's city kit (jtattersall09403/codex-city-kit-builder) into our world - rebuild the kit at its commit and check its counts, take its models, bases, placements and interiors in as statics, doors, refs and rooms of ours, patch our ground under it with the kit's own terrain tool, pair its doors, and match our records to what is built. Use for the first draft of a kit-built place (Gideon, Castle Giovesse, Gideon South Watch) and whenever the kit's commit changes; place-system routes here in place of place-source, place-site and place-adapt.
+description: Take a place built whole by the owner's city kit (jtattersall09403/codex-city-kit-builder) into our world - rebuild the kit at its commit and check its counts, take its models, bases, placements and interiors in as statics, doors, refs and rooms of ours, patch our ground under it with the kit's own terrain tool, pair its doors, and match our records to what is built. Use for the first draft of a kit-built place, the way every place is made unless the owner allows it a source, and whenever the kit's commit changes; place-system routes here in place of place-site and place-adapt, after place-source settles the choice.
 ---
 
 # Taking in a kit-built place

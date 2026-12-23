@@ -18,9 +18,10 @@ and by 2026-11-22 its quests had been retired in favour of the new world's main 
    built in it. A new game goes straight into our own opening there, with no Helgen, and the vanilla systems that
    would carry Skyrim's story into it are shut down ([0012](0012-vanilla-skyrim-is-quarantined.md)). It is the one
    thing we deliver.
-2. **BM&V is a mod we depend on, not the world.** Its places, with those of King of the Murkmire and Skyrim, are
-   the source places ours are carried from ([0041](0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md)),
-   and its pieces dress them. Its world, its people's talk and its quests get no more work; its plans are kept
+2. **BM&V is a mod we depend on, not the world.** Our places are built custom from kits
+   ([0043](0043-a-place-may-be-built-whole-by-the-owners-city-kit.md)); where the owner allows a source place
+   ([0041](0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md)) it comes from another mod or Skyrim before
+   BM&V, and the pieces of all of them dress ours. Its world, its people's talk and its quests get no more work; its plans are kept
    unedited in [docs/archive/](../archive/README.md).
 3. **Process stays light**: agents avoid testing in game when the owner can, and post an owner check instead; each
    kind of change is proved once as a building block and the rest is built from it.

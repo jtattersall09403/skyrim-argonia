@@ -450,8 +450,7 @@ Two structural rules taken from that research:
   way thieves get fences and a cowl while mages get a crafting system. A faction
   whose rewards could belong to any other faction has been designed lazily.
 - **One reward per quest is affordable** *if* items are re-materialled variants
-  with distinct enchantments rather than bespoke models — which is exactly our
-  no-new-art constraint. Oblivion's Dark Brotherhood is the model.
+  with distinct enchantments rather than bespoke models. Oblivion's Dark Brotherhood is the model.
 
 The main quest's four allegiance reward tracks — their DNA, five tiers each,
 the stack-low/lock-high rule and the single phased stronghold — are specified in

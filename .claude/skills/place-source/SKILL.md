@@ -1,39 +1,43 @@
 ---
 name: place-source
-description: Choose for each place between a source place carried whole and a custom build from the owner's city kits, then find and judge a place's source - first what the place is on our ground and what its people build (site from our record, then the region's culture and look, rejecting at once any base that reads as another culture), then the test list, the same search every time (the mined index, the piece index searched deeply by words and by look, Skyrim's own places as Tropical Skyrim leaves them, the DLC, then Nexus; asset packs and a made kit only as research for the owner), each serious candidate measured and looked at outside and in its rooms, graded on site and on buildings apart, each option a base and its donors, always beside a real plan for the place placed by hand from whole components, answered to the owner in one fixed form with every statement marked measured, seen or quoted, and the choice pinned. Use when a place's way of being made is chosen, when a place needs its source, when a source is questioned, and before a place is redrafted on a new source.
+description: Settle how a place is made - custom from kits, with a silhouette and an inside of its own, or from a source place where the owner allows it - then find and judge an allowed source: first what the place is on our ground and what its people build (site from our record, then the region's culture and look, rejecting at once any base that reads as another culture), then the test list, the same search every time (the mined index, the piece index searched deeply by words and by look, Skyrim's own places as Tropical Skyrim leaves them, the DLC, then Nexus; asset packs), each serious candidate measured and looked at outside and in its rooms, graded on site and on buildings apart, each option a base and its donors, always beside a real plan for the place placed by hand from whole components, answered to the owner in one fixed form with every statement marked measured, seen or quoted, and the choice pinned. Use when a place's way of being made is chosen, when a place needs its source, when a source is questioned, and before a place is redrafted on a new source.
 ---
 
 # The source
 
 Step 2b of the place path ([place-system](../place-system/SKILL.md)). Before: the record read as the brief and the
 promise list (`place-plan`, sections 1 and 2). After: `draft.plan` (`place-plan`, section 4), then the ground and
-the baseline (`place-site`). This skill alone owns finding a place's source, judging it, choosing between a carried
-source and a place placed by hand from components, and pinning the choice. It relies on `place-look` for eyes,
-`place-design` for a settlement laid out again, and `place-site` for our ground.
+the baseline (`place-site`). This skill alone owns the choice between a custom build from kits and an allowed
+source place, and finding, judging and pinning the source (carried whole, or placed by hand from its components). It relies on `place-look` for eyes,
+`place-design` for a settlement laid out again, `place-kit-intake` for a place built custom from kits, and `place-site` for our ground.
 
-## 0. Source place or custom kit: the choice for each place
+## 0. How the place is made: custom from kits, or a source place the owner allows
 
-Each place is made one of two ways, chosen place by place by the owner or, where he asks, by the place's agent: from
-a **source place** carried whole and adapted (this skill, then `place-site` onward), or **custom from a kit**, built
-whole from the owner's city kits (`/home/ubuntu/codex-city-kit-builder`, its `kits/`) and taken in by
-`place-kit-intake`. The test, in his words: the source place approach "if the place can be very well served by a
-source place that isn't already used anywhere else; custom kit approach otherwise".
+Every place is **built custom from kits** (`/home/ubuntu/codex-city-kit-builder`, its `kits/`) and taken in by
+`place-kit-intake`. A **source place** carried whole and adapted (this skill, then `place-site` onward) is used only
+for a place the owner allows it for by name; Nenria and Urvyn Farm are allowed.
 
-1. Where the owner has chosen for the place, that is the choice; read it from the place's `rulings.jsonl` and the
-   phase file, and go on.
-2. Otherwise run sections 1 to 5 far enough to grade the best candidate. "Very well served" means look good, site good
-   or fair, and about half or more kept (section 5). "Used anywhere else" means it is the base of another place:
-   `source_id` in any `newworld/places/*/place.json`, or a pin in the `JUDGED` table of
-   `tools/places/sources_match.py`; a candidate only ranked for another place by score is not used, but say which
-   place it would leave without its best match. Taking buildings, rooms or pieces as donors is not use.
-3. A candidate that passes both is the source place approach. Where none passes, the place is custom from a kit: read
-   what the kits offer for the place's kind (each module's docstring in `kits/blackwood/` and `kits/core/`, and the
-   places already built from them), and write the kit build's brief (what the kit makes, the role and gives it must
-   serve, from `place-design`).
-4. Write the choice and its reason in the place's design (`newworld/places/<place>/design.md`, first section): which
-   way, who chose it, the best candidate's grades, and why it passed or failed the test.
+1. Read whether he allows it: the place's `rulings.jsonl` (`python -m tools.places rulings <place>`), the phase file
+   and `tooling/rulings_recall.py "<place> source place"`. Allowed: do sections 1 to 8, passing over any candidate
+   that is already another place's base (`source_id` in any `newworld/places/*/place.json`, or a pin in the `JUDGED`
+   table of `tools/places/sources_match.py`; taking buildings, rooms or pieces as donors is not use). Where none
+   grades good on look, good or fair on site and about half kept, the place is custom from kits after all.
+2. Not allowed: the place is custom from kits. Write sections 1 and 2 (what the place is, the test list), which are
+   the kit build's brief; sections 3 to 8 are not run.
+3. Read what the kits offer for the place's kind (`newworld/places/kits.jsonl`, each module's docstring in
+   `kits/blackwood/` and `kits/core/`, the places already built from them). Code and pieces are reused; what the place
+   needs and no kit gives is made, as new pieces or a new kit, by Skyrim's asset methods
+   (`docs/design/skyrim-asset-methods.md`), nothing Nordic in it.
+4. Write the brief: the form of the place on its ground, its landmark, and its **silhouette**, the outline a player
+   sees from each way in, said in one sentence and set against its neighbours, the other places of its culture and
+   those built from the same kit; where two would read alike in outline, this one's form changes. The inside is as
+   much its own as the outside. Then what the kit makes, and the role and gives it must serve (`place-design`).
+   Everything promised is something the kit can build.
+5. Write the choice and its reason in the place's design (`newworld/places/<place>/design.md`, first section): custom
+   from which kits and what is made new for it, or the owner's words allowing a source, with the best candidate's
+   grades.
 
-Every step is done, in order, for every place; a step with nothing to say writes that it found nothing and why. Work
+Every step that applies is done, in order; a step with nothing to say writes that it found nothing and why. Work
 goes in the place's notes (`newworld/places/<place_id>/notes/source.md`), written as you go, so a successor picks up
 where you stopped. Each statement in the notes carries how it is known: **measured** (a tool's number or a record
 read, with the command), **seen** (a still, with its path) or **quoted** (a ruling, the lore or a mod page, with its
@@ -110,9 +114,8 @@ Write down each search made, so a reader sees what was covered. In this order:
    `mods/dependencies.json` and credit in `mods/sourcing-register.json` come when it is chosen, since every
    dependency row is laid on the play machine.
 5. **Beyond mods**, only when no held or Nexus source gives the culture's look: asset packs whose licence lets them
-   ship in a free mod, and a small kit made for us. This is research for the owner, written as an option with its
-   licence quoted and its cost; nothing is bought, downloaded for use or made without his approval, and art only as
-   [nw-art](../../../docs/phases/nw-art.md) schedules it.
+   ship in a free mod, written as an option for the owner with its licence quoted and its cost (nothing is bought
+   without his approval), and pieces made by our kits (section 0, step 3), which need no approval.
 6. **What is taken.** For each candidate, which places use it as their base (`place_source.jsonl`, the `JUDGED`
    table in `tools/places/sources_match.py`). Two major cities never share a base; any place may take buildings,
    quarters and kits of another's source as donors, mixed and matched.
@@ -167,7 +170,7 @@ Three grades per candidate, each good, fair or poor, with a sentence of evidence
 Then the **share kept**: of the building pieces inside the ring (from `units` by class: buildings, walls, docks,
 ruins; trees, plants and clutter are not counted), the share that stays as made (kept, relabelled or moved whole)
 against the share swapped or pruned. Count it from `units` with the culture split; say the count's inputs. Under
-half kept sends the choice to the hand-placed option (section 7). The grades size the adaptation: good is light
+half kept sends the choice to a custom build from kits (section 0) or the hand-placed option (section 7). The grades size the adaptation: good is light
 (swaps, a few prunes, rooms furnished for our people); fair re-plans some buildings and adds rooms to shut shells;
 poor designs the settlement again (`place-design` in full) before any building is touched.
 
@@ -189,7 +192,7 @@ Every answer carries the option of the place **designed and placed by hand from 
 - **Its centre**: the square, quay or spine the place stands round, on our ground (`place-design`).
 - **Its whole buildings**: each one named with its source, lifted with its door pair and its furnished rooms, and
   placed as its author made it to stand: doors as designed ([place-doors](../place-doors/SKILL.md)), each piece used
-  for what it was made for, nothing Nordic chosen for what we author, and never a new building made.
+  for what it was made for, nothing Nordic chosen for what we author; a building no source gives is made by our kits.
 - **Its kit pieces**: what is built from a held kit (walls, stairs, platforms, a Xanmeer's tiers), found in
   section 3.2, and built by hand by [place-kit-structures](../place-kit-structures/SKILL.md).
 - **What it owes**, each with its skill: layout and functions (`place-design`), placing on our ground

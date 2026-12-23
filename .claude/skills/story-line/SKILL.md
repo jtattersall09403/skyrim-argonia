@@ -1,6 +1,6 @@
 ---
 name: story-line
-description: Write the overall story of Argonia's main quest or of one faction's line of quests inside the quest ceiling (first a short plot page the owner reads, then the arc and each quest as an outline a quest writer can build without inventing), then read it on paper with fresh readers quest by quest until a round converges. Use before any quest of a line is written, and to rework a line. Written by Fable.
+description: Write the overall story of Argonia's main quest or of one faction's line of quests inside the quest ceiling (first a short plot page the owner reads, then the arc and each quest as an outline a quest writer can build without inventing), then read it on paper with fresh readers quest by quest until a round converges. Use before any quest of a line is written, and to rework a line. Written by the lead, on Fable.
 ---
 
 # Writing a story line
@@ -30,8 +30,8 @@ outlines; the plot page's shape is [main-plot](../../../story/design/quests/line
   world's place records and drafted places (`newworld/story/data`, `newworld/places/`), and for a place you mean to use, its cells, doors, people
   and containers (`bash tools/ArgoniaPlugin/plugin.sh inspect cellrefs:<cell>`, `near:<x>:<y>:<z>:<r>`). For a world
   whose places are not built yet, its digest (`story/design/world/`: the province, each region, each place with what
-  its record says it is, gives and promises) and each place's source place, which shows what kind of buildings and
-  things it can be built with. A quest is set in a place that exists, or is recorded to be built, and reads as what
+  its record says it is, gives and promises) and how each place is made (its kits, or the source place the owner allows),
+  which shows what kind of buildings and things it can be built with. A quest is set in a place that exists, or is recorded to be built, and reads as what
   the story calls it.
 - The line's skill leaning: its key in [profiles.yaml](../quest-write/profiles.yaml).
 - [buildable.md](buildable.md), whole, before any outline is written: what the game can know and do, the shape that
@@ -75,7 +75,8 @@ the document's own extrapolation, derived from cited lore and never from nothing
 - *A mystery gives up its means before its motive.* The player finds how the thing is done, by clues of their own
   gathering, and is left with a stated question (why this way, and not the plain way?) that the twist answers.
   The twist calls back to things the player saw; the journal marks each oddity when it happens.
-- *Every place is written from its source place.* Before a quest is set anywhere, read the place's record and its
+- *Every place is written from how it is built.* Before a quest is set anywhere, read the place's record and its
+  build: its files and design where it is drafted, else what its kits make or, where the owner allows it a source, the
   source place: the rough layout, each building and interior, its rooms, doors, water and containers, who and what
   already stands there (`newworld/places/`, the census, the digest). Use what it has. Ask only for small
   additions: a thing placed, a person, a lock, a name. Every major thing asked of a place (a cellar, a flooded

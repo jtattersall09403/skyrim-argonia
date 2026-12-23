@@ -121,21 +121,21 @@ For Helstrom to Thorn for quest 7:
 - Pale harvest - yes sounds good
 [...] Let's make that selection be our next slice of places. Don't build them yet."
 
-The slice is these twelve places, in the order of the list above ("Order of the places"):
+The slice is these twelve places, in the order of the list above ("Order of the places"). Each is built custom from kits, except the small Ayleid ruin (Nenria) and Urvyn Farm, which may use the source place method (owner, #131, 2026-12-23: "You can use/adapt the source place method for the ayleid ruin and the farm in this slice"):
 
-1. One small Ayleid ruin, chosen by the source analysis (it is the first Ayleid ruin: delivered well, and the Ayleid ruin skills are made good on it before they are applied to other Ayleid ruins).
+1. One small Ayleid ruin, Nenria (it is the first Ayleid ruin: delivered well, and the Ayleid ruin skills are made good on it before they are applied to other Ayleid ruins).
 2. Calvian Waystation (imperial-ruin-m7-m61), the first Imperial ruin: its skills are made good on it before they are applied to other Imperial ruins.
 3. Gideon (gideon).
-4. Giovesse (giovesse), with its two sources (the hamlet and the ruined Imperial castle).
-5. Gideon South Watch (imperial-ruin-m25-m85), which keeps its pinned source.
+4. Giovesse (giovesse): the hamlet and the ruined Imperial castle, from the Gideon kit.
+5. Gideon South Watch (imperial-ruin-m25-m85), from the Gideon kit.
 6. Urvyn Farm (farm-m6-m64). Before it is drafted, it is planned on purpose to be of use and interest to an early-game player at its point in the main quest. Its side quests are not built: it carries hooks for them.
-7. Tsonac, on the Helstrom to Tsonac to Thorn rootworm route. Its source is settled by careful analysis and measurement, against making it from scratch.
+7. Tsonac, on the Helstrom to Tsonac to Thorn rootworm route. It is built from its own kit.
 8. Thorn (thorn).
-9. Fort Thornmoth (fort-thornmoth), whose source is a small Imperial fort from somewhere.
-10. Marshgate Watch (outpost-29-m66). The Lair of the Kraken source is replaced by something that makes more sense, or the place is hand-designed from a few sensible pieces and dressed to fit; it is very small.
-11. Ysan (ysan), a small stone and timber place. Its source is checked first: if it comes from Black Marsh & Valenwood, whose places are mostly poor, a better small stone and timber source is looked for.
+9. Fort Thornmoth (fort-thornmoth), a small Imperial fort.
+10. Marshgate Watch (outpost-29-m66). It is designed from a few sensible pieces and dressed to fit; it is very small.
+11. Ysan (ysan), a small stone and timber place.
 12. Wreck of the Pale Harvest (shipwreck-33-m67).
 
 Truowa, Uluo and Archon leave this slice: the route runs Helstrom to Tsonac to Thorn, so they are not needed for quest 7 here. The other places of the list above stay where they are for later slices.
 
-Nothing in this slice is built until he says. The source pins, the Helstrom to Tsonac rootworm route and the traders are set by their own lanes, not by this section.
+Nothing in this slice is built until he says. The kits, the Helstrom to Tsonac rootworm route and the traders are set by their own lanes, not by this section.

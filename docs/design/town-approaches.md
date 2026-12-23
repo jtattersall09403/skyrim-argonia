@@ -88,7 +88,8 @@ fast travel from the map land. Each is designed, built and checked the same way.
    met. Output: the place's notes (for Helstrom, `docs/design/places/helstrom-approaches.md`).
 5. **The threshold set, the streets, the landmarks' sightlines, signs, lights, guards and people** built by hand in the
    studio's scene from held pieces (read from the catalogue as [what goes in a room](room-programme.md), The plan,
-   says, with the station's paragraph in place of the room's; nothing Nordic, decision 0006; no new art), a station at a time.
+   says, with the station's paragraph in place of the room's; nothing Nordic, decision 0006), a station at a time; a piece no held
+   mod gives is made by a kit.
 6. **Judged without anyone walking in game**: `look <place> strip <way id>` for each way (eye-height stills at every
    station, one sheet) read against the storyboard, then `python -m tools.places approach <place>`. The lead or the
    owner reads a way in from its strip.

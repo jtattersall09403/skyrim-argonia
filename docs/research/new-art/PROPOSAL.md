@@ -2,7 +2,8 @@
 
 The programme you approved on 30 November 2026 (issue 94), with your changes folded in. It is delivered by the phase
 [nw-art](../../phases/nw-art.md), which says when each piece is made and where in the world build it is picked up, so
-nothing waits on anyone remembering. Your words are at the head of that file.
+nothing waits on anyone remembering. Your words are at the head of that file. New art and new kits beyond this programme
+are made freely (your ruling of 23 December 2026, issue 131).
 
 **Words used below.** Fal: the online service that runs the AI generators for us, paid per use. Tripo: the generator
 that makes 3D models from a picture. The asset explorer: our web page that shows each model we make, stage by stage,
@@ -25,8 +26,8 @@ whole room's walls, floor and ceiling. A line-up: a page in the explorer that se
    coast's rapier and the Stone-Sleepers' glaive; root-overgrown Xanmeer pieces and the Root's chamber, tried at the
    first place that needs them and judged by you there; the Lilmothiit carvings of Tailfall Mound when it is drafted.
 3. **What we do not make.** No bells: the hooks that needed one are re-authored to what we hold. No whip: Animated
-   Armoury's whips serve the Three Waters Tribe. No root-grown houses: the Root-Folk live in the mud-and-reed huts and
-   stilt houses we hold (section 4).
+   Armoury's whips serve the Three Waters Tribe. No root-grown houses in this programme: they are a
+   building kit's work ([kits-audit](../../design/kits-audit.md)); section 4 says what stands until one is built.
 4. **Argonian rooms from now** (section 8): every Argonian home's interior is chosen from a kit of the Argonian room
    shells and partitions we hold, laid to a layout of its own, so buildings stop sharing a few plans. Project Tamriel's
    interior rules are the same recipe.

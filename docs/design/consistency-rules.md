@@ -144,7 +144,7 @@ when the look is its culture's way (most of its places say it), else give the pl
 Not a rule of `consistency.py`: the home is the `wfc_suitability` table (source
 `newworld/sources/wfc/wfc_suitability.jsonl`), one row per town-like place (score 0 to 5, the variant that suits it,
 why; what it is built as is read from its building style), scored from the place's record on the side lane's trials. It changes no record's prose and
-orders no rebuild: a carried place stays carried (decision 0041). `python3 -m tools.newworld.wfcdb check` (and
+orders no rebuild: a drafted place stays as it was built (decisions 0041, 0043). `python3 -m tools.newworld.wfcdb check` (and
 `tools/tests/test_newworld_wfc.py`) fails when a town-like place has no row or a row is invalid; a new town-like place
 is scored when its record is written. `python3 -m tools.newworld.wfcdb list [--min N] [--variant V]` lists them.
 

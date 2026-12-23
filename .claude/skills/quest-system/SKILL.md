@@ -118,7 +118,7 @@ quest-write rule 10.
 
 ## Who writes what
 
-- **Fable writes the overall story** of the main quest and of each major faction (step 1), knowing the ceiling, so
+- **The lead, on Fable, writes the overall story** of the main quest and of each major faction (step 1), knowing the ceiling, so
   nothing undeliverable is written.
 - **Lanes build quests from it** (steps 2 to 7), one quest or one line per lane, each in its own worktree. A quest
   writer turns an outline into a record without inventing; a gap in the outline goes back to the story's author.

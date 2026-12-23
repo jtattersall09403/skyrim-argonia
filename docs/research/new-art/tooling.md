@@ -4,7 +4,7 @@ All facts below were read from the cited pages on 2026-11-24 through a fetch too
 returned 403 (tripo3d.ai/pricing, Tripo help and blog pages, nexusmods.com pages, godisageek) the claim comes only from
 search snippets and is marked SNIPPET. "UNVERIFIED" means no source found. Prices move often: re-read before spending.
 
-Live repo docs on the topic: CLAUDE.md:22 (never make art except music made with Fal), decision 0006 point 5 ("We make
+Repo docs on the topic when this was researched (the no-art rule was deleted on 2026-12-23; decision 0006 point 6 is current): CLAUDE.md:22 (never make art except music made with Fal), decision 0006 point 5 ("We make
 no art. Fal-made 2D art is allowed only if the owner asks for a specific small piece"), 0003:10 and 0015:20 (Fal-made
 art counts as our original content), owner-rulings.md:989-991 (music with Fal allowed, boss track). Nothing in the repo
 covers 3D generation. The doc to edit if the owner relaxes the rule: decision 0006 (amend point 5) plus the CLAUDE.md

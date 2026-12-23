@@ -1,6 +1,7 @@
-# 0006: Black Marsh immersion: nothing we add is Nordic, and we make no art but music
+# 0006: Black Marsh immersion: nothing we add is Nordic
 
-**Status:** decided 2026-10-27; amended 2026-11-10, 2026-11-20 (#80), 2026-12-08 and 2026-12-09 (owner). Owner:
+**Status:** decided 2026-10-27; amended 2026-11-10, 2026-11-20 (#80), 2026-12-08, 2026-12-09
+and 2026-12-23 (owner). Owner:
 "It will be very immersion breaking for there to be Nordic design elements sneaking into our Black Marsh game."
 On 2026-12-08: "use the doors that ship with the building (or that the building is designed for), in the place where
 its maker put it! The 'no Nordic rule' I ALREADY relaxed ages ago to allow for things like this."
@@ -25,8 +26,11 @@ its maker put it! The 'no Nordic rule' I ALREADY relaxed ages ago to allow for t
    where our plugin can condition them out.
 5. The vanilla systems that would carry Skyrim's story into Black Marsh are shut down
    ([0012](0012-vanilla-skyrim-is-quarantined.md)).
-6. We make no art. The exceptions are music, which we make with Fal (owner, 2026-11-17), and the new art the owner
-   approved, made only as the nw-art phase schedules it (owner, #94, 2026-11-30). The font is Pelagiad.
+6. New art and new kits are ours to make and iterate freely (owner, #131, 2026-12-23: "give opus complete freedom to
+   develop and iterate new kits as needed"), nothing Nordic in them (point 2), each asset made the way Skyrim makes
+   high quality, high performance assets (`docs/design/skyrim-asset-methods.md`). Music is made with Fal (owner,
+   2026-11-17). The designs he orders (map markers, the main menu, the interface's styling) stay sheets and mock-ups
+   until he approves them. The font is Pelagiad.
 
 ## Consequences
 

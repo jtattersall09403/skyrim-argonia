@@ -32,7 +32,7 @@ from what is kept to what gives way:
    main quest.
 2. **The lore**, canon first, then our extrapolation. Kept; we deviate only where a place or a quest cannot be
    delivered otherwise, as slightly as will do, and the extrapolation is rewritten to say what is now true.
-3. **What can be delivered well**: what the source place and our pieces give with easy, reliable hand work. A
+3. **What can be delivered well**: what our kits, our pieces and an allowed source place give with easy, reliable hand work. A
    drafted place that reads as built on purpose is hard to get and is worth more than a detail of wording.
 4. **Cosmetic and incidental detail** in the story, a quest, dialogue or a record: colours, materials, counts,
    where a thing hangs or stands, a name of no consequence. This gives way first: the prose is changed to match

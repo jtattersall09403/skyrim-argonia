@@ -21,6 +21,11 @@ Subject to the above, I approve the proposal (rewrite it once more per above fee
 
 ## Added by the lead
 
+New art and new kits are free to make beyond this list (owner, #131, 2026-12-23: "give opus complete freedom to develop
+and iterate new kits as needed"), each asset made the way Skyrim makes its own (`docs/design/skyrim-asset-methods.md`),
+the session's Fal spend within the credit he gives. This phase is the programme of #94: what it owes and when, never a
+limit on what may be made.
+
 The full proposal, rewritten to his rulings: [research/new-art/PROPOSAL.md](../research/new-art/PROPOSAL.md), with its
 evidence beside it. What is made at a place's draft is data in
 [`newworld/sources/art/at-draft.json`](../../newworld/sources/art/at-draft.json), keyed on each place's record (its id
@@ -48,7 +53,7 @@ $28. Spent so far: about $2.33 (29 November's trials, $0.75; 30 November's upsca
 | # | The owner's bullet | Action | Needs first | When | Pointer | Status |
 |---|---|---|---|---|---|---|
 | A1 | all | His rulings recorded in owner-rulings and owner-bar where they touch writing | his reply | now | docs/owner-rulings.md | done (24a8a0b45) |
-| A2 | all | CLAUDE.md's "never make art" line says what he approved: art only as this phase schedules it | A1 | now | CLAUDE.md | done |
+| A2 | all | CLAUDE.md's art line says what he ruled: new art and kits ours to make, by Skyrim's asset methods (#131, 2026-12-23) | A1 | now | CLAUDE.md | done |
 | A3 | all | The proposal rewritten whole as current truth | A1 | now | research/new-art/PROPOSAL.md | done |
 | A4 | pinch to zoom | The asset explorer's two-finger pinch on a phone zooms again (the orbit controls' zoom had been switched off with the wheel); a touch test in the gate; the lead republishes to its url | none | now | tools/newart/asset_explorer_page.html; tools/tests/test_newart_explorer_pinch.py | done (e9db907a4); republish owed |
 | A5 | the grey Root house; "not just one texture" | The upscale redone over both of the Root house's textures (the first had sent a capture sheet in place of its colour texture); `tools/newart/upscale.py` covers every texture of every material, caps at 4,096 pixels (the game's measured ceiling) and refuses a copy that is not the same picture made larger; the standard step of section 10 | none | now | tools/newart/upscale.py; PROPOSAL §10 | done (600774fbb); republish owed |

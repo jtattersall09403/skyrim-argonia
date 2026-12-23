@@ -22,9 +22,11 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    cited as a finding in the overview's sources.
 2. Look at its spot on the map (`newworld/sources/maps/PT3-map-Black_Marsh.png`, 40 px a cell; cell (x, y) spans
    px left = 1640 + 40x, top = -1920 - 40(y + 1)): the river or coast, the roads, the neighbours.
-3. Read its source places before writing a word (`python3 -m tools.newworld.place_card --mined <place>`): what the
-   main source and its alternates hold (buildings, each interior by what it is, doors, water, containers) and their
-   rough layout. The place is built from them, so the record describes what they can become.
+3. Read how it is made before writing a word ([place-source](../place-source/SKILL.md), section 0). Custom from kits:
+   what the kits build and can be given (`newworld/places/kits.jsonl`, `docs/design/kits-audit.md`), so the record
+   describes what a kit can make and a silhouette no other place has. A source place the owner allows: what it and its
+   alternates hold (`python3 -m tools.newworld.place_card --mined <place>`: buildings, each interior by what it is,
+   doors, water, containers) and their rough layout, so the record describes what they can become.
 4. Read its culture (`research/cultures.json`), its region and its kind (`key.json`), and reason from all of them
    to what it is in 4E 201: who holds it, how many live there, what they live on, what they believe, how it looks,
    what threatens it, what a player finds there. No place is invented from nothing: where canon is silent, the
@@ -58,7 +60,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    to be"; "still bears its name", not "kept its name"); no one, someone and "rather than" are not used. The place's character notes (`idea`, `conflict`, `arrival`) are not research: `place-plan` writes them when
    the place is drafted, because the conflict and the arrival name its people. Every sentence of the summary, notes and gives passes the deliverability test (FORMAT.md, Deliverable in
    Skyrim): Skyrim and our mods can show or do it with at most a small addition (a thing placed, a person, a lock);
-   every structure it names is in the sources or named in the `source` note as added, from which mod's pieces; it
+   every structure it names is one its kit builds, or is in the sources or named in the `source` note as added, from which mod's pieces; it
    agrees with the record's `siting` and with the ground: a water word (river, creek, lake, sea, docks, boats,
    fishing) names water the ground has within a few hundred metres of the place, and the `siting` names the water
    nearest it. A Hist pool is always a pool of Hist sap, never of water. The population is an early estimate, replaced by
@@ -71,7 +73,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    that counts or lists the people says the same number. A source holds a structure when its placed pieces or interiors show it, not
    when its style tags suggest it, and the `source` note says so as a plain sentence naming the source and the
    evidence ("Bonestrewn Grove, from King of the Murkmire, has cypress walkways on posts and two hide tents"),
-   never a command or an id. A summary, note or give never butts a noun against a noun with the joining word left out, with any verb ("the temple people pray at", "built around a Hist its people say is asleep": lint B25): choose the form the sentence needs and vary it from place to place: the doer leads ("Cats climb that tree"); the fact on the noun ("a sleeping Hist", "sacred ground"); who says it leads ("According to the people who live there, the Hist around which the town is built is asleep"); a passive where the doer does not matter ("ground that is left untouched"); two sentences for two facts; who says it as the verb ("Each crew swears by its ship's figurehead"); a full relative with "that", "which", "where" or "through which", sparingly. "That" every time is one way, not the way. The `source` note is a first-idea build plan that agrees with the allocated source
+   never a command or an id. A summary, note or give never butts a noun against a noun with the joining word left out, with any verb ("the temple people pray at", "built around a Hist its people say is asleep": lint B25): choose the form the sentence needs and vary it from place to place: the doer leads ("Cats climb that tree"); the fact on the noun ("a sleeping Hist", "sacred ground"); who says it leads ("According to the people who live there, the Hist around which the town is built is asleep"); a passive where the doer does not matter ("ground that is left untouched"); two sentences for two facts; who says it as the verb ("Each crew swears by its ship's figurehead"); a full relative with "that", "which", "where" or "through which", sparingly. "That" every time is one way, not the way. The `source` note is a first-idea build plan. For a place custom from kits it says "built custom from the
+   <kit> kit", what the kit makes there and what is made new for it. For an allowed source it agrees with that source
    (rank 0 of the place card): it names that source and what it gives (layout, which interior serves as what),
    what is dropped, what is replaced with which pieces (a Nordic piece where an easy swap exists), and ends "Still to add: ...". When
    the allocated source gives little, the note says the place is built "from the pool", what the source still
