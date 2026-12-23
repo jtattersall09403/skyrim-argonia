@@ -35,6 +35,9 @@ REGARD_MIN, REGARD_MAX = -4, 4
 # The ways of a quest the late-trigger walk follows at most (each a set of stages done); a quest with more is not walked.
 MAX_WAYS = 50000
 
+# What only the quest's place can supply (a spot, its own door): every other rule is still judged while these wait.
+WAITS_ON_PLACE = {"not-placed", "door-new"}
+
 RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "placement", "not-placed", "lock", "owner", "contents",
          "item-id", "journal-text", "text-ascii",
          "way-out", "reachable", "objective-target-on", "asked-is-target", "completes-on-target", "hand-in", "held-take",
@@ -332,7 +335,8 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
     out += _placement(fm)
     out += _lock_owner_contents(fm)
     out += _actor_dialogue(fm)
-    if out:
+    waits = {r for r, _ in out}
+    if waits - WAITS_ON_PLACE:
         return out          # the graph rules below need every named stage and ref to exist
     out += _item_ids(fm)
     out += _journal(fm)
@@ -363,6 +367,8 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
     out += _late(fm)
     out += _labels(fm)
     out += _prompt_self(fm)
+    if waits:               # with a spot still to be set nothing can be shown away from the player: judged once it is
+        out = [f for f in out if f[0] != "away"]
     return out
 
 
@@ -990,6 +996,14 @@ def _objectives(fm: Form):
     return out
 
 
+def _ahead(fm: Form, tr, n) -> bool:
+    """A thing had before the quest asks for it: at a later stage an objective targets it and the same act there sets the
+    same stage. The earlier stage neither asks for it nor marks it, since a marker would show what no one has told."""
+    return any(m > n and any(tr["ref"] in o["targets"] for o in fm.active_objectives(m))
+               and any(x["kind"] == tr["kind"] and x.get("ref") == tr["ref"] and x["sets"] == tr["sets"]
+                       for x in fm.open_triggers(m)) for m in fm.numbers)
+
+
 def _asked(fm: Form):
     out = []
 
@@ -1000,7 +1014,8 @@ def _asked(fm: Form):
     def targeted(ref, n):
         return any(ref in o["targets"] for o in fm.active_objectives(n))
     for t in fm.triggers:
-        if t["kind"] in ("take", "use", "open") and asking(t["prerequisite"]) and not targeted(t["ref"], t["prerequisite"]):
+        if t["kind"] in ("take", "use", "open") and asking(t["prerequisite"]) \
+                and not targeted(t["ref"], t["prerequisite"]) and not _ahead(fm, t, t["prerequisite"]):
             out.append(("asked-is-target", f"trigger {t['id']}: {t['ref']} is to be {'taken' if t['kind'] == 'take' else 'used'} at stage "
                         f"{t['prerequisite']} and no objective active there targets it"))
     for ln in fm.lines:
@@ -1132,7 +1147,8 @@ def _completes(fm: Form):
                         out.append(("completes-on-target", f"objective {o['number']} is completed by line "
                                     f"{ln['id']}, whose speaker {ln['speaker']} is not one of its targets"))
                 for tr in fm.open_triggers(s):
-                    if tr["sets"] == t and tr["kind"] in ("take", "use", "open") and tr.get("ref") not in o["targets"]:
+                    if tr["sets"] == t and tr["kind"] in ("take", "use", "open") and tr.get("ref") not in o["targets"] \
+                            and not _ahead(fm, tr, s):
                         out.append(("completes-on-target", f"objective {o['number']} is completed by trigger "
                                     f"{tr['id']}, which concerns none of its targets"))
     return out

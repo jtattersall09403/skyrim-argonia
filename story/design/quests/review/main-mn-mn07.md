@@ -13,3 +13,8 @@ Runs, folders under `story/playtests/quest.main.mn07/`:
 - 20261223T142612Z-designed (fight): pass.
 - 20261223T142614Z-designed (quiet): pass.
 - 20261223T143323Z-designed (fight) and 20261223T143330Z-designed (quiet): pass, on the text after round 3.
+- 20261223T222901Z-designed (fight) and 20261223T222901Z-designed~2 (quiet): pass, on the text after round 4. Both asked what the keystone marker was
+  before anyone had told them; it is a target only at stage 40 now.
+
+- Round 4 (the kits' cities, a fresh reader): short. An island between Ysan and the wreck, form faults hidden behind the unset spots, a dead boatman
+  still asked for, no landmark in Thorn, the southern gate taught by the journal, and a share that could fail unsaid; all fixed (R13 to R15).

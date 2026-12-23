@@ -430,7 +430,8 @@ Run until all pass, before anyone else reads the quest:
    `python3 -m tools.questform.gifts` fails a spoken gift with none, and `gate` fails a new one.
 3. `python3 -m tools.questform check --set out/<lane>/questform/<quest id>.json` with the forms of the quests it
    chains to (a quest another starts is judged with its starter's form): each failed rule is one line that gives the rule ([quest-form](../../../docs/design/quest-form.md) "The
-   rules" says what each means). A `base-key` line means a load-order key is in no plugin or is the wrong kind of
+   rules" says what each means). While its places are not drafted, `not-placed` and `door-new` are the only lines left standing;
+   every other line is the record's own and is cured now. A `base-key` line means a load-order key is in no plugin or is the wrong kind of
    record, or an item's name is not the one the game shows (`python3 -m tools.questform.baseindex <key>` says
    what the key is). Take the key and the name from the index, not from memory.
 4. `python3 -m tools.playtest reach out/<lane>/questform/<quest id>.json` (with the forms of the quests it waits on):

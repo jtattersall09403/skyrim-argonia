@@ -259,3 +259,13 @@ def test_two_endings_that_differ_only_in_words_or_gold_are_a_fault(tmp_path):
     assert "outcome-words" not in rules_of(run(tmp_path, other, walk=False))
     one = TWO_ENDINGS.replace('stage 91 completed', 'stage 91 failed')
     assert "outcome-words" not in rules_of(run(tmp_path, one, walk=False))     # one completed ending has nothing to match
+
+
+def test_a_thing_had_early_is_a_target_only_where_it_is_asked_for(tmp_path):
+    """MN07 (2026-12-23): the keystone can be taken before the boatman is asked, and a marker on it then would show the
+    player what no one has told. The stage that asks for it still targets it."""
+    old = 'objective 10 at 10, 20 "Get the toll purse" -> purse, tollman'
+    assert old in GOOD
+    early = GOOD.replace(old, 'objective 10 at 10 "Ask the tollman" -> tollman\n'
+                              'objective 20 at 20 "Get the toll purse" -> purse, tollman', 1)
+    assert not {"asked-is-target", "completes-on-target"} & rules_of(run(tmp_path, early))

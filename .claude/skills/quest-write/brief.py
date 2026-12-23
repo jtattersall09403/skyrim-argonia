@@ -307,7 +307,8 @@ def main() -> int:
     # member with no npc row and no persona). The rest is said to the quest writer and the briefs are written.
     # A spot not yet set at its place (check:not-placed) waits on the place's agent, not on the lines: the briefs are
     # written and the build refuses it until the spot is set.
-    hard = [m for m in missing if (m.startswith(("quest form:", "cast ")) and "check:not-placed" not in m)
+    hard = [m for m in missing if (m.startswith(("quest form:", "cast ")) and "check:not-placed" not in m
+             and "check:door-new" not in m)
             or (m.startswith("topic ") and ": person " in m)]
     for m in missing:
         if m not in hard:

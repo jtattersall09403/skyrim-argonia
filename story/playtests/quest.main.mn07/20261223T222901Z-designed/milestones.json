@@ -1,0 +1,117 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "The Pale Harvest",
+  "journal": "Nesh-Deeka told me that the Pale Harvest sank off Ysan, a stone-cutters' landing on the coast south of Thorn. She thinks that the Gideon dealer may have shipped something better than silver, which the captain would have locked in his own strongbox. I should ask the boatman on Thorn's quay how to reach the wreck. The road to Ysan leaves Thorn by its southern gate, and a signpost shows the turning. Cheeval-Xu's rootworm runs from Helstrom to Tsonac for twenty-five gold. It comes up in a ring of stone on the quay there, a few steps from the raft that goes down to Thorn for fifteen. I can also walk. The road leaves Tsonac by the Thorn Gate, on the far side of the market above the quay. It runs east past Thornway Watch and Cutbank Camp to a fork, where I should go right to reach the fort outside Thorn. The boatman's quay is over a bridge on the far side of the city.",
+  "objectives": [
+   "Go by way of Tsonac to Thorn's quay and ask the boatman there about the Pale Harvest. (marker: Cheeval-Xu, Meesh-Ralai, Faldren Othril, Kothringi Keystone)"
+  ],
+  "plan": {
+   "going": "I serve the Toh-Reel-Ka under Nesh-Deeka. The silver setting named the Pale Harvest, a wreck off Ysan that may hold the next clue to the Eye. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Ride the rootworm to Tsonac, take the raft to Thorn and ask the boatman on its quay how to reach the wreck.",
+   "ways": "The rootworm and the raft for forty gold in all, or the road on foot from Tsonac.",
+   "terms": [
+    "the East Empire Company: topic.mn07-wreck: the Empire's merchants, who shipped the saltrice before the marsh threw the Empire out"
+   ]
+  },
+  "answers": [
+   "I am Tarin, Voh-Vastei of Nesh-Deeka house. The Unbound drain Hist trees to reach the Eye of Argonia at the Root; we want it first to heal the trees. The silver setting names the Pale Harvest, which sank off Ysan, south of Thorn. The dealer may have shipped something better than silver, locked in the captain strongbox.",
+   "Go via Tsonac to the boatman on the quay in Thorn and ask about the wreck; then open the captain strongbox and bring the contents to Nesh-Deeka.",
+   "Rootworm from Cheeval-Xu (25 gold) to Tsonac, then raft to Thorn (15 gold); or walk from Tsonac through the Thorn Gate, past Thornway Watch and Cutbank Camp, right at the fork. If the boatman is absent, take the road out of Thorn south gate and watch for a signpost to Ysan. I favour the rootworm and raft.",
+   "I do not know what the beast or the seal paste are, or who Meesh-Ralai, Faldren Othril or the Kothringi Keystone on the marker are; I could find out by going to them. Also odd: the words shown for Nesh-Deeka read like writer notes (Tells, Checks, sets stage 10, MN06) rather than speech to me."
+  ],
+  "raw": "1. I am Tarin, Voh-Vastei of Nesh-Deeka house. The Unbound drain Hist trees to reach the Eye of Argonia at the Root; we want it first to heal the trees. The silver setting names the Pale Harvest, which sank off Ysan, south of Thorn. The dealer may have shipped something better than silver, locked in the captain strongbox. 2. Go via Tsonac to the boatman on the quay in Thorn and ask about the wreck; then open the captain strongbox and bring the contents to Nesh-Deeka. 3. Rootworm from Cheeval-Xu (25 gold) to Tsonac, then raft to Thorn (15 gold); or walk from Tsonac through the Thorn Gate, past Thornway Watch and Cutbank Camp, right at the fork. If the boatman is absent, take the road out of Thorn south gate and watch for a signpost to Ysan. I favour the rootworm and raft. 4. I do not know what the beast or the seal paste are, or who Meesh-Ralai, Faldren Othril or the Kothringi Keystone on the marker are; I could find out by going to them. Also odd: the words shown for Nesh-Deeka read like writer notes (Tells, Checks, sets stage 10, MN06) rather than speech to me."
+ },
+ {
+  "stage": 30,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Pale Harvest",
+  "journal": "Faldren Othril, the boatman on Thorn's quay, had a forefather who drowned as mate of the Pale Harvest. Divers from Ysan have told him of a door in her hull with air behind it, and of feet walking about in the hold. He thinks that they are her dead crew. Her captain wore the key to his strongbox round his neck and drowned with it. The boats to Ysan take no passengers, so I should cross the bridge and go past the grain scales to the market with the tall carved stone in it. The southern gate is to the left there. From it the road runs through the saltrice fields, past Coldbrine Mine and the toll bar at Marshgate Watch, to a signpost. I should take the arm marked Ysan and cross a long bridge to a stone jetty. The wreck lies off the far shore of the low island across from it. Faldren asked me to make it quick if I meet the mate down there.",
+  "objectives": [
+   "Take the road south from Thorn to the jetty at Ysan. (marker: Ysan Jetty, Kothringi Keystone)"
+  ],
+  "plan": {
+   "going": "The dead crew of the Pale Harvest walk her hold, and her drowned captain has the key to the strongbox I am after for Nesh-Deeka.",
+   "next": "Walk from Thorn's southern gate to the jetty at Ysan by the road and the signpost.",
+   "ways": "none"
+  },
+  "answers": [
+   "I work for Nesh-Deeka. We want the Eye of Argonia before the Unbound so we can heal the Hist. The Pale Harvest, a saltrice ship of the East Empire Company (the Imperial merchants), lies wrecked off Ysan. Its hull holds air and walking drowned crew, and the captain died wearing the key to his strongbox, which may hold something better than the silver setting.",
+   "Take the road south from Thorn to the Ysan jetty, swim to the low green island, cross it to the wreck, get the key and open the strongbox, then take the contents to Nesh-Deeka.",
+   "Walk: bridge, gate, grain scales, market, south gate, Coldbrine Mine, Marshgate Watch, signpost arm to Ysan, bridge, swim. Stone boats take no passengers. I expect to fight the drowned crew, and slaughterfish are about; Faldren asks me to kill the mate, his forefather, quickly.",
+   "The Kothringi Keystone marker is unexplained; I expect to learn about it at the wreck. The mate is an Othril but I do not know his given name. Earlier notes called it a Topal Bay Company ship in my memory, but Faldren says East Empire Company. The dialogue still reads like writer notes (Tells, Checks, sets stage 30)."
+  ],
+  "raw": "1. I work for Nesh-Deeka. We want the Eye of Argonia before the Unbound so we can heal the Hist. The Pale Harvest, a saltrice ship of the East Empire Company (the Imperial merchants), lies wrecked off Ysan. Its hull holds air and walking drowned crew, and the captain died wearing the key to his strongbox, which may hold something better than the silver setting. 2. Take the road south from Thorn to the Ysan jetty, swim to the low green island, cross it to the wreck, get the key and open the strongbox, then take the contents to Nesh-Deeka. 3. Walk: bridge, gate, grain scales, market, south gate, Coldbrine Mine, Marshgate Watch, signpost arm to Ysan, bridge, swim. Stone boats take no passengers. I expect to fight the drowned crew, and slaughterfish are about; Faldren asks me to kill the mate, his forefather, quickly. 4. The Kothringi Keystone marker is unexplained; I expect to learn about it at the wreck. The mate is an Othril but I do not know his given name. Earlier notes called it a Topal Bay Company ship in my memory, but Faldren says East Empire Company. The dialogue still reads like writer notes (Tells, Checks, sets stage 30)."
+ },
+ {
+  "stage": 40,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Pale Harvest",
+  "journal": "I have come to the stone jetty at Ysan. Across the water to the east is a low green island. The Pale Harvest lies on the bottom off its far shore, where one of her yards sticks up out of the sea. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked.",
+  "objectives": [
+   "Open the captain's strongbox in the wreck of the Pale Harvest. (marker: Door to The Pale Harvest, Captain's Strongbox, Drowned Captain, Kothringi Keystone)"
+  ],
+  "plan": {
+   "going": "I am at Ysan, with a low island between me and the wreck whose captain's strongbox I must open for Nesh-Deeka.",
+   "next": "Swim to the island, cross it, dive off its far shore where the yard stands up, past the slaughterfish, go in by the door in the hull and open the captain's strongbox in the hold.",
+   "ways": "Fight the drowned crew and take the key from their captain, or steal past them and pick the strongbox's lock."
+  },
+  "answers": [
+   "For Nesh-Deeka, to beat the Unbound to the Eye, I have reached the jetty at Ysan. The Pale Harvest lies off the far shore of the green island to the east, with slaughterfish around it.",
+   "Get into the hull and open the captain strongbox.",
+   "Swim to the island, cross it, dive to the door in the hull, take the key from the Drowned Captain (fight him, as Faldren suggests he still wears it), or possibly pick the strongbox with a lockpick.",
+   "I do not know what the Kothringi Keystone is; I expect to find out in the wreck. Tsatva-Ru is a person here I have not met; I can talk to them."
+  ],
+  "raw": "1. For Nesh-Deeka, to beat the Unbound to the Eye, I have reached the jetty at Ysan. The Pale Harvest lies off the far shore of the green island to the east, with slaughterfish around it. 2. Get into the hull and open the captain strongbox. 3. Swim to the island, cross it, dive to the door in the hull, take the key from the Drowned Captain (fight him, as Faldren suggests he still wears it), or possibly pick the strongbox with a lockpick. 4. I do not know what the Kothringi Keystone is; I expect to find out in the wreck. Tsatva-Ru is a person here I have not met; I can talk to them."
+ },
+ {
+  "stage": 50,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Pale Harvest",
+  "journal": "In the captain's strongbox I found a keystone on a chain, carved in a style that I do not know. I should take it to Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer. I can walk back past Marshgate Watch and Coldbrine Mine to Thorn, then go on to Tsonac by the river or the road. From there I can ride the rootworm to Helstrom.",
+  "objectives": [
+   "Bring the keystone to Nesh-Deeka in Helstrom. (marker: Nesh-Deeka)"
+  ],
+  "plan": {
+   "going": "I have a keystone from the wreck and do not know what it opens. It may lead to the Eye of Argonia, which the Toh-Reel-Ka must find before the Unbound do.",
+   "next": "Take it to Nesh-Deeka in Helstrom, by Thorn, then the river or the road to Tsonac, and the rootworm.",
+   "ways": "none"
+  },
+  "answers": [
+   "For Nesh-Deeka, racing the Unbound to the Eye of Argonia, I cleared the five drowned dead of the Pale Harvest and found a keystone on a chain in the captain strongbox.",
+   "Bring the Kothringi Keystone to Nesh-Deeka in the Runners Room of the Xanmeer in Helstrom.",
+   "Walk past Marshgate Watch and Coldbrine Mine to Thorn, then raft or road to Tsonac and rootworm to Helstrom. First I can go by the Ysan jetty to collect 75 gold from Tsatva-Ru.",
+   "I do not know what the Kothringi are or what the keystone opens (perhaps the sealed gate, but that is unconfirmed); I can ask Nesh-Deeka."
+  ],
+  "raw": "1. For Nesh-Deeka, racing the Unbound to the Eye of Argonia, I cleared the five drowned dead of the Pale Harvest and found a keystone on a chain in the captain strongbox. 2. Bring the Kothringi Keystone to Nesh-Deeka in the Runners Room of the Xanmeer in Helstrom. 3. Walk past Marshgate Watch and Coldbrine Mine to Thorn, then raft or road to Tsonac and rootworm to Helstrom. First I can go by the Ysan jetty to collect 75 gold from Tsatva-Ru. 4. I do not know what the Kothringi are or what the keystone opens (perhaps the sealed gate, but that is unconfirmed); I can ask Nesh-Deeka."
+ },
+ {
+  "stage": 90,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "The Pale Harvest",
+  "journal": "Nesh-Deeka did not know what the keystone opens, but she knew the carving for Kothringi work. The Kothringi were a silver-skinned people of the marsh, who died of the Knahaten Flu long ago. She said that the Chime-Keepers of Toklea look after the lore that survives. She also knew already that the Unbound had not found the wreck. She did not say how she knew it. She paid me a hundred gold.",
+  "objectives": [],
+  "plan": {
+   "going": "The keystone is Kothringi; the Chime-Keepers of Toklea may know what it opens. Nesh-Deeka again knew where the Unbound had or had not been. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "MN08 starts; its first entry marks Toklea.",
+   "ways": "none",
+   "terms": [
+    "Kothringi: topic.mn07-report: the silver-skinned people of the marsh, dead of the Knahaten Flu",
+    "the Chime-Keepers of Toklea: topic.mn07-report: the town that keeps Kothringi lore"
+   ]
+  },
+  "answers": [
+   "The Pale Harvest quest is done. Nesh-Deeka, my employer, says the keystone is Kothringi work, from the silver-skinned marsh people who died of the Knahaten Flu. The Unbound lost the trail at Gideon and have not been to the wreck. She paid 100 gold and returned the keystone. We still want the Eye of Argonia before the Unbound, to heal the trees.",
+   "Take the keystone to the elder of the Chime-Keepers at Toklea, on the river fork in the Tulmek Washes.",
+   "No new objective or marker is shown; I expect to travel there (route not given) and ask the elder, or first ask Nesh-Deeka more, such as how she knows about the Unbound.",
+   "I do not know what the keystone opens, who the Chime-Keepers elder is, or what Nesh-Deeka means by We listen (I have not asked). I could ask the elder at Toklea and Nesh-Deeka."
+  ],
+  "raw": "1. The Pale Harvest quest is done. Nesh-Deeka, my employer, says the keystone is Kothringi work, from the silver-skinned marsh people who died of the Knahaten Flu. The Unbound lost the trail at Gideon and have not been to the wreck. She paid 100 gold and returned the keystone. We still want the Eye of Argonia before the Unbound, to heal the trees. 2. Take the keystone to the elder of the Chime-Keepers at Toklea, on the river fork in the Tulmek Washes. 3. No new objective or marker is shown; I expect to travel there (route not given) and ask the elder, or first ask Nesh-Deeka more, such as how she knows about the Unbound. 4. I do not know what the keystone opens, who the Chime-Keepers elder is, or what Nesh-Deeka means by We listen (I have not asked). I could ask the elder at Toklea and Nesh-Deeka."
+ }
+]

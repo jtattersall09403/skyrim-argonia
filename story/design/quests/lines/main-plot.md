@@ -310,7 +310,7 @@ She sends the player to it. She already knows that two Unbound asked after the g
 rides the rootworm to Tsonac, comes up in a ring of stone on its quay and takes the raft from the same quay to Thorn's
 island quay. The boatman there, Faldren Othril, had a forefather who drowned as the ship's mate. He tells the
 player about the drowned crew, the key round the captain's neck and the road to Ysan. The wreck lies on the bottom off
-Ysan's jetty, a short swim past slaughterfish, and one of her yards stands out of the water. A diver on the jetty, Tsatva-Ru,
+the far shore of the low island across from Ysan's jetty, past slaughterfish, and one of her yards stands out of the water. A diver on the jetty, Tsatva-Ru,
 has opened the door in the hull, found air behind it and heard feet. The drowned crew walk the hold, and their captain
 stands near his strongbox. The player fights them and takes the key from the captain, or steals past and picks the
 strongbox's Adept lock; the drowned attack whoever they see. If the boatman is dead, the player goes on to Ysan alone. A player
@@ -700,7 +700,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 4 | on foot about 520 m east from Teel-Fen Weir to Karsh-Naal Camp, then about 920 m back to Jal-Veesa by another way |
 | 5 | the rootworm from Jal-Veesa's Hist pool to Helstrom (25 gold) |
 | 6 | the rootworm from Helstrom to Gideon (25 gold); the South Watch is about 250 m from Gideon's quay on foot |
-| 7 | the rootworm from Helstrom to Tsonac (25 gold), then the raft from Tsonac down to Thorn's island quay (15 gold); over the bridge, out of the southern gate and about 840 m on foot by the road to Ysan's jetty, then a swim of about 240 m to the wreck. On foot from Tsonac: the road east by Thornway Watch and Cutbank Camp to Fort Thornmoth and Thorn |
+| 7 | the rootworm from Helstrom to Tsonac (25 gold), then the raft from Tsonac down to Thorn's island quay (15 gold); over the bridge, out of the southern gate and about 840 m on foot by the road to Ysan's jetty, then a swim of about 130 m to the low island east of it, across the island and a dive off its far shore. On foot from Tsonac: the road east by Thornway Watch and Cutbank Camp to Fort Thornmoth and Thorn |
 | 8 | boats to Blackrose and Lujei Ferry; Toklea is about 480 m over the water from Lujei Ferry, and Zul-Etha about 340 m on foot from Mir-Xal's landing (boat from Blackrose) |
 | 9 | the rootworm to Gideon; Eurydike is about 460 m on foot from Gideon |
 | 10 | boats to Archon and Seafalls; Vicrium is about 520 m by road from Seafalls |
@@ -715,7 +715,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 No stop is added. Every quest's place lies within a short walk or swim of a stop, and every stop needed is joined
 to Helstrom by a chain of routes. A stop at Ysan was measured and left out. Its boat route to Thorn would be 153 m
 long, which the network counts as a walk. The player walks about 840 m by the road from Thorn to Ysan's jetty instead,
-past Coldbrine Mine and Marshgate Watch, and swims about 240 m from there to the wreck.
+past Coldbrine Mine and Marshgate Watch, and swims about 130 m from there to a low island, crosses it and dives to the wreck off its far shore.
 
 ### What each quest needs of its places
 
@@ -747,7 +747,7 @@ place its rows, and the place is built to them.
 | Thorn | the public landing on the island quay with its ferry bench, at the foot of the bridge to the eastern gate, and the boatman, Faldren Othril, beside the bench by day and night (the owner's city kit: Arrival) | 7. The Pale Harvest | The player lands here and hears of the drowned crew, the captain's key and the road to Ysan. | Nesh-Deeka and Meesh-Ralai tell them; a marker on Faldren |
 | Thorn | a way on foot from the island quay over the bridge and through the city to the southern gate and the road through the saltrice, open in every state of the city | 7. The Pale Harvest | The player walks to Ysan. | Faldren tells them |
 | Ysan | a dry-stone jetty where the road comes down to the water, with knotted cords for sailors lost at sea and a diver, Tsatva-Ru, beside them | 7. The Pale Harvest | The player hears what is behind the hull's door and swims out. | Faldren tells them; a marker; Tsatva-Ru speaks first |
-| Wreck of the Pale Harvest | a ship that can be entered by a door in the hull, with air inside, the drowned crew and their mate in the hold and the captain's locked strongbox behind him, its key on the captain | 7. The Pale Harvest | The player swims out from Ysan's jetty and opens the strongbox. | Faldren and Tsatva-Ru tell them; the game names the wreck and the strongbox; a marker |
+| Wreck of the Pale Harvest | a ship that can be entered by a door in the hull, with air inside, the drowned crew and their mate in the hold and the captain's locked strongbox behind him, its key on the captain | 7. The Pale Harvest | The player swims from Ysan's jetty to the island, dives off its far shore and opens the strongbox. | Faldren and Tsatva-Ru tell them; the game names the wreck and the strongbox; a marker |
 | Toklea | the Chime-Keepers' elder, in the town's greathouse | 8. The Drowned Street | The elder trades the keystone's story for her family's grave-stake. | she speaks of the keystone; a marker |
 | Zul-Etha | a chest under water in the drowned street, holding the grave-stake, with crocodiles on the roof peaks above (the record has the chest and the crocodiles) | 8. The Drowned Street | The player kills, calms or swims under the crocodiles to the chest. | a marker; the stake is a named thing |
 | Eurydike | the knight-captain's tomb behind a sealed door that the keystone opens, with the bronze disc inside | 9. The Knights' Tomb | The player goes past the dead and the Unbound and opens the tomb. | the door is named; a marker |

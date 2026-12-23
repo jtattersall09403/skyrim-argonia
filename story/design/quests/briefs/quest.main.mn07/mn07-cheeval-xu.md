@@ -40,9 +40,9 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### I need the rootworm to Tsonac. (`topic.mn07-rootworm`; stages [10]; not essential)
-- Intent: Cheeval-Xu, at the landing under Helstrom's tree. Tells: the worm runs north-east through the roots to Tsonac for twenty-five gold. Tsonac is a city of stone houses on a jungle hill, built round a young Hist that has not woken. The player will come up in a ring of stone at the foot of the hill, with the raft to Thorn below it at the quay. The tree-minder's pupil there calls the worm for the ride back. Checks: nothing (the fare is the travel network's). Does: nothing.
+- Intent: Cheeval-Xu, at the landing under Helstrom's tree. Tells: the worm runs north-east through the roots to Tsonac for twenty-five gold. Tsonac is a city of stone houses on a jungle hill, built round a young Hist that has not woken. The player will come up in a ring of stone on the quay at the foot of the hill, a few steps from the raft to Thorn. Somebody waits beside the ring by day and night to call the worm for the ride back. Checks: nothing (the fare is the travel network's). Does: nothing.
 - May state:
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Tsonac is a stepped stone shrine with twin stairs on its face, one crooked tree beside it on a ring of steps and flat stone roofs climbing the hill behind to a lone watch arch. Thorn is a long pale wall with two winged towers above its palace, three blue domes and a gold one beside them. A player who rides the worm first sees Tsonac from inside it: the market stairs climb west to the tree and the shrine, and the raft lies behind him, below the ring.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Tsonac is a stepped stone temple with a stair down each side of its face, one spreading tree in front of it and flat stone roofs coming down the hill to the quay. Thorn is a pale wall round a hill, with two tall towers at the top that carry gilded wings, and blue domes and a gold one beside them. A player who rides the worm first sees Tsonac from inside it: the stairs climb from the quay to the tree and the temple, and the raft lies at the steps of the same quay.
 - Cheeval-Xu's knowledge at stage 10:
 - The player already knows at stage 10 (anything else is explained when first named):
   - `the Hist`: the Hist
@@ -59,10 +59,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Surroundings (measured from the place's files; the built world is not read back yet)
 - Name only these things and the place facts above; say nothing else physical; the truth pass checks the lines once the quest is built.
+- near their spot: the other hut (helstrom.LAMP4ZCZ04LANTERN): just to the north-west
 - near their spot: the Hist (helstrom.LOOK001PLACE): just to the east-north-east
 - near their spot: the shrine (helstrom.LOOK001PLACE): just to the east-north-east
-- near their spot: Wujeel's alchemy table (helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS): just to the south-west
-- near their spot: the Tree-Minders' Hall (helstrom.BEYD4B38BPBT4FQSB7KS4W1SW4): just to the west-north-west
+- near their spot: the cooking fire (helstrom.LOOK101SWAPRL): just to the south-east
 
 ## Already said near you
 

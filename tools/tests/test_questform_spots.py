@@ -43,3 +43,17 @@ def test_a_row_absent_is_not_placed_yet(tmp_path):
     assert [r for r, _ in out] == ["not-placed"] and "not placed yet" in out[0][1]
     fm.f["refs"][0]["at"] = {"cell": NW_WORLD, "interior": False, "x": 0, "y": 0, "z": 0}
     assert rules._placement(fm) == []
+
+
+def test_an_unset_spot_does_not_hide_the_other_rules():
+    """MN07 (2026-12-23): twelve windows and three targets failed behind its unset spots, unseen until a reviewer looked."""
+    import copy
+    import json
+    form = json.loads((Path(rules.__file__).parent / "provingground/forms/pg36.json").read_text())
+    form = copy.deepcopy(form)
+    ref = next(r for r in form["refs"] if "place" in (r.get("placement") or {}).get("anchor", {}))
+    ref.pop("at", None)
+    end = max(s["number"] for s in form["stages"])
+    form["lines"][0]["first_stage"], form["lines"][0]["last_stage"] = end, end - 1
+    found = {r for r, _ in rules.check(form)}
+    assert {"not-placed", "line-window"} <= found and "away" not in found
