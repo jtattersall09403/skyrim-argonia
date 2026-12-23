@@ -419,8 +419,8 @@ static class People
             if (S(n, "outfit") is { } of) o.DefaultOutfit.SetTo(C.Fk(of));
             if (n.TryGetProperty("clear_death_item", out var cd) && cd.ValueKind == JsonValueKind.True) o.DeathItem.Clear();
             if (o.Items != null) Flatten(o.Items);
-            FixOutfit(ctx, o.DefaultOutfit, $"{o.EditorID}_Outfit", false);
-            FixOutfit(ctx, o.SleepingOutfit, $"{o.EditorID}_SleepOutfit", true);
+            FixOutfit(ctx, o.DefaultOutfit, $"{o.EditorID}_Outfit");
+            FixOutfit(ctx, o.SleepingOutfit, $"{o.EditorID}_SleepOutfit");
             FixDeathItem(mod, ctx.TakeFixed, o);
             // a levelled spell list among the actor's spells: the spells it gives at level 1
             for (var i = (o.ActorEffect?.Count ?? 0) - 1; i >= 0; i--)
@@ -512,11 +512,11 @@ static class People
     /// it): one list of ours in its place, every entry at level 1 (decision 0035). Run for our people as they are made
     /// and for every actor base in the plugin before it is written, so a carried creature's loot is fixed too.
     /// `lvli` finds a list by key (Lvli: a master's, a copy's, a source plugin's).
-    public static void FixDeathItem(SkyrimMod mod, Func<FormKey> take, Npc o, Func<FormKey, ILeveledItemGetter?>? lvli = null)
+    public static void FixDeathItem(SkyrimMod mod, Func<string, FormKey> take, Npc o, Func<FormKey, ILeveledItemGetter?>? lvli = null)
     {
         lvli ??= Lvli;
         if (o.DeathItem.IsNull || lvli(o.DeathItem.FormKey) is not { } di || !LevelledAny(di, lvli)) return;
-        var own = new LeveledItem(take(), C.Rel) { EditorID = $"{o.EditorID}_DeathItem", Flags = LeveledItem.Flag.UseAll, Entries = new() };
+        var own = new LeveledItem(take($"{o.EditorID}_DeathItem"), C.Rel) { EditorID = $"{o.EditorID}_DeathItem", Flags = LeveledItem.Flag.UseAll, Entries = new() };
         foreach (var (k, c) in Fixed(di, 0, lvli))
             own.Entries.Add(new LeveledItemEntry { Data = new LeveledItemEntryData { Level = 1, Count = (short)c, Reference = new FormLink<IItemGetter>(k) } });
         mod.LeveledItems.Add(own);
@@ -541,18 +541,18 @@ static class People
         m.Npcs.Add(n);
         uint next = 0xA00;
         ILeveledItemGetter? Find(FormKey k) => m.LeveledItems.FirstOrDefault(x => x.FormKey == k);
-        FixDeathItem(m, () => new FormKey(m.ModKey, next++), n, Find);
+        FixDeathItem(m, _ => new FormKey(m.ModKey, next++), n, Find);
         var got = Find(n.DeathItem.FormKey)!;
         Console.WriteLine(JsonSerializer.Serialize(new { @fixed = got.Entries!.All(e => e.Data!.Level == 1) && !LevelledAny(got, Find),
             items = got.Entries!.Select(e => $"{C.Key(e.Data!.Reference.FormKey)}x{e.Data.Count}").ToList() }));
         return 0;
     }
 
-    static void FixOutfit(Write.Ctx ctx,IFormLinkNullable<IOutfitGetter> link, string edid, bool fixedRun)
+    static void FixOutfit(Write.Ctx ctx,IFormLinkNullable<IOutfitGetter> link, string edid)
     {
         if (link.IsNull || !Cache.TryResolve<IOutfitGetter>(link.FormKey, out var outfit)
             || outfit.Items?.Any(i => Cache.TryResolve<ILeveledItemGetter>(i.FormKey, out var li) && Levelled(li, Cache)) != true) return;
-        var ot = (Outfit)outfit.Duplicate(fixedRun ? ctx.TakeFixed() : new FormKey(ctx.Mod.ModKey, ctx.Fc.NextIdTake()));
+        var ot = (Outfit)outfit.Duplicate(ctx.TakeFixed(edid));
         ot.EditorID = edid;
         var items = new ExtendedList<IFormLinkGetter<IOutfitTargetGetter>>();
         foreach (var i in outfit.Items!)

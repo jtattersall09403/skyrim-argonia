@@ -8,7 +8,8 @@ run and again at the start of the real one (2026-12-23: a fast update of Gideon 
 only by running into it).
   - plans: each place the one write needs (the base set's places, the named places' walking mesh group) with no
     standing plan; they are planned first, so this is said and stops nothing
-  - form ids: each place's committed ids are the files' (an id given and not committed is lost to the plugin)
+  - form ids: each place's committed ids are the files', and those of the records the plugin copies from other mods
+    (newworld/places/copyids.json); an id given and not committed is lost to the plugin
   - mods: the archives a stage would unpack, and their size against the free disk
   - the play machine: running, or started now beside the build
 """
@@ -35,7 +36,7 @@ def mods_line(owed: list[dict], free: int, reserve: int) -> tuple[bool, str]:
 
 
 def ids_line(dirty: list[str]) -> tuple[bool, str]:
-    return not dirty, ("form ids: as committed" if not dirty else
+    return not dirty, ("form ids: as committed, the copied records' among them" if not dirty else
                        f"form ids given and not committed: {' '.join(dirty)}: level the main tree (tooling/level_main.sh)")
 
 
@@ -57,7 +58,8 @@ def main(argv: list[str]) -> int:
         from tools.places.plugin_places import owed_plans
         owed = owed_plans(json.loads((Path(a.base) / "places/plugin/build.json").read_text()), a.places)
         lines.append((True, f"plans to make first: {' '.join(owed) or 'none'}"))
-    dirty = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", "HEAD", "--", "newworld/places/*/formids*.json"],
+    dirty = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", "HEAD", "--", "newworld/places/*/formids*.json",
+                            "newworld/places/copyids.json"],
                            capture_output=True, text=True).stdout.split()
     lines.append(ids_line(dirty))
     doc = stack.manifest()

@@ -621,6 +621,8 @@ if [ $preflight = 1 ]; then
   mkdir -p "$stg/set/derived"; for d in "${ds[@]}"; do mkdir -p "$stg/set/${d%%=*}"; done
   kits_list "$stg/set" "$esp" "$esm" "$scenes" "$quests" "$argonia" > "$stg/kits.list" \
     || { echo "places game-files check: the kits' folders could not be read" >&2; exit 1; }
+  "$hs_py" -m tools.places.plugin_places links-into "$esp" - "$stg/links.json" "$argonia" "$markers" "$scenes" "$quests" \
+    || { echo "places game-files check: a plugin names a record of the places plugin that is another thing (above)" >&2; exit 1; }
   ps=(); for p in "${pex[@]}"; do ps+=("scripts/$(basename "$p")=$p"); done
   # the files the game files check wrote (form ids) committed by path, so the checked game files' commit is exactly what was built
   gen=$(tree_generated)
@@ -639,7 +641,7 @@ if [ $preflight = 1 ]; then
   fi
   seal_make "$lay_key" "$built_from" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
-    Argonia.esp="$argonia" ArgoniaMapMarkers.esp="$markers" faces.json="$stg/faces.json" kits.list="$stg/kits.list" verdicts.json="$stg/verdicts.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
+    Argonia.esp="$argonia" ArgoniaMapMarkers.esp="$markers" faces.json="$stg/faces.json" links.json="$stg/links.json" kits.list="$stg/kits.list" verdicts.json="$stg/verdicts.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
     "${ps[@]}" "${ds[@]}" "world@$esm" || { echo "places game-files check: the checked game files could not be written" >&2; exit 1; }
   [ -z "$bonly" ] || { echo "PLACES GAME FILES BUILT (blackout, not checked): build $lay_key at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after})"; exit 0; }
   echo "PLACES GAME FILES CHECK OK: build $lay_key checked at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after}); nothing sent"; exit 0

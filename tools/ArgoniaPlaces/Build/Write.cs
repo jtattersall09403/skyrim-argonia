@@ -36,8 +36,6 @@ static class Write
     public const string OwnPlugin = "Argonia.esp";
     /// The masters this write reads: BaseMasters, and OwnPlugin when a plan names one of its records (Run sets it).
     public static string[] Masters = BaseMasters;
-    public const uint CopyFirst = 0x001000;  // ForeignCopy's range: below every place block (0x10000 on)
-    public const uint FixedLast = 0x00FFFF;  // records made to hold nothing levelled: from the top of that range down
 
     public static ParsingMeta Meta(IEnumerable<string> masters, string self)
     {
@@ -64,12 +62,12 @@ static class Write
         /// The refs of the source cells the interiors copy, by their own key (a plan row's `src`).
         public Dictionary<FormKey, IPlacedObjectGetter> Source = new();
         readonly Dictionary<FormKey, FormKey> fixedBase = new();
-        uint fixedNext = FixedLast;
-        /// An id for a record made to hold nothing levelled: its own run, so the copied bases' ids do not move.
-        public FormKey TakeFixed()
+        readonly HashSet<string> made = new(StringComparer.Ordinal);
+        /// The id for life of a record made to hold nothing levelled, by its editor id (FormIds, kind "made").
+        public FormKey TakeFixed(string edid)
         {
-            if (fixedNext <= Fc.NextId) throw new InvalidDataException("the copy range below the place blocks is full");
-            return new FormKey(Mod.ModKey, fixedNext--);
+            if (!made.Add(edid)) throw new InvalidDataException($"two records made to hold nothing levelled share the editor id {edid}");
+            return new FormKey(Mod.ModKey, Fc.Take("made", $"made:{edid}"));
         }
         /// A ref's base with nothing levelled in it (decision 0035): a container that holds a levelled list as a copy of
         /// ours with the fixed items (as a merchant chest is made), a levelled item list as the item it gives at level 1.
@@ -84,8 +82,9 @@ static class Write
             }
             else if (People.Cache.TryResolve<IContainerGetter>(fk, out var co) && People.HoldsLevelled(co.Items))
             {
-                var o = (Container)co.Duplicate(TakeFixed());
-                o.EditorID = $"ANP_Fixed_{co.EditorID ?? fk.IDString()}";
+                var edid = $"ANP_Fixed_{co.EditorID ?? fk.IDString()}";
+                var o = (Container)co.Duplicate(TakeFixed(edid));
+                o.EditorID = edid;
                 People.Flatten(o.Items);
                 Mod.Containers.Add(o);
                 res = o.FormKey;
@@ -134,8 +133,14 @@ static class Write
         }
     }
 
+    /// `write <esp> <world> [--ids <file> [--ids-kept]] <plan>...`: `file` holds the id for life of every record that is no
+    /// place's own (FormIds); names it lacks are added to it, or with --ids-kept (a lane's plugin) given for this write alone.
     public static int Run(string esp, string worldEsm, string[] shards)
     {
+        string? idsFile = null; var idsKept = false;
+        if (shards is ["--ids", var idf, ..]) { idsFile = idf; shards = shards[2..]; }
+        if (shards is ["--ids-kept", ..]) { idsKept = true; shards = shards[1..]; }
+        var ids = FormIds.Load(idsFile, FormIds.PlacesBlocks);
         if (shards.Any(f => File.Exists(f) && File.ReadAllText(f).Contains($"\"{OwnPlugin}:", StringComparison.OrdinalIgnoreCase)))
             Masters = [.. BaseMasters, OwnPlugin];
         var sw = Stopwatch.StartNew();
@@ -148,7 +153,7 @@ static class Write
         var mod = new SkyrimMod(ModKey.FromFileName(Path.GetFileName(esp)), C.Rel);
         mod.ModHeader.Author = "Argonia";
         mod.ModHeader.Description = "The new world's places: built by tools/places/build.py";
-        var fc = new ForeignCopy(mod, Masters.Select(m => ModKey.FromFileName(m)).Append(world.ModKey), C.Data, CopyFirst);
+        var fc = new ForeignCopy(mod, Masters.Select(m => ModKey.FromFileName(m)).Append(world.ModKey), C.Data, ids) { Kind = "copy" };
         // the items ladder (docs/design/items.md): when the world file carries it (smithing/copies.json beside it, its
         // copies in it), a stock row naming a mod's item gets the world's copy; until then this plugin writes the ladder
         // itself (items.json beside it, from tools/places/build.py): the ladder items, their stat overrides, the new
@@ -168,7 +173,7 @@ static class Write
         }
         else if (File.Exists(ladder))
             Console.WriteLine("items ladder: the world file does not carry it yet; written into this plugin: "
-                              + ItemLadder.Write(mod, fc, _ => fc.NextIdTake(), ladder).line);
+                              + ItemLadder.Write(mod, fc, n => fc.Take("copy", n), ladder).line);
         Phase("items ladder");
         var ctx = new Ctx { Mod = mod, Fc = fc, World = world };
         var navOf = new Dictionary<string, (string pid, string raw)>();   // each navmesh written -> the place and bytes
@@ -452,6 +457,8 @@ static class Write
         // death item fixed loot (decision 0035), as our own people's are
         foreach (var n in mod.Npcs.ToList()) People.FixDeathItem(mod, ctx.TakeFixed, n);
         LinkWorldCopies(mod, fc.Linked, ctx.Allowed, madeBy);
+        if (!idsKept) ids.Save();
+        else if (ids.Added.Count > 0) Console.WriteLine($"write: {ids.Added.Count} copied record(s) not in {idsFile} yet: their ids are this write's alone, given for life by main's next write");
         WriteMod(mod, esp, world);
         Phase("write the plugin");
         // which of our records is a copy of which foreign one: the check reads a copied item as its source record

@@ -212,7 +212,7 @@ SEAL_KEEP=${SEAL_KEEP:-2}
 SEAL_TREE=(newworld story tools plugin papyrus infra mods)
 # the form ids the check gives as it writes the places plugin: a place's own, the quests' and scenes', and the world's
 # (a sign's texture set or a road sign the places name)
-SEAL_GENERATED='^(newworld/places/[^/]+/formids[^/]*\.json|newworld/story/(quests|scenes)/formids\.json|newworld/sources/world_formids\.json)$'
+SEAL_GENERATED='^(newworld/places/[^/]+/formids[^/]*\.json|newworld/places/copyids\.json|newworld/story/(quests|scenes)/formids\.json|newworld/sources/world_formids\.json)$'
 tree_foreign() {
   git status --porcelain --untracked-files=all -- "${SEAL_TREE[@]}" | cut -c4- | sed 's/.* -> //' | grep -Ev "$SEAL_GENERATED" || true
 }

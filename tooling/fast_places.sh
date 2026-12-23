@@ -106,6 +106,12 @@ if [ $quests = 1 ]; then
     || stop "the quests plugin could not be copied"
 fi
 esm=out/newworld/plugin/ArgoniaNewWorld.esm
+# the plugins this set carries from its base name the places plugin's records by id: never sent beside one where such an
+# id is gone or is another thing (2026-12-23: a wardrobe's id became a keyword's, and every new game crashed)
+"$py" -m tools.places.plugin_places links-into "$d.part/places/plugin/ArgoniaNWPlaces.esp" "$SEAL_DIR/$base" "$d.part/links.json" \
+  "$d.part/ArgoniaScenes.esp" "$d.part/ArgoniaQuests.esp" "$d.part/Argonia.esp" "$d.part/ArgoniaMapMarkers.esp" \
+  || stop "a plugin of the last checked set names a record this places plugin does not hold as it was (above): nothing copied"
+tick "links between the plugins"
 if [ -n "$places" ]; then
   # the faces of the people this plugin holds and the base's did not (the rest are made already: seconds)
   ARGONIA_DERIVED="$d.part/derived" "$py" -m tools.places.faces build && FACES_FAST=1 ARGONIA_DERIVED="$d.part/derived" "$py" -m tools.places.faces whole > "$d.part/faces.json" \

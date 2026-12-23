@@ -215,14 +215,18 @@ def tool(*args: str) -> None:
         log(r.stdout.strip())
 
 
-def write_key(esp: Path, shards: list[str], world_sha: str) -> str:
-    """The key of one `write`: every shard's plan by content, the items, the world file, the writer's output version and the
+COPY_IDS = "copyids.json"   # beside the places: the id for life of every record the plugin holds that is no place's own
+
+
+def write_key(esp: Path, shards: list[str], world_sha: str, copy_ids: Path | None = None) -> str:
+    """The key of one `write`: every shard's plan by content, the items, the ids of the copied records, the world file, the writer's output version and the
     plugin's path (the shards are named by path, so a moved out dir writes again)."""
     from tools import output_versions
     h = hashlib.sha256(f"{esp}|{world_sha}|{output_versions.version('places-write')}".encode())
     h.update((esp.parent / "items.json").read_bytes())
     for s in shards:
         h.update(s.encode() + sha256(Path(s)).encode())
+    h.update(copy_ids.read_bytes() if copy_ids and copy_ids.exists() else b"")
     return h.hexdigest()
 
 
@@ -3715,19 +3719,24 @@ def main(argv: list[str]) -> int:
     atomic_json(esp.parent / "items.json", smithing.records())
     # the writer is a pure function of its inputs: the shards' plans, the items, the world file and the tool itself;
     # when none changed since the plugin on disk was written (a draft check after a build), it stands
-    wk = write_key(esp, shards, world_sha)
+    # a copied record keeps its id for life (copyids.json, committed as each place's formids.json is): the scenes and the
+    # quests name it by that id, in plugins built at other times (2026-12-23: a fast update of Gideon renumbered 1,240 and
+    # every new game crashed on a Helstrom wardrobe whose base had become a keyword). A lane's plugin adds none
+    copy_ids = root / COPY_IDS
+    kept = ["--ids-kept"] if alone_here(a) else []
+    wk = write_key(esp, shards, world_sha, copy_ids)
     wkp = esp.parent / "write.key"
     if not a.force and esp.exists() and wkp.exists() and wkp.read_text() == wk:
         log("write: unchanged (its plans, items, world file and tool are those of the plugin on disk)")
         report["write_skipped"] = True
     else:
         wkp.unlink(missing_ok=True)
-        tool("write", str(esp), str(WORLD_ESM), *shards)
+        tool("write", str(esp), str(WORLD_ESM), "--ids", str(copy_ids), *kept, *shards)
         # no quadrant written with an alpha layer that weighs nothing (a hard square in the far terrain and the map)
         from tools.newworld.world import groundtex as _gtx
         if bad := _gtx.empty_layers(esp):
             raise SystemExit(f"write: {len(bad)} empty alpha layers in {esp.name}, e.g. {bad[:3]}")
-        wkp.write_text(wk)
+        wkp.write_text(write_key(esp, shards, world_sha, copy_ids))   # with the ids this write gave
     # every place the plugin holds (each shard it is written from), beside "remade_this_run": read both through
     # tools/places/plugin_places.py, never by key
     report["all_places"] = sorted(Path(s).parent.name for s in shards)

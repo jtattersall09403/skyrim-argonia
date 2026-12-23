@@ -43,6 +43,26 @@ def owed_plans(was: dict, named: list[str]) -> list[str]:
     return owed
 
 
+def links_into(esp, base: str, out, plugins: list[str]) -> None:
+    """Every link `plugins` hold into the places plugin `esp` leads to the record it was built to name
+    (tools/ArgoniaPlaces/Build/LinksInto.cs, seconds); each that does not is said and the run fails. `base`: the set the
+    plugins are carried from, whose links.json says what each id was (a set made before that file is read for it
+    first), or `-` where they were built over this very plugin. `out` is the new set's links.json. 2026-12-23: a fast
+    update sent a new places plugin beside the scenes of the last set; a wardrobe's id had become a keyword's and every
+    new game crashed."""
+    from pathlib import Path
+    from tools.places import build as B
+    B.build_tool()
+    was = base
+    if base != "-":
+        was = str(Path(base) / "links.json")
+        if not Path(was).is_file():
+            was = f"{out}.was"
+            B.tool("linksinto", str(Path(base) / "places/plugin/ArgoniaNWPlaces.esp"), "-", was, *plugins)
+    B.tool("linksinto", str(esp), was, str(out), *plugins)
+    Path(f"{out}.was").unlink(missing_ok=True)
+
+
 def plan_owed(was: dict, named: list[str]) -> int:
     """Each of those planned again, side by side as memory admits, so the one write that follows holds every place it
     must. A plan alone: no write, no check. 2026-12-23: the world file had moved since the last update, so no unnamed
@@ -51,9 +71,10 @@ def plan_owed(was: dict, named: list[str]) -> int:
     from tools.places import build as B, refresh as R
     owed = owed_plans(was, named)
     print(f"plan-owed: {' '.join(owed) or 'every plan the write needs stands'}", flush=True)
-    if len(owed) == 1:
-        return B.main([*owed, "--no-write"])
-    return R.plan_all(owed, B.PLACES, B.OUT)
+    if not owed:
+        return 0
+    # what plan_all leaves (inside a job admitted for its children) is planned here; every plan it made stands
+    return R.plan_all(owed, B.PLACES, B.OUT) or B.main([*owed, "--no-write"])
 
 
 if __name__ == "__main__":   # python -m tools.places.plugin_places missing <was build.json> <now build.json>
@@ -61,6 +82,9 @@ if __name__ == "__main__":   # python -m tools.places.plugin_places missing <was
     import sys
     if sys.argv[1:2] == ["owed"] and len(sys.argv) > 2:   # said alone: the dry run's list
         print(" ".join(owed_plans(json.load(open(sys.argv[2])), sys.argv[3:])))
+        sys.exit(0)
+    if sys.argv[1:2] == ["links-into"] and len(sys.argv) > 5:   # links-into <places.esp> <base set|-> <out> <plugin>...
+        links_into(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:])
         sys.exit(0)
     if sys.argv[1:2] == ["plan-owed"] and len(sys.argv) > 2:
         sys.exit(plan_owed(json.load(open(sys.argv[2])), sys.argv[3:]))

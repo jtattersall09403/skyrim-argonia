@@ -1743,7 +1743,11 @@ carries only its own and its overridden navmeshes' NVMI and the engine keeps eve
 same. An ESP's form ids run 0x000800 to 0xFFFFFF; each place has a block of 0x8000
 (`newworld/places/formid_blocks.json`; the ids of its keys in `newworld/places/<place_id>/formids.json`, and past
 about 700 KB in further parts `formids.1.json`, `formids.2.json` ... read as one map by `tools/places/formids.py`, both
-committed so a save game's refs stay the same for life); copied foreign bases take 0x001000 on. Load doors,
+committed so a save game's refs stay the same for life); a record copied from
+another mod takes 0x001000 to 0x00BFFF and one made to hold nothing levelled 0x00C000 to 0x00FFFF, each for life by
+its source or its editor id (`newworld/places/copyids.json`, `tools/ArgoniaPlugin/FormIds.cs`): the scenes and quests
+name them by id from plugins built at other times. The merged plugin's write adds the new ones and they are committed
+with the places' form ids; a lane's write adds none. Load doors,
 actors, beds, package targets and merchant chests are persistent: in the world's persistent cell (exterior) or
 their own cell (interior), as vanilla files them.
 

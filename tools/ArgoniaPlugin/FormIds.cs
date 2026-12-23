@@ -49,14 +49,22 @@ sealed class FormIds
 
     FormIds(string? path) { this.path = path; }
 
-    /// The registry at `path`; a file not there yet starts empty with the world's blocks. `path` null: in memory only.
-    public static FormIds Load(string? path)
+    /// The places plugin's blocks (newworld/places/copyids.json): every record it holds that is no place's own. Below
+    /// them, fixed by hand: ServiceTalk.cs and CrimeTalk.cs; above, from 0x010000 on, each place's own block (build.py Ids).
+    public static readonly (string Kind, uint First, uint Last)[] PlacesBlocks =
+    {
+        ("copy", 0x001000, 0x00BFFF),     // records copied from another plugin (ForeignCopy)
+        ("made", 0x00C000, 0x00FFFF),     // records made to hold nothing levelled, by their editor id
+    };
+
+    /// The registry at `path`; a file not there yet starts empty with `fresh`, else the world's blocks. `path` null: in memory only.
+    public static FormIds Load(string? path, (string Kind, uint First, uint Last)[]? fresh = null)
     {
         var r = new FormIds(path);
         if (path is null || !File.Exists(path))
         {
-            foreach (var (k, a, b) in WorldBlocks) r.blocks[k] = (a, b);
-            r.seeded = WorldSeeded;
+            foreach (var (k, a, b) in fresh ?? WorldBlocks) r.blocks[k] = (a, b);
+            if (fresh is null) r.seeded = WorldSeeded;
         }
         else
         {

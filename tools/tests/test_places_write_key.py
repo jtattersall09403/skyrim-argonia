@@ -30,6 +30,11 @@ def test_write_key_follows_every_input(tmp_path, monkeypatch):
     from tools import output_versions as V
     monkeypatch.setattr(V, "version", lambda step, check=None: f"{step}-v99")
     assert build.write_key(esp, [str(a), str(b)], "w1") != k2                   # its declared output version
+    ids = tmp_path / "copyids.json"
+    ids.write_text("{}")
+    kc = build.write_key(esp, [str(a), str(b)], "w1", ids)
+    ids.write_text('{"ids": 1}')
+    assert build.write_key(esp, [str(a), str(b)], "w1", ids) != kc              # a copied record's id
     (tmp_path / "other").mkdir()
     (tmp_path / "other" / "items.json").write_text("[1]")
     k3 = build.write_key(esp, [str(a), str(b)], "w1")
