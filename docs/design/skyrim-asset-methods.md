@@ -1,0 +1,217 @@
+# How Skyrim makes good-looking, cheap assets, and the budget our kits are held to
+
+Every kit and every asset of ours is made the way Skyrim makes its own (owner, #131, 2026-12-23), and a kit city costs
+the machine what a Skyrim city costs, by every means Skyrim uses and not by triangles alone (owner, chat, 2026-12-23).
+How a place looks is the owner's bar and is never spent to save cost: a cost change that can be seen in stills from the
+same eye is undone.
+
+A copy stands in the kit repository as `docs/skyrim-asset-methods.md`; this one is the original, and both change together.
+
+Every figure here was read from Skyrim's own files on 2026-12-23 by `tools/kits/budgets.py` (every mesh of
+`Skyrim - Meshes`, every texture head of `Skyrim - Textures`, every placed reference of `Skyrim.esm`; the mods we load
+are not in it), unless another source is given. Run it again with `python -m tools.kits.budgets measure`, `cells`,
+`kit <folder>` or `place <ids>`. A picture of a mesh with its figures, wireframe and collision:
+`python -m tools.kits.picture <out.jpg> <mesh>...`.
+
+## 1. The budget
+
+A kit author designs to the middle column and stays under the last. Going over the last is allowed for a named landmark
+only, and the city's total still has to fit.
+
+### A kit piece (a wall, a stair, a roof bay, a post; up to about 8 m)
+
+| | Aim for | Never over | Where it comes from |
+|---|---|---|---|
+| Triangles | 300 to 1,500 | 6,000 | Skyrim's sets: middle 284 (Whiterun) to 1,583 (Nordic ruin); nine in ten under 1,571 to 8,608 |
+| Triangles a square metre of surface | 5 to 20 | 45 | middle 4 to 24; nine in ten under 24 to 131 |
+| Shapes (each is one draw) | 3 or 4 | 8 | middle 3 to 5; nine in ten 6 to 15 |
+| Textures | 3 or 4 | 7 | the same as shapes: one shape a material |
+| Texture pixels a metre | 450 to 650 | 950 | town sets: middle 481 to 644, nine in ten under 865 to 941; ruins and caves are coarser, middle 272 to 299 |
+| Widest texture | 2048 | 2048 | middle 2048 in the towns, 1024 in ruins, furniture and clutter |
+| Collision | a simple mesh of about a seventh of the drawn triangles, or a few boxes | a quarter | middle share 0.11 to 0.21 |
+
+### A whole building seen from outside
+
+| | Aim for | Never over | Where it comes from (107 closed buildings of one mesh) |
+|---|---|---|---|
+| Triangles | 5,000 to 15,000 | 40,000, a landmark | middle 5,091; nine in ten under 15,285; the most 39,493 (Solitude's Bards College) |
+| Triangles a square metre | 5 | 10 | middle 4.8; nine in ten under 9.4 |
+| Shapes | 9 | 15 | middle 9, nine in ten under 15 |
+| Textures | 8 | 13 | middle 8, nine in ten under 13 |
+| Collision triangles | 400 | 1,500 | middle 414 |
+
+### Furniture, clutter, plants
+
+| | Triangles: middle / nine in ten under | Shapes | Pixels a metre, middle |
+|---|---|---|---|
+| Furniture | 826 / 4,932 | 2 / 7 | 563 |
+| Clutter | 516 / 2,228 | 1 / 4 | 714 |
+| Plants | 257 / 1,794 | 1 / 2 | 765 |
+| Rocks and cliffs | 1,260 / 3,968 | 2 / 4 | 704 |
+| Trees | 498 / 3,269 | 2 / 5 | 254 |
+
+### What is loaded at once: 25 cells outside, one cell inside
+
+The game holds five by five exterior cells around the player. Everything placed in them counts, dressing and plants
+included; people do not.
+
+| | Triangles | Draws (a shape of a placed thing) | Placed things | Models | Times each model is used | Occlusion planes |
+|---|---|---|---|---|---|---|
+| Whiterun, the heaviest square | 909,137 | 2,778 | 1,095 | 303 | 3.6 | 44 |
+| Solitude | 979,674 | 2,964 | 1,103 | 254 | 4.3 | 45 |
+| Markarth | 930,510 | 3,477 | 1,188 | 356 | 3.3 | 38 |
+| Open Tamriel, middle / nine in ten under / most | 897,690 / 1,383,654 / 2,320,455 | 2,238 / 4,031 / 7,374 | 1,007 / 1,630 / 2,586 | 174 / 273 / 408 | 5.5 / 8.3 | 0 / 9 / 31 |
+| An interior, middle / nine in ten under / most | 266,763 / 1,351,043 / 2,964,582 | 916 / 3,612 / 7,987 | 418 / 1,486 / 3,093 | 136 / 305 / 530 | 3.2 / 5.6 | with rooms and portals: see 2.9 |
+| **A kit city of ours, the budget** | **aim 1,000,000, never over 1,400,000** | **aim 3,000, never over 4,000** | **aim 1,200, never over 1,650** | **under 350** | **3.5 or more** | **40 or more** |
+| **of that, the kit's own part** (the rest is dressing and plants) | **700,000 / 1,000,000** | **2,000 / 2,800** | | | | |
+
+## 2. The methods
+
+### 2.1 Pieces on a grid, used many times
+
+Skyrim builds from sets of pieces that meet on a grid: footprints that are multiples of each other, the snap half a
+footprint and as large as it can be, the origin on the ground plane and centred, one doorway size across every set, a
+small "glue" set where two kits meet (Burgess and Purkeypile, GDC 2013, in `docs/research/new-art/buildings.md` C.1).
+Measured grids: Whiterun's inside floors 256 and 1024 square and walls 512 long; Imperial halls 128 (the same file and
+`.claude/skills/place-kit-rooms/SKILL.md`). A model is used 3.3 to 4.3 times in a walled city and 5.5 times in open
+country. Reuse is a saving in memory and authoring, not in draws: each placed copy is still drawn.
+
+The city kit (`jtattersall09403/codex-city-kit-builder`) joins by sockets, bearing planes and fitted party walls
+instead of a fixed grid. That is right for crooked streets, and costs reuse: Gideon's pieces are used 3.4 times each, inside
+Skyrim's range, but by carrying 763 models where Skyrim's cities carry 254 to 356.
+
+### 2.2 Detail in the texture, form in the triangles
+
+This is the main reason Skyrim is cheap. A Whiterun house is 7,335 triangles: its roof is a few dozen flat triangles
+with a shingle texture, its walls are planes with plank and plaster textures, and the triangles go to the outline (the
+carved gable heads, posts, eaves, steps). Rules that follow:
+
+- Spend triangles where they change the outline against the sky or against the next wall, or where a person walks or
+  touches. A board's edge, a nail, a chamfer under 3 cm, wood grain, tool marks and mortar are the normal map's.
+- A flat surface is flat: two triangles, whatever its size. Never cut it finer to carry detail.
+- Never model what cannot be seen from where a player can stand: the back of a board on a wall, the frame inside a
+  closed house, the underside of a floor nobody goes beneath.
+- A row of small alike things (tiles, shingles, reed, wattle, bars) is one plane with a texture, with real edges only
+  at its rim, and an alpha-tested card where light must pass through.
+
+### 2.3 Tiling textures, shared by a whole town
+
+86 in 100 of Whiterun's meshes, and 72 to 94 in 100 of the other building sets', repeat their texture over the surface.
+One material is one shape. A set shares a few textures: a square metre
+of wall costs no new memory. Trims (a carved band, an edge, a beam end) come from strip textures laid along the piece:
+`Skyrim - Textures` has 40 with "trim" in the name, `woodedgetrim01` and `stoneedgetrim01` among them, used across
+kits. Formats: colour BC1, or BC3 where it needs alpha; the normal map BC3 with the shine in its alpha. Sizes 2048
+at the most; the smaller copies (mips) always present.
+
+### 2.4 Vertex colour: shade, damp and dirt for nothing
+
+91 to 100 in 100 of every building and ruin set carry vertex colours. They darken corners and the undersides of eaves,
+stain the foot of a wall and break up a repeated texture, with no texture and no extra draw. Gideon's kit has none.
+For us: bake corner shade (ambient occlusion) and a damp foot into vertex colour in the export; the shader flag is
+0x20 in the second flag word (`docs/design/lod.md`).
+
+### 2.5 Shader and alpha
+
+Skyrim's buildings use the plain lit shader (type 0) for walls and roofs; the glow type (2) with a `_g` map on lit
+windows (0 to 20 in 100 of town meshes); environment maps on 0 to 13 in 100 of the building sets, and on 63 in 100 of the
+Dwemer metal. Cut-outs are alpha tested, not blended (9 to 78 in 100 of building meshes carry one: lattice, thatch edge,
+moss). Two-sided is rare on buildings (0 to 15 in 100) and usual on leaves (82).
+
+### 2.6 Collision
+
+Skyrim gives nearly every building piece one simplified mesh (74 to 99 in 100), about a seventh of the drawn
+triangles; boxes and hulls are for clutter. The city kit writes boxes only (`targets/skyrim-se/writer.cpp`), 781 of
+Gideon's 1,015 models with some and 234 with none, at 0.4 in 100 of the drawn count: cheap, and right for walls,
+floors and steps. Stairs: Skyrim's treads are real steps of 14 to 24 units, sometimes a ramp
+(`docs/research/new-art/buildings.md` H.1); our walking mesh climbs 32 units and 45 degrees
+(`tools/navmesh/params.py`). A roof, chimney, creeper or paving laid on ground needs none.
+
+### 2.7 Far-off models
+
+Past the 25 loaded cells the game draws only merged far-off blocks, made from each model's `_lod_0` (and `_1`, `_2`).
+Skyrim's share of the full model is 0.137 at the middle; nine in ten of its blocks hold under 9,327 triangles at the
+first level and 14,263 at the second; a thing under 512 units gets none (`docs/design/lod.md`). Skyrim has no levels
+of detail inside the loaded cells: a full model is drawn whole at any distance up to that edge. This is why the full
+model must be cheap, and why the kit's "distant" cut saves nothing near the player.
+
+### 2.8 Fewer draws: merged statics and big single pieces
+
+Skyrim ships a house as one mesh of nine shapes, never as forty placed parts, so a house is nine draws. It does not
+merge a street. The city kit's `pack.py` merges neighbours inside a cell and is the same method; it is on by default.
+The cheaper way is earlier: join shapes of one material in a building before export, keep a building to 9 materials,
+and put small materials on one shared sheet. A shape is at most 65,535 corners (the format's limit; the kit cuts at 60,000).
+
+### 2.9 Not drawing what cannot be seen
+
+- Outside: occlusion planes set inside solid walls and hills. The walled cities' heaviest squares hold 38 to 45;
+  open country's middle square none. A kit city has long solid runs (curtain wall, terraces, the arena), each worth
+  one. Gideon has none: owed with its intake.
+- Inside: room and portal boxes. 244 of 558 interiors have them; those have 973 placed things at the middle and
+  12 rooms. A home has none and needs none; a hall, a ruin or a dungeon over about 900 things gets one box a room.
+
+### 2.10 Lights
+
+An interior has 13 lights at the middle, 44 at nine in ten, with 2 and 6 casting shadows. At any spot no more than six
+reach, four of them with shadows (`.claude/skills/place-light/SKILL.md`, 63 interiors). A big mesh is lit by every
+light that touches it, so a street's long paving is cut where lamps crowd: the kit does this (`pack.py`, four lamps a
+shape). Four a shape and six a spot are two different limits and both hold. Walled cities hold 24 to 29 lights in
+their heaviest square, none with shadows.
+
+### 2.11 The walking mesh and the file
+
+The walking mesh is made from the collision by our build, never by the kit. A static is a BSFadeNode with
+BSTriShapes, a lit shader and a texture set each; names, blocks and flags as `tools/newworld/niflod` and the kit's
+writer make them, read back after writing. 70 units a metre.
+
+## 3. Where our own papers disagreed, settled
+
+- "500 to 8,000 triangles for a four-metre piece, 2,000 to 8,000 for a hut" (`buildings.md`, copied into the kit's
+  `guide-skyrim-se.md`) was never measured. The measured figures are in section 1; 8,000 is the far end, not a middle.
+- Texel density "150 to 500 a metre" (`skyrim-asset-pipeline.md`) was a guess. Measured: towns 481 to 644.
+- 2K or 4K: 2048. Four thousand is for ground and rock only.
+- "Generated buildings are cut no lower than 30,000 triangles" (owner, 2026-11-29) and the medians here count different
+  things. His floor is for one whole building made by an image-to-3D generator, a single skin whose round roots go
+  angular when cut further. The 284 to 1,583 are single kit pieces; the like figure for a whole building is 5,091 at
+  the middle and 39,493 at the most. So a generated building at 30,000 costs what a Solitude landmark costs: a place
+  can hold one or two inside the budget, and a town's ordinary houses are kit-built. His ruling stands as it is.
+
+## 4. Gideon against the budget (2026-12-23, as it stands in our place files)
+
+| | Gideon's kit | Skyrim, the same job | Times |
+|---|---|---|---|
+| One model: triangles, middle | 9,740 | 284 to 1,583 | 6 to 34 |
+| nine in ten under | 100,343 | 1,571 to 8,608 | 12 to 64 |
+| the most | 1,881,556 (Dibellaseum) | 65,758 (a moving Dwemer machine) | 29 |
+| Triangles a square metre, middle | 191 | 4 to 24 | 8 to 45 |
+| Shapes a model, middle / nine in ten | 4 / 14 | 3 to 5 / 6 to 15 | 1 |
+| Texture pixels a metre, middle | 1,170 | 481 to 644 | 2 |
+| A whole building (49 of them): triangles, middle | 525,812 | 5,091 | 103 |
+| shapes, middle | 36 | 9 | 4 |
+| textures, middle | 14 | 8 | 1.8 |
+| Heaviest 25 cells: triangles | 61,088,922 | 909,137 to 979,674 | 62 to 67 |
+| draws | 14,006 | 2,778 to 3,477 | 4 to 5 |
+| placed things | 2,604 | 1,095 to 1,188 | 2.2 |
+| models | 763 | 254 to 356 | 2 to 3 |
+| occlusion planes | 0 | 38 to 45 | |
+| vertex colours | none | nearly every mesh | |
+
+Where the triangles are: in Gideon's Home25 (1,152,970) oak and cedar timber are 1,007,792 of them, at 790 to 920 a
+square metre, edges about 2 to 3 cm long; its plaster, brick and paving are at 8 to 22 a square metre, already
+Skyrim's. So the kit's walls are right and its joinery, metal and leaf stock is not. The cure is in the timber, iron
+and patina constructors and in what is drawn though never seen, not in the design of the buildings.
+
+Frame time is measured only in the running game: owed at Gideon's walk.
+
+## 5. The recipe for a kit author
+
+1. Set the building's budget before modelling: triangles, 9 shapes, 8 textures. Choose the materials for the whole
+   place first, from its coarse whole build, and hold the list to about 25.
+2. Model the outline and what a hand or foot meets. Leave the rest to the normal map (2.2).
+3. Leave out what is never seen. A house entered by a load door is a closed shell with a painted recess.
+4. One shape a material a building. Two materials with small areas share one sheet.
+5. UVs in metres, 512 pixels a metre, 2048 textures repeating every 4 m.
+6. Vertex colour: corner shade and a damp foot, made by the export.
+7. Collision by boxes or a simple mesh; the far-off model; the lamp check.
+8. Measure: `python -m tools.kits.budgets kit <folder>` (seconds; only changed meshes are read again), then stills
+   before and after from the same eye (`tools/kits/picture.py`).
+9. The place: the 25-cell total, occlusion planes in the long solid runs, then the walk for frame time.
