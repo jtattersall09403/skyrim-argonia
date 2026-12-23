@@ -249,6 +249,10 @@ def duty_mains_findings() -> tuple[list[str], list[str], list[str]]:
 def duty_inbox() -> tuple[list[str], list[str], list[str]]:
     rc1, unread = run([PY, "tooling/owner_inbox.py", "--unread"])
     rc2, items = run([PY, "tooling/owner_inbox.py", "--items"])
+    if rc1:
+        why = (unread.splitlines() or ["no answer"])[-1][:200]
+        return [f"inbox: could not read ({why})", *items.splitlines()], [f"the owner's inbox could not be read ({why}): "
+                                                                        "read it again before this tick ends (the lead)"], []
     owed = [] if unread.startswith("nothing from the owner") else [f"the owner wrote: {unread.splitlines()[0][:160]}: "
                                                                     "split into items and acknowledge (the lead)"]
     return [*unread.splitlines(), *items.splitlines()], owed, []

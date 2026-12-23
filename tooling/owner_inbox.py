@@ -38,6 +38,7 @@ The rules the verbs enforce:
   owner_inbox.py --done N --commit SHA [--body-file F]    what was done, then close (refused while items are open)
   owner_inbox.py --close N --commit SHA                   close an agent check or call once its answer is recorded
   owner_inbox.py --unread [--peek]                        owner comments and issues since the last read
+  owner_inbox.py --watch                                  for the lead's Monitor: a line per unanswered comment of his
   owner_inbox.py --pending                                owner-opened issues with no acknowledgement yet
   owner_inbox.py --new-since 2026-10-28T18:00:00Z [--quiet]   exit 0 if the owner wrote since then, else 1
   owner_inbox.py --stop-check                             for agent_stop.sh: the items not yet settled
@@ -47,6 +48,7 @@ The rules the verbs enforce:
 """
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import pathlib
@@ -97,9 +99,75 @@ def api(path, method="GET", fields=None, paginate=False):
     args = ["api", path, "-X", method]
     if paginate:
         args.append("--paginate")
+    if fields is None and method == "GET":
+        return get(path, paginate)
     if fields is None:
         return json.loads(gh(*args) or "null")
     return json.loads(gh(*args, "--input", "-", data=json.dumps(fields)) or "null")
+
+
+GITHUB = pathlib.Path(os.environ.get("ARGONIA_GITHUB_CACHE") or pathlib.Path.home() / ".argonia" / "state" / "github")
+
+
+def get(path, paginate=False):
+    """A read of GitHub that costs nothing where nothing changed: each page is asked for with the tag of the copy held
+    in GITHUB, and an answer of "not modified" is not counted against the hour's 5,000 requests, which every session
+    under the owner's login shares (2026-12-23: the hour was spent in 45 minutes). Once GitHub says the hour is spent,
+    no reader here asks again before the time it gives."""
+    until = GITHUB / "spent-until"
+    try:
+        t = float(until.read_text())
+    except (OSError, ValueError):
+        t = 0
+    if t > time.time():
+        raise SystemExit(f"could not read GitHub: the hour's requests are spent until {datetime.datetime.fromtimestamp(t, datetime.timezone.utc):%H:%M} UTC")
+    out, page = [], 1
+    while True:
+        got = _page(path if page == 1 else f"{path}{'&' if '?' in path else '?'}page={page}", until)
+        if not paginate or not isinstance(got, list):
+            return got
+        out += got
+        size = re.search(r"per_page=(\d+)", path)
+        if len(got) < (int(size.group(1)) if size else 30):
+            return out
+        page += 1
+
+
+def _page(path, until):
+    f = GITHUB / (hashlib.sha1(path.encode()).hexdigest() + ".json")
+    try:
+        held = json.loads(f.read_text())
+    except (OSError, ValueError):
+        held = {}
+    r = subprocess.run(["gh", "api", path, "-i", *(["-H", f"If-None-Match: {held['tag']}"] if held.get("tag") else [])],
+                       capture_output=True, text=True)
+    head, _, body = r.stdout.replace("\r\n", "\n").partition("\n\n")
+    first, *lines = head.splitlines() or [""]
+    h = {k.strip().lower(): v.strip() for k, _, v in (ln.partition(":") for ln in lines)}
+    code = (first.split() + ["", ""])[1]
+    if code == "304" and held:
+        os.utime(f)
+        return held["body"]
+    if code != "200":
+        if code in ("403", "429") and "rate limit" in r.stdout.lower() + r.stderr.lower():
+            wait = float(h["retry-after"]) + time.time() if h.get("retry-after", "").isdigit() else \
+                float(h.get("x-ratelimit-reset") or 0) if h.get("x-ratelimit-remaining") == "0" else time.time() + 60
+            GITHUB.mkdir(parents=True, exist_ok=True)
+            until.write_text(str(min(wait, time.time() + 3600)))
+        raise SystemExit(f"could not read GitHub: {path.split('?')[0]}: {r.stderr.strip()[:200] or first}")
+    got = json.loads(body or "null")
+    if h.get("etag"):
+        GITHUB.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_suffix(f".{os.getpid()}")
+        tmp.write_text(json.dumps({"path": path, "tag": h["etag"], "body": got}))
+        tmp.replace(f)
+        for old in GITHUB.glob("*.json"):   # a read whose dates have moved on is never asked for again
+            try:
+                if time.time() - old.stat().st_mtime > 3 * 86400:
+                    old.unlink()
+            except OSError:
+                pass
+    return got
 
 
 def landed(sha):
@@ -341,12 +409,12 @@ def confirm(issue, ks, sha, body, url=""):
 
 def owner_items(since):
     """The owner's own comments and opened issues (not agent posts), oldest first."""
-    found = []
+    found, seen = [], {}
     for c in api(f"repos/{REPO}/issues/comments?since={since}&per_page=100", paginate=True):
         if c["user"]["login"] != OWNER or AGENT_MARK in (c["body"] or "") or c["created_at"] <= since:
             continue
         number = int(c["issue_url"].rsplit("/", 1)[1])
-        issue = api(f"repos/{REPO}/issues/{number}")
+        issue = seen.get(number) or seen.setdefault(number, api(f"repos/{REPO}/issues/{number}"))
         if any(lab["name"] in LABELS for lab in issue["labels"]) or issue["user"]["login"] in (OWNER, "github-actions[bot]"):
             found.append((c["created_at"], number, issue["title"], c["body"], c["html_url"], "comment"))
     for i in api(f"repos/{REPO}/issues?state=all&since={since}&per_page=100", paginate=True):
@@ -386,12 +454,14 @@ def pending():
 def hook():
     """Claude Code PostToolUse hook: remind the working agent of the owner's words and its owed replies."""
     stamp = READ_MARK.parent / "inbox-hook-checked"
+    if not READ_MARK.exists():   # no lead has read the inbox on this machine: a cloud session, which never posts to him
+        return
     try:
         if stamp.exists() and time.time() - stamp.stat().st_mtime < 60:
             return
         stamp.parent.mkdir(parents=True, exist_ok=True)
         stamp.touch()
-        since = READ_MARK.read_text().strip() if READ_MARK.exists() else "2026-10-01T00:00:00Z"
+        since = READ_MARK.read_text().strip()
         items, waiting = owner_items(since), pending()
     except (SystemExit, Exception):
         return
@@ -404,6 +474,33 @@ def hook():
             "comes once, at the close, one comment per issue (`--confirm N --item K,K`); no status comments. Only the lead posts.\n- "
             + "\n- ".join(lines))
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": note}}))
+
+
+def watch(every=120, again=1200):
+    """For the lead's Monitor: one line for each comment or new issue of the owner's from the last two days with no later
+    reply of ours on that issue, said again every 20 minutes until there is one."""
+    told, failed = {}, ""
+    while True:
+        try:
+            since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=2)).strftime("%Y-%m-%dT00:00:00Z")
+            ours = {}
+            for c in api(f"repos/{REPO}/issues/comments?since={since}&per_page=100", paginate=True):
+                if AGENT_MARK in (c["body"] or "") and c["user"]["login"] in (OWNER, "github-actions[bot]"):
+                    n = int(c["issue_url"].rsplit("/", 1)[1])
+                    ours[n] = max(ours.get(n, ""), c["created_at"])
+            for at, n, title, body, url, kind in owner_items(since):
+                if at > ours.get(n, "") and time.time() - told.get(url, 0) > again:
+                    told[url] = time.time()
+                    text = (body or title)[:160].replace("\n", " ")
+                    print(f"OWNER REPLY UNANSWERED #{n} at {at}: {text}", flush=True)
+            failed = ""
+        except (SystemExit, Exception) as e:  # noqa: BLE001  said once, not at every round
+            if str(e) != failed:
+                failed = str(e)
+                print(f"owner watch: {failed}", flush=True)
+        if every is None:
+            return
+        time.sleep(every)
 
 
 def stop_check():
@@ -425,6 +522,7 @@ def main():
     g.add_argument("--done", type=int)
     g.add_argument("--close", type=int)
     g.add_argument("--unread", action="store_true")
+    g.add_argument("--watch", action="store_true")
     g.add_argument("--pending", action="store_true")
     g.add_argument("--new-since")
     g.add_argument("--hook", action="store_true")
@@ -455,6 +553,8 @@ def main():
     body = pathlib.Path(a.body_file).read_text().rstrip() if a.body_file else ""
     if a.hook:
         hook()
+    elif a.watch:
+        watch()
     elif a.setup:
         setup()
     elif a.items is not None:
