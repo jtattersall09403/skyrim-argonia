@@ -28,8 +28,8 @@ Path: `~/.argonia/cache/placing/assets/v<ASSETS_VERSION>/`
   `model unreadable: <why>`, `editor marker only`, `effect`, `not a thing a room holds: <kind>`,
   `override: <why>`. No base is left out without a row.
 - `summary.json`: `{models, bases, excluded: {reason: count}, unread: [...], seconds, version}`.
-- Hand corrections: `tools/places/placing/overrides.json` (committed), keyed by model path or base id; a field
-  given there replaces the measured one and is marked `from: override`.
+- Hand corrections: a file `overrides` (JSON) beside this page, written with the first correction and committed,
+  keyed by model path or base id; a field given there replaces the measured one and is marked `from: override`.
 
 ### `models/<key>.npz`
 

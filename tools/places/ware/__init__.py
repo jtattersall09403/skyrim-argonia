@@ -1,5 +1,5 @@
 """The town ware: furniture, vessels, baskets and hung goods of our own, made with the owner's city kit's own
-constructors and materials, so they are of one piece with the houses it builds (docs/design/town-ware.md)."""
+constructors and materials, so they are of one piece with the houses it builds (docs/design/skyrim-asset-methods.md)."""
 
 
 def key_of(name: str) -> str:
