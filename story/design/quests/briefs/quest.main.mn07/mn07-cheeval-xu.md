@@ -54,7 +54,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
 
 
 ## Surroundings (measured from the place's files; the built world is not read back yet)

@@ -107,7 +107,7 @@ truth:
   when: generations ago
   who: []
   where: Hatandros Bight
-  what: The Pale Harvest, a Company freighter, sank with a Gideon dealer's whole stock aboard; an old silver setting with
+  what: The Pale Harvest, an East Empire Company freighter, sank with a Gideon dealer's whole stock aboard; an old silver setting with
     no stone, its ship's name scratched inside, was among it.
 - id: t2
   when: last season
@@ -1118,7 +1118,7 @@ topics:
     - thing.mn.eye-setting
     - 1
   intent: "Nesh-Deeka. Tells: she turns it to the light and reads the name scratched inside: the Pale Harvest. She
-    knows it: a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard. Then she says
+    knows it: an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard. Then she says
     the Unbound were in Gideon's market a month ago, two of them, asking after that same glass. She says it as a thing
     she simply knows, and does not say how; only if the player asks how she knows does she answer \"We listen\" and
     change the subject. She turns to the wreck, pays a hundred gold and gives the setting back. Does: sets stage 90."
@@ -1151,7 +1151,7 @@ review:
     severity: lore
     ids:
     - truth.t1
-    finding: A Company freighter lost in Hatandros Bight.
+    finding: An East Empire Company freighter lost in Hatandros Bight.
     answer: 'sourced: place card shipwreck-33-m67 (history)'
   - id: L2
     severity: lore

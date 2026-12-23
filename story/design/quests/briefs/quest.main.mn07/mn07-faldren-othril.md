@@ -41,9 +41,9 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### How do I reach the wreck of the Pale Harvest? (`topic.mn07-wreck`; stages [10]; essential: no refusal band)
-- Intent: Faldren Othril, boatman of Thorn, by the ferry bench on its quay. Tells: he gives his name; he knows that ship better than he would like. She carried saltrice for the East Empire Company, the Empire's merchants, before the marsh threw the Empire out. The mate was an Othril, and his family has worked this quay ever since. She lies on the bottom off Ysan. The divers there told him of a door in her hull with air behind it, and of feet walking about inside. He thinks that her drowned crew are up and will go for anyone they see. The mate used to tell his family how her captain slept with the key to his strongbox round his neck, so he will have drowned with it. The stone boats to Ysan take no passengers, and it is near enough to walk. Cross the bridge, go in at the gate and on past the grain scales to the market with the tall carved stone in it. Turn left there for the southern gate, then follow the road through the saltrice, past Coldbrine Mine and the toll bar at Marshgate Watch. Where the signpost stands, take the arm marked Ysan and cross the long bridge to a stone jetty. Swim from there to the low green island in the east and walk across it. The wreck lies off its far shore, where one of her yards still sticks up out of the water. Slaughterfish hunt round her. If the player meets the mate down there, Faldren asks them to make it quick. Checks: nothing. Does: sets stage 30.
+- Intent: Faldren Othril, boatman of Thorn, by the ferry bench on its quay. Tells: he gives his name; he knows that ship better than he would like. She carried saltrice for the East Empire Company, the Empire's merchants, before the marsh threw the Empire out. The mate was an Othril, and his family has worked this quay ever since. She lies on the bottom off Ysan. The divers there told him of a door in her hull with air behind it, and of feet walking about inside. He thinks that her drowned crew are up and will go for anyone they see. The mate used to tell his family how her captain slept with the key to his strongbox round his neck, so he will have drowned with it. The stone boats to Ysan take no passengers, and it is near enough to walk. Cross the bridge, go in at the gate and on past the grain scales to the market with the tall carved stone in it. Turn left there for the southern gate, then follow the road through the saltrice, past Coldbrine Mine and the toll bar at Marshgate Watch. Where the signpost stands, take the arm marked Ysan and cross the long bridge to a stone jetty. Swim from there to the low green island in the east and walk across it. The wreck lies off its far shore, where one of her spars still sticks up out of the water. Slaughterfish hunt round her. If the player meets the mate down there, Faldren asks them to make it quick. Checks: nothing. Does: sets stage 30.
 - May state:
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.crew`: The drowned crew and captain walk the hold and attack whoever they see.
   - `fact.mn07.key`: The captain of the Pale Harvest wore the key to his strongbox round his neck and drowned with it.
   - `fact.mn07.air`: There is air in the wreck's hold, behind the door in her hull.
@@ -69,7 +69,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
 
 ### Who are you? (`topic.mn07-boatman-who`; stages [30, 40, 50]; not essential)
 - Intent: Faldren Othril, a Dunmer boatman born in Thorn. Tells: he sails to Archon and Seafalls and up the river to Tsonac, from the quay where his father and his father's father did the same. Does: nothing.
@@ -99,8 +99,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
 
 ### What is Thorn? (`topic.mn07-thorn`; stages [30, 40, 50]; not essential)
@@ -131,8 +131,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
 
 ### What should I expect in the hold? (`topic.mn07-hold`; stages [30, 40]; not essential)
@@ -164,8 +164,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
 
 ### What was the East Empire Company? (`topic.mn07-company`; stages [30, 40, 50]; not essential)
@@ -196,8 +196,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
 
 ### (greeting) (`topic.mn07-boatman-waiting`; stages [30, 40, 50]; not essential)
@@ -228,8 +228,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
 
 ### (greeting) (`topic.mn07-boatman-waiting-end`; stages [90, 95]; not essential)
@@ -252,8 +252,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
   - `fact.mn07.crew`: The drowned crew and captain walk the hold and attack whoever they see.
   - `fact.mn07.air`: There is air in the wreck's hold, behind the door in her hull.
@@ -282,8 +282,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
   - `fact.mn07.crew`: The drowned crew and captain walk the hold and attack whoever they see.
   - `fact.mn07.air`: There is air in the wreck's hold, behind the door in her hull.
@@ -311,8 +311,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
   - `fact.mn07.crew`: The drowned crew and captain walk the hold and attack whoever they see.
   - `fact.mn07.air`: There is air in the wreck's hold, behind the door in her hull.
@@ -341,8 +341,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
   - `fact.mn07.crew`: The drowned crew and captain walk the hold and attack whoever they see.
   - `fact.mn07.air`: There is air in the wreck's hold, behind the door in her hull.
@@ -370,8 +370,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Voh-Vastei`: Voh-Vastei
   - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
   - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
-  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
-  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+  - `the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+  - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
   - `fact.mn07.crew`: The drowned crew and captain walk the hold and attack whoever they see.
   - `fact.mn07.air`: There is air in the wreck's hold, behind the door in her hull.

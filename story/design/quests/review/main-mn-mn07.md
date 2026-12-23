@@ -18,3 +18,5 @@ Runs, folders under `story/playtests/quest.main.mn07/`:
 
 - Round 4 (the kits' cities, a fresh reader): short. An island between Ysan and the wreck, form faults hidden behind the unset spots, a dead boatman
   still asked for, no landmark in Thorn, the southern gate taught by the journal, and a share that could fail unsaid; all fixed (R13 to R15).
+- 20261223T230849Z-designed (plain) and 20261223T230849Z-designed~2 (a player who likes to walk and asked for the road): the opening and the leg to
+  Thorn only, on the text after the walk got its own topic: pass. "Yard" became "spar".

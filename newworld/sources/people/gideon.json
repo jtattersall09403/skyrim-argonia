@@ -1408,7 +1408,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Nibenese spice broker who sits on the council; he teaches the art of the bargain and lost a whole cargo on the Pale Harvest. He keeps up the merchants' old quarrel with Soulrest's merchant council over which town ships the bay's trade, and airs it at the quay.",
+     "text": "A Nibenese spice broker who sits on the council; he teaches the art of the bargain and says that his family lost a whole cargo on the Pale Harvest, before the marsh broke with the Empire. He keeps up the merchants' old quarrel with Soulrest's merchant council over which town ships the bay's trade, and airs it at the quay.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1424,7 +1424,7 @@
     }
    ],
    "personality": {
-    "situation": "A Nibenese spice broker who sits on the council; he teaches the art of the bargain and lost a whole cargo on the Pale Harvest",
+    "situation": "A Nibenese spice broker who sits on the council; he teaches the art of the bargain and says that his family lost a whole cargo on the Pale Harvest, before the marsh broke with the Empire",
     "attitude": "warm",
     "cares": "the spice broker and merchant councillor, the household's living and the city's quarrel over the Hist cutting",
     "register": "salesman",

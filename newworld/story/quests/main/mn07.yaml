@@ -142,7 +142,7 @@ facts:
   from: t1
 - id: fact.mn07.off-ysan
   claim: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from
-    Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
+    Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
   from: t1
 - id: fact.mn07.strongbox
   claim: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than
@@ -184,7 +184,7 @@ playerStart:
 - Voh-Vastei
 - Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
 - the rootworm and Cheeval-Xu
-- the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+- the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
 cast:
 - id: npc.mn.nesh-deeka
   wants: the next step before the Unbound (plot §4)
@@ -792,7 +792,7 @@ stages:
 - id: 40
   place: shipwreck-33-m67
   journal: text.journal.mn07.40
-  journalText: "I have come to the stone jetty at Ysan. Across the water to the east is a low green island. The Pale Harvest lies on the bottom off its far shore, where one of her yards sticks up out of the sea. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked."
+  journalText: "I have come to the stone jetty at Ysan. Across the water to the east is a low green island. The Pale Harvest lies on the bottom off its far shore, where one of her spars sticks up out of the sea. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked."
   directions: 'From far off: one cross-yard stands out of the water with gulls on it. Under water the ship is a round-bellied hull,
     upright and tilted on grey silt, on the seaward side of the low island.'
   objectives:
@@ -842,7 +842,7 @@ stages:
       note: Adept; no one owns it, so opening it is no crime
   information:
     going: I am at Ysan, with a low island between me and the wreck whose captain's strongbox I must open for Nesh-Deeka.
-    next: Swim to the island, cross it, dive off its far shore where the yard stands up, past the slaughterfish, go in by the door in the hull and open the captain's strongbox in the hold.
+    next: Swim to the island, cross it, dive off its far shore where the spar stands up, past the slaughterfish, go in by the door in the hull and open the captain's strongbox in the hold.
     ways: Fight the drowned crew and take the key from their captain, or steal past them and pick the strongbox's lock.
     carriers:
     - know: where the wreck is and the slaughterfish round her
@@ -1124,7 +1124,7 @@ topics:
   core: true
   stages: [10]
   essential: true
-  intent: 'Faldren Othril, boatman of Thorn, by the ferry bench on its quay. Tells: he gives his name; he knows that ship better than he would like. She carried saltrice for the East Empire Company, the Empire''s merchants, before the marsh threw the Empire out. The mate was an Othril, and his family has worked this quay ever since. She lies on the bottom off Ysan. The divers there told him of a door in her hull with air behind it, and of feet walking about inside. He thinks that her drowned crew are up and will go for anyone they see. The mate used to tell his family how her captain slept with the key to his strongbox round his neck, so he will have drowned with it. The stone boats to Ysan take no passengers, and it is near enough to walk. Cross the bridge, go in at the gate and on past the grain scales to the market with the tall carved stone in it. Turn left there for the southern gate, then follow the road through the saltrice, past Coldbrine Mine and the toll bar at Marshgate Watch. Where the signpost stands, take the arm marked Ysan and cross the long bridge to a stone jetty. Swim from there to the low green island in the east and walk across it. The wreck lies off its far shore, where one of her yards still sticks up out of the water. Slaughterfish hunt round her. If the player meets the mate down there, Faldren asks them to make it quick. Checks: nothing. Does: sets stage 30.'
+  intent: 'Faldren Othril, boatman of Thorn, by the ferry bench on its quay. Tells: he gives his name; he knows that ship better than he would like. She carried saltrice for the East Empire Company, the Empire''s merchants, before the marsh threw the Empire out. The mate was an Othril, and his family has worked this quay ever since. She lies on the bottom off Ysan. The divers there told him of a door in her hull with air behind it, and of feet walking about inside. He thinks that her drowned crew are up and will go for anyone they see. The mate used to tell his family how her captain slept with the key to his strongbox round his neck, so he will have drowned with it. The stone boats to Ysan take no passengers, and it is near enough to walk. Cross the bridge, go in at the gate and on past the grain scales to the market with the tall carved stone in it. Turn left there for the southern gate, then follow the road through the saltrice, past Coldbrine Mine and the toll bar at Marshgate Watch. Where the signpost stands, take the arm marked Ysan and cross the long bridge to a stone jetty. Swim from there to the low green island in the east and walk across it. The wreck lies off its far shore, where one of her spars still sticks up out of the water. Slaughterfish hunt round her. If the player meets the mate down there, Faldren asks them to make it quick. Checks: nothing. Does: sets stage 30.'
   uses:
   - fact.mn07.off-ysan
   - fact.mn07.crew
@@ -1255,7 +1255,7 @@ topics:
   kind: greeting
   stages: [40]
   essential: false
-  intent: 'Tsatva-Ru, on the jetty at Ysan. She leads: a stranger who comes here and is not after stone wants the Pale Harvest. She lies off the far shore of that low green island, where the yard sticks up out of the water. There is a door in her hull and air behind it, but watch for the slaughterfish. Tsatva-Ru opened that door once, heard dead feet on the planks and went no further (more on it is topic.mn07-dived). Does: nothing.'
+  intent: 'Tsatva-Ru, on the jetty at Ysan. She leads: a stranger who comes here and is not after stone wants the Pale Harvest. She lies off the far shore of that low green island, where the spar sticks up out of the water. There is a door in her hull and air behind it, but watch for the slaughterfish. Tsatva-Ru opened that door once, heard dead feet on the planks and went no further (more on it is topic.mn07-dived). Does: nothing.'
   new: true
 - id: topic.mn07-dived
   label: What did you find when you dived to the wreck?

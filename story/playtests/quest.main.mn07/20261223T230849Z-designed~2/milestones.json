@@ -1,0 +1,71 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "The Pale Harvest",
+  "journal": "Nesh-Deeka told me that the Pale Harvest sank off Ysan, a stone-cutters' landing on the coast south of Thorn. She thinks that the Gideon dealer may have shipped something better than silver, which the captain would have locked in his own strongbox. I should ask the boatman on Thorn's quay how to reach the wreck. The road to Ysan leaves Thorn by its southern gate, and a signpost shows the turning. Cheeval-Xu's rootworm runs from Helstrom to Tsonac for twenty-five gold. It comes up in a ring of stone on the quay there, a few steps from the raft that goes down to Thorn for fifteen. There is also a road from Tsonac to Thorn, and Nesh-Deeka can tell me the way if I mean to walk.",
+  "objectives": [
+   "Go by way of Tsonac to Thorn's quay and ask the boatman there about the Pale Harvest. (marker: Cheeval-Xu, Meesh-Ralai, Faldren Othril)"
+  ],
+  "plan": {
+   "going": "I serve the Toh-Reel-Ka under Nesh-Deeka. The silver setting named the Pale Harvest, a wreck off Ysan that may hold the next clue to the Eye. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Ride the rootworm to Tsonac, take the raft to Thorn and ask the boatman on its quay how to reach the wreck.",
+   "ways": "The rootworm and the raft for forty gold in all, or the road on foot from Tsonac.",
+   "terms": [
+    "the East Empire Company: topic.mn07-wreck: the Empire's merchants, who shipped the saltrice before the marsh threw the Empire out"
+   ]
+  },
+  "answers": [
+   "I work for Nesh-Deeka of Nesh-Deeka house, in Helstrom. The setting from the Gideon glass Eye named the Pale Harvest, a ship that sank off Ysan, a stone-cutters landing south of Thorn. The Unbound drain Hist trees to reach the Eye of Argonia at the Root, so we should learn first whatever the ship can tell us about it. Nesh-Deeka thinks the Gideon dealer may have shipped something better than silver, locked in the captains strongbox.",
+   "Travel by way of Tsonac to the quay at Thorn and ask the boatman there about the wreck. Later, open the captains strongbox and bring her what is inside.",
+   "Cheeval-Xu rootworm to Tsonac for 25 gold, then a raft to Thorn for 15, or walk the road from Tsonac to Thorn (Nesh-Deeka can give the way if asked). If the boatman is not there, the road to Ysan leaves Thorn by the south gate, with a signpost at the turning. I like walking and saving gold, so I mean to walk that stretch.",
+   "I do not know Meesh-Ralai or Faldren Othril, which show on the marker (likely raftsman and boatman, but I do not know). Also, Nesh-Deeka spoke odd text that looked like designer notes, not speech: MN06 at 90, the player should be first, Checks: nothing, Does: sets stage 10, topic.mn07-on-foot. That seems to be a fault in the game. I could ask her about the road or look up the names on the markers."
+  ],
+  "raw": "1. I work for Nesh-Deeka of Nesh-Deeka house, in Helstrom. The setting from the Gideon glass Eye named the Pale Harvest, a ship that sank off Ysan, a stone-cutters landing south of Thorn. The Unbound drain Hist trees to reach the Eye of Argonia at the Root, so we should learn first whatever the ship can tell us about it. Nesh-Deeka thinks the Gideon dealer may have shipped something better than silver, locked in the captains strongbox. 2. Travel by way of Tsonac to the quay at Thorn and ask the boatman there about the wreck. Later, open the captains strongbox and bring her what is inside. 3. Cheeval-Xu rootworm to Tsonac for 25 gold, then a raft to Thorn for 15, or walk the road from Tsonac to Thorn (Nesh-Deeka can give the way if asked). If the boatman is not there, the road to Ysan leaves Thorn by the south gate, with a signpost at the turning. I like walking and saving gold, so I mean to walk that stretch. 4. I do not know Meesh-Ralai or Faldren Othril, which show on the marker (likely raftsman and boatman, but I do not know). Also, Nesh-Deeka spoke odd text that looked like designer notes, not speech: MN06 at 90, the player should be first, Checks: nothing, Does: sets stage 10, topic.mn07-on-foot. That seems to be a fault in the game. I could ask her about the road or look up the names on the markers."
+ },
+ {
+  "stage": 30,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Pale Harvest",
+  "journal": "Faldren Othril, the boatman on Thorn's quay, had a forefather who drowned as mate of the Pale Harvest. Divers from Ysan have told him of a door in her hull with air behind it, and of feet walking about in the hold. He thinks that they are her dead crew. Her captain wore the key to his strongbox round his neck and drowned with it. The boats to Ysan take no passengers, so I should cross the bridge and go past the grain scales to the market with the tall carved stone in it. The southern gate is to the left there. From it the road runs through the saltrice fields, past Coldbrine Mine and the toll bar at Marshgate Watch, to a signpost. I should take the arm marked Ysan and cross a long bridge to a stone jetty. The wreck lies off the far shore of the low island across from it. Faldren asked me to make it quick if I meet the mate down there.",
+  "objectives": [
+   "Take the road south from Thorn to the jetty at Ysan. (marker: Ysan Jetty)"
+  ],
+  "plan": {
+   "going": "The dead crew of the Pale Harvest walk her hold, and her drowned captain has the key to the strongbox I am after for Nesh-Deeka.",
+   "next": "Walk from Thorn's southern gate to the jetty at Ysan by the road and the signpost.",
+   "ways": "none"
+  },
+  "answers": [
+   "I work for Nesh-Deeka. We want the Eye of Argonia before the Unbound, who drain Hist trees to get at it. The silver setting named the wreck of the Pale Harvest, an East Empire Company saltrice ship off Ysan, whose strongbox may hold something about it. Boatman Faldren Othril says his forefather was her mate, that divers report a door in the hull with air behind it and feet walking inside (he thinks the drowned crew), and that the captain drowned with the strongbox key round his neck.",
+   "Walk from Thorn south to Ysan jetty: over the bridge, past the grain scales to the market with the tall carved stone, left to the south gate, past Coldbrine Mine and Marshgate Watch toll bar, take the Ysan arm at the signpost, cross the long bridge to the jetty. Then swim east to the low green island, cross it, and find the wreck off the far shore.",
+   "Boats take no passengers, so I walk and swim. At the wreck I may have to fight slaughterfish and the drowned crew, or try to sneak past them. For the strongbox I can take the key from the dead captain, or perhaps pick the lock (I am not sure I have any lockpicks: the journal says I carry nothing and 0 gold). Faldren asks me to make it quick if I meet the mate.",
+   "I do not know what a yard on a ship is for certain (a mast spar, I believe) or what waits inside the hull. Odd: the journal shows 0 gold and no items, though I remember 400+ gold, armour and lockpicks, and the rootworm and travel took no fare. The dialogue also reads like designer notes (Tells, Checks, Does, sets stage 30). I could check my inventory again, and ask at Ysan about the wreck."
+  ],
+  "raw": "1. I work for Nesh-Deeka. We want the Eye of Argonia before the Unbound, who drain Hist trees to get at it. The silver setting named the wreck of the Pale Harvest, an East Empire Company saltrice ship off Ysan, whose strongbox may hold something about it. Boatman Faldren Othril says his forefather was her mate, that divers report a door in the hull with air behind it and feet walking inside (he thinks the drowned crew), and that the captain drowned with the strongbox key round his neck. 2. Walk from Thorn south to Ysan jetty: over the bridge, past the grain scales to the market with the tall carved stone, left to the south gate, past Coldbrine Mine and Marshgate Watch toll bar, take the Ysan arm at the signpost, cross the long bridge to the jetty. Then swim east to the low green island, cross it, and find the wreck off the far shore. 3. Boats take no passengers, so I walk and swim. At the wreck I may have to fight slaughterfish and the drowned crew, or try to sneak past them. For the strongbox I can take the key from the dead captain, or perhaps pick the lock (I am not sure I have any lockpicks: the journal says I carry nothing and 0 gold). Faldren asks me to make it quick if I meet the mate. 4. I do not know what a yard on a ship is for certain (a mast spar, I believe) or what waits inside the hull. Odd: the journal shows 0 gold and no items, though I remember 400+ gold, armour and lockpicks, and the rootworm and travel took no fare. The dialogue also reads like designer notes (Tells, Checks, Does, sets stage 30). I could check my inventory again, and ask at Ysan about the wreck."
+ },
+ {
+  "stage": 40,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Pale Harvest",
+  "journal": "I have come to the stone jetty at Ysan. Across the water to the east is a low green island. The Pale Harvest lies on the bottom off its far shore, where one of her yards sticks up out of the sea. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked.",
+  "objectives": [
+   "Open the captain's strongbox in the wreck of the Pale Harvest. (marker: Door to The Pale Harvest, Captain's Strongbox, Drowned Captain, Kothringi Keystone)"
+  ],
+  "plan": {
+   "going": "I am at Ysan, with a low island between me and the wreck whose captain's strongbox I must open for Nesh-Deeka.",
+   "next": "Swim to the island, cross it, dive off its far shore where the yard stands up, past the slaughterfish, go in by the door in the hull and open the captain's strongbox in the hold.",
+   "ways": "Fight the drowned crew and take the key from their captain, or steal past them and pick the strongbox's lock."
+  },
+  "answers": [
+   "I work for Nesh-Deeka, hunting the Eye of Argonia before the Unbound. I have reached the Ysan jetty. The Pale Harvest lies off the far shore of the low green island to the east, with a yard sticking out of the sea and slaughterfish around.",
+   "Get into the hull and open the captains strongbox, then take what is inside back to Nesh-Deeka.",
+   "Swim to the island, cross it, swim to the wreck and enter by the door. Markers show the door, the strongbox, a Drowned Captain and a Kothringi Keystone. The captain has the key on his neck, so I can take it from him quietly or fight him, or try to pick the lock. I favour the quiet way. I can also talk first to Tsatva-Ru at the landing.",
+   "I do not know what the Kothringi Keystone is (I have not been told of it) or who Tsatva-Ru is. I will ask Tsatva-Ru, and look at the keystone when I find it."
+  ],
+  "raw": "1. I work for Nesh-Deeka, hunting the Eye of Argonia before the Unbound. I have reached the Ysan jetty. The Pale Harvest lies off the far shore of the low green island to the east, with a yard sticking out of the sea and slaughterfish around. 2. Get into the hull and open the captains strongbox, then take what is inside back to Nesh-Deeka. 3. Swim to the island, cross it, swim to the wreck and enter by the door. Markers show the door, the strongbox, a Drowned Captain and a Kothringi Keystone. The captain has the key on his neck, so I can take it from him quietly or fight him, or try to pick the lock. I favour the quiet way. I can also talk first to Tsatva-Ru at the landing. 4. I do not know what the Kothringi Keystone is (I have not been told of it) or who Tsatva-Ru is. I will ask Tsatva-Ru, and look at the keystone when I find it."
+ }
+]

@@ -1,0 +1,67 @@
+{
+ "quest": "quest.main.mn07",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn07.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": "quiet",
+ "choose": null,
+ "know": "/home/ubuntu/.argonia/scratch/mq-thorn/plain.md",
+ "created": "20261223T230849Z",
+ "stages": [
+  0,
+  10,
+  30,
+  40
+ ],
+ "ended": "stopped",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 3,
+ "notes": true,
+ "commands_used": [
+  "look",
+  "journal",
+  "talk Cheeval-Xu",
+  "go Door to Runners' Room",
+  "use Door to Runners' Room",
+  "go Nesh-Deeka",
+  "talk Nesh-Deeka",
+  "say 1",
+  "answer 1. I am Tarin, a runner of Nesh-Deeka house in Helstrom. The Unbound are draining Hist trees to reach the Eye of Argonia at the Root, and we want it first to heal the trees. The setting from the Gideon glass Eye led to the Pale Harvest, sunk off Ysan, a stone-cutters landing south of Thorn. Nesh-Deeka thinks the dealer may have shipped something better than silver, locked in the captain strongbox. 2. Go to Thorn quay, by way of Tsonac, and ask the boatman how to reach the wreck. Then open the captain strongbox and bring what is inside back to Nesh-Deeka (she said so, though the journal objective only mentions asking the boatman). 3. Ride the rootworm from Cheeval-Xu for 25 gold to Tsonac, then either the raft to Thorn for 15 gold, or walk the road (Nesh-Deeka can tell the way if I ask). From Thorn, if the boatman is not there, I can leave by the southern gate towards Ysan and follow the signpost. I lean to the worm and raft since I have the gold. 4. Names: Meesh-Ralai and Faldren Othril are on my marker and I do not know who they are (I could go to them or look when there). Tsonac and Ysan are new places. Also, Nesh-Deeka line did not read as speech: it looked like the writer design notes (it mentioned MN06 at 90, \"Tells\", \"the player\", \"topic.mn07-on-foot\", \"Checks: nothing\", \"sets stage 10\"), which I think is a fault in the game and I do not understand those codes.",
+  "go Cheeval-Xu",
+  "talk Cheeval-Xu",
+  "say 1",
+  "look",
+  "go Meesh-Ralai",
+  "talk Meesh-Ralai",
+  "say 3",
+  "say 2",
+  "say 1",
+  "go Faldren Othril",
+  "talk Faldren Othril",
+  "say 1",
+  "answer 1. I work for Nesh-Deeka (my house in Helstrom). The Unbound are draining Hist trees to get to the Eye of Argonia, and we want it first. Faldren Othril, whose forefather drowned as mate of the Pale Harvest, says the ship lies off Ysan with a door in her hull, air behind it, and things walking inside, probably her drowned crew. The captain drowned wearing the strongbox key round his neck. 2. Go to the jetty at Ysan: cross the bridge into Thorn, pass the grain scales to the market with the tall carved stone, turn left to the southern gate, follow the road past Coldbrine Mine and Marshgate Watch toll bar to the signpost, take the Ysan arm over the long bridge, then swim to the low green island, cross it, and find the wreck off the far shore. Get the strongbox contents for Nesh-Deeka, using the captain key. 3. Walk it, or travel to the Ysan Jetty marker. The stone boats take no passengers. At the wreck I expect to sneak past the dead or fight; slaughterfish are around. Faldren asks me to make it quick if I meet the mate (his ancestor). A quiet approach is my preference. 4. I do not know how deep or dangerous the wreck is, what the toll bar charges, or what is in the strongbox; I will find out by going. Again the dialogue reads as design notes (Tells, Checks, Does, sets stage 30, the player) and not as speech from the characters, which looks like a fault.",
+  "go Ysan Jetty",
+  "journal",
+  "go marker 1",
+  "answer 1. I serve Nesh-Deeka and want to reach the Eye of Argonia before the Unbound, who drain Hist trees. I am at the Ysan jetty; the wreck of the Pale Harvest lies off the far side of the low green island to the east, where one yard sticks out of the water, with slaughterfish round it. 2. Find a way into her hull and open the captain strongbox. 3. Swim to the island, walk across and swim to the wreck, then use the door into the hull. The marker list shows the drowned captain, who wears the strongbox key, so I could sneak and pickpocket or take the key, fight him, or possibly pick the lock on the strongbox. I will favour stealth. There is also Tsatva-Ru on the jetty, whom I can ask. 4. The Kothringi Keystone is new to me: it is on the marker list but nobody has mentioned it. Tsatva-Ru is also unknown. I may learn by talking to Tsatva-Ru or by looking in the wreck.",
+  "talk Tsatva-Ru"
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1408542,
+ "minutes": 1.4,
+ "turns": 30,
+ "tokens": {
+  "input_tokens": 56,
+  "output_tokens": 6205,
+  "cache_read_input_tokens": 250122,
+  "cache_creation_input_tokens": 13420
+ }
+}
