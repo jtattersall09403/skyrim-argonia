@@ -1,0 +1,314 @@
+{
+ "palettes": [
+  {
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "palette": "reed lodge"
+  },
+  {
+   "when": {
+    "wealth": "<3"
+   },
+   "palette": "imperial poor"
+  },
+  {
+   "palette": "marsh town"
+  }
+ ],
+ "sets": [
+  {
+   "set": "sleeping place",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "each": "sleeper",
+   "why": "one for each who sleeps here",
+   "must": true
+  },
+  {
+   "set": "cot",
+   "when": {
+    "builder": "!saxhleel"
+   },
+   "why": "where the householder sleeps",
+   "must": true
+  },
+  {
+   "set": "wood burner",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "why": "a reed house has no built hearth: the fire is in a clay burner",
+   "must": true
+  },
+  {
+   "set": "bakers table",
+   "when": {
+    "trade": "~bak"
+   },
+   "why": "the trade",
+   "must": true
+  },
+  {
+   "set": "loaf rack",
+   "when": {
+    "trade": "~bak"
+   },
+   "why": "the trade",
+   "must": true
+  },
+  {
+   "set": "dough at the counter",
+   "when": {
+    "trade": "~bak",
+    "stations": "~baking"
+   }
+  },
+  {
+   "set": "flour at the counter",
+   "when": {
+    "trade": "~bak",
+    "stations": "~baking"
+   }
+  },
+  {
+   "set": "jar at the counter",
+   "when": {
+    "trade": "~bak",
+    "stations": "~baking"
+   }
+  },
+  {
+   "set": "stocked dresser",
+   "when": {
+    "builder": "!saxhleel",
+    "race": "!Khajiit"
+   },
+   "why": "the household's crocks"
+  },
+  {
+   "set": "table for two",
+   "when": {
+    "builder": "!saxhleel"
+   },
+   "why": "where they eat",
+   "must": true
+  },
+  {
+   "set": "eating by the fire",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "why": "they eat at the fire, off the floor",
+   "must": true
+  },
+  {
+   "set": "dry store",
+   "when": {
+    "trade": "~bak"
+   },
+   "why": "flour for the trade"
+  },
+  {
+   "set": "marsh store",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "why": "water, meal and dried fish for the days between markets",
+   "must": true
+  },
+  {
+   "set": "guides gear",
+   "when": {
+    "trade": "~guide"
+   },
+   "why": "the trade: a line and a light for the rope walks"
+  },
+  {
+   "set": "fishing gear",
+   "when": {
+    "does": "~fish"
+   },
+   "why": "someone here fishes"
+  },
+  {
+   "set": "low cupboard",
+   "when": {
+    "builder": "!saxhleel"
+   },
+   "why": "plates and cloths"
+  },
+  {
+   "set": "oven tools",
+   "when": {
+    "trade": "~bak"
+   }
+  },
+  {
+   "set": "counter side",
+   "when": {
+    "trade": "~bak"
+   }
+  },
+  {
+   "set": "firewood",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  },
+  {
+   "set": "broom and pail",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  },
+  {
+   "set": "own basket",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "each": "sleeper",
+   "why": "what each of them owns"
+  },
+  {
+   "set": "work at the bench",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "why": "the bench the house was built with is in use"
+  },
+  {
+   "set": "catch on the bench",
+   "when": {
+    "does": "~fish"
+   },
+   "why": "he fishes"
+  },
+  {
+   "set": "pot on the bench",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "why": "the day's water"
+  },
+  {
+   "set": "shells on the bench",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "why": "what a marsh house brings home"
+  },
+  {
+   "set": "clothes chest",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  },
+  {
+   "set": "writing table",
+   "when": {
+    "builder": "!saxhleel",
+    "wealth": ">1"
+   }
+  },
+  {
+   "set": "wash corner",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  },
+  {
+   "set": "bedside",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  },
+  {
+   "set": "dry store",
+   "when": {
+    "trade": "~bak"
+   },
+   "in": "sleeping",
+   "why": "flour that must stay dry goes up"
+  },
+  {
+   "set": "crate pile",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  },
+  {
+   "set": "door mat",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  },
+  {
+   "set": "bed mat",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  },
+  {
+   "set": "door side",
+   "when": {
+    "trade": "~bak"
+   }
+  },
+  {
+   "set": "cloak pegs",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  },
+  {
+   "set": "shelf of jars",
+   "when": {
+    "builder": "!saxhleel"
+   },
+   "n": 2
+  },
+  {
+   "set": "wall baskets",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "n": 2,
+   "why": "flat baskets hung out of the damp, the lodges' own work"
+  },
+  {
+   "set": "drying fish",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "why": "the catch in the fire's smoke"
+  },
+  {
+   "set": "lodge lantern",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "why": "the room's light"
+  },
+  {
+   "set": "wind chimes",
+   "when": {
+    "builder": "~saxhleel"
+   },
+   "why": "hung where a door or a window moves them"
+  },
+  {
+   "set": "lantern over",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  },
+  {
+   "set": "hung stores",
+   "when": {
+    "builder": "!saxhleel"
+   }
+  }
+ ]
+}

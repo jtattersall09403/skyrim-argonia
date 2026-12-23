@@ -13,6 +13,7 @@ import math
 from dataclasses import dataclass, field, replace
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 from . import clash
 from .body import SIDES, Posed
@@ -23,7 +24,10 @@ from .space import RADIUS, UNDER, Kept, Space, person
 
 STEP = 0.05          # how far apart the places along a wall face are tried
 FAR, NEAREST = 9.0, 10   # a side of the room, or `wall`: its faces within this of the datum, at most this many
+CORDS = tuple(range(25, 401, 25))      # the lengths a cord is made in (ware/pieces.py), in centimetres
 AIR = ("hung", "over")   # nothing under it holds it
+AIRY = 0.12          # the least air between two hanging things
+STOOP = 0.8          # and between a hanging thing and the top of what a person works at
 BESIDE = 0.3         # how far from its neighbour a thing set `at` it may end up
 
 
@@ -192,7 +196,7 @@ class Placer:
                     k = u
                     break
         if k is not None:
-            words = {"person": "where a person stands", "way": "on a way its people walk", "view": "in a view's eye",
+            words = getattr(k, "words", None) or {"person": "where a person stands", "way": "on a way its people walk", "view": "in a view's eye",
                      "door": "in a doorway",
                      "reserve": "in a place the kit reserved (`fills` or `takes` it)", "access": "where a person "
                      "stands to use a reserve", "user": f"where {k.of}'s user stands"}[k.kind]
@@ -708,7 +712,7 @@ class Placer:
         rail = ctx.placed.get(r["of"]) if r.get("rail") else None
         z0 = d[2] + (0.05 if rail is not None else float(r.get("above", 1.7)))
         rays = rail.rays() if rail is not None else self.space.fab_rays
-        tt, _, _ = rays.cast(np.column_stack((spot + g, np.full(len(g), z0))), (0.0, 0.0, 1.0), 3.5)
+        tt, _, _ = rays.cast(np.column_stack((spot + g, np.full(len(g), z0))), (0.0, 0.0, 1.0), 6.0)
         ok = np.isfinite(tt)
         if not ok.any():
             raise Unplaced(no("NOTHING_OVERHEAD", f"nothing overhead within {snap:.2f} m of the spot to hang it from"))
@@ -733,14 +737,34 @@ class Placer:
                 c = mate[np.abs(mate - q[i]).min(1) < 0.02].mean(0)
                 n = int(np.argmin(((q - c) ** 2).sum(1)))
             at = spot + q[n] - off
-            p = self._posed(t, (at[0], at[1], float(zs[n]) - t.body.hi[2] + 0.006), yaw)
-            why = self.space.low_over_way(p, ctx.placed)
+            z = float(zs[n]) - t.body.hi[2] + 0.006
+            cord = 0
+            if r.get("foot") is not None:               # a high roof: let down on a cord to where it lights and is reached
+                cord = max((k for k in CORDS if z + t.body.lo[2] - k / 100 >= d[2] + r["foot"]), default=0)
+            p = self._posed(t, (at[0], at[1], z - cord / 100), yaw)
+            why = self.space.low_over_way(p, ctx.placed) or self._crowds(p, ctx)
             if why is not None:
                 self._why(t, why)
                 continue
-            yield p, None, [], self._allow(t, ctx)
+            tied = [("cord", (cord, [*map(float, spot + q[n]), z - cord / 100 + float(t.body.hi[2]) - 0.006]))] if cord else []
+            yield p, None, tied, self._allow(t, ctx)
             if len(done) >= 24:
                 return
+
+    def _crowds(self, p: Posed, ctx: Ctx) -> str | None:
+        """Why a hanging thing cannot hang there: another that hangs is less than AIRY from its real shape, so that
+        they would knock together, or it hangs in the way of who works at what is under it."""
+        lo, hi = p.box()
+        for tid, o in ctx.placed.items():
+            olo, ohi = o.box()
+            if self.things[tid].kind == "over":
+                if not (olo > hi + AIRY).any() and not (ohi < lo - AIRY).any() \
+                        and float(cKDTree(o.points()).query(p.points())[0].min()) < AIRY:
+                    return f"it would hang against {tid}"
+            elif self.things[tid].users and not (olo[:2] > hi[:2]).any() and not (ohi[:2] < lo[:2]).any() \
+                    and ohi[2] < hi[2] and lo[2] - ohi[2] < STOOP:
+                return f"it would hang {lo[2] - ohi[2]:.2f} m over {tid}, in the face of who works there"
+        return None
 
     # ------------------------------------------------------------------ a whole group
     def propose(self, root: str, ctx: Ctx):
@@ -791,6 +815,12 @@ class Placer:
         users = self.user_spots(t, p, c)
         if isinstance(users, Why):
             return users
+        if not hung and on is None and not p.body.flat and not p.body.soft:
+            floor = [o for k, o in c.placed.items() if c.on.get(k) is None and not o.body.flat and not o.body.soft
+                     and self.things[k].kind not in AIR]
+            shut = self.space.shuts_off([*floor, p], [*c.users, *users])
+            if shut is not None:
+                return no("SHUTS_OFF", f"nobody could then walk to {shut}")
         if self.use is not None:   # the judge's own test of whether a person can use it, and what it leaves usable
             why = self.use(t, p, c)
             if why is not None:

@@ -20,6 +20,7 @@ from .result import INTERNAL_ERROR, PLACED, Why, no, result_of
 FREEDOM = {"fills": 0, "from": 1, "on_room": 1, "on": 1, "at": 1, "walls": 2, "hung": 3, "over": 4}
 BUDGET = 4000        # proposals one room may weigh before the search says it is not resolved
 SECONDS = 240.0      # and how long it may go on moving accepted groups to make room
+TRIES = 6            # the places of a set weighed against each other, where not all of it stands at the first
 PAIR = 80            # the places of an accepted group gone through to make room for one that has none
 
 
@@ -44,6 +45,22 @@ def order_roots(things: dict, roots: list) -> list:
         out.append(ready[0])
         left.remove(ready[0])
     return out
+
+
+def fullest(placer, root: str, ctx):
+    """A set that finds its own place takes the one where most of it stands, a better-liked place counting for a
+    little: its first place where all of it does, else the best of a few."""
+    got = placer.propose(root, ctx)
+    if not placer.things[root].raw.get("stands") or not placer.things[root].members:
+        return next(got, None)
+    best, value = None, -9.0
+    for n, (c, res) in enumerate(itertools.islice(got, TRIES)):
+        full = sum(r["pose"] is not None for r in res.values()) / len(res)
+        if full - 0.04 * n > value:
+            best, value = (c, res), full - 0.04 * n
+        if full == 1:
+            break
+    return best
 
 
 def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | None = None, use=None) -> dict:
@@ -75,7 +92,7 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | 
         r = order[i]
         del ctxs[i + 1:]
         try:
-            nxt = next(placer.propose(r, ctxs[i]), None)
+            nxt = fullest(placer, r, ctxs[i])
             spent += 1
         except Exception as e:   # said, never passed over: the thing is not placed and the rest go on
             failed[r] = Why("INTERNAL_ERROR", f"{type(e).__name__}: {e}"[:300], "error")

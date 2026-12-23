@@ -8,6 +8,9 @@ the machine's admission tool.
         each thing as it will stand: metres of wall, depth, height, front, tops
     python -m tools.places.placing fit   <place> <room> <base> [--wall W ...] [--hung HEIGHT] [--takes RESERVE]
         where along which walls that real thing stands, and where it stands on none, why
+    python -m tools.places.placing describe <place> <room> [--out FILE]
+        the room's description written from who lives there (household.py): palette and sets, never a place; read
+        it, change a set where the records say more than the table knew, then `check` it
     python -m tools.places.placing check <place> <room> <layout.json> [--out DIR]
         the layout placed whole and proved; ops.json only when every required thing stands
 """
@@ -29,7 +32,7 @@ def _opt(rest: list, name: str, many: bool = False):
 
 
 def main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("plan", "sizes", "fit", "check"):
+    if not argv or argv[0] not in ("describe", "plan", "sizes", "fit", "check"):
         print(__doc__)
         return 2
     if Path(sys.prefix) != KIT_PY.parent.parent and not os.environ.get("PLACING_IN_KIT"):
@@ -37,7 +40,7 @@ def main(argv: list[str]) -> int:
             print(f"the kit's interpreter is not at {KIT_PY}: the placing tool runs in it (ARGONIA_KIT says where)")
             return 2
         cmd = [str(KIT_PY), "-m", "tools.places.placing", *argv]
-        if HEAVY.exists() and argv[0] != "sizes":
+        if HEAVY.exists() and argv[0] not in ("sizes", "describe"):
             cmd = [str(HEAVY), *cmd]
         os.execvpe(cmd[0], cmd, dict(os.environ, PLACING_IN_KIT="1"))
     verb, rest = argv[0], argv[1:]
@@ -48,6 +51,20 @@ def main(argv: list[str]) -> int:
         return 0
     place, room = rest[0], rest[1]
     out = _opt(rest, "--out")
+    if verb == "describe":
+        from tools.places import kit_intake
+
+        from . import household
+        rd = kit_intake.room_dir(place, room)
+        if rd is None:
+            print(f"{place} {room}: not a room of the kit's, or the kit is not staged here")
+            return 1
+        said = json.dumps(household.describe(place, room, json.loads((rd / "room.json").read_text())), indent=1)
+        if out:
+            Path(out).parent.mkdir(parents=True, exist_ok=True)
+            Path(out).write_text(said)
+        print(out or said)
+        return 0
     if verb == "check":
         from . import run
         src = Path(rest[2])

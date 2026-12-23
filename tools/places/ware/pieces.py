@@ -6,7 +6,7 @@ the kit's own tiling maps at their own scale. A piece is a few hundred to two th
 """
 from __future__ import annotations
 
-from math import cos, hypot, pi, sin, tau
+from math import atan2, cos, hypot, pi, sin, tau
 
 PIECES: dict = {}
 #   sig, copy, name   the held record a usable piece copies (a chair's, a barrel's), every field kept but its model
@@ -216,7 +216,8 @@ def oak_chest(f, w=1.08, d=.54, h=.44):
         f.box("oak", i * (w / 2 - .05), 0, .02, .075, d + .012, .04, .006)
     arc = [(-(d / 2 + .012) * cos(pi * k / 6), h + .012 + .135 * sin(pi * k / 6)) for k in range(7)]
     for (y0, z0), (y1, z1) in zip(arc, arc[1:]):          # the lid's staves
-        f.beam("oak", (-w / 2 - .01, (y0 + y1) / 2, (z0 + z1) / 2), (w / 2 + .01, (y0 + y1) / 2, (z0 + z1) / 2), hypot(y1 - y0, z1 - z0) * .97, .026, .005)
+        with f.at(0, (y0 + y1) / 2, (z0 + z1) / 2, 0, axes=tilt(atan2(z1 - z0, y1 - y0) * 180 / pi)):
+            f.box("oak", 0, 0, 0, w + .02, hypot(y1 - y0, z1 - z0) + .010, .026, .004)
     for i in (-1, 1):
         f.loft("oak", [[(i * (w / 2 - .035) + s, y, z - .012) for y, z in arc] for s in ((-.02, .02) if i > 0 else (-.02, .02))])
     for x in (-w * .33, w * .33):                          # iron straps over the lid and down the front
@@ -801,3 +802,80 @@ def register(lib: dict) -> dict:
     for name, p in PIECES.items():
         lib[name] = p["make"]
     return lib
+
+
+# ---- the reed lodges' own ----
+@piece("a narrow bed of lashed poles, a woven deck and a rush mattress, a red cloth folded at its foot", kind="bed",
+       sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, -11.1827, 37.0931, 0.0, 2, 12)],
+       why="the held rustic Argonian bed is 1.48 m wide and stood across both sleeping places of a lodge, which are 0.84 m")
+def reed_pallet(f, w=.80, d=2.0, deck=.36, top=.52):
+    for i in (-1, 1):
+        x = i * (w / 2 - .035)
+        for y, h in ((-d / 2 + .06, deck + .14), (d / 2 - .06, deck + .52)):
+            f.beam("oak", (x, y, 0), (x * .99, y, h), .064, .060, 0, rounds=7)
+            if not f.lod:       # the lashing where the side pole crosses the post
+                for k in range(3):
+                    z = deck - .045 + .028 * k
+                    strap(f, "cord", [(x + .040 * cos(a), y + .040 * sin(a), z + .004 * sin(2 * a)) for a in
+                                      [tau * n / 8 for n in range(9)]], .010, 5)
+        f.beam("oak", (x, -d / 2, deck - .02), (x, d / 2, deck - .01), .050, .046, 0, rounds=7)
+    for y, z in ((-d / 2 + .06, deck - .06), (d / 2 - .06, deck - .06), (d / 2 - .06, deck + .30), (d / 2 - .06, deck + .47)):
+        f.beam("oak", (-w / 2 + .02, y, z), (w / 2 - .02, y, z), .040, .038, 0, rounds=6)
+    # the head's woven panel, and the deck
+    for m, box in (("wicker", (-w / 2 + .07, d / 2 - .068, deck - .02, w - .14, .016, .31)),
+                   ("wicker", (-w / 2 + .05, -d / 2 + .05, deck, w - .10, d - .10, .022))):
+        x, y, z, a, b, c = box
+        f.loft(m, [[(x, y, z), (x + a, y, z), (x + a, y + b, z), (x, y + b, z)],
+                   [(x, y, z + c), (x + a, y, z + c), (x + a, y + b, z + c), (x, y + b, z + c)]])
+    # the mattress: a stuffed mat, rounded at its edges and hollowed where a person lies
+    a, b = w / 2 - .045, d / 2 - .075
+    n = 9 if not f.lod else 4
+    rows = []
+    for k in range(n):
+        y = -b + 2 * b * k / (n - 1)
+        end = min(1.0, .55 + 3.2 * min(k, n - 1 - k) / (n - 1))
+        crown = top - .012 * sin(pi * k / (n - 1)) if 0 < k < n - 1 else top - .035
+        g = a * (.96 + .04 * end)
+        rows.append([(-g, y, deck + .024), (g, y, deck + .024), (g + .006, y, deck + .08), (g - .03, y, crown - .006),
+                     (g * .4, y, crown), (-g * .4, y, crown), (-g + .03, y, crown - .006), (-g - .006, y, deck + .08)])
+    f.loft("rush", rows, wrap=True)
+    with f.at(-.24, b - .13, top + .045, 0, axes=lie()):       # a rolled mat for the head
+        thrown(f, "rush", [ring(r, r, z, 12) for z, r in ((0, .01), (.004, .055), (.03, .066), (.45, .066), (.476, .055), (.48, .01))],
+               2 * pi * .066)
+    # the cloth, folded twice across the foot and hanging a little over both sides
+    y0, y1 = -b + .10, -b + .56
+    for lift, g in ((.012, 0), (.027, .02)):
+        z = top + lift
+        f.loft("madder", [[(x, y0 + g, zz - .010), (x, y1 - g, zz - .010), (x, y1 - g, zz), (x, y0 + g, zz)] for x, zz in
+                          ((-a - .035, z - .13), (-a - .022, z - .035), (-a + .02, z), (0, z - .004), (a - .02, z), (a + .022, z - .035),
+                           (a + .035, z - .12))], wrap=True)
+    f.hit(0, 0, top / 2, w, d, top)
+    f.hit(0, d / 2 - .06, (top + deck + .5) / 2, w, .07, deck + .5 - top)
+
+
+@piece("a coil of mooring line laid down flat, its end tucked across it", kind="ware",
+       why="no coil of rope is held: the search gave hanging ropes, a hangman's trigger and a grappling hook")
+def rope_coil(f, r=.21):
+    n = 14 if not f.lod else 8
+    for layer, turns in enumerate((3, 3, 2)):
+        for k in range(turns):
+            rr = r - .036 * k - .010 * (layer % 2)
+            z = .019 + .034 * layer
+            strap(f, "cord", [(rr * cos(a) * (1 + .03 * sin(3 * a + layer)), rr * sin(a), z + .004 * sin(2 * a + k)) for a in
+                              [tau * i / n + .6 * layer for i in range(n + 1)]], .018, 6)
+    strap(f, "cord", curve([(r + .02, -.05, .018), (r - .01, -.02, .10), (r - .07, .02, .124), (r - .13, .05, .10), (r - .15, .06, .05)], 2), .017, 6)
+
+
+def _cord(cm):
+    def make(f, h=cm / 100):
+        strap(f, "cord", [(0, 0, 0), (.003, .002, h * .5), (0, 0, h)], .0075, 5)
+        for z in (.02, h - .02):        # tied at the thing's own eye and round the beam
+            strap(f, "cord", [(.013 * cos(a), .013 * sin(a), z + .004 * sin(2 * a)) for a in [tau * i / 6 for i in range(7)]], .007, 4)
+    make.__name__ = f"cord_{cm}"
+    return make
+
+
+CORDS = tuple(range(25, 401, 25))      # what a lantern or a bunch hangs on where the roof is high: placing/proposal.py takes one
+for _cm in CORDS:
+    piece(f"a plain hanging cord, {_cm} cm", kind="ware",
+          why="the held lanterns hang on chains of one length each, made for one ceiling, and a high roof leaves them out of reach")(_cord(_cm))

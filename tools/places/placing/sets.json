@@ -240,6 +240,20 @@
     "optional": true
    },
    {
+    "part": "over4",
+    "role": "hung lantern",
+    "over": {
+     "of": "@",
+     "own": [
+      0,
+      0
+     ],
+     "snap": 0.7
+    },
+    "turn": -24,
+    "optional": true
+   },
+   {
     "part": "over1",
     "role": "herbs",
     "over": {
@@ -279,20 +293,6 @@
      "snap": 0.7
     },
     "turn": 29,
-    "optional": true
-   },
-   {
-    "part": "over4",
-    "role": "hung lantern",
-    "over": {
-     "of": "@",
-     "own": [
-      -0.15,
-      0.0
-     ],
-     "snap": 0.7
-    },
-    "turn": -24,
     "optional": true
    },
    {
@@ -464,7 +464,10 @@
      "bakers table": 1.6,
      "hearth": -0.3
     }
-   }
+   },
+   "users": [
+    "front"
+   ]
   },
   "parts": [
    {
@@ -1094,21 +1097,6 @@
     "optional": true
    },
    {
-    "part": "h1",
-    "role": "hung lantern",
-    "over": {
-     "of": "@",
-     "own": [
-      0.8,
-      0
-     ],
-     "snap": 0.6,
-     "above": 0.05
-    },
-    "turn": 41,
-    "optional": true
-   },
-   {
     "part": "h2",
     "role": "herbs",
     "over": {
@@ -1321,7 +1309,7 @@
     "as": "free",
     "floor": "living",
     "like": {
-     "door": 3
+     "threshold": 3
     }
    }
   },
@@ -1441,6 +1429,425 @@
     "floor": "living",
     "like": {
      "station": 0.6
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "lantern over": {
+  "about": "a light to read and work by",
+  "anchor": {
+   "role": "hung lantern",
+   "stands": {
+    "as": "over",
+    "floor": [
+     "sleeping",
+     "living"
+    ],
+    "like": {
+     "writing table": 3,
+     "bed": 0.3
+    }
+   }
+  },
+  "parts": []
+ },
+ "sleeping place": {
+  "about": "where one of them sleeps",
+  "anchor": {
+   "role": "bed",
+   "stands": {
+    "as": "berth",
+    "floor": "sleeping",
+    "like": {
+     "door": -0.6,
+     "window": 0.2
+    }
+   }
+  },
+  "parts": []
+ },
+ "wood burner": {
+  "about": "the fire, cooking and warmth",
+  "anchor": {
+   "role": "wood burner",
+   "stands": {
+    "as": "free",
+    "floor": "living",
+    "like": {
+     "bed": -0.7,
+     "station": 0.2,
+     "middle": 0.2,
+     "door": -0.5
+    },
+    "hot": true
+   },
+   "users": [
+    "front"
+   ]
+  },
+  "parts": [
+   {
+    "part": "sticks",
+    "role": "firewood",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.15
+    },
+    "optional": true
+   },
+   {
+    "part": "pot",
+    "role": "cooking pot",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.08
+    },
+    "optional": true
+   }
+  ]
+ },
+ "eating by the fire": {
+  "about": "where they sit and eat",
+  "anchor": {
+   "role": "stool",
+   "stands": {
+    "as": "free",
+    "floor": "living",
+    "like": {
+     "wood burner": 4,
+     "door": -0.5,
+     "bed": -0.2
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "other",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.5
+    },
+    "optional": true
+   },
+   {
+    "part": "bowl",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.12
+    },
+    "optional": true
+   }
+  ]
+ },
+ "marsh store": {
+  "about": "water, meal and fish, off the damp boards' edge",
+  "anchor": {
+   "role": "water urn",
+   "stands": {
+    "as": "corner",
+    "floor": "living",
+    "like": {
+     "wood burner": 0.7,
+     "bed": -0.5
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "fish",
+    "role": "fish basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "fish",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       2,
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "part": "meal",
+    "role": "meal pot",
+    "at": {
+     "of": "@fish",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true
+   },
+   {
+    "part": "meal2",
+    "role": "meal pot",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true
+   }
+  ]
+ },
+ "fishing gear": {
+  "about": "what the fisher takes down to the landing and brings back",
+  "anchor": {
+   "role": "catch basket",
+   "stands": {
+    "as": "wall",
+    "floor": "living",
+    "like": {
+     "door": 1.2,
+     "bed": -0.8
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "pole",
+    "role": "fishing pole",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0
+    },
+    "optional": true
+   },
+   {
+    "part": "net",
+    "role": "net basket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.02
+    },
+    "optional": true
+   }
+  ]
+ },
+ "guides gear": {
+  "about": "a line and a light, ready by the door",
+  "anchor": {
+   "role": "rope",
+   "stands": {
+    "as": "wall",
+    "floor": "living",
+    "like": {
+     "door": 1.5,
+     "bed": -1
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "lamp",
+    "role": "hand lantern",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.04
+    },
+    "optional": true
+   }
+  ]
+ },
+ "own basket": {
+  "about": "what one of them owns",
+  "anchor": {
+   "role": "store basket",
+   "stands": {
+    "as": "wall",
+    "floor": "sleeping",
+    "like": {
+     "bed": 2
+    },
+    "tuck": 0.1
+   }
+  },
+  "parts": []
+ },
+ "work at the bench": {
+  "about": "work left on the built bench",
+  "anchor": {
+   "role": "bowl",
+   "stands": {
+    "as": "counter",
+    "floor": "living",
+    "like": {
+     "station": 0.4
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "wall baskets": {
+  "about": "flat baskets hung out of the damp",
+  "anchor": {
+   "role": "wall basket",
+   "stands": {
+    "as": "hung",
+    "height": 1.15,
+    "floor": "living",
+    "like": {
+     "bed": 0.6,
+     "marsh store": 0.5
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "drying fish": {
+  "about": "the catch hung in the smoke",
+  "anchor": {
+   "role": "hung fish",
+   "stands": {
+    "as": "over",
+    "floor": "living",
+    "like": {
+     "wood burner": 2
+    }
+   },
+   "optional": true
+  },
+  "parts": [
+   {
+    "part": "more",
+    "role": "hung fish",
+    "over": {
+     "of": "@",
+     "own": [
+      0.4,
+      0
+     ],
+     "snap": 0.6,
+     "above": 0.05,
+     "foot": 0.0
+    },
+    "turn": 30,
+    "optional": true
+   },
+   {
+    "part": "herbs",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.4,
+      0.1
+     ],
+     "snap": 0.6,
+     "above": 0.05,
+     "foot": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "lodge lantern": {
+  "about": "the light of the room",
+  "anchor": {
+   "role": "hung lantern",
+   "stands": {
+    "as": "over",
+    "floor": "living",
+    "like": {
+     "middle": 1
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "wind chimes": {
+  "about": "they sound when the wind comes in off the water",
+  "anchor": {
+   "role": "wind chimes",
+   "stands": {
+    "as": "over",
+    "floor": "living",
+    "like": {
+     "window": 1,
+     "door": 0.4
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "catch on the bench": {
+  "about": "the day's fish, laid out to be split",
+  "anchor": {
+   "role": "fish",
+   "stands": {
+    "as": "counter",
+    "floor": "living",
+    "like": {
+     "station": 0.4
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "shells on the bench": {
+  "about": "shells kept from the flats",
+  "anchor": {
+   "role": "shell",
+   "stands": {
+    "as": "counter",
+    "floor": "living",
+    "like": {
+     "station": 0.2
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "pot on the bench": {
+  "about": "water to hand",
+  "anchor": {
+   "role": "meal pot",
+   "stands": {
+    "as": "counter",
+    "floor": "living",
+    "like": {
+     "station": 0.3
     }
    },
    "optional": true

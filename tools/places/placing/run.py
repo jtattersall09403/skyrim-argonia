@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import compose, scene, solver, validate
+from . import compose, fullness, relations, scene, solver, validate
 from .body import SIDES, Body, Posed
 from .space import Space
 
@@ -76,7 +76,7 @@ class Use:
 
     def __init__(self, sc, meas: dict, by_raw: dict, rid: dict, layout):
         self.sc, self.meas, self.by_raw, self.rid, self.layout = sc, meas, by_raw, rid, layout
-        self.back = {v: k for k, v in rid.items()}
+        self.back = {v: k.removesuffix(".cord") for k, v in rid.items()}
         self._m: dict = {}
 
     def piece(self, tid: str, p) -> dict | None:
@@ -149,8 +149,9 @@ def _entries(model, use_space) -> list:
 def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True) -> dict:
     from tools.places import layout
     from tools.places.look.verbs import _filed
+    from tools.places.ware import key_of as ware_key
 
-    from .result import PLACED, UNSATISFIED, UNVERIFIED, Why
+    from .result import PLACED, UNSATISFIED, UNVERIFIED, Why, no
     t0, cpu0 = time.time(), time.process_time()
     things, unlaid, seen = compose.expand(lay, room)
     things, left_out = layout.expand(things)
@@ -158,6 +159,8 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     owner = str(lay.get("name") or room)
     tag = room if not lay.get("name") else f"{room}#{lay['name']}"
     rid = {t["id"]: layout.ref_id(tag, t["id"]) for t in things if t.get("id")}
+    cord_of = {t["id"] + ".cord": t["id"] for t in things if t.get("id") and relations.kind_of(t) == "over"}
+    rid.update({c: layout.ref_id(tag, c) for c in cord_of})
     session = layout.session_ops(place)
     old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
     sc = scene.gather(place, room, session, without=set(rid.values()) | {r["id"] for r in old})
@@ -179,6 +182,12 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         refs = {tid: layout.ref_of(by_raw[tid], {"position": [*map(float, r["pose"].at), float(np.radians(r["pose"].yaw))]},
                                    meas[tid], sc.origin)
                 for tid, r in by.items() if r["pose"] is not None and tid in meas}
+        for c, tid in cord_of.items():      # what lets a hung thing down from a high roof goes and stays with it
+            got = next((v for k, v in by.get(tid, {}).get("notes", ()) if k == "cord"), None) if tid in refs else None
+            if got:
+                by_raw[c] = dict(id=c, base=ware_key(f"Cord{got[0]}"), role="cord", why=f"lets {tid} down from the roof")
+                meas[c] = bodies_of([by_raw[c]], {})[1][c]
+                refs[c] = layout.ref_of(by_raw[c], {"position": [*got[1], 0.0]}, meas[c], sc.origin)
         if not proof or not refs:
             break
         ops = _ops(place, room, owner, rid, refs, by_raw, old, set(), layout, _filed, lay)
@@ -186,7 +195,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         taken = {x for t in raws for x in ([t["takes"]] if isinstance(t.get("takes"), str) else t.get("takes") or [])
                  if by[t["id"]]["pose"] is not None}
         walking = validate.walk(sp, res["ctx"], res["compiled"], taken)
-        back = {v: k for k, v in rid.items()}
+        back = {v: cord_of.get(k, k) for k, v in rid.items()}
         # a thing with no surface that holds it is not helped by another place of the same kind: it is said at once
         bad = {back[i]: (0.12, " ; ".join(use.plain(f["text"].split(": settle it")[0].split(": place it again")[0])
                                          for f in fs))
@@ -199,8 +208,16 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         rounds += 1
         for tid, (near, words) in bad.items():   # that place, and near it, is refused; the thing is placed again
             banned.setdefault(tid, []).append((np.array(by[tid]["pose"].at), near, "its proof failed there: " + words))
+        if all(by_raw[tid].get("laid") for tid in bad):     # a loaf or a jar is left out where it lies: nothing else moves
+            for tid, (_near, words) in bad.items():
+                by[tid].update(result="OPTIONAL_OMITTED", pose=None, reasons=[no("PROOF", "its proof failed there: " + words)])
+                refs.pop(tid)
+                refs.pop(tid + ".cord", None)
+                res["ctx"].placed.pop(tid, None)
+                proofs.pop(rid[tid], None)
+            break
     t4 = time.time()
-    back = {v: k for k, v in rid.items()}
+    back = {v: cord_of.get(k, k) for k, v in rid.items()}
     failed = {back[i]: fs for i, fs in proofs.items() if i in back}
     cut = walking.get("cut_by") or {}
     rows = []
@@ -234,6 +251,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     for r in rows:
         counts[r["result"]] = counts.get(r["result"], 0) + 1
     good = {r["id"] for r in rows if r["result"] == PLACED}
+    good |= {c for c, tid in cord_of.items() if tid in good}
     required_out = [r["id"] for r in rows if r["result"] not in (PLACED, "OPTIONAL_OMITTED")]
     verdict = "clear" if not required_out and not sc.unread and not walking.get("own") else "to mend"
     full = dict(place=place, room=room, layout=owner, verdict=verdict, things=rows, counts=counts, left_out=left_out,
@@ -243,6 +261,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                 seconds=dict(cpu=round(time.process_time() - cpu0, 1), gather=round(t1 - t0, 1), survey=round(t2 - t1, 1), shapes=round(t3 - t2, 1),
                              solve_and_proof=round(t4 - t3, 1)),
                 peak_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2))
+    full["fullness"] = fullness.read(sp, res["ctx"].placed, rows)
     if out is not None:
         out.mkdir(parents=True, exist_ok=True)
         # strokes only when every required thing is placed and proved: a room is never left half laid

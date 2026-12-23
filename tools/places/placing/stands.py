@@ -5,6 +5,7 @@ A set says how it stands and what it wants to be near (`stands` in sets.json), n
     "stands": {"as": "wall" | "corner" | "free" | "hung" | "over" | "counter" | "berth",
                "floor": "living" | "sleeping" | "any" | [first choice, second],
                "like": {feature or thing: weight},     a weight under 0 keeps it away
+               "hot": true            a fire: never on the room's cloth or matting where there is bare floor
                "height": how high its foot hangs on a wall}
 
 `berth` is the bed's own place where the kit reserved one, else a wall. `counter` is a top built into the room.
@@ -19,10 +20,14 @@ from __future__ import annotations
 
 import numpy as np
 
-from .space import HEADWAY
+from .household import is_bed
+from .space import HEADWAY, WAY
 
 STEP = 0.15          # how far apart the places along a wall are scored
 GRID = 0.2           # and over a floor
+ROUND = 0.75         # the room to work or pass that is wanted round a thing standing free
+APART = 0.45         # two places nearer than this are one place asked about twice: the second waits its turn
+NUDGE = (0.1, 0.2, 0.3)     # how far a bed may stand off the kit's own place for one
 MOST = 90            # the best places given to the tests, of all that were scored
 SLIVER = (0.12, 0.5)  # a gap no person and no thing could use
 
@@ -32,17 +37,19 @@ def features(space) -> dict:
     got = getattr(space, "_features", None)
     if got is not None:
         return got
-    out: dict = {}
+    out: dict = {k: [list(map(float, p)) for p in v] for k, v in (getattr(space.scene, "features", None) or {}).items()}
 
-    def add(k, p):
+    big = [s for s in space.survey.surfaces if s.kind == "floor" and s.area > 3]
+
+    def add(k, p):      # on the floor it is over
         x, y, z = (float(v) for v in p[:3])
-        sid, zz = space.survey.floor_at(x, y, z + 0.1, 2.6)
-        near = [f for f in space.survey.faces if abs(f.mid[0] - x) + abs(f.mid[1] - y) < 2 and f.floor <= z + 0.3]
-        z = zz if zz is not None else max((f.floor for f in near), default=z)
-        out.setdefault(k, []).append([x, y, float(z)])
+        out.setdefault(k, []).append([x, y, float(max((s.z for s in big if s.z < z + 0.3), default=z))])
     sc = space.scene
     if "arrival" in space.checks:
         add("door", space.checks["arrival"])
+        ways = [k for k in space.kept if k.kind == "door"]
+        if ways:        # the doorway itself, where a mat lies
+            add("threshold", min((k.centre for k in ways), key=lambda c: np.linalg.norm(c - space.checks["arrival"])))
     views = sc.programme.get("views") or {}
     if "Hearth" in views:
         add("hearth", views["Hearth"][1])
@@ -61,14 +68,13 @@ def features(space) -> dict:
             left = left[~m]
     for q in space.reserves:
         if q["kind"] == "object":
-            add("bed" if q["role"] in ("berth", "bed") else "station", q["position"])
+            add("bed" if is_bed(q["role"]) else "station", q["position"])
         add(q["role"], q["position"])
     for line in (sc.programme.get("routes") or {}).values():
         for q in (line[0], line[-1]):
             add("stair", q)
     for u in space.uses:
         add(u["use"], u["at"])
-    big = [s for s in space.survey.surfaces if s.kind == "floor" and s.area > 3]
     for s in big:
         out.setdefault("middle", []).append([*map(float, space.survey.centre(s.ij.mean(0))), float(s.z)])
     space._features = out
@@ -113,7 +119,7 @@ def _way(space, xy, z) -> float:
     """What it costs to stand by the door or where the room's people walk."""
     c = 0.0
     for k in space.kept:
-        if k.kind in ("person", "way", "door", "access") and abs(k.centre[2] - k.half[2] - z) < 0.6:
+        if getattr(k, "shape", None) is None and k.kind in ("person", "way", "door", "access") and abs(k.centre[2] - k.half[2] - z) < 0.6:
             d = float(np.linalg.norm(k.centre[:2] - xy))
             if d < 1.1:
                 c = max(c, (1.1 - d) / 1.1)
@@ -124,8 +130,13 @@ def _held(space, ctx, z) -> np.ndarray:
     """The plan boxes on a floor no solid thing may stand in: where people stand and walk, the reserves, what stands."""
     out = [(k.centre - np.abs(k.half)[[1, 0, 2]] if round(k.yaw / 90) % 2 else k.centre - k.half,
             k.centre + np.abs(k.half)[[1, 0, 2]] if round(k.yaw / 90) % 2 else k.centre + k.half)
-           for k in [*space.kept, *ctx.users] if k.kind != "view"]
+           for k in [*space.kept, *ctx.users] if getattr(k, "shape", None) is None]
     out += [p.box() for p in [*ctx.placed.values(), *space.standing.values()] if not p.body.flat]
+    for _lb, a, b, wz in space.scene.ways:      # a way between two spots, as squares of a walker's width along it
+        a, b = np.asarray(a, float), np.asarray(b, float)
+        for u in np.linspace(0, 1, 2 + int(np.linalg.norm(b - a) / 0.25)):
+            c = a + (b - a) * u
+            out.append((np.r_[c - WAY * 0.9, wz], np.r_[c + WAY * 0.9, wz + 1.8]))
     out = [np.r_[lo[:2], hi[:2]] for lo, hi in out if lo[2] < z + 1.0 and hi[2] > z + 0.1]
     return np.array(out).reshape(-1, 4)
 
@@ -183,6 +194,8 @@ def candidates(placer, t, ctx, number) -> list:
         from scipy.ndimage import distance_transform_edt
         for i, v in enumerate(zs):
             held = _held(space, ctx, v)
+            solid = np.array([np.r_[lo[:2], hi[:2]] for lo, hi in [*boxes, *(q.box() for q in space.standing.values())]
+                              if lo[2] < v + 1.0 and hi[2] > v + 0.1]).reshape(-1, 4)
             for sf in space.survey.surfaces:
                 if sf.kind != "floor" or abs(sf.z - v) > 0.12 or sf.area < 1.0:
                     continue
@@ -192,6 +205,17 @@ def candidates(placer, t, ctx, number) -> list:
                 over, _, _ = space.fab_rays.cast(np.column_stack((space.survey.centre(sf.ij), sf.zs + 0.2)), (0.0, 0.0, 1.0), HEADWAY)
                 m[ij[:, 0], ij[:, 1]] &= ~np.isfinite(over)       # under a stair or a low beam is no place for a table
                 far = distance_transform_edt(m) * 0.05
+                if s.get("hot") and space.scene.cloth is not None:
+                    _t, prim, _n = space.fab_rays.cast(np.column_stack((space.survey.centre(sf.ij), sf.zs + 0.1)), (0.0, 0.0, -1.0), 0.3)
+                    on = np.zeros(m.shape, bool)
+                    on[ij[:, 0], ij[:, 1]] = (prim >= 0) & (prim < len(space.scene.cloth)) & space.scene.cloth[np.clip(prim, 0, len(space.scene.cloth) - 1)]
+                    bare = space.survey.centre(sf.ij)[on[ij[:, 0], ij[:, 1]]]
+                else:
+                    bare = None
+                if as_ == "over":        # what is overhead there, and so how high the thing's foot would hang
+                    up, _p, _n = space.fab_rays.cast(np.column_stack((space.survey.centre(sf.ij), sf.zs + 1.7)), (0.0, 0.0, 1.0), 6.0)
+                    foot = np.full(m.shape, np.inf)
+                    foot[ij[:, 0], ij[:, 1]] = up + 1.7 - _h
                 step = max(1, round(GRID / 0.05))
                 pick = ((sf.ij % step) == 0).all(1) & sf.stood
                 long_x = np.ptp(sf.ij[:, 0]) >= np.ptp(sf.ij[:, 1])
@@ -200,6 +224,11 @@ def candidates(placer, t, ctx, number) -> list:
                     room = float(far[g[0], g[1]])
                     pull = _pull(wants, c, v) - 1.2 * i - (0 if t.body.flat else 0.5 * _way(space, c, v))
                     if as_ == "over":
+                        i0, j0 = max(g[0] - 8, 0), max(g[1] - 8, 0)      # it is tied to the lowest within reach of the spot
+                        hangs = float(foot[i0:g[0] + 9, j0:g[1] + 9].min())
+                        if not np.isfinite(hangs):
+                            continue
+                        pull -= 1.5 * (hangs < HEADWAY)      # too high is let down on a cord; too low has nothing for it
                         out.append((pull + 0.03 * number(*np.round(c, 2)), "over", ([float(c[0]), float(c[1]), float(z)], 0.0)))
                         continue
                     if room < min(w, d) / 2:
@@ -210,12 +239,30 @@ def candidates(placer, t, ctx, number) -> list:
                         if not t.body.flat and ((held[:, 0] < c[0] + e[0]) & (held[:, 2] > c[0] - e[0])
                                                 & (held[:, 1] < c[1] + e[1]) & (held[:, 3] > c[1] - e[1])).any():
                             continue
+                        gap = np.maximum(np.maximum(solid[:, 0] - c[0] - e[0], c[0] - e[0] - solid[:, 2]),
+                                         np.maximum(solid[:, 1] - c[1] - e[1], c[1] - e[1] - solid[:, 3]))
+                        tight = float(np.clip((ROUND - gap) / ROUND, 0, 1).max(initial=0))
+                        if t.body.flat and (gap < -0.15).any():     # a mat is seen, not lost under a table
+                            continue
                         half = d / 2 if along else max(w, d) / 2
                         out.append((pull + 0.25 * min(1.0, max(0.0, room - half)) + 0.15 * along
+                                    - (0 if t.body.flat else 0.6 * tight)
+                                    - (0 if bare is None else 3 * float((np.abs(bare - c) <= e).all(1).sum()) * 0.0025 / float(4 * e.prod()))
                                     + 0.03 * number(*np.round(c, 2), yaw), "free",
                                     ([float(c[0]), float(c[1]), float(z)], float(yaw))))
     out.sort(key=lambda r: -r[0])
-    return out
+    first, rest, seen = [], [], []
+    for r in out:
+        how, w_ = r[1], r[2]
+        at = np.array([*(np.asarray(w_[0].a) + np.asarray(w_[0].tan) * w_[1]), w_[0].floor] if how == "wall" else w_[0][:3])
+        turn = np.arctan2(w_[0].into[1], w_[0].into[0]) if how == "wall" else np.radians(w_[1]) if how == "free" else 0.0
+        key = np.r_[at, np.cos(turn), np.sin(turn)]
+        if len(seen) < MOST and not (len(seen) and (np.linalg.norm(np.array(seen) - key, axis=1) < APART).any()):
+            seen.append(key)
+            first.append(r)
+        else:
+            rest.append(r)
+    return first[:MOST // 2] + sorted(first[MOST // 2:] + rest, key=lambda r: -r[0])
 
 
 def places(placer, t, ctx):
@@ -227,10 +274,19 @@ def places(placer, t, ctx):
     s = t.raw["stands"]
     given = 0
     if s.get("as") == "berth":
-        try:
-            yield from placer._fills(type(t)(t.id, dict(t.raw, fills="berth"), "fills", body=t.body, users=t.users, takes=t.takes), ctx)
-        except Unplaced as e:
-            placer._why(t, e.why.text)
+        for role in dict.fromkeys(q["role"] for q in placer.space.reserves if is_bed(q["role"]) and q["id"] not in ctx.filled):
+            try:
+                exact = next(placer._fills(type(t)(t.id, dict(t.raw, fills=role), "fills", body=t.body, users=t.users,
+                                                 takes=t.takes), ctx))
+            except Unplaced as e:
+                placer._why(t, e.why.text)
+                continue
+            p, on, notes, allow = exact
+            yield exact
+            for d in NUDGE:         # a hand's width off it, where the kit's own spot leaves too little room to pass
+                for a in range(0, 360, 45):
+                    q = placer._posed(t, [p.at[0] + d * np.cos(np.radians(a)), p.at[1] + d * np.sin(np.radians(a)), p.at[2]], p.yaw)
+                    yield q, on, notes, allow
     for n, (score, how, where) in enumerate(rows):
         if given >= MOST:
             return
@@ -240,7 +296,7 @@ def places(placer, t, ctx):
             at = [*(np.asarray(f.a) + np.asarray(f.tan) * u), f.floor]
             gen = placer._wall_thing(t, ctx, f, at, float(s.get("height", 1.4)) if s.get("as") == "hung" else None, us=[u])
         elif how == "over":
-            q = dict(t.raw, over={"of": where[0], "snap": 0.45})
+            q = dict(t.raw, over={"of": where[0], "snap": 0.45, "foot": HEADWAY + 0.04})
             gen = placer._over(type(t)(t.id, q, "over", body=t.body, users=t.users, takes=t.takes), ctx)
         elif how == "counter":
             q = dict(t.raw, near=where[0], height=where[1] + 0.06, turn=float(t.raw.get("turn") or 0))

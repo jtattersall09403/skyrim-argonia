@@ -123,5 +123,52 @@
   "roles": {
    "cot": "Skyrim.esm:0E2826"
   }
+ },
+ "reed lodge": {
+  "roles": {
+   "bed": "ware:ReedPallet",
+   "wood burner": "King of the Murkmire.esp:1AD5CF",
+   "cooking pot": "King of the Murkmire.esp:1AD5D1",
+   "firewood": "King of the Murkmire.esp:00AF42",
+   "stool": "King of the Murkmire.esp:08EAD4",
+   "bowl": "ArgonianLakeHouse.esl:00000B",
+   "cup": "ArgonianLakeHouse.esl:00000B",
+   "water urn": "ArgonianLakeHouse.esl:000004",
+   "meal pot": [
+    "King of the Murkmire.esp:0A3263",
+    "King of the Murkmire.esp:0A3266",
+    "King of the Murkmire.esp:0A3265"
+   ],
+   "store basket": "King of the Murkmire.esp:08EADC",
+   "wide basket": "King of the Murkmire.esp:08EADD",
+   "fish basket": "King of the Murkmire.esp:08EADB",
+   "catch basket": "ccBGSSSE001-Fish.esm:000D6E",
+   "net basket": "ccBGSSSE001-Fish.esm:000D6F",
+   "hung net": "ccBGSSSE001-Fish.esm:000D72",
+   "fishing pole": {
+    "base": "Skyrim.esm:0E8B39",
+    "tip": [
+     -80,
+     0,
+     0
+    ]
+   },
+   "hand lantern": "King of the Murkmire.esp:0C1EC5",
+   "hung lantern": "King of the Murkmire.esp:0CC2AD",
+   "wall basket": [
+    "King of the Murkmire.esp:0157E5",
+    "King of the Murkmire.esp:0157E8",
+    "King of the Murkmire.esp:0157EA"
+   ],
+   "wind chimes": "King of the Murkmire.esp:198D13",
+   "hung fish": "Valenwood.esp:091DC9",
+   "herbs": [
+    "Skyrim.esm:034D2D",
+    "Skyrim.esm:034D2C"
+   ],
+   "rope": "ware:RopeCoil",
+   "fish": "ccBGSSSE001-Fish.esm:000882",
+   "shell": "King of the Murkmire.esp:0B7A9B"
+  }
  }
 }

@@ -18695,7 +18695,7 @@
   "kit": "ARGGidVesting",
   "namespace": "gideon"
  },
- "ArgoniaOwn.esp:0E03D8": {
+ "ArgoniaOwn.esp:0F0000": {
   "edid": "ArgoniaKitTownware_ApronRail",
   "model": "Argonia/Townware/ApronRail.nif",
   "bounds": [
@@ -18714,7 +18714,7 @@
   "kit": "ApronRail",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03D9": {
+ "ArgoniaOwn.esp:0F0001": {
   "edid": "ArgoniaKitTownware_BeanSack",
   "model": "Argonia/Townware/BeanSack.nif",
   "bounds": [
@@ -18733,7 +18733,7 @@
   "kit": "BeanSack",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03DA": {
+ "ArgoniaOwn.esp:0F0002": {
   "edid": "ArgoniaKitTownware_Besom",
   "model": "Argonia/Townware/Besom.nif",
   "bounds": [
@@ -18752,7 +18752,7 @@
   "kit": "Besom",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03DB": {
+ "ArgoniaOwn.esp:0F0003": {
   "edid": "ArgoniaKitTownware_BreadBasket",
   "model": "Argonia/Townware/BreadBasket.nif",
   "bounds": [
@@ -18771,7 +18771,7 @@
   "kit": "BreadBasket",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03DC": {
+ "ArgoniaOwn.esp:0F0004": {
   "edid": "ArgoniaKitTownware_BreadBasketLinen",
   "model": "Argonia/Townware/BreadBasketLinen.nif",
   "bounds": [
@@ -18790,7 +18790,7 @@
   "kit": "BreadBasketLinen",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03DD": {
+ "ArgoniaOwn.esp:0F0005": {
   "edid": "ArgoniaKitTownware_BreadPeel",
   "model": "Argonia/Townware/BreadPeel.nif",
   "bounds": [
@@ -18809,7 +18809,7 @@
   "kit": "BreadPeel",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03DE": {
+ "ArgoniaOwn.esp:0F0006": {
   "edid": "ArgoniaKitTownware_CandleDish",
   "model": "Argonia/Townware/CandleDish.nif",
   "bounds": [
@@ -18828,7 +18828,7 @@
   "kit": "CandleDish",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03DF": {
+ "ArgoniaOwn.esp:0F0007": {
   "edid": "ArgoniaKitTownware_ClayBowl",
   "model": "Argonia/Townware/ClayBowl.nif",
   "bounds": [
@@ -18847,7 +18847,7 @@
   "kit": "ClayBowl",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03E0": {
+ "ArgoniaOwn.esp:0F0008": {
   "edid": "ArgoniaKitTownware_ClayCup",
   "model": "Argonia/Townware/ClayCup.nif",
   "bounds": [
@@ -18866,7 +18866,7 @@
   "kit": "ClayCup",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03E1": {
+ "ArgoniaOwn.esp:0F0009": {
   "edid": "ArgoniaKitTownware_ClayJar",
   "model": "Argonia/Townware/ClayJar.nif",
   "bounds": [
@@ -18885,7 +18885,7 @@
   "kit": "ClayJar",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03E2": {
+ "ArgoniaOwn.esp:0F000A": {
   "edid": "ArgoniaKitTownware_ClayJug",
   "model": "Argonia/Townware/ClayJug.nif",
   "bounds": [
@@ -18904,7 +18904,26 @@
   "kit": "ClayJug",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03E3": {
+ "ArgoniaOwn.esp:0F000B": {
+  "edid": "ArgoniaKitTownware_CloakRail",
+  "model": "Argonia/Townware/CloakRail.nif",
+  "bounds": [
+   [
+    -35,
+    -12,
+    12
+   ],
+   [
+    36,
+    1,
+    95
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "CloakRail",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F000C": {
   "edid": "ArgoniaKitTownware_DeepBasket",
   "model": "Argonia/Townware/DeepBasket.nif",
   "bounds": [
@@ -18923,7 +18942,7 @@
   "kit": "DeepBasket",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03E4": {
+ "ArgoniaOwn.esp:0F000D": {
   "edid": "ArgoniaKitTownware_DeepBasketFlour",
   "model": "Argonia/Townware/DeepBasketFlour.nif",
   "bounds": [
@@ -18942,7 +18961,7 @@
   "kit": "DeepBasketFlour",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03E5": {
+ "ArgoniaOwn.esp:0F000E": {
   "edid": "ArgoniaKitTownware_DoughBoard",
   "model": "Argonia/Townware/DoughBoard.nif",
   "bounds": [
@@ -18961,7 +18980,7 @@
   "kit": "DoughBoard",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03E6": {
+ "ArgoniaOwn.esp:0F000F": {
   "edid": "ArgoniaKitTownware_DoughTrough",
   "model": "Argonia/Townware/DoughTrough.nif",
   "bounds": [
@@ -18980,7 +18999,7 @@
   "kit": "DoughTrough",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03E7": {
+ "ArgoniaOwn.esp:0F0010": {
   "edid": "ArgoniaKitTownware_DoughTroughFull",
   "model": "Argonia/Townware/DoughTroughFull.nif",
   "bounds": [
@@ -18999,7 +19018,7 @@
   "kit": "DoughTroughFull",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03E8": {
+ "ArgoniaOwn.esp:0F0011": {
   "edid": "ArgoniaKitTownware_Dresser",
   "model": "Argonia/Townware/Dresser.nif",
   "bounds": [
@@ -19018,7 +19037,7 @@
   "kit": "Dresser",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03E9": {
+ "ArgoniaOwn.esp:0F0012": {
   "edid": "ArgoniaKitTownware_FlourBowl",
   "model": "Argonia/Townware/FlourBowl.nif",
   "bounds": [
@@ -19037,7 +19056,7 @@
   "kit": "FlourBowl",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03EA": {
+ "ArgoniaOwn.esp:0F0013": {
   "edid": "ArgoniaKitTownware_FlourDrift",
   "model": "Argonia/Townware/FlourDrift.nif",
   "bounds": [
@@ -19056,7 +19075,7 @@
   "kit": "FlourDrift",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03EB": {
+ "ArgoniaOwn.esp:0F0014": {
   "edid": "ArgoniaKitTownware_FlourSack",
   "model": "Argonia/Townware/FlourSack.nif",
   "bounds": [
@@ -19075,7 +19094,7 @@
   "kit": "FlourSack",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03EC": {
+ "ArgoniaOwn.esp:0F0015": {
   "edid": "ArgoniaKitTownware_GlazedBottle",
   "model": "Argonia/Townware/GlazedBottle.nif",
   "bounds": [
@@ -19094,7 +19113,7 @@
   "kit": "GlazedBottle",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03ED": {
+ "ArgoniaOwn.esp:0F0016": {
   "edid": "ArgoniaKitTownware_HungBasket",
   "model": "Argonia/Townware/HungBasket.nif",
   "bounds": [
@@ -19113,7 +19132,7 @@
   "kit": "HungBasket",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03EE": {
+ "ArgoniaOwn.esp:0F0017": {
   "edid": "ArgoniaKitTownware_HungLadles",
   "model": "Argonia/Townware/HungLadles.nif",
   "bounds": [
@@ -19132,7 +19151,7 @@
   "kit": "HungLadles",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03EF": {
+ "ArgoniaOwn.esp:0F0018": {
   "edid": "ArgoniaKitTownware_HungLantern",
   "model": "Argonia/Townware/HungLantern.nif",
   "bounds": [
@@ -19151,7 +19170,7 @@
   "kit": "HungLantern",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03F0": {
+ "ArgoniaOwn.esp:0F0019": {
   "edid": "ArgoniaKitTownware_HungPan",
   "model": "Argonia/Townware/HungPan.nif",
   "bounds": [
@@ -19170,7 +19189,7 @@
   "kit": "HungPan",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03F1": {
+ "ArgoniaOwn.esp:0F001A": {
   "edid": "ArgoniaKitTownware_LaidSack",
   "model": "Argonia/Townware/LaidSack.nif",
   "bounds": [
@@ -19189,7 +19208,7 @@
   "kit": "LaidSack",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03F2": {
+ "ArgoniaOwn.esp:0F001B": {
   "edid": "ArgoniaKitTownware_LiddedHamper",
   "model": "Argonia/Townware/LiddedHamper.nif",
   "bounds": [
@@ -19208,7 +19227,7 @@
   "kit": "LiddedHamper",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03F3": {
+ "ArgoniaOwn.esp:0F001C": {
   "edid": "ArgoniaKitTownware_LiddedJar",
   "model": "Argonia/Townware/LiddedJar.nif",
   "bounds": [
@@ -19227,7 +19246,7 @@
   "kit": "LiddedJar",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03F4": {
+ "ArgoniaOwn.esp:0F001D": {
   "edid": "ArgoniaKitTownware_LoafRack",
   "model": "Argonia/Townware/LoafRack.nif",
   "bounds": [
@@ -19246,7 +19265,7 @@
   "kit": "LoafRack",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03F5": {
+ "ArgoniaOwn.esp:0F001E": {
   "edid": "ArgoniaKitTownware_LoafTin",
   "model": "Argonia/Townware/LoafTin.nif",
   "bounds": [
@@ -19265,7 +19284,7 @@
   "kit": "LoafTin",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03F6": {
+ "ArgoniaOwn.esp:0F001F": {
   "edid": "ArgoniaKitTownware_LowCupboard",
   "model": "Argonia/Townware/LowCupboard.nif",
   "bounds": [
@@ -19284,7 +19303,7 @@
   "kit": "LowCupboard",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03F7": {
+ "ArgoniaOwn.esp:0F0020": {
   "edid": "ArgoniaKitTownware_MilkingStool",
   "model": "Argonia/Townware/MilkingStool.nif",
   "bounds": [
@@ -19303,7 +19322,7 @@
   "kit": "MilkingStool",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03F8": {
+ "ArgoniaOwn.esp:0F0021": {
   "edid": "ArgoniaKitTownware_OakBarrel",
   "model": "Argonia/Townware/OakBarrel.nif",
   "bounds": [
@@ -19322,7 +19341,7 @@
   "kit": "OakBarrel",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03F9": {
+ "ArgoniaOwn.esp:0F0022": {
   "edid": "ArgoniaKitTownware_OakBarrelStore",
   "model": "Argonia/Townware/OakBarrel.nif",
   "bounds": [
@@ -19343,7 +19362,47 @@
   "copy": "Skyrim.esm:000845",
   "name": "Barrel"
  },
- "ArgoniaOwn.esp:0E03FA": {
+ "ArgoniaOwn.esp:0F0023": {
+  "edid": "ArgoniaKitTownware_OakChest",
+  "model": "Argonia/Townware/OakChest.nif",
+  "bounds": [
+   [
+    -39,
+    -22,
+    -1
+   ],
+   [
+    39,
+    21,
+    44
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "OakChest",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0024": {
+  "edid": "ArgoniaKitTownware_OakChestStore",
+  "model": "Argonia/Townware/OakChest.nif",
+  "bounds": [
+   [
+    -39,
+    -22,
+    -1
+   ],
+   [
+    39,
+    21,
+    44
+   ]
+  ],
+  "sig": "CONT",
+  "kit": "OakChestStore",
+  "namespace": "townware",
+  "copy": "Skyrim.esm:09AF19",
+  "name": "Chest"
+ },
+ "ArgoniaOwn.esp:0F0025": {
   "edid": "ArgoniaKitTownware_OakPail",
   "model": "Argonia/Townware/OakPail.nif",
   "bounds": [
@@ -19362,7 +19421,7 @@
   "kit": "OakPail",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03FB": {
+ "ArgoniaOwn.esp:0F0026": {
   "edid": "ArgoniaKitTownware_OpenCrate",
   "model": "Argonia/Townware/OpenCrate.nif",
   "bounds": [
@@ -19381,7 +19440,7 @@
   "kit": "OpenCrate",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03FC": {
+ "ArgoniaOwn.esp:0F0027": {
   "edid": "ArgoniaKitTownware_PatchedCoverlet",
   "model": "Argonia/Townware/PatchedCoverlet.nif",
   "bounds": [
@@ -19400,7 +19459,28 @@
   "kit": "PatchedCoverlet",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03FD": {
+ "ArgoniaOwn.esp:0F0028": {
+  "edid": "ArgoniaKitTownware_ReedPallet",
+  "model": "Argonia/Townware/ReedPallet.nif",
+  "bounds": [
+   [
+    -30,
+    -70,
+    -1
+   ],
+   [
+    30,
+    71,
+    62
+   ]
+  ],
+  "sig": "FURN",
+  "kit": "ReedPallet",
+  "namespace": "townware",
+  "copy": "Skyrim.esm:030091",
+  "name": "Bed"
+ },
+ "ArgoniaOwn.esp:0F0029": {
   "edid": "ArgoniaKitTownware_RollingPin",
   "model": "Argonia/Townware/RollingPin.nif",
   "bounds": [
@@ -19419,7 +19499,26 @@
   "kit": "RollingPin",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03FE": {
+ "ArgoniaOwn.esp:0F002A": {
+  "edid": "ArgoniaKitTownware_RopeCoil",
+  "model": "Argonia/Townware/RopeCoil.nif",
+  "bounds": [
+   [
+    -16,
+    -16,
+    -1
+   ],
+   [
+    18,
+    16,
+    10
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "RopeCoil",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F002B": {
   "edid": "ArgoniaKitTownware_RoundBasket",
   "model": "Argonia/Townware/RoundBasket.nif",
   "bounds": [
@@ -19438,7 +19537,7 @@
   "kit": "RoundBasket",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E03FF": {
+ "ArgoniaOwn.esp:0F002C": {
   "edid": "ArgoniaKitTownware_RushChair",
   "model": "Argonia/Townware/RushChair.nif",
   "bounds": [
@@ -19459,7 +19558,7 @@
   "copy": "Skyrim.esm:02EC1C",
   "name": "Chair"
  },
- "ArgoniaOwn.esp:0E0400": {
+ "ArgoniaOwn.esp:0F002D": {
   "edid": "ArgoniaKitTownware_RushRug",
   "model": "Argonia/Townware/RushRug.nif",
   "bounds": [
@@ -19478,7 +19577,7 @@
   "kit": "RushRug",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E0401": {
+ "ArgoniaOwn.esp:0F002E": {
   "edid": "ArgoniaKitTownware_Scoop",
   "model": "Argonia/Townware/Scoop.nif",
   "bounds": [
@@ -19497,7 +19596,7 @@
   "kit": "Scoop",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E0402": {
+ "ArgoniaOwn.esp:0F002F": {
   "edid": "ArgoniaKitTownware_SmallTable",
   "model": "Argonia/Townware/SmallTable.nif",
   "bounds": [
@@ -19516,7 +19615,7 @@
   "kit": "SmallTable",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E0403": {
+ "ArgoniaOwn.esp:0F0030": {
   "edid": "ArgoniaKitTownware_SplitLogs",
   "model": "Argonia/Townware/SplitLogs.nif",
   "bounds": [
@@ -19535,7 +19634,7 @@
   "kit": "SplitLogs",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E0404": {
+ "ArgoniaOwn.esp:0F0031": {
   "edid": "ArgoniaKitTownware_TiedPot",
   "model": "Argonia/Townware/TiedPot.nif",
   "bounds": [
@@ -19554,7 +19653,7 @@
   "kit": "TiedPot",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E0405": {
+ "ArgoniaOwn.esp:0F0032": {
   "edid": "ArgoniaKitTownware_TiedSack",
   "model": "Argonia/Townware/TiedSack.nif",
   "bounds": [
@@ -19573,7 +19672,7 @@
   "kit": "TiedSack",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E0406": {
+ "ArgoniaOwn.esp:0F0033": {
   "edid": "ArgoniaKitTownware_TiedSackStore",
   "model": "Argonia/Townware/TiedSack.nif",
   "bounds": [
@@ -19594,7 +19693,7 @@
   "copy": "Skyrim.esm:097F54",
   "name": "Large Sack"
  },
- "ArgoniaOwn.esp:0E0407": {
+ "ArgoniaOwn.esp:0F0034": {
   "edid": "ArgoniaKitTownware_WallShelf",
   "model": "Argonia/Townware/WallShelf.nif",
   "bounds": [
@@ -19613,7 +19712,7 @@
   "kit": "WallShelf",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E0408": {
+ "ArgoniaOwn.esp:0F0035": {
   "edid": "ArgoniaKitTownware_WorkTable",
   "model": "Argonia/Townware/WorkTable.nif",
   "bounds": [
@@ -19632,63 +19731,308 @@
   "kit": "WorkTable",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E0409": {
-  "edid": "ArgoniaKitTownware_CloakRail",
-  "model": "Argonia/Townware/CloakRail.nif",
+ "ArgoniaOwn.esp:0F0036": {
+  "edid": "ArgoniaKitTownware_Cord100",
+  "model": "Argonia/Townware/Cord100.nif",
   "bounds": [
    [
-    -35,
-    -12,
-    12
+    -2,
+    -2,
+    0
    ],
    [
-    36,
-    1,
-    95
+    2,
+    2,
+    70
    ]
   ],
   "sig": "STAT",
-  "kit": "CloakRail",
+  "kit": "Cord100",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E040A": {
-  "edid": "ArgoniaKitTownware_OakChest",
-  "model": "Argonia/Townware/OakChest.nif",
+ "ArgoniaOwn.esp:0F0037": {
+  "edid": "ArgoniaKitTownware_Cord125",
+  "model": "Argonia/Townware/Cord125.nif",
   "bounds": [
    [
-    -39,
-    -22,
-    -1
+    -2,
+    -2,
+    0
    ],
    [
-    39,
-    21,
-    46
+    2,
+    2,
+    88
    ]
   ],
   "sig": "STAT",
-  "kit": "OakChest",
+  "kit": "Cord125",
   "namespace": "townware"
  },
- "ArgoniaOwn.esp:0E040B": {
-  "edid": "ArgoniaKitTownware_OakChestStore",
-  "model": "Argonia/Townware/OakChest.nif",
+ "ArgoniaOwn.esp:0F0038": {
+  "edid": "ArgoniaKitTownware_Cord150",
+  "model": "Argonia/Townware/Cord150.nif",
   "bounds": [
    [
-    -39,
-    -22,
-    -1
+    -2,
+    -2,
+    0
    ],
    [
-    39,
-    21,
-    46
+    2,
+    2,
+    106
    ]
   ],
-  "sig": "CONT",
-  "kit": "OakChestStore",
-  "namespace": "townware",
-  "copy": "Skyrim.esm:09AF19",
-  "name": "Chest"
+  "sig": "STAT",
+  "kit": "Cord150",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0039": {
+  "edid": "ArgoniaKitTownware_Cord175",
+  "model": "Argonia/Townware/Cord175.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    123
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord175",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F003A": {
+  "edid": "ArgoniaKitTownware_Cord200",
+  "model": "Argonia/Townware/Cord200.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    140
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord200",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F003B": {
+  "edid": "ArgoniaKitTownware_Cord225",
+  "model": "Argonia/Townware/Cord225.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    158
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord225",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F003C": {
+  "edid": "ArgoniaKitTownware_Cord25",
+  "model": "Argonia/Townware/Cord25.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    18
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord25",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F003D": {
+  "edid": "ArgoniaKitTownware_Cord250",
+  "model": "Argonia/Townware/Cord250.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    176
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord250",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F003E": {
+  "edid": "ArgoniaKitTownware_Cord275",
+  "model": "Argonia/Townware/Cord275.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    193
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord275",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F003F": {
+  "edid": "ArgoniaKitTownware_Cord300",
+  "model": "Argonia/Townware/Cord300.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    210
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord300",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0040": {
+  "edid": "ArgoniaKitTownware_Cord325",
+  "model": "Argonia/Townware/Cord325.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    228
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord325",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0041": {
+  "edid": "ArgoniaKitTownware_Cord350",
+  "model": "Argonia/Townware/Cord350.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    245
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord350",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0042": {
+  "edid": "ArgoniaKitTownware_Cord375",
+  "model": "Argonia/Townware/Cord375.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    263
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord375",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0043": {
+  "edid": "ArgoniaKitTownware_Cord400",
+  "model": "Argonia/Townware/Cord400.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    280
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord400",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0044": {
+  "edid": "ArgoniaKitTownware_Cord50",
+  "model": "Argonia/Townware/Cord50.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    35
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord50",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0045": {
+  "edid": "ArgoniaKitTownware_Cord75",
+  "model": "Argonia/Townware/Cord75.nif",
+  "bounds": [
+   [
+    -2,
+    -2,
+    0
+   ],
+   [
+    2,
+    2,
+    53
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "Cord75",
+  "namespace": "townware"
  }
 }

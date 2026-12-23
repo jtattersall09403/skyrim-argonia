@@ -96,6 +96,8 @@ def seated(data: bytes, markers: list) -> bytes:
 
     from tools.newart.still import _blocks, _join
     head, types, idx, strings, groups, blocks, foot = _blocks(data)
+    if "BSXFlags" not in types:
+        raise SystemExit("ware: a piece a person uses has no solid (f.hit): nobody could point at it, and all would walk through it")
     if b"FRN" not in strings:
         strings.append(b"FRN")
     types.append("BSFurnitureMarkerNode")

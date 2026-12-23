@@ -51,6 +51,24 @@ def person(name: str, p, kind: str = "person", of=None) -> Kept:
                 np.array([RADIUS, RADIUS, (HEIGHT - 0.06) / 2]), of=of)
 
 
+def _ways(m: np.ndarray) -> np.ndarray:
+    """The open floor a person's width passes through, each joined part with its number."""
+    from scipy import ndimage
+    return ndimage.label(ndimage.distance_transform_edt(m) * 0.05 >= RADIUS + 0.03)[0]      # as wide as the kit's mesh asks
+
+
+def _way_at(lab: np.ndarray, c, near: int = 9) -> int:
+    """The part of the open floor at a spot, or the nearest within a step of it; 0 where there is none."""
+    i0, j0 = max(int(c[0]) - near, 0), max(int(c[1]) - near, 0)
+    w = lab[i0:int(c[0]) + near + 1, j0:int(c[1]) + near + 1]
+    at = np.argwhere(w > 0)
+    if not len(at):
+        return 0
+    n = at[np.argmin(((at + [i0, j0] - np.asarray(c)) ** 2).sum(1))]
+    return int(w[n[0], n[1]])
+
+
+
 class Space:
     def __init__(self, scene, survey: Survey | None = None):
         self.scene = scene
@@ -61,6 +79,7 @@ class Space:
         self._buckets()
         self.fab_rays: Rays = self.survey.rays if len(self.fab) else Rays(self.fab)
         self.standing = {p.id: Posed(Body.measure(p.name, p.render), (0, 0, 0), 0.0, p.id) for p in scene.pieces}
+        self._reached = self._ground = None
         self._panes = None
         self.kept: list[Kept] = []
         self.reserves: list[dict] = []
@@ -72,6 +91,7 @@ class Space:
             if fl else np.zeros((0, 3))
         self._floor_tree = cKDTree(self._floor_xyz[:, :2]) if len(self._floor_xyz) else None
         self._people()
+        self.kept.extend(scene.kept)
 
     def _buckets(self, cell: float = 1.0):
         """The fabric's triangles by the metre cells they reach into, so a thing asks only of those near it."""
@@ -347,6 +367,13 @@ class Space:
         pts = pts[pts[:, 2] <= pts[:, 2].min() + 0.5]
         fl = self.heights(pts[:, :2], pts[:, 2], 0.0, 4.0)
         low = np.isfinite(fl) & (pts[:, 2] - fl < HEADWAY)
+        if low.any():       # over ground reached on foot: a beam or a high shelf just under it is no floor
+            at = np.flatnonzero(low)
+            at = at[np.linspace(0, len(at) - 1, min(len(at), 80)).astype(int)]
+            low = np.zeros(len(pts), bool)
+            for i in at:
+                sid = self.survey.floor_at(pts[i, 0], pts[i, 1], fl[i], 0.12)[0]
+                low[i] = sid is not None and self._foot(sid)
         if not low.any():
             return None
         q, fl = pts[low], fl[low]
@@ -361,6 +388,54 @@ class Space:
         if open_.mean() * len(q) < 2:
             return None
         return f"it would hang {float((q[open_][:, 2] - fl[open_]).min()):.2f} m over floor people walk, and a head needs {HEADWAY:.2f} m"
+
+    def _foot(self, sid) -> bool:
+        if self._reached is None:
+            self._reached = {k: s.reached for s in self.survey.surfaces for k in (s.id, id(s))}
+        return bool(self._reached.get(sid if isinstance(sid, str) else id(sid)))
+
+    def shuts_off(self, placed: list, users=()) -> str | None:
+        """The spot a person must reach that these things standing on the floor would shut off from the way in, or
+        None: the open floor is what a person's own width passes through, read from the things' real low points. The
+        kit's walking check proves the finished room; this is asked of each thing as it is put down."""
+        if self._ground is None:
+            self._ground = []
+            spots = {**self.checks, **{"kit:" + q["role"]: q["position"][:3] for q in self.reserves if q["kind"] != "object"}}
+            for s in self.survey.surfaces:
+                if s.kind != "floor" or s.area < 3:
+                    continue
+                org = s.ij.min(0) - 1
+                m = np.zeros(tuple(s.ij.max(0) - org + 2), bool)
+                m[s.ij[:, 0] - org[0], s.ij[:, 1] - org[1]] = s.stood
+                here = {k: np.array(self.survey.cell(v)) - org for k, v in spots.items() if abs(v[2] - s.z) < 0.4}
+                if "arrival" not in here and here:      # an upper floor is come to by its stair, as its spots are joined now
+                    here = dict(sorted(here.items()))
+                g = dict(z=float(s.z), org=org, m=m, spots=here)
+                lab = _ways(m)
+                at = {k: _way_at(lab, c) for k, c in here.items()}
+                start = at.get("arrival") or next((v for v in at.values() if v), 0)
+                g["spots"] = {k: c for k, c in here.items() if start and at[k] == start}
+                self._ground.append(g)
+        for g in self._ground:
+            if not g["spots"]:
+                continue
+            m = g["m"].copy()
+            for p in placed:
+                q = p.points()
+                q = q[(q[:, 2] > g["z"] + 0.08) & (q[:, 2] < g["z"] + 1.0)]
+                if len(q):
+                    c = self.survey.cell(q) - g["org"]
+                    c = c[((c >= 0) & (c < m.shape)).all(1)]
+                    m[c[:, 0], c[:, 1]] = False
+            lab = _ways(m)
+            spots = dict(g["spots"], **{f"where {u.of}'s user stands": np.array(self.survey.cell(u.centre)) - g["org"]
+                                        for u in users if abs(u.centre[2] - u.half[2] - g["z"]) < 0.4})
+            at = {k: _way_at(lab, c) for k, c in spots.items()}
+            start = at.get("arrival") or next((at[k] for k in g["spots"] if at[k]), 0)
+            for k, v in at.items():
+                if v != start or not v:
+                    return k
+        return None
 
     def before_panes(self, pts, into, limit: float = 0.5) -> bool:
         """Whether a window's panes are behind any real part of what these points of its back cover."""

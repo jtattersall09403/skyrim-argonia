@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 KIT_FILE = ROOT / "newworld" / "sources" / "own" / "kit_statics.json"
 KIT_BASE = 0x0E0000          # the kit block of ArgoniaOwn.esp's pseudo keys (pack statics 00C000, banners 00D000)
 KIT_END = 0x0EFFFF
+OWN_BLOCK = {"townware": (0x0F0000, 0x0F0FFF)}     # a kit made beside the towns' has its own, so two lanes never give one key
 PLUGIN = "ArgoniaOwn.esp"
 UNITS = 70.0
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
@@ -44,7 +45,8 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
     bases = json.loads((bases_file or draft / "bases.json").read_text())
     have = load(path)
     by_kit = {(v["namespace"], v["kit"]): k for k, v in have.items()}
-    nxt = max((int(k.split(":")[1], 16) for k in have), default=KIT_BASE - 1) + 1
+    first, last = OWN_BLOCK.get(namespace, (KIT_BASE, KIT_END))
+    nxt = max((n for n in (int(k.split(":")[1], 16) for k in have) if first <= n <= last), default=first - 1) + 1
     for kit_key, b in sorted(bases.items()):
         lo, hi = b["obnd"][:3], b["obnd"][3:]
         row = {"edid": f"ArgoniaKit{namespace.title()}_{kit_key}", "model": b["model"].replace("\\", "/"),
@@ -53,7 +55,7 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
         row.update({f: b[f] for f in ("copy", "name") if b.get(f)})
         k = by_kit.get((namespace, kit_key))
         if k is None:
-            if nxt > KIT_END:
+            if nxt > last:
                 raise SystemExit("the kit block of ArgoniaOwn.esp is full")
             k = f"{PLUGIN}:{nxt:06X}"
             nxt += 1

@@ -75,7 +75,7 @@ def walk(space, ctx, things: dict, taken=()) -> dict:
             for issue in res["own"]:   # which thing makes it: those nearest where it is, taken away one by one
                 if issue not in left or runs >= MOST_RUNS:
                     continue
-                for tid in _nearest(issue, marks, lines, ctx, floor)[:3]:
+                for tid in _nearest(issue, marks, lines, ctx, floor):
                     runs += 1
                     freed = set(res["own"]) - set(run([i for i in floor if i != tid])["issues"])
                     if freed:
