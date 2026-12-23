@@ -10,8 +10,9 @@ You decide what each thing is and why, from the tools' measurements. Everything 
 (`newworld/sources/people/<place_id>.json`); you read it and never rewrite it here.
 The contract (file shapes, tables, what the build and its check do) is `docs/design/place-studio.md`, section Stock.
 Nothing is random and nothing is levelled (decision 0035). Set dressing (food, crockery, cheap clutter, furniture) is authored
-for each household and placed by code (`place-interiors`, The loop); everything significant is authored here. Never write mod record content into a source: ids, counts
-and reasons only. Where this step sits in the work on a place is in the skill `place-system`.
+for each household and placed by code (`place-interiors`, The loop); everything significant is authored here. Every item is a held one, Skyrim's or a mod's, the mods' Argonian
+weapons, armour and goods first where the people are Argonian; none is remodelled (`docs/design/skyrim-asset-methods.md`, when a
+piece is worth making). Never write mod record content into a source: ids, counts and reasons only. Where this step sits in the work on a place is in the skill `place-system`.
 
 ## Inputs
 

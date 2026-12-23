@@ -79,7 +79,10 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    [what goes in a room](../../../docs/design/room-programme.md), The plan, says; the list is saved as `held.md`.
    Each room or outdoor space is read from its own profile (its kind, its users' culture, their wealth), never a
    neighbour's: a castle stair is not dressed from the hamlet's list.
-   The plan's pieces come only from it; a thing nobody holds is a lack, written down, never stood in for.
+   Held or made is settled piece by piece by [when a piece is worth making](../../../docs/design/skyrim-asset-methods.md):
+   loose things are always held ones, the mods' Argonian pieces come first for Argonian people, and a held piece that
+   looks right in the room is used. A piece to be made is written in the plan with the held pieces tried and what the
+   still showed. Any other thing nobody holds is a lack, written down, never stood in for.
 4. **Studies.** `python -m tools.places study <place> in <room> --plan <plan.md> --pieces <held.md> --view <view>`
    for each view that judges the room (the family reference says which), drawn lit (`--lit`, the tool's default) so
    shape reads: one generated image per view of the real

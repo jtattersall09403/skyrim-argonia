@@ -120,8 +120,8 @@ Read the household or the holder (`place-people`): how many sleep or work here a
 trade and whether it is done here or elsewhere (then only what comes home with the worker is here); the wealth
 band; their line of story and any quest that uses the room (`place-story`). A piece is in the
 plan because a named person uses it for a named thing. A piece nobody here would use is left out, however well it
-would fill a corner; a piece we do not hold is left out and written down as a lack, never stood in for by a wrong
-thing.
+would fill a corner; a piece we do not hold is made where [when a piece is worth
+making](skyrim-asset-methods.md) says so, else left out and written down as a lack, never stood in for by a wrong thing.
 
 The culture of a room is decided in this order, and written into the plan with its source. First the building:
 who built it and in what style (a kit's Imperial town house is furnished as an Imperial town house). Then what the

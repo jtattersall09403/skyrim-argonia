@@ -5,6 +5,18 @@ the machine what a Skyrim city costs, by every means Skyrim uses and not by tria
 How a place looks is the owner's bar and is never spent to save cost: a cost change that can be seen in stills from the
 same eye is undone.
 
+**When a piece is worth making** (owner, chat, 2026-12-23: "I'm not saying build everything ourselves, or always use
+owned assets if they exist, I'm saying something smarter in between"). Piece by piece, in this order:
+
+1. A loose thing a player picks up, eats, reads, wields or wears (garlic, a cup, a book, a sword) is the held one,
+   never remodelled.
+2. Where the people are Argonian, the mods' Argonian pieces, weapons and armour come first.
+3. Any other held piece, Skyrim's or a mod's, is used where a still of it in the place already looks right.
+4. A new piece is made for what sets the place's character and looks plainly wrong as held (furniture, fixed
+   fittings), and for what matters to the eye and nobody holds.
+
+Each made piece carries one line: which held pieces were tried, and what the still showed.
+
 A copy stands in the kit repository as `docs/skyrim-asset-methods.md`; this one is the original, and both change together.
 
 Every figure here was read from Skyrim's own files on 2026-12-23 by `tools/kits/budgets.py` (every mesh of

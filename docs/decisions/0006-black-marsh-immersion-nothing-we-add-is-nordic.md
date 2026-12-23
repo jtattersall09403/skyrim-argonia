@@ -28,7 +28,8 @@ its maker put it! The 'no Nordic rule' I ALREADY relaxed ages ago to allow for t
    ([0012](0012-vanilla-skyrim-is-quarantined.md)).
 6. New art and new kits are ours to make and iterate freely (owner, #131, 2026-12-23: "give opus complete freedom to
    develop and iterate new kits as needed"), nothing Nordic in them (point 2), each asset made the way Skyrim makes
-   high quality, high performance assets (`docs/design/skyrim-asset-methods.md`). Music is made with Fal (owner,
+   high quality, high performance assets (`docs/design/skyrim-asset-methods.md`, which also says when a piece is worth
+   making and when the held one is used). Music is made with Fal (owner,
    2026-11-17). The designs he orders (map markers, the main menu, the interface's styling) stay sheets and mock-ups
    until he approves them. The font is Pelagiad.
 

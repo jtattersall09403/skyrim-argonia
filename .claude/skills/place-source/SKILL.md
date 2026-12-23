@@ -26,8 +26,8 @@ for a place the owner allows it for by name; Nenria and Urvyn Farm are allowed.
    the kit build's brief; sections 3 to 8 are not run.
 3. Read what the kits offer for the place's kind (`newworld/places/kits.jsonl`, each module's docstring in
    `kits/blackwood/` and `kits/core/`, the places already built from them). Code and pieces are reused; what the place
-   needs and no kit gives is made, as new pieces or a new kit, by Skyrim's asset methods
-   (`docs/design/skyrim-asset-methods.md`), nothing Nordic in it.
+   needs and no kit gives is a held piece or a made one, as `docs/design/skyrim-asset-methods.md` (when a piece is
+   worth making) decides, a made piece or kit by its methods, nothing Nordic in it.
 4. Write the brief: the form of the place on its ground, its landmark, and its **silhouette**, the outline a player
    sees from each way in, said in one sentence and set against its neighbours, the other places of its culture and
    those built from the same kit; where two would read alike in outline, this one's form changes. The inside is as
