@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: undergrowth (17%), jungle tree (12
 
 Mostly Stone-Sleeper Argonians, with Root-Folk hunters, Warden garrisons and field-owners' crews near Thorn and Dunmer traders on the road. <!-- region_note:arnesian-jungle/people -->
 
-The places here belong to The Warden Marches (4 places, about 87 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (2 places, about 38 people) and The Root-Folk of Helstrom (2 places, about 11 people); 2 places carry no culture in the data. <!-- place:region=arnesian-jungle -->
+The places here belong to The Warden Marches (4 places, about 87 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (2 places, about 56 people) and The Root-Folk of Helstrom (2 places, about 11 people); 2 places carry no culture in the data. <!-- place:region=arnesian-jungle -->
 
 ## Its history, faith, trade and the present
 
@@ -58,7 +58,7 @@ It is to be built from Baan Malur in Journey to Baan Malur.esp (a city: 4979 bui
 
 ### Tsonac
 
-A small city, about 320 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac, whose council of elders and tree-minder rule the city; 31 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tsonac -->
+A small city, about 320 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac, whose council of elders and tree-minder rule the city; 49 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tsonac -->
 
 Tsonac is the one city of the Stone-Sleepers (Tsona-Kaleel), who, unusually among Argonians, build in stone. Like the Xit-Xaht of Shadowfen, they never lost the old craft. Unlike the Xit-Xaht, they never raided for labour. Their Hist sleeps; the Xit-Xaht's tree raved. <!-- place_note:tsonac/overview --> Tsonac is peaceful, dry and proud. Its elders and a tree-minder run it. It is the Stone-Sleepers' one city, and its people watch the road to Thorn. <!-- place_note:tsonac/present --> Masons, carvers, quarrymen, timber-cutters, hunters and raft hands live here with the tree-minder who hears the Hist's dreams and the tree-minder's pupil. Buyers from Thorn lodge by the quay. <!-- place_note:tsonac/people --> Barsaebic Ayleids and Cantemiric Velothi once lived in this country. After the Flu emptied it, the Argonians built over their foundations. The name Tsonac sounds like Tsono-Xuhil, the mad Hist of the Xit-Xaht, which the Xit-Xaht's neighbours put to sleep. The grave-singers say that Tsonac's tree is a sapling of that line and has been asleep since it was planted. <!-- place_note:tsonac/history -->
 

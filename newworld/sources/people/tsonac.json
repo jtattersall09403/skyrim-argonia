@@ -1,0 +1,2475 @@
+{
+ "place_id": "tsonac",
+ "about": "The people of Tsonac, the Stone-Sleepers' stepped stone city, cast from its record and from the rooms the owner's kit built for it (codex-city-kit-builder, build/tsonac-interior and build/tsonac-exterior): each home space is a room of the kit. Bed ids, spots and faces wait for the kit's intake.",
+ "guard_body": "watch",
+ "households": [
+  {
+   "id": "tsonac.household.TreeMindersHall",
+   "home_space": "TreeMindersHall",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.ElderWest",
+   "home_space": "ElderWest",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.ElderEast",
+   "home_space": "ElderEast",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.MasonWest",
+   "home_space": "MasonWest",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.MasonEast",
+   "home_space": "MasonEast",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.GamMeeshHouse",
+   "home_space": "GamMeeshHouse",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.SapSeller",
+   "home_space": "SapSeller",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.CarversHomes",
+   "home_space": "CarversHomes",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.CarversHomes2",
+   "home_space": "CarversHomes",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.MarketHomes",
+   "home_space": "MarketHomes",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.MarketHomes2",
+   "home_space": "MarketHomes",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.CaravanHouse",
+   "home_space": "CaravanHouse",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.CaravanHouse2",
+   "home_space": "CaravanHouse",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.Wheelwright",
+   "home_space": "Wheelwright",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.HuntersHouse",
+   "home_space": "HuntersHouse",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.QuarryHouse",
+   "home_space": "QuarryHouse",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.QuarryBunks",
+   "home_space": "QuarryBunks",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.RaftStore",
+   "home_space": "RaftStore",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.QuayHouse",
+   "home_space": "QuayHouse",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.HighWatch",
+   "home_space": "HighWatch",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.LowWatch",
+   "home_space": "LowWatch",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.DreamLodgings",
+   "home_space": "DreamLodgings",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "tsonac.ZHTH9MTZNNPP9V1372VHBE413T",
+   "name": "Akeeta-Sul",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.TreeMindersHall",
+    "role": "head"
+   },
+   "role": "priest",
+   "trade": "tree-minder of the sleeping Hist; the Sisei-Xul's teacher of Alteration",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She has read the sleeping Hist's dreams for Tsonac since her own teacher was buried under the square. Years ago she sold a few Velothi grave-goods from under the hamlets to a buyer in Thorn without asking what he wanted them for.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/faith",
+      "place_note:tsonac/people",
+      "story/design/quests/lines/house-cardruhn.md"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The tree dreams of water running over stone in the dark. It has dreamed that every night since the mason cut under the mound.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/hooks",
+      "place_note:tsonac/faith"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.B5W8KE1TR6C74P340C05VKYAD1",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Sisei-Xul",
+     "rank": 3
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the dreams have been bad since a mason cut too deep under the mound, so she sits by the tree each morning before she teaches",
+    "attitude": "civil",
+    "cares": "the sleeping Hist and what it dreams; the hatchlings' dreams; keeping the old graves shut",
+    "register": "careful",
+    "why": "the city lives by what she reads, so she weighs what she says",
+    "runner": "one voice among the elders, who decide most things by what she tells them; she thinks they waited too long to stop the digging"
+   }
+  },
+  {
+   "id": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
+   "name": "Tsixa-Neel",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.TreeMindersHall",
+    "role": "lodger"
+   },
+   "role": "spell-trader",
+   "trade": "the tree-minder's pupil, seller of spell tomes",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She came down from Tselan as a hatchling because she dreamed the same dream as its elder on the same night. She copies the hall's stone-spells and sells the tomes at its door.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_give:tsonac/10",
+      "place_note:tselan/faith"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.ZHTH9MTZNNPP9V1372VHBE413T",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Sisei-Xul",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she copies tomes at the hall door all day and is meant to be learning to listen to the tree as well",
+    "attitude": "warm",
+    "cares": "the stone-spells; getting a clean copy; whether she will ever hear the tree as clearly as her teacher does",
+    "register": "plain",
+    "why": "she is young, likes company and has few visitors who want to talk about magic"
+   }
+  },
+  {
+   "id": "tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF",
+   "name": "Xaleeth-Kur",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.ElderWest",
+    "role": "head"
+   },
+   "role": "leader",
+   "trade": "elder of the council, once a timber-cutter",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He felled hardwood on the northern slopes for thirty years until a trunk rolled on his foot, and the cutters sent him to the council to speak for them. He pays the Archwardens' toll on the city's behalf and is polite to the wardens about it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/present",
+      "place_note:tsonac/people",
+      "place_note:tsonac/economy",
+      "culture:sky-blue"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The toll at the Watch has gone up again. I have asked the wardens who ordered it, and each of them tells me to ask another.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "culture:sky-blue"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.ATNDYX78KSBM78EPBVYCDJD21X",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he wants to find out whether the Archwardens raised the toll at the Watch or whether the wardens there raised it for themselves",
+    "attitude": "civil",
+    "cares": "the timber trade; the toll on the Thorn track; peace between the mason families",
+    "register": "careful",
+    "why": "he speaks for the council to strangers, and anything he says may be repeated in Thorn",
+    "runner": "one of the three elders: he thinks the council is slow and that slow is right for a city that builds in stone"
+   }
+  },
+  {
+   "id": "tsonac.9E0FQW84AYYB33MVS32X7GA59B",
+   "name": "Nindu-Sei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.ElderWest",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "weaver of door mats, partner of an elder",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She weaves the thick mats that Tsonac's houses hang across their doorways. She met the elder when he came to buy one and bought four.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/look",
+      "place_note:tsonac/people",
+      "culture:sky-blue"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF",
+     "kind": "partner-of"
+    },
+    {
+     "to": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "petitioners keep coming to her yard instead of the Xanmeer, and she feeds them whether or not they have a case",
+    "attitude": "warm",
+    "cares": "her weaving; who has fallen out with whom; feeding people properly",
+    "register": "plain",
+    "why": "half the city sits in her yard sooner or later",
+    "runner": "fond and impatient: the elders argue all morning and then her partner argues it again at supper"
+   }
+  },
+  {
+   "id": "tsonac.ATNDYX78KSBM78EPBVYCDJD21X",
+   "name": "Oxu-Meela",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.ElderEast",
+    "role": "head"
+   },
+   "role": "leader",
+   "trade": "elder of the council, judge of petitions and holder of the stolen-goods chest",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She has judged Tsonac's quarrels for nineteen years, and people from the hamlets walk two days to have her hear a case. Stolen goods that are found in the city are locked in her house until their owner comes for them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/dangers",
+      "place_note:tsonac/present",
+      "story/lore/topics/labour-and-bondage.md"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The two mason families are both to bring me their marks for the north seam. I will go up and look at the stone myself before I rule.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.YNPEJ526S150ANBRVB55AZ5776",
+     "kind": "kin-of"
+    },
+    {
+     "to": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "two mason families both want her to rule on the seam under the north quarry, and whichever way she rules the losers will stop speaking to her",
+    "attitude": "civil",
+    "cares": "a fair hearing; getting quarrels finished with; her granddaughter",
+    "register": "official",
+    "why": "she judges cases and is used to being listened to",
+    "runner": "one of the three elders: she believes the council should decide less and listen longer"
+   }
+  },
+  {
+   "id": "tsonac.YNPEJ526S150ANBRVB55AZ5776",
+   "name": "Tikka-Lo",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.ElderEast",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "an elder's granddaughter",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She lives with her grandmother because her parents work the stone at Ysan and come home between loads. She tells the tree-minder her dreams every morning and has started making some of them up.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/faith",
+      "place_note:ysan/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.ATNDYX78KSBM78EPBVYCDJD21X",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "she has told the tree-minder a dream she invented, and now the elders are discussing it",
+    "attitude": "warm",
+    "cares": "her dreams; the steps of the Xanmeer; when her parents will be back",
+    "register": "plain",
+    "why": "she is a child who is always listened to"
+   }
+  },
+  {
+   "id": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+   "name": "Tzalak-Ru",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.MasonWest",
+    "role": "head"
+   },
+   "role": "leader",
+   "trade": "elder of the council and master mason",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He laid the top course of the quay stair when he was twenty and still inspects it every morning. His grandfather's chisel hung over his bench until his grandson lost it, and nobody has yet told him that.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/hooks",
+      "place_note:tsonac/look",
+      "place_note:kaochalit/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.GZY2NFJK3852S7S59MMNSPTYGR",
+     "kind": "kin-of"
+    },
+    {
+     "to": "tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has noticed that the peg over his bench is empty and is waiting to be told why",
+    "attitude": "curt",
+    "cares": "sound stone and square corners; his family's claim to the north seam; his grandfather's chisel",
+    "register": "plain",
+    "why": "he has a quarrel in front of the council and a family that is hiding something from him",
+    "runner": "one of the three elders, though he steps outside when the seam is discussed because his own family claims it"
+   }
+  },
+  {
+   "id": "tsonac.GZY2NFJK3852S7S59MMNSPTYGR",
+   "name": "Hleetz",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.MasonWest",
+    "role": "grown child"
+   },
+   "role": "resident",
+   "trade": "mason",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He took his great-great-grandfather's chisel to Kaochalit to try it on Velothi stone and left it in the cellars when something moved down there. He has told his grandfather that it is being sharpened.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/hooks",
+      "place_note:kaochalit/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+     "kind": "kin-of"
+    },
+    {
+     "to": "tsonac.X2EAHP635K6YF2C6YE2JKB38JW",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he needs the chisel back from the cellars at Kaochalit before his grandfather asks about it again",
+    "attitude": "civil",
+    "cares": "cutting stone; the lost chisel; not going back into those cellars himself",
+    "register": "plain",
+    "why": "he has a secret he is bad at hiding, and an outsider might help him"
+   }
+  },
+  {
+   "id": "tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N",
+   "name": "Skeel-Ixta",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.MasonEast",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "master mason, dresser of temple stone",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She cut the new footings under the mound and went a course deeper than she was told to, because the stone there was the best she had ever seen. The whole city says her cut gave the Hist bad dreams.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/hooks",
+      "place_note:tsonac/faith",
+      "newworld/sources/magic/magic.json"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "I cut one course too deep under the mound and broke through into an old foundation. Something down there was moving about, so I put a slab over the hole.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/hooks",
+      "newworld/sources/magic/magic.json"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.X2EAHP635K6YF2C6YE2JKB38JW",
+     "kind": "sibling-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "neighbours cross the lane to avoid her, and she has fenced off the cut and will not let her brother near it",
+    "attitude": "curt",
+    "cares": "good stone; her family's claim to the north seam; what she saw when the old foundation broke open",
+    "register": "plain",
+    "why": "the city blames her, and she half agrees with it",
+    "runner": "bitter: the elders asked for deep footings, got them and then blamed her"
+   }
+  },
+  {
+   "id": "tsonac.X2EAHP635K6YF2C6YE2JKB38JW",
+   "name": "Ruxan-Tel",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.MasonEast",
+    "role": "sibling"
+   },
+   "role": "resident",
+   "trade": "mason, seller of cut blocks",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He sells his sister's dressed blocks from the front room and sets the prices, which the buyers from Thorn call robbery. He found the north seam first and scratched his mark on it, but rain washed the mark off.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/hooks",
+      "place_note:tsonac/economy",
+      "place_note:ysan/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.GZY2NFJK3852S7S59MMNSPTYGR",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he wants an outsider to say that they saw his mark on the north seam",
+    "attitude": "civil",
+    "cares": "what a block will sell for; the north seam; his sister's good name",
+    "register": "salesman",
+    "why": "he sells stone to strangers for a living"
+   }
+  },
+  {
+   "id": "tsonac.B5W8KE1TR6C74P340C05VKYAD1",
+   "name": "Gam-Meesh",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.GamMeeshHouse",
+    "role": "head"
+   },
+   "role": "smith",
+   "trade": "mason-smith; teacher of Smithing to the Sisei-Xul",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He forges the iron that Tsonac's masons cut stone with and shoes grave-spikes for the Sisei-Xul. His brother went to Thorn to work off a debt in the saltrice fields and died there.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_give:tsonac/12",
+      "story/design/quests/36-cast-roster.md",
+      "story/lore/topics/labour-and-bondage.md"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "His brother's daughter has lived with him since the brother died, and he is teaching her the forge.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_give:tsonac/12",
+      "story/design/quests/36-cast-roster.md",
+      "story/lore/topics/labour-and-bondage.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.ZHTH9MTZNNPP9V1372VHBE413T",
+     "kind": "friend-of"
+    },
+    {
+     "to": "tsonac.0AWN2JMNYJ4HQC0AWSEFYWEXA0",
+     "kind": "kin-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Sisei-Xul",
+     "rank": 2
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the iron he buys comes from Thorn, and he hates every bar of it",
+    "attitude": "civil",
+    "cares": "iron that stays sharp on hard stone; his brother; teaching people who will practise",
+    "register": "brisk",
+    "why": "he has a forge to run and answers questions over his shoulder",
+    "runner": "content with the elders: they never sent a debtor to Thorn, and it was a Thorn family that took his brother"
+   }
+  },
+  {
+   "id": "tsonac.0AWN2JMNYJ4HQC0AWSEFYWEXA0",
+   "name": "Ilxa-Mei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.GamMeeshHouse",
+    "role": "kin"
+   },
+   "role": "resident",
+   "trade": "smith's apprentice",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her father died in Thorn's saltrice fields before she could walk, and her uncle brought her home on a stone cart. She works the bellows and sharpens the masons' chisels.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "story/lore/topics/labour-and-bondage.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.B5W8KE1TR6C74P340C05VKYAD1",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "young",
+   "age_band_why": "the backstory makes them young",
+   "personality": {
+    "situation": "she wants to forge something from start to finish and has only been trusted with nails",
+    "attitude": "warm",
+    "cares": "the forge; making her first blade; what her father was like",
+    "register": "plain",
+    "why": "she is young and pleased to be asked anything"
+   }
+  },
+  {
+   "id": "tsonac.8VW6RY8JP04HHA294374GGPDRK",
+   "name": "Meekta-Xol",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.SapSeller",
+    "role": "head"
+   },
+   "role": "apothecary",
+   "trade": "sap-seller and apothecary",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She taps the resin trees on the lower slopes and never the Hist itself, which she says to every buyer from outside before they can ask. Her cough syrup is known in every hamlet between here and Ayiin.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/faith",
+      "place_give:tsonac/8",
+      "place_note:ayiin/faith"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y",
+     "kind": "partner-of"
+    },
+    {
+     "to": "tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "three buyers this month have asked her for sap from the sleeping Hist, and one of them would not take no for an answer",
+    "attitude": "civil",
+    "cares": "her resins and what each is good for; keeping outsiders away from the tree",
+    "register": "careful",
+    "why": "people often ask her for the one thing she will not sell",
+    "runner": "she trusts the elders to run the watch and the tree-minder to run everything else"
+   }
+  },
+  {
+   "id": "tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y",
+   "name": "Huzt-Nakal",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.SapSeller",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "potter and resin-boiler",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He makes the small lidded pots that his partner sells her resin in. He came from Aroxhu, where the clay is better, and says so.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:aroxhu/economy",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.8VW6RY8JP04HHA294374GGPDRK",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "his last firing cracked and he blames the local clay",
+    "attitude": "warm",
+    "cares": "clay and glazes; his partner; the food at Aroxhu",
+    "register": "plain",
+    "why": "he is an incomer who has been here twenty years and still compares everything with home"
+   }
+  },
+  {
+   "id": "tsonac.RY7PA4QF2DKPQC15BBECN877EN",
+   "name": "Tuxa-Leel",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.CarversHomes",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "stone-carver and trader in the carvers' yard",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She carves the amulets of the sleeping tree that people of Tsonac wear when they leave home. The yard has been her family's since the terraces were built, and she sells her kin's work along with her own.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people",
+      "place_give:tsonac/1",
+      "place_note:ysan/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.124CWKGV5XB1GBJ1SP6NVHVKRF",
+     "kind": "partner-of"
+    },
+    {
+     "to": "tsonac.GW0RC6GTASP1932D9W0RJMHN46",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "a Thorn buyer has ordered forty amulets and wants them without the tree on them",
+    "attitude": "civil",
+    "cares": "her carving; fair pay for hand work; her brother-in-law and his lost cart",
+    "register": "salesman",
+    "why": "she trades all day with people from the road and the river",
+    "runner": "proud: her aunt was an elder, and she expects to be asked herself one day"
+   }
+  },
+  {
+   "id": "tsonac.124CWKGV5XB1GBJ1SP6NVHVKRF",
+   "name": "Nodeex",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.CarversHomes",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "carver of lintels and door faces",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He carves the faces over Tsonac's doors, each one from the person who first lived in the house. He carved a load of lintels at Ysan for a client in Thorn that vanished between the quay and the jetty.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/look",
+      "place_note:ysan/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.RY7PA4QF2DKPQC15BBECN877EN",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he is carving the lost lintels a second time and will not be paid for the first set",
+    "attitude": "civil",
+    "cares": "faces and how to cut them; the missing lintels",
+    "register": "plain",
+    "why": "he works with his head down and talks while he carves"
+   }
+  },
+  {
+   "id": "tsonac.GW0RC6GTASP1932D9W0RJMHN46",
+   "name": "Zalaan",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.CarversHomes2",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "stone-carver",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He was taking a load of carved lamps to Thorn when a giant snake killed his ox a mile up the track from the Watch. He ran, and the cart is still standing there.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-23-m64/hooks",
+      "place_note:tsonac/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "My cart is still on the Thorn track with the ox dead in front of it. The snake that killed it was as long as this lane.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-23-m64/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.RY7PA4QF2DKPQC15BBECN877EN",
+     "kind": "owes"
+    },
+    {
+     "to": "tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329",
+     "kind": "parent-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "his season's work is sitting in an abandoned cart, and he is too frightened to go back for it",
+    "attitude": "warm",
+    "cares": "his cart and what is in it; snakes; paying back what he borrowed for the ox",
+    "register": "plain",
+    "why": "he will tell anyone who might be going that way"
+   }
+  },
+  {
+   "id": "tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329",
+   "name": "Iskeel-Va",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.CarversHomes2",
+    "role": "grown child"
+   },
+   "role": "resident",
+   "trade": "polisher of amulets",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She polishes the family's amulets with wet sand and can tell which cutter made each one. She wants to go down the river to Thorn and has not told her father.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.GW0RC6GTASP1932D9W0RJMHN46",
+     "kind": "kin-of"
+    },
+    {
+     "to": "tsonac.9AAAF05JP02BAF8SKNX52H16WJ",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "young",
+   "age_band_why": "the backstory makes them young",
+   "personality": {
+    "situation": "she is saving for the raft fare to Thorn",
+    "attitude": "warm",
+    "cares": "polishing; what Thorn is like; money of her own",
+    "register": "brisk",
+    "why": "she is quick, bored and curious about anyone from outside"
+   }
+  },
+  {
+   "id": "tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3",
+   "name": "Veelah-Mai",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.MarketHomes",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "fruit seller of the arcade",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She sells the melons and jungle fruit that the hamlets bring down each morning. She buys everything they bring, even the bruised fruit, because her mother did.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people",
+      "region:arnesian-jungle"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "She and the cloth seller mind each other's stalls.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people",
+      "region:arnesian-jungle"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.WNX1GBYXT093KF3JK72HTQPYD5",
+     "kind": "parent-of"
+    },
+    {
+     "to": "tsonac.X23N13JSSCWTJBXFF69MF81ZJC",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the raft was late with the saltrice, so she is selling fruit to people who wanted grain",
+    "attitude": "warm",
+    "cares": "ripe fruit; the hamlet growers; her son",
+    "register": "plain",
+    "why": "she greets everyone who walks past the arcade"
+   }
+  },
+  {
+   "id": "tsonac.WNX1GBYXT093KF3JK72HTQPYD5",
+   "name": "Jootl",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.MarketHomes",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "the fruit seller's son",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He carries fruit up to the terraces for a coin a basket. He knows which doors tip and which do not.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "he has dropped a basket of melons down the quay stair and is hiding from his mother",
+    "attitude": "civil",
+    "cares": "baskets; which houses pay; the raft",
+    "register": "brisk",
+    "why": "he is always on his way somewhere"
+   }
+  },
+  {
+   "id": "tsonac.X23N13JSSCWTJBXFF69MF81ZJC",
+   "name": "Peexu-Rai",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.MarketHomes2",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "seller of cloth and tools at the market",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He buys cloth and iron tools off the Thorn raft and sells them on to the hamlets, Tselan most of all. He has never been to Thorn and does not intend to go.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tselan/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3",
+     "kind": "friend-of"
+    },
+    {
+     "to": "tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the toll at the Watch has put a coin on every bolt, and Tselan's buyers think he has pocketed it",
+    "attitude": "civil",
+    "cares": "prices; good cloth; people who say he is cheating them",
+    "register": "salesman",
+    "why": "he sells, and lately he defends his prices",
+    "runner": "he wants the elders to refuse the toll outright and says so to anyone at his stall"
+   }
+  },
+  {
+   "id": "tsonac.3TRG2SYGEV16114WN2X99SBBMA",
+   "name": "Drexal-Tei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.CaravanHouse",
+    "role": "head"
+   },
+   "role": "carter",
+   "trade": "owner of the stone caravan",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She and her partner run the only caravan that takes Tsonac's stone out by road. The Sarpa of Hanaxi Roost killed three of her guards in the spring and hung the bodies from feathered poles.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tribal-camp-12-m71/hooks",
+      "place_note:tsonac/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Three of my guards are still hanging from the Sarpa's poles below Hanaxi Roost. I will pay whoever cuts them down and brings them back.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tribal-camp-12-m71/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.MV8RVX63EAJZQK0E5QBN24KG4M",
+     "kind": "partner-of"
+    },
+    {
+     "to": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+     "kind": "owes"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has stopped the caravan until somebody brings the three bodies home",
+    "attitude": "civil",
+    "cares": "the three dead guards; getting the road open again; her carts",
+    "register": "careful",
+    "why": "she blames herself and chooses her words around the widow",
+    "runner": "angry: she asked the elders for a second pair of watchmen on the road a month before the raid"
+   }
+  },
+  {
+   "id": "tsonac.MV8RVX63EAJZQK0E5QBN24KG4M",
+   "name": "Goh-Tzamei",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.CaravanHouse",
+    "role": "partner"
+   },
+   "role": "carter",
+   "trade": "owner of the stone caravan; ox-driver",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He drove the lead cart on the day of the raid and got the oxen away while the guards fought. He has not been able to sleep since then.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tribal-camp-12-m71/hooks",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.3TRG2SYGEV16114WN2X99SBBMA",
+     "kind": "partner-of"
+    },
+    {
+     "to": "tsonac.43FFC932HENKVMTST38GER96P0",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he feeds oxen that have nowhere to go and goes over the raid again and again",
+    "attitude": "curt",
+    "cares": "his oxen; the raid; a way to Thorn that avoids both the Sarpa and the toll",
+    "register": "plain",
+    "why": "he does not want to talk about it, and it is all he thinks about"
+   }
+  },
+  {
+   "id": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+   "name": "Seetha-Lu",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.CaravanHouse2",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "cook of the market, a dead guard's widow",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her partner was one of the three caravan guards the Sarpa killed. The caravan owners gave her a room, and she cooks the midday meal at Cook Row for people who used to buy from him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tribal-camp-12-m71/hooks",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.XN93223SBNEH2SMW4NG6BZDTW7",
+     "kind": "parent-of"
+    },
+    {
+     "to": "tsonac.3TRG2SYGEV16114WN2X99SBBMA",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she cannot bury her partner until his body comes home, so she has not mourned him yet",
+    "attitude": "civil",
+    "cares": "her daughter; cooking; having her partner back to bury",
+    "register": "plain",
+    "why": "she is tired and kind, and has stopped pretending to be well"
+   }
+  },
+  {
+   "id": "tsonac.XN93223SBNEH2SMW4NG6BZDTW7",
+   "name": "Meen-Ka",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.CaravanHouse2",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "a dead caravan guard's daughter",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She was told that her father was away with the caravan until a boy at the market told her the truth. She waits by the cart pass in the evenings anyway.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tribal-camp-12-m71/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+     "kind": "kin-of"
+    },
+    {
+     "to": "tsonac.WNX1GBYXT093KF3JK72HTQPYD5",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "she is teaching herself to throw a spear with a fence stake",
+    "attitude": "civil",
+    "cares": "her father; spears; the oxen",
+    "register": "plain",
+    "why": "she is a quiet child whom adults talk over"
+   }
+  },
+  {
+   "id": "tsonac.43FFC932HENKVMTST38GER96P0",
+   "name": "Bol-Teeth",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.Wheelwright",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "wheelwright",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He builds broad wheels for stone carts from hardwood that he picks out himself at the timber landing. With the caravan stopped he has made nine wheels that nobody needs.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people",
+      "place_note:tribal-camp-12-m71/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.MV8RVX63EAJZQK0E5QBN24KG4M",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he goes on making wheels because he does not know what else to do with his days",
+    "attitude": "warm",
+    "cares": "hardwood; wheels that last; the caravan going out again",
+    "register": "plain",
+    "why": "he is lonely since the carts stopped and glad of a visitor"
+   }
+  },
+  {
+   "id": "tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ",
+   "name": "Ajum-Wei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.HuntersHouse",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "leader of the hunters",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She hunts the uplands for hides and meat, and it was she who found the feather poles while tracking a boar. She came back without the bodies because there were eleven Sarpa and one of her.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tribal-camp-12-m71/hooks",
+      "place_note:tsonac/economy",
+      "region:arnesian-jungle"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.K46QHX3HH2KB3P46H91BPPM0BA",
+     "kind": "sibling-of"
+    },
+    {
+     "to": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she knows the safest way up to Hanaxi Roost and nobody has the nerve to go with her",
+    "attitude": "curt",
+    "cares": "tracks and hides; the Sarpa; the caravan guards she left there",
+    "register": "brisk",
+    "why": "she would sooner be out in the trees than talking",
+    "runner": "she thinks the elders look at the road and forget the jungle on both sides of it"
+   }
+  },
+  {
+   "id": "tsonac.K46QHX3HH2KB3P46H91BPPM0BA",
+   "name": "Tee-Zahkul",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.HuntersHouse",
+    "role": "sibling"
+   },
+   "role": "resident",
+   "trade": "hunter and hide-scraper",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He scrapes and stretches the hides that his sister brings in. A boar opened his leg two seasons ago, so he walks no farther than the smokehouse.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ",
+     "kind": "sibling-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the smell of the hides has got into the neighbour's washing again",
+    "attitude": "warm",
+    "cares": "hides and how to cure them; his bad leg; his sister coming home",
+    "register": "plain",
+    "why": "he is at the racks all day and talks to whoever stops"
+   }
+  },
+  {
+   "id": "tsonac.YN13YE4XQZPFV0C9637ZYPYPCW",
+   "name": "Nal-Ushei",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.HuntersHouse",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "hunter and snarer",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He was born at Guxal and left after a quarrel with its headwoman. He traps small game close to the terraces and sells the meat at Cook Row.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:guxal/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he hears that Guxal has a clutch of eggs that will not hatch, and he wants to ask after it without going himself",
+    "attitude": "civil",
+    "cares": "snares; news from Guxal; the headwoman who sent him away",
+    "register": "plain",
+    "why": "he is homesick and too proud to admit it"
+   }
+  },
+  {
+   "id": "tsonac.PFCNJG3T8WWS4BHEMRTR3HFN89",
+   "name": "Kosh-Ameel",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuarryHouse",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "foreman of the Kaochalit quarry crew",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He leads the crew that takes dressed stone from the outer wall of Kaochalit, two days in three. He makes them stop work an hour before dark and will not say what he saw there.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:kaochalit/economy",
+      "place_note:kaochalit/present"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "We hear knocking behind the wall at Kaochalit now, on the side where nobody is working.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:kaochalit/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "his crew want more pay for working near the tombs and he agrees with them",
+    "attitude": "civil",
+    "cares": "his crew; ready-cut stone; being away from the wall by dark",
+    "register": "brisk",
+    "why": "he is used to giving orders over the noise of hammers",
+    "runner": "he does what the elders ask and wishes one of them would come and look at the wall"
+   }
+  },
+  {
+   "id": "tsonac.GSJWHZW32PVHR756HW8AZQVQBD",
+   "name": "Weixul",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuarryHouse",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "quarrywoman, wedge-setter",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She sets the wedges that split a block and can hear from the note when one is about to go. She is deaf in one ear, so stand on her left.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.9AAAF05JP02BAF8SKNX52H16WJ",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she won four days' pay from the porters at dice and they want it back",
+    "attitude": "warm",
+    "cares": "splitting stone; dice; her good ear",
+    "register": "plain",
+    "why": "she likes jokes and a crowd"
+   }
+  },
+  {
+   "id": "tsonac.MWCHVDNTBT8TKY5Y8YRMW5Q5DR",
+   "name": "Dathul",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuarryHouse",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "quarryman",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He came to Tsonac from Xanuc Diggings on a raft of cut stone and stayed because the houses here were dry. He still sends half his pay upriver.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-16-m69/economy",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the next stone raft from the Diggings is overdue and his brother is on it",
+    "attitude": "civil",
+    "cares": "the rafts from the Diggings; his brother; dry bedding",
+    "register": "plain",
+    "why": "he is steady and says what he means"
+   }
+  },
+  {
+   "id": "tsonac.SB84V0KW0G5SBNYM1B3SMTRP57",
+   "name": "Ixtee-Zar",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuarryHouse",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "quarryman and finder of old carvings",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He copies the old Velothi letters he finds on the stone at Kaochalit before the crew cuts them away. The copies are under his bed, and he cannot read a word of them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:kaochalit/economy",
+      "place_note:tsonac/history"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he wants somebody who can read Velothi to look at one of his copies",
+    "attitude": "civil",
+    "cares": "old letters; the people who lived here before; his copies",
+    "register": "careful",
+    "why": "he is shy about it because the crew laughs at him"
+   }
+  },
+  {
+   "id": "tsonac.9AAAF05JP02BAF8SKNX52H16WJ",
+   "name": "Rexu",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuarryBunks",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "stone porter on the quay stair",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He carries blocks down the quay stair with a strap across his forehead and has never dropped one. He taught the other porters to walk in step.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "his crew is short of a back since one of them went to Ysan for better pay",
+    "attitude": "warm",
+    "cares": "the stair; his crew; losing at dice",
+    "register": "plain",
+    "why": "he is cheerful and strong, and stops to breathe at every landing"
+   }
+  },
+  {
+   "id": "tsonac.YZGFSW6SN2VKJNTY6GT9B832NN",
+   "name": "Shuvi-Tak",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuarryBunks",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "stone porter",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He was sentenced to thirty days of carrying for a mason whose arm he broke in a fight. The thirty days ended two years ago and he found that he liked the work.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/dangers",
+      "story/lore/topics/labour-and-bondage.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "people sometimes ask if he is still working off his days, and he is tired of it",
+    "attitude": "civil",
+    "cares": "a fair fight; the stair; being treated as a free man",
+    "register": "plain",
+    "why": "he has done his days and wants that respected",
+    "runner": "grateful: the elders gave him thirty days when the mason asked for ninety"
+   }
+  },
+  {
+   "id": "tsonac.0HWSQR121JT2BWPDV7CW3BSS8S",
+   "name": "Neem-Ota",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuarryBunks",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "stone porter and rigger",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She ties the blocks for the rafts, and the raft-master will not cast off until she has checked the ropes. She learned knots from her mother, who fished at Oxayo.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:oxayo/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Somebody cut one of the raft's ropes half through in the night. If I had not tied over it, we would have lost the stone and the passengers.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has found a rope that somebody cut half through and is asking who was on the quay that night",
+    "attitude": "civil",
+    "cares": "ropes and knots; the raft; the cut rope",
+    "register": "careful",
+    "why": "she thinks someone meant the raft to lose its load"
+   }
+  },
+  {
+   "id": "tsonac.Q338BJN7JA3BZH077RRNXVEJ05",
+   "name": "Okeezh",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuarryBunks",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "timber-cutter",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He cuts hardwood up the slope and floats it down to the quay. He sleeps with the porters because the cutters' camp has fleas.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the elders have closed the north slope to felling until the young trees grow back, so he is short of work",
+    "attitude": "civil",
+    "cares": "trees worth cutting; fleas; where he will cut next",
+    "register": "plain",
+    "why": "he is a working man with time on his claws",
+    "runner": "annoyed: the elders shut the north slope, and he eats less because of it"
+   }
+  },
+  {
+   "id": "tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J",
+   "name": "Wuleen",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuarryBunks",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "lime-burner, new to the city",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She burned lime at Ysan until the smoke hurt her chest, and Tsonac's potter found her a bunk. She now boils resin and sweeps the kiln for him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ysan/economy",
+      "place_note:tsonac/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y",
+     "kind": "works-for"
+    },
+    {
+     "to": "tsonac.8VW6RY8JP04HHA294374GGPDRK",
+     "kind": "owes"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "her cough is better, and she has begun to wonder whether to go back",
+    "attitude": "civil",
+    "cares": "clean air; her lungs; what they are saying at Ysan",
+    "register": "plain",
+    "why": "she is new here and grateful for a civil word"
+   }
+  },
+  {
+   "id": "tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y",
+   "name": "Meesh-Ralai",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.RaftStore",
+    "role": "head"
+   },
+   "role": "boatman",
+   "trade": "raft-master of the Thorn run",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She poles a stone raft down to Thorn and brings saltrice back, and she lets paying passengers sit on the blocks. She knows Thorn's quay well and tells everyone who goes there to watch their purse.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people",
+      "place_give:tsonac/0",
+      "story/design/quests/lines/main-plot.md"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "The boatman Faldren Othril ties up beside her raft when he comes up from Thorn, and the two of them exchange river news.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/economy",
+      "place_note:tsonac/people",
+      "place_give:tsonac/0",
+      "story/design/quests/lines/main-plot.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.0HWSQR121JT2BWPDV7CW3BSS8S",
+     "kind": "friend-of"
+    },
+    {
+     "to": "tsonac.5KRPZWSTS23JQ59M0418DAFGXY",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "her raft is loaded with stone and she would like a paying passenger or two before she casts off",
+    "attitude": "civil",
+    "cares": "the river and its bends; her load; passengers who sit still",
+    "register": "brisk",
+    "why": "she is always about to leave"
+   }
+  },
+  {
+   "id": "tsonac.5KRPZWSTS23JQ59M0418DAFGXY",
+   "name": "Uta-Xeel",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.RaftStore",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "caller of the rootworm",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He calls the rootworm up at the landing by drumming on the clay with his heels. A Root-Folk caller at Helstrom taught him, and he has had to be polite to her about it ever since.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:tsonac/18",
+      "place_note:helstrom/people",
+      "place_note:tsonac/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The rootworm took three calls to come up this morning. It never used to need more than one.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/hooks",
+      "place_give:tsonac/18"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the rootworm has been slow to rise since the Hist's dreams went bad",
+    "attitude": "civil",
+    "cares": "the rootworm; the clay; passengers who panic inside it",
+    "register": "plain",
+    "why": "he explains the ride many times a day to nervous people"
+   }
+  },
+  {
+   "id": "tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M",
+   "name": "Haj-Tulei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuayHouse",
+    "role": "head"
+   },
+   "role": "innkeeper",
+   "trade": "innkeeper of the Quay House",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She took over the Quay House from an uncle who watered the beer, and she poured the last of his barrels into the river. Buyers from Thorn sleep upstairs, and she charges them more than she charges anyone else.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_give:tsonac/13",
+      "place_note:tsonac/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.8VW6RY8JP04HHA294374GGPDRK",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the two buyers upstairs want separate tables because they have fallen out",
+    "attitude": "warm",
+    "cares": "her kitchen; full beds; what the river brings",
+    "register": "plain",
+    "why": "she looks after travellers for a living and is good at it",
+    "runner": "she pays the elders their share of the beds on time and has never once had to go up and see them"
+   }
+  },
+  {
+   "id": "tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK",
+   "name": "Dralas Venothi",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuayHouse",
+    "role": "lodger"
+   },
+   "role": "merchant",
+   "trade": "buyer of stone and hides for a Thorn trading house",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He has bought Tsonac's stone for Thorn builders for eight years and thinks the masons ask too much for it. He learned enough Jel to bargain and not enough to follow what they say about him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_note:tsonac/economy",
+      "place_note:ysan/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.Q2PC5NMR2XN04PS156DFVGWAZ0",
+     "kind": "rival-of"
+    },
+    {
+     "to": "tsonac.X2EAHP635K6YF2C6YE2JKB38JW",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the caravan has stopped, so every block he buys has to wait for the raft",
+    "attitude": "curt",
+    "cares": "the price of stone; the late caravan; going home",
+    "register": "arch",
+    "why": "he is a city man who has spent too long in a small room"
+   }
+  },
+  {
+   "id": "tsonac.Q2PC5NMR2XN04PS156DFVGWAZ0",
+   "name": "Tirasu Nerethi",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.QuayHouse",
+    "role": "lodger"
+   },
+   "role": "merchant",
+   "trade": "buyer of carved goods and old stones for a client in Thorn",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She buys amulets from the carvers' yard and lets it be known that she would pay a great deal for a welkynd stone from the old foundations. She will not say who in Thorn wants it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/hooks",
+      "place_note:tsonac/people",
+      "place_note:tsonac/history"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has heard that a mason broke through into the old foundations, and she is looking for someone willing to go down there",
+    "attitude": "civil",
+    "cares": "Ayleid stones; her client; who has been under the mound",
+    "register": "careful",
+    "why": "she wants something the city would be angry about"
+   }
+  },
+  {
+   "id": "tsonac.GAXWR5V0RK6F8FCNSMS3S3J4F3",
+   "name": "Zeem-Kolai",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.HighWatch",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "captain of the elders' watch, who leads its four spears",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She leads the four spears of the elders' watch and keeps the key of the high cistern. In eleven years she has drawn a blade inside the city twice.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/dangers",
+      "place_note:tsonac/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.ATNDYX78KSBM78EPBVYCDJD21X",
+     "kind": "works-for"
+    },
+    {
+     "to": "tsonac.3TRG2SYGEV16114WN2X99SBBMA",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has four people to watch a city and a road, and the caravan owners want two of them",
+    "attitude": "civil",
+    "cares": "the terraces at night; the road; not frightening people",
+    "register": "official",
+    "why": "she speaks for the watch",
+    "runner": "loyal: the elders ask her opinion before they decide anything about the road"
+   }
+  },
+  {
+   "id": "tsonac.3HPR7FHP5P065F32G425VTB8Q5",
+   "name": "Luxal-Dei",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.HighWatch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "spear of the elders' watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He was a mason's boy until stone dust got into his eyes, and the elders gave him a spear. He walks the upper terraces at night.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/dangers",
+      "place_note:tsonac/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.GZY2NFJK3852S7S59MMNSPTYGR",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he says that he hears tapping under the square at night and nobody else has",
+    "attitude": "civil",
+    "cares": "the square at night; the tapping; his eyes",
+    "register": "plain",
+    "why": "he works while everyone sleeps and is glad of company"
+   }
+  },
+  {
+   "id": "tsonac.E0Z1RPZX9XTC39V55CD3S4F2F0",
+   "name": "Teela-Zuhl",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.LowWatch",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "spear of the elders' watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She watches the causeway and the quay by day and knows every trader who comes in by road. She turned one of them back last month for carrying a prybar towards the temple.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/dangers",
+      "place_note:tsonac/present",
+      "place_note:tsonac/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.Q2PC5NMR2XN04PS156DFVGWAZ0",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has been told to look inside the bags of anyone who asks about the old foundations",
+    "attitude": "curt",
+    "cares": "who comes and goes; what they carry; the cut under the mound",
+    "register": "brisk",
+    "why": "she is suspicious on orders"
+   }
+  },
+  {
+   "id": "tsonac.S4E6S8E8RSCEVQM792XN8S8180",
+   "name": "Xocli",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.LowWatch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "spear of the elders' watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He watches the market and the quay stair at night. Two of the caravan guards who died were his friends, and he had been asked to go with them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/dangers",
+      "place_note:tsonac/present",
+      "place_note:tribal-camp-12-m71/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he wants to go up to Hanaxi Roost and his captain has forbidden it",
+    "attitude": "civil",
+    "cares": "the dead guards; the quay at night; his captain's patience",
+    "register": "plain",
+    "why": "he feels that he should have been there"
+   }
+  },
+  {
+   "id": "tsonac.CM1AFV4DAD88B2XEJMJNQD63N2",
+   "name": "Ushka-Leen",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.DreamLodgings",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "a fisher from Oxayo, visiting the Hist",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She walked from Oxayo with her son because he has dreamed of the sleeping tree every night for a month. The tree-minder has asked them to stay until the dreams stop or make sense.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/faith",
+      "place_note:oxayo/faith"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3",
+     "kind": "parent-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has been away from her nets for ten days, and the lodging is free but the food is not",
+    "attitude": "civil",
+    "cares": "her son; her nets; going home",
+    "register": "plain",
+    "why": "she is worried and trying to be polite about it"
+   }
+  },
+  {
+   "id": "tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3",
+   "name": "Pel-Jeen",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.DreamLodgings",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "a hatchling from Oxayo who dreams of the Hist",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He has dreamed for a month that he is under the square in the dark with water up to his neck. He is not frightened of the dream and wishes that people would stop asking if he is.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/faith",
+      "place_note:tsonac/hooks",
+      "place_note:oxayo/faith"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.YNPEJ526S150ANBRVB55AZ5776",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "the tree-minder writes down everything he says, so he has started to talk more slowly for her",
+    "attitude": "civil",
+    "cares": "his dream; the big steps; going fishing again",
+    "register": "plain",
+    "why": "he is the calmest person in the lodgings"
+   }
+  }
+ ]
+}

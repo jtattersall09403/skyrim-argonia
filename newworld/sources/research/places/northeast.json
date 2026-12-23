@@ -2190,7 +2190,7 @@
    "name": "Tsonac",
    "status": "inhabited",
    "held_by": "The Stone-Sleepers of Tsonac, whose council of elders and tree-minder rule the city",
-   "population": 31,
+   "population": 49,
    "footprint_radius_m": 160,
    "siting": "riverbank",
    "danger_band_id": "D0",
@@ -2471,6 +2471,42 @@
        "title": "the place's design (newworld/places/tsonac/design.md) and the measured pieces (.claude/skills/place-kit-structures/reference.md)"
       }
      ]
+    },
+    {
+     "aspect": "idea",
+     "text": "A city of masons that tries not to wake its Hist. Everything in Tsonac is cut from stone, and every blow of a hammer is measured against the sleeping tree in the square, whose dreams its tree-minder reads to the elders each morning.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record, its programme (newworld/sources/programmes/tsonac.json) and its cast",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "The mason Skeel-Ixta cut the new footings under the mound a course too deep and broke into an old foundation, and the Hist's dreams have been bad since. Akeeta-Sul wants the cut stone set back. The buyer Tirasu Nerethi wants a welkynd stone brought out of the hole first. Skeel-Ixta's family also claims the north seam against the family of Tzalak-Ru, who is himself one of the three elders, so his fellow elder Oxu-Meela has to rule on it without him.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record, its programme (newworld/sources/programmes/tsonac.json) and its cast",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "At the quay Meesh-Ralai's raft lies loaded with cut stone while the rigger Neem-Ota checks every knot, and beside them Uta-Xeel drums on the clay to call the rootworm. The road comes in over the causeway, where Teela-Zuhl of the watch looks into a trader's bags while the caravan's empty carts stand in a row at the cart pass.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record, its programme (newworld/sources/programmes/tsonac.json) and its cast",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
     }
    ],
    "gives": [
@@ -2603,6 +2639,17 @@
      "hooks": "",
      "tier": "EXTRAPOLATED",
      "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5 (the order: handlers in the cities, dreamers in the forts' cellars); story/design/quests/lines/main-plot.md (MN07 passes through Tsonac and names no one of the order here)"
+    }
+   },
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "The Stone-Sleepers' own city, far from any road but Thorn's track: nearly everyone is Argonian. Two Dunmer buyers from Thorn lodge by the quay, as the record says.",
+    "counts": {
+     "ArgonianRace": 47,
+     "DarkElfRace": 2
+    },
+    "why": {
+     "DarkElfRace": "buyers for Thorn trading houses who lodge at the Quay House while they buy stone and carved goods"
     }
    }
   },

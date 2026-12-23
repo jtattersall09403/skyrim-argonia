@@ -1442,25 +1442,25 @@
 {"place_id":"tselan","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bed in the elder's house)"}
 {"place_id":"tselan","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: skeletons in the sealed Velothi chamber under the foundation)"}
 {"place_id":"tselan","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a Velothi urn of old coin in the chamber)"}
-{"place_id":"tsonac","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: a raft at the river quay)"}
-{"place_id":"tsonac","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a stone-carver's family shop by the quay: carved stone amulets and rings, hides from Tsonac's hunters and picks and chisels, beside hewn stone for Thorn)"}
-{"place_id":"tsonac","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: a mason-smith selling tools, iron and steel arms and hide armour)"}
-{"place_id":"tsonac","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the mason-smith's forge)"}
-{"place_id":"tsonac","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (anvil: the mason-smith's anvil)"}
-{"place_id":"tsonac","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: by the forge)"}
-{"place_id":"tsonac","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (armour-workbench: by the forge)"}
-{"place_id":"tsonac","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: by the hunters' terrace)"}
-{"place_id":"tsonac","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: a sap-seller with jungle ingredients)"}
-{"place_id":"tsonac","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: in the sap-seller's house)"}
-{"place_id":"tsonac","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept; magic sheet: Stoneflesh, Ironflesh, Ebonyflesh; Gravel, Rock Blast, Stalagmite, Boulder)"}
-{"place_id":"tsonac","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Alteration, Expert, the tree-minder)"}
-{"place_id":"tsonac","give_seq":12,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Smithing, Journeyman, the mason-smith)"}
-{"place_id":"tsonac","give_seq":13,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the quay lodging house: smoked fish, saltrice from Thorn and jungle fruit)"}
-{"place_id":"tsonac","give_seq":14,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: a room at the quay lodging house)"}
-{"place_id":"tsonac","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the lodging house hearth)"}
-{"place_id":"tsonac","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the stone ring round the sleeping Hist: activating it cures disease and gives Fortify Heavy Armor for eight hours)"}
-{"place_id":"tsonac","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion of Stone Skin (Ebonyflesh's armour for 60 seconds), given once by Akeeta-Sul for a deed. A mason cut too deep under the mound; the deed is to go down, put down what woke in the old foundations and set back the cut stone)"}
-{"place_id":"tsonac","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (rootworm-stop: the root landing by the quay, a ring of open mud in plain sight of the raft, where a caller stands day and night to call the rootworm)"}
+{"place_id":"tsonac","give_seq":0,"seq":0,"by":"person","person_id":"tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y","status":"delivered","why":"Meesh-Ralai (boatman) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":1,"seq":0,"by":"person","person_id":"tsonac.RY7PA4QF2DKPQC15BBECN877EN","status":"delivered","why":"Tuxa-Leel (merchant) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":2,"seq":0,"by":"person","person_id":"tsonac.B5W8KE1TR6C74P340C05VKYAD1","status":"delivered","why":"Gam-Meesh (smith) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":3,"seq":0,"by":"person","person_id":"tsonac.B5W8KE1TR6C74P340C05VKYAD1","status":"delivered","why":"Gam-Meesh (smith) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":4,"seq":0,"by":"person","person_id":"tsonac.B5W8KE1TR6C74P340C05VKYAD1","status":"delivered","why":"Gam-Meesh (smith) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":5,"seq":0,"by":"person","person_id":"tsonac.B5W8KE1TR6C74P340C05VKYAD1","status":"delivered","why":"Gam-Meesh (smith) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":6,"seq":0,"by":"person","person_id":"tsonac.B5W8KE1TR6C74P340C05VKYAD1","status":"delivered","why":"Gam-Meesh (smith) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":7,"seq":0,"by":"person","person_id":"tsonac.K46QHX3HH2KB3P46H91BPPM0BA","status":"delivered","why":"Tee-Zahkul (resident) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":8,"seq":0,"by":"person","person_id":"tsonac.8VW6RY8JP04HHA294374GGPDRK","status":"delivered","why":"Meekta-Xol (apothecary) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":9,"seq":0,"by":"person","person_id":"tsonac.8VW6RY8JP04HHA294374GGPDRK","status":"delivered","why":"Meekta-Xol (apothecary) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":10,"seq":0,"by":"person","person_id":"tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y","status":"delivered","why":"Tsixa-Neel (spell-trader) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":11,"seq":0,"by":"person","person_id":"tsonac.ZHTH9MTZNNPP9V1372VHBE413T","status":"delivered","why":"Akeeta-Sul (priest) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":12,"seq":0,"by":"person","person_id":"tsonac.B5W8KE1TR6C74P340C05VKYAD1","status":"delivered","why":"Gam-Meesh (smith) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":13,"seq":0,"by":"person","person_id":"tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M","status":"delivered","why":"Haj-Tulei (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":14,"seq":0,"by":"person","person_id":"tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M","status":"delivered","why":"Haj-Tulei (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":15,"seq":0,"by":"person","person_id":"tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M","status":"delivered","why":"Haj-Tulei (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":16,"seq":0,"by":"person","person_id":"tsonac.ZHTH9MTZNNPP9V1372VHBE413T","status":"delivered","why":"Akeeta-Sul (priest) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":17,"seq":0,"by":"person","person_id":"tsonac.ZHTH9MTZNNPP9V1372VHBE413T","status":"delivered","why":"Akeeta-Sul (priest) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":18,"seq":0,"by":"person","person_id":"tsonac.5KRPZWSTS23JQ59M0418DAFGXY","status":"delivered","why":"Uta-Xeel (resident) gives it (people.jsonl services)"}
 {"place_id":"tydeos","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: young hunters buy hides and meat)"}
 {"place_id":"tydeos","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: the hunters' racks)"}
 {"place_id":"tydeos","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the chime-menders' forge)"}
