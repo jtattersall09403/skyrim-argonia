@@ -744,7 +744,22 @@ bake() {
   # the next checked game files carry them and the next update neither deletes them nor bakes them again
   { [ "$fc_dir" = "$shared_fc" ] || "$hs_py" -m tools.places.faces share "$fc_dir" "$shared_fc"; }
 }
-lay_step bake "$lay_key" bake
+# a fast update leaves the bake owed and says whose face it is: the walk starts at once, and the bake follows it
+# (PLACES_NO_PROOF=1 PLACES_BAKE=1 places_deploy.sh --seal=<set>: only the bake and what follows it run)
+if [ -n "${PLACES_NO_PROOF:-}" ] && [ -z "${PLACES_BAKE:-}" ]; then
+  echo "step bake: left for after the walk (fast update); people with no baked face yet:"
+  "$hs_py" - "$fc_dir/bake.json" "$stg/places/plugin/ArgoniaNWPlaces.esp" <<'PY' || true
+import json, sys
+from tools.places import build as B, plugin_places as PP
+todo = set(json.load(open(sys.argv[1])))
+b = json.loads((B.OUT / "plugin" / "build.json").read_text())
+for pid in PP.all_places(b):
+    npcs = (json.loads((B.OUT / "shards" / pid / "plan.json").read_text()).get("people") or {}).get("npcs", [])
+    names = sorted(str(n.get("name") or n.get("edid")) for n in npcs if n.get("fk") in todo)
+    if names:
+        print(f"unbaked: {pid}: {', '.join(names)}")
+PY
+else lay_step bake "$lay_key" bake; fi
 mark "face bake (only faces whose inputs changed) and faces laid again"
 # the start proof (stack.py menu): the owner's card reaches the main menu with no DLL refused, no popup, no crash (#117)
 # a fast update (update_play_machine.sh --fast, on the owner's ask) leaves it unstamped: the next full update runs it

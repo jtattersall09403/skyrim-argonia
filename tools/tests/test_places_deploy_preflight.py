@@ -149,3 +149,10 @@ def test_the_build_key_ignores_tests_docs_and_heap_bounds_but_not_inputs(tmp_pat
         (tmp_path / f).write_text("2")
         assert key() != k, f
         (tmp_path / f).write_text("1")
+
+
+def test_a_fast_update_names_the_unbaked_people_and_bakes_only_when_asked():
+    """2026-12-23: the bake of a new place's people never stands between a fast update's copy and its walk."""
+    i = SRC.index('if [ -n "${PLACES_NO_PROOF:-}" ] && [ -z "${PLACES_BAKE:-}" ]')
+    j = SRC.index('else lay_step bake "$lay_key" bake; fi', i)
+    assert "unbaked: {pid}" in SRC[i:j] and SRC.index('lay_step stack "$lay_key" lay_stack') < i
