@@ -80,7 +80,7 @@ Hollow Tide Camp is a smugglers' camp in the lee of Skeith Isle's low south-west
 
 Hollow Tide is three boats hung upside down between the boulders of a grey beach, with fires under them. The camp is only boats, canvas and barrels, with a hull for a roof and a sail for a wall, and all of it could be at sea in ten minutes. The cache is in the bluff cave, behind the drying-rack that smokes whether there is fish on it or not. <!-- place_note:outlaw-camp-36-m80/look --> They move moon sugar, salt, ash-glass, Dunmer wine and untaxed saltrice, and they take a cut from every cargo. Unlike the chartered pirates of Marque Landing, they are outlaws in full. The two crews are rivals. <!-- place_note:outlaw-camp-36-m80/economy --> Mostly none; some Dunmer keep a Tribunal-era charm, some Argonians a village-tree token. Everyone shows the sea respect. <!-- place_note:outlaw-camp-36-m80/faith -->
 
-Built custom from the kit Wreck timber, to an outline of its own. <!-- place_note:outlaw-camp-36-m80/source -->
+Built custom from the kits Wreck timber and Wild Deep, to an outline of its own. <!-- place_note:outlaw-camp-36-m80/source -->
 
 It promises the player: Hostile occupants: smuggler lookouts and boat crew (x8); Dangerous wildlife: mudcrabs in the bluff caves (x3); Boss fight: the camp leader; Boss chest: smugglers' cache in the bluff cave; Cooking pot: camp cook fire and drying-rack; Boat stop: Arorha's boat at the south-west beach below the camp, crewed by Arorha's own boatmen, who are not of the camp. <!-- place_give:outlaw-camp-36-m80/0; place_give:outlaw-camp-36-m80/1; place_give:outlaw-camp-36-m80/2; place_give:outlaw-camp-36-m80/3; place_give:outlaw-camp-36-m80/4; place_give:outlaw-camp-36-m80/5 -->
 

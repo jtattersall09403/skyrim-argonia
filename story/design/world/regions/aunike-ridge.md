@@ -97,7 +97,7 @@ Aunike Crown is a peak above Tydeos on the Aunike Ridge. Tydeos' watchfire-tende
 
 Aunike Crown is a broad bare head of rock with three whole tree-trunks leaned together on it, and a basket of fire hung where they meet. The tripod is the only thing built. Rings of small cairns go round the summit beneath it, and the inner ring is all glass beads. The bead-cairn is Kothringi, older than the fire, and it has never been robbed because the snakes live under it. <!-- place_note:peak-m4-m90/look --> Nothing is made here; the watchfire basket is the only work. <!-- place_note:peak-m4-m90/economy --> The fire-basket on Aunike Crown burns as a small offering to the Hist; the fire-tender from Tydeos looks after it. <!-- place_note:peak-m4-m90/faith -->
 
-Built custom from the kit Kothringi stone, to an outline of its own. <!-- place_note:peak-m4-m90/source -->
+Built custom from the kits Kothringi stone and Wild Deep, to an outline of its own. <!-- place_note:peak-m4-m90/source -->
 
 It promises the player: Dangerous wildlife: giant snakes denning below the summit (x2); Lesser treasure: the Kothringi bead-cairn. <!-- place_give:peak-m4-m90/0; place_give:peak-m4-m90/1 -->
 
