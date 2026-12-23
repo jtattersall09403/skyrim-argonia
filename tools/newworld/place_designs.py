@@ -144,7 +144,7 @@ def check(designs: list[dict] | None = None, where: dict[str, dict] | None = Non
         if d["method"] == "source" and not d.get("source_note"):
             errs.append(f"{i}: a source place needs its source_note")
         if d["method"] == "kit":
-            errs += [] if d.get("inside") else [f"{i}: inside is empty (what kind of room it is, and the one thing that sets it apart)"]
+            errs += [] if d.get("interiors") else [f"{i}: interiors is empty (how many it has and of what kinds, and what sets them apart from other places')"]
             errs += [f"{i}: kit {k!r} is not in newworld/places/kits.jsonl" for k in {re.sub(r" \(.*", "", k) for k in _kits(d)} - kits]
         try:
             hung = outlines.floating(d["outline"])

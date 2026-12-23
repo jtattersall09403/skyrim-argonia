@@ -9,9 +9,9 @@ our new kit-based approach".
 This page says what makes a place recognisable, what each people builds, what a settlement in the water can be, how the
 difference between places is measured, and which kits the designs need. The design of each place is one row of
 [place_designs.jsonl](../../newworld/sources/styles/place_designs.jsonl), and nothing about how a place is built is
-written anywhere else: the database takes its building style, its "look" and its "built from" from that row. The row's `inside` says
-what kind of room the place is remembered by and the one thing that sets it apart; its rooms are laid out when the place
-is built.
+written anywhere else: the database takes its building style, its "look" and its "built from" from that row. The row's
+`interiors` says about how many interiors the place has and of what kinds, and what sets them apart, as a set, from other
+places'. They are laid out when the place is built, and the count is then what the place needs.
 
 ## 1. The rule
 
