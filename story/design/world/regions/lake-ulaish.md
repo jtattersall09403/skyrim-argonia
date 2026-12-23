@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Truowa
 
-A small city, about 320 m across, sited on lakeshore, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a merchant council allied to Lilmoth's; 31 people live there. It is not built yet. <!-- place:truowa -->
+A small city, about 320 m across, sited on lakeshore, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a merchant council allied to Lilmoth's; 31 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:truowa -->
 
 Truowa is a small city, on the scale of Falkreath, at the south-east edge of Lake Ulaish where the water runs out toward Lilmoth. It belongs to Lilmoth's trade. Goods from the delta and the coast arrive here and go up the lake to the Helstrom country. <!-- place_note:truowa/overview --> In 4E 201 a merchant council, copying Lilmoth's, runs the city, takes a toll on lake boats and posts a harbour watch. Its merchants trade openly with the delta and the Lilmoth coast and are cool toward the Wardens at Fort Gysilla. <!-- place_note:truowa/present --> About 31 residents, mostly Argonian, with a few Imperial, Khajiit and Bosmer traders on the quay who have come up the river from Lilmoth's coast. Among them are council merchants, harbour watchmen, ferrymen, rice buyers and a tree-minder known to everyone. <!-- place_note:truowa/people --> Truowa does not appear in any song before its rise. It grew from a lake landing where interior goods were loaded onto coast-bound boats. In the generations after Umbriel destroyed Lilmoth, traders who would not live under the Xeech-Leel came here. <!-- place_note:truowa/history -->
 
@@ -57,7 +57,7 @@ It is a boat hub, kept by raft-masters (a poled raft or a paddled canoe), with p
 
 ### Fort Gysilla
 
-A fort, about 80 m across, sited on island, of The Warden Marches. In 4E 201 it is garrisoned, held by an Archwardens garrison of old Archein families; 10 people live there. It is not built yet. <!-- place:fort-gysilla -->
+A fort, about 80 m across, sited on island, of The Warden Marches. In 4E 201 it is garrisoned, held by an Archwardens garrison of old Archein families; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-gysilla -->
 
 Fort Gysilla is a small stone fort on an islet at the lake's southern end, one of the Empire's old posts now garrisoned by Archein families in the Archwardens' name. <!-- place_note:fort-gysilla/overview --> A garrison of about ten collects the toll and stands watch for the Archwardens, who barely supervise it. The garrison is on cool terms with Truowa's council and in a standing quarrel with the farm families of Yalugo over the price of grain. <!-- place_note:fort-gysilla/present --> About ten: Archein families who still drill and use Imperial-style ranks, and a few grandchildren of freed labourers who crew the toll boats. <!-- place_note:fort-gysilla/people --> The Empire built it as a lake post on the interior boat road. The Legion left at the secession (4E 5 to 10). Archein families took the keys and went on collecting the toll in the Archwardens' name, as at the other forts. <!-- place_note:fort-gysilla/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Truowa, 360 m away over water. <!-- travel_
 
 ### Marzai
 
-A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the elders of the Clay-Mound People; 8 people live there. It is not built yet. <!-- place:marzai -->
+A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the elders of the Clay-Mound People; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:marzai -->
 
 Marzai is a village of about ten on a raised mound of red clay where the lake meets the eastern shore, a western outlier of the Clay-Mound People of Aroxhu. <!-- place_note:marzai/overview --> Its people send two elders to the Aroxhu council and live in cool peace with their Tumnatu neighbours across the water, trading eggs and smoked fish for clay-fired pots. <!-- place_note:marzai/present --> About eight residents of the Oxhu-Teeleel people: potters, fishers, a ferryman and an elder-woman who sings the story of the mound and its families. <!-- place_note:marzai/people --> Marzai has no founding stake. The villagers build mounds, and there is a Tumnatu camp to the west, so the village was most likely set up as a lake landing for Aroxhu's pottery trade in the generations after 4E 48. <!-- place_note:marzai/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Alten Corimont, 560 m away over water. <!--
 
 ### Tumnatu Reed Camp
 
-A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by The Tumnatu hunters; 8 people live there. It is not built yet. <!-- place:tribal-camp-9-m83 -->
+A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by The Tumnatu hunters; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-9-m83 -->
 
 Tumnatu Reed Camp lies near Marzai, in reed shelters slung between the ribs of a swamp leviathan's skeleton on the lake shore. The camp is the Tumnatu tribe's. <!-- place_note:tribal-camp-9-m83/overview --> Eight Tumnatu live in the camp. They are at a cool peace with the people of Marzai and trade eggs with them for pots. <!-- place_note:tribal-camp-9-m83/present --> About eight Tumnatu: fishers, hunters and a headwoman who bargains openly. <!-- place_note:tribal-camp-9-m83/people --> The Tumnatu are a lake tribe. This is their fishing ground on the lake's north shore, older than Marzai. Beyond that, the Tumnatu sing little of it to outsiders. <!-- place_note:tribal-camp-9-m83/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Julo, 510 m away across the marsh on foot. 
 
 ### Julo
 
-A hamlet, about 80 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by House Ulvarys, the Dunmer house of Thorn that buys Owings, as its saltrice estate; 6 people live there. It is not built yet. <!-- place:julo -->
+A hamlet, about 80 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by House Ulvarys, the Dunmer house of Thorn that buys Owings, as its saltrice estate; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:julo -->
 
 Julo is House Ulvarys' saltrice estate at the delta where Helstrom's waters spread into the lake. It follows the Stormhold manner of raised stone footings and causeways. <!-- place_note:julo/overview --> In 4E 201 Aldyne Ulvarys, the house's matriarch, has her hall here. The great roll of the Owings that Aldyne Ulvarys and her family have bought lies in the cellar under it. The people whose Owings they own work the saltrice paddies. The house's fighters guard the farmhouses and the ferry. At each Root Talk the house still sends a gift of rice to Helstrom. <!-- place_note:julo/present --> About six residents: Aldyne Ulvarys and her household of Dunmer in the hall, and the house's fighters. About twelve bound workers, Argonians who owe the house their Owings, sleep in the huts by the paddies. <!-- place_note:julo/people --> Its founding is not recorded on any stake. The farm is built in the Stormhold manner, though it lies far inland. Families who left the northern river in the generations after 4E 48 probably set it up and brought stone footings with them. <!-- place_note:julo/history -->
 
@@ -125,7 +125,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Yalugo
 
-A hamlet, about 80 m across, sited on lakeshore, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by Two farm families of the Stormhold manner; 6 people live there. It is not built yet. <!-- place:yalugo -->
+A hamlet, about 80 m across, sited on lakeshore, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by Two farm families of the Stormhold manner; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:yalugo -->
 
 Yalugo is a hamlet of about six on the south lake shore between Truowa and the waters toward Korydon. It follows the Stormhold manner of raised stone footings. <!-- place_note:yalugo/overview --> Two farm families sell grain and smoked fish to the garrison of Fort Gysilla and to wayfarers. They have a spare boat for travellers crossing to Luntoc or south toward Korydon. <!-- place_note:yalugo/present --> About six residents: Argonian farmers and a retired cook of Archein descent who once fed the Gysilla garrison. <!-- place_note:yalugo/people --> There is no founding stake for Yalugo. It was probably set up as a farm in the generations after 4E 48 to feed the traders and the Warden garrison on the lake's south side. <!-- place_note:yalugo/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the boat stop at Shalaia, 470 m away across the marsh on foo
 
 ### Luntoc
 
-A hamlet, about 80 m across, sited on island, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a fishing family and its kin; 5 people live there. It is not built yet. <!-- place:luntoc -->
+A hamlet, about 80 m across, sited on island, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a fishing family and its kin; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:luntoc -->
 
 Luntoc is a small island hamlet in the lake, one great reed cone with a stone hearth, a lantern post and a stone causeway across the shoal; it serves as a pilot station for the shoals. <!-- place_note:luntoc/overview --> Five people live here. They set eel pots, tend a lantern for night boats and look after a causeway of stones across a shoal under knee-deep water. <!-- place_note:luntoc/present --> About five residents: one Argonian fishing family and a boy who pilots strangers across the shoals. <!-- place_note:luntoc/people --> No stake marks the founding of Luntoc. Incomers probably raised the island's reed cone and laid its stone causeway in the generations after 4E 48. Before they came, the island was a bare reed bank. <!-- place_note:luntoc/history -->
 
@@ -159,7 +159,7 @@ The nearest stop is the boat stop at Julo, 550 m away over water. <!-- travel_ap
 
 ### Neexa-Lul
 
-An outpost, about 80 m across, sited on island, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 4 people live there. It is not built yet. <!-- place:outpost-14-m85 -->
+An outpost, about 80 m across, sited on island, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-14-m85 -->
 
 Four Saxhleel of the Root-Folk of Helstrom live there on a round deck in a drowned tree, with a lamp at its top and racks of dried fish. <!-- place_note:outpost-14-m85/overview --> The four Saxhleel on the islet watch the water between Marzai and Truowa and tend eggs. They pass news of the eastern shore to a tree-minder when a boat comes by. <!-- place_note:outpost-14-m85/present --> About four Saxhleel live on the deck in the drowned tree in the lake's eastern reaches: watchers, and an egg-tender. <!-- place_note:outpost-14-m85/people --> The Root-Folk man this lake station to guard their share of the lake's eastern trade. <!-- place_note:outpost-14-m85/history -->
 
@@ -176,7 +176,7 @@ The nearest stop is the boat stop at Alten Corimont, 380 m away over water. <!--
 
 ### Uzu-Tegh
 
-An outpost, about 80 m across, sited on island, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 4 people live there. It is not built yet. <!-- place:outpost-9-m85 -->
+An outpost, about 80 m across, sited on island, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-9-m85 -->
 
 Four Saxhleel of the Root-Folk of Helstrom live in two woven willow huts, the larger shaped like an eel trap, with eel pots on poles round the islet. <!-- place_note:outpost-9-m85/overview --> Four Saxhleel live on the islet, trapping eels and watching the lake's north shallows. Their news goes to a tree-minder in Helstrom with any boat bound there. <!-- place_note:outpost-9-m85/present --> About four Saxhleel live on the islet in the lake's northern shallows. They are eel-trappers, apart from one who watches over the water. <!-- place_note:outpost-9-m85/people --> A lake station of the Root-Folk, founded so that the Helstrom country could go on fishing the lake's northern waters. <!-- place_note:outpost-9-m85/history -->
 

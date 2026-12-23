@@ -38,7 +38,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Wreck of the Resolute Crest
 
-A shipwreck, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Abandoned; the drowned marines; nobody lives there. It is not built yet. <!-- place:shipwreck-42-m78 -->
+A shipwreck, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Abandoned; the drowned marines; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-42-m78 -->
 
 The Resolute Crest sailed in Uriel Septim V's fleet against Akavir in 3E 288 and went down off the east coast. She rests upright on the deep shelf east of Skeith Isle. <!-- place_note:shipwreck-42-m78/overview --> The great hull rests on the deep shelf east of Skeith Isle, upright, weedgrown, the quarterdeck still above the silt. <!-- place_note:shipwreck-42-m78/present --> The wreck has no living residents. The marines went down with the ship, and their drowned dead still stand on the quarterdeck. <!-- place_note:shipwreck-42-m78/people --> One of the Septim ships that crossed the Padomaic Ocean with Uriel V in 3E 288. She was lost off Black Marsh in the years of that campaign, long before the secession. <!-- place_note:shipwreck-42-m78/history -->
 
@@ -55,7 +55,7 @@ The nearest stop is the boat stop at Hollow Tide Camp, 780 m away by diving. It 
 
 ### Wreck of the Silt Bride
 
-A shipwreck, about 90 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty of the living; the drowned dead of the hold; nobody lives there. It is not built yet. <!-- place:shipwreck-32-m62 -->
+A shipwreck, about 90 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty of the living; the drowned dead of the hold; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-32-m62 -->
 
 The Silt Bride stands on her bow on the shelf off Thorn, a short swim from shore. She was a Dres-chartered slaver of the Arnesian trade. <!-- place_note:shipwreck-32-m62/overview --> The brig stands on her bow on the shelf, her stern cabin whole. Fish have taken the cabin windows. <!-- place_note:shipwreck-32-m62/present --> The wreck has no living residents. The slaver crew drowned in the hold with their captives, and the shackled dead still move in the cabin and along the lower deck. <!-- place_note:shipwreck-32-m62/people --> A brig of the kind that carried Argonian captives out of Thorn for House Dres, and ran Arnesia's coast after the Arnesian War. She went down with captives chained in the hold in the late Third Era, before the Red Year ended the Dunmer slavers' trade here. <!-- place_note:shipwreck-32-m62/history -->
 

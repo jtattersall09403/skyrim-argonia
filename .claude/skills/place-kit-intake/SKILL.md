@@ -20,7 +20,7 @@ output, and never apply its transform twice: use only `work/<City>/ProjectDraft`
 
 `python -m tools.places programme check <place> --kit <the kit's cities/<city>>` (one `--kit` a branch where the outside
 and the rooms are on two) lists each need of the place's programme no building, room or space serves, and each person
-with no bed ([place-programme](../../../docs/design/place-programme.md)). A firm need left on the list goes back to the kit
+whose bed is not there ([place-programme](../../../docs/design/place-programme.md)). A firm need left on the list goes back to the kit
 agents before the intake; a soft one is settled by changing our records to what is built.
 
 ## 1. Rebuild the kit

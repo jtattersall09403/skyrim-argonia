@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Lilmoth
 
-A large city, about 440 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a reconstituted merchant council, as Lilmoth has no ruler; 70 people live there. It is not built yet. <!-- place:lilmoth -->
+A large city, about 440 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a reconstituted merchant council, as Lilmoth has no ruler; 70 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmoth -->
 
 Lilmoth is a merchant port on the southern point of the Althii islands, built over shallow water. Large ships moor out in the bay. Lighters tie up at the quays. It is the biggest town on the south coast. The people of the delta villages and estates of the Althii islands trade at its market. <!-- place_note:lilmoth/overview --> Lilmoth has been rebuilt but not restored. It is smaller than before and wholly Argonian in its fabric. The merchant council sets the dock tolls and pays the guards. Its people stay at arm's length from the Xeech-Leel. The An-Xileel who ruined the old town are gone. The dock officials still enforce the old law against unlicensed foreigners in some quarters, but they let it lapse in others. <!-- place_note:lilmoth/present --> About four in five are Argonians. Bretons, Khajiit and Imperial-descended traders make up a working foreign population on the docks. Elders, among them retired Shadowscales, settle disputes. The tree-minders take turns at the Hist's post, so that a single minder never has charge of it alone. <!-- place_note:lilmoth/people --> The Lilmothiit founded the city. Priest-Kings ruled it until the Empire took it. When the An-Xileel drove the Empire out at the secession, its Imperial Quarter was looted. Its second Hist went mad and summoned Umbriel in 4E 48. The Slaughter at Lilmoth then destroyed the city. Argonians resettled the site in the generations after, because the harbour has no rival nearby. <!-- place_note:lilmoth/history -->
 
@@ -57,7 +57,7 @@ It is a boat hub, kept by harbour boatmans (a small-draft coaster or lighter wit
 
 ### Uluo
 
-A town, about 220 m across, sited on coast, of The Three Waters Tribe. In 4E 201 it is inhabited, held by the elder of the Three Waters Tribe and the tribe's council of raft-masters, who know the channel routes; 13 people live there. It is not built yet. <!-- place:uluo -->
+A town, about 220 m across, sited on coast, of The Three Waters Tribe. In 4E 201 it is inhabited, held by the elder of the Three Waters Tribe and the tribe's council of raft-masters, who know the channel routes; 13 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:uluo -->
 
 Uluo is the town of the Three Waters Tribe. The families of the bayou hamlets send their catch, rice and reed to it. It is the tribe's seat and a crossing point between Archon, Lilmoth and the Nushara waters. <!-- place_note:uluo/overview --> Uluo is a market town of raft-houses and raft halls. No power has ever taken it. It came through the time of Umbriel untouched. The tribe is wary of the Xeech-Leel and sends its own people to sit with Archon's merchants. For that reason the town is neutral ground. Smugglers pass through it as well. <!-- place_note:uluo/present --> Its people are Three Waters Argonians, among them the elder and a council of raft-masters who know the channel routes. A handful of traders from Archon and Lilmoth are there too, with traders from Aroxhu. <!-- place_note:uluo/people --> People in Archon still remember the tribe's Elder Nuetepa from long ago. Each family tells the story of the tribe's first settlement on the islands in its own way. The town grew where the bayou channels meet the open strait. The Flu emptied the coast of other peoples, but the Argonians survived it. <!-- place_note:uluo/history -->
 
@@ -74,7 +74,7 @@ It is a boat hub, kept by raft-masters (a poled raft or a paddled canoe), with p
 
 ### Fort Reedmoth
 
-A fort, about 80 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by a small garrison of the Archwardens, the Xeech-Leel's wardens, drawn from old Archein families; 10 people live there. It is not built yet. <!-- place:fort-reedmoth -->
+A fort, about 80 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by a small garrison of the Archwardens, the Xeech-Leel's wardens, drawn from old Archein families; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-reedmoth -->
 
 A stone fort on the east end of the northern island, facing Archon's coast across the strait. Its garrison uses it as a toll station and a watch post. <!-- place_note:fort-reedmoth/overview --> Ten men of Archein descent guard the gate, take tolls on the road and at the chain and check cargo for the Warden customs. They have charge of the keys on behalf of the Archwardens. <!-- place_note:fort-reedmoth/present --> Argonian garrison families, some Archein-line officers, no Imperials. The Three Waters raft-families come through often and know every man at the gate. <!-- place_note:fort-reedmoth/people --> The Legion built it and gave it a '-moth' name. The Legion left at the secession, in 4E 5-10. The Archwardens have garrisoned the fort ever since. <!-- place_note:fort-reedmoth/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Bell Station, 800 m away across the marsh o
 
 ### Southwatch Keep
 
-A fort, about 80 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by a small garrison of the Archwardens, the Xeech-Leel's wardens, drawn from old Archein families; 8 people live there. It is not built yet. <!-- place:southwatch-keep -->
+A fort, about 80 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by a small garrison of the Archwardens, the Xeech-Leel's wardens, drawn from old Archein families; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:southwatch-keep -->
 
 A coastal fort at the south-west tip of the island, facing the sea road to Lilmoth. <!-- place_note:southwatch-keep/overview --> Eight garrison men tend the beacon fire and watch the sea road from the top of the keep. They pay little attention to Lilmoth's politics. <!-- place_note:southwatch-keep/present --> Argonian garrison of Archein-line officers, with fishermen from Karketa as neighbours. <!-- place_note:southwatch-keep/people --> An Imperial coast fort. The Legion left at the secession, in 4E 5-10. Soon after, the Archwardens took over the keep. <!-- place_note:southwatch-keep/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Lilmoth, 580 m away by road. Roads run from
 
 ### Ashiit Den
 
-A Lilmothiit ruin, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Unheld; the spirits of the dead and what has taken to their den; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-12-m110 -->
+A Lilmothiit ruin, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Unheld; the spirits of the dead and what has taken to their den; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-12-m110 -->
 
 Ashiit Den is a cluster of low turf-and-leaf domes, cracked and weed-grown, below a great midden of shells. Vines cover the domes. Argonians stay away from it. <!-- place_note:lilmothiit-ruin-12-m110/overview --> Ashiit Den stands on the south-western shore of the southern island, half fallen in and swallowed by vine. Argonians who pass along the coast avoid it as a place of the old sickness. <!-- place_note:lilmothiit-ruin-12-m110/present --> Ashiit has no inhabitants, though fishermen swear that they hear the voices of kits there on still nights. Beachcombers and a few treasure-hunters visit but do not stay. <!-- place_note:lilmothiit-ruin-12-m110/people --> The Lilmothiit drew inland from the coast over generations, and the Knahaten Flu (2E 560-603) emptied the last dens, this one among them. Argonians have fished the shore ever since and left the den alone. <!-- place_note:lilmothiit-ruin-12-m110/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the boat stop at Lilmoth, 540 m away across the marsh on foo
 
 ### Kitsa Burrow
 
-A Lilmothiit ruin, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Smugglers in the tunnels, and the spirits of the dead; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-14-m113 -->
+A Lilmothiit ruin, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Smugglers in the tunnels, and the spirits of the dead; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-14-m113 -->
 
 Kitsa Burrow is a line of domes buried under a dune, with only their clay vents showing and a door that smugglers have cut into its tunnel. <!-- place_note:lilmothiit-ruin-14-m113/overview --> Kitsa Burrow lies at the southern tip of the island. Dune sand buries its domes and half fills its tunnels. Argonians who pass by walk on the water side of the dunes. <!-- place_note:lilmothiit-ruin-14-m113/present --> Kitsa Burrow is uninhabited. Smugglers have cut a door into the tunnel for their own use; most of their crews are Khajiit off the Southern Sea sloops. <!-- place_note:lilmothiit-ruin-14-m113/people --> A small den of kits and elders, built over and silted up across the centuries and left empty when the Knahaten Flu ended in 2E 603. <!-- place_note:lilmothiit-ruin-14-m113/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the boat stop at Lilmoth, 290 m away by road. Roads run from
 
 ### Reknaa-iit Mound
 
-A Lilmothiit ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Left to the spirits of the dead and what has taken to the mound; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-19-m110 -->
+A Lilmothiit ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Left to the spirits of the dead and what has taken to the mound; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-19-m110 -->
 
 Reknaa-iit is a large turf mound crowned with a fallen leaf-roof and ringed by fallen posts. It was the meeting-ground of the island's fox-folk until the Knahaten Flu. <!-- place_note:lilmothiit-ruin-19-m110/overview --> Reknaa-iit stands at the centre of the southern island, the largest den-mound on the isle and half fallen in. Argonians crossing the island steer well clear of its ring of fallen posts. <!-- place_note:lilmothiit-ruin-19-m110/present --> The mound is empty of residents and no village stands near it. Island farmers like Wattle-Pool's couple see lights there some nights and stay indoors. <!-- place_note:lilmothiit-ruin-19-m110/people --> Once the meeting-ground of the island's fox-folk, and the last of their dens to empty when the Knahaten Flu (2E 560-603) took the remnant. <!-- place_note:lilmothiit-ruin-19-m110/history -->
 
@@ -159,7 +159,7 @@ The nearest stop is the boat stop at Lilmoth, 430 m away across the marsh on foo
 
 ### Rushiit Den
 
-A Lilmothiit ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Left to marsh predators and the restless dead; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-20-m105 -->
+A Lilmothiit ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Left to marsh predators and the restless dead; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-20-m105 -->
 
 Rushiit Den is a green hill of three turf-and-leaf mounds dug into one; crocodiles have torn its side open. Crocodiles and skeevers make their lairs in the tunnels. <!-- place_note:lilmothiit-ruin-20-m105/overview --> Rushiit Den lies in the heart of the northern island. Its mounds are gnawed open and are now a lair for marsh predators. The Argonians of the area say that something is wrong with the place, and they do not let their children go near it. <!-- place_note:lilmothiit-ruin-20-m105/present --> Rushiit is deserted. The predators have driven off even beachcombers, and a party of treasure-hunters from Archon went in some years back and did not return. <!-- place_note:lilmothiit-ruin-20-m105/people --> A den emptied when the Knahaten Flu (2E 560-603) took its last people; its tunnels were taken by crocodiles and skeevers. <!-- place_note:lilmothiit-ruin-20-m105/history -->
 
@@ -176,7 +176,7 @@ The nearest stop is the boat stop at Nundi, 190 m away across the marsh on foot.
 
 ### Tailfall Mound
 
-A Lilmothiit ruin, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Smugglers in the lower rooms, and the spirits of the dead; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-23-m103 -->
+A Lilmothiit ruin, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Smugglers in the lower rooms, and the spirits of the dead; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-23-m103 -->
 
 Tailfall Mound is a coiled turf bank overlooking the shore, with tails carved in its doorposts. Smugglers hide in the lower rooms. <!-- place_note:lilmothiit-ruin-23-m103/overview --> Tailfall Mound stands above the north-eastern shore of the northern island, close to Fort Reedmoth, an old Imperial '-moth' fort where the Archwardens now have a garrison. Argonians who pass by avoid its bank. The garrison does not patrol it. <!-- place_note:lilmothiit-ruin-23-m103/present --> Tailfall is deserted but for smugglers, who hide in the lower rooms and watch the strait. Reedmoth's soldiers pretend not to know. <!-- place_note:lilmothiit-ruin-23-m103/people --> It was a den of fishers, emptied by the Knahaten Flu (2E 560-603), and tales of its kits survive in Argonian stories. <!-- place_note:lilmothiit-ruin-23-m103/history -->
 
@@ -193,7 +193,7 @@ The nearest stop is the boat stop at Nundi, 610 m away across the marsh on foot.
 
 ### Karketa
 
-A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot answering to Lilmoth's council; 8 people live there. It is not built yet. <!-- place:karketa -->
+A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot answering to Lilmoth's council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:karketa -->
 
 A coastal village on the road between Lilmoth and Southwatch Keep, within the reach of Lilmoth's influence on the coast. <!-- place_note:karketa/overview --> A few households net and salt fish, look after their boats and sell their catch to Lilmoth's council market. <!-- place_note:karketa/present --> The people are Argonians of the Lilmoth coast. The headwoman's family has owned the boats for generations. <!-- place_note:karketa/people --> An old coast village on a shore the Lilmothiit left long before the Flu; it was spared when Umbriel fell on Lilmoth in 4E 48 and sent people to help the town's rebuilding. <!-- place_note:karketa/history -->
 
@@ -210,7 +210,7 @@ The nearest stop is the boat stop at Lilmoth, 720 m away by road. Roads run from
 
 ### Nundi
 
-A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast families; 8 people live there. It is not built yet. <!-- place:nundi -->
+A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast families; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:nundi -->
 
 A coastal village on the south shore of the northern island, between Uluo and the east coast road. <!-- place_note:nundi/overview --> A few households farm rice, net fish and trade with both Uluo and Lilmoth. <!-- place_note:nundi/present --> Argonians of the Lilmoth coast with some Three Waters in-laws. <!-- place_note:nundi/people --> Lilmoth-coast families founded it and drained ground for rice. The families on both sides fix its boundary with Three Waters land by custom and ties of kinship. <!-- place_note:nundi/history -->
 
@@ -227,7 +227,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Sal-Axan
 
-A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast families, beside the fort and under its garrison's sway; 8 people live there. It is not built yet. <!-- place:sal-axan -->
+A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast families, beside the fort and under its garrison's sway; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sal-axan -->
 
 A village on the north shore of the northern island, by the road from Uluo to Fort Reedmoth. <!-- place_note:sal-axan/overview --> A few households trade with the fort, the ferrymen and passing boats. <!-- place_note:sal-axan/present --> Argonians of the Lilmoth coast, some married into fort families of Archein descent. <!-- place_note:sal-axan/people --> It grew up beside the Imperial fort. After the secession, when the Legion left and the Archwardens' families took the fort in the Archwardens' name, the villagers stayed in their houses. <!-- place_note:sal-axan/history -->
 
@@ -244,7 +244,7 @@ The nearest stop is the boat stop at Uluo, 560 m away across the marsh on foot. 
 
 ### Brackwater Waystation
 
-An Imperial ruin, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Abandoned to smugglers, snakes and the odd squatter; nobody lives there. It is not built yet. <!-- place:imperial-ruin-18-m112 -->
+An Imperial ruin, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Abandoned to smugglers, snakes and the odd squatter; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-18-m112 -->
 
 Brackwater Waystation is a low brick shed with a toppled signal tower beside it and a sea-cave beneath. Smugglers use the cave. <!-- place_note:imperial-ruin-18-m112/overview --> The tower has fallen; the shed's walls stand, with a sea-cave beneath. <!-- place_note:imperial-ruin-18-m112/present --> Brackwater Waystation has no residents, but smugglers use the sea-cave and fishers from Nundi shelter in the shed during squalls. Both groups know about the sea-cave but do not talk about it. <!-- place_note:imperial-ruin-18-m112/people --> The Company built it to collect duty on coasting vessels. The Company's men left with the Legion at the secession, 4E 5-10. After that the Archwardens collected their customs at the ports. <!-- place_note:imperial-ruin-18-m112/history -->
 
@@ -261,7 +261,7 @@ The nearest stop is the boat stop at Lilmoth, 200 m away across the marsh on foo
 
 ### Fort Lowmoth
 
-An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Road bandits, with snakes and the odd squatter; nobody lives there. It is not built yet. <!-- place:imperial-ruin-22-m105 -->
+An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Road bandits, with snakes and the odd squatter; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-22-m105 -->
 
 Fort Lowmoth is a burnt shell of charred timbers and stone footings, built as an outlier of Fort Reedmoth. Road bandits have made it their lair. <!-- place_note:imperial-ruin-22-m105/overview --> Black with old fire and half fallen in, it is used by road bandits as a lair. <!-- place_note:imperial-ruin-22-m105/present --> Fort Lowmoth has no residents, but the bandits who use it as a lair post watchers on the island road. Villagers from Sal-Axan and the farmers of Tal-Neesh pay them in rice without argument. <!-- place_note:imperial-ruin-22-m105/people --> It was built as Reedmoth's outlier and burnt out when the Legion was driven from the island at the secession, 4E 5-10. The Archwardens garrisoned Reedmoth but left this fort empty. <!-- place_note:imperial-ruin-22-m105/history -->
 
@@ -278,7 +278,7 @@ The nearest stop is the boat stop at Nundi, 380 m away across the marsh on foot.
 
 ### Fort Sallowmoth
 
-An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unheld; smugglers, snakes and the odd squatter; nobody lives there. It is not built yet. <!-- place:imperial-ruin-14-m109 -->
+An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unheld; smugglers, snakes and the odd squatter; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-14-m109 -->
 
 Fort Sallowmoth is one corner of wall five storeys high above the knee-high brick footings of a square fort, green with vines on its shaded face. Squatters camp in the sunken yard. <!-- place_note:imperial-ruin-14-m109/overview --> Roofless. One corner of wall still stands five storeys high and the rest is knee-high brick, the cellar is flooded with standing water and squatters use the yard. <!-- place_note:imperial-ruin-14-m109/present --> Fort Sallowmoth has no residents, but squatters stand watch in the roofless yard and smugglers pass through. Karketa's villagers know their faces but say little to strangers. <!-- place_note:imperial-ruin-14-m109/people --> The Legion built it as a road post and left it at the secession, 4E 5-10. The Archwardens did not re-garrison it. <!-- place_note:imperial-ruin-14-m109/history -->
 
@@ -295,7 +295,7 @@ The nearest stop is the boat stop at Lilmoth, 660 m away by road. Roads run from
 
 ### Dunhallow Plantation
 
-An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a Lilmoth family that took over the empty planter house, worked by tenant kin; 4 people live there. It is not built yet. <!-- place:estate-15-m110 -->
+An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a Lilmoth family that took over the empty planter house, worked by tenant kin; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:estate-15-m110 -->
 
 A rice estate north-west of Lilmoth, built in an old planter's house, where one Argonian family lives with their tenants. <!-- place_note:estate-15-m110/overview --> Four people live in the great house and the huts beside it; paddies run toward the road. <!-- place_note:estate-15-m110/present --> Eight Argonians of two kin-lines: the landholder, her brothers and their mates and hatchlings. Tenant kin from Lilmoth come for the planting. <!-- place_note:estate-15-m110/people --> Breton planters laid out the paddies on the Hereguard model in the Third Era and were gone long before the secession, leaving the house to rot. In the generations after 4E 48 a family from rebuilt Lilmoth patched the roof, cleared the dykes and planted again. <!-- place_note:estate-15-m110/history -->
 
@@ -312,7 +312,7 @@ The nearest stop is the boat stop at Lilmoth, 330 m away by road. Roads run from
 
 ### Mereweather Estate
 
-An estate, about 80 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by an Argonian family that settled the empty planter house, with tenant kin; 4 people live there. It is not built yet. <!-- place:estate-23-m106 -->
+An estate, about 80 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by an Argonian family that settled the empty planter house, with tenant kin; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:estate-23-m106 -->
 
 A rice estate on the south shore of the northern island, close to Fort Reedmoth. <!-- place_note:estate-23-m106/overview --> Four people live in the house and the quarters beside the landing. <!-- place_note:estate-23-m106/present --> An Argonian landholder, his mate and hatchlings, a steward and a few tenant kin. <!-- place_note:estate-23-m106/people --> The Archein planters left the house derelict in the Third Era. At the secession, Fort Reedmoth beside it passed from the Legion to ex-Archein families, who man it in the Archwardens' name. In the generations after 4E 48, a family from the Lilmoth coast moved into the house and replanted the paddies. <!-- place_note:estate-23-m106/history -->
 
@@ -329,7 +329,7 @@ The nearest stop is the boat stop at Nundi, 500 m away across the marsh on foot.
 
 ### Seeku Farm
 
-A farm, about 50 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a single farm family of the Lilmoth coast, under Lilmoth's influence; 4 people live there. It is not built yet. <!-- place:farm-15-m111 -->
+A farm, about 50 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a single farm family of the Lilmoth coast, under Lilmoth's influence; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-15-m111 -->
 
 A family of four farms Seeku, which has a low house, a stockaded guar paddock and a vegetable plot. It lies a short walk from Lilmoth's tree. <!-- place_note:farm-15-m111/overview --> The family repair the stockade round the guar paddock as it needs and drive animals to Lilmoth's market. They know their neighbours on the road and watch for loiterers near the pens. <!-- place_note:farm-15-m111/present --> Seeku is the home of a family of four, who tend the guar and a vegetable plot. <!-- place_note:farm-15-m111/people --> Seeku was cleared in the generations after 4E 48, on the firm ground west of Lilmoth that the town's rebuilders left to smallholders. The guar stock came from the first family's marsh-guar, bred up over the years. <!-- place_note:farm-15-m111/history -->
 
@@ -346,7 +346,7 @@ The nearest stop is the boat stop at Lilmoth, 250 m away by road. Roads run from
 
 ### Silt-Orrel Estate
 
-An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by an Argonian family of Lilmoth that settled the empty planter house, worked by tenant kin; 4 people live there. It is not built yet. <!-- place:estate-16-m108 -->
+An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by an Argonian family of Lilmoth that settled the empty planter house, worked by tenant kin; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:estate-16-m108 -->
 
 A rice and reed estate on the road north of Lilmoth, in an Archein planter's house that is now an Argonian family's home. <!-- place_note:estate-16-m108/overview --> Four people live on the estate; the family hires out its boats to the harbour. <!-- place_note:estate-16-m108/present --> An Argonian landholder lives with his kin and the tenant families who cut the reeds and work the paddies. <!-- place_note:estate-16-m108/people --> The Archein planters who built the house left it empty in the Third Era. In the first generation after 4E 48 the family moved in, salvaging beams and fittings from the drowned Imperial quarter of Lilmoth to make it sound. <!-- place_note:estate-16-m108/history -->
 
@@ -363,7 +363,7 @@ The nearest stop is the boat stop at Nundi, 430 m away across the marsh on foot.
 
 ### Ixa-Ruu Farm
 
-A farm, about 50 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a single farm family who look to the Lilmoth coast; 3 people live there. It is not built yet. <!-- place:farm-14-m112 -->
+A farm, about 50 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a single farm family who look to the Lilmoth coast; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-14-m112 -->
 
 A family of three lives at Ixa-Ruu, a round reed-and-clay house shaped like a gourd, with a gourd garden on a rise and chicken coops of the same shape. The family welcome patrols from Southwatch Keep at the door. <!-- place_note:farm-14-m112/overview --> The family sells roots and eggs at Karketa and mends its own thatch. Patrols from the keep are welcomed at the door; others are watched from the garden rise. <!-- place_note:farm-14-m112/present --> Ixa-Ruu is home to a family of three. The farm stands alone at the island's southern tip. <!-- place_note:farm-14-m112/people --> Ixa-Ruu was cleared in the generations after 4E 48, when families spread back to the southern tip of the island. Southwatch Keep stands close by. Its garrison has watched the shore since before the farm existed. <!-- place_note:farm-14-m112/history -->
 
@@ -380,7 +380,7 @@ The nearest stop is the boat stop at Lilmoth, 370 m away by road. Roads run from
 
 ### Tal-Neesh Farm
 
-A farm, about 50 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a single farm family who fall under Lilmoth's sway on the coast; 3 people live there. It is not built yet. <!-- place:farm-22-m104 -->
+A farm, about 50 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a single farm family who fall under Lilmoth's sway on the coast; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-22-m104 -->
 
 A family of three farms Tal-Neesh, a low plain house beneath a tall saddle-roofed rice barn, with a rice-paddy and a woodpile. They sell rice and eggs to the garrison of Fort Reedmoth. <!-- place_note:farm-22-m104/overview --> The family sells rice and eggs to the fort's cooks and bars its door at night against the road. Soldiers pass and trade on credit; the family remembers every sack owed. <!-- place_note:farm-22-m104/present --> Three people of one family farm Tal-Neesh and sell its crops to the garrison of Fort Reedmoth. <!-- place_note:farm-22-m104/people --> Tal-Neesh was cleared in the generations after 4E 48, on the island road between Sal-Axan and Fort Reedmoth. The farm grew as the family supplied the fort's cook-house. The family has outlasted three commanders of the fort. <!-- place_note:farm-22-m104/history -->
 
@@ -397,7 +397,7 @@ The nearest stop is the boat stop at Nundi, 410 m away across the marsh on foot.
 
 ### Wattle-Pool Farm
 
-A farm, about 50 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a single farm family within Lilmoth's sphere on the coast; 3 people live there. It is not built yet. <!-- place:farm-18-m110 -->
+A farm, about 50 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a single farm family within Lilmoth's sphere on the coast; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-18-m110 -->
 
 A couple and a child live at Wattle-Pool, a small farmhouse built round a fruit tree and over the edge of a spring-fed pond ringed with wattle. They sell honey and fruit at the nearest village. <!-- place_note:farm-18-m110/overview --> The couple tend the fruit trees and hives and take turns to net the pool. They sell honey and fruit at the nearest village. When a stranger sleeps in their shed, they send the stranger off by morning. <!-- place_note:farm-18-m110/present --> Wattle-Pool is home to a couple and their child, a small family on the isle's firm centre. <!-- place_note:farm-18-m110/people --> Wattle-Pool was cleared in the generations after 4E 48, on the island's firm centre, where the settlers could fish in a spring-fed pool and grow fruit. The first couple built the wattle ring round the pool to stop slaughterfish entering the shallows. <!-- place_note:farm-18-m110/history -->
 

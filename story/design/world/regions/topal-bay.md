@@ -38,7 +38,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Fort Shellmoth
 
-A fort, about 80 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by a small garrison of the Archwardens, Archein-descended; 8 people live there. It is not built yet. <!-- place:fort-shellmoth -->
+A fort, about 80 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by a small garrison of the Archwardens, Archein-descended; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-shellmoth -->
 
 A small stone fort at the mouth of Topal Bay near Soulrest, one of the '-moth' forts. <!-- place_note:fort-shellmoth/overview --> Eight soldiers log shipping and collect tolls; they co-operate with Soulrest's merchant council. <!-- place_note:fort-shellmoth/present --> Argonian soldiers of Archein descent garrison the fort, with a Khajiit pilot. <!-- place_note:fort-shellmoth/people --> The Legion built it to guard the harbour approach to Soulrest. Its Imperial garrison left at the secession, and since then Archein families have garrisoned it in the Archwardens' name. <!-- place_note:fort-shellmoth/history -->
 
@@ -55,7 +55,7 @@ The nearest stop is the boat stop at Soulrest, 210 m away across the marsh on fo
 
 ### The Grey Heron
 
-A shipwreck, about 60 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Unclaimed; salvagers visit it; nobody lives there. It is not built yet. <!-- place:shipwreck-m30-m91 -->
+A shipwreck, about 60 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Unclaimed; salvagers visit it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-m30-m91 -->
 
 The Grey Heron is a Leyawiin merchantman that sank off Gideon's estuary and now lies on the floor of Topal Bay. <!-- place_note:shipwreck-m30-m91/overview --> Olvani's divers have worked the wreck and hauled up the wine casks and iron bars they could reach. Part of the cargo is still in the hold, behind beams too heavy to shift. <!-- place_note:shipwreck-m30-m91/present --> It is uninhabited. Two of Olvani's divers come out by punt, and the fishers mark the spot with a float. <!-- place_note:shipwreck-m30-m91/people --> The Grey Heron carried wine and iron across Topal Bay from Leyawiin to Gideon in the last years of Imperial shipping before the secession. It struck the sand-bar off the estuary in a gale and went down with most of its cargo. <!-- place_note:shipwreck-m30-m91/history -->
 

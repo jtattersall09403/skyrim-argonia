@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Tydeos
 
-A hamlet, about 80 m across, sited on inland, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a family of Chime-Keepers; 6 people live there. It is not built yet. <!-- place:tydeos -->
+A hamlet, about 80 m across, sited on inland, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a family of Chime-Keepers; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tydeos -->
 
 Tydeos is a hamlet of about six at the foot of the ridge's southern peak. Argonians live there now, but the name is Kothringi. <!-- place_note:tydeos/overview --> Six people tend the peak's watchfire, keep goods for passing parties and trade with Korydon. <!-- place_note:tydeos/present --> About six Argonians: chime-menders, a watchfire-keeper and young hunters. <!-- place_note:tydeos/people --> A Kothringi settlement before 2E 560; Argonian chime-keepers moved in, and its watchfire on the peak has burned ever since. <!-- place_note:tydeos/history -->
 
@@ -57,7 +57,7 @@ The nearest stop is the boat stop at Korydon, 460 m away across the marsh on foo
 
 ### Nacydes
 
-A hamlet, about 80 m across, sited on inland, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a family of Chime-Keepers; 5 people live there. It is not built yet. <!-- place:nacydes -->
+A hamlet, about 80 m across, sited on inland, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a family of Chime-Keepers; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:nacydes -->
 
 Nacydes is a hamlet of about five on a ridge shoulder at the west of the Aunike country, among the few Chime-Keeper places that sit on drier ground. <!-- place_note:nacydes/overview --> Five people live in the hamlet. They tend lizard-steeds, trade chimes for hides and post a watch on the nearest peak. <!-- place_note:nacydes/present --> About five Argonians, lizard-keepers and a chime-maker; they deal with the Paatru across the ridge only through hard bargaining. <!-- place_note:nacydes/people --> A Kothringi-named place resettled by Argonians after the Knahaten Flu (2E 560 to 603). Because it stands on the ridge, it became a lookout. <!-- place_note:nacydes/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Kharaxos, 1.2 km away across the marsh on f
 
 ### Nacydes Watch
 
-A peak, about 60 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is garrisoned, held by Chime-Keeper lookout parties; 1 person lives there. It is not built yet. <!-- place:peak-m11-m84 -->
+A peak, about 60 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is garrisoned, held by Chime-Keeper lookout parties; 1 person lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:peak-m11-m84 -->
 
 Nacydes Watch is a peak on the west of the Aunike Ridge, above Nacydes. A rock seat and a small chime stand at its tip, with a hut wedged in the crack below, where one sentry from Nacydes watches the land. <!-- place_note:peak-m11-m84/overview --> The people of Nacydes post one sentry at the seat in the summit's tip and in the hut below it. The sentry rings the chime when Paatru or Naga come near the ridge. <!-- place_note:peak-m11-m84/present --> The peak has no residents; a sentry from Nacydes sits in the hut at all times. <!-- place_note:peak-m11-m84/people --> A lookout of the people of Nacydes, who have one sentry on it at all times. <!-- place_note:peak-m11-m84/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Gul-Tej, 1.0 km away across the marsh on fo
 
 ### Aunike Crown
 
-A peak, about 60 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is abandoned, held by Chime-Keeper lookout parties; nobody lives there. It is not built yet. <!-- place:peak-m4-m90 -->
+A peak, about 60 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is abandoned, held by Chime-Keeper lookout parties; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:peak-m4-m90 -->
 
 Aunike Crown is a peak above Tydeos on the Aunike Ridge. Tydeos' watchfire-tender climbs to its bare rock summit each dusk to see to a fire-basket. <!-- place_note:peak-m4-m90/overview --> The watchfire-tender from Tydeos climbs it each dusk and comes down at dawn. At other times it is empty. <!-- place_note:peak-m4-m90/present --> The summit of Aunike Crown has no residents. Passing hunters cross it, on the path from Tydeos. <!-- place_note:peak-m4-m90/people --> A lookout for the Chime-Keepers of Tydeos, whose watchfire burns on its top. <!-- place_note:peak-m4-m90/history -->
 

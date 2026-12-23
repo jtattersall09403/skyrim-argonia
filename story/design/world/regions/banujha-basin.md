@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Jarecai
 
-A town, about 220 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by The Mine-Burner tribes' council of elders; 13 people live there. It is not built yet. <!-- place:jarecai -->
+A town, about 220 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by The Mine-Burner tribes' council of elders; 13 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:jarecai -->
 
 A fortified town on stilts over the Banujha waters, the seat of the basin tribes. It is the political centre of the people who cut Soulrest off from its hinterland. <!-- place_note:jarecai/overview --> About 13 people live in tiered halls behind a palisade of stakes. The elders judge disputes and take a toll from the Soulrest Argonians who come inland to the hatching grounds. Because the people of the port need those grounds, the elders can press Soulrest to do as they wish. <!-- place_note:jarecai/present --> Mine-Burner Argonians, council elders and war-leaders; no Imperial-descended family lives here, and ex-Imperial administrators from Soulrest are unwelcome. <!-- place_note:jarecai/people --> The tribes of the basin burned the Imperial mines and timber concessions in 3E 427 and never made peace with the coast. The basin's oldest Hist stands at Jarecai. The town grew round it and is where their elders meet. <!-- place_note:jarecai/history -->
 
@@ -57,7 +57,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Kharaxos
 
-A town, about 220 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner elders, under Jarecai; 13 people live there. It is not built yet. <!-- place:kharaxos -->
+A town, about 220 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner elders, under Jarecai; 13 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kharaxos -->
 
 A fortified town of four tall plank towers standing in the water on the basin's eastern shore. From here the tribes travel on to the towns of the Chime-Keepers toward Blackrose. <!-- place_note:kharaxos/overview --> About 13 people live here. It is a trade stop for metal and fish and a muster point for the basin's war-bands. <!-- place_note:kharaxos/present --> Mine-Burner Argonians and some Chime-Keeper traders from Oeneas. <!-- place_note:kharaxos/people --> Kharaxos bears a name older than the Mine-Burners, from the Kothringi who lived on the basin's east shore before the Knahaten Flu. The tribes who settled there after the Flu left the name as it was, as Argonian resettlers did across the old Kothringi country. <!-- place_note:kharaxos/history -->
 
@@ -74,7 +74,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Meris-Keth
 
-An abandoned stilt village, about 120 m across, sited on swamp, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is occupied, held by Khajiit moon-sugar smugglers in the dry halls; the unstaked dead below; 7 people live there. It is not built yet. <!-- place:abandoned-village-m10-m100 -->
+An abandoned stilt village, about 120 m across, sited on swamp, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is occupied, held by Khajiit moon-sugar smugglers in the dry halls; the unstaked dead below; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:abandoned-village-m10-m100 -->
 
 Meris-Keth is an abandoned Mine-Burner village of tiered timber halls on stilts round a dying Hist. Khajiit smugglers use its dry halls. Its dead lie unstaked in the hollow under the tree. <!-- place_note:abandoned-village-m10-m100/overview --> Seven Khajiit smugglers who bring moon sugar up from the coast store it in the two soundest halls and guard them hard. At night they bar their doors, because the unstaked dead climb out of the root-hollow and walk the walkways. <!-- place_note:abandoned-village-m10-m100/present --> Seven Khajiit smugglers live in the two soundest halls, led by a captain in the headman's hall. Only the dead walk the rest of the village. <!-- place_note:abandoned-village-m10-m100/people --> The village Hist sickened within living memory and its eggs stopped hatching. The families carried their last clutches to the Hist at Jarecai and did not come back. They left the dead of that last sick year in the root-hollow without grave-stakes. <!-- place_note:abandoned-village-m10-m100/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Kharaxos, 770 m away across the marsh on fo
 
 ### Oeneas
 
-A hamlet, about 120 m across, sited on island, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by Chime-Keepers, Argonian resettlers of the Kothringi towns; 7 people live there. It is not built yet. <!-- place:oeneas -->
+A hamlet, about 120 m across, sited on island, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by Chime-Keepers, Argonian resettlers of the Kothringi towns; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:oeneas -->
 
 A hamlet in one round stone hall on Kothringi footings under a green copper roof, home to Argonians who resettled Kothringi-named places after 2E 560. <!-- place_note:oeneas/overview --> About seven people make chimes, boats and rope. The hamlet is orderly. Its people treat the Archwardens' officials coldly and Gideon's traders warmly. <!-- place_note:oeneas/present --> Chime-Keeper Argonians live here as craftsmen and traders, resettlers of a hamlet that bears a Kothringi name. <!-- place_note:oeneas/people --> The Kothringi named the place. The Argonians who resettled it after the Knahaten Flu did not change the name, as was their way across the old Kothringi towns. <!-- place_note:oeneas/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Kharaxos, 510 m away over water. Roads run 
 
 ### Kyrenos
 
-A Kothringi ruin, about 100 m across, sited on inland, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is ruined, held by The Kothringi dead; the ghost of the chime-master Thalia Anthemis in the crypt; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m12-m93 -->
+A Kothringi ruin, about 100 m across, sited on inland, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is ruined, held by The Kothringi dead; the ghost of the chime-master Thalia Anthemis in the crypt; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kothringi-ruin-m12-m93 -->
 
 Kyrenos is a Kothringi music-hall on dry ground at the north edge of the Banujha Basin. It is a long hall of tall columns open to the sky, with a crypt below its stage. Its chime-master's ghost, Thalia Anthemis, stands in the crypt beside her empty chime-frame. <!-- place_note:kothringi-ruin-m12-m93/overview --> The hall is empty of the living. Its dead walk the colonnade at night, and the four dead players walk the crypt. Thalia's ghost is not hostile; she speaks first to a living visitor. <!-- place_note:kothringi-ruin-m12-m93/present --> The hall is dead. The ghost of Thalia Anthemis, the chime-master, stands in the crypt. The bards of Gideon still talk of the hall as a place where the columns sing. <!-- place_note:kothringi-ruin-m12-m93/people --> The Kothringi played and feasted here until the Knahaten Flu of 2E 560 killed the players. Thalia Anthemis taught the knights of Orestheia the hymn that opens their door. She died with her four players in the crypt, and she has stayed with them. <!-- place_note:kothringi-ruin-m12-m93/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the boat stop at Kharaxos, 740 m away across the marsh on fo
 
 ### Ra'tal Den
 
-A Lilmothiit ruin, about 80 m across, sited on inland, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is ruined, held by Uninhabited; mudcrabs, crocodiles and a giant crab; the Shadowscales train here in secret; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-m6-m97 -->
+A Lilmothiit ruin, about 80 m across, sited on inland, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is ruined, held by Uninhabited; mudcrabs, crocodiles and a giant crab; the Shadowscales train here in secret; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-m6-m97 -->
 
 Ra'tal Den is an unbroken low dome of turf and leaf, built by the Lilmothiit, on dry ground in the Banujha Basin. Behind its hearth chamber is a hidden warren where the fox-folk once hid their kits. <!-- place_note:lilmothiit-ruin-m6-m97/overview --> The den is empty of the living. Crocodiles lie in the pools round the mound, and mudcrabs and a giant crab live in the dark passages. The Shadowscales train their novices here in secret, and have set the warren with the traps of their trial. <!-- place_note:lilmothiit-ruin-m6-m97/present --> The den has no residents. The Shadowscales come and go by night. <!-- place_note:lilmothiit-ruin-m6-m97/people --> The Lilmothiit founded Lilmoth and Blackrose and withdrew inland over many generations. Canon tells of a tribe that chose to hide with its kits instead of fighting an invader. This den was one of their hiding places, and the Knahaten Flu took the last of them. <!-- place_note:lilmothiit-ruin-m6-m97/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the boat stop at Kharaxos, 250 m away across the marsh on fo
 
 ### Veshu-Taal Camp
 
-A tribal camp, about 80 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is inhabited, held by a Paatru hunting party of the Middle Argonian forest; 6 people live there. It is not built yet. <!-- place:tribal-camp-m18-m91 -->
+A tribal camp, about 80 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is inhabited, held by a Paatru hunting party of the Middle Argonian forest; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m18-m91 -->
 
 A Paatru hunters' camp on dry ground at the Banujha Basin's north edge, close to Mine-Burner land. <!-- place_note:tribal-camp-m18-m91/overview --> A party of Paatru hunters camps on the dry ground at the basin's north edge and stays clear of the Mine-Burner watch posts. <!-- place_note:tribal-camp-m18-m91/present --> Six Paatru, led by an old hunter who knows the basin trails. They are polite to Mine-Burner watchers and closed to everyone else. <!-- place_note:tribal-camp-m18-m91/people --> The Paatru and the Mine-Burners have shared the basin's north edge since before the mines burned in 3E 427. The hunters take game on the dry ground and leave meat at a boundary stone. The Mine-Burners do not trouble them. <!-- place_note:tribal-camp-m18-m91/history -->
 
@@ -159,7 +159,7 @@ The nearest stop is the boat stop at Jarecai, 400 m away across the marsh on foo
 
 ### Banu-Veeth Post
 
-An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet. <!-- place:outpost-m11-m102 -->
+An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m11-m102 -->
 
 Banu-Veeth Post is a great X of two crossed tree-trunks standing in the channel, with a watch hut and lookout in its upper fork, a long boat-landing and a toll chain across the channel. Six Mine-Burner watchers live on it. <!-- place_note:outpost-m11-m102/overview --> A few Mine-Burner tribesmen live at the post all year, watching for boats from Soulrest and the coast. They stop every boat and take a toll of salt or iron. <!-- place_note:outpost-m11-m102/present --> Six Mine-Burner Argonians: three watchers, a ferryman, a cook and a boy who runs messages to the basin. They are hostile to those who come from the coast. <!-- place_note:outpost-m11-m102/people --> Banu-Veeth Post is a Mine-Burner watch post at the south of the Banujha Basin, and from it the watchers can see across the water toward Soulrest. The tribes who burned the Imperial mines in 3E 427 set the first watch here against Soulrest's diggers. <!-- place_note:outpost-m11-m102/history -->
 
@@ -176,7 +176,7 @@ The nearest stop is the boat stop at Mir-Xal, 840 m away across the marsh on foo
 
 ### Deshaa Post
 
-An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet. <!-- place:outpost-m19-m103 -->
+An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m19-m103 -->
 
 Deshaa Post is a trestle watch room bridging the road, with an Imperial wagon on its roof as a lookout and the toll gate beneath, beside a raised causeway. Six Mine-Burners man it. <!-- place_note:outpost-m19-m103/overview --> A few Mine-Burner tribesmen man the post. They watch the road and take toll from carts. Carters on the road know them for fair, hard bargaining. <!-- place_note:outpost-m19-m103/present --> Six Mine-Burner Argonians: one who takes the toll, three watchers, a smith who mends axles and a boy with a horn. They know the carters of the road by name. <!-- place_note:outpost-m19-m103/people --> Deshaa Post is a Mine-Burner watch post at the basin's south-west edge, beside the road toward Soulrest and Chasepoint. The tribes set it there to decide who uses the road out of their basin. <!-- place_note:outpost-m19-m103/history -->
 
@@ -193,7 +193,7 @@ The nearest stop is the boat stop at Soulrest, 770 m away over water. Roads run 
 
 ### Jal-Resh Post
 
-An outpost, about 80 m across, sited on swamp, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet. <!-- place:outpost-m13-m96 -->
+An outpost, about 80 m across, sited on swamp, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m13-m96 -->
 
 Jal-Resh Post is a two-room stilt tower at a channel bend, with a signal horn on its roof and two war-canoes hung under its lower floor. Six Mine-Burners stand watch here. <!-- place_note:outpost-m13-m96/overview --> A few Mine-Burner tribesmen man the post and watch the channel for diggers heading for the ruins. They turn back every traveller who cannot give a reason. <!-- place_note:outpost-m13-m96/present --> Six Mine-Burner Argonians: three bow-watchers, a boatman, a cook and a young one learning to read tracks. They know every digger who has come this way. <!-- place_note:outpost-m13-m96/people --> Jal-Resh Post is a Mine-Burner watch post on the water between Jarecai and Kharaxos. The tribes built it to stop diggers from reaching the burned mine ground between the two towns. <!-- place_note:outpost-m13-m96/history -->
 
@@ -210,7 +210,7 @@ The nearest stop is the boat stop at Kharaxos, 790 m away across the marsh on fo
 
 ### Olaxa Station
 
-An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom; 4 people live there. It is not built yet. <!-- place:outpost-m17-m97 -->
+An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m17-m97 -->
 
 Olaxa Station is a woven basket house on a cypress stump, with hanging egg-baskets, a long drying rack, an egg-hut and a landing hidden in the grass. Four Saxhleel live and work there. <!-- place_note:outpost-m17-m97/overview --> Four Saxhleel run the post and trade quietly with the basin tribes. They tend a clutch of eggs in the egg-hut. They say little to visitors. <!-- place_note:outpost-m17-m97/present --> Four Root-Folk: an egg-tender, two hunters and a Saxhleel who tends the drying rack. They are watchful of the Mine-Burner tribes, who think of the basin as theirs. <!-- place_note:outpost-m17-m97/people --> Olaxa Station is a Root-Folk post in the northern reeds of the Banujha Basin, near the Mine-Burners' land. The interior tribes never left these reeds. The Root-Folk have had a post here for as long as they have traded fish for the Mine-Burners' metal. <!-- place_note:outpost-m17-m97/history -->
 
@@ -227,7 +227,7 @@ The nearest stop is the boat stop at Jarecai, 360 m away across the marsh on foo
 
 ### Ukeel Station
 
-An outpost, about 80 m across, sited on swamp, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet. <!-- place:outpost-m14-m89 -->
+An outpost, about 80 m across, sited on swamp, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m14-m89 -->
 
 Ukeel Station is a humped reed house thatched to the ground on the bank of the Banujha, with a fish-rack, a net-drying frame and a boat landing. Five Naka-Desh run it. <!-- place_note:outpost-m14-m89/overview --> A handful of Naka-Desh fishers live at the station through the year. They net osheeja gar from the Banujha and trade the catch at the water's edge. From the platform they watch strangers and ask for riddles. <!-- place_note:outpost-m14-m89/present --> Four Naka-Desh: a net-boss, a fisher, a smoker of fish and a child who learns the river's ways. They love a riddle and give a good one in return for a gift of salt. <!-- place_note:outpost-m14-m89/people --> Ukeel Station is a net-mending landing on the Banujha, where the Naka-Desh river-folk meet the Mine-Burners of the basin. The same few families have lived there for generations and rebuild its hoops and thatch when they rot. <!-- place_note:outpost-m14-m89/history -->
 
@@ -244,7 +244,7 @@ The nearest stop is the boat stop at Jarecai, 870 m away across the marsh on foo
 
 ### Xul-Banu Post
 
-An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet. <!-- place:outpost-m16-m87 -->
+An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m16-m87 -->
 
 Xul-Banu Post is a tall gate of two leaning mine props with a plank room across its top and a trading float tied between its feet. Six Mine-Burners stand the watch. <!-- place_note:outpost-m16-m87/overview --> A few Mine-Burner tribesmen live at the post and watch the border with Nha Enasa. They trade with the Naka-Desh across the water, but they let travellers into the basin only with leave. <!-- place_note:outpost-m16-m87/present --> Six Mine-Burner Argonians: a post-captain, two watchers, a trader and two youths. They are on good terms with the Naka-Desh of Sakeepa Station. <!-- place_note:outpost-m16-m87/people --> Xul-Banu Post is a Mine-Burner watch post on the basin's north-west edge, where the basin's water meets the Naka-Desh channels. The post has grown with the river trade from Gul-Tej, and the crews of the boats from Gul-Tej pay its watchers a toll. <!-- place_note:outpost-m16-m87/history -->
 
@@ -261,7 +261,7 @@ The nearest stop is the boat stop at Jarecai, 910 m away across the marsh on foo
 
 ### Zul-Meeka Station
 
-An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom; 4 people live there. It is not built yet. <!-- place:outpost-m9-m99 -->
+An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m9-m99 -->
 
 Zul-Meeka Station is a hut hung in the loop of a trained Hist root at the swamp's edge, with an egg-hut beneath it, from which a lookout watches the path. Four Saxhleel are stationed there. <!-- place_note:outpost-m9-m99/overview --> Four Saxhleel live at the post and watch the empty den and the abandoned village. They warn travellers heading for Meris-Keth about the smugglers who use it. <!-- place_note:outpost-m9-m99/present --> Four Root-Folk: two hunters, an egg-tender and a lookout who watches the path to Meris-Keth. They are quick to tell strangers which paths are safe. <!-- place_note:outpost-m9-m99/people --> Zul-Meeka Station stands on the south-east edge of the Banujha Basin, near an empty Lilmothiit den and the abandoned village of Meris-Keth. The Root-Folk run it so that the Mine-Burners' sap-gatherers have somewhere to rest near the sick Hist of the dead village. <!-- place_note:outpost-m9-m99/history -->
 
@@ -278,7 +278,7 @@ The nearest stop is the boat stop at Kharaxos, 560 m away over water. <!-- trave
 
 ### Redtimber Camp
 
-A logging camp, about 50 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest's timber crew, paying the Mine-Burners in kind; 3 people live there. It is not built yet. <!-- place:logging-camp-m19-m101 -->
+A logging camp, about 50 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest's timber crew, paying the Mine-Burners in kind; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:logging-camp-m19-m101 -->
 
 A logging camp of one stack-house of red logs and a log-landing. The loggers cut timber for Soulrest's merchant council. <!-- place_note:logging-camp-m19-m101/overview --> Three loggers and a foreman work a stand of red mangrove; the Mine-Burners put up with them for a fee. <!-- place_note:logging-camp-m19-m101/present --> Argonians from Soulrest cut the timber, under a Khajiit foreman who came up from the port. <!-- place_note:logging-camp-m19-m101/people --> The tribes burned Soulrest's timber concessions in 3E 427. The Mine-Burners allow this one small camp, because its loggers cut only the red mangrove at the basin's edge and pay the tribes for it. <!-- place_note:logging-camp-m19-m101/history -->
 

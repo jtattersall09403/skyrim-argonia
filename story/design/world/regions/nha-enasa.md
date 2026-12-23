@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Gul-Tej
 
-A town, about 220 m across, sited on riverbank, of The Gideon Frontier. In 4E 201 it is inhabited, held by a council of Lukiul and Naka-Desh trader families; 13 people live there. It is not built yet. <!-- place:gul-tej -->
+A town, about 220 m across, sited on riverbank, of The Gideon Frontier. In 4E 201 it is inhabited, held by a council of Lukiul and Naka-Desh trader families; 13 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:gul-tej -->
 
 A town of stilt houses and a plank market on a river fork north-east of Gideon, the last settled stop before the Naka-Desh river stations. It is Gideon's eastern gate to the interior. <!-- place_note:gul-tej/overview --> About thirteen people live here, and a market council of traders settles disputes. No Warden toll gate stands on the fork; the market council answers to Gideon's council. <!-- place_note:gul-tej/present --> Lukiul traders, Naka-Desh fishers who trade osheeja gar for salt and iron and a few Nibenese herb dealers. <!-- place_note:gul-tej/people --> Gul-Tej grew where the river east of Gideon forks. It was the market where the Naka-Desh brought fish and clay from the interior and took away Gideon's salt and iron. Traders met at the fork long before the Empire came. <!-- place_note:gul-tej/history -->
 
@@ -57,7 +57,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Armanias
 
-A village, about 120 m across, sited on inland, of The Gideon Frontier. In 4E 201 it is inhabited, held by a Lukiul village of potters and rice-growers under Gideon's council; 8 people live there. It is not built yet. <!-- place:armanias -->
+A village, about 120 m across, sited on inland, of The Gideon Frontier. In 4E 201 it is inhabited, held by a Lukiul village of potters and rice-growers under Gideon's council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:armanias -->
 
 A small village of kilns and rice paddies on the coast road between Gideon and Soulrest. Its pots are famous for the red clay of the Onkobra delta. <!-- place_note:armanias/overview --> About eight people live in the ribbed clay cones, two rows of them along the road, half of them houses and half kilns. They fire their pots in the kilns by the road and send the best to Gideon's market. <!-- place_note:armanias/present --> Lukiul potters and rice-growers, with an Argonian elder who tends the kiln-fires. <!-- place_note:armanias/people --> Armanias is one of the clay villages that Gideon's potters have always relied on. Its people dig the red clay of the Onkobra delta, for which Gideon's pottery is known. It lay south of the town, off Umbriel's path in 4E 48. Its kilns have burned since the Imperial years without going out. <!-- place_note:armanias/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Jarecai, 640 m away over water. Roads run f
 
 ### Dorianth
 
-A Kothringi ruin, about 100 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed: the dead, with diggers and Naka-Desh chime-hangers passing through; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m19-m79 -->
+A Kothringi ruin, about 100 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed: the dead, with diggers and Naka-Desh chime-hangers passing through; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kothringi-ruin-m19-m79 -->
 
 A Kothringi family lived here; their silver-skinned people all died in the Knahaten Flu. It is a hall with a leviathan-horn carved on its lintel, the longhouse of a seafaring family. <!-- place_note:kothringi-ruin-m19-m79/overview --> It is unclaimed. Visitors come to see its carved lintel. Paatru and Naka-Desh both know the hall and sleep in it when the rain is heavy. <!-- place_note:kothringi-ruin-m19-m79/present --> The hall is uninhabited. Paatru hunters from the camps to the east use the hall's hearth during the rains. A Gideon scholar comes now and then to copy the lintel. <!-- place_note:kothringi-ruin-m19-m79/people --> Dorianth was the longhouse of a seafaring Kothringi family, the sort who sailed the coast and traded up the Nha Enasa channels. The leviathan-horn on its lintel was the family's mark, and none of the family survived the Flu of 2E 560. <!-- place_note:kothringi-ruin-m19-m79/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Gul-Tej, 280 m away across the marsh on foo
 
 ### Mnemosa
 
-A Kothringi ruin, about 100 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Ownerless: the dead, diggers and Naka-Desh chime-hangers; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m21-m84 -->
+A Kothringi ruin, about 100 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Ownerless: the dead, diggers and Naka-Desh chime-hangers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kothringi-ruin-m21-m84 -->
 
 Here the Kothringi, silver-skinned humans wiped out by the Knahaten Flu, buried their dead. It is a terrace of burial stones with a ring of chime-posts. <!-- place_note:kothringi-ruin-m21-m84/overview --> It has no owner. The Naka-Desh visit it without settling there, paddling up from the channels to renew their chimes. When the river-folk catch diggers robbing the terraces, they drive them off. <!-- place_note:kothringi-ruin-m21-m84/present --> The terrace is uninhabited. Naka-Desh come in pairs at the turn of the year to tend the chime-posts. Now and then a grave-robber from Gideon is found in the reeds. <!-- place_note:kothringi-ruin-m21-m84/people --> Mnemosa is a burial terrace of the Kothringi on the high ground of Nha Enasa, east of Gideon. The terrace was filled at the height of the Flu in 2E 560, so the stones carry far more names than the settlement ever had. <!-- place_note:kothringi-ruin-m21-m84/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Olvani, 740 m away across the marsh on foot
 
 ### Nine Reeds Waystation
 
-An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed; bandits and smugglers shelter in it; nobody lives there. It is not built yet. <!-- place:imperial-ruin-m19-m82 -->
+An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed; bandits and smugglers shelter in it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m19-m82 -->
 
 A ruined Imperial waystation in the Nha Enasa, on the road north of Gideon. It is a stone tower with a granary and a signal fire. <!-- place_note:imperial-ruin-m19-m82/overview --> The tower is empty and open to the weather. Bandits who rob caravans on the Gideon road use it as a bolt-hole, and smugglers store goods in its dry cellar. <!-- place_note:imperial-ruin-m19-m82/present --> The tower is uninhabited. A band of road-bandits and a gang of smugglers use it by turns. Gideon's guard looks in only when a caravan goes missing. <!-- place_note:imperial-ruin-m19-m82/people --> Nine Reeds Waystation was built in Imperial times on the road north of Gideon. It was a stone tower with a granary and a signal-fire platform for travellers and couriers. Its Imperial wardens left at the secession, when Black Marsh broke from the Empire. The tower has had no wardens since. <!-- place_note:imperial-ruin-m19-m82/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the boat stop at Gul-Tej, 810 m away by road. Roads run from
 
 ### Pelaxis
 
-A Kothringi ruin, about 100 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is ruined, held by Left to the dead, with diggers and Naka-Desh chime-hangers visiting; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m17-m86 -->
+A Kothringi ruin, about 100 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is ruined, held by Left to the dead, with diggers and Naka-Desh chime-hangers visiting; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kothringi-ruin-m17-m86 -->
 
 Kothringi boatwrights worked here until the Knahaten Flu emptied the Blackwood of their people. It is a river quay and a boat-house for shallow-draft Kothringi sail-and-paddle boats. <!-- place_note:kothringi-ruin-m17-m86/overview --> The quay has no owner. A few Naka-Desh river-folk beach their boats against the old mooring stones. Diggers from Gideon come to see the abandoned slip. <!-- place_note:kothringi-ruin-m17-m86/present --> The quay is uninhabited. Naka-Desh fishers sleep under the boat-house roof in bad weather. Boatwrights from Gideon visit now and then to look at the Kothringi hull design. <!-- place_note:kothringi-ruin-m17-m86/people --> Pelaxis was the Kothringi river quay and boat-house on the channel east of Gideon, where shallow-draft sail-and-paddle boats were built and repaired. When the Flu emptied it in 2E 560, the last boat was left half-planked on the slip. <!-- place_note:kothringi-ruin-m17-m86/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the boat stop at Gul-Tej, 980 m away across the marsh on foo
 
 ### Ixha-Neeth Camp
 
-A tribal camp, about 80 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is inhabited, held by a Paatru hunting party of the Middle Argonian forest; 6 people live there. It is not built yet. <!-- place:tribal-camp-m16-m82 -->
+A tribal camp, about 80 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is inhabited, held by a Paatru hunting party of the Middle Argonian forest; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m16-m82 -->
 
 A Paatru hunters' camp on the western edge of the Hist country: reed lean-tos on a riverbank, a smoke-rack and a drawn-up boat. <!-- place_note:tribal-camp-m16-m82/overview --> A handful of Paatru hunters and an egg-tender live on the bank. The lean-tos stand all year. There is always a hide on the rack. <!-- place_note:tribal-camp-m16-m82/present --> Six Paatru: three hunters, an egg-tender, a hide-curer and a youth learning to net. They are wary of strangers who come by boat and warn them off by banging on a hollow log. <!-- place_note:tribal-camp-m16-m82/people --> The Paatru hunt the forest edge west of the Hist country. This bank is one of their old hunting grounds. The Naka-Desh fish the channels below and never wanted the dry reeds above, so they left the bank to the Paatru. Umbriel, the floating city whose undead overran the south in 4E 48, never reached the interior tribes, so the camp has stood on the same bank for as long as the hunters remember. <!-- place_note:tribal-camp-m16-m82/history -->
 
@@ -159,7 +159,7 @@ The nearest stop is the boat stop at Gul-Tej, 550 m away across the marsh on foo
 
 ### Nul-Sakeesh Camp
 
-A tribal camp, about 80 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is inhabited, held by a Paatru hunting party of the Middle Argonian forest; 6 people live there. It is not built yet. <!-- place:tribal-camp-m22-m83 -->
+A tribal camp, about 80 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is inhabited, held by a Paatru hunting party of the Middle Argonian forest; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m22-m83 -->
 
 A Paatru hunters' camp on the western edge of the Hist country, built against the walls of a Kothringi ruin. <!-- place_note:tribal-camp-m22-m83/overview --> A small party of Paatru hunters winters in the old ruin's best-preserved room and hunts in the reeds outside. The ruin holds their stores of dried meat and bundled hides. <!-- place_note:tribal-camp-m22-m83/present --> Six Paatru live here. They tell newcomers that the ruin is haunted and that this is why they stay in the camp. One of them speaks a little Cyrodilic, learnt from trading with the boatmen from Gideon. <!-- place_note:tribal-camp-m22-m83/people --> Long ago the Paatru roofed the standing walls of a Kothringi ruin with hide and reed; the ruin had been empty since the Knahaten Flu. The hunters stay out of its inner rooms, where the Kothringi dead still walk. <!-- place_note:tribal-camp-m22-m83/history -->
 
@@ -176,7 +176,7 @@ The nearest stop is the boat stop at Gideon, 650 m away by road. Roads run from 
 
 ### Nahk-Zeel Station
 
-An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet. <!-- place:outpost-m20-m77 -->
+An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m20-m77 -->
 
 Nahk-Zeel Station is a humped reed house at the foot of three masts of drying hides, with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh live there and tend a lamp for passing boats. <!-- place_note:outpost-m20-m77/overview --> A few Naka-Desh river-folk live there. They trade with the Paatru camps nearby, giving salt and iron for hides. At night they light a lamp so that boats can find the landing. <!-- place_note:outpost-m20-m77/present --> Four Naka-Desh: a salt-trader, a fisher, a lamp-tender and a girl who runs messages to the Paatru camps. They are friendly to hunters but wary of travellers who come with a blade drawn. <!-- place_note:outpost-m20-m77/people --> Nahk-Zeel Station stands at the northern edge of the Nha Enasa, where the channels thin out toward Gul-Tej. The Naka-Desh run it as the meeting point where Paatru hunters bring hides down to the river trade. <!-- place_note:outpost-m20-m77/history -->
 
@@ -193,7 +193,7 @@ The nearest stop is the boat stop at Gul-Tej, 350 m away across the marsh on foo
 
 ### Sakeepa Station
 
-An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet. <!-- place:outpost-m18-m84 -->
+An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m18-m84 -->
 
 Sakeepa Station is a reed-thatched bridge-house arched over a bend of the Nha Enasa channel, with a boat-landing at one end and poled barges moored beneath. Five Naka-Desh live there and run it. <!-- place_note:outpost-m18-m84/overview --> A few Naka-Desh live at the station through the year and trade goods with the boatmen from Gul-Tej. They exchange news with every passing crew and know who has gone up and down the channel. <!-- place_note:outpost-m18-m84/present --> Five Naka-Desh: a trader, a ferryman, two net-menders and a young one learning the channels. They talk with Gul-Tej's merchants in riddles and remember every debt without writing one down. <!-- place_note:outpost-m18-m84/people --> Sakeepa Station stands at a bend of the channel east of Gideon, where the river-folk meet the boats from Gul-Tej. It is older than the Archwardens, the Xeech-Leel's wardens who man the old Imperial forts as toll stations. The same few families have rebuilt it many times. <!-- place_note:outpost-m18-m84/history -->
 
@@ -210,7 +210,7 @@ The nearest stop is the boat stop at Gideon, 950 m away across the marsh on foot
 
 ### Sarth-Hul Station
 
-An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom; 4 people live there. It is not built yet. <!-- place:outpost-m23-m80 -->
+An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m23-m80 -->
 
 Sarth-Hul Station is a bowl-shaped woven reed nest in the reed-beds, with the eggs under its low rim of roof and a young Hist sapling ringed with stones. Four Saxhleel live there. <!-- place_note:outpost-m23-m80/overview --> Four Saxhleel man the post. They hunt and tend the sapling. Tree-minders come from Helstrom to fetch sap and bring news. <!-- place_note:outpost-m23-m80/present --> Four Root-Folk: a sapling-tender, two hunters and an egg-sitter. They speak the root-talk of the great trees and believe that the Hist sees every visitor who lies to them. <!-- place_note:outpost-m23-m80/people --> Sarth-Hul Station is a woven reed nest deep in the Nha Enasa's reeds, where the Root-Folk of Helstrom tend a Hist sapling grown from a cutting of their forest trees. They planted it here so that hunters far from the great forest still have a tree to hatch under. <!-- place_note:outpost-m23-m80/history -->
 

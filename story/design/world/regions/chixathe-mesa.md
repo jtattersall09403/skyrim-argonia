@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Fort Chalkmoth
 
-A fort, about 120 m across, sited on hilltop, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens' garrison, ex-Archein families; 10 people live there. It is not built yet. <!-- place:fort-chalkmoth -->
+A fort, about 120 m across, sited on hilltop, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens' garrison, ex-Archein families; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-chalkmoth -->
 
 Fort Chalkmoth is an Imperial fort whose name follows the Legion's '-moth' style. In 4E 201 it serves as a toll and watch post across the mesa. <!-- place_note:fort-chalkmoth/overview --> A dozen at most man it. They take a toll on the chalk carts that leave the mesa and watch the Sarpa to the west. <!-- place_note:fort-chalkmoth/present --> Argonian garrison families of old Archein lines, with a Dunmer quartermaster. <!-- place_note:fort-chalkmoth/people --> The Empire built it to guard the chalk and limestone working beside it. The Legion left at the secession (4E 5-10). Since then an ex-Archein family has had charge of the keys in the Archwardens' name. <!-- place_note:fort-chalkmoth/history -->
 
@@ -57,7 +57,7 @@ The nearest stop is the boat stop at Noota Nara, 170 m away across the marsh on 
 
 ### Noota Nara
 
-A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by a council of village elders; the Clay-Mound families; 8 people live there. It is not built yet. <!-- place:noota-nara -->
+A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by a council of village elders; the Clay-Mound families; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:noota-nara -->
 
 Noota Nara is a village in Black Marsh and the original home of the Argonian Dreekius. It sits on the lake below Fort Chalkmoth. <!-- place_note:noota-nara/overview --> The village survives. It rebuilt its walls as a fence of giant fire-hardened spears and still tells the story, with the head's loss as an old grievance. <!-- place_note:noota-nara/present --> Eight households of Argonians who follow the Clay-Mound customs of the east, led by a council of elders; hunters, potters and spearsmiths. <!-- place_note:noota-nara/people --> Long ago, according to the villagers' legend, a dragon burned the village's walls to the ground. The villagers heated their spear-tips in the dragonfire, took the enchantment and pierced the dragon. In the telling, Dreekius carried the head to Stros M'Kai, to hang in the Draggin Tail Inn in Port Hunding. <!-- place_note:noota-nara/history -->
 
@@ -74,7 +74,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Kaochalit
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by House Cardruhn, a Dunmer house of necromancers, and its bound dead; 5 people live there. It is not built yet. <!-- place:kaochalit -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by House Cardruhn, a Dunmer house of necromancers, and its bound dead; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kaochalit -->
 
 Kaochalit is a ruin of the Cantemiric Velothi, the Dunmer settlers of the eastern coast, on the mesa top south of Tsonac. House Cardruhn's necromancers live in it and work the dead of its lower halls. <!-- place_note:kaochalit/overview --> A Dunmer herbalist in the outer tomb is the house's watch. Necromancers of the house work in the lower halls, binding the flu-dead. Their master, Morvayn, sits in the hall under the well with a risen priestess of Mephala at his side. <!-- place_note:kaochalit/present --> Five living people of House Cardruhn live here. They are the herbalist of the outer tomb, three necromancers and Morvayn Cardruhn, master of the house. <!-- place_note:kaochalit/people --> Dunmer dissidents settled here in the First or Second Era, and the Knahaten Flu emptied the town in 2E 560. The Stone-Sleepers of the mesa avoided its halls. Morvayn Cardruhn bought the ruin's dead late in the Third Era, as he bought living Argonians, and made the hall under the well his seat. <!-- place_note:kaochalit/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Tsonac, 290 m away across the marsh on foot
 
 ### Vorannuhl
 
-A Cantemiric Velothi ruin, about 180 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is ruined, held by a Sarpa warband in the outer yard; the flu-dead and their wraith lord below; nobody lives there. It is not built yet. <!-- place:velothi-ruin-23-m73 -->
+A Cantemiric Velothi ruin, about 180 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is ruined, held by a Sarpa warband in the outer yard; the flu-dead and their wraith lord below; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-23-m73 -->
 
 Vorannuhl is a Velothi town of the east, half sunk into the mesa's south slope. Its fallen towers stand above; its deep halls run far into the mesa. The hunters of Noota Nara call it by this name. <!-- place_note:velothi-ruin-23-m73/overview --> A Sarpa warband shelters in the outer yard and leaves bones there. One of them carries a key of Velothi bronze taken from the ruin. Below, the flu-dead of the household are unquiet. <!-- place_note:velothi-ruin-23-m73/present --> The ruin is empty of the living but for four Sarpa raiders who shelter in the outer yard. <!-- place_note:velothi-ruin-23-m73/people --> The Knahaten Flu emptied the town in 2E 560. It lies too far from any road to have been scavenged. The priests of the last Argonian king hid one of their three seal-stones in its deepest hall, where the household's lord had been laid to rest. <!-- place_note:velothi-ruin-23-m73/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Noota Nara, 450 m away across the marsh on 
 
 ### Ayiin
 
-A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 7 people live there. It is not built yet. <!-- place:ayiin -->
+A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:ayiin -->
 
 The Stone-Sleepers' eastern hamlet stands on a river below the mesa where the Kalaxo Cut quarry works. The road from it runs a day north to Thorn. <!-- place_note:ayiin/overview --> Eight live there, working the Kalaxo Cut quarry upstream and fishing the river. <!-- place_note:ayiin/present --> Stone-Sleeper families, a gang of quarrymen and an elder who knows every carter on the Thorn road by name and by debt. <!-- place_note:ayiin/people --> Founded as the Stone-Sleepers took the quarries of the east mesa after the Archeins' time. <!-- place_note:ayiin/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the boat stop at Noota Nara, 870 m away across the marsh on 
 
 ### Hanaxi Roost
 
-A tribal camp, about 70 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by a Sarpa warband; 7 people live there. It is not built yet. <!-- place:tribal-camp-12-m71 -->
+A tribal camp, about 70 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by a Sarpa warband; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-12-m71 -->
 
 Hanaxi Roost is a Sarpa camp on the western mesa edge, facing Middle Argonia. The Sarpa are winged Argonians found in Middle Argonia alone, hostile to outsiders. Their sky-shrine stands on a rock stack across the gorge. <!-- place_note:tribal-camp-12-m71/overview --> A permanent camp of a warband, watching the mesa and raiding the road to Tsonac. The warband carries its best spoils across the bridge to the sky-shrine as offerings. <!-- place_note:tribal-camp-12-m71/present --> Seven Sarpa live on the shelf: hunters, archers and their chief. <!-- place_note:tribal-camp-12-m71/people --> The Sarpa have hunted the mesa's western edge as long as Oxayo's grave-singers remember. This warband's camp has stood on the shelf for three generations of Stone-Sleepers, and the bridge to the stack is older still. <!-- place_note:tribal-camp-12-m71/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the boat stop at Noota Nara, 880 m away across the marsh on 
 
 ### Hirecan
 
-A hamlet, about 80 m across, sited on riverbank, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph; 7 people live there. It is not built yet. <!-- place:hirecan -->
+A hamlet, about 80 m across, sited on riverbank, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:hirecan -->
 
 A hamlet of the Agaceph, the Middle Argonian breed that is not a camp people. <!-- place_note:hirecan/overview --> Eight Agaceph live there; they ride their thin rafts to Icalca and to the docks of Alten Corimont. <!-- place_note:hirecan/present --> Agaceph with rainbow scales, readers and illusionists, wary of strangers and quick to freeze an intruder with a spell. <!-- place_note:hirecan/people --> A hamlet founded as the Agaceph spread along the mesa's rivers. <!-- place_note:hirecan/history -->
 
@@ -159,7 +159,7 @@ The nearest stop is the rootworm stop at Aroxhu, 760 m away by road. Roads run f
 
 ### Oxayo
 
-A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 7 people live there. It is not built yet. <!-- place:oxayo -->
+A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:oxayo -->
 
 Oxayo is the Stone-Sleepers' hamlet nearest the Sarpa, on the river at the mesa's north-west. Its quarrymen work the Xanuc Diggings. When the Sarpa come, the watch-elder blows a horn to warn the hamlets east of Oxayo. <!-- place_note:oxayo/overview --> Eight live there; they quarry the Xanuc Diggings and watch for Sarpa raiders. <!-- place_note:oxayo/present --> Stone-Sleeper families, quarry hands and a watch-elder who is in charge of the signal horn and has lost an eye to a Sarpa arrow. <!-- place_note:oxayo/people --> Founded over an old foundation as Tsonac's people spread south onto the mesa. <!-- place_note:oxayo/history -->
 
@@ -176,7 +176,7 @@ The nearest stop is the boat stop at Tsonac, 740 m away across the marsh on foot
 
 ### Sahlpesh Cave
 
-A cave, about 60 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by a Sarpa warband; 7 people live there. It is not built yet. <!-- place:cave-11-m71 -->
+A cave, about 60 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by a Sarpa warband; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:cave-11-m71 -->
 
 Sahlpesh Cave is the Sarpa warband's nest, a tall chimney inside the mesa's western wall beside their camp at Hanaxi Roost. The Stone-Sleepers of Oxayo call it Sahlpesh. <!-- place_note:cave-11-m71/overview --> The Sarpa use the chimney as their nest and larder. Their own eggs and those they have stolen from Oxayo lie in the nest gallery at the top, where the war-leader guards them. <!-- place_note:cave-11-m71/present --> Seven Sarpa: archers on the ledges, spearmen on the bridges and the war-leader in the nest gallery. <!-- place_note:cave-11-m71/people --> Hunters have known the crack for generations, but none climbed it. The Sarpa took it when their warband settled the mesa edge, because winged folk can nest where no walker can follow. Every visitor since has had to fight to go up. <!-- place_note:cave-11-m71/history -->
 
@@ -193,7 +193,7 @@ The nearest stop is the rootworm stop at Aroxhu, 910 m away across the marsh on 
 
 ### Chalkmoth Pit
 
-A mine, about 70 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by the families of Noota Nara, who pay Fort Chalkmoth's toll; 4 people live there. It is not built yet. <!-- place:mine-20-m70 -->
+A mine, about 70 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by the families of Noota Nara, who pay Fort Chalkmoth's toll; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-20-m70 -->
 
 Chalkmoth Pit is a chalk pit on the mesa shoulder between Fort Chalkmoth and Noota Nara, named for the fort above it. <!-- place_note:mine-20-m70/overview --> A crew works one chalk face and a burning kiln. The white dust can be seen from the fort's wall. <!-- place_note:mine-20-m70/present --> A kiln-master, four diggers and a carter, all from Noota Nara, who pay the fort's toll on every cart that leaves. <!-- place_note:mine-20-m70/people --> Chalkmoth Pit is the chalk and limestone working that Fort Chalkmoth was sited to guard, cut since Imperial times for lime. It lies on the mesa shoulder between the fort and Noota Nara. <!-- place_note:mine-20-m70/history -->
 
@@ -210,7 +210,7 @@ The nearest stop is the boat stop at Noota Nara, 220 m away across the marsh on 
 
 ### Kalaxo Cut
 
-A mine, about 70 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by The Stone-Sleepers of Ayiin; 4 people live there. It is not built yet. <!-- place:mine-25-m68 -->
+A mine, about 70 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by The Stone-Sleepers of Ayiin; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-25-m68 -->
 
 Kalaxo Cut is a sheer quarry face and gallery on the mesa's east flank above Ayiin, the nearest good stone to Thorn. <!-- place_note:mine-25-m68/overview --> A crew works one gallery and a cutting face, hauling blocks down to the Ayiin road in ox-carts. <!-- place_note:mine-25-m68/present --> Four quarrymen, a foreman and a cart-driver from Ayiin and now and then a Thorn mason who walks up to choose his blocks. <!-- place_note:mine-25-m68/people --> Thorn's builders first quarried the east flank in Imperial times; the Stone-Sleepers of Ayiin took the cut over when they settled the river below, and work it still. <!-- place_note:mine-25-m68/history -->
 
@@ -227,7 +227,7 @@ The nearest stop is the boat stop at Tsonac, 740 m away across the marsh on foot
 
 ### Xanuc Diggings
 
-A mine, about 70 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by The Stone-Sleepers of Oxayo; 4 people live there. It is not built yet. <!-- place:mine-16-m69 -->
+A mine, about 70 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by The Stone-Sleepers of Oxayo; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-16-m69 -->
 
 Xanuc Diggings is a quarry mine in the wall of Chixathe Mesa between Oxayo and Fort Chalkmoth, and the best building stone on the mesa. <!-- place_note:mine-16-m69/overview --> A crew works one gallery and a cutting face, with an ox-cart track down the mesa side to Oxayo. <!-- place_note:mine-16-m69/present --> Four quarrymen, a foreman and a cart-driver, all Stone-Sleepers, who live in Oxayo and walk up each morning. <!-- place_note:mine-16-m69/people --> Building stone has been cut from the mesa wall at Xanuc Diggings since Imperial times. In those days the Legion's masons took stone for Fort Chalkmoth. When the Legion left at the secession, the Stone-Sleepers of Oxayo took the diggings over. <!-- place_note:mine-16-m69/history -->
 
@@ -244,7 +244,7 @@ The nearest stop is the boat stop at Noota Nara, 500 m away across the marsh on 
 
 ### Balormaak
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Nothing living; the flu-dead and what they guard; nobody lives there. It is not built yet. <!-- place:balormaak -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Nothing living; the flu-dead and what they guard; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:balormaak -->
 
 A Cantemiric Velothi ruin on the eastern mesa, one of the Velothi towns of this country, half buried under vine and silt south of Ayiin. <!-- place_note:balormaak/overview --> Tall joined houses with their ladders gone, and open cellars under vine, half-full of silt from the rains; scavengers visit from Thorn. <!-- place_note:balormaak/present --> The ruin has no living inhabitants. Ayiin's hunters cross it by day and turn back before dark. <!-- place_note:balormaak/people --> A Velothi settlement dead of the Knahaten Flu in 2E 560-603; Ayiin's people use its dressed stone and tell children it is empty of ghosts. <!-- place_note:balormaak/history -->
 
@@ -261,7 +261,7 @@ The nearest stop is the boat stop at Inoja, 830 m away across the marsh on foot.
 
 ### Nuxhal
 
-An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom; 4 people live there. It is not built yet. <!-- place:outpost-6-m65 -->
+An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-6-m65 -->
 
 Nuxhal is a Root-Folk post at the mesa's north-west edge, the hunters' own name for it. Its four huts sit along the upper side of a great fallen tree that its neighbours caught, with a lookout at the top of the trunk. <!-- place_note:outpost-6-m65/overview --> Five or so people hunt and gather, trading with Tenmal and Tenmal Pits, the nearest settlements. <!-- place_note:outpost-6-m65/present --> Two Root-Folk families, an elder who gives the post's hatchlings their names and a few youths from Helstrom who came for the hunting. <!-- place_note:outpost-6-m65/people --> Nuxhal is a Root-Folk hunters' post on the western part of the mesa, used for generations as a gathering station for hunts beyond Tenmal Pits. <!-- place_note:outpost-6-m65/history -->
 
@@ -278,7 +278,7 @@ The nearest stop is the boat stop at Stormhold, 1.1 km away across the marsh on 
 
 ### Reeka-Veesa
 
-An outpost, about 80 m across, sited on inland, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by The Sedge-Wardens of Jal-Veesa; 4 people live there. It is not built yet. <!-- place:outpost-7-m69 -->
+An outpost, about 80 m across, sited on inland, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by The Sedge-Wardens of Jal-Veesa; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-7-m69 -->
 
 Reeka-Veesa is the Sedge-Wardens' southernmost post, its name taken from Jal-Veesa, their town. Its three small reed huts stand behind a tall curved screen of woven reed on the open mesa's west side, with drying racks of reed and feather. <!-- place_note:outpost-7-m69/overview --> Five or so people live here, hunting and gathering. They answer to Jal-Veesa's wardens. <!-- place_note:outpost-7-m69/present --> Sedge-Warden families from Jal-Veesa, one elder and a few youths who will go back north to marry. <!-- place_note:outpost-7-m69/people --> Reeka-Veesa is a Sedge-Warden post on the mesa's west side, used for generations to watch the road between Tenmal and Ranvos Landing and to gather reed and feather. <!-- place_note:outpost-7-m69/history -->
 
@@ -295,7 +295,7 @@ The nearest stop is the boat stop at Stormhold, 1.4 km away across the marsh on 
 
 ### Yuvexa
 
-An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom; 4 people live there. It is not built yet. <!-- place:outpost-25-m71 -->
+An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-25-m71 -->
 
 Yuvexa is a Root-Folk post on the mesa's south lip, its lookout trunk facing the ruins of Vorannuhl. <!-- place_note:outpost-25-m71/overview --> Five or so people live here, hunting and gathering and trading to Ayiin. A lookout post faces Vorannuhl. <!-- place_note:outpost-25-m71/present --> Two Root-Folk families from Helstrom's hunting clans, one elder and a few youths, one of whom guides travellers to the ruins for coin. <!-- place_note:outpost-25-m71/people --> Yuvexa is an old watch point on the southern lip of the mesa, used by Root-Folk hunters from Helstrom for generations to watch the Balormaak ruin and the Ayiin road. <!-- place_note:outpost-25-m71/history -->
 

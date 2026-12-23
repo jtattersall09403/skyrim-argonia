@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Bramman's Watch (also called Aphon Belvedere)
 
-A belvedere, about 80 m across, sited on hilltop, of Soulrest and the Topal Coast. In 4E 201 it is occupied, held by Bramman's Brethren, the pirates' seat under Captain Wazei-Vos, called One-Eye; 7 people live there. It is not built yet. <!-- place:aphon-belvedere -->
+A belvedere, about 80 m across, sited on hilltop, of Soulrest and the Topal Coast. In 4E 201 it is occupied, held by Bramman's Brethren, the pirates' seat under Captain Wazei-Vos, called One-Eye; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:aphon-belvedere -->
 
 A view-house built for an Imperial governor, with a tower on the water below it; now the seat of the pirates of Topal Bay, who call it Bramman's Watch. <!-- place_note:aphon-belvedere/overview --> Seven pirates live at the Watch. Their lookouts count every ship that comes into the bay for Gideon, and their boat crosses to Olvani. <!-- place_note:aphon-belvedere/present --> Argonian, Khajiit and Dunmer pirates under their captain, One-Eye, with a Dunmer quartermaster and an Argonian bosun. <!-- place_note:aphon-belvedere/people --> Built under the Empire as a governor's retreat. The Imperial garrison left at the secession and a customs watch of the Archwardens used it for two centuries. In 4E 196 One-Eye's crews took it, and the watch withdrew to Fort Shellmoth by Soulrest. <!-- place_note:aphon-belvedere/history -->
 
@@ -57,7 +57,7 @@ It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter w
 
 ### Kelp-Mouth Cave
 
-A cave, about 60 m across, sited on coast, whose culture the data does not say. In 4E 201 it is occupied, held by Bramman's Brethren, whose crew guard their prize store; 6 people live there. It is not built yet. <!-- place:cave-m32-m92 -->
+A cave, about 60 m across, sited on coast, whose culture the data does not say. In 4E 201 it is occupied, held by Bramman's Brethren, whose crew guard their prize store; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:cave-m32-m92 -->
 
 A sea-cut cave on Aphon Isle's eastern shore, on the side away from Bramman's Watch. Its outer chamber is dry; its inner chamber is flooded and reached by swimming. <!-- place_note:cave-m32-m92/overview --> A store crew of five camps in the dry outer chamber. The store chest stands in the flooded inner chamber, reached only by swimming. <!-- place_note:cave-m32-m92/present --> Khajiit and Argonian sailors of the Brethren under a mate who answers to the quartermaster of Bramman's Watch. <!-- place_note:cave-m32-m92/people --> Pirates have used the coves of Topal Bay since Red Bramman's day. The customs watch that once manned the view-house could not see this cave, which is why the Brethren chose it. <!-- place_note:cave-m32-m92/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Bramman's Watch, 370 m away across the mars
 
 ### Aphon Signal Tower
 
-An Imperial ruin, about 80 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is occupied, held by Bramman's Brethren: lookouts on the tower; nobody lives there. It is not built yet. <!-- place:imperial-ruin-m34-m96 -->
+An Imperial ruin, about 80 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is occupied, held by Bramman's Brethren: lookouts on the tower; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m34-m96 -->
 
 A ruined Imperial signal tower on the high ground of Aphon Isle, paired with the view-house that is now Bramman's Watch. <!-- place_note:imperial-ruin-m34-m96/overview --> Four Brethren lookouts live in the tower's base and watch the bay from its top. Hired men once lifted the floor of the base in a dig and left it open. <!-- place_note:imperial-ruin-m34-m96/present --> Four lookouts of the Brethren under a mate in the lamp-room. <!-- place_note:imperial-ruin-m34-m96/people --> Aphon Signal Tower stands on the high ground of Aphon Isle, paired with the view-house so that a fire on one could be seen from the other across the bay. It was built under the Empire. Its lamp has gone untended since the secession. In 4E 196 the Brethren took it with the Watch. <!-- place_note:imperial-ruin-m34-m96/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Bramman's Watch, 480 m away across the mars
 
 ### The Sallow Anne
 
-A shipwreck, about 60 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Unclaimed; salvagers visit it; nobody lives there. It is not built yet. <!-- place:shipwreck-m36-m95 -->
+A shipwreck, about 60 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Unclaimed; salvagers visit it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-m36-m95 -->
 
 The Sallow Anne is a Khajiit smuggler's sloop that was wrecked on the rocks off Aphon Isle. <!-- place_note:shipwreck-m36-m95/overview --> Divers from Aphon and Soulrest have searched the wreck. The Kelp-Mouth crew are still looking for the captain's strongbox, which has never been found. <!-- place_note:shipwreck-m36-m95/present --> It is uninhabited. Aphon fishers dive for the silk, moon sugar and skooma flasks they can sell, and a smuggler from the bay comes now and then to search. <!-- place_note:shipwreck-m36-m95/people --> The Sallow Anne was a sloop bought in Leyawiin by a Khajiit crew from Senchal, running moon sugar and Valenwood silk into Topal Bay. A rival crew chased it onto the rocks off Aphon some years ago, and none of its crew came ashore. <!-- place_note:shipwreck-m36-m95/history -->
 

@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Aroxhu
 
-A small city, about 320 m across, sited on inland, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the council of village elders of the Oxhu-Teeleel, meeting under the Aroxhu Hist; 31 people live there. It is not built yet. <!-- place:aroxhu -->
+A small city, about 320 m across, sited on inland, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the council of village elders of the Oxhu-Teeleel, meeting under the Aroxhu Hist; 31 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:aroxhu -->
 
 The seat of the Oxhu-Teeleel confederacy, a mound-town of red clay with a Hist at its centre, about thirty people, a small city by the standard of the interior. The confederacy was made from many interior tribes whose names outsiders do not know. <!-- place_note:aroxhu/overview --> A busy mound-town. The council meets under the Hist, the potters' kilns burn day and night and the Archwardens must bargain for any road or toll in Oxhu country. <!-- place_note:aroxhu/present --> About thirty-eight Argonians of the Oxhu-Teeleel live here. Among them is a council of seven elders, each from one village, with a speaker chosen yearly. Potters, dyers, mound-farmers and boatmen make up most of the rest, along with a few visiting Agaceph traders. <!-- place_note:aroxhu/people --> Aroxhu was raised over generations on a clay ridge above the low ground and never had a stone wall. The Arorha and Inoja families moved up to its mounds when raiders burned their lowland villages. From then on it was the confederacy's centre. <!-- place_note:aroxhu/history -->
 
@@ -57,7 +57,7 @@ It is a rootworm spoke, kept by root-tenders (a rootworm called to the root pool
 
 ### Alten Corimont (also called Corimont and Yulca)
 
-A town, about 220 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the captain of the port, chosen by the ship-masters who winter there; 31 people live there. It is not built yet. <!-- place:yulca -->
+A town, about 220 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the captain of the port, chosen by the ship-masters who winter there; 31 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:yulca -->
 
 By the old accounts, it is a small port town of smugglers and freebooters on the bank of a waterway that reaches the sea. It stands where the great lake's east shore meets the river country of the clay-mound people. Boats come down to it from every side. <!-- place_note:yulca/overview --> In 4E 201 Alten Corimont is a free port that no tribe, council or Archwarden owns. Each wet season the ship-masters who winter there choose a captain of the port, who enforces its one peace. Inside the town the captain and the crews take no side. <!-- place_note:yulca/present --> Argonian boat-crews, a few Dunmer chandlers whose families came with the Dunmer outbuildings, a Khajiit fence and the crews of any ship in port. The ship-masters are mostly Argonian; their crews are of every race. <!-- place_note:yulca/people --> Its freebooters sailed with the All Flags Navy in the First Era and never came home. In the Second Era it was little more than a tavern, docks and a beached ship, run by the pirate Captain One-Eye. By the late Third Era it had grown into a small town under a lord. Its people say that the pirate-king Red Bramman first beached a hull here. <!-- place_note:yulca/history -->
 
@@ -74,7 +74,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Inoja
 
-A town, about 220 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Inoja elders, under the Aroxhu council; 13 people live there. It is not built yet. <!-- place:inoja -->
+A town, about 220 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Inoja elders, under the Aroxhu council; 13 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:inoja -->
 
 A town of about twenty on the river fork where roads from Aroxhu, Arorha and the southern villages meet. It is where outsiders deal with the confederacy. <!-- place_note:inoja/overview --> A busy market. Dunmer clay-buyers from Thorn, Okuwun boatmen and now and then a Khajiit trader bargain here. The elders rule disputes between buyers and sellers. <!-- place_note:inoja/present --> About twenty-one Argonians of the Oxhu-Teeleel: traders, boatmen, ferrymen and inn-keepers, with a handful of visiting Dunmer and Khajiit. <!-- place_note:inoja/people --> Inoja grew from a ferry crossing at a river fork into the confederacy's market. The Aroxhu elders do not want strangers inside their mounds. Inoja lies a day's walk away from them. <!-- place_note:inoja/history -->
 
@@ -91,7 +91,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Seafalls
 
-A village, about 120 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by The Spray-Folk of Seafalls and their pilot-elder; 8 people live there. It is not built yet. <!-- place:seafalls -->
+A village, about 120 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by The Spray-Folk of Seafalls and their pilot-elder; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:seafalls -->
 
 A coastal village at the falls where a river reaches the Padomaic, the reason cargo changes boats here. It lies north-north-east of Archon and is a falls-and-portage settlement. <!-- place_note:seafalls/overview --> A small, self-contained village. Its pilots take ships into Archon and off the Thorn road. The Archwardens charge the village nothing because no other crew will do the job. <!-- place_note:seafalls/present --> About fourteen Argonians of the Spray-Folk live here. They are pilots, portage-men and net-menders. The pilot-elder, an old woman who has taken a hundred ships through the surf, speaks for the village. <!-- place_note:seafalls/people --> The Spray-Folk came here from the Archon shore, beyond any Hist tree. Under the East Empire Company they ran the portage for Company boats. Since the secession the portage is theirs alone. <!-- place_note:seafalls/history -->
 
@@ -108,7 +108,7 @@ It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter w
 
 ### Gaweja
 
-A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Gaweja elders, under the Aroxhu council; 8 people live there. It is not built yet. <!-- place:gaweja -->
+A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Gaweja elders, under the Aroxhu council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:gaweja -->
 
 A village on the lake edge on the western side of the mound country, where the Oxhu-Teeleel meet the Agaceph. <!-- place_note:gaweja/overview --> A quiet village. Its elders are on good terms with the free port at Alten Corimont, which is rare. Agaceph rafters trade at its landing. <!-- place_note:gaweja/present --> About eight Argonians of the Oxhu-Teeleel, fishers and rice-growers, with a few Agaceph visitors on the landing. <!-- place_note:gaweja/people --> The clay-mound people's furthest settlement toward Alten Corimont. It began as a fishing post and became the place where Oxhu and Agaceph rafters trade. <!-- place_note:gaweja/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the boat stop at Alten Corimont, 520 m away across the marsh
 
 ### Joxhi
 
-A village, about 120 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Joxhi elders, under the Aroxhu council; 8 people live there. It is not built yet. <!-- place:joxhi -->
+A village, about 120 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Joxhi elders, under the Aroxhu council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:joxhi -->
 
 A village beside a river bend in the northern mounds, known for its red clay pits. <!-- place_note:joxhi/overview --> A working village, wary of the Sarpa camp to the west and of Thorn's buyers who offer too much. <!-- place_note:joxhi/present --> About ten Argonians of the Oxhu-Teeleel, mostly diggers and carriers. The elder is a former potter who still thumps every cartload to hear if it is sound. <!-- place_note:joxhi/people --> A hatchling of the first Inoja families found the red seam. Diggers have worked it for generations, and their spoil has built up the ground along the river beside the village. <!-- place_note:joxhi/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the boat stop at Inoja, 400 m away over water. Roads run fro
 
 ### Khiar
 
-A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Khiar elders, under the Aroxhu council; 8 people live there. It is not built yet. <!-- place:khiar -->
+A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Khiar elders, under the Aroxhu council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:khiar -->
 
 A cape village south of Seafalls, the confederacy's southern coastal outlier. <!-- place_note:khiar/overview --> A steady fishing village. Its boats lie moored at the breakwater and its fish sell at Seafalls. Its people dislike the Skeith smugglers' habit of landing at the cape. <!-- place_note:khiar/present --> About eight Argonians of the Oxhu-Teeleel: fishers, net-makers and an old boat-wright. <!-- place_note:khiar/people --> Founded as a fishing station to feed the mound country, then grew into a village. The Mazurath ruin on the next headland is older than the village and has stood empty since the Flu. <!-- place_note:khiar/history -->
 
@@ -159,7 +159,7 @@ The nearest stop is the boat stop at Seafalls, 570 m away over water. Roads run 
 
 ### Renhu
 
-A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Renhu elders, under the Aroxhu council; 8 people live there. It is not built yet. <!-- place:renhu -->
+A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Renhu elders, under the Aroxhu council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:renhu -->
 
 A village between the inlet and the road to Seafalls, with a view of Skeith Isle on clear days. <!-- place_note:renhu/overview --> A tidy village with a small guesthouse and good fish. The elders watch for Skeith smugglers who sometimes buy their boats. <!-- place_note:renhu/present --> About twelve Argonians of the Oxhu-Teeleel, farmers and netters. A few Seafalls pilots lodge here. <!-- place_note:renhu/people --> People of Inoja settled it as a late daughter-village when the mounds filled. Seafalls-bound carts stop there because it lies on the road. <!-- place_note:renhu/history -->
 
@@ -176,7 +176,7 @@ The nearest stop is the boat stop at Seafalls, 510 m away over water. Roads run 
 
 ### Vicrium
 
-A mine, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by Seafalls families and Aroxhu clay-miners, jointly; 6 people live there. It is not built yet. <!-- place:vicrium -->
+A mine, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by Seafalls families and Aroxhu clay-miners, jointly; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:vicrium -->
 
 A mine on the road between Renhu and Seafalls whose Imperial-sounding name marks an old East Empire Company working. <!-- place_note:vicrium/overview --> The upper galleries are worked. The lower ones are plugged with clay behind a locked timber door after a roof fall killed two men. <!-- place_note:vicrium/present --> About six miners, Oxhu clay-diggers and Seafalls families. A gallery-boss leads them and has the key. <!-- place_note:vicrium/people --> The Company worked this ochre and alum mine in the last years of the Third Era and left at the secession. Aroxhu's clay-diggers and Seafalls families reopened the upper galleries in the generations after. <!-- place_note:vicrium/history -->
 
@@ -193,7 +193,7 @@ The nearest stop is the boat stop at Seafalls, 520 m away by road. Roads run fro
 
 ### Anvadas
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed; ancestor ghosts; nobody lives there. It is not built yet. <!-- place:velothi-ruin-24-m84 -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed; ancestor ghosts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-24-m84 -->
 
 Anvadas sits on a mud-ridge in the marsh south of Gaweja, with a leaning tower and a courtyard that is a black pool at its low end. Its name is in Velothi style. <!-- place_note:velothi-ruin-24-m84/overview --> The ruin is half sunk in the marsh. The Oxhu and Agaceph alike avoid it. <!-- place_note:velothi-ruin-24-m84/present --> Anvadas has no residents. The Oxhu and Agaceph avoid the mud-ridge. The household's ghosts stay in the pool end of the courtyard and the tower. <!-- place_note:velothi-ruin-24-m84/people --> Cantemiric Velothi settled the eastern seaboard; the Knahaten Flu of 2E 560 ended them, and Anvadas was empty within a generation. <!-- place_note:velothi-ruin-24-m84/history -->
 
@@ -210,7 +210,7 @@ The nearest stop is the boat stop at Inoja, 760 m away across the marsh on foot.
 
 ### Mazurath
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed, apart from the ancestor ghosts; nobody lives there. It is not built yet. <!-- place:velothi-ruin-28-m92 -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed, apart from the ancestor ghosts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-28-m92 -->
 
 The ruin of Mazurath goes down a sea-cliff in four terraces above the surf, with a green spell-fire on the top one that glows after dark. Its name is in Velothi style. <!-- place_note:velothi-ruin-28-m92/overview --> A ruin on a sea-cliff that glows faintly after dark. The villagers of Khiar blame the glow on its ghosts. <!-- place_note:velothi-ruin-28-m92/present --> Mazurath's headland has no residents. Khiar's villagers will not go up after dark. The household's ghosts are blamed for the glow on the sea-cliff, and a smuggling crew uses the lower cave. <!-- place_note:velothi-ruin-28-m92/people --> Cantemiric Velothi built this coastal hold. The Knahaten Flu of 2E 560 ended them, and the headland has been unoccupied since. <!-- place_note:velothi-ruin-28-m92/history -->
 
@@ -227,7 +227,7 @@ The nearest stop is the boat stop at Seafalls, 440 m away across the marsh on fo
 
 ### Sethiral
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unowned; ancestor ghosts; nobody lives there. It is not built yet. <!-- place:velothi-ruin-28-m82 -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unowned; ancestor ghosts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-28-m82 -->
 
 Sethiral is a black stone keep with a broken tower and reed rafts moored under its wall. Yina's Agaceph use the upper halls and the lower halls are shut. Its name is in Velothi style. <!-- place_note:velothi-ruin-28-m82/overview --> The upper halls are used by Yina's Agaceph as a sitting and reading place; the lower halls are shut behind a humming door. <!-- place_note:velothi-ruin-28-m82/present --> Sethiral's halls have no residents. Yina's Agaceph sit in the upper rooms and leave at dusk. The household's ghosts stay in the lower halls, behind the humming door. <!-- place_note:velothi-ruin-28-m82/people --> The Cantemiric Velothi built it and the Knahaten Flu of 2E 560 killed them; the Agaceph moved in at its foot soon after. <!-- place_note:velothi-ruin-28-m82/history -->
 
@@ -244,7 +244,7 @@ The nearest stop is the boat stop at Inoja, 570 m away across the marsh on foot.
 
 ### Icalca
 
-A hamlet, about 80 m across, sited on lakeshore, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph of Icalca, a raft-folk; 7 people live there. It is not built yet. <!-- place:icalca -->
+A hamlet, about 80 m across, sited on lakeshore, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph of Icalca, a raft-folk; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:icalca -->
 
 An Agaceph hamlet on a lake in the west of Okuwun-Rahei. The Agaceph are a people of Middle Argonia and live nowhere else. <!-- place_note:icalca/overview --> A hamlet of raft-houses lashed in a coil, bounded by painted reed screens. The Agaceph stay on their lake and sell tomes and illusion-work to buyers who ask politely. <!-- place_note:icalca/present --> About eight Agaceph with rainbow scales and needle faces, who work razor-thin rafts; the eldest reads three languages. <!-- place_note:icalca/people --> The Agaceph looted the dead Maran mission at Umpholo for its books and shared the books out among their hamlets. A shelf of them stands in Icalca. <!-- place_note:icalca/history -->
 
@@ -261,7 +261,7 @@ The nearest stop is the rootworm stop at Aroxhu, 450 m away across the marsh on 
 
 ### Seth-Alaxh Roost
 
-A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Seth-Alaxh roost; 7 people live there. It is not built yet. <!-- place:tribal-camp-19-m79 -->
+A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Seth-Alaxh roost; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-19-m79 -->
 
 A permanent Sarpa camp on a high mud-bank west of Aroxhu. The winged hunters roost together in one great nest of sticks and hide on the bank's crown, where they can watch the clay-mound country around them. <!-- place_note:tribal-camp-19-m79/overview --> A camp that is one great nest; Aroxhu's spears and the Sarpa have traded blows here. Fish and clay beads have changed hands between fights. <!-- place_note:tribal-camp-19-m79/present --> About seven Sarpa live on the roost, led by a wing-chief with a scarred crest. <!-- place_note:tribal-camp-19-m79/people --> The Sarpa are winged and hostile to outsiders and live only in Middle Argonia; this camp stands on the edge of Oxhu country, where the confederacy clashes with them often. <!-- place_note:tribal-camp-19-m79/history -->
 
@@ -278,7 +278,7 @@ The nearest stop is the rootworm stop at Aroxhu, 510 m away across the marsh on 
 
 ### Xibcan
 
-A hamlet, about 80 m across, sited on swamp, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph of Xibcan; 7 people live there. It is not built yet. <!-- place:xibcan -->
+A hamlet, about 80 m across, sited on swamp, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph of Xibcan; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:xibcan -->
 
 A raft-and-hide-tent hamlet in the marsh between Gaweja and Renhu. <!-- place_note:xibcan/overview --> A hamlet whose Agaceph guard their library tent and sell a few books to buyers who bargain well. <!-- place_note:xibcan/present --> About seven Agaceph, led by a literate eldest who knows every book in the library by its cover. <!-- place_note:xibcan/people --> The hamlet grew round a chest of books that its people carried off from a dead Maran outstation in the Third Era. <!-- place_note:xibcan/history -->
 
@@ -295,7 +295,7 @@ The nearest stop is the boat stop at Seafalls, 790 m away across the marsh on fo
 
 ### Yina
 
-A hamlet, about 80 m across, sited on riverbank, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph of Yina; 6 people live there. It is not built yet. <!-- place:yina -->
+A hamlet, about 80 m across, sited on riverbank, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph of Yina; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:yina -->
 
 A hamlet on the river bank where a Cantemiric Velothi ruin stands, the two sharing the same stretch of country. <!-- place_note:yina/overview --> A hamlet of raft-houses moored along the ruin's wall. They defend it against Skeith raiders and tribal bands alike. <!-- place_note:yina/present --> About six Agaceph, among them an eldest who knows every stair of the upper halls. <!-- place_note:yina/people --> The Agaceph moved in at the foot of a Velothi stronghold soon after the Flu emptied it. They use its upper halls and are not afraid of ghosts. <!-- place_note:yina/history -->
 
@@ -312,7 +312,7 @@ The nearest stop is the boat stop at Inoja, 540 m away across the marsh on foot.
 
 ### Redclay Watch
 
-An outpost, about 70 m across, sited on inland, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is garrisoned, held by Aroxhu confederacy spear-watch; 4 people live there. It is not built yet. <!-- place:outpost-28-m86 -->
+An outpost, about 70 m across, sited on inland, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is garrisoned, held by Aroxhu confederacy spear-watch; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-28-m86 -->
 
 A watchpost of the Oxhu-Teeleel on a clay mound above the Renhu-Seafalls road. <!-- place_note:outpost-28-m86/overview --> Five spear-bearers stand watch at a bar across the road. They let Seafalls folk and Aroxhu carts through free and take a toll from outsiders. <!-- place_note:outpost-28-m86/present --> Five Argonians who rotate in from Renhu and Khiar, led by a woman of Khiar who knows the road. <!-- place_note:outpost-28-m86/people --> Built after Arorha's boatmen lost goods to coast robbers, and manned by volunteers from Renhu and Khiar. <!-- place_note:outpost-28-m86/history -->
 
@@ -329,7 +329,7 @@ The nearest stop is the boat stop at Seafalls, 650 m away by road. Roads run fro
 
 ### Tazhul
 
-An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom, an egg-tending station; 4 people live there. It is not built yet. <!-- place:outpost-22-m77 -->
+An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom, an egg-tending station; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-22-m77 -->
 
 Tazhul is a Root-Folk station on the edge of Okuwun-Rahei, a small outpost of Helstrom's people. <!-- place_note:outpost-22-m77/overview --> A small station with a rack of eggs and a hunters' lodge. The Root-Folk live apart from the mound villages and the Agaceph. <!-- place_note:outpost-22-m77/present --> About four Saxhleel, hunters and an egg-minder, wary of strangers. <!-- place_note:outpost-22-m77/people --> Helstrom's Root-Folk man stations through the inner swamp. At Tazhul they tend eggs on a warm mud-bank and hunt the marsh around it. <!-- place_note:outpost-22-m77/history -->
 
@@ -346,7 +346,7 @@ The nearest stop is the boat stop at Inoja, 420 m away across the marsh on foot.
 
 ### Seafalls Lighthouse
 
-A lighthouse, about 50 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by The Spray-Folk of Seafalls, the lamp-tender's family; 3 people live there. It is not built yet. <!-- place:seafalls-lighthouse -->
+A lighthouse, about 50 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by The Spray-Folk of Seafalls, the lamp-tender's family; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:seafalls-lighthouse -->
 
 A tall beacon house on the point south-east of the falls, to warn ships off the shoals. <!-- place_note:seafalls-lighthouse/overview --> The lamp-tender lights it every night. He burns fish-oil bought from Archon and sells directions to travellers who have lost their way. <!-- place_note:seafalls-lighthouse/present --> Three Argonians live here, the lamp-tender and his two hatchlings. One hatchling is a trained watcher with a long glass. <!-- place_note:seafalls-lighthouse/people --> The East Empire Company built it for its Archon-Thorn run. The Spray-Folk have tended the light since the secession. <!-- place_note:seafalls-lighthouse/history -->
 
@@ -363,7 +363,7 @@ The nearest stop is the boat stop at Seafalls, 140 m away across the marsh on fo
 
 ### Saltmeadow Farm
 
-A farm, about 50 m across, sited on inland, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a Seafalls family; 4 people live there. It is not built yet. <!-- place:farm-28-m89 -->
+A farm, about 50 m across, sited on inland, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a Seafalls family; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-28-m89 -->
 
 A guar farm on the meadow between Seafalls and the Khiar road. <!-- place_note:farm-28-m89/overview --> A small guar herd and a rice paddy, with a path to Seafalls. <!-- place_note:farm-28-m89/present --> Four Argonians of Seafalls work the meadow, two adults and two hatchlings. <!-- place_note:farm-28-m89/people --> Founded by a Seafalls family who fell out with the pilot-elder and wanted their own ground. <!-- place_note:farm-28-m89/history -->
 
@@ -380,7 +380,7 @@ The nearest stop is the boat stop at Seafalls, 190 m away across the marsh on fo
 
 ### Brineflat Farm
 
-A farm, about 50 m across, sited on inland, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a Seafalls family; 3 people live there. It is not built yet. <!-- place:farm-28-m87 -->
+A farm, about 50 m across, sited on inland, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a Seafalls family; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-28-m87 -->
 
 A farm on the salt flats inland of Seafalls, where the household raises salt-tolerant rice and fowl for the harbour. <!-- place_note:farm-28-m87/overview --> A working holding that sells its salt and sedge to Seafalls. <!-- place_note:farm-28-m87/present --> Three Argonians of Seafalls live here, a mother and her two grown children. <!-- place_note:farm-28-m87/people --> A Seafalls family cleared it for growing the food they cannot fish. <!-- place_note:farm-28-m87/history -->
 
@@ -397,7 +397,7 @@ The nearest stop is the boat stop at Seafalls, 430 m away by road. Roads run fro
 
 ### Tidewatch Homestead
 
-A homestead, about 50 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a lone Spray-Folk household; 2 people live there. It is not built yet. <!-- place:homestead-29-m88 -->
+A homestead, about 50 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a lone Spray-Folk household; 2 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:homestead-29-m88 -->
 
 A single house above the shingle between the farms and the sea, a day's walk from Seafalls. <!-- place_note:homestead-29-m88/overview --> The household sells nets and rope to Seafalls and to coast boats, and sells the walker a meal, a floor to sleep on, fishing spears and the tools the niece salvages off the beach. <!-- place_note:homestead-29-m88/present --> Two Argonians live at Tidewatch, an old net-maker and her niece. They take turns watching the beach. <!-- place_note:homestead-29-m88/people --> A net-maker of Seafalls built the house here because she wanted the quiet of the shore, and her niece came to live with her. <!-- place_note:homestead-29-m88/history -->
 

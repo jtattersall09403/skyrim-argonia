@@ -1,3 +1,10 @@
+{"place_id":"gideon","need_seq":0,"need_sign_id":"person","detail":"Ovinius Calo stands behind his counter in the south arena yard with the glass Eye on it","person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"}
+{"place_id":"gideon","need_seq":1,"need_sign_id":"label","detail":"its door shows Topal Bay Company House"}
+{"place_id":"gideon","need_seq":1,"need_sign_id":"person","detail":"Opilia Cassena and Nuxal-Tei work in its hall by day","person_id":"gideon.MAC010PX303N4V4XG7BDM7JSMQ"}
+{"place_id":"gideon","need_seq":2,"need_sign_id":"label","detail":"its door shows Ruction Ring"}
+{"place_id":"gideon","need_seq":2,"need_sign_id":"person","detail":"Drusus Faleria works there","person_id":"gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"}
+{"place_id":"gideon","need_seq":3,"need_sign_id":"person","detail":"Gaxeel Ironhand works the Arena Forge","person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP"}
+{"place_id":"gideon","need_seq":4,"need_sign_id":"label","detail":"its door shows Topal Bay Company House"}
 {"place_id":"helstrom","need_seq":1,"need_sign_id":"label","detail":"looking at it, the game names it \"Sealed Spring\", locked (Novice)"}
 {"place_id":"helstrom","need_seq":1,"need_sign_id":"person","detail":"the water-carrier Ruxa-Neel and the sap-seller Wujeel speak of it","person_id":"helstrom.Y46N24V2QMQMA14C1EF3ZC8NP0"}
 {"place_id":"helstrom","need_seq":4,"need_sign_id":"label","detail":"its door shows \"Tree-Minders' Hall\""}
@@ -16,6 +23,7 @@
 {"place_id":"helstrom","need_seq":11,"need_sign_id":"person","detail":"the root-tender Cheeval-Xu works at the pool's edge and sells the rootworm's rides","person_id":"helstrom.C2855503QH3SHVRJDJSG1E9MKM"}
 {"place_id":"helstrom","need_seq":12,"need_sign_id":"label","detail":"its hatch, in the floor at the back of the Market Cave behind the stalls, shows \"Ruusa-Wan's House\""}
 {"place_id":"helstrom","need_seq":12,"need_sign_id":"look","detail":"two lanterns set by the hatch in the cave floor"}
+{"place_id":"imperial-ruin-m25-m85","need_seq":0,"need_sign_id":"look","detail":"the only chest in the strongroom, on its plinth at the end of the cellar"}
 {"place_id":"jal-veesa","need_seq":1,"need_sign_id":"label","detail":"its door shows Vosh-Leera's House"}
 {"place_id":"jal-veesa","need_seq":1,"need_sign_id":"person","detail":"Vosh-Leera heads its household and is home there; Weeltul sends the player back to her house","person_id":"jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33"}
 {"place_id":"outpost-m11-m63","need_seq":0,"need_sign_id":"label","detail":"looking at the moss, the game names it \"Hanging Moss\" and lets it be picked"}

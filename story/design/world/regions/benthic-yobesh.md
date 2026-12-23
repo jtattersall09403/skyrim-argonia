@@ -36,7 +36,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Bell Station
 
-A station, about 80 m across, sited on island, of The Warden Marches. In 4E 201 it is garrisoned, held by a salvage-and-watch crew whom Lilmoth's merchant council sent out to dive the drowned spires; they pay the council a share of each haul in kind; 4 people live there. It is not built yet. <!-- place:bell-station -->
+A station, about 80 m across, sited on island, of The Warden Marches. In 4E 201 it is garrisoned, held by a salvage-and-watch crew whom Lilmoth's merchant council sent out to dive the drowned spires; they pay the council a share of each haul in kind; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:bell-station -->
 
 A working station on a bare islet at sea, east of Lilmoth. No other settlement stands in Benthic Yobesh. The station is named for the diving bell that an Imperial salvage company cast and worked here before the Knahaten Flu; the crew now rest in it. Under it a weighted rope goes down through a hole in the rock to a ledge halfway to the drowned spires, and the divers swim the rest; they come back in when they see the lantern lit on the landing mast. <!-- place_note:bell-station/overview --> Four crew live on the islet: two divers, a cook and a steward who weighs every find, takes the council's share of each haul and sells potions of waterbreathing to divers. <!-- place_note:bell-station/present --> Argonian divers, still called bell-divers by the station's old name, a steward of the Archein line and a few hired Khajiit and Imperial specialists. <!-- place_note:bell-station/people --> Built in the generations after 4E 48, when divers working Lilmoth's ruined waterfront found the spires of the land that sank in the Dawn Era. Lilmoth's merchant council then sent a crew of the delta families to the islet to bring the salvage up for the council. <!-- place_note:bell-station/history -->
 
@@ -53,7 +53,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Echo Deep
 
-A landmark, about 400 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Dreugh and the deep; nobody lives there. It is not built yet. <!-- place:echo-deep -->
+A landmark, about 400 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Dreugh and the deep; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:echo-deep -->
 
 A deep trench in the sea floor in the middle of Benthic Yobesh. The divers of Bell Station gave it its name. <!-- place_note:echo-deep/overview --> Divers avoid it. The people in charge at Bell Station will not send divers past the rim. <!-- place_note:echo-deep/present --> The trench has no inhabitants. Divers speak of voices; Argonian divers say it is the old Hist singing. <!-- place_note:echo-deep/people --> Probably the drowned edge of the land, once the Hist's domain, lost to the sea; Argonian legend says Murkmire was swallowed by the Southern Sea. <!-- place_note:echo-deep/history -->
 
@@ -70,7 +70,7 @@ The nearest stop is the boat stop at Bell Station, 440 m away by diving. <!-- tr
 
 ### Haxtil-Meht Spire
 
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a slaughterfish school and the old fish that leads it; nobody lives there. It is not built yet. <!-- place:sunken-ruin-24-m109 -->
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a slaughterfish school and the old fish that leads it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-24-m109 -->
 
 A drowned xanmeer tower standing on the sea floor near Echo Deep, reached by diving. <!-- place_note:sunken-ruin-24-m109/overview --> Weed covers the spire. Bell Station's divers have cleared half of it and work the rest in short dives, because slaughterfish school in the flooded hall. <!-- place_note:sunken-ruin-24-m109/present --> The spire is uninhabited. A school of slaughterfish fills the hall. Salvagers tell of a drowned diver still caught in one gallery. <!-- place_note:sunken-ruin-24-m109/people --> It was a temple-tower of the age of the Nisswo priest-kings. Its four stone arms were carved to point at four stars that no longer rise there. It sank with the land around it. Its tribe is long gone. <!-- place_note:sunken-ruin-24-m109/history -->
 
@@ -87,7 +87,7 @@ The nearest stop is the boat stop at Bell Station, 620 m away by diving. <!-- tr
 
 ### Naxiil-Ru Spire
 
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Dreugh scouts; nobody lives there. It is not built yet. <!-- place:sunken-ruin-28-m103 -->
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Dreugh scouts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-28-m103 -->
 
 A drowned xanmeer tower half buried in silt, north of Bell Station, reached by diving. <!-- place_note:sunken-ruin-28-m103/overview --> Coral caps it, silt half buries it and dreugh scouts guard it. Bell Station's divers give it a wide berth. <!-- place_note:sunken-ruin-28-m103/present --> Dreugh scouts live in the upper rooms, watch the water and keep carved prizes taken from divers. Bell Station's divers tell of an anchor chain cut from below. <!-- place_note:sunken-ruin-28-m103/people --> It was a temple-tower of the Stone-Nest age. Long after the sea came, dreugh took it over. Their scouts now watch the water from it. <!-- place_note:sunken-ruin-28-m103/history -->
 
@@ -104,7 +104,7 @@ The nearest stop is the boat stop at Bell Station, 550 m away by diving. <!-- tr
 
 ### Okhu-Thteel Spire
 
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Slaughterfish, and the dead salvager's lamp; nobody lives there. It is not built yet. <!-- place:sunken-ruin-30-m101 -->
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Slaughterfish, and the dead salvager's lamp; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-30-m101 -->
 
 A lone drowned xanmeer tower on a sand plain, the furthest north-east of the spires, reached by a long dive. <!-- place_note:sunken-ruin-30-m101/overview --> Bell Station's crews come rarely, because the sail from the station is long. A dead salvager's lamp still burns on the sand. <!-- place_note:sunken-ruin-30-m101/present --> Slaughterfish live at the foot of the spire. Divers who come leave offerings of shell and bronze at the summit shrine. <!-- place_note:sunken-ruin-30-m101/people --> Argonians raised it as a temple-tower in the Stone-Nest age. The shrine on its summit was built before the sea rose over the tower. Since they first came here, divers have left the shrine untouched. <!-- place_note:sunken-ruin-30-m101/history -->
 
@@ -121,7 +121,7 @@ The nearest stop is the boat stop at Archon, 470 m away by diving. <!-- travel_a
 
 ### Teku-Sul Spire
 
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by the drowned priests' attendants, reef fish and a giant mudcrab; nobody lives there. It is not built yet. <!-- place:sunken-ruin-23-m112 -->
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by the drowned priests' attendants, reef fish and a giant mudcrab; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-23-m112 -->
 
 A drowned xanmeer tower standing on the sea floor, reached by diving. It is the spire nearest Lilmoth. <!-- place_note:sunken-ruin-23-m112/overview --> It is silted and overgrown with kelp and coral. It lies close enough to Lilmoth for a day's dive. Bell Station's divers have stripped its upper floors bare. There is still air in its east halls, where the attendants of the drowned priests walk. <!-- place_note:sunken-ruin-23-m112/present --> The drowned priests' attendants guard the east halls. A giant mudcrab has taken one gallery. Divers say that a priest's ghost stands before the great gate but never speaks to them. <!-- place_note:sunken-ruin-23-m112/people --> Argonians raised it in the Stone-Nest age, before the land sank. According to legend, Murkmire went down beneath the Southern Sea and the Padomaic took most of the Hist's first domain. When the last of the old kings fell, his priests shut the tower's lowest halls behind a great gate. <!-- place_note:sunken-ruin-23-m112/history -->
 
@@ -138,7 +138,7 @@ The nearest stop is the boat stop at Lilmoth, 770 m away by diving. <!-- travel_
 
 ### Thul-Kesh Spire
 
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a drowned sea-priest's ghost; nobody lives there. It is not built yet. <!-- place:sunken-ruin-31-m110 -->
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a drowned sea-priest's ghost; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-31-m110 -->
 
 It is the outermost drowned xanmeer tower, standing on the edge of the deep and reached only by a long dive. <!-- place_note:sunken-ruin-31-m110/overview --> Tall and pale, it stands where the water is dark and the light is poor. Bell Station's divers go rarely. <!-- place_note:sunken-ruin-31-m110/present --> The ghost of a drowned sea-priest haunts the inner gallery. The priests' drowned attendants are in the outer galleries. Divers who have seen the ghost describe a figure bright in the water. <!-- place_note:sunken-ruin-31-m110/people --> It was a temple-tower of the Stone-Nest age, drowned when the sea came. Divers believe the ghost to be its last priest. <!-- place_note:sunken-ruin-31-m110/history -->
 
@@ -155,7 +155,7 @@ The nearest stop is the boat stop at Bell Station, 320 m away by diving. <!-- tr
 
 ### Va-Seeth Spire
 
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by the grave of a failed salvage crew, and slaughterfish; nobody lives there. It is not built yet. <!-- place:sunken-ruin-30-m108 -->
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by the grave of a failed salvage crew, and slaughterfish; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-30-m108 -->
 
 A drowned xanmeer tower beside Bell Station, the nearest spire to the platform and the easiest to reach. <!-- place_note:sunken-ruin-30-m108/overview --> Around its foot stands a platform made of old salvage, in the shadow of the Company's anchor chains that wrap the spire. Bell Station's divers have taken most of what was valuable above the grave. <!-- place_note:sunken-ruin-30-m108/present --> Only fish live in it. A failed salvage crew lies in the lower gallery. Their names are carved on a grave-stake at the station, but the station's crews never say them aloud. <!-- place_note:sunken-ruin-30-m108/people --> Because Argonians raised it in the Stone-Nest age, the station's founders built over it. Their first diving platform stood at its foot. <!-- place_note:sunken-ruin-30-m108/history -->
 
@@ -172,7 +172,7 @@ The nearest stop is the boat stop at Bell Station, 120 m away by diving. <!-- tr
 
 ### Zeshul-Tha Spire
 
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a dreugh and its brood; nobody lives there. It is not built yet. <!-- place:sunken-ruin-27-m111 -->
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a dreugh and its brood; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-27-m111 -->
 
 A drowned xanmeer tower leaning on the sea floor near Echo Deep, reached by deep diving. <!-- place_note:sunken-ruin-27-m111/overview --> It is dark with weed. A dreugh has its nests in the upper galleries. Bell Station's divers rarely go inside, and never alone. <!-- place_note:sunken-ruin-27-m111/present --> A dreugh and its brood live in it and defend the nests. A dead diver's kit lies at the foot of the stair. <!-- place_note:sunken-ruin-27-m111/people --> Argonians raised it as a temple-tower in the Stone-Nest age. No tribe has lived in it since the sea came. It leans because one corner stood on the edge of the trench when the trench grew. <!-- place_note:sunken-ruin-27-m111/history -->
 
@@ -189,7 +189,7 @@ The nearest stop is the boat stop at Bell Station, 450 m away by diving. <!-- tr
 
 ### The Kelp Lantern (also called Downed Bathysphere)
 
-A shipwreck, about 50 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Left to kelp and a slaughterfish shoal; nobody lives there. It is not built yet. <!-- place:shipwreck-25-m111 -->
+A shipwreck, about 50 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Left to kelp and a slaughterfish shoal; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-25-m111 -->
 
 A sunken Company salvage barge on the sea floor near Echo Deep, reached by swimming down to it. <!-- place_note:shipwreck-25-m111/overview --> It lies on its side, half buried in silt, with its cargo deck broken open and its stern lantern hanging in the kelp. To Bell Station's divers it is a landmark and a salvage prize that they have not yet cleared. <!-- place_note:shipwreck-25-m111/present --> There is no living crew aboard the wreck. <!-- place_note:shipwreck-25-m111/people --> The East Empire Company sent it out to strip the drowned xanmeer spires of bronze in the years before the secession. It capsized lifting a block of carved xanmeer stone from a spire, and the crane's hook is still fast to the block. Its Company crew left when the Company did. <!-- place_note:shipwreck-25-m111/history -->
 

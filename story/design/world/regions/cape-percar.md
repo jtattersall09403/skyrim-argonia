@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Soulrest
 
-A metropolis, about 600 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a merchant council, the ex-Imperial civil officials and the river traders, still contesting the city; the Banujha tribes control the hatching grounds; 90 people live there. It is not built yet. <!-- place:soulrest -->
+A metropolis, about 600 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a merchant council, the ex-Imperial civil officials and the river traders, still contesting the city; the Banujha tribes control the hatching grounds; 90 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:soulrest -->
 
 The southwest coast port on a peninsula wrapping Topal Bay, capital of Black Marsh in the Third Era. In 4E 201 it is an administrative city with nothing left to administer, and the most mixed and contested city in the province. <!-- place_note:soulrest/overview --> A merchant council, the officials of the former Imperial civil service, who serve no sovereign, and the traders of the mangrove rivers all contest the city. Their contest is the 'struggle for regional hegemony', whose cause has not been explained. Meanwhile the mine-burning tribes of the interior control the hatching grounds. The government quarter is half empty, with some of its buildings put to other uses. The city has no Hist, so its Argonians hatch, name and bury inland in Banujha country. <!-- place_note:soulrest/present --> About 60% Argonian, a large Khajiit share among seafarers, Imperial-descended administrators' families, Bosmer and other maritime minorities. A few dozen named residents at Skyrim's scale. <!-- place_note:soulrest/people --> Argonians lived here since the wraxu birds were alive. Red Bramman ran pirates from a mangrove river nearby in 1E; the Great Burn (1E 2828) reached its edge; the tribes burned its plantations and mines in 3E 427, ending gold and timber exports. The Legion and the Company sailed away at the secession (4E 5-10). <!-- place_note:soulrest/history -->
 
@@ -57,7 +57,7 @@ It is a boat hub, kept by harbour boatmans (a small-draft coaster or lighter wit
 
 ### Percar Scar
 
-A landmark, about 300 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is ruined, held by Uninhabited; nobody lives there. It is not built yet. <!-- place:percar-scar -->
+A landmark, about 300 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is ruined, held by Uninhabited; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:percar-scar -->
 
 Percar Scar is a landmark of the cape. The Great Burn's underground network reached the cape here. <!-- place_note:percar-scar/overview --> The scar is still dead ground. Smoke hangs low over it in damp weather. <!-- place_note:percar-scar/present --> The scar has no residents. Sulphur-gatherers and scavengers go onto it, and few stay. <!-- place_note:percar-scar/people --> The Great Burn (1E 2828) spread by an underground peat network from Stormhold to Soulrest. <!-- place_note:percar-scar/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Soulrest, 1000 m away across the marsh on f
 
 ### Acra-Tiin
 
-A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 8 people live there. It is not built yet. <!-- place:acra-tiin -->
+A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:acra-tiin -->
 
 Acra-Tiin is a row of upturned boat hulls on low stone walls, lived in, with drying racks and a boat slip. A reeve runs it for Soulrest's council. <!-- place_note:acra-tiin/overview --> Run by a reeve for the council, with little oversight from the council. <!-- place_note:acra-tiin/present --> Acra-Tiin's households are Argonian fishers and salters who work the south shore of the cape. <!-- place_note:acra-tiin/people --> Acra-Tiin was settled as a shore landing for the Soulrest port across the water. It has served as one ever since. <!-- place_note:acra-tiin/history -->
 
@@ -91,7 +91,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Chasepoint
 
-A village, about 120 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 8 people live there. It is not built yet. <!-- place:chasepoint -->
+A village, about 120 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:chasepoint -->
 
 Chasepoint is a roadside town of sawn ships' ends, with an inn in a galleon's stern, a smithy in a bow and carts under sheds of ribs and sailcloth, and a salvage yard of ship timber. Soulrest's merchant council rules it and takes its toll. <!-- place_note:chasepoint/overview --> The people of Chasepoint answer to Soulrest's merchant council, which takes a toll on the carts and goods that pass the village. <!-- place_note:chasepoint/present --> Argonian carters, wreck-salvagers and a few Imperial-descended families who run the inn and the yard. <!-- place_note:chasepoint/people --> A road stage of the Third Era timber trade, Soulrest's eastern neighbour. <!-- place_note:chasepoint/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Soulrest, 640 m away across the marsh on fo
 
 ### Naxan
 
-A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 8 people live there. It is not built yet. <!-- place:naxan -->
+A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:naxan -->
 
 Naxan has one long timber stilt longhouse behind a fence of standing logs, a log landing and drying racks at the western end of the Topal Bay road. A reeve governs it for Soulrest, and the ruined fort of Wrackmoth lies on the same coast. <!-- place_note:naxan/overview --> A reeve governs Naxan on behalf of Soulrest's merchant council and settles disputes between its fishers and loggers. <!-- place_note:naxan/present --> Naxan's people are Argonian fishers and loggers, many of whom do both in a year. <!-- place_note:naxan/people --> Naxan began as a shore village of the Third Era timber trade on the cape's north coast. The timber trade is still its main work. <!-- place_note:naxan/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the boat stop at Soulrest, 810 m away over water. Roads run 
 
 ### Reek-Anu
 
-An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is garrisoned, held by Naka-Desh river-folk; 4 people live there. It is not built yet. <!-- place:outpost-m22-m98 -->
+An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is garrisoned, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m22-m98 -->
 
 Reek-Anu is a river station of the Naka-Desh near Naxan, on a bank at the northwest edge of the cape. <!-- place_note:outpost-m22-m98/overview --> Three reed houses stand in the river itself, joined by a fishing weir that traps gar and is also the path. <!-- place_note:outpost-m22-m98/present --> Five Naka-Desh live here, wide-webbed river-folk who love a good riddle. <!-- place_note:outpost-m22-m98/people --> Since they spread south, the Naka-Desh have manned the station. Their river families have handed it down from one generation to the next. <!-- place_note:outpost-m22-m98/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the boat stop at Jarecai, 500 m away over water. <!-- travel
 
 ### Xal-Tarek
 
-An outpost, about 80 m across, sited on island, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is garrisoned, held by Banujha mine-burner watchers; 4 people live there. It is not built yet. <!-- place:outpost-m15-m112 -->
+An outpost, about 80 m across, sited on island, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is garrisoned, held by Banujha mine-burner watchers; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m15-m112 -->
 
 A watch post of the mine-burning tribes, on a warship's mast stepped in the sea shallows. <!-- place_note:outpost-m15-m112/overview --> Watchers man the platform day and night, taking turns at the lookout and the boat. <!-- place_note:outpost-m15-m112/present --> Six Banujha tribesmen live on the Xal-Tarek platform, sharing watches in turns. <!-- place_note:outpost-m15-m112/people --> The tribes set up the Xal-Tarek watch post after the 3E 427 uprising to watch Soulrest's approaches. <!-- place_note:outpost-m15-m112/history -->
 
@@ -159,7 +159,7 @@ The nearest stop is the boat stop at Acra-Tiin, 830 m away over water. Roads run
 
 ### Old Goldseam
 
-A mine, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is abandoned, held by Abandoned; scavengers; nobody lives there. It is not built yet. <!-- place:mine-m12-m107 -->
+A mine, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is abandoned, held by Abandoned; scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-m12-m107 -->
 
 Old Goldseam is a high timber trestle of rusted rails that comes out of the hill, crosses half a valley and stops where the sluice stood, with collapsed timber props, flooded shafts and a ruined winch house over the mine mouth. Outlaws from the Percar hills shelter in the mine mouth. <!-- place_note:mine-m12-m107/overview --> The mine is a ruin of flooded shafts and a winch house fallen into disrepair, with outlaws sheltering at its mouth. <!-- place_note:mine-m12-m107/present --> Old Goldseam has no residents. A few outlaws from the Percar hills shelter in the mine mouth, and scavengers pass between Stonecut Quarry and Zeh-Orun. <!-- place_note:mine-m12-m107/people --> Dug by the Empire's Soulrest concession; destroyed in 3E 427. <!-- place_note:mine-m12-m107/history -->
 
@@ -176,7 +176,7 @@ The nearest stop is the boat stop at Salaxul, 640 m away across the marsh on foo
 
 ### Redbank Quarry
 
-A quarry, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a quarry crew of Soulrest-quarter kin; 3 people live there. It is not built yet. <!-- place:quarry-m18-m109 -->
+A quarry, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a quarry crew of Soulrest-quarter kin; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:quarry-m18-m109 -->
 
 Redbank Quarry is a red-stained cut with a sled track and a short track to the shore. Its blocks are prized for their colour. <!-- place_note:quarry-m18-m109/overview --> A crew of three works the red-stone face on the south side of the cape, for Soulrest's merchant council, with a short track to the shore. <!-- place_note:quarry-m18-m109/present --> Three Argonian quarrymen cut the Redbank face and live in a shed beside the sled track. <!-- place_note:quarry-m18-m109/people --> Redbank Quarry was opened to cut red stone for Soulrest's builders on the south side of the cape. <!-- place_note:quarry-m18-m109/history -->
 
@@ -193,7 +193,7 @@ The nearest stop is the boat stop at Acra-Tiin, 610 m away across the marsh on f
 
 ### Redgum Camp
 
-A logging camp, about 50 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a timber crew of Soulrest-quarter kin, cutting for the merchant council; 3 people live there. It is not built yet. <!-- place:logging-camp-m20-m107 -->
+A logging camp, about 50 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a timber crew of Soulrest-quarter kin, cutting for the merchant council; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:logging-camp-m20-m107 -->
 
 Redgum Camp is a timber camp in the forest of the Percar hills, west of Chasepoint on the cape. <!-- place_note:logging-camp-m20-m107/overview --> The crew cut for Soulrest's merchant council, which takes the logs and in return feeds and guards them. <!-- place_note:logging-camp-m20-m107/present --> Four Argonian loggers live and work at Redgum Camp, sharing a single bunk house. <!-- place_note:logging-camp-m20-m107/people --> Redgum Camp's loggers carry on the timber trade of the Third Era concession, cutting the same red gum stands. <!-- place_note:logging-camp-m20-m107/history -->
 
@@ -210,7 +210,7 @@ The nearest stop is the boat stop at Soulrest, 520 m away across the marsh on fo
 
 ### Stonecut Quarry
 
-A quarry, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a quarry crew of Soulrest-quarter kin; 3 people live there. It is not built yet. <!-- place:quarry-m14-m107 -->
+A quarry, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a quarry crew of Soulrest-quarter kin; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:quarry-m14-m107 -->
 
 Stonecut Quarry is a terraced cut with a stone sled track beside the Percar road. Its pale blocks go to Soulrest's harbour works and the coast road. <!-- place_note:quarry-m14-m107/overview --> A crew of three, kin to one Soulrest-quarter family, works the Percar road face for the merchant council, cutting pale blocks for the harbour works and the coast road. <!-- place_note:quarry-m14-m107/present --> Three Argonian quarrymen work the Stonecut face, living in a shelter cut square into the third bench. <!-- place_note:quarry-m14-m107/people --> Stonecut Quarry was opened in the Third Era to supply stone for the buildings of Soulrest. Its crews have worked it ever since. <!-- place_note:quarry-m14-m107/history -->
 
@@ -227,7 +227,7 @@ The nearest stop is the boat stop at Salaxul, 770 m away across the marsh on foo
 
 ### Ashfall Cut
 
-A mine, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is abandoned, held by Deserted; scavengers; nobody lives there. It is not built yet. <!-- place:mine-m22-m103 -->
+A mine, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is abandoned, held by Deserted; scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-m22-m103 -->
 
 Ashfall Cut is a black pit with gas shimmering over it. Redtimber loggers pass along its rim on the way to Naxan. <!-- place_note:mine-m22-m103/overview --> Gas vents hiss through the ash on the floor of the cut, and nothing grows on its burned slopes. <!-- place_note:mine-m22-m103/present --> Ashfall Cut is empty of residents. Redtimber loggers pass along its rim on the way to Naxan, and scavengers camp in the lee of the cut. <!-- place_note:mine-m22-m103/people --> Dug under the concession; fired in 3E 427; the Great Burn's network lies beneath. <!-- place_note:mine-m22-m103/history -->
 
@@ -244,7 +244,7 @@ The nearest stop is the boat stop at Soulrest, 670 m away by road. Roads run fro
 
 ### Blackdrift
 
-A mine, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is abandoned, held by Empty but for scavengers; nobody lives there. It is not built yet. <!-- place:mine-m17-m106 -->
+A mine, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is abandoned, held by Empty but for scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-m17-m106 -->
 
 Blackdrift is a mine of black-scorched timbers fallen into their own shaft, with a collapsed portal and a scavenger camp at the portal. Its miners cut timber and gold-bearing ore together. <!-- place_note:mine-m17-m106/overview --> Sealed or collapsed, with a camp of scavengers at the portal. <!-- place_note:mine-m17-m106/present --> Blackdrift has no residents. Salvagers from Chasepoint work its timber, and an outlaw crew sometimes uses the old overseer's shed as a lookout. <!-- place_note:mine-m17-m106/people --> Blackdrift was dug under the Soulrest concession for timber and ore, and was burned in 3E 427. <!-- place_note:mine-m17-m106/history -->
 
@@ -261,7 +261,7 @@ The nearest stop is the boat stop at Soulrest, 850 m away across the marsh on fo
 
 ### Mistwatch
 
-An Imperial ruin, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is abandoned, held by Deserted but for scavengers; nobody lives there. It is not built yet. <!-- place:imperial-ruin-m17-m113 -->
+An Imperial ruin, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is abandoned, held by Deserted but for scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m17-m113 -->
 
 Mistwatch is a broken stone tower on a rise, with a chipped Divines' niche at its base. Its watchmen signalled ships bound for Soulrest when Soulrest was the Imperial capital of the province. Smugglers use it now. <!-- place_note:imperial-ruin-m17-m113/overview --> The tower stands empty. Smugglers use it as a lookout and a place to hide goods. <!-- place_note:imperial-ruin-m17-m113/present --> Mistwatch has no residents. Xal-Tarek's patrols pass by, and sea-wreckers sometimes light a fire in the driftwood frame on the tower stump. <!-- place_note:imperial-ruin-m17-m113/people --> Mistwatch was built as a coast watch on the cape's south shore, and was left empty when the Legion withdrew at the secession. <!-- place_note:imperial-ruin-m17-m113/history -->
 
@@ -278,7 +278,7 @@ The nearest stop is the boat stop at Acra-Tiin, 630 m away across the marsh on f
 
 ### Ninth Shaft
 
-A mine, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is ruined, held by no residents; scavengers; nobody lives there. It is not built yet. <!-- place:mine-m17-m112 -->
+A mine, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is ruined, held by no residents; scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-m17-m112 -->
 
 Ninth Shaft has a timber headframe over a wide mouth, flooded below, with smugglers storing goods above. <!-- place_note:mine-m17-m112/overview --> The lower galleries are flooded. Smugglers use the dry upper levels to store their goods. <!-- place_note:mine-m17-m112/present --> Ninth Shaft has no residents. Xal-Tarek's patrols check the portal on their rounds, and a few scavengers work its spoil by night. <!-- place_note:mine-m17-m112/people --> Ninth Shaft was part of the Imperial concession on the south of the cape, and was burned in 3E 427 with the others. <!-- place_note:mine-m17-m112/history -->
 
@@ -295,7 +295,7 @@ The nearest stop is the boat stop at Acra-Tiin, 550 m away across the marsh on f
 
 ### Wrackmoth
 
-An Imperial ruin, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is abandoned, held by Abandoned; scavengers; nobody lives there. It is not built yet. <!-- place:imperial-ruin-m23-m103 -->
+An Imperial ruin, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is abandoned, held by Abandoned; scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m23-m103 -->
 
 Wrackmoth is a flooded fort of stone walls grown over with creepers. From it the Legion guarded the Topal Bay road. The Archwardens watch from Aphon and have left the fort empty. <!-- place_note:imperial-ruin-m23-m103/overview --> The fort is empty and its yard and lower rooms stand flooded. <!-- place_note:imperial-ruin-m23-m103/present --> Wrackmoth has no residents. Naxan fishermen shelter in its gate on wet nights, and scavengers camp in its yard. <!-- place_note:imperial-ruin-m23-m103/people --> Wrackmoth is a Legion '-moth' fort on the north coast. It has stood empty since the Legion marched out at the secession. No garrison has manned it since. <!-- place_note:imperial-ruin-m23-m103/history -->
 
@@ -312,7 +312,7 @@ The nearest stop is the boat stop at Soulrest, 470 m away across the marsh on fo
 
 ### Zeh-Orun
 
-An abandoned stilt village, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is abandoned, held by Deserted; scavengers; nobody lives there. It is not built yet. <!-- place:abandoned-village-m11-m107 -->
+An abandoned stilt village, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is abandoned, held by Deserted; scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:abandoned-village-m11-m107 -->
 
 Zeh-Orun is a ring of rotted halls in the trees above Old Goldseam. The mine's Argonian crews and their families lived there until the tribes burned the concession in 3E 427. <!-- place_note:abandoned-village-m11-m107/overview --> Sagging plank walks still join the doors of the halls, which stand open to the weather under their creepers. <!-- place_note:abandoned-village-m11-m107/present --> Zeh-Orun has no residents. Hunters from the Salaxul road pass through, and Old Goldseam scavengers sleep in its dry halls. <!-- place_note:abandoned-village-m11-m107/people --> Zeh-Orun was emptied after the 3E 427 uprisings. The village had served the mine. When the mine was burned, the families left. <!-- place_note:abandoned-village-m11-m107/history -->
 

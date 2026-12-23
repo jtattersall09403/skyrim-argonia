@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Stormhold (also called Silyanorn)
 
-A metropolis, about 600 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Vicecanons of Stormhold (an office invented by the city); the Hist tree in the town square; 90 people live there. It is not built yet. <!-- place:stormhold -->
+A metropolis, about 600 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Vicecanons of Stormhold (an office invented by the city); the Hist tree in the town square; 90 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:stormhold -->
 
 Stormhold is the largest settlement of Shadowfen and a major city of Black Marsh, near the banks of the river that forms the border with Morrowind. It is the city of the Valley of Storms and the likeliest first sight of the province for a newcomer. <!-- place_note:stormhold/overview --> The waterfall, the mounds cut apart by ravines, the Hist in its sap pool and the Silyanorn substructure all survived 4E 48. The rest has been rebuilt in the 153 years since. The population, though, has not recovered. The Vicecanons run the river customs and the frontier screen's offices from here. <!-- place_note:stormhold/present --> Argonians beside the largest and oldest Dunmer minority in Argonia, descended from a colonial population, about a fifth of the city. The western quarter was where the Argonians who worked for the Dunmer lived, and the memory is still live. Townsfolk meet outsiders with pragmatism; they have always had to live with them. Several Vicecanons sit at once, one for each people. <!-- place_note:stormhold/people --> Barsaebic Ayleids founded Silyanorn here after 1E 198; according to legend, the Hist later conquered them. The Dunmer used the site as the foothold of their slave trade and added stone roads, light posts and bridges. Stormhold's people created the office of Vicecanon to try slavers. It was the Pact's capital of Black Marsh in 2E. In the late 3E it had a prison under Warden Quintus Varus. In 4E 48 Umbriel's undead overran it but did little damage. <!-- place_note:stormhold/history -->
 
@@ -75,7 +75,7 @@ It is to be built from Seekhat Yol in King of the Murkmire.esp (a village: 160 b
 
 ### Fort Willowmoth
 
-A fort, about 120 m across, sited on riverbank, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens' frontier screen (an Argonian garrison in the old Imperial fort); 10 people live there. It is not built yet. <!-- place:fort-willowmoth -->
+A fort, about 120 m across, sited on riverbank, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens' frontier screen (an Argonian garrison in the old Imperial fort); 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-willowmoth -->
 
 Fort Willowmoth is one of the Legion's '-moth' forts. Its name follows the same pattern as Swampmoth, Moonmoth and Frostmoth. It stands a short walk east of Stormhold. <!-- place_note:fort-willowmoth/overview --> A garrison of a few Archwarden soldiers takes the road and river tolls and watches the crossing to Morrowind. The ranks and drill are half Cyrodiilic; the old Archein family that has the keys brought them in and carries them on. <!-- place_note:fort-willowmoth/present --> Argonian soldiers under a captain of an ex-Archein family. The captain answers to the Archwardens for the tolls and the screen, and stays on good terms with Stormhold's Vicecanons. <!-- place_note:fort-willowmoth/people --> The Third Empire built it as a border fort beside Stormhold. The Legion marched out at the secession (4E 5-10). An ex-Archein family took the keys then and has commanded the fort in the Archwardens' name ever since. <!-- place_note:fort-willowmoth/history -->
 
@@ -92,7 +92,7 @@ The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run fr
 
 ### Surkina
 
-A village, about 120 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 8 people live there. It is not built yet. <!-- place:surkina -->
+A village, about 120 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:surkina -->
 
 Surkina is a village in the Stormhold manner, a few miles south-east of the city, living on the city's farm trade. <!-- place_note:surkina/overview --> A few households of Argonians and Dunmer on stone mounds, linked to Stormhold by a causeway whose lower stretch lies under shallow black water that travellers wade through. <!-- place_note:surkina/present --> Mixed Argonian and Dunmer farm families; a headman who is also the Vicecanon's reeve. <!-- place_note:surkina/people --> The causeway farmsteads grew up in the Dunmer colonial period, when Stormhold's people needed food from raised ground. Generations later, the farmsteads still stand on the same stone footings. <!-- place_note:surkina/history -->
 
@@ -109,7 +109,7 @@ The nearest stop is the boat stop at Stormhold, 680 m away by road. Roads run fr
 
 ### Tenmal
 
-A village, about 120 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 8 people live there. It is not built yet. <!-- place:tenmal -->
+A village, about 120 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tenmal -->
 
 Tenmal is a village in the Stormhold manner on the road east of the city. Its name is close to Ten-Maur-Wolk (Tenmar Wall), the road hinge that neighbours Stormhold and the village grew up along the same road. <!-- place_note:tenmal/overview --> A river-side village with a landing and a wayhouse, and a crystal pit above it worked by a few households. <!-- place_note:tenmal/present --> Argonian and Dunmer families of the river road; a ferryman and a pit-boss. <!-- place_note:tenmal/people --> The name Tenmal is close to Ten-Maur-Wolk, a Boethiah-worshipping Dunmer settlement after 1E 700 that became a slave camp. The villagers do not speak of it. <!-- place_note:tenmal/history -->
 
@@ -126,7 +126,7 @@ The nearest stop is the boat stop at Stormhold, 650 m away across the marsh on f
 
 ### Tenmal Pits
 
-A mine, about 80 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by a pit-boss and a handful of delvers, by the Vicecanons' leave; 6 people live there. It is not built yet. <!-- place:mine-5-m64 -->
+A mine, about 80 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by a pit-boss and a handful of delvers, by the Vicecanons' leave; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-5-m64 -->
 
 Tenmal Pits is a crystal pit above Tenmal village. According to the lore, the Stormhold Crystals lie in the tunnels under the city, which were dug in the late 3E. Once the prison diggings stopped, the people of the nearest village would work a seam running into the hills east of the city. <!-- place_note:mine-5-m64/overview --> An adit and a tipping-yard where delvers bring up raw crystal for a Stormhold buyer. <!-- place_note:mine-5-m64/present --> Argonian and Dunmer delvers; a pit-boss who knows how to read a vein. <!-- place_note:mine-5-m64/people --> The crystals under Stormhold were dug by Warden Varus's prisoners in the 3E; the market remained and private diggers moved in. <!-- place_note:mine-5-m64/history -->
 
@@ -161,7 +161,7 @@ It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 build
 
 ### Nenria
 
-A Barsaebic Ayleid ruin, about 140 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Veesa-Teeleel watch it from a distance; nobody lives there. It is not built yet. <!-- place:nenria -->
+A Barsaebic Ayleid ruin, about 140 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Veesa-Teeleel watch it from a distance; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:nenria -->
 
 Nenria is a small Barsaebic Ayleid hall in the marsh south of Jal-Veesa. The Barsaebics settled this country after 1E 198 and left halls round Silyanorn and Loriasel; this one stands among them, and its name is of Ayleid shape. <!-- place_note:nenria/overview --> Half-flooded and avoided. The Veesa-Teeleel call it sick ground and do not let their own people go near it. <!-- place_note:nenria/present --> The ruin has no residents; a hermit scavenger sometimes lives there. <!-- place_note:nenria/people --> Barsaebic Ayleids settled this country after 1E 198 and were beaten by the Hist, by legend. Of this hall, the wardens know only that their grandmothers ringed it with stakes. <!-- place_note:nenria/history -->
 
@@ -179,7 +179,7 @@ It is to be built from Ranmora in Nyhus.esp (a ruin ayleid: 360 buildings, 2 int
 
 ### Causeway-Head Post
 
-An outpost, about 70 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a Vicecanon's reeve and two guards; 4 people live there. It is not built yet. <!-- place:outpost-m1-m61 -->
+An outpost, about 70 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a Vicecanon's reeve and two guards; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m1-m61 -->
 
 Causeway-Head Post stands where the northern road leaves Stormhold's mounds, north-west of Fort Willowmoth. Stormhold's toll collectors take tolls on its causeways and river, and they have set a bar across the head of the busiest causeway. The post takes its name from where it stands. <!-- place_note:outpost-m1-m61/overview --> A thick stone arch with a toll-house in one leg and a stall in the other, a timber bar across the road, and a lean-to for the guards with room for a cart. <!-- place_note:outpost-m1-m61/present --> A Vicecanon's reeve with two Argonian guards; the reeve knows every carter by face and who still owes the toll. <!-- place_note:outpost-m1-m61/people --> A post where the northern road leaves the mounds north-west of Fort Willowmoth, taking tolls on reed and fish cargoes since the colonial period. <!-- place_note:outpost-m1-m61/history -->
 
@@ -196,7 +196,7 @@ The nearest stop is the boat stop at Stormhold, 240 m away across the marsh on f
 
 ### Sedge-Kal Camp
 
-An outpost, about 80 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel reed-cutters on rotation; 4 people live there. It is not built yet. <!-- place:outpost-m3-m60 -->
+An outpost, about 80 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel reed-cutters on rotation; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m3-m60 -->
 
 Sedge-Kal Camp is where Veesa-Teeleel crews cut the northern plain's reed for Stormhold's mat-makers. The people of Jal-Veesa earn their living from reed mats sold to the city. Beyond the town on the northern road lie the reed beds of this camp, the nearest wide stand. The camp's name is in the wardens' tongue. <!-- place_note:outpost-m3-m60/overview --> A cluster of lean-to huts and boat landings, where a crew of cutters lives among the bound reed stacks. A work barge lies moored at the landing, its hold shut by a door that locks from outside. <!-- place_note:outpost-m3-m60/present --> Veesa-Teeleel cutters and their families, with a watcher from Jal-Veesa. <!-- place_note:outpost-m3-m60/people --> The reed beds of the northern plain beyond Jal-Veesa have been cut for as long as there have been mats to sell. <!-- place_note:outpost-m3-m60/history -->
 
@@ -213,7 +213,7 @@ The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run fr
 
 ### Sedgeweir
 
-An outpost, about 80 m across, sited on riverbank, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel weir-wardens; 4 people live there. It is not built yet. <!-- place:outpost-1-m67 -->
+An outpost, about 80 m across, sited on riverbank, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel weir-wardens; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-1-m67 -->
 
 Sedgeweir is one of the Veesa-Teeleel fish-weirs that feed Stormhold. The reed-wardens of Jal-Veesa look after the creeks round the city and have set one of their weirs on the creek south-east of it. The name is simply the wardens' plain word for the place. <!-- place_note:outpost-1-m67/overview --> A woven dome-house over the weir across the creek, with a drying-rack yard and a boat landing on the bank. <!-- place_note:outpost-1-m67/present --> Veesa-Teeleel families on rotation from Jal-Veesa; a weir-warden who knows every trap. <!-- place_note:outpost-1-m67/people --> The weirs are older than Stormhold's modern city-state. The Sedge-Wardens have tended them since before the Dunmer came. <!-- place_note:outpost-1-m67/history -->
 
@@ -230,7 +230,7 @@ The nearest stop is the boat stop at Stormhold, 990 m away by road. Roads run fr
 
 ### Vandrel Farm
 
-A farm, about 50 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Vandrel family, tenants of Stormhold's farm-holders; 4 people live there. It is not built yet. <!-- place:farm-m1-m64 -->
+A farm, about 50 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Vandrel family, tenants of Stormhold's farm-holders; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-m1-m64 -->
 
 Vandrel Farm is one of the Dunmer-descended smallholdings that ring Stormhold. Stormhold has the oldest Dunmer minority in the province, descended from the colonial slave-trade years and its families farm the raised causeway ground south of the city. The name is Dunmeri, like the family's. <!-- place_note:farm-m1-m64/overview --> One household and two hired hands work a few flooded fields and a stone barn on a mound. <!-- place_note:farm-m1-m64/present --> Dunmer-descended farmer, his Argonian wife and children; seasonal Argonian field labour. <!-- place_note:farm-m1-m64/people --> A smallholding on raised ground since the Dunmer colonial period; the family has worked it through the generations since. <!-- place_note:farm-m1-m64/history -->
 
@@ -247,7 +247,7 @@ The nearest stop is the boat stop at Stormhold, 270 m away across the marsh on f
 
 ### Ranvos Landing
 
-An outpost, about 50 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a ferryman's family who run it by the Vicecanons' leave; 3 people live there. It is not built yet. <!-- place:outpost-2-m68 -->
+An outpost, about 50 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a ferryman's family who run it by the Vicecanons' leave; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-2-m68 -->
 
 Ranvos Landing is the ferry where the road from Stormhold toward Helstrom meets the river's eastern branch. A Dunmer-descended family of the Stormhold country runs it. Their Dunmeri house name comes down from the city's old minority. <!-- place_note:outpost-2-m68/overview --> One family has a flat barge moored under the water end of the roadhouse and runs it. They also sell directions south. <!-- place_note:outpost-2-m68/present --> A Dunmer-descended ferryman and his Argonian crew. Theirs is the one family at the landing, which they run with the Vicecanons' leave. <!-- place_note:outpost-2-m68/people --> A ferry point where the road toward Helstrom crosses the eastern branch of the river. Ferrymen have worked the crossing since the colonial period. <!-- place_note:outpost-2-m68/history -->
 
@@ -264,7 +264,7 @@ The nearest stop is the boat stop at Stormhold, 850 m away across the marsh on f
 
 ### Calvian Waystation
 
-An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; scavengers shelter in it; nobody lives there. It is not built yet. <!-- place:imperial-ruin-m7-m61 -->
+An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; scavengers shelter in it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m7-m61 -->
 
 Calvian Waystation is a Third Empire staging post on the old way north toward Morrowind. The Empire ran its roads with posts like it until the Legion left at the secession; its builders gave it a Cyrodiilic name. <!-- place_note:imperial-ruin-m7-m61/overview --> Roofless, with a standing gate arch and wall; scavengers sleep in its corners. <!-- place_note:imperial-ruin-m7-m61/present --> The roofless waystation has no residents. Scavengers sleep in its corners as they pass along the northern road. <!-- place_note:imperial-ruin-m7-m61/people --> Built by the Third Empire as a staging post on the road toward Morrowind; empty since the Legion marched out at the secession. <!-- place_note:imperial-ruin-m7-m61/history -->
 

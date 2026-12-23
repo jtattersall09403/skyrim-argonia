@@ -38,7 +38,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Mistfall Light
 
-A lighthouse, about 50 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by an Archwarden family who tend the light; 4 people live there. It is not built yet. <!-- place:lighthouse-9-m114 -->
+A lighthouse, about 50 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by an Archwarden family who tend the light; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lighthouse-9-m114 -->
 
 A lighthouse on the south coast at the edge of the Sea of Mists. <!-- place_note:lighthouse-9-m114/overview --> A family lives in the mud house on the lower horn across the rope bridge, and one of them crosses to tend the lamp each night. <!-- place_note:lighthouse-9-m114/present --> A family of four lives at the light. The parents have two children, who help with the lamp. <!-- place_note:lighthouse-9-m114/people --> The light was first built by the Empire and was rebuilt by the Archwardens after the old tower fell. <!-- place_note:lighthouse-9-m114/history -->
 
@@ -55,7 +55,7 @@ The nearest stop is the boat stop at Lilmoth, 900 m away over water. <!-- travel
 
 ### Wreck of the Brine Gull
 
-A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty; salvagers from Soulrest work the wreck; nobody lives there. It is not built yet. <!-- place:shipwreck-m25-m113 -->
+A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty; salvagers from Soulrest work the wreck; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-m25-m113 -->
 
 The Brine Gull is a Bosmer coaster from Valenwood lying on the sea floor off the south-west of the cape, near Acra-Tiin's islands. <!-- place_note:shipwreck-m25-m113/overview --> Soulrest salvagers dive the Brine Gull. <!-- place_note:shipwreck-m25-m113/present --> The wreck has no residents. The salvagers who dive her are its only visitors. <!-- place_note:shipwreck-m25-m113/people --> The Brine Gull was bound for Soulrest when she struck a reef off the cape in the dark and sank, and her grown planking has since dissolved, leaving her keel, ribs and stern cabin. Her Bosmer crew drowned with her. <!-- place_note:shipwreck-m25-m113/history -->
 

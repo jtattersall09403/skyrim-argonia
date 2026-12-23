@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Arorha
 
-A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Arorha village elders, answering to the Aroxhu council; 8 people live there. It is not built yet. <!-- place:arorha -->
+A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Arorha village elders, answering to the Aroxhu council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:arorha -->
 
 Arorha is the north-eastern outlier of the Aroxhu clay-mound country, a village on the first raised ground south of Hatandros Bight where the road from Inoja meets the sea. Its people live by loading the confederacy's clay, dye and pottery onto coastal boats. <!-- place_note:arorha/overview --> A working village with a short stone-free quay of piled mud-brick and wattle, where flat boats unload. Elders from Arorha sit on the Aroxhu council. Wardens at the post of Marshgate Watch, to the north, take a toll on goods bound for Thorn, and the people of Arorha pay it. <!-- place_note:arorha/present --> About eight Argonians of the Oxhu-Teeleel, mostly clay-diggers, potters and boatmen. The elder is a pot-painter who knows every kiln and every flat boat by its maker. Two or three Dunmer traders from Thorn lodge here while they buy. <!-- place_note:arorha/people --> The village's founders raised the mounds a generation or two after the Knahaten Flu (2E 560-603) emptied the coast of Cantemiric Velothi. They built them over fallow ground that the Velothi had left. Until the secession, East Empire Company boatmen called here for clay. In 4E 201 the landing is unchanged, but the buyers are Argonian. <!-- place_note:arorha/history -->
 
@@ -57,7 +57,7 @@ It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter w
 
 ### Bala Karag
 
-A Cantemiric Velothi ruin, about 160 m across, sited on island, whose culture the data does not say. In 4E 201 it is ruined, held by Abandoned; ancestor ghosts and sea-birds; nobody lives there. It is not built yet. <!-- place:bala-karag -->
+A Cantemiric Velothi ruin, about 160 m across, sited on island, whose culture the data does not say. In 4E 201 it is ruined, held by Abandoned; ancestor ghosts and sea-birds; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:bala-karag -->
 
 A ruined Velothi hold on the rock off the Thorn coast, the nearest of the Hatandros Bight ruins to the city. <!-- place_note:bala-karag/overview --> Empty except for the dead. Thorn's slavers stayed away from it until the Red Year, and the toll men of the Warden Marches have avoided it since. The coast Argonians call it sick ground. The lowest hall stands knee-deep in still black water. <!-- place_note:bala-karag/present --> No living inhabitants. Ancestor ghosts of the Velothi walk the halls, for the Velothi buried their dead beneath their houses and the flu killed whole families at once. <!-- place_note:bala-karag/people --> Cantemiric Velothi, Dunmer dissidents who settled the eastern seaboard, lived along this coast until the Knahaten Flu (2E 560-603) killed them all. The stronghold has stood empty since. Chimeri myth says that Mephala led a third of the Velothi into Black Marsh. <!-- place_note:bala-karag/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Thorn, 310 m away over water. No road reach
 
 ### Kornakim
 
-A Cantemiric Velothi ruin, about 140 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Deserted; ancestor ghosts; nobody lives there. It is not built yet. <!-- place:kornakim -->
+A Cantemiric Velothi ruin, about 140 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Deserted; ancestor ghosts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kornakim -->
 
 A ruined Velothi coastal hold on the headland at the bight's seaward edge, one of the Cantemiric Velothi holds of this coast. <!-- place_note:kornakim/overview --> Low round roofs half under the sand, and a broken tower, still standing. A smuggler's lantern hangs on the headland, though the smugglers do not go inside. <!-- place_note:kornakim/present --> The ruin has no residents. It is known to the Skeith smugglers as a landmark and to the Arorha clay-men as a place not to dig. <!-- place_note:kornakim/people --> Cantemiric Velothi built along the eastern seaboard between Archon and Thorn and died in the Knahaten Flu (2E 560-603). Its seaward point would suit a watch-hold over the sea lanes. <!-- place_note:kornakim/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Thorn, 930 m away across the marsh on foot.
 
 ### Virtluush
 
-A Cantemiric Velothi ruin, about 180 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed; ancestor ghosts and Sarpa scouts; nobody lives there. It is not built yet. <!-- place:virtluush -->
+A Cantemiric Velothi ruin, about 180 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed; ancestor ghosts and Sarpa scouts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:virtluush -->
 
 A bigger Velothi ruin on a river bend behind the bight, with a Sarpa camp at its flank. It is one of the Cantemiric Velothi settlements of this seaboard. <!-- place_note:virtluush/overview --> Three nested courts with their gates out of line, a slant-topped tower and a deep cistern, haunted. The Sarpa live beside it and take ash-glass and tablets from the edges but will not go into the lower halls. <!-- place_note:virtluush/present --> No living folk inside. Velothi ancestor ghosts haunt the lower halls, and the ghost of the household's steward still guards them. <!-- place_note:virtluush/people --> Cantemiric Velothi lived here until the Knahaten Flu (2E 560-603) wiped them out. It stood on a river bend, with a boat road to the coast. <!-- place_note:virtluush/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Arorha, 420 m away across the marsh on foot
 
 ### Zeeraxun Roost
 
-A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Zeeraxun roost; 9 people live there. It is not built yet. <!-- place:tribal-camp-28-m76 -->
+A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Zeeraxun roost; 9 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-28-m76 -->
 
 A permanent camp of Sarpa, one of the winged interior breeds, on high ground behind the bight. A roost this far east is a long way from the Sarpa's home in the middle of the province. <!-- place_note:tribal-camp-28-m76/overview --> A camp of tents and perches, with scouts on the high perches at dawn. The Sarpa watch the road to Arorha and drive off clay-diggers who come near. <!-- place_note:tribal-camp-28-m76/present --> About nine Sarpa, led by an old female who speaks Jel and a few words of Dunmeri. They are cautiously willing to trade for dye and salt if a visitor approaches openly. <!-- place_note:tribal-camp-28-m76/people --> The Sarpa came out to the eastern edge to roost on the towers and walls of the Virtluush ruin, and stayed beside it. <!-- place_note:tribal-camp-28-m76/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the boat stop at Arorha, 380 m away across the marsh on foot
 
 ### Ysan
 
-A hamlet, about 80 m across, sited on coast, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by Stone-Sleepers of Tsonac; the landing belongs to Tsonac; 6 people live there. It is not built yet. <!-- place:ysan -->
+A hamlet, about 80 m across, sited on coast, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by Stone-Sleepers of Tsonac; the landing belongs to Tsonac; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:ysan -->
 
 A hamlet at the bight's northern shore where the stone and timber of the Tsonac-Kaleel reach the sea. Its culture is that of Tsonac. <!-- place_note:ysan/overview --> A busy river-mouth landing with a stone jetty, a lime kiln and loading sheds. Thorn boats lie moored at the jetty. <!-- place_note:ysan/present --> About six Argonians of Tsonac who move between the uplands and the shore, with a Thorn broker who lodges here while he buys. <!-- place_note:ysan/people --> Founded as a coast landing by Tsonac in the settled generations after 4E 48, when Thorn's builders began buying stone again. The freight path down from the jungle uplands is older than the hamlet. <!-- place_note:ysan/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the boat stop at Thorn, 540 m away across the marsh on foot.
 
 ### Yuva-Goli
 
-A hamlet, about 80 m across, sited on coast, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom, tide-station; 5 people live there. It is not built yet. <!-- place:yuva-goli -->
+A hamlet, about 80 m across, sited on coast, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom, tide-station; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:yuva-goli -->
 
 A hamlet of Helstrom's people, set on the open coast far from any Hist tree. The Root-Folk's hunting and egg-tending stations spread through the inner swamp. This is their outlier on the sea. <!-- place_note:yuva-goli/overview --> Five Root-Folk staff the station on behalf of their people at Helstrom. They watch ships and trade quietly with Arorha. <!-- place_note:yuva-goli/present --> About five Saxhleel. The eldest has the status of a mid-ranked tree-minder and speaks to Helstrom through a sap-jar sent twice a year. <!-- place_note:yuva-goli/people --> Founded in the generations after 4E 48 as a watch post over the sea. Its people came by canoe from the Lake Ulaish country. <!-- place_note:yuva-goli/history -->
 
@@ -159,7 +159,7 @@ The nearest stop is the boat stop at Arorha, 570 m away across the marsh on foot
 
 ### Coldbrine Mine
 
-A mine, about 70 m across, sited on inland, of The Warden Marches. In 4E 201 it is inhabited, held by Thorn's field-owners, with a toll to Fort Thornmoth; 4 people live there. It is not built yet. <!-- place:mine-28-m65 -->
+A mine, about 70 m across, sited on inland, of The Warden Marches. In 4E 201 it is inhabited, held by Thorn's field-owners, with a toll to Fort Thornmoth; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-28-m65 -->
 
 A small rock-salt mine in the rise between Thorn and the bight, worked by hired hands for Thorn's field-owners. The name is the Warden Marches' plain Imperial-style naming for a cold brine pit. <!-- place_note:mine-28-m65/overview --> A handful of workers cut brine-hard salt blocks in two shafts and load them on carts. A warden from Fort Thornmoth collects the toll on the carts. <!-- place_note:mine-28-m65/present --> About three Argonians, descendants of freed labourers, plus an overseer from an old Archein family who keeps the mine's keys and the one cart-horse. <!-- place_note:mine-28-m65/people --> In the Imperial era, bonded labourers first cut the salt-bed for the East Empire Company's saltrice and fish trade. After the Company left, Thorn's field-owners went on working the shafts. <!-- place_note:mine-28-m65/history -->
 
@@ -176,7 +176,7 @@ The nearest stop is the boat stop at Thorn, 380 m away by road. Roads run from i
 
 ### Marshgate Watch
 
-An outpost, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by Archwardens, detachment from Fort Thornmoth; 4 people live there. It is not built yet. <!-- place:outpost-29-m66 -->
+An outpost, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by Archwardens, detachment from Fort Thornmoth; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-29-m66 -->
 
 A small garrison post where the Thorn road crosses the neck of land at the bight's northern end. The name follows the Marches' habit of naming posts for what they watch. <!-- place_note:outpost-29-m66/overview --> Four wardens rotate through from Fort Thornmoth. They take the customs toll on clay and salt and watch the shore for boats that avoid Thorn. <!-- place_note:outpost-29-m66/present --> Six Argonian wardens of old Archein lines, in patched half-Imperial livery, led by a sergeant who owns the post's one cutlass. <!-- place_note:outpost-29-m66/people --> Built by the Imperial Commission as a toll and way-station for the Thorn-Archon road. It stood empty from the secession until the Archwardens' detachment took it back as a customs point on the east road. <!-- place_note:outpost-29-m66/history -->
 
@@ -193,7 +193,7 @@ The nearest stop is the boat stop at Thorn, 450 m away by road. Roads run from i
 
 ### Wreck of the Brindle Gull
 
-A shipwreck, about 90 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Ownerless; the drowned dead of the sloop; nobody lives there. It is not built yet. <!-- place:shipwreck-35-m71 -->
+A shipwreck, about 90 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Ownerless; the drowned dead of the sloop; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-35-m71 -->
 
 The Brindle Gull was a fast sloop on the Skeith Isle run to the Arorha shore. She lies broken over a rock in shallow green water on the Kornakim shoals. <!-- place_note:shipwreck-35-m71/overview --> The hull lies broken over a rock in shallow green water, bow and stern hanging down either side, the deckhouse slid onto the stern half with its hatch still shut. <!-- place_note:shipwreck-35-m71/present --> The wreck has no living residents. The smuggler crew died on the shoals, and the captain stands guard over the strongbox as a drowned dead man. <!-- place_note:shipwreck-35-m71/people --> A fast sloop running untaxed goods from Skeith Isle to the Arorha shore. In recent years she ran onto the Kornakim shoals at night while a chartered Archon privateer, or a rival Skeith crew, chased her without lights. <!-- place_note:shipwreck-35-m71/history -->
 
@@ -210,7 +210,7 @@ The nearest stop is the boat stop at Thorn, 820 m away by diving. <!-- travel_ap
 
 ### Wreck of the Pale Harvest
 
-A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Unclaimed; sea creatures and the drowned crew; nobody lives there. It is not built yet. <!-- place:shipwreck-33-m67 -->
+A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Unclaimed; sea creatures and the drowned crew; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-33-m67 -->
 
 The Pale Harvest, a sunken Company saltrice freighter, lies on the seabed of Hatandros Bight, a short swim from the shore near Ysan. <!-- place_note:shipwreck-33-m67/overview --> Barnacled and tilted upright in the silt. The hull is intact enough to enter; the rotted sacks lie heaped to the beams in the air of the hold, with pale shoots hanging from them. <!-- place_note:shipwreck-33-m67/present --> The wreck has no residents. The crew drowned with the ship and remain aboard as drowned dead. <!-- place_note:shipwreck-33-m67/people --> One of the Company's saltrice runs from Thorn to Archon in the last years before the secession; her wet saltrice swelled and burst her seams from the inside, and she settled where she lies, carrying a Gideon relic dealer's whole stock beside the Company's saltrice. <!-- place_note:shipwreck-33-m67/history -->
 

@@ -58,7 +58,7 @@ It is to be built from Helstrom in Black Marsh.esm (a town: 308 buildings, 2 int
 
 ### Orestheia
 
-A Kothringi ruin, about 300 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is ruined, held by the restless dead of the Kothringi knights; an Unbound rearguard in the royal hall; nobody lives there. It is not built yet. <!-- place:orestheia -->
+A Kothringi ruin, about 300 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is ruined, held by the restless dead of the Kothringi knights; an Unbound rearguard in the royal hall; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:orestheia -->
 
 Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Gaxu-Reet. No road reaches it, and the nearest boat stop is at Julo, about 560 m away across the marsh. The one way in that a traveller can follow is a broken stone causeway, a path of fallen slabs and no road, which runs to it through the drowned ground from the river junction at Gaxu-Reet. <!-- place_note:orestheia/overview --> Orestheia has stood empty of the living since the flu. The knights' dead walk its streets and lie on their biers below. A rearguard of the Unbound has camped in the royal hall, in front of the great door they cannot open. <!-- place_note:orestheia/present --> The city is dead. Five Unbound camp in the royal hall. The knights' dead are many. <!-- place_note:orestheia/people --> The Kothringi built Orestheia on the stone of an older Ayleid town, as they built Zuuk. Their knights, who also served in Gideon's Imperial garrison, made it their seat and played their music in its galleries. When the Knahaten Flu came in 2E 560 the knights carried a seal-stone of the last Argonian king home and sealed it in the kings' vault behind a door of chimes. Then the flu killed them in their halls. <!-- place_note:orestheia/history -->
 
@@ -75,7 +75,7 @@ The nearest stop is the boat stop at Julo, 560 m away across the marsh on foot. 
 
 ### Ixu-Maan
 
-An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is garrisoned, held by Root-Folk wardens of Helstrom, with grave-singers of the Sisei-Xul; 4 people live there. It is not built yet. <!-- place:outpost-m2-m79 -->
+An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is garrisoned, held by Root-Folk wardens of Helstrom, with grave-singers of the Sisei-Xul; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m2-m79 -->
 
 Ixu-Maan is the Root-Folk's warden post on a low rise between the river arms south of Helstrom. Three rings of sharpened stakes circle the rise, and a lamp burns all night on a tall pole at its crest. Beyond the lamp the marsh is lethal ground. <!-- place_note:outpost-m2-m79/overview --> The warden-captain and a second warden stand watch in turns, and the captain sends hunters, sap-gatherers and any traveller with a blade to the places in the marsh that have gone bad. An egg-tender tends the nest-pit, and a grave-singer of the Sisei-Xul tends the grave-ground. A quartermaster sells what a traveller needs before going further in. <!-- place_note:outpost-m2-m79/present --> Four Saxhleel live on the rise: the warden-captain, a second warden, the egg-tender who is also the quartermaster, and an old grave-singer of the Sisei-Xul. <!-- place_note:outpost-m2-m79/people --> There was a night watch on this rise in the Third Era, when the Root-Folk wanted warning of any war party coming up from the south. The Sisei-Xul, the grave-singers who lay the dead to rest, have buried their dead on the rise for longer than that. In 4E 201 the Root-Folk raised the stakes and set wardens here, because hunters were coming back from the heart of the marsh fewer each season. <!-- place_note:outpost-m2-m79/history -->
 
@@ -92,7 +92,7 @@ The nearest stop is the boat stop at Helstrom, 620 m away over water. Roads run 
 
 ### Dry-Fang Camp
 
-A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a tribeless Naga band; 7 people live there. It is not built yet. <!-- place:tribal-camp-m2-m71 -->
+A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a tribeless Naga band; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m2-m71 -->
 
 Dry-Fang Camp is a Naga band's camp north of Helstrom. The dry mound it stands on is the ruin of an Imperial plantation post from the Third Era, with its cellars still under it. <!-- place_note:tribal-camp-m2-m71/overview --> Seven Naga live in hide lean-tos among the fallen walls and prey on the north river arm. They use the upper cellars as a store, but the strongroom's door has a lock none of them can work, and the cistern below it is full of slaughterfish. <!-- place_note:tribal-camp-m2-m71/present --> Seven tribeless Naga, adder-featured and seven to eight feet tall, led by a scarred old female. <!-- place_note:tribal-camp-m2-m71/people --> The Empire ran plantations in the marsh in the Third Era and built posts to guard the roads between them. This post was left when the roads failed. The Naga, who were road-robbers on those same roads, moved onto its dry mound and dug into the cellars for shelter. <!-- place_note:tribal-camp-m2-m71/history -->
 
@@ -109,7 +109,7 @@ The nearest stop is the boat stop at Helstrom, 490 m away across the marsh on fo
 
 ### Gaxu-Reet
 
-An outpost, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by Veeskhleel, the Ghost People, who steal eggs to raise as their own; 7 people live there. It is not built yet. <!-- place:outpost-1-m81 -->
+An outpost, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by Veeskhleel, the Ghost People, who steal eggs to raise as their own; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-1-m81 -->
 
 Gaxu-Reet is an empty egg station on tall platforms over the river junction south-east of Helstrom. Under the junction lies a drowned xanmeer, older than any Root-Folk song, where the ancient Argonians once hatched their eggs. The Ghost People live in it now. <!-- place_note:outpost-1-m81/overview --> The Veeskhleel, the Ghost People, who are all born unable to lay, steal eggs and hatch them under their own Hist, and every hatchling grows up one of them (story/lore/tribes.md). They have come up into the drowned hatchery from their own country and raise stolen clutches in its egg-niches. They come up only after dark. <!-- place_note:outpost-1-m81/present --> About seven Veeskhleel live in the drowned hatchery: pale, silent hunters who see in the dark, with an egg-mother who tends the stolen clutches. <!-- place_note:outpost-1-m81/people --> The Root-Folk tended eggs in clay nest-pits here because the old xanmeer under the junction had been a hatchery. Last spring the clutches began to vanish from the pits overnight, with no tracks on the mud. Then the pits were found broken open from below, and the egg-tenders left. <!-- place_note:outpost-1-m81/history -->
 
@@ -126,7 +126,7 @@ The nearest stop is the boat stop at Julo, 480 m away over water. Roads run from
 
 ### Mud-Croak Camp
 
-A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a band of Paatru; 7 people live there. It is not built yet. <!-- place:tribal-camp-m13-m77 -->
+A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a band of Paatru; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m13-m77 -->
 
 Mud-Croak Camp is a camp of the Paatru, the toad-like Argonians of the interior, on the edge of a brown mere west of Murkwood. A grotto under the mere is their holiest ground. <!-- place_note:tribal-camp-m13-m77/overview --> Seven Paatru live in the mud huts and guard the way down to the grotto. They kill outsiders on sight. They trade only with the Chime-Keepers of Nacydes, whose chimes they hang in the grotto. <!-- place_note:tribal-camp-m13-m77/present --> Seven toad-like Paatru: warriors, and a croaking elder who speaks for the dead. <!-- place_note:tribal-camp-m13-m77/people --> The Paatru have used this mere since before the Empire came. They believe that the dead return as toads, and they give each body to the pools of the grotto so that it may. <!-- place_note:tribal-camp-m13-m77/history -->
 
@@ -143,7 +143,7 @@ The nearest stop is the boat stop at Gul-Tej, 450 m away across the marsh on foo
 
 ### Salt-Tooth Camp
 
-A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a tribeless Naga band and their captives; 7 people live there. It is not built yet. <!-- place:tribal-camp-m7-m80 -->
+A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a tribeless Naga band and their captives; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m7-m80 -->
 
 Salt-Tooth Camp is a Naga band's camp south-west of Helstrom, on a mound crusted white with salt. A brine spring rises in caves under it, and the band works it with captives. <!-- place_note:tribal-camp-m7-m80/overview --> Seven Naga guard the camp and the pit-head. Below, captives cut salt in the caves and sleep in pens beside the cutting faces. A one-eyed leader trades the salt and stolen fellrunner feathers to smugglers' boats. <!-- place_note:tribal-camp-m7-m80/present --> Seven tribeless Naga, led by a one-eyed male, and their captives: Argonians taken from boats and from the outposts round Helstrom. <!-- place_note:tribal-camp-m7-m80/people --> The band retreated into the deep marsh when the Imperial roads ended. They found the salt spring under the mound and learned that every market of the marsh buys salt. They took captives to cut it. <!-- place_note:tribal-camp-m7-m80/history -->
 
@@ -160,7 +160,7 @@ The nearest stop is the boat stop at Helstrom, 720 m away across the marsh on fo
 
 ### Tseli-Oon
 
-An outpost, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by Hist-root zealots who kill every outsider who comes near the dead root; 7 people live there. It is not built yet. <!-- place:outpost-1-m75 -->
+An outpost, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by Hist-root zealots who kill every outsider who comes near the dead root; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-1-m75 -->
 
 Tseli-Oon is a dead sap station on a firm bank of the river arm that runs north-east out of Helstrom. A great Hist root ran under the bank and fed a rootworm tunnel. The root died, and the tunnel went dead with it. <!-- place_note:outpost-1-m75/overview --> Seven zealots live in the sap-gatherers' old shelters and guard the mouth of the dead tunnel. They kill outsiders without a word of warning. They go down into the tunnel to leave offerings at the root-knot, and fewer come back up each time. <!-- place_note:outpost-1-m75/present --> Seven Saxhleel zealots of the Hist-root faith, led by a sap-speaker who claims the dead root still talks to her. <!-- place_note:outpost-1-m75/people --> The Root-Folk tapped sap from the trees along this bank for generations, because the great root under it fed them. Three summers ago the trees stopped giving sap, and the sap-gatherers left. The zealots came soon after. They believe the root was killed by outsiders' tapping, and that only blood will wake it. <!-- place_note:outpost-1-m75/history -->
 
@@ -177,7 +177,7 @@ The nearest stop is the boat stop at Helstrom, 670 m away over water. Roads run 
 
 ### Tzel-Haar
 
-An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by Hutan-Tzel naheesh; 4 people live there. It is not built yet. <!-- place:outpost-m13-m79 -->
+An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by Hutan-Tzel naheesh; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m13-m79 -->
 
 Six Hutan-Tzel live on a fenced bank behind a reed palisade, with rune-carved totems and a ferry. <!-- place_note:outpost-m13-m79/overview --> Six Hutan-Tzel guard the bank. They watch the river and take a small toll from boats. They answer to the naheesh at their own tree and send that naheesh a share of every toll. The assembly at Helstrom has no say over them. <!-- place_note:outpost-m13-m79/present --> About six Hutan-Tzel live on the fenced bank on the Panther River. Most watch for the ferry and collect the tolls; a rune-carver among them tends the totems. <!-- place_note:outpost-m13-m79/people --> The Hutan-Tzel man fortified outposts along the Panther River, as the tribe is known to do. <!-- place_note:outpost-m13-m79/history -->
 
@@ -194,7 +194,7 @@ The nearest stop is the boat stop at Gul-Tej, 510 m away across the marsh on foo
 
 ### Hokal-Ush
 
-A cave, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is abandoned, held by Medusas and a gorgon; the hunters stand there turned to stone; nobody lives there. It is not built yet. <!-- place:outpost-6-m77 -->
+A cave, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is abandoned, held by Medusas and a gorgon; the hunters stand there turned to stone; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-6-m77 -->
 
 Hokal-Ush is an abandoned hunters' hummock beside a river bend east of Helstrom. The Root-Folk hunted fellrunners here for their down. The medusas of Murkwood took it, and the hunters stand on it in stone. <!-- place_note:outpost-6-m77/overview --> The hummock is empty of the living. Medusas hunt its reeds at night, and a gorgon, larger and older, lairs in the grotto under it. Boats from Helstrom no longer stop at the bend. <!-- place_note:outpost-6-m77/present --> The hunters are dead. Four of the five stand on the hummock as statues. The fifth, who wore the armband, is not among them. <!-- place_note:outpost-6-m77/people --> The hunters stored their feathers here between runs into Murkwood. Last winter a hunter went in wearing a band of fellrunner down, which canon says lets a hunter move through Murkwood unseen, and came back with medusas behind him. None of the hunters came back from the hummock after that night. <!-- place_note:outpost-6-m77/history -->
 
@@ -211,7 +211,7 @@ The nearest stop is the boat stop at Julo, 690 m away across the marsh on foot. 
 
 ### Hutan-Ketu
 
-A cave, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is abandoned, held by a storm-wamasu and its young; the Hutan-Tzel post is dead; nobody lives there. It is not built yet. <!-- place:outpost-m7-m77 -->
+A cave, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is abandoned, held by a storm-wamasu and its young; the Hutan-Tzel post is dead; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m7-m77 -->
 
 Hutan-Ketu is a dead outpost of the Hutan-Tzel on the river west of Helstrom. Under its bank is a flooded cave, the pen where the Hutan-Tzel kept a storm-wamasu, the great lightning-charged beast of the swamp. <!-- place_note:outpost-m7-m77/overview --> The post is empty of the living. The storm-wamasu stays in its pen and has bred; its young lie in the shallows of the bank. Boats on the river pass the landing without stopping. <!-- place_note:outpost-m7-m77/present --> The post is dead. Six Hutan-Tzel died at the post. Their naheesh, in the west, wants to know who split the totem. <!-- place_note:outpost-m7-m77/people --> The Hutan-Tzel carried word between Helstrom and the Gideon country, and they penned the storm-wamasu under their post because their naheesh believed a captive beast turned the wood's other beasts away. A rune-totem at the pen's mouth was said to bind it. This spring the totem was found split, and the post was found dead. <!-- place_note:outpost-m7-m77/history -->
 
@@ -228,7 +228,7 @@ The nearest stop is the boat stop at Helstrom, 440 m away across the marsh on fo
 
 ### Vesh-Aneel
 
-A cave, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is abandoned, held by Wisps and the dead of an old burial mound; nobody lives there. It is not built yet. <!-- place:outpost-m3-m83 -->
+A cave, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is abandoned, held by Wisps and the dead of an old burial mound; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m3-m83 -->
 
 Vesh-Aneel is a lone hummock in open reed south-west of Helstrom, the only dry ground on the long way to Nacydes. It is an old Argonian burial mound. The hunters' camp on its top is empty. <!-- place_note:outpost-m3-m83/overview --> By day nothing moves on the hummock. At night the fire lights itself, the wisps drift up out of the deep pools round it, and the dead walk in the mound below. <!-- place_note:outpost-m3-m83/present --> The hummock is empty of the living. The lost guide's party lies drowned in the reeds within sight of the fire. <!-- place_note:outpost-m3-m83/people --> Hunters camped on the hummock for generations and called it lucky, because a fire was always lit when they arrived. A guide took a party across last autumn and lost them at the last crossing. Then the hunters found the hummock's side fallen in, and the burial niches behind it. <!-- place_note:outpost-m3-m83/history -->
 
@@ -245,7 +245,7 @@ The nearest stop is the boat stop at Julo, 910 m away across the marsh on foot. 
 
 ### Hiss-Bank Camp
 
-A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a tribeless Naga band; 7 people live there. It is not built yet. <!-- place:tribal-camp-m12-m74 -->
+A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a tribeless Naga band; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m12-m74 -->
 
 Hiss-Bank Camp is a Naga camp on the western river bank. About seven Naga live in lean-tos under a root arch on a trampled bank, with a seer who reads bones. <!-- place_note:tribal-camp-m12-m74/overview --> Eight Naga camp at a bend of the western river and raid the Hutan-Tzel's boats. <!-- place_note:tribal-camp-m12-m74/present --> About eight Naga, a few young ones and a seer who reads bones. <!-- place_note:tribal-camp-m12-m74/people --> A band of the Naga who left the Panther River road after the plantations ended and settled on this dry rise. <!-- place_note:tribal-camp-m12-m74/history -->
 
@@ -262,7 +262,7 @@ The nearest stop is the coach stop at Slough Point, 590 m away across the marsh 
 
 ### Nemeon
 
-A hamlet, about 80 m across, sited on swamp, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by Chime-Keeper households; 6 people live there. It is not built yet. <!-- place:nemeon -->
+A hamlet, about 80 m across, sited on swamp, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by Chime-Keeper households; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:nemeon -->
 
 Nemeon is a small hamlet on a side waterway between Lake Ulaish and Korydon. Its form follows the Kothringi-named towns. <!-- place_note:nemeon/overview --> Its people stage boats going between the lake and Korydon and look after a waystation bench and a lantern. <!-- place_note:nemeon/present --> About six Argonians: a boat-wife, her sons and a hired herb-picker. <!-- place_note:nemeon/people --> Nemeon's founding is on no stake. The likeliest account is that Argonians resettled a Kothringi site here. The hamlet has stayed small. <!-- place_note:nemeon/history -->
 

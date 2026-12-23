@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Archon
 
-A metropolis, about 600 m across, sited on coast, of The Archon Harbour Folk. In 4E 201 it is inhabited, held by a harbour authority and a merchant council in the East Empire Company's old buildings, with the Xeech-Leel's customs officers alongside them; 100 people live there. It is not built yet. <!-- place:archon -->
+A metropolis, about 600 m across, sited on coast, of The Archon Harbour Folk. In 4E 201 it is inhabited, held by a harbour authority and a merchant council in the East Empire Company's old buildings, with the Xeech-Leel's customs officers alongside them; 100 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:archon -->
 
 Archon is a major port city on the eastern coast, with marsh to the north and beaches to the south, beside an estuary that leads inland. It is the province's principal legal port and the south-east end of the Archon, Lilmoth, Soulrest and Tear trade line. Travellers arriving by sea or by the bayou channels pass through its harbour. <!-- place_note:archon/overview --> The harbour authority works from the old Company wharves, bonded sheds and warehouses. These still stand, but they have no rightful owner. The Archwardens' customs officers man a post on the quay beside them. <!-- place_note:archon/present --> About four in five are Argonians. There is a sizeable Dunmer minority from Tear, a short sail away, besides a few Imperials and Khajiit and a floating population of sailors. Pilots, wharfingers, ferrymen and the merchant council have the real authority. <!-- place_note:archon/people --> The Barsaebic exiles founded Archon as an Ayleid town, on ground where the Lilmothiit and the Cantemiric Velothi had lived before them. Pirates swarmed along its coast in the late First Era, until General Lucinia Falco chartered them with letters of marque. The East Empire Company ran its wharves until the secession. The Shadowscales had a school here, which closed in 4E 187. Umbriel, the flying city that came to Black Marsh in 4E 48, never reached Archon. <!-- place_note:archon/history -->
 
@@ -57,7 +57,7 @@ It is a boat hub, kept by harbour boatmans (a small-draft coaster or lighter wit
 
 ### Fort Swiftmoth
 
-A keep, about 120 m across, sited on inland, whose culture the data does not say. In 4E 201 it is abandoned, held by Unclaimed, though Aroxhu families shelter in its upper floor and smugglers cache goods in its lower hall; nobody lives there. It is not built yet. <!-- place:fort-swiftmoth -->
+A keep, about 120 m across, sited on inland, whose culture the data does not say. In 4E 201 it is abandoned, held by Unclaimed, though Aroxhu families shelter in its upper floor and smugglers cache goods in its lower hall; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-swiftmoth -->
 
 A stone keep outside the Archwardens' garrison network, on firm ground on the road inland from Archon. <!-- place_note:fort-swiftmoth/overview --> The fort stands unclaimed. Part of the roof is gone, but the upper floor is dry enough to sleep on. Fort Reedmoth has a garrison. This keep has none. <!-- place_note:fort-swiftmoth/present --> There is no garrison. Aroxhu families on the road rest in the upper floor. Smugglers use the lower hall as a cache. The fort has no residents. <!-- place_note:fort-swiftmoth/people --> The Legion built it as a road fort in the '-moth' manner. The Legion left at the secession, in 4E 5-10. Since then the keep has had no garrison or master. <!-- place_note:fort-swiftmoth/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Archon, 940 m away across the marsh on foot
 
 ### Ruined Velothi Shrine of Nyrath-Ven
 
-A Cantemiric Velothi ruin, about 100 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by the dead; Velothi ghosts the Flu left behind; Archon's Dunmer families tend one niche, and the harbour folk and the Aroxhu otherwise avoid it; nobody lives there. It is not built yet. <!-- place:velothi-ruin-23-m97 -->
+A Cantemiric Velothi ruin, about 100 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by the dead; Velothi ghosts the Flu left behind; Archon's Dunmer families tend one niche, and the harbour folk and the Aroxhu otherwise avoid it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-23-m97 -->
 
 A ruin of the Cantemiric Velothi, a stepped dome shrine near Archon's marshes. <!-- place_note:velothi-ruin-23-m97/overview --> Overgrown and half buried; the dome has fallen in at one side. The Argonians call it sick ground. <!-- place_note:velothi-ruin-23-m97/present --> The shrine has no inhabitants, though a few of Archon's Dunmer families carry offerings to the east niche. According to the people of Archon, the Velothi dead walk the walks between its domes. <!-- place_note:velothi-ruin-23-m97/people --> The Cantemiric Velothi settled the seaboard between Archon, Arnesia and Thorn. The Knahaten Flu, 2E 560-603, killed all of them and left their shrines and graves. <!-- place_note:velothi-ruin-23-m97/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Archon, 480 m away across the marsh on foot
 
 ### Badal
 
-A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by a council of village elders answering to the mound confederacy of Aroxhu; 8 people live there. It is not built yet. <!-- place:badal -->
+A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by a council of village elders answering to the mound confederacy of Aroxhu; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:badal -->
 
 A village of the Clay-Mound people at the north edge of the Nushara Bayou, where the east road meets the Okuwun-Rahei clay country. <!-- place_note:badal/overview --> A few households farm the mound slopes, fire pots and dye cloth; a council of elders speaks to the Aroxhu elders and to Three Waters traders. <!-- place_note:badal/present --> Oxhu-Teeleel Argonians, with Three Waters traders and Archon dye-buyers as visitors. <!-- place_note:badal/people --> Mound-builders from the confederacy of Aroxhu found the clay banks of the inlet and settled there. The village is built on mounds, above the wet ground. <!-- place_note:badal/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Alten Corimont, 610 m away across the marsh
 
 ### Oju
 
-A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast Argonian families, who answer to no outside ruler but pay Lilmoth's council a landing toll; 8 people live there. It is not built yet. <!-- place:oju -->
+A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast Argonian families, who answer to no outside ruler but pay Lilmoth's council a landing toll; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:oju -->
 
 A village built over the water of the strait, at the narrowest crossing between the Nushara shore and the islands. <!-- place_note:oju/overview --> About ten households look after the landing and a lantern and run a hostel. Most of the custom comes from Lilmoth, so the village's boat-owners pay Lilmoth's council a toll to land there. <!-- place_note:oju/present --> Argonians of the Lilmoth coast, with Archon and Lilmoth boatmen resting overnight. <!-- place_note:oju/people --> Grew as a half-way stop on the Archon, Lilmoth, Soulrest and Tear line, where small boats rest and hand cargo across. <!-- place_note:oju/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the boat stop at Archon, 660 m away across the marsh on foot
 
 ### Inoio
 
-A hamlet, about 80 m across, sited on riverbank, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet. <!-- place:inoio -->
+A hamlet, about 80 m across, sited on riverbank, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:inoio -->
 
 Inoio is a hamlet at the point where the road from Archon toward the north crosses a wide channel. The hamlet stands here because of its raft ferry. <!-- place_note:inoio/overview --> The families of the six raft-houses take turns to run the ferry. They tell travellers along which bank the slaughterfish swim and leave a lamp lit for night crossings. <!-- place_note:inoio/present --> Three Waters Argonians; the ferry-master is chosen by the elder at Uluo. Travellers from Archon, Aroxhu and the north pass daily. <!-- place_note:inoio/people --> The hamlet grew around a raft crossing that Cyrodiilic and Company traders used. The Company's road has been gone since the secession, but the crossing is older than the road. The ferry families sing of the crossing in their songs. <!-- place_note:inoio/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the boat stop at Truowa, 930 m away across the marsh on foot
 
 ### Shalaia
 
-A hamlet, about 80 m across, sited on coast, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet. <!-- place:shalaia -->
+A hamlet, about 80 m across, sited on coast, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shalaia -->
 
 A coastal hamlet at the far west of the Nushara waters. Of all the hamlets it lies nearest to Truowa and to Fort Gysilla, whose garrison watches the water-road. <!-- place_note:shalaia/overview --> Eight families, living in the shell hills, net fish, gather shellfish and sell to Truowa's lighters. To the garrison at Fort Gysilla they pay only the toll. <!-- place_note:shalaia/present --> Three Waters Argonians with some Truowa-bound rice traders; the families are kin to Tapauo and Uluo. <!-- place_note:shalaia/people --> Three Waters families founded it, looking for clams and cockles on the western mudflats. As Truowa grew into a city, the families began selling their catch to its people and came to depend on its trade. <!-- place_note:shalaia/history -->
 
@@ -159,7 +159,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Tapauo
 
-A hamlet, about 80 m across, sited on swamp, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet. <!-- place:tapauo -->
+A hamlet, about 80 m across, sited on swamp, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tapauo -->
 
 A hamlet of rice-growers between two channels, a half-day's raft north of Uluo. <!-- place_note:tapauo/overview --> A few households plant, tend and harvest, loading rice onto rafts for Uluo and the Archon market. <!-- place_note:tapauo/present --> The people are Three Waters Argonians. A rice-warden, who oversees the rice beds, decides when to plant and how much saltrice the people of Tapauo owe the elder. <!-- place_note:tapauo/people --> The tribe's rice grounds are older than the town. Tapauo's founders moved up the channel to find fresh silt. <!-- place_note:tapauo/history -->
 
@@ -176,7 +176,7 @@ The nearest stop is the boat stop at Uluo, 360 m away across the marsh on foot. 
 
 ### Xi-Inou
 
-A hamlet, about 80 m across, sited on riverbank, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet. <!-- place:xi-inou -->
+A hamlet, about 80 m across, sited on riverbank, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:xi-inou -->
 
 A hamlet on the west bank of the estuary just above Archon, where bayou rafts and harbour boats tie up side by side. <!-- place_note:xi-inou/overview --> Seven people work the landing under the raft-master's family. They sell to Archon boatmen as they pass and hear all the news of the estuary. <!-- place_note:xi-inou/present --> The people are Three Waters Argonians. Archon pilots visit regularly. The widow of an old pilot runs a lantern house. <!-- place_note:xi-inou/people --> Grew with Archon's trade. The Three Waters wanted a landing to sell from without entering the harbour and paying its customs. <!-- place_note:xi-inou/history -->
 
@@ -193,7 +193,7 @@ The nearest stop is the boat stop at Archon, 520 m away by road. Roads run from 
 
 ### Siluo
 
-A hamlet, about 80 m across, sited on swamp, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 6 people live there. It is not built yet. <!-- place:siluo -->
+A hamlet, about 80 m across, sited on swamp, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:siluo -->
 
 A small hamlet on a ridge of firm ground in the reed beds south of Inoio, off the road and reached by a walkway of poles. <!-- place_note:siluo/overview --> Six households cut, dry and bundle reed and catch eels and crabs in pots. Life in the hamlet is quiet. Few outsiders come. <!-- place_note:siluo/present --> The people of Siluo are Three Waters Argonians. A reed-master leads them and answers to the elder at Uluo. <!-- place_note:siluo/people --> Three Waters reed-cutters settled here to be near the best reed beds. They built their houses on the nearest firm hummock. <!-- place_note:siluo/history -->
 
@@ -210,7 +210,7 @@ The nearest stop is the boat stop at Truowa, 790 m away across the marsh on foot
 
 ### Wreck of the Tidewarden
 
-A shipwreck, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed, the haunt of gulls, crabs and beachcombers; nobody lives there. It is not built yet. <!-- place:shipwreck-25-m95 -->
+A shipwreck, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed, the haunt of gulls, crabs and beachcombers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-25-m95 -->
 
 A wrecked trading ship on the shore a short walk from Archon. <!-- place_note:shipwreck-25-m95/overview --> The hull sits upright in the sand up to her rail, stripped of cargo and rigging by locals long ago. <!-- place_note:shipwreck-25-m95/present --> The wreck has no inhabitants. Beachcombers from Archon come to the hull. A hermit crab-catcher camps nearby. <!-- place_note:shipwreck-25-m95/people --> In the years when Naarifin's army occupied Leyawiin and the Blackwood Road was shut, goods from Cyrodiil and Elsweyr came to Archon by sea. The Tidewarden, out of Senchal, missed the channel and went onto the bar. The crew lived. <!-- place_note:shipwreck-25-m95/history -->
 

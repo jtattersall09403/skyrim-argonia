@@ -58,7 +58,7 @@ It is to be built from Riften in Skyrim.esm (a city: 4959 buildings, 34 interior
 
 ### Fort Silvermoth
 
-A fort, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by an Archwarden toll garrison drawn from old Archein families; 8 people live there. It is not built yet. <!-- place:fort-silvermoth -->
+A fort, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by an Archwarden toll garrison drawn from old Archein families; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-silvermoth -->
 
 A small stone fort on the Gideon-Soulrest road, one of the '-moth' forts of the old Legion naming. In 4E 201 it is the Archwardens' toll post and river-watch at the southern approach to Gideon. <!-- place_note:fort-silvermoth/overview --> Eight soldiers man it, take a toll from traders at the bar across the road and watch the coast for bay pirates. They are courteous to Gideon's merchants and wary of the Mine-Burners' carts from the basin. <!-- place_note:fort-silvermoth/present --> Argonian soldiers of Archein-descended families, under a captain who still gives orders in Cyrodiilic. The fort has no Hist; the soldiers go home to a village tree to hatch and bury. <!-- place_note:fort-silvermoth/people --> The Legion built it as a road fort. The Imperial garrison left at the secession, but the Archein families who had served in it stayed and manned the gate in the Archwardens' name. They take the same toll at the same bar under a new banner. <!-- place_note:fort-silvermoth/history -->
 
@@ -75,7 +75,7 @@ The nearest stop is the boat stop at Olvani, 460 m away across the marsh on foot
 
 ### Hixinoag
 
-A village, about 120 m across, sited on swamp, of The Gideon Frontier. In 4E 201 it is inhabited, held by a drifting community of Lukiul and Naka-Desh families under a headwoman; 8 people live there. It is not built yet. <!-- place:hixinoag -->
+A village, about 120 m across, sited on swamp, of The Gideon Frontier. In 4E 201 it is inhabited, held by a drifting community of Lukiul and Naka-Desh families under a headwoman; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:hixinoag -->
 
 A village of thatched huts on reed rafts roped end to end in a wheel round a rest-house, on the northern caravan road above Gideon. The wheel has been moored where it is for years. <!-- place_note:hixinoag/overview --> About eight people run a ferry and a rest-house for caravans. They bargain with the Archein landholders for reed rights and with Gideon's merchants for salt. They send the Archwardens nothing, since no toll gate stands on their channels. <!-- place_note:hixinoag/present --> Lukiul and Naka-Desh families, headed by a river-headwoman who judges disputes over rafts and channel rights. <!-- place_note:hixinoag/people --> Hixinoag appears in the Argonian Account as a village on the northern road in the Imperial era. The village was still standing after the Empire left. When Gideon's Lukiul quarters burned under Umbriel in 4E 48, its people took in families from the plantation country south of it. <!-- place_note:hixinoag/history -->
 
@@ -92,7 +92,7 @@ The nearest stop is the boat stop at Gideon, 580 m away across the marsh on foot
 
 ### Olvani
 
-A village, about 120 m across, sited on coast, of The Gideon Frontier. In 4E 201 it is inhabited, held by a fishing community of Lukiul families, answering to Gideon's harbour officer; 8 people live there. It is not built yet. <!-- place:olvani -->
+A village, about 120 m across, sited on coast, of The Gideon Frontier. In 4E 201 it is inhabited, held by a fishing community of Lukiul families, answering to Gideon's harbour officer; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:olvani -->
 
 A village at the mouth of Gideon's estuary on Topal Bay's eastern shore. It is Gideon's fishing port and the landing for boats to Aphon Isle and the Topal Bay coast. <!-- place_note:olvani/overview --> About eight people haul nets on the mudflats and ferry travellers to Aphon Isle. They report smugglers to the guards in Gideon when there is a reward, but they say nothing when there is not. <!-- place_note:olvani/present --> Lukiul families with Cyrodiilic names and a Khajiit sailor or two who came on a bay-boat and stayed. <!-- place_note:olvani/people --> Olvani grew up at the estuary landing where Gideon's traders of the Imperial era met the boats that came in from Topal Bay. When the Imperial ships left at the secession, trade at the landing ended. The families who stayed lived by fishing and by the ferry to Aphon Isle. <!-- place_note:olvani/history -->
 
@@ -127,7 +127,7 @@ It is to be built from BlackMarsh 22,-4 in Black Marsh.esm (a hamlet: 23 buildin
 
 ### Calyphe
 
-A Kothringi ruin, about 100 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed: the dead, diggers and Naka-Desh chime-hangers; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m24-m89 -->
+A Kothringi ruin, about 100 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed: the dead, diggers and Naka-Desh chime-hangers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kothringi-ruin-m24-m89 -->
 
 The Kothringi, the silver-skinned humans of the Blackwood, raised this shrine before the Knahaten Flu killed them. It is a Dibella shrine of leaf-carved stone half sunk in mangrove roots. <!-- place_note:kothringi-ruin-m24-m89/overview --> The shrine is unclaimed. Diggers from Gideon reach it by flat-bottomed boat through the mangrove channels. Naka-Desh boatmen tie a chime to the roots at the landing on their way past. <!-- place_note:kothringi-ruin-m24-m89/present --> The shrine is uninhabited. A Nibenese shrine-seeker from Gideon may leave an offering at the altar slab. The diggers camp on the dry hummock beside it. <!-- place_note:kothringi-ruin-m24-m89/people --> Calyphe was a Dibella shrine of the Kothringi at the western end of the mangrove country, a few miles from the Gideon road. When the Knahaten Flu emptied the Blackwood in 2E 560, its caretakers died untended. The mangroves have grown through the floor since. <!-- place_note:kothringi-ruin-m24-m89/history -->
 
@@ -144,7 +144,7 @@ The nearest stop is the boat stop at Olvani, 410 m away across the marsh on foot
 
 ### Eurydike
 
-A Kothringi ruin, about 100 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Abandoned to the dead; diggers and Naka-Desh chime-hangers come and go; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m25-m80 -->
+A Kothringi ruin, about 100 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Abandoned to the dead; diggers and Naka-Desh chime-hangers come and go; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kothringi-ruin-m25-m80 -->
 
 A ruin of the Kothringi, the silver-skinned humans of the Blackwood who died of the Knahaten Flu. It is a hall of Kothringi knights who served in Gideon's garrison in the Second Era. <!-- place_note:kothringi-ruin-m25-m80/overview --> It stands empty. It lies within a day's walk of Gideon, so Gideon's watch and the diggers both know it. Carters on the Gideon road steer by its broken gable. <!-- place_note:kothringi-ruin-m25-m80/present --> The hall is uninhabited. Off-duty guards from Gideon sometimes camp in its doorway and tell the hall's story to newcomers. Treasure-hunters come for the knights' tombs. <!-- place_note:kothringi-ruin-m25-m80/people --> Eurydike was a hall of Kothringi knights who served in Gideon's garrison in the Second Era. They died in the Knahaten Flu with the rest of their people, and the hall has stood empty since; its barracks block fell in long ago. <!-- place_note:kothringi-ruin-m25-m80/history -->
 
@@ -179,7 +179,7 @@ It is to be built from Old Laboratory in King of the Murkmire.esp (a ruin imperi
 
 ### Teth-Kasa Station
 
-An outpost, about 80 m across, sited on swamp, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet. <!-- place:outpost-m25-m90 -->
+An outpost, about 80 m across, sited on swamp, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m25-m90 -->
 
 Teth-Kasa Station is a net-roofed rope-walk through the mangrove roots, with a hammock landing at one end and a hidden boat landing. Four Naka-Desh live there and make sure it cannot be seen from the sea. <!-- place_note:outpost-m25-m90/overview --> A few Naka-Desh live at the station and sell fish and reed rope to the crews of Gideon's boats. The thick mangroves stand between the station and the sea, so only people who know the channels find it. <!-- place_note:outpost-m25-m90/present --> Four Naka-Desh: a rope-maker, a fisher, a pilot who guides boats through the mangroves and a boy who cuts reed. They are cautious with strangers from the coast. <!-- place_note:outpost-m25-m90/people --> Teth-Kasa Station is the Naka-Desh's western-most post, among the mangrove channels south of Gideon. It gives the river-folk a landing on Gideon's delta trade, and Gideon's boatmen buy their fish and rope there. <!-- place_note:outpost-m25-m90/history -->
 

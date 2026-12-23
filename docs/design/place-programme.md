@@ -29,6 +29,12 @@ place's own files hold those facts and every description of a room or a street i
 and a soft fact differ, the record is changed to what is built (`consistency.md`). A builder is told only as much of
 a story as the room needs.
 
+A need points to the record it comes from and is never a second home for the fact: the record rules, and the page the
+builders read is made from the programme. A person has a bed in it only where a story, a service or a household needs
+them to sleep there (`sleeps`); one who only comes to work or trade has none. The programme is written when a place is
+about to be built from a kit, never earlier: until then a minor place's record says in a line what its insides are.
+It gives the people with a role; the rest of the cast is ordered by `place-people` to the beds and spots as built.
+
 ## Who writes it, and when
 
 1. The agent that writes a kit's brief writes the programme first (`place-source`, section 0, step 4), and exports it
@@ -37,7 +43,7 @@ a story as the room needs.
    commit, and exports it when the kit is still being built. `programme check <place>` lists a give or a story row no
    need covers.
 3. While the kit is built, `programme check <place> --kit <the outside's cities/<city>> --kit <the rooms' cities/<city>>`
-   lists each need nothing serves and each person with no bed. The list goes to the builders.
+   lists each need nothing serves and each person whose bed is not there. The list goes to the builders.
 4. At the intake the list is empty, or each line on it has its reason. The people are cast from the programme's
    people rows (`place-people`), each promise row takes its need, and from then on the place's own files are the truth.
 

@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Blackrose
 
-A large city, about 440 m across, sited on island, of The Island of Blackrose. In 4E 201 it is inhabited, held by the island core: a narrow, defensive, self-perpetuating government whose legitimacy is possession; 60 people live there. It is not built yet. <!-- place:blackrose -->
+A large city, about 440 m across, sited on island, of The Island of Blackrose. In 4E 201 it is inhabited, held by the island core: a narrow, defensive, self-perpetuating government whose legitimacy is possession; 60 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:blackrose -->
 
 A major city in a lake in south-central Black Marsh where three rivers converge. The Rose lies off in the marsh and is not the city's, though outsiders assume it is. <!-- place_note:blackrose/overview --> The city still works, but it is diminished. Its quarters come from several ages, some ruined and some rebuilt. Old siege earthworks from Welloc's campaign lie in the marsh. The toll and the hatching are run from the island core. Its Hist lies drowned in the lake, and boats and divers are the only way to reach it. <!-- place_note:blackrose/present --> Argonian-majority, with prison staff families, ex-prisoners, deserters, refugees and coerced migrants. Distrust of battlemages and of the Rose runs through all of them. <!-- place_note:blackrose/people --> The Lilmothiit built it; the Kothringi and Yespest lived nearby. Red Bramman's bandit kingdom stood here around 1E 1033. The Imperials rebuilt it after 1E 2837. In the Second Era it was rumoured to be in ruins. Its people later raised an army against the Third Empire, which the battlemage Welloc broke with his vampiric cloud. <!-- place_note:blackrose/history -->
 
@@ -57,7 +57,7 @@ It is a boat hub, kept by raft-masters (a poled raft or a paddled canoe), with p
 
 ### Blackrose Prison (also called Blackguards' Hold and The Rose)
 
-A prison, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is occupied, held by The Blackguards' heirs under a Naga raj-kaal; the risen inmates in the lower levels; 12 people live there. It is not built yet. <!-- place:blackrose-prison -->
+A prison, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is occupied, held by The Blackguards' heirs under a Naga raj-kaal; the risen inmates in the lower levels; 12 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:blackrose-prison -->
 
 The Imperial prison, 'the Rose', a short walk east of Blackrose city across the marsh (canon's 'a day's march' is the old measure; here the city's quay is about 280 m away). It is a ruin reoccupied by the Blackguards' heirs. <!-- place_note:blackrose-prison/overview --> Blackguard families many generations deep and a Naga raj-kaal control it; all of them resent the word prison. They have made the upper walls their stronghold. The undead haunt the lower levels. <!-- place_note:blackrose-prison/present --> Blackguards' heirs, escapees' descendants, exiles and outlaws, Naga allies and a few dozen hangers-on. They raid the roads and trade quietly with the lake villages. <!-- place_note:blackrose-prison/people --> Pelladil Direnni raised it with stone atronachs for Potentate Versidue-Shaie. After the Second Empire fell it was abandoned, and the inmates' descendants lived on in it. The Third Empire took it back, but it was broken again late in the Third Era. When the Empire left at the secession, the inmates' heirs took it a third time. <!-- place_note:blackrose-prison/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Blackrose, 280 m away across the marsh on f
 
 ### Mir-Xal
 
-A town, about 220 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a reeve of the Soulrest merchant council; 13 people live there. It is not built yet. <!-- place:mir-xal -->
+A town, about 220 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a reeve of the Soulrest merchant council; 13 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mir-xal -->
 
 A ridge-street town on the road between Soulrest and the Blackrose lakes, on the only dry ridge in the washes. <!-- place_note:mir-xal/overview --> It answers to Soulrest's merchant council, though its reeve hears the mine-burning tribes' complaints too. <!-- place_note:mir-xal/present --> Argonians, a few Khajiit teamsters and two families of Imperial descent who run the toll house for Soulrest. <!-- place_note:mir-xal/people --> A waystation of the Third Era timber trade. Its traders went on trading when the mines burned in 3E 427. It grew as a toll town. <!-- place_note:mir-xal/history -->
 
@@ -91,7 +91,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Toklea
 
-A town, about 220 m across, sited on riverbank, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a council of craft-masters; no Archwarden garrison; 13 people live there. It is not built yet. <!-- place:toklea -->
+A town, about 220 m across, sited on riverbank, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a council of craft-masters; no Archwarden garrison; 13 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:toklea -->
 
 A market town that the Kothringi named, run by Argonians who settled the empty Kothringi towns after the Knahaten Flu. <!-- place_note:toklea/overview --> A craft-masters' council governs and deals coldly with the Archwardens and warmly with Gideon. It is the best-ordered place for days around. <!-- place_note:toklea/present --> Argonians of the oxblood towns with a few mixed families: metalworkers, boatwrights, traders. <!-- place_note:toklea/people --> A Kothringi town before 2E 560. Argonians immune to the flu resettled it and went on using its name; in the generations since, nativists have called its people half-foreign. <!-- place_note:toklea/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Lujei Ferry, 480 m away over water. Roads r
 
 ### Tarak Shan (also called Storming of Tarak Shan)
 
-An abandoned stilt village, about 120 m across, sited on swamp, of The Island of Blackrose. In 4E 201 it is abandoned, held by Empty; scavengers and wildlife; nobody lives there. It is not built yet. <!-- place:tarak-shan -->
+An abandoned stilt village, about 120 m across, sited on swamp, of The Island of Blackrose. In 4E 201 it is abandoned, held by Empty; scavengers and wildlife; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tarak-shan -->
 
 Tarak Shan is five stacked rings of broken halls standing in the water, covered in lichen, with a Legion ramp up to the third ring, a flooded stockade and a sunken landing. People in the washes tell a legend of a feather-serpent there. <!-- place_note:tarak-shan/overview --> Five stacked rings of broken halls, a Legion ramp to the third ring, a flooded stockade, a sunken landing. <!-- place_note:tarak-shan/present --> Tarak Shan is uninhabited. Scavengers come by boat for Legion brass and the occasional skull. Hunters from Amalaja will not stay a night. <!-- place_note:tarak-shan/people --> Stormed by the Empire in the time of Tiber Septim (2E 857 to 861), where the soldier Attrebus was wounded; abandoned since, with a feather-serpent legend attached. <!-- place_note:tarak-shan/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the boat stop at Delta Ferry, 1.0 km away across the marsh o
 
 ### Amalaja
 
-A village, about 120 m across, sited on coast, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core little for protection; 8 people live there. It is not built yet. <!-- place:amalaja -->
+A village, about 120 m across, sited on coast, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core little for protection; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:amalaja -->
 
 A village on a headland at the sea edge, one of the stage points between the lake and the delta. <!-- place_note:amalaja/overview --> Its elders pay little to the island core and trade freely with Lilmoth. <!-- place_note:amalaja/present --> Amalaja's households are Argonian fishers on the headland, with a few families born in the delta who came to marry or trade. <!-- place_note:amalaja/people --> Families from Blackrose settled it in the generations after 4E 48, when the delta villages were cleared again. Since then its people have done more of their trade with Lilmoth. <!-- place_note:amalaja/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the boat stop at Delta Ferry, 840 m away across the marsh on
 
 ### Ka-Asei
 
-A village, about 120 m across, sited on lakeshore, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core for protection; 8 people live there. It is not built yet. <!-- place:ka-asei -->
+A village, about 120 m across, sited on lakeshore, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core for protection; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:ka-asei -->
 
 A water-village on stilts in the channel southeast of the island core, on the route to Amalaja and the delta. <!-- place_note:ka-asei/overview --> Its elders pay a channel toll to the rulers of the island core, whose men call at the village in a patrol boat. <!-- place_note:ka-asei/present --> Ka-Asei's households are Argonian fishers who also build boats, on stilts over the channel southeast of the island core. <!-- place_note:ka-asei/people --> It grew from a fishing platform to a village as the Delta Ferry trade rose in the Fourth Era. <!-- place_note:ka-asei/history -->
 
@@ -159,7 +159,7 @@ The nearest stop is the boat stop at Blackrose, 580 m away across the marsh on f
 
 ### Lujei
 
-A village, about 120 m across, sited on lakeshore, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core for protection; 8 people live there. It is not built yet. <!-- place:lujei -->
+A village, about 120 m across, sited on lakeshore, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core for protection; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lujei -->
 
 A lakeshore village on the west bank, with Lujei Ferry just to its west, facing Blackrose across the channel. <!-- place_note:lujei/overview --> Its elders pay the island core for protection. They employ the ferry crew, who report to them. <!-- place_note:lujei/present --> Lujei's families are Argonian fishers on the west bank of the channel, among them a few descended from the old Imperial prison's inmates. <!-- place_note:lujei/people --> A fishing village that grew into the island's west landing after the late-3E rebellion, when a bridge there could no longer be maintained. <!-- place_note:lujei/history -->
 
@@ -176,7 +176,7 @@ The nearest stop is the boat stop at Lujei Ferry, 170 m away across the marsh on
 
 ### Natai
 
-A village, about 120 m across, sited on coast, of The Island of Blackrose. In 4E 201 it is inhabited, held by Village elders; the island core's protection is nominal; 8 people live there. It is not built yet. <!-- place:natai -->
+A village, about 120 m across, sited on coast, of The Island of Blackrose. In 4E 201 it is inhabited, held by Village elders; the island core's protection is nominal; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:natai -->
 
 A coastal village on the south shore of the washes, at the tip where the land meets the Sea of Mists. <!-- place_note:natai/overview --> Under the island core's nominal protection, though it is a long way off; it governs itself. <!-- place_note:natai/present --> Natai's villagers are Argonian shellfish-gatherers who also strip the wreck off their shore for anything that washes loose. <!-- place_note:natai/people --> Blackrose fisherfolk settled it after following the southern channels to the coast. For a generation its people have salvaged the wreck to the east. <!-- place_note:natai/history -->
 
@@ -193,7 +193,7 @@ The nearest stop is the boat stop at Lujei Ferry, 580 m away across the marsh on
 
 ### Salaxul
 
-A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council reeve; 8 people live there. It is not built yet. <!-- place:salaxul -->
+A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council reeve; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:salaxul -->
 
 Salaxul is a village on the south coast of the cape, below Mir-Xal, where the road from the interior reaches the sea. <!-- place_note:salaxul/overview --> Under the Soulrest merchant council; its reeve collects landing fees. <!-- place_note:salaxul/present --> Salaxul's villagers are Argonian boatmen, joined by a few Khajiit coasters who put in at the jetty. <!-- place_note:salaxul/people --> Salaxul began as a Third Era timber landing. After the mines burned, its people carried on trading as a coastal boat stop. <!-- place_note:salaxul/history -->
 
@@ -210,7 +210,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Tei-Kur
 
-A village, about 120 m across, sited on riverbank, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a reed-lord council of the delta villages; 8 people live there. It is not built yet. <!-- place:tei-kur -->
+A village, about 120 m across, sited on riverbank, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a reed-lord council of the delta villages; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tei-kur -->
 
 A village in the farmed land east of Blackrose, within Lilmoth's trade. <!-- place_note:tei-kur/overview --> Part of Lilmoth's trade network and hostile to the Archwardens. <!-- place_note:tei-kur/present --> Tei-Kur's people are Argonian rice farmers who live with their households among the paddies east of Blackrose. <!-- place_note:tei-kur/people --> A delta farming village cleared and rebuilt in the generations after 4E 48. <!-- place_note:tei-kur/history -->
 
@@ -227,7 +227,7 @@ The nearest stop is the boat stop at Delta Ferry, 360 m away by road. Roads run 
 
 ### Delta Ferry
 
-A ferry, about 50 m across, sited on riverbank, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by Delta ferry-folk, kin to the Lilmoth boatmen, who run the crossing with the merchant council's goodwill; 4 people live there. It is not built yet. <!-- place:delta-ferry -->
+A ferry, about 50 m across, sited on riverbank, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by Delta ferry-folk, kin to the Lilmoth boatmen, who run the crossing with the merchant council's goodwill; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:delta-ferry -->
 
 A ferry landing on the delta channel on the road to Lilmoth. <!-- place_note:delta-ferry/overview --> The ferry-folk are kin to Lilmoth's boatmen and run the crossing with the merchant council's goodwill. They let the council's barges cross free. In return the council's water-guards man the landing on either bank. <!-- place_note:delta-ferry/present --> The landing is worked by Argonian ferrymen, who live with their families in huts beside the raft on the delta bank. <!-- place_note:delta-ferry/people --> Rebuilt in the generations after 4E 48, when Lilmoth was rebuilt and the Blackrose road was reopened. <!-- place_note:delta-ferry/history -->
 
@@ -244,7 +244,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Lujei Ferry
 
-A ferry, about 50 m across, sited on riverbank, of The Island of Blackrose. In 4E 201 it is inhabited, held by Lujei village ferry crew; 3 people live there. It is not built yet. <!-- place:lujei-ferry -->
+A ferry, about 50 m across, sited on riverbank, of The Island of Blackrose. In 4E 201 it is inhabited, held by Lujei village ferry crew; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lujei-ferry -->
 
 A ferry landing on the channel, with a cable raft, a winding-wheel under a thatched hood and a waiting shelter. <!-- place_note:lujei-ferry/overview --> A crew from two families runs the raft for Lujei's elders and the island core. <!-- place_note:lujei-ferry/present --> Argonian ferry families work the landing. They live beside the raft, in huts on the Lujei shore of the channel. <!-- place_note:lujei-ferry/people --> Run since the road was cut in the Third Era; the Imperial bridge fell in the late-3E rebellion and was not rebuilt. <!-- place_note:lujei-ferry/history -->
 
@@ -261,7 +261,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Brushmound
 
-A Lilmothiit ruin, about 80 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Uninhabited; wildlife and the occasional scholar; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-10-m103 -->
+A Lilmothiit ruin, about 80 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Uninhabited; wildlife and the occasional scholar; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-10-m103 -->
 
 A bramble-covered Lilmothiit den north-east of Ka-Asei, now in ruins. <!-- place_note:lilmothiit-ruin-10-m103/overview --> Bramble hides the mound's three doorways and the burrows are shallow with standing water. Delta Ferry traders sometimes camp on its dry crown. <!-- place_note:lilmothiit-ruin-10-m103/present --> No living Lilmothiit remain; Delta Ferry boatmen and Khariton scavengers cross the mound and a patient scholar from Blackrose has dug a test pit. <!-- place_note:lilmothiit-ruin-10-m103/people --> Brushmound was a Lilmothiit den between Khariton and the delta ferry, left empty in the fox-folk's long withdrawal inland; the Knahaten Flu of 2E 560 took the few who stayed. Bramble overran the mound afterward. <!-- place_note:lilmothiit-ruin-10-m103/history -->
 
@@ -278,7 +278,7 @@ The nearest stop is the boat stop at Delta Ferry, 500 m away by road. Roads run 
 
 ### Bucalos
 
-An abandoned stilt village, about 120 m across, sited on swamp, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is abandoned, held by Deserted; scavengers and wildlife; nobody lives there. It is not built yet. <!-- place:bucalos -->
+An abandoned stilt village, about 120 m across, sited on swamp, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is abandoned, held by Deserted; scavengers and wildlife; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:bucalos -->
 
 Bucalos is a set of stone footings, a half-fallen hall and rusted chimes under green moss. Toklea's people quarry its stone. <!-- place_note:bucalos/overview --> Stone footings, a half-fallen hall and half a pyramid; Toklea's people quarry the footings but not the pyramid. <!-- place_note:bucalos/present --> Bucalos has no residents. Toklea fishermen tie up at its landing in bad weather. When the water drops, a family of eel-trappers camp on the southern platforms. <!-- place_note:bucalos/people --> A Kothringi town before 2E 560, resettled by Argonians and left empty in the generations since. <!-- place_note:bucalos/history -->
 
@@ -295,7 +295,7 @@ The nearest stop is the boat stop at Lujei Ferry, 270 m away across the marsh on
 
 ### Khariton
 
-An abandoned stilt village, about 120 m across, sited on swamp, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is abandoned, held by Abandoned; scavengers and wildlife, and a Blackguard watch post; nobody lives there. It is not built yet. <!-- place:khariton -->
+An abandoned stilt village, about 120 m across, sited on swamp, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is abandoned, held by Abandoned; scavengers and wildlife, and a Blackguard watch post; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:khariton -->
 
 Khariton is two rows of whole thatch roofs sunk to their eaves in silt over stone footings, with tin chimes rusting in the reeds. It stood on the Ka-Asei channel. <!-- place_note:khariton/overview --> Two rows of whole roofs lie sunk to their eaves in silt over stone footings, chimes still hung from some eaves. <!-- place_note:khariton/present --> Khariton is uninhabited. Delta Ferry hunters shelter under its whole roofs on long hunts, and scavengers strip the last pegs from its roofs. <!-- place_note:khariton/people --> A Kothringi town before 2E 560; resettled by Argonians; left empty when the Ka-Asei channel silted and its families moved away. <!-- place_note:khariton/history -->
 
@@ -312,7 +312,7 @@ The nearest stop is the boat stop at Delta Ferry, 520 m away across the marsh on
 
 ### Kit Mounds
 
-A Lilmothiit ruin, about 80 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Ruined and empty; wildlife and the occasional scholar; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-1-m107 -->
+A Lilmothiit ruin, about 80 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Ruined and empty; wildlife and the occasional scholar; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-1-m107 -->
 
 Kit Mounds is a Lilmothiit ruin, a cluster of turf domes standing near the south of the washes. <!-- place_note:lilmothiit-ruin-1-m107/overview --> The domes are overgrown with sedge and standing water fills the lower burrows. Scholars from Blackrose have dug here twice and left pegs in the turf. <!-- place_note:lilmothiit-ruin-1-m107/present --> There are no Lilmothiit left to live here. The nearest living people are Lujei hunters and Natai fishermen, who avoid the mounds and a Blackrose scholar who camps here when the rain eases. <!-- place_note:lilmothiit-ruin-1-m107/people --> Kit Mounds was one of the fox-folk dens near the inland edge of the washes. Its families went inland toward Blackrose over generations in the Lilmothiit's long withdrawal, and the Knahaten Flu of 2E 560 finished the last of them. <!-- place_note:lilmothiit-ruin-1-m107/history -->
 
@@ -329,7 +329,7 @@ The nearest stop is the boat stop at Lujei Ferry, 460 m away across the marsh on
 
 ### Mudmoth
 
-An Imperial ruin, about 80 m across, sited on swamp, of The Warden Marches. In 4E 201 it is ruined, held by Without lord or garrison; a few outlaws shelter in its cellars; nobody lives there. It is not built yet. <!-- place:imperial-ruin-2-m109 -->
+An Imperial ruin, about 80 m across, sited on swamp, of The Warden Marches. In 4E 201 it is ruined, held by Without lord or garrison; a few outlaws shelter in its cellars; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-2-m109 -->
 
 A tumbled Imperial waystation on the Soulrest-Blackrose road. The Legion gave it a name ending in '-moth', as it did the Archwardens' forts elsewhere. <!-- place_note:imperial-ruin-2-m109/overview --> The waystation stands empty. Outlaws and scavengers shelter in it with no garrison to move them on. <!-- place_note:imperial-ruin-2-m109/present --> Only passing outlaws use Mudmoth, sleeping in the cellars for a night or two and moving on. <!-- place_note:imperial-ruin-2-m109/people --> Built by the Empire as a road post on the washes road; left when the Legion marched out at the secession (4E 5-10), and never garrisoned since. <!-- place_note:imperial-ruin-2-m109/history -->
 
@@ -346,7 +346,7 @@ The nearest stop is the boat stop at Lujei Ferry, 760 m away across the marsh on
 
 ### Tailhollow
 
-A Lilmothiit ruin, about 80 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Uninhabited; wildlife and the occasional scholar; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-m6-m104 -->
+A Lilmothiit ruin, about 80 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Uninhabited; wildlife and the occasional scholar; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-m6-m104 -->
 
 Tailhollow is a Lilmothiit ruin, a flooded fox-folk den lying in the west washes. <!-- place_note:lilmothiit-ruin-m6-m104/overview --> The den is waterlogged. The roof has fallen in and the burrows are open to the sky. Mir-Xal watermen use it as a landmark on the western channel. <!-- place_note:lilmothiit-ruin-m6-m104/present --> Tailhollow has no residents. Mir-Xal reed-cutters work the edges. An old Mir-Xal hunter has a blind in the hollow. <!-- place_note:lilmothiit-ruin-m6-m104/people --> Tailhollow was a fox-folk den at the western edge of the washes. Its families moved inland toward Blackrose over generations, as the Lilmothiit withdrew from the coasts and the Knahaten Flu in the 2E 560s killed those still here. A hollow where the roof fell in gave it its name. <!-- place_note:lilmothiit-ruin-m6-m104/history -->
 
@@ -363,7 +363,7 @@ The nearest stop is the boat stop at Mir-Xal, 360 m away across the marsh on foo
 
 ### Reedfall Farm
 
-A farm, about 50 m across, sited on riverbank, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a rice-farming family; 4 people live there. It is not built yet. <!-- place:farm-6-m97 -->
+A farm, about 50 m across, sited on riverbank, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a rice-farming family; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-6-m97 -->
 
 A family rice farm on the channel bank on the road to Tei-Kur, named Reedfall for the reed beds that lean over its landing. The family sells its rice to Blackrose and the travellers on the Lilmoth road. <!-- place_note:farm-6-m97/overview --> One Argonian family runs the whole farm, working the paddies and selling the harvest at Tei-Kur and Delta Ferry. <!-- place_note:farm-6-m97/present --> The household is a single Argonian farming family, with hatchlings and elders living under one stilted roof. <!-- place_note:farm-6-m97/people --> The land was cleared from marsh in the generations after 4E 48. The family has farmed the channel bank since. <!-- place_note:farm-6-m97/history -->
 
@@ -380,7 +380,7 @@ The nearest stop is the boat stop at Blackrose, 630 m away across the marsh on f
 
 ### Oru-Neel
 
-An abandoned stilt village, about 120 m across, sited on swamp, of The Island of Blackrose. In 4E 201 it is abandoned, held by Left empty; scavengers and wildlife; nobody lives there. It is not built yet. <!-- place:abandoned-village-9-m97 -->
+An abandoned stilt village, about 120 m across, sited on swamp, of The Island of Blackrose. In 4E 201 it is abandoned, held by Left empty; scavengers and wildlife; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:abandoned-village-9-m97 -->
 
 Oru-Neel is a village of grey posts, all leaning one way, in an empty paddy behind a broken dyke, with its hall roof lying upside down in the mud and its sluice gates hanging open. Salt water stands where its rice grew. <!-- place_note:abandoned-village-9-m97/overview --> The hall roof lies upside down in the mud, and brown water sits where the paddies were. Farm families from Reedfall use the dry corner to dry nets. <!-- place_note:abandoned-village-9-m97/present --> Oru-Neel has no residents. Tei-Kur farmhands pass through to reach the far paddies, and none of them stays a night. <!-- place_note:abandoned-village-9-m97/people --> At Oru-Neel, families grew rice for Lilmoth beside the road between Tei-Kur and Reedfall. Over the years its dyke failed and salt water came into the paddies. The families moved to Tei-Kur. <!-- place_note:abandoned-village-9-m97/history -->
 
@@ -397,7 +397,7 @@ The nearest stop is the boat stop at Shalaia, 460 m away across the marsh on foo
 
 ### Sheh-Ara
 
-An abandoned stilt village, about 120 m across, sited on swamp, of The Island of Blackrose. In 4E 201 it is abandoned, held by Unclaimed; scavengers and wildlife; nobody lives there. It is not built yet. <!-- place:abandoned-village-2-m104 -->
+An abandoned stilt village, about 120 m across, sited on swamp, of The Island of Blackrose. In 4E 201 it is abandoned, held by Unclaimed; scavengers and wildlife; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:abandoned-village-2-m104 -->
 
 Sheh-Ara is a ring of burnt posts above a flooded yard, where one round hall stood, on the ferry channel east of Lujei. It stood outside the island core's protection, and the Rose's raiders emptied it. <!-- place_note:abandoned-village-2-m104/overview --> A ring of burnt posts stands above a flooded yard, and the tree-minder's platform alone still has a floor, leaning toward the lake. Lujei boatmen pass without stopping. <!-- place_note:abandoned-village-2-m104/present --> Sheh-Ara has no residents. Lujei ferrymen cut across its channel, and a few salvagers sleep on the dry platform. <!-- place_note:abandoned-village-2-m104/people --> The families of Sheh-Ara fished the channel between Lujei and Blackrose. The Blackguards' heirs at the Rose raided them for boats and food until the families gave up and moved to Lujei, whose elders pay the island core for shelter. The village's posts have since settled into the soft lake bed. <!-- place_note:abandoned-village-2-m104/history -->
 
@@ -414,7 +414,7 @@ The nearest stop is the boat stop at Blackrose, 290 m away across the marsh on f
 
 ### Wreck of the Salt Heron
 
-A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty; Natai salvagers work the wreck; nobody lives there. It is not built yet. <!-- place:shipwreck-0-m111 -->
+A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty; Natai salvagers work the wreck; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-0-m111 -->
 
 The Salt Heron is a Khajiit coaster from Senchal lying off the south shore of the washes, a short wade from Natai at low tide. <!-- place_note:shipwreck-0-m111/overview --> Natai's salvagers dive the Salt Heron by turns, each taking a share of the Senchal cloth, brass lamps and salt they bring up. <!-- place_note:shipwreck-0-m111/present --> The wreck has no residents. The Natai salvagers who dive it are its only visitors. <!-- place_note:shipwreck-0-m111/people --> The Salt Heron was running to Soulrest on a night of fog when she struck the shoals off Natai. She stuck fast on the bar, and Natai has stripped her planks above the waterline since. Her crew were Khajiit, as most Southern Sea crews are. Two of them came ashore alive. <!-- place_note:shipwreck-0-m111/history -->
 
@@ -431,7 +431,7 @@ The nearest stop is the boat stop at Mir-Xal, 800 m away by diving. <!-- travel_
 
 ### Zul-Etha
 
-An abandoned stilt village, about 120 m across, sited on swamp, of The Island of Blackrose. In 4E 201 it is abandoned, held by Abandoned to scavengers and wildlife; nobody lives there. It is not built yet. <!-- place:abandoned-village-m4-m109 -->
+An abandoned stilt village, about 120 m across, sited on swamp, of The Island of Blackrose. In 4E 201 it is abandoned, held by Abandoned to scavengers and wildlife; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:abandoned-village-m4-m109 -->
 
 Zul-Etha stood between Mir-Xal and Natai on the old cart road. Three roof peaks and a leaning platform now show above green water, and Natai fishermen call it the drowned place. <!-- place_note:abandoned-village-m4-m109/overview --> The village has fallen into the water. Three roof peaks and a bent tree-minder's platform are all that shows. Natai fishermen call it the drowned place. <!-- place_note:abandoned-village-m4-m109/present --> Zul-Etha has no residents. Natai trappers set lines among the posts by day and go home before dark. <!-- place_note:abandoned-village-m4-m109/people --> Carters from Zul-Etha hauled ore and timber from the concession road to the south coast. When the tribes burned the mines in 3E 427, the carts stopped. Its families moved to Mir-Xal. The street now lies under the washes. <!-- place_note:abandoned-village-m4-m109/history -->
 

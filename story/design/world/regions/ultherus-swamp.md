@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Korydon
 
-A town, about 220 m across, sited on island, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a council of craft-guild elders of the Chime-Keepers; 13 people live there. It is not built yet. <!-- place:korydon -->
+A town, about 220 m across, sited on island, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a council of craft-guild elders of the Chime-Keepers; 13 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:korydon -->
 
 Korydon is a market town of about a dozen residents, the chief of the Kothringi-named towns of the Ultherus country. It stands on a ring of dry ground surrounded by water. The name is a Kothringi one, which the Argonians who moved in did not change. No source describes the place itself. <!-- place_note:korydon/overview --> In 4E 201 Korydon is the most orderly town in the interior. A council of guild elders runs it, and the council is cold toward the Archwardens and warm toward Gideon. Chimes ring from every eave. The elders strike the great chime at dawn and dusk. <!-- place_note:korydon/present --> About 13 residents, nearly all Argonian with a few mixed families: chime-smiths, rope-weavers, boat-wrights, a tin trader and the elders. A few families tend a stone cairn for the old Kothringi dead whose houses they took. <!-- place_note:korydon/people --> A Kothringi town until the Knahaten Flu (2E 560 to 603) emptied it. Argonians, who were immune to the flu, moved into the empty houses. They went on using the old name because it belonged to the place. Over the centuries they took up the Kothringi habits that the Hist did not forbid. Nativists elsewhere in Black Marsh called them half-foreign. <!-- place_note:korydon/history -->
 
@@ -57,7 +57,7 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ### Tumnatu Cattail Camp
 
-A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by The Tumnatu hunters; 8 people live there. It is not built yet. <!-- place:tribal-camp-4-m91 -->
+A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by The Tumnatu hunters; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-4-m91 -->
 
 Tumnatu Cattail Camp is a Tumnatu camp on the northern edge of Korydon's ring of water. The camp is the Tumnatu tribe's. <!-- place_note:tribal-camp-4-m91/overview --> Eight Tumnatu hunt the swamp and bargain with Korydon's guild elders for chimes. <!-- place_note:tribal-camp-4-m91/present --> About eight Tumnatu: hunters, a herb-wife and a boy who knows the best channels. <!-- place_note:tribal-camp-4-m91/people --> A swamp-hunters' ground near the dragon's-tongue beds, used by the Tumnatu since before Argonians resettled the Kothringi towns round it. <!-- place_note:tribal-camp-4-m91/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Korydon, 380 m away across the marsh on foo
 
 ### Myroleon
 
-A hamlet, about 80 m across, sited on swamp, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a family of chime-keepers; 6 people live there. It is not built yet. <!-- place:myroleon -->
+A hamlet, about 80 m across, sited on swamp, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a family of chime-keepers; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:myroleon -->
 
 Myroleon is a hamlet of about six Chime-Keepers at the southern end of the Ultherus swamp country, on the first channels toward Blackrose. <!-- place_note:myroleon/overview --> In 4E 201 the families of the hamlet tend the chime-post for boats, gather dragon's-tongue and carry it up to Korydon to sell. <!-- place_note:myroleon/present --> About six Argonian herb-gatherers; one of them strikes the post's chime for boats in fog. <!-- place_note:myroleon/people --> The name is Kothringi in style. Argonians resettled the place after the Flu began in 2E 560. Its chime-post is the oldest working one in the Ultherus country. <!-- place_note:myroleon/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Korydon, 590 m away across the marsh on foo
 
 ### Orji-Hael
 
-An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 4 people live there. It is not built yet. <!-- place:outpost-2-m96 -->
+An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-2-m96 -->
 
 Five Saxhleel of the Root-Folk of Helstrom live in rooms hollowed in the stems of three giant fungus trees round a boat-yard. A wind chime hangs at the landing. <!-- place_note:outpost-2-m96/overview --> Five Saxhleel run the waystation. They feed boat crews bound south, watch the great water and report to the tree-minder of Korydon at each full moon. <!-- place_note:outpost-2-m96/present --> About five Saxhleel live at the waystation south of Korydon, boatmen who lodge the crews and herb-gatherers who rack their harvest. <!-- place_note:outpost-2-m96/people --> A waystation of the Root-Folk in forest country south of Korydon. The Helstrom assembly hears of the Blackrose waters from the five Saxhleel who man it. <!-- place_note:outpost-2-m96/history -->
 

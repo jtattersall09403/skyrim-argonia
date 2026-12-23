@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Thorn (also called Jewel of the East)
 
-A large city, about 440 m across, sited on coast, of The Warden Marches. In 4E 201 it is inhabited, held by Vicecanons and the saltrice field-owners; 70 people live there. It is not built yet. <!-- place:thorn -->
+A large city, about 440 m across, sited on coast, of The Warden Marches. In 4E 201 it is inhabited, held by Vicecanons and the saltrice field-owners; 70 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:thorn -->
 
 Thorn is one of the eight major cities of Black Marsh, in the grassland of Thornmarsh in the north-east, with Morrowind and the road to Tear to its north. It is a beautiful city but a deadly one, where vagabonds eye purses and the guards turn a blind eye. Its epithet is the Jewel of the East. <!-- place_note:thorn/overview --> In 4E 201 Thorn is intact and the most prosperous place in the north-east. With Dres gone, the saltrice fields passed to the people who stood in them: freed labourers' descendants and the ex-Archein families who had managed them. Who has title to which field is the city's long-running quarrel. The Vicecanons settle these disputes. <!-- place_note:thorn/present --> About three in four are Argonian, with a large Dunmer minority of mixed families whose ancestors stood on both sides of the coffles and a few Imperial-descended traders. The people who matter are the Vicecanons (one to three, chosen locally), the families who own fields, the saltrice gangs and the smugglers who work the quays. <!-- place_note:thorn/people --> The Barsaebic Ayleids founded it. House Dres raided it in the mid-First Era and rose to a Great House on the slaves taken; Dres ruled it in the Second Era until Heita-Meen, once a slave in its saltrice fields, killed Councilor Glathis Dres in 2E 572. In the Third Era it was a city-state under King Tibus and a rival to Archon. The armies of the Arnesian War of 3E 396 fought on its border. <!-- place_note:thorn/history -->
 
@@ -58,7 +58,7 @@ It is to be built from Baan Malur in Journey to Baan Malur.esp (a city: 4979 bui
 
 ### Tsonac
 
-A small city, about 320 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac, whose council of elders and tree-minder rule the city; 31 people live there. It is not built yet. <!-- place:tsonac -->
+A small city, about 320 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac, whose council of elders and tree-minder rule the city; 31 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tsonac -->
 
 Tsonac is the one city of the Stone-Sleepers (Tsona-Kaleel), who, unusually among Argonians, build in stone. Like the Xit-Xaht of Shadowfen, they never lost the old craft. Unlike the Xit-Xaht, they never raided for labour. Their Hist sleeps; the Xit-Xaht's tree raved. <!-- place_note:tsonac/overview --> Tsonac is peaceful, dry and proud. Its elders and a tree-minder run it. It is the Stone-Sleepers' one city, and its people watch the road to Thorn. <!-- place_note:tsonac/present --> Masons, carvers, quarrymen, timber-cutters, hunters and raft hands live here with the tree-minder who hears the Hist's dreams and the tree-minder's pupil. Buyers from Thorn lodge by the quay. <!-- place_note:tsonac/people --> Barsaebic Ayleids and Cantemiric Velothi once lived in this country. After the Flu emptied it, the Argonians built over their foundations. The name Tsonac sounds like Tsono-Xuhil, the mad Hist of the Xit-Xaht, which the Xit-Xaht's neighbours put to sleep. The grave-singers say that Tsonac's tree is a sapling of that line and has been asleep since it was planted. <!-- place_note:tsonac/history -->
 
@@ -76,7 +76,7 @@ It is to be built from Ixtaxh-Thtithil-Meht in King of the Murkmire.esp (a ruin 
 
 ### Fort Thornmoth
 
-A fort, about 120 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens' garrison of ex-Archein families; 10 people live there. It is not built yet. <!-- place:fort-thornmoth -->
+A fort, about 120 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens' garrison of ex-Archein families; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-thornmoth -->
 
 A fort beside Thorn on the western approach. Its name ends in '-moth', in the Legion's style. In 4E 201 it is a toll station, a river watch and the south end of the frontier screen facing Morrowind. It stands a short way west of the town. <!-- place_note:fort-thornmoth/overview --> A dozen at most man it. Among them are a watch captain, gate guards who take the toll and a few who look after the store room and the watch boat. The captain still drills them in the Legion's way. The garrison has trained like this since Imperial days. <!-- place_note:fort-thornmoth/present --> Argonian garrison families of old Archein lines, led by a captain who answers to the Archwardens and dines with Thorn's Vicecanons. A Dunmer quartermaster runs the store. Dunmer drivers wait at the gate with their carts. <!-- place_note:fort-thornmoth/people --> The Empire built it to protect Thorn and its saltrice trade. An Imperial garrison manned it until the Legion left at the secession (4E 5-10). An ex-Archein family took the keys then and has run it in the Archwardens' name ever since. <!-- place_note:fort-thornmoth/history -->
 
@@ -93,7 +93,7 @@ The nearest stop is the boat stop at Thorn, 160 m away over water. Roads run fro
 
 ### Tselan
 
-A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 7 people live there. It is not built yet. <!-- place:tselan -->
+A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tselan -->
 
 A Stone-Sleeper hamlet on a river that runs down to the bay, the westernmost of their quarry hamlets. Its people cut stone from the hill above and raft it to Tsonac. <!-- place_note:tselan/overview --> Eight Argonians cut stone from a quarry on the hill above and send it down by raft. <!-- place_note:tselan/present --> Stone-Sleeper families. Among them are a quarry gang of four and an elder who learned the Hist's dreams from Tsonac's tree-minder in her youth; she still walks there to hear them. <!-- place_note:tselan/people --> Founded over an old foundation as the Stone-Sleepers spread west along the river. <!-- place_note:tselan/history -->
 
@@ -110,7 +110,7 @@ The nearest stop is the boat stop at Tsonac, 800 m away by road. Roads run from 
 
 ### Kharraluhl
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Nothing living; scavengers and the dead; nobody lives there. It is not built yet. <!-- place:kharraluhl -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Nothing living; scavengers and the dead; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kharraluhl -->
 
 A ruin of the Cantemiric Velothi, the Dunmer dissident settlers of the eastern seaboard around Thorn, Archon and Arnesia. <!-- place_note:kharraluhl/overview --> Roofless, overgrown and picked over by Thorn's scavengers. The lower halls are cut into the slope. Cut stone and old Velothi goods still lie in them, where the scavengers have not yet got to them. <!-- place_note:kharraluhl/present --> The ruin has no living inhabitants. A scavenger crew out of Thorn camps among the walls when it is working the halls, and the Dunmer families of Thorn come to leave food and incense for ancestors whose names they have lost. <!-- place_note:kharraluhl/people --> The Velothi settled the coast between the First Era and the Second. The Knahaten Flu of 2E 560-603 killed every non-Argonian in the province, the Velothi among them. <!-- place_note:kharraluhl/history -->
 
@@ -127,7 +127,7 @@ The nearest stop is the boat stop at Thorn, 530 m away across the marsh on foot.
 
 ### Ovezza
 
-A Cantemiric Velothi ruin, about 140 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is ruined, held by Nothing living; the dead and river creatures; nobody lives there. It is not built yet. <!-- place:ovezza -->
+A Cantemiric Velothi ruin, about 140 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is ruined, held by Nothing living; the dead and river creatures; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:ovezza -->
 
 A Cantemiric Velothi ruin on the water's edge, one of the Velothi settlements of this coast. <!-- place_note:ovezza/overview --> A drowned quay, fallen towers and a market square with a tree growing through it; Guxal's people hunt round it but do not enter. <!-- place_note:ovezza/present --> The ruin has no living inhabitants. Guxal's hunters and Thorn's fishers pass by day and steer their boats clear of the quay. <!-- place_note:ovezza/people --> One of the Dunmer dissident settlements of the east coast, killed by the Knahaten Flu in 2E 560-603 and never reoccupied. <!-- place_note:ovezza/history -->
 
@@ -144,7 +144,7 @@ The nearest stop is the boat stop at Tsonac, 560 m away across the marsh on foot
 
 ### Guxal
 
-A hamlet, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom, a sap-gathering clan; 7 people live there. It is not built yet. <!-- place:guxal -->
+A hamlet, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom, a sap-gathering clan; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:guxal -->
 
 A small Argonian hamlet of nest-houses in one tree on the bay's southern shore, one of the Root-Folk's outposts at the eastern edge of the jungle. <!-- place_note:guxal/overview --> Eight or so live there, hunting, tapping sap and tending a clutch of eggs; they sell to the Thorn market. <!-- place_note:guxal/present --> Saxhleel Argonians, a headwoman and her kin. They have no quarrel with the sky-blue Stone-Sleepers, but they and Thorn's field-owners dislike each other. <!-- place_note:guxal/people --> The Root-Folk have had stations at the edge of the jungle since before the Empire. Archein families once took a share of the village's sap for the right to tap near their fields; since the secession they no longer ask for it. <!-- place_note:guxal/history -->
 
@@ -161,7 +161,7 @@ The nearest stop is the boat stop at Thorn, 500 m away across the marsh on foot.
 
 ### Thornway Watch
 
-An outpost, about 50 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens' garrison at Fort Thornmoth; 4 people live there. It is not built yet. <!-- place:outpost-23-m64 -->
+An outpost, about 50 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens' garrison at Fort Thornmoth; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-23-m64 -->
 
 A roadside toll post called Thornway Watch by the garrison, set on the Tsonac track a short way back from the bay's southern shore. Every load of Stone-Sleeper stone bound for Thorn passes its chain. <!-- place_note:outpost-23-m64/overview --> Four of Fort Thornmoth's garrison take turns at the post, standing at the chain to take the toll from each cart and sending runners to the fort when trouble comes up the track. <!-- place_note:outpost-23-m64/present --> Argonian guards from the fort's garrison families, and a Dunmer runner who carries word to the fort and sells dye on the side. <!-- place_note:outpost-23-m64/people --> The Legion manned a chain of waystations on the track to guard Thorn's western road. At the secession the Archwardens' garrison at Fort Thornmoth went on using this one as a toll post and let the rest fall in. <!-- place_note:outpost-23-m64/history -->
 
@@ -178,7 +178,7 @@ The nearest stop is the boat stop at Tsonac, 510 m away by road. Roads run from 
 
 ### Xuvagol
 
-An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom, a hunting clan; 4 people live there. It is not built yet. <!-- place:outpost-12-m63 -->
+An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom, a hunting clan; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-12-m63 -->
 
 Xuvagol is a Root-Folk hunting station on a forested rise at the jungle's western end, the last hollow tree lived in before the mesa road. The name is the hunters' own. <!-- place_note:outpost-12-m63/overview --> Six Root-Folk live on the forested rise a day beyond Tselan; they hunt the jungle edge and trade pelts at Tselan. <!-- place_note:outpost-12-m63/present --> Saxhleel hunters and their kin, led by an old trapper who knows every path to Tsonac and has buried two sons under the rise. <!-- place_note:outpost-12-m63/people --> Root-Folk hunters have used the rise for generations as a place from which to watch the jungle edge. <!-- place_note:outpost-12-m63/history -->
 
@@ -195,7 +195,7 @@ The nearest stop is the boat stop at Tsonac, 1.2 km away by road. Roads run from
 
 ### Cutbank Camp
 
-A logging camp, about 50 m across, sited on riverbank, of The Warden Marches. In 4E 201 it is inhabited, held by Field-owners of Thorn, worked by hired Argonian crews; 3 people live there. It is not built yet. <!-- place:logging-camp-25-m63 -->
+A logging camp, about 50 m across, sited on riverbank, of The Warden Marches. In 4E 201 it is inhabited, held by Field-owners of Thorn, worked by hired Argonian crews; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:logging-camp-25-m63 -->
 
 A timber camp on the inlet's southern shore, west of Thorn, named by its crews for the water-cut raw bank beside the landing. It is the nearest timber to Thorn that the field-holders own outright. <!-- place_note:logging-camp-25-m63/overview --> A handful of crews cut and raft timber for Thorn's builders and for the garrison at Fort Thornmoth. <!-- place_note:logging-camp-25-m63/present --> Four people work the camp. A family who own fields hired its gang boss. A cook and sawyers, Argonian and Dunmer, come from Thorn's riverside villages; they go home to their own villages between fellings. <!-- place_note:logging-camp-25-m63/people --> It grew out of the Archein concession timber camps that supplied wood for Thorn's building. The field-owners still had it after the Archeins fell. <!-- place_note:logging-camp-25-m63/history -->
 

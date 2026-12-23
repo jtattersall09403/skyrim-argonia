@@ -1,3 +1,10 @@
+{"place_id":"gideon","need_seq":0,"story":"a1ed048c73"}
+{"place_id":"gideon","need_seq":1,"story":"3145005b61"}
+{"place_id":"gideon","need_seq":2,"story":"61877de2ef"}
+{"place_id":"gideon","need_seq":3,"story":"500b5f9713"}
+{"place_id":"gideon","need_seq":4,"story":"00ef84d022"}
+{"place_id":"gideon","need_seq":5,"story":"e27a2f709b"}
+{"place_id":"gideon","need_seq":6,"story":"0c902d41e5"}
 {"place_id":"helstrom","need_seq":0,"story":"d51b594898"}
 {"place_id":"helstrom","need_seq":0,"story":"e51be521cc"}
 {"place_id":"helstrom","need_seq":1,"story":"4f9cb6e92f"}
@@ -15,6 +22,7 @@
 {"place_id":"helstrom","need_seq":10,"story":"04f01fd433"}
 {"place_id":"helstrom","need_seq":11,"story":"2a34cb82eb"}
 {"place_id":"helstrom","need_seq":12,"story":"714fc66bd8"}
+{"place_id":"imperial-ruin-m25-m85","need_seq":0,"story":"d3d962cc93"}
 {"place_id":"jal-veesa","need_seq":0,"story":"af1a9afb2e"}
 {"place_id":"jal-veesa","need_seq":1,"story":"813f5dd530"}
 {"place_id":"jal-veesa","need_seq":2,"story":"21b571479b"}

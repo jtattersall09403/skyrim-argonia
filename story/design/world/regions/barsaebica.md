@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Gandranen
 
-A Barsaebic Ayleid ruin, about 200 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Fenlord's undead guards and the library's own magic; nobody lives there. It is not built yet. <!-- place:gandranen -->
+A Barsaebic Ayleid ruin, about 200 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Fenlord's undead guards and the library's own magic; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:gandranen -->
 
 Gandranen is a Barsaebic Ayleid ruin in Shadowfen. Its magical halls form a library with books from any age. In a Fenlord's tomb within it crawl undead slave-guardians. <!-- place_note:gandranen/overview --> Its shelves still hold their volumes; the Fenlord's undead guards still walk the tomb. <!-- place_note:gandranen/present --> The ruin has no residents. A scholar comes to the library now and then, while the Fenlord's undead guard the tomb. <!-- place_note:gandranen/people --> A sorceress of Hermaeus Mora built it to attract books. Among the books that her magic brought into the halls are The Lusty Argonian Maid and Ruminations on the Elder Scrolls. Zahra went in about 2E 582 to find the Crown of Ascension. <!-- place_note:gandranen/history -->
 
@@ -57,7 +57,7 @@ The nearest stop is the coach stop at Slough Point, 370 m away over water. <!-- 
 
 ### Loriasel
 
-A Barsaebic Ayleid ruin, about 220 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; lamias and keystone-haunted undead; nobody lives there. It is not built yet. <!-- place:loriasel -->
+A Barsaebic Ayleid ruin, about 220 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; lamias and keystone-haunted undead; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:loriasel -->
 
 Loriasel is a ruined Ayleid citadel and amphitheatre built by the Barsaebics for the Ten Ancestors on a hill over the Venomous Fens. <!-- place_note:loriasel/overview --> The ghost-knights were freed in 2E 582; the Enchanter's works and the keystones remain. The Veesa-Teeleel guard the ruin from looters. <!-- place_note:loriasel/present --> None live here; lamias and undead; a guarded visitor's track from Jal-Veesa. <!-- place_note:loriasel/people --> Built after 1E 198 over subjugated Argonians. The Liege Lord bound his knights; the Enchanter turned the binding on him and had the knights kill him. In 2E 582 Dominion soldiers, lamia and ancient Ayleid warriors occupied it. <!-- place_note:loriasel/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the coach stop at Slough Point, 340 m away across the marsh 
 
 ### Fort Rustmoth
 
-A keep, about 140 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by an Archwarden customs garrison in the old Imperial fort; 12 people live there. It is not built yet. <!-- place:fort-rustmoth -->
+A keep, about 140 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by an Archwarden customs garrison in the old Imperial fort; 12 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-rustmoth -->
 
 Fort Rustmoth belongs to the Legion's '-moth' series of forts. The Third Empire's Fort Swampmoth stood on the same road between Slough Point and Gideon, and Rustmoth fits that placement and may be the same fort under a later name. <!-- place_note:fort-rustmoth/overview --> A garrison mans the fort, but it is not the Empire's. An Archwarden garrison charges the road toll and the customs on goods bound for Gideon and Leyawiin, with the old Imperial drill. <!-- place_note:fort-rustmoth/present --> Argonian soldiers under an old Archein-lineage captain; a few Nibenese families in the kitchens. <!-- place_note:fort-rustmoth/people --> Built by the Third Empire to command the Blackwood Road; not Imperial since the secession, when the Legion left and an ex-Archein family took the keys in the Archwardens' name. <!-- place_note:fort-rustmoth/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the coach stop at Slough Point, 140 m away across the marsh 
 
 ### Slough Point
 
-A village, about 140 m across, sited on riverbank, of The Gideon Frontier. In 4E 201 it is inhabited, held by a council of Lukiul and Nibenese-descended families; Fort Rustmoth's garrison collects the toll; 8 people live there. It is not built yet. <!-- place:slough-point -->
+A village, about 140 m across, sited on riverbank, of The Gideon Frontier. In 4E 201 it is inhabited, held by a council of Lukiul and Nibenese-descended families; Fort Rustmoth's garrison collects the toll; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:slough-point -->
 
 Slough Point was an Imperial census-and-excise post with a Commission-built white bridge over a black river, its guards chewed by hackwings. It stands inside Black Marsh, beside Fort Rustmoth, close to the Blackwood border. <!-- place_note:slough-point/overview --> A village along the standing half of the bridge, with the old customs house at its landward end. The middle of the bridge is gone, and the other half stands empty across the gap. A rope ferry stage with a moored boat and a freight crane stands at the broken end. The garrison of Fort Rustmoth next door collects the toll. <!-- place_note:slough-point/present --> Lukiul Argonians and Nibenese-descended families of the Gideon frontier; Khajiit and Imperial traders pass through; the garrison are Archwarden soldiers. <!-- place_note:slough-point/people --> The Empire built the post, bridge and customs house to tax the Blackwood Road. The Legion left at the secession; the families who served the post stayed on. <!-- place_note:slough-point/history -->
 
@@ -108,7 +108,7 @@ It is a coach spoke, kept by carters (a covered cart drawn by a horse-lizard), w
 
 ### Gemin (also called Vaults of Gemin)
 
-A Barsaebic Ayleid ruin, about 180 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; haunted; unclaimed; nobody lives there. It is not built yet. <!-- place:gemin -->
+A Barsaebic Ayleid ruin, about 180 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; haunted; unclaimed; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:gemin -->
 
 The Vaults of Gemin are a ruined structure in Stormhold's city-state that once belonged to the Conclave of Baal. They kept the ancient tablet for deciphering the Elder Scrolls and divining Murkwood's place, and sank into the ground when a spell failed. <!-- place_note:gemin/overview --> A sunk, half-flooded ruin. The Conclave of Baal is long gone from Stormhold. Without the tablet, Murkwood cannot be found. <!-- place_note:gemin/present --> The vaults have no residents. Treasure-seekers from Stormhold go down into the flooded ruin on their own account. <!-- place_note:gemin/people --> The vaults sank when an associate of the Conclave cast a powerful spell. In the Simulacrum the Eternal Champion was sent in to recover the tablet. <!-- place_note:gemin/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the rootworm stop at Jal-Veesa, 610 m away across the marsh 
 
 ### Ushaan Camp
 
-A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a band of tribeless Naga; 7 people live there. It is not built yet. <!-- place:tribal-camp-m9-m70 -->
+A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a band of tribeless Naga; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m9-m70 -->
 
 Ushaan Camp is a second Naga band's camp, in the marsh south of Gandranen on the road toward Slough Point. The Naga rob road traffic. Traders on the Blackwood Road pass close by the camp. <!-- place_note:tribal-camp-m9-m70/overview --> Hides stretched between driven spears stand round a fire pit and a trophy pole in the marsh south of Gandranen. <!-- place_note:tribal-camp-m9-m70/present --> Tribeless Naga, a band of brigands who belong to no clan, live in the camp. <!-- place_note:tribal-camp-m9-m70/people --> Naga bands follow road traffic, and this camp south of Gandranen lives off the travellers of the road. <!-- place_note:tribal-camp-m9-m70/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the coach stop at Slough Point, 360 m away across the marsh 
 
 ### Mirasel
 
-A Barsaebic Ayleid ruin, about 120 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Veesa-Teeleel watch it from afar; nobody lives there. It is not built yet. <!-- place:ayleid-ruin-m8-m65 -->
+A Barsaebic Ayleid ruin, about 120 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Veesa-Teeleel watch it from afar; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:ayleid-ruin-m8-m65 -->
 
 Mirasel is a Barsaebic Ayleid hall on a sedge island east of Loriasel, one of the small halls that ringed the Barsaebic citadel; its name is the Ayleid form of Loriasel's. <!-- place_note:ayleid-ruin-m8-m65/overview --> The island is half-flooded and the Veesa-Teeleel of Reed-Sill Weir, a few cells to the north-east, will not go onto it and tell visitors it is sick ground. <!-- place_note:ayleid-ruin-m8-m65/present --> Mirasel has no residents. Weir-wardens from Reed-Sill and Teel-Fen see its white arches on their rounds and have never seen a visitor stay. <!-- place_note:ayleid-ruin-m8-m65/people --> Mirasel is a small Barsaebic Ayleid hall on a sedge island east of Loriasel, from the settlement that grew in the region after 1E 198. The weir-wardens say it fell with Loriasel. <!-- place_note:ayleid-ruin-m8-m65/history -->
 
@@ -159,7 +159,7 @@ The nearest stop is the rootworm stop at Jal-Veesa, 330 m away over water. Roads
 
 ### Orimel
 
-A Barsaebic Ayleid ruin, about 120 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; Veesa-Teeleel watchers look on from a distance; nobody lives there. It is not built yet. <!-- place:ayleid-ruin-m15-m69 -->
+A Barsaebic Ayleid ruin, about 120 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; Veesa-Teeleel watchers look on from a distance; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:ayleid-ruin-m15-m69 -->
 
 Orimel is a small Barsaebic Ayleid hall on high ground north-west of Slough Point. In the lore the Barsaebics ruled parts of Blackwood, so their halls stand as far west as this. The name is in the Ayleid manner. <!-- place_note:ayleid-ruin-m15-m69/overview --> The mound's lower rooms stand in black water; Vel-Sapha Stand's people watch it from the track and the Veesa-Teeleel call it sick ground. <!-- place_note:ayleid-ruin-m15-m69/present --> Orimel has no residents. Hunters from Vel-Sapha Stand and the Fort Rustmoth garrison patrol the track below it. Neither side goes up. <!-- place_note:ayleid-ruin-m15-m69/people --> Orimel is a small Barsaebic Ayleid hall on high ground north-west of Slough Point, one of the settlements that the Ayleids left behind after 1E 198. The people of the marsh today cannot say who built it or how it fell. <!-- place_note:ayleid-ruin-m15-m69/history -->
 
@@ -194,7 +194,7 @@ It is to be built from Military Camp Hjaalmarch Imperial in Skyrim.esm (a camp m
 
 ### Urvyn Farm
 
-A farm, about 50 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Urvyn family; 4 people live there. It is not built yet. <!-- place:farm-m6-m64 -->
+A farm, about 50 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Urvyn family; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-m6-m64 -->
 
 Urvyn Farm is a Dunmer-descended family's smallholding on the road south of Jal-Veesa, the furthest of the Stormhold causeway farms. It stands where the reed beds end, on raised ground beside the Teel-Fen road. A cart track leads east from it to Stormhold. The family has a Dunmeri name, which comes from the city's old minority. Walkers between the town and the weir stop at the farm, because no other house stands on that road. <!-- place_note:farm-m6-m64/overview --> One household works a few flooded fields beside the Teel-Fen road, with a timber barn on a mound. Since Jal-Veesa's Hist sickened, the Hist shoot by the house has dried at its tips. <!-- place_note:farm-m6-m64/present --> Four people live at the farm. They are a Dunmer-descended farmer, his Argonian wife from the Teel-Fen weir-wardens' kin, their grown son, who drives the cart to Stormhold, and a hired hand who sleeps in the barn loft. <!-- place_note:farm-m6-m64/people --> The Urvyns' forebears came out of Stormhold's Dunmer minority and raised the mound beside the road. The present farmer married an Argonian woman of the weir-wardens' kin at Teel-Fen Weir. <!-- place_note:farm-m6-m64/history -->
 
@@ -212,7 +212,7 @@ It is to be built from Katlas Farm in Skyrim.esm (a farm: 243 buildings, 2 inter
 
 ### Vel-Sapha Stand
 
-An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk sap-gatherers from the interior; 4 people live there. It is not built yet. <!-- place:outpost-m16-m68 -->
+An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk sap-gatherers from the interior; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m16-m68 -->
 
 Vel-Sapha Stand is a Root-Folk stand round a young Hist at the western edge of Barsaebica. The Root-Folk of Helstrom carry sap and eggs to new trees, and a Hist that rose far from the others would draw a few of them to tend it; the name is in their tongue. <!-- place_note:outpost-m16-m68/overview --> A cage of roots taller than a house stands at the lake edge with a young Hist sapling growing from its top, and the tenders live and tap sap in the room inside it, under the canopy. <!-- place_note:outpost-m16-m68/present --> Root-Folk of the Saxhleel tend the stand, sap-gatherers who came from the interior swamp. <!-- place_note:outpost-m16-m68/people --> The sapling rose in the generations after 4E 48, and Root-Folk came from the interior to tend it. <!-- place_note:outpost-m16-m68/history -->
 
@@ -265,7 +265,7 @@ It is to be built from Huluxinoag in King of the Murkmire.esp (a ruin argonian: 
 
 ### Agia Nero
 
-An Imperial ruin, about 100 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; scavengers; nobody lives there. It is not built yet. <!-- place:agia-nero -->
+An Imperial ruin, about 100 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:agia-nero -->
 
 Agia Nero is a Third Empire road post on the high ground west of Loriasel, on the Gideon-Stormhold way. The Empire garrisoned that road with posts and forts until the secession. This post was never manned again, because the Archwardens station men only in the forts on the trunk routes. <!-- place_note:agia-nero/overview --> Roofless walls, a tower stump with a tree in it and a yard sunk a storey in set mud under tall reeds; a scavenger camp in the corner. <!-- place_note:agia-nero/present --> The ruin has no residents. Scavengers and smugglers shelter in the broken walls, with a scavenger camp in one corner of the yard. <!-- place_note:agia-nero/people --> An Imperial road post of the Third Empire, empty since the Legion left at the secession. <!-- place_note:agia-nero/history -->
 

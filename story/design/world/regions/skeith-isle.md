@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Rainbreaker Keep
 
-A keep, about 120 m across, sited on coast, whose culture the data does not say. In 4E 201 it is occupied, held by Bramman's Brethren of Marque Landing, the Rainbreaker crew; 12 people live there. It is not built yet. <!-- place:rainbreaker-keep -->
+A keep, about 120 m across, sited on coast, whose culture the data does not say. In 4E 201 it is occupied, held by Bramman's Brethren of Marque Landing, the Rainbreaker crew; 12 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:rainbreaker-keep -->
 
 A stone keep on a sea rock at the shore of Skeith Isle. The Empire built it; pirates occupy it now. <!-- place_note:rainbreaker-keep/overview --> The Brethren took it in 4E 189. They use the upper hall as their moot-room and the old powder room and cistern below the hall as a strong room. The undercroft, once the garrison's cells, stands empty. <!-- place_note:rainbreaker-keep/present --> Twelve of the Marque Landing pirates live here under the quartermaster, with a Seafalls diver who works for pay. <!-- place_note:rainbreaker-keep/people --> The Empire built it to watch the Archon coast and break the pirate trade, and the garrison used it as a signal tower until the secession, when they left. After them the Archwardens' chartered crews manned it, until Bramman's Brethren took it from them in 4E 189. <!-- place_note:rainbreaker-keep/history -->
 
@@ -57,7 +57,7 @@ The nearest stop is the boat stop at Hollow Tide Camp, 560 m away across the mar
 
 ### Marque Landing
 
-An outlaw camp, about 90 m across, sited on coast, whose culture the data does not say. In 4E 201 it is inhabited, held by Bramman's Brethren under Hasha-Jeen, as their outpost on the Archon coast; 7 people live there. It is not built yet. <!-- place:outlaw-camp-38-m77 -->
+An outlaw camp, about 90 m across, sited on coast, whose culture the data does not say. In 4E 201 it is inhabited, held by Bramman's Brethren under Hasha-Jeen, as their outpost on the Archon coast; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outlaw-camp-38-m77 -->
 
 Marque Landing is a pirate camp of hide tents on five hulks chained out from the keep's jetty, joined by plank walks and a broken Imperial mole, in the shallows on Skeith Isle's western shore. Its pirates also man Rainbreaker Keep above it. <!-- place_note:outlaw-camp-38-m77/overview --> Four ships' crews of the Brethren share the camp under Hasha-Jeen, master of the outpost. They use the keep above as a strong room and raid the Archwardens' chartered ships. <!-- place_note:outlaw-camp-38-m77/present --> Seven pirates, mostly Argonian boat-crews with a few Dunmer and Khajiit seamen. Their master, Hasha-Jeen, an Argonian, sailed with the chartered crews before he came over to the Brethren. <!-- place_note:outlaw-camp-38-m77/people --> Pirates swarmed along the Archon coast, and in the Blackwater War General Falco sent them letters of marque. Their successors still sailed in 4E 201 as a half-chartered fleet, which the state used as its navy. In 4E 189 Bramman's Brethren of Topal Bay took the landing and the keep above it from the chartered crews, and some of those crews came over to them. <!-- place_note:outlaw-camp-38-m77/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Hollow Tide Camp, 400 m away over water. <!
 
 ### Hollow Tide Camp
 
-An outlaw camp, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is inhabited, held by Skeith smugglers, a hardened crew; 7 people live there. It is not built yet. <!-- place:outlaw-camp-36-m80 -->
+An outlaw camp, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is inhabited, held by Skeith smugglers, a hardened crew; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outlaw-camp-36-m80 -->
 
 Hollow Tide Camp is a smugglers' camp in the lee of Skeith Isle's low south-western bluffs, hidden from the sea lanes between Thorn and Archon. <!-- place_note:outlaw-camp-36-m80/overview --> Seven men and women live under hung boats and canvas above the shingle, with two hidden coves and a cache in the caves under the bluff. Their boats are hauled up in the coves. <!-- place_note:outlaw-camp-36-m80/present --> Mixed crews: Argonian boatmen of the Okuwun coast, a few Dunmer from Tear, runaway Archein families and Khajiit moon-sugar dealers. The leader is a former Archon harbour hand who knows every customs man on the quay by name. <!-- place_note:outlaw-camp-36-m80/people --> Customs stand only at the recognised ports, so smugglers use any unwatched beach near one. Skeith lies between Thorn, Seafalls and Archon, which makes it the obvious cache for goods that dodge both customs houses. <!-- place_note:outlaw-camp-36-m80/history -->
 
@@ -91,7 +91,7 @@ It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter w
 
 ### The Grey Tooth
 
-A peak, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is abandoned, held by Untenanted; sea-birds; nobody lives there. It is not built yet. <!-- place:peak-39-m79 -->
+A peak, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is abandoned, held by Untenanted; sea-birds; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:peak-39-m79 -->
 
 A bare grey-green peak of dark, sea-worn rock at the island's centre, called the Grey Tooth for its look. Its stone is dark green-grey like the rest of the island. <!-- place_note:peak-39-m79/overview --> It serves as a seamark. A rough cairn stands at the top. A goat-path climbs the south face. The pirates watch the sea from a lookout post on it. <!-- place_note:peak-39-m79/present --> No residents. A lookout from Marque Landing climbs it in the day. <!-- place_note:peak-39-m79/people --> Seamen of every age have steered by it as a landmark. The Empire built the keep on the shore in sight of it. An Imperial garrison manned the keep until the secession. <!-- place_note:peak-39-m79/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Hollow Tide Camp, 340 m away across the mar
 
 ### Wreck of the Stormwidow
 
-A shipwreck, about 90 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed; scavengers from both camps strip it; nobody lives there. It is not built yet. <!-- place:shipwreck-36-m82 -->
+A shipwreck, about 90 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed; scavengers from both camps strip it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-36-m82 -->
 
 The Stormwidow lies beached on the south-west shore of Skeith Isle, where both island camps can reach her. <!-- place_note:shipwreck-36-m82/overview --> Her upper hull is picked clean; the lower hold is full of sand and rarely entered. <!-- place_note:shipwreck-36-m82/present --> The wreck has no living residents. Scavengers from both camps sneak in at night. <!-- place_note:shipwreck-36-m82/people --> A ship of Bramman's Brethren that sailed under a letter of marque. In 4E 181 Gaius Cassena of the Topal Bay Company told the Archwardens where she would sail, and their chartered privateers under Captain Dravos Indrelo of the Black Kestrel ran her onto this beach and killed her crew. Before he died, her captain hid her letter of marque in the cache under the cairn on the Grey Tooth. <!-- place_note:shipwreck-36-m82/history -->
 

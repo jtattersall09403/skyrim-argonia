@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Umpholo
 
-A village, about 120 m across, sited on riverbank, of The Gideon Frontier. In 4E 201 it is inhabited, held by a small river village of Lukiul and Naka-Desh families, with no ruler; 8 people live there. It is not built yet. <!-- place:umpholo -->
+A village, about 120 m across, sited on riverbank, of The Gideon Frontier. In 4E 201 it is inhabited, held by a small river village of Lukiul and Naka-Desh families, with no ruler; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:umpholo -->
 
 Umpholo is the site of a Temple of Mara built about 3E 378. The missionaries died of swamp rot within a month. By about 3E 399 the library had been picked clean. The story appears in The Argonian Account, Book 4. The site lies in the far west. <!-- place_note:umpholo/overview --> A hamlet of river Argonians living in and around the stripped stone chapel, which swamp growth has been covering for two centuries. The villagers trade fish and reed with Slough Point. <!-- place_note:umpholo/present --> Lukiul and Naka-Desh Argonians of the Blackwood frontier; Agaceph come now and then to trade. <!-- place_note:umpholo/people --> The Maran mission's temple was built about 3E 378 and abandoned within a month; the Agaceph looted its books by about 3E 399. <!-- place_note:umpholo/history -->
 
@@ -57,7 +57,7 @@ The nearest stop is the boat stop at Gul-Tej, 820 m away by road. Roads run from
 
 ### Hutan-Aru
 
-An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 4 people live there. It is not built yet. <!-- place:outpost-m15-m73 -->
+An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m15-m73 -->
 
 Hutan-Aru is a Hutan-Tzel palisade on a river branch in the far west. The story outline makes the Hutan-Tzel river-folk of Blackwood who guard the crossings. This palisade on the branch is one of their posts, and its name is in their style. <!-- place_note:outpost-m15-m73/overview --> A few hide tents stand inside a palisade of dark posts round a wamasu-bone mast, with a totem carved in runes at the gate. <!-- place_note:outpost-m15-m73/present --> Hutan-Tzel guards live at the outpost under a local naheesh, an elder of the tribe. <!-- place_note:outpost-m15-m73/people --> The Hutan-Tzel man a chain of river outposts in the far west and have done so for generations. Hutan-Aru is one link in the chain. <!-- place_note:outpost-m15-m73/history -->
 
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Gul-Tej, 580 m away over water. Roads run f
 
 ### Hutan-Veel
 
-An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 4 people live there. It is not built yet. <!-- place:outpost-m21-m74 -->
+An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m21-m74 -->
 
 Hutan-Veel is the Hutan-Tzel post closest to the Cyrodiil border. The tribe deals with Cyrodiilic traders at its gate and does not let them into the marsh. <!-- place_note:outpost-m21-m74/overview --> A rune-carved totem stands at the mouth-gate of a curved line of leaning dark stakes on the Cyrodiil border. <!-- place_note:outpost-m21-m74/present --> Hutan-Tzel guards live at the outpost under the elder styled naheesh. <!-- place_note:outpost-m21-m74/people --> Another link in the Hutan-Tzel chain of river outposts, standing on the far-west edge by the Cyrodiil border. <!-- place_note:outpost-m21-m74/history -->
 
@@ -91,7 +91,7 @@ The nearest stop is the boat stop at Gul-Tej, 620 m away across the marsh on foo
 
 ### Aithros
 
-A Kothringi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Naka-Desh visit to hang chimes; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m23-m76 -->
+A Kothringi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Naka-Desh visit to hang chimes; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kothringi-ruin-m23-m76 -->
 
 Aithros is a Kothringi town near the Cyrodiil border and one of the homeland's towns. The Flu left it empty. Its four cairns are for Z'en, Dibella, Mara and Kynareth, after the Kothringi faith in the lore. <!-- place_note:kothringi-ruin-m23-m76/overview --> Footings, cairns and a few walls above a stream; small Naka-Desh parties come from the border road to hang chimes. <!-- place_note:kothringi-ruin-m23-m76/present --> The ruin has no residents. Naka-Desh come in small parties. The villagers of Hixinoag cut wood on the slope below, but they do not cross the ruin. <!-- place_note:kothringi-ruin-m23-m76/people --> Aithros was a Kothringi town in the far western hills. The Knahaten Flu of 2E 560 emptied it. It has stood empty ever since. The ruin is a day's walk south-west of Hutan-Veel, close to the Cyrodiil border. <!-- place_note:kothringi-ruin-m23-m76/history -->
 
@@ -108,7 +108,7 @@ The nearest stop is the boat stop at Gul-Tej, 730 m away across the marsh on foo
 
 ### Anutasil
 
-A Barsaebic Ayleid ruin, about 120 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; nobody lives there. It is not built yet. <!-- place:ayleid-ruin-m18-m71 -->
+A Barsaebic Ayleid ruin, about 120 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:ayleid-ruin-m18-m71 -->
 
 Anutasil is a Barsaebic Ayleid hall in the western marsh, the furthest west of their halls in the province. According to the lore, the Barsaebics ruled parts of Blackwood after 1E 198. The name is of Ayleid form. <!-- place_note:ayleid-ruin-m18-m71/overview --> The hall of the ruin in the western marsh is sunk under the water. The people who live nearby avoid it. <!-- place_note:ayleid-ruin-m18-m71/present --> Anutasil has no residents. Umpholo reed-cutters see its arches from their flats and stay away from it. Now and then a traveller bound for Meliton sleeps in the wood on top of its arches. <!-- place_note:ayleid-ruin-m18-m71/people --> Barsaebic Ayleids reached Blackwood after 1E 198, and Anutasil is one of the halls abandoned in the western marsh. <!-- place_note:ayleid-ruin-m18-m71/history -->
 
@@ -125,7 +125,7 @@ The nearest stop is the coach stop at Slough Point, 730 m away over water. <!-- 
 
 ### Meliton
 
-A Kothringi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild ground, which the Naka-Desh visit to hang chimes; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m14-m71 -->
+A Kothringi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild ground, which the Naka-Desh visit to hang chimes; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kothringi-ruin-m14-m71 -->
 
 Meliton is a Kothringi town in the western hills. Its name has the same form as Korydon and Toklea. In the lore, this Blackwood country was the Kothringi homeland until the Knahaten Flu emptied it, by 2E 603. The ruin above Hutan-Aru is one of its towns. <!-- place_note:kothringi-ruin-m14-m71/overview --> Cairns and seven rings of round-house footings on a round hill above Hutan-Aru, where Naka-Desh come now and then to hang chimes for the dead. <!-- place_note:kothringi-ruin-m14-m71/present --> The ruin has no residents. The Naka-Desh come on foot from the west. Hutan-Aru hunters do not trouble them. <!-- place_note:kothringi-ruin-m14-m71/people --> Meliton was a Kothringi town in the western hills, one of many such towns in the Kothringi homeland. The Knahaten Flu of 2E 560 left it empty. Its people laid their dead in the cairns among its rings of houses. <!-- place_note:kothringi-ruin-m14-m71/history -->
 
@@ -142,7 +142,7 @@ The nearest stop is the coach stop at Slough Point, 360 m away across the marsh 
 
 ### Aldanus Watchtower
 
-An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; nobody lives there. It is not built yet. <!-- place:imperial-ruin-m19-m74 -->
+An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m19-m74 -->
 
 Aldanus Watchtower is a Third Empire watchtower on the border hills above the Blackwood Road. The Empire watched the road to Leyawiin until the secession, but no garrison has manned the tower since, as it lies so far from the trunk routes. <!-- place_note:imperial-ruin-m19-m74/overview --> On the border hills, half a round tower stands open beside its fallen half in a thicket. <!-- place_note:imperial-ruin-m19-m74/present --> Aldanus Watchtower has no residents. Hutan-Veel scouts climb it for the view and sleep rough in its yard when they range south. <!-- place_note:imperial-ruin-m19-m74/people --> The Third Empire built the tower to watch the border hills in the far west. When the Legion marched out at the secession, it left the tower to fall. <!-- place_note:imperial-ruin-m19-m74/history -->
 
