@@ -24,9 +24,11 @@ Ask each lane by SendMessage, in a few words (verdict, item, sha), and it keeps 
 Reason about each answer as the most capable agent here: is the approach right for what the owner asked; will the
 result be good by his bar, and what would he object to; is there a surer or faster way, a cheaper check that catches
 the fault earlier, a decision made once, an order of work that avoids a rebuild, a tool that should exist? Guide the
-lane in particulars, or make the tool. Never redo a lane's work. Working by hand and by eye, iteratively, is often
-exactly right, place building and town planning above all: never treat hand work as waste in itself, never steer a
-place lane towards placing or routing by script; look for tools that serve the hand. Where a lane works the best way
+lane in particulars, or make the tool. Never redo a lane's work. Working by eye and hand is right for a
+place's streets, its town plan and the adapting of a carried place: never steer those towards a blind script. Furnishing
+and dressing are the opposite: authored per place, building and room, then placed by code in one run, for thousands of
+interiors (owner, chat, 2026-12-23): never steer a lane towards placing them by hand, and ask it for agent minutes and
+machine minutes a room and what is still done afresh for each. Where a lane works the best way
 and its evidence is good, leave it alone: never invent an improvement. Do not put the same questions to a lane again
 within the hour unless something changed: follow up on what you advised and whether it helped.
 

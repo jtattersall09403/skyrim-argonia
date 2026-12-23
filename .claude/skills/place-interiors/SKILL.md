@@ -5,6 +5,12 @@ description: A place's insides furnished and dressed, for every kind of interior
 
 # Furnishing and dressing an interior
 
+Furnishing is authored, then placed by code: what each building and each room of a place holds, for its use and its
+people, is written down for the whole place, and code places all of it in one run. Nothing is placed by hand, thing
+by thing. A fault seen in a still is cured in the authored list, the piece's kit or the placing code, and the run is
+made again. There are thousands of interiors: whatever is done afresh for each room (agent minutes, machine
+minutes) is counted and cut, and work one room did serves every room like it.
+
 Step 9b of the place path ([place-system](../place-system/SKILL.md)). This skill owns the loop that furnishes any
 interior and the rules for how a thing is set. It relies on, and never repeats:
 

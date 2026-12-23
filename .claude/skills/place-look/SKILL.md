@@ -143,9 +143,9 @@ everything there and writes that, or writes nothing. A pose is never typed and t
    gives held pieces of that use and culture): if so, `in <room> fits <base> <base> ... --near x,y [--wall | --within
    <id> | --spot x,y,z,yaw]` gives, for each, the pose the finder would write, how far from the point and its size,
    or why none fits; place the one that suits the spot. It writes nothing.
-   A wall or post thing is set by `flush`, a hung thing from its limb or beam (`place-light`, `place-signs`). Every
-   thing is placed by a hand verb of this skill, one at a time; no tool furnishes a room from a role, a table or a
-   list of spots.
+   A wall or post thing is set by `flush`, a hung thing from its limb or beam (`place-light`, `place-signs`). These
+   verbs mend a maker's piece in a carried place and a thing that stands alone; a room's or a space's furnishing and
+   dressing is authored and placed by code in one run (`place-interiors`, step 6).
 2. **The verb finds the pose (tools/places/finder.py).** `place`, `move`, `turn`, `tilt`, `roll`, `scale`,
    `duplicate` and `swap` write the first pose nearest the hand's point (the kit's spot first) at which, in a room:
    - settle seats it on the real surface under it without pushing it sideways (onto the floor unless `--within`
@@ -180,7 +180,7 @@ everything there and writes that, or writes nothing. A pose is never typed and t
      trough, rack or stack stands against a wall, never in it; on a deck or tier a thing stands on the paving
      (`place` with z on the walking surface), never `--above 0`, which seats it on the ground under the deck.
    - Loose things by relation, never by coordinates: each against, on or under what it belongs to, seen at eye
-     level. A heap is made by hand, each piece its own turn, some leaning on or laid over another (`place --within
+     level. In a heap each piece has its own turn, some leaning on or laid over another (`place --within
      <the one under it>`); never a row at even spacing with one turn, a mirrored pair either side of a way, a grid,
      or one thing alone on open ground or in a way (`interiors check` lists things alone and ruled rows).
    - A thing of several models (a ship's hull, masts and rigging; a weir's fences, walk and what lies on it) is one

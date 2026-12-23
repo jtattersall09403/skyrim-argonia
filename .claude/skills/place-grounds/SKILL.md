@@ -76,8 +76,8 @@ kit-built and carried places alike: at a kit place, the outside of its curtain w
 edge of its kit roads.
 Dress a seam stretch by stretch: one `edge` run on one side or stretch (`place-look`, "A run along a seam"), with a
 palette mixed for that stretch (mostly rubble and stone at a ruin, scree or scarp; grass and fern at a hut; grass,
-fern and stone elsewhere); then look at the run from eye height and move, swap or delete pieces by hand where it
-reads as a row or a piece stands wrong; then the next stretch. `python -m tools.places seams <place> --all` walks
+fern and stone elsewhere); then look at the run from eye height; where it reads as a row or a piece stands
+wrong, change the palette or the run's settings and lay that stretch again; then the next stretch. `python -m tools.places seams <place> --all` walks
 each structure's seam where its mesh comes out of the land (a kit slab, stair or apron runs on under the ground past
 its plan outline; the seam is the line its triangles cross the land on), leaves out what is kept clear before doors
 and along walks and every stretch where another built piece stands over the land within a metre of it (a seat

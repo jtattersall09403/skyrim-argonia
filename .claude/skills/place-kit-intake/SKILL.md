@@ -102,8 +102,8 @@ its trade, a temple `MarkarthTempleofDibella` or `SolitudeTempleoftheDivines`, a
 The kit's `reserves` (a bed, a chest, a seat, a sentry's or a follower's spot, a cell's gate) and `lights` in
 `room.json` are the kit's spots for things of ours; they make nothing by themselves. `python -m tools.places.kit_intake
 spots <room dir>` lists a room's spots, read only: each role, where the thing's underside stands (the kit's reserve
-height is an underside, never an origin), its turn and its extent. Each spot is filled by hand, one thing at a time,
-by `place-interiors` (beds, chests, seats), `place-stock` (what is in them), `place-light` and `place-story`, as any
+height is an underside, never an origin), its turn and its extent. Each spot is filled from what is
+authored for its room, placed by code: by `place-interiors` (beds, chests, seats), `place-stock` (what is in them), `place-light` and `place-story`, as any
 room of ours is furnished. Every door, hatch and gate leaf the kit built (its DOOR rows and their slots) is the
 kit's, never placed, moved, swapped or fitted by us, and an opening it left without a leaf stays as built
 (`place-doors`, rule 3).

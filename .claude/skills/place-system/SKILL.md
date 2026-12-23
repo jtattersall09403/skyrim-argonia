@@ -89,7 +89,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: light and fire (lights with fixtures, lanterns, the camp fire) | `place-light` |
 | 9a | The grounds: bare ground and every seam where a built piece meets the land dressed along its length, each living Hist's sap pool, stations and a promised shrine, things outdoors | `place-grounds` |
-| 9b | Every interior furnished and dressed, of any kind (the whole place planned first, studies as inspiration, placed by the finder, inspected tile by tile, looped), no wall one plain colour, where people spend the day, point sounds, collision boxes | `place-interiors` |
+| 9b | Every interior furnished and dressed, of any kind (the whole place planned first, studies as inspiration, authored room by room, placed by code in one run, inspected tile by tile, looped), no wall one plain colour, where people spend the day, point sounds, collision boxes | `place-interiors` |
 | 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
@@ -148,8 +148,10 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
 - **A place lands in pieces, what others wait on first**: its people and their factions, its quest spots and its
   map marker land before its dressing and stock, each piece as soon as it is green, and the lane's state file says
   who waits on what (a quest lane on a spot, the map on a marker).
-- **Eyes and hands first.** Look (`look overview`, `at`, `section`), measure (`look probe`), change one thing, look
-  again. Measure for truth, look for judgement.
+- **Eyes and hands for the layout, code for the furnishing.** A place's streets, its plan and a carried place's
+  adapting are worked in the scene: look (`look overview`, `at`, `section`), measure (`look probe`), change one thing, look
+  again. Furnishing and dressing, indoors and out, are authored for the whole place and placed by code in one run
+  (`place-interiors`), the stills then read cold. Measure for truth, look for judgement.
 - **Distances are game units, written with their metres, converted by the tool.** The game measures in units,
   70 to a metre (Bethesda's scale: a unit is 1.428 cm), and a cell is 4,096 units (58.5 m) a side. Every distance
   written down, in a note, a fault row, a verdict, a caption, a hand-back or a report to the owner, has its unit and

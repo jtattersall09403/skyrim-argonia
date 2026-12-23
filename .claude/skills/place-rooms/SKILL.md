@@ -140,7 +140,8 @@ furniture on the same spots).
    which is the workplace. A smith's house keeps tongs and a quench by the hearth and sleeps in the back; a trader's
    holds her stock nearest the door; a large household sleeps three to a room on mats; a poor one cooks where it
    sleeps.
-3. **The furnishing.** Then furnish it by hand, inside the room, looking: `place-interiors`, The loop.
+3. **The furnishing.** Then write what the room holds for that household and have it placed by code:
+   `place-interiors`, The loop.
 
 The shell stays as carried: its walls, doors and arrivals, its floor (the navmesh rests on it) and every ref a
 person, a quest or a promise names (a swapped piece keeps its id; a moved one is re-pointed). A room that cannot be made to fit its

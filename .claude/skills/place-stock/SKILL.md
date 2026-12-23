@@ -9,8 +9,8 @@ You decide what each thing is and why, from the tools' measurements. Everything 
 `newworld/sources/stock/places/<place_id>.json`. Who each person is comes from the skill `place-people`
 (`newworld/sources/people/<place_id>.json`); you read it and never rewrite it here.
 The contract (file shapes, tables, what the build and its check do) is `docs/design/place-studio.md`, section Stock.
-Nothing is random and nothing is levelled (decision 0035). Set dressing (food, crockery, cheap clutter, furniture) is placed
-by hand in the scene for each household (`place-interiors`, The loop); everything significant is authored here. Never write mod record content into a source: ids, counts
+Nothing is random and nothing is levelled (decision 0035). Set dressing (food, crockery, cheap clutter, furniture) is authored
+for each household and placed by code (`place-interiors`, The loop); everything significant is authored here. Never write mod record content into a source: ids, counts
 and reasons only. Where this step sits in the work on a place is in the skill `place-system`.
 
 ## Inputs
@@ -200,7 +200,7 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
      the item as it stands on the row, so the stock checks judge it as a ware (no kit's `never`).
   2. Check the item is in our game: it has a copy in the world file (`newworld/sources/world_formids.json`,
      `copy:<id>:<plugin>`), and it shows a model (section 7).
-  3. Lay it by hand on the counter, a blade along the counter's length, as `place-look`, Placing a thing, places any
+  3. Lay it on the counter, a blade along the counter's length, as `place-look`, Placing a thing, places any
      thing (`look <place> in <room> place <base> x,y,z --within <the counter> --kind clutter --why`: the verb finds a
      free stretch of the counter nearest the point, or refuses); it lies as its shape rests
      (`place-look`, Laying a thing on a surface).
@@ -218,7 +218,7 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
 gathered in its region (the region's goods, the kit's food), food travelling least; a carried-in food or drink marks a
 trader's house, a port or a border family and says so in its `why`. Drink travels further than food, but a few
 drinks only are known across the province. Both carry wealth: a labourer's drink in a poor house, a fine one sparingly
-and in rich ones. The dishes they are served in follow [room goods](../../../docs/design/room-goods.md). Each is set dressing seated by hand (`place-interiors`, The loop); never a whole province's
+and in rich ones. The dishes they are served in follow [room goods](../../../docs/design/room-goods.md). Each is set dressing, authored and placed by code (`place-interiors`, The loop); never a whole province's
 larder in one room.
 
 **Books** are content, not decoration. Each is chosen for the room: what its owner would read or keep for their
