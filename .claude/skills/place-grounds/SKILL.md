@@ -20,6 +20,11 @@ thing is set (its setting-things reference). What differs outside:
   when, what stands there for that (stalls, benches, a well, crates of a trade, a cart, a boat), and what frames it
   (walls, trees, the seams of what is built). A kit-built place's spaces and their uses are the kit's (its zones,
   `spaces`, arrivals and reserves); its signs, doors and lights stay exactly as the kit built them.
+- **Covered and open-sided spaces** (an arcade, an open-sided hall or room, a porch, a market stall under its awning)
+  are a kind of space of their own, each with its own plan and layout file in the outdoor cell. Under the cover it is
+  planned as a room: who uses it, its groups along the back wall and round the posts, its light, what hangs from the
+  beams. At each open side it is a street: the way past and the way in stay clear, and it is judged from outside as
+  well as from under the cover.
 - **The views** are the ways a player walks, at eye height: each way in from its arrival, each space from where
   its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`).
 - **Placing.** Each space is one layout file, as a room is (`place-interiors` step 6), with a `box` (the space's
