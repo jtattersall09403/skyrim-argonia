@@ -107,7 +107,7 @@ def plain(what: str) -> str:
 
 
 def _live(row: dict) -> list[dict]:
-    return [e for e in row.get("log", []) if not e.get("void")]
+    return [e for e in row.get("log") or [] if not e.get("void")]
 
 
 NEAR = 15 * 70.0      # game units: two stands this close ...

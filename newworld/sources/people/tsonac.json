@@ -1039,7 +1039,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She sells the melons and jungle fruit that the hamlets bring down each morning. She buys everything they bring, even the bruised fruit, because her mother did.",
+     "text": "She sells the gourds, yams and sugar cane that the hamlets bring down each morning. She buys everything they bring, even the bruised gourds, because her mother did.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:tsonac/economy",
@@ -1114,7 +1114,7 @@
    "age_band": "child",
    "age_band_why": "the backstory makes them a hatchling",
    "personality": {
-    "situation": "he has dropped a basket of melons down the quay stair and is hiding from his mother",
+    "situation": "he has dropped a basket of gourds down the quay stair and is hiding from his mother",
     "attitude": "civil",
     "cares": "baskets; which houses pay; the raft",
     "register": "brisk",

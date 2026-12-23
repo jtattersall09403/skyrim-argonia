@@ -1,0 +1,2524 @@
+{
+ "place_id": "tsonac",
+ "about": "tsonac's stock: the possessions derived by `python -m tools.places stock derive tsonac` from the cast, the sellers' lists authored by hand to their gives, their trades and where the goods come from; the containers' contents wait for the kit's intake.",
+ "facts": {
+  "wealth": "P4",
+  "ceiling": "T4",
+  "open": "T1",
+  "danger": "D0",
+  "why": "score 81 = small-city 26 + importance 4 20 + population 49 17 + trade 18 (2 roads, boat stop, 5 traders) + economy +0 (no telling words) -> P4 Prosperous; ceiling T4 (friendly: its people's own goods, its wealth's T4; reward band D0 T1)"
+ },
+ "goods": [],
+ "containers": [],
+ "loose": [],
+ "possessions": [
+  {
+   "person": "tsonac.0AWN2JMNYJ4HQC0AWSEFYWEXA0",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:1C5CAB",
+     "count": 1,
+     "worn": true,
+     "why": "smith's apprentice: a warhammer of T1, wood (the forge hammer, kit smith) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "smith's apprentice: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit smith) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 7,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ilxa-Mei: resident, smith's apprentice, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.0HWSQR121JT2BWPDV7CW3BSS8S",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "stone porter and rigger: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "stone porter and rigger: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Neem-Ota: resident, stone porter and rigger, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.124CWKGV5XB1GBJ1SP6NVHVKRF",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "carver of lintels and door faces: a dagger of T1, bone (carving knives, kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 1,
+     "worn": true,
+     "why": "carver of lintels and door faces: Blue Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 19,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Nodeex: resident, carver of lintels and door faces, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.3HPR7FHP5P065F32G425VTB8Q5",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "spear of the elders' watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Luxal-Dei: guard, spear of the elders' watch, W2; best tier T2"
+  },
+  {
+   "person": "tsonac.3TRG2SYGEV16114WN2X99SBBMA",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "owner of the stone caravan: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "owner of the stone caravan: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 45,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Drexal-Tei: carter, owner of the stone caravan, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.43FFC932HENKVMTST38GER96P0",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "wheelwright: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "worn": true,
+     "why": "wheelwright: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 19,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Bol-Teeth: resident, wheelwright, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "a hatchling from Oxayo who dreams of the Hist: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "worn": true,
+     "why": "a hatchling from Oxayo who dreams of the Hist: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 0-3 for W1 Destitute"
+    }
+   ],
+   "why": "Pel-Jeen: resident, a hatchling from Oxayo who dreams of the Hist, W1; best tier T1"
+  },
+  {
+   "person": "tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "fruit seller of the arcade: a dagger of T1, flint (a cutting knife, kit gatherer) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 1,
+     "worn": true,
+     "why": "fruit seller of the arcade: Brown Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit gatherer) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 22,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Veelah-Mai: merchant, fruit seller of the arcade, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.5KRPZWSTS23JQ59M0418DAFGXY",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "caller of the rootworm: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666F",
+     "count": 1,
+     "worn": true,
+     "why": "caller of the rootworm: Green Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 11,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Uta-Xeel: resident, caller of the rootworm, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "buyer of stone and hides for a Thorn trading house: a dagger of T1, bone (a belt knife, kit trader) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0CEE80",
+     "count": 1,
+     "worn": true,
+     "why": "buyer of stone and hides for a Thorn trading house: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 25,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Dralas Venothi: merchant, buyer of stone and hides for a Thorn trading house, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.8VW6RY8JP04HHA294374GGPDRK",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "sap-seller and apothecary: a dagger of T1, flint (a cutting knife, kit gatherer) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086670",
+     "count": 1,
+     "worn": true,
+     "why": "sap-seller and apothecary: Grey Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit gatherer) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 40,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Meekta-Xol: apothecary, sap-seller and apothecary, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "master mason, dresser of temple stone: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "master mason, dresser of temple stone: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 14,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Skeel-Ixta: resident, master mason, dresser of temple stone, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.9AAAF05JP02BAF8SKNX52H16WJ",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "stone porter on the quay stair: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "stone porter on the quay stair: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Rexu: resident, stone porter on the quay stair, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.9E0FQW84AYYB33MVS32X7GA59B",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "weaver of door mats, partner of an elder: a dagger of T1, flint (a reed knife, kit weaver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "weaver of door mats, partner of an elder: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 22,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Nindu-Sei: resident, weaver of door mats, partner of an elder, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.ATNDYX78KSBM78EPBVYCDJD21X",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "elder of the council, judge of petitions and holder of the stolen-goods chest: a dagger of T1, bone (a ceremonial blade, kit elder) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08667E",
+     "count": 1,
+     "worn": true,
+     "why": "elder of the council, judge of petitions and holder of the stolen-goods chest: Orange Tunic with Sash (fine-cloth; an elder's sashed and embroidered dress (items.md, section Clothing), kit elder) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 20,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Oxu-Meela: leader, elder of the council, judge of petitions and holder of the stolen-goods chest, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "elder of the council, once a timber-cutter: a dagger of T1, bone (a ceremonial blade, kit elder) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08667B",
+     "count": 1,
+     "worn": true,
+     "why": "elder of the council, once a timber-cutter: Grey Tunic with Sash (fine-cloth; an elder's sashed and embroidered dress (items.md, section Clothing), kit elder) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 20,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Xaleeth-Kur: leader, elder of the council, once a timber-cutter, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "elder of the council and master mason: a dagger of T1, bone (a ceremonial blade, kit elder) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08667A",
+     "count": 1,
+     "worn": true,
+     "why": "elder of the council and master mason: Grey Tunic with Sash (fine-cloth; an elder's sashed and embroidered dress (items.md, section Clothing), kit elder) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 30,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Tzalak-Ru: leader, elder of the council and master mason, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "lime-burner, new to the city: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "lime-burner, new to the city: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Wuleen: resident, lime-burner, new to the city, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.B5W8KE1TR6C74P340C05VKYAD1",
+   "items": [
+    {
+     "item": "BonemoldWeapons.esp:020AEA",
+     "count": 1,
+     "worn": true,
+     "why": "mason-smith; teacher of Smithing to the Sisei-Xul: a warhammer of T3, chitin (the forge hammer, kit smith) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 1,
+     "worn": true,
+     "why": "mason-smith; teacher of Smithing to the Sisei-Xul: Brown Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit smith) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 20,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Gam-Meesh: smith, mason-smith; teacher of Smithing to the Sisei-Xul, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "innkeeper of the Quay House: a dagger of T1, bone (a kitchen knife, kit host) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086676",
+     "count": 1,
+     "worn": true,
+     "why": "innkeeper of the Quay House: Brown Tunic with Sash (fine-cloth; a host's sashed tunic (items.md, section Clothing), kit host) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 25,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Haj-Tulei: innkeeper, innkeeper of the Quay House, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.CM1AFV4DAD88B2XEJMJNQD63N2",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "a fisher from Oxayo, visiting the Hist: a dagger of T1, flint (a fishing knife, kit fisher) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "worn": true,
+     "why": "a fisher from Oxayo, visiting the Hist: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 6,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ushka-Leen: resident, a fisher from Oxayo, visiting the Hist, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.E0Z1RPZX9XTC39V55CD3S4F2F0",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "spear of the elders' watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Teela-Zuhl: guard, spear of the elders' watch, W2; best tier T2"
+  },
+  {
+   "person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "the tree-minder's pupil, seller of spell tomes: a dagger of T1, bone (a ritual knife, kit priest) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086675",
+     "count": 1,
+     "worn": true,
+     "why": "the tree-minder's pupil, seller of spell tomes: Brown Tunic with Sash (fine-cloth; a priest's robes (items.md, section Clothing), kit priest) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 19,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Tsixa-Neel: spell-trader, the tree-minder's pupil, seller of spell tomes, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ",
+   "items": [
+    {
+     "item": "Blowgun_by_Ruddy88.esp:000800",
+     "count": 1,
+     "worn": true,
+     "why": "leader of the hunters: a bow of T2, wood (the hunting bow, kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "leader of the hunters: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Ajum-Wei: resident, leader of the hunters, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.GAXWR5V0RK6F8FCNSMS3S3J4F3",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "captain of the elders' watch, who leads its four spears: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 25,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Zeem-Kolai: guard, captain of the elders' watch, who leads its four spears, W3; best tier T3"
+  },
+  {
+   "person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000807",
+     "count": 1,
+     "worn": true,
+     "why": "cook of the market, a dead guard's widow: a sword of T1, bone (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "cook of the market, a dead guard's widow: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Seetha-Lu: resident, cook of the market, a dead guard's widow, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.GSJWHZW32PVHR756HW8AZQVQBD",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "quarrywoman, wedge-setter: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "quarrywoman, wedge-setter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 7,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Weixul: resident, quarrywoman, wedge-setter, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.GW0RC6GTASP1932D9W0RJMHN46",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "stone-carver: a dagger of T1, bone (carving knives, kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "stone-carver: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Zalaan: resident, stone-carver, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.GZY2NFJK3852S7S59MMNSPTYGR",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "mason: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "worn": true,
+     "why": "mason: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 22,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Hleetz: resident, mason, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "polisher of amulets: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "polisher of amulets: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Iskeel-Va: resident, polisher of amulets, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "potter and resin-boiler: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 1,
+     "worn": true,
+     "why": "potter and resin-boiler: Brown Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 14,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Huzt-Nakal: resident, potter and resin-boiler, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.K46QHX3HH2KB3P46H91BPPM0BA",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7F",
+     "count": 1,
+     "worn": true,
+     "why": "hunter and hide-scraper: a bow of T1, wood (the hunting bow, kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "worn": true,
+     "why": "hunter and hide-scraper: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Tee-Zahkul: resident, hunter and hide-scraper, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.MV8RVX63EAJZQK0E5QBN24KG4M",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "owner of the stone caravan; ox-driver: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 1,
+     "worn": true,
+     "why": "owner of the stone caravan; ox-driver: Brown Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 30,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Goh-Tzamei: carter, owner of the stone caravan; ox-driver, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.MWCHVDNTBT8TKY5Y8YRMW5Q5DR",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "quarryman: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "quarryman: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Dathul: resident, quarryman, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.PFCNJG3T8WWS4BHEMRTR3HFN89",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "foreman of the Kaochalit quarry crew: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 1,
+     "worn": true,
+     "why": "foreman of the Kaochalit quarry crew: Blue Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 11,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Kosh-Ameel: resident, foreman of the Kaochalit quarry crew, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "raft-master of the Thorn run: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "raft-master of the Thorn run: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Meesh-Ralai: boatman, raft-master of the Thorn run, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.Q2PC5NMR2XN04PS156DFVGWAZ0",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "buyer of carved goods and old stones for a client in Thorn: a dagger of T1, bone (carving knives, kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:086991",
+     "count": 1,
+     "worn": true,
+     "why": "buyer of carved goods and old stones for a client in Thorn: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 30,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Tirasu Nerethi: merchant, buyer of carved goods and old stones for a client in Thorn, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.Q338BJN7JA3BZH077RRNXVEJ05",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "timber-cutter: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "timber-cutter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Okeezh: resident, timber-cutter, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.RY7PA4QF2DKPQC15BBECN877EN",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "stone-carver and trader in the carvers' yard: a dagger of T1, bone (carving knives, kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "stone-carver and trader in the carvers' yard: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 30,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Tuxa-Leel: merchant, stone-carver and trader in the carvers' yard, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.S4E6S8E8RSCEVQM792XN8S8180",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "spear of the elders' watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Xocli: guard, spear of the elders' watch, W2; best tier T2"
+  },
+  {
+   "person": "tsonac.SB84V0KW0G5SBNYM1B3SMTRP57",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "quarryman and finder of old carvings: a dagger of T1, bone (carving knives, kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "quarryman and finder of old carvings: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 3,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ixtee-Zar: resident, quarryman and finder of old carvings, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.WNX1GBYXT093KF3JK72HTQPYD5",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "the fruit seller's son: a dagger of T1, flint (a cutting knife, kit gatherer) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "the fruit seller's son: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit gatherer) (from a neighbour (an import gate or maker, 5 km by road))"
+    }
+   ],
+   "why": "Jootl: resident, the fruit seller's son, W1; best tier T1"
+  },
+  {
+   "person": "tsonac.X23N13JSSCWTJBXFF69MF81ZJC",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "seller of cloth and tools at the market: a dagger of T1, bone (a belt knife, kit trader) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086673",
+     "count": 1,
+     "worn": true,
+     "why": "seller of cloth and tools at the market: Blue Tunic with Sash (fine-cloth; a trader's sashed tunic (items.md, section Clothing), kit trader) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 19,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Peexu-Rai: merchant, seller of cloth and tools at the market, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.X2EAHP635K6YF2C6YE2JKB38JW",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "mason, seller of cut blocks: a dagger of T1, bone (a belt knife, kit trader) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086674",
+     "count": 1,
+     "worn": true,
+     "why": "mason, seller of cut blocks: Brown Tunic with Sash (fine-cloth; a trader's sashed tunic (items.md, section Clothing), kit trader) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 25,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Ruxan-Tel: resident, mason, seller of cut blocks, W3; best tier T2"
+  },
+  {
+   "person": "tsonac.XN93223SBNEH2SMW4NG6BZDTW7",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000807",
+     "count": 1,
+     "worn": true,
+     "why": "a dead caravan guard's daughter: a sword of T1, bone (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "a dead caravan guard's daughter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 0-3 for W1 Destitute"
+    }
+   ],
+   "why": "Meen-Ka: resident, a dead caravan guard's daughter, W1; best tier T1"
+  },
+  {
+   "person": "tsonac.YN13YE4XQZPFV0C9637ZYPYPCW",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7F",
+     "count": 1,
+     "worn": true,
+     "why": "hunter and snarer: a bow of T1, wood (the hunting bow, kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "hunter and snarer: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 6,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Nal-Ushei: resident, hunter and snarer, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.YNPEJ526S150ANBRVB55AZ5776",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "an elder's granddaughter: a dagger of T1, bone (a ceremonial blade, kit elder) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086678",
+     "count": 1,
+     "worn": true,
+     "why": "an elder's granddaughter: Green Tunic with Sash (fine-cloth; an elder's sashed and embroidered dress (items.md, section Clothing), kit elder) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 0-3 for W1 Destitute"
+    }
+   ],
+   "why": "Tikka-Lo: resident, an elder's granddaughter, W1; best tier T1"
+  },
+  {
+   "person": "tsonac.YZGFSW6SN2VKJNTY6GT9B832NN",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "stone porter: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "worn": true,
+     "why": "stone porter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Shuvi-Tak: resident, stone porter, W2; best tier T1"
+  },
+  {
+   "person": "tsonac.ZHTH9MTZNNPP9V1372VHBE413T",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "tree-minder of the sleeping Hist; the Sisei-Xul's teacher of Alteration: a dagger of T1, bone (a ritual knife, kit priest) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08667D",
+     "count": 1,
+     "worn": true,
+     "why": "tree-minder of the sleeping Hist; the Sisei-Xul's teacher of Alteration: Orange Tunic with Sash (fine-cloth; a priest's robes (items.md, section Clothing), kit priest) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 25,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Akeeta-Sul: priest, tree-minder of the sleeping Hist; the Sisei-Xul's teacher of Alteration, W4; best tier T3"
+  }
+ ],
+ "traders": [
+  {
+   "person": "tsonac.RY7PA4QF2DKPQC15BBECN877EN",
+   "give_seq": 1,
+   "gold": 937,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:090C03",
+     "count": 2,
+     "why": "a stone amulet of the sleeping tree, carved in the yard"
+    },
+    {
+     "item": "King of the Murkmire.esp:090C04",
+     "count": 2,
+     "why": "a stone amulet, carved in the yard"
+    },
+    {
+     "item": "King of the Murkmire.esp:090C05",
+     "count": 1,
+     "why": "a stone amulet, carved in the yard"
+    },
+    {
+     "item": "King of the Murkmire.esp:090C06",
+     "count": 1,
+     "why": "a stone amulet, carved in the yard"
+    },
+    {
+     "item": "King of the Murkmire.esp:0C1E51",
+     "count": 2,
+     "why": "an amber ring set by the carvers, the best of the yard's small work"
+    },
+    {
+     "item": "King of the Murkmire.esp:0A3267",
+     "count": 1,
+     "why": "a carved amber atronach",
+     "use": "read in the hand as a carved gift; sells on at Thorn"
+    },
+    {
+     "item": "King of the Murkmire.esp:0A3268",
+     "count": 1,
+     "why": "a xeech'ki of a spriggan, carved for a doorway",
+     "use": "a carved gift; sells on at Thorn"
+    },
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 4,
+     "why": "a pick for the quarries"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000826",
+     "count": 4,
+     "why": "a flint knife, the carvers' everyday blade"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 3,
+     "why": "a bone dagger from the hunters"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000807",
+     "count": 2,
+     "why": "a bone shortsword, carved here"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000825",
+     "count": 2,
+     "why": "a bone spear for the jungle road"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000800",
+     "count": 2,
+     "why": "a bone mace, cut from a boar's thigh"
+    },
+    {
+     "item": "King of the Murkmire.esp:57AA41",
+     "count": 1,
+     "why": "an ornate bone bow, the yard's finest weapon"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7F",
+     "count": 3,
+     "why": "a bamboo bow from the uplands"
+    },
+    {
+     "item": "Skyrim.esm:01397D",
+     "count": 60,
+     "why": "iron arrows"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+     "count": 4,
+     "why": "obsidian, for a blade or an arrow"
+    },
+    {
+     "item": "King of the Murkmire.esp:000964",
+     "count": 4,
+     "why": "masu scales from the hunters"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:44001F",
+     "count": 1,
+     "why": "a jaguar pelt from the uplands"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 8,
+     "why": "torches for the road"
+    },
+    {
+     "item": "Skyrim.esm:06F993",
+     "count": 4,
+     "why": "hardwood from the north slope"
+    },
+    {
+     "item": "Skyrim.esm:02E4E6",
+     "count": 2,
+     "why": "a soul gem found in the old foundations"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 8,
+     "why": "leather strips, every recipe's binding"
+    },
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 4,
+     "why": "leather, for the smith's recipes"
+    }
+   ],
+   "why": "a stone-carver's family shop by the quay: carved stone amulets and rings, hides from Tsonac's hunters and picks and chisels, beside hewn stone for Thorn: vanilla's trader-general gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
+   "cites": [
+    "place_wealth:tsonac",
+    "place_give:tsonac/1"
+   ]
+  },
+  {
+   "person": "tsonac.B5W8KE1TR6C74P340C05VKYAD1",
+   "give_seq": 2,
+   "gold": 1250,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:098EC2",
+     "count": 4,
+     "why": "a dagger of bog iron, forged here"
+    },
+    {
+     "item": "King of the Murkmire.esp:57AA3E",
+     "count": 4,
+     "why": "an iron knife for the hunters"
+    },
+    {
+     "item": "King of the Murkmire.esp:098EC6",
+     "count": 3,
+     "why": "an axe of bog iron, forged here"
+    },
+    {
+     "item": "King of the Murkmire.esp:098EC5",
+     "count": 2,
+     "why": "a sabre of bog iron, forged here"
+    },
+    {
+     "item": "King of the Murkmire.esp:098EC4",
+     "count": 2,
+     "why": "a mace of bog iron, forged here"
+    },
+    {
+     "item": "King of the Murkmire.esp:098EC0",
+     "count": 1,
+     "why": "a battleaxe of bog iron, forged here"
+    },
+    {
+     "item": "Black Marsh weapons 2K.esp:000D62",
+     "count": 3,
+     "why": "a stone sword, cut by the masons"
+    },
+    {
+     "item": "Black Marsh weapons 2K.esp:000D6E",
+     "count": 3,
+     "why": "a stone mace, cut by the masons"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1979D1",
+     "count": 1,
+     "why": "an obsidian tecpatl in the old pattern"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1979D4",
+     "count": 1,
+     "why": "an obsidian macahuitl in the old pattern"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1979D0",
+     "count": 1,
+     "why": "an obsidian-tipped bow in the old pattern"
+    },
+    {
+     "item": "King of the Murkmire.esp:000D63",
+     "count": 2,
+     "why": "a leather cuirass, laced here"
+    },
+    {
+     "item": "King of the Murkmire.esp:0008D1",
+     "count": 2,
+     "why": "leather leggings"
+    },
+    {
+     "item": "King of the Murkmire.esp:000D6B",
+     "count": 2,
+     "why": "leather bracers"
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB7",
+     "count": 1,
+     "why": "an iron cuirass over masu skin"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:15FE27",
+     "count": 2,
+     "why": "a shellback shield from the river"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:15FE24",
+     "count": 1,
+     "why": "shellback armour"
+    },
+    {
+     "item": "Black Marsh North.esp:037E08",
+     "count": 1,
+     "why": "a scale cuirass with metal plates, his best work"
+    },
+    {
+     "item": "Black Marsh North.esp:037E0C",
+     "count": 1,
+     "why": "scale boots"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:197A09",
+     "count": 1,
+     "why": "obsidian-plated armour made for the Sisei-Xul and never collected"
+    },
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 6,
+     "why": "a pick for the quarries"
+    },
+    {
+     "item": "Skyrim.esm:01397D",
+     "count": 50,
+     "why": "iron arrows"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:81A1F3",
+     "count": 6,
+     "why": "bog iron from the lower river"
+    },
+    {
+     "item": "Skyrim.esm:05ACE4",
+     "count": 10,
+     "why": "iron ingots, bought from Thorn and resented"
+    },
+    {
+     "item": "Skyrim.esm:05ACE5",
+     "count": 5,
+     "why": "steel ingots, bought from Thorn"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+     "count": 6,
+     "why": "obsidian"
+    },
+    {
+     "item": "King of the Murkmire.esp:000964",
+     "count": 4,
+     "why": "masu scales"
+    },
+    {
+     "item": "Skyrim.esm:06F993",
+     "count": 6,
+     "why": "hardwood"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 8,
+     "why": "leather strips, every recipe's binding"
+    },
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 4,
+     "why": "leather, for the smith's recipes"
+    }
+   ],
+   "why": "a mason-smith selling tools, iron and steel arms and hide armour: vanilla's trader-blacksmith gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
+   "cites": [
+    "place_wealth:tsonac",
+    "place_give:tsonac/2"
+   ]
+  },
+  {
+   "person": "tsonac.8VW6RY8JP04HHA294374GGPDRK",
+   "give_seq": 8,
+   "gold": 625,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 5,
+     "why": "a small healing draught"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 4,
+     "why": "a healing draught"
+    },
+    {
+     "item": "Skyrim.esm:03EADF",
+     "count": 3,
+     "why": "a strong healing draught"
+    },
+    {
+     "item": "Skyrim.esm:03EAE3",
+     "count": 2,
+     "why": "the best healing draught she mixes"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 4,
+     "why": "a small draught of magicka, for the hall's pupils"
+    },
+    {
+     "item": "Skyrim.esm:03EAE1",
+     "count": 3,
+     "why": "a draught of magicka"
+    },
+    {
+     "item": "Skyrim.esm:03EAE2",
+     "count": 2,
+     "why": "a strong draught of magicka"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 4,
+     "why": "a small draught of stamina, which the porters buy"
+    },
+    {
+     "item": "Skyrim.esm:039BE8",
+     "count": 3,
+     "why": "a draught of stamina"
+    },
+    {
+     "item": "Skyrim.esm:03EAE8",
+     "count": 1,
+     "why": "the best draught of stamina"
+    },
+    {
+     "item": "King of the Murkmire.esp:5D8195",
+     "count": 3,
+     "why": "bark of the fanik goc"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 5,
+     "why": "somnalius frond, for sleep"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 5,
+     "why": "swamp pad from the river"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:516174",
+     "count": 4,
+     "why": "grey Sithis' beard off the old stones"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:516172",
+     "count": 4,
+     "why": "green Sithis' beard off the old stones"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+     "count": 4,
+     "why": "bog beacon cap"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0B8A84",
+     "count": 4,
+     "why": "green frog leg"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0BDBA1",
+     "count": 2,
+     "why": "rootworm jelly, scraped up at the landing"
+    },
+    {
+     "item": "King of the Murkmire.esp:0009B8",
+     "count": 4,
+     "why": "snail mucus"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+     "count": 2,
+     "why": "serpent feathers from the hunters"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:92C996",
+     "count": 2,
+     "why": "snake poison for the hunters' arrows"
+    }
+   ],
+   "why": "a sap-seller with jungle ingredients: vanilla's trader-apothecary gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
+   "cites": [
+    "place_wealth:tsonac",
+    "place_give:tsonac/8"
+   ]
+  },
+  {
+   "person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
+   "give_seq": 10,
+   "gold": 625,
+   "items": [
+    {
+     "item": "Skyrim.esm:09E2A7",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Novice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Argonia.esp:900062",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Novice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:09E2A8",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Novice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A26E2",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:00080C",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Triumvirate - Mage Archetypes.esp:419B1C",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A26E3",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:000813",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:000B11",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Apocalypse - Magic of Skyrim.esp:03C51E",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Dragonborn.esm:0177AC",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A26E7",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0F4997",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A26E4",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Apocalypse - Magic of Skyrim.esp:03C522",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:00082B",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Odin - Skyrim Magic Overhaul.esp:27F8CE",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A26E5",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:109112",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Apocalypse - Magic of Skyrim.esp:03C520",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:000820",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:00081F",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A26E6",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Dragonborn.esm:0177B5",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Expert, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A26EA",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Expert, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A26E9",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Expert, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A2707",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Expert, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Triumvirate - Mage Archetypes.esp:41EC7E",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Expert, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A26E8",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Alteration Expert, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Elemental Destruction Magic Redux.esp:000967",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Destruction Novice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Elemental Destruction Magic Redux.esp:000964",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Destruction Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Elemental Destruction Magic Redux.esp:000D66",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Destruction Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Elemental Destruction Magic Redux.esp:00096F",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Destruction Expert, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Apocalypse - Magic of Skyrim.esp:03EB7B",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Novice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:09E2AF",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Novice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:09E2AE",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Novice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Triumvirate - Mage Archetypes.esp:41EC85",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Novice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:0008AC",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Dawnguard.esm:00E8D5",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:000843",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:000859",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A271D",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A271E",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Apocalypse - Magic of Skyrim.esp:03EB7F",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Apocalypse - Magic of Skyrim.esp:03EB81",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Triumvirate - Mage Archetypes.esp:41EC86",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:00086B",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A2720",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Dawnguard.esm:003F51",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A271F",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:000868",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Apprentice, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:0008AA",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:10F64D",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A2725",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Dawnguard.esm:00E8D6",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:000872",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A2722",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A2727",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Apocalypse - Magic of Skyrim.esp:03EB85",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:000867",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Dragonborn.esm:020685",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:00086C",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:000869",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Magic.esp:00086E",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Triumvirate - Mage Archetypes.esp:41EC87",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Dawnguard.esm:003F4E",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:0A2721",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Dawnguard.esm:003F4D",
+     "count": 1,
+     "why": "sold by Tsixa-Neel: Restoration Adept, Alteration to Expert, Restoration to Adept (newworld/sources/magic/sellers.json)",
+     "use": "read to learn the spell"
+    },
+    {
+     "item": "Skyrim.esm:09659C",
+     "count": 4,
+     "why": "a scroll of oakflesh, copied at the hall"
+    },
+    {
+     "item": "Skyrim.esm:0965A3",
+     "count": 3,
+     "why": "a scroll of stoneflesh, copied at the hall"
+    },
+    {
+     "item": "Skyrim.esm:0A449B",
+     "count": 2,
+     "why": "a scroll of ironflesh, copied at the hall"
+    },
+    {
+     "item": "Skyrim.esm:0A449E",
+     "count": 1,
+     "why": "a scroll of ebonyflesh, copied by the tree-minder herself"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 3,
+     "why": "a small draught of magicka, from the sap-seller"
+    },
+    {
+     "item": "Skyrim.esm:02E4E4",
+     "count": 3,
+     "why": "a lesser soul gem"
+    },
+    {
+     "item": "Skyrim.esm:02E4E6",
+     "count": 1,
+     "why": "a common soul gem"
+    },
+    {
+     "item": "King of the Murkmire.esp:090C07",
+     "count": 1,
+     "why": "an amulet of the tree-minders' hall"
+    }
+   ],
+   "why": "the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept; magic sheet: Stoneflesh, Ironflesh, Ebonyflesh; Gravel, Rock Blast, Stalagmite, Boulder: vanilla's trader-spells gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
+   "cites": [
+    "place_wealth:tsonac",
+    "place_give:tsonac/10"
+   ]
+  },
+  {
+   "person": "tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M",
+   "give_seq": 13,
+   "gold": 125,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 6,
+     "why": "saltrice flatbread, from the Thorn raft's grain"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C40",
+     "count": 4,
+     "why": "saltrice noodles"
+    },
+    {
+     "item": "King of the Murkmire.esp:0009B4",
+     "count": 4,
+     "why": "seared snail's foot from the smokehouse"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:43AECE",
+     "count": 4,
+     "why": "roast brushboar, the hunters' catch"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 4,
+     "why": "river fish, fried"
+    },
+    {
+     "item": "King of the Murkmire.esp:1C6F52",
+     "count": 5,
+     "why": "tee-lel, hot and bitter"
+    },
+    {
+     "item": "King of the Murkmire.esp:00AF47",
+     "count": 3,
+     "why": "theilul, the house's strong drink"
+    },
+    {
+     "item": "King of the Murkmire.esp:01AAD6",
+     "count": 3,
+     "why": "bog brew for the porters"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:805D0A",
+     "count": 4,
+     "why": "leaf stew from the hearth"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 6,
+     "why": "torches for guests who go out late"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 3,
+     "why": "a healing draught from the sap-seller, for guests"
+    },
+    {
+     "item": "Skyrim.esm:039BE8",
+     "count": 3,
+     "why": "a draught of stamina from the sap-seller, for the porters"
+    }
+   ],
+   "why": "the quay lodging house: smoked fish, saltrice from Thorn and jungle fruit: vanilla's trader-innkeeper gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
+   "cites": [
+    "place_wealth:tsonac",
+    "place_give:tsonac/13"
+   ]
+  },
+  {
+   "person": "tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3",
+   "give_seq": 19,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:10D666",
+     "count": 8,
+     "why": "gourds from the hamlets"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:19D459",
+     "count": 5,
+     "why": "yams, baked at the stall"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+     "count": 6,
+     "why": "sugar cane"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:632A9A",
+     "count": 6,
+     "why": "hackle-lo leaf to chew"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+     "count": 5,
+     "why": "swamp leaf"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 6,
+     "why": "saltrice flatbread to eat with it"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 4,
+     "why": "swamp pad, for the pot or the mortar"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 3,
+     "why": "somnalius frond"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+     "count": 3,
+     "why": "bog beacon caps that the hamlet children pick"
+    },
+    {
+     "item": "King of the Murkmire.esp:5D8195",
+     "count": 1,
+     "why": "bark of the fanik goc"
+    }
+   ],
+   "why": "the fruit stall under the market arcade: gourds, yams, sugar cane and leaves from the hamlets: vanilla's trader-innkeeper gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
+   "cites": [
+    "place_wealth:tsonac",
+    "place_give:tsonac/19"
+   ]
+  },
+  {
+   "person": "tsonac.X23N13JSSCWTJBXFF69MF81ZJC",
+   "give_seq": 20,
+   "gold": 937,
+   "items": [
+    {
+     "item": "Skyrim.esm:05ACE4",
+     "count": 12,
+     "why": "iron ingots off the Thorn raft"
+    },
+    {
+     "item": "Skyrim.esm:05ACE5",
+     "count": 6,
+     "why": "steel ingots off the Thorn raft"
+    },
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 4,
+     "why": "a Thorn pick"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 12,
+     "why": "lockpicks, which he sells without comment"
+    },
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 2,
+     "why": "an iron shortsword from Thorn"
+    },
+    {
+     "item": "Skyrim.esm:01397F",
+     "count": 40,
+     "why": "steel arrows from Thorn"
+    },
+    {
+     "item": "Skyrim.esm:0318EC",
+     "count": 3,
+     "why": "a lantern"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 10,
+     "why": "torches"
+    },
+    {
+     "item": "Dragonborn.esm:01CD7C",
+     "count": 4,
+     "why": "netch leather, brought by way of Thorn"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 4,
+     "why": "linen wraps from Thorn",
+     "use": "bandage cloth; burns well"
+    },
+    {
+     "item": "King of the Murkmire.esp:27F427",
+     "count": 2,
+     "why": "woven robes for the hamlets"
+    },
+    {
+     "item": "King of the Murkmire.esp:27A2BB",
+     "count": 2,
+     "why": "woven foot wraps"
+    },
+    {
+     "item": "King of the Murkmire.esp:27F429",
+     "count": 1,
+     "why": "a woven headband"
+    },
+    {
+     "item": "Skyrim.esm:02E4E4",
+     "count": 3,
+     "why": "a lesser soul gem, off the raft"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 8,
+     "why": "leather strips, every recipe's binding"
+    },
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 4,
+     "why": "leather, for the smith's recipes"
+    }
+   ],
+   "why": "a market stall of goods off the Thorn raft: iron, tools, lamps and woven clothes: vanilla's trader-general gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
+   "cites": [
+    "place_wealth:tsonac",
+    "place_give:tsonac/20"
+   ]
+  }
+ ],
+ "deliveries": [],
+ "taken_out": []
+}

@@ -140,8 +140,10 @@ def the(name: str) -> str:
 class Place:
     """One drafted place's talk inputs, read from the committed place files and the new world's database."""
 
-    def __init__(self, pid: str, w=None, root: Path | None = None, built: Path | None = None) -> None:
+    def __init__(self, pid: str, w=None, root: Path | None = None, built: Path | None = None,
+                 unplaced: dict[str, str] | None = None) -> None:
         self.pid = pid
+        self.unplaced = unplaced   # a place not taken in yet: its rooms' and spots' names (see --unplaced)
         self.nw = Path(root or db.REPO) / "newworld"
         self.people_src, self.places, self.quests_dir = (self.nw / "sources/people", self.nw / "places",
                                                          self.nw / "story/quests")
@@ -317,7 +319,19 @@ class Place:
 
     def space_name(self, space: str) -> str:
         f = self.places / self.pid / "spaces" / space / "space.json"
-        return (json.loads(f.read_text()).get("name") if f.exists() else None) or space
+        return (json.loads(f.read_text()).get("name") if f.exists() else None) or (self.unplaced or {}).get(space) or space
+
+    def day_words(self, pid: str) -> list[str]:
+        """A person's day by the names of its rooms and spots, for a place whose coordinates are still to come."""
+        out = []
+        for r in sorted((self.placement.get(pid) or {}).get("routine") or [], key=lambda r: r["start"]):
+            at = r.get("at") or {}
+            key = at.get("spot") if at.get("space", "exterior") == "exterior" else at["space"]
+            spot = at.get("spot") if at.get("space", "exterior") != "exterior" else None
+            out.append(f"{r['start']}h to {(r['start'] + r['hours']) % 24}h {r['kind']}: "
+                       f"{(self.unplaced or {}).get(key, key)}" + (f" ({spot})" if spot else "")
+                       + (", outdoors" if at.get("space", "exterior") == "exterior" else ""))
+        return out
 
     def indoors(self, pid: str) -> str | None:
         """The room a person keeps to by day when they have no outdoor spot: its space id."""
@@ -694,7 +708,9 @@ def brief(pl: Place, person: dict) -> str:
     L.append("")
     xy = pl.spot(person["id"])
     L += ["## Where you stand"]
-    if xy:
+    if pl.unplaced is not None:
+        L += ["- your day, by the rooms and spots of the place:"] + [f"  - {d}" for d in pl.day_words(person["id"])]
+    elif xy:
         if not pl.outdoors(person["id"]):
             L.append(f"- you keep to {the(pl.space_name(pl.indoors(person['id'])))}; outside its door:")
         L += [f"- near your spot: {t}" for t in pl.around(xy)]
@@ -708,7 +724,8 @@ def brief(pl: Place, person: dict) -> str:
           "on the place's walking mesh, as legs between the named things passed, each with its side and how far. Tell "
           "a route by those things in order, the distance in words; never a compass word alone for anything not "
           "close, never a list of everyone's bearing)"]
-    L += pl.routes(person) or ["- (no way into the place is recorded: say so, never invent one)"]
+    L += (["- the place is not taken into the world yet: write no talk.directions and no way to anywhere; that topic is"
+           " written once the walks are measured"] if pl.unplaced is not None else pl.routes(person)) or ["- (no way into the place is recorded: say so, never invent one)"]
     L.append("")
     L += ["## The story here"]
     roles = pl.quest_roles(person)
@@ -781,6 +798,10 @@ def place_brief(pl: Place) -> str:
     for o in pl.people:
         sv = (pl.placement.get(o["id"]) or {}).get("services")
         oxy = pl.spot(o["id"])
+        if sv and pl.unplaced is not None:
+            L.append(f"- {', '.join(s['kind'] if isinstance(s, dict) else str(s) for s in sv)}: {o['name']} "
+                     f"({o.get('trade')}); day: {'; '.join(pl.day_words(o['id']))}; way: not measured yet, tell none")
+            continue
         if not sv or not oxy:
             continue
         inside = not pl.outdoors(o["id"])
@@ -794,7 +815,7 @@ def place_brief(pl: Place) -> str:
         L.append(f"- {', '.join(map(str, sv))}: {o['name']} ({o.get('trade')}), {where}, hours {hours}; way: {way}")
     L += ["", "## People (talk.name:<id>: who each is in a clause, and where through the day by the names the doors show)"]
     for o in pl.people:
-        day = [f"{r['start']}h {r.get('kind')} {the(pl.space_name(r['at']['space'])) if (r.get('at') or {}).get('space', 'exterior') != 'exterior' else 'outdoors'}"
+        day = pl.day_words(o["id"]) if pl.unplaced is not None else [f"{r['start']}h {r.get('kind')} {the(pl.space_name(r['at']['space'])) if (r.get('at') or {}).get('space', 'exterior') != 'exterior' else 'outdoors'}"
                for r in (pl.placement.get(o["id"]) or {}).get("routine") or []]
         L.append(f"- {o['id']}: {o['name']}, {o.get('trade')}; " + ("; ".join(day) or "no routine"))
     return "\n".join(L) + "\n"
@@ -813,17 +834,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", type=Path, default=None, help="the tree whose place files and records are read")
     ap.add_argument("--built", default="auto", help="built game files for the routes (reach's --out); auto: this "
                     "tree's, else main's checked ones; none: no routes measured")
+    ap.add_argument("--unplaced", type=Path, default=None, help="a place whose people are known before it is taken "
+                    "into the world: a JSON file of its rooms' and spots' names ({id: name}). The briefs tell each "
+                    "person's day by those names and leave talk.directions out until the walks are measured")
     a = ap.parse_args(argv)
     from tools.argonia_world.talk_check import always_hostile
     if always_hostile(a.place):
         print(f"{a.place}: its people are always hostile by the records (place_danger disposition hostile): no talkers, no briefs")
         return 0
     built = None
-    if a.cmd != "talkers" and a.built != "none":
+    if a.cmd != "talkers" and a.built != "none" and not a.unplaced:
         from tools.places import check as C, reach as R
         built, said = R.built_out(a.place, None if a.built == "auto" else Path(a.built), C.B.OUT)
         print(f"talk_place: {said or ('routes walked on ' + str(built))}", file=sys.stderr)
-    pl = Place(a.place, root=a.root, built=built)
+    pl = Place(a.place, root=a.root, built=built,
+               unplaced=json.loads(a.unplaced.read_text()) if a.unplaced else None)
     if a.cmd == "talkers":
         hold = pl.holders()
         for p in pl.people:

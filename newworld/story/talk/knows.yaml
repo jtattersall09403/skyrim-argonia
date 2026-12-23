@@ -62,3 +62,19 @@ glosses:
     forms: [Saxhleel]
     gloss: the Argonians' own word for themselves
     source: story/data/db/glossary_term.jsonl (term.argonian)
+  - term: Vicecanon
+    forms: [Vicecanon, Vicecanons]
+    gloss: one of the officers, chosen from the city's peoples, who decide its business and hear its disputes
+    source: story/lore/stormhold.md:67; newworld/sources/research/places/northeast.json (thorn held_by)
+  - term: Stone-Sleepers
+    forms: [Stone-Sleepers, Tsona-Kaleel]
+    gloss: the Argonians of Tsonac, who build in stone round a Hist that sleeps
+    source: newworld/story/data/db/culture.jsonl (sky-blue)
+  - term: Sisei-Xul
+    forms: [Sisei-Xul]
+    gloss: the order of tree-minders, who study the stone magic
+    source: newworld/story/data/db/place_influence.jsonl (tsonac, hall)
+  - term: Kaochalit
+    forms: [Kaochalit]
+    gloss: the ruined stone town whose old walls the quarry crew cuts for blocks
+    source: newworld/sources/people/tsonac.json (the quarry crew)

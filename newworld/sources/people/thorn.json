@@ -2164,7 +2164,7 @@
     "role": "head"
    },
    "role": "merchant",
-   "trade": "dealer in iron, rope and cloth",
+   "trade": "dealer in iron, tools and cloth",
    "wealth": "W4",
    "level": null,
    "status": "alive",
@@ -2172,7 +2172,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She sells the iron, rope and cloth that the upland villages cannot make for themselves. She learned Jel at her mother's stall before she learned Dunmeris.",
+     "text": "She sells the iron, tools and cloth that the upland villages cannot make for themselves. She learned Jel at her mother's stall before she learned Dunmeris.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/economy",
@@ -2192,7 +2192,7 @@
    "personality": {
     "situation": "the Tsonac caravan has stopped coming, and a roomful of iron bars is waiting for it",
     "attitude": "civil",
-    "cares": "iron bars; the Tsonac trade; good rope",
+    "cares": "iron bars; the Tsonac trade; good steel",
     "register": "plain",
     "why": "she deals with everybody and has no side in the old quarrels"
    }

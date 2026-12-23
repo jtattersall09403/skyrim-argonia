@@ -152,3 +152,15 @@ def test_a_brief_gives_each_topics_prompt_and_the_speakers_own_checks():
         assert f"lint.py /dev/stdin --race {race}" in text
         assert f"--phrases . --group {PID}" in text
         assert f"echoes place --place {PID}" in text
+
+
+def test_a_place_not_taken_in_yet_is_briefed_by_its_rooms_names_without_directions():
+    pl = talk_place.Place("tsonac", unplaced={"TreeMindersHall": "the Tree-Minders' Hall"})
+    seller = next(p for p in pl.people if p["name"] == "Tsixa-Neel")
+    text = talk_place.brief(pl, seller)
+    assert "work: the Tree-Minders' Hall (sell)" in text and "write no talk.directions" in text
+    assert "trader-spells: Tsixa-Neel" in talk_place.place_brief(pl)
+    pl.unplaced = None
+    if not pl.spot(seller["id"]):
+        with pytest.raises(SystemExit):   # without the names a person with no spot found is still refused
+            talk_place.brief(pl, seller)

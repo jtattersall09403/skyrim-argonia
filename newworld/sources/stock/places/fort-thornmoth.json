@@ -1,0 +1,630 @@
+{
+ "place_id": "fort-thornmoth",
+ "about": "fort-thornmoth's stock: the possessions derived by `python -m tools.places stock derive fort-thornmoth` from the cast, the sellers' lists authored by hand to their gives, their trades and where the goods come from; the containers' contents wait for the kit's intake.",
+ "facts": {
+  "wealth": "P2",
+  "ceiling": "T2",
+  "open": "T1",
+  "danger": "D1",
+  "why": "score 46 = fort 14 + importance 3 15 + population 10 10 + trade 4 (1 roads, 1 traders) + economy +3 (+toll) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D2 T2)"
+ },
+ "goods": [],
+ "containers": [],
+ "loose": [],
+ "possessions": [
+  {
+   "person": "fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "soldier of the garrison: a sword of T2, saxhleel (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB8",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Marcella Neeth: guard, soldier of the garrison, W2; best tier T2"
+  },
+  {
+   "person": "fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ",
+   "items": [
+    {
+     "item": "NewArmoury.esp:18B756",
+     "count": 1,
+     "worn": true,
+     "why": "quartermaster, seller of arms: a warhammer of T2, bog-iron (the forge hammer, kit smith) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0CEE80",
+     "count": 1,
+     "worn": true,
+     "why": "quartermaster, seller of arms: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 25,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Dulvas Raviel: smith, quartermaster, seller of arms, W4; best tier T2"
+  },
+  {
+   "person": "fort-thornmoth.5XVFTKQV2JEJM8FW9M984QAAWH",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "soldier of the garrison: a sword of T2, saxhleel (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB8",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ulu-Meesh: guard, soldier of the garrison, W2; best tier T2"
+  },
+  {
+   "person": "fort-thornmoth.CCDE8EJK71FSYXB78XCTBYKKJH",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "soldier of the garrison: a sword of T2, saxhleel (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB8",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Kaz-Deeh: guard, soldier of the garrison, W2; best tier T2"
+  },
+  {
+   "person": "fort-thornmoth.FBBQ3XDT6Y7ECW1BTTVXCQDQFN",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "soldier of the garrison: a sword of T2, saxhleel (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB8",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Gaius-Tee: guard, soldier of the garrison, W2; best tier T2"
+  },
+  {
+   "person": "fort-thornmoth.K4AE3KR8KAG210JNQQWN5VT303",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "soldier of the garrison, collector of the salt toll: a sword of T2, saxhleel (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB8",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ozrik-Jei: guard, soldier of the garrison, collector of the salt toll, W2; best tier T2"
+  },
+  {
+   "person": "fort-thornmoth.PPGQCAPM7DFGNFJ8S4X2XAKV7M",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "soldier of the garrison: a sword of T2, saxhleel (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB8",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Pip-Tzar: guard, soldier of the garrison, W2; best tier T2"
+  },
+  {
+   "person": "fort-thornmoth.Q64TE35GQHAB3SAFX2839Q4D6G",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "soldier of the garrison: a sword of T2, saxhleel (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB8",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Senka-Vor: guard, soldier of the garrison, W2; best tier T2"
+  },
+  {
+   "person": "fort-thornmoth.X58ZBJ58V8JRHX57YHY7F851FH",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "gaoler of the garrison: a sword of T2, saxhleel (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB8",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 3,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Heshka: guard, gaoler of the garrison, W2; best tier T2"
+  },
+  {
+   "person": "fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "captain of the garrison, who leads it; teacher of the shield: a sword of T2, saxhleel (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB8",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Fort Thornmoth's guards wear Saxhleel bone-and-leather issue (saxhleel-issue): The marsh's own working issue for the posts and villages of the Argonian cultures, and for a town or city whose ceiling stops short of the scale set: Saxhleel bone-and-leather work (T2), the sidearm Saxhleel or bog iron. The gauntlets are the Saxhleel Tribal Bracers: the Saxhleel gloves are withdrawn (the worn audit finds an env-mapped shape and human-hand shapes tinted with skin)."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 40,
+     "worn": false,
+     "why": "carried gold, 20-50 for W4 Comfortable"
+    }
+   ],
+   "why": "Captain Tullus Xoth-Mar: guard, captain of the garrison, who leads it; teacher of the shield, W4; best tier T2"
+  }
+ ],
+ "traders": [
+  {
+   "person": "fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ",
+   "give_seq": 0,
+   "gold": 750,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:03BCA2",
+     "count": 5,
+     "why": "a gladius the Legion left behind"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:035EA6",
+     "count": 3,
+     "why": "a Legion short sword"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:113E1E",
+     "count": 5,
+     "why": "a Legion dagger"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:113E1A",
+     "count": 3,
+     "why": "a Legion war axe"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:113E18",
+     "count": 2,
+     "why": "a Legion pick-axe, good for heads too"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:035EBE",
+     "count": 4,
+     "why": "a Legion spear"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:012446",
+     "count": 2,
+     "why": "a Legion bow"
+    },
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 4,
+     "why": "an iron shortsword"
+    },
+    {
+     "item": "NewArmoury.esp:019D0D",
+     "count": 1,
+     "why": "a steel rapier taken from a smuggler"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:038DC9",
+     "count": 2,
+     "why": "a heavy Legion cuirass, oiled every winter"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:113E10",
+     "count": 3,
+     "why": "heavy Legion boots"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:113E11",
+     "count": 3,
+     "why": "heavy Legion bracers"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:01243C",
+     "count": 3,
+     "why": "a heavy Legion helmet"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:012438",
+     "count": 2,
+     "why": "a light Legion cuirass"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:012437",
+     "count": 2,
+     "why": "light Legion greaves"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:01243A",
+     "count": 2,
+     "why": "a light Legion helmet"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:118F4D",
+     "count": 2,
+     "why": "a heavy Legion shield"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:118F4E",
+     "count": 3,
+     "why": "a battered Legion shield"
+    },
+    {
+     "item": "Skyrim.esm:01397D",
+     "count": 80,
+     "why": "iron arrows"
+    },
+    {
+     "item": "Skyrim.esm:01397F",
+     "count": 40,
+     "why": "steel arrows"
+    },
+    {
+     "item": "Skyrim.esm:05ACE4",
+     "count": 6,
+     "why": "iron ingots"
+    },
+    {
+     "item": "Skyrim.esm:05ACE5",
+     "count": 4,
+     "why": "steel ingots"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 10,
+     "why": "torches"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 4,
+     "why": "a small healing draught for the garrison"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 8,
+     "why": "leather strips, every recipe's binding"
+    },
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 4,
+     "why": "leather, for the smith's recipes"
+    }
+   ],
+   "why": "the Dunmer quartermaster, selling iron and steel arms and Imperial-pattern armour left from the Legion: vanilla's trader-blacksmith gold times P2's 0.75; tiers T1 to T2, fewer of each tier upward, within a list value of 900",
+   "cites": [
+    "place_wealth:fort-thornmoth",
+    "place_give:fort-thornmoth/0"
+   ]
+  }
+ ],
+ "deliveries": [],
+ "taken_out": []
+}

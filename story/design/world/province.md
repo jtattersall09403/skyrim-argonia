@@ -259,7 +259,7 @@ Counts by region of what the places promise (a place record's gives), and of the
 |---|---|---|---|---|---|---|---|---|
 | Althii Archipelago | 5 | 28 | 2 | 2 | 8 | 0 | 8 | 3 |
 | Aphon Isle | 0 | 0 | 0 | 0 | 1 | 1 | 2 | 1 |
-| Arnesian Jungle | 7 | 17 | 11 | 2 | 2 | 0 | 2 | 7 |
+| Arnesian Jungle | 7 | 22 | 11 | 2 | 2 | 0 | 2 | 7 |
 | Aunike Ridge | 1 | 2 | 4 | 0 | 0 | 0 | 0 | 0 |
 | Banujha Basin | 9 | 11 | 4 | 1 | 3 | 0 | 3 | 2 |
 | Barsaebica | 3 | 9 | 3 | 2 | 6 | 0 | 7 | 12 |

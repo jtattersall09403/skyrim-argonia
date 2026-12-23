@@ -448,6 +448,21 @@
      "kind": "harvest-common",
      "detail": "saltrice in the paddies round the walls",
      "count": 6
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the midday cook's pots in the grain yard: saltrice porridge, crab and flatbread for the gangs",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "a Dunmer dealer's market stall: iron and steel bars, tools, arrows, lamps and linen",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "a Dunmer dealer's shop of old Velothi things under the west gallery: bronze, amulets and masks",
+     "count": 1
     }
    ],
    "demographics": {
@@ -2708,6 +2723,16 @@
     {
      "kind": "rootworm-stop",
      "detail": "the root landing by the quay, a ring of open mud in plain sight of the raft, where a caller stands day and night to call the rootworm",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the fruit stall under the market arcade: gourds, yams, sugar cane and leaves from the hamlets",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "a market stall of goods off the Thorn raft: iron, tools, lamps and woven clothes",
      "count": 1
     }
    ],

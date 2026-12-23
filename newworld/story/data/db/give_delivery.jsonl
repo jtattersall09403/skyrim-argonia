@@ -1337,6 +1337,9 @@
 {"place_id":"thorn","give_seq":18,"seq":0,"by":"person","person_id":"thorn.00Q5H521934VCD0D1ZGN94EVSQ","status":"delivered","why":"Never-Short (trainer) gives it (people.jsonl services)"}
 {"place_id":"thorn","give_seq":19,"seq":0,"by":"person","person_id":"thorn.EEK3SB4R72F989BA402HZ5RW2T","status":"delivered","why":"Galdres Andas (priest) gives it (people.jsonl services)"}
 {"place_id":"thorn","give_seq":20,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: saltrice in the paddies round the walls)"}
+{"place_id":"thorn","give_seq":21,"seq":0,"by":"person","person_id":"thorn.A3ZYK8TTNB71A884ABSJH5XYDT","status":"delivered","why":"Jaseen-Lu (resident) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":22,"seq":0,"by":"person","person_id":"thorn.MPZ0QMSYWAYAM8N2G3JW1BVMK1","status":"delivered","why":"Nerile Vedas (merchant) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":23,"seq":0,"by":"person","person_id":"thorn.SKNAZSEH7EF0086AKFTPDR8DJ0","status":"delivered","why":"Varis Dreloth (merchant) gives it (people.jsonl services)"}
 {"place_id":"toklea","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: chime-maker and general trader on the stone footing: tin and copper ingots, chimes, iron tools and picks, and metal-woven rope)"}
 {"place_id":"toklea","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-jeweller: tin, copper and glass chime-smith who buys and sells ingots and gems)"}
 {"place_id":"toklea","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: river-fork inn with rooms: eel stew, rice and ale)"}
@@ -1461,6 +1464,8 @@
 {"place_id":"tsonac","give_seq":16,"seq":0,"by":"person","person_id":"tsonac.ZHTH9MTZNNPP9V1372VHBE413T","status":"delivered","why":"Akeeta-Sul (priest) gives it (people.jsonl services)"}
 {"place_id":"tsonac","give_seq":17,"seq":0,"by":"person","person_id":"tsonac.ZHTH9MTZNNPP9V1372VHBE413T","status":"delivered","why":"Akeeta-Sul (priest) gives it (people.jsonl services)"}
 {"place_id":"tsonac","give_seq":18,"seq":0,"by":"person","person_id":"tsonac.5KRPZWSTS23JQ59M0418DAFGXY","status":"delivered","why":"Uta-Xeel (resident) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":19,"seq":0,"by":"person","person_id":"tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3","status":"delivered","why":"Veelah-Mai (merchant) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":20,"seq":0,"by":"person","person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","status":"delivered","why":"Peexu-Rai (merchant) gives it (people.jsonl services)"}
 {"place_id":"tydeos","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: young hunters buy hides and meat)"}
 {"place_id":"tydeos","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: the hunters' racks)"}
 {"place_id":"tydeos","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the chime-menders' forge)"}

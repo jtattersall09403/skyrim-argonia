@@ -110,6 +110,9 @@
 {"id":"cite-place-give-thorn-18","kind":"reasoning","title":"place_give:thorn/18","locator":"place_give:thorn/18"}
 {"id":"cite-place-give-thorn-19","kind":"reasoning","title":"place_give:thorn/19","locator":"place_give:thorn/19"}
 {"id":"cite-place-give-thorn-2","kind":"reasoning","title":"place_give:thorn/2","locator":"place_give:thorn/2"}
+{"id":"cite-place-give-thorn-21","kind":"reasoning","title":"place_give:thorn/21","locator":"place_give:thorn/21"}
+{"id":"cite-place-give-thorn-22","kind":"reasoning","title":"place_give:thorn/22","locator":"place_give:thorn/22"}
+{"id":"cite-place-give-thorn-23","kind":"reasoning","title":"place_give:thorn/23","locator":"place_give:thorn/23"}
 {"id":"cite-place-give-thorn-9","kind":"reasoning","title":"place_give:thorn/9","locator":"place_give:thorn/9"}
 {"id":"cite-place-give-tribal-camp-m2-m68-1","kind":"reasoning","title":"place_give:tribal-camp-m2-m68/1","locator":"place_give:tribal-camp-m2-m68/1"}
 {"id":"cite-place-give-tsonac-0","kind":"reasoning","title":"place_give:tsonac/0","locator":"place_give:tsonac/0"}
@@ -118,6 +121,9 @@
 {"id":"cite-place-give-tsonac-12","kind":"reasoning","title":"place_give:tsonac/12","locator":"place_give:tsonac/12"}
 {"id":"cite-place-give-tsonac-13","kind":"reasoning","title":"place_give:tsonac/13","locator":"place_give:tsonac/13"}
 {"id":"cite-place-give-tsonac-18","kind":"reasoning","title":"place_give:tsonac/18","locator":"place_give:tsonac/18"}
+{"id":"cite-place-give-tsonac-19","kind":"reasoning","title":"place_give:tsonac/19","locator":"place_give:tsonac/19"}
+{"id":"cite-place-give-tsonac-2","kind":"reasoning","title":"place_give:tsonac/2","locator":"place_give:tsonac/2"}
+{"id":"cite-place-give-tsonac-20","kind":"reasoning","title":"place_give:tsonac/20","locator":"place_give:tsonac/20"}
 {"id":"cite-place-give-tsonac-8","kind":"reasoning","title":"place_give:tsonac/8","locator":"place_give:tsonac/8"}
 {"id":"cite-place-note-aroxhu-economy","kind":"reasoning","title":"place_note:aroxhu/economy","locator":"place_note:aroxhu/economy"}
 {"id":"cite-place-note-aroxhu-hooks","kind":"reasoning","title":"place_note:aroxhu/hooks","locator":"place_note:aroxhu/hooks"}
@@ -224,13 +230,16 @@
 {"id":"cite-place-note-ysan-economy","kind":"reasoning","title":"place_note:ysan/economy","locator":"place_note:ysan/economy"}
 {"id":"cite-place-note-ysan-hooks","kind":"reasoning","title":"place_note:ysan/hooks","locator":"place_note:ysan/hooks"}
 {"id":"cite-place-note-ysan-people","kind":"reasoning","title":"place_note:ysan/people","locator":"place_note:ysan/people"}
+{"id":"cite-place-wealth-fort-thornmoth","kind":"dossier","title":"place_wealth:fort-thornmoth","locator":"place_wealth:fort-thornmoth"}
 {"id":"cite-place-wealth-gideon","kind":"dossier","title":"place_wealth:gideon","locator":"place_wealth:gideon"}
 {"id":"cite-place-wealth-giovesse","kind":"dossier","title":"place_wealth:giovesse","locator":"place_wealth:giovesse"}
 {"id":"cite-place-wealth-helstrom","kind":"dossier","title":"place_wealth:helstrom","locator":"place_wealth:helstrom"}
 {"id":"cite-place-wealth-jal-veesa","kind":"dossier","title":"place_wealth:jal-veesa","locator":"place_wealth:jal-veesa"}
 {"id":"cite-place-wealth-outpost-m13-m65","kind":"dossier","title":"place_wealth:outpost-m13-m65","locator":"place_wealth:outpost-m13-m65"}
 {"id":"cite-place-wealth-outpost-m6-m66","kind":"dossier","title":"place_wealth:outpost-m6-m66","locator":"place_wealth:outpost-m6-m66"}
+{"id":"cite-place-wealth-thorn","kind":"dossier","title":"place_wealth:thorn","locator":"place_wealth:thorn"}
 {"id":"cite-place-wealth-tribal-camp-m2-m68","kind":"dossier","title":"place_wealth:tribal-camp-m2-m68","locator":"place_wealth:tribal-camp-m2-m68"}
+{"id":"cite-place-wealth-tsonac","kind":"dossier","title":"place_wealth:tsonac","locator":"place_wealth:tsonac"}
 {"id":"cite-region-arnesian-jungle","kind":"reasoning","title":"region:arnesian-jungle","locator":"region:arnesian-jungle"}
 {"id":"cite-region-murkwood","kind":"reasoning","title":"region:murkwood","locator":"region:murkwood"}
 {"id":"cite-story-design-quests-35-cast-md","kind":"dossier","title":"story/design/quests/35-cast.md","locator":"story/design/quests/35-cast.md"}
