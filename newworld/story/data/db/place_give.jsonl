@@ -338,6 +338,13 @@
 {"place_id":"gideon","seq":16,"give_kind_id":"cooking-pot","detail":"the inn's hearth","count":1}
 {"place_id":"gideon","seq":17,"give_kind_id":"coach-stop","detail":"carters at the east gate, with lizard-drawn carts on the old roads","count":1}
 {"place_id":"gideon","seq":18,"give_kind_id":"trader-spells","detail":"the Topal Bay Company's mage: classic Destruction and Conjuration to Adept","count":1}
+{"place_id":"gideon","seq":19,"give_kind_id":"trader-innkeeper","detail":"an eel seller in the Castle Gate court: fresh eel, eel scales and roe for the pot and the alchemist","count":1}
+{"place_id":"gideon","seq":20,"give_kind_id":"trader-apothecary","detail":"a herb dryer's stall in the Castle Gate court: dried swamp herbs by the bundle","count":1}
+{"place_id":"gideon","seq":21,"give_kind_id":"trader-innkeeper","detail":"a fish smoker's stall in the fish court: smoked eel and smoked river fish","count":1}
+{"place_id":"gideon","seq":22,"give_kind_id":"trader-innkeeper","detail":"an eel dealer's stall in the fish court: eel, salt-fish and shellfish from Olvani","count":1}
+{"place_id":"gideon","seq":23,"give_kind_id":"trader-apothecary","detail":"a herb sorter's stall in the Spice market: sorted swamp herbs and fungus","count":1}
+{"place_id":"gideon","seq":24,"give_kind_id":"trader-innkeeper","detail":"the baker's food stand by the arena's west vomitory: bread and skewers","count":1}
+{"place_id":"gideon","seq":25,"give_kind_id":"trader-innkeeper","detail":"the garden ward's stall in the arena's east yard: vegetables, seed grain and game","count":1}
 {"place_id":"giovesse","seq":0,"give_kind_id":"boss-chest","detail":"the gaoler's chest in Tavia's old cell","count":1}
 {"place_id":"giovesse","seq":1,"give_kind_id":"free-bed","detail":"a squatter's bedroll in the one plank hut","count":1}
 {"place_id":"giovesse","seq":2,"give_kind_id":"harvest-common","detail":"yams from the hut beds; swamp fungus on the castle walls","count":1}

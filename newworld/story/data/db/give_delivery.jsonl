@@ -338,6 +338,13 @@
 {"place_id":"gideon","give_seq":16,"seq":0,"by":"person","person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","status":"delivered","why":"Junia Seeleesh (innkeeper) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":17,"seq":0,"by":"person","person_id":"gideon.GX4BJ43XNGV3XQ75AB346G7ZHP","status":"delivered","why":"Ma'zahra (carter) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":18,"seq":0,"by":"person","person_id":"gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW","status":"delivered","why":"Earanwe (spell-trader) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":19,"seq":0,"by":"person","person_id":"gideon.X4BVTJG92MYC7NSKV32JWV7JS9","status":"delivered","why":"Neetra-Ussa (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":20,"seq":0,"by":"person","person_id":"gideon.JVDBNYH7PMSBAM735PK943G7S9","status":"delivered","why":"Tsalla-Mei (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":21,"seq":0,"by":"person","person_id":"gideon.Z6PEPKXD510V8SKSGFF6T0NT8F","status":"delivered","why":"Smokes-the-Eel (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":22,"seq":0,"by":"person","person_id":"gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3","status":"delivered","why":"Tavius Sharp-Tooth (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":23,"seq":0,"by":"person","person_id":"gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y","status":"delivered","why":"Oleen-Ta (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":24,"seq":0,"by":"person","person_id":"gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF","status":"delivered","why":"Pullus Deeh (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":25,"seq":0,"by":"person","person_id":"gideon.HRWPX92WFG2X0N8QWG6B03MM5E","status":"delivered","why":"Vibius Tsaxi (resident) gives it (people.jsonl services)"}
 {"place_id":"giovesse","give_seq":0,"seq":0,"by":"container","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","status":"delivered","why":"the gaoler's chest stands in Tavia's old cell in the Gaol under the castle, under its own Adept lock, stocked at T2 with twice its gold"}
 {"place_id":"giovesse","give_seq":1,"seq":0,"by":"ref","ref_id":"giovesse.CA5006CTEERFRBB44ZQ46YYS5J","status":"delivered","why":"the free bedroll in the guest hut (Outshut1), owned by nobody: the kit's own 'freeBedroll'"}
 {"place_id":"giovesse","give_seq":2,"seq":0,"by":"ref","ref_id":"giovesse.LOOK010DHPLACE","status":"delivered","why":"ash yams to pick in both yam beds (LOOK010, LOOK011, LOOK012) and swamp fungus at the castle wall's foot (LOOK013, LOOK014)"}
