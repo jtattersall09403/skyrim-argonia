@@ -21,7 +21,7 @@ WIDE, REACH, DEEP, SHARE, LEAST = 100., 60., .3, .05, 12
 
 def through(uncut, cut, o, d, soft, leaf=None) -> tuple[np.ndarray, np.ndarray]:
     """(the uncut face each ray strikes or -1, whether the cut lets it through). `soft` faces of the uncut are leaves,
-    `leaf` those of the cut: a leaf shows both sides."""
+    `leaf` those of the cut: a leaf and a cloth show both sides."""
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene
     got = []
@@ -78,7 +78,7 @@ def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: 
             if np.abs(m[:2] - mid).max() < WIDE / 2 + REACH + 20:
                 z = np.load(folder / f"{n}.npz")
                 C += [(z[f"P{k}"][z[f"I{k}"]] + m).astype("f4") for k in range(len(z["tex"]))]
-                leaf += [np.full(len(z[f"I{k}"]), Path(str(t)).stem in K.LEAFY) for k, t in enumerate(z["tex"])]
+                leaf += [np.full(len(z[f"I{k}"]), Path(str(t)).stem in K.LEAFY + tuple(K.CLOTH)) for k, t in enumerate(z["tex"])]
         e = mine[rng.integers(0, len(mine), eyes)]
         d = rng.normal(size=(eyes, rays, 3)) * [1, 1, .45] + [0, 0, .12]
         d = (d / np.linalg.norm(d, axis=2)[..., None]).reshape(-1, 3)
