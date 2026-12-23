@@ -39,7 +39,6 @@ static class Faces
         foreach (var r in src.TextureSets) mod.TextureSets.Add(r.DeepCopy());
         foreach (var r in src.Colors) mod.Colors.Add(r.DeepCopy());
         foreach (var r in src.FormLists) mod.FormLists.Add(r.DeepCopy());
-        foreach (var r in src.Races) mod.Races.Add(r.DeepCopy());
         foreach (var r in src.Classes) mod.Classes.Add(r.DeepCopy());
         int n = 0, creatures = 0;
         foreach (var s in src.Npcs)
@@ -62,7 +61,9 @@ static class Faces
             o.Template.Clear(); o.Configuration.TemplateFlags = 0;
             mod.Npcs.Add(o); n++;
         }
-        // what the kept records point at in the plugin is kept too (a race's skin, its armour addons ...)
+        // what the kept records point at in the plugin is kept too (a person's race, its skin, its armour addons ...); a
+        // race no person and no list has is a creature's and stays out (2026-12-23: four copied creature races named their
+        // abilities and attack spells, which the bake leaves out, and no face was baked)
         var all = src.EnumerateMajorRecords().ToDictionary(r => r.FormKey);
         var own = mod.EnumerateMajorRecords().Select(r => r.FormKey).ToHashSet();
         for (var more = true; more;)
@@ -74,6 +75,7 @@ static class Faces
                 if (!all.TryGetValue(fk, out var r)) continue;
                 switch (r)
                 {
+                    case IRaceGetter a: mod.Races.Add(FaceOf(a)); break;
                     case IArmorGetter a: mod.Armors.Add(a.DeepCopy()); break;
                     case IArmorAddonGetter a: mod.ArmorAddons.Add(a.DeepCopy()); break;
                     case IVoiceTypeGetter a: mod.VoiceTypes.Add(a.DeepCopy()); break;
@@ -93,6 +95,14 @@ static class Faces
         return 0;
     }
 
+    /// A race as a face bake needs it: without its abilities and attacks, which name spells the copy leaves out.
+    static Race FaceOf(IRaceGetter r)
+    {
+        var o = r.DeepCopy();
+        o.ActorEffect = null; o.Attacks.Clear();
+        return o;
+    }
+
     /// facestest: a creature override (race without FaceGen Head) is left out, a person is kept, and the link check passes.
     public static int Test()
     {
@@ -105,6 +115,14 @@ static class Faces
         var creature = world.Npcs.AddNew("TestCreature"); creature.Race.SetTo(beast); creature.WornArmor.SetTo(skin);
         places.Npcs.Set((Npc)creature.DeepCopy());   // the override, as ShownNames.cs makes it
         var person = places.Npcs.AddNew("TestPerson"); person.Race.SetTo(folk);
+        // a creature's race copied into the plugin, and a person's race with an ability and an attack of its own: neither
+        // spell is in the bake's copy, and neither stops it
+        var spell = places.Spells.AddNew("TestAbility");
+        foreach (var race in new[] { places.Races.AddNew("TestCopiedCreatureRace"), folk })
+        {
+            race.ActorEffect = new() { spell };
+            race.Attacks.Add(new Attack { AttackData = new AttackData { Spell = spell.ToLink<ISpellRecordGetter>() } });
+        }
         IRaceGetter? RaceOf(FormKey k) => places.Races.TryGetValue(k, out var r) ? r : world.Races.TryGetValue(k, out var w) ? w : null;
         bool ok = IsPerson(creature, RaceOf) == false && IsPerson(person, RaceOf) == true && Copy(places, "-", RaceOf) == 0;
         var lost = places.Npcs.AddNew("TestLost"); lost.Race.SetTo(new FormKey(World, 0xFFF));

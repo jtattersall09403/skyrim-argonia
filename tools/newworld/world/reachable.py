@@ -121,36 +121,49 @@ def db_items() -> set[str]:
     return out
 
 
-def load(world: Path = WORLD, places: Path | None = PLACES) -> tuple[set[str], dict]:
-    """(the item keys appearing in the world, the COBJ winners by key) read from the built files."""
+def _part(name: str, path: str, ours: bool) -> dict:
+    """What one plugin says of the items and recipes: its placed bases, holders, recipes and keywords, by record key."""
     from tools.places.stock.records import place_key
     recs, bases, cobjs, kywd = {}, set(), {}, {}
+    extra = {"CELL", "WRLD", "REFR", "ACHR"} if ours else set()
+    for r in _read(path, ours, HOLDERS | ITEM | {"COBJ", "KYWD"} | extra).records():
+        fk = r.plugin.form_key
+        R = lambda v, fk=fk: place_key(fk(v)) if v else None
+        k = place_key(r.key)
+        if r.sig in ("REFR", "ACHR"):
+            b = r.sub("NAME")
+            if b:
+                bases.add(R(_u32(b)))
+        elif r.sig == "KYWD":
+            kywd[k] = r.edid
+        elif r.sig == "COBJ":
+            cobjs[k] = {"plugin": name, "edid": r.edid, "out": R(_u32(r.sub("CNAM"))), "bench": R(_u32(r.sub("BNAM"))),
+                        "ings": [(R(_u32(d)), struct.unpack_from("<i", d, 4)[0]) for d in r.all("CNTO")],
+                        "never": any(len(c) >= 10 and struct.unpack_from("<H", c, 8)[0] == GET_GLOBAL_VALUE
+                                     for c in r.all("CTDA")),
+                        "ours": ours}
+        elif r.sig in HOLDERS | ITEM:
+            recs[k] = _holder(r, R) if r.sig in HOLDERS else {"sig": r.sig}
+    return {"recs": recs, "bases": bases, "cobjs": cobjs, "kywd": kywd}
+
+
+def load(world: Path = WORLD, places: Path | None = PLACES) -> tuple[set[str], dict]:
+    """(the item keys appearing in the world, the COBJ winners by key) read from the built files. Each plugin's part is
+    kept by its file: an update, which writes the places plugin anew, reads that one again and none of the others."""
+    from tools.places.draft import rowcache
+    recs, bases, cobjs, kywd = {}, set(), {}, {}
     for name, path, ours in _plugins(world, places):
-        extra = {"CELL", "WRLD"} if ours else set()
-        p = _read(path, ours, HOLDERS | ITEM | {"COBJ", "KYWD"} | ({"REFR", "ACHR"} if ours else set()) | extra)
-        for r in p.records():
-            fk = r.plugin.form_key
-            R = lambda v, fk=fk: place_key(fk(v)) if v else None
-            k = place_key(r.key)
-            if r.sig in ("REFR", "ACHR"):
-                b = r.sub("NAME")
-                if b:
-                    bases.add(R(_u32(b)))
-            elif r.sig == "KYWD":
-                kywd[k] = r.edid
-            elif r.sig == "COBJ" and ours and k in cobjs:
+        part = rowcache.cached(f"item-sources/{name}", lambda name=name, path=path, ours=ours: _part(name, path, ours),
+                               args=[name, path, ours], pickled=True)
+        recs.update(part["recs"])
+        bases |= part["bases"]
+        kywd.update(part["kywd"])
+        for k, c in part["cobjs"].items():
+            if ours and k in cobjs:
                 # our override of another plugin's recipe: the winner's plugin and ingredients stay, the condition shows
-                cobjs[k]["never"] = any(len(c) >= 10 and struct.unpack_from("<H", c, 8)[0] == GET_GLOBAL_VALUE
-                                        for c in r.all("CTDA"))
-                cobjs[k]["held"] = cobjs[k]["never"]
-            elif r.sig == "COBJ":
-                cobjs[k] = {"plugin": name, "edid": r.edid, "out": R(_u32(r.sub("CNAM"))), "bench": R(_u32(r.sub("BNAM"))),
-                            "ings": [(R(_u32(d)), struct.unpack_from("<i", d, 4)[0]) for d in r.all("CNTO")],
-                            "never": any(len(c) >= 10 and struct.unpack_from("<H", c, 8)[0] == GET_GLOBAL_VALUE
-                                         for c in r.all("CTDA")),
-                            "ours": ours}
-            elif r.sig in HOLDERS | ITEM:
-                recs[k] = _holder(r, R) if r.sig in HOLDERS else {"sig": r.sig}
+                cobjs[k]["never"] = cobjs[k]["held"] = c["never"]
+            else:
+                cobjs[k] = c
     for c in cobjs.values():
         c["cookpot"] = kywd.get(c["bench"]) == COOKPOT
     return made(closure(bases | db_items(), recs), cobjs), cobjs

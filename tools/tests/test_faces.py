@@ -176,6 +176,14 @@ def test_face_bake_copy_leaves_creatures_out():
     assert r.returncode == 0 and "facestest: ok" in r.stdout, r.stdout + r.stderr
 
 
+def test_every_way_to_a_set_tries_the_bakes_copy_first():
+    """The bake runs last, on the play machine: its copy of the plugin is made dry before a set is sent, fast or full
+    (2026-12-23: a fast update sent everything, then baked no face)."""
+    root = Path(__file__).resolve().parents[2]
+    for f in ("tooling/fast_places.sh", "infra/gpu-box/places_deploy.sh"):
+        assert 'build.tool("faces", sys.argv[1], "-", str(build.WORLD_ESM))' in (root / f).read_text(), f
+
+
 def test_an_update_reads_the_people_of_the_plugin_it_bakes_not_the_trees_own(tmp_path, monkeypatch):
     # the 2026-12-11 red: the bake list came from the checked game files' plugin, take and check read the running
     # tree's own build (another plugin, other face signatures); a face baked and taken then failed the check after it

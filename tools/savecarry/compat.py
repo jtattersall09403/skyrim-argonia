@@ -28,7 +28,7 @@ LEDGERS: dict[str, list[str]] = {
     "Argonia.esp": ["plugin/questform-formids.json"],
     "ArgoniaNewWorld.esm": ["newworld/sources/world_formids.json"],
     "ArgoniaMapMarkers.esp": ["plugin/ArgoniaMapMarkers.formids.json"],
-    "ArgoniaNWPlaces.esp": ["newworld/places/*/formids*.json"],
+    "ArgoniaNWPlaces.esp": ["newworld/places/*/formids*.json", "newworld/places/copyids.json"],
     "ArgoniaScenes.esp": ["newworld/story/scenes/formids.json"],
     "ArgoniaQuests.esp": ["newworld/story/quests/formids.json"],
 }

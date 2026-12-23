@@ -40,8 +40,12 @@ STOCK = REPO / "newworld" / "sources" / "stock"
 VANILLA = ["Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm"]
 
 
-def records() -> dict:
+def _gear() -> tuple[list, list]:
+    """(every ladder item, each whose own power differs from its tier's), read from the plugins that hold them."""
+    from tools.places.draft import rowcache
     from tools.places.stock.records import Records
+    for f in (*sorted(STOCK.glob("*.json")), REPO / "mods" / "dependencies.json"):
+        rowcache.note(f)          # read once a process, so perhaps before this began
     gear = split.item_materials()["gear"]
     rec = Records.load(VANILLA + sorted({k.rsplit(":", 1)[0] for k in gear} - set(VANILLA)))
     overrides, items = [], []
@@ -57,6 +61,13 @@ def records() -> dict:
         if o:
             overrides.append({"item": k, "sig": it["sig"], "power": o["power"], "value": o["value"], "base": o["base"],
                               "was": o["was"]})
+    return items, overrides
+
+
+def records() -> dict:
+    from tools.places.draft import rowcache
+    # kept by the plugins, the lists and the code it read: every plugin write asks for it (20 s of each, 2026-12-23)
+    items, overrides = rowcache.cached("smithing-gear", _gear)
     rdoc = json.loads((STOCK / "recipes.json").read_text())
     recipes = [{"item": r["item"], "kind": r["kind"], "bench": r["station"], "perks": r["perk"],
                 "ingredients": r["ingredients"]} for r in rdoc["recipes"] if r["station"]]
