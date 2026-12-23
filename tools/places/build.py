@@ -3284,8 +3284,12 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     STEP_TIMES['travel'] = round(time.time() - t0, 1)
     notes += [f"travel: {x}" for x in waiting]
     shrines = plan_shrines(P, S, ids)  # after the navmesh: it swaps the shrine refs' bases, which the navmesh reads
+    from tools.places import kit_blocks
+    blocks, said = kit_blocks.apply(S["refs"], pdir, ids, facts["by_cell"], cell_of)   # a kit's streets, a model a block
+    notes += said
     from tools.places.own_bases import plan_own
     own = plan_own(S["refs"], ids, pid)  # our own bases (the Hist sap pool): the place's copies, the refs swapped to them
+    own += blocks
     if not plan_only:
         ids.save()  # a plan-only run never writes form ids: it may run beside a build
     plan = {

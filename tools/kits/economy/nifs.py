@@ -1,0 +1,84 @@
+"""The game models of a kit's street blocks: each block one drawn model without collision, each piece in it its own
+collision alone. Written by join.cpp, which reads every file back."""
+from __future__ import annotations
+
+import hashlib
+import os
+import struct
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+TOOLS = Path.home() / ".argonia" / "tools"
+UNITS = 70.0
+
+
+def writer() -> Path:
+    """The compiled writer, made once a version of join.cpp. NIFLY gives nifly's folder (built there by its own script)."""
+    src = HERE / "join.cpp"
+    nifly = Path(os.environ.get("NIFLY", TOOLS / "nifly"))
+    out = TOOLS / "kit-economy" / f"join-{hashlib.sha1(src.read_bytes()).hexdigest()[:10]}"
+    if not out.exists():
+        lib = nifly / "build" / "libnifly.a"
+        if not lib.exists():
+            raise SystemExit(f"nifly is not built in {nifly}: the kit repository's targets/skyrim-se/compile.sh builds it")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_suffix(".tmp")
+        subprocess.run(["g++", "-std=c++17", "-O1", f"-I{nifly}/include", f"-I{nifly}/external", str(src), str(lib),
+                        "-o", str(tmp)], check=True)
+        tmp.rename(out)
+    return out
+
+
+def _text(t) -> bytes:
+    b = str(t).encode()
+    return struct.pack("<I", len(b)) + b
+
+
+def split(P, U, N, I):
+    """A shape in pieces the format can hold: at most 65,535 corners and triangles each."""
+    a = 0
+    while a < len(I):
+        b = min(a + 65000, len(I))
+        while len(np.unique(I[a:b])) > 65535:
+            b = a + (b - a) // 2
+        v, t = np.unique(I[a:b], return_inverse=True)
+        yield P[v], U[v], N[v], t.reshape(-1, 3)
+        a = b
+
+
+def _model(q: dict) -> bytes:
+    """q: path, name, far, groups [(donor nif, donor shape, P metres, UV, N, I)]"""
+    parts = []
+    for donor, at, P, U, N, I in q["groups"]:
+        for p, u, n, i in split(P, U, N, I):
+            parts.append(_text(donor) + struct.pack("<III", at, len(p), len(i)) + (p * UNITS).astype("<f4").tobytes()
+                         + u.astype("<f4").tobytes() + n.astype("<f4").tobytes() + i.astype("<u2").tobytes())
+    return _text(q["path"]) + _text(q["name"]) + struct.pack("<II", bool(q.get("far")), len(parts)) + b"".join(parts)
+
+
+def _run(how: str, models: list[bytes], jobs: int) -> None:
+    exe = writer()
+
+    def one(part):
+        p = subprocess.run([str(exe), how], input=struct.pack("<I", len(part)) + b"".join(part), capture_output=True)
+        if p.returncode:
+            raise RuntimeError(f"join {how}: {p.stderr.decode().strip()}")
+    with ThreadPoolExecutor(jobs) as pool:
+        list(pool.map(one, [models[i::jobs] for i in range(min(jobs, len(models)))]))
+
+
+def write_blocks(models: list[dict], jobs: int = 3) -> None:
+    for q in models:
+        Path(q["path"]).parent.mkdir(parents=True, exist_ok=True)
+    _run("join", [_model(q) for q in models], jobs)
+
+
+def write_solids(pairs: list[tuple[Path, Path]], jobs: int = 3) -> None:
+    """(a piece's model, where its collision alone is written)"""
+    for _, out in pairs:
+        out.parent.mkdir(parents=True, exist_ok=True)
+    _run("solid", [_text(a) + _text(b) for a, b in pairs], jobs)
