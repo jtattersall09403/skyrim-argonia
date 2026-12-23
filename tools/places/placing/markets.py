@@ -3,6 +3,8 @@ stands behind, beside and before it, what lies on it, how near the next one is a
 Real triangles throughout; numbers only are written (decision 0003).
 
     <kit python> -m tools.places.placing.markets [--out newworld/sources/life/skyrim_markets.json]
+    <kit python> -m tools.places.placing.markets --fronts     what stands before each house door of those cities, into
+                                                              newworld/sources/life/skyrim_fronts.json
 """
 from __future__ import annotations
 
@@ -25,6 +27,7 @@ WORLDS = {"WhiterunWorld": "Whiterun", "RiftenWorld": "Riften", "WindhelmWorld":
           "MarkarthWorld": "Markarth"}
 STALL = re.compile(r"/(wrmarketstand0\d|rtmarketstall0\d|tg00brynjolfstall|whmarketstall0\d|smarketstall0\d|mrkmarketstall0\d)\.nif$", re.I)
 NO_BODY = re.compile(r"marker|^fx|light$|glow|trigger|portal|roombound|sound", re.I)
+NOT_LIFE = re.compile(r"^CW\d|Idle|^DB05|critter|attacker|defender|^(Restore|Fortify)|Arrow$|^Sign|Banner|PullChain", re.I)     # the war's and quests' own, and what a house is built with
 
 
 def _subs(b: bytes):
@@ -43,7 +46,7 @@ def _subs(b: bytes):
 
 
 def worlds(blob: bytes) -> dict:
-    """{city: [(base form id, pos, rot, scale)]} of every reference placed in the walled cities' own worldspaces."""
+    """{city: [(base form id, pos, rot, scale, leads inside)]} of every reference placed in the walled cities' own worldspaces."""
     out: dict = {}
 
     def body(at: int):
@@ -65,16 +68,19 @@ def worlds(blob: bytes) -> dict:
                 city = WORLDS.get(name)
             elif sig == b"REFR" and city and not struct.unpack_from("<I", blob, a + 8)[0] & 0x820:     # deleted, or disabled at the start
                 base = pose = None
+                leads = False
                 scale = 1.0
                 for s, v in _subs(body(a)):
                     if s == b"NAME":
                         base = struct.unpack("<I", v)[0]
                     elif s == b"XSCL":
                         scale = struct.unpack("<f", v)[0]
+                    elif s == b"XTEL":
+                        leads = True
                     elif s == b"DATA":
                         pose = struct.unpack("<6f", v)
                 if base and pose:
-                    out.setdefault(city, []).append((f"Skyrim.esm:{base & 0xFFFFFF:06X}", pose[:3], pose[3:], scale))
+                    out.setdefault(city, []).append((f"Skyrim.esm:{base & 0xFFFFFF:06X}", pose[:3], pose[3:], scale, leads))
             a += 24 + size
     walk(0, len(blob), None)
     return out
@@ -92,7 +98,7 @@ def measure() -> dict:
         near = [r for r in refs if STALL.search("/" + str((cat.get(r[0]) or {}).get("model") or ""))]
         spots = np.array([r[1] for r in near]) if near else np.zeros((0, 3))
         things = []
-        for base, pos, rot, scale in refs:
+        for base, pos, rot, scale, _leads in refs:
             b = cat.get(base) or {}
             if not b.get("model") or NO_BODY.search(str(b.get("edid"))) or not len(spots) \
                     or np.linalg.norm(spots - pos, axis=1).min() > 40 * UNITS:
@@ -154,6 +160,54 @@ def measure() -> dict:
     return dict(source="Skyrim.esm", unit="metres", stalls=rows)
 
 
+FRONT = 5.0            # metres either way of a door: ten metres of its house's front
+STANDS = {"clutter", "container", "furniture", "activator", "plant", "static", "misc"}
+
+
+def fronts() -> dict:
+    """What stands within FRONT of every door that leads inside: on the ground, or hung or fixed on the wall, each by its
+    own real triangles' lowest point against the door's foot. A tree, a wall or a piece longer than 3 m is no thing."""
+    from tools.places import xform
+    from tools.places.draft_bundle import catalogue
+    from tools.places.look import outline
+    cat = catalogue()
+    rows = []
+    for city, refs in worlds(ESM.read_bytes()).items():
+        doors = [r for r in refs if r[4]]
+        spots = np.array([r[1] for r in doors])
+        things = []
+        for base, pos, rot, scale, _leads in refs:
+            b = cat.get(base) or {}
+            if b.get("kind") not in STANDS or NO_BODY.search(str(b.get("edid"))) or NOT_LIFE.search(str(b.get("edid"))) or np.linalg.norm(spots - pos, axis=1).min() > 8 * UNITS:
+                continue
+            t = outline.model_tris(b.get("model"))
+            if t is None or not len(t):
+                continue
+            M = np.asarray(xform.matrix(list(pos), list(rot), scale), float)
+            w = (np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / UNITS
+            size = np.ptp(w, axis=0)
+            if 0.1 < size.max() < 3.0:
+                things.append((re.sub(r"\d+$", "", str(b.get("edid"))), b["kind"], (w.min(0) + w.max(0)) / 2, float(w[:, 2].min()), float(size.max())))
+        for d in doors:
+            at = np.array(d[1]) / UNITS
+            on, up = Counter(), Counter()
+            for name, kind, c, low, _size in things:
+                if np.linalg.norm(c[:2] - at[:2]) > FRONT or abs(low - at[2]) > 3.0:
+                    continue
+                (on if low - at[2] < 0.45 else up)[name] += 1
+            rows.append(dict(city=city, door=str((cat.get(d[0]) or {}).get("edid")), at=[round(float(v), 1) for v in at], ground=sum(on.values()), wall=sum(up.values()),
+                             what=dict(on.most_common(12)), high=dict(up.most_common(8))))
+    return dict(source="Skyrim.esm", unit="things within 5 m of a door that leads inside", doors=rows)
+
+
+def fronts_said(d: dict) -> dict:
+    out = {}
+    for city in sorted({r["city"] for r in d["doors"]}):
+        v = [r for r in d["doors"] if r["city"] == city]
+        out[city] = dict(doors=len(v), **{k: dict(zip(("low", "middle", "high"), (round(float(np.percentile([r[k] for r in v], q)), 1) for q in (25, 50, 75)))) for k in ("ground", "wall")})
+    return out
+
+
 def said(d: dict) -> dict:
     """The figures a rule can be made of: the middle of every stall's, and the tenth and ninetieth part."""
     rows = d["stalls"]
@@ -173,7 +227,14 @@ def said(d: dict) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--fronts", action="store_true")
     a = ap.parse_args()
+    if a.fronts:
+        got = fronts()
+        got["said"] = fronts_said(got)
+        OUT.with_name("skyrim_fronts.json").write_text(json.dumps(got, indent=1) + "\n")
+        print(json.dumps(got["said"], indent=1))
+        raise SystemExit
     got = measure()
     got["said"] = said(got)
     Path(a.out).write_text(json.dumps(got, indent=1) + "\n")

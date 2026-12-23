@@ -1,0 +1,2407 @@
+{
+ "source": "Skyrim.esm",
+ "unit": "things within 5 m of a door that leads inside",
+ "doors": [
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1956.9,
+    500.5,
+    -175.9
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 1,
+    "CommonBench": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHmetalarchdoor",
+   "at": [
+    1929.9,
+    524.4,
+    -173.8
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHmetalarchdoor",
+   "at": [
+    1926.4,
+    524.5,
+    -173.8
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHcastledoorentrance",
+   "at": [
+    1924.8,
+    611.1,
+    -167.2
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "PracticeDummy": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHcastledoorentrance",
+   "at": [
+    1929.1,
+    610.8,
+    -167.3
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoorFrontGate",
+   "at": [
+    1975.0,
+    536.2,
+    -181.3
+   ],
+   "ground": 0,
+   "wall": 2,
+   "what": {},
+   "high": {
+    "TorchPermanantOn": 2
+   }
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1888.7,
+    518.4,
+    -174.2
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1871.4,
+    525.0,
+    -175.4
+   ],
+   "ground": 3,
+   "wall": 6,
+   "what": {
+    "MiscSackLargeFlat": 1,
+    "FoodMead": 1,
+    "Bucket02a": 1
+   },
+   "high": {
+    "FoodHorkerMeat": 2,
+    "FoodMead": 1,
+    "BasicTankard": 1,
+    "FoodBeef": 1,
+    "FoodDogMeat": 1
+   }
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoorFrontGate",
+   "at": [
+    1928.7,
+    495.3,
+    -177.8
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "PrisonMarker",
+   "at": [
+    1933.3,
+    582.7,
+    -169.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1864.5,
+    594.6,
+    -169.5
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHgrayquarterdoor01",
+   "at": [
+    1981.0,
+    572.8,
+    -185.3
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "TorchPermanantOn": 1,
+    "FirewoodPileLarge01_LightSN": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHgrayquarterdoor01",
+   "at": [
+    1990.8,
+    561.1,
+    -188.9
+   ],
+   "ground": 3,
+   "wall": 0,
+   "what": {
+    "TorchPermanantOn": 2,
+    "FirewoodPileLarge01_LightSN": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHgrayquarterdoor01",
+   "at": [
+    2008.0,
+    551.9,
+    -183.8
+   ],
+   "ground": 4,
+   "wall": 0,
+   "what": {
+    "TorchPermanantOn": 2,
+    "BarrelFood": 1,
+    "TGCacheBarrel": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1951.7,
+    502.3,
+    -175.4
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1949.5,
+    546.8,
+    -172.9
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHmetalarchdoor",
+   "at": [
+    1913.0,
+    553.1,
+    -173.0
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1924.1,
+    531.3,
+    -172.9
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1949.7,
+    517.8,
+    -174.3
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHmetalarchdoor",
+   "at": [
+    1878.7,
+    549.4,
+    -178.9
+   ],
+   "ground": 3,
+   "wall": 0,
+   "what": {
+    "TorchPermanantOn": 2,
+    "BarrelFood": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1968.3,
+    511.4,
+    -175.4
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "CommonBench": 1,
+    "ChoppingBlock": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1882.6,
+    565.2,
+    -172.4
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1864.2,
+    564.7,
+    -173.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHDoor01",
+   "at": [
+    1881.6,
+    589.2,
+    -169.6
+   ],
+   "ground": 3,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 3
+   },
+   "high": {}
+  },
+  {
+   "city": "Windhelm",
+   "door": "WHgrayquarterdoor01",
+   "at": [
+    2005.7,
+    569.2,
+    -185.8
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "TorchPermanantOn": 2
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01MinUseDoor",
+   "at": [
+    2505.5,
+    -1414.1,
+    160.1
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "FirewoodPileLarge": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01MinUseDoor",
+   "at": [
+    2496.4,
+    -1371.6,
+    163.2
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2495.4,
+    -1401.6,
+    163.2
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2484.5,
+    -1440.9,
+    167.6
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2477.1,
+    -1441.4,
+    175.3
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2469.7,
+    -1441.1,
+    163.2
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01MinUseDoor",
+   "at": [
+    2487.3,
+    -1322.7,
+    159.1
+   ],
+   "ground": 0,
+   "wall": 1,
+   "what": {},
+   "high": {
+    "TorchPermanantOn": 1
+   }
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenHonorhalIMinUseDoor",
+   "at": [
+    2453.5,
+    -1417.1,
+    159.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2464.6,
+    -1393.4,
+    159.1
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01MinUseDoor",
+   "at": [
+    2515.3,
+    -1369.3,
+    166.9
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01MinUseDoor",
+   "at": [
+    2514.6,
+    -1364.1,
+    159.1
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 1,
+    "FirewoodPileLarge": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenRWDoorLoad01",
+   "at": [
+    2468.6,
+    -1388.0,
+    152.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2492.1,
+    -1452.4,
+    164.3
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "CombatDummy": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2476.0,
+    -1360.3,
+    159.1
+   ],
+   "ground": 1,
+   "wall": 1,
+   "what": {
+    "CommonBench": 1
+   },
+   "high": {
+    "CandleLanternwithCandle": 1
+   }
+  },
+  {
+   "city": "Riften",
+   "door": "PrisonMarker",
+   "at": [
+    2469.7,
+    -1436.4,
+    165.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenRWPortholeDoor01MinUse",
+   "at": [
+    2526.4,
+    -1391.6,
+    156.4
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "CandleLanternwithCandle": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenRWDoorLoad01",
+   "at": [
+    2463.1,
+    -1358.2,
+    152.7
+   ],
+   "ground": 0,
+   "wall": 2,
+   "what": {},
+   "high": {
+    "CandleLanternwithCandle": 2
+   }
+  },
+  {
+   "city": "Riften",
+   "door": "RTMainGate01MinUse",
+   "at": [
+    2460.4,
+    -1433.9,
+    159.1
+   ],
+   "ground": 0,
+   "wall": 1,
+   "what": {},
+   "high": {
+    "TorchPermanantOn": 1
+   }
+  },
+  {
+   "city": "Riften",
+   "door": "RTMainGate01",
+   "at": [
+    2490.1,
+    -1321.2,
+    159.1
+   ],
+   "ground": 0,
+   "wall": 2,
+   "what": {},
+   "high": {
+    "TorchPermanantOn": 2
+   }
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenKeepDoor01",
+   "at": [
+    2477.1,
+    -1432.5,
+    164.3
+   ],
+   "ground": 0,
+   "wall": 2,
+   "what": {},
+   "high": {
+    "TorchPermanantOn": 2
+   }
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2499.5,
+    -1331.2,
+    159.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2497.6,
+    -1338.1,
+    159.1
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "Basket": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2496.6,
+    -1355.0,
+    159.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01MinUseDoor",
+   "at": [
+    2496.2,
+    -1366.1,
+    159.1
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "CommonBench": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2497.3,
+    -1403.4,
+    159.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2521.6,
+    -1392.5,
+    158.3
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "CandleLanternwithCandle": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2519.7,
+    -1386.0,
+    162.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2460.9,
+    -1411.6,
+    159.1
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "Bucket": 1,
+    "Broom": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2470.4,
+    -1372.3,
+    159.1
+   ],
+   "ground": 3,
+   "wall": 6,
+   "what": {
+    "FoodGoatMeat": 1,
+    "ChoppingBlockBloody": 1,
+    "BarrelMeat": 1
+   },
+   "high": {
+    "FoodCarrot": 2,
+    "BasicTankard": 1,
+    "FoodWineBottle": 1,
+    "FoodCabbage": 1,
+    "FoodGourd": 1
+   }
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2477.8,
+    -1339.4,
+    159.1
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2462.7,
+    -1344.0,
+    159.1
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "Bucket": 1,
+    "BarrelFood": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2459.0,
+    -1372.1,
+    159.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2460.8,
+    -1364.1,
+    159.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenDoorLoad01",
+   "at": [
+    2452.9,
+    -1382.3,
+    159.1
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "WoodPile": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenRWDoorLoad01",
+   "at": [
+    2470.4,
+    -1342.6,
+    152.8
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 2
+   },
+   "high": {}
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenRWDoorLoad01",
+   "at": [
+    2501.7,
+    -1381.1,
+    152.8
+   ],
+   "ground": 2,
+   "wall": 1,
+   "what": {
+    "CrateSmall": 1,
+    "BarrelIngredientCommon": 1
+   },
+   "high": {
+    "TorchPermanantOn": 1
+   }
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenRWDoorLoad01",
+   "at": [
+    2501.7,
+    -1390.9,
+    152.8
+   ],
+   "ground": 2,
+   "wall": 2,
+   "what": {
+    "CrateSmall": 1,
+    "BarrelMeat": 1
+   },
+   "high": {
+    "CrateSmall": 1,
+    "TorchPermanantOn": 1
+   }
+  },
+  {
+   "city": "Riften",
+   "door": "RiftenRWDoorLoad01",
+   "at": [
+    2473.8,
+    -1411.2,
+    152.8
+   ],
+   "ground": 0,
+   "wall": 1,
+   "what": {},
+   "high": {
+    "CandleLanternwithCandle": 1
+   }
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2512.2,
+    68.0,
+    -39.0
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "MrkDoor01",
+   "at": [
+    -2530.0,
+    92.9,
+    -38.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2499.5,
+    107.0,
+    -27.0
+   ],
+   "ground": 4,
+   "wall": 0,
+   "what": {
+    "Bucket": 1,
+    "BasketClosed": 1,
+    "Basket": 1,
+    "DweClutterIncenseBrnr": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2509.7,
+    100.6,
+    -27.3
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2513.9,
+    93.4,
+    -39.2
+   ],
+   "ground": 0,
+   "wall": 2,
+   "what": {},
+   "high": {
+    "DweClutterBowlShape": 2
+   }
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2556.1,
+    48.3,
+    -9.0
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "DweClutterIncenseBrnr": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorLarge01Load",
+   "at": [
+    -2549.0,
+    27.3,
+    -2.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "AutoLoadDoor01",
+   "at": [
+    -2485.7,
+    -5.4,
+    -55.2
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "PrisonMarker",
+   "at": [
+    -2492.0,
+    22.4,
+    -50.7
+   ],
+   "ground": 2,
+   "wall": 1,
+   "what": {
+    "Shovel": 1,
+    "HandCart01Wheel": 1
+   },
+   "high": {
+    "Bucket": 1
+   }
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorLarge01Load",
+   "at": [
+    -2537.8,
+    7.5,
+    -31.4
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "DweClutterIncenseBrnr": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2510.1,
+    88.2,
+    -45.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorLarge01Load",
+   "at": [
+    -2475.1,
+    77.8,
+    -47.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2539.7,
+    22.6,
+    -32.8
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2496.3,
+    53.2,
+    -56.9
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2518.2,
+    12.7,
+    -42.9
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorLarge01Load",
+   "at": [
+    -2559.2,
+    46.9,
+    -31.0
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2499.0,
+    91.9,
+    -39.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2495.5,
+    87.3,
+    -46.9
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "Bucket": 1,
+    "ChoppingBlock": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2473.7,
+    24.2,
+    -49.3
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorSmall01Load",
+   "at": [
+    -2490.9,
+    64.2,
+    -24.0
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "DweClutterIncenseBrnr": 2
+   },
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "DweDoorLarge01Load",
+   "at": [
+    -2525.9,
+    64.3,
+    -24.9
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Markarth",
+   "door": "MrkDoor01",
+   "at": [
+    -2494.3,
+    69.9,
+    -46.4
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    303.3,
+    -32.3,
+    -38.0
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01MinUse",
+   "at": [
+    410.5,
+    30.2,
+    11.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    307.9,
+    -43.5,
+    -37.9
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    297.7,
+    -124.7,
+    -50.3
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "FirewoodPileLarge": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRShackDoor01",
+   "at": [
+    428.8,
+    26.8,
+    -19.5
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    332.6,
+    -48.1,
+    -41.6
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    327.5,
+    -68.9,
+    -41.8
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    402.2,
+    -60.4,
+    -35.7
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "CommonBench": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    402.2,
+    -57.1,
+    -35.7
+   ],
+   "ground": 7,
+   "wall": 0,
+   "what": {
+    "FoodBread01A": 2,
+    "FoodBread01B": 1,
+    "GlazedBowl": 1,
+    "GlazedGoblet": 1,
+    "CommonTableRound": 1,
+    "CommonChair02F": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    392.7,
+    -59.8,
+    -35.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRShackDoor01",
+   "at": [
+    386.9,
+    -86.7,
+    -41.9
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRShackDoor01",
+   "at": [
+    306.9,
+    -65.1,
+    -40.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRShackDoor01",
+   "at": [
+    290.4,
+    -98.4,
+    -50.5
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    317.1,
+    -96.1,
+    -46.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    339.8,
+    -124.7,
+    -47.4
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "FirewoodPileLarge": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    360.3,
+    -128.1,
+    -47.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01MinUse",
+   "at": [
+    370.3,
+    -98.0,
+    -45.6
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "PrisonMarker",
+   "at": [
+    386.4,
+    10.7,
+    -27.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    297.3,
+    -115.9,
+    -50.3
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "WoodPile": 1,
+    "CraftingBlacksmithArmorWorkbench": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDoorMainGate01",
+   "at": [
+    276.7,
+    -106.2,
+    -50.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRCastleDoor01",
+   "at": [
+    389.2,
+    9.0,
+    -22.2
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    392.7,
+    -57.7,
+    -35.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRSkyForge01Door01",
+   "at": [
+    403.7,
+    -35.0,
+    -36.6
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    345.1,
+    -48.1,
+    -41.6
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    339.2,
+    -64.7,
+    -41.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRShackDoor01",
+   "at": [
+    354.1,
+    -139.7,
+    -47.1
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 1,
+    "FirewoodPileMedium": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRShackDoor01",
+   "at": [
+    366.2,
+    -69.5,
+    -41.8
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    297.0,
+    -63.9,
+    -41.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    324.9,
+    -27.9,
+    -42.2
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRShackDoor01",
+   "at": [
+    313.1,
+    -113.4,
+    -49.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRShackDoor01",
+   "at": [
+    316.8,
+    -133.7,
+    -50.5
+   ],
+   "ground": 3,
+   "wall": 0,
+   "what": {
+    "CommonBench": 1,
+    "BarrelFood": 1,
+    "FirewoodPileLarge": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    310.2,
+    -96.3,
+    -46.7
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "BarrelFood": 2
+   },
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRShackDoor01",
+   "at": [
+    336.5,
+    -99.9,
+    -44.3
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    345.8,
+    -117.3,
+    -47.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    367.5,
+    -109.0,
+    -45.6
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRDragonDoor01",
+   "at": [
+    356.3,
+    -120.1,
+    -47.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Whiterun",
+   "door": "WRShackDoor01",
+   "at": [
+    313.3,
+    -56.0,
+    -40.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SDoorFrontGate",
+   "at": [
+    -935.4,
+    1493.2,
+    -117.8
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SMdDoorHoleCei01",
+   "at": [
+    -916.3,
+    1528.3,
+    -113.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor03",
+   "at": [
+    -776.8,
+    1462.8,
+    -129.1
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "Barrel02Static": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor03",
+   "at": [
+    -845.6,
+    1585.6,
+    -109.3
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor03",
+   "at": [
+    -848.5,
+    1582.5,
+    -113.4
+   ],
+   "ground": 3,
+   "wall": 14,
+   "what": {
+    "NobleTableThin": 2,
+    "NobleBench02Front": 1
+   },
+   "high": {
+    "FoodTomato": 3,
+    "FoodMead": 2,
+    "FoodBread01A": 2,
+    "FoodCheeseWedge": 2,
+    "FoodWineBottle": 1,
+    "FoodWineAlto": 1,
+    "SilverPlatter": 1,
+    "TorchPermanentOff": 1
+   }
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor02",
+   "at": [
+    -808.2,
+    1485.3,
+    -126.3
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -846.6,
+    1562.4,
+    -111.5
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -829.7,
+    1578.4,
+    -100.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -853.0,
+    1566.4,
+    -106.5
+   ],
+   "ground": 6,
+   "wall": 0,
+   "what": {
+    "SBigPlanter": 2,
+    "TorchPermanentOff": 2,
+    "TorchPermanantOn": 2
+   },
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -866.3,
+    1578.3,
+    -102.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -898.2,
+    1544.2,
+    -101.0
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SJailDoor02Load",
+   "at": [
+    -884.2,
+    1552.1,
+    -113.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01MinUse",
+   "at": [
+    -861.6,
+    1527.8,
+    -97.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor03",
+   "at": [
+    -770.2,
+    1487.9,
+    -129.0
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SMdDoorHoleCei01",
+   "at": [
+    -915.3,
+    1527.5,
+    -113.7
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -781.4,
+    1467.8,
+    -123.0
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor03",
+   "at": [
+    -755.8,
+    1476.7,
+    -129.3
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor03",
+   "at": [
+    -796.9,
+    1506.8,
+    -125.0
+   ],
+   "ground": 0,
+   "wall": 2,
+   "what": {},
+   "high": {
+    "TorchPermanentOff": 1,
+    "TorchPermanent": 1
+   }
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor03",
+   "at": [
+    -815.2,
+    1534.8,
+    -122.9
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "AutoLoadDoorMinUse01",
+   "at": [
+    -860.8,
+    1485.5,
+    -128.0
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "PrisonMarker",
+   "at": [
+    -883.0,
+    1549.9,
+    -112.5
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -812.0,
+    1532.0,
+    -117.0
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -789.9,
+    1513.4,
+    -118.4
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "CrateSmall04Weathered": 1,
+    "Kettle": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -722.4,
+    1427.6,
+    -121.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor02",
+   "at": [
+    -799.0,
+    1490.2,
+    -123.5
+   ],
+   "ground": 3,
+   "wall": 1,
+   "what": {
+    "Basket": 2,
+    "Barrel02Static": 1
+   },
+   "high": {
+    "CandleLanternwithCandle": 1
+   }
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor02",
+   "at": [
+    -809.6,
+    1502.9,
+    -121.5
+   ],
+   "ground": 0,
+   "wall": 1,
+   "what": {},
+   "high": {
+    "CandleLanternwithCandle": 1
+   }
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseIntDoor02Load",
+   "at": [
+    -803.1,
+    1499.0,
+    -120.3
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -825.9,
+    1503.1,
+    -120.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -779.1,
+    1472.9,
+    -126.6
+   ],
+   "ground": 5,
+   "wall": 1,
+   "what": {
+    "BarrelFood": 5
+   },
+   "high": {
+    "CandleLanternwithCandle": 1
+   }
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -761.6,
+    1477.0,
+    -124.5
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -778.0,
+    1495.7,
+    -121.1
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -794.9,
+    1515.0,
+    -118.4
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -803.7,
+    1523.7,
+    -117.0
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SLGDoor01",
+   "at": [
+    -838.0,
+    1581.4,
+    -110.6
+   ],
+   "ground": 2,
+   "wall": 0,
+   "what": {
+    "SBigPlanter": 2
+   },
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SLGDoor01",
+   "at": [
+    -861.6,
+    1541.9,
+    -110.6
+   ],
+   "ground": 0,
+   "wall": 0,
+   "what": {},
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -881.9,
+    1530.4,
+    -111.2
+   ],
+   "ground": 11,
+   "wall": 0,
+   "what": {
+    "FoodCabbage": 7,
+    "FoodPotato": 2,
+    "HandCart": 1,
+    "FoodGourd": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -891.7,
+    1538.2,
+    -111.4
+   ],
+   "ground": 4,
+   "wall": 0,
+   "what": {
+    "MiscSackLargeFlat": 3,
+    "BarrelFood": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -898.4,
+    1507.8,
+    -118.0
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "FirewoodPileLarge": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -911.1,
+    1494.3,
+    -118.2
+   ],
+   "ground": 1,
+   "wall": 0,
+   "what": {
+    "WoodPile": 1
+   },
+   "high": {}
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -922.5,
+    1508.4,
+    -117.9
+   ],
+   "ground": 3,
+   "wall": 1,
+   "what": {
+    "BarrelFood": 2,
+    "Kettle": 1
+   },
+   "high": {
+    "CandleLanternwithCandle": 1
+   }
+  },
+  {
+   "city": "Solitude",
+   "door": "SHouseDoor01",
+   "at": [
+    -905.8,
+    1520.9,
+    -118.3
+   ],
+   "ground": 8,
+   "wall": 0,
+   "what": {
+    "MiscSackLargeFlat": 3,
+    "CrateSmall03Weathered": 2,
+    "FirewoodPileLarge": 1,
+    "HandCart": 1,
+    "BarrelFood": 1
+   },
+   "high": {}
+  }
+ ],
+ "said": {
+  "Markarth": {
+   "doors": 22,
+   "ground": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 1.0
+   },
+   "wall": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 0.0
+   }
+  },
+  "Riften": {
+   "doors": 38,
+   "ground": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 1.0
+   },
+   "wall": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 0.8
+   }
+  },
+  "Solitude": {
+   "doors": 41,
+   "ground": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 1.0
+   },
+   "wall": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 0.0
+   }
+  },
+  "Whiterun": {
+   "doors": 37,
+   "ground": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 0.0
+   },
+   "wall": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 0.0
+   }
+  },
+  "Windhelm": {
+   "doors": 25,
+   "ground": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 2.0
+   },
+   "wall": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 0.0
+   }
+  }
+ }
+}

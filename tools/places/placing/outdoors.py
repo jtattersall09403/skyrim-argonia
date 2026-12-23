@@ -312,7 +312,7 @@ def outline_of(row: dict, zones: dict):
     if not parts:
         raise SystemExit(f"outdoors: the space '{row.get('space')}' names no zone")
     g = sh.union_all(parts).buffer(0.4).buffer(-0.4)
-    for gap in (1.0, 2.0, 3.0):          # the two sides of a lane with its way between them are one space
+    for gap in (1.0, 2.0, 3.0, 4.5):      # the two sides of a lane or a street with its way between them are one space
         if g.geom_type != "Polygon" and not row.get("apart"):
             g = g.buffer(gap, join_style="mitre").buffer(-gap, join_style="mitre")
     return g if g.geom_type == "Polygon" else max(g.geoms, key=lambda q: q.area) if not row.get("apart") else g
@@ -340,7 +340,11 @@ def homes_in(row: dict, place: str, site: dict) -> list:
     area = outline_of(row, zones).buffer(3.2)
     z = [zones[n]["centre"][2] for n in row.get("zones") or []]
     out = [(r, p, (np.array(p) - p0) / UNITS) for r, p in fronts.doors_of(place, work)]
-    return [(r, p) for r, p, q in out if area.contains(sh.Point(q[:2])) and r not in (row.get("not_fronts") or [])
+    ground = {n: sh.geometry.shape(v["geometry"]) for n, v in zones.items()}
+
+    def its(q):        # a house at the meeting of two spaces is dressed once, with the one its door is nearest to
+        return min(ground, key=lambda n: (round(ground[n].distance(sh.Point(q[:2])), 2), n)) in (row.get("zones") or [])
+    return [(r, p) for r, p, q in out if area.contains(sh.Point(q[:2])) and r not in (row.get("not_fronts") or []) and its(q)
             and (not z or min(abs(q[2] - v) for v in z) < 2.5)]
 
 
@@ -360,7 +364,7 @@ def with_frames(lay: dict, place: str) -> tuple[dict, dict]:
     draft = draft_of(place)
     asked = {t.get("fills") for t in lay.get("things") or [] if isinstance(t, dict)}
     if not draft:
-        return lay, {}
+        return _standing(lay, place, asked)
     site = draft.site(draft.rows(lay.get("zones") or []), (0.0, 0.0), 0.0)
     built = {r["role"]: r for r, _ in site.reserves() if r["built"] and r["role"] in asked}
     found: dict = {k: [] for k in built}
@@ -382,6 +386,24 @@ def with_frames(lay: dict, place: str) -> tuple[dict, dict]:
         role = t.get("fills") if isinstance(t, dict) else None
         things.append(dict(t, base=f"built:{role}", built=True) if role in built else t)
     return dict(lay, things=things), shapes
+
+
+def _standing(lay: dict, place: str, asked: set) -> tuple[dict, dict]:
+    """The same for a city taken in: `standing` says which placed piece each such stall is ({role: ref id})."""
+    from tools.places.look import outline
+    from tools.places.look.scene import Scene as Look
+    want = {k: v for k, v in (lay.get("standing") or {}).items() if k in asked}
+    if not want:
+        return lay, {}
+    sc = Look(place, None, space="exterior")
+    by = {p["id"]: p for p in [*sc.pieces, *sc.world]}
+    shapes = {}
+    for role, i in want.items():
+        if i not in by:
+            raise SystemExit(f"outdoors: '{role}' of '{lay.get('space')}' is said to be {i}, and nothing of that id stands there")
+        shapes[(f"built:{role}", None)] = Body.measure(role, np.asarray(outline.model_tris(by[i]["model"]), float).reshape(-1, 3, 3) / UNITS)
+    return dict(lay, things=[dict(t, base=f"built:{t['fills']}", built=True) if isinstance(t, dict) and t.get("fills") in want else t
+                             for t in lay.get("things") or []]), shapes
 
 
 def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
@@ -511,6 +533,19 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         if r.get("built") and r["role"] in asked:       # a stall that stands is a thing of its own here, no part of the paving under it
             mine, _ = drafted.frame_of(fabric, reserves[-1])
             fabric, own = fabric[~mine], own[~mine]
+    for role, i in (row.get("standing") or {}).items():      # one of the kit's own stalls: a thing here, no part of the paving
+        q = next((q for q in [*sc.pieces, *sc.world] if q["id"] == i), None)
+        if q is None:
+            raise SystemExit(f"outdoors: '{role}' is said to be {i}, and nothing of that id stands in {place}")
+        M = np.asarray(q["m"], float)
+        x, y, z = (M[:3, 3] - origin) / UNITS
+        a = math.atan2(M[1, 0], M[0, 0])
+        reserves.append(dict(role=role, position=[float(x), float(y), float(z), a], extent=[3.0, 1.3, 2.0], built=True, trade=None,
+                             access=[float(x) - 1.2 * math.sin(a), float(y) + 1.2 * math.cos(a), float(z), 0.0]))
+        near_ = np.linalg.norm(fabric.mean(1)[:, :2] - [x, y], axis=1) < 2.5
+        mine = near_ & (np.asarray([n == stem(q) for n in owners])[own])
+        fabric, own = fabric[~mine], own[~mine]
+        pieces = [k for k in pieces if k.id != i]
     out = Scene(place, str(row.get("space") or "exterior"), fabric, None, own, owners, pieces, {},
                 programme=dict(reserves=reserves, uses=list(row.get("uses") or [])), work=work, origin=origin,
                 unread=unread, doors=[])

@@ -1,0 +1,782 @@
+{
+ "defaults": {
+  "palette": "imperial street",
+  "fronts": true
+ },
+ "spaces": [
+  {
+   "space": "fish court",
+   "zones": [
+    "Fish court"
+   ],
+   "palette": "imperial quay",
+   "household": {
+    "seed": "the fish court"
+   },
+   "why": "the landings' fish court: two licensed stalls that sell what comes up from the quay (place record, gives 21 and 22)",
+   "looks_to": "street",
+   "ground": "the yard about it",
+   "things": [
+    {
+     "set": "fish stall",
+     "id": "smoker",
+     "holder": "gideon.Z6PEPKXD510V8SKSGFF6T0NT8F",
+     "fills": "fish stall",
+     "cast": {
+      "market stall": "ware:MarketStallOchre"
+     }
+    },
+    {
+     "set": "fish stall",
+     "id": "eels",
+     "holder": "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3",
+     "fills": "fish stall 2",
+     "cast": {
+      "market stall": "ware:MarketStallRed"
+     }
+    },
+    {
+     "set": "gutting table",
+     "holder": "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3",
+     "optional": true
+    },
+    {
+     "set": "fish frame",
+     "holder": "gideon.Z6PEPKXD510V8SKSGFF6T0NT8F",
+     "optional": true
+    },
+    {
+     "set": "brine casks",
+     "optional": true
+    },
+    {
+     "set": "waiting bench",
+     "optional": true
+    },
+    {
+     "set": "hand cart",
+     "optional": true
+    },
+    {
+     "set": "empty crates",
+     "optional": true
+    },
+    {
+     "set": "drying net",
+     "optional": true
+    },
+    {
+     "set": "net mending",
+     "optional": true
+    },
+    {
+     "set": "green wood",
+     "holder": "gideon.Z6PEPKXD510V8SKSGFF6T0NT8F",
+     "optional": true
+    },
+    {
+     "set": "fish frame",
+     "id": "saltfish",
+     "holder": "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3",
+     "optional": true
+    },
+    {
+     "set": "empty casks",
+     "optional": true
+    }
+   ],
+   "fronts": true
+  },
+  {
+   "zones": [
+    "Linen passage",
+    "Linen frontage"
+   ],
+   "why": "the lane where the weaver, the dyer and the herbalist live",
+   "space": "linen fronts"
+  },
+  {
+   "zones": [
+    "Pilgrim court"
+   ],
+   "why": "house fronts between the arcade and the arena; Neeta Kur sells her herb baskets here",
+   "sets": [
+    {
+     "set": "basket work",
+     "id": "neeta",
+     "stands": {
+      "like": {
+       "way in": 0.4,
+       "door": -0.3
+      }
+     }
+    },
+    "wall bench"
+   ]
+  },
+  {
+   "zones": [
+    "Gate of the baths"
+   ],
+   "why": "bathers come in from the lane; the bathhouse burns a great deal of wood",
+   "sets": [
+    "wall bench",
+    "jars in the shade",
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "Bathhouse steam court"
+   ],
+   "why": "the bathhouse's working apron: its wood, its water and its wash",
+   "sets": [
+    "wood store",
+    "casks",
+    "herb racks",
+    "wood store",
+    "wall bench"
+   ]
+  },
+  {
+   "zones": [
+    "Toll court"
+   ],
+   "why": "the harbour officer opens goods here before they go up into the city",
+   "sets": [
+    {
+     "set": "clerk's table",
+     "fills": "inspection table"
+    },
+    "cargo",
+    "cargo",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "Company yard"
+   ],
+   "why": "the Topal Bay Company's own yard: goods off the boats, waiting to be stored",
+   "sets": [
+    {
+     "set": "cargo",
+     "fills": "offloaded cargo",
+     "id": "offloaded"
+    },
+    "cargo",
+    "casks",
+    "cart stood by",
+    "barrow"
+   ]
+  },
+  {
+   "zones": [
+    "Company lane"
+   ],
+   "why": "carts come through to the Company's store",
+   "sets": [
+    "barrow",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "Netmakers lane"
+   ],
+   "why": "the net menders work under the curtain wall",
+   "sets": [
+    {
+     "set": "nets on a rack",
+     "fills": "net rack"
+    },
+    "net mending",
+    "traps and rope",
+    "empty casks",
+    "wall bench"
+   ]
+  },
+  {
+   "zones": [
+    "Quay backwalk"
+   ],
+   "why": "the way behind the quay, where the boats' people leave their gear",
+   "sets": [
+    "traps and rope",
+    "empty crates",
+    "casks",
+    "net mending",
+    "cargo",
+    "fish frame"
+   ],
+   "palette": "imperial quay"
+  },
+  {
+   "zones": [
+    "Temple entry"
+   ],
+   "why": "what a visitor brings the goddess is sold at the temple's door",
+   "sets": [
+    {
+     "set": "offering seller",
+     "fills": "offering seller",
+     "holder": "gideon.D93Y806C7C5RV77M0G8J0NV3W4",
+     "cast": {
+      "market stall": "ware:MarketStallOchre",
+      "stock": [
+       "ware:CandleDish"
+      ],
+      "stock 1": [
+       "Skyrim.esm:034D2D",
+       "Skyrim.esm:034D2C"
+      ],
+      "stock 2": "ware:CandleDish",
+      "stock 3": "ware:TiedPot"
+     },
+     "must": true
+    },
+    "wall bench",
+    "jars in the shade"
+   ]
+  },
+  {
+   "zones": [
+    "Cloister south"
+   ],
+   "why": "the temple people's own yard, quiet and swept",
+   "sets": [
+    "wall bench",
+    "jars in the shade",
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "Cloister north"
+   ],
+   "why": "the temple's service door: its laundry and its stores come in here",
+   "sets": [
+    {
+     "set": "barrow",
+     "fills": "handcart"
+    },
+    "herb racks",
+    "casks",
+    "wood store"
+   ]
+  },
+  {
+   "zones": [
+    "Grille passage"
+   ],
+   "why": "a drain and a narrow way through: only what stands flat to the wall",
+   "sets": [
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "Lower arcade"
+   ],
+   "why": "under the terrace wall, dry and shaded: people sit here out of the rain",
+   "sets": [
+    "wall bench",
+    "wall bench",
+    "jars in the shade",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "Arcade alley"
+   ],
+   "why": "the drain below the retaining wall",
+   "sets": [
+    "rain cask",
+    "empty crates",
+    "wood store"
+   ]
+  },
+  {
+   "zones": [
+    "Ruction ring"
+   ],
+   "bare": true,
+   "why": "the fighting ground itself: raked sand and nothing to fall over"
+  },
+  {
+   "zones": [
+    "West vomitory"
+   ],
+   "why": "the crowd comes in here hungry",
+   "sets": [
+    {
+     "set": "cooked food stall",
+     "fills": "food seller",
+     "holder": "gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF",
+     "cast": {
+      "market stall": "ware:MarketStallRed"
+     },
+     "must": true
+    },
+    "wall bench",
+    "casks",
+    "wood store"
+   ]
+  },
+  {
+   "zones": [
+    "East vomitory"
+   ],
+   "why": "the fighters' own entrance",
+   "sets": [
+    "wall bench",
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [],
+   "why": "the hunting-produce stall the kit built into the arena's east yard",
+   "sets": [
+    {
+     "set": "counter of produce",
+     "fills": "produce counter",
+     "holder": "gideon.HRWPX92WFG2X0N8QWG6B03MM5E",
+     "must": true
+    }
+   ],
+   "space": "east arena yard",
+   "outlines_kit": [
+    [
+     [
+      -29.8,
+      -45.4
+     ],
+     [
+      -23.8,
+      -45.4
+     ],
+     [
+      -23.8,
+      -40.2
+     ],
+     [
+      -29.8,
+      -40.2
+     ]
+    ]
+   ],
+   "standing": {
+    "produce counter": "gideon.E13HAY61X7RK5BG29J8924REYP"
+   }
+  },
+  {
+   "zones": [
+    "Farriers court"
+   ],
+   "why": "beasts are shod here while their people wait",
+   "sets": [
+    {
+     "set": "grinding",
+     "fills": "shoeing stand"
+    },
+    "wall bench",
+    "feed",
+    "coal bay"
+   ]
+  },
+  {
+   "zones": [
+    "Slag passage"
+   ],
+   "why": "the smithy's back way: charcoal in, slag out",
+   "sets": [
+    {
+     "set": "coal bay",
+     "fills": "charcoal bay"
+    },
+    "casks",
+    "wood store",
+    "barrow"
+   ]
+  },
+  {
+   "zones": [
+    "Gatehouse yard"
+   ],
+   "why": "people and carts queue here before the Coach Gate opens",
+   "sets": [
+    "wall bench",
+    "cart stood by",
+    "cargo",
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "South prospect"
+   ],
+   "why": "people arrive here and stand to look at the white ruins",
+   "sets": [
+    "wall bench",
+    "wall bench",
+    "jars in the shade"
+   ]
+  },
+  {
+   "zones": [
+    "Twyllbek forecourt"
+   ],
+   "why": "the ground before the white ruins is left clear; people sit at its edge",
+   "sets": [
+    "wall bench",
+    "wall bench"
+   ]
+  },
+  {
+   "zones": [
+    "South curtain walk"
+   ],
+   "why": "the watch's way under the wall; stores are kept against it",
+   "sets": [
+    "casks",
+    "wood store",
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "East abutment"
+   ],
+   "why": "carts wait here for the bridge",
+   "sets": [
+    {
+     "set": "cart stood by",
+     "fills": "cart stand"
+    },
+    {
+     "set": "cart stood by",
+     "fills": "cart stand 2"
+    },
+    "feed",
+    "cargo",
+    "wall bench"
+   ]
+  },
+  {
+   "zones": [
+    "Triumphal stair"
+   ],
+   "bare": true,
+   "why": "a stair and its landings: whatever stood here would be walked into"
+  },
+  {
+   "zones": [
+    "Spice passage"
+   ],
+   "why": "the way behind the spice warehouse",
+   "sets": [
+    {
+     "set": "cargo",
+     "fills": "crate stack"
+    },
+    "spice bales",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "Spice market"
+   ],
+   "why": "the city's market in spice, herbs and pots",
+   "sets": [
+    {
+     "set": "counter of herbs",
+     "fills": "herb counter",
+     "holder": "gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y",
+     "must": true
+    },
+    {
+     "set": "pots for sale",
+     "stands": {
+      "like": {
+       "pitch": 0.8,
+       "door": -0.4,
+       "way in": -0.3
+      }
+     }
+    },
+    "spice bales",
+    "cargo",
+    "wall bench",
+    "hung herbs",
+    "cart stood by"
+   ],
+   "standing": {
+    "herb counter": "gideon.ATJJAC4DJFW5VY3DJYYT5ANCBS"
+   },
+   "looks_to": "street"
+  },
+  {
+   "zones": [
+    "Lower east walk"
+   ],
+   "why": "a steep way up the hill: people rest halfway",
+   "sets": [
+    "wall bench",
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "Warden court"
+   ],
+   "why": "tolls are taken here on what comes over the bridge",
+   "sets": [
+    {
+     "set": "clerk's table",
+     "fills": "toll table"
+    },
+    "cargo",
+    "wall bench",
+    "feed",
+    "cart stood by",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "East curtain walk"
+   ],
+   "why": "the way under the east wall, where the small trades live",
+   "sets": [
+    "wood store",
+    "casks",
+    "rain cask",
+    "wall bench"
+   ]
+  },
+  {
+   "zones": [
+    "Castle bank"
+   ],
+   "why": "goods for Castle Giovesse are gathered here before they go up",
+   "sets": [
+    {
+     "set": "cart stood by",
+     "fills": "cart stand"
+    },
+    "cargo",
+    "cargo",
+    "feed",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "Barracks court"
+   ],
+   "why": "the watch musters and trains here",
+   "sets": [
+    {
+     "set": "practice post",
+     "id": "post1",
+     "stands": {
+      "like": {
+       "house wall": 0.3,
+       "door": -0.5,
+       "way in": -0.4
+      }
+     }
+    },
+    {
+     "set": "practice post",
+     "id": "post2",
+     "stands": {
+      "like": {
+       "post1": 0.8,
+       "door": -0.5,
+       "way in": -0.4
+      }
+     }
+    },
+    "archery butts",
+    "wall bench",
+    "casks",
+    "wall bench"
+   ]
+  },
+  {
+   "zones": [
+    "Jail lane"
+   ],
+   "why": "a bare lane the warders can see down; only water stands in it",
+   "sets": [
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "Upper gate court"
+   ],
+   "why": "the eel seller and the herb seller share the court inside the Castle Gate",
+   "sets": [
+    {
+     "set": "fish stall",
+     "id": "eels",
+     "fills": "eel and herb sellers",
+     "holder": "gideon.X4BVTJG92MYC7NSKV32JWV7JS9",
+     "cast": {
+      "market stall": "ware:MarketStallRed"
+     },
+     "must": true
+    },
+    {
+     "set": "herb stall",
+     "id": "herbs",
+     "holder": "gideon.JVDBNYH7PMSBAM735PK943G7S9",
+     "cast": {
+      "market stall": "ware:MarketStallOchre"
+     },
+     "stands": {
+      "as": "free",
+      "floor": "any",
+      "like": {
+       "eels": 1.2,
+       "way in": -0.4,
+       "door": -0.4
+      }
+     },
+     "must": true
+    },
+    "wall bench",
+    "feed",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "Herbalists end"
+   ],
+   "why": "herbs from the north bank are dried and sorted here",
+   "sets": [
+    {
+     "set": "herb racks",
+     "fills": "herb drying rack"
+    },
+    "jars in the shade",
+    "hung herbs",
+    "wall bench"
+   ]
+  },
+  {
+   "zones": [
+    "Herbalists yard"
+   ],
+   "why": "the herbalists' back yard",
+   "sets": [
+    {
+     "set": "herb racks",
+     "fills": "drying rack"
+    },
+    "jars in the shade",
+    "wood store",
+    "rain cask",
+    "hung herbs"
+   ]
+  },
+  {
+   "zones": [
+    "Scriptorium passage"
+   ],
+   "why": "a narrow way between the copyist's and the potter's",
+   "sets": [
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "North curtain walk"
+   ],
+   "why": "the way under the north wall, used by the households for what they have no room for",
+   "sets": [
+    "wood store",
+    "casks",
+    "sawing",
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "Court record walk"
+   ],
+   "why": "clerks carry papers this way and sit here to eat",
+   "sets": [
+    "wall bench",
+    "jars in the shade"
+   ]
+  },
+  {
+   "zones": [
+    "Court of justice"
+   ],
+   "why": "people wait on these steps for their case; the ground before the doors stays clear",
+   "sets": [
+    "wall bench",
+    "wall bench",
+    "jars in the shade"
+   ]
+  },
+  {
+   "zones": [
+    "Governor garden walk"
+   ],
+   "why": "the council's visitors walk here before they are received",
+   "sets": [
+    "wall bench",
+    "wall bench",
+    "jars in the shade",
+    "jars in the shade"
+   ]
+  },
+  {
+   "zones": [
+    "Palace return"
+   ],
+   "why": "the mansion's service lane",
+   "sets": [
+    "casks",
+    "wood store",
+    "barrow"
+   ]
+  },
+  {
+   "zones": [
+    "Upper mews"
+   ],
+   "why": "the council's stable court",
+   "sets": [
+    "feed",
+    "feed",
+    "cart stood by",
+    "wood store",
+    "barrow",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "Arena back passage"
+   ],
+   "bare": true,
+   "why": "a dim way one person wide"
+  },
+  {
+   "zones": [
+    "Giovesse common"
+   ],
+   "bare": true,
+   "why": "Castle Giovesse's own ground: its place's list has it"
+  }
+ ]
+}

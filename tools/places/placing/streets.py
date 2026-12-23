@@ -1,0 +1,128 @@
+"""Every outdoor space of a place filled in one run, from one short list.
+
+    <kit python> -m tools.places.placing.streets <place> [<space> ...] [--out DIR] [--jobs N] [--people]
+
+The list is newworld/places/<place>/outdoors.json: `defaults` (palette, fronts), then a row a space: its zones, why it is
+as it is, and its sets by word. A word may carry `@<pitch>` (the pitch it fills) and the row says no position. Houses are
+not listed: `fronts` finds them and who lives there (fronts.py). `bare` with a reason is a space left as it is.
+
+Spaces that touch are never filled at once: each is given the strokes of its neighbours filled before it, so nothing of
+two spaces meets. What comes out: one ops.json for the place, and summary.json with each space's verdict and counts.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+NEAR = 12.0        # metres between two spaces filled at the same time
+
+
+def slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def spaces(place: str, table: dict | None = None) -> list:
+    """The list's rows as whole descriptions (outdoors.py), each set word written out."""
+    d = table or json.loads((ROOT / "newworld/places" / place / "outdoors.json").read_text())
+    base, out = d.get("defaults") or {}, []
+    for row in d["spaces"]:
+        r = {**base, **row}
+        if r.get("bare"):
+            continue
+        r.setdefault("space", (r.get("zones") or ["?"])[0].lower())
+        r["name"] = r["space"]
+        r.setdefault("household", {"seed": f"{place}, {r['space']}"})
+        things, seen = [], {}
+        for t in r.pop("sets", []):
+            t = dict(t) if isinstance(t, dict) else dict(set=t)
+            word, _, pitch = t["set"].partition("@")
+            t["set"] = word.strip()
+            if pitch:
+                t["fills"] = pitch.strip()
+            seen[t["set"]] = seen.get(t["set"], 0) + 1
+            t.setdefault("id", re.sub(r"\W+", "", t["set"]) + (str(seen[t["set"]]) if seen[t["set"]] > 1 else ""))
+            t.setdefault("optional", not t.get("must"))
+            t.pop("must", None)
+            things.append(t)
+        for t in r.get("things") or []:
+            t = dict(t)
+            t.setdefault("id", re.sub(r"\W+", "", t["set"]))
+            things.append(t)
+        r["things"] = things
+        out.append(r)
+    names = [r["space"] for r in out]
+    if len(set(names)) != len(names):
+        raise SystemExit(f"streets: two spaces of one name: {sorted(n for n in names if names.count(n) > 1)}")
+    return out
+
+
+def unlisted(place: str, zones: dict, table: dict) -> list:
+    """The kit's zones no row names, filled or bare: a space nobody decided on."""
+    named = {z for r in table["spaces"] for z in r.get("zones") or []}
+    return sorted(set(zones) - named)
+
+
+def fill(place: str, only: list, out: Path, jobs: int, people: bool) -> dict:
+    from tools.places import layout
+
+    from . import outdoors
+    table = json.loads((ROOT / "newworld/places" / place / "outdoors.json").read_text())
+    zones = outdoors.zones_of(Path(layout.kit_site(place)["dir"]))
+    left = unlisted(place, zones, table)
+    rows = [r for r in spaces(place, table) if not only or r["space"] in only]
+    out.mkdir(parents=True, exist_ok=True)
+    area = {r["space"]: outdoors.outline_of(r, zones) for r in rows}
+    todo, running, done, t0 = list(rows), {}, {}, time.time()
+    while todo or running:
+        for r in list(todo):
+            if len(running) >= jobs:
+                break
+            if any(area[r["space"]].distance(area[k]) < NEAR for k in running):
+                continue
+            todo.remove(r)
+            d = out / slug(r["space"])
+            d.mkdir(exist_ok=True)
+            (d / "layout.json").write_text(json.dumps(r, indent=1))
+            by = [str(out / slug(k) / "ops.json") for k in done if area[k].distance(area[r["space"]]) < 2 * NEAR and (out / slug(k) / "ops.json").exists()]
+            cmd = [str(Path.home() / ".argonia/bin/heavy"), sys.executable, "-m", "tools.places.placing.run", place, "exterior", str(d / "layout.json"), str(d),
+                   f"--beside={','.join(by)}"]
+            running[r["space"]] = (subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)}, stdout=(d / "log.txt").open("w"),
+                                                    stderr=subprocess.STDOUT), time.time())
+        pid, _ = os.wait()
+        for k, (p, at) in list(running.items()):
+            if p.pid == pid or p.poll() is not None:
+                running.pop(k)
+                f = out / slug(k) / "solved.json"
+                full = json.loads(f.read_text()) if f.exists() and f.stat().st_mtime >= at else {}
+                done[k] = dict(verdict=full.get("verdict", "failed"), counts=full.get("counts"), seconds=round(time.time() - at),
+                               cpu=(full.get("seconds") or {}).get("cpu"), walking=(full.get("walking") or {}).get("status"))
+                print(f"{k}: {done[k]}", flush=True)
+    ops = [o for r in rows for f in [out / slug(r["space"]) / "ops.json"] if done[r["space"]]["verdict"] == "clear" for o in json.loads(f.read_text())]
+    (out / "ops.json").write_text(json.dumps(ops, indent=1))
+    if people:       # each seller stood behind the stall as it was placed
+        posts = [q for r in rows if done[r["space"]]["verdict"] == "clear" for q in json.loads((out / slug(r["space"]) / "solved.json").read_text()).get("posts") or []]
+        print("stood behind their stalls:", ", ".join(outdoors.stand(place, posts)) or "nobody moved")
+    got = dict(place=place, spaces=done, unlisted=left, strokes=len(ops), wall=round(time.time() - t0))
+    (out / "summary.json").write_text(json.dumps(got, indent=1))
+    return got
+
+
+def main(argv: list) -> int:
+    def of(k, d):
+        return argv[argv.index(k) + 1] if k in argv else d
+    out, jobs = Path(of("--out", str(ROOT / "out/places/outdoors"))), int(of("--jobs", "3"))
+    words = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--jobs"))]
+    got = fill(words[0], words[1:], out / words[0] if "--out" not in argv else out, jobs, "--people" in argv)
+    bad = [k for k, v in got["spaces"].items() if v["verdict"] != "clear"]
+    print(f"{len(got['spaces'])} spaces, {got['strokes']} strokes, {got['wall']} s; not clear: {bad or 'none'}; zones no row names: {got['unlisted'] or 'none'}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

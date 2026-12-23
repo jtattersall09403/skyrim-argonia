@@ -1,8 +1,8 @@
 {
- "about": "What stands before a house, by who lives there (fronts.py). `when` reads household facts as homes.json does.",
+ "about": "What stands before a house, by who lives there (fronts.py). `when` reads household facts as homes.json does. `each`: how many sets a house has; what its trade leaves there comes on top of none. Skyrim's own doors (sources/life/skyrim_fronts.json) have 0.7 things each in Markarth and 1.7 in Solitude, most of them none and one in eight a heap: so few sets a house, each a heap of its own.",
  "each": [
-  2,
-  4
+  1,
+  3
  ],
  "trades": [
   {
@@ -65,6 +65,132 @@
     "trade": "~pottery"
    },
    "why": "the pots she has no room for inside"
+  },
+  {
+   "set": "carter's things",
+   "when": {
+    "trade": "~carter"
+   },
+   "why": "the beast is fed and watered here"
+  },
+  {
+   "set": "tallow casks",
+   "when": {
+    "trade": "~chandler"
+   },
+   "why": "tallow comes in by the cask"
+  },
+  {
+   "set": "unpacked crates",
+   "when": {
+    "trade": "~relic"
+   },
+   "why": "what he sells comes in crates"
+  },
+  {
+   "set": "spice bales",
+   "when": {
+    "trade": "~spice"
+   },
+   "why": "the broker's goods wait to be weighed"
+  },
+  {
+   "set": "bakery door",
+   "when": {
+    "trade": "~bak"
+   },
+   "why": "flour comes in every morning"
+  },
+  {
+   "set": "oven wood",
+   "when": {
+    "trade": "~bak"
+   },
+   "why": "the oven eats wood"
+  },
+  {
+   "set": "seed sorting",
+   "when": {
+    "trade": "~seed"
+   },
+   "why": "seed is sorted where the light is good"
+  },
+  {
+   "set": "smith's yard goods",
+   "when": {
+    "trade": "~smith"
+   },
+   "why": "iron stock and quench water"
+  },
+  {
+   "set": "cobbling at the door",
+   "when": {
+    "trade": "~cobbler"
+   },
+   "why": "the light is better outside"
+  },
+  {
+   "set": "hide frame",
+   "when": {
+    "trade": "~cobbler"
+   },
+   "why": "leather is stretched before it is cut"
+  },
+  {
+   "set": "cobbling at the door",
+   "when": {
+    "trade": "~mender"
+   },
+   "why": "she mends where people can see her do it"
+  },
+  {
+   "set": "counted goods",
+   "when": {
+    "trade": "~counting"
+   },
+   "why": "goods are counted in at the door"
+  },
+  {
+   "set": "counted goods",
+   "when": {
+    "trade": "~factor"
+   },
+   "why": "the Company's goods pass his door"
+  },
+  {
+   "set": "counted goods",
+   "when": {
+    "trade": "~tally"
+   },
+   "why": "tallied before they go on"
+  },
+  {
+   "set": "kitchen door",
+   "when": {
+    "trade": "~eating"
+   },
+   "why": "the kitchen's stores"
+  },
+  {
+   "set": "eating outside",
+   "when": {
+    "trade": "~eating"
+   },
+   "why": "people eat outside when it is dry"
+  },
+  {
+   "set": "temple jars",
+   "when": {
+    "trade": "~temple"
+   },
+   "why": "sweet water for the temple"
+  },
+  {
+   "set": "practice post",
+   "when": {
+    "trade": "~novice fighter"
+   },
+   "why": "she trains before her own door"
   }
  ],
  "common": [
@@ -92,6 +218,12 @@
     "wealth": "<4"
    },
    "like": "cloth"
+  },
+  {
+   "set": "two jars and a bench",
+   "when": {
+    "wealth": ">3"
+   }
   }
  ]
 }

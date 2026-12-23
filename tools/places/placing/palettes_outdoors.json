@@ -75,7 +75,55 @@
     "King of the Murkmire.esp:0A3265",
     "King of the Murkmire.esp:0A3266"
    ],
-   "eel tub": "ccBGSSSE001-Fish.esm:000D6E"
+   "eel tub": "ccBGSSSE001-Fish.esm:000D6E",
+   "fish tub": "ccBGSSSE001-Fish.esm:000D6E",
+   "fish barrel": "Skyrim.esm:10CD5B",
+   "fish hamper": "King of the Murkmire.esp:08EADB",
+   "net rack": "Skyrim.esm:0A56FD",
+   "hand cart": "Skyrim.esm:01C0C0",
+   "leaf tray": "ware:LeafTray",
+   "scales": "ware:HungScales",
+   "market stall": [
+    "ware:MarketStallRed",
+    "ware:MarketStallOchre"
+   ],
+   "fish frame": "ArgonianLakeHouse.esl:000036",
+   "fish string": [
+    "Skyrim.esm:0176CD",
+    "Skyrim.esm:0176B2",
+    "Valenwood.esp:091DC9"
+   ],
+   "whole fish": [
+    "Skyrim.esm:0F5ECA",
+    "Skyrim.esm:0F5ECB"
+   ],
+   "wood stack": [
+    "King of the Murkmire.esp:00AF41",
+    "King of the Murkmire.esp:00AF42"
+   ],
+   "coal heap": "King of the Murkmire.esp:0CE5C0",
+   "hay bale": "Skyrim.esm:05B198",
+   "horse trough": "Skyrim.esm:05157A",
+   "barrow": "Valenwood.esp:0CD547",
+   "goods cart": [
+    "Skyrim.esm:01C0C0",
+    "Skyrim.esm:01C0C5"
+   ],
+   "practice post": [
+    "Skyrim.esm:0DB895",
+    "Skyrim.esm:0DB894",
+    "Skyrim.esm:072E9F"
+   ],
+   "target": "Skyrim.esm:066AF4",
+   "sawhorse": "Skyrim.esm:06D611",
+   "hide frame": "Black Marsh.esm:1DE970",
+   "grindstone": "Skyrim.esm:06E9C2",
+   "ledger": "Skyrim.esm:05BDB1",
+   "inkwell": "Skyrim.esm:04C3C6",
+   "sap jar": [
+    "King of the Murkmire.esp:0A3261",
+    "King of the Murkmire.esp:0A3262"
+   ]
   }
  }
 }

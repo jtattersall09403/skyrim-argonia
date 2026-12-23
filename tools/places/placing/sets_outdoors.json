@@ -1377,5 +1377,2443 @@
     "chance": 0.5
    }
   ]
+ },
+ "grain sacks": {
+  "about": "sacks set down at the door",
+  "anchor": {
+   "role": "full sack",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "s2",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.03
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "s3",
+    "role": "open sack",
+    "at": {
+     "of": "@s2",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "s4",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05,
+     "along": 0.3
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "basket",
+    "at": {
+     "of": "@s2",
+     "side": "-y",
+     "gap": 0.08,
+     "along": -0.8
+    },
+    "optional": true
+   }
+  ]
+ },
+ "bakery door": {
+  "about": "flour come in and wood for the oven",
+  "anchor": {
+   "role": "full sack",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "s2",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.03
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "b",
+    "role": "flour barrel",
+    "at": {
+     "of": "@s2",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "hamper",
+    "role": "hamper",
+    "at": {
+     "of": "@s2",
+     "side": "-y",
+     "gap": 0.08,
+     "along": 0.2
+    },
+    "optional": true
+   },
+   {
+    "part": "s3",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.04,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "oven wood": {
+  "about": "split wood for the oven",
+  "anchor": {
+   "role": "firewood",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "second",
+    "role": "firewood",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "block",
+    "role": "chopping block",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.45,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "tallow casks": {
+  "about": "casks of tallow and the crates the candles go out in",
+  "anchor": {
+   "role": "barrel",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b2",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "crate",
+    "role": "crate",
+    "at": {
+     "of": "@b2",
+     "side": "@free",
+     "gap": 0.07
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.08,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "unpacked crates": {
+  "about": "crates opened at the door",
+  "anchor": {
+   "role": "crate",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   },
+   "lay": [
+    {
+     "of": "crate",
+     "how": "stack",
+     "on": "in",
+     "n": [
+      1,
+      2
+     ],
+     "untidy": 0.7
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "c2",
+    "role": "crate",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "jar",
+    "role": "tall jar",
+    "at": {
+     "of": "@c2",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "sack",
+    "role": "laid sack",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.1,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "spice bales": {
+  "about": "spice come in by the sack and the jar",
+  "anchor": {
+   "role": "open sack",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "s2",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.04
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "s3",
+    "role": "full sack",
+    "at": {
+     "of": "@s2",
+     "side": "@free",
+     "gap": 0.03
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "jar",
+    "role": "store jar",
+    "at": {
+     "of": "@s3",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.08,
+     "along": 0.4
+    },
+    "optional": true
+   }
+  ]
+ },
+ "seed sorting": {
+  "about": "seed picked over by daylight",
+  "anchor": {
+   "role": "bench",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b1",
+    "role": "basket",
+    "put": {
+     "on": "@",
+     "where": [
+      0.2,
+      0.5
+     ]
+    },
+    "optional": true
+   },
+   {
+    "part": "b2",
+    "role": "basket",
+    "put": {
+     "on": "@",
+     "where": [
+      0.75,
+      0.5
+     ]
+    },
+    "optional": true
+   },
+   {
+    "part": "sack",
+    "role": "bean sack",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "s2",
+    "role": "full sack",
+    "at": {
+     "of": "@sack",
+     "side": "@free",
+     "gap": 0.03
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "seat",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.3,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "smith's yard goods": {
+  "about": "coal and iron stock at the smith's wall",
+  "anchor": {
+   "role": "barrel",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b2",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "crate",
+    "role": "crate",
+    "at": {
+     "of": "@b2",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "block",
+    "role": "chopping block",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.15,
+     "along": 0.0
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@b2",
+     "side": "-y",
+     "gap": 0.07,
+     "along": 0.2
+    },
+    "optional": true
+   }
+  ]
+ },
+ "grinding": {
+  "about": "blades are ground out of doors where the sparks do no harm",
+  "anchor": {
+   "role": "grindstone",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.5,
+     "way in": -0.4
+    }
+   },
+   "users": [
+    "front"
+   ]
+  },
+  "parts": [
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.1,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "hide frame": {
+  "about": "a skin stretched to dry before it is cut",
+  "anchor": {
+   "role": "hide frame",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "basket",
+    "role": "basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.15
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "cobbling at the door": {
+  "about": "mending done on a stool in the light",
+  "anchor": {
+   "role": "bench",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b",
+    "role": "basket",
+    "put": {
+     "on": "@",
+     "where": [
+      0.75,
+      0.5
+     ]
+    },
+    "optional": true
+   },
+   {
+    "part": "seat",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.3,
+     "along": 0.0
+    },
+    "optional": true
+   },
+   {
+    "part": "hamper",
+    "role": "hamper",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "carter's things": {
+  "about": "feed and water for the carter's beast",
+  "anchor": {
+   "role": "horse trough",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "hay",
+    "role": "hay bale",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.2
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "counted goods": {
+  "about": "goods set down to be counted in",
+  "anchor": {
+   "role": "crate",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   },
+   "lay": [
+    {
+     "of": "crate",
+     "how": "stack",
+     "on": "in",
+     "n": [
+      1,
+      2
+     ],
+     "untidy": 0.6
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "c2",
+    "role": "crate",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "b",
+    "role": "barrel",
+    "at": {
+     "of": "@c2",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "s1",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.06,
+     "along": 0.0
+    },
+    "optional": true
+   },
+   {
+    "part": "s2",
+    "role": "laid sack",
+    "at": {
+     "of": "@c2",
+     "side": "-y",
+     "gap": 0.06,
+     "along": 0.2
+    },
+    "optional": true
+   }
+  ]
+ },
+ "kitchen door": {
+  "about": "the eating house's stores and its slops pail",
+  "anchor": {
+   "role": "barrel",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "s1",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "b1",
+    "role": "deep basket",
+    "at": {
+     "of": "@s1",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "garden",
+    "role": "wide basket",
+    "at": {
+     "of": "@b1",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.08,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "eating outside": {
+  "about": "a table before the eating house",
+  "anchor": {
+   "role": "small table",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "seat",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.12,
+     "along": -0.3
+    },
+    "optional": true
+   },
+   {
+    "part": "seat2",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "optional": true
+   },
+   {
+    "part": "jug",
+    "role": "jug",
+    "put": {
+     "on": "@",
+     "where": [
+      0.3,
+      0.5
+     ]
+    },
+    "optional": true
+   },
+   {
+    "part": "cup",
+    "role": "cup",
+    "put": {
+     "on": "@",
+     "where": [
+      0.65,
+      0.5
+     ]
+    },
+    "optional": true
+   },
+   {
+    "part": "bowl",
+    "role": "bowl",
+    "put": {
+     "on": "@",
+     "where": [
+      0.8,
+      0.3
+     ]
+    },
+    "optional": true
+   }
+  ]
+ },
+ "temple jars": {
+  "about": "jars of flower water by the temple people's door",
+  "anchor": {
+   "role": "tall jar",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "j2",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "j3",
+    "role": "tall jar",
+    "at": {
+     "of": "@j2",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "bowl",
+    "role": "bowl",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "practice post": {
+  "about": "where a fighter works before the day's bouts",
+  "anchor": {
+   "role": "practice post",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "front": 1.0,
+     "house wall": 0.6,
+     "door": -0.5
+    }
+   }
+  },
+  "parts": []
+ },
+ "two jars and a bench": {
+  "about": "a seat between two jars",
+  "anchor": {
+   "role": "bench",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   },
+   "users": [
+    "front"
+   ]
+  },
+  "parts": [
+   {
+    "part": "j1",
+    "role": "tall jar",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "j2",
+    "role": "tall jar",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "cargo": {
+  "about": "goods put down and not yet fetched",
+  "anchor": {
+   "role": "crate",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   },
+   "lay": [
+    {
+     "of": "crate",
+     "how": "stack",
+     "on": "in",
+     "n": [
+      1,
+      2
+     ],
+     "untidy": 0.6
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "c2",
+    "role": "crate",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "b1",
+    "role": "barrel",
+    "at": {
+     "of": "@c2",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "b2",
+    "role": "barrel",
+    "at": {
+     "of": "@b1",
+     "side": "@free",
+     "gap": 0.04
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "s1",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.06,
+     "along": 0.0
+    },
+    "optional": true
+   },
+   {
+    "part": "s2",
+    "role": "full sack",
+    "at": {
+     "of": "@c2",
+     "side": "-y",
+     "gap": 0.05,
+     "along": 0.2
+    },
+    "optional": true
+   },
+   {
+    "part": "s3",
+    "role": "laid sack",
+    "at": {
+     "of": "@b1",
+     "side": "-y",
+     "gap": 0.07,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "casks": {
+  "about": "casks stood by the wall",
+  "anchor": {
+   "role": "barrel",
+   "stands": {
+    "as": "corner",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b2",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.04
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "b3",
+    "role": "barrel",
+    "at": {
+     "of": "@b2",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "b4",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05,
+     "along": 0.3
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@b2",
+     "side": "-y",
+     "gap": 0.07,
+     "along": 0.1
+    },
+    "optional": true
+   }
+  ]
+ },
+ "rain cask": {
+  "about": "a cask that takes the roof's water",
+  "anchor": {
+   "role": "barrel",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.07
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "jar",
+    "role": "jug",
+    "at": {
+     "of": "@pail",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "wall bench": {
+  "about": "a seat out of the way",
+  "anchor": {
+   "role": "bench",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "way in": 0.1,
+     "door": -0.4
+    }
+   },
+   "users": [
+    "front"
+   ]
+  },
+  "parts": [
+   {
+    "part": "basket",
+    "role": "basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true,
+    "chance": 0.4
+   }
+  ]
+ },
+ "wood store": {
+  "about": "wood stacked under the wall",
+  "anchor": {
+   "role": "firewood",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "w2",
+    "role": "firewood",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "w3",
+    "role": "firewood",
+    "at": {
+     "of": "@w2",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "block",
+    "role": "chopping block",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.6,
+     "along": 0.0
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "basket",
+    "at": {
+     "of": "@w2",
+     "side": "-y",
+     "gap": 0.1,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "sawing": {
+  "about": "where timber is cut to length",
+  "anchor": {
+   "role": "sawhorse",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.5,
+     "way in": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "wood",
+    "role": "firewood",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.6
+    },
+    "optional": true
+   }
+  ]
+ },
+ "cart stood by": {
+  "about": "a cart left while its load is fetched",
+  "anchor": {
+   "role": "goods cart",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.5,
+     "way in": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "sack",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.12
+    },
+    "optional": true
+   },
+   {
+    "part": "crate",
+    "role": "crate",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.15
+    },
+    "optional": true
+   }
+  ]
+ },
+ "barrow": {
+  "about": "a barrow left by the wall",
+  "anchor": {
+   "role": "barrow",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "basket",
+    "role": "basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "jars in the shade": {
+  "about": "store jars kept cool under the wall",
+  "anchor": {
+   "role": "tall jar",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "j2",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "j3",
+    "role": "store jar",
+    "at": {
+     "of": "@j2",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "j4",
+    "role": "tall jar",
+    "at": {
+     "of": "@j3",
+     "side": "@free",
+     "gap": 0.07
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "bowl",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.08,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "coal bay": {
+  "about": "charcoal for the forge",
+  "anchor": {
+   "role": "coal heap",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.5,
+     "way in": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "basket",
+    "role": "deep basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.1
+    },
+    "optional": true
+   }
+  ]
+ },
+ "herb racks": {
+  "about": "herbs hung on a line to dry",
+  "anchor": {
+   "role": "cloth line",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.5,
+     "way in": -0.4
+    }
+   }
+  },
+  "parts": []
+ },
+ "hung herbs": {
+  "about": "bunches of herbs hung to dry",
+  "anchor": {
+   "role": "herbs",
+   "stands": {
+    "as": "hung",
+    "height": 1.75,
+    "like": {
+     "house wall": 0.5
+    }
+   }
+  },
+  "parts": []
+ },
+ "archery butts": {
+  "about": "the watch shoots here",
+  "anchor": {
+   "role": "target",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.5,
+     "way in": -0.4
+    }
+   }
+  },
+  "parts": []
+ },
+ "feed": {
+  "about": "fodder and water for draught beasts",
+  "anchor": {
+   "role": "horse trough",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "hay",
+    "role": "hay bale",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.2
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "hay2",
+    "role": "hay bale",
+    "at": {
+     "of": "@hay",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.1,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "nets on a rack": {
+  "about": "nets hung to dry and be mended",
+  "anchor": {
+   "role": "net rack",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.5,
+     "way in": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "coil",
+    "role": "rope coil",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "net basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.15
+    },
+    "optional": true
+   }
+  ]
+ },
+ "clerk's table": {
+  "about": "where goods and tolls are written down",
+  "anchor": {
+   "role": "small table",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.5,
+     "way in": -0.4
+    }
+   },
+   "users": [
+    "back"
+   ]
+  },
+  "parts": [
+   {
+    "part": "ledger",
+    "role": "ledger",
+    "put": {
+     "on": "@",
+     "where": [
+      0.42,
+      0.5
+     ]
+    },
+    "optional": true
+   },
+   {
+    "part": "ink",
+    "role": "inkwell",
+    "put": {
+     "on": "@",
+     "where": [
+      0.85,
+      0.7
+     ]
+    },
+    "optional": true
+   },
+   {
+    "part": "seat",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "+y",
+     "gap": 0.1
+    },
+    "optional": true
+   },
+   {
+    "part": "box",
+    "role": "crate",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.15
+    },
+    "optional": true
+   }
+  ]
+ },
+ "herb stall": {
+  "about": "dried herbs and roots, sold by the handful",
+  "anchor": {
+   "role": "market stall",
+   "users": [
+    "back"
+   ],
+   "lay": [
+    {
+     "of": "stock 4",
+     "how": "row",
+     "on": 2,
+     "zone": [
+      0.03,
+      0.0,
+      0.47,
+      1.0
+     ],
+     "deep": 2,
+     "layers": 2,
+     "fill": [
+      0.8,
+      1.0
+     ],
+     "untidy": 0.6
+    },
+    {
+     "of": "stock 3",
+     "how": "row",
+     "on": 2,
+     "zone": [
+      0.53,
+      0.0,
+      0.97,
+      1.0
+     ],
+     "deep": 2,
+     "layers": 2,
+     "fill": [
+      0.7,
+      1.0
+     ],
+     "untidy": 0.6
+    },
+    {
+     "of": "basket",
+     "how": "row",
+     "on": 0,
+     "zone": [
+      0.05,
+      0.0,
+      0.95,
+      1.0
+     ],
+     "deep": 1,
+     "fill": [
+      0.4,
+      0.7
+     ],
+     "untidy": 0.8
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "t1",
+    "role": "leaf tray",
+    "put": {
+     "on": "@",
+     "board": 1,
+     "where": [
+      0.16,
+      0.5
+     ],
+     "untidy": 6
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "stock 1",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       6,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "part": "t2",
+    "role": "leaf tray",
+    "put": {
+     "on": "@",
+     "board": 1,
+     "where": [
+      0.5,
+      0.5
+     ],
+     "untidy": 6
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "stock 2",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       6,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "part": "t3",
+    "role": "leaf tray",
+    "put": {
+     "on": "@",
+     "board": 1,
+     "where": [
+      0.84,
+      0.5
+     ],
+     "untidy": 6
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "stock 3",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       6,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "part": "b1",
+    "role": "store basket",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "j1",
+    "role": "tall jar",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.08
+    },
+    "optional": true
+   },
+   {
+    "part": "b2",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05,
+     "along": -0.7
+    },
+    "optional": true
+   },
+   {
+    "part": "b3",
+    "role": "basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05,
+     "along": 0.7
+    },
+    "optional": true
+   }
+  ]
+ },
+ "cooked food stall": {
+  "about": "bread and meat off the coals, eaten standing",
+  "anchor": {
+   "role": "market stall",
+   "users": [
+    "back"
+   ],
+   "lay": [
+    {
+     "of": "stock 3",
+     "how": "row",
+     "on": 2,
+     "zone": [
+      0.03,
+      0.0,
+      0.47,
+      1.0
+     ],
+     "deep": 2,
+     "layers": 2,
+     "fill": [
+      0.9,
+      1.0
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "stock 4",
+     "how": "row",
+     "on": 2,
+     "zone": [
+      0.53,
+      0.0,
+      0.97,
+      1.0
+     ],
+     "deep": 2,
+     "layers": 2,
+     "fill": [
+      0.8,
+      1.0
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "basket",
+     "how": "row",
+     "on": 0,
+     "zone": [
+      0.05,
+      0.0,
+      0.95,
+      1.0
+     ],
+     "deep": 1,
+     "fill": [
+      0.4,
+      0.7
+     ],
+     "untidy": 0.8
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "t1",
+    "role": "leaf tray",
+    "put": {
+     "on": "@",
+     "board": 1,
+     "where": [
+      0.2,
+      0.5
+     ],
+     "untidy": 6
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "stock 1",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       6,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "part": "t2",
+    "role": "leaf tray",
+    "put": {
+     "on": "@",
+     "board": 1,
+     "where": [
+      0.55,
+      0.5
+     ],
+     "untidy": 6
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "stock 2",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       6,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "part": "t3",
+    "role": "leaf tray",
+    "put": {
+     "on": "@",
+     "board": 1,
+     "where": [
+      0.86,
+      0.5
+     ],
+     "untidy": 6
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "stock 1",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       6,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "part": "b",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "h",
+    "role": "hamper",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "bench",
+    "role": "basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05,
+     "along": 0.7
+    },
+    "optional": true
+   }
+  ]
+ },
+ "offering seller": {
+  "about": "what a visitor to the temple brings the goddess: flowers, sweet water and lights",
+  "anchor": {
+   "role": "market stall",
+   "users": [
+    "back"
+   ],
+   "lay": [
+    {
+     "of": "stock 1",
+     "how": "row",
+     "on": 1,
+     "zone": [
+      0.03,
+      0.05,
+      0.97,
+      0.95
+     ],
+     "deep": 2,
+     "fill": [
+      0.7,
+      0.9
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "stock 2",
+     "how": "row",
+     "on": 2,
+     "zone": [
+      0.03,
+      0.0,
+      0.47,
+      1.0
+     ],
+     "deep": 2,
+     "fill": [
+      0.7,
+      0.9
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "stock 3",
+     "how": "row",
+     "on": 2,
+     "zone": [
+      0.53,
+      0.0,
+      0.97,
+      1.0
+     ],
+     "deep": 2,
+     "fill": [
+      0.7,
+      0.9
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "basket",
+     "how": "row",
+     "on": 0,
+     "zone": [
+      0.05,
+      0.0,
+      0.95,
+      1.0
+     ],
+     "deep": 1,
+     "fill": [
+      0.4,
+      0.7
+     ],
+     "untidy": 0.8
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "j",
+    "role": "tall jar",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "j2",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "b2",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05,
+     "along": -0.7
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "stock 1",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       4,
+       7
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "counter of herbs": {
+  "about": "dried herbs and roots on the stall's own counter",
+  "anchor": {
+   "role": "market stall",
+   "users": [
+    "back"
+   ],
+   "lay": [
+    {
+     "of": "stock 1",
+     "how": "row",
+     "on": "top",
+     "zone": [
+      0.02,
+      0.08,
+      0.24,
+      0.92
+     ],
+     "deep": 2,
+     "fill": [
+      0.75,
+      1.0
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "stock 2",
+     "how": "row",
+     "on": "top",
+     "zone": [
+      0.27,
+      0.08,
+      0.49,
+      0.92
+     ],
+     "deep": 2,
+     "fill": [
+      0.75,
+      1.0
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "stock 3",
+     "how": "row",
+     "on": "top",
+     "zone": [
+      0.52,
+      0.08,
+      0.74,
+      0.92
+     ],
+     "deep": 2,
+     "fill": [
+      0.75,
+      1.0
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "stock 4",
+     "how": "row",
+     "on": "top",
+     "zone": [
+      0.77,
+      0.08,
+      0.98,
+      0.92
+     ],
+     "deep": 2,
+     "fill": [
+      0.75,
+      1.0
+     ],
+     "untidy": 0.4
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "b1",
+    "role": "store basket",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.1
+    },
+    "optional": true
+   },
+   {
+    "part": "j1",
+    "role": "tall jar",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.1
+    },
+    "optional": true
+   },
+   {
+    "part": "b2",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.06,
+     "along": -0.8
+    },
+    "optional": true
+   }
+  ]
+ },
+ "counter of produce": {
+  "about": "greens, eggs and small game on the stall's own counter",
+  "anchor": {
+   "role": "market stall",
+   "users": [
+    "back"
+   ],
+   "lay": [
+    {
+     "of": "stock 1",
+     "how": "row",
+     "on": "top",
+     "zone": [
+      0.02,
+      0.08,
+      0.24,
+      0.92
+     ],
+     "deep": 2,
+     "fill": [
+      0.75,
+      1.0
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "stock 2",
+     "how": "row",
+     "on": "top",
+     "zone": [
+      0.27,
+      0.08,
+      0.49,
+      0.92
+     ],
+     "deep": 2,
+     "fill": [
+      0.75,
+      1.0
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "stock 3",
+     "how": "row",
+     "on": "top",
+     "zone": [
+      0.52,
+      0.08,
+      0.74,
+      0.92
+     ],
+     "deep": 2,
+     "fill": [
+      0.75,
+      1.0
+     ],
+     "untidy": 0.4
+    },
+    {
+     "of": "stock 4",
+     "how": "row",
+     "on": "top",
+     "zone": [
+      0.77,
+      0.08,
+      0.98,
+      0.92
+     ],
+     "deep": 2,
+     "fill": [
+      0.75,
+      1.0
+     ],
+     "untidy": 0.4
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "b1",
+    "role": "deep basket",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.1
+    },
+    "optional": true
+   },
+   {
+    "part": "s1",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.1
+    },
+    "optional": true
+   },
+   {
+    "part": "b2",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.06,
+     "along": -0.8
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "stock 4",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       3,
+       6
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "pots for sale": {
+  "about": "pots stood out on the ground before the potter's shelves",
+  "anchor": {
+   "role": "tall jar",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "pots": 1.0,
+     "door": -0.5,
+     "way in": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "p2",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "p3",
+    "role": "tall jar",
+    "at": {
+     "of": "@p2",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "p4",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05,
+     "along": 0.0
+    },
+    "optional": true
+   },
+   {
+    "part": "p5",
+    "role": "store jar",
+    "at": {
+     "of": "@p2",
+     "side": "-y",
+     "gap": 0.05,
+     "along": 0.0
+    },
+    "optional": true
+   },
+   {
+    "part": "p6",
+    "role": "bowl",
+    "at": {
+     "of": "@p3",
+     "side": "-y",
+     "gap": 0.06,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
  }
 }

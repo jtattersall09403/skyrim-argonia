@@ -3,7 +3,7 @@ measured, the layout solved, the proposal proved (the room's judge, the kit's wa
 fails its proof, given another place and proved again; then what became of each thing written, with the strokes
 that make the room so. Run in the kit's interpreter (tools/places/layout.py starts it).
 
-    <kit python> -m tools.places.placing.run <place> <room> <layout.json> <out dir> [--no-proof]
+    <kit python> -m tools.places.placing.run <place> <room> <layout.json> <out dir> [--no-proof] [--people] [--beside=<ops.json>,...]
 """
 from __future__ import annotations
 
@@ -152,7 +152,7 @@ def _entries(model, use_space) -> list:
     return out
 
 
-def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True) -> dict:
+def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, beside=()) -> dict:
     from tools.places import layout
     from tools.places.look.verbs import _filed
     from tools.places.ware import key_of as ware_key
@@ -174,7 +174,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     fires = json.loads((Path(__file__).parent / "fires.json").read_text())     # where the fire burns in a piece held cold
     cord_of.update({t["id"] + ".fire": t["id"] for t in things if t.get("id") and t.get("base") in fires})
     rid.update({c: layout.ref_id(tag, c) for c in cord_of})
-    session = layout.session_ops(place)
+    session = layout.session_ops(place) + list(beside)      # `beside`: strokes of the spaces filled before this one, not yet applied
     old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
     without = set(rid.values()) | {r["id"] for r in old}
     sc = outdoors.gather(place, lay, session, without=without) if out_ else scene.gather(place, room, session, without=without)
@@ -383,9 +383,10 @@ def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -
 def main(argv: list[str]) -> int:
     proof = "--no-proof" not in argv
     people = "--people" in argv        # the sellers of an outdoor space stood behind their stalls, in the place's people file
-    argv = [a for a in argv if a not in ("--no-proof", "--people")]
+    beside = [o for a in argv if a.startswith("--beside=") for f in a[9:].split(",") if f for o in json.loads(Path(f).read_text())]
+    argv = [a for a in argv if a not in ("--no-proof", "--people") and not a.startswith("--beside=")]
     place, room, path, out = argv[:4]
-    full = place_layout(place, room, json.loads(Path(path).read_text()), Path(out), proof)
+    full = place_layout(place, room, json.loads(Path(path).read_text()), Path(out), proof, beside)
     for r in full["things"]:
         if r["result"] != "PLACED":
             print(f"  {r['id']:<22} {r['result']:<17} " + "; ".join(w["text"] for w in r["reasons"])[:500])
