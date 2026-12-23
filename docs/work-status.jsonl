@@ -1277,3 +1277,4 @@
 {"item": "ask:blended-spaces-dressing:landed", "state": "start", "by": "outdoor a7b4ae40ec2f2ff7f", "evidence": "outdoor a7b4ae40ec2f2ff7f", "at": "2026-12-23T15:38:09Z"}
 {"item": "ask:blended-spaces-dressing:deployed", "state": "start", "by": "outdoor a7b4ae40ec2f2ff7f", "evidence": "outdoor a7b4ae40ec2f2ff7f", "at": "2026-12-23T15:38:41Z"}
 {"item": "ask:blended-spaces-dressing:seen", "state": "start", "by": "outdoor a7b4ae40ec2f2ff7f", "evidence": "outdoor a7b4ae40ec2f2ff7f", "at": "2026-12-23T15:38:59Z"}
+{"item": "ask:place-integration-info:landed", "state": "start", "by": "place-integration aea87bd2faa247e76", "evidence": "place-integration aea87bd2faa247e76", "at": "2026-12-23T15:53:23Z"}
