@@ -229,8 +229,9 @@ class Scene:
     plan_box: list | None = None   # a room's plan box: its cut, else its shell's
 
     def __init__(self, place_id: str, ops: list[dict] | None = None, places: Path = PLACES, space: str = "exterior",
-                 state: str | None = None):
+                 state: str | None = None, floor: bool = True):
         self.place_id, self.space = place_id, space
+        self._no_floor = not floor     # a room for its pieces alone: a kit room's floor is read from every piece's shape
         out = data_out()
         # a quest state (states.jsonl): the refs it switches off are not in the scene, as the game shows it then
         from tools.places import states as quest_states
@@ -332,7 +333,9 @@ class Scene:
             x1, y1, x2, y2 = cut["box"]
             self.plan_box = [max(min(x1, x2), self.plan_box[0]), max(min(y1, y2), self.plan_box[1]),
                              min(max(x1, x2), self.plan_box[2]), min(max(y1, y2), self.plan_box[3])]
-        if cut and cut.get("empty"):   # a room made new: its floor is what is laid, never its source cell's mesh
+        if getattr(self, "_no_floor", False):
+            self.ground = room.flat_floor(float(lo[2]))
+        elif cut and cut.get("empty"):   # a room made new: its floor is what is laid, never its source cell's mesh
             self.ground = room.pieces_floor(self.pieces)
         elif floor:
             self.ground = room.floor_of(floor[0] / "spaces" / floor[1] / "navmesh.jsonl", cut, self.plan_box)

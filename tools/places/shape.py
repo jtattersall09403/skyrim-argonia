@@ -263,15 +263,20 @@ def model(name: str | None, lo=None, hi=None) -> Model:
             f = cache_dir() / f"{key}{part.replace('#', '-')}.npz"
             if not f.exists():
                 from tools.places.look import outline
+                held = set(outline._TRIS)
                 T = outline.model_tris(mk, wood=True) if part else outline.model_tris(mk)
+                for n in set(outline._TRIS) - held:      # read here to make the kept cloud, and never again: a cold
+                    del outline._TRIS[n]                 # check of Gideon held 2 GB of models' triangles to its end
                 if T is not None and len(T):
                     P, N, s = cloud(T)
+                    del T
                     f.parent.mkdir(parents=True, exist_ok=True)
                     tmp = f.with_suffix(f".{os.getpid()}.tmp.npz")
                     fresh = Model(P, N, s, True)
                     DP, DN = fresh.D
                     np.savez_compressed(tmp, s=np.float32(s), C=fresh.cols, DP=DP, DN=np.round(DN * 127).astype(np.int8), H=fresh.hull)
                     os.replace(tmp, f)
+                    del P, N, fresh, DP, DN
                 else:
                     why = "the converted model has no triangles"
             if f.exists():

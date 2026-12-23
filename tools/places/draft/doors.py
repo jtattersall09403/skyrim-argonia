@@ -2306,6 +2306,15 @@ def land_bank(ground, at, heading: float) -> float | None:
 HATCH_THIN = 30.0     # a door whose posed leaf is thinner than this in height lies flat: a hatch in a floor
 
 
+def _over(p: dict, at, slack: float = 64.0) -> bool:
+    """The spot lies within the plan of the piece's posed extent, or `slack` of it: a face of it can lie over the spot."""
+    lo, hi, M = p.get("lo"), p.get("hi"), np.array(p["m"], float)
+    if not lo or not hi:
+        return True
+    C = np.array([[x, y, z, 1.0] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]) @ M[:2].T
+    return bool(np.all(C.min(0) - slack <= at[:2]) and np.all(at[:2] <= C.max(0) + slack))
+
+
 def buried_hatches(place_id: str, places: Path | None = None, scene=None, spaces: set[str] | None = None) -> list[str]:
     """A hatch (a door whose leaf lies flat) whose top lies under the floor at its spot: the topmost upward face of
     the room's built pieces over its middle, read from their triangles, stands above the leaf, so the game draws
@@ -2324,7 +2333,7 @@ def buried_hatches(place_id: str, places: Path | None = None, scene=None, spaces
             continue
         if scene is None:
             from tools.places.look.scene import Scene
-            sc = Scene(place_id, None, space=sp)
+            sc = Scene(place_id, None, space=sp, floor=False)      # its pieces are all this reads
         else:
             sc = scene(sp)
         hatches = []
@@ -2356,6 +2365,8 @@ def buried_hatches(place_id: str, places: Path | None = None, scene=None, spaces
                 if q is p or not q.get("model") or q.get("kind") in ("door", "clutter", "light", "actor") or not q.get("m"):
                     continue
                 if abs(q["m"][0][3] - mid[0]) > 3000 or abs(q["m"][1][3] - mid[1]) > 3000:
+                    continue
+                if q.get("resolved") and not _over(q, mid):      # its model is not read when the spot lies off its extent
                     continue
                 for _, T in surfaces._shapes(q, sc.bases):
                     z = _floor_over(T, o, top)

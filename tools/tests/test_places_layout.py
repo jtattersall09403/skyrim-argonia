@@ -220,3 +220,32 @@ def test_a_check_is_made_against_the_session_as_it_stands_and_marks_what_it_writ
     assert seen["ops"] == [{"op": "a stroke of the session"}] and seen["owner"] == "Room"
     ops = __import__("json").loads((tmp_path / "o" / "ops.json").read_text())
     assert [o["op"] for o in ops] == ["ref.remove"] and full["layout"] == "Room"
+
+
+def test_a_rooms_plan_is_drawn_from_its_points_a_part_at_a_time():
+    """2026-12-23: the plan's drawing held every point of the room at once (Gaol: 0.5 GB of work grew to 2.5). The
+    parts give the same points, the same metre squares and the same extents as the whole."""
+    import ast
+    from pathlib import Path
+
+    import numpy as np
+    src = (Path(__file__).resolve().parents[1] / "places/layout_kit.py").read_text()
+    ns = {"np": np}
+    for f in ast.parse(src).body:
+        if isinstance(f, ast.FunctionDef) and f.name in ("cloud", "clouds", "by_cell"):
+            exec(ast.unparse(f), ns)
+    rng = np.random.default_rng(3)
+    tri = (rng.uniform(-6, 6, (230, 1, 3)) + rng.uniform(-0.6, 0.6, (230, 3, 3))).astype("f")
+    parts = list(ns["clouds"](tri, part=40))
+    whole = ns["cloud"](tri)
+    order = lambda P: P[np.lexsort(P.T)]   # noqa: E731
+    assert len(parts) == 6 and max(map(len, parts)) < len(whole) / 3
+    assert (order(np.concatenate(parts)) == order(whole)).all()
+    occ, span = ns["by_cell"](parts, [0.0, 3.0])
+    cell = np.floor(whole[:, :2]).astype(int)
+    band = ((whole[:, 2] > -0.3) & (whole[:, 2] < 1.9)) | ((whole[:, 2] > 2.7) & (whole[:, 2] < 4.9))
+    assert occ == {tuple(int(v) for v in c) for c in np.unique(cell[band], axis=0)}
+    assert set(span) == {tuple(int(v) for v in c) for c in np.unique(cell, axis=0)}
+    c = next(iter(occ))
+    mine = whole[(cell == c).all(1)][:, :2]
+    assert (span[c][0] == mine.min(0)).all() and (span[c][1] == mine.max(0)).all()
