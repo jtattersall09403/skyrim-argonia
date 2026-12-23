@@ -23,3 +23,7 @@ def test_fixture_transcript_priced_and_unpriced(tmp_path):
 
 def test_project_dir_names_the_repo():
     assert st.project_dir("/home/u/a b").endswith("projects/-home-u-a-b")
+
+
+def test_opus_5_6_priced():
+    assert st.PRICES["claude-opus-5-6"] == (4.0, 20.0, 0.20)

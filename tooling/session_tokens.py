@@ -15,8 +15,10 @@ import re
 import sys
 import time
 
-# List prices from the claude-api skill's model table (read 2026-12-16).
+# List prices from the claude-api skill's model table (read 2026-12-16); claude-opus-5-6 from
+# https://platform.claude.com/docs/en/models/opus-5-6/overview (read 2026-12-23).
 PRICES = {"claude-fable-5-1": (10.0, 50.0, 0.25), "claude-opus-5-5": (4.0, 20.0, 0.20),
+          "claude-opus-5-6": (4.0, 20.0, 0.20),
           "claude-fable-5-2": (8.0, 40.0, 0.20),
           "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01)}
 # Claude Code stores an agent's context in the one-hour cache (usage.cache_creation.ephemeral_1h_input_tokens), whose
