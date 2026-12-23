@@ -112,3 +112,5 @@ None. Every step uses a block already in `docs/design/blocks.md`.
 - Building the plugin, reading the built quest back, playing the built version on paper, and any walk in the game.
 - The dialogue. The briefs are in `story/design/quests/briefs/quest.main.mn07/`. The tool that writes them refuses while the wreck's door is
   unbound, so it was run with that one fault set aside. The briefs must be made again once the door is bound.
+- The character sheets of Meesh-Ralai, Faldren Othril and Tsatva-Ru, which the dialogue writer needs. Their briefs say so. They come from the
+  places' people once Tsonac, Thorn and Ysan have theirs.
