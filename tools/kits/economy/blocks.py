@@ -1,6 +1,6 @@
-"""A finished kit-built place's streets as game models at Skyrim's cost: one drawn model for each 20 m square of ground.
+"""A finished kit-built place's streets as game models at Skyrim's cost: one drawn model for each 40 m square of ground.
 
-    python -m tools.kits.economy.blocks <place[,place]> [--write] [--out <folder>] [--set px=.006 ...]
+    python -m tools.kits.economy.blocks <place[,place]> [--write] [--out <folder>] [--set px=.003 ...]
 
 1. Each model is cut once to an error of 4 mm and remembered by its file; roof tiles take the kit's own far tiles, and a
    leaf made as a solid becomes one face.
@@ -39,9 +39,10 @@ TILES, FLAT = {"fired", "smoked"}, {"clay", "umber"}     # single roof tiles, an
 # of stones, a cloth, a sign, the end of a log) must stay in register with the faces beside them
 GRAIN = {"amber", "basalt", "bronze", "cedar", "cord", "drift", "fired", "freestone", "glaze", "greyoak", "iron", "ivory",
          "madder", "oak", "patina", "plaster", "ochre", "rush", "shadow", "smoked", "straw", "wet", "worn"}
+CLOTH = {"brocade", "madder"}                            # hung cloth, two sides a hair apart
 LAID = {"damp": "flags", "splash": "flags"}              # a wall with water runs, laid as ground, is paved instead
 TILE, ROUND = 120.0, 60.0                       # metres: a tile of rays and what stands round it
-SET = dict(px=.006, low=.02, high=.16, small=.15, drop=.012, least=.03, near=2.)
+SET = dict(px=.003, low=.012, high=.16, small=.1, drop=.012, least=.03, near=2.)
 
 
 def turn(rx, ry, rz):
@@ -111,33 +112,47 @@ def once(f: Path) -> tuple[str, Path]:
 
 # ---- 2. what is seen, and from how near ------------------------------------------------------------------------------
 
-def eyes(places: list[str], org, plugin: Path | None = None) -> np.ndarray:
-    """Every half metre a walker's eye can be: 1.7 m over each walking mesh of the built plugin that joins 40 others."""
+def ways(places: list[str], plugin: Path | None = None) -> list[np.ndarray]:
+    """The walking triangles, in metres, of each walking mesh of the built plugin near these places that joins 40 others."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
 
-    from tools.places import check, outlink, reach
-    out = plugin or (outlink.main_tree(ROOT) or ROOT) / "out" / "places" / "plugin" / check.B.PLUGIN
+    from tools.places import check, reach
+    out = plugin or built()
+    at = [np.array(r["pos"][:2]) for p in places for r in rows_of(p)]
+    lo, hi = np.min(at, 0) - 60 * UNITS, np.max(at, 0) + 60 * UNITS
+    navs = {k: n for k, n in check.plugin_navs(out).items() if str(n.space) == "exterior"}
+    beside = reach.neighbours(navs, {})
+    num = {k: i for i, k in enumerate(beside)}
+    e = np.array([(num[a], num[b]) for a, v in beside.items() for b in v])
+    part = connected_components(coo_matrix((np.ones(len(e)), e.T), (len(num),) * 2), directed=False)[1]
+    big = np.bincount(part)[part] >= 40
+    got = []
+    for n in navs.values():
+        v = np.asarray(n.verts, float).reshape(-1, 3)
+        if not len(v) or (v[:, :2].max(0) < lo).any() or (v[:, :2].min(0) > hi).any():
+            continue
+        ok = np.array([(n.fk, i) in num and big[num[n.fk, i]] for i in range(len(n.tri))])
+        if ok.any():
+            got.append(v[np.asarray(n.tri, int).reshape(-1, 3)[ok]] / UNITS)
+    if not got:
+        raise SystemExit(f"{out} holds no walking mesh at {places}: give a plugin they are built in (--navmesh)")
+    return got
+
+
+def built() -> Path:
+    from tools.places import check, outlink
+    return (outlink.main_tree(ROOT) or ROOT) / "out" / "places" / "plugin" / check.B.PLUGIN
+
+
+def eyes(places: list[str], org, plugin: Path | None = None) -> np.ndarray:
+    """Every half metre a walker's eye can be: 1.7 m over the walking mesh."""
+    out = plugin or built()
     at = [np.array(r["pos"][:2]) for p in places for r in rows_of(p)]
     lo, hi = np.min(at, 0) - 60 * UNITS, np.max(at, 0) + 60 * UNITS
     f = CACHE / f"eyes-{short(out.stat().st_mtime_ns, out.stat().st_size, places, lo.tolist(), hi.tolist())}.npy"
     if not f.exists():
-        navs = {k: n for k, n in check.plugin_navs(out).items() if str(n.space) == "exterior"}
-        beside = reach.neighbours(navs, {})
-        num = {k: i for i, k in enumerate(beside)}
-        e = np.array([(num[a], num[b]) for a, v in beside.items() for b in v])
-        part = connected_components(coo_matrix((np.ones(len(e)), e.T), (len(num),) * 2), directed=False)[1]
-        big = np.bincount(part)[part] >= 40
-        got = []
-        for n in navs.values():
-            v = np.asarray(n.verts, float).reshape(-1, 3)
-            if not len(v) or (v[:, :2].max(0) < lo).any() or (v[:, :2].min(0) > hi).any():
-                continue
-            ok = np.array([(n.fk, i) in num and big[num[n.fk, i]] for i in range(len(n.tri))])
-            if ok.any():
-                got.append(spread((v[np.asarray(n.tri, int).reshape(-1, 3)[ok]] / UNITS).astype("f4"), 1.)[0])
-        if not got:
-            raise SystemExit(f"{out} holds no walking mesh at {places}: give a plugin they are built in (--navmesh)")
+        got = [spread(t.astype("f4"), 1.)[0] for t in ways(places, out)]
         f.parent.mkdir(parents=True, exist_ok=True)
         np.save(f, np.unique(np.round(np.concatenate(got) * 2) / 2, axis=0) + [0, 0, 1.7])
     return np.load(f) - org
@@ -290,7 +305,12 @@ def cut(P, U, J, d, name: str, o: dict):
             got.append((W[F.ravel()], uv.reshape(-1, 2).astype("f4"), np.arange(len(F) * 3).reshape(-1, 3)))
             q &= ~f | np.isin(part, bad)
         if q.any():
-            F = M.simplify(P, U, J[q], err)
+            if name in CLOTH:              # one side cut and turned over, or the two would cross
+                one = M.face_side(P, J[q], part[q], n)
+                F = M.simplify(P, U, J[q][one], err)
+                F = np.concatenate([F, F[:, ::-1]])
+            else:
+                F = M.simplify(P, U, J[q], err)
             if len(F) and not leaf:
                 own = np.zeros(len(P), int)
                 own[J[q].ravel()] = np.repeat(part[q], 3)
@@ -345,7 +365,7 @@ def origin(place: str) -> np.ndarray:
     """The corner of the squares nearest the place's pin, in metres: fixed while the pin is."""
     pin = next(r for r in map(json.loads, (ROOT / "newworld/story/data/db/place.jsonl").read_text().splitlines())
                if r.get("id") == place)
-    return np.array([round(pin["world_x"] / UNITS / B.SQUARE) * B.SQUARE, round(pin["world_y"] / UNITS / B.SQUARE) * B.SQUARE, 0.])
+    return np.array([round(pin["world_x"] / UNITS / 20) * 20., round(pin["world_y"] / UNITS / 20) * 20., 0.])
 
 
 def make(places: list[str], o: dict, jobs: int = 3, plugin: Path | None = None,

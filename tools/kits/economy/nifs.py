@@ -82,3 +82,17 @@ def write_solids(pairs: list[tuple[Path, Path]], jobs: int = 3) -> None:
     for _, out in pairs:
         out.parent.mkdir(parents=True, exist_ok=True)
     _run("solid", [_text(a) + _text(b) for a, b in pairs], jobs)
+
+
+def write_floors(models: list[tuple[Path, list]], material: int = 3741512247, jobs: int = 3) -> None:
+    """Collision put into models that have none: (the model, its hulls), each hull (corners, planes) in metres, planes
+    outward as (normal, -distance). Stone is Skyrim's own material number."""
+    k = UNITS / 69.99125        # game units to Havok's metres
+    out = []
+    for path, hulls in models:
+        b = [_text(path), struct.pack("<II", material, len(hulls))]
+        for P, N in hulls:
+            P, N = np.column_stack([P * k, np.zeros(len(P))]), np.column_stack([N[:, :3], N[:, 3] * k])
+            b.append(struct.pack("<II", len(P), len(N)) + P.astype("<f4").tobytes() + N.astype("<f4").tobytes())
+        out.append(b"".join(b))
+    _run("floor", out, jobs)

@@ -214,11 +214,23 @@ def _still_seen(A, n, part, C, m, start, tol):
 def still_seen(W, F, part_new, P, J, part, lit, error: float, n: int):
     """Of new faces, those that lie along an old face of the same part that something sees: the back of a stone goes once
     the stone is a plain block."""
+    if not len(F) or not lit.any():
+        return np.zeros(len(F), bool)
     J, part = J[lit], part[lit]
     o = np.argsort(part, kind="stable")
     J, part = J[o], part[o]
-    return _still_seen(W[F].astype(float).mean(1), face(W, F)[0], part_new.astype(np.int64), P[J].astype(float).mean(1), face(P, J)[0],
-                       np.searchsorted(part, np.arange(n + 1)), 2 * error + .01)
+    n_, area = face(W, F)
+    ok = _still_seen(W[F].astype(float).mean(1), n_, part_new.astype(np.int64), P[J].astype(float).mean(1), face(P, J)[0],
+                     np.searchsorted(part, np.arange(n + 1)), 2 * error + .01)
+    # a narrow face between two that stay (the worn edge of a step) stays with them, or the edge would open
+    e = np.sort(np.stack([(g := welded(W)[F]), np.roll(g, -1, 1)], -1), 2).reshape(-1, 2)
+    e = np.unique(e, axis=0, return_inverse=True)[1].ravel().reshape(-1, 3)
+    for _ in range(2):
+        held = np.zeros(e.max() + 1, bool)
+        held[e[ok]] = True
+        m = held[e].sum(1)
+        ok = ok | (m > 1) | ((m > 0) & (area < .012))
+    return ok
 
 
 def thinness(P, J, part, n: int):
@@ -231,6 +243,21 @@ def thinness(P, J, part, n: int):
             x = x - x.mean(0)
             r[k] = np.ptp(x @ np.linalg.eigh(x.T @ x)[1], axis=0).min()
     return r
+
+
+def face_side(P, J, part, n: int):
+    """The faces on one side of each hung cloth: a flat closed sheet shows two, a hair apart."""
+    N, area = face(P, J)
+    keep = np.ones(len(J), bool)
+    for k in range(n):
+        q = np.flatnonzero(part == k)
+        if len(q) < 2:
+            continue
+        x = P[J[q].ravel()].astype(float)
+        side = N[q] @ np.linalg.eigh(np.cov(x.T))[1][:, 0] > 0
+        if .4 < area[q][side].sum() / max(area[q].sum(), 1e-12) < .6:
+            keep[q] = side
+    return keep
 
 
 # ---- leaves --------------------------------------------------------------------------------------------------------

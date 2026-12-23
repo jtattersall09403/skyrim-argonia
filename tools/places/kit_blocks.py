@@ -15,7 +15,7 @@ from pathlib import Path
 from tools.places.kit_intake import DERIVED, load, pose_key
 
 FILE = "kit_blocks.json"
-SQUARE = 20.0        # metres of ground a side: Gideon's 12,693 draws come to about 2,200
+SQUARE = 40.0        # metres of ground a side: Gideon's 13,526 draws come to about 860 (20 m: 1,993; 30 m: 1,167)
 
 
 def solid_model(model: str) -> str:

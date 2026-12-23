@@ -64,9 +64,11 @@ def scene(kind: str, places: list[str], eye, at, reach: float):
         return min(np.hypot(*(np.asarray(p)[:2] - np.array(v)[:2])) for v in (eye, at)) < reach
     near, out = [base + np.array(v) * UNITS for v in (eye, at)], []
     folder = None if kind == "now" else Path(kind).expanduser()
+    if folder and not folder.is_dir():
+        raise SystemExit(f"no folder {folder}")
     if folder and (folder / "blocks.json").exists():
-        for name, (org, *_) in json.loads((folder / "blocks.json").read_text()).items():
-            o = np.array(org) - base / UNITS
+        for name, (corner, *_) in json.loads((folder / "blocks.json").read_text()).items():
+            o = np.array(corner) - base / UNITS
             if close(o):
                 z = np.load(folder / f"{name}.npz")
                 out += [(str(t), z[f"P{i}"] + o, z[f"U{i}"], z[f"N{i}"], z[f"I{i}"]) for i, t in enumerate(z["tex"])]
@@ -90,7 +92,7 @@ def shoot(kind: str, places: list[str], eye, at, lens: float, wide: int, reach: 
         return draw(kind, places, eye, at, lens, wide, reach, wire)
     rows = [(m, r["pos"], r["rot"], r["scale"]) for m, r, _ in K.rows_near(places, [np.array(K.SITES[places[0]][0]) + np.array(v) * UNITS
                                                                               for v in (eye, at)], reach + SQUARE)]
-    f = K.CACHE / "shots" / f"{short('p1', rows, eye, at, lens, wide, reach, wire)}.npz"
+    f = K.CACHE / "shots" / f"{short('p2', rows, eye, at, lens, wide, reach, wire)}.npz"
     if not f.exists():
         got = draw(kind, places, eye, at, lens, wide, reach, wire)
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -118,7 +120,18 @@ def draw(kind: str, places: list[str], eye, at, lens: float, wide: int, reach: f
     x, y = np.meshgrid((np.arange(W) + .5) / W * 2 - 1, 1 - (np.arange(H) + .5) / H * 2)
     D = (f + x.ravel()[:, None] * k * r + y.ravel()[:, None] * k * H / W * np.cross(r, f)).astype("f4")
     D /= np.linalg.norm(D, axis=1)[:, None]
-    q = sc.run(np.broadcast_to(eye.astype("f4"), D.shape).copy(), D, output=1)
+    # a face is drawn from its front alone (leaves from both), so the picture comes from the faces turned to the eye; where
+    # a back stands a hand's breadth or more before what is drawn, the model is open there and it shows as a fault
+    leaf = np.concatenate([np.full(len(s[4]), Path(s[0]).stem in LEAFY) for s in S])
+    front = np.flatnonzero(leaf | (np.einsum("ij,ij->i", np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), T[:, 0] - eye) <= 0))
+    drawn = EmbreeScene()
+    TriangleMesh(drawn, T[front])
+    o = np.broadcast_to(eye.astype("f4"), D.shape).copy()
+    q, every = drawn.run(o, D, output=1), sc.run(o, D, output=1)
+    open_ = (every["geomID"] >= 0) & ((q["geomID"] < 0) | (q["tfar"] > every["tfar"] + .1))
+    q["primID"] = np.where(q["geomID"] >= 0, front[np.maximum(q["primID"], 0)], -1)
+    for key in ("geomID", "primID", "u", "v", "tfar"):
+        q[key] = np.where(open_, every[key], q[key])
     hit = q["geomID"] >= 0
     img = np.array([.60, .70, .80], "f4") * (1 - .25 * np.clip(D[:, 2:3], 0, 1))
     at_ = np.flatnonzero(hit)

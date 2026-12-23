@@ -4,6 +4,8 @@
 //   join  < stream: u32 models; each: text path, text name, u32 far, u32 groups; each group: text donor nif, u32 shape of
 //          the donor whose shader, textures and alpha it takes, u32 vertices, u32 triangles, float3 positions, float2 UVs,
 //          float3 normals, u16x3 triangles. Game units, the model's own frame.
+//   floor < stream: u32 models; each: text nif (changed in place), u32 material, u32 hulls; each hull: u32 corners, u32
+//          planes, float4 corners, float4 planes (outward, Havok metres). The model must have no collision yet.
 //   solid < stream: u32 models; each: text source nif, text path.
 // A piece left as collision is made as Skyrim makes its own unseen collision (meshes/markers/misc/
 // invisiblecollision01.nif): BSXFlags 162 and one shape by the name EditorMarker with an effect shader.
@@ -67,8 +69,28 @@ static void solid() {
 	NifFile c; if (c.Load(filesystem::path(path)) || c.GetShapes().size() != 1 || solids(c) != had) throw runtime_error("collision lost "+path);
 }
 
+static void floored() {
+	string path = text(); unsigned mat = num(), n = num(); NifFile f; if (f.Load(filesystem::path(path))) throw runtime_error("load "+path);
+	if (solids(f)) throw runtime_error("has collision already "+path);
+	auto& h = f.GetHeader(); auto list = make_unique<bhkListShape>();
+	for (unsigned i = 0; i < n; i++) {
+		unsigned nv = num(), np = num(); auto P = many<Vector4>(nv), N = many<Vector4>(np); auto x = make_unique<bhkConvexVerticesShape>(); x->SetMaterial(mat); x->radius = .006f;
+		for (auto& p : P) x->verts.push_back(p);
+		for (auto& p : N) x->normals.push_back(p);
+		list->subShapeRefs.AddBlockRef(h.AddBlock(move(x))); HavokFilter filter; list->filters.push_back(filter);
+	}
+	list->SetMaterial(mat);
+	auto body = make_unique<bhkRigidBody>(); body->shapeRef.index = h.AddBlock(move(list)); body->mass = 0; body->broadPhaseType = 1; body->motionSystem = 7; body->qualityType = 1; body->restitution = .05f; body->friction = .64f;
+	auto link = make_unique<bhkCollisionObject>(); link->bodyRef.index = h.AddBlock(move(body)); link->targetRef.index = 0; f.GetRootNode()->collisionRef.index = h.AddBlock(move(link));
+	bool set = false; for (unsigned b = 0; b < h.GetNumBlocks(); b++) if (auto* x = h.GetBlock<BSXFlags>(b)) { x->integerData |= 2; set = true; }
+	if (!set) { auto x = make_unique<BSXFlags>(); x->name.get() = "BSX"; x->integerData = 2; f.AssignExtraData(f.GetRootNode(), move(x)); }
+	string next = path + ".new"; unsigned shapes = f.GetShapes().size(); if (f.Save(filesystem::path(next))) throw runtime_error("save "+path);
+	NifFile c; if (c.Load(filesystem::path(next)) || c.GetShapes().size() != shapes || solids(c) != n + 1) throw runtime_error("collision lost "+path);
+	filesystem::rename(next, path);
+}
+
 int main(int argc, char** argv) {
-	try { string how = argc > 1 ? argv[1] : ""; if (how != "join" && how != "solid") return 2;
-		unsigned n = num(); for (unsigned i = 0; i < n; i++) how == "join" ? join() : solid(); return 0;
+	try { string how = argc > 1 ? argv[1] : ""; if (how != "join" && how != "solid" && how != "floor") return 2;
+		unsigned n = num(); for (unsigned i = 0; i < n; i++) how == "join" ? join() : how == "solid" ? solid() : floored(); return 0;
 	} catch (const exception& e) { cerr << e.what() << "\n"; return 1; }
 }

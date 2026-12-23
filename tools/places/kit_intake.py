@@ -284,7 +284,7 @@ def rooms_only(export: Path, place_id: str, names: list[str], copy_of: str, name
     """Some rooms of a light-kit city taken in before its exterior is: the models, the kit's room folder, and the
     room's place files without its street door. For the lane that furnishes them; the city's own intake writes them
     again with their doors. Returns each room's lacking models."""
-    from tools.places import kit_fires
+    from tools.places import kit_fires, kit_lights
     from tools.places.draft.io import mint
     from tools.places.hands import write_rows
     data(export, namespace)
@@ -314,7 +314,7 @@ def rooms_only(export: Path, place_id: str, names: list[str], copy_of: str, name
              "kind": "door" if p["type"] == "DOOR" else "static", "pos": [round(float(v), 3) for v in p["position"]],
              "rot": [0, 0, float(p["yaw"])], "scale": p["scale"], "layer": "place", "flags": [], "seat": {"mode": "free"},
              "kit": {"room": rec["shell"], "slot": p.get("slot")}} for i, p in enumerate(here)]
-            + kit_fires.rows(rec.get("fires") or [], place_id, name))
+            + (fires := kit_fires.rows(rec.get("fires") or [], place_id, name)) + kit_lights.rows(rec, place_id, name, fires))
     return lacks
 
 
@@ -511,7 +511,7 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(sp))
         return 0
     if a.cmd == "room":
-        from tools.places import kit_fires
+        from tools.places import kit_fires, kit_lights
         from tools.places.hands import write_rows
         room_statics(a.room, a.namespace)
         for sub_ in ("meshes", "textures"):
@@ -532,7 +532,9 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"{a.door}: not an exterior ref of {a.place}")
         hit[0]["door"] = {**(hit[0].get("door") or {}), **outside}
         ways(hit[0], next(r for r in rows if r["id"] == outside["to_ref"]))
-        rows += kit_fires.rows(json.loads((a.room / "room.json").read_text()).get("fires") or [], a.place, a.space)
+        rec = json.loads((a.room / "room.json").read_text())
+        fires = kit_fires.rows(rec.get("fires") or [], a.place, a.space)
+        rows += fires + kit_lights.rows(rec, a.place, a.space, fires)
         write_rows(sdir / "refs.jsonl", rows)
         write_rows(ext, ext_rows)
         print(len(rows), "room refs;", a.door, "->", outside["to_ref"])
