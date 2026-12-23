@@ -36,6 +36,8 @@ def subject(pieces: list[dict], door=None, point=None, ground=None) -> dict:
     """The subject read from its pieces' real triangles (or a bare point): sample points and normals, centre, radius,
     the ids it is made of, and the bearing of its door from its centre when it has one. With `ground`, only what
     stands above the land is the subject (a hearth's ground disc sunk under the dirt is no part a stand must fit)."""
+    if point is None and not pieces:
+        raise ValueError("the subject has no piece and no point was given")
     if point is not None:
         P = np.asarray([point], float)
         return {"P": P, "N": None, "centre": P[0], "radius": 0.0, "ids": set(), "door": None, "building": False}

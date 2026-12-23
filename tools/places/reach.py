@@ -101,34 +101,51 @@ def _clear(segs: np.ndarray, p: np.ndarray) -> float:
     return float(np.sqrt((((a + d * t[:, None]) - p[:2]) ** 2).sum(1)).min())
 
 
-def edge_widths(navs: dict) -> dict:
-    """{(triangle, triangle): (width, where)} for each shared edge inside a nav: twice the most clearance any point of
-    the edge has from where the mesh ends (the widest a person can pass there), and that point."""
-    out = {}
-    for n in navs.values():
-        segs = _boundary(n)
-        v = np.asarray(n.verts, float).reshape(-1, 3)
-        for i in range(len(n.tri)):
-            for k in range(3):
-                e = int(n.edge[i][k])
-                if e < 0 or (n.flags[i] & (1 << k)) or ((n.fk, e), (n.fk, i)) in out:
-                    continue
-                a, b = v[n.tri[i][k]], v[n.tri[i][(k + 1) % 3]]
-                best = max(((_clear(segs, a + (b - a) * f), a + (b - a) * f) for f in np.linspace(0, 1, 9)),
-                           key=lambda x: x[0])
-                out[((n.fk, i), (n.fk, e))] = out[((n.fk, e), (n.fk, i))] = (2 * best[0], best[1])
-    return out
+class Widths:
+    """The width of a shared edge inside a nav, (width, where): twice the most clearance any point of the edge has from
+    where the mesh ends (the widest a person can pass there), and that point. Measured for an edge when it is asked
+    for and kept, never for a whole place's mesh: a way crosses a few hundred edges of Gideon's hundred thousand.
+    With `up_to`, a width past it is only known to be wider: the mesh ends farther off than that are not measured."""
+
+    def __init__(self, navs: dict):
+        self.navs = {n.fk: n for n in navs.values()}
+        self.held, self.ends = {}, {}
+
+    def get(self, p: tuple, q: tuple, up_to: float | None = None) -> tuple[float, np.ndarray | None]:
+        if p[0] != q[0]:   # a link between navs or a door: no edge of one mesh
+            return math.inf, None
+        key = (*sorted((p, q)), up_to)
+        if key not in self.held:
+            self.held[key] = self._measure(p, q, up_to)
+        return self.held[key]
+
+    def _measure(self, p, q, up_to):
+        n = self.navs[p[0]]
+        if p[0] not in self.ends:
+            self.ends[p[0]] = _boundary(n), np.asarray(n.verts, float).reshape(-1, 3)
+        segs, v = self.ends[p[0]]
+        lo, hi = min(p[1], q[1]), max(p[1], q[1])
+        k = next((k for k in range(3) if int(n.edge[lo][k]) == hi and not (n.flags[lo] & (1 << k))), None)
+        if k is None:
+            return math.inf, None
+        a, b = v[n.tri[lo][k]], v[n.tri[lo][(k + 1) % 3]]
+        if up_to is not None and len(segs):
+            m0, m1 = np.minimum(a, b)[:2] - up_to, np.maximum(a, b)[:2] + up_to
+            segs = segs[(np.minimum(segs[:, 0], segs[:, 3]) <= m1[0]) & (np.maximum(segs[:, 0], segs[:, 3]) >= m0[0])
+                        & (np.minimum(segs[:, 1], segs[:, 4]) <= m1[1]) & (np.maximum(segs[:, 1], segs[:, 4]) >= m0[1])]
+        best = max(((_clear(segs, a + (b - a) * f), a + (b - a) * f) for f in np.linspace(0, 1, 9)), key=lambda x: x[0])
+        return 2 * best[0], best[1]
 
 
 def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None, fit: float | None = None,
-          adj: dict | None = None, cen: dict | None = None) -> dict:
+          adj: dict | None = None, cen: dict | None = None, widths: Widths | None = None) -> dict:
     """The shortest walk from triangle a (at point pa) to triangle b (at pb), straight across each triangle between the
-    middles of the edges it crosses; with `fit`, only across edges a body of that radius passes (edge_widths).
+    middles of the edges it crosses; with `fit`, only across edges a body of that radius passes (Widths).
     {"yes": True, "length", "tris", "path", "steep": (rise, run), "points": the walk's turning points} or {"yes": False, "island": [triangles], "centres"}.
     `adj` and `cen` (neighbours, centroids) are given by a caller that solves many walks over one mesh."""
     adj = neighbours(navs, pairs) if adj is None else adj
     cen = centroids(navs) if cen is None else cen
-    wide = edge_widths(navs) if fit else {}
+    wide = (widths or Widths(navs)) if fit else None
     pa = cen[a] if pa is None else np.asarray(pa, float)
     pb = cen[b] if pb is None else np.asarray(pb, float)
     # a state is (triangle entered, the edge crossed to enter it); the start stands at pa
@@ -147,7 +164,7 @@ def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None, fit: fl
             if best[0] <= d:
                 break
         for u, m in adj.get(s[0], {}).items():
-            if fit and wide.get((s[0], u), (math.inf,))[0] < 2 * fit:
+            if fit and wide.get(s[0], u, up_to=fit)[0] < 2 * fit:
                 continue
             ns = (u, s[0])
             nd = d + float(np.linalg.norm(m - at(s)))
@@ -228,18 +245,18 @@ def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, 
         if t is None:
             return 2, f"off the mesh: the {what} point {[round(x) for x in p]} stands on no walking mesh"
     pairs = ctx["pairs"] if "pairs" in ctx else C.door_pairs(ctx)
-    r = solve(ctx["navs"], pairs, ta, tb, pa, pb)
+    adj, cen = neighbours(ctx["navs"], pairs), centroids(ctx["navs"])
+    r = solve(ctx["navs"], pairs, ta, tb, pa, pb, adj=adj, cen=cen)
     if r["yes"]:
         rise, run = r["steep"]
         text = f"yes {say(r['length'])} over {r['tris']} triangles, steepest step {say(rise)} up in {say(run)}"
-        wide = edge_widths(ctx["navs"])
-        w, at = min((wide[(p, q)] for p, q in zip(r["path"], r["path"][1:]) if (p, q) in wide),
-                    key=lambda x: x[0], default=(math.inf, pa))
-        if w < 2 * ACTOR_RADIUS and not solve(ctx["navs"], pairs, ta, tb, pa, pb, fit=ACTOR_RADIUS)["yes"]:
+        wide = Widths(ctx["navs"])
+        w, at = min((wide.get(p, q) for p, q in zip(r["path"], r["path"][1:])), key=lambda x: x[0], default=(math.inf, pa))
+        if w < 2 * ACTOR_RADIUS and not solve(ctx["navs"], pairs, ta, tb, pa, pb, fit=ACTOR_RADIUS, adj=adj, cen=cen,
+                                              widths=wide)["yes"]:
             text += (f"; narrowest at {round(float(at[0]))},{round(float(at[1]))}: {w:.0f} wide, under a body's "
                      f"{2 * ACTOR_RADIUS:.0f} (look there: a strip of hand-laid mesh that narrow is a body's squeeze)")
         return 0, text
-    cen = r["centres"]
     best = min(r["island"], key=lambda t: float(np.linalg.norm(cen[t] - np.asarray(pb))))
     d = float(np.linalg.norm(cen[best] - np.asarray(pb)))
     return 1, (f"no: A is on an island of {len(r['island'])} triangles; the nearest it comes to B is {say(d)} off, "

@@ -65,12 +65,26 @@ def strip(width):
     return {"m": nav("m", v, t, e)}
 
 
+def test_a_way_measures_only_the_edges_it_meets_and_a_near_look_agrees_with_the_whole(monkeypatch):
+    narrow, w = strip(16), None
+    seen = []
+    was = R.Widths._measure
+    monkeypatch.setattr(R.Widths, "_measure", lambda self, p, q, up: seen.append((p, q)) or was(self, p, q, up))
+    w = R.Widths(narrow)
+    assert w.get(("m", 0), ("m", 3)) and len(seen) == 1 and w.get(("m", 3), ("m", 0)) and len(seen) == 1
+    fit = R.ACTOR_RADIUS
+    for i, e in enumerate(narrow["m"].edge):       # the ends farther off than the asked width change no verdict
+        for j in e:
+            if j >= 0:
+                assert (w.get(("m", i), ("m", int(j)))[0] < 2 * fit) == (w.get(("m", i), ("m", int(j)), up_to=fit)[0] < 2 * fit)
+
+
 def test_a_strip_narrower_than_a_body_is_no_way():
     narrow = strip(16)
     assert R.solve(narrow, {}, ("m", 0), ("m", 4))["yes"]
     assert not R.solve(narrow, {}, ("m", 0), ("m", 4), fit=R.ACTOR_RADIUS)["yes"]
-    w = R.edge_widths(narrow)
-    assert min(x[0] for x in w.values()) < 2 * R.ACTOR_RADIUS
+    w = R.Widths(narrow)
+    assert w.get(("m", 0), ("m", 3))[0] == w.get(("m", 3), ("m", 0))[0] == 16
     assert R.solve(strip(64), {}, ("m", 0), ("m", 4), fit=R.ACTOR_RADIUS)["yes"]
 
 
