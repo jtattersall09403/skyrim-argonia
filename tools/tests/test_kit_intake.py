@@ -159,3 +159,21 @@ def test_untouched_kit_door_has_no_seat_fault():
     d = {"id": "d", "kind": "door", "base": "X:1", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1, "kit": {"id": "k"}}
     d["kit"]["pose"] = K.pose_key(d)
     assert doors.seat_fault(d, [d], {}) is None
+
+
+def test_a_kits_hist_is_a_stand_in_for_the_held_tree(tmp_path):
+    """Owner, 2026-12-23: "Hist trees should always be our owned Hist models btw"."""
+    from tools.places import rulings as RL
+    table = tmp_path / "kit.json"
+    ref = {"id": "k1", "base": "ArgoniaOwn.esp:ThornHist", "pos": [1, 2, 3], "rx": 0, "ry": 0, "rz": 1.5, "scale": 2, "section": "T"}
+    d = _draft(tmp_path, {"ThornHist": {**_base(), "obnd": [-300, -300, -20, 300, 300, 700]}, "HistPlaza": _base()},
+               [ref, {**ref, "id": "k2", "base": "ArgoniaOwn.esp:HistPlaza", "scale": 1}])
+    t = K.statics(d, "thorn", table)
+    rows = {r["base"]: r for r in K.place_rows(d, "thorn", ["T"], [], "thorn", t)}
+    tree = rows["King of the Murkmire.esp:0D72B7"]             # 1,400 units wanted: HistTree03, 1,381 tall
+    assert tree["scale"] == 1.014 and tree["pos"] == [1, 2, 3] and tree["rot"][2] == 1.5 and "kit" not in tree
+    assert len(rows) == 2 and any("kit" in r for r in rows.values())     # the plaza round it is the kit's own
+    rule = [r for r in RL.read(RL.SHARED) if r["id"] == "hist-trees-held"]
+    piece = lambda e: {"id": e, "base": e, "edid": e, "model": "m", "kind": "static", "space": "exterior"}   # noqa: E731
+    got = RL.faults(rule, [piece(e) for e in ("ArgoniaKitThorn_ThornHist", "ArgoniaKitThorn_HistPlaza", "HistTree03")])
+    assert len(got) == 1 and got[0].startswith("ArgoniaKitThorn_ThornHist: breaks ruling hist-trees-held")

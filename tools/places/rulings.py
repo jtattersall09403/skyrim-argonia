@@ -12,6 +12,7 @@ The rows. `newworld/places/<place>/rulings.jsonl` holds the owner's standing rul
            material meet one is shown the row at once by the look verbs
   rule     optional, the machine rule the draft check and the built check hold every piece to:
            {"ban": {"material": "built-stone", "kinds": [...]}, "except": [model or id words], "space": "exterior"}
+           {"ban": {"kit_named": "<pattern>"}}   a model a kit made whose own name matches (a kit's stand-in left standing)
            {"require": {"words": [...]}, "space": "exterior"}
 
 A piece's material comes from the textures it is drawn with (its model's, after the base's own swaps), read from the
@@ -30,6 +31,7 @@ PLACES = ROOT / "newworld" / "places"
 SHARED = PLACES / "rulings.jsonl"
 MAPS = re.compile(r"_(n|m|g|s|e|p|sk|msn|em|rim|b)\.dds$", re.I)   # normal, glow, specular and the like: not a surface
 NATURAL = re.compile(r"(^|/)(landscape|rocks?|caves?|mountains?|cliffs?)/|mountainslab|boulder", re.I)
+KIT_MADE = re.compile(r"ArgoniaKit[A-Za-z0-9]+_(.+)$")   # kit_intake.statics: ArgoniaKit<Namespace>_<the kit's own name>
 MATERIALS = {
     "built-stone": re.compile(r"stone|brick|cobble|masonry|marble|granite|flagstone|castlewall|stoneblock|ashlar", re.I),
 }
@@ -82,6 +84,9 @@ def breaks(rule: dict, piece: dict, mats: set[str]) -> bool:
     w = _words(piece.get("id"), piece.get("model"), piece.get("edid"))
     if any(x.lower() in w for x in rule.get("except") or []):
         return False
+    if ban.get("kit_named"):
+        made = KIT_MADE.match(piece.get("edid") or "")
+        return bool(made and re.search(ban["kit_named"], made.group(1)))
     return ban.get("material") in mats if ban.get("material") else False
 
 
@@ -93,6 +98,11 @@ def faults(rows: list[dict], pieces: list[dict], tex=diffuse) -> list[str]:
         rule = r.get("rule") or {}
         if rule.get("ban"):
             for p in pieces:
+                if rule["ban"].get("kit_named"):   # told by its name: no texture is read
+                    if breaks(rule, p, set()):
+                        bad.append(f"{p['id']}: breaks ruling {r['id']} ({r.get('source')}): {p.get('edid')} is a kit's "
+                                   f"own model: {r['words']}")
+                    continue
                 k = (p.get("base"), p.get("model"))
                 if k not in cache:
                     cache[k] = materials(p.get("model"), p.get("base"), p.get("edid"), tex)

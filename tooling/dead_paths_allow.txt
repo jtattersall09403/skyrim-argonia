@@ -44,3 +44,5 @@ docs/design/kits-audit.md::docs/south-watch.md
 docs/design/kits-audit.md::docs/survey.md
 docs/design/skyrim-asset-methods.md::targets/skyrim-se/writer.cpp
 docs/design/skyrim-asset-methods.md::docs/skyrim-asset-methods.md
+docs/design/spaces-for-dressing.md::docs/skyrim-asset-methods.md
+docs/design/spaces-for-dressing.md::docs/light-kit.md

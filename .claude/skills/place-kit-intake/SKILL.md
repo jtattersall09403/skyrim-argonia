@@ -71,6 +71,12 @@ stamp is the kit's untouched (`kit_intake.untouched`), and the door and sign rul
 A row moved by hand loses that standing by itself; never re-stamp a moved row. `place.json` holds `source_id: "kit.<place>"`, `kind: "kit"` and `kit` (repo, branch, commit,
 namespace, sections), and the place has empty `people`, `paths`, `clear` and `ledger` files from the start.
 
+A Hist tree in our world is always the held model (King of the Murkmire's `HistTree01` to `HistTree05`), so a kit's
+Hist is a stand-in, under a name that ends in `Hist` (`ThornHist`). `refs` puts the held Hist nearest its height in
+its place, at its foot, turn and height, and prints each one. Look at every one: its trunk must stand clear of what
+the kit built round it, read from the real triangles, and where another held Hist fits the kit's space better, swap the
+base. Then give it its sap pool (`place-grounds`). `draft check` fails a kit's own Hist model left standing.
+
 Before the first plan, extract the place's ground bundle wide enough for its land rows
 (`python -m tools.places extract --ground <place> --radius-m <m>`: the farthest land cell's corner from the pin). The
 source bundle `src.kit.<place>` is then made on demand by the tools that read it, from the kit table and that ground

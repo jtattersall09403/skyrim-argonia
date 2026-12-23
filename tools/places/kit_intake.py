@@ -20,6 +20,7 @@ import argparse
 import json
 import math
 import os
+import re
 import shutil
 from collections import Counter
 from pathlib import Path
@@ -95,6 +96,23 @@ def untouched(r: dict) -> bool:
     return bool(k.get("pose")) and not r.get("removed") and k["pose"] == pose_key(r)
 
 
+HIST_STAND_IN = re.compile(r"Hist(Tree|Trunk|Crown)?s?\d*[A-Za-z]?$")   # a kit's Hist is a stand-in, named so
+# the held living Hists (King of the Murkmire), each with its height above its own foot (its bounds' top, origin at the foot)
+HELD_HIST = {"King of the Murkmire.esp:035B34": 1612, "King of the Murkmire.esp:035B35": 1031,
+             "King of the Murkmire.esp:0D72B7": 1381, "King of the Murkmire.esp:0D72B8": 593,
+             "King of the Murkmire.esp:0D72B9": 421}
+
+
+def held_hist(row: dict, bounds: list) -> dict:
+    """The held Hist that stands where a kit's stand-in did (owner, 2026-12-23: every Hist tree is our owned model):
+    the one nearest its height, scaled to that height, at its foot and turn. It is ours, not the kit's: no `kit`."""
+    tall = bounds[1][2] * float(row.get("scale") or 1.0)
+    base = min(HELD_HIST, key=lambda k: abs(math.log(tall / HELD_HIST[k])))
+    return {**{k: v for k, v in row.items() if k != "kit"}, "base": base, "kind": "tree",
+            "scale": round(tall / HELD_HIST[base], 3),
+            "why": f"the held Hist in the place of the kit's stand-in {row['kit']['id']}, {tall / UNITS:.1f} m tall"}
+
+
 def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[str], namespace: str,
                table: dict | None = None) -> list[dict]:
     """The place's kit refs as exterior rows of ours: an id minted from the kit's identity, the base's kit key, the
@@ -115,6 +133,9 @@ def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[st
                      "pos": [round(v, 3) for v in r["pos"]], "rot": [r["rx"], r["ry"], r["rz"]], "scale": r["scale"],
                      "layer": "place", "flags": [], "seat": {"mode": "free"},
                      "kit": {"id": r["id"], "section": r["section"]}})
+        if HIST_STAND_IN.search(kit):
+            rows[-1] = held_hist(rows[-1], table[base]["bounds"])
+            continue
         rows[-1]["kit"]["pose"] = pose_key(rows[-1])
     return sorted(rows, key=lambda q: q["id"])
 
@@ -378,6 +399,9 @@ def main(argv: list[str] | None = None) -> int:
         d = ROOT / "newworld" / "places" / a.place / "spaces" / "exterior"
         d.mkdir(parents=True, exist_ok=True)
         write_rows(d / "refs.jsonl", rows)
+        for r in rows:
+            if r["base"] in HELD_HIST:
+                print(f"{r['id']}: {r['why']}: {r['base']} at {r['pos']}, scale {r['scale']}")
         print(len(rows), "refs")
     return 0
 

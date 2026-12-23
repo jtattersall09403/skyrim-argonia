@@ -112,6 +112,8 @@ grass drawn as the game draws it (the studio and `strip` grow no grass where gra
 
 ## Hist sap
 
+Every Hist tree is the held Hist model, living, sick or dead, never a tree made by us or by a kit.
+
 Every living Hist has a still pool of its own amber sap at its roots: our `ArgoniaHistSapPool` (vanilla's round
 puddle) carrying our water type `ArgoniaHistSapWater` (tools/places/own_bases.py), in a bowl the `sap` stage digs
 (`land.jsonl` rows `by` "sap"): the surface a few units under a level rim, the floor falling smoothly to 64 units at
