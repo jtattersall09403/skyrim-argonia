@@ -841,6 +841,16 @@ def unused_keyed(cache: Path, now: float, days: float, what: str) -> list[tuple[
     return [(f, what) for f in sorted(cache.iterdir()) if f.is_file() and now - _last_use(f) > days * DAY]
 
 
+def superseded(cache: Path, now: float, hours: float, what: str) -> list[tuple[Path, str]]:
+    """Of a cache's `<name>-<key>.npz` files, every one but the newest of its name, neither read nor written for `hours`:
+    the piece was built again, so its key is never asked for (2026-12-23: 1.3 of the kit blocks' 4 GB in one day)."""
+    by: dict[str, list[Path]] = {}
+    for f in cache.glob("*-*.npz") if cache.is_dir() and not cache.is_symlink() else ():
+        by.setdefault(f.stem.rsplit("-", 1)[0], []).append(f)
+    return [(f, what) for v in by.values() for f in sorted(v, key=lambda f: f.stat().st_mtime)[:-1]
+            if now - _last_use(f) > hours * 3600]
+
+
 def whole_if_idle(p: Path, now: float, days: float, what: str) -> list[tuple[Path, str]]:
     """A folder its writer makes again on demand, nothing in it changed for `days`."""
     return [(p, what)] if p.is_dir() and not p.is_symlink() and now - _newest(p) > days * DAY else []
@@ -1038,6 +1048,9 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
                                                              "the soundscape mixer's extracted sources (extracted again for the next render)")),
                         ("questform base index answers", unused_keyed(HOME / ".argonia/cache/baseindex", now, JOB_DAYS,
                                                                       "a base index answer of inputs since changed")),
+                        *((f"decoded kit pieces ({d})", superseded(HOME / ".argonia/cache" / d, now, 2, "a kit piece's older build, decoded")
+                           + unused_keyed(HOME / ".argonia/cache" / d, now, JOB_DAYS, "a decoded kit piece nothing reads"))
+                          for d in ("kit-block", "kit-blocks")),
                         ("raw walk films", raw_walk_films()),
                         ("unnamed in-game stills", unnamed_stills(main, now)),
                         ("npm cache", whole_if_idle(HOME / ".npm/_cacache", now, JOB_DAYS, "the npm download cache (refetched on need)")),

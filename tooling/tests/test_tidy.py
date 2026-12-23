@@ -788,3 +788,12 @@ def test_a_live_agents_worktree_is_never_removed_at_its_landing(tmp_path, monkey
     monkeypatch.setattr(tidy, "job_cwds", lambda *a, **k: [])
     os.utime(t, (time.time(), time.time()))
     assert "warm" in tidy.busy(wt)
+
+
+def test_a_kit_pieces_older_builds_leave_the_decoded_cache(tmp_path):
+    import os
+    c, now = tmp_path / "kit-block", time.time()
+    for name, h in (("A_lod_0-111", 9), ("A_lod_0-222", 5), ("A_lod_0-333", 1), ("A-444", 9), ("B-555", 1), ("B-666", 0)):
+        write(c / f"{name}.npz", "x")
+        os.utime(c / f"{name}.npz", (now - h * 3600,) * 2)
+    assert sorted(p.stem for p, _ in tidy.superseded(c, now, 2, "w")) == ["A_lod_0-111", "A_lod_0-222"]
