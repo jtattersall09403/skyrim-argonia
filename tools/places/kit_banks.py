@@ -1,0 +1,137 @@
+"""The hill at a kit city's foot graded back to a bank (skill place-kit-intake, The ground).
+
+    python -m tools.places.kit_banks gideon,giovesse [--write]    # the places whose ground meets, in one run
+
+A kit is fitted to ground whose rivers and shores the province's base cut straight down: beside a wall or a moat that
+reads as a cliff of bare land, taller than the walls. Skyrim's own land has such groups round its walled towns (over the
+49 cells of Whiterun 35 of 8 squares or more, 18 of 16 or more, read from Skyrim.esm), with rock on them. This lists each group
+of GROUP or more land squares over STEEP degrees above the water, within REACH of the kit's pieces, and with `--write`
+adds to `land.jsonl` the rows that lower the hill to a bank rising from the shore at PITCH degrees, the pitch wandering
+as a bank's does: nothing under the water, nothing within APRON of a piece, and no land raised. Each cell goes to the
+place that writes it already, else to the first place named. Exit 1 while a group of LEFT or more stands."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from collections import defaultdict
+
+import numpy as np
+
+from tools.kits.economy import blocks as K
+from tools.places.kit_intake import ROOT, UNITS, load
+from tools.places.kit_land import patched
+
+STEP, WATER = 128.0, -14.0
+STEEP, GROUP, LEFT, REACH, APRON, PITCH = 45.0, 8, 16, 2600.0, 256.0, 31.0
+WHY = "the hill's cliff at the water's edge graded back to a bank of Skyrim's own pitch"
+
+
+def slopes(A: np.ndarray) -> np.ndarray:
+    """Degrees of each land square above the water (row north, column east; the last row and column 0)."""
+    A, s = np.maximum(A, WATER), np.zeros(A.shape)
+    s[:-1, :-1] = np.degrees(np.arctan(np.hypot(np.diff(A, axis=1)[:-1], np.diff(A, axis=0)[:, :-1]) / STEP))
+    return s
+
+
+def groups(A: np.ndarray, near: np.ndarray) -> tuple[np.ndarray, list]:
+    """The steep squares in groups of GROUP or more within REACH of a piece but not on its apron; -> (squares, groups)."""
+    from scipy import ndimage as nd
+    s = (slopes(A) > STEEP) & (near < REACH) & (near >= APRON)
+    lab, n = nd.label(s, np.ones((3, 3)))
+    size = np.bincount(lab.ravel(), minlength=n + 1)
+    size[0] = 0
+    return size[lab] >= GROUP, [np.argwhere(lab == i) for i in np.flatnonzero(size >= GROUP)]
+
+
+def graded(A: np.ndarray, pick: np.ndarray, near: np.ndarray, seed: int = 3) -> np.ndarray:
+    """The change (0 or less, in steps of 8) that lays a bank where the picked cliffs stand."""
+    from scipy import ndimage as nd
+    rng = np.random.default_rng(seed)
+
+    def noise(k):
+        v = nd.gaussian_filter(rng.normal(size=A.shape), k)
+        return v / max(float(v.std()), 1e-9)
+    wide, fine, wet = noise(3), noise(1.2), A < WATER
+    d = nd.distance_transform_edt(~wet) * STEP if wet.any() else np.full(A.shape, 1e9)
+    top = WATER + 24 + math.tan(math.radians(PITCH)) * (1 + .22 * wide) * np.maximum(d - STEP, 0) + 14 * fine
+    top = np.where(d <= STEP, np.minimum(A, 16), top)
+    w = np.clip((near - APRON) / 640, 0, 1)
+    w = w * w * (3 - 2 * w) * np.clip((REACH - nd.distance_transform_edt(~pick) * STEP) / 900, 0, 1)
+    B = np.where(wet | (top >= A), A, A + (top - A) * w)
+    eased = np.minimum(nd.gaussian_filter(B - A, 1.2), 0) * np.clip((near - APRON) / 256, 0, 1)      # no crease at its top
+    C = np.where(wet | (near < APRON), A, A + eased)
+    C = np.where(d <= 256, np.minimum(C, B), C)
+    return np.round((C - A) / 8) * 8
+
+
+def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
+    """(heights, units to the nearest kit piece, first column, first row, cell -> its place) round the places."""
+    from scipy import ndimage as nd
+
+    from tools.navmesh import world
+    from tools.places.build import WORLD_DIR
+    table, geo, pts = load(), {}, []
+    for r in (r for p in places for r in K.rows_of(p)):
+        f = K.model_file(r, table)
+        if f not in geo:
+            geo[f] = K.spread(K.faces(K.once(f)[1])[0].astype("f8"), 1.2)[0]
+        q = (geo[f] @ (K.turn(*r["rot"]) * r["scale"]).T * UNITS + r["pos"])[:, :2]
+        pts.append(np.unique(np.round(q / STEP).astype(int), axis=0))
+    P = np.concatenate(pts)
+    lo, hi = P.min(0) - 60, P.max(0) + 60
+    L = world.Land.load(WORLD_DIR)
+    H, g = L.heights(), L.grid
+    r0, c0 = g.cy_top * 32 + 32 - lo[1], lo[0] - g.cx0 * 32
+    A = np.array(H[r0 - (hi[1] - lo[1]):r0 + 1, c0:c0 + hi[0] - lo[0] + 1], float)[::-1]
+    total, held = patched(places)
+    for (x, y), d in total.items():
+        if lo[0] <= x <= hi[0] and lo[1] <= y <= hi[1]:
+            A[y - lo[1], x - lo[0]] += d
+    own = np.zeros(A.shape, bool)
+    own[P[:, 1] - lo[1], P[:, 0] - lo[0]] = True
+    return A, nd.distance_transform_edt(~own) * STEP, int(lo[0]), int(lo[1]), {c: v[0] for c, v in held.items()}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m tools.places.kit_banks", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("places")
+    ap.add_argument("--write", action="store_true")
+    a = ap.parse_args(argv)
+    places = a.places.split(",")
+    A, near, x0, y0, held = ground(places)
+    pick, found = groups(A, near)
+    s = slopes(A)
+    for q in sorted(found, key=len, reverse=True):
+        y, x = q.mean(0)
+        print(f"  {len(q)} squares over {STEEP:.0f} degrees round {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}, up to "
+              f"{max(s[i, j] for i, j in q):.0f}, land to {max(A[i, j] for i, j in q):.0f}")
+    print(f"{len(found)} steep groups at the kit's foot, {sum(len(q) >= LEFT for q in found)} of them cliffs ({LEFT} squares or more)")
+    if not a.write or not found:
+            return int(any(len(q) >= LEFT for q in found))
+    D = graded(A, pick, near)
+    after = groups(A + D, near)[1]
+    print(f"{int((D < 0).sum())} vertices lowered, by up to {-D.min():.0f}; {len(after)} steep groups left, the largest "
+          f"{max(map(len, after), default=0)} squares")
+    cells: dict = defaultdict(dict)
+    for j, i in np.argwhere(D):
+        X, Y = int(i) + x0, int(j) + y0
+        for cx in {X // 32, (X - 1) // 32}:
+            for cy in {Y // 32, (Y - 1) // 32}:
+                cells[cx, cy][Y - cy * 32, X - cx * 32] = float(D[j, i])
+    for p in places:
+        mine = [json.dumps({"cell": list(c), "verts": [[r, k, d] for (r, k), d in sorted(v.items())], "by": "agent", "why": WHY})
+                for c, v in sorted(cells.items()) if held.get(c, places[0]) == p]
+        if mine:
+            f = ROOT / "newworld" / "places" / p / "land.jsonl"
+            f.write_text(f.read_text().rstrip("\n") + "\n" + "\n".join(mine) + "\n")
+            print(f"{p}: {len(mine)} cells")
+    other = sorted({p for c in cells if (p := held.get(c, places[0])) not in places})
+    if other:
+        print(f"not written: ground that {', '.join(other)} writes; name it in the run")
+    return int(any(len(q) >= LEFT for q in after))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

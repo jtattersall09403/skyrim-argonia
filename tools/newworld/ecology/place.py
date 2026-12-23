@@ -282,7 +282,7 @@ MOVED_U = 15.0           # units a place may move the ground under a wild plant 
 def ground_moved(places: Path | None = None):
     """(x, y) -> units by which a place held since the creatures were laid moves the ground there (its land.jsonl; 0
     where no such place's land reaches)."""
-    laid, by = laid_places(), defaultdict(float)
+    laid, moved = laid_places(), {}
     for name in json.loads(HELD.read_text())["places"]:
         f = Path(places or REPO / "newworld/places") / name / "land.jsonl"
         if name in laid or not f.exists():
@@ -290,8 +290,11 @@ def ground_moved(places: Path | None = None):
         for ln in f.read_text().splitlines():
             if ln.strip():
                 r = json.loads(ln)
-                for i, j, dz in r["verts"]:
-                    by[(r["cell"][0] * 32 + i, r["cell"][1] * 32 + j)] = dz
+                own = tuple(r["cell"])
+                for row, col, dz in r["verts"]:      # south to north, then west to east; one cell's rows add up
+                    at_ = moved.setdefault((own[0] * 32 + col, own[1] * 32 + row), defaultdict(float))
+                    at_[(name, own)] += dz
+    by = {k: max(v.values(), key=abs) for k, v in moved.items()}     # an edge written by two cells holds one value
 
     def at(x: float, y: float) -> float:
         i, j = math.floor(x / 128), math.floor(y / 128)
@@ -1122,7 +1125,7 @@ def check(out: Path) -> int:
     for f in sorted((d / "critters").glob("cy*.jsonl"), key=_frame.source_path_key):
         found += [(o["kind"], o["x"], o["y"]) for o in map(json.loads, filter(None, f.read_text().splitlines()))]
     walk = check_promises(out, cells, found, faults)
-    out_doc = {"build_id": res["build_id"], "refs": n, "critters": cres, "faults": faults[:50], "fault_count": len(faults),
+    out_doc = {"build_id": res["build_id"], "refs": n, "critters": cres, "faults": faults[:500], "fault_count": len(faults),
                "max_region_overlap": worst, "density": density, "people_variety": variety, "gear_value_by_band": worn_mean, "toughness": tough_doc, "by_band": res["by_band"], "walk_spots": walk, "wildlife": wildlife}
     (d / "check.json").write_text(json.dumps(out_doc, indent=1, sort_keys=True))
     print(f"ecology check: {n} actors, {len(faults)} faults; worst region overlap {worst}; density {density}")

@@ -464,6 +464,7 @@ STAGES: tuple[Stage, ...] = (
                  "db:water_kind", "db:region", "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/__main__.py",
                  "src:tools/newworld/place/place.py", "src:tools/newworld/place/audit.py",
                  "src:tools/newworld/place/patch.py", "src:tools/newworld/place/seat.py",
+                 "src:tools/newworld/place/openpad.py",
                  "src:tools/newworld/place/hollow.py",
                  "src:tools/newworld/place/texsets.py", IDSPACE_PLACE),
           writes=("out:newworld/plugin/patch/flora/manifest.json", "out:newworld/plugin/patch/flora/bases.json"),

@@ -26,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-from tools.newworld.place import place as P
+from tools.newworld.place import openpad, place as P
 
 PATCHES = P.REPO / "newworld/sources/flora_patches.jsonl"
 PATCHED = P.OUT / "plugin/patch/flora"
@@ -324,6 +324,7 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print, cache
     per, new = {}, {}
     P._FACTOR = factor
     P._init()
+    openpad.lift(P._W, P._P, rows(patches))
     held = [c for c in want if holds(P._W.grid, P._W.habitat.shape, *c)]
     if len(held) < len(want):
         log(f"flora patch: {len(want) - len(held)} patched cells lie outside this world's ground, left to the world "
@@ -381,6 +382,7 @@ def count(base: Path | None = None, patches: Path | None = None, cache: Path | N
     P.STEEP_COVER = steep[0] if steep else None
     P._FACTOR = factor
     P._init()
+    openpad.lift(P._W, P._P, rows(patches))
     common, rows_of, miss = common_key(), {}, 0
     for cx, cy in want:
         if cy not in rows_of:
@@ -405,15 +407,20 @@ def migrate(recorded: dict, base: Path | None = None, patches: Path | None = Non
     P.STEEP_COVER = steep[0] if steep else None
     P._FACTOR = factor
     P._init()
+    openpad.lift(P._W, P._P, rows(patches))
     old_c, new_c, rows_of, pairs = common_key(recorded), common_key(), {}, []
     for cx, cy in want:
         if cy not in rows_of:
             rows_of = {cy: [json.loads(ln) for ln in base_rows(base, cy)]}
         here = [o for o in rows_of[cy] if tuple(o["cell"]) == (cx, cy)]
         pairs.append((cache / f"{cell_key(old_c, cx, cy, here, factor)}.json", cache / f"{cell_key(new_c, cx, cy, here, factor)}.json"))
-    found = sum(o.exists() or n.exists() for o, n in pairs)
-    if found < len(pairs):
-        return {"moved": 0, "of": len(pairs), "why": f"{len(pairs) - found} cells have no result under the last run's keys"}
+    new = {tuple(map(int, k.split(","))) for r in rows(patches) for k in r.get("open") or {}}
+    near = int(WINDOW // P.CELL) + 1      # an opened cell is planted anew, and those whose window reaches it are keyed anew
+    new = {(x + i, y + j) for x, y in new for i in range(-near, near + 1) for j in range(-near, near + 1)}
+    lost = sum(not (o.exists() or n.exists()) for c, (o, n) in zip(want, pairs) if c not in new)
+    if lost:
+        return {"moved": 0, "of": len(pairs), "why": f"{lost} cells have no result under the last run's keys"}
+    pairs = [(o, n) for o, n in pairs if o.exists() or n.exists()]
     moved = 0
     for o, n in pairs:
         if not n.exists():

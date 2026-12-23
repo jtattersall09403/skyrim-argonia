@@ -161,7 +161,9 @@ bounded area:
   habitat, shore, verge or open ground) and each candidate thing draws from a random stream of its own
   (`place.stream`), so a rule that changes one kind in one cell moves nothing else. With no rows the patched
   placement is the base byte for byte, and so is every output after it: a change to the placer's code alone
-  moves no plant. A change to how road dressing is laid is made twice in one commit: in the placer, and as a row
+  moves no plant. A row with `open` (made by `python -m tools.newworld.place.openpad <places>`, the skill
+  `place-kit-intake`) lifts a place's bare circle where the place is not: a mask and the stands' canopy per cell, all
+  the stage needs, so no plant waits on a place's files. A change to how road dressing is laid is made twice in one commit: in the placer, and as a row
   with an `op` that carries it onto the base's dressing in the cells it names (`road-fence-turn`: every road fence
   laid along its road; `road-verge`: the verge's shrubs and flowers, from the bases each cell grows, clear of fences
   and signposts, each then seated by step 7 from its own mesh as its base's natural class, an understorey shrub by

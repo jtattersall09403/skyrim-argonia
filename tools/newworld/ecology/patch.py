@@ -812,7 +812,7 @@ def removes_over(was: list[dict]) -> list[dict]:
 
 
 def _faults(eco: Path) -> dict:
-    """The faults the placer's and the harvest's checks last wrote beside an output; each writes its first 50, so an
+    """The faults the placer's and the harvest's checks last wrote beside an output; each writes its first 500, so an
     output with more cannot be told apart from another and raises."""
     out = {}
     for k, f in (("placer", "check.json"), ("harvest", "harvest/check.json")):

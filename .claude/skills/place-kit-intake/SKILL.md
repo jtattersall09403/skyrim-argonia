@@ -212,6 +212,10 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    No land stands over the paving: `python -m tools.places.kit_land <place[,place]> --write`, all the places whose ground
    meets in one run, lowers the land under every yard, lane and square to lie just under it, and without `--write` it
    is the check (nought points).
+   The base's own rivers and shores drop straight into the water, which beside a wall or a moat stands as a bare cliff
+   taller than the city: `python -m tools.places.kit_banks <place[,place]> --write`, the same places in one run, lowers
+   such a hill to a bank rising from the shore at Skyrim's pitch, never under water, within 256 units of a piece, or
+   upwards; without `--write` it is the check (no group of 16 squares over 45 degrees). Run it before the walking mesh.
 6. Test the ground before writing it: at the feet of every kit piece the ground meets the foot or stands over it. A
    foot that stands clear of a bed under the water is met by stone, never by raised ground, which would turn the water's
    edge dry: a course of the kit's own long blocks (Gideon's `ARGGidProcessionSeat`, 406 by 84 by 47 units) along the
@@ -257,7 +261,15 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    before the first `foes` row: every row that shares out animals has then run, so nothing beyond the place moves (the
    skill `world-build`, the creatures' rows). A spawner's landing markers go with it. Never a `replace`
    row for this, which also lays the cells' harvest plants again.
-10. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
+10. The country comes up to the walls. The base left every place a bare circle (`radius_m`, 300 m for a city) with no
+   plant in it, and a kit city fills about a quarter of its circle. When the pieces, the paint and the ground are
+   right, `python -m tools.newworld.place.openpad <place[,place]> --look <png> --write` (all the places that share the
+   circle; about 90 s) gives the rest back: a `flora_patches.jsonl` row for the world's own plants on the untouched
+   ground, laid by the next world run (add its line to what that run carries), and rows of the place itself (layout
+   "the ground the place moved, outside its walls") on the ground it moved. Read the picture: green is country, grey
+   the city, its roads and their foot. Run it again after any change of the city's outline or its ground; it replaces
+   its own rows.
+11. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
    cross the waterline, since the kit lays its quays and canals by design. It refuses (`tools.places.draft.landshare`)
    a vertex with two values, within a place or between neighbouring places; a cell written by two places; and any
    separate easing row (`feather_of`): the fall to our ground is part of the kit's rows. Read a patch's edges with

@@ -161,6 +161,15 @@ first level and 14,263 at the second; a thing under 512 units gets none (`docs/d
 of detail inside the loaded cells: a full model is drawn whole at any distance up to that edge. This is why the full
 model must be cheap, and why the kit's "distant" cut saves nothing near the player.
 
+A walled town has a second way. Whiterun, Solitude and Windhelm are each a world of their own behind the gate, and the
+open world holds another town outside: its walls whole, and each house as a small model made for it (`...lod.nif`). The
+17 of Whiterun that can be paired have 0.036 of the full house's triangles at the middle (149 to 1,328 against 3,361 to
+20,103) and one draw in place of ten. All of the town's own set that stands in the open world within 12,000 units
+of its middle comes to 2,058 draws and 255,000 triangles for Whiterun, farms and stables with it, 577 and 220,000 for
+Solitude, 427 and 218,000 for Windhelm (Skyrim.esm and its own archives, 2026-12-23). A city of ours that
+stands open in the world has no such switch: what is seen from outside the walls is the street blocks themselves, so
+their draws and triangles have to be right for that view too.
+
 ### 2.8 Fewer draws: whole blocks as one model
 
 Skyrim ships a house as one model, never as forty placed parts, and a street of them as one model too. Its five

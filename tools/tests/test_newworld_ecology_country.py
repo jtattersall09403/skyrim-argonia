@@ -72,3 +72,18 @@ def test_a_torchbug_spot_is_one_life_as_skyrims_spot_is_one_spawner(tmp_path, mo
             {"kind": "mudskipper", "x": 10, "y": 0}, {"kind": "mudskipper", "x": 20, "y": 0}]
     (tmp_path / "ecology" / "critters" / "cy+000.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
     assert len(C.life_pts(tmp_path)) == 4
+
+
+def test_the_ground_a_place_moved_is_read_row_north_column_east_and_its_rows_add_up(tmp_path, monkeypatch):
+    """A land row's vertex is [row from the south, column from the west, change]: a bank at the cell's south-east was
+    read at its north-west, and a second row over one vertex took the first one's place."""
+    held = tmp_path / "held.json"
+    held.write_text(json.dumps({"places": {"town": {"cells": [[1, 2]]}}, "country_laid": []}))
+    (tmp_path / "town").mkdir()
+    rows = [{"cell": [1, 2], "verts": [[2, 30, -40.0]]}, {"cell": [1, 2], "verts": [[2, 30, -8.0]]}]
+    (tmp_path / "town/land.jsonl").write_text("\n".join(map(json.dumps, rows)))
+    from tools.newworld.ecology import place as EP
+    monkeypatch.setattr(EP, "HELD", held)
+    at = EP.ground_moved(tmp_path)
+    assert at((32 + 30) * 128, (64 + 2) * 128) == -48.0
+    assert at((32 + 2) * 128, (64 + 30) * 128) == 0.0
