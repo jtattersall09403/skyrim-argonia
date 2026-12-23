@@ -1,6 +1,6 @@
 """Every outdoor space of a place filled in one run, from one short list.
 
-    <kit python> -m tools.places.placing.streets <place> [<space> ...] [--out DIR] [--jobs N] [--people]
+    <kit python> -m tools.places.placing.streets <place> [<space> ...] [--out DIR] [--jobs N] [--people] [--again]
 
 The list is newworld/places/<place>/outdoors.json: `defaults` (palette, fronts), then a row a space: its zones, why it is
 as it is, and its sets by word. A word may carry `@<pitch>` (the pitch it fills) and the row says no position. Houses are
@@ -11,6 +11,7 @@ two spaces meets. What comes out: one ops.json for the place, and summary.json w
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -62,13 +63,25 @@ def spaces(place: str, table: dict | None = None) -> list:
     return out
 
 
+def key_of(place: str, row: dict) -> str:
+    """What a space's placing was made from: its whole description with its houses' fronts, and the sets and pieces it
+    names. A space whose key stands is not placed again (`--again` does, after a change of the code)."""
+    from . import compose, outdoors
+    lay = outdoors.with_stock(outdoors.with_fronts(row, place), place)
+    sets = compose.sets()
+    own = {t["set"]: sets.get(t["set"]) for t in lay["things"] if t.get("set")}
+    text = json.dumps(own, sort_keys=True)
+    roles = {k: v for k, v in compose.palette(lay["palette"]).items() if f'"{k}"' in text}
+    return hashlib.sha1(json.dumps([lay, own, roles], sort_keys=True).encode()).hexdigest()[:16]
+
+
 def unlisted(place: str, zones: dict, table: dict) -> list:
     """The kit's zones no row names, filled or bare: a space nobody decided on."""
     named = {z for r in table["spaces"] for z in r.get("zones") or []}
     return sorted(set(zones) - named)
 
 
-def fill(place: str, only: list, out: Path, jobs: int, people: bool) -> dict:
+def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool = False) -> dict:
     from tools.places import layout
 
     from . import outdoors
@@ -78,7 +91,15 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool) -> dict:
     rows = [r for r in spaces(place, table) if not only or r["space"] in only]
     out.mkdir(parents=True, exist_ok=True)
     area = {r["space"]: outdoors.outline_of(r, zones) for r in rows}
-    todo, running, done, t0 = list(rows), {}, {}, time.time()
+    todo, running, done, t0 = [], {}, {}, time.time()
+    keys = {r["space"]: key_of(place, r) for r in rows}
+    for r in rows:
+        f, k = out / slug(r["space"]) / "solved.json", out / slug(r["space"]) / "key"
+        full = json.loads(f.read_text()) if not again and f.exists() and k.exists() and k.read_text() == keys[r["space"]] else {}
+        if full.get("verdict") == "clear":
+            done[r["space"]] = dict(verdict="clear", counts=full["counts"], cpu=full["seconds"]["cpu"], walking=full["walking"]["status"], stood=True)
+        else:
+            todo.append(r)
     while todo or running:
         for r in list(todo):
             if len(running) >= jobs:
@@ -102,6 +123,7 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool) -> dict:
                 full = json.loads(f.read_text()) if f.exists() and f.stat().st_mtime >= at else {}
                 done[k] = dict(verdict=full.get("verdict", "failed"), counts=full.get("counts"), seconds=round(time.time() - at),
                                cpu=(full.get("seconds") or {}).get("cpu"), walking=(full.get("walking") or {}).get("status"))
+                (out / slug(k) / "key").write_text(keys[k])
                 print(f"{k}: {done[k]}", flush=True)
     ops = [o for r in rows for f in [out / slug(r["space"]) / "ops.json"] if done[r["space"]]["verdict"] == "clear" for o in json.loads(f.read_text())]
     (out / "ops.json").write_text(json.dumps(ops, indent=1))
@@ -118,7 +140,7 @@ def main(argv: list) -> int:
         return argv[argv.index(k) + 1] if k in argv else d
     out, jobs = Path(of("--out", str(ROOT / "out/places/outdoors"))), int(of("--jobs", "3"))
     words = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--jobs"))]
-    got = fill(words[0], words[1:], out / words[0] if "--out" not in argv else out, jobs, "--people" in argv)
+    got = fill(words[0], words[1:], out / words[0] if "--out" not in argv else out, jobs, "--people" in argv, "--again" in argv)
     bad = [k for k, v in got["spaces"].items() if v["verdict"] != "clear"]
     print(f"{len(got['spaces'])} spaces, {got['strokes']} strokes, {got['wall']} s; not clear: {bad or 'none'}; zones no row names: {got['unlisted'] or 'none'}")
     return 1 if bad else 0

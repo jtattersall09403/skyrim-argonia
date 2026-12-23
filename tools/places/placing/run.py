@@ -174,7 +174,9 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     fires = json.loads((Path(__file__).parent / "fires.json").read_text())     # where the fire burns in a piece held cold
     cord_of.update({t["id"] + ".fire": t["id"] for t in things if t.get("id") and t.get("base") in fires})
     rid.update({c: layout.ref_id(tag, c) for c in cord_of})
-    session = layout.session_ops(place) + list(beside)      # `beside`: strokes of the spaces filled before this one, not yet applied
+    session = layout.session_ops(place)
+    has = {o["ref"]["id"] for o in session if o.get("op") == "ref.add"}         # applied since: it stands there already
+    session = session + [dict(o, n=10 ** 6 + k) for k, o in enumerate(beside) if (o.get("ref") or {}).get("id") not in has]      # `beside`: strokes of the spaces filled before this one, not yet applied
     old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
     without = set(rid.values()) | {r["id"] for r in old}
     sc = outdoors.gather(place, lay, session, without=without) if out_ else scene.gather(place, room, session, without=without)

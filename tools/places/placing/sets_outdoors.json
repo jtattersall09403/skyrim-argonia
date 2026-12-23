@@ -2801,27 +2801,75 @@
   ]
  },
  "coal bay": {
-  "about": "charcoal for the forge",
+  "about": "charcoal for the forge, in the baskets it comes in",
   "anchor": {
-   "role": "coal heap",
+   "role": "deep basket",
    "stands": {
-    "as": "free",
+    "as": "wall",
     "floor": "any",
     "like": {
-     "house wall": 0.4,
-     "door": -0.5,
-     "way in": -0.4
+     "door": -0.4,
+     "way in": -0.3
     }
-   }
+   },
+   "lay": [
+    {
+     "of": "charcoal",
+     "how": "heap",
+     "on": "in",
+     "n": [
+      6,
+      10
+     ]
+    }
+   ]
   },
   "parts": [
    {
-    "part": "basket",
+    "part": "b2",
     "role": "deep basket",
     "at": {
      "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "charcoal",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       5,
+       9
+      ]
+     }
+    ]
+   },
+   {
+    "part": "b3",
+    "role": "full sack",
+    "at": {
+     "of": "@b2",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "b4",
+    "role": "barrel",
+    "at": {
+     "of": "@",
      "side": "-y",
-     "gap": 0.1
+     "gap": 0.06,
+     "along": 0.0
     },
     "optional": true
    }

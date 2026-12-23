@@ -1,7 +1,7 @@
 {
  "imperial quay": {
   "takes": [
-   "marsh town"
+   "imperial street"
   ],
   "roles": {
    "market stall": [
@@ -101,7 +101,6 @@
     "King of the Murkmire.esp:00AF41",
     "King of the Murkmire.esp:00AF42"
    ],
-   "coal heap": "King of the Murkmire.esp:0CE5C0",
    "hay bale": "Skyrim.esm:05B198",
    "horse trough": "Skyrim.esm:05157A",
    "barrow": "Valenwood.esp:0CD547",
@@ -123,7 +122,8 @@
    "sap jar": [
     "King of the Murkmire.esp:0A3261",
     "King of the Murkmire.esp:0A3262"
-   ]
+   ],
+   "charcoal": "Skyrim.esm:033760"
   }
  }
 }

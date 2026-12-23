@@ -50,6 +50,44 @@ class Fronts(unittest.TestCase):
             last = common[0]
 
 
+class Lists(unittest.TestCase):
+    """A place's outdoor list: a row a space, sets by word, no position."""
+
+    def test_a_row_becomes_a_whole_description(self):
+        from tools.places.placing import streets
+        row, = streets.spaces("x", dict(defaults=dict(palette="imperial street", fronts=True), spaces=[
+            dict(zones=["Toll court"], why="w", sets=["clerk's table@inspection table", "cargo", "cargo"]), dict(zones=["Sand"], bare=True, why="w")]))
+        self.assertEqual((row["space"], row["palette"], row["fronts"]), ("toll court", "imperial street", True))
+        self.assertEqual(row["things"][0]["fills"], "inspection table")
+        self.assertEqual(len({t["id"] for t in row["things"]}), 3)
+        self.assertTrue(all(t["optional"] for t in row["things"]))
+
+    def test_every_word_of_every_places_list_is_known(self):
+        from tools.places.placing import streets
+        for f in (Path(__file__).resolve().parents[2] / "newworld/places").glob("*/outdoors.json"):
+            d = json.loads(f.read_text())
+            self.assertTrue(all(r.get("why") for r in d["spaces"]), f)
+            for r in streets.spaces(f.parent.name, d):
+                compose.palette(r["palette"])
+                for t in r["things"]:
+                    self.assertIn(t["set"], compose.sets(), f"{f.parent.name}: {r['space']}")
+                self.assertNotIn("position", json.dumps(r))
+
+    def test_every_role_an_outdoor_set_uses_has_a_piece(self):
+        roles = compose.palette("imperial quay")
+
+        def asked(x):
+            if isinstance(x, dict):
+                yield from [v for k, v in x.items() if k == "role" or (k == "of" and "how" in x)]
+                for v in x.values():
+                    yield from asked(v)
+            elif isinstance(x, list):
+                for v in x:
+                    yield from asked(v)
+        own = json.loads((Path(fronts.__file__).parent / "sets_outdoors.json").read_text())
+        self.assertEqual({r for r in asked(own) if not r.startswith("stock") and r not in roles}, set())
+
+
 @unittest.skipUnless(HAVE, "the placing runs in the kit's python")
 class Draft(unittest.TestCase):
     def setUp(self):

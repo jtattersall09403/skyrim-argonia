@@ -377,11 +377,10 @@
    "why": "beasts are shod here while their people wait",
    "sets": [
     {
-     "set": "grinding",
+     "set": "feed",
      "fills": "shoeing stand"
     },
     "wall bench",
-    "feed",
     "coal bay"
    ]
   },

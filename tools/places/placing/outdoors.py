@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import gzip
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -42,6 +43,7 @@ UP, DOWN = 4.6, 4.0      # how far over and under its ground
 BACK = 2.9            # behind a stall, to the middle of its seller's working ground (skyrim_markets.json, "behind")
 YARD = 10.0           # how far behind a zone its own yard may reach
 EDGE = 2.5            # and at its other sides
+READ = "1"               # raised when `gather` takes its fabric another way: every space is then read again
 PART = 24.0              # the longest side of a part surveyed at once
 FALL = 0.06             # the kit's own: a stall or a cart tolerates a 6% fall (ground_dress)
 CLEAR = 0.6              # half the clear way a pavement keeps past what stands on it (1.2 m)
@@ -87,8 +89,8 @@ class Stored:
     def __init__(self, place: str, row: dict, sc, origin, lo, hi, area):
         refs = sc.refs if isinstance(sc.refs, dict) else {r["id"]: r for r in sc.refs}
         h = hashlib.sha1()
-        for f in (__file__, survey_mod.__file__):
-            h.update(Path(f).read_bytes())
+        h.update(Path(survey_mod.__file__).read_bytes())
+        h.update("".join([READ, *map(inspect.getsource, (clip, about, stem))]).encode())
         h.update(repr((place, np.round(origin, 2).tolist(), area.wkt, np.round(lo, 2).tolist(), np.round(hi, 2).tolist())).encode())
         from tools.places import assets
         for p in sorted((p for p in sc.pieces if p.get("m") is not None and p.get("model")
@@ -448,6 +450,9 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         trod = walked_by(work, area_kit)
         zones = [z["centre"] for n, z in zones_of(work).items() if n in (row.get("zones") or [])]
         heights = [z[2] for z in zones] or [p[2] for p in trod]
+        if not heights:             # no zone and no walk: the ground of the kit's own stall the space is made round
+            by = {p["id"]: p for p in [*sc.pieces, *sc.world]}
+            heights = [(float(by[i]["m"][2][3]) - project[2]) / UNITS for i in (row.get("standing") or {}).values() if i in by]
     if not heights:
         raise SystemExit(f"outdoors: no zone, street or walk of the kit runs in '{row.get('space')}': its height is unknown")
     z0 = float(np.median(heights))
@@ -521,6 +526,11 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     else:
         scene_mod.kit(work)
         s = layout_site.Site({"dir": str(work), "shift": [float(mid[0]), float(mid[1]), z0]}, lo, hi)
+        for p in s.pitches:         # a neighbour's pitch is its own to fill: this space leaves it clear
+            if p.get("zone") not in (row.get("zones") or []):
+                (x, y), (w, d), a = p["position"][:2], p["size"], p["position"][3]
+                shape = affinity.translate(affinity.rotate(sh.box(-w / 2, -d / 2, w / 2, d / 2), a, origin=(0, 0), use_radians=True), x, y)
+                s.kept.append((f"pitch/{p['role']} of {p.get('zone')}", shape, 0.3))
     reserves = []
     asked = {t.get("fills") for t in row.get("things") or [] if isinstance(t, dict)}
     for r, actor in s.reserves():
@@ -614,8 +624,9 @@ def read(sc: Scene):
                 kinds[m] = PAVEMENT
                 names[m] = g.call("a street's pavement")
             else:
-                kinds[m] = KEPT
-                names[m] = g.call(f"a built piece no thing beds on ({role_of(name, sc.prefix)})")
+                laid = _level(f.ij[m], f.zs[m], g) if role_of(name, sc.prefix).startswith("Fixed") else np.zeros(int(m.sum()), bool)
+                kinds[m] = np.where(laid, BED, KEPT)
+                names[m] = np.where(laid, g.call("the paving"), g.call(f"a built piece no thing beds on ({role_of(name, sc.prefix)})"))
         g.kind[f.ij[:, 0], f.ij[:, 1]] = kinds
         g.name[f.ij[:, 0], f.ij[:, 1]] = names
     here = np.argwhere(g.kind > 0)
@@ -718,6 +729,22 @@ def with_stock(lay: dict, place: str) -> dict:
                                  **{f"stock {n + 1}": stock[n % len(stock)] for n in range(4)}})
         out.append(t)
     return dict(lay, things=out)
+
+
+def _level(ij, zs, g, wide: float = 1.2, fall: float = 0.08) -> np.ndarray:
+    """Which of a merged piece's cells are paving: level, and at least `wide` across every way. The kit merges its laid
+    ground with its steps and kerbs under one name, and a tread or a kerb is never so wide."""
+    from scipy import ndimage
+    z = np.full(g.kind.shape, np.nan)
+    z[ij[:, 0], ij[:, 1]] = zs
+    n = max(1, round(0.3 / g.cell))
+    size = 2 * n + 1
+    rise = ndimage.maximum_filter(np.nan_to_num(z, nan=-1e9), size) - ndimage.minimum_filter(np.nan_to_num(z, nan=1e9), size)
+    ok = np.isfinite(z) & (rise <= fall * size * g.cell + 0.02)
+    k = max(1, round(wide / 2 / g.cell) - n)
+    yy, xx = np.ogrid[-k:k + 1, -k:k + 1]
+    ok = ndimage.binary_opening(ok, xx * xx + yy * yy <= k * k)
+    return ndimage.binary_dilation(ok, iterations=n)[ij[:, 0], ij[:, 1]]
 
 
 def _solid(sp, walk) -> np.ndarray:
