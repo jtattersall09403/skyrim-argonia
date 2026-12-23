@@ -1309,3 +1309,4 @@
 {"item": "ask:fire-method:landed", "state": "done", "evidence": "3a2d01cce; kit repo 3432a35 docs/fire-kit.md; PRs 3-6 told", "at": "2026-12-23T19:44:30Z"}
 {"item": "ask:fire-method", "state": "judge", "evidence": "In the first kit-built town with fires: a hearth's, a fire bowl's, a candle's and a lamp's flame, light and crackle, each seated in its bed (tools/places/kit_fires.py)", "at": "2026-12-23T19:44:34Z"}
 {"item": "ask:i131-25:landed", "state": "done", "evidence": "708e2c60d: lod: the far mangroves keep their leaves and are measured against the ground (owner #131 item 25)", "at": "2026-12-23T19:59:51Z"}
+{"item": "ask:i131-roads-kit-method", "state": "start", "by": "lead: built and on main; reaches the game files at the one world run of the close (~/.argonia/state/roads-131-stale.md)", "evidence": "lead: built and on main; reaches the game files at the one world run of the close (~/.argonia/state/roads-131-stale.md)", "at": "2026-12-23T20:17:32Z"}
