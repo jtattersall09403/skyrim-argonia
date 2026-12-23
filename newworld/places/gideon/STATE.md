@@ -24,14 +24,22 @@ sounds.
   point that would rise is under water, and 25 of 48 would turn to dry land. The roads lane cures them by spans or piers.
 
 **Waits until the lead says the furnishing method is proved in one Gideon room.**
+Main's 19 findings all wait here, by rule: R29 beds, 17 (a bedroll in Home22, 23, 24, 29, 31, 37, 38, 40, 41, HomeDyer,
+Lodge1 to 4 and 6 to 8: item 1); promises p006 and p008 (item 6). `life check` adds R33 idle markers, R33 seats and the
+point sounds (item 5).
 1. Every room furnished for its household, the beds first. The bed changes are strokes of an uncommitted look session
    (`out/places/look/d3cca0be/gideon/session.json`, 46 strokes; copy in `~/.argonia/scratch/gideoncity/session-backup/`).
 2. What the containers hold (the baker's loft chest: 15 gold, first tier, owned, unlocked), one shop store of the fifth security level among them (`spread` reads short until then).
 3. The sellers' pitches and goods: the fish court, the Castle Gate court, the Spice market, the arena.
 4. Seams where wall and paving meet the ground (688 bare), the banks by the gates, the streets' own things.
-5. Seats, idle markers, point sounds; a day insect spawner within 20.5 m of the arrival and of the way in at
-   -236850,-3515. No wild animals inside the city's ground.
+5. Seats, idle markers, point sounds.
 6. p006 the Hist cutting in the Hist garden; p008 the forced cellar door.
 7. Talk of eight people's ties to other places (p009, p040, p041, p044, p045, p055, p057): the talk step at finalise.
 8. Midday meals in the Water District Cookhouse: its floor narrows to 16 units by the seats, under a body's 41, so its
    furnishing settles it first. Okeel-Wan's knives, tubs and baskets in the Fish Cutting Room.
+
+**Waits on the world's rebuild (the world lane; measured 2026-12-23).** The city has no row in `terrain_held.json`, so
+the `ecology-patch` stage does not know its ground. On its 27 land cells stand two frogs (one within the city, at
+-243827,-552), two marsh turtles and two marsh birds, and four insect and mudskipper spawners. When the row is made, a
+`replace` row over those cells clears them, and the stage lays the day insects the arrival and the way in at
+-236850,-3515 lack.
