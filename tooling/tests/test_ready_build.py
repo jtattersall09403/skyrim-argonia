@@ -243,6 +243,8 @@ def test_the_shared_test_queues_in_turn_with_the_lanes_and_first_only_for_the_up
     assert 'fixing=$(' not in s
     g = (Path(__file__).resolve().parents[1] / "job_guard.sh").read_text()
     assert 'case "$name" in update-play*|upm*) JOB_FIRST=1 ;; esac' in g and "film-cut-*|ready-build" not in g
+    # 2026-12-23: the update's builds ran at nice 10 beside twenty runnable tasks and took 4.5% of a core
+    assert "renice -n -5 -p $BASHPID" in g[g.index('if [ -n "${JOB_FIRST:-}" ]'):g.index("the film cut takes only cores")]
 
 
 def test_check_my_place_runs_the_draft_check_first_and_stops_at_its_red():

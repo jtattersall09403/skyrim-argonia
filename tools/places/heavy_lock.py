@@ -1198,7 +1198,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                         rules.first_share(os.getpid())
                     # an agent waits on a look daemon's every answer: it keeps the normal priority (a niced daemon and
                     # its browser rendered at batch speed, 2026-12-15: 2.5 of 4 cores were niced work)
-                    elif hasattr(rules, "cpu_fits") and not kind.startswith("look daemon") and not rules.cpu_fits(d, kind)[0]:
+                    elif hasattr(rules, "cpu_fits") and prio != "0" and not kind.startswith("look daemon") and not rules.cpu_fits(d, kind)[0]:
                         try:   # the processors are full: it starts at once, at a lower priority, never waits for them
                             os.setpriority(os.PRIO_PROCESS, 0, min(19, os.getpriority(os.PRIO_PROCESS, 0) + 10))
                         except OSError:

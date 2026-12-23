@@ -69,7 +69,9 @@ launch() {
   local lowc=(nice -n 10 ionice -c2 -n7)
   case "$name" in update-play*|upm*) JOB_FIRST=1 ;; esac
   if [ "$name" = ready-build ] && [ -n "${READY_FINAL:-}" ]; then JOB_FIRST=1; fi
-  if [ -n "${JOB_FIRST:-}" ]; then low=(); lowc=(); fi
+  # what the play machine waits on goes ahead of every other process on the processors too, with all it starts (it
+  # lowers its own nice level first; where that needs a right this machine does not give, it runs at the normal one)
+  if [ -n "${JOB_FIRST:-}" ]; then low=(); lowc=(); script='sudo -n renice -n -5 -p $BASHPID >/dev/null 2>&1 || true; '$script; fi
   # the film cut takes only cores nobody else wants: a lane's check, which an agent waits on, gets the processor first
   # (2026-12-10: load 12 on 4 cores, a lane check 59 minutes). The shared test is a job like a lane's: its pass is
   # short and keyed, and at Nice 19 and CPUWeight 1 under load 28 to 45 its Argonia.esp build took 1,199 s against
