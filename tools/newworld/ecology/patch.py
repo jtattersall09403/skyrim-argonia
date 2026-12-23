@@ -26,8 +26,9 @@ everything after it reads. A row is one of:
   moved to open ground of its habitat nearby, same identity and form id (tools/newworld/ecology/seen.py);
 - {"op": "thicken"}: the countryside's calm animals at the province's own density, each cell short of Skyrim's calm
   animals per cell of its like class times its habitat's ratio given groups of its region's own calm kinds
-  (tools/newworld/ecology/thicken.py; docs/design/ecology.md, The countryside's density), each cell by its own recorded
-  share (newworld/sources/ecology/thicken_shares.json), so one cell's animals never move another's;
+  (tools/newworld/ecology/thicken.py; docs/design/ecology.md, The countryside's density). A region's shortfall runs on
+  from cell to cell, so nothing added later is read by it: neither a remove row below it nor a place held since the
+  creatures were laid (place.laid_places);
 - {"op": "approach", "places": "built"}: calm animals and critter spawners round every built place's ways in and
   along the roads near it, and no hostile near a way in, at Skyrim's numbers round its villages
   (tools/newworld/ecology/approach.py);
@@ -47,7 +48,6 @@ ecology is the base, byte for byte.
     python3 -m tools.newworld.ecology.patch adopt    # the ecology stage's fresh output becomes the base (owner's ask only)
     python3 -m tools.newworld.ecology.patch plan     # per row: refs swapped, removed; per replaced cell kept/added/removed
     python3 -m tools.newworld.ecology.patch apply    # prints the plan, then writes the patched ecology
-    python3 -m tools.newworld.ecology.patch shares   # the countryside shared out anew into thicken_shares.json (owner's ask only)
     python3 -m tools.newworld.ecology.patch check    # untouched rows the base's to the byte; form ids given once
 """
 from __future__ import annotations
@@ -105,11 +105,6 @@ def rows(path: Path | None = None) -> list[dict]:
 
 def _cells(r: dict) -> set | None:
     return {(int(c[0]), int(c[1])) for c in r["cells"]} if r.get("cells") else None
-
-
-def row_key(r: dict) -> str:
-    """A patch row's own name: what it does and why, never its cells or its place in the file."""
-    return hashlib.sha256(json.dumps({k: v for k, v in r.items() if k != "cells"}, sort_keys=True).encode()).hexdigest()[:12]
 
 
 def src_of(actor: str) -> str:
@@ -235,7 +230,8 @@ def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str 
     actors = {a["name"]: a for a in json.loads((base / "actors.json").read_text())["actors"]}
     taken = {json.loads(ln)["fid"] for lines in shards.values() for ln in lines if ln}
     tally = []
-    state = {"actors": actors, "turn": ("row", None)}       # which pass of the thicken row this is, and its cells
+    state = {"actors": actors}
+    shared = next((i for i, r in enumerate(pats) if r["op"] == "thicken"), 0)     # a remove row below it is not its to read
 
     def again(r: dict, cells: set) -> None:
         """Row r applied again after a replace placed `cells` anew: inside them whatever it does; outside them only
@@ -294,8 +290,8 @@ def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str 
         elif r["op"] == "thicken":
             from tools.newworld.ecology import thicken
             n.update({f"{k}:added": v for k, v in thicken.lay(shards, actors, taken, Path(base).parents[1], say,
-                                                                     [(x["base"], _cells(x)) for x in pats if x["op"] == "remove"],
-                                                                     *state["turn"]).items()})
+                                                                     [(x["base"], _cells(x)) for x in pats[:shared]
+                                                                      if x["op"] == "remove"]).items()})
         elif r["op"] == "relook":
             from tools.newworld.ecology import looks, place as _PL
             n["relooked"] = looks.relook(shards, actors, json.loads((_PL.SRC / "bindings.json").read_text()), src_of,
@@ -381,11 +377,9 @@ def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str 
                 + (": THE ROW TAKES NOTHING OUT" if r["op"] == "remove" and not n["removed"] else ""))
         if r["op"] == "replace":
             # the rows before it are applied again inside its cells: today's rules' rows carry none of their work
-            state["turn"] = (row_key(r), where)
             for q in done:
                 if q["op"] != "replace":
                     again(q, where)
-            state["turn"] = ("row", None)
         state["actors"] = actors
 
     done: list[dict] = []
@@ -862,6 +856,13 @@ def main_rows() -> list[dict]:
     return [json.loads(ln) for ln in text.splitlines() if ln.strip()]
 
 
+def early_rows(now: list[dict], was: list[dict]) -> list[dict]:
+    """The remove rows new to main that do not stand below every sharing row, just before the first foes row: above
+    one, an animal fewer moves the shares of cells far off."""
+    at = max((i for i, r in enumerate(now) if r["op"] not in ("remove", "foes")), default=-1)
+    return [r for r in now[:at] if r["op"] == "remove" and r not in was]
+
+
 def idle_rows(now: list[dict], was: list[dict], tally: list[dict]) -> list[dict]:
     """The remove rows new to main that took nothing out: a wrong base, a wrong cell, or a thing already gone."""
     return [r for r, n in zip(now, tally) if r["op"] == "remove" and r not in was and not n.get("removed")]
@@ -896,10 +897,14 @@ def lane(scratch: Path, log=print, removes: bool = False) -> int:
         idle = idle_rows(rows(), main_rows(), json.loads((scratch / "ecology/manifest.json").read_text()).get("patched", []))
         for r in idle:
             log(f"FAIL the new row takes nothing out: remove {r['base']} in {r.get('cells', 'every cell')}")
+        early = early_rows(rows(), main_rows())
+        for r in early:
+            log(f"FAIL the new remove row of {r['base']} moves other cells' animals where it stands: put it just before the "
+                "first foes row")
     rc = {"patch": check(out=scratch / "ecology", log=log, ground=ground),
           "placer": place.check(scratch), "harvest": harvest.check(scratch), "roster": roster_check.main([])}
     if not removes:
-        rc["rows"] = 1 if idle else 0
+        rc["rows"] = 1 if idle or early else 0
     if removes:      # a fault main's output already has is main's: the change is judged by what it adds
         now = _faults(scratch / "ecology")
         for k in ("placer", "harvest"):
@@ -914,7 +919,7 @@ def lane(scratch: Path, log=print, removes: bool = False) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="tools.newworld.ecology.patch")
-    ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane", "count", "shares"))
+    ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane", "count"))
     ap.add_argument("--scratch", help="lane: the folder the patched plugin is written to (default ~/.argonia/scratch/eco-lane)")
     ap.add_argument("--removes", action="store_true", help="lane: the change is new remove rows alone, just before the "
                     "foes rows: check main's standing output less those rows, laying nothing")
@@ -923,13 +928,6 @@ def main(argv: list[str] | None = None) -> int:
         return lane(Path(a.scratch or Path.home() / ".argonia/scratch/eco-lane"), removes=a.removes)
     if a.step == "adopt":
         adopt()
-        return 0
-    if a.step == "shares":     # the countryside shared out anew: only when the owner asks for it to be laid again
-        from tools.newworld.ecology import thicken
-        pats, thicken.RECORDED = rows(), {}
-        first = next((i for i, r in enumerate(pats) if r["op"] == "foes"), len(pats))
-        patch(BASE, pats[:first], ground=world_ground())
-        thicken.write_shares(thicken.RECORDED)
         return 0
     if a.step == "count":      # rebuild.py's counter: the rows a run would run
         print(json.dumps(count()))

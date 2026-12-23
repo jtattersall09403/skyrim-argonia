@@ -62,7 +62,7 @@ class Ground:
         self.kinds = legend["kinds"]
         self.arr = {k: np.load(RR.lc(P.LC, k), mmap_mode="r") for k in ("flags", "kind", "slope")}
         self.height = ground
-        self.clear_pts, self.carried, _ = P.place_clear(plugin)
+        self.clear_pts, self.carried, _ = P.place_clear(plugin, laid=True)
 
     def at(self, x: float, y: float) -> str | None:
         """'water' over inland still water, 'land' on dry open ground, None where nothing may stand."""

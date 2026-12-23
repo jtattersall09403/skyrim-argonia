@@ -59,7 +59,7 @@ def unhide(shards: dict, actors: dict, out: Path, log=print, taken: set | None =
     rows, _, _, _ = P.load_sources()
     row_of = {(reg, r["kind"]): r for reg, rs in rows.items() for r in rs}
     region_of = {(c["x"], c["y"]): c["region_id"] for c in P.jsonl("cell")}
-    clear_pts, carried, by_place = P.place_clear(out)
+    clear_pts, carried, by_place = P.place_clear(out, laid=True)
     place_of = {c: name for name, cs in by_place.items() for c in cs}
     walked = T.walked_roads(out)          # the roads round built places stay at the country rule's ceiling
     reach_w, spots = P.promises()        # a kind the walk promises at a travel spot stays within reach of it

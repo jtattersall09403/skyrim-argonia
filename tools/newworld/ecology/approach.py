@@ -254,7 +254,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
     foe = {r["id"]: r["foe_level"] for r in P.jsonl("danger_band")}
     tough = P.toughness.load()
     cells = {(c["x"], c["y"]): c for c in P.jsonl("cell")}
-    clear_pts, carried, by_place = P.place_clear(out)
+    clear_pts, carried, by_place = P.place_clear(out, laid=True)
     placed_cells = set().union(*by_place.values()) | carried if by_place else set(carried)
     world = World(out)
     given = {int(f, 16) for f in taken}

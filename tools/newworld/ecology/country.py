@@ -272,7 +272,7 @@ def walked(plugin: Path, places: Path = PLACES) -> dict:
     from tools.newworld.ecology.place import held_cells
     arr = arrivals(places)
     roads, land = road_cells(plugin)
-    held = held_cells(plugin)
+    held = held_cells(plugin, laid=True)
 
     def near(c, km):
         cx, cy = (c[0] + 0.5) * CELL, (c[1] + 0.5) * CELL

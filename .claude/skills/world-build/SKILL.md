@@ -174,8 +174,8 @@ bounded area:
   `ecology-patch` stage (`tools/newworld/ecology/patch.py`) from the base (`out/newworld/plugin/placed/ecology`) into
   `out/newworld/plugin/ecology`, which everything after it reads. A row is one of: `{"op": "swap", "from": SRC, "to":
   SRC}`, every creature of one record made another in place (position, rotation, identity and form id kept, the band
-  actor copied with the new record's own toughness); `{"op": "remove", "base": SRC}`, every creature of one record
-  taken out with nothing in its place; `{"op": "replace", "cells": [[cx, cy], ...]}`, those cells placed again by
+  actor copied with the new record's own toughness); `{"op": "remove", "base": SRC}`, every creature of one record,
+  or every critter spawner of one base with its landing markers, taken out with nothing in its place; `{"op": "replace", "cells": [[cx, cy], ...]}`, those cells placed again by
   today's rules (the cells a place change touched), after which every earlier row is applied again inside those
   cells (outside them it may only add what was not there); every thing keeps the form id the ledger
   (`out/newworld/ecology-fids.json`, by shard kind and id, first filled from the last run's output) gave it, so a
@@ -219,8 +219,9 @@ bounded area:
   lane that changes a row, an op, a kind's name or a rule the ecology reads (a region's roster in
   `newworld/sources/ecology/regions/` among them) runs `python -m tools.newworld.ecology.patch lane` under
   `tooling/job_guard.sh` before it lands: the stage and every one of those checks over its rows, into a scratch
-  plugin folder beside main's, main's game files untouched; it lands only on all PASS. New `remove` rows alone, put together just before the first `foes` row, take
-  creatures out and share none out, so they are proved with no lay: `lane --removes` runs every check on main's standing
+  plugin folder beside main's, main's game files untouched; it lands only on all PASS. A new `remove` row stands just before the first `foes` row, below every row
+  that shares animals out (above one it moves the animals of cells far off, and the lane fails it), and one that takes
+  nothing out is named wrong and fails too. New `remove` rows alone are proved with no lay: `lane --removes` runs every check on main's standing
   output less those creatures and fails on any fault main's output has not already (about three minutes). A region's roster also names
   the soundscape's insects and birds, so the same lane runs `python -m tools.newworld.soundscape design` and commits
   `newworld/sources/soundscape/regions.json` with the roster. A count of what was
@@ -786,7 +787,9 @@ The base is made again only when the owner asks, in his own words, for the provi
 No finding, check, review or agent's judgement is that word. Then, and only then:
 
 1. **Held ground.** Every folder under `newworld/places/` has a row in `newworld/sources/terrain_held.json`: the
-   terrain build it was seated on and its cells. Inside them the beds are that build's, sample for sample, and the
+   terrain build it was seated on and its cells. A row added since the creatures were laid moves none of them: its place
+   is not in that file's `country_laid`, which changes only when the owner has the creatures laid again; what stands on
+   the place's ground goes by `remove` rows (section 3). Inside them the beds are that build's, sample for sample, and the
    land is that build's plus a lift that ramps from nothing at the old waterline.
 2. **The terrain is tried first.** `tooling/job_guard.sh run nw-rebuild -- tools/newworld/rebuild.sh run
    --regenerate-the-provinces-ground-because-the-owner-asked --to needs` builds the terrain, runs `terrain check`

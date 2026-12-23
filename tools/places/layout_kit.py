@@ -99,33 +99,6 @@ def cloud(tri, step=0.03, most=60):
     return np.concatenate(out) if out else np.zeros((0, 3))
 
 
-def clouds(tri, step=0.03, most=60, part=1000):
-    """cloud() a part of the triangles at a time: a whole room's points are never held at once."""
-    for a in range(0, len(tri), part):
-        yield cloud(tri[a:a + part], step, most)
-
-
-def by_cell(parts, levels):
-    """Of a cloud read in parts: the metre squares holding a point near a person's height over one of `levels`, and
-    each metre square's own least and most x and y."""
-    occ, span = set(), {}
-    for P in parts:
-        cell, at = np.unique(np.floor(P[:, :2]).astype(int), axis=0, return_inverse=True)
-        at = at.reshape(-1)
-        band = np.zeros(len(P), bool)
-        for lv in levels:
-            band |= (P[:, 2] > lv - 0.3) & (P[:, 2] < lv + 1.9)
-        occ |= {tuple(int(v) for v in cell[i]) for i in np.unique(at[band])}
-        lo, hi = np.full((len(cell), 2), np.inf), np.full((len(cell), 2), -np.inf)
-        np.minimum.at(lo, at, P[:, :2])
-        np.maximum.at(hi, at, P[:, :2])
-        for c, a, b in zip(cell, lo, hi):
-            c = (int(c[0]), int(c[1]))
-            was = span.get(c)
-            span[c] = (a, b) if was is None else (np.minimum(a, was[0]), np.maximum(b, was[1]))
-    return occ, span
-
-
 def rays_of(tri):
     """The kit's ray caster (Embree, as kits/core/ground_dress.reach uses it) over a set of triangles."""
     from embreex.mesh_construction import TriangleMesh
@@ -1773,9 +1746,13 @@ if job.get("plan"):   # the measured plan: what is solid at knee and at chest he
         _m = (hi_[:, 0] >= _b[0] - 1) & (lo_[:, 0] <= _b[2] + 1) & (hi_[:, 1] >= _b[1] - 1) & (lo_[:, 1] <= _b[3] + 1) \
             & (hi_[:, 2] >= min(_zs) - 1.0) & (lo_[:, 2] <= max(_zs) + 2.2)
         PT, PL = PT[_m], (PL[_m[:len(PL)]] if PL is not None else None)
-    # the room is what joins the way in: a stray piece far off (a view prop outside a window) is not drawn. Each
-    # floor counts with what stands on it to a person's height, not a far plane: a wide hall's open floor joins its walls
-    occ, span = by_cell(clouds(PT), LEVELS or [az])
+    P = cloud(PT)
+    # the room is what joins the way in: a stray piece far off (a view prop outside a window) is not drawn
+    cell = np.floor(P[:, :2]).astype(int)
+    band = np.zeros(len(P), bool)   # each floor with what stands on it to a person's height, not a far plane: a
+    for _lv in (LEVELS or [az]):   # wide hall's open floor joins its walls
+        band |= (P[:, 2] > _lv - 0.3) & (P[:, 2] < _lv + 1.9)
+    occ = {tuple(c) for c in np.unique(cell[band], axis=0)}
     start = tuple(np.floor(np.asarray(room["arrival"][:2], float)).astype(int))
     seen, stack = set(), [min(occ, key=lambda c: (c[0] - start[0]) ** 2 + (c[1] - start[1]) ** 2)]
     while stack:
@@ -1787,9 +1764,10 @@ if job.get("plan"):   # the measured plan: what is solid at knee and at chest he
     xs, ys = [c[0] for c in seen], [c[1] for c in seen]
     if job.get("outdoors"):
         xs, ys = [math.floor(_b[0]), math.ceil(_b[2]) - 1], [math.floor(_b[1]), math.ceil(_b[3]) - 1]
-    x0, x1, y0, y1 = min(xs) - 1, max(xs) + 1, min(ys) - 1, max(ys) + 1   # the metre squares drawn
-    held = [v for c, v in span.items() if x0 <= c[0] <= x1 and y0 <= c[1] <= y1]
-    lo, hi = np.min([v[0] for v in held], 0), np.max([v[1] for v in held], 0)
+    keep = (cell[:, 0] >= min(xs) - 1) & (cell[:, 0] <= max(xs) + 1) & (cell[:, 1] >= min(ys) - 1) \
+        & (cell[:, 1] <= max(ys) + 1)
+    P = P[keep]
+    lo, hi = P.min(0), P.max(0)
     levels = sorted({round(float(q["position"][2]) * 2) / 2
                      for q in kit + [s for s in slots if not s.get("on") and not s.get("hung")]}
                     | {round((float(q["position"][2]) - 0.03) * 2) / 2 for q in stations
@@ -1811,26 +1789,21 @@ if job.get("plan"):   # the measured plan: what is solid at knee and at chest he
         arr[Y[ok], X[ok]] = col
     bad = {r["id"] for r in report if r["contacts"]} | badly
     sheet = Image.new("RGB", (W, H * len(floors)), "white")
-    BANDS = ((-0.15, 0.2, (238, 228, 205)), (0.25, 0.9, (175, 175, 175)), (0.9, 1.9, (70, 70, 70)))
-    drawn = np.zeros((len(floors), len(BANDS), H, W), bool)   # what the room fills at each height of each floor
-    for P in clouds(PT):
-        P = P[(P[:, 0] >= x0) & (P[:, 0] < x1 + 1) & (P[:, 1] >= y0) & (P[:, 1] < y1 + 1)]
-        for fi, fz in enumerate(floors):
-            for bi, (a0, b0, _) in enumerate(BANDS):
-                stamp(drawn[fi, bi], P[(P[:, 2] > fz + a0) & (P[:, 2] < fz + b0)], True)
     for fi, fz in enumerate(floors):
         arr = np.full((H, W, 3), 255, np.uint8)
-        for bi, (a0, _, col) in enumerate(BANDS):
-            if a0 > 0 and PL is not None and PL.any():   # over the floor, under the walls: what no floor thing may
-                no_bed = np.zeros((H, W), bool)           # bed on (a street with its pavement, a stoop, a stair)
-                for Q in clouds(PT[:len(PL)][PL > 0], 0.04):
-                    stamp(no_bed, Q[(Q[:, 2] > fz - 0.6) & (Q[:, 2] < fz + 0.6)], True)
+        for a0, b0, col in ((fz - 0.15, fz + 0.2, (238, 228, 205)), (fz + 0.25, fz + 0.9, (175, 175, 175)),
+                            (fz + 0.9, fz + 1.9, (70, 70, 70))):
+            if a0 > fz and PL is not None and PL.any():   # over the floor, under the walls: what no floor thing may
+                Q = cloud(PT[:len(PL)][PL > 0], 0.04)     # bed on (a street with its pavement, a stoop, a stair)
+                dot = np.zeros((H, W, 3), np.uint8)
+                stamp(dot, Q[(Q[:, 2] > fz - 0.6) & (Q[:, 2] < fz + 0.6)], (1, 1, 1))
+                no_bed = dot[:, :, 0] > 0
                 for _ in range(3):   # the points stand 4 cm apart: joined to a wash
                     no_bed = no_bed | np.roll(no_bed, 1, 0) | np.roll(no_bed, -1, 0) | np.roll(no_bed, 1, 1) \
                         | np.roll(no_bed, -1, 1)
                 arr[no_bed] = (arr[no_bed] * 0.45 + np.array((240, 150, 150)) * 0.55).astype(np.uint8)
                 PL, PL_DRAWN = None, True
-            arr[drawn[fi, bi]] = col
+            stamp(arr, P[(P[:, 2] > a0) & (P[:, 2] < b0)], col)
         here = [s for s in slots if fz - 0.4 <= s["position"][2] < fz + 2.6]
         for s in sorted(here, key=lambda s: s["position"][2]):   # each thing as its real shape seen from above
             col = (225, 60, 60) if s["id"] in bad else ((70, 95, 200) if not s.get("on") else (20, 150, 150))

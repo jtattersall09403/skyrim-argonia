@@ -267,8 +267,19 @@ def walked_factor() -> float:
     return b["road"]["mean"] / b["country"]["mean"]
 
 
-def held_cells(out: Path) -> set:
-    held = {tuple(c) for p in json.loads(HELD.read_text())["places"].values() for c in p["cells"]}
+def laid_places() -> set:
+    """The places the world's creatures were laid round: `country_laid` of terrain_held.json. The creatures are a fixed
+    base, so a place held since holds its ground alone: it opens no walked country and takes no cell out of a sharing
+    row (2026-12-23: the rows of Gideon and Castle Giovesse did, and moved animals 30 cells off). What stands on its
+    ground goes by remove rows. Written anew only when the owner has the creatures laid again."""
+    doc = json.loads(HELD.read_text())
+    return set(doc.get("country_laid", doc["places"]))
+
+
+def held_cells(out: Path, laid: bool = False) -> set:
+    """The held cells and the landings'; `laid`: of the places the creatures were laid round alone."""
+    only = laid_places() if laid else None
+    held = {tuple(c) for n, p in json.loads(HELD.read_text())["places"].items() if only is None or n in only for c in p["cells"]}
     tp = out / "map/teleports.json"
     if tp.exists():
         doc = json.loads(tp.read_text())
@@ -277,11 +288,12 @@ def held_cells(out: Path) -> set:
     return held
 
 
-def place_clear(out: Path) -> tuple[dict, set, dict]:
+def place_clear(out: Path, laid: bool = False) -> tuple[dict, set, dict]:
     """What wildlife keeps clear of in held and landing cells, as Skyrim keeps its animals out of its towns but not
     off the country round them. -> ((cx, cy) -> [(x, y)] of every built exterior thing, person and marker of a
     place and every landing, bucketed into each cell within CLEAR_M; the cells whose ground a place carries itself
-    (its land layer, whose heights the world's heightmap does not hold), which take nothing; place -> its held cells)."""
+    (its land layer, whose heights the world's heightmap does not hold), which take nothing; place -> its held cells).
+    `laid`: of the places the creatures were laid round alone (laid_places), as the patch's sharing rows read it."""
     pts: dict = defaultdict(list)
     r = CLEAR_M * 70.0
 
@@ -290,7 +302,10 @@ def place_clear(out: Path) -> tuple[dict, set, dict]:
             for cy in {math.floor((y - r) / 4096), math.floor((y + r) / 4096)}:
                 pts[(cx, cy)].append((x, y))
     land, by_place = set(), {}
+    only = laid_places() if laid else None
     for name, row in json.loads(HELD.read_text())["places"].items():
+        if only is not None and name not in only:
+            continue
         by_place[name] = {tuple(c) for c in row["cells"]}
         plan = SHARDS / name / "plan.json"
         if not plan.exists():   # a held place with no built plan: its whole held ground stays clear

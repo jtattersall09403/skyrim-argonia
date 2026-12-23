@@ -286,3 +286,31 @@ def test_a_remove_row_takes_a_critter_spawner_with_its_landing_markers_and_an_id
     assert "c0" not in ids and {"c1", "c2", "c1/landing/0", "c1/landing/1"} <= ids and not any(i.startswith("c0/") for i in ids)
     assert E.idle_rows([land, gone, idle], [land], got["tally"]) == [idle]
     assert E.idle_rows([land, gone, idle], [land, idle], got["tally"]) == []
+
+
+def test_a_new_remove_row_above_a_sharing_row_is_refused():
+    share, foes = {"op": "thicken"}, {"op": "foes"}
+    old, new = {"op": "remove", "base": "A.esp:Old"}, {"op": "remove", "base": "A.esp:New"}
+    assert E.early_rows([old, new, share, foes], [old, share, foes]) == [new]      # 2026-12-23: moved 280 creatures far off
+    assert E.early_rows([old, share, new, foes], [old, share, foes]) == []
+
+
+def test_thicken_reads_only_the_remove_rows_above_it(tmp_path, monkeypatch):
+    from tools.newworld.ecology import thicken
+    seen = []
+    monkeypatch.setattr(thicken, "lay", lambda shards, actors, taken, out, log, removed: seen.append(removed) or {})
+    one = lambda base: {"op": "remove", "base": base, "cells": [[0, 0]], "why": "w", "by": "t"}  # noqa: E731
+    E.patch(_base(tmp_path), [one("A.esp:Above"), {"op": "thicken", "why": "w", "by": "t"}, one("A.esp:Below")], log=lambda *_: None)
+    assert seen == [[("A.esp:Above", {(0, 0)})]]
+
+
+def test_a_place_held_since_the_creatures_were_laid_moves_no_sharing_rows_ground(tmp_path, monkeypatch):
+    """2026-12-23: the held rows of Gideon and Castle Giovesse opened 2,656 cells of walked country."""
+    from tools.newworld.ecology import place as P
+    doc = {"country_laid": ["old"], "places": {"old": {"cells": [[0, 0]]}, "new": {"cells": [[9, 9]]}}}
+    monkeypatch.setattr(P, "HELD", tmp_path / "held.json")
+    monkeypatch.setattr(P, "SHARDS", tmp_path)
+    monkeypatch.setattr(P, "landings", lambda out: {})
+    P.HELD.write_text(json.dumps(doc))
+    assert P.held_cells(tmp_path) == {(0, 0), (9, 9)} and P.held_cells(tmp_path, laid=True) == {(0, 0)}
+    assert set(P.place_clear(tmp_path)[2]) == {"old", "new"} and set(P.place_clear(tmp_path, laid=True)[2]) == {"old"}
