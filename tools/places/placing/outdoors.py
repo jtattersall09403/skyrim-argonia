@@ -589,6 +589,10 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         < (sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1]) or -1e9)       # water stands there
     out.water_z = (float(sc.ground.water(*origin[:2]) or 0.0) - origin[2]) / UNITS
     marks = [np.asarray(z[:3], float) for z in zones] + [p for p in trod if abs(p[2] - z0) < 1.5]
+    if not marks:               # no walk of the kit's comes here: a person stands a pace inside each corner of the outline
+        inner = area_kit.buffer(-1.0)
+        inner = area_kit if inner.is_empty else max(getattr(inner, "geoms", [inner]), key=lambda q: q.area)
+        marks = [np.array([x, y, z0]) for x, y in list(inner.simplify(0.5).exterior.coords)[:-1]]
     out.marks = {("arrival" if n == 0 else f"trod {n}"): [float(v) for v in q - [*mid, z0]] for n, q in enumerate(marks)}
     return out
 
