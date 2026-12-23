@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -237,14 +238,21 @@ DERIVED = ("/out/places/assets/", "/out/places/shapes/", "/out/places/maps/", "/
            "/out/places/cache/")
 
 
+# the machine's admission notes, which every job that starts or ends rewrites: 2026-12-23, a row admitted while it ran
+# kept them as read, so one walking mesh of the same inputs was made four times in one update (110 of 145 place rows held
+# them); and what a .NET build leaves beside its sources
+LOCKS = str(Path.home() / ".argonia" / "locks")
+NET_MADE = re.compile(r"/(?:obj|bin)(?:/|$)")
+
+
 def _volatile(p: str) -> bool:
     """What a row reads that is no input: the interpreter's own files, /proc, /dev, temporary files, the derived
     caches (DERIVED) and this cache. A repository file (`@/...`) is an input wherever the repository stands, a
     worktree under /tmp too (else a row run there keeps nothing it read and stands for the place for ever)."""
     if p.startswith("@/"):
-        return any(x in p for x in DERIVED) or "__pycache__" in p
+        return any(x in p for x in DERIVED) or "__pycache__" in p or bool(NET_MADE.search(p))
     return any(x in p or p.startswith("@" + x) for x in DERIVED) or p.startswith(("/proc", "/dev", "/sys", "/tmp", sys.prefix, sys.base_prefix, tempfile.gettempdir())) \
-        or "__pycache__" in p or p.startswith((str(root()), str(Path.home() / ".argonia" / "cache"), str(PARSED))) \
+        or "__pycache__" in p or p.startswith((str(root()), str(Path.home() / ".argonia" / "cache"), str(PARSED), LOCKS)) \
         or "site-packages" in p
 
 

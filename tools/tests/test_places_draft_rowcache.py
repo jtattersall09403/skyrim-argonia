@@ -91,3 +91,16 @@ def test_a_row_is_kept_by_what_it_was_given_and_what_it_wrote_is_no_input(tmp_pa
     assert rowcache.cached("g", lambda: row(1), args=[1], pickled=True)["n"] == 1 and runs == [1]
     assert rowcache.cached("g", lambda: row(2), args=[2], pickled=True)["n"] == 2 and runs == [1, 2]
     assert rowcache.cached("g", lambda: row(1), args=[1], pickled=True)["n"] == 1 and runs == [1, 2]
+
+
+def test_the_machines_admission_notes_and_a_dotnet_builds_leavings_are_no_input():
+    """2026-12-23: a row admitted while it ran kept the admission's notes as read, so one walking mesh of the same
+    inputs was made four times in one update."""
+    from pathlib import Path
+
+    from tools.places.draft import rowcache
+    locks = str(Path.home() / ".argonia/locks/heavy/running")
+    assert rowcache._volatile(locks) and rowcache._volatile(locks + "/1-01-99")
+    assert rowcache._volatile("@/tools/navmesh/ArgoniaNav/obj/Release/net10.0")
+    assert not rowcache._volatile("@/tools/navmesh/ArgoniaNav/Program.cs")
+    assert not rowcache._volatile("@/newworld/places/gideon/objects.jsonl")

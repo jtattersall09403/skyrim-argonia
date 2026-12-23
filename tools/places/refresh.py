@@ -335,18 +335,36 @@ def lane_places(every: list[str]) -> list[str]:
           "test's (name places to refresh them here)", flush=True)
     return mine
 
+def clusters(ids: list[str], pdir: Path) -> list[list[str]]:
+    """The named places in sets planned by one process each: places that share a walking mesh or whose ground meets
+    are one set, in the order named."""
+    from tools.places import navgroup, neighbour_land
+    left, got = list(ids), []
+    while left:
+        pid = left[0]
+        kin = {pid, *navgroup.group(pid, pdir, B.NAV_RING), *neighbour_land.ground_group(pid, pdir)}
+        got.append([q for q in left if q in kin])
+        left = [q for q in left if q not in kin]
+    return got
+
+
 def plan_all(ids: list[str], pdir: Path, out: Path) -> int:
-    """Every named place's plan made side by side, each its own process (`build <place> --no-write`), its heavy
+    """Every named place's plan made side by side, neighbours in one process (clusters: each of two processes planning
+    Giovesse and South Watch also planned Gideon and made the three places' one walking mesh for itself, 374 s of the
+    update of 2026-12-23), every other place its own process (`build <place> --no-write`), its heavy
     steps admitted by the machine's memory as that place's; each one's lines printed whole, in the order named. The
     plugin is then written once, every plan standing (2026-12-08: nine places planned one after another, 955 s). A
     place whose plan stands returns at once. Inside a job admitted for its children's memory they run in the build
     itself, one after another, as before."""
-    if len(ids) < 2 or os.environ.get("ARGONIA_HEAVY_HELD") == "1" or os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1":
+    sets = clusters(ids, pdir)
+    if not sets or os.environ.get("ARGONIA_HEAVY_HELD") == "1" or os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1":
         return 0
+    if len(sets) == 1 and all(plan_stands(pdir, out, pid) for pid in sets[0]):
+        return 0      # nothing to plan; where there is, it is planned by a process of its own, inside the admission
     import subprocess
-    procs = [(pid, subprocess.Popen([sys.executable, "-m", "tools.places", "build", pid, "--no-write",
-                                     "--places-dir", str(pdir), "--out", str(out)], stdout=subprocess.PIPE,
-                                    stderr=subprocess.STDOUT, text=True)) for pid in ids]
+    procs = [(" ".join(s), subprocess.Popen([sys.executable, "-m", "tools.places", "build", *s, "--no-write",
+                                             "--places-dir", str(pdir), "--out", str(out)], stdout=subprocess.PIPE,
+                                            stderr=subprocess.STDOUT, text=True)) for s in sets]
     rc = 0
     for pid, pr in procs:
         text, _ = pr.communicate()

@@ -339,6 +339,17 @@ def test_places_are_planned_side_by_side_then_the_plugin_written_once(monkeypatc
     assert R.plan_all(["helstrom", "jal-veesa"], tmp_path, tmp_path) == 0 and len(started) == 2
 
 
+def test_places_that_share_a_walking_mesh_or_ground_are_planned_by_one_process(monkeypatch, tmp_path):
+    """2026-12-23: Giovesse and South Watch planned side by side each planned Gideon too, and made the one walking mesh
+    of the three for itself (374 s of an update)."""
+    from tools.places import navgroup, neighbour_land
+    from tools.places import refresh as R
+    kin = {"gideon", "giovesse", "south-watch"}
+    monkeypatch.setattr(navgroup, "group", lambda pid, *a: kin if pid in ("giovesse", "gideon") else {pid})
+    monkeypatch.setattr(neighbour_land, "ground_group", lambda pid, *a: kin if pid in kin else {pid})
+    assert R.clusters(["giovesse", "helstrom", "south-watch"], tmp_path) == [["giovesse", "south-watch"], ["helstrom"]]
+
+
 def test_a_red_is_judged_again_when_the_checks_version_is_bumped(monkeypatch):
     """A change of the checks that changes a verdict bumps places-check's version (tools/output_versions.json); the
     key moves with it and never with the source alone."""

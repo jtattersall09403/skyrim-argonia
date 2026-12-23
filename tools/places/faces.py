@@ -290,9 +290,10 @@ def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
         from tools.places.assets.resolve import Resolver
         resolver = Resolver(derived=None)
     people, findings = [], []
+    full_head = _full_head(dump)      # the worn pieces' records read once, never again for each place (4 s each)
     for pid in pids:
         pl = json.loads((out / "shards" / pid / "plan.json").read_text())
-        pp, ff = place_findings(pid, (pl.get("people") or {}).get("npcs", []), dump, resolver)
+        pp, ff = place_findings(pid, (pl.get("people") or {}).get("npcs", []), dump, resolver, full_head)
         people += pp
         findings += ff
     return people, findings, resolver
@@ -487,6 +488,16 @@ def inputs(out: Path = OUT) -> list[str]:
     return lines
 
 
+def whole_said(people: list[dict]) -> tuple[dict, int]:
+    """(`whole`'s answer as the seal keeps it, its return code)."""
+    b = json.loads((OUT / "plugin" / "build.json").read_text())
+    npcs = sum(len((json.loads((OUT / "shards" / pid / "plan.json").read_text()).get("people") or {}).get("npcs", []))
+               for pid in PP.all_places(b))
+    w = dict(whole(people), plugin_people=npcs)
+    # a few new people baked after the lay are its normal course; most of them unbaked is a lost folder
+    return w | {"missing": w["missing"][:10]}, whole_rc(w, npcs, bool(os.environ.get("FACES_FAST")))
+
+
 def main(argv: list[str]) -> int:
     cmd, rest = (argv[0] if argv else "plan"), argv[1:]
     if cmd == "inputs":   # the faces step's key reads this (infra/gpu-box/places_deploy.sh faces_in)
@@ -496,6 +507,9 @@ def main(argv: list[str]) -> int:
         got = share_baked(Path(rest[0]), Path(rest[1]))
         print(f"faces: {len(got)} baked face(s) kept for the next game files ({', '.join(got[:8])})")
         return 0
+    whole_to = None
+    if cmd == "build" and rest[:1] == ["--whole"]:   # build --whole <file>: `whole`'s answer written there
+        whole_to, rest = rest[1], rest[2:]
     if cmd == "take":
         src, rest = Path(rest[0]), rest[1:]
     before_bake = "--before-bake" in rest   # check: a missing bake is the deploy's own next step, not a finding yet
@@ -515,17 +529,18 @@ def main(argv: list[str]) -> int:
             print(f"# {pid}: {sum(c.values())} people, " + ", ".join(f"{c[k]} {v}" for k, v in KINDS.items()))
     elif cmd == "build":
         print(json.dumps(build(people, res)))
+        if whole_to is not None:       # and the seal's test of what was made, from the same reading
+            w, rc = whole_said(people)
+            Path(whole_to).write_text(json.dumps(w) + "\n")
+            if rc:
+                return rc
     elif cmd == "take":
         print(json.dumps(take_baked(src, people)))
     elif cmd == "whole":
         # the seal's test: every person of every place the plugin holds has its face, but those to bake after the lay
-        b = json.loads((OUT / "plugin" / "build.json").read_text())
-        npcs = sum(len((json.loads((OUT / "shards" / pid / "plan.json").read_text()).get("people") or {}).get("npcs", []))
-                   for pid in PP.all_places(b))
-        w = dict(whole(people), plugin_people=npcs)
-        print(json.dumps({k: v for k, v in w.items() if k != "missing"} | {"missing": w["missing"][:10]}))
-        # a few new people baked after the lay are its normal course; most of them unbaked is a lost folder
-        return whole_rc(w, npcs, bool(os.environ.get("FACES_FAST")))
+        w, rc = whole_said(people)
+        print(json.dumps(w))
+        return rc
     elif cmd == "check":
         findings += [f for f in built_findings(people, res) if not (before_bake and f[0] == "not_baked")]
     else:

@@ -114,7 +114,8 @@ esm=out/newworld/plugin/ArgoniaNewWorld.esm
 tick "links between the plugins"
 if [ -n "$places" ]; then
   # the faces of the people this plugin holds and the base's did not (the rest are made already: seconds)
-  ARGONIA_DERIVED="$d.part/derived" "$py" -m tools.places.faces build && FACES_FAST=1 ARGONIA_DERIVED="$d.part/derived" "$py" -m tools.places.faces whole > "$d.part/faces.json" \
+  # built and judged whole in one reading of the plugin and the clothes' records (two readings took 114 s, 2026-12-23)
+  FACES_FAST=1 ARGONIA_DERIVED="$d.part/derived" "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places.faces build --whole "$d.part/faces.json" \
     || { cut -c1-600 "$d.part/faces.json" 2>/dev/null; stop "the faces of the plugin's people could not be made whole (above)"; }
   tick "faces"
 fi

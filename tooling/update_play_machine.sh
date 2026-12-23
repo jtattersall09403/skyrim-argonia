@@ -147,7 +147,7 @@ if [ $fast = 1 ]; then
       git fetch -q origin 2>/dev/null; tip=$(git rev-parse HEAD)
       while IFS= read -r l; do times+=("$l"); done < <(sed -n 's/^fast places: \(.*: [0-9]* s\)$/\1/p' "$log")
     fi
-    tick "carried game files"
+    times+=("the carried places and the set, all the steps above from \"plans\" to \"new set\": $(( SECONDS - T )) s"); T=$SECONDS
   fi
   # the SKSE plugins: compiled only when the machine holds no build of exactly this source (skse_source.py key)
   want=$(python3 "$gpu/skse_source.py" key "$tip")
