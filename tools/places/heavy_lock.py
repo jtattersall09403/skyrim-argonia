@@ -596,6 +596,7 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     still be passed, and no smaller waiter ahead of it fits too."""
     if not fits or not q:
         return False
+    q = in_order(q)
     me = next((e for f, e in q if f == ticket), {"kind": kind})
     if holder_of(d, me):
         return True   # a running holder's own step is that holder: it runs when its memory fits, never queued behind
@@ -609,6 +610,8 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     if q[0][0] == ticket:
         return True
     hp, ht = q[0][0].name.split("-")[:2]
+    ranked = first_rank(q[0][1]) if not long_lived(q[0][1].get("kind")) else None
+    hp = "0" if ranked is not None else hp
     if hp == "0" and kind.split()[0:2] == ["look", "daemon"]:
         return False   # a daemon holds its memory for hours: it never passes what the play machine waits on (07:14)
     # a waiter that fits runs now, whatever its place in the queue: turn order never idles the machine (2026-12-15: a
@@ -619,8 +622,12 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     # (acquire).
     head = q[0][1]
     # a daemon at the head never stops others (it holds its memory for hours); a small job (SMALL_GB) always passes
-    if not long_lived(head.get("kind")) and _need(d, me) > SMALL_GB * GB \
-            and now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0) and world_free(d, q[0][0], head, q)[0] \
+    # among the first lanes the order is what was asked for: no job, small or not, takes the room an earlier lane's
+    # job lacks (2026-12-23: 1.4 GB placing runs passed the 3.6 GB build the update waited on, one after another)
+    mine = first_rank(me)
+    after = ranked is not None and mine is not None and mine > ranked
+    if not long_lived(head.get("kind")) and (after or (_need(d, me) > SMALL_GB * GB
+                                                       and now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0))) and world_free(d, q[0][0], head, q)[0] \
             and not _admissible(d, q[0][0], head, q):
         # it fits once the running jobs that end (all but long-lived daemons) have ended: new starts wait for it; a
         # head that could never fit (a daemon holds too much) is not waited for
@@ -630,11 +637,12 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
         long_wait = now - int(ht) / 1e9 > 3 * pass_s   # past three pass times a job of no measured duration counts as due
         soon = all(max(durs[e["kind"]]) - (now - float(e.get("t0") or now)) <= pass_s if durs.get(e.get("kind", ""))
                    else long_wait for e in ending)
-        if soon and _need(d, head) <= mem_available() + sum(tree_rss(e["pid"]) for e in ending) - RESERVE:
+        if (soon or after) and _need(d, head) <= mem_available() + sum(tree_rss(e["pid"]) for e in ending) - RESERVE:
             return False
     return True
 
 
+FELL = 0.9       # holding under this share of its own peak, a job has fallen from it
 YOUNG_S = 60.0   # a job of a kind with no measured time to peak counts as still growing this long
 
 
@@ -653,7 +661,11 @@ def owed(e: dict, d: Path | None = None) -> float:
     # owed for its whole run until it has reached its kind's measured peak (its charge): a job admitted on a small early
     # reading grows to its known peak later (2026-12-15 21:50: eight jobs admitted with under 1 GB available, memory
     # pressure full 62% over ten minutes, the processors 36% busy); a job that peaked and fell is owed nothing more
-    return max(0.0, charge(e) - max(held, float(e.get("held_peak") or 0.0)))
+    top = float(e.get("held_peak") or 0.0)
+    if held < FELL * top and charge(e) <= top * MARGIN * 1.01:
+        return 0.0   # it peaked within the margin of its charge and fell: the margin is no growth to come (2026-12-23: two
+                     # kit shots that had peaked at 5.5 and 6.2 GB and held 2.9 and 4.3 were owed 1.9 GB more)
+    return max(0.0, charge(e) - max(held, top))
 
 
 def mem_pressure() -> float:
@@ -820,10 +832,12 @@ CPU_WAIT_S = BG_AGE_S   # past this wait a job starts as soon as any core is uns
 
 
 def first_lanes() -> list[dict]:
-    """The lanes whose jobs go first: rows {match, why} of ~/.argonia/state/first-lanes.json."""
+    """The lanes whose jobs go first, in the order they go: rows {match, why, until?} of ~/.argonia/state/first-lanes.json
+    (`heavy first add <lane> --why ... [--at N] [--until <UTC time>]`); a row past its `until` no longer counts."""
     f = Path(os.environ.get("ARGONIA_FIRST_LANES") or Path.home() / ".argonia" / "state" / "first-lanes.json")
     try:
-        return [r for r in json.loads(f.read_text()) if r.get("match")]
+        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        return [r for r in json.loads(f.read_text()) if r.get("match") and (r.get("until") or "9") > now]
     except (OSError, ValueError):
         return []
 
@@ -831,8 +845,37 @@ def first_lanes() -> list[dict]:
 def is_first(e: dict) -> bool:
     """Whether a job is a first lane's: the lane's name stands in the folder it runs in or in its kind (a scratch
     script's kind says its lane)."""
+    return first_rank(e) is not None
+
+
+def first_rank(e: dict, rows: list[dict] | None = None) -> int | None:
+    """The place of a job's lane among the first lanes (0 goes first), None for any other job."""
     where = f"{e.get('cwd') or ''} {e.get('kind') or ''}"
-    return any(r["match"] in where for r in first_lanes())
+    return next((i for i, r in enumerate(first_lanes() if rows is None else rows) if r["match"] in where), None)
+
+
+def in_order(q: list) -> list:
+    """The queue as it is served: what the play machine waits on, the first lanes' jobs in their rows' order (a job that
+    asked before its lane was made first among them; a daemon keeps its place), then by class and arrival."""
+    rows = first_lanes()
+
+    def key(fe):
+        f, e = fe
+        cls, rest = f.name.split("-", 1)
+        rank = None if long_lived(e.get("kind")) else first_rank(e, rows)
+        return ("0", rank, rest) if rank is not None else (cls, -1, rest)
+    return sorted(q, key=key)
+
+
+BRIEF_CORE_S = 60.0   # a job of at most a core-minute, measured, never waits for cores: 833 of the 1,370 kinds measured
+                      # by 2026-12-23, 5.8% of the processor time of one run of each
+
+
+def brief(d: Path, kind: str) -> bool:
+    """Whether every measured run of the kind took at most BRIEF_CORE_S of processor (its cores by its seconds)."""
+    raw = estimates(d)
+    cpu, dur = ((raw.get(k) or {}).get(kind) or [] for k in ("_cpu", "_dur"))
+    return bool(cpu and dur) and max(c * s for c, s in zip(cpu[-len(dur):], dur[-len(cpu):])) <= BRIEF_CORE_S
 
 
 def first_share(pid: int) -> bool:
@@ -863,9 +906,10 @@ def share_call(pid: int, unit: str, weight: int | None = None) -> list[str]:
 
 def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[bool, str]:
     """Whether the processors have room for this waiter now (cpu_fits); always for class 0, a first lane's job, a step
-    of a running holder and a look daemon."""
+    of a running holder, a look daemon and a brief job."""
     cls = cls or next((f.name[0] for f, e in q if e.get("pid") == me.get("pid")), "1")
-    if cls == "0" or is_first(me) or long_lived(me["kind"]) or holds_children(me) or holder_of(d, me):
+    if cls == "0" or is_first(me) or long_lived(me["kind"]) or holds_children(me) or holder_of(d, me) \
+            or brief(d, me["kind"]):
         return True, ""
     return cpu_fits(d, me["kind"], waited)
 
@@ -1550,6 +1594,8 @@ def main(argv=None) -> int:
     fi.add_argument("what", nargs="?", choices=("add", "drop"))
     fi.add_argument("match", nargs="?", help="a piece of its worktree's or scratch folder's name")
     fi.add_argument("--why")
+    fi.add_argument("--at", type=int, help="its place in the order (0 goes first; the end by default)")
+    fi.add_argument("--until", help="the UTC time it stops counting, 2026-12-23T20:30:00Z")
     sub.add_parser("status", help="running and waiting jobs, each with its charges and why it waits")
     sub.add_parser("estimates", help="each kind's measured peaks").add_argument("words", nargs="*")
     ins = sub.add_parser("install", help="write this checkout's file (or --from FILE) over the machine's installed copy")
@@ -1564,7 +1610,8 @@ def main(argv=None) -> int:
         if a.what == "add":
             if not a.match or not a.why:
                 raise SystemExit("heavy: first add <a piece of the lane's worktree or scratch name> --why <what waits on it>")
-            rows = [x for x in rows if x["match"] != a.match] + [{"match": a.match, "why": a.why}]
+            rows = [x for x in rows if x["match"] != a.match] + []
+            rows.insert(len(rows) if a.at is None else a.at, {"match": a.match, "why": a.why, **({"until": a.until} if a.until else {})})
         elif a.what == "drop":
             rows = [x for x in rows if x["match"] != a.match]
         if a.what:
@@ -1579,7 +1626,7 @@ def main(argv=None) -> int:
         for _, e in _entries(d, "running") if (d / "running").is_dir() else []:
             print(f"running: {e['kind']} pid {e['pid']} in {e['cwd']}: charged {charge(e) / GB:.1f} GB, holds "
                   f"{tree_rss(e['pid']) / GB:.1f} GB, {tree_swap(e['pid']) / GB:.1f} GB in swap")
-        q = _entries(d, "queue") if (d / "queue").is_dir() else []
+        q = in_order(_entries(d, "queue")) if (d / "queue").is_dir() else []
         now = time.time()
         for f, e in q:
             ok, why = _fits_entry(d, e)

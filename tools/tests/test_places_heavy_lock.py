@@ -1331,6 +1331,52 @@ def test_a_first_lanes_job_stands_at_the_head_of_the_queue(tmp_path, monkeypatch
     assert out == ["0-", "1-"]
 
 
+def test_the_first_lanes_are_served_in_their_rows_order(tmp_path, monkeypatch):
+    """2026-12-23 19:05: the build the update waited on (3.6 GB) stood behind 1.4 GB placing runs of another first lane."""
+    HL, d = _first(tmp_path, monkeypatch)
+    f = tmp_path / "first.json"
+    f.write_text(json.dumps([{"match": "paint", "why": "1", "until": "2999-01-01T00:00:00Z"}, {"match": "placing", "why": "2"},
+                             {"match": "old", "why": "3", "until": "2026-01-01T00:00:00Z"}]))
+    assert [r["match"] for r in HL.first_lanes()] == ["paint", "placing"]
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.0 * HL.GB if pid == 9 else 0.0)
+    monkeypatch.setattr(HL, "mem_available", lambda: 3.5 * HL.GB)
+    monkeypatch.setattr(HL, "brake", lambda: "")
+    HL.record(d, "build", 3.6 * HL.GB)
+    HL.record(d, "run", 1.4 * HL.GB)
+    (d / "running" / "1-1-9").write_text(json.dumps({"kind": "run", "pid": 9, "cwd": "/w/placing", "est": 2.0 * HL.GB, "t0": 0}))
+    t = time.time_ns()
+    for name, k, cwd in ((f"0-{t:020d}-1", "run", "/w/placing"), (f"1-{t:020d}-3", "run", "/w/other"), (f"1-{t:020d}-2", "build", "/w/paint")):
+        (d / "queue" / name).write_text(json.dumps({"kind": k, "pid": int(name[-1]), "cwd": cwd}))
+    q = HL._entries(d, "queue")
+    assert [e["cwd"][3:] for _, e in HL.in_order(q)] == ["paint", "placing", "other"]
+    run = next(x for x, e in q if e["cwd"] == "/w/placing")
+    assert HL._fits(d, "run")[0] and not HL.may_run(d, run, "run", q, True, time.time())   # it would take the build's room
+    monkeypatch.setattr(HL, "mem_available", lambda: 9.0 * HL.GB)
+    assert HL.may_run(d, run, "run", q, True, time.time())                                 # room for both
+
+
+def test_a_brief_job_never_waits_for_cores_and_a_fallen_job_is_owed_no_margin(tmp_path, monkeypatch):
+    """2026-12-23 19:05: the walker's ledger write (0.6 of a core for a minute) waited behind 4.9 of 4 cores; two kit
+    shots past their peaks were owed 1.9 GB of margin."""
+    HL, d = _first(tmp_path, monkeypatch)
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    HL.record(d, "faults add", 0.4 * HL.GB, cores=0.6, run_s=75.0)
+    HL.record(d, "long", 0.4 * HL.GB, cores=0.6, run_s=750.0)
+    for i in range(5):
+        (d / "running" / f"1-{i}-1{i}").write_text(json.dumps({"kind": f"x{i}", "pid": 10 + i, "cwd": "/w", "est": HL.GB, "t0": 0}))
+    row = lambda k: {"kind": k, "pid": 5, "cwd": "/w"}   # noqa: E731
+    assert HL.cpu_turn(d, row("faults add"), [], 0, "1") == (True, "")
+    assert not HL.cpu_turn(d, row("long"), [], 0, "1")[0] and not HL.cpu_turn(d, row("never seen"), [], 0, "1")[0]
+    shot = {"kind": "shot", "pid": 7, "est": 5.5 * HL.MARGIN * HL.GB, "held_peak": 5.5 * HL.GB, "t0": 0}
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.9 * HL.GB)
+    assert HL.owed(shot) == 0.0
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 5.5 * HL.GB)
+    assert HL.owed(shot) > 0.8 * HL.GB                                     # still at its peak: it may grow yet
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.9 * HL.GB)
+    assert HL.owed({**shot, "est": 8.0 * HL.GB}) > 2.4 * HL.GB             # its kind's peak is not reached
+
+
 def test_a_python_outside_the_admission_is_booked_once_and_told(tmp_path):
     """2026-12-23: scratch scripts held 1 GB each beside admitted jobs, unknown to the admission that filled their room."""
     from tools.places import heavy_lock as HL
