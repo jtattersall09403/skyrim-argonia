@@ -10,7 +10,7 @@ KINDS, measured in Skyrim.esm on 2026-12-23 (693,333 placed things): the flame l
 `bed`, how wide its coals are at scale 1, in units, so the scale is the kit's bed over it; `scale`, the least and most
 Skyrim lays it at in nineteen of twenty; the lights bound to that fire most often, plain, casting shadows and out of
 doors; `up`, the light's height over the flame. The flame's record carries its own sound and no hazard, so neither is
-placed. A lantern and smoke have no flame, a torch is Skyrim's whole one. A kind or a size this table lacks stops the
+placed. A lantern and a shut oven have no flame, a torch is Skyrim's whole one. A kind or a size this table lacks stops the
 intake."""
 from __future__ import annotations
 
@@ -38,6 +38,7 @@ KINDS = {
     "lantern": {"up": 0, "plain": CANDLE, "shadow": CANDLE, "out": "Skyrim.esm:0B735D"},                  # SLightCandleStreet01
     "torch": {"flame": "Skyrim.esm:101592", "up": 2, "ahead": 70,                                         # TorchPermanantOn
               "plain": "Skyrim.esm:0BCC9D", "shadow": "Skyrim.esm:0BCC9D", "out": "Skyrim.esm:0BCC9D"},
+    "shut": {},                                                       # an oven or stove nobody can see into: nothing laid
     "smoke": {"flame": "Skyrim.esm:0B09ED"},                                                              # FXSmokeChimney02
 }
 LOGS_OF_ITS_OWN = "brazier"     # a hearth whose kit modelled its logs takes the flame that brings none

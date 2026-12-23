@@ -34,7 +34,8 @@ def test_the_outside_is_in_world_units_with_its_own_lights():
 
 
 def test_a_lantern_is_a_light_alone_smoke_a_plume_alone_and_a_torch_faces_out():
-    a = kit_fires.rows([{"id": "l", "kind": "lantern", "at": [0, 0, 2], "light": True}, {"id": "s", "kind": "smoke", "at": [0, 0, 6]}], "p", "Inn")
+    a = kit_fires.rows([{"id": "l", "kind": "lantern", "at": [0, 0, 2], "light": True}, {"id": "s", "kind": "smoke", "at": [0, 0, 6]},
+                         {"id": "o", "kind": "shut", "at": [0, 0, 1]}], "p", "Inn")
     assert [r["kind"] for r in a] == ["light", "other"]
     t = by_part(kit_fires.rows([{"id": "t", "kind": "torch", "at": [0, 0, 2], "out": [1, 0], "light": True}], "p", "Inn"))
     assert t["flame"]["rot"][2] == pytest.approx(math.pi / 2, abs=1e-4) and t["light"]["pos"][:2] == [70.0, 0.0]
