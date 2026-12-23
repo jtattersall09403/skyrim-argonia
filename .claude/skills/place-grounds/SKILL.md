@@ -41,8 +41,11 @@ thing is set (its setting-things reference). What differs outside:
   1. **Write the list.** `defaults` says the `palette` (the city's own pieces by word,
      `tools/places/placing/palettes_outdoors.json`) and `"fronts": true`. Then a row a space: its `zones` (the kit's
      names), `why` (who uses it and what for, from the programme and the people) and its `sets` by word
-     (`sets_outdoors.json`: casks, a wall bench, a stall of fish). `"casks@crate stack"` stands on the kit's pitch
-     of that role. A stall says its `holder`, and its goods are what the traders' list says that person sells. A
+     (`sets_outdoors.json`). A set is one trade's or one person's working spot or heap, and it says whose: bathers'
+     shoes and linen on a bench, the watch's fire buckets, a clerk's rolls beside his bread. Where a space's people have no
+     set of their own, write one there: the thing they work at, then two or three small things only they would have,
+     each a held piece looked at first in a still. The run says which set stands in over a fifth of the spaces, and
+     that set is replaced by particular ones. `"cargo@crate stack"` stands on the kit's pitch of that role. A stall says its `holder`, and its goods are what the traders' list says that person sells. A
      counter the kit built itself is said under `standing` (`{role: ref id}`), and goods are laid on it. A space left
      as it is says `"bare": true` and why. The run names every zone no row holds.
   2. **House fronts are not listed.** `fronts` finds each house whose door opens on the space and who lives there,

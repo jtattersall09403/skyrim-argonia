@@ -84,6 +84,17 @@ def unlisted(place: str, zones: dict, table: dict) -> list:
     return sorted(set(zones) - named)
 
 
+def repeated(table: dict, most: float = 0.2) -> dict:
+    """The sets that stand in more than a fifth of a place's spaces (of three at least): what stands in a space says
+    whose it is, and the same bench or casks everywhere say nothing."""
+    rows = [r for r in table["spaces"] if not r.get("bare")]
+    n: dict = {}
+    for r in rows:
+        for k in {(q if isinstance(q, str) else q.get("set") or "").split("@")[0] for q in [*(r.get("sets") or []), *(r.get("things") or [])]} - {""}:
+            n[k] = n.get(k, 0) + 1
+    return {k: v for k, v in sorted(n.items(), key=lambda q: -q[1]) if v > max(3, most * len(rows))}
+
+
 def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool = False) -> dict:
     from tools.places import layout
 
@@ -133,7 +144,7 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
     if people:       # each seller stood behind the stall as it was placed
         posts = [q for r in rows if done[r["space"]]["verdict"] == "clear" for q in json.loads((out / slug(r["space"]) / "solved.json").read_text()).get("posts") or []]
         print("stood behind their stalls:", ", ".join(outdoors.stand(place, posts)) or "nobody moved")
-    got = dict(place=place, spaces=done, unlisted=left, strokes=len(ops), wall=round(time.time() - t0))
+    got = dict(place=place, spaces=done, unlisted=left, repeated=repeated(table), strokes=len(ops), wall=round(time.time() - t0))
     (out / "summary.json").write_text(json.dumps(got, indent=1))
     return got
 
@@ -177,7 +188,8 @@ def main(argv: list) -> int:
         return 0
     got = fill(words[0], words[1:], out / words[0] if "--out" not in argv else out, jobs, "--people" in argv, "--again" in argv)
     bad = [k for k, v in got["spaces"].items() if v["verdict"] != "clear"]
-    print(f"{len(got['spaces'])} spaces, {got['strokes']} strokes, {got['wall']} s; not clear: {bad or 'none'}; zones no row names: {got['unlisted'] or 'none'}")
+    print(f"{len(got['spaces'])} spaces, {got['strokes']} strokes, {got['wall']} s; not clear: {bad or 'none'}; zones no row names: {got['unlisted'] or 'none'}; "
+          f"the same set in over a fifth of the spaces: {got['repeated'] or 'none'}")
     return 1 if bad else 0
 
 

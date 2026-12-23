@@ -170,6 +170,11 @@ class Body:
                 up_, _, _ = self.rays().cast(np.column_stack((xy, np.full(len(xy), z + 0.03))), (0.0, 0.0, 1.0), 1e3)
                 hit = up_[np.isfinite(up_)]
                 head = float(np.percentile(hit, 10)) + 0.03 if len(hit) > 0.15 * len(xy) else math.inf
+                low = up_ < 0.2
+                if head < 0.09 and low.mean() < 0.5:        # a bench's back rail or arms over part of its seat: the rest is its top
+                    xy, up_ = xy[~low], up_[~low]
+                    area, hit = len(xy) * GRID * GRID, up_[np.isfinite(up_)]
+                    head = float(np.percentile(hit, 10)) + 0.03 if len(hit) > 0.15 * len(xy) else math.inf
                 found.append((z, xy, area, head))
         found.sort(key=lambda f: (round(f[0], 2), -f[2]))
         self.tops = [Top(f"t{k}", z, xy, area, head, tuple(xy.min(0) - GRID / 2), tuple(xy.max(0) + GRID / 2))

@@ -69,11 +69,10 @@
    "spinning wheel": "King of the Murkmire.esp:1AD5D2",
    "store basket": "King of the Murkmire.esp:08EADC",
    "wide basket": "King of the Murkmire.esp:08EADD",
-   "tall jar": "Skyrim.esm:0B9BD6",
+   "tall jar": "ArgonianLakeHouse.esl:000004",
    "store jar": [
-    "Skyrim.esm:0B9BD6",
-    "Skyrim.esm:0B9BDE",
-    "Skyrim.esm:0B9BD4"
+    "ware:ClayJar",
+    "ware:ClayJug"
    ],
    "eel tub": "ccBGSSSE001-Fish.esm:000D6E",
    "fish tub": "ccBGSSSE001-Fish.esm:000D6E",
@@ -123,7 +122,43 @@
     "King of the Murkmire.esp:0A3261",
     "King of the Murkmire.esp:0A3262"
    ],
-   "charcoal": "Skyrim.esm:033760"
+   "charcoal": "Skyrim.esm:033760",
+   "scroll basket": [
+    "Journey to Baan Malur.esp:2E4CFB",
+    "Journey to Baan Malur.esp:2E4CFC"
+   ],
+   "open book": "King of the Murkmire.esp:03611A",
+   "scroll bundle": "King of the Murkmire.esp:0F26C0",
+   "coal tub": "King of the Murkmire.esp:12222F",
+   "weapon rack": "Valenwood.esp:227525",
+   "cart wheel": "Skyrim.esm:0FE1F5",
+   "shoes": "Skyrim.esm:05B69E",
+   "scrubbing brush": "Dawn of Skyrim.esp:0F21CA",
+   "folded linen": "Valenwood.esp:0CD4F1",
+   "satchel": "Skyrim.esm:0FF20A",
+   "anvil": "Skyrim.esm:01BCC2",
+   "shovel": {
+    "base": "Skyrim.esm:0F5D06",
+    "tip": [
+     -10,
+     0,
+     0
+    ]
+   },
+   "pitchfork": {
+    "base": "Skyrim.esm:0F5D08",
+    "tip": [
+     -10,
+     0,
+     0
+    ]
+   },
+   "stone urn": "XanmeerResources.esp:000048",
+   "plain cup": "Skyrim.esm:056189",
+   "plain plate": "Skyrim.esm:031941",
+   "hammer": "Skyrim.esm:05CAE1",
+   "iron pail": "Skyrim.esm:03E4AD",
+   "cheese": "Skyrim.esm:064B31"
   }
  }
 }

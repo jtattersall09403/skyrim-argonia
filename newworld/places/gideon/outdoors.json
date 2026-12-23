@@ -111,7 +111,7 @@
       }
      }
     },
-    "wall bench"
+    "shoppers' bench"
    ]
   },
   {
@@ -120,9 +120,8 @@
    ],
    "why": "bathers come in from the lane; the bathhouse burns a great deal of wood",
    "sets": [
-    "wall bench",
-    "jars in the shade",
-    "rain cask"
+    "bathers' bench",
+    "jars in the shade"
    ]
   },
   {
@@ -132,10 +131,9 @@
    "why": "the bathhouse's working apron: its wood, its water and its wash",
    "sets": [
     "wood store",
-    "casks",
+    "washing place",
     "herb racks",
-    "wood store",
-    "wall bench"
+    "wood store"
    ]
   },
   {
@@ -149,8 +147,7 @@
      "fills": "inspection table"
     },
     "cargo",
-    "cargo",
-    "casks"
+    "cargo"
    ]
   },
   {
@@ -177,7 +174,7 @@
    "why": "carts come through to the Company's store",
    "sets": [
     "barrow",
-    "casks"
+    "empty crates"
    ]
   },
   {
@@ -192,8 +189,7 @@
     },
     "net mending",
     "traps and rope",
-    "empty casks",
-    "wall bench"
+    "empty casks"
    ]
   },
   {
@@ -235,8 +231,8 @@
      },
      "must": true
     },
-    "wall bench",
-    "jars in the shade"
+    "pilgrims' bench",
+    "votive corner"
    ]
   },
   {
@@ -245,9 +241,8 @@
    ],
    "why": "the temple people's own yard, quiet and swept",
    "sets": [
-    "wall bench",
-    "jars in the shade",
-    "rain cask"
+    "clay urns",
+    "readers' bench"
    ]
   },
   {
@@ -260,8 +255,8 @@
      "set": "barrow",
      "fills": "handcart"
     },
+    "washing place",
     "herb racks",
-    "casks",
     "wood store"
    ]
   },
@@ -271,7 +266,7 @@
    ],
    "why": "a drain and a narrow way through: only what stands flat to the wall",
    "sets": [
-    "rain cask"
+    "drain digger's things"
    ]
   },
   {
@@ -280,10 +275,9 @@
    ],
    "why": "under the terrace wall, dry and shaded: people sit here out of the rain",
    "sets": [
-    "wall bench",
-    "wall bench",
-    "jars in the shade",
-    "casks"
+    "petitioners' bench",
+    "fire buckets",
+    "sweeper's corner"
    ]
   },
   {
@@ -292,9 +286,8 @@
    ],
    "why": "the drain below the retaining wall",
    "sets": [
-    "rain cask",
-    "empty crates",
-    "wood store"
+    "drain digger's things",
+    "empty crates"
    ]
   },
   {
@@ -319,9 +312,7 @@
      },
      "must": true
     },
-    "wall bench",
-    "casks",
-    "wood store"
+    "drinkers' bench"
    ]
   },
   {
@@ -330,8 +321,7 @@
    ],
    "why": "the fighters' own entrance",
    "sets": [
-    "wall bench",
-    "rain cask"
+    "fighters' bench"
    ]
   },
   {
@@ -380,8 +370,8 @@
      "set": "feed",
      "fills": "shoeing stand"
     },
-    "wall bench",
-    "coal bay"
+    "smith's waiting bench",
+    "farrier's anvil"
    ]
   },
   {
@@ -394,7 +384,7 @@
      "set": "coal bay",
      "fills": "charcoal bay"
     },
-    "casks",
+    "slag tubs",
     "wood store",
     "barrow"
    ]
@@ -405,10 +395,9 @@
    ],
    "why": "people and carts queue here before the Coach Gate opens",
    "sets": [
-    "wall bench",
+    "carters' bench",
     "cart stood by",
-    "cargo",
-    "rain cask"
+    "cargo"
    ]
   },
   {
@@ -417,9 +406,8 @@
    ],
    "why": "people arrive here and stand to look at the white ruins",
    "sets": [
-    "wall bench",
-    "wall bench",
-    "jars in the shade"
+    "readers' bench",
+    "clay urns"
    ]
   },
   {
@@ -428,8 +416,7 @@
    ],
    "why": "the ground before the white ruins is left clear; people sit at its edge",
    "sets": [
-    "wall bench",
-    "wall bench"
+    "pilgrims' bench"
    ]
   },
   {
@@ -438,9 +425,8 @@
    ],
    "why": "the watch's way under the wall; stores are kept against it",
    "sets": [
-    "casks",
-    "wood store",
-    "rain cask"
+    "watch's stores",
+    "fire buckets"
    ]
   },
   {
@@ -457,9 +443,8 @@
      "set": "cart stood by",
      "fills": "cart stand 2"
     },
-    "feed",
-    "cargo",
-    "wall bench"
+    "cart mending",
+    "feed"
    ]
   },
   {
@@ -522,8 +507,7 @@
    ],
    "why": "a steep way up the hill: people rest halfway",
    "sets": [
-    "wall bench",
-    "rain cask"
+    "wall bench"
    ]
   },
   {
@@ -537,10 +521,9 @@
      "fills": "toll table"
     },
     "cargo",
-    "wall bench",
     "feed",
     "cart stood by",
-    "casks"
+    "clerks' bench"
    ]
   },
   {
@@ -549,9 +532,7 @@
    ],
    "why": "the way under the east wall, where the small trades live",
    "sets": [
-    "wood store",
-    "casks",
-    "rain cask",
+    "fire buckets",
     "wall bench"
    ]
   },
@@ -566,9 +547,8 @@
      "fills": "cart stand"
     },
     "cargo",
-    "cargo",
     "feed",
-    "casks"
+    "carters' bench"
    ]
   },
   {
@@ -600,9 +580,8 @@
      }
     },
     "archery butts",
-    "wall bench",
-    "casks",
-    "wall bench"
+    "watch's bench",
+    "watch's stores"
    ]
   },
   {
@@ -611,7 +590,7 @@
    ],
    "why": "a bare lane the warders can see down; only water stands in it",
    "sets": [
-    "rain cask"
+    "sweeper's corner"
    ]
   },
   {
@@ -648,9 +627,8 @@
      },
      "must": true
     },
-    "wall bench",
     "feed",
-    "casks"
+    "wall bench"
    ]
   },
   {
@@ -664,8 +642,7 @@
      "fills": "herb drying rack"
     },
     "jars in the shade",
-    "hung herbs",
-    "wall bench"
+    "hung herbs"
    ]
   },
   {
@@ -680,7 +657,6 @@
     },
     "jars in the shade",
     "wood store",
-    "rain cask",
     "hung herbs"
    ]
   },
@@ -690,7 +666,7 @@
    ],
    "why": "a narrow way between the copyist's and the potter's",
    "sets": [
-    "rain cask"
+    "clay urns"
    ]
   },
   {
@@ -700,9 +676,8 @@
    "why": "the way under the north wall, used by the households for what they have no room for",
    "sets": [
     "wood store",
-    "casks",
     "sawing",
-    "rain cask"
+    "fire buckets"
    ]
   },
   {
@@ -711,8 +686,7 @@
    ],
    "why": "clerks carry papers this way and sit here to eat",
    "sets": [
-    "wall bench",
-    "jars in the shade"
+    "clerks' bench"
    ]
   },
   {
@@ -721,9 +695,8 @@
    ],
    "why": "people wait on these steps for their case; the ground before the doors stays clear",
    "sets": [
-    "wall bench",
-    "wall bench",
-    "jars in the shade"
+    "petitioners' bench",
+    "votive corner"
    ]
   },
   {
@@ -732,10 +705,8 @@
    ],
    "why": "the council's visitors walk here before they are received",
    "sets": [
-    "wall bench",
-    "wall bench",
-    "jars in the shade",
-    "jars in the shade"
+    "readers' bench",
+    "clay urns"
    ]
   },
   {
@@ -744,7 +715,7 @@
    ],
    "why": "the mansion's service lane",
    "sets": [
-    "casks",
+    "wine come in",
     "wood store",
     "barrow"
    ]
@@ -756,11 +727,9 @@
    "why": "the council's stable court",
    "sets": [
     "feed",
-    "feed",
-    "cart stood by",
-    "wood store",
-    "barrow",
-    "casks"
+    "mucking out",
+    "cart mending",
+    "cart stood by"
    ]
   },
   {

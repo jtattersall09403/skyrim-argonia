@@ -133,6 +133,11 @@ class Draft(unittest.TestCase):
         self.assertEqual([o["op"] for o in besides([gone, add], {"A"})], ["ref.remove", "ref.add"])
         self.assertEqual([o["n"] for o in besides([gone, add], {"A"})], [10 ** 6, 10 ** 6 + 1])
 
+    def test_a_set_that_stands_in_space_after_space_is_said(self):
+        from tools.places.placing.streets import repeated
+        rows = [{"sets": ["wall bench", {"set": "feed"}]}] * 5 + [{"sets": ["clay urns"]}] * 3 + [{"bare": True}]
+        self.assertEqual(repeated({"spaces": rows}), {"wall bench": 5, "feed": 5})
+
     def test_merged_paving_is_known_from_its_steps_and_kerbs(self):
         from types import SimpleNamespace
 
