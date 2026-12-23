@@ -32,6 +32,8 @@ to 8 run far enough to grade one).
    - **Find the row**: `python tools/register.py show <kit>` in the kit repository. The place's design says which
      families it is built from. A place with a kit of its own gets a row before any work starts: its look in one line, its
      family, branch, folders and places.
+   - **Work in the order** of `docs/design/kit-approach.md`: the whole place coarse and walked, the list of its materials
+     and parts, then all three levels raised together in rounds.
    - **Take what is shared**: all the code of a light kit and its budgets (`docs/light-kit.md` there, "Starting a
      kit"), costed as Skyrim's own by every one of its methods, never by triangles alone; the recipes for timber,
      stone, plaster, metal, reed, cloth and weather and the methods for joints, cranes, roofs and rooms

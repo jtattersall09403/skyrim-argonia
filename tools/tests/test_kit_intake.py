@@ -197,3 +197,21 @@ def test_a_solid_comes_back_as_its_own_box_tilted_or_not():
         want = tris if h[2] > 2 else wall
         corners = np.array([[x, y, z] for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)]) * h[3:6] @ r.T + h[:3]
         assert all(np.linalg.norm(corners - p, axis=1).min() < 2e-3 for p in want.reshape(-1, 3))
+
+
+def test_a_light_kits_own_form_is_read_and_its_stand_in_makes_no_base(tmp_path):
+    """One `refs.jsonl` with keys and turns, a Hist with no model, ground said in plain words."""
+    (tmp_path / "bases.json").write_text(json.dumps({
+        "ARGThoHist": {"sig": "STAT", "stand_in": True, "model": None, "obnd": [-900, -900, -50, 900, 900, 1031]},
+        "ARGThoHouse": {"sig": "STAT", "model": "Argonia\\Thorn\\ARGThoHouse.nif", "obnd": [0, 0, 0, 1, 1, 1]}}))
+    (tmp_path / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in (
+        {"id": "a", "key": "ARGThoHist", "pos": [1, 2, 3], "turn": 0.5, "scale": 1.0, "section": "hist"},
+        {"id": "b", "key": "ARGThoHouse", "pos": [4, 5, 6], "turn": 1.5, "scale": 1.0, "section": "Canal01.0"})))
+    table = K.statics(tmp_path, "thorn", tmp_path / "statics.json")
+    assert [v["kit"] for v in table.values()] == ["ARGThoHouse"]
+    rows = {tuple(r["pos"]): r for r in K.place_rows(tmp_path, "thorn", [""], [], "thorn", table)}
+    assert rows[1, 2, 3]["base"] in K.HELD_HIST and rows[1, 2, 3]["rot"] == [0, 0, 0.5]
+    assert table[rows[4, 5, 6]["base"]]["kit"] == "ARGThoHouse" and rows[4, 5, 6]["rot"] == [0, 0, 1.5]
+    paint = K.paint_rows({"rows": [{"ground": "cart road", "polygon": [[0, 0], [1, 0], [1, 1]]}]},
+                         {"cart road": "ltex:earth_track"}, {"thorn": (0, 0)})
+    assert paint["thorn"][0]["texture"] == "ltex:earth_track" and "ground" not in paint["thorn"][0]

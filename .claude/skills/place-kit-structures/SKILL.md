@@ -5,8 +5,10 @@ description: Build an outdoor structure by hand from a modular stone kit we own 
 
 # Structures built from a kit
 
-A structure is carried from a source wherever one holds it (`place-source`, `place-adapt`). Where none does, and a
-held kit has the pieces, it is built here by hand: the agent chooses each piece, sets it and looks. This skill owns
+A custom-built place has its structures from its own kit, made in the kit repository by the order of work in
+`docs/design/kit-approach.md` and taken in by `place-kit-intake`; a carried place has them from its source
+(`place-source`, `place-adapt`). Where one more is wanted and a held stone kit has the pieces, it is built here by hand,
+the whole of it set out coarse and looked at from its ways in before any face is dressed: the agent chooses each piece, sets it and looks. This skill owns
 the stone outside and the growth on it. It passes on:
 - rooms inside a kit: `place-kit-rooms`; a house built here needs a room behind its door, made there;
 - the door of a stone building, and its pair into the room: `place-doors`;

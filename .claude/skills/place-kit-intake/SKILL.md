@@ -28,7 +28,12 @@ agents before the intake; a soft one is settled by changing our records to what 
 A city built on the light kit is remade by the commands in its own `cities/<city>/draft/handover.md`, and hands over
 what `docs/light-kit.md` in the kit repository (section 4) lists: models and bases, placements, doors by slot, rooms,
 lights, ground, far models, reserved spots, spaces, expected counts and its cost against the budget. Read the handover
-against that list first; a thing that is missing goes back to the kit agents, never made up here.
+against that list first; a thing that is missing goes back to the kit agents, never made up here. The remake takes one
+to four minutes. `statics` and `refs` below read a light kit's one `refs.jsonl` as they read the first kit's
+`refs/cy*.jsonl`. Its suggested plants (`planting.jsonl`) are a guide to where and how big, filled with held plants by
+`place-grounds`, fewer where the heaviest 25 cells stand over the budget. A city's occlusion planes (`occlusion.json` or
+`occluders.json`) go in only wholly inside closed solids, biggest first, at most 45 in any 25 cells
+(`docs/design/skyrim-asset-methods.md`, 2.9).
 
 The whole rebuild below is the first kit's (`kits/blackwood`: Gideon and its forts), for a place's first intake. After a change to a kit, remake only the models and rooms it
 touches and rerun only the steps of sections 2 to 7 that read them; a kit change never waits on a long run.
@@ -88,7 +93,7 @@ namespace, sections), and the place has empty `people`, `paths`, `clear` and `le
 
 A Hist tree in our world is always the held model (King of the Murkmire's `HistTree01` to `HistTree05`), so a kit's
 Hist is a stand-in, under a name that ends in `Hist` (`ThornHist`). `refs` puts the held Hist nearest its height in
-its place, at its foot, turn and height, and prints each one. Look at every one: its trunk must stand clear of what
+its place, at its foot, turn and height, whether the stand-in has a model of its own or none, and prints each one. Look at every one: its trunk must stand clear of what
 the kit built round it, read from the real triangles, and where another held Hist fits the kit's space better, swap the
 base. Then give it its sap pool (`place-grounds`). `draft check` fails a kit's own Hist model left standing.
 
@@ -192,8 +197,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    land texture key of the same id in the world (`ANW_Ground_<id>` is `ltex:<id>` in
    `newworld/sources/world_formids.json`: the kit's earth track is our `earth_track`, gravel track our `gravel_track`),
    whether or not the place's ground bundle lists it yet (the studio's land table holds every world ground material,
-   `tools/places/assets/land.world_ltex`, and the draft check refuses a paint key that table lacks); only an id the
-   world lacks takes our nearest, chosen by its look against the kit's draft. Then read the painted road cold, from
+   `tools/places/assets/land.world_ltex`, and the draft check refuses a paint key that table lacks); a light kit says its ground in plain
+   words (`want`, `ground`: "trodden dark earth"), and `paint_rows` takes a table of those words to our keys, each
+   chosen by looking at the texture; only an id the world lacks takes our nearest, chosen by its look against the kit's draft. Then read the painted road cold, from
    above and from eye height beside it with both edges in frame: a track that reads as the ground round it, or as a
    coloured wash, is wrong. Judge it by difference: the same stand with the stroke and without it (a raised view from
    beside the road and one at eye height 6 to 8 m off it, a large structure as the subject so the capture passes). On

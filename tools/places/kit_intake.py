@@ -3,7 +3,7 @@ place-kit-intake).
 
 The kit (jtattersall09403/codex-city-kit-builder) stages a city at our coordinates in `work/<City>/ProjectDraft`:
 its models under `Data/`, one STAT or DOOR base a model (`bases.json`), the placed references by cell row
-(`refs/cy*.jsonl`), door slots (`interactions.json`) and reserved spots (`reservations.json`). This tool moves them
+(`refs/cy*.jsonl`, or one `refs.jsonl` from a light kit), door slots (`interactions.json`) and reserved spots (`reservations.json`). This tool moves them
 into our pipeline:
 
     python -m tools.places.kit_intake statics <ProjectDraft> --namespace gideon   # bases -> newworld/sources/own/kit_statics.json
@@ -48,6 +48,8 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
     first, last = OWN_BLOCK.get(namespace, (KIT_BASE, KIT_END))
     nxt = max((n for n in (int(k.split(":")[1], 16) for k in have) if first <= n <= last), default=first - 1) + 1
     for kit_key, b in sorted(bases.items()):
+        if not b.get("model"):       # a stand-in (a Hist): the held piece goes there, never a base of ours
+            continue
         lo, hi = b["obnd"][:3], b["obnd"][3:]
         row = {"edid": f"ArgoniaKit{namespace.title()}_{kit_key}", "model": b["model"].replace("\\", "/"),
                "bounds": [lo, hi], "sig": b["sig"], "kit": kit_key, "namespace": namespace}
@@ -78,6 +80,10 @@ def kit_refs(draft: Path) -> list[dict]:
     out = []
     for f in sorted((draft / "refs").glob("cy*.jsonl")):
         out += [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
+    one = draft / "refs.jsonl"       # a light kit's one file: the base by its kit key, one turn about the upright
+    for line in one.read_text().splitlines() if one.exists() else ():
+        r = json.loads(line)
+        out.append({"base": f"{PLUGIN}:{r['key']}", "rx": 0, "ry": 0, "rz": r["turn"], **r})
     return out
 
 
@@ -125,11 +131,22 @@ def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[st
     from tools.places.draft.io import mint
     table = load() if table is None else table
     keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
+    listed = draft / "bases.json"
+    stand_ins = {k: b["obnd"] for k, b in json.loads(listed.read_text()).items() if not b.get("model")} if listed.exists() else {}
     rows = []
     for r in kit_refs(draft):
         if not in_sections(r["section"], prefixes, exclude):
             continue
         kit = r["base"].split(":", 1)[1]
+        if kit in stand_ins:
+            if not HIST_STAND_IN.search(kit):
+                raise SystemExit(f"{kit}: has no model and is not a Hist's stand-in; the kit exports it or takes it out")
+            o = stand_ins[kit]
+            rows.append(held_hist({"id": mint(place_id, "kit", r["id"]), "edid": None,
+                                   "pos": [round(v, 3) for v in r["pos"]], "rot": [r["rx"], r["ry"], r["rz"]],
+                                   "scale": r["scale"], "layer": "place", "flags": [], "seat": {"mode": "free"},
+                                   "kit": {"id": r["id"], "section": r["section"]}}, [o[:3], o[3:]]))
+            continue
         base = keys.get(kit)
         if base is None:
             raise SystemExit(f"{kit}: not in kit_statics.json (run statics first)")
@@ -358,14 +375,15 @@ def spots(room: Path) -> list[dict]:
 def paint_rows(intent: dict, textures: dict[str, str], pins: dict[str, tuple[float, float]]) -> dict[str, list[dict]]:
     """The kit's symbolic ground paint (ProjectDraft/ground-intent.json rows, each naming a texture by editor id) as
     paint.jsonl strokes of the place whose pin is nearest the stroke's middle, each texture resolved to our land
-    texture's key (`textures`: editor id -> key); numbered from paint.0001 in each place."""
+    texture's key (`textures`: editor id, or a light kit's plain word for the ground -> key); numbered from paint.0001 in each place."""
     out: dict[str, list[dict]] = {p: [] for p in pins}
     for r in intent["rows"]:
         pts = r.get("polygon") or [p[:2] for p in r.get("points") or []]
         cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
         place = min(pins, key=lambda p: (pins[p][0] - cx) ** 2 + (pins[p][1] - cy) ** 2)
-        row = {k: v for k, v in r.items() if k not in ("id", "edid")}
-        row.update(texture=textures[r["edid"]], by="agent", why=f"{r.get('why', '')} (the city kit's {r['edid']})")
+        said = r.get("edid") or r.get("want") or r["ground"]
+        row = {k: v for k, v in r.items() if k not in ("id", "edid", "want", "ground")}
+        row.update(texture=textures[said], by="agent", why=f"{r.get('why', '')} (the city kit's {said})")
         out[place].append(row)
     for rows in out.values():
         for i, row in enumerate(rows, 1):

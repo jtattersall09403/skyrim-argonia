@@ -5,9 +5,15 @@ description: Build a room from a modular kit - a ruin, cave run or dungeon made 
 
 # Rooms built from a kit
 
-A room is carried from a source wherever one serves (`place-rooms`). Where none holds what the place needs, the
-room is built from the kit of the culture the record names, by hand and by eye: the agent chooses each piece, sets
-it, looks; the kit tool measures and checks openings, it never designs the room.
+This skill builds with the modular kits we hold (Ayleid, cave, xanmeer, Imperial), for a ruin, a cave run or a dungeon
+chamber. The rooms of a place whose buildings are custom made are built with its own kit, in the kit repository, by the
+order of work in `docs/design/kit-approach.md`, and come in through `place-kit-intake`. A carried place's rooms are
+carried (`place-rooms`).
+
+A ruin here is made in the same order as a kit-built place: every hall, chamber and way of the whole run set out
+coarse and walked first, then the worst thing seen from the entrances mended, round after round, until each chamber
+stands as it should. The agent chooses each piece, sets it and looks; the kit tool measures and checks openings, it
+never designs the room.
 
 Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
 
