@@ -758,7 +758,52 @@ def adopt(log=print) -> None:
     log(f"ecology base adopted: {BASE}")
 
 
-def lane(scratch: Path, log=print) -> int:
+def removes_over(was: list[dict]) -> list[dict]:
+    """This tree's rows that `was` (main's rows) lacks, when each is a `remove` and main's rows stand unchanged:
+    a remove takes rows out of the output and shares nothing out, so its result is main's output less those rows.
+    Anything else raises: it needs its lay."""
+    now = rows()
+    new = [r for r in now if r not in was]
+    at = next((i for i, r in enumerate(was) if r["op"] == "foes"), len(was))
+    if not new or any(r["op"] != "remove" for r in new) or now != was[:at] + new + was[at:]:
+        raise SystemExit("ecology patch lane --removes: the change is not new remove rows alone, just before the first "
+                         "foes row: run the whole lane")
+    return new
+
+
+def _faults(eco: Path) -> dict:
+    """The faults the placer's and the harvest's checks last wrote beside an output; each writes its first 50, so an
+    output with more cannot be told apart from another and raises."""
+    out = {}
+    for k, f in (("placer", "check.json"), ("harvest", "harvest/check.json")):
+        doc = json.loads((eco / f).read_text())
+        if doc["fault_count"] > len(doc["faults"]):
+            raise SystemExit(f"ecology patch lane --removes: {k}: {doc['fault_count']} faults, more than its record holds")
+        out[k] = doc["faults"]
+    return out
+
+
+def lay_removes(eco: Path, new: list[dict], log=print) -> int:
+    """The new remove rows laid on a standing output in place, every other line left to the byte."""
+    n = 0
+    for f in _shard_files(eco):
+        keep, gone = [], 0
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            o = json.loads(ln) if ln else {}
+            if "actor" in o and any(src_of(o["actor"]) == r["base"] and (_cells(r) is None or tuple(o["cell"]) in _cells(r))
+                                    for r in new):
+                gone += 1
+                log(f"  taken out: {o['id']} {o['actor']} in {o['cell']}")
+            else:
+                keep.append(ln)
+        if gone:
+            f.write_text("\n".join(keep) + ("\n" if keep else ""), encoding="utf-8")
+            n += gone
+    log(f"ecology patch: {len(new)} remove rows over the standing output: {n} creatures")
+    return n
+
+
+def lane(scratch: Path, log=print, removes: bool = False) -> int:
     """The patch stage and every check it runs (rebuild.py's ecology-patch: the patch, the placer's, the harvest's,
     the roster's), on this tree's rows, into a scratch plugin folder beside main's (each other entry a link to it), so
     a lane proves its rows pass the stage before they land; main's game files are untouched."""
@@ -776,9 +821,27 @@ def lane(scratch: Path, log=print) -> int:
             (scratch / e.name).symlink_to(e.resolve())
     land = any(r["op"] in ("landing", "swarm") for r in rows())
     ground = world_ground() if land else None
-    apply(out=scratch / "ecology", log=log, ground=ground)
+    if removes:      # new remove rows alone: main's standing output less those rows, and every check, with no lay
+        text = subprocess.run(["git", "-C", str(REPO), "show", f"origin/main:{PATCHES.relative_to(REPO)}"],
+                              capture_output=True, text=True, check=True).stdout
+        (scratch / "main-rows.jsonl").write_text(text, encoding="utf-8")
+        new = removes_over(rows(scratch / "main-rows.jsonl"))
+        shutil.copytree((PLUGIN / "ecology").resolve(), scratch / "ecology")
+        place.check(scratch), harvest.check(scratch)
+        stood = _faults(scratch / "ecology")
+        lay_removes(scratch / "ecology", new, log)
+    else:
+        apply(out=scratch / "ecology", log=log, ground=ground)
     rc = {"patch": check(out=scratch / "ecology", log=log, ground=ground),
           "placer": place.check(scratch), "harvest": harvest.check(scratch), "roster": roster_check.main([])}
+    if removes:      # a fault main's output already has is main's: the change is judged by what it adds
+        now = _faults(scratch / "ecology")
+        for k in ("placer", "harvest"):
+            more = [x for x in now[k] if x not in stood[k]]
+            log(f"ecology patch lane: {k}: {len(now[k])} faults, {len(stood[k])} of them main's own, {len(more)} new")
+            for x in more[:20]:
+                log(f"FAIL {x}")
+            rc[k] = 1 if more else 0
     log(f"ecology patch lane: {', '.join(f'{k} {"PASS" if v == 0 else "FAIL"}' for k, v in rc.items())} ({scratch})")
     return 1 if any(rc.values()) else 0
 
@@ -787,9 +850,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="tools.newworld.ecology.patch")
     ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane", "count"))
     ap.add_argument("--scratch", help="lane: the folder the patched plugin is written to (default ~/.argonia/scratch/eco-lane)")
+    ap.add_argument("--removes", action="store_true", help="lane: the change is new remove rows alone, just before the "
+                    "foes rows: check main's standing output less those rows, laying nothing")
     a = ap.parse_args(argv)
     if a.step == "lane":
-        return lane(Path(a.scratch or Path.home() / ".argonia/scratch/eco-lane"))
+        return lane(Path(a.scratch or Path.home() / ".argonia/scratch/eco-lane"), removes=a.removes)
     if a.step == "adopt":
         adopt()
         return 0

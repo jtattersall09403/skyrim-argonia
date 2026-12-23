@@ -161,7 +161,12 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    `python -m tools.places seat <place>` for each place whose rows changed, so what stands on the moved ground keeps
    its seat rule, and `tooling/check_my_place.sh <place>` for each; a thing that dropped far was dressing ground
    that is gone, and is looked at and moved or deleted by the place's agent.
-6. Test the ground before writing it: at the feet of every kit piece the ground meets the foot or stands over it.
+6. Test the ground before writing it: at the feet of every kit piece the ground meets the foot or stands over it. A
+   foot that stands clear of a bed under the water is met by stone, never by raised ground, which would turn the water's
+   edge dry: a course of the kit's own long blocks (Gideon's `ARGGidProcessionSeat`, 406 by 84 by 47 units) along the
+   wall's outer foot, its top 3 units into the foot, course under course until the lowest lies in the bed, every top
+   under the water, so the look from the bank is unchanged; each block a row of the place's `refs.jsonl` with its
+   `why`, looked at from the bed (`at x,y --stand x,y --eye --plain --height -20`).
 7. The kit's ground paint (`ProjectDraft/ground-intent.json`, textures by editor id) goes to each place's
    `paint.jsonl` by `kit_intake.paint_rows`: each stroke to the place nearest its middle, each editor id resolved to the
    land texture key of the same id in the world (`ANW_Ground_<id>` is `ltex:<id>` in
@@ -175,7 +180,12 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    marsh the world's track textures (`mud_track`, `gravel_track`, `verge`) are as dark as the ground and vanish; the
    kit's earth track narrowed to about 5 m with a crisp edge (softness 0.15) reads as a worn track with the marsh's
    own grassed ground either side.
-8. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
+8. The open country's calm animals that stand on the place's cells (its `land.jsonl`) are taken out by one `remove` row
+   an animal in `newworld/sources/ecology_patches.jsonl`, its `base` and exactly the cells it stands in, placed just
+   before the first `foes` row: every row that shares out animals has then run, so nothing beyond the place moves (the
+   skill `world-build`, the creatures' rows). `remove` takes animals only, never a critter spawner; never a `replace`
+   row for this, which also lays the cells' harvest plants again.
+9. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
    cross the waterline, since the kit lays its quays and canals by design. It refuses (`tools.places.draft.landshare`)
    a vertex with two values, within a place or between neighbouring places; a cell written by two places; and any
    separate easing row (`feather_of`): the fall to our ground is part of the kit's rows. Read a patch's edges with

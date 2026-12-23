@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from tools.newworld.ecology import patch as E
 
 
@@ -247,3 +249,24 @@ def test_the_window_merge_keeps_every_line_outside_and_the_bases_order():
                                        ln("far", [70, 0])]}, "actors": {}}
     m = EP.merged(old, [], got, {(0, 0)})["shards"]["cy+000.jsonl"]
     assert m == [ln("out1", [50, 0]), ln("in1", [0, 0], "new"), ln("out2", [60, 0])]
+
+
+def test_new_remove_rows_are_checked_over_the_standing_output(tmp_path, monkeypatch):
+    """`lane --removes` lays nothing: only new remove rows just before the foes rows, and only their creatures go."""
+    from tools.newworld.ecology import patch as EP
+    swap = {"op": "swap", "from": "A.esm:x", "to": "A.esm:y", "why": "w", "by": "b"}
+    foes = {"op": "foes", "why": "w", "by": "b"}
+    gone = {"op": "remove", "base": "A.esm:Frog", "cells": [[1, 2]], "why": "w", "by": "b"}
+    was = [swap, foes]
+    monkeypatch.setattr(EP, "rows", lambda path=None: [swap, gone, foes])
+    new = EP.removes_over(was)
+    assert new == [gone]
+    lines = [json.dumps({"id": i, "actor": a, "cell": c}) for i, a, c in
+             (("1", "A.esm:Frog@D0", [1, 2]), ("2", "A.esm:Frog@D0", [1, 3]), ("3", "A.esm:Deer@D0", [1, 2]))]
+    (tmp_path / "cy+002.jsonl").write_text("\n".join(lines) + "\n")
+    assert EP.lay_removes(tmp_path, new, lambda *a: None) == 1
+    assert (tmp_path / "cy+002.jsonl").read_text().splitlines() == lines[1:]
+    for bad in ([gone, swap, foes], [swap, foes, gone], [swap, dict(gone, op="replace"), foes], [swap, foes]):
+        monkeypatch.setattr(EP, "rows", lambda path=None, bad=bad: bad)
+        with pytest.raises(SystemExit):
+            EP.removes_over(was)
