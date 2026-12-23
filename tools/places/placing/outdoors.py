@@ -20,6 +20,7 @@ wall`, `seam`, `cover`, `tree`.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import math
@@ -107,15 +108,19 @@ class Stored:
 
     def read(self, what: str):
         f = self.dir / f"{what}-{self.key}.pickle"
+        if (z := f.with_suffix(".pickle.gz")).exists():
+            with gzip.open(z, "rb") as h:
+                return pickle.load(h)
         return pickle.loads(f.read_bytes()) if f.exists() else None
 
     def write(self, what: str, value) -> None:
         self.dir.mkdir(parents=True, exist_ok=True)
-        for old in self.dir.glob(f"{what}-*.pickle"):       # one reading a space: the last one stands for no space now
+        for old in self.dir.glob(f"{what}-*.pickle*"):       # one reading a space: the last one stands for no space now
             old.unlink()
         tmp = self.dir / f"{what}-{self.key}.{os.getpid()}.part"
-        tmp.write_bytes(pickle.dumps(value, protocol=5))
-        tmp.replace(self.dir / f"{what}-{self.key}.pickle")
+        with gzip.open(tmp, "wb", compresslevel=1) as h:     # a survey is 243 MB plain, 29 MB so, in 3 s: 90 spaces took 7.5 GB
+            pickle.dump(value, h, protocol=5)
+        tmp.replace(self.dir / f"{what}-{self.key}.pickle.gz")
 
 
 class KeptGround(Kept):

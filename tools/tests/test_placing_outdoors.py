@@ -186,3 +186,20 @@ class Stalls(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_a_spaces_survey_is_kept_small_and_an_older_plain_one_still_read(tmp_path):
+    """2026-12-23: ninety surveys kept plain took 7.5 GB of the disk in a day."""
+    import pickle
+
+    import numpy as np
+    from tools.places.placing import outdoors
+    st = object.__new__(outdoors.Stored)
+    st.dir, st.key = tmp_path, "k1"
+    (tmp_path / "survey-k1.pickle").write_bytes(pickle.dumps("plain"))
+    assert st.read("survey") == "plain"
+    st.write("survey", np.zeros(1_000_000))
+    assert [f.name for f in tmp_path.iterdir()] == ["survey-k1.pickle.gz"] and (tmp_path / "survey-k1.pickle.gz").stat().st_size < 1e5
+    assert st.read("survey").shape == (1_000_000,)
+    st.key = "k2"
+    assert st.read("survey") is None
