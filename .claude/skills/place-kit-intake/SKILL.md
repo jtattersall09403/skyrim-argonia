@@ -105,6 +105,16 @@ its trade, a temple `MarkarthTempleofDibella` or `SolitudeTempleoftheDivines`, a
 `WindhelmPalaceoftheKings` or `SolitudeCastleDour`. A kit place's rooms are taken in by one loop over
 `work/<City>/atlas/rooms/*/room.json`, each room's door found by its slot's kit id among the places' exterior rows.
 
+A city built on the light kit (`docs/light-kit.md` in the kit repository) exports its rooms in one run of its own
+`cities/<city>/interior/export.py`. To furnish some of them before the city's exterior is taken in, run
+
+`python -m tools.places.kit_intake rooms <export> <place> --namespace <ns> --rooms <Room>...`
+
+(seconds). It copies the models, makes each room's folder under the kit's `work/<City>/atlas/rooms/` from the exported
+models' own triangles and solids, and writes the room's place files without its street door, which is the exterior's
+model. Those place files stay on the furnishing lane's branch: a `place.json` on main joins the place to every build,
+so it goes there with the city's own intake.
+
 The kit's `reserves` (a bed, a chest, a seat, a sentry's or a follower's spot, a cell's gate) and `lights` in
 `room.json` are the kit's spots for things of ours; they make nothing by themselves. `python -m tools.places.kit_intake
 spots <room dir>` lists a room's spots, read only: each role, where the thing's underside stands (the kit's reserve

@@ -177,3 +177,23 @@ def test_a_kits_hist_is_a_stand_in_for_the_held_tree(tmp_path):
     piece = lambda e: {"id": e, "base": e, "edid": e, "model": "m", "kind": "static", "space": "exterior"}   # noqa: E731
     got = RL.faults(rule, [piece(e) for e in ("ArgoniaKitThorn_ThornHist", "ArgoniaKitThorn_HistPlaza", "HistTree03")])
     assert len(got) == 1 and got[0].startswith("ArgoniaKitThorn_ThornHist: breaks ruling hist-trees-held")
+
+
+def test_a_solid_comes_back_as_its_own_box_tilted_or_not():
+    import numpy as np
+
+    from tools.navmesh.nif import _box_tris
+    a, b = math.radians(30), math.radians(20)
+    turn = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]) @ \
+        np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]])
+    size, mid = np.array([4., 2., .5]), np.array([1., 2., 3.])
+    tris = _box_tris(-size / 2, size / 2) @ turn.T + mid
+    wall = _box_tris(np.array([10., 0, 0]), np.array([12., .3, 3]))
+    got = K.solid_boxes(np.concatenate([tris, wall]) * K.UNITS)
+    assert len(got) == 2
+    for h in got:
+        r = np.reshape(h[6:], (3, 3))
+        assert abs(np.linalg.det(r) - 1) < 1e-3
+        want = tris if h[2] > 2 else wall
+        corners = np.array([[x, y, z] for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)]) * h[3:6] @ r.T + h[:3]
+        assert all(np.linalg.norm(corners - p, axis=1).min() < 2e-3 for p in want.reshape(-1, 3))

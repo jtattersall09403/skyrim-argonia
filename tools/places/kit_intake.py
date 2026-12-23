@@ -17,6 +17,7 @@ each as a `modelstatic` record under the place's own form ids (own_bases.plan_ow
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import os
@@ -140,16 +141,17 @@ def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[st
     return sorted(rows, key=lambda q: q["id"])
 
 
-def room_statics(room: Path, namespace: str, path: Path = KIT_FILE) -> dict:
+def room_statics(room: Path, namespace: str, path: Path = KIT_FILE, placed: list[dict] | None = None) -> dict:
     """A kit room's models as kit statics (bounds read from each NIF), keys kept as `statics` keeps them."""
     from tools.navmesh.nif_bounds import bounds
     mesh_dir = room / "Data" / "meshes" / "Argonia" / namespace.title()
     bases = {}
-    for p in json.loads((room / "survey" / "placements.json").read_text()):
+    for p in placed or json.loads((room / "survey" / "placements.json").read_text()):
         b = bounds((mesh_dir / f"{p['mesh']}.nif").read_bytes())
         bases[p["mesh"]] = {"sig": p["type"], "model": f"Argonia\\{namespace.title()}\\{p['mesh']}.nif",
                             "obnd": [*map(math.floor, b["lo"]), *map(math.ceil, b["hi"])]}
     tmp = room / "Review" / "bases.json"
+    tmp.parent.mkdir(exist_ok=True)
     tmp.write_text(json.dumps(bases))
     return statics(room, namespace, path, bases_file=tmp)
 
@@ -178,6 +180,119 @@ def room_rows(room: Path, place_id: str, space: str, outside_door: str, namespac
     if door_id is None:
         raise SystemExit(f"{rec['shell']}: the room has no door")
     return rows, {"to_space": space, "to_ref": door_id, **inside}
+
+
+def solid_boxes(tris) -> list[list[float]]:
+    """Each solid of a model's collision (its triangles, game units) as the box the kit's room reader takes: middle
+    and size in metres, then its three axes as the columns of a matrix written by rows. The solids are told apart by
+    the corners they share. A box, tilted or not, comes back exactly; any other solid is boxed about its longest level
+    edge."""
+    import numpy as np
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    if not len(tris):
+        return []
+    pts, ix = np.unique(np.round(tris.reshape(-1, 3), 2), axis=0, return_inverse=True)
+    ix = ix.reshape(-1, 3)
+    a, b = np.r_[ix[:, 0], ix[:, 1]], np.r_[ix[:, 1], ix[:, 2]]
+    _, part = connected_components(coo_matrix((np.ones(len(a)), (a, b)), (len(pts), len(pts))), directed=False)
+    out = []
+    for k in np.unique(part):
+        q = pts[part == k] / UNITS
+        axes = None
+        if len(q) == 8:   # a box: three square edges from its first corner reach a neighbour each
+            d = q[1:] - q[0]
+            n = np.linalg.norm(d, axis=1)
+            for i, j, m in itertools.combinations(range(7), 3):
+                e = np.array([d[i] / n[i], d[j] / n[j], d[m] / n[m]])
+                if abs(e @ e.T - np.eye(3)).max() < .02:
+                    w = (q - q[0]) @ e.T
+                    if all(np.minimum(abs(w[:, c]), abs(w[:, c] - w[:, c].max())).max() < .01 for c in range(3)):
+                        axes = e
+        if axes is None:
+            d = (q[:, None] - q[None]).reshape(-1, 3)
+            d = d[abs(d[:, 2]) < .005]
+            u = d[np.argmax(np.linalg.norm(d, axis=1))] if len(d) else np.zeros(3)
+            u = u / np.linalg.norm(u) if np.linalg.norm(u) > .01 else np.array([1., 0, 0])
+            axes = np.array([u, [-u[1], u[0], 0], [0, 0, 1]])
+        if np.linalg.det(axes) < 0:
+            axes = axes * [[1], [1], [-1]]
+        w = q @ axes.T
+        out.append([round(float(v), 5) for v in (*(((w.min(0) + w.max(0)) / 2) @ axes), *np.ptp(w, axis=0), *axes.T.ravel())])
+    return out
+
+
+def room_atlas(rec: dict, placements: list[dict], mesh_dir: Path, dest: Path) -> list[str]:
+    """A light-kit city's room in the form the kit's own room reader takes (`roomcheck.geometry`): `room.json`, and in
+    `atlas/` the packed corners (`city0.bin`: place, normal, texture place; metres) with `city.json`, which gives each
+    piece's runs of corners by material, its solids as boxes, and where every piece stands (metres, turning
+    counter-clockwise). It is made from the exported models themselves. Returns the models the export lacks (the street
+    doors' leaves, which are the exterior's)."""
+    import numpy as np
+
+    from tools.navmesh.nif import collision
+    from tools.places.assets import nifglb
+    pieces, blob, at, lacks = {}, [], 0, []
+    for m in sorted({p["mesh"] for p in placements}):
+        f = mesh_dir / f"{m}.nif"
+        if not f.exists():
+            lacks.append(m)
+            continue
+        raw, runs = f.read_bytes(), []
+        for sh in nifglb.dump(raw)["shapes"]:
+            t = np.asarray(sh["m"], "f8").reshape(3, 4)
+            i = sh["I"].ravel()
+            v = np.column_stack([(sh["P"] @ t[:, :3].T + t[:, 3])[i] / UNITS, (sh["N"] @ t[:, :3].T)[i], sh["UV"][i]])
+            blob.append(v.astype("<f4").tobytes())
+            runs.append([Path(sh["tex"][0].replace("\\", "/")).stem, at, len(v)])
+            at += len(v) * 32
+        pieces[m] = {"0": runs, "1": [], "hulls": solid_boxes(collision(raw).tris), "sockets": []}
+    layout = [[p["mesh"], *(float(v) / UNITS for v in p["position"]), -float(p["yaw"]), rec["shell"], *[float(p["scale"])] * 3]
+              for p in placements if p["mesh"] in pieces]
+    (dest / "atlas").mkdir(parents=True, exist_ok=True)
+    (dest / "atlas" / "city0.bin").write_bytes(b"".join(blob))
+    (dest / "atlas" / "city.json").write_text(json.dumps({"pieces": pieces, "layout": layout, "surfaces": {}}))
+    (dest / "room.json").write_text(json.dumps(rec, indent=1))
+    index = dest.parent / "index.json"
+    rows = json.loads(index.read_text()) if index.exists() else {}
+    index.write_text(json.dumps({**rows, rec.get("slot") or rec["shell"]: rec}, indent=1))
+    return lacks
+
+
+def rooms_only(export: Path, place_id: str, names: list[str], copy_of: str, namespace: str) -> dict[str, list[str]]:
+    """Some rooms of a light-kit city taken in before its exterior is: the models, the kit's room folder, and the
+    room's place files without its street door. For the lane that furnishes them; the city's own intake writes them
+    again with their doors. Returns each room's lacking models."""
+    from tools.places.draft.io import mint
+    from tools.places.hands import write_rows
+    data(export, namespace)
+    title = namespace.title()
+    meshes = export / "Data" / "meshes" / "Argonia" / title
+    root = KIT_REPO / "work" / title / "atlas" / "rooms"
+    pdir = ROOT / "newworld" / "places" / place_id
+    if not (pdir / "place.json").exists():
+        (pdir / "place.json").write_text(json.dumps(
+            {"place_id": place_id, "source_id": f"kit.{place_id}", "kind": "kit", "similar": [],
+             "kit": {"repo": "jtattersall09403/codex-city-kit-builder", "branch": f"build/{namespace}-interior",
+                     "namespace": namespace, "sections": [], "why": "rooms only, before the exterior's intake"}}, indent=1) + "\n")
+    lacks = {}
+    for name in names:
+        room = export / "rooms" / name
+        rec, placed = (json.loads((room / f).read_text()) for f in ("room.json", "survey/placements.json"))
+        lacks[name] = room_atlas(rec, placed, meshes, root / name)
+        here = [p for p in placed if p["mesh"] not in lacks[name]]
+        table = room_statics(export, namespace, placed=here)
+        keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
+        sdir = pdir / "spaces" / name
+        sdir.mkdir(parents=True, exist_ok=True)
+        (sdir / "space.json").write_text(json.dumps({"copy_of": copy_of, "cut": {"empty": True}, "name": rec["title"],
+                                                     "kit": {"room": rec["shell"]}}, indent=1) + "\n")
+        write_rows(sdir / "refs.jsonl", [
+            {"id": mint(place_id, "kit-room", name, str(i), p["mesh"]), "edid": None, "base": keys[p["mesh"]],
+             "kind": "door" if p["type"] == "DOOR" else "static", "pos": [round(float(v), 3) for v in p["position"]],
+             "rot": [0, 0, float(p["yaw"])], "scale": p["scale"], "layer": "place", "flags": [], "seat": {"mode": "free"},
+             "kit": {"room": rec["shell"], "slot": p.get("slot")}} for i, p in enumerate(here)])
+    return lacks
 
 
 STEP_OUT = 100.0   # units: a step out from an outside door's leaf, where its way out lands (place-doors, The arrival)
@@ -334,6 +449,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--name", required=True, help="the room's name, shown on its door and inside")
     p.add_argument("--copy-of", required=True, help="the header cell `<source_id>/<cell edid>` (lighting, sound, flags)")
     p.add_argument("--namespace", default="gideon")
+    p = sub.add_parser("rooms", help="some rooms of a light-kit city, before its exterior is taken in")
+    p.add_argument("export", type=Path, help="the city's interior export (Data/ and rooms/<Room>/)")
+    p.add_argument("place")
+    p.add_argument("--rooms", nargs="+", required=True)
+    p.add_argument("--copy-of", default="Skyrim.esm/WhiterunAmrensHouse", help="the header cell")
+    p.add_argument("--namespace", required=True)
     p = sub.add_parser("spots", help="a kit room's reserved spots, read only")
     p.add_argument("room", type=Path, help="a kit room's game folder (RoomDraft-*/<Shell>)")
     p = sub.add_parser("ways", help="write every kit door pair's ways through of a place already taken in")
@@ -356,6 +477,10 @@ def main(argv: list[str] | None = None) -> int:
             n += 1
         write_rows(ext_f, ext_rows)
         print(n, "door pairs given their ways through")
+        return 0
+    if a.cmd == "rooms":
+        for name, lacks in rooms_only(a.export, a.place, a.rooms, a.copy_of, a.namespace).items():
+            print(name, "taken in" + (f"; the exterior's own models, not in this export: {', '.join(lacks)}" if lacks else ""))
         return 0
     if a.cmd == "spots":
         for sp in spots(a.room):
