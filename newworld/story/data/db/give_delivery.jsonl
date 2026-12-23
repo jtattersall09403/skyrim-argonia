@@ -290,10 +290,10 @@
 {"place_id":"fort-swiftmoth","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the locked strongroom off the lower hall)"}
 {"place_id":"fort-swiftmoth","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the cache)"}
 {"place_id":"fort-swiftmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: reeds and bog plants on the rise)"}
-{"place_id":"fort-thornmoth","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the Dunmer quartermaster, selling iron and steel arms and Imperial-pattern armour left from the Legion)"}
-{"place_id":"fort-thornmoth","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: in the yard)"}
-{"place_id":"fort-thornmoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (armour-workbench: in the yard)"}
-{"place_id":"fort-thornmoth","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Block, Journeyman, the watch captain)"}
+{"place_id":"fort-thornmoth","give_seq":0,"seq":0,"by":"person","person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","status":"delivered","why":"Dulvas Raviel (smith) gives it (people.jsonl services)"}
+{"place_id":"fort-thornmoth","give_seq":1,"seq":0,"by":"person","person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","status":"delivered","why":"Dulvas Raviel (smith) gives it (people.jsonl services)"}
+{"place_id":"fort-thornmoth","give_seq":2,"seq":0,"by":"person","person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","status":"delivered","why":"Dulvas Raviel (smith) gives it (people.jsonl services)"}
+{"place_id":"fort-thornmoth","give_seq":3,"seq":0,"by":"person","person_id":"fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9","status":"delivered","why":"Captain Tullus Xoth-Mar (guard) gives it (people.jsonl services)"}
 {"place_id":"fort-thornmoth","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bunk in the barracks once the captain trusts the player)"}
 {"place_id":"fort-thornmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the locked store room: confiscated moon sugar and a few smugglers' purses)"}
 {"place_id":"fort-willowmoth","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the garrison quartermaster: iron and steel arms, arrows)"}
@@ -1316,26 +1316,26 @@
 {"place_id":"tenmal","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: a room in the wayhouse)"}
 {"place_id":"tenmal","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-jeweller: the pit-boss's wife, selling raw Stormhold Crystal (amethyst and garnet) bought from the pits)"}
 {"place_id":"tenmal","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the wayhouse hearth)"}
-{"place_id":"thorn","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: a Dunmer boatman on the quay)"}
-{"place_id":"thorn","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a Dunmer general trader in the market square: Morrowind's chitin and netch leather, iron tools, lockpicks, Tear's potions and Thorn's saltrice)"}
-{"place_id":"thorn","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: an Argonian smith by the west gate selling iron, steel and Dunmer chitin)"}
-{"place_id":"thorn","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the smith's forge with its anvil)"}
-{"place_id":"thorn","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (anvil: the smith's anvil)"}
-{"place_id":"thorn","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: in the smith's yard)"}
-{"place_id":"thorn","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (armour-workbench: in the smith's yard)"}
-{"place_id":"thorn","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (smelter: beside the west gate smithy)"}
-{"place_id":"thorn","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: at the hide-sellers' quay)"}
-{"place_id":"thorn","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: an apothecary selling saltrice, Hist-sap resin and swamp ingredients)"}
-{"place_id":"thorn","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: in the apothecary's shop)"}
-{"place_id":"thorn","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: a Dunmer enchanter in the Conclave of the One selling Illusion and Alteration tomes up to Adept, soul gems and scrolls; magic sheet: Illusion and Alteration to Adept; classic Destruction to Adept; Mark, Recall and their scrolls; Bone Spirit)"}
-{"place_id":"thorn","give_seq":12,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (arcane-enchanter: in the Conclave of the One)"}
-{"place_id":"thorn","give_seq":13,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the dockside tavern, food and drink)"}
-{"place_id":"thorn","give_seq":14,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: a rented room at the dockside tavern)"}
-{"place_id":"thorn","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the tavern hearth)"}
-{"place_id":"thorn","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fence: a quay smuggler who buys stolen goods once the player has done a job for the ring)"}
-{"place_id":"thorn","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Speech, Expert, a Vicecanon's factor in the market)"}
-{"place_id":"thorn","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Pickpocket, Journeyman, a purse-cutter in the dockside tavern)"}
-{"place_id":"thorn","give_seq":19,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the Temple shrine of Saint Roris, which the Dunmer families look after; activating it cures disease and gives Resist Disease for eight hours)"}
+{"place_id":"thorn","give_seq":0,"seq":0,"by":"person","person_id":"thorn.3EM1J1REVEACSD7E6G3NGPX9FS","status":"delivered","why":"Faldren Othril (boatman) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":1,"seq":0,"by":"person","person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","status":"delivered","why":"Ervyn Cardruhn (merchant) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":2,"seq":0,"by":"person","person_id":"thorn.VFH1WE474HYHY3JT1HHZ3R0AEE","status":"delivered","why":"Bends-the-Bar (smith) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":3,"seq":0,"by":"person","person_id":"thorn.VFH1WE474HYHY3JT1HHZ3R0AEE","status":"delivered","why":"Bends-the-Bar (smith) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":4,"seq":0,"by":"person","person_id":"thorn.VFH1WE474HYHY3JT1HHZ3R0AEE","status":"delivered","why":"Bends-the-Bar (smith) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":5,"seq":0,"by":"person","person_id":"thorn.VFH1WE474HYHY3JT1HHZ3R0AEE","status":"delivered","why":"Bends-the-Bar (smith) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":6,"seq":0,"by":"person","person_id":"thorn.VFH1WE474HYHY3JT1HHZ3R0AEE","status":"delivered","why":"Bends-the-Bar (smith) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":7,"seq":0,"by":"person","person_id":"thorn.VFH1WE474HYHY3JT1HHZ3R0AEE","status":"delivered","why":"Bends-the-Bar (smith) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":8,"seq":0,"by":"person","person_id":"thorn.VFH1WE474HYHY3JT1HHZ3R0AEE","status":"delivered","why":"Bends-the-Bar (smith) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":9,"seq":0,"by":"person","person_id":"thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5","status":"delivered","why":"Mathyn Oril (apothecary) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":10,"seq":0,"by":"person","person_id":"thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5","status":"delivered","why":"Mathyn Oril (apothecary) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":11,"seq":0,"by":"person","person_id":"thorn.Y2NSV6RCW59B2ZHFVS58RQ395A","status":"delivered","why":"Felisa Arethan (spell-trader) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":12,"seq":0,"by":"person","person_id":"thorn.Y2NSV6RCW59B2ZHFVS58RQ395A","status":"delivered","why":"Felisa Arethan (spell-trader) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":13,"seq":0,"by":"person","person_id":"thorn.H62TAXPWKM64RVDGBKR2AEX3M8","status":"delivered","why":"Ashti-Meel (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":14,"seq":0,"by":"person","person_id":"thorn.H62TAXPWKM64RVDGBKR2AEX3M8","status":"delivered","why":"Ashti-Meel (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":15,"seq":0,"by":"person","person_id":"thorn.H62TAXPWKM64RVDGBKR2AEX3M8","status":"delivered","why":"Ashti-Meel (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":16,"seq":0,"by":"person","person_id":"thorn.WNWQ6HRDY7W775XRDFZBKNBHAB","status":"delivered","why":"Rovo Drinith (merchant) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":17,"seq":0,"by":"person","person_id":"thorn.1RJ227HEYE8DRCBD8B8QAJ8GS4","status":"delivered","why":"Quen-Sulei (trainer) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":18,"seq":0,"by":"person","person_id":"thorn.00Q5H521934VCD0D1ZGN94EVSQ","status":"delivered","why":"Never-Short (trainer) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":19,"seq":0,"by":"person","person_id":"thorn.EEK3SB4R72F989BA402HZ5RW2T","status":"delivered","why":"Galdres Andas (priest) gives it (people.jsonl services)"}
 {"place_id":"thorn","give_seq":20,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: saltrice in the paddies round the walls)"}
 {"place_id":"toklea","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: chime-maker and general trader on the stone footing: tin and copper ingots, chimes, iron tools and picks, and metal-woven rope)"}
 {"place_id":"toklea","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-jeweller: tin, copper and glass chime-smith who buys and sells ingots and gems)"}

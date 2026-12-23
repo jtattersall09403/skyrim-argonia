@@ -5,7 +5,7 @@
    "name": "Thorn",
    "status": "inhabited",
    "held_by": "Vicecanons and the saltrice field-owners",
-   "population": 70,
+   "population": 88,
    "footprint_radius_m": 220,
    "siting": "coast",
    "danger_band_id": "D0",
@@ -305,6 +305,42 @@
        "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
+    },
+    {
+     "aspect": "idea",
+     "text": "A rich city where everybody lives beside the family that once owned theirs, or that theirs once owned. The saltrice fields now belong to people whose grandparents were driven into them, and every purse, field and debt in the city is argued over by somebody who remembers.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record, its programme (newworld/sources/programmes/thorn.json) and its cast",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Galyn Threeth and Sarayn Vaxeel each say that a grandmother of theirs stood in the same field on the day the Dres fell, and the Vicecanon Cuts-Her-Own-Row is hearing the case. Her fellow Vicecanon Nevena Xal-Tuun dines with the field-owners and will not hear a word against the sale of Owings, while the foreman Stands-To-Noon wants it forbidden. House Cardruhn and House Ulvarys do not speak to each other.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record, its programme (newworld/sources/programmes/thorn.json) and its cast",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "On the quay the boatman Faldren Othril stands by his boat while the dockhand Reez-Amu loads saltrice and her son Ottil talks to him from the tiller. A ferry hand called Never-Short offers to lend a stranger a coin. Up the lane Tuleema is shouting the price of her brother's fish.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record, its programme (newworld/sources/programmes/thorn.json) and its cast",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
     }
    ],
    "gives": [
@@ -412,6 +448,28 @@
      "kind": "harvest-common",
      "detail": "saltrice in the paddies round the walls",
      "count": 6
+    }
+   ],
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "The record says that about three in four are Argonian with a large Dunmer minority and a few Imperial-descended traders. The kit gave the Dunmer the shrine court, the blue arcade, the trading houses and several shops, so they are cast there; the fields, the gangs and most of the homes are Argonian.",
+    "counts": {
+     "ArgonianRace": 62,
+     "DarkElfRace": 23,
+     "ImperialRace": 3
+    },
+    "why": {
+     "DarkElfRace": "families descended from both sides of the old slave trade, the two trading houses, the Temple's priests and buyers for Tear",
+     "ImperialRace": "the clerk of papers and her father, whose family stayed when the last governor left, and the last priest of the Nine"
+    }
+   },
+   "influences": [
+    {
+     "faction": "The Vicecanons of Thorn",
+     "role": "governs",
+     "what": "two Vicecanons settle the disputes over land, water and debt, with the field-owning families behind them",
+     "tier": "EXTRAPOLATED",
+     "source": "the place record's present note (newworld/sources/research/places/northeast.json, thorn); story/lore/extrapolation/argonia-4e201-state.md (Thorn)"
     }
    ]
   },
@@ -649,6 +707,42 @@
        "locator": "story/lore/extrapolation/settlement-register.md"
       }
      ]
+    },
+    {
+     "aspect": "idea",
+     "text": "A Legion fort with nobody from the Legion in it. Its Argonian soldiers drill from an old handbook, take the toll and sell the gate to anyone who pays, and their captain has begun to notice.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record, its programme (newworld/sources/programmes/thorn.json) and its cast",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Moon sugar is going missing from the locked store. The quartermaster Dulvas Raviel and Captain Tullus Xoth-Mar have the only keys, and each of them suspects the other. Senka-Vor lets a covered cart through the night gate for money and hopes that they go on suspecting each other.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record, its programme (newworld/sources/programmes/thorn.json) and its cast",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "The road runs in under the arch between two square towers, where Gaius-Tee reads out the toll from a board that he will not turn round. Through the arch the captain is shouting the drill, and ducks walk about in the yard.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record, its programme (newworld/sources/programmes/thorn.json) and its cast",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
     }
    ],
    "gives": [
@@ -682,7 +776,18 @@
      "detail": "the locked store room: confiscated moon sugar and a few smugglers' purses",
      "count": 1
     }
-   ]
+   ],
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "The record says that Argonian families of old Archein lines man the fort and that a Dunmer quartermaster runs the store.",
+    "counts": {
+     "ArgonianRace": 9,
+     "DarkElfRace": 1
+    },
+    "why": {
+     "DarkElfRace": "the quartermaster, as the record says"
+    }
+   }
   },
   {
    "id": "logging-camp-25-m63",

@@ -1,0 +1,4322 @@
+{
+ "place_id": "thorn",
+ "about": "The people of Thorn, the walled saltrice city, cast from its record and from the rooms the owner's kit built for it (codex-city-kit-builder, build/thorn-interior and build/thorn-exterior): each home space is a building of the kit. Built beds left empty are for lodgers, pilgrims and the people quests bring. Bed ids, spots and faces wait for the kit's intake.",
+ "guard_body": "watch",
+ "households": [
+  {
+   "id": "thorn.household.ThornPalace",
+   "home_space": "ThornPalace",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal12",
+   "home_space": "Canal12",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal12b",
+   "home_space": "Canal12",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal04",
+   "home_space": "Canal04",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Cardruhn",
+   "home_space": "Cardruhn",
+   "name": null
+  },
+  {
+   "id": "thorn.household.TwoLanterns",
+   "home_space": "TwoLanterns",
+   "name": null
+  },
+  {
+   "id": "thorn.household.TwoLanternsReturn1",
+   "home_space": "TwoLanternsReturn1",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Ulvarys",
+   "home_space": "Ulvarys",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal18",
+   "home_space": "Canal18",
+   "name": null
+  },
+  {
+   "id": "thorn.household.WestForge",
+   "home_space": "WestForge",
+   "name": null
+  },
+  {
+   "id": "thorn.household.ResinShop",
+   "home_space": "ResinShop",
+   "name": null
+  },
+  {
+   "id": "thorn.household.ConclaveOne",
+   "home_space": "ConclaveOne",
+   "name": null
+  },
+  {
+   "id": "thorn.household.DockTavern",
+   "home_space": "DockTavern",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal05Return1",
+   "home_space": "Canal05Return1",
+   "name": null
+  },
+  {
+   "id": "thorn.household.HideStore",
+   "home_space": "HideStore",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal23Stilt",
+   "home_space": "Canal23Stilt",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal25",
+   "home_space": "Canal25",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal05",
+   "home_space": "Canal05",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal21",
+   "home_space": "Canal21",
+   "name": null
+  },
+  {
+   "id": "thorn.household.SaintRorisReturn1",
+   "home_space": "SaintRorisReturn1",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Nine",
+   "home_space": "Nine",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Votives",
+   "home_space": "Votives",
+   "name": null
+  },
+  {
+   "id": "thorn.household.NineReturn1",
+   "home_space": "NineReturn1",
+   "name": null
+  },
+  {
+   "id": "thorn.household.NineReturn1b",
+   "home_space": "NineReturn1",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal20",
+   "home_space": "Canal20",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal09",
+   "home_space": "Canal09",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal06",
+   "home_space": "Canal06",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal08",
+   "home_space": "Canal08",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal26",
+   "home_space": "Canal26",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal11",
+   "home_space": "Canal11",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Riana",
+   "home_space": "Riana",
+   "name": null
+  },
+  {
+   "id": "thorn.household.TollClerk",
+   "home_space": "TollClerk",
+   "name": null
+  },
+  {
+   "id": "thorn.household.TearFactors",
+   "home_space": "TearFactors",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal24",
+   "home_space": "Canal24",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal24b",
+   "home_space": "Canal24",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal23",
+   "home_space": "Canal23",
+   "name": null
+  },
+  {
+   "id": "thorn.household.SaltriceQueen",
+   "home_space": "SaltriceQueen",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal16Stilt",
+   "home_space": "Canal16Stilt",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal17Stilt",
+   "home_space": "Canal17Stilt",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal18Stilt",
+   "home_space": "Canal18Stilt",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal28",
+   "home_space": "Canal28",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal15",
+   "home_space": "Canal15",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal24Return1",
+   "home_space": "Canal24Return1",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal14",
+   "home_space": "Canal14",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal16",
+   "home_space": "Canal16",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal17",
+   "home_space": "Canal17",
+   "name": null
+  },
+  {
+   "id": "thorn.household.OldKeep",
+   "home_space": "OldKeep",
+   "name": null
+  },
+  {
+   "id": "thorn.household.OldKeepReturn1",
+   "home_space": "OldKeepReturn1",
+   "name": null
+  },
+  {
+   "id": "thorn.household.Canal07",
+   "home_space": "Canal07",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "thorn.3GFG30RKB100K3JQMP8FDA867J",
+   "name": "Nevena Xal-Tuun",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.ThornPalace",
+    "role": "head"
+   },
+   "role": "leader",
+   "trade": "Vicecanon of Thorn, who rules on land and water",
+   "wealth": "W5",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her family managed the saltrice for the Dres and then for the Archeins, and came out of both with fields of their own. She has settled more land quarrels than any Vicecanon before her and is known to like a good dinner first.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/present",
+      "place_note:fort-thornmoth/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "There is a wreck down the coast whose log names families of this city. I will pay for that log, and I will pay more if it is still sealed.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:shipwreck-32-m62/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.5H37K776D5RZFRERECWMV7M6Y8",
+     "kind": "rival-of"
+    },
+    {
+     "to": "thorn.73F517J6PARPDHGFF4BQ59MMZJ",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the captain's log of a wrecked slave ship is said to list who in Thorn bought captives, and she wants it before anyone else reads it",
+    "attitude": "grand",
+    "cares": "titles to the fields; the wrecked ship's log; good order in the city",
+    "register": "official",
+    "why": "she rules the city with one other and expects to be thanked for it",
+    "runner": "she and her fellow Vicecanon disagree about nearly everything except keeping it out of the street"
+   }
+  },
+  {
+   "id": "thorn.5H37K776D5RZFRERECWMV7M6Y8",
+   "name": "Cuts-Her-Own-Row",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal12",
+    "role": "head"
+   },
+   "role": "leader",
+   "trade": "Vicecanon of Thorn, once a saltrice cutter",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She cut saltrice until she was thirty, and the gangs chose her because she could read the contracts they were signing. She still lives over the fields and walks down to them before a hearing.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/present",
+      "story/lore/topics/labour-and-bondage.md"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "I am hearing the case of the Threeth and Vaxeel families this week. Each of them says that a grandmother of theirs was standing in the same field when the Dres fell.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.A7XYCWHJS9R1Y4F1VJ8PACVH2H",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the gangs want her to rule that an Owing may not be sold on, and the other Vicecanon will never agree to it",
+    "attitude": "civil",
+    "cares": "the gangs and what they are owed; the sale of Owings; clear contracts",
+    "register": "plain",
+    "why": "she speaks to everybody the way she spoke in the fields",
+    "runner": "she means to change the city and has found out how slowly it moves"
+   }
+  },
+  {
+   "id": "thorn.TDCBBWKM5GKF8VPGJ55YZFVG0C",
+   "name": "Paalu",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal12",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "a Vicecanon's partner, herb gardener",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He grows salad and herbs in tubs on the upper pass and brings his partner her dinner when hearings run late. He never comments on a case and is asked about them every day.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/look"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.5H37K776D5RZFRERECWMV7M6Y8",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "a man from the Threeth family left a side of ham at his door, and he does not know how to give it back",
+    "attitude": "warm",
+    "cares": "his herbs; the ham; getting his partner to sleep",
+    "register": "plain",
+    "why": "he is easygoing and married to someone important"
+   }
+  },
+  {
+   "id": "thorn.73F517J6PARPDHGFF4BQ59MMZJ",
+   "name": "Arvyn Telothri",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.ThornPalace",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "steward of Thorn Palace",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He has run the public rooms of the palace under five Vicecanons and remembers what each of them drank. His family has served whoever lives there since it belonged to a Dres councillor.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/look",
+      "place_note:thorn/people",
+      "place_note:thorn/history"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.3GFG30RKB100K3JQMP8FDA867J",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "there is a dinner tonight for the captain of Fort Thornmoth, and the captain always brings two more guests than he said",
+    "attitude": "civil",
+    "cares": "the dinners; the state of the carpets; who sits beside whom",
+    "register": "careful",
+    "why": "he is discreet because it is his work"
+   }
+  },
+  {
+   "id": "thorn.1RJ227HEYE8DRCBD8B8QAJ8GS4",
+   "name": "Quen-Sulei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.ThornPalace",
+    "role": "lodger"
+   },
+   "role": "trainer",
+   "trade": "the Vicecanon's factor and teacher of Speech",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She buys, sells and bargains for the Vicecanon and once talked a Tear merchant out of his own ship. She teaches people to argue for a fee and says that most of them only need to learn when to stop.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:thorn/17",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.3GFG30RKB100K3JQMP8FDA867J",
+     "kind": "works-for"
+    },
+    {
+     "to": "thorn.WNWQ6HRDY7W775XRDFZBKNBHAB",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has to sell the city a rise in the quay fees and is trying out arguments on anyone who stops",
+    "attitude": "warm",
+    "cares": "winning people round; the quay fees; a well-put lie",
+    "register": "arch",
+    "why": "she enjoys talking and is paid to be good at it"
+   }
+  },
+  {
+   "id": "thorn.Q6VXTCHKJC1F5D6DYHARW1512Z",
+   "name": "Galyn Threeth",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal12b",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "field-owner, head of the Threeth family",
+   "wealth": "W5",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His grandmother was cutting saltrice for the Dres on the day they fell and stayed on the field she stood in. He owns it still, and four more besides.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks",
+      "place_note:thorn/present",
+      "place_note:ysan/hooks"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "I paid for carved lintels from Ysan in the spring and have not seen one of them. Somewhere between Tsonac and my gate there is a thief with very good stone.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ysan/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.FZMJ32EATW1P585ZZY4TK0FB2C",
+     "kind": "partner-of"
+    },
+    {
+     "to": "thorn.EV082AMKXSGPEBTDV2FY6YTCSS",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he is building a new gatehouse for his fields, and the carved lintel stones he paid for at Ysan have never arrived",
+    "attitude": "grand",
+    "cares": "the Threeth fields; the missing lintels; beating the Vaxeels in front of the Vicecanons",
+    "register": "salesman",
+    "why": "he talks as if every stranger were on the bench at his hearing",
+    "runner": "he dines with one Vicecanon and complains about the other"
+   }
+  },
+  {
+   "id": "thorn.FZMJ32EATW1P585ZZY4TK0FB2C",
+   "name": "Shaleen Threeth",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal12b",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "field-owner, who runs the Threeth paddies",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She does the work of the Threeth fields while her partner argues about them. She was born at Guxal and has not been back since its headwoman called her a rice-lord at her own naming feast.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:guxal/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.Q6VXTCHKJC1F5D6DYHARW1512Z",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the ditch gates need mending before the rains and her partner has spent the money on lintels",
+    "attitude": "curt",
+    "cares": "the ditch gates; the harvest; the headwoman of Guxal",
+    "register": "brisk",
+    "why": "she has the work of two people to do"
+   }
+  },
+  {
+   "id": "thorn.EV082AMKXSGPEBTDV2FY6YTCSS",
+   "name": "Sarayn Vaxeel",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal04",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "field-owner, head of the Vaxeel family",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her grandmother stood in the same field as the Threeths' grandmother on the same day, and she has found a man of a hundred and nine who heard both of them tell it. The Vaxeels own the smaller half of what they claim.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks",
+      "place_note:thorn/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.J5XEMGFMA8NRQ2E9D5Y99FHQD6",
+     "kind": "partner-of"
+    },
+    {
+     "to": "thorn.Q6VXTCHKJC1F5D6DYHARW1512Z",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "her witness is ill, and if he dies before the hearing she has nothing but his word at second hand",
+    "attitude": "civil",
+    "cares": "her old witness; the field; what her children will inherit",
+    "register": "careful",
+    "why": "she is close to losing and is measuring every word",
+    "runner": "she trusts the Vicecanon who cut saltrice and not the one who gives dinners"
+   }
+  },
+  {
+   "id": "thorn.J5XEMGFMA8NRQ2E9D5Y99FHQD6",
+   "name": "Olm-Kazu",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal04",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "rice miller",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He mills saltrice at a stone his partner's grandfather set up by the leat. He is happy with the half of the field they already have and has been told not to say so.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.EV082AMKXSGPEBTDV2FY6YTCSS",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the leat is running low and he suspects the Threeths of closing a gate upstream",
+    "attitude": "warm",
+    "cares": "his millstone; the leat; peace at home",
+    "register": "plain",
+    "why": "he would like the whole quarrel to end"
+   }
+  },
+  {
+   "id": "thorn.9WV59VNMFY5SR0Y6WZSZHYC6RK",
+   "name": "Vaxi",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal04",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "a field-owner's daughter",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She has been taught to recite her great-grandmother's story by heart in case the Vicecanons ask her for it. She thinks that Threeth's grandson is funny and is not allowed to speak to him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.EV082AMKXSGPEBTDV2FY6YTCSS",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "she is supposed to be practising for the hearing",
+    "attitude": "warm",
+    "cares": "games on the steps; the boy she may not play with",
+    "register": "plain",
+    "why": "she is a child and tired of the quarrel"
+   }
+  },
+  {
+   "id": "thorn.CWH8Q8YW317ZAPGVTYQY3JWBV1",
+   "name": "Bezeen",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal04",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "a field-owner's son",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He looks for frogs in the ditches and brings them home alive. His mother found eleven in the wash jar.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/look",
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.EV082AMKXSGPEBTDV2FY6YTCSS",
+     "kind": "kin-of"
+    },
+    {
+     "to": "thorn.9WV59VNMFY5SR0Y6WZSZHYC6RK",
+     "kind": "sibling-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "one of his frogs has got into the mill",
+    "attitude": "warm",
+    "cares": "frogs",
+    "register": "brisk",
+    "why": "he is small and very busy"
+   }
+  },
+  {
+   "id": "thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M",
+   "name": "Ervyn Cardruhn",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Cardruhn",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "factor of House Cardruhn, general trader in the market",
+   "wealth": "W5",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He sells House Cardruhn's saltrice and Morrowind goods from a stall in the market square and pays more than anyone for old Velothi pieces. He is polite to every customer and asks the ones who carry a conjurer's staff to stay and talk.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:thorn/1",
+      "story/design/quests/lines/house-cardruhn.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.YY3HWEX2468D9XJTQ4GCJRM2VJ",
+     "kind": "friend-of"
+    },
+    {
+     "to": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+     "kind": "rival-of"
+    },
+    {
+     "to": "thorn.SPP7A4X38DGEMCVCHT9C5PHAPP",
+     "kind": "rival-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "House Cardruhn",
+     "rank": 3
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he would like the city to think of the house as rice merchants, and people keep bringing him bones",
+    "attitude": "civil",
+    "cares": "a respectable name; Velothi pieces; anyone with a talent for conjuring",
+    "register": "salesman",
+    "why": "he is a careful man with something to hide",
+    "runner": "he sends the Vicecanons a sack of the best saltrice every month and is never asked anything"
+   }
+  },
+  {
+   "id": "thorn.YY3HWEX2468D9XJTQ4GCJRM2VJ",
+   "name": "Meekus-Ra",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Cardruhn",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "House Cardruhn's shipping clerk",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He writes the labels for House Cardruhn's crates and has noticed that some of the long ones are very light. He has decided to go on writing labels.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "story/design/quests/lines/house-cardruhn.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "a crate marked as saltrice rattled when he put it down",
+    "attitude": "curt",
+    "cares": "clean labels; ships that leave on time; not being asked about the crates",
+    "register": "careful",
+    "why": "he knows more than he would like to"
+   }
+  },
+  {
+   "id": "thorn.YF4TY3XYTH87Z57XMHP7EV2VZQ",
+   "name": "Llaros Seloth",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.TwoLanterns",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "rope-mender by the market",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He assessed debts for a trading house for ten years, left it and took up mending rope. Two lanterns burn over his door every night because his family has always lit them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/design/quests/lines/chainbreakers-newworld.md",
+      "place_note:thorn/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.7EWS0SXZMTG0TMDCC5WXKXKA15",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he mends rope at his door and watches who walks past it",
+    "attitude": "civil",
+    "cares": "rope; quiet nights; who has been asking about him",
+    "register": "careful",
+    "why": "he has reasons to be careful with a stranger",
+    "runner": "he says that the Vicecanons are honest enough and that the people who give them presents are not"
+   }
+  },
+  {
+   "id": "thorn.7EWS0SXZMTG0TMDCC5WXKXKA15",
+   "name": "Ralyne Seloth",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.TwoLanternsReturn1",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "lampwick maker",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She lives in the back house behind her uncle's and twists wicks for half the lamps in the city. Strangers sometimes sleep on her side of the wall, and she has stopped asking her uncle about them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/design/quests/lines/chainbreakers-newworld.md",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.TMXSY4QC8PKQBFY5A7ACKCNK8J",
+     "kind": "parent-of"
+    },
+    {
+     "to": "thorn.YF4TY3XYTH87Z57XMHP7EV2VZQ",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "somebody was standing across the lane last night looking at the lanterns",
+    "attitude": "curt",
+    "cares": "her son; her wicks; the person across the lane",
+    "register": "brisk",
+    "why": "she is frightened and covers it with being short"
+   }
+  },
+  {
+   "id": "thorn.TMXSY4QC8PKQBFY5A7ACKCNK8J",
+   "name": "Dovyn Seloth",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.TwoLanternsReturn1",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "a wick maker's son",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He is good at being quiet, because there are often people asleep in the house by day. He has learned some words of Jel from them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/design/quests/lines/chainbreakers-newworld.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.7EWS0SXZMTG0TMDCC5WXKXKA15",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "he wants to know if the visitor has come to stay in the back room too",
+    "attitude": "warm",
+    "cares": "new Jel words; the visitors; the two lanterns",
+    "register": "plain",
+    "why": "he says more than his mother would like"
+   }
+  },
+  {
+   "id": "thorn.SPP7A4X38DGEMCVCHT9C5PHAPP",
+   "name": "Sathis Ulvarys",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Ulvarys",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "factor of House Ulvarys at its counting-house",
+   "wealth": "W5",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He runs his family's counting-house on the ship quay, where debts are bought and shipped along with the saltrice. He will explain that nobody is bought there, only the days they owe.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/design/quests/lines/owing-house.md",
+      "story/lore/topics/labour-and-bondage.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M",
+     "kind": "rival-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "House Ulvarys",
+     "rank": 3
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "two debtors have run from the fields this month and he wants them found quietly",
+    "attitude": "civil",
+    "cares": "the family roll; the price of an Owing; the two who ran",
+    "register": "arch",
+    "why": "he has had to defend his trade before and is practised at it",
+    "runner": "he pays his taxes early and the guards look the other way"
+   }
+  },
+  {
+   "id": "thorn.FPT6TNZV2EVWDJP8KMYRNQH96N",
+   "name": "Kavos-Jee",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Ulvarys",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "night watchman of the Ulvarys counting-house",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His family were overseers for the Archeins, and he sees no shame in guarding a counting-house. He walks its yard all night with a hooked pole.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/design/quests/lines/owing-house.md",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.SPP7A4X38DGEMCVCHT9C5PHAPP",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "House Ulvarys",
+     "rank": 0
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "a window catch was forced last week and nothing was taken, which worries him more than a theft would",
+    "attitude": "curt",
+    "cares": "the window; the door; being left alone to do his job",
+    "register": "plain",
+    "why": "he is a watchman and you are a stranger by a locked door"
+   }
+  },
+  {
+   "id": "thorn.MPS0N5DTQWZF1GA9NA2G5YR2AN",
+   "name": "Mudreen",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal18",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "day watchman of the Ulvarys counting-house",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He took the watchman's job because it was that or the fields. He passes his old gang on the way to work, and they have stopped waving.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/design/quests/lines/owing-house.md",
+      "story/lore/topics/labour-and-bondage.md",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.SPP7A4X38DGEMCVCHT9C5PHAPP",
+     "kind": "works-for"
+    },
+    {
+     "to": "thorn.A7XYCWHJS9R1Y4F1VJ8PACVH2H",
+     "kind": "rival-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "House Ulvarys",
+     "rank": 0
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "his old foreman spat when he walked past this morning",
+    "attitude": "civil",
+    "cares": "his old gang; his wage; finding other work",
+    "register": "plain",
+    "why": "he is ashamed of the job and wants to explain it"
+   }
+  },
+  {
+   "id": "thorn.VFH1WE474HYHY3JT1HHZ3R0AEE",
+   "name": "Bends-the-Bar",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.WestForge",
+    "role": "head"
+   },
+   "role": "smith",
+   "trade": "smith of the west forge",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He forges by the west gate and works iron, steel and the chitin that Dunmer customers bring him. He pays well for old Velothi bronze because nobody alive can mix it as well.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:thorn/2",
+      "place_note:balormaak/hooks"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "There is a chest of old Velothi bronze lying in the fallen tower at Balormaak. Bring it to me and I will pay you better than any of the relic sellers.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:balormaak/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.VYZPYP57KBJDQN6G6DTKR18X47",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has heard of a chest of Velothi bronze in the fallen tower at Balormaak and wants somebody to carry it out",
+    "attitude": "warm",
+    "cares": "metal of any kind; Velothi bronze; customers who oil their blades",
+    "register": "plain",
+    "why": "he likes his work and people who ask about it"
+   }
+  },
+  {
+   "id": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "name": "Mathyn Oril",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.ResinShop",
+    "role": "head"
+   },
+   "role": "apothecary",
+   "trade": "apothecary and resin seller",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He sells sap resin bought from Guxal and mixes most of what he sells himself. His sister left the city to live among the tombs at Kaochalit and sends him herbs with no letter.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:thorn/9",
+      "place_note:guxal/economy",
+      "place_note:kaochalit/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.Z9VW4BZRQWHSMMV1D6VD5REWSN",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "his sister's last parcel was packed in grave linen, and he does not like what that suggests",
+    "attitude": "civil",
+    "cares": "his sister; pure resin; people who take a whole bottle at once",
+    "register": "careful",
+    "why": "he worries over things and speaks slowly"
+   }
+  },
+  {
+   "id": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
+   "name": "Felisa Arethan",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.ConclaveOne",
+    "role": "head"
+   },
+   "role": "spell-trader",
+   "trade": "enchanter and spell seller of the Conclave of the One",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She rents the small dome of the Conclave of the One, where mages of three provinces once argued about the nature of everything. Now she sells tomes there and argues with the damp.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:thorn/11",
+      "place_note:thorn/look"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.ZSDREN88WAQ3E6BG9J39GM1AE1",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the roof drips onto her best shelf, and the city says that the roof is hers to mend",
+    "attitude": "civil",
+    "cares": "her enchanting table; the leaking dome; customers who read before they cast",
+    "register": "arch",
+    "why": "she is clever, short of company and a little bored"
+   }
+  },
+  {
+   "id": "thorn.H62TAXPWKM64RVDGBKR2AEX3M8",
+   "name": "Ashti-Meel",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.DockTavern",
+    "role": "head"
+   },
+   "role": "innkeeper",
+   "trade": "innkeeper of the dock tavern",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She bought the tavern from a Dunmer who had been watering the flin, and the regulars have never forgiven her for stopping. She lets strangers cook at her hearth if they wash the pot.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:thorn/13",
+      "place_give:thorn/15"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.CDES8JMPF8PND8YVMZE8EN20JD",
+     "kind": "rival-of"
+    },
+    {
+     "to": "thorn.9ZJ7D56KK4XRFVKH22G9ERZA5C",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the ship's crew have not paid for a week, and their master says to ask them and they say to ask their master",
+    "attitude": "warm",
+    "cares": "her hearth; unpaid slates; who is on the quay tonight",
+    "register": "plain",
+    "why": "she likes a full room and knows everybody in it"
+   }
+  },
+  {
+   "id": "thorn.9ZJ7D56KK4XRFVKH22G9ERZA5C",
+   "name": "Tumbles-In",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal05Return1",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "serving man at the dock tavern",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He fell through the tavern's door as a boy with a stolen loaf, and the old landlord gave him a broom instead of calling the watch. He has carried plates there for sixteen years.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:thorn/13",
+      "place_note:thorn/dangers"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.H62TAXPWKM64RVDGBKR2AEX3M8",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has been told to count the spoons after the ship's crew leave",
+    "attitude": "warm",
+    "cares": "the regulars; the spoons; songs from the ships",
+    "register": "plain",
+    "why": "he is good-humoured and has seen everything at least twice"
+   }
+  },
+  {
+   "id": "thorn.WNWQ6HRDY7W775XRDFZBKNBHAB",
+   "name": "Rovo Drinith",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.HideStore",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "dealer above the hide store, who buys what others will not",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He came from Tear with one crate of moon sugar and has never been short of friends at a gate since. He sleeps over the hide store because the smell keeps the guards from calling.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks",
+      "place_give:thorn/16"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.00Q5H521934VCD0D1ZGN94EVSQ",
+     "kind": "friend-of"
+    },
+    {
+     "to": "thorn.JYB6C4N742B5PJM5D3S1Q6KZ1W",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Thorn smuggling ring",
+     "rank": 2
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "one of the gate guards at the fort has asked for a larger share, and he is deciding what to do about it",
+    "attitude": "civil",
+    "cares": "who can be paid; what is in your bag; the gate at Fort Thornmoth",
+    "register": "arch",
+    "why": "he sizes up everyone who comes near his door"
+   }
+  },
+  {
+   "id": "thorn.00Q5H521934VCD0D1ZGN94EVSQ",
+   "name": "Never-Short",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal23Stilt",
+    "role": "head"
+   },
+   "role": "trainer",
+   "trade": "ferry hand, who teaches the lifting of purses",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "The lane knows her as a ferry hand who is always ready to lend a coin. Those who ask her how she always has one to lend can learn it for a fee.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_give:thorn/18"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.WNWQ6HRDY7W775XRDFZBKNBHAB",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Thorn smuggling ring",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "a pupil of hers was caught in the market yesterday, and she is waiting to see if he talks",
+    "attitude": "warm",
+    "cares": "light fingers; loud belts; her unlucky pupil",
+    "register": "arch",
+    "why": "she is charming because it is useful in her work"
+   }
+  },
+  {
+   "id": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+   "name": "Varis Dreloth",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal25",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "dealer in old Velothi things",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He sells ancestral bronze and ash-glass to the people whose ancestors made it. He was a priest of the Temple for one year and still says a prayer over each urn before he prices it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks",
+      "place_note:bala-karag/hooks",
+      "place_note:virtluush/hooks",
+      "place_note:kharraluhl/hooks"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "A crew went down at Kharraluhl a fortnight ago with my lamps and my rope. None of them has come up, and nobody else will go in after them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:kharraluhl/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M",
+     "kind": "rival-of"
+    },
+    {
+     "to": "thorn.PJF46QWHC3847RYT5XQCQ31G5P",
+     "kind": "owes"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has a buyer waiting for the ash urn of the last lord of Bala Karag and nobody who will go down for it",
+    "attitude": "civil",
+    "cares": "urns, rings and masks; what is still down there; the Cardruhns outbidding him",
+    "register": "salesman",
+    "why": "he is always looking for someone to send underground"
+   }
+  },
+  {
+   "id": "thorn.PJF46QWHC3847RYT5XQCQ31G5P",
+   "name": "Mehz-Ra",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal05",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "digger of old ruins, resting an injured arm",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She missed the last trip to Kharraluhl because she broke her arm, and her brother went in her place. He has not come up.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:kharraluhl/hooks",
+      "place_note:thorn/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she is trying to raise a second crew to go in after her brother and has no money to pay one",
+    "attitude": "civil",
+    "cares": "her brother; Kharraluhl; how long lamp oil lasts",
+    "register": "plain",
+    "why": "she has no time to waste on small talk"
+   }
+  },
+  {
+   "id": "thorn.VKHK1G29BW6N8CJ9KPZAA2RCEZ",
+   "name": "Llandris Omaryn",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal21",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "grandmother of the shrine court",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She has outlived two husbands, a daughter and the Tribunal. Her family's ancestor mask was hidden in the shrine under Kharraluhl during the Arnesian War, and she wants it on her wall before she dies.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/faith",
+      "place_note:kharraluhl/hooks",
+      "place_note:thorn/history"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.EEK3SB4R72F989BA402HZ5RW2T",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "old",
+   "age_band_why": "the backstory makes them old",
+   "personality": {
+    "situation": "she has had a bad winter and has started giving away her things",
+    "attitude": "grand",
+    "cares": "the ancestor mask; her dead; people who sit up straight",
+    "register": "careful",
+    "why": "she is old, proud and in a hurry"
+   }
+  },
+  {
+   "id": "thorn.EEK3SB4R72F989BA402HZ5RW2T",
+   "name": "Galdres Andas",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.SaintRorisReturn1",
+    "role": "head"
+   },
+   "role": "priest",
+   "trade": "priest of the shrine of Saint Roris",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He tends the shrine of Saint Roris, a trader whose killing started a war, in a city descended from both sides of it. Argonians leave offerings there as well, and he has never asked them why.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/faith",
+      "place_give:thorn/19",
+      "place_note:thorn/history"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.Z9VW4BZRQWHSMMV1D6VD5REWSN",
+     "kind": "friend-of"
+    },
+    {
+     "to": "thorn.FMBJMT2QD1DY7FRVW129J98S7P",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the anniversary of the war is close, and he has to write a sermon that starts no fights",
+    "attitude": "civil",
+    "cares": "the saint; the sermon; Dunmer and Argonian neighbours getting on",
+    "register": "careful",
+    "why": "he has a mixed city to preach to"
+   }
+  },
+  {
+   "id": "thorn.Z9VW4BZRQWHSMMV1D6VD5REWSN",
+   "name": "Mirise Oren",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.SaintRorisReturn1",
+    "role": "lodger"
+   },
+   "role": "priest",
+   "trade": "healer of the shrine",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She stitches cut feet and saltrice rash for anyone who climbs the steps, whether they pray or not. She was a battle healer once and will not say for whom.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/faith",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.EEK3SB4R72F989BA402HZ5RW2T",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "three of the gang have come in this week with the same fever",
+    "attitude": "warm",
+    "cares": "the fever in the fields; clean bandages; sleep",
+    "register": "plain",
+    "why": "she has patients waiting"
+   }
+  },
+  {
+   "id": "thorn.YR2F8FT5M1AG1JR0WP137NHBGQ",
+   "name": "Savren Dulo",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.SaintRorisReturn1",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "acolyte of the shrine",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His parents in Tear gave him to the Temple when they could not feed him. He sweeps the shrine court and is learning to read from the inscriptions in it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/faith",
+      "place_note:thorn/overview"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.EEK3SB4R72F989BA402HZ5RW2T",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "young",
+   "age_band_why": "the backstory makes them young",
+   "personality": {
+    "situation": "he has been told to polish the saint's brass feet and has found a bite mark on one toe",
+    "attitude": "warm",
+    "cares": "reading; the toe; supper",
+    "register": "plain",
+    "why": "he is young and has few people to talk to"
+   }
+  },
+  {
+   "id": "thorn.FMBJMT2QD1DY7FRVW129J98S7P",
+   "name": "Quintus Marel",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Nine",
+    "role": "head"
+   },
+   "role": "priest",
+   "trade": "last priest of the chapel of the Nine",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He came out from Cyrodiil to a chapel with forty worshippers and now has six. He lets the rooms next door to pay for candles.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/faith",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.EEK3SB4R72F989BA402HZ5RW2T",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "one of his six has stopped coming, and he is trying to decide if it would be rude to call",
+    "attitude": "warm",
+    "cares": "his six worshippers; candles; the lodgers next door",
+    "register": "plain",
+    "why": "he is lonely and glad of anyone who comes in"
+   }
+  },
+  {
+   "id": "thorn.N5WFNQZG8VCCCN4AXSBHFS32NV",
+   "name": "Ildrene Moril",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Votives",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "seller of lamp oil, incense and candles",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She sells incense to the Temple, candles to the Nine and lamp oil to the Argonians for the Hist, and says that the gods have never once complained of sharing a shop.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/faith",
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the incense ship from Tear is late and she is mixing her own out of resin and hope",
+    "attitude": "warm",
+    "cares": "incense; what each god likes; the late ship",
+    "register": "salesman",
+    "why": "she has something for everyone and wants them to know it"
+   }
+  },
+  {
+   "id": "thorn.BF3MA62V2XQM3GV005N9QWD5BK",
+   "name": "Bralsa Hlerith",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.NineReturn1",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "buyer of clay, pots and dye",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She paid for a whole barge of pots at Inoja and it never came down the river. She is said to have bought the secret of a certain red dye, and she changes the subject when anyone brings it up.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:inoja/hooks",
+      "place_note:aroxhu/hooks",
+      "place_note:badal/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "I paid for a barge of pots at Inoja and it never arrived. A barge does not get lost on a river with two banks.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:inoja/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.FMBJMT2QD1DY7FRVW129J98S7P",
+     "kind": "owes"
+    },
+    {
+     "to": "thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has no pots to sell, no money to buy more and a shipmaster asking for his fee",
+    "attitude": "curt",
+    "cares": "the lost barge; pots from Inoja, Badal and Arorha; not talking about the red dye",
+    "register": "brisk",
+    "why": "she has been cheated and thinks that you might be the next one to try it"
+   }
+  },
+  {
+   "id": "thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG",
+   "name": "Jeer-Moza",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.NineReturn1b",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "broker of stone and timber",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He buys stone from Ysan, Ayiin and Tsonac and timber from the river camps, and the builders blame him for the price of all of it. A cart of his blocks was found smashed below the quarry with its driver gone.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ysan/economy",
+      "place_note:ayiin/economy",
+      "place_note:mine-25-m68/hooks",
+      "place_note:thorn/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "One of my carts was found smashed at the foot of the quarry track. The blocks were all there and the driver was not.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-25-m68/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.Q6VXTCHKJC1F5D6DYHARW1512Z",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the city wall needs mending, and Tsonac has put its price up again",
+    "attitude": "civil",
+    "cares": "stone prices; his missing driver; the toll on the Tsonac track",
+    "register": "plain",
+    "why": "he is an honest broker whom nobody believes"
+   }
+  },
+  {
+   "id": "thorn.VYZPYP57KBJDQN6G6DTKR18X47",
+   "name": "Skuleez",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal20",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "hide and salt factor of the quay",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She buys hides, smoked fish and rock salt from the villages and sells them on to the Tear ships. She can tell which village a hide came from by the smell and will do it for a bet.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:guxal/economy",
+      "place_note:mine-28-m65/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.VFH1WE474HYHY3JT1HHZ3R0AEE",
+     "kind": "friend-of"
+    },
+    {
+     "to": "thorn.WNWQ6HRDY7W775XRDFZBKNBHAB",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the salt from Coldbrine has come in short twice and she wants to know who is taking it",
+    "attitude": "warm",
+    "cares": "hides; the short salt; a good bet",
+    "register": "brisk",
+    "why": "she is loud, quick and good at business"
+   }
+  },
+  {
+   "id": "thorn.N2RQMR6HRRJRFEBS6YX5Y9SDJ9",
+   "name": "Weighs-Twice",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal09",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "keeper of the public balance",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He weighs saltrice, salt and stone for anyone who asks, on scales that belong to the city. Both sides have tried to bribe him in the same afternoon.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/dangers"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "One of the city weights has been filed. Everyone who has bought rice by it this year has been cheated, and I was the one who did the weighing.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/dangers"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.WVJMFDC7CTJ89XF710628KAN2E",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "somebody has filed one of his weights lighter, and he does not know how long ago",
+    "attitude": "civil",
+    "cares": "true weights; the filed one; who had the key",
+    "register": "plain",
+    "why": "he is honest and has just learned that his scales were not"
+   }
+  },
+  {
+   "id": "thorn.WVJMFDC7CTJ89XF710628KAN2E",
+   "name": "Ruxeel Peeza",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal06",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "grain factor of the granary",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He stores the city's saltrice in the hall where the Mages Guild used to meet, and he sells it by the sack. He chases rats out from behind a painted zodiac every morning.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/look",
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.H7P4350X2BH4N9019VGTXX3FDX",
+     "kind": "partner-of"
+    },
+    {
+     "to": "thorn.N2RQMR6HRRJRFEBS6YX5Y9SDJ9",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the barges are late and he has told no one how little is left in the hall",
+    "attitude": "civil",
+    "cares": "dry grain; rats; the late barges",
+    "register": "salesman",
+    "why": "he wants to sound calmer than he is"
+   }
+  },
+  {
+   "id": "thorn.H7P4350X2BH4N9019VGTXX3FDX",
+   "name": "Teel-Asha",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal06",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "tally keeper of the grain yard",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She counts the sacks in and he counts the sacks out, and once a month the two of them fall out over the difference. She keeps cats for the granary, eleven at present.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.WVJMFDC7CTJ89XF710628KAN2E",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the count has been wrong in the same direction three months running",
+    "attitude": "warm",
+    "cares": "sacks; cats; the missing grain",
+    "register": "plain",
+    "why": "she would like somebody else to look at the numbers"
+   }
+  },
+  {
+   "id": "thorn.MPZ0QMSYWAYAM8N2G3JW1BVMK1",
+   "name": "Nerile Vedas",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal08",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "dealer in iron, rope and cloth",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She sells the iron, rope and cloth that the upland villages cannot make for themselves. She learned Jel at her mother's stall before she learned Dunmeris.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:tsonac/economy",
+      "place_note:ysan/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the Tsonac caravan has stopped coming, and a roomful of iron bars is waiting for it",
+    "attitude": "civil",
+    "cares": "iron bars; the Tsonac trade; good rope",
+    "register": "plain",
+    "why": "she deals with everybody and has no side in the old quarrels"
+   }
+  },
+  {
+   "id": "thorn.PYNT23XZCME2XY2CYMACMQCXBB",
+   "name": "Falura Nethan",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal26",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "weaver of saltrice-straw cloth",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She weaves the fine straw cloth that Thorn's rich wear in summer. She and her partner are the couple that both of their families refused to visit, until the children came.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.FJPC1F1EY5W9GJFP1EQEAQVJD9",
+     "kind": "partner-of"
+    },
+    {
+     "to": "thorn.51BSQM4Y40PMFQERGNWBN1A9JJ",
+     "kind": "parent-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has an order for forty yards and the dye buyer who promised her the red has gone quiet",
+    "attitude": "warm",
+    "cares": "her loom; the red dye; her children",
+    "register": "plain",
+    "why": "her house is full of people and she likes it so"
+   }
+  },
+  {
+   "id": "thorn.FJPC1F1EY5W9GJFP1EQEAQVJD9",
+   "name": "Ixmal",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal26",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "dyer of cloth",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He dyes his partner's cloth in the trough at the grain bend, and his scales have been faintly blue for years. His family was once owned by the people three doors down.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/history",
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.PYNT23XZCME2XY2CYMACMQCXBB",
+     "kind": "partner-of"
+    },
+    {
+     "to": "thorn.VMDC12AH547B79N5QNP63S6BSR",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "a neighbour's family is trying to trace the grandchildren of a runaway, and he is fairly sure that he is one of them",
+    "attitude": "civil",
+    "cares": "his dyes; the neighbours and their questions; his children",
+    "register": "careful",
+    "why": "he does not want to be found by the people who are asking"
+   }
+  },
+  {
+   "id": "thorn.51BSQM4Y40PMFQERGNWBN1A9JJ",
+   "name": "Neeshi",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal26",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "a weaver's adopted daughter",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She was left at the shrine steps as an egg, and the weavers took her home. She speaks Dunmeris to her mother, Jel to her father and both at once when she is cross.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/faith"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.PYNT23XZCME2XY2CYMACMQCXBB",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "she has dyed the cat",
+    "attitude": "warm",
+    "cares": "the blue cat; her two languages",
+    "register": "plain",
+    "why": "she is a lively child in a loving house"
+   }
+  },
+  {
+   "id": "thorn.VMDC12AH547B79N5QNP63S6BSR",
+   "name": "Hloris Dravel",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal11",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "landlady, of an old Dunmer family",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her great-grandfather bought captives in Thorn, and she lets rooms to the descendants of some of them. She is looking for the family of a runaway he never caught and says that it is to make amends.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks",
+      "place_note:shipwreck-32-m62/hooks",
+      "place_note:thorn/history"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.W8X536EFRXQQT2C34JBW5ZBNMT",
+     "kind": "partner-of"
+    },
+    {
+     "to": "thorn.VKHK1G29BW6N8CJ9KPZAA2RCEZ",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "a wrecked ship's log is said to have her family's name in it, and she wants to buy it before it is read aloud at a hearing",
+    "attitude": "civil",
+    "cares": "her family's name; the log; the runaway's grandchildren",
+    "register": "careful",
+    "why": "she means well, up to a point, and is ashamed"
+   }
+  },
+  {
+   "id": "thorn.W8X536EFRXQQT2C34JBW5ZBNMT",
+   "name": "Tedryn Dravel",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal11",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "collector of family papers",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He married into the Dravel name and has read every paper it left behind, which is more than his partner has done. He knows what she is afraid of finding because he found it years ago.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks",
+      "place_note:thorn/history"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.VMDC12AH547B79N5QNP63S6BSR",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has hidden one of the family's old bills of sale inside a cookery book",
+    "attitude": "curt",
+    "cares": "old papers; the cookery book; letting the past alone",
+    "register": "plain",
+    "why": "he is guarding his partner from something"
+   }
+  },
+  {
+   "id": "thorn.ZSDREN88WAQ3E6BG9J39GM1AE1",
+   "name": "Wise-In-Winter",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Riana",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "keeper of the reading room",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He looks after the books in the Conclave of Riana and lets the hall next door for meetings. He once refused the hall to both sides of the same quarrel on the same day and lost two rents.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/look",
+      "place_note:thorn/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The survey of the old Dres fields is gone from my shelf. Two families and a Vicecanon asked for it this month, and each of them was alone with it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks",
+      "place_note:thorn/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "a book about the old field boundaries has gone missing just before a hearing about the old field boundaries",
+    "attitude": "warm",
+    "cares": "the missing book; quiet; the history of the city",
+    "register": "arch",
+    "why": "he is well read and dry about everybody"
+   }
+  },
+  {
+   "id": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+   "name": "Cassia Voren",
+   "sex": "female",
+   "race": "ImperialRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.TollClerk",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "clerk of public papers",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her family came to Thorn with an Imperial governor and stayed when he left. She copies contracts for people who cannot write and reads them aloud twice before anyone signs.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.1WVP60FNYJ8T3HHVNXTFFCSQ8D",
+     "kind": "kin-of"
+    },
+    {
+     "to": "thorn.ZHT5YGCYZNZY1FZC6DB03K3NXK",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "a field hand has brought her an Owing that adds up to more days than he has been alive",
+    "attitude": "civil",
+    "cares": "contracts read before they are signed; her father; that Owing",
+    "register": "official",
+    "why": "she is exact and does not like being hurried",
+    "runner": "she respects the office of Vicecanon and has opinions about who has sat in it"
+   }
+  },
+  {
+   "id": "thorn.1WVP60FNYJ8T3HHVNXTFFCSQ8D",
+   "name": "Publius Voren",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.TollClerk",
+    "role": "elder"
+   },
+   "role": "resident",
+   "trade": "retired toll clerk",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He took tolls on the Tear road for forty years and can still tell you what any cart was charged. He was offered a bribe every day of it and says that he took only the interesting ones.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/economy",
+      "place_note:thorn/dangers"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "old",
+   "age_band_why": "the backstory makes them old",
+   "personality": {
+    "situation": "he sits by the window and guesses what is in the carts",
+    "attitude": "warm",
+    "cares": "carts; old bribes; his daughter working too hard",
+    "register": "plain",
+    "why": "he is retired and has stories"
+   }
+  },
+  {
+   "id": "thorn.0R2RRMNEVAYS2AKVX5Z1JET325",
+   "name": "Selvura Hlaren",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.TearFactors",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "factor from Tear, buyer of saltrice",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She buys Thorn's saltrice for Tear, where her grandparents used to take it without paying. She keeps the lodging house for visiting traders and a very good cook.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/history",
+      "place_note:thorn/overview"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.WVJMFDC7CTJ89XF710628KAN2E",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "her company wants her to buy a field, and she has not told anyone in Thorn because of what they would say",
+    "attitude": "grand",
+    "cares": "the price of saltrice; Tear; the field she may buy",
+    "register": "arch",
+    "why": "she is rich and foreign and knows how she is looked at"
+   }
+  },
+  {
+   "id": "thorn.3EM1J1REVEACSD7E6G3NGPX9FS",
+   "name": "Faldren Othril",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal24",
+    "role": "head"
+   },
+   "role": "boatman",
+   "trade": "boatman of the Archon, Seafalls and Tsonac runs",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He was born in Thorn and works the same quay as his father and grandfather did. A forefather of his was mate of a ship called the Pale Harvest, and the family does not joke about it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:thorn/0",
+      "place_note:thorn/people",
+      "story/design/quests/lines/main-plot.md",
+      "place_note:ovezza/hooks"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "He ties up beside the raft-master Meesh-Ralai when he goes up to Tsonac, and she gives him the news of the river.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:thorn/0",
+      "place_note:thorn/people",
+      "story/design/quests/lines/main-plot.md",
+      "place_note:ovezza/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.GD7X4RVRA81AS5GG3J5KPZ1FAZ",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he takes passengers to Archon, Seafalls and Tsonac and wants his father's boat found, which went down by the old quay at Ovezza",
+    "attitude": "civil",
+    "cares": "his boat; his father's boat; tides and weather",
+    "register": "plain",
+    "why": "he is a working boatman who says what he thinks about the weather and little else"
+   }
+  },
+  {
+   "id": "thorn.GD7X4RVRA81AS5GG3J5KPZ1FAZ",
+   "name": "Reez-Amu",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal24b",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "dockhand",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She loads saltrice on the ship quay and shares a house with the boatman because neither of them could pay for it alone. She has lifted every kind of cargo and refused only one.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/economy",
+      "story/lore/topics/labour-and-bondage.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.M686B2DB75MPPA096N5HKNS8YR",
+     "kind": "parent-of"
+    },
+    {
+     "to": "thorn.3EM1J1REVEACSD7E6G3NGPX9FS",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "House Ulvarys has offered double pay for loading at night, and she has said no without saying why",
+    "attitude": "civil",
+    "cares": "her son; fair wages; what goes out at night",
+    "register": "plain",
+    "why": "she is tired, straight-talking and nobody's fool"
+   }
+  },
+  {
+   "id": "thorn.M686B2DB75MPPA096N5HKNS8YR",
+   "name": "Ottil",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal24b",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "a dockhand's son",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He knows the name of every boat on the quay and which ones are lying about where they have been. The boatman lets him sit at the tiller when it is tied up.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.GD7X4RVRA81AS5GG3J5KPZ1FAZ",
+     "kind": "kin-of"
+    },
+    {
+     "to": "thorn.3EM1J1REVEACSD7E6G3NGPX9FS",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "he saw a crate go into the hide store at night and wants somebody to believe him",
+    "attitude": "warm",
+    "cares": "boats; the crate; the tiller",
+    "register": "brisk",
+    "why": "he sees everything on the quay and is only half listened to"
+   }
+  },
+  {
+   "id": "thorn.SBKAPNHJBHKRE92HH8WZEH4PMK",
+   "name": "Long-Under",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal23",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "diver",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He dives on the wreck down the coast for brass and has touched the strongbox twice. He can stay down while you count to three hundred, and he will bet on it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:shipwreck-32-m62/economy",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.X4Z3PWGCB5VEG3SF3HKMP9NH61",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the strongbox is wedged under a beam that takes two to lift, and he dives alone because his partner is having no more of it",
+    "attitude": "warm",
+    "cares": "the strongbox; holding his breath; bets",
+    "register": "plain",
+    "why": "he is cheerful about a dangerous job"
+   }
+  },
+  {
+   "id": "thorn.X4Z3PWGCB5VEG3SF3HKMP9NH61",
+   "name": "Nakuma",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal23",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "diver, now a net mender",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She gave up diving after a hand came out of the wreck and took hold of her ankle. She mends nets on the dock steps where she can see the water and is not in it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:shipwreck-32-m62/economy",
+      "place_note:shipwreck-32-m62/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.SBKAPNHJBHKRE92HH8WZEH4PMK",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "her partner goes back to that wreck every week and laughs when she asks him to stop",
+    "attitude": "civil",
+    "cares": "what is in the wreck; her partner; nets",
+    "register": "careful",
+    "why": "she was badly frightened and is not ashamed of it"
+   }
+  },
+  {
+   "id": "thorn.SXYA920DEY4P5PR7C7SENKHQTA",
+   "name": "Ozi",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal23",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "the divers' daughter",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She sells the brass buttons that her father brings up, and she polishes them first with sand and spit. She has been told not to repeat what her mother saw.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:shipwreck-32-m62/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.SBKAPNHJBHKRE92HH8WZEH4PMK",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "she has one button with a name on the back that she cannot read",
+    "attitude": "warm",
+    "cares": "buttons; what her mother saw",
+    "register": "plain",
+    "why": "she is a small, sharp trader"
+   }
+  },
+  {
+   "id": "thorn.CDES8JMPF8PND8YVMZE8EN20JD",
+   "name": "Idreen Sar-Vaya",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.SaltriceQueen",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "master of the trading ship Saltrice Queen",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She has taken the Saltrice Queen between Thorn, Archon and Tear for twelve years without losing a sack. She sleeps badly on land and worse in port.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.H62TAXPWKM64RVDGBKR2AEX3M8",
+     "kind": "owes"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the ship is loaded and cannot sail until a harbour fee is paid that nobody warned her about",
+    "attitude": "curt",
+    "cares": "her ship; the harbour fee; the tide",
+    "register": "brisk",
+    "why": "she wants to be at sea and is stuck at a quay"
+   }
+  },
+  {
+   "id": "thorn.SY83GHKF378SVHTS480XYT5N6G",
+   "name": "Zish",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.SaltriceQueen",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "deckhand of the Saltrice Queen",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She ran away to sea from Joxhi because the village thought that Thorn's buyers were up to something, and she wanted to find out what. So far it has been rice.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:joxhi/present",
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has not been home in three years and has a present for her mother that is starting to smell",
+    "attitude": "warm",
+    "cares": "the sea; Joxhi; the present",
+    "register": "plain",
+    "why": "she is friendly and easily bored in port"
+   }
+  },
+  {
+   "id": "thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5",
+   "name": "Kevur-Tano",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.SaltriceQueen",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "deckhand and ship's cook",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He cooks for the Saltrice Queen and has found nine ways to serve saltrice. The crew have asked him to stop at six.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.SY83GHKF378SVHTS480XYT5N6G",
+     "kind": "friend-of"
+    },
+    {
+     "to": "thorn.CDES8JMPF8PND8YVMZE8EN20JD",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he is looking for a tenth way",
+    "attitude": "warm",
+    "cares": "spices; the galley; the crew's ingratitude",
+    "register": "arch",
+    "why": "he makes jokes about his own cooking before anyone else can"
+   }
+  },
+  {
+   "id": "thorn.MY47JQGPC7TZNKS8ZT2H6JY331",
+   "name": "Dumak-Ta",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.SaltriceQueen",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "boatswain of the Saltrice Queen",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He has sailed with every master the ship has had and tells each new one what the last did wrong. He pays the crew's tavern debts out of their wages and tells them afterwards.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.CDES8JMPF8PND8YVMZE8EN20JD",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has not paid the tavern this week because the master has not paid him",
+    "attitude": "civil",
+    "cares": "ropes, wages and weather; getting out of port",
+    "register": "plain",
+    "why": "he runs a deck and talks like it"
+   }
+  },
+  {
+   "id": "thorn.0TJSSMH7ZFKA0HKG7JS793TB20",
+   "name": "Setzu",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal16Stilt",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "eel catcher",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He sets his traps under the stilt lane and says that the eels are fatter by the tannery and that people should not ask why. He sells them smoked.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/look"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.9F58CWZ7E2BXRM4419B842SNJ0",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "something big has been biting the ends off his traps",
+    "attitude": "warm",
+    "cares": "eels; the thing that bites the traps",
+    "register": "plain",
+    "why": "he is content and likes to tell people about eels"
+   }
+  },
+  {
+   "id": "thorn.9F58CWZ7E2BXRM4419B842SNJ0",
+   "name": "Marassa",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal16Stilt",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "eel smoker",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She smokes what her partner catches and has not eaten an eel since she was nine. She was a servant at the palace until she told a guest what she thought of him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/look"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.0TJSSMH7ZFKA0HKG7JS793TB20",
+     "kind": "partner-of"
+    },
+    {
+     "to": "thorn.73F517J6PARPDHGFF4BQ59MMZJ",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "her smoke blows into the reading room, and its keeper has written her a very polite letter",
+    "attitude": "civil",
+    "cares": "smoke; the palace and its guests; anything but eels",
+    "register": "plain",
+    "why": "she has a sharp tongue and has paid for it once"
+   }
+  },
+  {
+   "id": "thorn.5VENT3WW5XP1R0CKNPRF6P6MZX",
+   "name": "Slow-Rain",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal17Stilt",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "mat weaver",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She weaves sleeping mats for the gang sheds and will not sell to the shed at Coldbrine. She says that nobody should have to be locked in to sleep on her work.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/design/quests/lines/chainbreakers-newworld.md",
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.A7XYCWHJS9R1Y4F1VJ8PACVH2H",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the overseer at Coldbrine has sent back twice to ask for a price",
+    "attitude": "civil",
+    "cares": "her mats; Coldbrine and its shed; reeds that do not split",
+    "register": "plain",
+    "why": "she has principles and says them quietly"
+   }
+  },
+  {
+   "id": "thorn.KV1D6PRTEV517129G2KHWYWJ6S",
+   "name": "Old Tarreth",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal18Stilt",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "a very old saltrice cutter, long retired",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He is a hundred and nine by his own count, and as a boy he heard both the Threeth and the Vaxeel grandmothers tell how the field was shared out. His account changes with who is buying the drink.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks",
+      "place_note:thorn/history"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.5X5AC9A0BJNK914XBG8ABQF6X8",
+     "kind": "partner-of"
+    },
+    {
+     "to": "thorn.EV082AMKXSGPEBTDV2FY6YTCSS",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "old",
+   "age_band_why": "the backstory makes them old",
+   "personality": {
+    "situation": "two families are being very kind to him and he is enjoying it while it lasts",
+    "attitude": "warm",
+    "cares": "the old days; soft food; which family brings the better soup",
+    "register": "arch",
+    "why": "he knows exactly what his memory is worth"
+   }
+  },
+  {
+   "id": "thorn.5X5AC9A0BJNK914XBG8ABQF6X8",
+   "name": "Sheelith",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal18Stilt",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "retired basket carrier",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She has been listening to her partner's story of the field for sixty years and knows which parts are true. Nobody has asked her.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.KV1D6PRTEV517129G2KHWYWJ6S",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "old",
+   "age_band_why": "the backstory makes them old",
+   "personality": {
+    "situation": "she is waiting to see how long it takes someone to ask her",
+    "attitude": "civil",
+    "cares": "the truth of the field; her sore hip; soup",
+    "register": "plain",
+    "why": "she is patient and amused"
+   }
+  },
+  {
+   "id": "thorn.TK8NG0JHHPA486Y6B81GQ0KTZW",
+   "name": "Dram Kezu",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal28",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "boat builder",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He builds flat punts for the paddies and has one half-finished sea boat that he has been promising to launch for ten years. His family took the name Dram from an overseer, and he has made it a respectable one.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/history",
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.0X56SB6JNRMY7GXPVJGQ3D1AZK",
+     "kind": "partner-of"
+    },
+    {
+     "to": "thorn.R5VCE1QZQ7PEBMT67E5Q9TPTW7",
+     "kind": "parent-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the timber from Cutbank Camp came wet, and he cannot use it for a month",
+    "attitude": "warm",
+    "cares": "punts; the sea boat; dry timber",
+    "register": "plain",
+    "why": "he is patient, proud of his work and always behind with it"
+   }
+  },
+  {
+   "id": "thorn.0X56SB6JNRMY7GXPVJGQ3D1AZK",
+   "name": "Weema-Sul",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal28",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "caulker and sail-stitcher",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She seals her partner's boats with resin and tells him when a plank is wrong. The sea boat would have been finished years ago if he had listened to her about the keel.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.TK8NG0JHHPA486Y6B81GQ0KTZW",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has secretly found a buyer for the sea boat, provided that it is ever finished",
+    "attitude": "civil",
+    "cares": "tight seams; the sea boat; their eldest's bad company",
+    "register": "brisk",
+    "why": "she runs the yard and lets him think otherwise"
+   }
+  },
+  {
+   "id": "thorn.R5VCE1QZQ7PEBMT67E5Q9TPTW7",
+   "name": "Keelo",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal28",
+    "role": "grown child"
+   },
+   "role": "resident",
+   "trade": "boat builder's son, ferry boy",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He poles a punt across the inlet for coins and has started coming home with more coins than there are passengers. Never-Short says that he has clever hands.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.00Q5H521934VCD0D1ZGN94EVSQ",
+     "kind": "owes"
+    }
+   ],
+   "age_band": "young",
+   "age_band_why": "the backstory makes them young",
+   "personality": {
+    "situation": "he was in the market yesterday when another boy was caught, and he ran",
+    "attitude": "civil",
+    "cares": "not getting caught; his father finding out; fast boats",
+    "register": "plain",
+    "why": "he is nervous and trying to seem easy"
+   }
+  },
+  {
+   "id": "thorn.GGZDF7HKQC43PYXT52WTQQ8KGD",
+   "name": "Hixu-Tal",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal15",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "fisher of the coast",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He fishes past Ovezza because the catch is good there and nobody else will. He sings the whole time he is passing it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ovezza/people",
+      "place_note:thorn/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "There are lights at Ovezza at night. I sail past it to the fishing grounds, and they were on the water side the last three times.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ovezza/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.3EM1J1REVEACSD7E6G3NGPX9FS",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has seen lights in the old hall at Ovezza three nights in a row",
+    "attitude": "civil",
+    "cares": "fish; the lights at Ovezza; loud songs",
+    "register": "plain",
+    "why": "he is a brave man who would like to be less brave"
+   }
+  },
+  {
+   "id": "thorn.RYZ6R3BKS60CVGR02T8BD2XP1H",
+   "name": "Tuleema",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal15",
+    "role": "sibling"
+   },
+   "role": "resident",
+   "trade": "fish seller",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She sells her brother's catch at the weigh yard and shouts so well that the watch has asked her to stop before the Vicecanons sit. She does not stop.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.GGZDF7HKQC43PYXT52WTQQ8KGD",
+     "kind": "sibling-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she has been fined for noise and is shouting to earn the fine",
+    "attitude": "warm",
+    "cares": "fresh fish; the fine; her brother's singing",
+    "register": "plain",
+    "why": "she sells fish at the top of her voice"
+   }
+  },
+  {
+   "id": "thorn.C6FXR9WDE4KQ8ZVARTBN6NVADB",
+   "name": "Asheema",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal24Return1",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "basket maker",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She makes the deep baskets that the gangs carry saltrice in. She puts a red straw in each one so that she can tell when somebody sells her own baskets back to her.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.A7XYCWHJS9R1Y4F1VJ8PACVH2H",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "six baskets with her red straw have turned up on a Dunmer ship",
+    "attitude": "civil",
+    "cares": "baskets; the red straw; whoever is stealing from the gangs",
+    "register": "plain",
+    "why": "she notices small things"
+   }
+  },
+  {
+   "id": "thorn.A3ZYK8TTNB71A884ABSJH5XYDT",
+   "name": "Jaseen-Lu",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal14",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "midday cook at the grain yard",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She cooks saltrice and river crab for the gangs at midday and charges them what they can pay. Those who cannot pay wash the bowls.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.A7XYCWHJS9R1Y4F1VJ8PACVH2H",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she is feeding six more than usual because the fever has kept them off work and off pay",
+    "attitude": "warm",
+    "cares": "her pots; the sick gang hands; people who leave food in the bowl",
+    "register": "plain",
+    "why": "she looks after a great many people"
+   }
+  },
+  {
+   "id": "thorn.A7XYCWHJS9R1Y4F1VJ8PACVH2H",
+   "name": "Stands-To-Noon",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal14",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "foreman of a saltrice gang",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He stood in a flooded paddy until noon with a broken foot sooner than leave his row unfinished, and the gang has called him by it since. He bargains with the field-owners for the gang's pay.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/present",
+      "place_note:thorn/dangers",
+      "story/lore/topics/labour-and-bondage.md"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The gangs have a fever going round, and the field-owners say that it is laziness. Six of mine cannot stand up.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/dangers"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.A3ZYK8TTNB71A884ABSJH5XYDT",
+     "kind": "partner-of"
+    },
+    {
+     "to": "thorn.FZMJ32EATW1P585ZZY4TK0FB2C",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the Threeths want the harvest in early and will not pay for the extra hours",
+    "attitude": "civil",
+    "cares": "his gang; the pay; the fever in the sheds",
+    "register": "brisk",
+    "why": "he speaks for thirty people and has to be sure of his ground",
+    "runner": "he helped to choose one of the Vicecanons and expects something for it"
+   }
+  },
+  {
+   "id": "thorn.MJED5K3792JKBY9KM4JVK33CZS",
+   "name": "Weeds-By-Hand",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal16",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "saltrice cutter",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She worked for years beside a man from Tsonac who was paying off a debt, and she sat with him when he died. He had a daughter up there, and she still has his knife to give to her.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "story/lore/topics/labour-and-bondage.md",
+      "place_note:tsonac/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.QF2A0BXNGZNZS1DRNV2CFKW406",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she wants somebody going to Tsonac to take the knife to the smith there",
+    "attitude": "civil",
+    "cares": "the knife; the row she is cutting; the man from Tsonac",
+    "register": "plain",
+    "why": "she is steady and remembers people"
+   }
+  },
+  {
+   "id": "thorn.QF2A0BXNGZNZS1DRNV2CFKW406",
+   "name": "Paleek",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal16",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "saltrice cutter",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His family has cut the same corner of the same field under the Dres, the Archeins and the Threeths. He says that the corner has never noticed.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/history",
+      "place_note:thorn/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.MJED5K3792JKBY9KM4JVK33CZS",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he is saving for a field of his own and has got as far as a boat",
+    "attitude": "warm",
+    "cares": "the corner; owning something; dry jokes about owners",
+    "register": "plain",
+    "why": "he has a joke for everything the field-owners do"
+   }
+  },
+  {
+   "id": "thorn.ZHT5YGCYZNZY1FZC6DB03K3NXK",
+   "name": "Hoxhi",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal16",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "saltrice hand working off an Owing",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He let a brazier burn a barge store down at Seafalls, and the elders there set him a hundred and twenty days of labour for its owner. House Ulvarys bought the debt, and with his food and his bunk added to it he now owes four hundred.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/lore/topics/labour-and-bondage.md",
+      "story/design/quests/lines/owing-house.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+     "kind": "friend-of"
+    },
+    {
+     "to": "thorn.SPP7A4X38DGEMCVCHT9C5PHAPP",
+     "kind": "owes"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has taken his Owing to the clerk of papers to have the days counted properly",
+    "attitude": "civil",
+    "cares": "how many days are left; the clerk; going home to Seafalls",
+    "register": "careful",
+    "why": "he has been cheated by people who spoke kindly to him"
+   }
+  },
+  {
+   "id": "thorn.KDGRSJHZTF5SNZBPZ99VMR4G1W",
+   "name": "Ruuma",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal17",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "saltrice cutter and ditch mender",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She mends the ditch gates and has been in the water so long that she says she can hear a leak. She lost a toe to a mudcrab and named the crab.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/look"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.4ZFAXGBYVM73Q811M0Y78BYGM0",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the crab is back",
+    "attitude": "warm",
+    "cares": "ditch gates; the crab; dry feet",
+    "register": "plain",
+    "why": "she likes a laugh at the end of a wet day"
+   }
+  },
+  {
+   "id": "thorn.4ZFAXGBYVM73Q811M0Y78BYGM0",
+   "name": "Mere-Toh",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal17",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "sack carrier",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He carries sacks from the paddies to the granary and has worn a groove in the lower gate step. He sends his pay to two children who live with his mother up the river.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/economy",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.N2RQMR6HRRJRFEBS6YX5Y9SDJ9",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "his sacks have been weighed light twice this week and he knows that he filled them",
+    "attitude": "civil",
+    "cares": "true weight; his children; his back",
+    "register": "plain",
+    "why": "he is being cheated and has worked out roughly how"
+   }
+  },
+  {
+   "id": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+   "name": "Captain Hresh-Vaan",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.OldKeep",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "captain of Thorn's watch, who leads it from the Old Keep",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She leads the watch from the Old Keep and wrote its rule against taking bribes herself. She knows which of her people break it and has nobody to replace them with.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/overview",
+      "place_note:thorn/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Two hands have run from the saltrice fields, and House Ulvarys wants my watch to look for them. My watch is busy.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "story/design/quests/lines/owing-house.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.5H37K776D5RZFRERECWMV7M6Y8",
+     "kind": "works-for"
+    },
+    {
+     "to": "thorn.SPP7A4X38DGEMCVCHT9C5PHAPP",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the counting-house has reported two runaways to her, and she has put the report at the bottom of the pile",
+    "attitude": "civil",
+    "cares": "her watch; bribes; keeping the two great houses from fighting in the street",
+    "register": "official",
+    "why": "she has to be correct with everybody",
+    "runner": "she answers to both Vicecanons, who give her opposite orders"
+   }
+  },
+  {
+   "id": "thorn.06RR9JQ3N1CXVE0YBVC16NR8Z7",
+   "name": "Tekka-Zhu",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.OldKeepReturn1",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "spear of Thorn's watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She guards the market by day and has a good eye for a purse-cutter's elbow. She was one herself for a summer.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/overview",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she caught a boy in the market yesterday and is trying to find out who taught him",
+    "attitude": "civil",
+    "cares": "elbows; the boy; who taught him",
+    "register": "plain",
+    "why": "she watches people for a living"
+   }
+  },
+  {
+   "id": "thorn.EZ3MCSBWWBZSRA0F19P4HPEB1K",
+   "name": "Ondres Vanel",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.OldKeepReturn1",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "spear of Thorn's watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He guards the quay gate and is the third Vanel to do it. His grandfather did it for the Dres, which he tells people before they can find out.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/overview",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "people at the gate keep asking which side his family was on",
+    "attitude": "civil",
+    "cares": "the quay gate; his family; fair questions",
+    "register": "plain",
+    "why": "he would sooner say the awkward thing first"
+   }
+  },
+  {
+   "id": "thorn.JYB6C4N742B5PJM5D3S1Q6KZ1W",
+   "name": "Luzeen",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.OldKeepReturn1",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "spear of Thorn's watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He guards the hide yard at night and is paid by the city to see everything there and by somebody else to see nothing. He is saving for a house.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/overview",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.WNWQ6HRDY7W775XRDFZBKNBHAB",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has been told that a crate is coming through tonight",
+    "attitude": "curt",
+    "cares": "his savings; the hide yard; you moving along",
+    "register": "brisk",
+    "why": "he does not want anybody standing about just now"
+   }
+  },
+  {
+   "id": "thorn.TEPTK58NQ72ST6TH296ZKXEA2W",
+   "name": "Ajeela",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.OldKeepReturn1",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "spear of Thorn's watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She guards the Coldbrine gate and lets the gangs through before dawn without counting them, although she is supposed to count.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/overview",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.MJED5K3792JKBY9KM4JVK33CZS",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she let two hands through the gate one night last week and wrote down none",
+    "attitude": "civil",
+    "cares": "the gate at dawn; the gangs; her own mother in the fields",
+    "register": "careful",
+    "why": "she helped two people run and is afraid of being asked"
+   }
+  },
+  {
+   "id": "thorn.TE26CDJC1M284XE29FHC5C1AK5",
+   "name": "Bezul-Kar",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.OldKeepReturn1",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "spear of Thorn's watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He guards the palace steps because he is tall. He has heard every quarrel in the city from the bottom of a staircase.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/overview",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has listened to the Threeths and the Vaxeels for a month and has made up his mind who is lying",
+    "attitude": "warm",
+    "cares": "the hearings; his sore feet; who is lying",
+    "register": "arch",
+    "why": "he is bored and overhears a great deal"
+   }
+  },
+  {
+   "id": "thorn.3PATRPH4W4J4KMJNXXRQF6HJ0T",
+   "name": "Nuleesh",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.OldKeepReturn1",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "spear of Thorn's watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She walks the upper lanes at night with a lamp and knows whose windows are lit. She was a nurse at the shrine before she joined the watch.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/overview",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.Z9VW4BZRQWHSMMV1D6VD5REWSN",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "there has been someone standing in the lane by the house with two lanterns",
+    "attitude": "civil",
+    "cares": "lit windows; the figure in the lane; warm soup",
+    "register": "plain",
+    "why": "she is kind and works alone"
+   }
+  },
+  {
+   "id": "thorn.3DE9M3T495PH070JRP8ASX3M1W",
+   "name": "Vexu",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal07",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "spear of Thorn's watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He stands at the fort road arch and has a wife who tells him what to charge. He says that everyone in Thorn pays at some gate or other.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/overview",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.5KYJT89EMD7YNPZNVT4Y0CZ7TW",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he needs money for the roof of his house and has begun to look at travellers accordingly",
+    "attitude": "curt",
+    "cares": "his roof; carts with something to hide; an easy day",
+    "register": "salesman",
+    "why": "he hopes to be offered something"
+   }
+  },
+  {
+   "id": "thorn.5KYJT89EMD7YNPZNVT4Y0CZ7TW",
+   "name": "Shalku",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal07",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "laundress, a watchman's partner",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She washes the watch's shirts and finds coins in them that they cannot explain. She returns the coins and mentions the amount.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.3DE9M3T495PH070JRP8ASX3M1W",
+     "kind": "partner-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the roof leaks into her clean linen",
+    "attitude": "warm",
+    "cares": "clean linen; the roof; how much the watch earns",
+    "register": "plain",
+    "why": "she knows more about the watch than its captain does"
+   }
+  },
+  {
+   "id": "thorn.J4DD66Q6TFW4DY5PN2EDF534TH",
+   "name": "Dezhal",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.OldKeepReturn1",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "spear of Thorn's watch",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He guards the city wall from the west rim and looks at the road to Fort Thornmoth all day. He trained there and left when he saw what came through its gate.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/dangers",
+      "place_note:thorn/overview",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he counts the carts that the fort lets through without stopping and writes the number on the wall",
+    "attitude": "civil",
+    "cares": "the fort's gate; the numbers on the wall; dinner",
+    "register": "plain",
+    "why": "he thinks somebody should be told and is not sure who"
+   }
+  }
+ ]
+}

@@ -2923,7 +2923,7 @@
    "band": "P4",
    "open_tier": "T1",
    "ceiling_tier": "T4",
-   "why": "score 102 = large-city 34 + importance 5 25 + population 70 18 + trade 16 (1 roads, boat stop, 5 traders) + economy +9 (+wealth +toll +export) -> P4 Prosperous; ceiling T4 (friendly: its people's own goods, its wealth's T4; reward band D0 T1)",
+   "why": "score 102 = large-city 34 + importance 5 25 + population 88 18 + trade 16 (1 roads, boat stop, 5 traders) + economy +9 (+wealth +toll +export) -> P4 Prosperous; ceiling T4 (friendly: its people's own goods, its wealth's T4; reward band D0 T1)",
    "owner": null
   },
   {

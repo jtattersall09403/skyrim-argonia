@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: undergrowth (17%), jungle tree (12
 
 Mostly Stone-Sleeper Argonians, with Root-Folk hunters, Warden garrisons and field-owners' crews near Thorn and Dunmer traders on the road. <!-- region_note:arnesian-jungle/people -->
 
-The places here belong to The Warden Marches (4 places, about 87 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (2 places, about 56 people) and The Root-Folk of Helstrom (2 places, about 11 people); 2 places carry no culture in the data. <!-- place:region=arnesian-jungle -->
+The places here belong to The Warden Marches (4 places, about 105 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (2 places, about 56 people) and The Root-Folk of Helstrom (2 places, about 11 people); 2 places carry no culture in the data. <!-- place:region=arnesian-jungle -->
 
 ## Its history, faith, trade and the present
 
@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Thorn (also called Jewel of the East)
 
-A large city, about 440 m across, sited on coast, of The Warden Marches. In 4E 201 it is inhabited, held by Vicecanons and the saltrice field-owners; 70 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:thorn -->
+A large city, about 440 m across, sited on coast, of The Warden Marches. In 4E 201 it is inhabited, held by Vicecanons and the saltrice field-owners; 88 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:thorn -->
 
 Thorn is one of the eight major cities of Black Marsh, in the grassland of Thornmarsh in the north-east, with Morrowind and the road to Tear to its north. It is a beautiful city but a deadly one, where vagabonds eye purses and the guards turn a blind eye. Its epithet is the Jewel of the East. <!-- place_note:thorn/overview --> In 4E 201 Thorn is intact and the most prosperous place in the north-east. With Dres gone, the saltrice fields passed to the people who stood in them: freed labourers' descendants and the ex-Archein families who had managed them. Who has title to which field is the city's long-running quarrel. The Vicecanons settle these disputes. <!-- place_note:thorn/present --> About three in four are Argonian, with a large Dunmer minority of mixed families whose ancestors stood on both sides of the coffles and a few Imperial-descended traders. The people who matter are the Vicecanons (one to three, chosen locally), the families who own fields, the saltrice gangs and the smugglers who work the quays. <!-- place_note:thorn/people --> The Barsaebic Ayleids founded it. House Dres raided it in the mid-First Era and rose to a Great House on the slaves taken; Dres ruled it in the Second Era until Heita-Meen, once a slave in its saltrice fields, killed Councilor Glathis Dres in 2E 572. In the Third Era it was a city-state under King Tibus and a rival to Archon. The armies of the Arnesian War of 3E 396 fought on its border. <!-- place_note:thorn/history -->
 

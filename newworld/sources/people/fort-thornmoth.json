@@ -1,0 +1,527 @@
+{
+ "place_id": "fort-thornmoth",
+ "about": "The Archwardens' garrison of Fort Thornmoth, cast from its record and from the four fort buildings the owner's kit built with Thorn (codex-city-kit-builder, build/thorn-interior: MothCaptain, MothArms, MothBarracks, MothBond). Bed ids, spots and faces wait for the kit's intake.",
+ "guard_body": "garrison",
+ "households": [
+  {
+   "id": "fort-thornmoth.household.MothCaptain",
+   "home_space": "MothCaptain",
+   "name": null
+  },
+  {
+   "id": "fort-thornmoth.household.MothArms",
+   "home_space": "MothArms",
+   "name": null
+  },
+  {
+   "id": "fort-thornmoth.household.MothBond",
+   "home_space": "MothBond",
+   "name": null
+  },
+  {
+   "id": "fort-thornmoth.household.MothBarracks",
+   "home_space": "MothBarracks",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9",
+   "name": "Captain Tullus Xoth-Mar",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "fort-thornmoth.household.MothCaptain",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "captain of the garrison, who leads it; teacher of the shield",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His family came to the fort as clerks to the Legion and stayed to command it. He still drills his people from a Legion handbook with the eagle scraped off its cover.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/people",
+      "place_note:fort-thornmoth/present",
+      "place_note:fort-thornmoth/history",
+      "place_give:fort-thornmoth/3"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "I need a word taken into Thorn by somebody who does not wear my colours. It would have to go round by the fields and not through this gate.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ",
+     "kind": "rival-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 3
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has a word to get to somebody in Thorn, and he does not want it carried through his own gate",
+    "attitude": "civil",
+    "cares": "drill; dinner with the Vicecanons; the word he cannot send by his own men",
+    "register": "official",
+    "why": "he commands a fort and suspects half of it",
+    "runner": "he answers to the Archwardens and sends them the share of the toll that he is told has been taken"
+   }
+  },
+  {
+   "id": "fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ",
+   "name": "Dulvas Raviel",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "fort-thornmoth.household.MothArms",
+    "role": "head"
+   },
+   "role": "smith",
+   "trade": "quartermaster, seller of arms",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He sells off the arms that the Legion left behind, two centuries' worth of them, and says that he will be done in another two. The keys of the locked store are his, and he counts what is in it every night.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/people",
+      "place_give:fort-thornmoth/0",
+      "place_note:fort-thornmoth/hooks"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Somebody has been into my locked store. The lock is whole, so whoever it was had a key.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "fort-thornmoth.X58ZBJ58V8JRHX57YHY7F851FH",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "there is less moon sugar in the locked store than there was on the last count, and only he and the captain have keys",
+    "attitude": "curt",
+    "cares": "oiled steel; the locked store; who else has a key",
+    "register": "brisk",
+    "why": "he is a careful man whose numbers do not add up",
+    "runner": "he works for the captain, and since the last count the captain has been the only other person he can suspect"
+   }
+  },
+  {
+   "id": "fort-thornmoth.X58ZBJ58V8JRHX57YHY7F851FH",
+   "name": "Heshka",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "fort-thornmoth.household.MothBond",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "gaoler of the garrison",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She looks after two cells that are mostly empty and a family of ducks that has moved into one of them. She gives prisoners the dry cell and the ducks the other.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/people",
+      "place_note:fort-thornmoth/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "a smuggler in the dry cell says that he has already paid the gate and wants his money back",
+    "attitude": "civil",
+    "cares": "the ducks; her prisoner; keeping the cells dry",
+    "register": "plain",
+    "why": "she is kind in a dull job"
+   }
+  },
+  {
+   "id": "fort-thornmoth.FBBQ3XDT6Y7ECW1BTTVXCQDQFN",
+   "name": "Gaius-Tee",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "fort-thornmoth.household.MothBarracks",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "soldier of the garrison",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He takes the toll by day and reads out the price from a board that nobody else can see. His mother took it before him and was better liked.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/people",
+      "place_note:fort-thornmoth/present",
+      "place_note:fort-thornmoth/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "carters have begun to ask to see the board",
+    "attitude": "civil",
+    "cares": "the toll; the board; his mother's advice",
+    "register": "official",
+    "why": "he likes to sound as if there are rules"
+   }
+  },
+  {
+   "id": "fort-thornmoth.Q64TE35GQHAB3SAFX2839Q4D6G",
+   "name": "Senka-Vor",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "fort-thornmoth.household.MothBarracks",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "soldier of the garrison",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She works the night gate and lets one covered cart through every few days without lifting the cover. The money goes to her brother's debt at the Ulvarys counting-house.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/people",
+      "place_note:fort-thornmoth/present",
+      "place_note:fort-thornmoth/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the cart is due tonight, and there is a stranger at the gate",
+    "attitude": "curt",
+    "cares": "the cart; her brother's debt; you leaving",
+    "register": "brisk",
+    "why": "she is taking a bribe for a reason and hates it"
+   }
+  },
+  {
+   "id": "fort-thornmoth.K4AE3KR8KAG210JNQQWN5VT303",
+   "name": "Ozrik-Jei",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "fort-thornmoth.household.MothBarracks",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "soldier of the garrison, collector of the salt toll",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He rides out to Coldbrine to collect the toll on the salt carts and eats his dinner there because the food is better. He has offered to be posted there twice.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/people",
+      "place_note:fort-thornmoth/present",
+      "place_note:fort-thornmoth/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "fort-thornmoth.FBBQ3XDT6Y7ECW1BTTVXCQDQFN",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the salt carts have been short, and the captain thinks that he has been selling salt",
+    "attitude": "civil",
+    "cares": "dinner; salt; clearing his name",
+    "register": "plain",
+    "why": "he is good-natured and has been wrongly accused"
+   }
+  },
+  {
+   "id": "fort-thornmoth.5XVFTKQV2JEJM8FW9M984QAAWH",
+   "name": "Ulu-Meesh",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "fort-thornmoth.household.MothBarracks",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "soldier of the garrison",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She takes out the watch boat and has never caught a smuggler, although she has rescued four of them. She says that a wet smuggler will tell you anything.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/people",
+      "place_note:fort-thornmoth/present",
+      "place_note:fort-thornmoth/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the watch boat leaks, and the quartermaster will not sell her any resin on credit",
+    "attitude": "warm",
+    "cares": "the boat; the leak; the river at night",
+    "register": "plain",
+    "why": "she loves the boat and is easy with strangers"
+   }
+  },
+  {
+   "id": "fort-thornmoth.CCDE8EJK71FSYXB78XCTBYKKJH",
+   "name": "Kaz-Deeh",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "fort-thornmoth.household.MothBarracks",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "soldier of the garrison",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He stands outside the locked store room and has begun to sleep better than a man should on his feet. Moon sugar has a sweet smell that comes under the door.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/people",
+      "place_note:fort-thornmoth/present",
+      "place_note:fort-thornmoth/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has had the same dream three times on duty and wonders if it is the door",
+    "attitude": "warm",
+    "cares": "the smell from the store; his dreams; staying awake",
+    "register": "plain",
+    "why": "he is slightly drugged and does not know it"
+   }
+  },
+  {
+   "id": "fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X",
+   "name": "Marcella Neeth",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "fort-thornmoth.household.MothBarracks",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "soldier of the garrison",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She was posted to Thornway Watch for a season and came back with money that she will not talk about. She has asked not to be sent again.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/people",
+      "place_note:fort-thornmoth/present",
+      "place_note:fort-thornmoth/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "fort-thornmoth.Q64TE35GQHAB3SAFX2839Q4D6G",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the list for the next turn at the Watch goes up tomorrow",
+    "attitude": "civil",
+    "cares": "the list; what goes on at the Watch; staying here",
+    "register": "careful",
+    "why": "she saw something at the Watch and is afraid to report it"
+   }
+  },
+  {
+   "id": "fort-thornmoth.PPGQCAPM7DFGNFJ8S4X2XAKV7M",
+   "name": "Pip-Tzar",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "fort-thornmoth.household.MothBarracks",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "soldier of the garrison",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He joined in the spring and polishes the bracket where the Imperial banner used to hang, because no one has told him to stop. He had thought there would be more fighting.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:fort-thornmoth/people",
+      "place_note:fort-thornmoth/present",
+      "place_note:fort-thornmoth/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9",
+     "kind": "kin-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he goes to Marshgate for his first turn away from the fort next week",
+    "attitude": "warm",
+    "cares": "Marshgate; his shield arm; stories about fighting",
+    "register": "plain",
+    "why": "he is new and eager"
+   }
+  }
+ ]
+}

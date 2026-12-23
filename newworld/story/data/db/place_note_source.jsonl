@@ -1596,6 +1596,8 @@
 {"place_id":"fort-swiftmoth","aspect_id":"present","source_id":"reasoning-argonia-4e201-state-md-10-1-10-2-10-4"}
 {"place_id":"fort-swiftmoth","aspect_id":"source","source_id":"extrapolation-docs-design-province-silhouettes-md"}
 {"place_id":"fort-swiftmoth","aspect_id":"source","source_id":"reasoning-newworld-sources-styles-place-designs-jsonl"}
+{"place_id":"fort-thornmoth","aspect_id":"arrival","source_id":"extrapolation-docs-design-town-character-md"}
+{"place_id":"fort-thornmoth","aspect_id":"conflict","source_id":"extrapolation-docs-design-town-character-md"}
 {"place_id":"fort-thornmoth","aspect_id":"dangers","source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"fort-thornmoth","aspect_id":"dangers","source_id":"dossier-story-lore-extrapolation-settlement-register-md"}
 {"place_id":"fort-thornmoth","aspect_id":"dangers","source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
@@ -1616,6 +1618,7 @@
 {"place_id":"fort-thornmoth","aspect_id":"hooks","source_id":"dossier-story-lore-extrapolation-settlement-register-md"}
 {"place_id":"fort-thornmoth","aspect_id":"hooks","source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"fort-thornmoth","aspect_id":"hooks","source_id":"reasoning-fort-thornmoth-no-uesp-page-searched-2026-11-08-the-moth-naming-of-imp"}
+{"place_id":"fort-thornmoth","aspect_id":"idea","source_id":"extrapolation-docs-design-town-character-md"}
 {"place_id":"fort-thornmoth","aspect_id":"look","source_id":"extrapolation-docs-design-province-silhouettes-md"}
 {"place_id":"fort-thornmoth","aspect_id":"look","source_id":"reasoning-newworld-sources-styles-place-designs-jsonl"}
 {"place_id":"fort-thornmoth","aspect_id":"overview","source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
@@ -7009,6 +7012,8 @@
 {"place_id":"tenmal","aspect_id":"present","source_id":"reasoning-stone-grey-culture-farmsteads-and-villages-in-the-stormhold-manner"}
 {"place_id":"tenmal","aspect_id":"source","source_id":"extrapolation-docs-design-province-silhouettes-md"}
 {"place_id":"tenmal","aspect_id":"source","source_id":"reasoning-newworld-sources-styles-place-designs-jsonl"}
+{"place_id":"thorn","aspect_id":"arrival","source_id":"extrapolation-docs-design-town-character-md"}
+{"place_id":"thorn","aspect_id":"conflict","source_id":"extrapolation-docs-design-town-character-md"}
 {"place_id":"thorn","aspect_id":"dangers","source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"thorn","aspect_id":"dangers","source_id":"dossier-story-lore-thorn-md"}
 {"place_id":"thorn","aspect_id":"dangers","source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
@@ -7031,6 +7036,7 @@
 {"place_id":"thorn","aspect_id":"hooks","source_id":"dossier-story-lore-thorn-md"}
 {"place_id":"thorn","aspect_id":"hooks","source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"thorn","aspect_id":"hooks","source_id":"reasoning-thorn-uesp-lore-thorn-the-4e-201-state-document-and-its-position-on-th"}
+{"place_id":"thorn","aspect_id":"idea","source_id":"extrapolation-docs-design-town-character-md"}
 {"place_id":"thorn","aspect_id":"look","source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"thorn","aspect_id":"look","source_id":"dossier-story-lore-thorn-md"}
 {"place_id":"thorn","aspect_id":"look","source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}

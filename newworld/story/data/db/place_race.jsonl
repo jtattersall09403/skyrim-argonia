@@ -1,3 +1,5 @@
+{"place_id":"fort-thornmoth","race_id":"ArgonianRace","count":9}
+{"place_id":"fort-thornmoth","race_id":"DarkElfRace","count":1,"why":"the quartermaster, as the record says"}
 {"place_id":"gideon","race_id":"ArgonianRace","count":34}
 {"place_id":"gideon","race_id":"BretonRace","count":1,"why":"A singer from Leyawiin who sings at the Temple of Dibella."}
 {"place_id":"gideon","race_id":"HighElfRace","count":1,"why":"The Topal Bay Company's mage, hired out of Leyawiin."}
@@ -16,6 +18,9 @@
 {"place_id":"outpost-m13-m65","race_id":"ArgonianRace","count":3}
 {"place_id":"outpost-m13-m65","race_id":"DarkElfRace","count":1,"why":"Dralin Uveran, the gang-master who runs the reed gang's days and keeps the strongbox key: a Dunmer of the Stormhold frontier, the region's oldest outsider people."}
 {"place_id":"outpost-m6-m66","race_id":"ArgonianRace","count":3}
+{"place_id":"thorn","race_id":"ArgonianRace","count":62}
+{"place_id":"thorn","race_id":"DarkElfRace","count":23,"why":"families descended from both sides of the old slave trade, the two trading houses, the Temple's priests and buyers for Tear"}
+{"place_id":"thorn","race_id":"ImperialRace","count":3,"why":"the clerk of papers and her father, whose family stayed when the last governor left, and the last priest of the Nine"}
 {"place_id":"tribal-camp-m2-m68","race_id":"ArgonianRace","count":4}
 {"place_id":"tsonac","race_id":"ArgonianRace","count":47}
 {"place_id":"tsonac","race_id":"DarkElfRace","count":2,"why":"buyers for Thorn trading houses who lodge at the Quay House while they buy stone and carved goods"}
