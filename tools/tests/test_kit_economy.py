@@ -92,3 +92,33 @@ def test_a_pane_behind_a_cross_of_bars_is_seen_by_its_corners():
     T = np.concatenate([pane, stud]).astype("f4")
     eye = np.array([[3, .2, .2]], "f4")
     assert np.isfinite(K.seen(T, np.arange(2), np.zeros(4, bool), eye)).all()
+
+
+def test_a_banner_seen_in_part_is_left_whole():
+    from tools.kits.economy import blocks as K
+    g = np.linspace(0, 1, 9)
+    x, z = (a.ravel() for a in np.meshgrid(g, g))
+    n, at = len(x), np.arange(81).reshape(9, 9)
+    P = np.concatenate([np.column_stack([x, .05 * np.sin(6 * x) + y, z]) for y in (0, .004)]).astype("f4")
+    q = np.stack([at[:-1, :-1], at[:-1, 1:], at[1:, 1:], at[1:, :-1]], -1).reshape(-1, 4)
+    one = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
+    rim = np.concatenate([np.stack([a, b, b + n]) .T for a, b in [(at[0, :-1], at[0, 1:]), (at[1:, 0], at[:-1, 0])]])
+    J = np.concatenate([one, one[:, ::-1] + n, rim])
+    d = np.full(len(J), np.inf, "f4")
+    d[:20] = 5
+    got = K.cut(P, np.column_stack([x, z]).repeat(2, 0).reshape(-1, 2).astype("f4"), J, d, "madder", dict(K.SET))
+    whole = M.face(P, one)[1].sum()
+    assert M.face(got[0], got[2])[1].sum() > 1.9 * whole
+
+
+def test_a_missing_face_or_one_turned_over_is_a_hole():
+    pytest.importorskip("embreex")
+    from tools.kits.economy import holes
+    wall = np.array([[[5, -2, -2], [5, -2, 2], [5, 2, 2]], [[5, -2, -2], [5, 2, 2], [5, 2, -2]]], "f4")
+    o, d = np.zeros((2, 3)), np.array([[1, -.1, .1], [1, .1, -.1]])
+    if np.cross(wall[0, 1] - wall[0, 0], wall[0, 2] - wall[0, 0])[0] > 0:
+        wall = wall[:, ::-1]
+    soft = np.zeros(2, bool)
+    assert holes.through(wall, wall, o, d, soft)[1].tolist() == [False, False]
+    assert holes.through(wall, wall[:1], o, d, soft)[1].tolist() == [False, True]
+    assert holes.through(wall, wall[:, ::-1], o, d, soft)[1].all()

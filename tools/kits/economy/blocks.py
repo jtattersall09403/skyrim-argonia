@@ -41,6 +41,7 @@ UNDER = TILES | {"shadow"}                              # the tiles and the blac
 # of stones, a cloth, a sign, the end of a log) must stay in register with the faces beside them
 GRAIN = {"amber", "basalt", "bronze", "cedar", "cord", "drift", "fired", "freestone", "glaze", "greyoak", "iron", "ivory",
          "madder", "oak", "patina", "plaster", "ochre", "rush", "shadow", "smoked", "straw", "wet", "worn"}
+FIBRE = {"rush", "straw"}                               # thatch: a fringe's bundles are thinned, never made into blocks
 CLOTH = {"brocade", "madder"}                            # hung cloth, two sides a hair apart
 LAID = {"damp": "flags", "splash": "flags"}              # a wall with water runs, laid as ground, is paved instead
 TILE, ROUND = 120.0, 60.0                       # metres: a tile of rays and what stands round it
@@ -275,6 +276,10 @@ def cut(P, U, J, d, name: str, o: dict):
     near = np.zeros(g.max() + 1, bool)
     near[g[w]] = True
     k = near[g[J]].any(1)
+    if name in CLOTH and len(J):                   # a cloth is whole or gone: a part of it is a tear
+        part = M.parts(P, J)
+        k = np.bincount(part, k)[part] > 0
+        d = np.where(k & ~np.isfinite(d), d.min(), d)
     J, d = J[k], d[k]
     if not len(J):
         return P, U, J
@@ -289,7 +294,7 @@ def cut(P, U, J, d, name: str, o: dict):
     thin = M.thinness(P, J, part, n)
     round_ = np.bincount(part, M.face(P, J)[1], n) / np.maximum(size, 1e-6)     # a thread: its length much its girth
     e = (np.where((round_ < .1 * size) & (thin > .004), np.maximum(round_ * .1, D * .0004), np.maximum(e, np.minimum(size * .2, .05))) if leaf
-         else np.minimum(np.minimum(e, np.maximum(size * o["small"], o["low"] * .5)), np.maximum(thin * .3, .002)))
+         else np.minimum(np.minimum(e, np.maximum(size * o["small"], o["low"] * .5)), np.maximum(thin * (.2 if name in FIBRE else .3), .002)))
     stays = (size > np.maximum(o["drop"] * D, o["least"]))[part]
     step = np.clip(np.ceil(np.log(e / o["low"]) / math.log(1.35) - 1e-6), -20, None).astype(int)[part]
     got = []
@@ -299,7 +304,7 @@ def cut(P, U, J, d, name: str, o: dict):
     for s in np.unique(step[stays & ~few]):
         err = float(o["low"] * 1.35 ** s)
         q = stays & ~few & (step == s)
-        f = q & (thin[part] > 2.2 * err) & (not leaf)
+        f = q & (thin[part] > 2.2 * err) & (not leaf) & ~((thin < .04)[part] & (name in FIBRE))
         if f.any():
             W, uv, F, c, bad = M.by_shape(P, U, J[f], part[f], err)
             bad = [] if name in GRAIN else bad

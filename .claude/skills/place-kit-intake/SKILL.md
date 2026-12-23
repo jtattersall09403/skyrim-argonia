@@ -269,11 +269,14 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
 1. `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the glow Skyrim gives
    a lit window and sets Solitude's street light at the glass itself, brighter by night. The glass is the kit's texture
    for it (`--glass`, Gideon's `amber`). It fails on a lantern left dark.
-2. Last, once every piece, floor and light above is right: `python -m tools.kits.economy.blocks <place[,place]> --write`
-   draws the streets as one model for each 40 m of ground, each part cut to the nearest spot a walker can see it from,
-   and writes the place's `kit_blocks.json`; `tools.kits.shot` compares it with the uncut city from the same stands (an
-   outline change under 0.2 in 100, nothing seen from behind, and a reader who cannot tell which is which). A piece
-   changed later is drawn alone, right but dear, until this step runs again.
+2. Last, once every piece, floor and light above is right: `python -m tools.kits.economy.blocks <place[,place]>
+   --out <folder>` draws the streets as one model for each 40 m of ground, each part cut to the nearest spot a walker can
+   see it from. `python -m tools.kits.economy.holes <place[,place]> <folder>` then sends glances from walkers' eyes all
+   over the city into the pieces and into the blocks, and lists each piece that lets them through: cure those in the
+   cutting code, once for every city. Then `tools.kits.shot` compares both from the same stands (an outline change under
+   0.2 in 100, nothing seen from behind, and a reader who cannot tell which is which). When all three are clean, run
+   `blocks` again with `--write`: it makes the game models and the place's `kit_blocks.json`. A piece changed later is
+   drawn alone, right but dear, until this step runs again.
 
 ## 6. Records to what is built
 

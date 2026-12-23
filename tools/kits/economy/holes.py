@@ -1,0 +1,122 @@
+"""Does the cut city still stop every glance the uncut one stops? Run it on every cut, before any picture.
+
+    ~/.argonia/bin/heavy python -m tools.kits.economy.holes <place,place> <folder of blocks --out> [--navmesh plugin]
+
+Rays go from walkers' eyes all over the city into the pieces as they were made and into the street blocks. A ray that
+flies on through the cut city, or strikes a face from behind, has found a hole. Each is charged to the piece it should
+have struck; a piece that lets through more than one in twenty of the glances it met is listed, and fails the cut."""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from tools.kits.economy import blocks as K
+
+WIDE, REACH, DEEP, SHARE, LEAST = 100., 60., .3, .05, 12
+
+
+def through(uncut, cut, o, d, soft, leaf=None) -> tuple[np.ndarray, np.ndarray]:
+    """(the uncut face each ray strikes or -1, whether the cut lets it through). `soft` faces of the uncut are leaves,
+    `leaf` those of the cut: a leaf shows both sides."""
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+    got = []
+    for T in (uncut, cut):
+        s = EmbreeScene()
+        TriangleMesh(s, np.ascontiguousarray(T, "f4"))
+        got.append(s.run(np.ascontiguousarray(o, "f4"), np.ascontiguousarray(d, "f4"), output=1))
+    a, b = got
+
+    def side(T, h, d):
+        return np.einsum("ij,ij->i", np.cross(T[h, 1] - T[h, 0], T[h, 2] - T[h, 0]), d)
+    ia, ib = a["primID"].astype(int), b["primID"].astype(int)
+    ok = (ia >= 0) & (a["tfar"] < REACH * .8)
+    ok[ok] = side(uncut, ia[ok], d[ok]) < 0
+    ok &= ~soft[np.maximum(ia, 0)]
+    gone = (ib < 0) | (b["tfar"] > a["tfar"] + DEEP)
+    back = np.zeros(len(ib), bool)
+    h = ib >= 0
+    back[h] = (side(cut, ib[h], d[h]) > 0) & (True if leaf is None else ~leaf[ib[h]])
+    return np.where(ok, ia, -1), ok & (gone | (back & (b["tfar"] < a["tfar"] + DEEP)))
+
+
+def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: int):
+    table, org, rng = K.load(), K.origin(places[0]), np.random.default_rng(0)
+    rows = [r for p in places for r in K.rows_of(p) if r["kind"] != "door"]
+    at = np.array([r["pos"] for r in rows]) / K.UNITS - org
+    listed = json.loads((folder / "blocks.json").read_text())
+    E = K.eyes(places, org, plugin)
+    memo = {}
+
+    def model(f):
+        if f not in memo:
+            z = np.load(K.once(f)[1])
+            memo[f] = [(Path(str(t)).stem, z[f"P{k}"][z[f"J{k}"]]) for k, t in enumerate(z["tex"]) if not z["flat"][k]]
+        return memo[f]
+    met, lost, where = defaultdict(int), defaultdict(int), {}
+    for tile in np.unique((E[:, :2] // WIDE).astype(int), axis=0):
+        mine = E[((E[:, :2] // WIDE).astype(int) == tile).all(1)]
+        mid = (tile + .5) * WIDE
+        near = [i for i in range(len(rows)) if np.abs(at[i, :2] - mid).max() < WIDE / 2 + REACH]
+        if not near or len(mine) < 50:
+            continue
+        G, soft, own, names = [], [], [], []
+        for i in near:
+            f = K.model_file(rows[i], table)
+            for t, T in model(f):
+                G.append((T @ (K.turn(*rows[i]["rot"]) * rows[i]["scale"]).T + at[i]).astype("f4"))
+                soft.append(np.full(len(T), t in K.LEAFY))
+                own.append(np.full(len(T), len(names)))
+                names.append((f.stem, t, i))
+        C, leaf = [], []
+        for n, (m, *_) in listed.items():
+            m = np.array(m) - (org if abs(m[0]) > 1000 else 0)
+            if np.abs(m[:2] - mid).max() < WIDE / 2 + REACH + 20:
+                z = np.load(folder / f"{n}.npz")
+                C += [(z[f"P{k}"][z[f"I{k}"]] + m).astype("f4") for k in range(len(z["tex"]))]
+                leaf += [np.full(len(z[f"I{k}"]), Path(str(t)).stem in K.LEAFY) for k, t in enumerate(z["tex"])]
+        e = mine[rng.integers(0, len(mine), eyes)]
+        d = rng.normal(size=(eyes, rays, 3)) * [1, 1, .45] + [0, 0, .12]
+        d = (d / np.linalg.norm(d, axis=2)[..., None]).reshape(-1, 3)
+        o = np.repeat(e, rays, 0)
+        c = np.array([*mid, 0])
+        hit, hole = through(np.concatenate(G) - c, np.concatenate(C) - c, o - c, d, np.concatenate(soft), np.concatenate(leaf))
+        own = np.concatenate(own)
+        print(f"  {tile.tolist()}: {len(own):,} faces, {hole.sum():,} of {(hit >= 0).sum():,} through", flush=True)
+        for j, n in zip(*np.unique(own[hit[hit >= 0]], return_counts=True)):
+            met[names[j]] += int(n)
+        for j, n in zip(*np.unique(own[hit[hole]], return_counts=True)):
+            lost[names[j]] += int(n)
+        for r in np.flatnonzero(hole):
+            where.setdefault(names[own[hit[r]]], (o[r].round(1).tolist(), d[r].round(2).tolist()))
+    return met, lost, where, rows
+
+
+def main(argv: list[str] | None = None) -> int:
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("places")
+    a.add_argument("folder", type=Path)
+    a.add_argument("--navmesh", type=Path)
+    a.add_argument("--eyes", type=int, default=2500, help="a tile of 100 m")
+    a.add_argument("--rays", type=int, default=200, help="an eye")
+    q = a.parse_args(argv)
+    met, lost, where, rows = look(q.places.split(","), q.folder, q.navmesh, q.eyes, q.rays)
+    bad = sorted((k for k in lost if lost[k] >= LEAST and lost[k] > SHARE * met[k]), key=lambda k: -lost[k])
+    print(f"{sum(met.values()):,} glances, {sum(lost.values()):,} through the cut ({100 * sum(lost.values()) / max(sum(met.values()), 1):.2f} in 100)")
+    kinds = defaultdict(lambda: [0, 0, 0])
+    for k in bad:
+        v = kinds[k[:2]]
+        v[0], v[1], v[2] = v[0] + 1, v[1] + lost[k], v[2] + met[k]
+    for (model, tex), (n, l, m) in sorted(kinds.items(), key=lambda x: -x[1][1])[:40]:
+        k = max((b for b in bad if b[:2] == (model, tex)), key=lambda b: lost[b])
+        print(f"  {model} {tex}: {n} placed, {l} of {m} glances through; {rows[k[2]]['id']} from {where[k][0]} along {where[k][1]}")
+    print(f"{len(bad)} shapes with holes")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
