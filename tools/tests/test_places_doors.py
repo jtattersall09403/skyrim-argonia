@@ -845,6 +845,39 @@ def test_a_trapdoor_on_edge_or_under_the_floor_is_named(tmp_path, monkeypatch):
     assert flush == []
 
 
+def test_a_hatch_reads_only_the_models_over_it_and_never_a_rooms_floor(tmp_path, monkeypatch):
+    """2026-12-23: Gideon's draft check held 5.5 GB: each of a hundred rooms' pieces posed for a floor the hatch rule
+    never read, and every model within 43 m of a hatch."""
+    import numpy as np
+    from tools.places import surfaces
+    from tools.places.look import room, scene
+    I = np.eye(4).tolist()
+    p = {"m": I, "lo": [-100, -100, 0], "hi": [100, 100, 10]}
+    assert doors._over(p, np.array([150.0, 0, 0])) and not doors._over(p, np.array([200.0, 0, 0]))
+    assert doors._over({**p, "lo": None}, np.array([9e3, 0, 0]))              # no extent known: its model is read
+    (tmp_path / "p" / "spaces" / "Cave").mkdir(parents=True)
+    (tmp_path / "p" / "spaces" / "Cave" / "refs.jsonl").write_text('{"id": "p.H", "kind": "door"}\n')
+    monkeypatch.setattr(doors, "spaces_of", lambda pid, places=None: ["Cave"])
+    read = []
+    monkeypatch.setattr(surfaces, "_shapes", lambda q, cat: read.append(q["id"]) or iter(()))
+    far = [[1, 0, 0, 900.0], *I[1:]]
+
+    class Sc:
+        bases = {"T": {"bounds": [[-57, -52, 0], [57, 52, 10]]}}
+        pieces = [{"id": "p.H", "kind": "door", "base": "T", "m": I},
+                  {**p, "id": "over", "kind": "static", "model": "a.nif", "resolved": True},
+                  {**p, "id": "far", "kind": "static", "model": "b.nif", "resolved": True, "m": far},
+                  {**p, "id": "box", "kind": "static", "model": "c.nif", "resolved": False, "m": far}]
+    doors.buried_hatches("p", tmp_path, scene=lambda sp: Sc())
+    assert read == ["over", "box"]
+    monkeypatch.setattr(room, "pieces_floor", lambda ps: (_ for _ in ()).throw(AssertionError("the floor was read")))
+    sc = object.__new__(scene.Scene)
+    sc.files, sc.bases, sc.footprints, sc._no_floor = {"spaces": {"R": {"space": {"cut": {"empty": True}}, "refs": []}},
+                                                       "place": {"source_id": "x"}}, {}, {}, True
+    sc._room("p", "R", tmp_path)
+    assert sc.pieces == []
+
+
 def test_an_arrival_off_its_rooms_floor_or_in_its_wall_is_named(tmp_path):
     import numpy as np
     (tmp_path / "p" / "spaces" / "exterior").mkdir(parents=True)

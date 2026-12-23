@@ -832,6 +832,8 @@ def test_a_place_tools_unread_pieces_go(tmp_path, monkeypatch):
                    ("cache/hulls/k/d.json", 5), ("cache/yaml/e.json", 5)):
         write(p / rel, "x")
         os.utime(p / rel, (now - d * 86400,) * 2)
+    write(tmp_path / "home/.argonia/cache/placing/outdoors/p/survey-1.pickle.gz", "x")
+    os.utime(tmp_path / "home/.argonia/cache/placing/outdoors/p/survey-1.pickle.gz", (now - 5 * 86400,) * 2)
     write(tmp_path / "home/.argonia/plugin-bin/src-old/x.dll", "x")
     os.utime(tmp_path / "home/.argonia/plugin-bin/src-old", (now - 5 * 86400,) * 2)
-    assert sorted(f.name for f, _ in tidy.unread_place_caches(tmp_path, now, 2)) == ["a.npz", "c.glb", "d.json", "src-old"]
+    assert sorted(f.name for f, _ in tidy.unread_place_caches(tmp_path, now, 2)) == ["a.npz", "c.glb", "d.json", "src-old", "survey-1.pickle.gz"]

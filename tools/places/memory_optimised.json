@@ -49,11 +49,11 @@
   "source": "~/.argonia/state/admission-128.md"
  },
  "places draft": {
-  "date": "2026-12-16",
-  "what": "door caches released after the door check, source spaces held at most 8",
-  "before": "3.30 GB, 4:10 (helstrom --no-build)",
-  "after": "2.88 GB, 3:32, stdout identical",
-  "source": "~/.argonia/state/admission-128.md, round 5 (cc0668e9b)"
+  "date": "2026-12-23",
+  "what": "gideon --no-build with every row run: the hatch rule composes a room without its floor and reads only the models over a hatch; a model's triangles let go once its cloud is kept; the 571 findings the same line for line. Earlier (2026-12-16): door caches released after the door check, source spaces held at most 8, 3.30 GB, 4:10 (helstrom --no-build) to 2.88 GB, 3:32, stdout identical",
+  "before": "5.7 GB Pss (347 s)",
+  "after": "1.1 GB resident with no shape kept from before (293 s; the same start 4.2 GB, 574 s before)",
+  "source": "tools/tests/test_places_doors.py, test_places_shape.py"
  },
  "places extract": {
   "date": "2026-12-16",
@@ -128,5 +128,12 @@
   "before": "10.6 GB resident sum (4.2 GB Pss)",
   "after": "1.9 GB Pss",
   "source": "~/.argonia/state/refresh-memory-131.md"
+ },
+ "places layout": {
+  "date": "2026-12-23",
+  "what": "a room's plan drawn from its points a thousand triangles at a time (layout_kit clouds, by_cell); Castle Giovesse's Gaol, plan.png and ops.json byte for byte the same",
+  "before": "2.8 GB Pss, 389 s",
+  "after": "0.9 GB Pss, 258 s",
+  "source": "tools/tests/test_places_layout.py test_a_rooms_plan_is_drawn_from_its_points_a_part_at_a_time"
  }
 }

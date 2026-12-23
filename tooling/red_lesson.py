@@ -326,8 +326,11 @@ def main(argv=None) -> int:
         return close(a.what, a.commit, a.skill, a.section, a.tool_test)
     if a.cmd == "add":
         rows = load()
-        if any(r["key"] == a.key for r in rows):
-            print(f"{rid(a.key)}: there already")
+        if (old := next((r for r in rows if r["key"] == a.key), None)):
+            if a.green_sha and not old.get("green_sha"):    # cured and run green by hand, while no shared test runs
+                old["green_sha"] = a.green_sha
+                save(rows)
+            print(f"{rid(a.key)}: there already" + (f", green at {old['green_sha']}" if old.get("green_sha") else ""))
             return 0
         rows.append({"id": rid(a.key), "key": a.key, "family": a.family, "first_sha": a.first_sha, "line": a.line,
                      "state": "owed", "last_red_sha": a.first_sha, "green_sha": a.green_sha,

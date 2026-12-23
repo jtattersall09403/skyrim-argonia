@@ -95,7 +95,7 @@ def test_nothing_that_builds_or_gates_walks_the_place_folders_by_itself():
         for n, ln in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if pat.search(ln):
                 hits.append(f"{rel}:{n}: {ln.strip()}")
-    assert not hits, "\n".join(hits)
+    assert not hits, "take the places from variant.game_places(), so no variant is read:\n" + "\n".join(hits)
 
 
 def test_the_committed_variant_is_marked_and_not_built():

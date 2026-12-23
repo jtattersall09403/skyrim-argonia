@@ -8,4 +8,5 @@ PAGE = Path(__file__).resolve().parents[2] / "docs/design/what-your-change-is-te
 
 def test_every_place_check_is_on_the_page():
     s = PAGE.read_text()
-    assert not [c for c in CHECKS if f"**{c}**" not in s]
+    absent = [c for c in CHECKS if f"**{c}**" not in s]
+    assert not absent, f"write each on {PAGE.name} under the change it judges, its name in bold, with its command: {absent}"

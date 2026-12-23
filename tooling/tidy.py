@@ -1025,6 +1025,7 @@ def unread_place_caches(main: Path, now: float, days: float) -> list[tuple[Path,
     textures, the measured hulls, sights and collisions; and the C# tool's builds of sources no tree has had since."""
     p = main / "out/places"
     dirs = [p / "shapes", p / "assets/mesh", p / "assets/tex", *(p / "cache" / d for d in ("carry", "collision", "hulls", "interior_navmesh", "sight"))]
+    dirs.append(HOME / ".argonia/cache/placing")     # the surveys of outdoor spaces, the pieces' boxes
     out = [(Path(r) / f, "a place tool's cached piece nothing reads (made again on need)")
            for d in dirs if d.is_dir() and not d.is_symlink() for r, _, fs in os.walk(d) for f in fs
            if now - _last_use(Path(r) / f) > days * DAY]

@@ -285,3 +285,20 @@ def test_a_posed_pieces_world_cloud_is_made_when_asked_and_never_kept():
     p = posed("a", model, (10, 20, 30), (0, 0, 45), 1.5)
     a, b = p.P, p.P
     assert np.array_equal(a, b) and a is not b and p._P is None
+
+
+def test_a_models_triangles_are_let_go_once_its_cloud_is_kept(tmp_path, monkeypatch):
+    """2026-12-23: a cold check of Gideon held 2 GB of triangles read only to make the kept clouds."""
+    from tools.places.look import outline
+    T = np.array([[[0, 0, 0], [100, 0, 0], [100, 100, 0]], [[0, 0, 0], [100, 100, 0], [0, 100, 0]]], float)
+
+    def read(m, wood=False):
+        return outline._TRIS.setdefault(m, T)
+    monkeypatch.setattr(outline, "_TRIS", {"held.nif": T})
+    monkeypatch.setattr(outline, "model_tris", read)
+    monkeypatch.setattr(shape, "REAL", True)
+    monkeypatch.setattr(shape, "cache_dir", lambda: tmp_path)
+    monkeypatch.setattr(shape, "_glb_key", lambda m: (m.split(".")[0], None))
+    monkeypatch.setattr(shape, "_MODEL", {})
+    assert shape.model("fresh.nif").mesh and shape.model("held.nif").mesh
+    assert list(outline._TRIS) == ["held.nif"]          # what another reader holds stays
