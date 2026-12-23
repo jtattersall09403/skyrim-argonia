@@ -14,7 +14,7 @@ The owner's order for this work (chat, 2026-12-23): "Don't have placing tool wor
 
 How you work:
 
-- Before each change, read how the owner's city kit does that same thing for its own parts (/home/ubuntu/codex-city-kit-builder at the commit in newworld/places/gideon/place.json: AGENTS.md, kits/core, review/, cities/gideon), and say in your state file which of its functions you call as they are, which you adapt and why. The kit's repo is read only; its code is run from our code, never changed.
+- Before each change, read how the owner's city kit does that same thing for its own parts (/home/ubuntu/codex-city-kit-builder at the commit in newworld/places/gideon/place.json: AGENTS.md, kits/core, review/, cities/gideon), and say in your state file which of its functions you call as they are, which you adapt and why. The kit's repo may be changed on a branch of our own (owner, chat, 2026-12-23: "You absolutely can change things in any kit"); its main and codex branches are never pushed to.
 - A thing is placed by its relation to what is there, its place computed from the real triangles; never a pose chosen and then tested, never a bounding box where the real shape is at hand, never a convex hull where the room's real faces are at hand.
 - A fault is cured at the level that made it (a piece's measure in the furniture kit, an arrangement, the tool's relation, or the one room's layout, which is its place agent's), and a cure is proved in a second, different room or space before it counts.
 - Every change is seen: run it on a real room or space, read the plan drawing and a still yourself, cold, before saying it works. Send the lead the plan and stills by absolute path.
