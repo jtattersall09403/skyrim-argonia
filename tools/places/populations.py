@@ -1,16 +1,17 @@
 """How many people a place of the new world holds, measured against Skyrim's places of the same kind.
 
-    python -m tools.places populations                 # every place record over its kind's usual range
-    python -m tools.places populations --check         # every record and drafted place against the hard rules
+    python -m tools.places populations                 # place records whose estimate is over their kind's usual range
+    python -m tools.places populations --check         # every drafted place against the hard rules
     python -m tools.places populations <place_id> ...  # a drafted place: its measure, and who stays and who goes
 
 The numbers are Skyrim's, measured from its own records (docs/research/skyrim/people-in-places.md section 2,
 re-run by `python -m tools.places.skyrim_populations`). Each of our place kinds maps to one Skyrim type (RULES):
 its usual range is the middle half of Skyrim's places of that type, its ceiling the most people any of them holds.
-A place record's population sits at or under its ceiling; a drafted place's people, with the quest people placed
+A place record's number is an early estimate that binds nobody (owner, 2026-12-23) and is never judged here; a
+drafted place's people, with the quest people placed
 there at the start, sit at or under it too, at no more than PER_INTERIOR people per interior, and with no more of
-them outdoors by day than the type allows. The record check (tools/newworld/consistency.py, internal) and the place
-check (tools/places/check.py, population) both call `record_fault` and `place_faults` here.
+them outdoors by day than the type allows. The place check (tools/places/check.py, population) and the consistency
+checker (draft) both call `place_faults` here.
 
 Who stays when a place is cut, in order: anyone a quest, a story line, a dialogue line of another person or another
 place's record names; the service givers a player needs (a trader, an innkeeper, a smith, a travel operator, one
@@ -113,15 +114,6 @@ def records(db: Path = DB) -> dict[str, dict]:
         out[p["id"]] = dict(p, tier=tier, disposition=disp.get(p["id"]),
                             rule=rule_for(p.get("place_kind_id"), tier, disp.get(p["id"])))
     return out
-
-
-def record_fault(rec: dict) -> str | None:
-    """A place record whose population is over its kind's ceiling: the one-line fault, else None."""
-    r, pop = rec.get("rule"), rec.get("population") or 0
-    if r and pop > r.ceiling:
-        return (f"{rec.get('name', rec.get('id'))} has {pop} people, over the {r.id} ceiling of {r.ceiling} "
-                f"(Skyrim's {r.skyrim}: usual {r.lo} to {r.hi})")
-    return None
 
 
 # ---- a drafted place ----------------------------------------------------------------------------------------------
@@ -324,12 +316,12 @@ def over_range(recs: dict) -> list[dict]:
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places populations")
     ap.add_argument("places", nargs="*")
-    ap.add_argument("--check", action="store_true", help="every record and drafted place against the hard rules")
+    ap.add_argument("--check", action="store_true", help="every drafted place against the hard rules")
     ap.add_argument("--target", type=int, help="with one place: how many stay")
     a = ap.parse_args(argv)
     recs = records()
     if a.check:
-        bad = [f for rec in recs.values() if (f := record_fault(rec))]
+        bad = []
         from tools.places.variant import game_places
         for d in [p for p in game_places(PLACES) if (PLACES / p / "people.jsonl").exists()]:
             m = measure(d, recs.get(d, {}))

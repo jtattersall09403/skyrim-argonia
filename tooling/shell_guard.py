@@ -58,8 +58,30 @@ SWEEP_WHY = ("the session's scratchpad is shared by every agent of the session: 
              "(`disk.sh tidy` sweeps what is left); in the scratchpad, delete only a file you named yourself")
 
 
-def reason(cmd):
+PULL = START + r"git\s+(?:-C\s+(\S+)\s+)?pull\b"
+PULL_WHY = ("the main tree is moved by its one leveller, never by git pull: a landing levels it at the same moment and the "
+            "two race (2026-12-23: a pull found its branch moved under it and reported its files as local changes). "
+            "Run tooling/level_main.sh")
+
+
+def pulls_main(cmd, cwd):
+    """A git pull that would run in the main tree: no worktree named by -C, by a cd before it, or by the folder the
+    command starts in."""
+    for m in re.finditer(PULL, cmd, re.M):
+        g = m.start() + re.search(r"git\s", cmd[m.start():]).start()
+        if in_worktree(cmd, g) or (not m.group(1) and re.search(r"(?:" + WT + r")(?:/|$)", cwd)
+                                   and not re.search(r"\bcd\s", cmd[:g])):
+            continue
+        at = m.group(1) or (re.findall(r"\bcd\s+[\"']?([^\s\"';&|]+)", cmd[:g]) or [cwd])[-1]
+        if re.search(r"(?:^|/)skyrim-argonia/?$", at) or at in (".", ""):
+            return True
+    return False
+
+
+def reason(cmd, cwd=""):
     """Why a command is refused, or ''."""
+    if pulls_main(cmd, cwd):
+        return PULL_WHY
     if any(re.search(p, cmd, re.M) for p in SWEEPS):
         return SWEEP_WHY
     for pat, why in RULES:
@@ -76,10 +98,11 @@ def reason(cmd):
 
 def main():
     try:
-        cmd = (json.load(sys.stdin).get("tool_input") or {}).get("command") or ""
+        call = json.load(sys.stdin)
+        cmd, cwd = (call.get("tool_input") or {}).get("command") or "", call.get("cwd") or ""
     except ValueError:
         return 0
-    why = reason(cmd)
+    why = reason(cmd, cwd)
     if why:
         print("shell_guard: " + why, file=sys.stderr)
         return 2

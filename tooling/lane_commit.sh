@@ -114,6 +114,8 @@ done
 [ -n "$landed" ] || die "push still refused after retries; commit $new kept locally"
 
 git fetch -q origin
+# the main tree's head and files move under the leveller's own lock (tooling/level_main.py), never beside it
+exec 9>>"$(git rev-parse --path-format=absolute --git-common-dir)/argonia-level.lock"; flock 9
 branch=$(git symbolic-ref -q HEAD || true)
 if [ "$branch" = "refs/heads/main" ] && [ "$(git rev-parse HEAD)" = "$new" ] && git diff --cached --quiet; then
   # two-way merge keeps local edits; it refuses (changing nothing) if one collides with upstream changes
@@ -136,6 +138,7 @@ else
   echo "local HEAD left as is (not main at the new commit, or staged changes exist); it is diverged from origin/main."
   echo "do NOT run: git pull / git stash / git reset --hard / git checkout -- <paths>"
 fi
+exec 9>&-
 echo "main on origin is at $landed"
 level_after
 # a commit of a world rebuild's tracked outputs starts the shared test (the rebuild leaves it to this commit)

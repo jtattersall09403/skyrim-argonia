@@ -56,24 +56,27 @@ def test_internal_clean_then_broken():
     c = ctx()
     c["danger"]["a"]["disposition_id"] = "hostile"
     c["gives"]["a"].append({"seq": 1, "give_kind_id": "combat-foes", "detail": "x", "_ev": "g:2"})
-    c["places"]["b"]["population"] = 3
+    c["places"]["b"]["population"] = 0
     got, R = causes(c, "internal")
     assert "a hostile or abandoned place offers a service" in got
-    assert "population outside its settlement tier" in got
-    assert "population out of order with its peers" in got
     assert all(f.evidence for f in R.items)
     c = ctx()
     c["gives"]["a"].append({"seq": 1, "give_kind_id": "combat-boss", "detail": "x", "_ev": "g:2"})
     assert "a friendly place gives a fight inside it" in causes(c, "internal")[0]
 
 
-def test_peers_compare_true_settlements_only():
-    c = ctx()
-    c["places"]["o"] = place("o", "Outpost", sym="s.outpost", pop=12, kind="fort")
-    c["places"]["k"] = place("k", "Camp", sym="s.camp", pop=10, kind="tribal-camp")
-    assert causes(c, "internal")[0] == set()  # an outpost or a camp outnumbering a village is no fault
-    c["places"]["b"]["population"] = 3  # a town below a village is
-    assert "population out of order with its peers" in causes(c, "internal")[0]
+def test_a_records_number_of_people_and_radius_bind_nobody():
+    """Owner, 2026-12-23: "the number of people and the radius are completely arbitrary and shouldn't be taken as
+    requirements": no figure of either, on a record alone or beside a draft, is a fault."""
+    d = {"place": {"draft": {"plan": {}}}, "rel": "newworld/places/a/place.json", "people": 4, "spaces": [],
+         "spots": set(), "check": {"results": {}}, "check_newer": True}
+    for pop, radius in ((1, 5.0), (500, 5000.0)):
+        c = ctx(drafts={"a": d})
+        before = causes(ctx(drafts={"a": d}), "draft")[0]
+        for p in c["places"].values():
+            p.update(population=pop, footprint_radius_m=radius)
+        assert causes(c, "internal")[0] == set() and causes(c, "atlas")[0] == set()
+        assert causes(c, "draft")[0] == before
 
 
 def test_a_second_store_needs_a_fight_that_rewards_it():
@@ -131,7 +134,7 @@ def test_atlas_against_record():
     c["places"]["b"]["footprint_radius_m"] = 500.0
     got, R = causes(c, "atlas")
     assert {"the record's region differs from its cell's",
-            "a town or city on no road or travel route", "the footprint is too big for its tier"} <= got
+            "a town or city on no road or travel route"} <= got
     assert {f.place for f in R.items if f.cause.startswith("a town or city")} == {"b"}  # a village needs no road
 
 
@@ -188,23 +191,11 @@ def test_drafts():
     bad["check_newer"] = False
     got, _ = causes(ctx(drafts={"a": bad}), "draft")
     assert {"the plan misses a gives row", "a plan line delivered by nothing", "a major structure without a verdict",
-            "the draft's people differ from the population", "a Nordic piece in the draft",
+            "a Nordic piece in the draft",
             "the built check is stale against the draft"} <= got
     nop = copy.deepcopy(d)
     nop["place"]["draft"] = {}
     assert "a draft with no plan" in causes(ctx(drafts={"a": nop}), "draft")[0]
-
-
-def test_population_counts_the_quest_people_placed_there(monkeypatch):
-    from tools.places import populations as PP
-    d = {"place": {"draft": {"plan": {}}}, "rel": "newworld/places/a/place.json", "people": 4, "spaces": [],
-         "spots": set(), "check": {"results": {}}, "check_newer": True}
-    c = ctx(drafts={"a": d})
-    c["places"]["a"]["population"] = 6
-    monkeypatch.setattr(PP, "measure", lambda pid, rec=None: PP.Measure(pid, None, 4, 2, 1, 3.0))
-    assert "the draft's people differ from the population" not in causes(c, "draft")[0]
-    monkeypatch.setattr(PP, "measure", lambda pid, rec=None: PP.Measure(pid, None, 4, 0, 1, 3.0))
-    assert "the draft's people differ from the population" in causes(c, "draft")[0]
 
 
 def test_generated():
@@ -225,7 +216,7 @@ def test_a_finding_fails_the_run(monkeypatch, capsys):
     monkeypatch.setattr(C, "load", lambda: ctx())
     assert C.main(["--family", "internal"]) == 0
     broken = ctx()
-    broken["places"]["b"]["population"] = 5
+    broken["places"]["b"]["population"] = 0
     monkeypatch.setattr(C, "load", lambda: broken)
     assert C.main(["--family", "internal"]) == 1
     assert not hasattr(C, "BASELINE")
@@ -278,14 +269,6 @@ def test_a_retired_name_fails_outside_its_allowed_sense_and_owed_paths_shrink(tm
         ("a retired name in a live file", "story/design/c.md:1"),
         ("an owed path with no retired name left", "story/design/retired-names.json")]
     assert [x.evidence.split(" ")[0] for x in R.owed] == ["plugin/q.yaml:1"]
-
-
-def test_a_record_over_skyrims_ceiling_for_its_kind_fails():
-    c = ctx()
-    c["places"]["a"]["population"] = 11  # a village: Skyrim's villages hold at most 10
-    TIERS_WIDE = dict(TIERS, village=dict(TIERS["village"], population_hi=30))
-    c["tiers"] = TIERS_WIDE
-    assert "population over Skyrim's ceiling for its kind" in causes(c, "internal")[0]
 
 
 def test_the_lane_cut_of_the_names_check_reads_only_the_changed_files():

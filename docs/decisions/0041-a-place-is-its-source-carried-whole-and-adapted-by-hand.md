@@ -3,8 +3,9 @@
 Date: 2026-11-21 (#80, #82); 2026-12-14 (owner, chat); 2026-12-23 (owner, #131). Status: accepted, as the exception.
 
 Places are built custom from kits ([0043](0043-a-place-may-be-built-whole-by-the-owners-city-kit.md)). This method is
-used only for a place the owner allows it for: Nenria (the Ayleid ruin) and Urvyn Farm (owner, #131, 2026-12-23: "You
-can use/adapt the source place method for the ayleid ruin and the farm in this slice"). Places already drafted by it
+used only for a place the owner allows it for. For Nenria (the Ayleid ruin) and Urvyn Farm he allows either way, and
+the lead decides when each is reached (owner, chat, 2026-12-23: "I'm open to them being custom built too if that
+approach works well. When we get to them, make an informed decision for me"). Places already drafted by it
 stand as they are and are changed narrowly.
 
 ## Context

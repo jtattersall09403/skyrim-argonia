@@ -185,7 +185,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
 ## 6. Records to what is built
 
 Read the kit's own list of differences (its site docs) and our records of each place; where they disagree, the
-record changes to what is built and says so where the record is (`docs/design/consistency.md`). A pin moves only to
+record changes to what is built and says so where the record is (`docs/design/consistency.md`). Its number of people
+and its radius were only estimates: a kit is never made larger, smaller or fuller to meet them; both are rewritten
+from the built place (`place-check`, step 3). A pin moves only to
 stand on what is built, by its measured distance, with its reason.
 
 ## 7. What the kit built for its services

@@ -73,3 +73,20 @@ def test_a_sweep_of_the_shared_scratchpad_is_refused(cmd):
     "rm /tmp/claude-1000/s/690317789151/scratchpad/my-notes.txt", "rm -rf ~/.argonia/scratch/lane-proc"])
 def test_a_named_file_in_the_scratchpad_or_a_lanes_own_scratch_may_go(cmd):
     assert run(cmd)[0] == 0
+
+
+@pytest.mark.parametrize("cmd,cwd,refused", [
+    ("git pull --ff-only", "/home/ubuntu/skyrim-argonia", True),
+    ("cd /home/ubuntu/skyrim-argonia && git pull --ff-only 2>&1 | tail -3", "/home/ubuntu/x", True),
+    ("git -C /home/ubuntu/skyrim-argonia pull", "/home/ubuntu/x", True),
+    ("git pull --rebase", "/home/ubuntu/skyrim-argonia/.claude/worktrees/agent-a1", False),
+    ("cd /home/ubuntu/skyrim-argonia/.claude/worktrees/agent-a1 && git pull --rebase", "/home/ubuntu/skyrim-argonia", False),
+    ("git -C ~/codex-kit pull", "/home/ubuntu/skyrim-argonia", False),
+    ("cd ~/codex-kit && git pull", "/home/ubuntu/skyrim-argonia", False)])
+def test_the_main_tree_is_never_pulled(cmd, cwd, refused):
+    """2026-12-23: the lead's pull and a landing's leveller moved the main tree at once: git said its branch moved under
+    it and named the landing's files as local changes. The leveller, under its lock, is the one mover."""
+    p = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "shell_guard.py")],
+                       input=json.dumps({"tool_input": {"command": cmd}, "cwd": cwd}), capture_output=True, text=True)
+    assert (p.returncode == 2) is refused, p.stderr
+    assert not refused or "tooling/level_main.sh" in p.stderr

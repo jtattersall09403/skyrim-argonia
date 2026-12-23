@@ -10,13 +10,6 @@ def test_rule_for_kinds():
     assert P.rule_for("imperial-ruin", None, "abandoned") is None
 
 
-def test_record_fault_over_ceiling_only():
-    r = P.RULES["village"]
-    assert P.record_fault({"name": "X", "population": 10, "rule": r}) is None
-    f = P.record_fault({"name": "X", "population": 12, "rule": r})
-    assert "12 people" in f and "ceiling of 10" in f
-
-
 def test_outdoor_share_by_day():
     row = {"routine": [{"start": 0, "hours": 8, "at": {"space": "hut"}}, {"start": 8, "hours": 6, "at": {"space": "exterior"}},
                        {"start": 14, "hours": 10, "at": {"space": "hut"}}]}

@@ -34,7 +34,8 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    design's call on who runs it is recorded and each thing it shows is there; a failure goes to `place-design` for
    the call, `place-research` for the influences, `place-people` for members, `talk-write` for lines), and the
    banners by `python -m tools.places owners <place_id>` (`place-interiors`).
-3. Correct the record's radius to what was built: `place.json` `radius_m` into the research record's
+3. Rewrite the record to what was built, its number of people first (`python -m tools.places demographics recount
+   <place_id>`), then its radius: `place.json` `radius_m` into the research record's
    `footprint_radius_m`, then `python3 -m tools.newworld.refresh`: the tables, the story digest and the story explorer, in order; it says
    what changed (commit it by path); the story explorer and the Atlas are republished by the lead after the landing, never here.
 4. Build and check more than one place, or every place after a change of code, in one pass:

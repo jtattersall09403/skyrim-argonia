@@ -890,103 +890,17 @@ def patrol(beats_: list, k: int, on=None) -> list[list[float]]:
     return []
 
 
-def fill_homes(place_id: str, folk: list[dict], homes: dict[str, list[str]], population: int | None,
-               keep_free=frozenset()) -> list[str]:
-    """Residents fill the homes' free beds before the open beds (place-build, "Beds decide the people"), until the
-    place holds the record's `population`: each joins the family of the home whose bed they take (its first sleeper
-    heads it, the second is the partner, the rest their kin), and spends the day in the town as its residents do.
-    `homes`: {home space: a bed ref per sleeper} (stages.home_beds). Returns the ids added."""
-    from tools.places.draft import io
-    want = int(population or 0)
-    used: dict[tuple, int] = {}
-    for p in folk:
-        b = p.get("bed") or {}
-        used[(b.get("space"), b.get("ref"))] = used.get((b.get("space"), b.get("ref")), 0) + 1
-    town = next((p["work"] for p in folk if p.get("role") == "resident" and (p.get("work") or {}).get("pos")), None) \
-        or {"space": "exterior", "radius": 1024}
-    taken = {p.get("name") for p in folk}
-    ids = {p["id"] for p in folk}
-    members = {}
-    for p in folk:
-        hh = (p.get("household") or {}).get("id")
-        if hh:
-            members[hh] = members.get(hh, 0) + 1
-    crime = f"{place_id}.crime"
-    n = sum(1 for p in folk if p.get("role") == "resident")
-    added: list[str] = []
-    for sid in sorted(homes):
-        for ref in homes[sid]:
-            if len(folk) >= want:
-                return added
-            if ref in keep_free or used.get((sid, ref), 0) >= homes[sid].count(ref):
-                continue
-            used[(sid, ref)] = used.get((sid, ref), 0) + 1
-            pid = io.mint(place_id, "person", "resident", str(n))
-            while pid in ids:
-                n += 1
-                pid = io.mint(place_id, "person", "resident", str(n))
-            n += 1
-            ids.add(pid)
-            hh = f"{place_id}.household.{sid}"
-            k = members.get(hh, 0)
-            members[hh] = k + 1
-            bed = {"space": sid, "ref": ref, "radius": 128}
-            folk.append({"id": pid, "name": placeholder_name(pid, taken),
-                         "household": {"id": hh, "relation": ("head", "partner")[k] if k < 2 else "kin"},
-                         "base_from": None, "role": "resident", "home": sid, "bed": bed, "work": dict(town),
-                         "services": [], "faction_ranks": [{"faction": crime, "rank": 0},
-                                                           {"faction": f"{place_id}.town", "rank": 0}],
-                         "routine": routine("resident", bed, dict(town), {"space": sid, "radius": 1024}, dict(town))})
-            added.append(pid)
-    return added
-
-
-def fill_to_record(place_id: str, folk: list[dict], ext: list[dict], bases: dict, population: int | None,
-                   guards: int | None = None, keep_free=frozenset(), keep=frozenset(),
-                   centre: list[float] | None = None) -> tuple[list[str], list[str], int]:
-    """A draft holds all its people (owner, #80, 2026-11-19). `guards` (`draft.guards`, a count) is how many of the
-    drafted guards the place keeps (a camp held by a gang-master keeps none): the rest are taken out, last first.
-    Residents then sleep in the open beds left (a camp's tents and bedrolls, beds standing outdoors), one to a bed,
-    until the place holds the record's `population`; a bed in `keep_free` (the free bed the record promises, the
-    inn's rented bed) stays unowned. Returns (removed ids, added ids, people still short of a bed)."""
-    from tools.places.draft import interiors, io
-    removed: list[str] = []
-    if guards is not None:
-        for p in [p for p in folk if p.get("role") == "guard"][max(0, guards):]:
-            folk.remove(p)
-            removed.append(p["id"])
-    want = int(population or 0)
-    if population is not None:   # a record that holds fewer people: residents go, the last first, the cast never
-        for p in [p for p in folk if p.get("role") == "resident" and p["id"] not in keep][::-1]:
-            if len(folk) <= want:
-                break
-            folk.remove(p)
-            removed.append(p["id"])
-    owned = {(p.get("bed") or {}).get("ref") for p in folk}
-    beds = sorted((r for r in ext if r.get("kind") == "furniture" and interiors.is_bed(bases.get(r.get("base")) or {})
-                   and r["id"] not in owned and r["id"] not in keep_free), key=lambda r: r["id"])
-    # the middle of the town where residents spend the day: the place's centre, else a link to the first open bed (a
-    # moved bed takes the spot with it; never a copy of its position, which a move would leave behind)
-    town = ({"space": "exterior", "pos": [round(centre[0], 1), round(centre[1], 1)], "radius": 1024} if centre
-            else {"space": "exterior", "ref": beds[0]["id"], "radius": 1024} if beds else {"space": "exterior", "radius": 1024})
-    taken = {p.get("name") for p in folk}
-    n = sum(1 for p in folk if p.get("role") == "resident")
-    ids = {p["id"] for p in folk}
-    added: list[str] = []
-    crime = f"{place_id}.crime"
-    while len(folk) < want and beds:
-        pid = io.mint(place_id, "person", "resident", str(n))
-        n += 1
-        if pid in ids:
-            continue
-        bed = beds.pop(0)
-        at = {"space": "exterior", "ref": bed["id"], "radius": 128}
-        folk.append({"id": pid, "name": placeholder_name(pid, taken), "base_from": None, "role": "resident",
-                     "home": "exterior", "bed": at, "work": town, "services": [],
-                     "faction_ranks": [{"faction": crime, "rank": 0}, {"faction": f"{place_id}.town", "rank": 0}],
-                     "routine": routine("resident", at, town, guard_eat(at), town)})
-        added.append(pid)
-    return removed, added, max(0, want - len(folk))
+def keep_guards(folk: list[dict], guards: int | None) -> list[str]:
+    """`guards` (`draft.guards`, a count) is how many of the drafted guards the place keeps (a camp held by a
+    gang-master keeps none): the rest are taken out, last first. Nobody is ever added to, or taken from, a place's
+    people to reach its record's number: that is an estimate the designed cast replaces (owner, 2026-12-23).
+    Returns the removed ids."""
+    if guards is None:
+        return []
+    gone = [p for p in folk if p.get("role") == "guard"][max(0, guards):]
+    for p in gone:
+        folk.remove(p)
+    return [p["id"] for p in gone]
 
 
 # ---- A day of one's own (town-life.md rules 31 and 32) -------------------------------------------------------------

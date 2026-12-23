@@ -90,11 +90,10 @@ give `facing_deg`, 0 north, clockwise), `shore-access`, `island`, `rise` (stands
 `seabed` (on the floor under the water). Settlements need a `flat-pad` of their footprint; caves, mines and dungeon
 ruins with an entrance into the ground need `entrance-in-slope`; places on the water need `shore-access`.
 
-Population (people living there in 4E 201, at Skyrim's scale: Solitude has about 70 named residents): the
-researched estimate, inside the tier's range in `settlement_tier` (a seat up to a quarter over), and in order with
-its peers among the true settlements: metropolises above large cities above small cities above towns above
-villages (an outpost, a camp or a minor place is held only to its own tier's range); 0 for a ruin or wild place. It is never a source's people count: a draft fills its people to the
-record, and a small source is topped up.
+Population (people living there in 4E 201, at Skyrim's scale: Solitude has about 70 named residents): an
+early estimate, as `footprint_radius_m` is; 0 for a ruin or wild place. Neither binds anybody and no check holds either
+to a range: the place as designed and built sets both, and the record is then rewritten to it (`python -m tools.places
+demographics recount <place>` for the people, `place-check` step 3 for the radius).
 
 Demographics (who the population are, by the ten playable races: `ArgonianRace`, `DarkElfRace`, `ImperialRace`,
 `KhajiitRace`, `WoodElfRace`, `HighElfRace`, `BretonRace`, `RedguardRace`, `NordRace`, `OrcRace`): counts that sum to the

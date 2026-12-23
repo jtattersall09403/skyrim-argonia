@@ -24,8 +24,9 @@ can serve them, `place-people` casts to them.
 - migration, bondage and prison history (Thorn's coffles, Blackrose's convicts and their heirs);
 - the Hist: a deep Hist settlement and a port city of the same size have different people.
 
-How many people a place has is its record's population (decision 0040; `tools/places/populations.py`, measured from
-Skyrim's places by kind). Demographics only say who they are.
+How many people a place has is its designed cast, under the ceiling of its kind (`tools/places/populations.py`, measured
+from Skyrim's places); the record's number is an early estimate until `demographics recount` rewrites it to the cast.
+Demographics only say who they are.
 
 ## 82. The community priors
 

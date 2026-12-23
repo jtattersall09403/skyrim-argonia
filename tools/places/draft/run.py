@@ -1329,13 +1329,7 @@ def draft_people(place_id, rec, gives, src, bases, our, spaces, clusters, fit, o
                                                                           {"faction": f"{place_id}.town", "rank": 0}],
                          "routine": people.routine("resident", bed_at, town, {"space": sid, "radius": 1024}, town)})
             n += 1
-    # then the open beds, until the place holds the record's population (and the guards draft.guards keeps)
-    keep_free = set(dec.get("free_beds") or []) | {rent_bed}
-    _, filled, _ = people.fill_to_record(place_id, folk, our, bases, rec.get("population"), dec.get("guards"),
-                                         keep_free, centre=town["pos"])
-    for p in folk:
-        if p["id"] in filled:
-            p["base_from"] = pick_base("resident")
+    people.keep_guards(folk, dec.get("guards"))
     people.rebase(folk, src.npcs, pool, pool_npcs, who)   # each person on a base of their identity's sex and race
     # the source's own actors: stand-ins for ours, or left to the town rule
     base_users: dict[str, list[str]] = {}

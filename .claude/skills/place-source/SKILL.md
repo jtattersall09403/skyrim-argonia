@@ -15,7 +15,9 @@ source place, and finding, judging and pinning the source (carried whole, or pla
 
 Every place is **built custom from kits** (`/home/ubuntu/codex-city-kit-builder`, its `kits/`) and taken in by
 `place-kit-intake`. A **source place** carried whole and adapted (this skill, then `place-site` onward) is used only
-for a place the owner allows it for by name; Nenria and Urvyn Farm are allowed.
+for a place the owner allows it for by name. For Nenria and Urvyn Farm he allows either: when the place is reached the
+lead decides, from what the kits have proven they build well by then and the best source candidate's grades (sections 1
+to 8 run far enough to grade one).
 
 1. Read whether he allows it: the place's `rulings.jsonl` (`python -m tools.places rulings <place>`), the phase file
    and `tooling/rulings_recall.py "<place> source place"`. Allowed: do sections 1 to 8, passing over any candidate

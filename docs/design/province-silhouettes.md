@@ -164,7 +164,7 @@ kits`.
 | White Ayleid stone | Ayleid white stone (new) | 9 | an amphitheatre, a sunken court, broken colonnades, joined to the pieces we have |
 | Under the ground and the sea | Drowned Xanmeer 8, Kothringi Deep 8, Imperial Workings 20, Wild Deep 23, Spore Tree 1 | 60 | as planned; the Fire-Vein set for Percar Scar and Ashfall Cut |
 
-Nenria and Urvyn Farm are made from a source place, as the owner allows. A place counts once for each kit it uses.
+Nenria and Urvyn Farm are custom built or made from a source place, decided when each is reached. A place counts once for each kit it uses.
 
 **In what order**: the kit that makes the most places different comes first. That is stilt and reed with its sets, then
 woven reed and wreck timber, then the fort and ruin sets, then canopy and floating, then the stone kits.

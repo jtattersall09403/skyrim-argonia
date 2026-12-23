@@ -75,7 +75,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 
 | Step | What | Skill |
 |---|---|---|
-| 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's); its number of people an early estimate the designed cast replaces | `place-research` |
+| 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's); its number of people and its radius early estimates the built place replaces | `place-research` |
 | 2 | Read the record as the brief, with the place's lore dossier and UESP page; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
 | 2a | A kit-built place: the kit rebuilt and checked against its counts, its models, bases and refs taken in, its ground patched, its doors paired with its interiors, its lamps lit, its walking mesh made and finished, its records matched to what is built, the table of what it built for its services and its signs (in place of 2b, 3 and 4) | `place-kit-intake` |
 | 2b | How the place is made: custom from kits (its brief and silhouette written, then 2a), or a source the owner allows. A carried place: find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |

@@ -63,14 +63,12 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    every structure it names is one its kit builds, or is in the sources or named in the `source` note as added, from which mod's pieces; it
    agrees with the record's `siting` and with the ground: a water word (river, creek, lake, sea, docks, boats,
    fishing) names water the ground has within a few hundred metres of the place, and the `siting` names the water
-   nearest it. A Hist pool is always a pool of Hist sap, never of water. The population is an early estimate, replaced by
-   the designed cast when the place is drafted (`place-design`, The cast); estimate it from what Skyrim puts in a
-   place of the same kind: the top of the kind's usual range in `tools/places/populations.py` (RULES; the measure is
-   docs/research/skyrim/people-in-places.md section 2), more only where a quest, a story or a service needs it and
-   never above the kind's ceiling (`python -m tools.places populations` lists every record over its range). Settle
-   the kind first: a place the lore makes a port or a city of note is a small city, not a town. It sits inside the
-   tier's range and, for a village or larger, in order with its peers (FORMAT.md, Population), and every sentence
-   that counts or lists the people says the same number. A source holds a structure when its placed pieces or interiors show it, not
+   nearest it. A Hist pool is always a pool of Hist sap, never of water. The population and the
+   footprint radius are early estimates that bind nobody: the place as designed and built sets both, and the record is
+   then rewritten to it (`place-design`, The cast; `place-check`). Estimate the people from what Skyrim puts in a
+   place of the same kind (`tools/places/populations.py`, RULES), spend no time on either figure, and leave both out
+   of the prose. Settle the kind with care, since the design does rest on it: a place the lore makes a port or a city
+   of note is a small city, not a town. A source holds a structure when its placed pieces or interiors show it, not
    when its style tags suggest it, and the `source` note says so as a plain sentence naming the source and the
    evidence ("Bonestrewn Grove, from King of the Murkmire, has cypress walkways on posts and two hide tents"),
    never a command or an id. A summary, note or give never butts a noun against a noun with the joining word left out, with any verb ("the temple people pray at", "built around a Hist its people say is asleep": lint B25): choose the form the sentence needs and vary it from place to place: the doer leads ("Cats climb that tree"); the fact on the noun ("a sleeping Hist", "sacred ground"); who says it leads ("According to the people who live there, the Hist around which the town is built is asleep"); a passive where the doer does not matter ("ground that is left untouched"); two sentences for two facts; who says it as the verb ("Each crew swears by its ship's figurehead"); a full relative with "that", "which", "where" or "through which", sparingly. "That" every time is one way, not the way. The `source` note is a first-idea build plan. For a place custom from kits it says "built custom from the
@@ -159,7 +157,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    `python3 -m tools.newworld.place_designs check` (every place designed, no two outlines alike),
    `python3 -m tools.newworld.stylesdb check` (every place resolves to a building style, every town-like look
    agrees with its style, no other source file stores a style's columns) and
-   `python3 -m tools.newworld.record_check` (the consistency checker's place rules: population against its tier and, for villages and up, its peers, water words and siting against the
+   `python3 -m tools.newworld.record_check` (the consistency checker's place rules: water words and siting against the
    ground, Hist pools as sap, and the gives against the disposition: no fight against people at a friendly lived
    place, no service at a hostile or abandoned one, a second loot store only as a fight's reward, a trade only
    with people, an ore vein only with a mine) show 0 problems. `python3 -m pytest -q tools/tests/test_places_demographics.py` passes: every region's

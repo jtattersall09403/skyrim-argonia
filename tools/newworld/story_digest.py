@@ -755,7 +755,8 @@ def place_section(W: World, pid: str) -> list[str]:
                  + (f"{plural(pop, 'person lives', 'people live')} there." if pop else "nobody lives there." if pop == 0
                     else f"how many live there {SILENT}."))
     built = ("It is drafted: its place files are in newworld/places/" + pid + "." if pid in W.drafted
-             else "It is not built yet.")
+             else "It is not built yet: its size and number of people here are early estimates, set by the place as it is "
+                  "designed and built.")
     facts.append(built)
     L += [head, "", " ".join(facts) + cite(f"place:{pid}"), ""]
     L += [quote(W, n, ("overview", "present", "people", "history"), f"place_note:{pid}"), ""]

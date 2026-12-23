@@ -1,4 +1,4 @@
-"""Place records keep their researched population (decision 0040); record_check is the consistency checker's
+"""The database never replaces a record's number of people with a source's (decision 0040); record_check is the consistency checker's
 internal and ground families, never a second set of rules."""
 import glob
 import json

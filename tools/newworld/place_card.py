@@ -51,7 +51,9 @@ def card(place: dict, danger: dict, gives: list[dict], notes: list[dict], source
            f"{place['cell_x']},{place['cell_y']}",
            f"bands: place {place.get('danger_band_id')}, strength {d.get('strength_band_id')}, way in "
            f"{d.get('reach_band_id')}, reward {d.get('reward_band_id')}; {d.get('disposition_id')}; held by "
-           f"{place.get('held_by')}; {place.get('population')} people; {place.get('siting')}",
+           f"{place.get('held_by')}; {place.get('siting')}",
+           f"size, estimates the place as built replaces, never a requirement: {place.get('population')} people, radius "
+           f"{place.get('footprint_radius_m')} m",
            place.get("summary", "")]
     for g in gives:
         out.append(f"  gives: {g['give_kind_id']} x{g.get('count')}: {g.get('detail')}")

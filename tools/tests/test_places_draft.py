@@ -329,27 +329,14 @@ def test_a_thing_added_on_another_is_seated_on_it():
     assert pot["seat"]["mode"] == "ground"
 
 
-def test_fill_to_record_takes_guards_out_and_fills_the_open_beds():
-    """A draft holds all its people (owner, #80): draft.guards takes guards out, residents take the open beds to
-    the record's population, and the free bed stays unowned."""
+def test_no_stage_fills_or_cuts_a_place_to_its_records_number():
+    """Owner, 2026-12-23: a record's number of people is an estimate, never a requirement: draft.guards takes guards
+    out, and nothing adds or removes anybody to reach the number."""
     from tools.places.draft import people as P
-    bases = {"B": {"edid": "BedrollGround"}, "T": {"edid": "Tent"}}
-    ext = [{"id": f"b{i}", "kind": "furniture", "base": "B", "pos": [i * 100.0, 0.0, 0.0]} for i in range(5)]
-    ext.append({"id": "t", "kind": "static", "base": "T", "pos": [0.0, 0.0, 0.0]})
-    folk = [{"id": "g0", "role": "guard", "name": "A", "bed": {"space": "exterior", "ref": "b0"}},
-            {"id": "g1", "role": "guard", "name": "B", "bed": {"space": "exterior", "ref": "b1"}},
-            {"id": "m", "role": "merchant", "name": "C", "bed": {"space": "exterior", "ref": "b2"}}]
-    gone, added, short = P.fill_to_record("fx", folk, ext, bases, 6, guards=0, keep_free={"b4"})
-    assert gone == ["g0", "g1"] and not any(p["role"] == "guard" for p in folk)
-    beds = {p["bed"]["ref"] for p in folk}
-    assert len(added) == 3 and "b4" not in beds and {"b0", "b1", "b3"} <= beds
-    assert short == 2 and all(p["routine"] for p in folk if p["id"] in added)
-    # with no centre, the town spot is a link to a bed, never a copy of its position (a moved bed takes it along)
-    assert all(p["work"].get("ref") == "b0" and "pos" not in p["work"] for p in folk if p["id"] in added), [p.get("work") for p in folk]
-    # the record now holds fewer: residents go, last first, never the cast
-    cast = added[0]
-    gone, _, _ = P.fill_to_record("fx", folk, ext, bases, 2, keep_free={"b4"}, keep={cast})
-    assert len(folk) == 2 and cast in {p["id"] for p in folk} and "m" not in gone
+    folk = [{"id": "g0", "role": "guard"}, {"id": "g1", "role": "guard"}, {"id": "m", "role": "merchant"}]
+    assert P.keep_guards(folk, None) == [] and len(folk) == 3
+    assert P.keep_guards(folk, 1) == ["g1"] and [p["id"] for p in folk] == ["g0", "m"]
+    assert not hasattr(P, "fill_to_record") and not hasattr(P, "fill_homes")
 
 
 def test_a_copied_rooms_own_door_survives_the_nordic_and_swap_passes(tmp_path, monkeypatch):

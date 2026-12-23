@@ -9,9 +9,8 @@ the generated pages (story digest, story explorer, Atlas). Reports every inconsi
 grouped by cause. Edits nothing.
 
 Check families, each a function of one context dict so the tests feed it a small broken fixture:
-  internal   a place record against itself. A settlement's population sits inside its symbol's tier range (a seat
-             up to 25% over); the true settlements keep their order (no village outnumbers a town, no town a small
-             city, and so up), while an outpost, a camp or a minor place is held only to its own range. A friendly
+  internal   a place record against itself. Its number of people and its footprint radius are
+             early estimates that bind nobody (owner, 2026-12-23): no rule holds either to a range. A friendly
              lived place gives no fight inside it; a hostile or abandoned place no service; a second loot store
              stands only as the reward of a fight the record gives; a trade needs people; an ore vein a mine;
              held_by, the people note's number and the words agree with the population and disposition.
@@ -20,7 +19,7 @@ Check families, each a function of one context dict so the tests feed it a small
              record that names a Hist pool and never says sap
   source     the source note against the allocated source (place_source rank 0); main-quest sources judged;
              a shared source's notes say how each adaptation differs
-  atlas      tier, footprint and region against the record (the region is derived from its cell at build: the rule
+  atlas      tier and region against the record (the region is derived from its cell at build: the rule
              guards that derivation's freshness); a town or city (by its tier or kind) is on a road or on a travel
              route. A record's region, culture and symbol are foreign keys the database build enforces, and the map
              page is generated from the records (its freshness is the generated family's), so neither is checked here
@@ -30,7 +29,7 @@ Check families, each a function of one context dict so the tests feed it a small
              place's spots are made when it is drafted.
              The main quest is the fixed side: the record is reported as wrong, never the quest.
   draft      a drafted place: draft.plan has a delivered row per gives row and look line and a verdict per structure;
-             people against population; the built check (nordic, seat, primitives) green and newer than the draft
+             its people against the ceiling of its kind; the built check (nordic, seat, primitives) green and newer than the draft
   generated  the story digest, the story explorer and the Atlas current with their sources
   names      no live file uses a retired faction, order, house, company or office name outside its allowed sense
              (story/design/retired-names.json: the names, their allowed senses, the exempt history and the owed paths)
@@ -308,23 +307,10 @@ def check_internal(ctx, R: Report, only=None):
         G = ctx["gives"].get(pid, [])
         kinds = collections.Counter(g["give_kind_id"] for g in G)
         T = texts(ctx, pid)
-        t, seat = tier_of(ctx, p)
-        if t:
-            hi = t["population_hi"] * (1.25 if seat else 1)
-            if not t["population_lo"] <= pop <= hi:
-                R.add("internal", "population outside its settlement tier", pid,
-                      f"{p['name']} is drawn as {t['id']} ({t['population_lo']}-{t['population_hi']}) with population {pop}",
-                      f"{ev}; settlement_tier {t['id']}")
-        else:
-            if pop > 0 and p.get("status") in DEAD:
-                R.add("internal", "a dead place with people", pid, f"status {p['status']} but population {pop}", ev)
-            if pop == 0 and p.get("status") == "inhabited":
-                R.add("internal", "an inhabited place with nobody", pid, "status inhabited, population 0", ev)
-        from tools.places import populations as PP
-        sk = PP.record_fault(dict(p, rule=PP.rule_for(p.get("place_kind_id"), t["id"] if t else None, disp)))
-        if sk:
-            R.add("internal", "population over Skyrim's ceiling for its kind", pid, sk,
-                  f"{ev}; tools/places/populations.py RULES")
+        if pop > 0 and p.get("status") in DEAD:
+            R.add("internal", "a dead place with people", pid, f"status {p['status']} but population {pop}", ev)
+        if pop == 0 and p.get("status") == "inhabited":
+            R.add("internal", "an inhabited place with nobody", pid, "status inhabited, population 0", ev)
         if disp == "friendly" and p.get("place_kind_id") in LIVED_IN:
             bad = [g for g in G if g["give_kind_id"] in ("combat-boss", "combat-foes")]
             for g in bad:
@@ -337,7 +323,7 @@ def check_internal(ctx, R: Report, only=None):
                           f"{disp} place gives {g['give_kind_id']}", g["_ev"])
         if disp == "abandoned" and pop > 0:
             R.add("internal", "a dead place with people", pid, f"disposition abandoned, population {pop}", dg.get("_ev", ev))
-        if pop <= 1:
+        if pop == 0:
             for g in G:
                 if g["give_kind_id"].startswith("trader") or g["give_kind_id"] == "inn-room":
                     R.add("internal", "trade with no people to keep it", pid,
@@ -355,7 +341,7 @@ def check_internal(ctx, R: Report, only=None):
         if p.get("status") == "inhabited" and pop > 0 and disp == "friendly" and re.search(
                 r"\b(abandoned|deserted|uninhabited|nobody lives|no one lives)\b", T["summary"][0] + " " + look[0], re.I):
             R.add("internal", "the words say empty where people live", pid, "summary or look says abandoned/empty", look[1] or ev)
-        if pop <= 3:
+        if pop <= 3 and pid in ctx["drafts"]:      # a cast people: an undrafted record's number is an estimate
             for a in ("look", "present"):
                 s, e = T.get(a, ("", ""))
                 if re.search(r"\b(busy|bustling|crowded|thronged|packed|teeming)\b", s, re.I):
@@ -372,20 +358,6 @@ def check_internal(ctx, R: Report, only=None):
         if disp == "hostile" and re.search(r"\b(welcom\w*|friendly|hospitable)\b", T.get("present", ("", ""))[0], re.I):
             R.add("internal", "the words say welcoming where the place is hostile", pid, "present says welcoming",
                   T["present"][1])
-    # peers: among the true settlements, every place of a higher tier has more people than every one below it
-    by: dict = collections.defaultdict(list)
-    for pid, p in P.items():
-        t, _ = tier_of(ctx, p)
-        if t and p.get("status") == "inhabited" and t["id"] in SETTLEMENT_TIERS:
-            by[t["id"]].append(((p.get("population") or 0), pid))
-    present = [t for t in SETTLEMENT_TIERS if by[t]]
-    for lo, up in zip(present, present[1:]):
-        for n, pid in by[up]:
-            above = [q for m, q in by[lo] if m > n]
-            if above and (not only or pid == only):
-                R.add("internal", "population out of order with its peers", pid,
-                      f"{up} {P[pid]['name']} ({n}) has fewer people than {lo} {', '.join(P[q]['name'] for q in above[:3])}",
-                      ctx["place_ev"].get(pid, "place"))
 
 
 # ---------------------------------------------------------------- 2 ground
@@ -561,10 +533,6 @@ def check_atlas(ctx, R: Report, only=None):
             R.add("atlas", "the record's region differs from its cell's", pid,
                   f"record {p.get('region_id')}, cell {p.get('cell_x')},{p.get('cell_y')} in {cr}", f"{ev}; out/newworld/cell_region.json")
         t, _ = tier_of(ctx, p)
-        if t and p.get("footprint_radius_m") and t.get("footprint_radius_m") and \
-                p["footprint_radius_m"] > 1.8 * t["footprint_radius_m"] + 10:
-            R.add("atlas", "the footprint is too big for its tier", pid,
-                  f"radius {p['footprint_radius_m']} m against {t['id']}'s {t['footprint_radius_m']} m", ev)
         kmap = {"city": {"large-city", "metropolis", "small-city"}, "town": {"town", "small-city"},
                 "village": {"village", "town", "outpost"}}
         if t and p.get("place_kind_id") in kmap and t["id"] not in kmap[p["place_kind_id"]]:
@@ -790,26 +758,14 @@ def check_drafts(ctx, R: Report, only=None):
         for cause, detail in plan.faults(draft.get("plan"), gives):
             ev = next((g["_ev"] for g in gives if cause == plan.NO_GIVE and f" {g['give_kind_id']} " in detail), None)
             R.add("draft", cause, pid, detail, f"{rel}; {ev}" if ev else rel)
-        pop = p.get("population") or 0
         from tools.places import populations as PP
         pm = PP.measure(pid, PP.records().get(pid, {}))
-        # the population counts everyone there at the start: the place's own rows and the quest people placed there
-        n = d["people"] + pm.quest
         if (o := PP.owed(pm)):
             R.owe("draft", "the place's people are owed a cut to Skyrim's range for its kind", pid, o,
                   f"newworld/places/{pid}/people.jsonl; tools/places/populations.py OWED")
         for f in PP.place_faults(pm):
             R.add("draft", "the place's people are over Skyrim's range for its kind", pid, f,
                   f"newworld/places/{pid}/people.jsonl; tools/places/populations.py RULES")
-        if n > max(pop * 1.5, pop + 4):
-            # the record was cut to its kind's Skyrim range first: the place's agent owes the cut on its people
-            R.owe("draft", "the draft's people are over the population: cut them by docs/research/skyrim/populations/",
-                  pid, f"{n} people drafted ({pm.quest} placed by quests), population {pop}",
-                  f"newworld/places/{pid}/people.jsonl; {ctx['place_ev'][pid]}")
-        elif n < pop:
-            R.add("draft", "the draft's people differ from the population", pid,
-                  f"{n} people drafted ({pm.quest} placed by quests), population {pop}",
-                  f"newworld/places/{pid}/people.jsonl; {ctx['place_ev'][pid]}")
         ck = d["check"]
         if not ck:
             R.add("draft", "a draft with no built check", pid, "no out/places/shards/<id>/check.json", rel)

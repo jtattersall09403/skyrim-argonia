@@ -10,9 +10,11 @@ the ground and the baseline (`place-site`).
 
 ## 1. Read the record as the brief
 
-`python3 -m tools.newworld.place_card <place_id>`, read whole: what the place is, its kind and size (the footprint
-radius), where it sits (water, banks, slope), its people, its promises (`gives`), dangers, and what the stories need
-of it (the quests' rooms, things and persons at the place). In the database (`db.open("newworld")`): `place`,
+`python3 -m tools.newworld.place_card <place_id>`, read whole: what the place is, its kind,
+where it sits (water, banks, slope), who its people are, its promises (`gives`), dangers, and what the stories need
+of it (the quests' rooms, things and persons at the place). Its number of people and its footprint radius are early
+estimates, never requirements: the design sets the size and the cast from the whole of what the world says of the
+place (its story, quests, people, demographics, services, law and rulings), and the record is rewritten to it. In the database (`db.open("newworld")`): `place`,
 `place_give`, `place_source` (rank 0 the allocated source, 1 to 3 the next most similar), `source_place`. Skyrim's
 town rules: `docs/research/skyrim/town-life.md`.
 

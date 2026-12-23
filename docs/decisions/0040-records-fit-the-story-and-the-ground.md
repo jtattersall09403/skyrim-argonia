@@ -12,11 +12,10 @@ fix causes, never symptoms.
 
 ## Decisions, one per cause
 
-1. **Population.** A record's population is the researched estimate inside its settlement tier's range, never the
-   source's people count. The database build stops overwriting it (`tools/newworld/build_db.py`, the
-   `population_after` path); the 47 records off their tier and the 6 out of order with their peers take the
-   estimate; tiers order capitals and cities above towns above villages above outposts. A draft fills its people to
-   the record; a small source is topped up, never the record cut down.
+1. **Population and size.** A record's number of people and its footprint radius are early estimates that bind nobody
+   (owner, 2026-12-19 and 2026-12-23): no check holds either to a range, the place as designed and built sets them,
+   and the record is rewritten to it. The database build never overwrites them with a source's figures
+   (`tools/newworld/build_db.py`).
 2. **Water and siting.** A record's water words name only water the ground has within reach (the Atlas raster and
    the built world agree, or the world is the fault). The 9 places with marginal claims and the 8 stale `on_water`
    flags are corrected in the record; place-research checks claims against the ground before writing them.
