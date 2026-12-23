@@ -1370,7 +1370,12 @@ def test_a_brief_job_never_waits_for_cores_and_a_fallen_job_is_owed_no_margin(tm
     assert not HL.cpu_turn(d, row("long"), [], 0, "1")[0] and not HL.cpu_turn(d, row("never seen"), [], 0, "1")[0]
     shot = {"kind": "shot", "pid": 7, "est": 5.5 * HL.MARGIN * HL.GB, "held_peak": 5.5 * HL.GB, "t0": 0}
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.9 * HL.GB)
+    swap = {7: 1.0}
+    monkeypatch.setattr(HL, "tree_swap", lambda pid: swap[pid] * HL.GB)
     assert HL.owed(shot) == 0.0
+    swap[7] = 2.6
+    assert HL.owed(shot) > 0.8 * HL.GB                                     # pushed out to swap, not let go of
+    swap[7] = 0.0
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 5.5 * HL.GB)
     assert HL.owed(shot) > 0.8 * HL.GB                                     # still at its peak: it may grow yet
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.9 * HL.GB)

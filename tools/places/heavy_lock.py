@@ -662,9 +662,10 @@ def owed(e: dict, d: Path | None = None) -> float:
     # reading grows to its known peak later (2026-12-15 21:50: eight jobs admitted with under 1 GB available, memory
     # pressure full 62% over ten minutes, the processors 36% busy); a job that peaked and fell is owed nothing more
     top = float(e.get("held_peak") or 0.0)
-    if held < FELL * top and charge(e) <= top * MARGIN * 1.01:
-        return 0.0   # it peaked within the margin of its charge and fell: the margin is no growth to come (2026-12-23: two
-                     # kit shots that had peaked at 5.5 and 6.2 GB and held 2.9 and 4.3 were owed 1.9 GB more)
+    if held < FELL * top and charge(e) <= top * MARGIN * 1.01 and held + tree_swap(e["pid"]) < FELL * top:
+        return 0.0   # it peaked within the margin of its charge and let go of it: the margin is no growth to come (2026-12-23:
+                     # a kit shot that had peaked at 5.5 GB and held 2.9, 1.0 more in swap, was owed 1.1 GB). What stands in
+                     # swap is not let go of: it comes back as the job runs on
     return max(0.0, charge(e) - max(held, top))
 
 
