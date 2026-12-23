@@ -1,0 +1,66 @@
+"""A kit brought to Skyrim's cost: what is cut keeps its form and its picture, what nothing sees goes."""
+import numpy as np
+import pytest
+
+from tools.kits.economy import blocks as B
+from tools.kits.economy import mesh as M
+from tools.kits.economy import nifs
+
+needs_lib = pytest.mark.skipif(not M.LIB.exists(), reason="meshoptimizer is not built on this machine")
+CUBE = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], float)
+SIDES = np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1], [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]])
+
+
+def _slab(n=12, tilt=0.):
+    """A flat field of n by n squares, each square's texture moved by a whole repeat, as the kit exports it."""
+    P, U, I = [], [], []
+    for x in range(n):
+        for y in range(n):
+            q = np.array([[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]], float) / n
+            P += [[*v, tilt * v[0]] for v in q]
+            U += (q * 3 + [(x * 7) % 5, y % 3]).tolist()
+            k = 4 * (x * n + y)
+            I += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2]]
+    return np.array(P, "f4"), np.array(U, "f4"), np.array(I)
+
+
+@needs_lib
+def test_a_flat_field_comes_to_two_triangles_with_its_picture_in_place():
+    P, U, J = M.unwrap(*_slab())
+    W, uv, K, part, bad = M.by_shape(P, U, J, np.zeros(len(J), int), .001)
+    assert len(K) == 2 and not len(bad)
+    d = uv.reshape(-1, 2) - W[K.ravel()][:, :2] * 3
+    assert np.abs(d - d[0]).max() < 1e-3 and np.abs(d[0] - np.round(d[0])).max() < 1e-3
+
+
+@needs_lib
+def test_a_cloth_is_never_cut_by_shape():
+    """A thin sheet cut by shape loses its edge; its parts are told apart by their thickness."""
+    P, _, J = _slab(4)
+    assert M.thinness(P, J, np.zeros(len(J), int), 1)[0] < 1e-5
+    assert M.thinness(CUBE, SIDES, np.zeros(12, int), 1)[0] > .9
+
+
+def test_a_leaf_made_as_a_solid_is_one_face_of_its_own_size():
+    P = CUBE * [.10, .06, .002]
+    got, U, J = M.leaves(P, P[:, :2] * 9, SIDES)
+    assert len(J) == 4
+    assert abs(M.face(got, J)[1].sum() / (.10 * .06) - 1) < .25
+
+
+def test_what_stands_in_a_closed_box_is_not_seen_and_the_box_is_from_its_own_distance():
+    pytest.importorskip("embreex")
+    box, inner = CUBE[SIDES] * 4, CUBE[SIDES] + 1.5
+    d = B.seen(np.concatenate([box, inner]), np.arange(24), np.zeros(24, bool), np.array([[10., 2, 2]]))
+    assert np.isinf(d[12:]).all()
+    n = M.face(CUBE, SIDES)[0]
+    assert (abs(d[:12][n[:, 0] > .9] - 6) < 1.5).all() and np.isinf(d[:12][n[:, 2] < -.9]).all()
+
+
+def test_a_shape_over_the_formats_limit_is_split():
+    n = 70000
+    P = np.random.default_rng(0).random((n, 3))
+    I = np.arange(n - n % 3).reshape(-1, 3)
+    got = list(nifs.split(P, P[:, :2], P, I))
+    assert len(got) > 1 and all(len(p) <= 65535 and len(i) <= 65535 for p, _, _, i in got)
+    assert np.allclose(np.concatenate([p[i] for p, _, _, i in got]), P[I])
