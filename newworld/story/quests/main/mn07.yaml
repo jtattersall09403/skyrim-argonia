@@ -35,6 +35,9 @@ essentialTopics:
 - topic.mn07-way
 - topic.mn07-wreck
 - topic.mn07-report
+budgetExceptions:
+- EXPEDITION is the shape of MN06 to MN10 in a row. The hunt sends the player to a new far place each time. MN07 stands apart by its
+  wreck under water, its walking dead and its captain's key.
 startWhen:
   questStage:
   - quest.main.mn06
@@ -97,7 +100,8 @@ truth:
   where: Hatandros Bight
   what: The Pale Harvest, a saltrice freighter of the East Empire Company, ran onto a sandbar on her way from Thorn to Archon
     with a Gideon dealer's whole stock aboard. She sank off the shore where Ysan now stands. Her captain had locked the
-    dealer's best piece, a Kothringi keystone on a chain, in his own strongbox.
+    dealer's best piece, a Kothringi keystone on a chain, in his own strongbox
+    with the ship's coin, a hundred and fifty gold.
 - id: t2
   when: the same day
   who: []
@@ -109,8 +113,9 @@ truth:
   who:
   - npc.mn07.boatman
   where: Thorn
-  what: The Othrils have worked boats from Thorn's quay ever since. Each father has told his son how the mate drowned, where the
-    ship lies and that her captain slept with his strongbox's key round his neck.
+  what: The Othrils have worked boats from Thorn's quay ever since. The mate had told his family on
+    earlier voyages that her captain slept with his strongbox's key round his neck. He never came home from this one, and each
+    father has told his son so.
 - id: t4
   when: a few years ago
   who:
@@ -118,6 +123,17 @@ truth:
   where: the wreck
   what: Divers of Ysan and Arorha took what they could from the cabins on the wreck's deck, the dealer's old silver setting among
     it. One of them, Tsatva-Ru, opened the door in her hull, heard feet on the planks of the hold and swam home.
+- id: t5
+  when: this year
+  who:
+  - npc.mn.nesh-deeka
+  where: Gideon
+  what: The Unbound followed the dealer's stock as far as Gideon and lost the trail there. Nesh-Deeka knew it and did not say how.
+- id: t6
+  when: the Second Era, after the Knahaten Flu
+  who: []
+  where: Toklea
+  what: The Kothringi died of the Flu. Argonians settled their town of Toklea and have kept their chimes and stories since.
 facts:
 - id: fact.mn07.keystone
   claim: The captain's strongbox held a keystone on a chain, of Kothringi make.
@@ -148,10 +164,10 @@ facts:
   from: t4
 - id: fact.mn07.chime-keepers
   claim: The Chime-Keepers of Toklea keep what is left of Kothringi lore.
-  from: t1
+  from: t6
 - id: fact.mn07.not-there
   claim: The Unbound have not found the wreck; they lost the trail at Gideon.
-  from: t1
+  from: t5
 playerStart:
 - the Hist
 - the Toh-Reel-Ka
@@ -204,7 +220,8 @@ cast:
   knowledge:
     fact.mn07.off-ysan: knows
     fact.mn07.crew: believes
-    fact.mn07.key: knows
+    fact.mn07.key: believes
+    fact.mn07.air: knows
     fact.mn07.mate: knows
     fact.mn07.ysan-road: knows
 - id: npc.mn07.ysan-diver
@@ -232,7 +249,7 @@ cast:
 - id: npc.mn07.crew-2
   persona: {invented: true, name: Drowned Sailor, race: walking dead, role: one of the ship's four dead hands}
 - id: npc.mn07.crew-3
-  persona: {invented: true, name: Drowned Sailor, race: walking dead, role: the ship's mate}
+  persona: {invented: true, name: Drowned Mate, race: walking dead, role: 'the ship''s mate, an Othril of Thorn'}
 - id: npc.mn07.crew-4
   persona: {invented: true, name: Drowned Sailor, race: walking dead, role: one of the ship's four dead hands}
 things:
@@ -240,7 +257,7 @@ things:
   kind: container
   name: Captain's Strongbox
   source: 'existing base: Skyrim''s strongbox'
-  where: the far end of the hold, beside the captain
+  where: the far end of the hold, behind the captain
   states:
     all: locked (Adept), key on the captain
 - id: thing.mn07.strongbox-key
@@ -394,7 +411,8 @@ placements:
     place: shipwreck-33-m67
     room: The Pale Harvest
     rule: navmesh
-    need: the captain standing beside his strongbox at the far end of the hold from the door
+    need: the captain at the far end of the hold from the door, a few steps from his strongbox and facing away from it, with stacked
+      cargo between them that a quiet player can stay behind
   name: Drowned Captain
   level: 14
   hostile: true
@@ -439,8 +457,8 @@ placements:
     place: shipwreck-33-m67
     room: The Pale Harvest
     rule: navmesh
-    need: a drowned sailor walking the starboard side of the hold among rotted saltrice sacks
-  name: Drowned Sailor
+    need: the Drowned Mate walking the starboard side of the hold among rotted saltrice sacks
+  name: Drowned Mate
   level: 9
   hostile: true
   enabled: true
@@ -469,7 +487,10 @@ placements:
     place: shipwreck-33-m67
     room: The Pale Harvest
     rule: surface
-    need: the captain's strongbox at the far end of the hold, a step from where he stands
+    need: the captain's strongbox at the far end of the hold, behind the captain's back
+  contents:
+  - item: Skyrim.esm:00000F
+    count: 150
   lock:
     level: adept
     key: thing.mn07.strongbox-key
@@ -489,12 +510,6 @@ placements:
   container: thing.mn07.strongbox
   enabled: true
 conclusions:
-- id: c1
-  statement: The keystone is Kothringi; the next step is whoever keeps Kothringi lore.
-  clues:
-  - k1
-  - k2
-  - k3
 - id: c2
   statement: The dead still walk the hold, and the strongbox's key is on their captain.
   clues:
@@ -502,30 +517,6 @@ conclusions:
   - k5
   - k6
 clues:
-- id: k1
-  kind: lead
-  form: thing
-  carrier: thing.mn.keystone
-  gives:
-  - fact.mn07.keystone
-  supports:
-  - c1
-- id: k2
-  kind: concept
-  form: line
-  carrier: npc.mn.nesh-deeka
-  gives:
-  - fact.mn07.chime-keepers
-  supports:
-  - c1
-- id: k3
-  kind: concept
-  form: line
-  carrier: npc.mn.nesh-deeka
-  gives:
-  - fact.mn07.keystone
-  supports:
-  - c1
 - id: k4
   kind: concept
   form: line
@@ -560,8 +551,8 @@ shapeData:
   gate: slaughterfish round the hull, then the door in the hull, with the drowned crew behind it and the Adept lock on the
     strongbox at the far end
   prize: the Kothringi keystone
-  return: the road back to Thorn, the boatman up the river to Tsonac and the rootworm to Helstrom; the boatman hears that the
-    player came back from the ship that drowned his forefather
+  return: the road back to Thorn, the river or the road to Tsonac and the rootworm to Helstrom; at Thorn the player can tell
+    the boatman how they left the mate
   prepHints:
   - the boatman of Thorn, whose family has told of the drowned crew and the captain's key for generations
   - the diver of Ysan, who opened the hull's door, heard feet and swam home
@@ -597,8 +588,8 @@ stages:
     - - {by: rootworm, to: tsonac, fare: 25, note: "comes up in the stone ring of the root landing, just above the raft quay"}
       - {by: boat, to: thorn, fare: 15, note: "the raft, from the foot of the quay steps to the public landing on Thorn's island quay"}
     - - {by: rootworm, to: tsonac, fare: 25}
-      - {by: foot, to: thorn, way: road, heading: east, note: "out by the low arch at Tsonac's southern end, east past Thornway Watch and Cutbank Camp, on at the fork to Fort Thornmoth and Thorn's western gate, then through the city to the eastern gate and over the bridge"}
-  journalText: "Nesh-Deeka told me that the Pale Harvest sank off Ysan, a stone-cutters' landing on the coast south of Thorn. She thinks that the Gideon dealer may have shipped something better than silver, which the captain would have locked in his own strongbox. I should ask the boatman on Thorn's quay how to reach the wreck. Cheeval-Xu's rootworm runs from Helstrom to Tsonac for twenty-five gold. It comes up in a ring of stone above the quay, where a raft leaves for Thorn for fifteen. I can also walk from Tsonac by the road east, past Thornway Watch and Cutbank Camp."
+      - {by: foot, to: thorn, way: road, heading: east, note: "out by the watch arch on the Thorn road, east past Thornway Watch and Cutbank Camp, the right-hand arm at the unsigned fork, past Fort Thornmoth and its toll bar to Thorn's western gate, then through the city to the eastern gate and over the bridge"}
+  journalText: "Nesh-Deeka told me that the Pale Harvest sank off Ysan, a stone-cutters' landing on the coast south of Thorn. She thinks that the Gideon dealer may have shipped something better than silver, which the captain would have locked in his own strongbox. I should ask the boatman on Thorn's quay how to reach the wreck. Cheeval-Xu's rootworm runs from Helstrom to Tsonac for twenty-five gold. It comes up in a ring of stone above the quay, where a raft leaves for Thorn for fifteen. I can also walk from the watch arch at Tsonac, east past Thornway Watch and Cutbank Camp, then right at the fork to the fort outside Thorn. The quay is over a bridge on the far side of the city."
   directions: 'From far off: Tsonac is a stepped stone shrine with twin stairs on its face, one crooked tree beside it on a ring
     of steps and flat stone roofs climbing the hill behind to a lone watch arch. Thorn is a long pale wall with two winged towers
     above its palace, three blue domes and a gold one beside them. A player who rides the worm first sees Tsonac from inside it:
@@ -614,9 +605,18 @@ stages:
       - ≥
       - 20
   successors:
+  - to: 25
+    when:
+      not:
+        npcAlive: npc.mn07.boatman
   - to: 20
     when:
       placeEntered: thorn
+  - to: 25
+    when:
+      topicHeardFrom:
+      - topic.mn07-raft-dead
+      - npc.mn07.raft-master
   - to: 30
     when:
       topicHeardFrom:
@@ -662,7 +662,7 @@ stages:
 - id: 20
   place: thorn
   journal: text.journal.mn07.20
-  journalText: "I have come to the quay at Thorn. It is on an island below the city, joined to the eastern gate by a bridge. Across the water I can see the long pale walls and the two winged towers of the palace. The boatman waits by the ferry bench at the foot of the bridge. I should ask him about the Pale Harvest and the way to Ysan."
+  journalText: "I have come to the quay at Thorn. It is on an island below the city, joined to the eastern gate by a bridge. Across the water I can see the long pale walls and the two winged towers of the palace. The boatman should be by the ferry bench at the foot of the bridge. I should ask him about the Pale Harvest and the way to Ysan, which is somewhere south of here."
   objectives:
   - id: boatman
     text: text.objective.mn07.boatman
@@ -674,6 +674,10 @@ stages:
       - ≥
       - 30
   successors:
+  - to: 25
+    when:
+      not:
+        npcAlive: npc.mn07.boatman
   - to: 30
     when:
       topicHeardFrom:
@@ -708,6 +712,57 @@ stages:
       - objective
       - marker:npc.mn07.boatman
       - line:topic.mn07-way
+- id: 25
+  place: ysan
+  journal: text.journal.mn07.25
+  sends:
+    from: helstrom
+    to: ysan
+    lines:
+    - topic.mn07-way
+    - topic.mn07-raft-dead
+    routes:
+    - - {by: rootworm, to: tsonac, fare: 25}
+      - {by: boat, to: thorn, fare: 15}
+      - {by: foot, to: ysan, way: road, heading: south, past: ["place:mine-28-m65", "place:outpost-29-m66", "sign:42"]}
+    - - {by: rootworm, to: tsonac, fare: 25}
+      - {by: foot, to: thorn, way: road, heading: east}
+      - {by: foot, to: ysan, way: road, heading: south, past: ["place:mine-28-m65", "place:outpost-29-m66", "sign:42"]}
+  journalText: "The boatman on Thorn's quay is dead, so I will have to find the Pale Harvest without him. She lies off Ysan, a stone-cutters' landing on the coast south of Thorn. A raft leaves for Thorn from the quay at Tsonac, just below the stone ring where the rootworm comes up. From Thorn I should go south to Ysan and look for the wreck."
+  objectives:
+  - id: ysan-alone
+    text: text.objective.mn07.ysan-alone
+    objectiveText: Go to Ysan, on the coast south of Thorn.
+    target: marker.mn07.ysan-jetty
+    completeWhen:
+      questStage:
+      - quest.main.mn07
+      - ≥
+      - 40
+  successors:
+  - to: 40
+    when:
+      placeEntered: ysan
+  - to: 50
+    when:
+      hasItem:
+      - thing.mn.keystone
+      - 1
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.nesh-deeka
+  information:
+    going: The boatman who could have told me about the wreck is dead. I am still after the captain's strongbox for Nesh-Deeka.
+    next: Go south from Thorn to Ysan.
+    ways: none
+    carriers:
+    - know: Ysan is on the coast south of Thorn
+      by:
+      - journal
+      - line:topic.mn07-way
+      - marker:marker.mn07.ysan-jetty
 - id: 30
   place: ysan
   journal: text.journal.mn07.30
@@ -718,8 +773,8 @@ stages:
     - topic.mn07-wreck
     routes:
     - - {by: foot, to: ysan, way: road, heading: south, past: ["place:mine-28-m65", "place:outpost-29-m66", "sign:42"], note: "over the bridge and through the city to the southern gate, then the road through the saltrice"}
-    why: there is no boat to Ysan and it is near enough to walk
-  journalText: "Faldren Othril, the boatman on Thorn's quay, had a forefather who drowned as mate of the Pale Harvest. Divers from Ysan have told him that her dead crew still walk about in the hold. Her captain wore the key to his strongbox round his neck and drowned with it. There is no boat to Ysan, so I should cross the bridge and go through the city to its southern gate. From there the road runs through the saltrice fields, past Coldbrine Mine and the toll bar at Marshgate Watch, to a signpost. I should take the arm marked Ysan, down to a stone jetty."
+    why: the stone boats to Ysan take no passengers and it is near enough to walk
+  journalText: "Faldren Othril, the boatman on Thorn's quay, had a forefather who drowned as mate of the Pale Harvest. Divers from Ysan have told him of a door in her hull with air behind it, and of feet walking about in the hold. He thinks that they are her dead crew. Her captain wore the key to his strongbox round his neck and drowned with it. The boats to Ysan take no passengers, so I should cross the bridge and go through the city to its southern gate. From there the road runs through the saltrice fields, past Coldbrine Mine and the toll bar at Marshgate Watch, to a signpost. I should take the arm marked Ysan, down to a stone jetty."
   directions: 'From far off: Ysan is a pale stone jetty below a smoking lime kiln, with blocks stacked by size along the shore and
     white dust on the reeds.'
   objectives:
@@ -748,6 +803,7 @@ stages:
         npcAlive: npc.mn.nesh-deeka
   learns:
   - fact.mn07.crew
+  - fact.mn07.air
   - fact.mn07.key
   - fact.mn07.mate
   - fact.mn07.ysan-road
@@ -771,7 +827,7 @@ stages:
 - id: 40
   place: shipwreck-33-m67
   journal: text.journal.mn07.40
-  journalText: "I have come to the stone jetty at Ysan. The Pale Harvest lies under the water a short swim to the east. Slaughterfish hunt round the wreck. I have to find the door in her hull and open the captain's strongbox, which should be in the hold."
+  journalText: "I have come to the stone jetty at Ysan. The Pale Harvest lies under the water a short swim to the east. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked."
   directions: 'From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part
     of it is recorded as standing above the surface.'
   objectives:
@@ -824,12 +880,15 @@ stages:
     next: Swim east past the slaughterfish, go in by the door in the hull and open the captain's strongbox in the hold.
     ways: Fight the drowned crew and take the key from their captain, or steal past them and pick the strongbox's lock.
     carriers:
-    - know: where the wreck is, the slaughterfish and the way in
+    - know: where the wreck is and the slaughterfish round her
       by:
       - journal
-      - line:topic.mn07-way
-      - ask:topic.mn07-dived
+      - line:topic.mn07-diver-meets
       - marker:door.mn07.hull
+    - know: the door in the hull and the air behind it
+      by:
+      - line:topic.mn07-wreck
+      - line:topic.mn07-diver-meets
       - name:door.mn07.hull
     - know: the strongbox is locked and the captain has its key
       by:
@@ -849,7 +908,7 @@ stages:
     - - {by: foot, to: thorn, way: road, heading: north, note: "the way the player came: the signpost, Marshgate Watch, Coldbrine Mine, the southern gate, the bridge"}
       - {by: boat, to: tsonac, fare: 15}
       - {by: rootworm, to: helstrom, fare: 25}
-  journalText: "In the captain's strongbox I found a keystone on a chain, carved in a style that I do not know. I should take it to Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer. I can walk back past Marshgate Watch and Coldbrine Mine to Thorn, where the boatman can take me up the river to Tsonac. From there I can ride the rootworm to Helstrom."
+  journalText: "In the captain's strongbox I found a keystone on a chain, carved in a style that I do not know. I should take it to Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer. I can walk back past Marshgate Watch and Coldbrine Mine to Thorn, then go on to Tsonac by the river or the road. From there I can ride the rootworm to Helstrom."
   objectives:
   - id: report
     text: text.objective.mn07.report
@@ -880,7 +939,7 @@ stages:
   information:
     going: 'I have a keystone from the wreck and do not know what it opens. It may lead to the Eye of Argonia, which the
       Toh-Reel-Ka must find before the Unbound do.'
-    next: Take it to Nesh-Deeka in Helstrom, by the road to Thorn, the boat to Tsonac and the rootworm.
+    next: Take it to Nesh-Deeka in Helstrom, by Thorn, then the river or the road to Tsonac, and the rootworm.
     ways: none
     carriers:
     - know: the keystone
@@ -976,17 +1035,7 @@ topics:
   stages:
   - 0
   essential: true
-  intent: 'Nesh-Deeka, in the Runners'' Room, once the setting has been read (MN06 at 90). Tells: the Pale Harvest sank off Ysan,
-    a stone-cutters'' landing on the coast south of Thorn, the walled city on the north-east coast. She lies a short swim east of
-    Ysan''s jetty and slaughterfish hunt there. The dealer lost his whole stock with her. Nesh-Deeka thinks that he may have shipped
-    something better than silver, and a captain locks the best of a cargo in his own strongbox: open it and bring her what is
-    inside. Nesh-Deeka has never been to Ysan, so ask the boatman on Thorn''s quay how to reach the wreck. To get to Thorn, ride
-    Cheeval-Xu''s rootworm for twenty-five gold to Tsonac, the stone-cutters'' city in the jungle to the north-east. The worm comes
-    up in a ring of stone just above the quay. The raft-master there takes passengers down the river to Thorn for fifteen gold and
-    puts them off beside the boatman. The same boats bring the player home for the same fares. To save the second fare, leave
-    Tsonac by the low arch at its southern end and follow the road east past Thornway Watch and Cutbank Camp; go straight on at
-    the fork, past the fort with the toll bar, to Thorn''s western gate; the quay is beyond the eastern gate, over a bridge.
-    Checks: nothing. Does: sets stage 10.'
+  intent: 'Nesh-Deeka, in the Runners'' Room, once the setting has been read (MN06 at 90). Tells: the Pale Harvest sank off Ysan, a stone-cutters'' landing on the coast south of Thorn, the walled city on the north-east coast. The Unbound drain the trees to reach the Eye of Argonia at the Root, so the player should be first to whatever the ship can tell them about it. The dealer may have shipped something better than silver, and a captain locks the best of a cargo in his own strongbox: open it and bring her what is inside. Nesh-Deeka has never been to Ysan, so ask the boatman on Thorn''s quay how to reach the wreck. Ride Cheeval-Xu''s rootworm for twenty-five gold to Tsonac, the stone-cutters'' city in the jungle to the north-east. The worm comes up in a ring of stone just above the quay, where a raft takes passengers down to Thorn for fifteen gold. The road costs nothing: from the watch arch at Tsonac go east past Thornway Watch and Cutbank Camp and take the right-hand way at the fork, to the fort with the toll bar outside Thorn. The quay is on the far side of the city, over a bridge. Come home the same way. Checks: nothing. Does: sets stage 10.'
   uses:
   - fact.mn07.off-ysan
   - fact.mn07.strongbox
@@ -995,7 +1044,7 @@ topics:
   label: (greeting)
   person: npc.mn.nesh-deeka
   kind: greeting
-  stages: [10, 20, 30, 40]
+  stages: [10, 20, 25, 30, 40]
   essential: false
   intent: 'Nesh-Deeka, while the wreck is still unsearched. Tells: the captain''s strongbox is still at the bottom of the bight, and
     the Unbound are looking for the same trail. Does: nothing.'
@@ -1021,7 +1070,7 @@ topics:
 - id: topic.mn07-ysan
   label: What is Ysan?
   person: npc.mn.nesh-deeka
-  stages: [10, 20, 30, 40]
+  stages: [10, 20, 25, 30, 40]
   essential: false
   intent: 'Nesh-Deeka. Tells: Ysan is a landing of half a dozen people from Tsonac, on the shore of Hatandros Bight. They bring cut
     stone and lime down there to sell to Thorn. Does: nothing.'
@@ -1041,10 +1090,33 @@ topics:
   person: npc.mn07.raft-master
   stages: [10]
   essential: false
+  when:
+    npcAlive: npc.mn07.boatman
   intent: 'Meesh-Ralai, by her raft at Tsonac''s quay. Tells: she takes passengers down to Thorn for fifteen gold, beside the stone
     that she carries there. She will put the player off on the island where Thorn has its quay. The boatman, Faldren Othril, sits by the
     ferry bench there, and the bridge beside him goes over to the city. Checks: nothing (the fare is the travel network''s). Does:
     nothing.'
+  new: true
+- id: topic.mn07-raft-dead
+  label: I need to get down to Thorn.
+  person: npc.mn07.raft-master
+  stages: [10]
+  essential: false
+  when:
+    not:
+      npcAlive: npc.mn07.boatman
+  intent: 'Meesh-Ralai, by her raft at Tsonac''s quay, when Faldren Othril is already dead. Tells: she takes passengers down to Thorn for
+    fifteen gold and will put the player off on the island where Thorn has its quay. The boatman there, Faldren Othril, is dead, so the
+    player should not wait for him. For Ysan, cross the bridge, go through the city to its southern gate and follow the road to the
+    signpost. Checks: nothing (the fare is the travel network''s). Does: sets stage 25.'
+  new: true
+- id: topic.mn07-raft-again
+  label: (greeting)
+  person: npc.mn07.raft-master
+  kind: greeting
+  stages: [25, 40, 50, 90, 95]
+  essential: false
+  intent: 'Meesh-Ralai, to a passenger she knows. Tells: the raft is here if they want to go down to Thorn. Does: nothing.'
   new: true
 - id: topic.mn07-raft-thorn
   label: What is Thorn like?
@@ -1059,7 +1131,7 @@ topics:
 - id: topic.mn07-raft-who
   label: Who are you?
   person: npc.mn07.raft-master
-  stages: [10, 20, 30, 40, 50, 90]
+  stages: [10, 20, 25, 30, 40, 50, 90]
   essential: false
   intent: 'Meesh-Ralai, raft-master of Tsonac. Tells: she poles the raft between here and Thorn, with cut stone going down and saltrice
     coming back. Does: nothing.'
@@ -1070,18 +1142,12 @@ topics:
   core: true
   stages: [10, 20]
   essential: true
-  intent: 'Faldren Othril, boatman of Thorn, by the ferry bench on its quay. Tells: he gives his name; he knows that ship better than he would like. She carried
-    saltrice for the East Empire Company, the Empire''s merchants, before the marsh threw the Empire out. The mate was an Othril, and his
-    family has worked this quay ever since. She lies off Ysan. The divers there told him that her dead crew still walk about in the
-    hold and will go for anyone they see. Her captain slept with the key to his strongbox round his neck and he drowned with it. There is
-    no boat to Ysan, for the landing is too near to pay. Cross the bridge, go through the city to its southern gate and follow the road
-    through the saltrice, past Coldbrine Mine and the toll bar at Marshgate Watch. Where the signpost stands, take the arm marked Ysan
-    down to a stone jetty. The wreck is a short swim east of it. If the player should meet the mate down there, Faldren asks them to make
-    it quick. Checks: nothing. Does: sets stage 30.'
+  intent: 'Faldren Othril, boatman of Thorn, by the ferry bench on its quay. Tells: he gives his name; he knows that ship better than he would like. She carried saltrice for the East Empire Company, the Empire''s merchants, before the marsh threw the Empire out. The mate was an Othril, and his family has worked this quay ever since. She lies on the bottom off Ysan. The divers there told him of a door in her hull with air behind it, and of feet walking about inside. He thinks that her drowned crew are up and will go for anyone they see. The mate used to tell his family how her captain slept with the key to his strongbox round his neck, so he will have drowned with it. The stone boats to Ysan take no passengers, and it is near enough to walk. Cross the bridge, go through the city to its southern gate and follow the road through the saltrice, past Coldbrine Mine and the toll bar at Marshgate Watch. Where the signpost stands, take the arm marked Ysan down to a stone jetty. The wreck is a short swim east of it, and slaughterfish hunt round her. If the player meets the mate down there, Faldren asks them to make it quick. Checks: nothing. Does: sets stage 30.'
   uses:
   - fact.mn07.off-ysan
   - fact.mn07.crew
   - fact.mn07.key
+  - fact.mn07.air
   - fact.mn07.mate
   - fact.mn07.ysan-road
   new: true
@@ -1107,9 +1173,7 @@ topics:
   person: npc.mn07.boatman
   stages: [30, 40]
   essential: false
-  intent: 'Faldren. Tells: he has only what the divers and his father told him. There were four hands aboard besides the captain when she
-    struck. Dead men do not tire, but they have no wits either, and a diver who made no noise got as far as the door and out again. Ask
-    at Ysan''s jetty for someone who has been down. Does: nothing.'
+  intent: 'Faldren. Tells: he has only what the divers and his father told him. There were four hands aboard besides the captain when she went down, and the divers heard feet in there. The captain had the key to his strongbox round his neck. The mate was an Othril like Faldren. A diver who made no noise got as far as the door in the hull and out again. Ask at Ysan''s jetty for Tsatva-Ru, who was that diver. Does: nothing.'
   uses:
   - fact.mn07.crew
   new: true
@@ -1125,19 +1189,42 @@ topics:
   label: (greeting)
   person: npc.mn07.boatman
   kind: greeting
-  stages: [30, 40]
+  stages: [30, 40, 50, 90, 95]
   essential: false
-  intent: 'Faldren, after he has told the way. Tells: the road to Ysan goes from the southern gate, and he will be here when the player
-    comes back. Does: nothing.'
+  when:
+    stageEverReached:
+    - quest.main.mn07
+    - 30
+  intent: 'Faldren, to the player he has told about the wreck. Tells: he knows them again and asks if they want a boat. Does: nothing.'
   new: true
-- id: topic.mn07-boatman-back
-  label: (greeting)
+- id: topic.mn07-mate-at-rest
+  label: I put the mate of the Pale Harvest to rest.
   person: npc.mn07.boatman
-  kind: greeting
-  stages: [50, 90, 95]
+  stages: [50, 90]
   essential: false
-  intent: 'Faldren, to a player who has been inside the Pale Harvest. Tells: so someone has walked out of that ship at last. He will not
-    ask what the player saw in there. Does: nothing.'
+  when:
+    all:
+    - not:
+        npcAlive: npc.mn07.crew-3
+    - stageEverReached:
+      - quest.main.mn07
+      - 30
+  intent: 'Faldren, told that the mate is at rest. Tells: he thanks the player for his whole family, and he will tie a cord for the mate at
+    Ysan. Does: nothing.'
+  new: true
+- id: topic.mn07-mate-walks
+  label: The mate of the Pale Harvest is still walking.
+  person: npc.mn07.boatman
+  stages: [50, 90]
+  essential: false
+  when:
+    all:
+    - npcAlive: npc.mn07.crew-3
+    - stageEverReached:
+      - quest.main.mn07
+      - 30
+  intent: 'Faldren, told that the mate still walks. Tells: he does not blame the player for keeping quiet down there. The mate has waited this
+    long. Does: nothing.'
   new: true
 - id: topic.mn07-diver-meets
   label: (greeting)
@@ -1145,17 +1232,14 @@ topics:
   kind: greeting
   stages: [40]
   essential: false
-  intent: 'Tsatva-Ru, on the jetty at Ysan. She leads: a stranger who looks at that patch of water wants the Pale Harvest, and she has
-    dived to it (its answer is topic.mn07-dived). Does: nothing.'
+  intent: 'Tsatva-Ru, on the jetty at Ysan. She leads: a stranger who looks at that patch of water wants the Pale Harvest. There is a door in her hull and air behind it, but watch for the slaughterfish. Tsatva-Ru opened that door once, heard dead feet on the planks and went no further (more on it is topic.mn07-dived). Does: nothing.'
   new: true
 - id: topic.mn07-dived
   label: What did you find when you dived to the wreck?
   person: npc.mn07.ysan-diver
   stages: [40]
   essential: false
-  intent: 'Tsatva-Ru. Tells: she and some divers from Arorha emptied the cabins on the deck years ago. She has opened the door in the
-    hull once. There is air behind it, bad but good enough to breathe. Then she heard feet on the planks, a good many of them, so she shut
-    the door and swam home. The slaughterfish round the hull are the lesser trouble. Does: nothing.'
+  intent: 'Tsatva-Ru. Tells: she and some divers from Arorha emptied the cabins on the deck years ago, and an old silver setting went to Gideon from there. The air behind the door is bad but good enough to breathe. The feet were a good many, so she shut the door again and swam home. The captain''s strongbox must still be in there, for nobody has brought it up. Does: nothing.'
   uses:
   - fact.mn07.air
   - fact.mn07.crew
@@ -1182,14 +1266,14 @@ topics:
   kind: greeting
   stages: [50, 90, 95]
   essential: false
-  intent: 'Tsatva-Ru, to a player back from the hold. Tells: she saw the player come up out of the water, and few people go in by that door.
-    Does: nothing.'
+  intent: 'Tsatva-Ru, on the jetty, to someone she has met. Tells: she asks whether the player has come about stone or salvage today. Does: nothing.'
   new: true
 - id: topic.mn07-report
   label: I found this keystone in the captain's strongbox.
   person: npc.mn.nesh-deeka
   stages:
   - 50
+  core: true
   essential: true
   when:
     hasItem:
@@ -1238,9 +1322,9 @@ topics:
   stages:
   - 10
   - 20
+  - 25
   - 30
   - 40
-  - 50
   - 90
   essential: false
   intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel cut by the old priest-kings from Hist amber (the trees no longer make solid sap); it lies at the Root, the place under the sea where the
@@ -1297,3 +1381,56 @@ review:
     finding: What Tsonac and Thorn look like from far off, the island quay, the bridge and the root landing above the raft.
     answer: 'extrapolation: the owner''s city kit concepts (codex/tsonac at d5792ec, codex/thorn at 0755efd), which are plans and are not
       built; checked again when the two places are taken in'
+  - id: R1
+    severity: blocking
+    ids: [topic.mn07-way, stages.10]
+    finding: The way on foot from Tsonac named a southern arch and going straight on at a fork that has only a left and a right arm.
+    answer: 'fixed: the watch arch on the Thorn road and the right-hand arm. Which side of Tsonac the arch stands on, the unsigned fork and
+      the missing road from the fort to Thorn are in the handover'
+  - id: R2
+    severity: blocking
+    ids: [topic.mn07-wreck, stages.30]
+    finding: Thorn's boats do lie at Ysan's jetty.
+    answer: 'fixed: they take no passengers'
+  - id: R3
+    severity: blocking
+    ids: [stages.20, stages.40, topic.mn07-wreck]
+    finding: A player who missed the boatman, or found him dead, lost the way or the facts.
+    answer: 'fixed: stage 25 for a dead boatman, his topic on the hold gives the feet and the captain''s key at 40, the diver''s greeting gives the door, the air and the feet'
+  - id: R4
+    severity: blocking
+    ids: [door.mn07.hull, placements]
+    finding: The hull's door is not a door of the place yet, and the spots are not set.
+    answer: 'stands until Tsonac, Thorn, Ysan and the wreck are drafted; listed in the handover'
+  - id: R5
+    severity: high
+    ids: [stages.20]
+    finding: Stage 20 repeats the errand of stage 10.
+    answer: 'stands: stage 10 is the journey and 20 is the arrival at Thorn''s quay, which the owner asked to be built up to. The arrival spot
+      must be on the quay itself (handover)'
+  - id: R6
+    severity: high
+    ids: [topic.mn07-way]
+    finding: Nesh-Deeka's opening line is long.
+    answer: 'fixed in part: the return fares, the slaughterfish and the city''s gates are cut. The road stays in one sentence, because the
+      journal may write only a way that a line on the path has told'
+  - id: R7
+    severity: high
+    ids: [npc.mn07.crew-3, thing.mn07.strongbox, topic.mn07-report]
+    finding: The mate had no name and no answer, the strongbox no coin, and the report was not core.
+    answer: 'fixed: the Drowned Mate and two return greetings, a hundred and fifty gold, and the report is core'
+  - id: R8
+    severity: blocking
+    ids: [topic.mn07-boatman-waiting, topic.mn07-mate-at-rest, topic.mn07-mate-walks, topic.mn07-diver-after]
+    finding: Greetings after the wreck knew things the speaker had not seen, and played after a failure on the way.
+    answer: 'fixed: the greetings are neutral; the player tells Faldren about the mate, at 50 and 90 only'
+  - id: R9
+    severity: blocking
+    ids: [stages.50, topic.mn07-way]
+    finding: The way home relied on a boatman who may be dead, and no required line told it.
+    answer: 'fixed: by the river or the road; Nesh-Deeka says to come home the same way'
+  - id: R10
+    severity: blocking
+    ids: [stages.10, stages.25, topic.mn07-raft-dead]
+    finding: A boatman killed before the quest was not caught.
+    answer: 'fixed: the raft-master says that he is dead and sets stage 25. A walker who never meets her reads at stage 20 that Ysan is to the south'
