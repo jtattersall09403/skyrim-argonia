@@ -325,6 +325,11 @@ no bed or patrol, a place with no source of its own) is settled once by a rule i
 case, with its test, never accepted row by row; the kit place's source bundle (`src.kit.<place>`) is made from the
 kit table and the place's ground on demand, so every tool reads a kit place as it reads a carried one.
 
+A model shaped or clad wrong (a wall's stained material laid as a floor, a repair that ignores its courses, a carving
+whose parts do not meet, one stain in every bay) is cured in the kit's own code, never on our side: read the kit's
+pictures as a stranger before the intake, from the street and close to, send each fault to the kit's session with its
+place in kit metres, and take in what its hand-over lists by `python -m tools.places.kit_intake changed`.
+
 ## Tested on
 
 `python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py tools/tests/test_kit_lights.py
