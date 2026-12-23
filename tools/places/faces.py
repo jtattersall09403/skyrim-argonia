@@ -331,6 +331,19 @@ def whole(people: list[dict], root: Path | None = None) -> dict:
     return {"people": len(people), "have": len(people) - len(missing), "to_bake": len(todo), "missing": missing}
 
 
+def whole_rc(w: dict, npcs: int, fast: bool = False) -> int:
+    """0 when the faces folder may go with the plugin. A fast update carries a whole new place, whose people are all
+    new: they are baked on the play machine by the update itself, straight after the plugins are laid, so their share
+    is said and stops nothing (2026-12-23, Gideon: 70 of 194)."""
+    if w["missing"] or w["people"] < npcs:
+        return 1
+    if w["to_bake"] * 100 > w["people"] * BAKE_AFTER_MAX_SHARE:
+        print(f"faces: {w['to_bake']} of {w['people']} people have no baked face yet: the update bakes them on the play "
+              f"machine after the plugins are laid{'' if fast else ': over the share a full update allows'}", file=sys.stderr)
+        return 0 if fast else 1
+    return 0
+
+
 def build(people: list[dict], resolver, root: Path | None = None) -> dict:
     """Make every copy's pair that is missing or stale, keep every current bake, remove what no person needs."""
     f = folder(root)
@@ -512,7 +525,7 @@ def main(argv: list[str]) -> int:
         w = dict(whole(people), plugin_people=npcs)
         print(json.dumps({k: v for k, v in w.items() if k != "missing"} | {"missing": w["missing"][:10]}))
         # a few new people baked after the lay are its normal course; most of them unbaked is a lost folder
-        return 1 if (w["missing"] or w["people"] < npcs or w["to_bake"] * 100 > w["people"] * BAKE_AFTER_MAX_SHARE) else 0
+        return whole_rc(w, npcs, bool(os.environ.get("FACES_FAST")))
     elif cmd == "check":
         findings += [f for f in built_findings(people, res) if not (before_bake and f[0] == "not_baked")]
     else:
