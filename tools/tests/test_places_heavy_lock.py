@@ -1157,6 +1157,29 @@ def test_a_place_step_never_measured_for_its_place_is_charged_by_the_places_size
     assert got == 0.9 * H.GB                     # the outpost's 0.9 scaled to 40 things, floored at the smallest seen
     assert H.by_place_size(top, "places check helstrom only=streets".split()) is None   # its own runs decide
     assert H.by_place_size(top, "seed forms x".split()) is None
+    # 2026-12-23: Helstrom's bare build alone was measured, and every outpost's plan was charged its whole peak
+    one = {"places build helstrom": 6.15}
+    assert H.by_place_size(one, "places build outpost-m6-m66 --no-write --out".split()) == H.SMALL_GB * H.GB
+    # a run of the step under the very same switches says more than a bare one
+    one["places build south-watch --no-write --out"] = 1.3
+    assert H.by_place_size(one, "places build outpost-m6-m66 --no-write --out".split()) == 1.3 * H.GB
+
+
+def test_a_process_that_ended_unread_by_its_parent_holds_nothing():
+    """2026-12-23: three finished plans, their results not yet read by the refresh, kept 2.4 GB of charges."""
+    import subprocess
+    import sys as _s
+    from tools.places import heavy_lock as H
+    pr = subprocess.Popen([_s.executable, "-c", "pass"], stdout=subprocess.PIPE)
+    pr.stdout.read()                              # it closed its output: it is ending
+    import time as _t
+    end = _t.time() + 10
+    while H._alive(pr.pid) and _t.time() < end:
+        pass
+    try:
+        assert not H._alive(pr.pid)
+    finally:
+        pr.wait()
 
 
 def test_an_only_subset_is_its_own_kind_and_its_value_is_no_place(monkeypatch):

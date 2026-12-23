@@ -211,11 +211,16 @@ DOTNET_GC = {"DOTNET_GCConserveMemory": "7", "DOTNET_gcConcurrent": "0"}
 
 
 def _alive(pid: int) -> bool:
+    """Whether a process runs: one that ended and waits only for its parent to read its result holds nothing (the
+    refresh's side-by-side plans, read in order, kept 2.4 GB of charges for three ended ones, 2026-12-23)."""
     try:
         os.kill(pid, 0)
-        return True
     except OSError:
         return False
+    try:
+        return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0] not in ("Z", "X")
+    except (OSError, IndexError):
+        return True
 
 
 def _read(p: Path) -> dict | None:
@@ -844,7 +849,10 @@ def by_place_size(top: dict[str, float], words: list[str]) -> float | None:
     """A place step never measured for this place (`places check <place> ...`, `--only` a subset among them): the
     same step's measured peak for the place nearest in size, scaled by the two places' sizes, never above the largest
     nor below the smallest of the step's measured places (2026-12-19: South Watch's `check --only streets,kitsigns`,
-    40 things, was charged 3.9 GB, every place's median check; it held 0.7). None for any other kind."""
+    40 things, was charged 3.9 GB, every place's median check; it held 0.7). The step's runs under the very same
+    switches come first, then its bare runs; where one place alone was measured the scale is not held up at its peak
+    (2026-12-23: four outposts' plans were each charged Helstrom's 6.2 GB, the one bare build measured, and queued 13
+    minutes with 10 GB available; they held 1.3 to 2.5). None for any other kind."""
     if len(words) < 3 or words[0] not in ("places", "tools.places") or words[2] not in known_places():
         return None
     alone = "alone" in words
@@ -853,17 +861,21 @@ def by_place_size(top: dict[str, float], words: list[str]) -> float | None:
     mine = place_size(words[2])
     if mine is None:
         return None
-    seen = []
-    for k, m in top.items():
-        w = k.split()
-        if len(w) >= 3 and w[:2] == words[:2] and w[2] != words[2] and w[2] in known_places():
-            if w[3:] == (["alone"] if alone else []) and (n := place_size(w[2])):
+    known, seen = known_places(), []
+    for tail in (words[3:], ["alone"] if alone else []):
+        for k, m in top.items():
+            w = k.split()
+            if len(w) >= 3 and w[:2] == words[:2] and w[2] != words[2] and w[2] in known and w[3:] == tail \
+                    and (n := place_size(w[2])):
                 seen.append((n, m))
+        if seen:
+            break
     if not seen:
         return None
     n, m = min(seen, key=lambda x: abs(x[0] - mine))
     peaks = [x[1] for x in seen]
-    return min(max(m * mine / n, min(peaks)), max(peaks)) * GB
+    least = min(peaks) if len(peaks) > 1 else min(peaks[0], SMALL_GB)
+    return min(max(m * mine / n, least), max(peaks)) * GB
 
 
 def by_room(top: dict[str, float], words: list[str]) -> float | None:
