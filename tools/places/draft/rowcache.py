@@ -119,6 +119,9 @@ def _norm(path: str) -> str:
 HASH_UP_TO = 64 << 20   # a file outside the repository up to this size is stamped by its content, a larger one by size and time
 
 
+_hashed: dict[str, tuple] = {}      # a file's content hash, by the state of the file it was taken from
+
+
 def stamp(kind: str, path: str) -> str | None:
     """A thing read, as it stands now: a file's content hash (outside the repository only up to HASH_UP_TO: a larger
     one by its size and time), a directory's sorted names; None when it is gone."""
@@ -131,7 +134,12 @@ def stamp(kind: str, path: str) -> str | None:
             return None
         st = p.stat()
         if inrepo or st.st_size <= HASH_UP_TO:
-            return hashlib.sha1(p.read_bytes()).hexdigest()[:16]
+            # hashed once a process while it stands: a place's 61 rooms each hashed the same few hundred files again
+            # (80 s of one plan, 2026-12-23)
+            now = (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+            if (kept := _hashed.get(path)) is None or kept[0] != now:
+                kept = _hashed[path] = (now, hashlib.sha1(p.read_bytes()).hexdigest()[:16])
+            return kept[1]
         return f"{st.st_size}:{int(st.st_mtime)}"
     except OSError:
         return None

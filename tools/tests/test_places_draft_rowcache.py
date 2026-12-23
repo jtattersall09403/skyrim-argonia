@@ -1,6 +1,7 @@
 """tools/places/draft/rowcache.py: a row's result is kept against every file it read, shared by every worktree, and
 run again exactly when one of those moved; what it did not read never reruns it."""
 import json
+from pathlib import Path
 
 from tools.places.draft import rowcache
 
@@ -104,3 +105,18 @@ def test_the_machines_admission_notes_and_a_dotnet_builds_leavings_are_no_input(
     assert rowcache._volatile("@/tools/navmesh/ArgoniaNav/obj/Release/net10.0")
     assert not rowcache._volatile("@/tools/navmesh/ArgoniaNav/Program.cs")
     assert not rowcache._volatile("@/newworld/places/gideon/objects.jsonl")
+
+
+def test_a_file_is_hashed_once_a_process_until_it_changes(tmp_path, monkeypatch):
+    f, reads = tmp_path / "a.txt", []
+    f.write_text("one")
+    real = Path.read_bytes
+    monkeypatch.setattr(Path, "read_bytes", lambda p: reads.append(p) or real(p))
+    a = rowcache.stamp("f", str(f))
+    assert rowcache.stamp("f", str(f)) == a and len(reads) == 1
+    g = tmp_path / "b.txt"
+    g.write_text("two")
+    g.replace(f)                       # as every tool writes: whole, by rename
+    assert rowcache.stamp("f", str(f)) != a and len(reads) == 2
+    f.unlink()
+    assert rowcache.stamp("f", str(f)) is None

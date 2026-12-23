@@ -1383,6 +1383,30 @@ def row_digest(keys, n):
     return hashlib.sha256("".join(sorted(f"{k}{h}" for k, h in own.items())).encode()).hexdigest()
 
 
+def push_dirs(out):
+    """The stack's tools and root folders, each sent when the machine's own note says it holds another (they hold 243 MB
+    and went whole with every push, one with no mod to send too: 2026-12-23). The note stands beside the folder, not in
+    it, and counts only while the folder does."""
+    note = lambda d: rf"C:\argonia\MO2\push\{d}.sent"
+    held = run("ps", "; ".join(rf"'{d} ' + $(if (Test-Path C:\argonia\MO2\{d}) {{ Get-Content '{note(d)}' -EA SilentlyContinue }})"
+                               for d in ("tools", "root")), check=False, capture=True) or ""
+    held = dict(x.split() for x in held.splitlines() if len(x.split()) == 2)
+    for d in ("tools", "root"):
+        key = files_digest(row_files(MO2 / d))
+        if held.get(d) == key:
+            print(f"{d}: unchanged")
+            continue
+        tar = out / f"{d}.tar"
+        subprocess.run(["tar", "-cf", str(tar), "-C", str(MO2 / d), "."], check=True)
+        run("ps", rf"Remove-Item -Force '{note(d)}' -EA SilentlyContinue")
+        run("put", str(tar), f"C:/argonia/MO2/push/{d}.tar")
+        run("ps", rf"Remove-Item -Recurse -Force C:\argonia\MO2\{d} -EA SilentlyContinue; New-Item -ItemType Directory"
+                  rf" C:\argonia\MO2\{d} | Out-Null; tar -xf C:\argonia\MO2\push\{d}.tar -C C:\argonia\MO2\{d};"
+                  rf" if ($LASTEXITCODE) {{ exit 1 }}; Set-Content '{note(d)}' '{key}'")
+        tar.unlink()
+        print(f"{d}: sent")
+
+
 def cmd_push(a):
     """Tar each changed mod folder, copy it over and unpack it into C:\\argonia\\MO2\\mods\\<id>."""
     # the staged stack's static start check (tools/stack_check.py --gate): every SKSE DLL judged for the pinned
@@ -1419,11 +1443,8 @@ def cmd_push(a):
             shutil.rmtree(out / "parts" / f"{n}-{digest[n][:16]}", ignore_errors=True)
         (out / "sent.json").write_text(json.dumps(sent))
         print("pushed", ", ".join(group))
-    for d in () if only else ("tools", "root"):  # --only: the machine's tools and root stand
-        subprocess.run(["tar", "-cf", str(out / f"{d}.tar"), "-C", str(MO2 / d), "."], check=True)
-        run("put", str(out / f"{d}.tar"), f"C:/argonia/MO2/push/{d}.tar")
-        run("ps", rf"Remove-Item -Recurse -Force C:\argonia\MO2\{d} -EA SilentlyContinue; New-Item -ItemType Directory"
-                  rf" C:\argonia\MO2\{d} | Out-Null; tar -xf C:\argonia\MO2\push\{d}.tar -C C:\argonia\MO2\{d}")
+    if not only:  # --only: the machine's tools and root stand
+        push_dirs(out)
     for profile in (PROFILE, NEWWORLD):
         if only and not (set(read_profile_mods(profile)) - set(read_profile_mods(PROFILE))) & set(only):
             continue  # --only: a profile none of the pushed rows belong to alone stays as on the machine

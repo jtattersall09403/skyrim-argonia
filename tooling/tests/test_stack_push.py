@@ -41,3 +41,32 @@ def test_unpack_fails_loudly_and_lays_the_zip():
     s = stack.unpack_script("rim-parry")
     assert "if ($LASTEXITCODE)" in s and "exit 1" in s
     assert s.index("tar -xf") < s.index("ExtractToDirectory")
+
+
+def test_the_tools_folder_is_sent_only_when_it_changed(tmp_path, monkeypatch):
+    for d in ("tools", "root"):
+        (tmp_path / "MO2" / d).mkdir(parents=True)
+        (tmp_path / "MO2" / d / "a.exe").write_text(d)
+    monkeypatch.setattr(stack, "MO2", tmp_path / "MO2")
+    machine, sent = {}, []
+
+    def run(verb, *args, check=True, capture=False):
+        if verb == "put":
+            return sent.append(pathlib.Path(args[0]).stem)
+        if "Test-Path" in args[0]:
+            return "".join(f"{d} {machine.get(d, '')}\r\n" for d in ("tools", "root"))
+        if "Set-Content" in args[0]:
+            path, key = args[0].split("Set-Content ")[1].replace("'", "").split()
+            machine[path.rsplit(chr(92), 1)[1].removesuffix(".sent")] = key
+        return ""
+    monkeypatch.setattr(stack, "run", run)
+    out = tmp_path / "push"
+    out.mkdir()
+    stack.push_dirs(out)
+    stack.push_dirs(out)
+    assert sent == ["tools", "root"] and not list(out.iterdir())
+    (tmp_path / "MO2" / "tools" / "a.exe").write_text("new")
+    stack.push_dirs(out)
+    machine.pop("root")                        # the machine's folder is gone, or never noted
+    stack.push_dirs(out)
+    assert sent == ["tools", "root", "tools", "root"]
