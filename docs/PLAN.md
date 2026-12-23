@@ -16,7 +16,7 @@ dependencies, made of:
    start quest of our own, and the vanilla systems that would still fire are shut down
    ([0012](decisions/0012-vanilla-skyrim-is-quarantined.md)).
 3. **Places built custom from kits.** Each of our places is built from kits of our own making and taken onto our
-   ground as built ([0043](decisions/0043-a-place-may-be-built-whole-by-the-owners-city-kit.md)), unique inside and
+   ground ([0043](decisions/0043-a-place-may-be-built-whole-by-the-owners-city-kit.md)), unique inside and
    out and told apart from every other by its silhouette alone, then edited by the owner in the place studio. A
    source place from a mod or Skyrim is carried and adapted only where he allows it
    ([0041](decisions/0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md)). New art and new kits are ours

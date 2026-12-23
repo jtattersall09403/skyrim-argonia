@@ -244,8 +244,8 @@ and medium houses first, then partitioned small huts (nw-art A22).
    our free-licence photographs, with no loose parts; the silhouette reads in a thumbnail.
 2. **Shape by hand after generating.** Loose bits off, the piece split into the parts a kit would have, nothing fused.
 3. **Take the light out.** No cast shadow or highlight left in the colour texture.
-4. **Cut to the game's range, never further.** A prop 300 to 3,000 triangles, a building 10,000 to 30,000; never so
-   low that round things turn to facets.
+4. **Brought to the game's cost, the look unchanged.** What Skyrim spends on the same thing, by all its methods (draw
+   calls, textures, collision, distant versions as well as triangles); never so low that round things turn to facets.
 5. **One sharpness everywhere.** Every texture of the model upscaled (section 10); buildings re-laid at a set density.
 6. **Matte, and in the game's colours.** Graded to the colour and brightness measured from Skyrim's own textures.
 7. **Wear with a cause.** Edges, feet, hand-height and drip lines; flat areas calm; moss and silt by the age records.
@@ -295,7 +295,7 @@ correlation with the original 0.98, the normal's 0.99), and the check above refu
 
 What upscaling cannot do: it adds sharpness, not information, and it cannot take out light painted into the texture
 (recipe line 3). To reach the middle of Skyrim's range on a big building, the densify step re-lays the texture at a set
-density with fine grain from our own swatches. The hut's cut stays at 30,000 triangles, where its roots stay round.
+density with fine grain from our own swatches. The hut is cut only as far as its roots stay round.
 
 ## 11. Money
 

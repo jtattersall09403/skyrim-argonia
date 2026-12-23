@@ -1,7 +1,8 @@
 # Kit-built places: design note (lane gideon, #131 items 32 and 34)
 
 A kit-built place is one built whole off the game by the owner's city kit (`jtattersall09403/codex-city-kit-builder`),
-then put into our world through our own place pipeline. Gideon, Castle Giovesse and Gideon South Watch are the first.
+then put into our world through our own place pipeline. The Opus 5.6 kit agents may change any kit (decision 0043);
+a change is made there, never on our copy, and taken in again. Gideon, Castle Giovesse and Gideon South Watch are the first.
 This note is the plan; the kit-built skills are written from it step by step as each step is proven.
 
 ## Where each kit output enters our pipeline
@@ -46,7 +47,7 @@ check, a studio look read by an inspector), then Giovesse and Gideon.
 
 ## Memory
 
-The kit rebuild runs alone, step by step under `heavy` with each step's peak measured (`~/.argonia/scratch/gideon/chain.sh`).
+A whole kit rebuild, made once at a place's first intake, runs alone, step by step under `heavy` with each step's peak measured (`~/.argonia/scratch/gideon/chain.sh`).
 
 ## Open calls, leaning
 

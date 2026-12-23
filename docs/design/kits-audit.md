@@ -437,7 +437,9 @@ the spore trees.
 Each kit is made in the owner's kit repos by their own skills (`skills/derive-architecture-kit` in the Gideon repo,
 Part B of `skill/temple-city-kit` in the Tsonac repo), from a brief our side writes from this section and the concept
 sheet nw-art schedules for it (rows A27 to A30). Kits are made and iterated freely and go into real places (owner,
-#131, 2026-12-23); the kit agents may change how kits are built and in what order, the three levels kept.
+#131, 2026-12-23); the kit agents may change any kit, how kits are built
+and in what order, the three levels kept. The bar is the look, the cost is Skyrim's own by all its methods, and the
+loop has no long bake or batch run (owner, chat, 2026-12-23).
 
 ## Appendix: every place above ground by kit
 

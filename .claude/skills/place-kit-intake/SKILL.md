@@ -5,16 +5,21 @@ description: Take a place built whole by the owner's city kit (jtattersall09403/
 
 # Taking in a kit-built place
 
-A kit-built place is built whole off the game by the owner's city kit and is barely adapted: its buildings, walls,
-roads, bridges, lamps, door leaves and interiors are what the owner wants. This skill puts it into our world as built.
+A kit-built place is built whole off the game by the city kit: its buildings, walls, roads, bridges, lamps, door
+leaves and interiors. This skill puts what the kit gives into our world. What should look better or cost less is
+changed in the kit by the Opus 5.6 kit agents, who lead every kit, and taken in again; it is never patched on our
+copy. The kit's signs alone stay as the owner authored them (`place-signs`).
 It owns the kit-built place's steps from the kit's commit to place files that build; from there the place takes the
 same skills as any other (`place-system`, from step 3a). Decision 0043; the design is
 `docs/design/kit-built-places.md`.
 
-Never re-score, re-render or re-design what the kit built, never combine its survey-frame output with its project
+Never re-design the kit's work during an intake (a fault goes to the kit agents with the model's name), never combine its survey-frame output with its project
 output, and never apply its transform twice: use only `work/<City>/ProjectDraft`, at our coordinates already.
 
 ## 1. Rebuild the kit
+
+The whole rebuild below is for a place's first intake. After a change to a kit, remake only the models and rooms it
+touches and rerun only the steps of sections 2 to 7 that read them; a kit change never waits on a long run.
 
 1. Clone the kit's branch beside the main checkout (`/home/ubuntu/codex-city-kit-builder`, never inside the repo)
    and read its `docs/handover.md` (the commit, the commands, the expected counts), `docs/argonia.md`,
@@ -25,7 +30,7 @@ output, and never apply its transform twice: use only `work/<City>/ProjectDraft`
    `~/.local/opt`, linked as `~/.local/bin/blender`), ImageMagick 6 and g++. Install everything before the first long
    step, never during one: a system package upgrade under a running Python breaks its standard library mid-run.
 3. Link `work/project` to the worktree whose records the kit reads.
-4. Run the steps one at a time under `tooling/job_guard.sh`, each through the admission with no world
+4. For the first intake, run the steps one at a time under `tooling/job_guard.sh`, each through the admission with no world
    (`python3 ~/.argonia/lib/heavy_lock/heavy_lock.py run --world none --declare <GB> -- ...`, so a world rebuild does
    not hold it), each leaving a done marker so a rerun starts at the first step not done: `assets`, `build`,
    `interiors`, `review`, the pack budget, `transfer`. On a fresh work folder the interiors step comes before review:

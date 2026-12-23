@@ -1,4 +1,4 @@
-# 0043 A place is built custom from kits and taken in as built
+# 0043 A place is built custom from kits, and changed at its kit
 
 Date: 2026-12-19, 2026-12-23 (owner, #131). Status: accepted, the way places are made. The exception is
 [0041](0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md), a source place where the owner allows one.
@@ -25,7 +25,10 @@ should be designed such that it will be distinguishable from other places by sil
    are written in the place's design (`place-source`, section 0). Every place looks and feels unique inside and out
    and is told apart from every other by its silhouette alone; code is reused across kits, the places are not alike. The skill `place-system` routes both; the kit-built place's
    intake is the skill `place-kit-intake`.
-2. A kit-built place is taken in as built: its models are files made on the machine (decision 0014), never committed;
+2. A kit-built place is taken in as its kit gives it, and what should be better is changed at the kit and taken in
+   again. Any kit may be changed by the Opus 5.6 kit agents, who lead (owner, chat, 2026-12-23: "You absolutely can
+   change things in any kit"): the bar is how it ends up looking, its cost is brought to Skyrim's own by every method
+   Skyrim uses, and the kit loop has no long bake or batch run. Its models are files made on the machine (decision 0014), never committed;
    each model is a static or door of ours (`newworld/sources/own/kit_statics.json`, keys stable for life); its
    placements are our refs at the kit's own poses; its interiors are rooms of ours in empty copies of a header cell;
    its door pairs are kept exactly as the kit pairs them; its terrain patch, measured by the kit's own tool on our
@@ -40,5 +43,5 @@ should be designed such that it will be distinguishable from other places by sil
 
 - Our pipeline grows the kit's routes: `tools/places/kit_intake.py` (statics, models, refs, rooms), `kit_ground.py`
   (the terrain patch as land rows), the build's `modeldoor` record (a kit door leaf over a copied door record's sounds).
-- The kit's rebuild is long (about three and a half hours on the build machine, its review step peaking near 9 GB)
-  and runs alone through the admission, once per kit commit.
+- A whole rebuild of the Gideon kit was measured at about three and a half hours, its review step near 9 GB. It is for
+  a first intake only and runs alone through the admission; a kit change remakes only the models and rooms it touches.

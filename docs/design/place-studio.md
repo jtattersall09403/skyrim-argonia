@@ -1,6 +1,6 @@
 # Places: source, draft, studio, build
 
-How a place of the new world is built: custom from kits and taken in as built (decision
+How a place of the new world is built: custom from kits and changed at its kit (decision
 [0043](../decisions/0043-a-place-may-be-built-whole-by-the-owners-city-kit.md)), or, where the owner allows it, its
 source place carried whole onto our ground and adapted by hand (decision
 [0041](../decisions/0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md)), by one agent (skill
