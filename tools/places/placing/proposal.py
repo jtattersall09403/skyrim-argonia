@@ -549,6 +549,8 @@ class Placer:
                 rear = (pts[:, :2] - xy) @ into <= -back + 0.08
                 if rear.any() and (tt[rear] <= tmin + 0.8).mean() < 0.5:
                     return None, "the wall is not behind it there (an opening, a window, a doorway)"
+                if self.space.before_panes(pts, into):
+                    return None, "it would stand before a window's panes"
             xy = xy - into * (tmin - 0.003 - gap)
             p = p.moved((xy[0], xy[1], z0))
             if hung is None:
@@ -707,7 +709,12 @@ class Placer:
                 c = mate[np.abs(mate - q[i]).min(1) < 0.02].mean(0)
                 n = int(np.argmin(((q - c) ** 2).sum(1)))
             at = spot + q[n] - off
-            yield self._posed(t, (at[0], at[1], float(zs[n]) - t.body.hi[2] + 0.006), yaw), None, [], self._allow(t, ctx)
+            p = self._posed(t, (at[0], at[1], float(zs[n]) - t.body.hi[2] + 0.006), yaw)
+            why = self.space.low_over_way(p, ctx.placed)
+            if why is not None:
+                self._why(t, why)
+                continue
+            yield p, None, [], self._allow(t, ctx)
             if len(done) >= 24:
                 return
 

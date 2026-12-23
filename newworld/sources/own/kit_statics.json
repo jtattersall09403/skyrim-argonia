@@ -19139,7 +19139,7 @@
    [
     -16,
     -14,
-    -90
+    -75
    ],
    [
     16,
@@ -19631,5 +19631,64 @@
   "sig": "STAT",
   "kit": "WorkTable",
   "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0E0409": {
+  "edid": "ArgoniaKitTownware_CloakRail",
+  "model": "Argonia/Townware/CloakRail.nif",
+  "bounds": [
+   [
+    -35,
+    -12,
+    12
+   ],
+   [
+    36,
+    1,
+    95
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "CloakRail",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0E040A": {
+  "edid": "ArgoniaKitTownware_OakChest",
+  "model": "Argonia/Townware/OakChest.nif",
+  "bounds": [
+   [
+    -39,
+    -22,
+    -1
+   ],
+   [
+    39,
+    21,
+    46
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "OakChest",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0E040B": {
+  "edid": "ArgoniaKitTownware_OakChestStore",
+  "model": "Argonia/Townware/OakChest.nif",
+  "bounds": [
+   [
+    -39,
+    -22,
+    -1
+   ],
+   [
+    39,
+    21,
+    46
+   ]
+  ],
+  "sig": "CONT",
+  "kit": "OakChestStore",
+  "namespace": "townware",
+  "copy": "Skyrim.esm:09AF19",
+  "name": "Chest"
  }
 }

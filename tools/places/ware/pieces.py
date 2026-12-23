@@ -55,7 +55,24 @@ def vessel(f, m, profile, n=20, x=0.0, y=0.0, soft=True):
         profile = [profile[0], *curve(profile[1:top + 1], 2), *profile[top + 1:]]
     elif f.lod:
         n = max(8, n // 2)
-    f.loft(m, [ring(r, r, z, n, x, y) for z, r in profile], (f.r.random(), f.r.random()))
+    thrown(f, m, [ring(r, r, z, n, x, y) for z, r in profile], 2 * pi * max(r for _z, r in profile))
+
+
+def thrown(f, m, rings, round_):
+    """Rings joined with one unbroken chart: round the pot one way, up its wall the other, one seam at the back (the
+    kit's own loft cuts a chart at each change of slope, which shows as a patch on a smooth glaze)."""
+    import numpy as np
+    R = np.asarray(rings, float)
+    n = R.shape[1]
+    up = np.r_[0, np.cumsum(np.linalg.norm(np.diff(R, axis=0), axis=2).mean(1))]
+    shift = (f.r.random(), f.r.random())
+    for i in range(len(R) - 1):
+        for k in range(n):
+            q = (k + 1) % n
+            f.face(m, [R[i, k], R[i, q], R[i + 1, q], R[i + 1, k]], shift,
+                   uv=np.array([[k, up[i]], [k + 1, up[i]], [k + 1, up[i + 1]], [k, up[i + 1]]]) * (round_ / n, 1.0))
+    f.face(m, [tuple(p) for p in R[0][::-1]], shift)
+    f.face(m, [tuple(p) for p in R[-1]], shift)
 
 
 def filled(f, m, z, r, n=14, x=0.0, y=0.0, crown=0.02):
@@ -186,6 +203,32 @@ def dresser(f, w=1.3, d=.46, h=1.95):
         f.turn("iron", i * .05, -d / 2 - .02, [(.50, .012), (.52, .016), (.54, .008)], 8)
 
 
+@piece("a clothes chest of oak boards, its lid low-domed, iron-strapped", kind="chest", store=dict(sig="CONT", copy="Skyrim.esm:09AF19", name="Chest"))
+def oak_chest(f, w=1.08, d=.54, h=.44):
+    t = .032
+    for k in range(3):
+        for j in (-1, 1):
+            f.box("oak", .003 * sin(5 * k + j), j * (d - t) / 2, .035 + (h - .035) * (k + .5) / 3, w - 2 * t, t, (h - .035) / 3 - .004, .006)
+        for i in (-1, 1):
+            f.box("oak", i * (w - t) / 2, 0, .035 + (h - .035) * (k + .5) / 3, t, d, (h - .035) / 3 - .004, .006)
+    f.box("oak", 0, 0, .06, w - .05, d - .05, .03, .004)
+    for i in (-1, 1):
+        f.box("oak", i * (w / 2 - .05), 0, .02, .075, d + .012, .04, .006)
+    arc = [(-(d / 2 + .012) * cos(pi * k / 6), h + .012 + .135 * sin(pi * k / 6)) for k in range(7)]
+    for (y0, z0), (y1, z1) in zip(arc, arc[1:]):          # the lid's staves
+        f.beam("oak", (-w / 2 - .01, (y0 + y1) / 2, (z0 + z1) / 2), (w / 2 + .01, (y0 + y1) / 2, (z0 + z1) / 2), hypot(y1 - y0, z1 - z0) * .97, .026, .005)
+    for i in (-1, 1):
+        f.loft("oak", [[(i * (w / 2 - .035) + s, y, z - .012) for y, z in arc] for s in ((-.02, .02) if i > 0 else (-.02, .02))])
+    for x in (-w * .33, w * .33):                          # iron straps over the lid and down the front
+        line = [(x, -d / 2 - .010, .06), (x, -d / 2 - .010, h), *[(x, y * 1.03, z + .017) for y, z in arc], (x, d / 2 + .010, h - .12)]
+        for a, b in zip(line, line[1:]):
+            f.beam("iron", a, b, .038, .007, 0)
+    f.box("iron", 0, -d / 2 - .012, h - .035, .10, .014, .13, .004)
+    f.turn("iron", 0, -d / 2 - .022, [(h - .06, .006), (h - .04, .017), (h - .02, .006)], 8)
+    f.hit(0, 0, h / 2, w, d, h)
+    f.hit(0, 0, h + .06, w, d * .8, .12)
+
+
 @piece("a wall shelf on two cut brackets", kind="wall shelf", wall=True)
 def wall_shelf(f, w=1.4, d=.27):
     z = .26
@@ -222,6 +265,25 @@ def apron_rail(f, w=.86):
     x1 = x0 + 2 * (w - .22) / 3 + .02
     with f.at(x1, -.085, top - .02, 0, axes=tilt(-72)):
         f.loft("ivory", [ring(r, r * 1.05, z, 14) for r, z in ((.082, -.03), (.085, .02), (.112, .04), (.118, .062), (.088, .085), (.03, .092))], (.3, .2))
+
+
+@piece("a peg rail for a wall, with a working man's cloak, his shirt and a satchel", kind="wall", wall=True)
+def cloak_rail(f, w=1.0):
+    top = 1.30
+    f.box("oak", 0, .0, top, w, .028, .095, .007)
+    for k in range(4):
+        x = -w / 2 + .11 + k * (w - .22) / 3
+        f.beam("oak", (x, -.01, top), (x, -.10, top + .02), .022, .022, 0, rounds=7)
+    for x0, m, shape in ((-.17, "madder", ((.015, .03, .006), (-.07, .095, .02), (-.22, .15, .03), (-.60, .20, .05), (-1.10, .245, .065))),
+                         (.17, "ivory", ((.015, .03, .006), (-.06, .10, .012), (-.16, .20, .02), (-.42, .19, .03), (-.74, .20, .036)))):
+        rows = [[(x0 + u * half, -.062 - fold * sin(u * 9.0 + j * .4) - .010 * j, top + dz - .02 * (1 - u * u) * (j == 4))
+                 for u in (-1 + k / 7 for k in range(15))] for j, (dz, half, fold) in enumerate(shape)]
+        cloth(f, m, rows, .008)
+    x1 = w / 2 - .11
+    strap(f, "smoked", [(x1 - .06, -.07, top - .50), (x1 - .02, -.09, top - .10), (x1, -.09, top + .02), (x1 + .02, -.09, top - .10), (x1 + .06, -.07, top - .50)], .007, 5)
+    f.box("smoked", x1, -.06, top - .60, .24, .075, .20, .022)
+    f.box("smoked", x1, -.101, top - .56, .245, .012, .13, .005)
+    f.turn("iron", x1, -.112, [(top - .615, .004), (top - .605, .012), (top - .595, .004)], 6)
 
 
 def tilt(deg):
@@ -673,10 +735,10 @@ def split_logs(f, w=1.0, d=.42, rows=5):
 @piece("a candle lantern hung on its chain", kind="hung", hung=True, light=True)
 def hung_lantern(f):
     from light_stock import lantern
-    with f.at(z=-.98):
+    with f.at(z=-.76):
         lantern(f)
-    strap(f, "iron", [(0, 0, 0), (0, 0, -.40)], .006, 5)
-    for k in range(6):
+    strap(f, "iron", [(0, 0, 0), (0, 0, -.18)], .006, 5)
+    for k in range(2):
         with f.at(0, 0, -.045 - .062 * k, 90 * (k % 2)):
             strap(f, "iron", [(.016 * cos(tau * i / 6), 0, .036 * sin(tau * i / 6)) for i in range(7)], .005, 4)
 

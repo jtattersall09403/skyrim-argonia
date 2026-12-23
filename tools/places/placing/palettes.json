@@ -12,7 +12,7 @@
    "dough board": "ware:DoughBoard",
    "rolling pin": "ware:RollingPin",
    "flour bowl": "ware:FlourBowl",
-   "bowl": "Skyrim.esm:03199A",
+   "bowl": "ware:ClayBowl",
    "jug": "ware:ClayJug",
    "jar": "ware:ClayJar",
    "lidded jar": "ware:LiddedJar",
@@ -71,7 +71,7 @@
    "firewood": "ware:SplitLogs",
    "chair": "ware:RushChair",
    "bedside": "Skyrim.esm:024CA6",
-   "chest": "Skyrim.esm:09AF19",
+   "chest": "ware:OakChestStore",
    "washstand": "HearthFires.esm:005A1B",
    "book": "Skyrim.esm:01ACB9",
    "hung lantern": "ware:HungLantern",
@@ -79,7 +79,7 @@
    "garlic": "Skyrim.esm:034D30",
    "ladles": "ware:HungLadles",
    "fish": "Valenwood.esp:091DC9",
-   "cup": "Skyrim.esm:0319E3",
+   "cup": "ware:ClayCup",
    "bottle": "ware:GlazedBottle",
    "pot of preserve": "ware:TiedPot",
    "scoop": "ware:Scoop",
@@ -102,10 +102,7 @@
     "ware:TiedPot",
     "ware:LiddedJar"
    ],
-   "fowl": [
-    "Journey to Baan Malur.esp:000836",
-    "Skyrim.esm:038B0D"
-   ],
+   "fowl": "Skyrim.esm:038B0D",
    "game": [
     "Skyrim.esm:038B0F",
     "Skyrim.esm:038B0E"
@@ -114,7 +111,9 @@
    "store sack": "ware:TiedSackStore",
    "washing line": [
     "Dawn of Skyrim.esp:0F2229"
-   ]
+   ],
+   "cloak rail": "ware:CloakRail",
+   "writing table": "ware:SmallTable"
   }
  },
  "imperial poor": {

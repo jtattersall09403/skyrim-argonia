@@ -874,5 +874,269 @@
     "optional": true
    }
   ]
+ },
+ "writing table": {
+  "about": "where the reckoning is done, in the window's light",
+  "anchor": {
+   "role": "writing table"
+  },
+  "parts": [
+   {
+    "part": "stool",
+    "role": "chair",
+    "at": {
+     "of": "@",
+     "side": "-y"
+    }
+   },
+   {
+    "part": "book",
+    "role": "book",
+    "put": {
+     "on": "@",
+     "where": [
+      0.45,
+      0.35
+     ],
+     "turn": -12
+    }
+   },
+   {
+    "part": "candle",
+    "role": "candle",
+    "put": {
+     "on": "@",
+     "where": [
+      0.8,
+      0.6
+     ],
+     "turn": 30
+    }
+   },
+   {
+    "part": "jug",
+    "role": "jug",
+    "put": {
+     "on": "@",
+     "where": [
+      0.17,
+      0.62
+     ],
+     "turn": 80
+    }
+   },
+   {
+    "part": "cup",
+    "role": "cup",
+    "put": {
+     "on": "@",
+     "where": [
+      0.3,
+      0.4
+     ]
+    }
+   }
+  ]
+ },
+ "hung stores": {
+  "about": "what is dried and stored in the warm air under the roof",
+  "anchor": {
+   "role": "garlic"
+  },
+  "parts": [
+   {
+    "part": "h0",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      0.4,
+      0.05
+     ],
+     "snap": 0.6,
+     "above": 0.05
+    },
+    "turn": 0,
+    "optional": true
+   },
+   {
+    "part": "h1",
+    "role": "hung lantern",
+    "over": {
+     "of": "@",
+     "own": [
+      0.8,
+      0
+     ],
+     "snap": 0.6,
+     "above": 0.05
+    },
+    "turn": 41,
+    "optional": true
+   },
+   {
+    "part": "h2",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.4,
+      0.1
+     ],
+     "snap": 0.6,
+     "above": 0.05
+    },
+    "turn": 82,
+    "optional": true
+   },
+   {
+    "part": "h3",
+    "role": "hung basket",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.8,
+      0
+     ],
+     "snap": 0.6,
+     "above": 0.05
+    },
+    "turn": 3,
+    "optional": true
+   },
+   {
+    "part": "h4",
+    "role": "garlic",
+    "over": {
+     "of": "@",
+     "own": [
+      1.2,
+      0.05
+     ],
+     "snap": 0.6,
+     "above": 0.05
+    },
+    "turn": 44,
+    "optional": true
+   },
+   {
+    "part": "h5",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      -1.2,
+      0.1
+     ],
+     "snap": 0.6,
+     "above": 0.05
+    },
+    "turn": 85,
+    "optional": true
+   },
+   {
+    "part": "h6",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      0.2,
+      0.7
+     ],
+     "snap": 0.6,
+     "above": 0.05
+    },
+    "turn": 6,
+    "optional": true
+   },
+   {
+    "part": "h7",
+    "role": "garlic",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.5,
+      0.75
+     ],
+     "snap": 0.6,
+     "above": 0.05
+    },
+    "turn": 47,
+    "optional": true
+   },
+   {
+    "part": "h8",
+    "role": "hung basket",
+    "over": {
+     "of": "@",
+     "own": [
+      0.9,
+      0.7
+     ],
+     "snap": 0.6,
+     "above": 0.05
+    },
+    "turn": 88,
+    "optional": true
+   }
+  ]
+ },
+ "crate pile": {
+  "about": "empties and what is not wanted this week",
+  "anchor": {
+   "role": "crate",
+   "lay": [
+    {
+     "of": "loaf",
+     "how": "heap",
+     "on": "in",
+     "n": [
+      3,
+      5
+     ]
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "basket",
+    "role": "deep basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true
+   },
+   {
+    "part": "sack",
+    "role": "store sack",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.05
+    },
+    "optional": true
+   },
+   {
+    "part": "hamper",
+    "role": "hamper",
+    "at": {
+     "of": "@basket",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true
+   }
+  ]
  }
 }

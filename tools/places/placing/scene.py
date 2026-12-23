@@ -23,6 +23,7 @@ import numpy as np
 
 UNITS = 70.0
 SCENE_VERSION = 1
+PANES = ("quarry", "glass")   # the kit's own words for a window's panes among a room's materials
 
 
 @dataclass
@@ -61,6 +62,7 @@ class Scene:
     ways: list = field(default_factory=list)   # where a walker must go, as the room's judge reads it
     #                                            (interiors.ways): [(label, [x, y], [x, y], z)]
     doors: list = field(default_factory=list)  # [{id, at: [x, y, z], step: [x, y] its walk-through point, width}]
+    panes: np.ndarray | None = None            # which of the fabric's drawn triangles are a window's panes
     look: list = field(default_factory=list)   # the look scene's own pieces still standing, as the judge reads them
 
     def piece(self, name: str) -> Piece | None:
@@ -108,21 +110,22 @@ def kit(work: Path):
 
 def kit_fabric(nav, atlas: Path, city: dict):
     """A kit room's baked triangles as roomcheck.geometry reads them, each with the kit piece it is part of:
-    (drawn, its owners, solid, its owners, the pieces' names)."""
+    (drawn, its owners, solid, its owners, the pieces' names, which drawn ones are panes)."""
     from itertools import product
     v = np.memmap(atlas / "city0.bin", mode="r", dtype="<f4").reshape(-1, 8)
     cube = np.array(list(product([-.5, .5], repeat=3)))
     faces = np.array([[a, b, c] for a, b, c, d in [(0, 2, 6, 4), (1, 5, 7, 3), (2, 3, 7, 6), (0, 4, 5, 1), (0, 1, 3, 2),
                                                    (4, 6, 7, 5)] for a, b, c in [(a, b, c), (c, d, a)]])
-    drawn, d_own, solid, s_own, names = [], [], [], [], []
+    drawn, d_own, solid, s_own, names, panes = [], [], [], [], [], []
     for n, (key, x, y, z, a, _g, u, t, w) in enumerate(city["layout"]):
         m = city["pieces"][key]
         M = (np.diag([u, t, w]) @ nav.frame(a).T).astype("f")
         p = np.array([x, y, z], "f")
         names.append(f"{key}#{n}")
-        for _, i, k in m["0"]:
+        for mat, i, k in m["0"]:
             tri = (v[i // 32:i // 32 + k, :3] @ M + p).reshape(-1, 3, 3)
             drawn.append(tri)
+            panes.append(np.full(len(tri), any(w in mat for w in PANES)))
             d_own.append(np.full(len(tri), n, np.int32))
         if m["hulls"]:
             boxes = [(cube * h[3:6] @ np.reshape(h[6:], (3, 3)).T + h[:3])[faces] for h in m["hulls"]]
@@ -133,7 +136,7 @@ def kit_fabric(nav, atlas: Path, city: dict):
     def cat(parts, shape, kind):
         return np.concatenate(parts) if parts else np.zeros(shape, kind)
     return (cat(drawn, (0, 3, 3), "f"), cat(d_own, (0,), np.int32), cat(solid, (0, 3, 3), "f"),
-            cat(s_own, (0,), np.int32), names)
+            cat(s_own, (0,), np.int32), names, cat(panes, (0,), bool))
 
 
 def gather(place: str, room: str, ops=None, without=()) -> Scene:
@@ -187,12 +190,12 @@ def gather(place: str, room: str, ops=None, without=()) -> Scene:
         rec = next(r for r in nav.read(root / "index.json").values() if r["shell"] == room)
         atlas = root / room / "atlas"
         city = nav.read(atlas / "city.json")
-        drawn, d_own, solid, _s_own, names = kit_fabric(nav, atlas, city)
+        drawn, d_own, solid, _s_own, names, panes = kit_fabric(nav, atlas, city)
         marks, lines = nav.programme(rec, city)
         marks = {k: [float(x) for x in v[:3]] for k, v in marks.items()}
         return Scene(place, room, drawn, solid if len(solid) else None, d_own, names, pieces, marks,
                      {k: [[float(x) for x in q[:3]] for q in v] for k, v in lines.items()}, rec, city, work,
-                     unread=unread, said=said, ways=ways, doors=doors, look=live)
+                     unread=unread, said=said, ways=ways, doors=doors, look=live, panes=panes)
     built = [layout.architecture({"kind": p_.get("kind"), "edid": p_.get("edid")}, pc.render)
              for pc in pieces for p_ in [next(q for q in sc.pieces if q["id"] == pc.id)]]
     if not any(built):

@@ -16,6 +16,7 @@ from .geom import Rays, tris_in_box
 from .survey import CELL, Survey
 
 RADIUS, HEIGHT = 32 / 70, 128 / 70   # a person, as the kit measures one (review/headroom.py)
+HEADWAY = HEIGHT + 0.10                # how high the lowest of a hanging thing is over floor a person walks
 WAY = 40 / 70 + 0.04   # a walker's half-width and a margin, as the room's judge has it (interiors.BLOCK_NEAR)
 UNDER = 0.1       # this share of a thing straight under another on the same floor: it stands in its leg room
 SEAT = 0.035      # a foot this near the height the thing rests at is seated
@@ -60,8 +61,10 @@ class Space:
         self._buckets()
         self.fab_rays: Rays = self.survey.rays if len(self.fab) else Rays(self.fab)
         self.standing = {p.id: Posed(Body.measure(p.name, p.render), (0, 0, 0), 0.0, p.id) for p in scene.pieces}
+        self._panes = None
         self.kept: list[Kept] = []
         self.reserves: list[dict] = []
+        self.uses: list[dict] = list(scene.programme.get("uses") or [])
         self.alias: dict = {}   # a face by a name a layout gives it: {name: Face}
         from scipy.spatial import cKDTree
         fl = [s for s in self.survey.surfaces if s.kind != "ledge"]
@@ -199,6 +202,10 @@ class Space:
             q = next((q for q in self.reserves if q["role"] == key), None)
             if q:
                 return [float(v) for v in q["position"][:3]]
+        if kind == "use":      # where the room's builder says a use happens (docs/design/rooms-for-furnishing.md)
+            u = next((u for u in self.uses if u["use"] == key), None)
+            if u:
+                return [float(v) for v in u["at"][:3]]
         if kind == "view" and key in (self.scene.programme.get("views") or {}):
             v = self.scene.programme["views"][key][0]
             return [float(v[0]), float(v[1]), float(v[2]) - 1.5]
@@ -208,6 +215,7 @@ class Space:
         out = {"arrival": 1, "centre": 1}
         out.update({f"check:{k}": 1 for k in self.checks if k != "arrival"})
         out.update({f"kit:{q['role']}": 1 for q in self.reserves})
+        out.update({f"use:{u['use']}": 1 for u in self.uses})
         out.update({f"view:{k}": 1 for k in (self.scene.programme.get("views") or {})})
         return sorted(out)
 
@@ -328,6 +336,39 @@ class Space:
             return True
         t, _, _ = self.fab_rays.cast(np.tile(c, (len(to), 1)), d / ln[:, None], 1e9)
         return bool((t >= ln - 0.01).any())
+
+    def low_over_way(self, p: Posed, placed: dict) -> str | None:
+        """A hanging thing a walker's head would meet: the lowest of it less than a person's height and a hand over
+        open floor. Over what stands higher than the knee (a table, a chest) it may hang as low as it likes, for
+        nobody walks there. Read by dropping from the thing's own low points."""
+        pts = p.points()
+        pts = pts[pts[:, 2] <= pts[:, 2].min() + 0.5]
+        fl = self.heights(pts[:, :2], pts[:, 2], 0.0, 4.0)
+        low = np.isfinite(fl) & (pts[:, 2] - fl < HEADWAY)
+        if not low.any():
+            return None
+        q, fl = pts[low], fl[low]
+        open_ = np.ones(len(q), bool)
+        lo, hi = q.min(0), q.max(0)
+        for b in (*placed.values(), *self.standing.values()):
+            blo, bhi = b.box()
+            if b.body.flat or (blo[:2] > hi[:2]).any() or (bhi[:2] < lo[:2]).any() or blo[2] > hi[2]:
+                continue
+            top = self.heights(q[:, :2], q[:, 2], 0.0, 4.0, on=b)
+            open_ &= ~(np.isfinite(top) & (top - fl >= 0.4))
+        if open_.mean() * len(q) < 2:
+            return None
+        return f"it would hang {float((q[open_][:, 2] - fl[open_]).min()):.2f} m over floor people walk, and a head needs {HEADWAY:.2f} m"
+
+    def before_panes(self, pts, into, limit: float = 0.5) -> bool:
+        """Whether a window's panes are behind any real part of what these points of its back cover."""
+        m = self.scene.panes
+        if m is None or not m.any() or not len(pts):
+            return False
+        if self._panes is None:
+            self._panes = Rays(np.asarray(self.scene.fabric, float)[m])
+        t, _, _ = self._panes.cast(pts, (-into[0], -into[1], 0.0), limit)
+        return bool(np.isfinite(t).mean() > 0.03)
 
     def in_way(self, p: Posed) -> str | None:
         """The way a walker must go that the thing stands in, as the room's judge reads it (interiors.blocking:

@@ -151,7 +151,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     from tools.places.look.verbs import _filed
 
     from .result import PLACED, UNSATISFIED, UNVERIFIED, Why
-    t0 = time.time()
+    t0, cpu0 = time.time(), time.process_time()
     things, unlaid, seen = compose.expand(lay, room)
     things, left_out = layout.expand(things)
     left_out = unlaid + left_out
@@ -240,7 +240,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                 search=res["search"], walls=res["walls"], walking=walking, proof_rounds=rounds, faces_lost=lost,
                 unread=sc.unread, shell_said=" ".join(sc.said), datums=sp.datums(),
                 scene=dict(standing=len(sc.pieces), fingerprint=sc.fingerprint()),
-                seconds=dict(gather=round(t1 - t0, 1), survey=round(t2 - t1, 1), shapes=round(t3 - t2, 1),
+                seconds=dict(cpu=round(time.process_time() - cpu0, 1), gather=round(t1 - t0, 1), survey=round(t2 - t1, 1), shapes=round(t3 - t2, 1),
                              solve_and_proof=round(t4 - t3, 1)),
                 peak_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2))
     if out is not None:
