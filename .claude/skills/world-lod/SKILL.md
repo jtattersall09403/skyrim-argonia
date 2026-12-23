@@ -41,7 +41,7 @@ files the tools read. Change the plan there, never in a tool's window.
 | What | Mechanism | How it is made |
 |---|---|---|
 | Land and water | Terrain LOD: meshes and textures at levels 4, 8, 16 and 32 | xLODGen; then LODGen again on xLODGen's own input with our mesh settings (`lod-settings.json`, `terrain.post`) |
-| Trees: TREE bases and static trees, at TexGen's size | Tree LOD: one billboard a base | The base is listed in our billboard file; a static tree carries "Has Tree LOD". A master's tree with a texture repair is placed as our copy, and the flag and billboard go to the copy. At most 256 billboards a world |
+| Trees: TREE bases and static trees, at TexGen's size | One billboard a base, drawn from the full model in the object LOD (Ultra tree LOD) | The billboard must keep the tree's leaves and stand at the full model's height ("Far trees", below). The base is listed in our billboard file; a static tree carries "Has Tree LOD". A master's tree with a texture repair is placed as our copy, and the flag and billboard go to the copy. At most 256 billboards a world |
 | Statics with LOD models of their own (cliffs, mountain trims, cairns, cypresses: `lod_models.json`) | Object LOD from those models | Nothing: DynDOLOD finds `<model>_lod_N.nif` by name |
 | Large statics without LOD models, where the block budget allows | Object LOD from the full model at LOD4 (cliffs also LOD8) | A mesh rule in our rule file |
 | Heavy statics: the full model is past the block budget | Object LOD from a derived LOD model at LOD4 | `lodmodels.py` derives `meshes\lod\<model>_lod_0.nif`; a mesh rule names it. A model that fails its checks is not made, and its bases get none |
@@ -78,8 +78,7 @@ build that gives the map its trees, buildings and roads must hold:
   (`dyndolod.tick`, which `lod.ps1` ticks beside the unticks) and the plan writes a tree rule for each planned tree's
   model: `Billboard1` at LOD4, LOD8 and LOD16 when it is leafy, `None` at LOD16 when it is bare (a model path or editor
   id with leafless, leefless, dead, dry, twig, trunk, stump or snag: `lodplan.BARE_TREE`), the bare rules written above
-  the leafy ones and both above the object rules. The mangrove bases (01MANGROVE*) are never marked bare here; their
-  look is the world lane's;
+  the leafy ones and both above the object rules. The mangroves are leafy trees;
 - buildings: a place's large statics (the `PLACE_MAGNITUDE` rule: a house, a tower, a temple, a hull) are drawn at LOD4,
   LOD8 and LOD16 by their full-model rule; a place's building under that floor (a hut, a small house, a wall run, a
   gate, a watchtower: a building word in its model path, from 450 units across and 100 high; never a boat, dock,
@@ -91,6 +90,27 @@ build that gives the map its trees, buildings and roads must hold:
   LOD16 rule. A place with nothing at LOD16 is bare on the map;
 - a map session in the read-back (section 8): a still of the map over the province (buildings and green trees over Helstrom and Gideon at the highest and lowest zoom), the south coast at the camera's
   lowest pan, and a road between two places, judged against a still of Skyrim's map.
+
+### Far trees: their leaves and their height
+
+A far tree looks like its full model when two things hold. Each is made by a setting or a table, and proved by a check.
+
+- **Leaves.** TexGen makes a billboard's alpha fully clear or fully solid at 128, whatever threshold the model draws its
+  leaves at. A leaf texture whose alpha lies under 128 is drawn whole close to and is gone from the billboard. Such a
+  texture gets a row in `newworld/sources/flora/recolour.json` with `alpha_test` set to the threshold the models draw it
+  at (read it from every model that uses the texture; they must agree): the leaves' alpha is raised over 128 and the
+  full model draws the same texels as before. `stack.py stage` lays the file. The preflight measures every planned tree
+  (`lodplan.leaf_kept`) and refuses one whose billboard keeps under half its leaves, naming the texture; it also refuses
+  a machine whose laid leaf textures are not these.
+- **Height.** The billboard hangs from the model's lowest point, so a tree with deep roots placed at three to ten times its
+  size needs that depth scaled with it. Standard tree LOD (`.btt`) does not scale it and the tree hangs in the air by
+  its depth times its scale less one; Ultra tree LOD (`.bto`) carries the billboard as a model that scales whole. So
+  `Ultra` stays in `dyndolod.tick`. After each run `farheight.py` fetches the six blocks with the most such trees and
+  fails when a tenth of them stand over 70 units (1 m) off their full models. Where it fails with Ultra on, the listed
+  bases get LOD models of their own (`lodmodels.py`), never a change to where the trees are placed.
+
+A far tree that looks wrong is first compared with the same tree close to. Where the close tree is right, the fault is
+here; the plants are not touched.
 
 ## 2. The worldspace rule
 
@@ -116,7 +136,7 @@ and stops at the first breach:
 | `prepare` | machine | The NewWorld profile laid fresh without our LOD; the outputs that stand linked into Data again | Runs when a step will | 1 min |
 | `terrain` | machine | xLODGen, then our mesh pass | The ESM's land, water, cell grid and ground textures (each land texture and the texture set it names); the `.lod`; the xLODGen archive; `terrain.tool` for the tool run, `terrain.post` for our pass | 34 min, then 82 s |
 | `roads` | build VM, over the machine's files | Our road emphasis (`tools/newworld/maproads.py`) over the terrain output's LOD32 ground textures: the 96 files fetched, recoloured, checked for size and mips, put back; `roads.key` written beside the output | `terrain`'s key, the road field (`landcover/road.npy`, `roadcls.npy`, the land's grid), `maproads.py`, `lod-settings.json` `roads` (`off` when `roads.on` is false; skipped on the small world, which has no road field) | under a minute |
-| `texgen` | machine | TexGen with our billboard files, then every planned billboard checked | The billboard files; the ESM's tree and static base records; the DynDOLOD archives; `texgen.tool`, `texgen.post` | 6 min |
+| `texgen` | machine | TexGen with our billboard files, then every planned billboard checked | The billboard files; the ESM's tree and static base records; the corrected leaf textures (`recolour.json`); the DynDOLOD archives; `texgen.tool`, `texgen.post` | 6 min |
 | `dyndolod` | machine | DynDOLOD (preset Medium) with our rule file and the derived LOD models, over the world file and the places plugin | The whole ESM bar markers and names; the places plugin's bytes (the one `places_deploy.sh` laid: `lod.sh send` stops when the machine's differs from the game files'); the plan files; the LOD models' key; the terrain and texgen keys; the `dyndolod` settings; the preset; the archives | 16 min |
 | (grass) | machine | Inside `dyndolod`, before the tool: FasterNGIO's cache, linked into Data; skipped when its folder's `grass.key` is the one wanted | The whole ESM, the places plugin, `grass` settings, the tool; enters `dyndolod`'s key; `texgen-tool` reads only the `grass` settings | measured in the selftest |
 | `collect` | machine | The three outputs into the derived mod folder; the profile laid again with it | Skipped when the mod holds the three keys | 2 min |
@@ -142,7 +162,7 @@ own: a change reaches only the steps that read it.
 | Map markers, teleports, cell names, the map box | Nothing on the machine: `map` alone | every machine step |
 | A fix to how `lod.ps1` or `lod.sh` drives a window or a step | Nothing by key. The small world first (section 4); raise the step's `rev` in `lod-settings.json` only when the fix changes what the step writes | every output |
 | The plan's code or list, the plan coming out the same (`lodplan.py`, `lod_models.json`, `NewWorldMap.cs`) | Nothing by key. The small world first (section 4) | every output |
-| A leaf recolour (`newworld/sources/flora/recolour.json`, laid by `stack.py stage`) | No key reads textures: after the stack is pushed, `LOD_FORCE="texgen dyndolod"` so the billboards take the new colour | `terrain` |
+| A leaf texture's colour or alpha (`newworld/sources/flora/recolour.json`), once `stack.py stage` has laid it and the stack is pushed | `texgen`, `dyndolod`, `collect` (its rows are in the key) | `terrain` |
 | A tool update (`lod-tools.json`) | That tool's steps and what stands on them: xLODGen `terrain` and `dyndolod`; DynDOLOD or its Resources `texgen` and `dyndolod` | the other tool's step |
 
 ## 4. The small world first
@@ -199,6 +219,8 @@ step:
 - the machine's scripts pass the script checker (`pscheck.ps1`: a parse error, a function's variable that hides
   one of the script's own under another case, an exit code read from a process whose handle was never taken), and
   every step has its code;
+- every planned tree's billboard keeps its leaves, and the machine holds the corrected leaf textures laid here (section 1,
+  "Far trees");
 - no tool or game is running; disk and memory are enough; DynDOLOD's preset holds our world alone;
 - every step that will run was proven on the small world.
 
@@ -250,7 +272,8 @@ long step starts on a red preflight.
   drawn from the model planned, every rule of ours matched references; then the far forms: every billboard drawn
   is of a base the plan draws as a tree (a stale one means the LOD predates a drop or a rename: a fresh run mends
   it), made from that base's own model and of its size, and every base's own LOD model of its full model's size
-  (`lodplan.far_form`). Exit 1 on any miss.
+  (`lodplan.far_form`); then the far trees' height against their full models (`farheight.py`: section 1, "Far trees").
+  Exit 1 on any miss.
 - `out/newworld/lod/logs/`: each step's log and the tools' message panes; `metrics/`: seconds and peak memory.
 - A miss is mended at its cause: the plan (`lodplan.py`), a model, a rule, a setting. Then the same command runs
   the one step that reads the mend.

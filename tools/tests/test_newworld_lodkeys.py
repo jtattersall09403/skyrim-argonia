@@ -260,3 +260,13 @@ def test_the_committed_roads_setting():
     assert r["on"] is True and 0 < r["ratio"] < 1 and r["gain"] == 1.0
     for f in lodkeys.ROAD_FIELD + lodkeys.ROAD_CODE:
         assert f.startswith("out/") or (lodkeys.REPO / f).exists(), f
+
+
+def test_a_corrected_leaf_texture_reruns_texgen_and_dyndolod_never_terrain(tmp_path):
+    """The billboards are drawn from the leaf textures recolour.json lays: a new row or value reruns TexGen; its why does not."""
+    keys(tmp_path, esm())
+    def k(leaves):
+        return lodkeys.keys(tmp_path / "plugin", "Medium", "", SETTINGS, TOOLS, roads_inputs_=("f", "c"), leaves=leaves)
+    a, b, c = k({}), k({"leaf.dds": {"mod": "m", "alpha_test": 70, "why": "x"}}), k({"leaf.dds": {"mod": "m", "alpha_test": 70, "why": "y"}})
+    assert a["terrain"] == b["terrain"] and a["texgen-tool"] != b["texgen-tool"] and a["dyndolod"] != b["dyndolod"]
+    assert b == c

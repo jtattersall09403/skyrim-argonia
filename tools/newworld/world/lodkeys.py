@@ -16,7 +16,8 @@
             and the pass's own code; "off" when roads.on is false. It runs after terrain and before collect; nothing
             else reads it. A change to any of the three reruns it alone, on the LOD32 files of the terrain output.
   texgen-tool  (TexGen, the long run) reads the bases a billboard is made for: the billboard files, the ESM's tree
-            and static base records (model, bounds, flags); lod-settings.json's texgen.tool; the DynDOLOD and
+            and static base records (model, bounds, flags); lod-settings.json's texgen.tool; the leaf textures we lay
+            corrected (newworld/sources/flora/recolour.json), which the billboards are drawn from; the DynDOLOD and
             Resources archives.
   grass     (FasterNGIO, the grass cache DynDOLOD's grass LOD reads) the whole ESM, the places plugin, lod-settings.json's
 grass section and the tool; "off" when grass.on is false. It enters dyndolod (grass LOD); texgen-tool reads grass.on
@@ -52,6 +53,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 SETTINGS = REPO / "infra/gpu-box/lod-settings.json"
 TOOLS = REPO / "infra/gpu-box/lod-tools.json"
+LEAVES = REPO / "newworld/sources/flora/recolour.json"
 COMPRESSED = 0x00040000
 WRLD_SUBS = {b"EDID", b"WNAM", b"PNAM", b"NAM2", b"NAM3", b"NAM4", b"DNAM", b"NAM0", b"NAM9", b"DATA"}  # land, water, bounds
 CELL_SUBS = {b"DATA", b"XCLC", b"XCLW", b"XCWT"}  # flags (has water), grid, water height, water type
@@ -193,7 +195,8 @@ def roads_inputs(repo: Path = REPO) -> tuple[str, str]:
 
 def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: dict | None = None,
          tools: dict | None = None, parts: dict | None = None, esm: str = "ArgoniaNewWorld.esm",
-         world: str = "ArgoniaBlackMarsh", places: str = "", roads_inputs_: tuple[str, str] | None = None) -> dict:
+         world: str = "ArgoniaBlackMarsh", places: str = "", roads_inputs_: tuple[str, str] | None = None,
+         leaves: dict | None = None) -> dict:
     settings = settings or json.loads(SETTINGS.read_text())
     tools = tools or {m["id"]: m["sha256"] for m in json.loads(TOOLS.read_text())["mods"]}
     parts = parts or esm_parts(plugin / esm)
@@ -217,7 +220,10 @@ def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: di
     rs = settings.get("roads")
     field, code = roads_inputs_ if roads_inputs_ is not None else roads_inputs()
     roads = _sha("roads", terrain, rs, field, code) if rs and rs.get("on") else "off"
-    texgen_tool = _sha("texgen-tool", parts["bases"], bills, settings["texgen"]["tool"], dyn,
+    if leaves is None:
+        leaves = json.loads(LEAVES.read_text())["textures"]
+    leaves = {p: {k: v for k, v in t.items() if k != "why"} for p, t in leaves.items()}  # what the file is made of
+    texgen_tool = _sha("texgen-tool", parts["bases"], bills, settings["texgen"]["tool"], dyn, leaves,
                        *([{"on": True}] if grass_on else []))  # grass billboards: the grass models; density and cells never
     texgen = _sha("texgen", texgen_tool, settings["texgen"]["post"])
     # the places plugin (the real run loads it after the world file): its whole bytes, so a places build reruns DynDOLOD

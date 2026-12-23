@@ -285,6 +285,12 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
   need+=("have lodmodels $(find "$lm/meshes" -name '*_lod_*.nif' 2>/dev/null | wc -l)")
   x=$(read_machine "$o" "${need[@]}") || bad=1
   tee -a "$f" <<<"$x"
+  # the leaf textures laid corrected (recolour.json) are the machine's too: TexGen draws the billboards from them
+  local lf="$HOME/.argonia/stack/MO2/mods/argonia-recolours" lh
+  while IFS= read -r x; do
+    lh=$("$run" ps "(Get-FileHash 'C:\\argonia\\MO2\\mods\\argonia-recolours\\${x//\//\\}' -Algorithm SHA256 -EA SilentlyContinue).Hash" </dev/null | tr -d '\r' | tail -1)
+    [ "${lh,,}" = "$(sha256sum "$lf/$x" | cut -c1-64)" ] || fault "the machine's leaf texture $x is not the one laid here (stack.py push)"
+  done < <(cd "$lf" 2>/dev/null && find . -type f -printf '%P\n' | sort)
   local mk pv s; mk=$(machine_keys); pv=$(proved)
   echo "keys wanted: terrain $(want terrain) texgen $(want texgen) dyndolod $(want dyndolod); on the machine: $(tr '\n' ' ' <<<"$mk")" | tee -a "$f"
   # the small world first: a step that will run has had this very code (scripts, settings, tools, plan writer) run
@@ -369,6 +375,10 @@ do_check() {
   "$PY" -m tools.newworld.world.mapdata check "$files" --plugin "$src" | tee "$out/check.txt"
   # every large base planned for LOD got it (DynDOLOD's own lists, fetched back by the run)
   "$PY" -m tools.newworld.world.lodplan coverage "$logs" --plugin "$src" | tee -a "$out/check.txt"
+  # the far trees stand where their full models stand: a sample of blocks of the laid LOD, fetched and measured
+  local fh="$out/farheight" x; rm -rf "$fh"; mkdir -p "$fh"
+  while IFS= read -r x; do "$run" get "${MOD//\\//}/$x" "$fh/" >/dev/null </dev/null; done < <("$PY" -m tools.newworld.world.farheight blocks "$out/files.txt" --plugin "$src" --world "$WORLD")
+  "$PY" -m tools.newworld.world.farheight check "$fh" --plugin "$src" --logs "$logs" | tee -a "$out/check.txt"
 }
 hashes() {  # sha256 and path of every output file on the machine, fetched as $out/hashes-<tag>.txt
   "$run" ps "powershell -ExecutionPolicy Bypass -File C:\\argonia\\infra\\lod.ps1 -Step hashes -Tag $1 $PSX" >/dev/null

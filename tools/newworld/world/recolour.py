@@ -1,12 +1,18 @@
-"""Leaf textures laid again recoloured: a mod's texture whose colour is unnatural, shifted in hue, saturation and
-value, written at the same data path into a folder of its own that stands above every mod.
+"""Leaf textures laid again corrected: a mod's texture whose colour is unnatural, shifted in hue, saturation and value,
+or whose leaves are too faint for the far form's fixed alpha test; written at the same data path into a folder of its
+own that stands above every mod.
 
     python -m tools.newworld.world.recolour lay <staged mods dir> <out folder>
-        newworld/sources/flora/recolour.json: {data path: {mod, hue, sat, val}}; each texture is read from the staged
-        mod, recoloured and written to <out>/<data path>; a file no longer listed is removed; prints "changed" when
+        newworld/sources/flora/recolour.json: {data path: {mod, hue, sat, val} or {mod, alpha_test}}; each texture is
+        read from the staged mod, corrected and written to <out>/<data path>; a file no longer listed is removed; prints "changed" when
         the folder changed. Exit 1 when a listed mod lacks its texture.
 
-The output is an uncompressed 32-bit DDS (B8G8R8A8, Skyrim SE reads it) with its full mip chain made by halving,
+alpha_test: the threshold every model draws the texture's leaves at. TexGen bakes a tree's billboard with a test at 128
+whatever the model's own (measured 2026-12-23: gkbbranch10.dds, drawn at 70, lost 93 % of its leaves in the mangroves'
+billboards), so every alpha over alpha_test is raised to 128 or more and every other byte is kept: the full model
+draws the same texels, the billboard draws them too. Only for a DXT3 file, whose 4-bit alpha is changed in place.
+
+A recoloured output is an uncompressed 32-bit DDS (B8G8R8A8, Skyrim SE reads it) with its full mip chain made by halving,
 alpha kept as the source has it. Derived at stage time from the owned file, never committed (decision 0003).
 """
 from __future__ import annotations
@@ -77,6 +83,26 @@ def dds_bgra(rgba: np.ndarray) -> bytes:
     return head + body
 
 
+def leaf_alpha(raw: bytes, test: int) -> bytes:
+    """A DXT3 DDS with each 4-bit alpha that passes `test` (value x 17 > test) and not 128 raised to 8 (136), in every
+    mip; every other byte as it was."""
+    if raw[84:88] != b"DXT3":
+        raise SystemExit(f"alpha_test needs a DXT3 texture, not {raw[84:88]!r}")
+    up = np.array([8 if v * 17 > test and v < 8 else v for v in range(16)], np.uint8)
+    b = np.frombuffer(raw, np.uint8, offset=128).copy()
+    blocks = b[: len(b) // 16 * 16].reshape(-1, 16)
+    a = blocks[:, :8]
+    blocks[:, :8] = up[a & 15] | (up[a >> 4] << 4)
+    return raw[:128] + b.tobytes()
+
+
+def corrected(raw: bytes, t: dict) -> bytes:
+    """One table row's texture as it is laid."""
+    if "alpha_test" in t:
+        return leaf_alpha(raw, t["alpha_test"])
+    return dds_bgra(recolour(decode(raw), t["hue"], t["sat"], t["val"]))
+
+
 def decode(raw: bytes) -> np.ndarray:
     from tools.places.assets.dds import decode as dec
     return np.asarray(dec(raw).convert("RGBA"))
@@ -100,7 +126,7 @@ def lay(mods: Path, out: Path) -> bool:
         f = ci_file(mods / t["mod"], rel)
         if f is None:
             raise SystemExit(f"recolour {rel}: {t['mod']} holds no such file")
-        want[rel.replace("\\", "/").lower()] = dds_bgra(recolour(decode(f.read_bytes()), t["hue"], t["sat"], t["val"]))
+        want[rel.replace("\\", "/").lower()] = corrected(f.read_bytes(), t)
     changed = False
     if out.exists():
         for f in [f for f in out.rglob("*") if f.is_file()]:

@@ -44,6 +44,26 @@ DynDOLOD's rules, as they bear on the plan: rules apply top to bottom and the fi
 preset's; a `plugin;form id` mask names a reference, never a base, so ours are mesh masks; billboards are keyed by
 plugin and form id, so ours are made from our own records.
 
+## Far trees: leaves and height
+
+Measured 2026-12-23 on the LOD made on 2026-12-19 (the owner's bare, hovering mangroves, #131 item 25), from the archived
+LOD, the staged meshes and textures, and stills of the same trees close to and far off.
+
+- **Leaves.** All 179 billboards in the mainland's atlas have an alpha of 0 or 255 only. The leaf textures `gkbbranch10.dds`
+  and `gkbbranch1.dds` (DXT3) hold their leaves at alpha 85 to 119, and every model in the stack that uses them tests at
+  70. Drawn off the game with the test at 128, the four mangroves come out as their billboards are: branches and a few
+  specks. Of the leaves and twigs the full model draws, the mangroves' billboards keep 9 to 13 %, the
+  `gkbjungletreenew` trees 2, 6, 8, 12, 15, 17 and 20 keep 16 to 23 %, and every other billboarded tree 71 % or more. With
+  the alpha raised, all keep over half, and the full models draw pixel for pixel as before.
+- **Height.** In the `.btt` files each ref's height is its own height plus the billboard's shift (the mesh's lowest point),
+  and the shift is the same at every scale: -126 units for 01MANGROVE2 at scales 6.9 to 9.1. The full model's lowest
+  point is the shift times the scale. The difference, for a base's median tree: 01MANGROVE2 887 units (12.7 m),
+  01MANGROVE4 570, 01MANGROVE 499, 01MANGROVE3 351, 01briscone 641, 01swamptreecool 309; 14,363 of the 138,799 trees
+  hang over 70 units.
+- In object LOD the billboard is a quad built round the model's origin with its shift, then turned, scaled and moved with the
+  ref as any model is (LODGen's published source of 2016, `LODApp.cs`; the build in use is Alpha-217, whose Ultra run
+  `farheight.py` measures).
+
 ## Derived LOD models
 
 Skyrim's native far-off shape of a static is a LOD model: a low-triangle copy of the shape with the same textures,

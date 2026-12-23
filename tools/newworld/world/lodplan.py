@@ -67,6 +67,9 @@ LOD_RATIO, LOD_MIN, LOD_MAX = 0.137, 12, 741
 MIN_MAGNITUDE = 512.0  # TexGen_SSE.ini MinTreeModelMagnitude: bounds diagonal
 MIN_HEIGHT = 256.0  # TexGen_SSE.ini MinTreeModelHeight: bounds Z2
 BOULDER_MAGNITUDE = 1500.0  # a rock smaller than this gets no LOD (Skyrim gives its RockL/M/S none)
+BILLBOARD_TEST = 128  # TexGen bakes a billboard's alpha to 0 or 255 at 128, whatever threshold the model draws its leaves at
+LEAF_KEPT_MIN = 0.5  # a billboard that keeps less of its model's leaves than this reads as a dead tree (measured on the 201 far
+# models of 2026-12-23: the bare ones keep 0.09 to 0.23, every other tree 0.71 or more)
 BILLBOARD_CAP = 256  # DynDOLOD: at most 256 billboards in one worldspace's tree LOD atlas
 TREE_CLASSES = {"canopy_tree", "palm", "understorey", "water_plant", "seabed_plant"}
 OBJECT_CLASSES = {"log", "boulder", "cliff", "road_boulder", "seabed_rock", "mushroom", "road_fence", "road_cairn",
@@ -163,6 +166,52 @@ def resolver():
     from tools.places.assets import resolve
     r = resolve.default()
     return lambda p: r.read(resolve.norm(p, "meshes"))
+
+
+def tex_resolver():
+    """read(texture path) -> bytes | None, as the NewWorld profile has it."""
+    from tools.places.assets import resolve
+    r = resolve.default()
+    return lambda p: r.read(resolve.norm(p, "textures"))
+
+
+def leaf_kept(model: str, read, tex, n: int = 20000) -> tuple[float, dict] | None:
+    """The share of a tree's cut-out surface (leaves and twigs, by area) that its billboard keeps: (share, {texture:
+    (drawn by the full model, passing BILLBOARD_TEST)}). TexGen tests alpha at BILLBOARD_TEST whatever the model's own
+    threshold. None for a model with no cut-out surface or one that cannot be read."""
+    import io
+    import numpy as np
+    from PIL import Image
+    from tools.places.assets import nifglb
+    raw = read(model)
+    try:
+        shapes = nifglb.drawable(nifglb.dump(raw)) if raw else []
+    except Exception:  # noqa: BLE001 - a mesh nifdump cannot read is another check's finding
+        return None
+    full = far = 0.0
+    by: dict = {}
+    for s in shapes:
+        al, t = s.get("alpha"), (s.get("tex") or [""])[0]
+        if not al or not al["flags"] & 0x200 or not t or s.get("UV") is None:
+            continue
+        d = tex(t)
+        if d is None:
+            continue
+        a = np.asarray(Image.open(io.BytesIO(d)).convert("RGBA").getchannel("A"))
+        tri = np.asarray(s["I"]).reshape(-1, 3)
+        v = s["P"][tri]
+        area = np.linalg.norm(np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]), axis=1) / 2
+        if area.sum() <= 0:
+            continue
+        rng = np.random.default_rng(0)
+        k = rng.choice(len(tri), n, p=area / area.sum())
+        uv = (s["UV"][tri[k]] * rng.dirichlet((1, 1, 1), n)[:, :, None]).sum(1)
+        h, w = a.shape
+        px = a[np.floor(uv[:, 1] * h).astype(int) % h, np.floor(uv[:, 0] * w).astype(int) % w]
+        on, off = float((px > al["threshold"]).mean()), float((px >= BILLBOARD_TEST).mean())
+        full, far = full + area.sum() * on, far + area.sum() * min(on, off)
+        by[t.replace("/", "\\").lower()] = (round(on, 3), round(off, 3))
+    return (far / full, by) if full else None
 
 
 def own_lod_models() -> set[str]:
@@ -822,7 +871,21 @@ def reference_rule_faults(rows: list[dict], masks: list[str], places: Path | Non
     return faults
 
 
-def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = None) -> int:
+def bare_billboards(trees: list[dict], read, tex) -> list[str]:
+    """The planned trees whose billboards would lose their leaves (leaf_kept under LEAF_KEPT_MIN), one line a model."""
+    out, by = [], collections.defaultdict(list)
+    for r in trees:
+        by[_model(r)].append(r["edid"])
+    for m, names in sorted(by.items()):
+        k = leaf_kept(m, read, tex)
+        if k and k[0] < LEAF_KEPT_MIN:
+            faint = ", ".join(f"{t} ({a:.0%} of it drawn, {b:.0%} over {BILLBOARD_TEST})" for t, (a, b) in k[1].items() if b < LEAF_KEPT_MIN * a)
+            out.append(f"{', '.join(names)}: its billboard keeps {k[0]:.0%} of the leaves of {m}: {faint}; give the texture an "
+                       "alpha_test row in newworld/sources/flora/recolour.json, then stack.py stage and push")
+    return out
+
+
+def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = None, tex=None) -> int:
     """Before a LOD run: the plan is this world build's, the plan files hold what it plans, every planned model (and
     LOD model) is there to be read. One FAULT line per fault; exit 1 on any."""
     faults = []
@@ -853,6 +916,7 @@ def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = No
             faults.append(f"the rule of {x.split(',')[0]} does not draw what the plan says ({r['mech']})")
     faults += reference_rule_faults(rows, [x.split(",")[0] for x in rules], places)
     read = read or resolver()
+    faults += bare_billboards(trees, read, tex or tex_resolver())
     made = json.loads(lodmodels.read_text())["models"] if lodmodels.exists() else {}
     names = collections.defaultdict(set)
     for r in rows:

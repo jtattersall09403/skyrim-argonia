@@ -1,5 +1,5 @@
 {
- "about": "Leaf textures a mod ships in an unnatural colour, laid again at the same path recoloured (tools/newworld/world/recolour.py, run by infra/gpu-box/stack.py stage into the folder argonia-recolours, above every mod; nothing here is a game file). hue: degrees added; sat, val: factors. Judged off-game against the owner's screenshot and the neighbouring trees' leaves (docs/phases/new-worldspace-plan/walk2/flora.md). The tree billboards follow at the next TexGen run.",
+ "about": "Leaf textures a mod ships in an unnatural colour, laid again at the same path recoloured (tools/newworld/world/recolour.py, run by infra/gpu-box/stack.py stage into the folder argonia-recolours, above every mod; nothing here is a game file), or whose leaves are too faint for the far form (alpha_test). hue: degrees added; sat, val: factors. Judged off-game against the owner's screenshot and the neighbouring trees' leaves (docs/phases/new-worldspace-plan/walk2/flora.md). The tree billboards follow at the next TexGen run.",
  "textures": {
   "textures\\plants\\tamira\\newplants\\bamboo.dds": {
    "mod": "king-of-the-murkmire",
@@ -7,6 +7,16 @@
    "sat": 0.9,
    "val": 0.8,
    "why": "King of the Murkmire's bamboo (ArgoniaTreeBamboo01, 02) leaves are hue 136, saturation 0.55: turquoise in game (hue 151 in the owner's picture); its neighbours' leaves are hue 70 to 103"
+  },
+  "textures\\landscape\\trees\\gkbbranch10.dds": {
+   "mod": "gkb-green-trees",
+   "alpha_test": 70,
+   "why": "TexGen bakes a billboard with an alpha test at 128 (measured 2026-12-23 on the four mangroves' billboards of the LOD of 2026-12-19); this leaf texture's alpha lies between 85 and 119 and every model draws it at 70, so the mangroves 01MANGROVE2, 3 and 4 lost nine tenths of their leaves beyond the loaded cells (owner, #131 item 25). alpha_test 70: the leaves' alpha raised over 128, the full models unchanged"
+  },
+  "textures\\landscape\\trees\\gkbbranch1.dds": {
+   "mod": "gkb-green-trees",
+   "alpha_test": 70,
+   "why": "TexGen bakes a billboard with an alpha test at 128 (measured 2026-12-23 on the four mangroves' billboards of the LOD of 2026-12-19); this leaf texture's alpha lies between 85 and 119 and every model draws it at 70, so 01MANGROVE and the green gkbjungletreenew trees (2, 6, 8, 12, 15, 17, 20) lost nine tenths of their leaves beyond the loaded cells (owner, #131 item 25). alpha_test 70: the leaves' alpha raised over 128, the full models unchanged"
   }
  }
 }
