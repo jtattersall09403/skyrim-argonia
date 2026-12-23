@@ -31,7 +31,10 @@ def bodies_of(things: list, seen: dict | None = None) -> tuple[dict, dict, dict]
     for t in things:
         tid = t.get("id")
         try:
-            if t.get("base"):
+            if t.get("built"):            # it stands there: its shape is read from what is built, and no row is written for it
+                bodies[tid] = seen[(t["base"], None)]
+                bodies[tid].furniture = False
+            elif t.get("base"):
                 key = (t["base"], tuple(t["tip"]) if t.get("tip") else None)
                 if key not in shapes:
                     m = layout.measure(t["base"])
@@ -154,10 +157,11 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     from .result import PLACED, UNSATISFIED, UNVERIFIED, Why, no
     t0, cpu0 = time.time(), time.process_time()
     out_ = "space" in lay         # an outdoor space's description: its ground, its ways and its proof are read outdoors
+    frames = None
     if out_:
         from . import outdoors
-        lay = outdoors.with_stock(lay, place)
-    things, unlaid, seen = compose.expand(lay, room)
+        lay, frames = outdoors.with_frames(outdoors.with_stock(lay, place), place)
+    things, unlaid, seen = compose.expand(lay, room, frames)
     things, left_out = layout.expand(things)
     left_out = unlaid + left_out
     owner = str(lay.get("name") or room)

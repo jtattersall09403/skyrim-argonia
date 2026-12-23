@@ -167,6 +167,8 @@ class Placer:
     def check(self, t: Thing, p: Posed, ctx: Ctx, on: str | None = None, floor=True, against=(), allow=()):
         """What stops the thing standing here, or None: the room's fabric, a piece standing in the room, a thing
         placed before it, a box kept clear."""
+        if t.raw.get("built"):       # it stands there already: the city's kit built it
+            return None
         sp = self.space
         lo, hi = p.box()
         for at, near, words in self.banned.get(t.id, ()):
@@ -318,6 +320,9 @@ class Placer:
         q = next((q for q in rows if q["id"] not in ctx.filled), None)
         if q is None:
             raise Unplaced(no("RESERVE_TAKEN", f"the reserve '{role}' is filled already: one thing fills a reserve"))
+        if t.raw.get("built"):
+            yield self._posed(t, q["position"][:3], math.degrees(q["position"][3])), None, [("slot", q["id"])], self._allow(t, ctx)
+            return
         w, d, _h = t.body.size
         ew, ed = q["extent"][:2]
         if not q.get("open") and (min(w, d) > min(ew, ed) + 0.12 or max(w, d) > max(ew, ed) + 0.2):

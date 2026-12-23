@@ -105,7 +105,9 @@ def kit(work: Path):
     kit's code expects. Returns (clearance, roomcheck)."""
     src = work / "src"
     if not (src / "clearance.py").exists():     # rooms taken in with no staged build of their own: the kit's room
-        src = next((p.parent for p in sorted(work.parent.glob("*/src/clearance.py"))), src)     # code is one for every place
+        from tools.places.kit_intake import KIT_REPO
+        src = next((p.parent for root in (work.parent, KIT_REPO / "work")                       # code is one for every place
+                    for p in sorted(root.glob("*/src/clearance.py"))), src)
     src = str(src)
     if src not in sys.path:
         sys.path.insert(0, src)

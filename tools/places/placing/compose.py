@@ -318,7 +318,7 @@ def _named(q: dict, sid: str, there: dict) -> dict:
     return out
 
 
-def expand(lay_file: dict, room: str) -> tuple[list, list, dict]:
+def expand(lay_file: dict, room: str, shapes: dict | None = None) -> tuple[list, list, dict]:
     """The room file's things as layout things, what could not be laid, and every shape measured on the way."""
-    r = Room(lay_file, room)
+    r = Room(lay_file, room, shapes)
     return r.expand(), r.said, r.shapes

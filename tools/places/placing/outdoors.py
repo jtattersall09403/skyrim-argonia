@@ -31,6 +31,7 @@ from pathlib import Path
 import numpy as np
 
 from . import survey as survey_mod
+from .body import Body
 from .geom import Rays, in_parts
 from .scene import UNITS, Piece, Scene
 from .space import Kept
@@ -94,7 +95,8 @@ class Stored:
             M = np.asarray(p["m"], float)
             at = (M[:3, 3] - origin) / UNITS
             if (at >= lo - 34).all() and (at <= hi + 34).all():
-                info = assets.mesh_info(str(p["model"]).lower())
+                f = p.get("file") and Path(p["file"]).stat()
+                info = dict(glb=f.st_size, tris=f.st_mtime_ns) if f else assets.mesh_info(str(p["model"]).lower())
                 h.update(f"{p['id']}|{info.get('glb')}|{info.get('tris')}|{np.round(M, 3).tolist()}".encode())
         for x in np.linspace(lo[0], hi[0], 12):
             for y in np.linspace(lo[1], hi[1], 12):
@@ -308,30 +310,83 @@ def outline_of(row: dict, zones: dict):
     return g if g.geom_type == "Polygon" else max(g.geoms, key=lambda q: q.area) if not row.get("apart") else g
 
 
+def draft_of(place: str):
+    """The city's draft, where our world does not hold the place yet."""
+    from . import drafted
+    if (Path(__file__).parents[3] / "newworld" / "places" / place / "place.json").exists():
+        return None
+    root = drafted.folder(place)
+    return drafted.Draft(root) if root else None
+
+
+def with_frames(lay: dict, place: str) -> tuple[dict, dict]:
+    """The description with each stall the kit built standing as the thing its goods are laid on (`fills` the built
+    stall, no piece of ours), and those stalls' shapes, cut out of the built pieces they are part of."""
+    from . import drafted
+    draft = draft_of(place)
+    asked = {t.get("fills") for t in lay.get("things") or [] if isinstance(t, dict)}
+    if not draft:
+        return lay, {}
+    site = draft.site(draft.rows(lay.get("zones") or []), (0.0, 0.0), 0.0)
+    built = {r["role"]: r for r, _ in site.reserves() if r["built"] and r["role"] in asked}
+    found: dict = {k: [] for k in built}
+    for p in draft.look().pieces if built else ():
+        t = drafted.tris_of(p["file"])
+        M = np.asarray(p["m"], float)
+        q = ((np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3] - draft.project) / UNITS).reshape(-1, 3, 3)
+        lo, hi = q.min((0, 1)), q.max((0, 1))
+        for role, r in built.items():
+            c = np.array(r["position"][:2])
+            if (lo[:2] < c + 3).all() and (hi[:2] > c - 3).all():
+                found[role].append(drafted.frame_of(q, r)[1])
+    shapes, things = {}, []
+    for role, parts in found.items():
+        if not sum(map(len, parts)):
+            raise SystemExit(f"outdoors: nothing is built at '{role}' of '{lay.get('space')}', which the draft says stands there")
+        shapes[(f"built:{role}", None)] = Body.measure(role, np.concatenate(parts))
+    for t in lay.get("things") or []:
+        role = t.get("fills") if isinstance(t, dict) else None
+        things.append(dict(t, base=f"built:{role}", built=True) if role in built else t)
+    return dict(lay, things=things), shapes
+
+
 def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     """The space `row` says, as it stands. `look`: the place's scene already read, where many spaces are filled."""
+    import shapely as sh
     from shapely import affinity
 
     from tools.places import interiors, layout, layout_site
     from tools.places.look import outline
     from tools.places.look.scene import Scene as Look
 
+    from . import drafted
     from . import scene as scene_mod
-    site = layout.kit_site(place)
-    if site is None or not site["dir"]:
-        raise SystemExit(f"outdoors: {place} has no kit survey on this machine")
-    work = Path(site["dir"])
-    area_kit = outline_of(row, zones_of(work))
-    if row.get("ground") == "the yard about it":
-        area_kit = yard(area_kit, list(json.loads((work / "survey" / "district.json").read_text())["roads"].values()))
+    draft = draft_of(place)
+    if draft:                    # drafted by its kit, not yet taken in: read from its own folder
+        rows = draft.rows(row.get("zones") or [])
+        work, project = draft.root.parent, draft.project
+        area_kit = sh.union_all([draft.zone(r) for r in rows]).buffer(0.4).buffer(-0.4)
+    else:
+        site = layout.kit_site(place)
+        if site is None or not site["dir"]:
+            raise SystemExit(f"outdoors: {place} has neither a kit survey nor a draft with spaces.json on this machine")
+        work, project = Path(site["dir"]), np.asarray(site["project"], float)
+        area_kit = outline_of(row, zones_of(work))
+        if row.get("ground") == "the yard about it":
+            area_kit = yard(area_kit, list(json.loads((work / "survey" / "district.json").read_text())["roads"].values()))
     x0, y0, x1, y1 = area_kit.bounds
-    project = np.asarray(site["project"], float)
     mid = np.array([(x0 + x1) / 2, (y0 + y1) / 2])
-    sc = look or Look(place, ops or None, space="exterior")
     world = project[:2] + mid * UNITS
-    trod = walked_by(work, area_kit)
-    zones = [z["centre"] for n, z in zones_of(work).items() if n in (row.get("zones") or [])]
-    heights = [z[2] for z in zones] or [p[2] for p in trod]
+    if draft:
+        sc = look or draft.look()
+        zones = []
+        trod = np.array([draft.m(w["at"]) for r in rows for w in r.get("ways_in") or []]).reshape(-1, 3)
+        heights = [float(draft.m([0, 0, r["ground"]])[2]) for r in rows]
+    else:
+        sc = look or Look(place, ops or None, space="exterior")
+        trod = walked_by(work, area_kit)
+        zones = [z["centre"] for n, z in zones_of(work).items() if n in (row.get("zones") or [])]
+        heights = [z[2] for z in zones] or [p[2] for p in trod]
     if not heights:
         raise SystemExit(f"outdoors: no zone, street or walk of the kit runs in '{row.get('space')}': its height is unknown")
     z0 = float(np.median(heights))
@@ -373,7 +428,7 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
             continue
         if not built and FX.search(str(p.get("edid") or "")):       # a mist or a smoke is no body
             continue
-        t = outline.model_tris(p["model"])
+        t = drafted.tris_of(p["file"]) if p.get("file") else outline.model_tris(p["model"])
         if t is None or not len(t):
             unread.append(f"{p['id']} ({p['model']})")
             continue
@@ -400,23 +455,30 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         store.write("fabric", (fabric, own, owners))
     else:
         fabric, own, owners = held
-    clear, _nav = scene_mod.kit(work)
-    del clear
-    s = layout_site.Site({"dir": str(work), "shift": [float(mid[0]), float(mid[1]), z0]}, lo, hi)
+    if draft:
+        s = draft.site(rows, mid, z0)
+    else:
+        scene_mod.kit(work)
+        s = layout_site.Site({"dir": str(work), "shift": [float(mid[0]), float(mid[1]), z0]}, lo, hi)
     reserves = []
+    asked = {t.get("fills") for t in row.get("things") or [] if isinstance(t, dict)}
     for r, actor in s.reserves():
         x, y, z, a = r["position"]
         w = [actor[0] - x, actor[1] - y]          # its seller stands behind it: its front looks the other way
         if -math.sin(a) * w[0] + math.cos(a) * w[1] < 0:
             a += math.pi
         reserves.append(dict(role=r["role"], position=[x, y, z, a], extent=[*r["extent"][:2], 2.0],
-                             access=[*actor, 0.0]))
+                             access=[*actor, 0.0], built=bool(r.get("built")), trade=r.get("trade")))
+        if r.get("built") and r["role"] in asked:       # a stall that stands is a thing of its own here, no part of the paving under it
+            mine, _ = drafted.frame_of(fabric, reserves[-1])
+            fabric, own = fabric[~mine], own[~mine]
     out = Scene(place, str(row.get("space") or "exterior"), fabric, None, own, owners, pieces, {},
                 programme=dict(reserves=reserves, uses=list(row.get("uses") or [])), work=work, origin=origin,
                 unread=unread, doors=[])
     out.site, out.area, out.row, out.exits = s, area, row, doors
     out.store, out.look, out.refs = store, near, refs
-    out.prefix, out.water = site["prefix"], lambda x, y: sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1])
+    out.draft = [str(r.get("use") or "") for r in rows] if draft else None
+    out.prefix, out.water = "" if draft else site["prefix"], lambda x, y: sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1])
     out.deep = lambda x, y: (sc.ground.height(x * UNITS + origin[0], y * UNITS + origin[1]) or 0.0) \
         < (sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1]) or -1e9)       # water stands there
     out.water_z = (float(sc.ground.water(*origin[:2]) or 0.0) - origin[2]) / UNITS
@@ -432,6 +494,7 @@ def read(sc: Scene):
 
     from tools.places import layout, layout_site
 
+    from . import drafted
     from .space import Space
     from .survey import CELL, Survey
     sv = sc.store.read("survey")
@@ -462,6 +525,11 @@ def read(sc: Scene):
         for w in np.unique(who):
             m = who == w
             name = "the land" if w < 0 else sc.owners[w]
+            if sc.draft and name != "the land":     # the draft says what its open ground is: a street is passed along
+                street = all(u in drafted.OPEN for u in sc.draft)
+                kinds[m] = PAVEMENT if street else BED
+                names[m] = g.call("a street's pavement" if street else "the paving")
+                continue
             what = None if name == "the land" else layout.bed_name({"model": name + ".nif"}, site)
             if name == "the land" or what is None:
                 kinds[m] = BED

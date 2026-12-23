@@ -28,22 +28,26 @@ def model_tris(model: str | None, wood: bool = False) -> np.ndarray | None:
             from tools.places.assets import glb
             info = assets.mesh_info(str(model).lower())
             if info.get("tris") and not info.get("placeholder"):
-                j, b = glb.read(open(info["glb"], "rb").read())
-                parts = []
-                nodes = [n for n in j.get("nodes", []) if "mesh" in n]
-                for n in [n for n in nodes if not (n.get("extras") or {}).get("moves")] or nodes:
-                    m = np.array(n.get("matrix", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), float).reshape(4, 4).T
-                    for p in j["meshes"][n["mesh"]]["primitives"]:
-                        if wood and j["materials"][p["material"]].get("alphaMode") in ("MASK", "BLEND"):
-                            continue
-                        P = glb.accessor(j, b, p["attributes"]["POSITION"]) @ m[:3, :3].T + m[:3, 3]
-                        idx = glb.accessor(j, b, p["indices"]).reshape(-1, 3)
-                        parts.append(P[idx])
-                got = np.concatenate(parts).astype(float) if parts else None
+                got = drawn(*glb.read(open(info["glb"], "rb").read()), wood)
         except Exception:  # noqa: BLE001  an unreadable model draws as its box
             got = None
         _TRIS[k] = got
     return _TRIS[k]
+
+
+def drawn(j: dict, b: bytes, wood: bool = False) -> np.ndarray | None:
+    """A converted model's drawn triangles in its own frame (`wood`: its solid part alone)."""
+    from tools.places.assets import glb
+    parts = []
+    nodes = [n for n in j.get("nodes", []) if "mesh" in n]
+    for n in [n for n in nodes if not (n.get("extras") or {}).get("moves")] or nodes:
+        m = np.array(n.get("matrix", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), float).reshape(4, 4).T
+        for p in j["meshes"][n["mesh"]]["primitives"]:
+            if wood and j["materials"][p["material"]].get("alphaMode") in ("MASK", "BLEND"):
+                continue
+            P = glb.accessor(j, b, p["attributes"]["POSITION"]) @ m[:3, :3].T + m[:3, 3]
+            parts.append(P[glb.accessor(j, b, p["indices"]).reshape(-1, 3)])
+    return np.concatenate(parts).astype(float) if parts else None
 
 
 def world_tris(p: dict, tris: np.ndarray) -> np.ndarray:
