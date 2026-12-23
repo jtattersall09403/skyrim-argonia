@@ -319,7 +319,7 @@
 {"place_id":"gemin","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the lowest hall)"}
 {"place_id":"gemin","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the Conclave's vault store)"}
 {"place_id":"gemin","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: a fragment of the Murkwood tablet)"}
-{"place_id":"gideon","give_seq":0,"seq":0,"by":"person","person_id":"gideon.G1C2JF83N7X3MP6Z37EJJQH84N","status":"delivered","why":"Heem-Tolu (boatman) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":0,"seq":0,"by":"person","person_id":"gideon.G1C2JF83N7X3MP6Z37EJJQH84N","status":"delivered","why":"Heem-Tolu (resident) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":1,"seq":0,"by":"person","person_id":"gideon.QYAS53JGQG7SHYKSVRMXE96744","status":"delivered","why":"Seeks-Kesh (boatman) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":2,"seq":0,"by":"person","person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","status":"delivered","why":"Titus Faenius (merchant) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":3,"seq":0,"by":"person","person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","status":"delivered","why":"Gaxeel Ironhand (smith) gives it (people.jsonl services)"}

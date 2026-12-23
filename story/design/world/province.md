@@ -268,7 +268,7 @@ Counts by region of what the places promise (a place record's gives), and of the
 | Cape Percar | 7 | 15 | 8 | 1 | 3 | 0 | 7 | 9 |
 | Chixathe Mesa | 4 | 9 | 7 | 1 | 3 | 0 | 7 | 9 |
 | Hatandros Bight | 0 | 4 | 0 | 0 | 3 | 2 | 4 | 0 |
-| Kotherra Mangroves | 3 | 11 | 5 | 2 | 3 | 0 | 3 | 0 |
+| Kotherra Mangroves | 3 | 18 | 5 | 2 | 3 | 0 | 3 | 0 |
 | Lake Ulaish | 3 | 12 | 8 | 1 | 0 | 0 | 0 | 0 |
 | Murkwood | 7 | 21 | 5 | 1 | 1 | 0 | 4 | 19 |
 | Nha Enasa | 2 | 10 | 0 | 0 | 4 | 0 | 4 | 2 |
