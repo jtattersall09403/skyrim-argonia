@@ -28,7 +28,8 @@ from shapely import affinity
 def outline(local):
     """A thing's real outline on the ground in its own frame: the union of its triangles seen from above."""
     t = np.asarray(local, float).reshape(-1, 3, 3)[:, :, :2]
-    area = np.abs(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]))
+    u, v = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]
+    area = np.abs(u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0])
     flat = sh.polygons(t[area > 1e-8])
     thin = sh.linestrings(t[area <= 1e-8][:, [0, 1, 2, 0]]) if (area <= 1e-8).any() else []
     return sh.union_all([*flat, *thin], grid_size=0.001)

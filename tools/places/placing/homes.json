@@ -2,6 +2,12 @@
  "palettes": [
   {
    "when": {
+    "place": "tsonac"
+   },
+   "palette": "hill stone"
+  },
+  {
+   "when": {
     "builder": "~saxhleel",
     "wealth": "<2"
    },
@@ -44,10 +50,135 @@
   {
    "set": "wood burner",
    "when": {
-    "builder": "~saxhleel"
+    "builder": "~saxhleel",
+    "fire": "none",
+    "uses": "!teach"
    },
    "why": "a reed house has no built hearth: the fire is in a clay burner",
    "must": true
+  },
+  {
+   "set": "still table",
+   "when": {
+    "uses": "~craft"
+   },
+   "why": "the still room's work",
+   "must": true
+  },
+  {
+   "set": "papers table",
+   "when": {
+    "uses": "~write"
+   },
+   "why": "the elder's letters",
+   "must": true
+  },
+  {
+   "set": "pot by the hearth",
+   "when": {
+    "uses": "~cook"
+   },
+   "why": "one hearth, one pot",
+   "must": true
+  },
+  {
+   "set": "teaching mats",
+   "when": {
+    "uses": "~teach"
+   },
+   "why": "the pupils' places",
+   "must": true
+  },
+  {
+   "set": "table and stools",
+   "when": {
+    "uses": "~eat"
+   },
+   "why": "where they eat",
+   "must": true
+  },
+  {
+   "set": "jar shelf",
+   "when": {
+    "trade": "~apothecary"
+   },
+   "why": "the stock"
+  },
+  {
+   "set": "scroll shelf",
+   "when": {
+    "uses": [
+     "~teach"
+    ]
+   },
+   "why": "what is taught and sold"
+  },
+  {
+   "set": "sap at the counter",
+   "when": {
+    "trade": "~apothecary"
+   },
+   "why": "what is sold",
+   "n": 3
+  },
+  {
+   "set": "resin at the counter",
+   "when": {
+    "uses": "~sell"
+   },
+   "why": "what is sold",
+   "n": 2
+  },
+  {
+   "set": "amber at the counter",
+   "when": {
+    "uses": "~sell"
+   },
+   "why": "the seller's own"
+  },
+  {
+   "set": "scroll chest",
+   "when": {
+    "uses": [
+     "~write",
+     "~teach"
+    ]
+   },
+   "why": "papers kept dry"
+  },
+  {
+   "set": "petitioners' seats",
+   "when": {
+    "uses": "~write"
+   },
+   "why": "who comes to ask"
+  },
+  {
+   "set": "dough on the slab",
+   "when": {
+    "uses": "~cook",
+    "does": "~work slabs"
+   },
+   "why": "the row at work",
+   "n": 2
+  },
+  {
+   "set": "flour on the slab",
+   "when": {
+    "uses": "~cook",
+    "does": "~work slabs"
+   },
+   "why": "the row at work",
+   "n": 2
+  },
+  {
+   "set": "bowl on the slab",
+   "when": {
+    "uses": "~cook",
+    "does": "~work slabs"
+   },
+   "why": "the row at work",
+   "n": 3
   },
   {
    "set": "bakers table",
@@ -105,7 +236,9 @@
   {
    "set": "eating by the fire",
    "when": {
-    "builder": "~saxhleel"
+    "builder": "~saxhleel",
+    "fire": "none",
+    "uses": "!teach"
    },
    "why": "they eat at the fire, off the floor",
    "must": true
@@ -181,7 +314,8 @@
   {
    "set": "work at the bench",
    "when": {
-    "builder": "~saxhleel"
+    "builder": "~saxhleel",
+    "stations": "~routeMarker"
    },
    "why": "the bench the house was built with is in use"
   },
@@ -287,7 +421,9 @@
   {
    "set": "drying fish",
    "when": {
-    "builder": "~saxhleel"
+    "builder": "~saxhleel",
+    "fire": "none",
+    "uses": "!teach"
    },
    "why": "the catch in the fire's smoke"
   },
@@ -316,6 +452,37 @@
    "when": {
     "builder": "!saxhleel"
    }
+  },
+  {
+   "set": "shop herbs",
+   "when": {
+    "uses": "~sell"
+   },
+   "why": "they dry over the counter"
+  },
+  {
+   "set": "ladles by the hearths",
+   "when": {
+    "uses": "~cook",
+    "does": "~work slabs"
+   },
+   "why": "each household's own",
+   "n": 2
+  },
+  {
+   "set": "wall hanging",
+   "when": {
+    "place": "tsonac"
+   },
+   "why": "the family's weaving"
+  },
+  {
+   "set": "feathers on the wall",
+   "when": {
+    "place": "tsonac",
+    "sleepers": ">0"
+   },
+   "why": "for luck"
   }
  ]
 }

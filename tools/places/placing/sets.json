@@ -1853,5 +1853,599 @@
    "optional": true
   },
   "parts": []
+ },
+ "sap at the counter": {
+  "about": "sealed jars of Hist sap, for sale",
+  "anchor": {
+   "role": "sap jar",
+   "stands": {
+    "as": "counter",
+    "floor": "any",
+    "like": {
+     "sell station": 1.5
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "resin at the counter": {
+  "about": "resin in the bowl it is weighed in",
+  "anchor": {
+   "role": "resin bowl",
+   "stands": {
+    "as": "counter",
+    "floor": "any",
+    "like": {
+     "sell station": 1.2
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "amber at the counter": {
+  "about": "a piece of old amber the seller will not part with",
+  "anchor": {
+   "role": "amber",
+   "stands": {
+    "as": "counter",
+    "floor": "any",
+    "like": {
+     "sell station": 1
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "still table": {
+  "about": "the still room's work table",
+  "anchor": {
+   "role": "work table",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "living",
+    "like": {
+     "craft": 3,
+     "sell station": 0.3,
+     "bed": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "still",
+    "role": "still",
+    "put": {
+     "on": "@",
+     "where": [
+      0.36,
+      0.55
+     ],
+     "turn": 4
+    }
+   },
+   {
+    "part": "jar",
+    "role": "sap jar",
+    "put": {
+     "on": "@",
+     "where": [
+      0.72,
+      0.62
+     ],
+     "turn": 0
+    }
+   },
+   {
+    "part": "mortar",
+    "role": "mortar",
+    "put": {
+     "on": "@",
+     "where": [
+      0.72,
+      0.28
+     ],
+     "turn": 20
+    }
+   },
+   {
+    "part": "dish",
+    "role": "shell dish",
+    "put": {
+     "on": "@",
+     "where": [
+      0.9,
+      0.4
+     ],
+     "turn": -15
+    },
+    "chance": 0.8
+   },
+   {
+    "part": "jars",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "optional": true,
+    "walls": {
+     "@wall": 0.05
+    }
+   }
+  ]
+ },
+ "jar shelf": {
+  "about": "the stock in its jars",
+  "anchor": {
+   "role": "open shelf",
+   "users": [
+    "front"
+   ],
+   "lay": [
+    {
+     "of": "shelf jar",
+     "how": "row",
+     "on": "boards",
+     "fill": [
+      0.7,
+      0.95
+     ],
+     "untidy": 0.5
+    }
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "sell station": 1.5,
+     "store": 1,
+     "craft": 0.6,
+     "bed": -0.4
+    }
+   }
+  },
+  "parts": []
+ },
+ "shop herbs": {
+  "about": "herbs dry over the counter",
+  "anchor": {
+   "role": "herbs",
+   "stands": {
+    "as": "over",
+    "floor": "any",
+    "like": {
+     "sell station": 2,
+     "craft": 0.6
+    }
+   },
+   "optional": true
+  },
+  "parts": [
+   {
+    "part": "b",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      0.45,
+      0
+     ],
+     "snap": 0.5,
+     "above": 0.05,
+     "foot": 0.0
+    },
+    "turn": 40,
+    "optional": true
+   },
+   {
+    "part": "c",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.45,
+      0.05
+     ],
+     "snap": 0.5,
+     "above": 0.05,
+     "foot": 0.0
+    },
+    "turn": -30,
+    "optional": true
+   },
+   {
+    "part": "d",
+    "role": "herbs",
+    "over": {
+     "of": "@",
+     "own": [
+      0.9,
+      0.05
+     ],
+     "snap": 0.5,
+     "above": 0.05,
+     "foot": 0.0
+    },
+    "turn": 80,
+    "optional": true
+   }
+  ]
+ },
+ "table and stools": {
+  "about": "where the house eats",
+  "anchor": {
+   "role": "low table",
+   "stands": {
+    "as": "free",
+    "floor": "living",
+    "like": {
+     "eat": 4,
+     "middle": 0.3,
+     "bed": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "bowl",
+    "role": "shell dish",
+    "put": {
+     "on": "@",
+     "where": [
+      0.35,
+      0.4
+     ],
+     "turn": 20
+    }
+   },
+   {
+    "part": "cup",
+    "role": "cup",
+    "put": {
+     "on": "@",
+     "where": [
+      0.68,
+      0.62
+     ],
+     "turn": 0
+    }
+   },
+   {
+    "part": "jar",
+    "role": "meal pot",
+    "put": {
+     "on": "@",
+     "where": [
+      0.5,
+      0.75
+     ],
+     "turn": 0
+    }
+   },
+   {
+    "part": "stool1",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "optional": true
+   },
+   {
+    "part": "stool2",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.08
+    },
+    "optional": true
+   }
+  ]
+ },
+ "papers table": {
+  "about": "the letters and the reckoning",
+  "anchor": {
+   "role": "low table",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "write": 4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "papers",
+    "role": "papers",
+    "put": {
+     "on": "@",
+     "where": [
+      0.42,
+      0.5
+     ],
+     "turn": 8
+    }
+   },
+   {
+    "part": "rolls",
+    "role": "scrolls",
+    "put": {
+     "on": "@",
+     "where": [
+      0.78,
+      0.6
+     ],
+     "turn": 70
+    }
+   },
+   {
+    "part": "stool",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": -0.12
+    },
+    "optional": true
+   }
+  ]
+ },
+ "scroll chest": {
+  "about": "what must not get damp",
+  "anchor": {
+   "role": "scroll chest",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "write": 2,
+     "store": 0.6,
+     "teach": 0.6
+    }
+   }
+  },
+  "parts": []
+ },
+ "scroll shelf": {
+  "about": "the lessons and the old letters",
+  "anchor": {
+   "role": "book shelf",
+   "users": [
+    "front"
+   ],
+   "lay": [
+    {
+     "of": "scrolls",
+     "how": "row",
+     "on": "boards",
+     "fill": [
+      0.45,
+      0.7
+     ],
+     "untidy": 0.6
+    }
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "teach": 1,
+     "write": 1.2,
+     "sell station": 0.8,
+     "bed": -0.4
+    }
+   }
+  },
+  "parts": []
+ },
+ "petitioners' seats": {
+  "about": "who comes to ask sits here",
+  "anchor": {
+   "role": "stool",
+   "stands": {
+    "as": "free",
+    "floor": "living",
+    "like": {
+     "cook": 2,
+     "hearth": 1.5,
+     "door": 0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.45
+    },
+    "optional": true
+   },
+   {
+    "part": "c",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.45
+    },
+    "optional": true
+   }
+  ]
+ },
+ "pot by the hearth": {
+  "about": "the pot the house eats from",
+  "anchor": {
+   "role": "cooking station",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "cook": 4,
+     "hearth": 3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "wood",
+    "role": "firewood",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "optional": true
+   }
+  ]
+ },
+ "teaching mats": {
+  "about": "the pupils sit on the floor before the tree",
+  "anchor": {
+   "role": "mat",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "teach": 4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b",
+    "role": "mat",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "optional": true
+   },
+   {
+    "part": "c",
+    "role": "mat",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.12
+    },
+    "optional": true
+   }
+  ]
+ },
+ "bowl on the slab": {
+  "about": "meal being mixed",
+  "anchor": {
+   "role": "work bowl",
+   "stands": {
+    "as": "counter",
+    "floor": "any",
+    "like": {
+     "cook": 0.6
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "dough on the slab": {
+  "about": "flat cakes being shaped",
+  "anchor": {
+   "role": "dough board",
+   "stands": {
+    "as": "counter",
+    "floor": "any",
+    "like": {
+     "cook": 0.8
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "flour on the slab": {
+  "about": "meal for the day",
+  "anchor": {
+   "role": "flour bowl",
+   "stands": {
+    "as": "counter",
+    "floor": "any",
+    "like": {
+     "cook": 0.7
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "ladles by the hearths": {
+  "about": "the row's ladles",
+  "anchor": {
+   "role": "ladles",
+   "stands": {
+    "as": "hung",
+    "height": 1.55,
+    "floor": "any",
+    "like": {
+     "ladles": 3,
+     "cook": 0.6
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "wall hanging": {
+  "about": "woven for the wall by the family",
+  "anchor": {
+   "role": "wall hanging",
+   "stands": {
+    "as": "hung",
+    "height": 1.35,
+    "floor": "any",
+    "like": {
+     "door": 0.3,
+     "bed": 0.4,
+     "teach": 0.6
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "feathers on the wall": {
+  "about": "feathers hung for luck",
+  "anchor": {
+   "role": "feathers",
+   "stands": {
+    "as": "hung",
+    "height": 1.7,
+    "floor": "any",
+    "like": {
+     "bed": 0.7
+    }
+   },
+   "optional": true
+  },
+  "parts": []
  }
 }

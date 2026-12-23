@@ -31,22 +31,36 @@ def is_bed(role: str) -> bool:
 
 def facts(place: str, room: str, programme: dict, people: dict | None = None) -> dict:
     """What is known of who lives there and of the house, in plain words: every word has its record."""
-    rec = people or json.loads((ROOT / "newworld/sources/people" / f"{place}.json").read_text())
+    f = ROOT / "newworld/sources/people" / f"{place}.json"
+    rec = people or (json.loads(f.read_text()) if f.exists() else {"people": []})
     ours = {h["id"] for h in rec.get("households") or [] if h.get("home_space") == room}
     who = [p for p in rec["people"] if (p.get("household") or {}).get("id") in ours]
     who.sort(key=lambda p: (p["household"].get("role") != "head", p["name"]))
-    if not who:
-        raise SystemExit(f"layout: {place} {room}: no household lives there in the people record")
-    head, built = who[0], programme.get("built") or {}
+    built = programme.get("built") or {}
+    if not who:         # a hall, a shop, a kitchen nobody lives in, or a place whose people are not written yet
+        who = [_from_room(room, programme)]
+    head = who[0]
     said = " ".join(f"{p.get('trade') or ''} " + " ".join(n["text"] for n in p.get("notes") or []) for p in who).lower()
     beds = [q["role"] for q in programme.get("reserves") or [] if is_bed(q["role"])]
-    return dict(seed=head["name"], people=len(who), children=sum(p["household"].get("role") == "child" for p in who),
-                sleepers=int(built.get("sleeps") or len(who)), beds=len(beds),
+    return dict(place=place, fire="built" if any(q.get("kind") == "fire" for q in programme.get("lights") or []) else "none",
+                seed=head["name"], people=len(who), children=sum(p["household"].get("role") == "child" for p in who),
+                sleepers=int(built["sleeps"]) if built.get("sleeps") is not None else len(who), beds=len(beds),
                 race=str(head.get("race") or "").replace("Race", ""), culture=head.get("culture_id") or "",
                 trade=head.get("trade") or "", does=said, wealth=int(str(head.get("wealth") or "W2")[1:]),
                 builder=str(built.get("by") or programme.get("exterior") or ""),
                 uses=" ".join(u["use"] for u in programme.get("uses") or []),
                 stations=" ".join(q["role"] for q in programme.get("reserves") or []))
+
+
+def _from_room(room: str, programme: dict) -> dict:
+    """Who a room is for, where no household of the people record lives in it: from what the kit's room says it was
+    built for ("The Sap-Seller: Apothecary, home and alchemy lab"), who holds it and what is done where."""
+    built = programme.get("built") or {}
+    trade = str(built.get("for") or "").split(":", 1)[-1].strip()
+    said = " ".join([str(programme.get("about") or ""), *(f"{q.get('who')} {q.get('use')}" for q in programme.get("lives") or [])])
+    race = {"saxhleel": "Argonian", "dunmer": "DarkElf", "khajiit": "Khajiit"}.get(str(built.get("by") or "").lower(), "")
+    return dict(name=str(built.get("holder") or room), race=race, trade=trade, wealth=built.get("wealth") or "W2",
+                household={"role": "head"}, notes=[{"text": said}])
 
 
 def holds(when: dict, f: dict) -> bool:
