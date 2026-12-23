@@ -1,0 +1,13 @@
+{
+ "place_id": "tsonac",
+ "source_id": "kit.tsonac",
+ "kind": "kit",
+ "similar": [],
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "build/tsonac-interior",
+  "namespace": "tsonac",
+  "sections": [],
+  "why": "rooms only, before the exterior's intake"
+ }
+}
