@@ -17,6 +17,8 @@
   (--kind sign on query keeps only signs and banners)
   python -m tools.places search sheet <text> | --keys K ... [--n 48] [--out PNG]
                                     one contact sheet of the top hits' thumbnails with key and editor id under each
+  python -m tools.places search cast "loaf rack" "oven=brick bread oven" ... [--per 8] [--out JPG]
+                                    a casting sheet: one row a role, its best held pieces with their real size
 """
 from __future__ import annotations
 
@@ -71,7 +73,16 @@ def main(argv: list[str]) -> int:
     s.add_argument("--kind")
     s.add_argument("--n", type=int, default=48)
     s.add_argument("--out")
+    ct = sub.add_parser("cast")
+    ct.add_argument("roles", nargs="+")
+    ct.add_argument("--per", type=int, default=8)
+    ct.add_argument("--nordic", action="store_true")
+    ct.add_argument("--out")
     a = ap.parse_args(argv)
+    if a.cmd == "cast":
+        from tools.places.search import sheet
+        print(sheet.cast(a.roles, a.out, a.per, a.nordic))
+        return 0
     if a.cmd == "build":
         stats = Index.open().update(catalogue_path(a.catalogue))
         print(json.dumps(stats))

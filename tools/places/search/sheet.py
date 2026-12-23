@@ -2,6 +2,7 @@
 half of the search matched (or why it could not be looked at), so an agent looks at 48 candidates in one read."""
 from __future__ import annotations
 
+import json
 import math
 import re
 from pathlib import Path
@@ -82,3 +83,47 @@ def make(query: str | None, keys: list[str] | None, n: int = 48, out: str | None
     return Path(out)
 
 
+
+
+def cast(roles: list[str], out: str | None = None, per: int = 8, nordic: bool = False) -> Path:
+    """A casting sheet: one row a role ("role words" or "name=role words"), its best held pieces side by side with
+    their real size, so one look casts a whole room. Only bases the placing library offers; Nordic ones left out."""
+    lib = sorted((Path.home() / ".argonia/cache/placing/assets").glob("v*/bases.jsonl"),
+                 key=lambda f: int(f.parent.name[1:]))[-1]
+    held = {r["base"]: r for r in map(json.loads, lib.read_text().splitlines())}
+    ix = Index.open()
+    font, small = _font(15), _font(12)
+    picked = []
+    for role in roles:
+        name, _, words = role.rpartition("=")
+        got, models = [], set()
+        for h in ix.query(words, kind=None, limit=120):
+            r = held.get(h["key"])
+            if r is None or (r.get("nordic") and not nordic) or h.get("model") in models:
+                continue
+            models.add(h.get("model"))
+            got.append(h)
+            if len(got) == per:
+                break
+        picked.append((name or words, got))
+    side, cap, head = 200, 48, 22
+    sheet = Image.new("RGB", (per * side, len(picked) * (side + cap + head)), (255, 255, 255))
+    d = ImageDraw.Draw(sheet)
+    for i, (name, hits) in enumerate(picked):
+        y = i * (side + cap + head)
+        d.rectangle((0, y, per * side, y + head), fill=(40, 40, 40))
+        d.text((6, y + 2), name, fill=(255, 255, 255), font=font)
+        for j, h in enumerate(hits):
+            h = _own_skin(h)
+            x = j * side
+            if h.get("look") and Path(h["look"]).exists():
+                sheet.paste(Image.open(h["look"]).convert("RGB").resize((side, side)), (x, y + head))
+            lo, hi = h.get("bounds") or [[0, 0, 0], [0, 0, 0]]
+            size = " x ".join(f"{(b - a) / 70:.2f}" for a, b in zip(lo, hi))
+            d.text((x + 3, y + head + side + 1), (h.get("edid") or "")[:30], fill=(0, 0, 0), font=small)
+            d.text((x + 3, y + head + side + 16), h["key"].replace(".esp", "").replace(".esm", "")[:32], fill=(0, 0, 160), font=small)
+            d.text((x + 3, y + head + side + 31), size + " m", fill=(90, 90, 90), font=small)
+    path = Path(out) if out else Path("out/places/search/cast.jpg")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(path)
+    return path
