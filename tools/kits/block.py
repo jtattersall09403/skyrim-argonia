@@ -100,7 +100,19 @@ def main(argv: list[str] | None = None) -> int:
     for spec in o.of:
         label, _, folder = spec.rpartition("=")
         models, tris, draws = {}, 0, 0
-        for model, r, ns in rows:
+        if folder.startswith("blocks:"):   # joined street blocks: <name>.npz and blocks.json, {name: [middle, ...]} in the site's metres
+            d, data = Path(folder[7:]).expanduser(), DERIVED / f"argonia-{places[0]}"
+            for name, (org, *_) in json.loads((d / "blocks.json").read_text()).items():
+                at = np.array(org) * B.UNITS + base
+                if min(np.hypot(*(at[:2] - q[:2])) for q in pts) > (o.reach + 14) * B.UNITS:
+                    continue
+                z = np.load(d / f"{name}.npz")
+                for u in (uris := [str(x) for x in z["tex"]]):
+                    if u not in tex:
+                        tex[u] = {"d": picture(data, u, 1024), "n": picture(data, u.replace(".dds", "_n.dds"), 1024)}
+                models[name] = {"npz": str(d / f"{name}.npz"), "tex": uris, "at": [[*((at - pts[0]) / B.UNITS), 0, 0, 0, 1]],
+                                "tris": sum(len(z[f"I{i}"]) for i in range(len(uris)))}
+        for model, r, ns in rows if not models else []:
             data = DERIVED / f"argonia-{ns}"
             near = data / "meshes" / model
             f = (near.with_name(near.stem + "_lod_0.nif") if folder == "mid" else near if folder == "now"
