@@ -94,3 +94,17 @@ def test_quest_rows_written_before_the_form_ids_row_read_green_when_the_seed_ran
     (tmp_path / "out/questform-nw").mkdir(parents=True)
     (tmp_path / "out/questform-nw-verdicts.jsonl").write_text('{"quest": "", "check": "seed", "ok": true}\n')
     assert rows(tmp_path)[-1]["checks"]["form ids"] == "green"
+
+
+def test_the_plans_owed_are_those_the_write_would_refuse_or_leave_out(monkeypatch, tmp_path):
+    """2026-12-23: a nine minute run ended at the write for want of a plan of a place in Gideon's walking mesh group."""
+    from tools.places import build as B, navgroup, plugin_places as PP, refresh as R
+    for p in ("gideon", "giovesse", "helstrom", "camp"):
+        (tmp_path / p).mkdir()
+        (tmp_path / p / "place.json").write_text("{}")
+    monkeypatch.setattr(B, "PLACES", tmp_path)
+    monkeypatch.setattr(B, "unnamed_from_elsewhere", lambda *a: None)
+    monkeypatch.setattr(B, "ids_stand", lambda pdir, sh: pdir.name != "camp")
+    monkeypatch.setattr(navgroup, "group", lambda p, root, ring: ["gideon", "giovesse"])
+    monkeypatch.setattr(R, "plan_stands", lambda root, out, p: p != "giovesse")
+    assert PP.owed_plans({"all_places": ["camp", "helstrom", "gone"]}, ["gideon"]) == ["camp", "giovesse"]

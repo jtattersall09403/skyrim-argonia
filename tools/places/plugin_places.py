@@ -26,20 +26,31 @@ def missing(was: dict, now: dict) -> list[str]:
     return sorted(set(all_places(was)) - set(all_places(now)))
 
 
-def plan_owed(was: dict, named: list[str]) -> int:
-    """The places an earlier plugin held that this build does not name, each planned again when no plan of it (here or
-    in ARGONIA_PLACES_SHARDS_FROM) stands on its files and the world file as they are, so the one write that follows
-    holds every place. A plan alone: no write, no check. 2026-12-23: the world file had moved since the last update, so
-    no unnamed place's plan stood and a build of one place would have written a plugin of that place alone."""
-    from tools.places import build as B, refresh as R
+def owed_plans(was: dict, named: list[str]) -> list[str]:
+    """Every place the write needs whose plan does not stand on its files, its form ids and the world file as they
+    are: the places an earlier plugin held, and the places whose walking mesh is stitched with a named one's
+    (navgroup: the write refuses without each member's plan). Reads and copies plans; builds nothing."""
+    from tools.places import build as B, navgroup, refresh as R
+    group = {q for p in named for q in navgroup.group(p, B.PLACES, B.NAV_RING)}
     owed = []
-    for pid in all_places(was):
-        if pid in named or not (B.PLACES / pid / "place.json").exists():
+    for pid in sorted((set(all_places(was)) | group) - set(named)):
+        if not (B.PLACES / pid / "place.json").exists():
             continue
         B.unnamed_from_elsewhere(pid, B.PLACES, B.OUT, named)
-        if not ((B.OUT / "shards" / pid / "plan.json").exists() and B.world_stands(pid, B.OUT / "shards" / pid)):
+        sh = B.OUT / "shards" / pid
+        if not (R.plan_stands(B.PLACES, B.OUT, pid) and B.ids_stand(B.PLACES / pid, sh)):
             owed.append(pid)
-    print(f"plan-owed: {' '.join(owed) or 'every carried plan stands'}", flush=True)
+    return owed
+
+
+def plan_owed(was: dict, named: list[str]) -> int:
+    """Each of those planned again, side by side as memory admits, so the one write that follows holds every place it
+    must. A plan alone: no write, no check. 2026-12-23: the world file had moved since the last update, so no unnamed
+    place's plan stood and a build of one place would have written a plugin of that place alone; then the write
+    stopped after nine minutes for a member of Gideon's walking mesh group that had never been planned."""
+    from tools.places import build as B, refresh as R
+    owed = owed_plans(was, named)
+    print(f"plan-owed: {' '.join(owed) or 'every plan the write needs stands'}", flush=True)
     if len(owed) == 1:
         return B.main([*owed, "--no-write"])
     return R.plan_all(owed, B.PLACES, B.OUT)
@@ -48,6 +59,9 @@ def plan_owed(was: dict, named: list[str]) -> int:
 if __name__ == "__main__":   # python -m tools.places.plugin_places missing <was build.json> <now build.json>
     import json              # python -m tools.places.plugin_places plan-owed <was build.json> <named place>...
     import sys
+    if sys.argv[1:2] == ["owed"] and len(sys.argv) > 2:   # said alone: the dry run's list
+        print(" ".join(owed_plans(json.load(open(sys.argv[2])), sys.argv[3:])))
+        sys.exit(0)
     if sys.argv[1:2] == ["plan-owed"] and len(sys.argv) > 2:
         sys.exit(plan_owed(json.load(open(sys.argv[2])), sys.argv[3:]))
     if sys.argv[1:2] == ["missing"] and len(sys.argv) == 4:

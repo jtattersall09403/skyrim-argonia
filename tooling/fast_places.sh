@@ -45,6 +45,7 @@ foreign=$(tree_foreign); [ -z "$foreign" ] || stop "the main tree holds files no
 tick "plan"
 if [ $dry = 1 ]; then
   [ -z "$places" ] || "$py" -m tools.places refresh --dry-run $places | sed 's/^/fast places: /'
+  [ -z "$places" ] || echo "fast places: would plan again first (what the write needs and has no standing plan): $(ARGONIA_PLACES_ANY_CODE=1 ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places "$py" -m tools.places.plugin_places owed "$SEAL_DIR/$base/places/plugin/build.json" $places | tail -1 | grep . || echo none)"
   [ -z "$places" ] || echo "fast places: would build $places, run only checks $CHECKS and each draft check"
   if [ $quests = 1 ]; then
     moved=$(git diff --name-only "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$SEAL_DIR/$base/manifest.json")" "$tip" -- newworld/story/quests | tr '\n' ' ')
