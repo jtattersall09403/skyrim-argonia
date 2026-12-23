@@ -615,12 +615,13 @@ stages:
     to: thorn
     lines:
     - topic.mn07-way
+    - topic.mn07-on-foot
     routes:
     - - {by: rootworm, to: tsonac, fare: 25, note: "comes up in the stone ring on the raft quay"}
       - {by: boat, to: thorn, fare: 15, note: "the raft, from the steps of the same quay to the public landing on Thorn's island quay"}
     - - {by: rootworm, to: tsonac, fare: 25}
       - {by: foot, to: thorn, way: road, heading: east, note: "up from the quay to the market and out by the Thorn Gate on its far side, east past Thornway Watch and Cutbank Camp, the right-hand arm at the unsigned fork, past Fort Thornmoth and its toll bar to Thorn's western gate, then through the city to the eastern gate and over the bridge"}
-  journalText: "Nesh-Deeka told me that the Pale Harvest sank off Ysan, a stone-cutters' landing on the coast south of Thorn. She thinks that the Gideon dealer may have shipped something better than silver, which the captain would have locked in his own strongbox. I should ask the boatman on Thorn's quay how to reach the wreck. The road to Ysan leaves Thorn by its southern gate, and a signpost shows the turning. Cheeval-Xu's rootworm runs from Helstrom to Tsonac for twenty-five gold. It comes up in a ring of stone on the quay there, a few steps from the raft that goes down to Thorn for fifteen. I can also walk. The road leaves Tsonac by the Thorn Gate, on the far side of the market above the quay. It runs east past Thornway Watch and Cutbank Camp to a fork, where I should go right to reach the fort outside Thorn. The boatman's quay is over a bridge on the far side of the city."
+  journalText: "Nesh-Deeka told me that the Pale Harvest sank off Ysan, a stone-cutters' landing on the coast south of Thorn. She thinks that the Gideon dealer may have shipped something better than silver, which the captain would have locked in his own strongbox. I should ask the boatman on Thorn's quay how to reach the wreck. The road to Ysan leaves Thorn by its southern gate, and a signpost shows the turning. Cheeval-Xu's rootworm runs from Helstrom to Tsonac for twenty-five gold. It comes up in a ring of stone on the quay there, a few steps from the raft that goes down to Thorn for fifteen. There is also a road from Tsonac to Thorn, and Nesh-Deeka can tell me the way if I mean to walk."
   directions: 'From far off: Tsonac is a stepped stone temple with a stair down each side of its face, one spreading tree in front of
     it and flat stone roofs coming down the hill to the quay. Thorn is a pale wall round a hill, with two tall towers at the top that
     carry gilded wings, and blue domes and a gold one beside them. A player who rides the worm first sees Tsonac from inside it: the
@@ -685,6 +686,7 @@ stages:
       - line:topic.mn07-way
       - marker:npc.mn.cheeval-xu
       - marker:npc.mn07.raft-master
+      - ask:topic.mn07-on-foot
       - ask:topic.mn07-rootworm
       - ask:topic.mn07-raft
 - id: 25
@@ -1010,10 +1012,19 @@ topics:
   stages:
   - 0
   essential: true
-  intent: 'Nesh-Deeka, in the Runners'' Room, once the setting has been read (MN06 at 90). Tells: the Pale Harvest sank off Ysan, a stone-cutters'' landing on the coast south of Thorn, the walled city on the north-east coast. The Unbound drain the trees to reach the Eye of Argonia at the Root, so the player should be first to whatever the ship can tell them about it. The dealer may have shipped something better than silver, and a captain locks the best of a cargo in his own strongbox: open it and bring her what is inside. Nesh-Deeka has never been to Ysan, so ask the boatman on Thorn''s quay how to reach the wreck. If he is not there, the road to Ysan leaves Thorn by its southern gate, and a signpost shows where to turn off. Ride Cheeval-Xu''s rootworm for twenty-five gold to Tsonac, the stone-cutters'' city in the jungle to the north-east. The worm comes up in a ring of stone on the quay there, and a raft at the same quay takes passengers down to Thorn for fifteen gold. Or go on foot: climb from the quay to the market, leave by the Thorn Gate on its far side, go east past Thornway Watch and Cutbank Camp and take the right-hand way at the fork, to the fort with the toll bar outside Thorn. The quay is on the far side of the city, over a bridge. Come home the same way. Checks: nothing. Does: sets stage 10.'
+  intent: 'Nesh-Deeka, in the Runners'' Room, once the setting has been read (MN06 at 90). Tells: the Pale Harvest sank off Ysan, a stone-cutters'' landing on the coast south of Thorn, the walled city on the north-east coast. The Unbound drain the trees to reach the Eye of Argonia at the Root, so the player should be first to whatever the ship can tell them about it. The dealer may have shipped something better than silver, and a captain locks the best of a cargo in his own strongbox: open it and bring her what is inside. Nesh-Deeka has never been to Ysan, so ask the boatman on Thorn''s quay how to reach the wreck. If he is not there, the road to Ysan leaves Thorn by its southern gate, and a signpost shows where to turn off. Ride Cheeval-Xu''s rootworm for twenty-five gold to Tsonac, the stone-cutters'' city in the jungle to the north-east. The worm comes up in a ring of stone on the quay there, and a raft at the same quay takes passengers down to Thorn for fifteen gold. There is also a road from Tsonac to Thorn for a player who would sooner walk, and she will tell it when asked (topic.mn07-on-foot). Come home the same way. Checks: nothing. Does: sets stage 10.'
   uses:
   - fact.mn07.off-ysan
   - fact.mn07.strongbox
+  new: true
+- id: topic.mn07-on-foot
+  label: How do I walk from Tsonac to Thorn?
+  person: npc.mn.nesh-deeka
+  stages: [10]
+  essential: false
+  intent: 'Nesh-Deeka. Tells: climb from Tsonac''s quay to the market, leave by the Thorn Gate on its far side, go east past Thornway Watch and
+    Cutbank Camp and take the right-hand way at the fork, to the fort with the toll bar outside Thorn. The city''s quay is on the far side from
+    there, over a bridge. Does: nothing.'
   new: true
 - id: topic.mn07-nesh-waiting
   label: (greeting)

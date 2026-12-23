@@ -1,0 +1,580 @@
+{
+ "topic.mn07-way": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I reach the wreck of the Pale Harvest?",
+    "lines": [
+     "The Pale Harvest sank off Ysan. That is a stone-cutters' landing on the coast south of Thorn, the walled city on the north-east coast. The Unbound drain the trees so that they can reach the Eye of Argonia at the Root. If there is any trace of the Eye aboard that ship, I want you to find it before they do. The Gideon dealer may have shipped something better than silver. A captain locks the best of his cargo in his own strongbox. Open it and bring me whatever is inside.",
+     "Ride Cheeval-Xu's rootworm to Tsonac, the stone-cutters' city in the jungle to the north-east. He charges twenty-five gold. You'll come up in a ring of stone on the quay. A raft at the same quay takes passengers down to Thorn for fifteen gold.",
+     "There is a road from Tsonac to Thorn as well. Ask me for the way if you would sooner walk.",
+     "I have never been to Ysan, so ask the boatman on Thorn's quay how to reach the wreck. If he isn't there, leave Thorn by its southern gate and follow the road to a signpost. Take the arm for Ysan. Come home the same way."
+    ],
+    "facts": [
+     "fact.mn07.off-ysan",
+     "fact.mn07.strongbox"
+    ]
+   }
+  ]
+ },
+ "topic.mn07-on-foot": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I walk from Tsonac to Thorn?",
+    "lines": [
+     "Climb from the quay at Tsonac to the market and leave by the Thorn Gate on its far side. Go east past Thornway Watch and Cutbank Camp.",
+     "At the fork, take the right-hand way. It brings you to the fort with the toll bar, outside Thorn. The city's quay is on the far side from there, over a bridge."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-nesh-waiting": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "The captain's strongbox is still at the bottom of the bight. Don't leave it there long, because the Unbound are looking for the same trail."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-nesh-back": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You are back from the bight. Show me what was in the captain's strongbox."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-nesh-after": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Look after that keystone. Whatever it opens has been shut for a long time."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-ysan": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Ysan?",
+    "lines": [
+     "Ysan is a landing on the shore of Hatandros Bight. Half a dozen people from Tsonac live and work there. They bring cut stone and lime down to the water and sell it to buyers in Thorn."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-rootworm": {
+  "speaker": "npc.mn.cheeval-xu",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I need the rootworm to Tsonac.",
+    "lines": [
+     "The worm for Tsonac runs north-east through the roots. I ask twenty-five gold for the ride.",
+     "Tsonac is a city of stone houses on a jungle hill. Its people built it round a young Hist that has not woken yet. You'll come up at the foot of the hill, in a ring of stone on the quay. The raft to Thorn is a few steps from the ring.",
+     "When you want to ride back, return to the ring. Someone waits beside it by day and by night to call the worm for you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-raft": {
+  "speaker": "npc.mn07.raft-master",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I need to get down to Thorn.",
+    "lines": [
+     "I take passengers down to Thorn for fifteen gold. I carry cut stone on the same raft, so you'll be sitting beside it.",
+     "I'll put you off on the island where Thorn has its quay. The boatman there is Faldren Othril. You'll find him by the ferry bench. Cross the bridge beside him to reach the city."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-raft-dead": {
+  "speaker": "npc.mn07.raft-master",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I need to get down to Thorn.",
+    "lines": [
+     "The fare for a passenger down to Thorn is fifteen gold. I'll put you off on the island where the city has its quay. Don't wait there for the boatman, Faldren Othril. He's dead.",
+     "If you're going on to Ysan, cross the bridge from the quay and go in at the city gate. Walk on to the market with the tall carved stone in it. Turn left there for the southern gate.",
+     "Outside that gate, follow the road until you come to a signpost. Take the arm marked Ysan."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-raft-again": {
+  "speaker": "npc.mn07.raft-master",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "The raft is here if you're going down to Thorn."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-raft-again-end": {
+  "speaker": "npc.mn07.raft-master",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "If you want to go down to Thorn, my raft is here."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-raft-thorn": {
+  "speaker": "npc.mn07.raft-master",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Thorn like?",
+    "lines": [
+     "Thorn is a rich city with a wall round it. The people there live by their saltrice. You'll know it from the water by two tall towers with gilded wings on them. There are blue domes beside the towers.",
+     "The Dark Elves of House Dres ruled there once. They worked Argonian slaves in the fields. The descendants of those slaves own many of the same fields now.",
+     "Watch your purse in the city. The guards won't watch it for you, because they're paid not to."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-raft-who": {
+  "speaker": "npc.mn07.raft-master",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I'm Meesh-Ralai, raft-master of Tsonac. I pole the raft between here and Thorn. I take cut stone down the river. On the way back I carry saltrice."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-wreck": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I reach the wreck of the Pale Harvest?",
+    "lines": [
+     "My name is Faldren Othril. I know that ship better than I'd like. She carried saltrice for the East Empire Company, who were the Empire's merchants, before the people of the marsh threw the Empire out. Her mate was an Othril, a forefather of mine. My family has worked this quay ever since. The mate used to tell them that his captain slept with the key to the strongbox round his neck, so the captain will have drowned with it.",
+     "She lies on the bottom off Ysan, a stone-cutters' landing on the coast south of here. The divers there told me about a door in her hull. There's air behind it. They heard feet walking about inside. I think her drowned crew are up. They'll go for anyone they see.",
+     "The stone boats to Ysan take no passengers, but it's near enough to walk. Cross the bridge from this quay and go in at the gate. Walk on past the grain scales until you come to the market, which has a tall carved stone in it. Turn left there for the southern gate. Outside the southern gate, follow the road through the saltrice fields. You'll pass Coldbrine Mine and then the toll bar at Marshgate Watch. Farther on there's a signpost. Take the arm marked Ysan and cross the long bridge to a stone jetty.",
+     "From the jetty, swim to the low green island in the east and walk across it. The wreck lies off the far shore. One of her spars still sticks up out of the water there. Be careful when you swim out to her, because slaughterfish hunt round the wreck. If you meet the mate down there, please make it quick for him. I've never dared go down myself."
+    ],
+    "facts": [
+     "fact.mn07.off-ysan",
+     "fact.mn07.crew",
+     "fact.mn07.key",
+     "fact.mn07.air",
+     "fact.mn07.mate",
+     "fact.mn07.ysan-road"
+    ]
+   }
+  ]
+ },
+ "topic.mn07-boatman-who": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "Faldren Othril. I'm a boatman, born here in Thorn. I sail down to Archon and Seafalls. I also take my boat up the river to Tsonac.",
+     "My father sailed from this quay. His father did the same before him."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-thorn": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Thorn?",
+    "lines": [
+     "Thorn is the one large city in the north-east. It stands on the road to Tear.",
+     "The citizens choose the Vicecanons, who govern the city together with the families that own the saltrice fields. Those fields belonged to House Dres once. The families have quarrelled over them ever since the House lost them."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-hold": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What should I expect in the hold?",
+    "lines": [
+     "I can only tell you what I heard from the divers and from my father. When the ship went down, there were four hands aboard besides the captain. The divers heard feet in there, so I'd expect the whole crew to be up and ready to attack you.",
+     "The captain had his strongbox key on him, hung round his neck. The mate was an Othril, like me.",
+     "One of the divers made no noise. She got as far as the door in the hull and came out again. Her name is Tsatva-Ru. Ask for her at the jetty in Ysan."
+    ],
+    "facts": [
+     "fact.mn07.crew"
+    ]
+   }
+  ]
+ },
+ "topic.mn07-company": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What was the East Empire Company?",
+    "lines": [
+     "They were merchants who traded under the Emperor's licence. They shipped Thorn's saltrice south to Archon and to ports beyond it.",
+     "Black Marsh broke with the Empire nearly two hundred years ago. The Company's people left then. They didn't come back for their wrecks."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-boatman-waiting": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You're the one who asked me about the Pale Harvest. Do you need a boat today?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-boatman-waiting-end": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I remember you. You asked me about the Pale Harvest. Are you looking for a boat?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-mate-at-rest": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I put the mate of the Pale Harvest to rest.",
+    "lines": [
+     "Thank you. I say that for my whole family.",
+     "At Ysan, when a sailor is lost at sea, the people tie a knot in a cord for him and leave it on the shore. I'll go down there and tie one for the mate."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-mate-at-rest-end": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I put the mate of the Pale Harvest to rest.",
+    "lines": [
+     "Then my whole family owes you its thanks.",
+     "The people of Ysan tie a knot in a cord for a sailor who is lost at sea, and they leave it on the shore. I'll go down there and tie one for him."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-mate-walks": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The mate of the Pale Harvest is still walking.",
+    "lines": [
+     "I don't blame you. With the dead walking about in that hold, I'd have stayed quiet too. The mate has waited this long, so a little longer will do him no harm."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-mate-walks-end": {
+  "speaker": "npc.mn07.boatman",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The mate of the Pale Harvest is still walking.",
+    "lines": [
+     "That was no place to stay and fight, with the dead walking about in the hold. The mate has waited nearly two hundred years. He can wait a little longer."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-diver-meets": {
+  "speaker": "npc.mn07.ysan-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You haven't come to us for stone, so I think you want the Pale Harvest. She lies off the far shore of that low green island, where her yard sticks up out of the water.",
+     "There's a door in her hull with air behind it, but watch for the slaughterfish when you dive. I opened that door once. I heard dead feet on the planks and I went no further."
+    ],
+    "facts": [
+     "fact.mn07.off-ysan",
+     "fact.mn07.air",
+     "fact.mn07.crew"
+    ]
+   }
+  ]
+ },
+ "topic.mn07-dived": {
+  "speaker": "npc.mn07.ysan-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What did you find when you dived to the wreck?",
+    "lines": [
+     "I went out to her last year with some divers from Arorha. We emptied the cabins on her deck. We brought up an old silver setting and sold it in Gideon.",
+     "Then there is the hold. The air behind that door is bad, but it's good enough to breathe. I heard a good many feet in there, so I shut the door again and swam home.",
+     "The captain's strongbox must still be inside, because none of the divers has brought it up.",
+     "The boatmen of Ysan have put seventy-five gold together for whoever clears the dead out of that hold. Our divers would bring up the rest of the cargo if they dared to go in."
+    ],
+    "facts": [
+     "fact.mn07.air",
+     "fact.mn07.crew",
+     "fact.mn07.share"
+    ]
+   }
+  ]
+ },
+ "topic.mn07-share": {
+  "speaker": "npc.mn07.ysan-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The dead in the Pale Harvest's hold are at rest.",
+    "lines": [
+     "I'm glad to hear it. Then there are no more feet in there. I can dive to that hold again.",
+     "The boatmen gave me their gold to look after until somebody had put those sailors to rest. It comes to seventy-five. Here, take it.",
+     "The rest of the cargo is still down there. I'll go in for it myself."
+    ],
+    "facts": [
+     "fact.mn07.share"
+    ]
+   }
+  ]
+ },
+ "topic.mn07-share-end": {
+  "speaker": "npc.mn07.ysan-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The dead in the Pale Harvest's hold are at rest.",
+    "lines": [
+     "Then the feet have stopped. That is good news for all of us who dive here. I can go back to that hold now.",
+     "The boatmen left their gold with me for whoever did this. There are seventy-five pieces and they're yours. Here you are.",
+     "I mean to dive for the rest of the cargo myself."
+    ],
+    "facts": [
+     "fact.mn07.share"
+    ]
+   }
+  ]
+ },
+ "topic.mn07-share-not-yet": {
+  "speaker": "npc.mn07.ysan-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do the boatmen want for their gold?",
+    "lines": [
+     "They want all the dead in that hold put to rest. There were five aboard when the ship went down, the captain and four hands. Ysan's divers won't work in there until all five are at rest.",
+     "I'm looking after the boatmen's gold, seventy-five pieces in all. Once none of the dead are walking, come and find me on this jetty and I'll pay you."
+    ],
+    "facts": [
+     "fact.mn07.share"
+    ]
+   }
+  ]
+ },
+ "topic.mn07-cords": {
+  "speaker": "npc.mn07.ysan-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What are the knotted cords for?",
+    "lines": [
+     "When a sailor is lost at sea, the people here tie a knot in a cord for them. They leave the cord on the shore. The oldest cords here were tied for the crew of the Pale Harvest."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-diver-who": {
+  "speaker": "npc.mn07.ysan-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "My name is Tsatva-Ru. I live here in Ysan, where I load stone onto the boats for Thorn. Between loads I dive in the bight and bring up goods that were lost there when ships went down."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-diver-after": {
+  "speaker": "npc.mn07.ysan-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Are there still feet walking in that hold? The boatmen have seventy-five gold for whoever stops them."
+    ],
+    "facts": [
+     "fact.mn07.share"
+    ]
+   }
+  ]
+ },
+ "topic.mn07-diver-paid": {
+  "speaker": "npc.mn07.ysan-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "It's quiet in the hold now. Our divers have begun to bring up the rest of the cargo."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-diver-after-end": {
+  "speaker": "npc.mn07.ysan-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Have you come about stone today, or about salvage?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-report": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I found this keystone in the captain's strongbox.",
+    "lines": [
+     "I don't know what it opens, but I know this carving. It is Kothringi. They were the silver-skinned people of the marsh. They died of the Knahaten Flu, long before our time.",
+     "The Chime-Keepers look after the lore that survives them. They live in Toklea, a town on the river fork in the Tulmek Washes. Their elder will know what this opens.",
+     "The Unbound have not been to the wreck. They lost the trail at Gideon.",
+     "Take the keystone back and carry it to Toklea. Here is a hundred gold for bringing it to me."
+    ],
+    "facts": [
+     "fact.mn07.keystone",
+     "fact.mn07.chime-keepers",
+     "fact.mn07.not-there"
+    ]
+   }
+  ]
+ },
+ "topic.mn-how-she-knows": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How did you know that?",
+    "lines": [
+     "We listen.",
+     "I would like to hear about your road to Toklea. Tell me of it when you are back."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-kothringi": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who were the Kothringi?",
+    "lines": [
+     "They were a people of silver-skinned men and women, who lived in the marsh beside us Argonians. The Knahaten Flu killed them in the Second Era.",
+     "Some of our own people lived through the sickness. Afterwards they settled in the empty Kothringi towns. Toklea is one of those. The people there still use its Kothringi name and still hang up chimes as the Kothringi did."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn07-chime-keepers": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are the Chime-Keepers?",
+    "lines": [
+     "That is what the people of Toklea are called. They hang tin and copper chimes from every eave, which is a Kothringi custom. They also know the old Kothringi stories and still tell them.",
+     "An elder speaks for them. Go to the old Kothringi greathouse in the town to find that elder."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-hunt": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Remind me what we are hunting, and why.",
+    "lines": [
+     "We are after the Eye of Argonia. The old priest-kings cut that jewel from Hist amber, which is sap gone solid. The trees no longer make it. Used in the place where it sits, the Eye can heal every sick tree.",
+     "That place is the Root, under the sea, where the roots of every Hist meet. The last king sealed the gate to it.",
+     "A beast guards the Root. The Unbound are draining sap to brew a draught that will make them strong enough to kill it. That is how they mean to reach the Eye first.",
+     "So the order has to find the Root before them. Then you can use the Eye where it sits and heal the trees."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

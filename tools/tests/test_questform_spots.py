@@ -53,7 +53,8 @@ def test_an_unset_spot_does_not_hide_the_other_rules():
     form = copy.deepcopy(form)
     ref = next(r for r in form["refs"] if "place" in (r.get("placement") or {}).get("anchor", {}))
     ref.pop("at", None)
-    end = max(s["number"] for s in form["stages"])
-    form["lines"][0]["first_stage"], form["lines"][0]["last_stage"] = end, end - 1
+    first = form["lines"][0]["first_stage"]
+    form["lines"][0]["first_stage"] = max(s["number"] for s in form["stages"])
+    form["lines"][0]["last_stage"] = first
     found = {r for r, _ in rules.check(form)}
     assert {"not-placed", "line-window"} <= found and "away" not in found

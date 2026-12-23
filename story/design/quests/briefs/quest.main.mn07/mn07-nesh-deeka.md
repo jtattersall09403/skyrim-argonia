@@ -42,7 +42,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### How do I reach the wreck of the Pale Harvest? (`topic.mn07-way`; stages [0]; essential: no refusal band)
-- Intent: Nesh-Deeka, in the Runners' Room, once the setting has been read (MN06 at 90). Tells: the Pale Harvest sank off Ysan, a stone-cutters' landing on the coast south of Thorn, the walled city on the north-east coast. The Unbound drain the trees to reach the Eye of Argonia at the Root, so the player should be first to whatever the ship can tell them about it. The dealer may have shipped something better than silver, and a captain locks the best of a cargo in his own strongbox: open it and bring her what is inside. Nesh-Deeka has never been to Ysan, so ask the boatman on Thorn's quay how to reach the wreck. If he is not there, the road to Ysan leaves Thorn by its southern gate, and a signpost shows where to turn off. Ride Cheeval-Xu's rootworm for twenty-five gold to Tsonac, the stone-cutters' city in the jungle to the north-east. The worm comes up in a ring of stone on the quay there, and a raft at the same quay takes passengers down to Thorn for fifteen gold. Or go on foot: climb from the quay to the market, leave by the Thorn Gate on its far side, go east past Thornway Watch and Cutbank Camp and take the right-hand way at the fork, to the fort with the toll bar outside Thorn. The quay is on the far side of the city, over a bridge. Come home the same way. Checks: nothing. Does: sets stage 10.
+- Intent: Nesh-Deeka, in the Runners' Room, once the setting has been read (MN06 at 90). Tells: the Pale Harvest sank off Ysan, a stone-cutters' landing on the coast south of Thorn, the walled city on the north-east coast. The Unbound drain the trees to reach the Eye of Argonia at the Root, so the player should be first to whatever the ship can tell them about it. The dealer may have shipped something better than silver, and a captain locks the best of a cargo in his own strongbox: open it and bring her what is inside. Nesh-Deeka has never been to Ysan, so ask the boatman on Thorn's quay how to reach the wreck. If he is not there, the road to Ysan leaves Thorn by its southern gate, and a signpost shows where to turn off. Ride Cheeval-Xu's rootworm for twenty-five gold to Tsonac, the stone-cutters' city in the jungle to the north-east. The worm comes up in a ring of stone on the quay there, and a raft at the same quay takes passengers down to Thorn for fifteen gold. There is also a road from Tsonac to Thorn for a player who would sooner walk, and she will tell it when asked (topic.mn07-on-foot). Come home the same way. Checks: nothing. Does: sets stage 10.
 - May state:
   - `fact.mn07.off-ysan`: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from Ysan, a stone-cutters' landing on the coast south of Thorn. One of her yards stands out of the water.
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
@@ -61,6 +61,30 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn07.chime-keepers`: knows
   - `fact.mn07.not-there`: knows
 - The player already knows at stage 0 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Voh-Vastei`: Voh-Vastei
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard`: the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard
+
+### How do I walk from Tsonac to Thorn? (`topic.mn07-on-foot`; stages [10]; not essential)
+- Intent: Nesh-Deeka. Tells: climb from Tsonac's quay to the market, leave by the Thorn Gate on its far side, go east past Thornway Watch and Cutbank Camp and take the right-hand way at the fork, to the fort with the toll bar outside Thorn. The city's quay is on the far side from there, over a bridge. Does: nothing.
+- May state:
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Tsonac is a stepped stone temple with a stair down each side of its face, one spreading tree in front of it and flat stone roofs coming down the hill to the quay. Thorn is a pale wall round a hill, with two tall towers at the top that carry gilded wings, and blue domes and a gold one beside them. A player who rides the worm first sees Tsonac from inside it: the stairs climb from the quay to the tree and the temple, and the raft lies at the steps of the same quay.
+- The way, as a walker meets it (the journal of stage 10 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
+  - The usual way: take the rootworm from Helstrom to Tsonac; then take the boat from Tsonac to Thorn.
+  - The way with most walking: take the rootworm from Helstrom to Tsonac; then follow the road east from Tsonac: Kaochalit (velothi-ruin) about 293 m off, on the south-east side of the way; not drafted yet: if named, promise it; then a bridge over a blackwater swamp about 41 m wide; then Thornway Watch (outpost) about 7 m off, on the south side of the way; not drafted yet: if named, promise it; then Ovezza (velothi-ruin) about 226 m off, on the south side of the way; not drafted yet: if named, promise it; then Guxal (hamlet) about 189 m off, on the south-east side of the way; not drafted yet: if named, promise it; then Cutbank Camp (logging-camp) about 34 m off, on the west side of the way; not drafted yet: if named, promise it; then a fork in the road; then Kharraluhl (velothi-ruin) about 139 m off, on the north side of the way; not drafted yet: if named, promise it; then Coldbrine Mine (mine) about 263 m off, on the south side of the way; not drafted yet: if named, promise it; then a bridge over a shallow coast about 72 m wide; then Thorn (city) about 161 m off, on the east side of the way; not drafted yet: if named, promise it, to Fort Thornmoth (fort, on the water) (1284 m); then go across country east from Fort Thornmoth, to Thorn (city, on the water) (159 m).
+- Nesh-Deeka's knowledge at stage 10:
+  - `fact.mn07.off-ysan`: knows
+  - `fact.mn07.strongbox`: believes
+  - `fact.mn07.chime-keepers`: knows
+  - `fact.mn07.not-there`: knows
+- The player already knows at stage 10 (anything else is explained when first named):
   - `the Hist`: the Hist
   - `the Toh-Reel-Ka`: the Toh-Reel-Ka
   - `the Xeech-Leel`: the Xeech-Leel
