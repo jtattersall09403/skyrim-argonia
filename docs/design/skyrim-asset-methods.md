@@ -11,6 +11,8 @@ owned assets if they exist, I'm saying something smarter in between"). Piece by 
 1. A loose thing a player picks up, eats, reads, wields or wears (garlic, a cup, a book, a sword) is the held one,
    never remodelled.
 2. Where the people are Argonian, the mods' Argonian pieces, weapons and armour come first.
+   A Hist tree is always one of the Hist models we hold, never a kit's: a kit build marks its spot, footprint and
+   height, and our intake stands the held tree there (owner, chat, 2026-12-23).
 3. Any other held piece, Skyrim's or a mod's, is used where a still of it in the place already looks right.
 4. A new piece is made for what sets the place's character and looks plainly wrong as held (furniture, fixed
    fittings), and for what matters to the eye and nobody holds.
