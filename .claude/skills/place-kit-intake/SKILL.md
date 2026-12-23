@@ -213,7 +213,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    road between two places (a fort and its city) lays the whole of the road on its own ground, through the gates the
    kit gives it. Prove it once the walking mesh is built: `python -m tools.places reach <place> --from <the world
    road's dry point> --to <the gate>`, and from gate to gate.
-9. The open country's calm animals and critter spawners that stand on the place's cells (its `land.jsonl`) are taken
+9. The open country's calm animals and critter spawners that stand on the place's cells (its `land.jsonl`), and its
+   wild plants wherever the place moved the ground 15 units or more (`ecology.place.ground_moved`; the place's edge cells
+   too: `python -m tools.newworld.ecology.patch lane --removes` lists each plant left with its base and cell), are taken
    out by one `remove` row a record in `newworld/sources/ecology_patches.jsonl`, its `base` and exactly the cells it stands in, placed just
    before the first `foes` row: every row that shares out animals has then run, so nothing beyond the place moves (the
    skill `world-build`, the creatures' rows). A spawner's landing markers go with it. Never a `replace`

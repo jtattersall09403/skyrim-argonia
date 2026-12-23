@@ -315,7 +315,7 @@ def check(out: Path) -> int:
     legend = json.loads((LC / "legend.json").read_text())
     g = man["grid"]
     cells = {(c["x"], c["y"]): c for c in P.jsonl("cell")}
-    held = P.held_cells(out)
+    held, moved = P.held_cells(out, laid=True), P.ground_moved()     # a place held since: only where it moved the ground
     cat = {b["ref"] for b in data["catalogue"]["bases"]}
     kinds = data["kinds"]
     arr = {k: np.load(RR.lc(LC, k), mmap_mode="r") for k in ("flags", "kind", "slope", "habitat", "canopy", "shore")}
@@ -344,6 +344,8 @@ def check(out: Path) -> int:
             cx, cy = o["cell"]
             if (cx, cy) in held:
                 faults.append(f"{o['id']}: in a held or landing cell")
+            if abs(dz := moved(o["x"], o["y"])) >= P.MOVED_U:
+                faults.append(f"{o['id']}: a place moved the ground under it by {dz / 70:.1f} m: a remove row of {o['base']} in {o['cell']}")
             c = cells.get((cx // 2, cy // 2), {})
             if c.get("region_id") != o["region"] or c.get("margin"):
                 faults.append(f"{o['id']}: not in a cell of its region")

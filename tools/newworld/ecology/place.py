@@ -276,6 +276,31 @@ def laid_places() -> set:
     return set(doc.get("country_laid", doc["places"]))
 
 
+MOVED_U = 15.0           # units a place may move the ground under a wild plant before it floats or sinks (21 cm)
+
+
+def ground_moved(places: Path | None = None):
+    """(x, y) -> units by which a place held since the creatures were laid moves the ground there (its land.jsonl; 0
+    where no such place's land reaches)."""
+    laid, by = laid_places(), defaultdict(float)
+    for name in json.loads(HELD.read_text())["places"]:
+        f = Path(places or REPO / "newworld/places") / name / "land.jsonl"
+        if name in laid or not f.exists():
+            continue
+        for ln in f.read_text().splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                for i, j, dz in r["verts"]:
+                    by[(r["cell"][0] * 32 + i, r["cell"][1] * 32 + j)] = dz
+
+    def at(x: float, y: float) -> float:
+        i, j = math.floor(x / 128), math.floor(y / 128)
+        u, v = x / 128 - i, y / 128 - j
+        a, b, c, d = (by.get(k, 0.0) for k in ((i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1)))
+        return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v
+    return at
+
+
 def held_cells(out: Path, laid: bool = False) -> set:
     """The held cells and the landings'; `laid`: of the places the creatures were laid round alone."""
     only = laid_places() if laid else None

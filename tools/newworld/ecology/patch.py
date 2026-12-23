@@ -700,7 +700,8 @@ def merged(old: dict, old_actors: list, got: dict, cells: set) -> dict:
     return {**got, "shards": shards, "actors": actors}
 
 
-def check(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print, ground=None) -> int:
+def check(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print, ground=None,
+          found: list | None = None) -> int:
     """Every row a patch does not touch is the base's to the byte; every form id given once; every actor a row names
     is in actors.json; with `ground`, every landing marker above the ground (or the water) under it."""
     base, out = Path(base or BASE), Path(out or OUT)
@@ -779,6 +780,8 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
         if r["op"] == "foes":
             from tools.newworld.ecology import foes
             faults += foes.faults(Path(out), Path(out).parents[0])
+    if found is not None:
+        found += faults
     for x in faults[:20]:
         log(f"FAIL {x}")
     log(f"ecology patch check: {len(pats)} rows, {len(fids)} things: {'FAIL' if faults else 'PASS'}")
@@ -853,7 +856,11 @@ def main_rows() -> list[dict]:
     import subprocess
     text = subprocess.run(["git", "-C", str(REPO), "show", f"origin/main:{PATCHES.relative_to(REPO)}"],
                           capture_output=True, text=True, check=True).stdout
-    return [json.loads(ln) for ln in text.splitlines() if ln.strip()]
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".jsonl", encoding="utf-8") as f:
+        f.write(text)
+        f.flush()
+        return rows(Path(f.name))      # read as this tree's are: a row of the relief layer's cells filled in alike
 
 
 def early_rows(now: list[dict], was: list[dict]) -> list[dict]:
@@ -891,6 +898,7 @@ def lane(scratch: Path, log=print, removes: bool = False) -> int:
         shutil.copytree((PLUGIN / "ecology").resolve(), scratch / "ecology")
         place.check(scratch), harvest.check(scratch)
         stood = _faults(scratch / "ecology")
+        check(out=scratch / "ecology", ground=ground, log=lambda *_: None, found=stood.setdefault("patch", []))
         lay_removes(scratch / "ecology", new, log)
     else:
         apply(out=scratch / "ecology", log=log, ground=ground)
@@ -901,13 +909,14 @@ def lane(scratch: Path, log=print, removes: bool = False) -> int:
         for r in early:
             log(f"FAIL the new remove row of {r['base']} moves other cells' animals where it stands: put it just before the "
                 "first foes row")
-    rc = {"patch": check(out=scratch / "ecology", log=log, ground=ground),
+    mine: list = []
+    rc = {"patch": check(out=scratch / "ecology", log=log, ground=ground, found=mine),
           "placer": place.check(scratch), "harvest": harvest.check(scratch), "roster": roster_check.main([])}
     if not removes:
         rc["rows"] = 1 if idle or early else 0
     if removes:      # a fault main's output already has is main's: the change is judged by what it adds
-        now = _faults(scratch / "ecology")
-        for k in ("placer", "harvest"):
+        now = dict(_faults(scratch / "ecology"), patch=mine)
+        for k in ("patch", "placer", "harvest"):
             more = [x for x in now[k] if x not in stood[k]]
             log(f"ecology patch lane: {k}: {len(now[k])} faults, {len(stood[k])} of them main's own, {len(more)} new")
             for x in more[:20]:

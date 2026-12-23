@@ -314,3 +314,11 @@ def test_a_place_held_since_the_creatures_were_laid_moves_no_sharing_rows_ground
     P.HELD.write_text(json.dumps(doc))
     assert P.held_cells(tmp_path) == {(0, 0), (9, 9)} and P.held_cells(tmp_path, laid=True) == {(0, 0)}
     assert set(P.place_clear(tmp_path)[2]) == {"old", "new"} and set(P.place_clear(tmp_path, laid=True)[2]) == {"old"}
+
+
+def test_mains_rows_are_read_as_this_trees_are(monkeypatch):
+    """2026-12-23: main's row of the relief layer's cells was read unfilled, so no new remove row could be proved alone."""
+    import subprocess
+    text = E.PATCHES.read_text(encoding="utf-8")
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, text, ""))
+    assert E.main_rows() == E.rows()
