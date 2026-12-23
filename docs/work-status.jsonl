@@ -1273,3 +1273,4 @@
 {"item": "ask:i131-23:landed", "state": "done", "evidence": "10f564775: the gift read from the compiled forms; the trials T1 and T2 in quests-131.md", "at": "2026-12-23T14:59:44Z"}
 {"item": "ask:i131-41:landed", "state": "done", "evidence": "1c544cdeb: encounters in every danger band to target; reaches the game with the next world run", "at": "2026-12-23T14:59:45Z"}
 {"item": "ask:room-look-speed:landed", "state": "done", "evidence": "a0c3743af: a room's things in one stroke; 0a7382adf: a look at a room 45 s, measured 2026-12-23", "at": "2026-12-23T14:59:45Z"}
+{"item": "ask:kit-lessons-shared:landed", "state": "start", "by": "kit-lessons ae0f7138475cfa967", "evidence": "kit-lessons ae0f7138475cfa967", "at": "2026-12-23T15:37:37Z"}
