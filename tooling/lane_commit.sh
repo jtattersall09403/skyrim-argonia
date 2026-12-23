@@ -4,7 +4,7 @@
 # Never runs stash, checkout of paths, reset --hard, or pull. Env: LANE_COAUTHOR overrides the trailer name.
 # Refused in a lane's worktree (branch worktree-*): a lane commits on its branch and tooling/land.sh lands it.
 set -u
-COAUTHOR="${LANE_COAUTHOR:-Claude Sonnet 5.5 <noreply@anthropic.com>}"
+COAUTHOR="${LANE_COAUTHOR:-Claude Sonnet 5.6 <noreply@anthropic.com>}"
 die() { echo "lane_commit: $*" >&2; exit 1; }
 
 msg=""

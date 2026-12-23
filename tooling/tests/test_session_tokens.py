@@ -27,3 +27,4 @@ def test_project_dir_names_the_repo():
 
 def test_opus_5_6_priced():
     assert st.PRICES["claude-opus-5-6"] == (4.0, 20.0, 0.20)
+    assert st.PRICES["claude-sonnet-5-6"] == (2.0, 10.0, 0.10)

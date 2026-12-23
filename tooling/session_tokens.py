@@ -16,11 +16,14 @@ import sys
 import time
 
 # List prices from the claude-api skill's model table (read 2026-12-16); claude-opus-5-6 from
-# https://platform.claude.com/docs/en/models/opus-5-6/overview (read 2026-12-23).
+# https://platform.claude.com/docs/en/models/opus-5-6/overview (read 2026-12-23); claude-sonnet-5-6 from
+# https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-23: "Claude Sonnet 5.6 | $2 / MTok | $2.50 / MTok |
+# $4 / MTok | $0.10 / MTok | $10 / MTok", the columns input, 5m write, 1h write, cache hits, output).
 PRICES = {"claude-fable-5-1": (10.0, 50.0, 0.25), "claude-opus-5-5": (4.0, 20.0, 0.20),
           "claude-opus-5-6": (4.0, 20.0, 0.20),
           "claude-fable-5-2": (8.0, 40.0, 0.20),
-          "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01)}
+          "claude-sonnet-5-6": (2.0, 10.0, 0.10), "claude-sonnet-5-5": (2.0, 10.0, 0.10),
+          "claude-haiku-5-5": (0.10, 0.50, 0.01)}
 # Claude Code stores an agent's context in the one-hour cache (usage.cache_creation.ephemeral_1h_input_tokens), whose
 # write is priced at 2x input (the five-minute cache's would be 1.25x). STORE_1H prices one rebuild of a stored context.
 WRITE = 2.0

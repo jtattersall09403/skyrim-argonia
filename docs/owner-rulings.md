@@ -805,7 +805,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   items and gold are the simplest and stand first; also "crafting recipes, potions recipes, perhaps some other fun
   stuff from Morrowind"; spell crafting is dropped (2026-12-02; he can reverse it with `spell crafting: keep it`).
 - 2026-11-13 (in session, closing nw-05): "Try using sonnet 5.5 medium [for the player agents] so they're faster and
-  cheaper": paper readers are Sonnet 5.5 at medium effort.
+  cheaper": paper readers are Sonnet at medium effort (which Sonnet: 2026-12-23).
 - 2026-11-13 (in session): "Don't make 'choices divide the readers' a hard bar". Whether paper readers split on a
   choice is weighed, never required: each option must have an honest case and something of its own to give in play,
   and then the choice stands however the readers chose.
@@ -931,7 +931,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   (map/in-world quest markers, information and explanations in dialogue, dialogue options for the player to ask about
   what Jel terms mean and about faction history or backstory, journal entries and the journal update toast lines,
   names on doors/items/containers etc) and at what point". The loop runs between the writer and a play-on-paper agent
-  (Sonnet 5.5, medium) that tests "whether the quest gives the player what they need, at every milestone and point
+  (Sonnet, medium) that tests "whether the quest gives the player what they need, at every milestone and point
   within the quest", back to the writer "until the play on paper agent gets it right (i.e. correctly knows what's
   going on at every milestone within the quest and knows what options it has for what to do next)". "The key outcome
   for me is just that any player playing through our main quest always understands what's going on and has the
@@ -2339,6 +2339,7 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - **Opus owns furnishing and dressing** (#131): "Give it full license and ownership of our furnishing and dressing approach, we have not had good results anywhere yet. ... As before, furnish one Gideon room to high quality before rolling out more widely. With generated studies in the loop, do not focus on just one piece at a time, that will take forever, generate whole scenes and use them as references."
 - **Exterior studies** (#131): "For exteriors, plan how to generate as few studies as possible that cover all the key exterior views and areas that need to be covered. Use them as the benchmark for level of attention to detail and design quality for any more minor bits of the city that don't have a generated view."
 - **Kit building may be overhauled** (#131): "it can overhaul our previous approach in general to kit building as well if it thinks it can improve it or make it faster (I want to keep the concept of the 'three levels' but the ordering can be different and it can re-engineer the loops)."
+- **Every Sonnet subagent on Sonnet 5.6** (chat): "Update all sonnet subagent types to sonnet 5.6". Every Sonnet agent type (deliver-simple, dialogue-rewriter, paper-player, reader, research, trawl) runs claude-sonnet-5-6, each at the effort its own agent file sets.
 - **Any kit may be changed, Opus leading; the look is the bar and Skyrim's cost the measure** (chat): "You absolutely can change things in any kit. Opus 5.6 must always lead. Those kits are agent created. I have set the quality bar in terms of how it will end up looking, opus needs to do all the Skyrim tricks to get it to the same computational cost whatever that means in practice, it's not just triangles. And avoid having to do any long "bake" runs or whatever, the codex agent didn't have to do that, it was able to work and iterate very fast". Any kit (the city kit repo's Gideon, Tsonac and Thorn, and ours) may be changed by the Opus 5.6 kit agents, who lead. The bar is how it ends up looking; its cost is brought to Skyrim's own by every method Skyrim uses (draw calls, textures, collision, LOD, occlusion and lights as well as triangles). The kit loop has no long bake or batch run: it iterates in seconds to minutes. The signs of a kit-built place stay as he authored them (K-kit-services-and-signs). No fixed triangle number stands in for either.
 - **Every place unique, told apart by silhouette** (#131): "Every place (city, town, fort, ruin etc) must look and feel unique inside and out so we can reuse code across kits but do things flexibly enough to achieve this uniqueness. And everywhere should be designed such that it will be distinguishable from other places by silhouette alone".
 - **Minor places reauthored province-wide** (#131): "reauthoring and editing minor places province-wide. You have full freedom to change them completely including their type, as long as you obey all my rulings and work towards achieving all my goals and update all the records and data correctly." Discoveries are promised only where the kit approach can deliver them.
