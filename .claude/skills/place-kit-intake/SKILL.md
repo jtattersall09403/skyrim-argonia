@@ -57,8 +57,11 @@ touches and rerun only the steps of sections 2 to 7 that read them; a kit change
 ## 2. Models and bases
 
 1. `python -m tools.places.kit_intake data <ProjectDraft> --namespace <ns>` copies the kit's models and textures to
-   `~/.argonia/derived/argonia-<ns>/` (decision 0014: made on the machine, never committed; the asset resolver and
-   the deploy read every derived folder).
+   `~/.argonia/derived/argonia-<ns>/` (decision 0014: made on the machine, never committed). The models' paths must begin
+   `argonia\<ns>\`: the asset resolver finds them there, and every update of the play machine sends the folders whose
+   names the plugins' own paths hold (`python3 tooling/update_base.py kits <set of game files> <plugin>...` lists
+   them), so a new kit needs no list extended. A kit folder made again after a build is built with again before it is
+   sent: the copy stops when the two differ.
 2. `python -m tools.places.kit_intake statics <ProjectDraft> --namespace <ns>` writes one row a model to
    `newworld/sources/own/kit_statics.json`: key `ArgoniaOwn.esp:0E....`, model, bounds, signature. A key once given is
    never given to another model, so a rerun after a kit rebuild keeps every id. The build writes a STAT row as a

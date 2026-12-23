@@ -7,8 +7,12 @@
 #   2. only these checks, each red stops it: the door check, the plugin's links and the studio-to-game read-back
 #      (refresh --checks doors,plugin,parity) and each place's draft check,
 #   3. the form ids the build gave committed by path,
-#   4. a new set of game files: the last checked set with the places plugin, its build record and its start list
-#      replaced; every other file (quests, scenes, faces, made textures) exactly the last checked one's.
+#   4. a new set of game files: the base set (tooling/update_base.py base: the newer of the set the play machine holds
+#      and the last checked one) with the places plugin, its build record and its start list replaced, the faces of the
+#      people the plugin adds, the list of the kits' model folders it draws (kits.list) and the world file it was built
+#      over named; every other file (quests, scenes, made textures) exactly the base's.
+# A place of the base not named, whose plan no longer stands on its files and the world file, is planned again
+# (tools/places/plugin_places.py plan-owed) so the plugin still holds it; it is not checked.
 # --quests (owner, #126, 2026-12-14): also the quests plugin, built from main by the existing seed (plugin.sh quests,
 #   QUESTS_FAST=1, FORMIDS_FROZEN=1: every form id as formids.json holds it) over the places plugin and the last checked
 #   scenes, checked only by the compile and set check, the seed's round-trip and each quest read back against its
@@ -33,9 +37,8 @@ stop() { echo "fast places STOPPED: $1" >&2; exit 1; }
 [ -n "${places// }" ] || [ $quests = 1 ] || stop "no place named and no --quests"
 [ "$places" = all ] && places=$(python3 -c 'from tools.places import variant; print(" ".join(variant.game_places()))')
 for p in $places; do [ -d "newworld/places/$p" ] || stop "no place $p (newworld/places/$p)"; done
-mark=$state/copyable.json; [ -f "$mark" ] || mark=$state/ready.json
-base=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["build"])' "$mark" 2>/dev/null)
-[ -n "$base" ] && [ -f "$SEAL_DIR/$base/manifest.json" ] || stop "no last checked set of game files to start from ($mark)"
+base=$(python3 "$repo/tooling/update_base.py" base) && [ -n "$base" ] \
+  || stop "no whole set of game files to start from (play-machine.json, copyable.json and ready.json name none on the disk): make one with tooling/ready_build.sh"
 here=$(git rev-parse HEAD)
 [ "$here" = "$tip" ] || stop "the main tree stands at ${here:0:9}, not main's newest ${tip:0:9}: level it (tooling/level_main.sh) and run again"
 foreign=$(tree_foreign); [ -z "$foreign" ] || stop "the main tree holds files not committed: $(tr '\n' ' ' <<<"$foreign")"
@@ -55,15 +58,18 @@ if [ -n "$places" ]; then
   # where that plan is of these files and this world file; a place it would leave out stops the update
   # whatever build code made that plan (ARGONIA_PLACES_ANY_CODE): a change of the place build never makes a fast
   # update wait on the shared test to plan the unnamed places again
+  export ARGONIA_PLACES_ANY_CODE=1 ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places
+  "$py" -m tools.places.plugin_places plan-owed "$SEAL_DIR/$base/places/plugin/build.json" $places \
+    || stop "a place carried over from the base set could not be planned again (above)"
+  tick "carried places planned"
   [ -z "$bo" ] || { export ARGONIA_REFRESH_NO_CHECKS=1; bolog "place checks ($CHECKS) of $places" "python -m tools.places refresh $places --checks $CHECKS"; }
-  ARGONIA_PLACES_ANY_CODE=1 ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places \
-    "$py" -m tools.places refresh $places --checks "$CHECKS" || stop "a chosen check of $places is red, or the build failed (above)"
+  "$py" -m tools.places refresh $places --checks "$CHECKS" || stop "a chosen check of $places is red, or the build failed (above)"
   tick "build and checks $CHECKS"
-  if [ -n "$bo" ]; then bolog "draft checks and the place-count guard" "python -m tools.places draft check <each of $places>"
-  else
+  # never skipped, whatever checks are: a plugin short of a place breaks the quests that name it
   lost=$("$py" -m tools.places.plugin_places missing "$SEAL_DIR/$base/places/plugin/build.json" out/places/plugin/build.json)
   [ -z "$lost" ] || stop "the places plugin built here leaves out places the last checked set holds: $lost (their plans stand on other files or another world file: build them with $places)"
-  for p in $places; do "$py" -m tools.places draft check "$p" || stop "the draft check of $p is red (above)"; done
+  if [ -n "$bo" ]; then bolog "draft checks" "python -m tools.places draft check <each of $places>"
+  else for p in $places; do "$py" -m tools.places draft check "$p" || stop "the draft check of $p is red (above)"; done
   fi
   tick "draft checks"
 fi
@@ -83,8 +89,7 @@ if [ $quests = 1 ]; then
     bash tools/ArgoniaPlugin/plugin.sh quests || stop "the quests' chosen checks are red, or their build failed (above)"
   tick "quests built, set check, round-trip, read back"
 fi
-key=fast-$( { [ -z "$places" ] || cat "$esp"; [ $quests = 0 ] || cat out/ArgoniaQuests.esp; } | sha256sum | cut -c1-16)
-d=$SEAL_DIR/$key
+d=$SEAL_DIR/fast-new
 rm -rf "$d.part"; cp -a "$SEAL_DIR/$base" "$d.part" || stop "the last checked set could not be copied"
 if [ -n "$places" ]; then
   cp "$esp" out/places/plugin/build.json "$d.part/places/plugin/" || stop "the places plugin could not be copied"
@@ -94,18 +99,31 @@ if [ $quests = 1 ]; then
   cp out/ArgoniaQuests.esp "$d.part/ArgoniaQuests.esp" && mkdir -p "$d.part/SEQ" && cp out/SEQ/ArgoniaQuests.seq "$d.part/SEQ/" \
     || stop "the quests plugin could not be copied"
 fi
-python3 - "$d.part" "$key" "$tip" "$base" "$places" "$CHECKS" <<'PY' || stop "the new set's list could not be written"
+esm=out/newworld/plugin/ArgoniaNewWorld.esm
+if [ -n "$places" ]; then
+  # the faces of the people this plugin holds and the base's did not (the rest are made already: seconds)
+  ARGONIA_DERIVED="$d.part/derived" "$py" -m tools.places.faces build && ARGONIA_DERIVED="$d.part/derived" "$py" -m tools.places.faces whole > "$d.part/faces.json" \
+    || { cut -c1-600 "$d.part/faces.json" 2>/dev/null; stop "the faces of the plugin's people could not be made whole (above)"; }
+  tick "faces"
+fi
+kits_list "$d.part" "$d.part/places/plugin/ArgoniaNWPlaces.esp" "$esm" "$d.part/ArgoniaScenes.esp" "$d.part/ArgoniaQuests.esp" "$d.part/Argonia.esp" \
+  > "$d.part/kits.list" || stop "the kits' model folders could not be read"
+key=fast-$( { [ -z "$places" ] || { cat "$esp"; sha256sum < "$esm"; }; [ $quests = 0 ] || cat out/ArgoniaQuests.esp; cat "$d.part/kits.list"; } | sha256sum | cut -c1-16)
+echo "fast places: kits' folders: $(tr '\n' ' ' < "$d.part/kits.list")"
+python3 - "$d.part" "$key" "$tip" "$base" "$places" "$CHECKS" "$esm" <<'PY' || stop "the new set's list could not be written"
 import hashlib, json, sys, time
 from pathlib import Path
-d, key, tip, base, places, checks = Path(sys.argv[1]), *sys.argv[2:]
+d, key, tip, base, places, checks, esm = Path(sys.argv[1]), *sys.argv[2:]
 m = json.loads((d / "manifest.json").read_text())
 h = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 m["files"] = {str(p.relative_to(d)): h(p) for p in sorted(d.rglob("*")) if p.is_file() and p.name != "manifest.json"}
+if places:   # the world file the plugin was built over, which the update sends when the machine's is another
+    m["outside"] = {**m.get("outside", {}), "world": {"path": str(Path(esm).resolve()), "sha256": h(Path(esm))}}
 m.update(key=key, commit=tip, at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), fast=True, base=base,
          checks=[f"fast update: places '{places}' checked by {checks} and the draft check alone; quests (if carried) by set check, round-trip and read-back alone; everything else is the set {base}"])
 (d / "manifest.json").write_text(json.dumps(m, indent=1))
 PY
-rm -rf "$d"; mv "$d.part" "$d"
+rm -rf "${SEAL_DIR:?}/$key"; mv "$d.part" "$SEAL_DIR/$key"; d=$SEAL_DIR/$key
 seal_verify "$d" >/dev/null || stop "the new set does not read back whole"
 tick "new set of game files"
 echo "fast set: $key"

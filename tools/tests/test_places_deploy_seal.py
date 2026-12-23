@@ -343,3 +343,23 @@ def test_a_seal_made_again_under_its_key_keeps_the_faces_an_update_baked_into_it
     (state / "seals/k1/ArgoniaScenes.esp").write_bytes(b"broken")   # a set no longer whole is made again
     seal(repo, state, tmp_path, "k1")
     assert (state / "seals/k1/ArgoniaScenes.esp").read_bytes() == b"scenes"
+
+
+def test_the_set_a_mark_names_is_never_pruned(tmp_path):
+    """2026-12-23: the set copyable.json named was pruned as the third newest, and a fast update had no base."""
+    repo, state = repo_with_build(tmp_path)
+    seal(repo, state, tmp_path, "k1")
+    (state / "play-machine.json").write_text('{"commit": "x", "build": "k1", "game_files": "g"}')
+    for k in ("k2", "k3", "k4"):
+        seal(repo, state, tmp_path, k)
+    assert sorted(p.name for p in (state / "seals").iterdir()) == ["k1", "k3", "k4"]
+
+
+def test_a_kits_folder_made_again_since_the_build_is_never_sent(tmp_path):
+    repo, state = repo_with_build(tmp_path)
+    (tmp_path / "derived/argonia-x/meshes").mkdir(parents=True)
+    (tmp_path / "derived/argonia-x/meshes/a.nif").write_bytes(b"one")
+    (tmp_path / "kits.list").write_text("argonia-x 0000000000000000\n")
+    r = sh(repo, f". infra/gpu-box/deploy_keys.sh; sync_dir() {{ echo SENT; }}; send_kits {tmp_path}/kits.list {tmp_path}/derived",
+           state, check=False)
+    assert r.returncode == 1 and "made again" in r.stderr and "SENT" not in r.stdout

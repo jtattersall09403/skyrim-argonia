@@ -245,7 +245,34 @@ lines = Path(checks).read_text().splitlines() if Path(checks).is_file() else []
                                              "files": files, "outside": outside, "checks": lines}, indent=1))
 PY
   rm -rf "$d"; mv "$d.part" "$d"
-  ls -1dt "$SEAL_DIR"/*/ 2>/dev/null | grep -v '\.part/$' | tail -n +$(( SEAL_KEEP + 1 )) | xargs -r rm -rf
+  local named; named=$(seal_named)   # what the marks name is kept however old: an update starts from it
+  ls -1dt "$SEAL_DIR"/*/ 2>/dev/null | grep -v '\.part/$' | tail -n +$(( SEAL_KEEP + 1 )) \
+    | while IFS= read -r a; do grep -qxF "$(basename "$a")" <<<"$named" || rm -rf "$a"; done
+}
+# the sets a mark names: the one the play machine holds, the last checked and the ready one (tooling/update_base.py)
+seal_named() {
+  local f; for f in play-machine copyable ready; do
+    sed -n 's/.*"build": *"\([^"]*\)".*/\1/p' "$(dirname "$SEAL_DIR")/$f.json" 2>/dev/null | head -1; done
+}
+# kits_list <set or staging folder> <plugin>...: "<folder> <key>" for each derived folder those plugins draw models from
+# that the set does not hold itself (tooling/update_base.py kits): sent from where it is made, held to this key
+kits_list() {
+  local root n; root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+  for n in $(python3 "$root/tooling/update_base.py" kits "$@"); do
+    echo "$n $(tree_manifest "${ARGONIA_DERIVED:-$HOME/.argonia/derived}/$n" $(kit_dirs "${ARGONIA_DERIVED:-$HOME/.argonia/derived}/$n") | sha256sum | cut -c1-16)"
+  done
+}
+kit_dirs() { local s; for s in meshes textures; do [ ! -d "$1/$s" ] || echo "$s"; done; }
+# send_kits <list> <derived folder>: each folder of the list sent by what changed; one made again since the list was
+# written stops the copy, so models never go with a plugin that was not built with them
+send_kits() {
+  local rows r n k; [ -s "$1" ] || { echo "kits: none named"; return 0; }
+  mapfile -t rows < "$1"
+  for r in "${rows[@]}"; do n=${r% *}; k=${r##* }
+    [ "$(tree_manifest "$2/$n" $(kit_dirs "$2/$n") | sha256sum | cut -c1-16)" = "$k" ] \
+      || { echo "kits: $n was made again since these game files were: run the update again" >&2; return 1; }
+    sync_dir "$2/$n" "C:/argonia/ours/derived-NewWorld/$n" "$n" $(kit_dirs "$2/$n") || return 1
+  done
 }
 
 seal_pick() {

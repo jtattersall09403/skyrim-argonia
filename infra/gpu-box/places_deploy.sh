@@ -263,6 +263,7 @@ PY
   argonia=$seal/Argonia.esp; markers=$seal/ArgoniaMapMarkers.esp; scenes=$seal/ArgoniaScenes.esp; scenes_seq=$seal/SEQ/ArgoniaScenes.seq
   quests=$seal/ArgoniaQuests.esp; quests_seq=$seal/SEQ/ArgoniaQuests.seq
   pex=("$seal"/scripts/*.pex)
+  live_derived="${ARGONIA_DERIVED:-$HOME/.argonia/derived}"   # where the kits' models are made: sent from there (send_kits)
   export ARGONIA_DERIVED=$seal/derived
   export FACES_ESP=$esp   # tools/places/faces.py reads the people of the plugin it bakes and lays, never this tree's own build
   fc_dir=$ARGONIA_DERIVED/argonia-faces
@@ -616,6 +617,10 @@ if [ $preflight = 1 ]; then
   # the checked game files: only a green game files check writes one, of exactly the files it built and checked
   ds=(); for d in "$fc_dir" "$hs_dir" "$bn_dir" "$mn_dir" "$sg_dir" "$st_dir" "$sw_dir" "$ey_dir" "$rd_dir"; do ds+=("derived/$(basename "$d")=$d"); done
   ds+=("derived/argonia-mcm=$mc_dir")
+  # the kits' models the plugins draw, whatever folder a place's kit is in
+  mkdir -p "$stg/set/derived"; for d in "${ds[@]}"; do mkdir -p "$stg/set/${d%%=*}"; done
+  kits_list "$stg/set" "$esp" "$esm" "$scenes" "$quests" "$argonia" > "$stg/kits.list" \
+    || { echo "places game-files check: the kits' folders could not be read" >&2; exit 1; }
   ps=(); for p in "${pex[@]}"; do ps+=("scripts/$(basename "$p")=$p"); done
   # the files the game files check wrote (form ids) committed by path, so the checked game files' commit is exactly what was built
   gen=$(tree_generated)
@@ -634,7 +639,7 @@ if [ $preflight = 1 ]; then
   fi
   seal_make "$lay_key" "$built_from" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
-    Argonia.esp="$argonia" ArgoniaMapMarkers.esp="$markers" faces.json="$stg/faces.json" verdicts.json="$stg/verdicts.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
+    Argonia.esp="$argonia" ArgoniaMapMarkers.esp="$markers" faces.json="$stg/faces.json" kits.list="$stg/kits.list" verdicts.json="$stg/verdicts.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
     "${ps[@]}" "${ds[@]}" "world@$esm" || { echo "places game-files check: the checked game files could not be written" >&2; exit 1; }
   [ -z "$bonly" ] || { echo "PLACES GAME FILES BUILT (blackout, not checked): build $lay_key at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after})"; exit 0; }
   echo "PLACES GAME FILES CHECK OK: build $lay_key checked at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after}); nothing sent"; exit 0
@@ -655,7 +660,7 @@ mc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mcm"; [ -d "$mc_dir" 
 # share a real update refuses
 lay_plan() {
   local n plan nold ndel
-  for n in plugins hist-states banners menus mapmarkers signs still eye sway roads mcm faces stack bake start-proof record; do
+  for n in plugins hist-states banners menus mapmarkers signs still eye kits sway roads mcm faces stack bake start-proof record; do
     key_fresh "lay-$n" "$lay_key" 2>/dev/null && echo "  step $n: done for this build, skipped" || echo "  step $n: runs"
   done
   for n in "argonia-hist-states=$hs_dir" "argonia-banners=$bn_dir" "argonia-menus=$mn_dir" "argonia-mapmarkers=$mk_dir" "argonia-signs=$sg_dir" "argonia-still=$st_dir" \
@@ -705,12 +710,13 @@ lay_step plugins "$lay_key" put_plugins
 lay_step hist-states "$lay_key" sync_dir "$hs_dir" C:/argonia/ours/derived-NewWorld/argonia-hist-states argonia-hist-states textures
 lay_step banners "$lay_key" sync_dir "$bn_dir" C:/argonia/ours/derived-NewWorld/argonia-banners argonia-banners textures
 lay_step menus "$lay_key" sync_dir "$mn_dir" C:/argonia/ours/derived-NewWorld/argonia-menus argonia-menus textures meshes interface
-lay_step mapmarkers "$lay_key" sync_dir "$mk_dir" C:/argonia/ours/derived-NewWorld/argonia-mapmarkers argonia-mapmarkers interface
+[ ! -d "$mk_dir" ] || lay_step mapmarkers "$lay_key" sync_dir "$mk_dir" C:/argonia/ours/derived-NewWorld/argonia-mapmarkers argonia-mapmarkers interface
 lay_step signs "$lay_key" sync_dir "$sg_dir" C:/argonia/ours/derived-NewWorld/argonia-signs argonia-signs textures
 lay_step still "$lay_key" sync_dir "$st_dir" C:/argonia/ours/derived-NewWorld/argonia-still argonia-still meshes
-lay_step eye "$lay_key" sync_dir "$ey_dir" C:/argonia/ours/derived-NewWorld/argonia-eye argonia-eye meshes textures
+[ ! -d "$ey_dir" ] || lay_step eye "$lay_key" sync_dir "$ey_dir" C:/argonia/ours/derived-NewWorld/argonia-eye argonia-eye meshes textures
+lay_step kits "$lay_key" send_kits "$seal/kits.list" "$live_derived"
 lay_step sway "$lay_key" sync_dir "$sw_dir" C:/argonia/ours/derived-NewWorld/argonia-sway argonia-sway meshes
-lay_step roads "$lay_key" sync_dir "$rd_dir" C:/argonia/ours/derived-NewWorld/argonia-roads argonia-roads meshes
+[ ! -d "$rd_dir" ] || lay_step roads "$lay_key" sync_dir "$rd_dir" C:/argonia/ours/derived-NewWorld/argonia-roads argonia-roads meshes
 lay_step mcm "$lay_key" sync_dir "$mc_dir" C:/argonia/ours/derived-NewWorld/argonia-mcm argonia-mcm MCM
 send_faces() { sync_dir "$fc_dir" C:/argonia/ours/derived-NewWorld/argonia-faces argonia-faces meshes textures; }
 lay_step faces "$lay_key" send_faces

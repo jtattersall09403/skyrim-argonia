@@ -42,9 +42,10 @@
 #   next full update runs every proof (the start proof's step is left unstamped).
 # --fast --places=a,b (owner, #126, 2026-12-14: "skip most checks apart from those that you intentionally decide are
 #   necessary for this work specifically"): as --fast, and the named places are built from main's newest commit in the
-#   main tree (tooling/fast_places.sh: only their stale plans, the world file untouched), checked by the door check, the
+#   main tree (tooling/fast_places.sh: only their stale plans, the world file never written, and sent as it stands when
+#   the machine holds another; the kits' models they draw sent with them), checked by the door check, the
 #   plugin's links, the studio-to-game check and each one's draft check alone (a red stops it), and copied with the rest
-#   of the last checked game files; the copy is read back from Data. No other place's checks, no quest checks, no shared
+#   of the last game files (those the machine holds, or the last checked when newer); the copy is read back from Data. No other place's checks, no quest checks, no shared
 #   test; that version is never called ready, and the next full update checks and proves everything.
 # --fast --quests (with or without --places): the quests too, built from main's newest commit with every form id kept,
 #   checked by the set check, the round trip and each quest read back against its design alone.
@@ -87,6 +88,14 @@ mark=$state/copyable.json; [ -f "$mark" ] || mark=$state/ready.json
 whole() { [ -n "${build:-}" ] && SEAL_SKIP=derived/argonia-faces/ python3 "$repo/tooling/seal_whole.py" "$state/seals/$build"; }
 mods_moved() { [ "$(cat "$state/play-machine-mods.key" 2>/dev/null)" != "$(mods_key)" ]; }   # no record yet: sent once
 map_moved() { [ "$(cat "$state/play-machine-map.key" 2>/dev/null)" != "$(world_key)" ]; }
+# the world file and its map sent under the world's lock, so no rebuild writes it meanwhile, only while the set <key>
+# still names it as it is (path: the checked game files); [bo] skips that read, logged by its caller
+send_world() {
+  python3 -m tools.places.heavy_lock run --kind "play machine update: the world file sent" --world read --gb 0 -- \
+    bash -c '[ -n "$3" ] || SEAL_SKIP=derived/argonia-faces/ python3 "$1/tooling/seal_whole.py" "$2" || { echo "the world file changed since the checks read it: nothing sent" >&2; exit 3; }
+             PLACES_NEXT=1 bash "$1/infra/gpu-box/lod.sh" send' _ "$repo" "$state/seals/$1" "${2:-}" || return $?
+  world_key > "$state/play-machine-map.key"
+}
 ready_field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$mark" "$1" 2>/dev/null; }
 
 # 1. the owner watching
@@ -156,7 +165,8 @@ PY
     if [ "$rows" = skse ]; then say "Mods: argonia-skse alone fetched, staged and pushed; the other rows are not checked."
     else say "Mods: the mod list moved beyond argonia-skse since the last update: every changed mod fetched, staged and pushed."; fi
     say "Settings page (mcm/) and the inis: copied (only files that differ); the stack laid again; the game not started."
-    if [ -n "$carry" ]; then say "Game files: the last checked version with ${carry} of ${tip:0:9} in it, copied and read back from Data; its start proof left for the next full update."
+    if [ -n "$places" ] && map_moved; then say "World file: the machine holds another than the places are built over; it would be sent as it stands, nothing rebuilt."; fi
+    if [ -n "$carry" ]; then say "Game files: the last version with ${carry} of ${tip:0:9} in it, copied and read back from Data; its start proof left for the next full update."
     elif [ $seal = 1 ]; then say "Game files: the ready version of ${tip:0:9} copied (build $build), its start proof left for the next full update."
     else say "Game files: no ready version of ${tip:0:9} (ready: ${ready:0:9}): the places and plugins stay as they are on the machine."; fi
     say "Proofs: none (no start proof, no new-game proof); his saves untouched."
@@ -195,6 +205,12 @@ PY
   fi
   sha256sum < "$state/play-machine-deps.json" | cut -c1-16 > "$state/play-machine-mods.key"
   tick "mods"
+  if [ -n "$places" ] && map_moved; then
+    # the places plugin stands on this machine's world file: the machine's older copy would leave it over other records
+    send_world "$build" || fail "The world file the places were built over could not be sent (above); the places were not copied."
+    say "World file: the machine held another; the one the places were built over was sent as it stands (nothing rebuilt)."
+    tick "world file"
+  fi
   if [ $seal = 1 ]; then
     PLACES_NO_PROOF=1 DEPLOY_STREAM_WAITED=1 bash "$gpu/places_deploy.sh" --seal="${build}" 2>&1 | tee "$log" \
       || fail "Copying the game files stopped part way (above)."
@@ -367,12 +383,10 @@ elif map_moved; then
     echo "== The world file and its map"
     "$gpu/run.sh" up >/dev/null || { say "The play machine could not be started; the world file and the places were not copied."; finish 1; }
     [ -z "$bo" ] || bolog "the world file is the one the checks read" "python3 tooling/seal_whole.py $state/seals/$build"
-    python3 -m tools.places.heavy_lock run --kind "play machine update: the world file sent" --world read --gb 0 -- \
-      bash -c '[ -n "$3" ] || SEAL_SKIP=derived/argonia-faces/ python3 "$1/tooling/seal_whole.py" "$2" || { echo "the world file changed since the checks read it: nothing sent" >&2; exit 3; }
-               PLACES_NEXT=1 bash "$1/infra/gpu-box/lod.sh" send' _ "$repo" "$state/seals/$build" "$bo"; rc=$?
+    send_world "$build" "$bo"; rc=$?
     [ $rc = 3 ] && { say "Nothing more was copied: the world file was rewritten after the checks read it (above); the next update checks it first."; finish 1; }
     [ $rc = 0 ] || { say "The world file could not be sent (above); the places were not copied."; finish 1; }
-    world_key > "$state/play-machine-map.key"; say "World file and its map: sent as the checks read them."
+    say "World file and its map: sent as the checks read them."
   fi
 else say "World file: unchanged since the last update."; fi
 
