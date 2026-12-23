@@ -800,9 +800,8 @@ def test_a_holders_step_short_of_memory_beside_a_waiting_writer_is_no_cycle_and_
     assert not HL.may_run(d, w, "world rebuild", q, True, time.time())  # the writer still waits for the pass
 
 
-def test_full_processors_never_hold_a_job_and_a_run_past_its_peak_is_owed_nothing(tmp_path, monkeypatch):
-    """2026-12-15: a processor gate held jobs for an hour. A job that fits for memory starts whatever the processors
-    show (cpu_fits only lowers its priority); a running job is owed its growth to its charge for its whole run (21:50:
+def test_a_run_past_its_peak_is_owed_nothing(tmp_path, monkeypatch):
+    """A running job is owed its growth to its charge for its whole run (21:50:
     jobs admitted on early readings grew to their peaks and the machine thrashed), and nothing once it has reached it."""
     from tools.places import heavy_lock as HL
     for sub in ("queue", "running"):
@@ -810,11 +809,8 @@ def test_full_processors_never_hold_a_job_and_a_run_past_its_peak_is_owed_nothin
     monkeypatch.setattr(HL, "_alive", lambda pid: True)
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.5 * HL.GB)
     monkeypatch.setattr(HL, "mem_available", lambda: 11.0 * HL.GB)
-    monkeypatch.setattr(HL.os, "cpu_count", lambda: 4)
-    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", "30.0")
     HL.record(tmp_path, "seed-forms ArgoniaQuests", 7.6 * HL.GB, cores=1.0, to_peak=60.0)
     HL.record(tmp_path, "maps.py", 2.4 * HL.GB, cores=1.0, to_peak=20.0)
-    assert not HL.cpu_fits(tmp_path, "seed-forms ArgoniaQuests")[0]
     old = {"kind": "maps.py", "pid": 9, "cwd": "/x", "est": 2.4 * HL.GB, "t0": time.time() - 600}
     new = {"kind": "never seen", "pid": 8, "cwd": "/x", "est": 2.3 * HL.GB, "t0": time.time() - 10}
     assert abs(HL.owed(old, tmp_path) / HL.GB - 1.9) < 0.05                    # old, not yet at its peak: 2.4 - 0.5
@@ -900,14 +896,6 @@ def test_a_settled_daemon_is_charged_what_it_holds_now(tmp_path, monkeypatch):
     HL, _ = _queue_state(tmp_path, monkeypatch, 8.2)
     e = json.loads((tmp_path / "running" / "1-0-9").read_text())
     assert abs(HL.charge(e) / HL.GB - 3.7 * HL.MARGIN) < 0.01
-
-
-def test_the_runnable_count_is_the_smaller_of_the_instant_count_and_the_load(monkeypatch):
-    from tools.places import heavy_lock as HL
-    monkeypatch.delenv("ARGONIA_HEAVY_LOAD", raising=False)
-    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
-    monkeypatch.setattr(HL.os, "getloadavg", lambda: (0.5, 0.5, 0.5))
-    assert HL.run_queue() <= 0.5
 
 
 def test_one_outlying_run_never_charges_every_later_run(tmp_path):
@@ -1262,37 +1250,72 @@ def test_tree_counts_a_forked_childs_shared_pages_once():
     assert after - before < 100 * 1024 * 1024, (before, after)
 
 
-def _first(tmp_path, monkeypatch, load):
+def _first(tmp_path, monkeypatch):
     from tools.places import heavy_lock as HL
     f = tmp_path / "first.json"
     f.write_text(json.dumps([{"match": "agent-bakery", "why": "the proof"}]))
     monkeypatch.setenv("ARGONIA_FIRST_LANES", str(f))
-    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", str(load))
+    monkeypatch.setenv("ARGONIA_HEAVY_CORES", "4")
     d = tmp_path / "pool"
     (d / "running").mkdir(parents=True)
     (d / "queue").mkdir()
     return HL, d
 
 
-def test_another_lanes_picture_waits_for_a_first_lanes_run_only_while_the_processors_are_full(tmp_path, monkeypatch):
-    """2026-12-23: the bakery proof got 9% of the cores of ten measured minutes, a roads scan 41% and texture sheets 22%."""
-    full, idle = 4 * (os.cpu_count() or 1), 0
-    HL, d = _first(tmp_path, monkeypatch, full)
-    pic = {"kind": "script kit-lessons sheets.py", "pid": os.getpid(), "cwd": "/w/agent-kits"}
-    work = {"kind": "places build gideon", "pid": os.getpid(), "cwd": "/w/agent-roads"}
-    proof = {"kind": "tools.places.placing check gideon", "pid": os.getpid(), "cwd": "/w/agent-bakery1"}
-    assert HL.cpu_turn(d, pic, [], 0) == (True, "")                       # nothing of a first lane: it runs
-    (d / "running" / f"0-1-{os.getpid()}").write_text(json.dumps(proof))
-    ok, why = HL.cpu_turn(d, pic, [], 0)
-    assert not ok and "processors are full" in why and "placing check gideon" in why
-    assert HL.cpu_turn(d, pic, [], HL.CPU_WAIT_S)[0]                      # never longer than its wait
-    assert HL.cpu_turn(d, work, [], 0)[0] and HL.cpu_turn(d, proof, [], 0)[0]
-    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", str(idle))
-    assert HL.cpu_turn(d, pic, [], 0)[0]                                  # room on the processors: beside it
+def test_the_processors_are_admitted_by_the_cores_running_jobs_are_charged(tmp_path, monkeypatch):
+    """2026-12-23: nine lanes ran 18 runnable jobs on 4 cores (load 17.9, processor pressure 80%) while the owner's
+    fast update crawled. A job starts when its kind's measured cores fit beside what is running."""
+    HL, d = _first(tmp_path, monkeypatch)
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "stopped", lambda pid: pid == 99)
+    for k, c in {"places build gideon": 1.0, "patch apply": 2.7, "audit": 0.1}.items():
+        HL.record(d, k, 0.5 * HL.GB, cores=c)
+    row = lambda k, pid, **kw: {"kind": k, "pid": pid, "cwd": "/w/agent-roads", "est": HL.GB, "t0": 0, **kw}   # noqa: E731
+    build, patch = row("places build gideon", 5), row("patch apply", 6)
+    assert HL.cpu_turn(d, patch, [], 0, "1") == (True, "")                 # nothing is charged: it runs
+    (d / "running" / "1-1-10").write_text(json.dumps(row("patch apply", 10)))
+    assert HL.cpu_turn(d, build, [], 0, "1")[0]                            # 2.7 + 1.0 of 4
+    (d / "running" / "1-2-11").write_text(json.dumps(row("places build gideon", 11)))
+    ok, why = HL.cpu_turn(d, build, [], 0, "1")
+    assert not ok and "3.7 of 4 cores" in why and "patch apply 2.7" in why
+    assert HL.cpu_turn(d, build, [], HL.CPU_WAIT_S, "1")[0]                # past its wait a core unspoken for is enough
+    # what the play machine waits on, a first lane, a daemon an agent waits on and a running holder's own step start at once
+    assert HL.cpu_turn(d, build, [], 0, "0")[0]
+    assert HL.cpu_turn(d, {**build, "cwd": "/w/agent-bakery1"}, [], 0, "1")[0]
+    assert HL.cpu_turn(d, row("look daemon gideon", 7), [], 0, "1")[0]
+    (d / "running" / "1-3-12").write_text(json.dumps(row("shared test", 12, holds_children=True)))
+    assert HL.cpu_turn(d, {**build, "ancestors": [12]}, [], 0, "1")[0]
+    # nothing is charged for a daemon, a holder of steps or a stopped job
+    for f, r in (("1-4-13", row("look daemon helstrom", 13)), ("1-5-99", row("patch apply", 99))):
+        (d / "running" / f).write_text(json.dumps(r))
+    assert abs(HL.cpu_charged(d)[0] - 3.7) < 1e-6
+    assert HL.cpu_need(d, "audit") == HL.LEAST_CORES and HL.cpu_need(d, "never seen") == 1.0
+
+
+def test_the_admissions_class_is_the_processor_priority_too(monkeypatch):
+    """2026-12-23: the update's own builds were niced by 10 at a full machine beside a lane's experiment."""
+    from tools.places import heavy_lock as HL
+    did = []
+    monkeypatch.setattr(HL, "first_share", lambda pid: did.append("share"))
+    monkeypatch.setattr(HL.os, "setpriority", lambda w, p, n: did.append("nice"))
+    for cls, kind in (("0", "places build x"), ("1", "places build x"), ("2", "bench"), ("3", "shared"), ("2", "look daemon x")):
+        did.append(cls)
+        HL.cpu_class(cls, kind)
+    assert did == ["0", "share", "1", "2", "nice", "3", "nice", "2"]
+    # a job_guard job keeps its own control group, so stopping the job still ends all of it
+    assert "SetUnitProperties" in HL.share_call(5, "jg-update-play-1.service")
+    assert "StartTransientUnit" in HL.share_call(5, "tmux-spawn-1.scope")
+
+
+def test_a_status_reads_each_kinds_record_once(tmp_path):
+    from tools.places import heavy_lock as HL
+    raw = {"a": [1.0, 2.0], "b": [3.0], "_ver": {"a": [1, 2]}}
+    for k in ("a", "b", "none"):
+        assert HL.runs_of(raw, k) == (HL.current_runs(raw, strict=True).get(k) or HL.current_runs(raw).get(k) or [])
 
 
 def test_a_first_lanes_job_stands_at_the_head_of_the_queue(tmp_path, monkeypatch):
-    HL, _ = _first(tmp_path, monkeypatch, 0)
+    HL, _ = _first(tmp_path, monkeypatch)
     lane = tmp_path / "agent-bakery1"
     lane.mkdir()
     env = {**_env(tmp_path / "h.lock", 100), "PYTHONPATH": str(ROOT), "PYTEST_CURRENT_TEST": "x"}

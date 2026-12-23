@@ -140,10 +140,10 @@ ids come from the file names and labels, so notes stay pinned.
 The explorer shows what is on main, and only the lead republishes it, on the levelled main tree. A lane commits
 its story change and lands it; the landing records the explorer as owed. The lead then:
 
-1. `python3 tooling/pages.py owed` builds `out/story-explorer/` (`index.html`, `data/*.json` and `data/dialogue/*.json`) and prints the url
-   and the changed files.
-2. Publishes them with the Artifact tool to that url. Omit `capabilities` and `icon`, so the page keeps its database.
-3. `python3 tooling/pages.py mark explorer` records it and commits `tools/newworld/story_explorer.json`.
+1. `python3 tooling/pages.py owed` builds `out/story-explorer/` (`index.html`, `data/*.json` and `data/dialogue/*.json`) and prints the url,
+   the version to publish over and the changed files.
+2. Publishes them with `publish_files` to that url over that `base_version`. Omit `capabilities` and `icon`, so the page keeps its database.
+3. `python3 tooling/pages.py mark explorer --version <the version the publish answered>` records it and commits `tools/newworld/story_explorer.json`.
 
 `make check-all WHY=deploy` fails while the page is owed.
 

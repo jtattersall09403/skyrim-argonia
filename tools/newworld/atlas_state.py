@@ -136,9 +136,7 @@ def check(root: Path = ROOT, path: Path = RECORD) -> str | None:
         return None
     return (f"Atlas behind: the place records are at {now}, the published page at {rec.get('published_hash')}. "
             f"Rebuild and republish it ({rec.get('url', 'no url recorded')}): "
-            "~/.argonia/venv/bin/python -m tools.newworld.map_page; publish every file of out/newworld/map to that url "
-            "(publish_files, mode replace); save its list_files answer; "
-            "python3 -m tools.newworld.atlas_state mark-published --served <that file>")
+            "python3 tooling/pages.py owed, publish what it prints, python3 tooling/pages.py mark atlas --version <the publish's version>")
 
 
 def record_build(root: Path = ROOT) -> str:

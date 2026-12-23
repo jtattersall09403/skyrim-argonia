@@ -2076,8 +2076,8 @@ about 70 s. Two costs remain, each a known next step:
    refused when the Atlas was already behind). A refused commit stops the chain here, and a rerun commits again.
 4. **Atlas**: the Atlas draws each place from its committed files (never `edits/`), so its page is built after the
    commit (`tools.newworld.map_page`). Publishing takes an agent's artifact tools, so the step asks one through
-   `~/.argonia/state/notices.jsonl` (read by the tick) to publish the changed files to its url, mark it (`atlas_state
-   mark-published`, which clears the owed entry) and commit `atlas.json`. A finalise at night with nobody awake is
+   `~/.argonia/state/notices.jsonl` (read by the tick) to run `tooling/pages.py owed`, publish what it prints and mark it
+   (`tooling/pages.py mark atlas --version`, which clears the owed entry and commits `atlas.json`). A finalise at night with nobody awake is
    the same: main stays green and the page waits for the next agent.
 5. **Learn**: a headless agent (`.claude/agents/place-lessons.md`, `claude -p`, capped at $30 and 60 turns) runs
    the skill `place-lessons` on the save's fault ops and rewrites the place sub-skill that owns each fault class (or the map `place-system`) as a clean recipe, which

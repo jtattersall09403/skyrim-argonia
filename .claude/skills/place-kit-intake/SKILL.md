@@ -206,12 +206,19 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    marsh the world's track textures (`mud_track`, `gravel_track`, `verge`) are as dark as the ground and vanish; the
    kit's earth track narrowed to about 5 m with a crisp edge (softness 0.15) reads as a worn track with the marsh's
    own grassed ground either side.
-8. The open country's calm animals that stand on the place's cells (its `land.jsonl`) are taken out by one `remove` row
+8. Where the kit's own road meets the world's, the gap between them inside the place's pad is the intake's, never a
+   world patch: find the world road's last dry point (a road that ends on a map pin in water stops being used where it
+   gets wet), lay the kit's road from its gate to that point with the rows of steps 3 to 5 and 7 (its ground, its
+   paint) inside the footprint, and delete or paint out the wet end the place replaces. A place that is one end of a
+   road between two places (a fort and its city) lays the whole of the road on its own ground, through the gates the
+   kit gives it. Prove it once the walking mesh is built: `python -m tools.places reach <place> --from <the world
+   road's dry point> --to <the gate>`, and from gate to gate.
+9. The open country's calm animals that stand on the place's cells (its `land.jsonl`) are taken out by one `remove` row
    an animal in `newworld/sources/ecology_patches.jsonl`, its `base` and exactly the cells it stands in, placed just
    before the first `foes` row: every row that shares out animals has then run, so nothing beyond the place moves (the
    skill `world-build`, the creatures' rows). `remove` takes animals only, never a critter spawner; never a `replace`
    row for this, which also lays the cells' harvest plants again.
-9. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
+10. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
    cross the waterline, since the kit lays its quays and canals by design. It refuses (`tools.places.draft.landshare`)
    a vertex with two values, within a place or between neighbouring places; a cell written by two places; and any
    separate easing row (`feather_of`): the fall to our ground is part of the kit's rows. Read a patch's edges with

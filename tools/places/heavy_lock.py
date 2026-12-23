@@ -17,12 +17,19 @@ reader is not admitted while a writer runs, nor after an older writer that waits
 of memory bars no reader). A job started inside a world grant (`ARGONIA_WORLD_GRANT`, set for the holder's children)
 declares no world of its own: its parent's covers it, and it waits for memory alone.
 
-The processors: the lanes everything else waits on are named in ~/.argonia/state/first-lanes.json (`first add`, `first
-drop`, `first`), each by a piece of its worktree's or scratch folder's name. A job of theirs goes to the head of the
-queue and runs in a control group of its own whose share of a busy core is FIRST_WEIGHT to everything else's 100
-(first_share): it takes the cores it can use and leaves the rest, and nothing else is slowed when it runs nothing. While
-one runs or waits and the processors are measured full (cpu_fits), another lane's picture or measuring run waits for it
-(cpu_turn), CPU_WAIT_S at most; other work starts at once, at a lower priority. No count of lanes or jobs decides.
+The processors are admitted as memory is, by measured charges (cpu_fits): each running job is charged the cores its
+kind keeps busy (its runs' processor seconds over their wall seconds), and a job starts when its own fit beside them
+within the machine's cores. What is charged is what was admitted, never the load or the runnable tasks of the moment:
+those count disk waits and passing work, and a gate on them held every job for an hour (2026-12-15). A job that has
+waited CPU_WAIT_S starts as soon as any core is unspoken for, so a big one is never passed for ever. Three start at
+once: what the play machine waits on and the first lanes' jobs (class 0), a step of a running holder, and a look
+daemon (an agent waits on its every answer).
+
+The class is the processor priority too (cpu_class): a class 0 job runs in a control group of its own whose share of a
+busy core is FIRST_WEIGHT to everything else's 100 and is never niced; it takes the cores it can use and leaves the
+rest. A measurement or the background (classes 2 and 3) runs niced below work. The first lanes are named in
+~/.argonia/state/first-lanes.json (`first add`, `first drop`, `first`), each by a piece of its worktree's or scratch
+folder's name. No count of lanes or jobs decides.
 
 RESERVE (1.0 GB) is the growth of what runs outside the lock: a studio scene load doubles its server (0.8 GB,
 measured 2026-12-05); MemAvailable already leaves out what every process holds now, so the reserve is that growth
@@ -32,7 +39,8 @@ alone, not the 2.4 GB those processes hold.
     python3 -m tools.places.heavy_lock run --kind seed-forms -- <command...>    # from a script (plugin.sh)
     python3 -m tools.places.heavy_lock bound --kind K   # the heap bound plugin.sh gives a kind: its estimate and a quarter
     python3 -m tools.places.heavy_lock first add agent-a562d4 --why "the bakery's proof"   # a lane whose jobs go first
-    python3 -m tools.places.heavy_lock status   # running, waiting, and each kind's estimate
+    python3 -m tools.places.heavy_lock status   # running and waiting, each with its charges and its reason
+    python3 -m tools.places.heavy_lock estimates [words]   # each kind's measured peaks
 """
 from __future__ import annotations
 
@@ -286,6 +294,12 @@ def current_runs(raw: dict, strict: bool = False) -> dict[str, list[float]]:
     return out
 
 
+def runs_of(raw: dict, kind: str) -> list[float]:
+    """One kind's measured peaks of the program running now, else its older ones (current_runs, for that kind alone:
+    1,300 kinds gone through for each kind asked made one `status` take 20 s of processor, 80 s under load)."""
+    return current_runs({kind: raw.get(kind), "_ver": raw.get("_ver") or {}}).get(kind) or []
+
+
 def _place_roots() -> list[Path]:
     roots = []
     m = sys.modules.get("tools.places")
@@ -311,7 +325,7 @@ def _estimate(d: Path, kind: str) -> float | None:
     most from another kind's runs: an outpost's check at Helstrom's 9.1 GB, `places footing` 7.6 for 0.3, `reach` 8.3
     for 0.7). A kind never measured runs its first time as a measuring run (acquire)."""
     raw = estimates(d)
-    runs = current_runs(raw, strict=True).get(kind) or current_runs(raw).get(kind)
+    runs = runs_of(raw, kind)
     return max(runs) * GB if runs else None
 
 
@@ -322,7 +336,7 @@ def admit_estimate(d: Path, kind: str) -> float | None:
     The heap bound a seed is given stays its largest run (heap_bound)."""
     import statistics
     raw = estimates(d)
-    runs = current_runs(raw, strict=True).get(kind) or current_runs(raw).get(kind)
+    runs = runs_of(raw, kind)
     return min(max(runs), statistics.median(runs[-3:]) * MARGIN) * GB if runs else None
 
 
@@ -731,60 +745,58 @@ def first_run_floor(d: Path, kind: str) -> float:
     return max(top.values(), default=0.0) * GB
 
 
-def run_queue() -> float:
-    """Tasks running or ready to run now, measured: `procs_running` of /proc/stat, the mean of five reads a tenth of a
-    second apart, less this reader. Never the load average: it lags a minute and counts tasks waiting on the disk
-    (2026-12-15 12:53: load 11 with 2 tasks runnable, thirteen jobs held for twenty minutes by it). ARGONIA_HEAVY_LOAD
-    under a test; 0 inside pytest when not given, so a test of memory is not judged by the machine it runs on."""
-    if os.environ.get("ARGONIA_HEAVY_LOAD") not in (None, ""):
-        return float(os.environ["ARGONIA_HEAVY_LOAD"])
-    if os.environ.get("PYTEST_CURRENT_TEST"):
-        return 0.0
-    waiters = [e.get("pid") for _, e in _entries(lock_dir(), "queue")] if (lock_dir() / "queue").is_dir() else []
-    reads = []
-    for i in range(5):
-        if i:
-            time.sleep(0.1)
-        try:
-            with open("/proc/stat") as f:
-                n = next(int(x.split()[1]) for x in f if x.startswith("procs_running"))
-        except (OSError, StopIteration, ValueError):
-            return os.getloadavg()[0]
-        # the waiters' own polls are no work: a waiter caught running its poll is left out
-        for w in waiters:
-            try:
-                with open(f"/proc/{w}/stat") as f:
-                    n -= f.read().rsplit(")", 1)[1].split()[0] == "R"
-            except (OSError, IndexError):
-                pass
-        reads.append(n)
-    # the two measures of the queue disagree (threads caught runnable in an instant; the load average lags a minute and
-    # counts disk waits): the processors are full only when both say so
-    return min(os.getloadavg()[0], max(0.0, sum(reads) / len(reads) - 1))
+LEAST_CORES = 0.5   # a kind's charge never falls under this: its runs were measured beside others that took its cores
 
 
 def cpu_need(d: Path, kind: str) -> float:
     """The cores a kind keeps busy, measured: its runs' processor seconds over their wall seconds (record), largest of
     the last five; a kind never measured, one core."""
     runs = (estimates(d).get("_cpu") or {}).get(kind) or []
-    return max(runs) if runs else 1.0
+    return max(LEAST_CORES, *runs) if runs else 1.0
 
 
-def cpu_fits(d: Path, kind: str) -> tuple[bool, str]:
-    """Processor room, measured, never a count of jobs: the runnable tasks now plus the cores this kind keeps busy are
-    within two per core (each core running one task and at most one waiting). Past that every running job only slows
-    the others (2026-12-15: load 28 to 45 on 4 cores for an hour, the lane check's tests past their budget)."""
-    cores = os.cpu_count() or 1
-    load, need = run_queue(), cpu_need(d, kind)
-    ok = load + need <= 2 * cores
-    return ok, ("" if ok else f"the processors are full: {load:.1f} runnable on {cores} cores, {kind} keeps "
-                f"{need:.1f} busy (room up to {2 * cores})")
+def cpu_charged(d: Path) -> tuple[float, list[str]]:
+    """The cores the running jobs are charged and who holds them: each its kind's measured cores; nothing for a look
+    daemon (it draws when asked), a holder whose steps are admitted themselves, or a job that is stopped; and one for
+    each test run that holds a turn of its own (tooling/cpu_turn.py)."""
+    total, who = 0.0, []
+    for _, e in _entries(d, "running"):
+        if long_lived(e.get("kind")) or holds_children(e) or e.get("braked") or stopped(int(e["pid"])):
+            continue
+        n = cpu_need(d, e["kind"])
+        total += n
+        who.append(f"{e['kind'][:60]} {n:.1f}")
+    tests = d.parent.glob("cpu.run.*") if d == lock_dir() else ()
+    n = sum(1 for f in tests if f.name.rsplit(".", 1)[-1].isdigit() and _alive(int(f.name.rsplit(".", 1)[-1])))
+    return total + n, who + ([f"{n} test runs"] if n else [])
+
+
+def stopped(pid: int) -> bool:
+    """Whether a job's work stands stopped (SIGSTOP): the job itself, or everything it started."""
+    def state(p: int) -> str:
+        try:
+            with open(f"/proc/{p}/stat") as f:
+                return f.read().rsplit(")", 1)[1].split()[0]
+        except (OSError, IndexError):
+            return ""
+    if state(pid) == "T":
+        return True
+    kids = [state(p) for p in _descendants(pid) - {pid}]
+    return bool(kids) and all(k in ("T", "Z", "") for k in kids)
+
+
+def cpu_fits(d: Path, kind: str, waited: float = 0.0) -> tuple[bool, str]:
+    """Processor room by charges, as memory: the cores the running jobs are charged and this kind's own are within the
+    machine's. With nothing charged it runs, whatever it needs; past CPU_WAIT_S any core unspoken for is enough."""
+    cores = float(os.environ.get("ARGONIA_HEAVY_CORES") or os.cpu_count() or 1)
+    (held, who), need = cpu_charged(d), cpu_need(d, kind)
+    ok = not held or held + need <= cores + 0.05 or (waited >= CPU_WAIT_S and held < cores)
+    return ok, ("" if ok else f"the processors are spoken for: {held:.1f} of {cores:.0f} cores ({'; '.join(who)}), "
+                f"{kind} keeps {need:.1f} busy")
 
 
 FIRST_WEIGHT = 1000   # a first lane's job against 100 for the group every other process of ours is in (cpu.weight's default)
-CPU_WAIT_S = BG_AGE_S   # a picture or a measuring run of another lane waits for the first lanes at most this long
-# pictures and measuring runs: a scratch script (a lane's own one-off), and any command named for drawing or measuring
-PICTURES = re.compile(r"^script |render|picture|sheet|paint|photo|gallery|shot|study|measure|bench|survey|\bcmp\b", re.I)
+CPU_WAIT_S = BG_AGE_S   # past this wait a job starts as soon as any core is unspoken for, whatever it needs
 
 
 def first_lanes() -> list[dict]:
@@ -810,25 +822,45 @@ def first_share(pid: int) -> bool:
     if os.environ.get("PYTEST_CURRENT_TEST"):
         return False
     try:
-        return subprocess.run(
-            ["busctl", "--user", "call", "org.freedesktop.systemd1", "/org/freedesktop/systemd1",
-             "org.freedesktop.systemd1.Manager", "StartTransientUnit", "ssa(sv)a(sa(sv))",
-             f"argonia-first-{pid}-{time.time_ns()}.scope", "fail", "2", "PIDs", "au", "1", str(pid),
-             "CPUWeight", "t", str(FIRST_WEIGHT), "0"], capture_output=True, timeout=10).returncode == 0
+        with open(f"/proc/{pid}/cgroup") as f:
+            unit = f.read().strip().rsplit("/", 1)[-1]
+        return subprocess.run(share_call(pid, unit), capture_output=True, timeout=10).returncode == 0
     except (OSError, subprocess.SubprocessError):
         return False
 
 
-def cpu_turn(d: Path, me: dict, q: list, waited: float) -> tuple[bool, str]:
-    """Whether the processors are this job's to use now: no only for a picture or measuring run of a lane that is not
-    first, while a first lane's job runs or waits and the processors are measured full, for CPU_WAIT_S at most."""
-    if waited >= CPU_WAIT_S or not PICTURES.search(me["kind"]) or long_lived(me["kind"]) or is_first(me):
+def share_call(pid: int, unit: str) -> list[str]:
+    """The call that gives a job its share. A job_guard job has a control group already: its weight is raised where it
+    is, so `job_guard.sh stop` still ends the whole job; any other process moves into a group of its own."""
+    call = ["busctl", "--user", "call", "org.freedesktop.systemd1", "/org/freedesktop/systemd1",
+            "org.freedesktop.systemd1.Manager"]
+    if unit.startswith("jg-") and unit.endswith(".service"):
+        return [*call, "SetUnitProperties", "sba(sv)", unit, "true", "1", "CPUWeight", "t", str(FIRST_WEIGHT)]
+    return [*call, "StartTransientUnit", "ssa(sv)a(sa(sv))", f"argonia-first-{pid}-{time.time_ns()}.scope", "fail", "2",
+            "PIDs", "au", "1", str(pid), "CPUWeight", "t", str(FIRST_WEIGHT), "0"]
+
+
+def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[bool, str]:
+    """Whether the processors have room for this waiter now (cpu_fits); always for class 0, a first lane's job, a step
+    of a running holder and a look daemon."""
+    cls = cls or next((f.name[0] for f, e in q if e.get("pid") == me.get("pid")), "1")
+    if cls == "0" or is_first(me) or long_lived(me["kind"]) or holds_children(me) or holder_of(d, me):
         return True, ""
-    ahead = [e for _, e in _entries(d, "running") + q if is_first(e) and not long_lived(e.get("kind"))]
-    if not ahead:
-        return True, ""
-    ok, why = cpu_fits(d, me["kind"])
-    return ok, ("" if ok else f"{why}; {ahead[0]['kind']} of a first lane goes ahead, {CPU_WAIT_S - waited:.0f} s more at most")
+    return cpu_fits(d, me["kind"], waited)
+
+
+def cpu_class(cls: str, kind: str) -> None:
+    """The admission's class made the job's processor priority: class 0 a share of its own, never niced; classes 2 and
+    3 niced below work. Work and look daemons run as they were started."""
+    if long_lived(kind):
+        return
+    if cls == "0":
+        first_share(os.getpid())
+    elif cls in ("2", "3"):
+        try:
+            os.setpriority(os.PRIO_PROCESS, 0, min(19, os.getpriority(os.PRIO_PROCESS, 0) + 10))
+        except OSError:
+            pass
 
 
 def place_size(pid: str) -> int | None:
@@ -1125,7 +1157,8 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     rules = _rules()
     first_lane = hasattr(rules, "is_first") and rules.is_first({"kind": kind, "cwd": os.getcwd()})
     # a first lane's job stands at the head of the queue; a daemon of its keeps its place (it holds memory for hours)
-    name = f"{'0' if first_lane and not long_lived(kind) else prio}-{time.time_ns():020d}-{os.getpid()}"
+    asked = "0" if first_lane and not long_lived(kind) else prio
+    name = f"{asked}-{time.time_ns():020d}-{os.getpid()}"
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
           "ancestors": ancestors(os.getpid()), **({"holds_children": True} if os.environ.get(CHILDREN) == "1" else {}),
           **({"fixed": fixed} if fixed is not None else {})}
@@ -1194,15 +1227,8 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                     run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
                                                "since": time.strftime("%H:%M:%S"), **({"measuring": True} if first else {})}))
                     WAITED += time.time() - t0
-                    if first_lane:
-                        rules.first_share(os.getpid())
-                    # an agent waits on a look daemon's every answer: it keeps the normal priority (a niced daemon and
-                    # its browser rendered at batch speed, 2026-12-15: 2.5 of 4 cores were niced work)
-                    elif hasattr(rules, "cpu_fits") and prio != "0" and not kind.startswith("look daemon") and not rules.cpu_fits(d, kind)[0]:
-                        try:   # the processors are full: it starts at once, at a lower priority, never waits for them
-                            os.setpriority(os.PRIO_PROCESS, 0, min(19, os.getpriority(os.PRIO_PROCESS, 0) + 10))
-                        except OSError:
-                            pass
+                    if hasattr(rules, "cpu_class"):
+                        rules.cpu_class(asked, kind)
                     print(f"heavy: admitted {kind} at {time.strftime('%H:%M:%S')} after {time.time() - t0:.0f} s waiting (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
                     return run
             if not wait:
@@ -1440,7 +1466,7 @@ def command_kind(argv) -> str:
         elif "/" in x and "=" not in x:
             out.append(base)
         else:
-            out.append(x.split("=")[0] if x.startswith("--") else x)
+            out.append(x.split("=")[0] if x.startswith("--") else " ".join(x.split())[:80])   # inline code: its first words
         if len(out) >= 6:
             break
     return alone_word(" ".join(out) or "heavy")
@@ -1503,7 +1529,8 @@ def main(argv=None) -> int:
     fi.add_argument("what", nargs="?", choices=("add", "drop"))
     fi.add_argument("match", nargs="?", help="a piece of its worktree's or scratch folder's name")
     fi.add_argument("--why")
-    sub.add_parser("status", help="running and waiting jobs, and each kind's estimate")
+    sub.add_parser("status", help="running and waiting jobs, each with its charges and why it waits")
+    sub.add_parser("estimates", help="each kind's measured peaks").add_argument("words", nargs="*")
     ins = sub.add_parser("install", help="write this checkout's file (or --from FILE) over the machine's installed copy")
     ins.add_argument("--from", dest="src")
     b = sub.add_parser("bound", help="the kind's heap bound in hex bytes (its measured estimate and a quarter), or nothing")
@@ -1544,8 +1571,13 @@ def main(argv=None) -> int:
         for line in [stalled(d)] + cycles(d, q, now):
             if line:
                 print(line)
-        for k in sorted(k for k in estimates(d) if not k.startswith("_")):
-            print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")
+        held, who = cpu_charged(d)
+        print(f"processors: {held:.1f} of {os.cpu_count()} cores charged ({'; '.join(who) or 'nothing running'})")
+        return 0
+    if a.cmd == "estimates":
+        raw = estimates(d)
+        for k in sorted(k for k in raw if not k.startswith("_") and all(w in k for w in a.words)):
+            print(f"estimate {k}: {max(runs_of(raw, k), default=0):.1f} GB (measured runs {raw[k]})")
         return 0
     if a.cmd == "install":
         changed = install(Path(a.src) if a.src else None)

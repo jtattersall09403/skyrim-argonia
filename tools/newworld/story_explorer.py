@@ -746,8 +746,7 @@ def check(root: Path = ROOT, path: Path = RECORD) -> str | None:
         return None
     return (f"story explorer behind: the new world's story sources are at {now}, the published page at "
             f"{rec.get('published_hash')}. Regenerate and republish it ({rec.get('url', 'no url recorded')}): "
-            "python -m tools.newworld.story_explorer build, publish out/story-explorer/ to that url, then "
-            "python -m tools.newworld.story_explorer mark-published")
+            "python3 tooling/pages.py owed, publish what it prints, python3 tooling/pages.py mark explorer --version <the publish's version>")
 
 
 def files_map(out: Path = OUT) -> dict[str, str]:

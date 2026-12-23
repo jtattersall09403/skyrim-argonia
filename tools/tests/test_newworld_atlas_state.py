@@ -18,7 +18,7 @@ def test_place_change_makes_atlas_behind(tmp_path: Path):
     place = tmp_path / a.DB / "place.jsonl"
     place.write_text(place.read_text().replace('"name":"', '"name":"X', 1))
     msg = a.check(tmp_path, rec)
-    assert msg and "Atlas behind" in msg and "mark-published" in msg
+    assert msg and "Atlas behind" in msg and "pages.py owed" in msg
 
 
 def test_travel_change_makes_atlas_behind(tmp_path: Path):

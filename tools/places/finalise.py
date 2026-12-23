@@ -310,9 +310,8 @@ def step_atlas(run: Run) -> dict:
     r = subprocess.run([PY, "-m", "tools.newworld.map_page"], cwd=run.repo, capture_output=True, text=True)
     with open(run.dir / "run.log", "a") as f:
         f.write((r.stdout + r.stderr)[-4000:] + "\n")
-    ask = (f"finalise {run.run_id}: the Atlas page of {run.place_id} is owed after its commit; its page is built in "
-           "out/newworld/map: publish every changed file of it to the Atlas url, save the artifact's list_files answer and run "
-           "`python3 -m tools.newworld.atlas_state mark-published --served <that file>`, then commit tools/newworld/atlas.json")
+    ask = (f"finalise {run.run_id}: the Atlas page of {run.place_id} is owed after its commit: python3 tooling/pages.py owed, "
+           "publish what it prints, then `python3 tooling/pages.py mark atlas --version <the publish's version>`")
     if os.environ.get("FINALISE_PLAIN_COMMIT") != "1":   # a test repo wakes no agent
         WAKE.parent.mkdir(parents=True, exist_ok=True)
         with open(WAKE, "a") as f:

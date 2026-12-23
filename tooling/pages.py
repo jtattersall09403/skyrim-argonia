@@ -4,10 +4,16 @@
 A lane never publishes a page and its landing gate never checks one. After a landing pushes, it records which pages
 the new main is behind on (`owe`); the lead then runs, in the main tree:
 
-    python3 tooling/pages.py owed            # builds each owed page, prints the artifact and the changed files to publish
-    (publish those files to the printed artifact with publish_files, then save its list_files answer)
-    python3 tooling/pages.py mark atlas --served <list_files answer.json>
-    python3 tooling/pages.py mark explorer
+    python3 tooling/pages.py owed                      # builds each owed page once; prints what to publish and how
+    (publish_files with the slug, base_version, files and remove it prints)
+    python3 tooling/pages.py mark atlas --version <the version the publish answered>
+    python3 tooling/pages.py mark explorer --version <...>
+
+`owed` freezes what it built: the changed files are copied to ~/.argonia/scratch/pages/<page>/, and the build's record
+holds every file's sha256 and the hash of the sources it was built from. A publish over the base_version it prints is
+accepted by the server only when nobody published in between, so its answer proves the page is the last one marked with
+these files over it: nothing served has to be listed. `mark` records that build. Where main moved meanwhile the mark
+stands for what was built, and the page is owed again for what is newer.
 
 `mark` records the page as published and commits its record. `make check-all WHY=deploy` fails while a page is owed
 (its atlas and storyexplorer stages).
@@ -20,13 +26,17 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
 OWED = STATE / "pages-owed.json"
+BUILDS = STATE / "pages-build.json"   # {page: what `owed` last built and froze}, until it is marked
+STAGE = Path.home() / ".argonia" / "scratch" / "pages"
 BUILT = STATE / "pages-published-files.json"   # {page: {served path: sha256}} as last marked
 PAGES = {
     "atlas": {"out": "out/newworld/map", "build": ["-m", "tools.newworld.map_page"]},
@@ -74,15 +84,20 @@ def owe(tree: Path) -> dict:
     return now
 
 
-def files(page: str, tree: Path = REPO) -> dict[str, str]:
-    d = tree / PAGES[page]["out"]
+def files(page: str) -> dict[str, str]:
+    d = REPO / PAGES[page]["out"]
     return {p.relative_to(d).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(d.rglob("*")) if p.is_file()}
 
 
-def url(page: str) -> str:
-    rec = REPO / ("tools/newworld/atlas.json" if page == "atlas" else "tools/newworld/story_explorer.json")
-    return _load(rec).get("url", "no url recorded")
+def record_path(page: str) -> Path:
+    return REPO / ("tools/newworld/atlas.json" if page == "atlas" else "tools/newworld/story_explorer.json")
+
+
+def sources_hash(page: str) -> str:
+    sys.path.insert(0, str(REPO))
+    from tools.newworld import atlas_state, story_explorer
+    return (atlas_state if page == "atlas" else story_explorer).sources_hash()
 
 
 def cmd_owed() -> int:
@@ -91,6 +106,7 @@ def cmd_owed() -> int:
         print("pages: nothing owed")
         return 0
     for page in sorted(now):
+        was = sources_hash(page)      # taken before the build: a source that moves during it leaves the page owed
         r = subprocess.run([_py(), *PAGES[page]["build"]], cwd=REPO, capture_output=True, text=True)
         if r.returncode:
             print(f"pages: building the {page} failed:\n{r.stdout[-800:]}{r.stderr[-800:]}")
@@ -98,36 +114,59 @@ def cmd_owed() -> int:
         built, last = files(page), _load(BUILT).get(page, {})
         changed = [p for p in built if last.get(p) != built[p]]
         gone = sorted(set(last) - set(built))
-        d = REPO / PAGES[page]["out"]
-        print(f"{page}: publish to {url(page)} ({len(changed)} changed of {len(built)} files"
-              + (f"; remove {', '.join(gone)}" if gone else "") + ")")
-        print(json.dumps([{"as": p, "path": str(d / p)} for p in changed]))
-        print(f"then: python3 tooling/pages.py mark {page}" + (" --served <list_files answer.json>" if page == "atlas" else ""))
+        d, stage = REPO / PAGES[page]["out"], STAGE / page
+        shutil.rmtree(stage, ignore_errors=True)
+        for p in changed:             # frozen: a later build of the same folder never changes what is published
+            (stage / p).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(d / p, stage / p)
+            built[p] = hashlib.sha256((stage / p).read_bytes()).hexdigest()
+        rec = _load(record_path(page))
+        b = _load(BUILDS)
+        b[page] = {"hash": was, "files": built, "base": rec.get("version")}
+        _save(BUILDS, b)
+        if not changed and not gone:
+            print(f"{page}: the page is the published one to the byte; marked with nothing to publish")
+            if cmd_mark(page, rec.get("version")):
+                return 1
+            continue
+        base = rec.get("version") or "(none recorded yet: get_artifact gives it)"
+        print(f"{page}: publish to {rec.get('url', 'no url recorded')} over base_version {base} "
+              f"({len(changed)} changed of {len(built)} files" + (f"; remove {json.dumps(gone)}" if gone else "") + ")")
+        print(json.dumps([{"as": p, "path": str(stage / p)} for p in changed]))
+        print(f"then: python3 tooling/pages.py mark {page} --version <the version the publish answered>")
     return 0
 
 
-def cmd_mark(page: str, served: str | None) -> int:
-    if page == "atlas":
-        if not served:
-            print("mark atlas needs --served FILE: the artifact's list_files answer")
-            return 2
-        args = ["-m", "tools.newworld.atlas_state", "mark-published", "--served", served]
-        rec = "tools/newworld/atlas.json"
-    else:
-        args = ["-m", "tools.newworld.story_explorer", "mark-published"]
-        rec = "tools/newworld/story_explorer.json"
-    r = subprocess.run([_py(), *args], cwd=REPO)
-    if r.returncode:
-        return r.returncode
+def cmd_mark(page: str, version: str | None) -> int:
+    made = _load(BUILDS).get(page)
+    if not made:
+        print(f"not marked: no build of the {page} waits to be marked; python3 tooling/pages.py owed")
+        return 1
+    same = made["files"] == _load(BUILT).get(page)
+    if not same and (not version or version == made["base"]):
+        print(f"not marked: mark {page} needs --version, the version the publish answered"
+              + (f" ({version} is the one before it)" if version else ""))
+        return 2
+    path = record_path(page)
+    rec = _load(path)
+    rec.pop("owed", None)
+    rec.update(published_hash=made["hash"], published=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
+    if version:
+        rec["version"] = version
+    path.write_text(json.dumps(rec, indent=2) + "\n")
     b = _load(BUILT)
-    b[page] = files(page)
+    b[page] = made["files"]
     _save(BUILT, b)
-    o = _load(OWED)
-    o.pop(page, None)
-    _save(OWED, o)
-    if subprocess.run(["git", "-C", str(REPO), "diff", "--quiet", "--", rec]).returncode:
+    left = _load(BUILDS)
+    left.pop(page)
+    _save(BUILDS, left)
+    shutil.rmtree(STAGE / page, ignore_errors=True)
+    again = page in owe(REPO)
+    print(f"{page}: marked as built from {made['hash']}" + ("; main has moved since, so it is owed again" if again else ""))
+    rel = path.relative_to(REPO).as_posix()
+    if subprocess.run(["git", "-C", str(REPO), "diff", "--quiet", "--", rel]).returncode:
         return subprocess.run(["bash", str(REPO / "tooling" / "lane_commit.sh"), "-m",
-                               f"The {page} page republished and marked", "--", rec], cwd=REPO).returncode
+                               f"The {page} page republished and marked", "--", rel], cwd=REPO).returncode
     return 0
 
 
@@ -140,8 +179,7 @@ def main(argv: list[str]) -> int:
     if cmd == "owed":
         return cmd_owed()
     if cmd == "mark" and len(argv) >= 2 and argv[1] in PAGES:
-        served = argv[argv.index("--served") + 1] if "--served" in argv else None
-        return cmd_mark(argv[1], served)
+        return cmd_mark(argv[1], argv[argv.index("--version") + 1] if "--version" in argv[:-1] else None)
     if cmd == "status":
         o = _load(OWED)
         print("pages owed: " + (", ".join(sorted(o)) or "none"))
