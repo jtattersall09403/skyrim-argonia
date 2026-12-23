@@ -1,0 +1,63 @@
+talk.place	This is Tsonac, the city of the Stone-Sleepers. They are Argonians who build in stone, which is a rare thing in Black Marsh.
+talk.place	A council of three elders runs the city. They sit in the Xanmeer, the stepped pyramid on the hilltop. The tree-minder advises them.
+talk.place	The Hist stands in the square there. It's a great tree, sacred to every Argonian. This one is asleep. People speak softly near it so that it stays that way.
+talk.place	The market is down by the river, with the quay where the raft lies.
+talk.services	Haj-Tulei sells hot food and lets out a room at the Quay House, from eight in the morning until midnight.
+talk.services	Gam-Meesh sells arms, armour and tools at the forge in the hearth court from eight until eight. He teaches smithing too.
+talk.services	At The Sap-Seller, Meekta-Xol sells potions and has an alchemy table. She closes at eight.
+talk.services	Tuxa-Leel sells carvings at the Carvers' Yard until eight. Tee-Zahkul has a tanning rack at the Smokehouse.
+talk.services	At the market, Veelah-Mai sells fruit and Peexu-Rai sells cloth and lanterns. Both pack up at seven.
+talk.services	In the Tree-Minders' Hall, Tsixa-Neel sells spell tomes until eight and Akeeta-Sul teaches the stone magic from noon until six.
+talk.services	The carved steps around the Hist will cure you of disease if you lay a hand on them.
+talk.services	By the quay, at any hour, Meesh-Ralai rafts people to Thorn and Uta-Xeel calls the rootworm, a giant worm that people ride to Helstrom.
+talk.news	The stone caravan has stopped running. It was attacked on the road in the spring and three of its guards were killed. The bodies haven't been brought home.
+talk.news	Until it runs again, all the stone for Thorn has to go down the river by raft.
+talk.name:tsonac.ZHTH9MTZNNPP9V1372VHBE413T	Akeeta-Sul is the tree-minder. She listens to the sleeping Hist. She sits beside it in the morning and gives lessons in the Tree-Minders' Hall after noon.
+talk.name:tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y	Tsixa-Neel is the tree-minder's pupil. She sells spell tomes at the Tree-Minders' Hall and sleeps there as well.
+talk.name:tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF	Xaleeth-Kur is an elder of the council, once a timber-cutter. Before noon he's in the Xanmeer. Later he takes a slow walk outside it. An old injury makes him limp.
+talk.name:tsonac.9E0FQW84AYYB33MVS32X7GA59B	Nindu-Sei weaves the door mats. She's an elder's partner, too. Go to the yard of the west Elder's House by day, and go hungry.
+talk.name:tsonac.ATNDYX78KSBM78EPBVYCDJD21X	Oxu-Meela is the elder who judges petitions. She is in the Xanmeer all morning and moves out to the petition court at one. The east Elder's House is hers.
+talk.name:tsonac.YNPEJ526S150ANBRVB55AZ5776	Tikka-Lo is a child, the granddaughter of an elder. She plays in Hist Square for most of the day.
+talk.name:tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3	Pel-Jeen is the boy from Oxayo who has the dreams. He sits in the Listening Room first thing, then he plays outside in the square.
+talk.name:tsonac.CM1AFV4DAD88B2XEJMJNQD63N2	Ushka-Leen fishes at Oxayo. She came here with her son, because of his dreams. They have a room at the Dream Lodgings.
+talk.name:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B	Tzalak-Ru is a master mason and one of the three elders. He's at his bench in the west Mason's House up to midday. In the afternoon he's in council. He can be gruff.
+talk.name:tsonac.GZY2NFJK3852S7S59MMNSPTYGR	Hleetz cuts stone in Masons' Lane. His grandfather is an elder. The two of them live in the west Mason's House.
+talk.name:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N	Skeel-Ixta is the mason who cut too deep under the mound. She still works in the Xanmeer by day. Her home is the east Mason's House.
+talk.name:tsonac.X2EAHP635K6YF2C6YE2JKB38JW	Ruxan-Tel sells building blocks from the front room of the east Mason's House. He says his prices with a straight face.
+talk.name:tsonac.B5W8KE1TR6C74P340C05VKYAD1	Gam-Meesh is the smith. You'll hear him before you see him, at the forge in the hearth court. He works there until eight.
+talk.name:tsonac.0AWN2JMNYJ4HQC0AWSEFYWEXA0	Ilxa-Mei works the bellows for the smith, who is her uncle. She's at the forge by day and at Gam-Meesh's House after dark.
+talk.name:tsonac.8VW6RY8JP04HHA294374GGPDRK	Meekta-Xol is the apothecary. Her shop is called The Sap-Seller. She lives there, so somebody will answer the door.
+talk.name:tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y	Huzt-Nakal is a potter, the partner of the apothecary. By day he works in the Resin Stores. He'll talk to you about clay.
+talk.name:tsonac.RY7PA4QF2DKPQC15BBECN877EN	Tuxa-Leel carves the amulets of the sleeping tree. She trades in the Carvers' Yard until eight o'clock.
+talk.name:tsonac.124CWKGV5XB1GBJ1SP6NVHVKRF	Nodeex carves the faces over the doors. Look for him in Masons' Lane, or at the Carvers' Homes in the evening.
+talk.name:tsonac.GW0RC6GTASP1932D9W0RJMHN46	Zalaan is the carver who lost his cart to a snake. He works in Masons' Lane, poor man, and he jumps if you startle him.
+talk.name:tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329	Iskeel-Va polishes stone amulets. She's at the Carvers' Yard while it's light, then she goes back to the Carvers' Homes.
+talk.name:tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3	Veelah-Mai sells fruit under the arcade, on the north side of the market. She packs up at seven.
+talk.name:tsonac.WNX1GBYXT093KF3JK72HTQPYD5	Jootl is the fruit seller's boy, who runs about with baskets. He helps at the stall before noon. Later, try the walk down to the quay.
+talk.name:tsonac.X23N13JSSCWTJBXFF69MF81ZJC	Peexu-Rai sells cloth and tools in the market. Don't ask him about the toll unless you have an hour.
+talk.name:tsonac.3TRG2SYGEV16114WN2X99SBBMA	Drexal-Tei owns the stone caravan with her partner. She does the accounts in the Caravan House. At dusk she walks out to look at the carts.
+talk.name:tsonac.MV8RVX63EAJZQK0E5QBN24KG4M	Goh-Tzamei drives the caravan's oxen. He's with them at the cart pass by day. Be gentle with him.
+talk.name:tsonac.GNB2AD1RETYEFKRBXD73J884PF	Seetha-Lu is the cook at Cook Row. She serves her food in the market from noon to two. She lost her partner in the raid on the caravan.
+talk.name:tsonac.XN93223SBNEH2SMW4NG6BZDTW7	Meen-Ka is the little girl with the stake. Her father was one of the caravan guards who were killed. She plays in the market, then waits near the oxen until her mother calls.
+talk.name:tsonac.43FFC932HENKVMTST38GER96P0	Bol-Teeth is the wheelwright. He works and lives at the Wheelwright. He'll be delighted to see you.
+talk.name:tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ	Ajum-Wei leads the hunters. She's out by the Tselan gate all morning and in the Smokehouse later. She doesn't care for chatter.
+talk.name:tsonac.K46QHX3HH2KB3P46H91BPPM0BA	Tee-Zahkul scrapes the hides at the Smokehouse. He can't walk far, so he's easy to find.
+talk.name:tsonac.YN13YE4XQZPFV0C9637ZYPYPCW	Nal-Ushei is a snarer who works for the hunters. He skins his catch at the Smokehouse after one o'clock. He sets new snares by the Tselan gate at dusk.
+talk.name:tsonac.PFCNJG3T8WWS4BHEMRTR3HFN89	Kosh-Ameel is foreman of the quarry crew. When they're in the city, they work at the breakers' court. He rests by the fountain afterwards.
+talk.name:tsonac.GSJWHZW32PVHR756HW8AZQVQBD	Weixul splits stone at the breakers' court. She's deaf on one side and lucky at dice.
+talk.name:tsonac.MWCHVDNTBT8TKY5Y8YRMW5Q5DR	Dathul is a quarryman. He came down the river from another quarry and liked it here. He lodges at the Quarrymen's House.
+talk.name:tsonac.SB84V0KW0G5SBNYM1B3SMTRP57	Ixtee-Zar is the quarryman who collects old writing. He breaks stone all day and copies letters all evening, at the Quarrymen's House.
+talk.name:tsonac.9AAAF05JP02BAF8SKNX52H16WJ	Rexu is a porter. He's on the north stair in the daytime, usually under a block of stone. He sleeps at the Quarry Bunks.
+talk.name:tsonac.YZGFSW6SN2VKJNTY6GT9B832NN	Shuvi-Tak carries stone on the covered water stair by day. He works hard and is no man's debtor.
+talk.name:tsonac.0HWSQR121JT2BWPDV7CW3BSS8S	Neem-Ota ties the stone onto the rafts. She's at the stone landing, beside the crane, until her work is finished at six.
+talk.name:tsonac.Q338BJN7JA3BZH077RRNXVEJ05	Okeezh is a timber-cutter without much timber to cut. He's out on the west way by day. He has a bed with the porters.
+talk.name:tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J	Wuleen is new here. She came from Ysan. She boils resin in the Resin Stores and has a bed at the Quarry Bunks.
+talk.name:tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y	Meesh-Ralai is our raft-master. If the raft is here, so is she. Look on the quay, however late it is.
+talk.name:tsonac.5KRPZWSTS23JQ59M0418DAFGXY	Uta-Xeel calls the rootworm, the giant worm that carries travellers. Listen for drumming at the stone landing. Even at midnight he's out there.
+talk.name:tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M	Haj-Tulei runs the Quay House. She lives there too, but don't wake her before seven.
+talk.name:tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK	Dralas Venothi is a Dunmer who buys stone for Thorn. He counts his blocks above the rootworm pool by day. He lodges at the Quay House.
+talk.name:tsonac.Q2PC5NMR2XN04PS156DFVGWAZ0	Tirasu Nerethi is a Dunmer who buys carvings and likes old things. From nine until six she looks over the carvings in the Carvers' Yard. She dines at the Quay House.
+talk.name:tsonac.GAXWR5V0RK6F8FCNSMS3S3J4F3	Zeem-Kolai is captain of the elders' watch. She walks by the Xanmeer in the morning. From two until eight she stands on the Thorn causeway.
+talk.name:tsonac.3HPR7FHP5P065F32G425VTB8Q5	Luxal-Dei is one of the night watch. He says that he hears tapping. He's in Hist Square after seven in the evening. In the morning he's asleep at the High Watch.
+talk.name:tsonac.E0Z1RPZX9XTC39V55CD3S4F2F0	Teela-Zuhl is one of the day watch. She's on the Thorn causeway in the morning. She stands on the quay later, looking into people's bags.
+talk.name:tsonac.S4E6S8E8RSCEVQM792XN8S8180	Xocli is one of the night watch. He's in the market until one, then he guards the quay until dawn.
