@@ -70,6 +70,9 @@ These could not be made here, because another agent is rewriting the places.
 
 - **Helstrom's promises:** `newworld/places/helstrom/promises.jsonl`, row p164, quotes quest 7's old stage 20 and old wording. The report to
   Nesh-Deeka is now stage 50.
+- **The branch cannot land yet.** `make land` is red at "places' promises (quest text)": Helstrom's and Tsonac's promise rows do not say the new
+  quest text. The cure is `python -m tools.places promises helstrom --fill` and the same for Tsonac, each row then judged by hand by the agent
+  that owns the places. The steps of the lane check after that one have not run.
 - **New promises:** the tables above become rows at Tsonac, Thorn, Ysan and the wreck. The line about the road also passes Thornway Watch, Cutbank
   Camp, Fort Thornmoth, Coldbrine Mine and Marshgate Watch, and each needs its named feature on the road.
 - **The fork after Cutbank Camp** has no signpost. The quest says to go right. A signpost there would help.
