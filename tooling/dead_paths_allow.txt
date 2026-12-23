@@ -49,3 +49,11 @@ docs/design/spaces-for-dressing.md::docs/light-kit.md
 .claude/skills/place-kit-intake/SKILL.md::docs/light-kit.md
 .claude/skills/place-source/SKILL.md::docs/light-kit.md
 .claude/skills/place-source/SKILL.md::docs/materials-and-methods.md
+.claude/skills/place-source/SKILL.md::docs/kits.md
+.claude/skills/place-source/SKILL.md::tools/register.py
+docs/design/kits-audit.md::docs/kits.md
+docs/design/kits-audit.md::tools/register.py
+docs/design/materials-and-methods.md::docs/kits.md
+docs/design/materials-and-methods.md::tools/register.py
+docs/design/materials-and-methods.md::docs/materials-and-methods.md
+docs/design/materials-and-methods.md::docs/light-kit.md
