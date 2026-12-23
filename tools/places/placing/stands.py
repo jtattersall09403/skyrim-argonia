@@ -5,6 +5,7 @@ A set says how it stands and what it wants to be near (`stands` in sets.json), n
     "stands": {"as": "wall" | "corner" | "free" | "hung" | "over" | "counter" | "berth",
                "floor": "living" | "sleeping" | "any" | [first choice, second],
                "like": {feature or thing: weight},     a weight under 0 keeps it away
+               "within": [feature, metres]   only so far from it: a house's own things by its own door
                "hot": true            a fire: never on the room's cloth or matting where there is bare floor
                "height": how high its foot hangs on a wall}
 
@@ -150,6 +151,13 @@ def candidates(placer, t, ctx, number) -> list:
     zs = floors(space, s.get("floor"))
     w, d, _h = t.body.size
     out = []
+    of, reach = s.get("within") or (None, 0.0)
+    round_ = np.array(features(space).get(of) or np.zeros((0, 3)))
+    if of and not len(round_):
+        return []
+
+    def far(xy, z) -> bool:
+        return bool(of) and not ((np.linalg.norm(round_[:, :2] - np.asarray(xy, float)[:2], axis=1) <= reach) & (np.abs(round_[:, 2] - z) < 1.5)).any()
     boxes = [p.box() for p in ctx.placed.values() if not p.body.flat]
     if as_ in ("wall", "corner", "hung", "berth"):
         tuck = float(s.get("tuck", 0.6 if as_ == "corner" else 0.0 if as_ == "hung" else 0.35))
@@ -172,6 +180,8 @@ def candidates(placer, t, ctx, number) -> list:
                 us = np.r_[us, [v for v in (x0 - w / 2 - 0.04, x1 + w / 2 + 0.04) if lo <= v <= hi]]
             for u in us:
                 xy = a + tan * u + into * d / 2
+                if far(xy, f.floor):
+                    continue
                 e = np.abs(tan) * w / 2 + np.abs(into) * d / 2 - 0.05
                 if ((held[:, 0] < xy[0] + e[0]) & (held[:, 2] > xy[0] - e[0]) & (held[:, 1] < xy[1] + e[1])
                         & (held[:, 3] > xy[1] - e[1])).any():
@@ -205,7 +215,7 @@ def candidates(placer, t, ctx, number) -> list:
                 m[ij[:, 0], ij[:, 1]] = sf.stood
                 over, _, _ = space.fab_rays.cast(np.column_stack((space.survey.centre(sf.ij), sf.zs + 0.2)), (0.0, 0.0, 1.0), HEADWAY)
                 m[ij[:, 0], ij[:, 1]] &= ~np.isfinite(over)       # under a stair or a low beam is no place for a table
-                far = distance_transform_edt(m) * 0.05
+                open_ = distance_transform_edt(m) * 0.05
                 if s.get("hot") and space.scene.cloth is not None:
                     _t, prim, _n = space.fab_rays.cast(np.column_stack((space.survey.centre(sf.ij), sf.zs + 0.1)), (0.0, 0.0, -1.0), 0.3)
                     on = np.zeros(m.shape, bool)
@@ -223,7 +233,9 @@ def candidates(placer, t, ctx, number) -> list:
                 turns = (0, 90, 180, 270) if t.users or t.raw.get("front") else (0, 90)
                 square = getattr(space, "square_to", None)       # outdoors: the line a thing there is set square to
                 for c, g, z in zip(space.survey.centre(sf.ij[pick]), ij[pick], sf.zs[pick]):
-                    room = float(far[g[0], g[1]])
+                    if far(c, v):
+                        continue
+                    room = float(open_[g[0], g[1]])
                     pull = _pull(wants, c, v) - 1.2 * i - (0 if t.body.flat else 0.5 * _way(space, c, v))
                     if as_ == "over":
                         i0, j0 = max(g[0] - 8, 0), max(g[1] - 8, 0)      # it is tied to the lowest within reach of the spot

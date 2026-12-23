@@ -111,8 +111,11 @@ class Use:
 
         def by(words):
             return next((self.back[i] for i in self.back if i in words and self.back[i] != t.id), None)
+        def faults(piece):      # outdoors the floor is the land and the city's paving, no piece of the look scene: that a
+            got = use_space.faults(piece, others + [me])     # seat bears on it all over is Space.rest's own measure
+            return [w for w in got if "of its footprint has floor" not in w] if hasattr(self.sc, "homes") else got
         if self.used(t.id):
-            f = use_space.faults(me, others + [me])
+            f = faults(me)
             if f:
                 return no("NO_USE", "a person could not use it there: " + self.plain(f[0]), by=by(f[0]))
         lo, hi = p.box()
@@ -122,7 +125,7 @@ class Use:
             olo, ohi = po.box()
             if (olo > hi + NEAR_USE).any() or (ohi < lo - NEAR_USE).any():
                 continue
-            f = use_space.faults(self.piece(o, po), others + [me])
+            f = faults(self.piece(o, po))
             if f:
                 return no("TAKES_USE", f"it would leave {o} with no use: " + self.plain(f[0]), by=o)
         return None
@@ -160,7 +163,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     frames = None
     if out_:
         from . import outdoors
-        lay, frames = outdoors.with_frames(outdoors.with_stock(lay, place), place)
+        lay, frames = outdoors.with_frames(outdoors.with_stock(outdoors.with_fronts(lay, place), place), place)
     things, unlaid, seen = compose.expand(lay, room, frames)
     things, left_out = layout.expand(things)
     left_out = unlaid + left_out

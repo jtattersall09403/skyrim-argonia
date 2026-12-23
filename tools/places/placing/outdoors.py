@@ -307,7 +307,36 @@ def outline_of(row: dict, zones: dict):
     if not parts:
         raise SystemExit(f"outdoors: the space '{row.get('space')}' names no zone")
     g = sh.union_all(parts).buffer(0.4).buffer(-0.4)
+    for gap in (1.0, 2.0, 3.0):          # the two sides of a lane with its way between them are one space
+        if g.geom_type != "Polygon" and not row.get("apart"):
+            g = g.buffer(gap, join_style="mitre").buffer(-gap, join_style="mitre")
     return g if g.geom_type == "Polygon" else max(g.geoms, key=lambda q: q.area) if not row.get("apart") else g
+
+
+def with_fronts(lay: dict, place: str) -> dict:
+    """The description with the fronts of its houses, where it asks for them (fronts.py)."""
+    if not lay.get("fronts"):
+        return lay
+    from tools.places import layout
+
+    from . import compose, fronts
+    homes = homes_in(lay, place, layout.kit_site(place))
+    homes.sort(key=lambda h: (h[1][0] + h[1][1], h[0]))       # along the lane, so that neighbours come one after another
+    return fronts.add(lay, place, list(dict.fromkeys(r for r, _ in homes)), compose.sets())
+
+
+def homes_in(row: dict, place: str, site: dict) -> list:
+    """[(room, its door in the world)]: the houses whose doors open on the space."""
+    import shapely as sh
+
+    from . import fronts
+    work, p0 = Path(site["dir"]), np.asarray(site["project"], float)
+    zones = zones_of(work)
+    area = outline_of(row, zones).buffer(3.2)
+    z = [zones[n]["centre"][2] for n in row.get("zones") or []]
+    out = [(r, p, (np.array(p) - p0) / UNITS) for r, p in fronts.doors_of(place, work)]
+    return [(r, p) for r, p, q in out if area.contains(sh.Point(q[:2])) and r not in (row.get("not_fronts") or [])
+            and (not z or min(abs(q[2] - v) for v in z) < 2.5)]
 
 
 def draft_of(place: str):
@@ -372,6 +401,11 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
             raise SystemExit(f"outdoors: {place} has neither a kit survey nor a draft with spaces.json on this machine")
         work, project = Path(site["dir"]), np.asarray(site["project"], float)
         area_kit = outline_of(row, zones_of(work))
+        if row.get("fronts"):       # a street of house fronts goes up to each of its houses' own walls
+            from .fronts import REACH
+            doors = [(np.array(p) - project) / UNITS for _r, p in homes_in(row, place, site)]
+            area_kit = sh.union_all([area_kit, *(sh.Point(q[:2]).buffer(REACH) for q in doors)]).buffer(0.5).buffer(-0.5)
+            area_kit = max(getattr(area_kit, "geoms", [area_kit]), key=lambda q: q.area)
         if row.get("ground") == "the yard about it":
             area_kit = yard(area_kit, list(json.loads((work / "survey" / "district.json").read_text())["roads"].values()))
     x0, y0, x1, y1 = area_kit.bounds
@@ -477,6 +511,8 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
                 unread=unread, doors=[])
     out.site, out.area, out.row, out.exits = s, area, row, doors
     out.store, out.look, out.refs = store, near, refs
+    from . import fronts
+    out.homes = [] if draft else [(r, [float(v) for v in (np.array(p) - origin) / UNITS]) for r, p in fronts.doors_of(place, work)]
     out.draft = [str(r.get("use") or "") for r in rows] if draft else None
     out.prefix, out.water = "" if draft else site["prefix"], lambda x, y: sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1])
     out.deep = lambda x, y: (sc.ground.height(x * UNITS + origin[0], y * UNITS + origin[1]) or 0.0) \
@@ -696,6 +732,9 @@ def _features(sp, ndimage) -> dict:
     out["way in"] = [p for _, p in ways]
     sp.ways_in = [(round(w, 2), p) for w, p in ways]
     out["door"] = [d["at"] for d in sc.exits if sc.area.distance(sh.Point(d["at"][:2])) < 2.5]
+    for room, p in getattr(sc, "homes", None) or ():         # each house's own door, by the room behind it
+        if sc.area.distance(sh.Point(p[:2])) < 3.2 and abs(p[2]) < UP:
+            out.setdefault(f"front {room}", []).append(p)
     stalls = [r["position"] for r in sp.reserves if r["kind"] == "object"]
     out["pitch"] = [list(map(float, p[:3])) for p in stalls]
     out["behind a stall"] = [[p[0] - BACK * math.sin(p[3]), p[1] + BACK * math.cos(p[3]), float(p[2])] for p in stalls]   # its seller's working ground

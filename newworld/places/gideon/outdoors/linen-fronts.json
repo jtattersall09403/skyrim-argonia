@@ -1,0 +1,15 @@
+{
+ "space": "linen fronts",
+ "name": "linen fronts",
+ "zones": [
+  "Linen passage",
+  "Linen frontage"
+ ],
+ "palette": "imperial street",
+ "household": {
+  "seed": "the linen fronts"
+ },
+ "why": "the lane of house fronts by the Castle Gate where the weaver, the dyer and the herbalist live (design.md, North streets by the Castle Gate)",
+ "fronts": true,
+ "things": []
+}

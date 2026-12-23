@@ -1,0 +1,97 @@
+"""House fronts chosen by who lives there, and a city still in its kit's draft read as a taken-in one is."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+try:
+    import shapely  # noqa: F401
+    HAVE = True
+except ImportError:
+    HAVE = False
+import numpy as np
+
+from tools.places.placing import compose, fronts
+
+TABLE = json.loads((Path(fronts.__file__).parent / "fronts.json").read_text())
+
+
+def who(seed, trade="", wealth=2):
+    return dict(seed=seed, trade=trade, does=trade, wealth=wealth)
+
+
+class Fronts(unittest.TestCase):
+    def test_every_set_of_the_table_is_a_set_and_asks_for_its_front(self):
+        for r in TABLE["trades"] + TABLE["common"]:
+            self.assertIn("front", compose.sets()[r["set"]]["anchor"]["stands"]["like"], r["set"])
+
+    def test_a_kit_door_is_known_by_the_room_behind_it(self):
+        rooms = {"Home34", "HomeDyer", "BathInn"}
+        self.assertEqual(fronts.room_of("Tenement 34/entry.1", rooms), "Home34")
+        self.assertEqual(fronts.room_of("Dyer/entry.1", rooms), "HomeDyer")
+        self.assertIsNone(fronts.room_of("Arena/swing.1", rooms))
+
+    def test_a_trade_leaves_its_own_things_first(self):
+        got = [r["set"] for r in fronts.rows_of(who("a", "cloth dyer"), TABLE, "s", None)]
+        self.assertEqual(got[:2], ["dye tubs", "cloth drying"])
+        self.assertNotIn("household wash", got)         # one line of cloth is enough before one house
+
+    def test_an_elder_of_the_an_xileel_is_no_eel_seller(self):
+        f = dict(who("b", "Speaker of the civic council", 5), does="lost her mother to the an-xileel's weapon")
+        self.assertNotIn("eel tubs", [r["set"] for r in fronts.rows_of(f, TABLE, "s", None)])
+
+    def test_neighbours_do_not_start_alike(self):
+        last = None
+        for n in range(30):
+            common = [r["set"] for r in fronts.rows_of(who(f"p{n}"), TABLE, "s", last)]
+            self.assertNotEqual(common[0], last)
+            last = common[0]
+
+
+@unittest.skipUnless(HAVE, "the placing runs in the kit's python")
+class Draft(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        root = Path(self.dir.name)
+        space = dict(id="market", name="The market", use="market", outline=[[1000, 1000], [2400, 1000], [2400, 1700], [1000, 1700]],
+                     ground=70.0, ways_in=[dict(at=[1000, 1350, 70], main=True, **{"from": "the gate"})],
+                     ways=[dict(line=[[1000, 1350, 70], [2400, 1350, 70]], wide=2.0, **{"for": "people"})],
+                     pitches=[dict(role="stall, its frame is built", at=[1700, 1140, 70], turn=1.5708, size=[2.6, 1.8], trade="food")])
+        (root / "spaces.json").write_text(json.dumps(dict(spaces=[space])))
+        (root / "registration.json").write_text(json.dumps(dict(T=dict(project=[1000.0, 1000.0, 0.0]))))
+        x = y = np.arange(0, 4000, 128)
+        np.savez(root / "LAND.npz", z=np.add.outer(np.zeros(len(y)), x * 0.5), x=x, y=y[::-1])
+        from tools.places.placing.drafted import Draft as D
+        self.draft = D(root)
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def test_metres_ground_and_kept_ways(self):
+        self.assertEqual(self.draft.m([1700, 1140, 70]).round(3).tolist(), [10.0, 2.0, 1.0])
+        self.assertAlmostEqual(self.draft.ground.height(1000, 700), 500.0, places=3)
+        site = self.draft.site(self.draft.rows(["market"]), (0, 0), 0)
+        way = next(s for n, s, _m in site.kept if n.startswith("walk/"))
+        self.assertAlmostEqual(way.bounds[3] - way.bounds[1], 2.0, places=3)
+
+    def test_a_built_stall_is_a_pitch_turned_as_the_draft_turns_it(self):
+        (r, actor), = self.draft.site(self.draft.rows(["market"]), (0, 0), 0).reserves()
+        self.assertTrue(r["built"])
+        self.assertAlmostEqual(r["position"][3], -1.5708)        # a draft's turn is clockwise from above
+        self.assertGreater(actor[0], r["position"][0])           # its keeper stands behind, its buyer before
+
+    def test_the_stall_is_cut_from_the_paving_it_was_built_with(self):
+        from tools.places.placing.drafted import frame_of
+        from tools.places.placing.geom import box
+        paving, counter, wall = box(0, 0, -0.4, 20, 10, 0.0), box(9.3, 0.8, 0.0, 9.9, 3.2, 0.87), box(12, 0, 0, 12.4, 10, 5)
+        r = dict(position=[10.0, 2.0, 0.0, -np.pi / 2], extent=[2.6, 1.8, 1.0])
+        own, local = frame_of(np.concatenate((paving, counter, wall)), r)
+        self.assertEqual(own.sum(), len(counter) - 2)            # all but its underside, which lies in the paving
+        self.assertLess(local[:, :, 1].max(), 0.0)               # the counter is on the buyer's side
+        self.assertAlmostEqual(float(local[:, :, 2].max()), 0.87)
+
+
+if __name__ == "__main__":
+    unittest.main()

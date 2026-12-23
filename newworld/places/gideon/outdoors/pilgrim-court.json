@@ -1,0 +1,4 @@
+{"space": "pilgrim court", "name": "pilgrim court", "zones": ["Pilgrim court"], "palette": "imperial street",
+ "household": {"seed": "the pilgrim court"},
+ "why": "the small court of three house fronts between the arcade and the arena (design.md)",
+ "fronts": true, "things": []}

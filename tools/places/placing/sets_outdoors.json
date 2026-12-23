@@ -848,5 +848,534 @@
     ]
    }
   ]
+ },
+ "dye tubs": {
+  "about": "tubs of dye with the cloth in them",
+  "anchor": {
+   "role": "dye tub",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   },
+   "lay": [
+    {
+     "of": "dyed cloth",
+     "how": "heap",
+     "on": "in",
+     "n": 1
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "second",
+    "role": "dye tub",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@second",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.1
+    },
+    "optional": true
+   }
+  ]
+ },
+ "cloth drying": {
+  "about": "cloth hung to dry before the house",
+  "anchor": {
+   "role": "cloth line",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "basket",
+    "role": "basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "household wash": {
+  "about": "the household's wash hung out",
+  "anchor": {
+   "role": "cloth line",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "spinning at the door": {
+  "about": "spinning by daylight",
+  "anchor": {
+   "role": "spinning wheel",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "seat",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.12
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "store basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "basket work": {
+  "about": "baskets being woven, the finished ones by the wall",
+  "anchor": {
+   "role": "store basket",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b2",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "b3",
+    "role": "store basket",
+    "at": {
+     "of": "@b2",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "seat",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.35
+    },
+    "optional": true
+   }
+  ]
+ },
+ "herb baskets": {
+  "about": "herbs drying in shallow baskets",
+  "anchor": {
+   "role": "bench",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b1",
+    "role": "wide basket",
+    "put": {
+     "on": "@",
+     "where": [
+      0.25,
+      0.5
+     ]
+    },
+    "lay": [
+     {
+      "of": "herbs",
+      "how": "heap",
+      "on": "in",
+      "n": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "part": "b2",
+    "role": "basket",
+    "put": {
+     "on": "@",
+     "where": [
+      0.72,
+      0.5
+     ]
+    },
+    "optional": true
+   },
+   {
+    "part": "b3",
+    "role": "store basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "herbs on the wall": {
+  "about": "bunches of herbs hung to dry",
+  "anchor": {
+   "role": "herbs",
+   "stands": {
+    "as": "hung",
+    "height": 1.75,
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": []
+ },
+ "eel tubs": {
+  "about": "tubs for live eels, the net over them",
+  "anchor": {
+   "role": "eel tub",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "net",
+    "role": "net basket",
+    "at": {
+     "of": "@pail",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "pots by the door": {
+  "about": "pots stood out by the wall",
+  "anchor": {
+   "role": "tall jar",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "p2",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "p3",
+    "role": "store jar",
+    "at": {
+     "of": "@p2",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "p4",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "front bench": {
+  "about": "a seat by the door",
+  "anchor": {
+   "role": "bench",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   },
+   "users": [
+    "front"
+   ]
+  },
+  "parts": [
+   {
+    "part": "basket",
+    "role": "basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true,
+    "chance": 0.5
+   }
+  ]
+ },
+ "water cask": {
+  "about": "the house's water",
+  "anchor": {
+   "role": "barrel",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "split logs": {
+  "about": "the house's firewood under its wall",
+  "anchor": {
+   "role": "firewood",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "block",
+    "role": "chopping block",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.5
+    },
+    "optional": true,
+    "chance": 0.4
+   }
+  ]
+ },
+ "broom at the door": {
+  "about": "a broom left by the step",
+  "anchor": {
+   "role": "broom",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true,
+    "chance": 0.6
+   }
+  ]
+ },
+ "jars by the wall": {
+  "about": "store jars kept in the shade",
+  "anchor": {
+   "role": "store jar",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "front": 2.0
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "j2",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "j3",
+    "role": "basket",
+    "at": {
+     "of": "@j2",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true,
+    "chance": 0.5
+   }
+  ]
  }
 }

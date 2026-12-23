@@ -1,0 +1,97 @@
+{
+ "about": "What stands before a house, by who lives there (fronts.py). `when` reads household facts as homes.json does.",
+ "each": [
+  2,
+  4
+ ],
+ "trades": [
+  {
+   "set": "dye tubs",
+   "when": {
+    "trade": "~dyer"
+   },
+   "must": true,
+   "why": "the madder is steeped outside, where it may drip"
+  },
+  {
+   "set": "cloth drying",
+   "when": {
+    "trade": [
+     "~dyer",
+     "~linen weaver"
+    ]
+   },
+   "why": "cloth hung out in the air",
+   "like": "cloth"
+  },
+  {
+   "set": "spinning at the door",
+   "when": {
+    "trade": "~linen weaver"
+   },
+   "why": "the thread is spun by daylight"
+  },
+  {
+   "set": "basket work",
+   "when": {
+    "trade": "~basket"
+   },
+   "why": "baskets are woven outside, where the reed can be long"
+  },
+  {
+   "set": "herb baskets",
+   "when": {
+    "trade": "~herb"
+   },
+   "why": "herbs set out to dry"
+  },
+  {
+   "set": "herbs on the wall",
+   "when": {
+    "trade": "~herb"
+   },
+   "why": "bunches hung to dry"
+  },
+  {
+   "set": "eel tubs",
+   "when": {
+    "trade": "~eel"
+   },
+   "why": "the day's eels are brought home alive"
+  },
+  {
+   "set": "pots by the door",
+   "when": {
+    "trade": "~pottery"
+   },
+   "why": "the pots she has no room for inside"
+  }
+ ],
+ "common": [
+  {
+   "set": "front bench"
+  },
+  {
+   "set": "water cask"
+  },
+  {
+   "set": "split logs",
+   "when": {
+    "wealth": "<4"
+   }
+  },
+  {
+   "set": "broom at the door"
+  },
+  {
+   "set": "jars by the wall"
+  },
+  {
+   "set": "household wash",
+   "when": {
+    "wealth": "<4"
+   },
+   "like": "cloth"
+  }
+ ]
+}

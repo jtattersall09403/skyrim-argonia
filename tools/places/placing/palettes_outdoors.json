@@ -44,5 +44,38 @@
    ],
    "chopping block": "Skyrim.esm:02F590"
   }
+ },
+ "imperial street": {
+  "takes": [
+   "marsh town"
+  ],
+  "roles": {
+   "basket": "ware:RoundBasket",
+   "bench": "King of the Murkmire.esp:08EAC9",
+   "wall net": [
+    "ccBGSSSE001-Fish.esm:000D6A",
+    "ccBGSSSE001-Fish.esm:000D71",
+    "ccBGSSSE001-Fish.esm:000D72"
+   ],
+   "net basket": "ccBGSSSE001-Fish.esm:000D6F",
+   "rope coil": [
+    "ArgoniaOwn.esp:00C006",
+    "ArgoniaOwn.esp:00C007"
+   ],
+   "chopping block": "Skyrim.esm:02F590",
+   "dyed cloth": "Valenwood.esp:0CD4F1",
+   "dye tub": "ccBGSSSE001-Fish.esm:000D6E",
+   "cloth line": "Black Marsh North.esp:03243B",
+   "spinning wheel": "King of the Murkmire.esp:1AD5D2",
+   "store basket": "King of the Murkmire.esp:08EADC",
+   "wide basket": "King of the Murkmire.esp:08EADD",
+   "tall jar": "King of the Murkmire.esp:0A3264",
+   "store jar": [
+    "King of the Murkmire.esp:0A3263",
+    "King of the Murkmire.esp:0A3265",
+    "King of the Murkmire.esp:0A3266"
+   ],
+   "eel tub": "ccBGSSSE001-Fish.esm:000D6E"
+  }
  }
 }
