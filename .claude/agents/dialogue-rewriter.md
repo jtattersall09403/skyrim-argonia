@@ -1,7 +1,7 @@
 ---
 name: dialogue-rewriter
 description: Rewrite the lines of dialogue, journal or other player-read text that a review flagged, in large batches, by the text-review skill's rewrite step. Use after readers have flagged lines; never for writing a person's whole dialogue from a brief (that is dialogue-writer's). Sonnet: a blind trial of paired rewrites judged it even with Opus and closer to the facts.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 autoCompactWindow: 400000
 tools: Read, Grep, Glob, Bash, Write, Edit

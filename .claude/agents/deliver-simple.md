@@ -1,7 +1,7 @@
 ---
 name: deliver-simple
 description: Delivery of work that is simple to do and simple to check, however big: a written Acceptance line that is quick to verify (fast tests, a measured number, a file diff). Use it, the lead and every agent alike, whenever there is a large amount to churn through by plain steps: mechanical edits across many files, the same change applied to hundreds of rows or lines, a test beside a fix, a data or config change, a clear spec turned into straightforward code, or a diagnosis whose cause lies in the named files. Sonnet, much cheaper than the deliver agent: size is no reason to send work elsewhere, only difficulty is. Returns when a finding would change the brief's scope.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 autoCompactWindow: 400000
 ---
