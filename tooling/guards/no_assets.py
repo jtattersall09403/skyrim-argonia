@@ -5,6 +5,7 @@
     no_assets.py --tree     every tracked file (the gate)
 Exit 0 clean, 1 with one line per refused file.
 """
+import json
 import re
 import subprocess
 import sys
@@ -16,7 +17,12 @@ MAGIC = [(b"Gamebryo File Format", "NIF"), (b"BSA\0", "BSA"), (b"DDS ", "DDS"),
          (b"\x57\xe0\xe0\x57", "HKX packfile"), (b"FSB5", "FSB5"), (b"TES4", "plugin record header"),
          (b"BND4", "FromSoftware BND4"), (b"DCX\0", "FromSoftware DCX")]
 DECOMPILED = re.compile(r"undefined8|__thiscall|FUN_[0-9a-f]{6,}|DAT_[0-9a-f]{6,}|Ghidra [Dd]ecompiler|IDA Pro")
-MAX_BYTES = 1_000_000
+MAX_BYTES = 1_000_000   # over this a file is ours only by its allowlist line, or, for our own row files, by its content
+# Our own row files, which grow with a place: a file name under newworld/places, and what each of its rows carries as
+# text. Such a file is judged by its rows at any size over MAX_BYTES (row_faults); a model or a texture written into
+# one, encoded or as its points, shows as a long row, a long unbroken word or many numbers.
+ROWS = {"refs.jsonl": ("id",), "ledger.jsonl": ("src", "space", "status")}
+ROW_BYTES, ROW_WORD, ROW_NUMBERS = 4096, 128, 64   # the most of 30,824 rows on 2026-12-23: 1,075 bytes, a word of 52, 21 numbers
 
 
 def magic_of(head):
@@ -35,6 +41,41 @@ def allowed():
     return out
 
 
+def _measure(v):
+    """(the longest unbroken word, how many numbers) in one parsed value."""
+    if isinstance(v, str):
+        return max(map(len, v.split()), default=0), 0
+    if isinstance(v, dict):
+        v = [*v, *v.values()]
+    if isinstance(v, list):
+        got = [_measure(x) for x in v]
+        return max((w for w, _ in got), default=0), sum(n for _, n in got)
+    return 0, int(isinstance(v, (int, float)) and not isinstance(v, bool))
+
+
+def row_faults(rel, data):
+    """What says a row file of ours over 1 MB is not rows of ours: its first faulty line and why; None where the file is
+    of no such class, empty when every row is one."""
+    must = ROWS.get(rel.rsplit("/", 1)[-1]) if rel.startswith("newworld/places/") else None
+    if must is None:
+        return None
+    for n, line in enumerate(data.split(b"\n"), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line.decode("utf-8"))
+        except ValueError:
+            return [f"line {n} is no JSON row"]
+        if not isinstance(row, dict) or not all(isinstance(row.get(k), str) for k in must):
+            return [f"line {n} is no row of ours (each carries {', '.join(must)} as text)"]
+        word, numbers = _measure(row)
+        for what, got, most in (("bytes", len(line), ROW_BYTES), ("letters in one unbroken word", word, ROW_WORD),
+                                ("numbers", numbers, ROW_NUMBERS)):
+            if got > most:
+                return [f"line {n} holds {got} {what}, over the {most} a row of ours may hold"]
+    return []
+
+
 def check_file(rel, data, allow):
     """Reasons to refuse one file (its path and bytes), empty when fine."""
     why = []
@@ -45,7 +86,11 @@ def check_file(rel, data, allow):
     if m:
         why.append(f"{m} magic bytes")
     if len(data) > MAX_BYTES and rel not in allow:
-        why.append(f"over 1 MB ({len(data)} bytes) and not in allowlist.txt")
+        rows = row_faults(rel, data)
+        if rows is None:
+            why.append(f"over 1 MB ({len(data)} bytes) and not in allowlist.txt")
+        elif rows:
+            why.append(f"over 1 MB ({len(data)} bytes) and {rows[0]}")
     text = data.decode("utf-8", "ignore") if b"\0" not in data[:4096] else ""
     if ext == "md":  # prose may name the signatures in inline code; pasted code blocks still count
         text = re.sub(r"(?<!`)`[^`\n]+`(?!`)", "", text)

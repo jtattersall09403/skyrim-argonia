@@ -19,7 +19,7 @@ folder).
 
 | Step | The fault it stops | Typical time |
 |---|---|---|
-| The no-assets guard | A game or mod file committed to our repository (decision 0003). This is the one fault that cannot be undone, because history keeps it. | 2 s |
+| The no-assets guard | A game or mod file committed to our repository (decision 0003). This is the one fault that cannot be undone, because history keeps it. A file over 1 MB passes only by its line in `tooling/guards/allowlist.txt`, except a place's own row files (`refs.jsonl` and `ledger.jsonl` under `newworld/places`), which grow with the place and are judged row by row: each row parses, carries what a row of ours carries, and is too short, in bytes, in unbroken words and in numbers, to hold a model or a texture. A refusal says the file, the line and the reason. A new row file that outgrows 1 MB is added to `ROWS` in `tooling/guards/no_assets.py` with its limits measured, never to the allowlist. | 2 s |
 | Ruff on the changed Python files | A syntax error or an undefined name, which breaks every tool that imports the file. | under 1 s |
 | The tests beside the changed code | A broken tool. For a changed module `y.py` under `tools/` or `tooling/`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, never a test marked `deploy`, and never the whole suite. | 5 to 40 s |
 | Our SKSE plugin's C++ tests, when `skse/` changed | A broken plugin. | 5 s |

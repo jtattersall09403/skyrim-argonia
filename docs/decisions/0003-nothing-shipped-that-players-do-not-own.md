@@ -25,7 +25,7 @@
    we ask the author or drop it (docs/legal-and-sourcing.md).
 5. **Enforcement:** a committed `tooling/guards/no_assets.py` runs in the gate and as a pre-commit
    hook: it refuses binary asset extensions (`.nif .dds .hkx .bsa .ba2 .fuz .xwm .wav .esm .esp .esl .swf .tae
-   .flver .bnd .dcx .param` and more), files over 1 MB outside an allowlist, and known decompiler signatures.
+   .flver .bnd .dcx .param` and more), files over 1 MB outside an allowlist (a place's own row files pass by their content, row by row), and known decompiler signatures.
    Allowlisted exceptions (Pelagiad, generated test fixtures that contain no game data) are
    listed with a reason.
 6. **Screenshots and clips** from the game may appear in owner check-ins (GitHub issues) because that is
