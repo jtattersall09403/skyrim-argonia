@@ -26,7 +26,7 @@ sounds.
 **Waits until the lead says the furnishing method is proved in one Gideon room.**
 1. Every room furnished for its household, the beds first. The bed changes are strokes of an uncommitted look session
    (`out/places/look/d3cca0be/gideon/session.json`, 46 strokes; copy in `~/.argonia/scratch/gideoncity/session-backup/`).
-2. What the containers hold, one shop store of the fifth security level among them (`spread` reads short until then).
+2. What the containers hold (the baker's loft chest: 15 gold, first tier, owned, unlocked), one shop store of the fifth security level among them (`spread` reads short until then).
 3. The sellers' pitches and goods: the fish court, the Castle Gate court, the Spice market, the arena.
 4. Seams where wall and paving meet the ground (688 bare), the banks by the gates, the streets' own things.
 5. Seats, idle markers, point sounds; a day insect spawner within 20.5 m of the arrival and of the way in at
