@@ -1292,3 +1292,4 @@
 {"item": "ask:ecology-change-is-local", "state": "start", "by": "process agent a7eaaebc94953327d", "evidence": "process agent a7eaaebc94953327d", "at": "2026-12-23T17:37:10Z"}
 {"item": "ask:early-gideon-walk:landed", "state": "done", "evidence": "dd8bb2430: A fast update leaves the face bake for after the walk and prints who has no baked face yet", "at": "2026-12-23T17:40:39Z"}
 {"item": "ask:i131-49:landed", "state": "done", "evidence": "bb6a17057: Placing: the contract page and the ware kit name only files that exist", "at": "2026-12-23T17:41:58Z"}
+{"item": "ask:ecology-change-is-local:landed", "state": "done", "evidence": "ffd601dae: An ecology change is local: the rows that share animals out read only what was there when the creatures were laid", "at": "2026-12-23T17:51:54Z"}
