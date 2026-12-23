@@ -1296,3 +1296,4 @@
 {"item": "ask:early-gideon-walk:landed", "state": "done", "evidence": "2ea34edda: An update downloads only the mod archives its stage would unpack", "at": "2026-12-23T17:53:33Z"}
 {"item": "ask:early-gideon-walk:deployed", "state": "done", "evidence": "fast update of 18:05Z, plugin 07653f159c38, world 1e01677752f2 (~/.argonia/state/early-walk-dec23.md)", "at": "2026-12-23T18:07:20Z"}
 {"item": "ask:early-gideon-walk:landed", "state": "done", "evidence": "93723489f: A fast update reads what can stop it before it builds, and records the mods as sent only once they are", "at": "2026-12-23T18:15:40Z"}
+{"item": "ask:i131-37", "state": "judge", "evidence": "landed a5c80d521/b0f1ccda5; reaches the game files only at the one world run of the close (roads-131-stale.md), then the walk judges it", "at": "2026-12-23T18:18:03Z"}
