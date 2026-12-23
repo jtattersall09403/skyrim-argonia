@@ -55,15 +55,15 @@ only, and the city's total still has to fit.
 The game holds five by five exterior cells around the player. Everything placed in them counts, dressing and plants
 included; people do not.
 
-| | Triangles | Draws (a shape of a placed thing) | Placed things | Models | Times each model is used | Occlusion planes |
-|---|---|---|---|---|---|---|
-| Whiterun, the heaviest square | 909,137 | 2,778 | 1,095 | 303 | 3.6 | 44 |
-| Solitude | 979,674 | 2,964 | 1,103 | 254 | 4.3 | 45 |
-| Markarth | 930,510 | 3,477 | 1,188 | 356 | 3.3 | 38 |
-| Open Tamriel, middle / nine in ten under / most | 897,690 / 1,383,654 / 2,320,455 | 2,238 / 4,031 / 7,374 | 1,007 / 1,630 / 2,586 | 174 / 273 / 408 | 5.5 / 8.3 | 0 / 9 / 31 |
-| An interior, middle / nine in ten under / most | 266,763 / 1,351,043 / 2,964,582 | 916 / 3,612 / 7,987 | 418 / 1,486 / 3,093 | 136 / 305 / 530 | 3.2 / 5.6 | with rooms and portals: see 2.9 |
-| **A kit city of ours, the budget** | **aim 1,000,000, never over 1,400,000** | **aim 3,000, never over 4,000** | **aim 1,200, never over 1,650** | **under 350** | **3.5 or more** | **40 or more** |
-| **of that, the kit's own part** (the rest is dressing and plants) | **700,000 / 1,000,000** | **2,000 / 2,800** | | | | |
+| | Triangles | Draws (a shape of a placed thing) | Placed things | Models | Times each model is used | Occlusion planes | Textures, and their memory |
+|---|---|---|---|---|---|---|---|
+| Whiterun, the heaviest square | 909,137 | 2,778 | 1,095 | 303 | 3.6 | 44 | 313, 528 MB |
+| Solitude | 979,674 | 2,964 | 1,103 | 254 | 4.3 | 45 | 338, 540 MB |
+| Markarth | 930,510 | 3,477 | 1,188 | 356 | 3.3 | 38 | 304, 437 MB |
+| Open Tamriel, middle / nine in ten under / most | 897,690 / 1,383,654 / 2,320,455 | 2,238 / 4,031 / 7,374 | 1,007 / 1,630 / 2,586 | 174 / 273 / 408 | 5.5 / 8.3 | 0 / 9 / 31 | 183 / 288 / 413; 379 / 540 / 728 MB |
+| An interior, middle / nine in ten under / most | 266,763 / 1,351,043 / 2,964,582 | 916 / 3,612 / 7,987 | 418 / 1,486 / 3,093 | 136 / 305 / 530 | 3.2 / 5.6 | with rooms and portals: see 2.9 | 151 / 260 / 445; 211 / 316 / 538 MB |
+| **A kit city of ours, the budget** | **aim 1,000,000, never over 1,400,000** | **aim 3,000, never over 4,000** | **aim 1,200, never over 1,650** | **under 350** | **3.5 or more** | **40 or more** | **under 340, 540 MB** |
+| **of that, the kit's own part** (the rest is dressing and plants) | **700,000 / 1,000,000** | **2,000 / 2,800** | | | | | **90 textures, 340 MB** |
 
 ## 2. The methods
 
@@ -192,6 +192,7 @@ writer make them, read back after writing. 70 units a metre.
 | draws | 14,006 | 2,778 to 3,477 | 4 to 5 |
 | placed things | 2,604 | 1,095 to 1,188 | 2.2 |
 | models | 763 | 254 to 356 | 2 to 3 |
+| textures, and their memory | 84, 576 MB | 304 to 338, 437 to 540 MB | 1.1, before any dressing |
 | occlusion planes | 0 | 38 to 45 | |
 | vertex colours | none | nearly every mesh | |
 
@@ -200,7 +201,10 @@ square metre, edges about 2 to 3 cm long; its plaster, brick and paving are at 8
 Skyrim's. So the kit's walls are right and its joinery, metal and leaf stock is not. The cure is in the timber, iron
 and patina constructors and in what is drawn though never seen, not in the design of the buildings.
 
-Frame time is measured only in the running game: owed at Gideon's walk.
+Its texture memory goes to 20 of its 86 textures at 4096 square, where Skyrim's towns stop at 2048. At 2048 throughout
+all 86 would take 344 MB, and the dressing has room.
+
+Owed: frame time, measured only in the running game, at Gideon's walk.
 
 ## 5. The recipe for a kit author
 
