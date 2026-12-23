@@ -249,8 +249,10 @@ One note per person with `aspect: backstory`: one or two sentences, plain, in th
 - It may touch one of the record's hooks from where the person stands. It never resolves one.
 - No sentence is shared between two people with only the names changed.
 - **A tie to another place is recorded at once.** When a person works, guards, trades, travels or has kin at
-  another place, owes or is wanted there, or speaks of a thing that stands there, the tie is a row of
-  `newworld/sources/ties/ties.jsonl` the same hour: who, both places, what the records say, what each place must
+  another place, owes or is wanted there, or speaks of a thing that stands there, the tie is recorded
+  the same hour. Read `python -m tools.places ties <place_id>` first: where a row already joins the two places over
+  the same matter, add the person's id to its `people` and `person:<id>/<aspect>` to its `said`; else write a new row
+  of `newworld/sources/ties/ties.jsonl`: who, both places, what the records say, what each place must
   author, design and build for it when it is drafted (a post and a bedroll, a person away on set days, a buyer, a
   line of talk), the design questions left with the reason each waits, and the keys that say it. The one row is
   gathered into both places' promise lists. Where the person's words speak of a place with no tie to it (a buyer
@@ -355,7 +357,9 @@ here are what a place's people say to a passer-by.
    household, the drafter's head and partner kept, every guard's trade naming the place's guard body, one or two
    sentences of backstory, every cite existing, and the story's people as one: a row's `cast` names a person a
    quest record places here, under the record's name, on one row only, and a name a quest record gives is carried
-   only by the row that casts it.
+   only by the row that casts it; and every person whose words speak of another place
+   on a tie to it, or on a row of `not_ties.jsonl` (the travel network's own routes are such a row: the driver of a
+   coach is no tie).
 3. Text review (the skill `text-review`) of the people source: each backstory and note is written to the writing
    rules (owner-bar "Writing" and style-core) and passes the linter with `--race argonian` before it is saved; then a
    cheap `reader` agent, never the writer, reads every sentence against those rules, and the writer rewrites each

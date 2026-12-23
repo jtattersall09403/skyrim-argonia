@@ -10,3 +10,9 @@
 {"person": "helstrom.YFMTJK20VGQ52AK51GM46YJQYR", "place": "gul-tej", "why": "a route of the travel network from Helstrom's landing (travel_route), a tie of its own"}
 {"person": "helstrom.YFMTJK20VGQ52AK51GM46YJQYR", "place": "stormhold", "why": "a route of the travel network from Helstrom's landing (travel_route), a tie of its own"}
 {"person": "outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S", "place": "jal-veesa", "why": "she buys a few healing potions at Jal-Veesa's market, whose traders already sell Restore Health potions; nothing owed there"}
+{"person": "gideon.GX4BJ43XNGV3XQ75AB346G7ZHP", "place": "gul-tej", "why": "the travel network's own coach route: she drives it"}
+{"person": "gideon.GX4BJ43XNGV3XQ75AB346G7ZHP", "place": "slough-point", "why": "the travel network's own coach route: she drives it"}
+{"person": "gideon.GX4BJ43XNGV3XQ75AB346G7ZHP", "place": "soulrest", "why": "the travel network's own coach route: she drives it"}
+{"person": "gideon.QYAS53JGQG7SHYKSVRMXE96744", "place": "soulrest", "why": "the travel network's own boat route: he takes its passengers"}
+{"person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK", "place": "soulrest", "why": "the travel network's own boat route: her pots travel on its coaster"}
+{"person": "gideon.G1C2JF83N7X3MP6Z37EJJQH84N", "place": "helstrom", "why": "the travel network's own rootworm route: she seats its riders"}

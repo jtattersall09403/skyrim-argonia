@@ -51,6 +51,7 @@ def test_unrecorded_lists_a_person_speaking_of_another_place_until_tied_or_said_
     db, people, src = world
     got = T.unrecorded(src, people, db)
     assert len(got) == 1 and "Bee" in got[0] and "far" in got[0]      # Azh's Loria is tied; cites are not words
+    assert T.unrecorded(src, people, db, only="town") == got and T.unrecorded(src, people, db, only="far") == []
     jl(src.with_name("not_ties.jsonl"), [{"person": "town.B", "place": "far", "why": "boats, the travel network"}])
     assert T.unrecorded(src, people, db) == []
 

@@ -61,8 +61,9 @@ def _words(p: dict) -> str:
     return json.dumps(strip({k: p.get(k) for k in PERSON_FIELDS}), ensure_ascii=False)
 
 
-def unrecorded(path: Path | None = None, people: Path = PEOPLE, db: Path = DB, not_ties: Path | None = None) -> list[str]:
-    """A person of a people source whose words name another place, with no tie of that person recording it and no
+def unrecorded(path: Path | None = None, people: Path = PEOPLE, db: Path = DB, not_ties: Path | None = None,
+               only: str | None = None) -> list[str]:
+    """A person of a people source (every place's, or `only` one's) whose words name another place, with no tie of that person recording it and no
     row of not_ties saying why there is none."""
     names = place_names(db)
     if not names:
@@ -76,7 +77,7 @@ def unrecorded(path: Path | None = None, people: Path = PEOPLE, db: Path = DB, n
     for f in sorted(people.glob("*.json")):
         doc = json.loads(f.read_text(encoding="utf-8"))
         home = doc.get("place_id") if isinstance(doc, dict) else None
-        if not home:
+        if not home or (only and home != only):
             continue
         for p in doc.get("people") or []:
             for other in sorted({names[m] for m in pat.findall(_words(p))} - {home}):

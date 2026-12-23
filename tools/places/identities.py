@@ -295,7 +295,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("verb", choices=["check"])
     ap.add_argument("place")
     a = ap.parse_args(argv)
-    bad = check(a.place)
+    from tools.places import ties
+    bad = check(a.place) + ties.unrecorded(only=a.place)
     for b in bad:
         print(b)
     print(f"identities {a.place}: {len(read(a.place))} rows, {len(bad)} problems")
