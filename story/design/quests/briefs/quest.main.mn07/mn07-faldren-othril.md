@@ -77,7 +77,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (the drowned crew)
   - Lockpicking: pick-a-lock (the strongbox)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Ysan is a pale stone jetty below a smoking lime kiln, with blocks stacked by size along the shore and white dust on the reeds.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Faldren Othril's knowledge at stage 30:
   - `fact.mn07.off-ysan`: knows
   - `fact.mn07.crew`: believes
@@ -109,7 +109,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (the drowned crew)
   - Lockpicking: pick-a-lock (the strongbox)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Ysan is a pale stone jetty below a smoking lime kiln, with blocks stacked by size along the shore and white dust on the reeds.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Faldren Othril's knowledge at stage 30:
   - `fact.mn07.off-ysan`: knows
   - `fact.mn07.crew`: believes
@@ -142,7 +142,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (the drowned crew)
   - Lockpicking: pick-a-lock (the strongbox)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Ysan is a pale stone jetty below a smoking lime kiln, with blocks stacked by size along the shore and white dust on the reeds.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Faldren Othril's knowledge at stage 30:
   - `fact.mn07.off-ysan`: knows
   - `fact.mn07.crew`: believes
@@ -174,7 +174,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (the drowned crew)
   - Lockpicking: pick-a-lock (the strongbox)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Ysan is a pale stone jetty below a smoking lime kiln, with blocks stacked by size along the shore and white dust on the reeds.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Faldren Othril's knowledge at stage 30:
   - `fact.mn07.off-ysan`: knows
   - `fact.mn07.crew`: believes
@@ -206,7 +206,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (the drowned crew)
   - Lockpicking: pick-a-lock (the strongbox)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Ysan is a pale stone jetty below a smoking lime kiln, with blocks stacked by size along the shore and white dust on the reeds.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Faldren Othril's knowledge at stage 30:
   - `fact.mn07.off-ysan`: knows
   - `fact.mn07.crew`: believes

@@ -82,7 +82,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Restoration: turn-the-dead (the drowned crew)
   - Sneak: sneak-past (the drowned crew)
   - Lockpicking: pick-a-lock (the strongbox)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Meesh-Ralai's knowledge at stage 25:
 - The player already knows at stage 25 (anything else is explained when first named):
   - `the Hist`: the Hist
@@ -99,7 +99,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn07.strongbox`: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than silver should be there.
 
 ### What is Thorn like? (`topic.mn07-raft-thorn`; stages [10]; not essential)
-- Intent: Meesh-Ralai. Tells: a rich walled city that lives on its saltrice. The player will know it from the water by the two winged towers on the palace and by the blue domes beside them. Dark Elves of House Dres once ruled there and worked Argonian slaves in the fields; the slaves' grandchildren's children own many of those fields now. Watch your purse, for the guards are paid not to. Does: nothing.
+- Intent: Meesh-Ralai. Tells: a rich walled city that lives on its saltrice. The player will know it from the water by the two winged towers on the palace and by the blue domes beside them. Dark Elves of House Dres once ruled there and worked Argonian slaves in the fields; the slaves' descendants own many of those fields now. Watch your purse, for the guards are paid not to. Does: nothing.
 - May state:
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Tsonac is a stepped stone shrine with twin stairs on its face, one crooked tree beside it on a ring of steps and flat stone roofs climbing the hill behind to a lone watch arch. Thorn is a long pale wall with two winged towers above its palace, three blue domes and a gold one beside them. A player who rides the worm first sees Tsonac from inside it: the market stairs climb west to the tree and the shrine, and the raft lies behind him, below the ring.
 - Meesh-Ralai's knowledge at stage 10:
@@ -126,7 +126,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Lockpicking: pick-a-lock (the strongbox)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Tsonac is a stepped stone shrine with twin stairs on its face, one crooked tree beside it on a ring of steps and flat stone roofs climbing the hill behind to a lone watch arch. Thorn is a long pale wall with two winged towers above its palace, three blue domes and a gold one beside them. A player who rides the worm first sees Tsonac from inside it: the market stairs climb west to the tree and the shrine, and the raft lies behind him, below the ring.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: Ysan is a pale stone jetty below a smoking lime kiln, with blocks stacked by size along the shore and white dust on the reeds.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Meesh-Ralai's knowledge at stage 10:
 - The player already knows at stage 10 (anything else is explained when first named):
   - `the Hist`: the Hist
