@@ -2,7 +2,7 @@
 
 A digest of the new world's database (Project Tamriel's Black Marsh, built as our own worldspace) for the people who write its story. It is generated, never edited by hand: change the database or the generator and regenerate. The other files in this folder (the numbered lore-system notes) are written by hand and are not part of the digest.
 
-Made 2026-12-20 from database revision `134a1f99fd4e98e6` (the first 16 hex digits of a SHA-256 over `newworld/story/data/schema.sql` and every `newworld/story/data/db/*.jsonl`, in name order).
+Made 2026-12-23 from database revision `4e23434a4c939f3f` (the first 16 hex digits of a SHA-256 over `newworld/story/data/schema.sql` and every `newworld/story/data/db/*.jsonl`, in name order).
 
     python3 -m tools.newworld.story_digest [--out story/design/world]
 
@@ -33,7 +33,7 @@ Made 2026-12-20 from database revision `134a1f99fd4e98e6` (the first 16 hex digi
 | [regions/tulmek-washes.md](regions/tulmek-washes.md) | 612 | Tulmek Washes: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/ultherus-swamp.md](regions/ultherus-swamp.md) | 142 | Ultherus Swamp: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/valley-of-storms.md](regions/valley-of-storms.md) | 403 | Valley of Storms: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
-| [people.md](people.md) | 258 | Everyone the data names, and names the place notes give. |
+| [people.md](people.md) | 259 | Everyone the data names, and names the place notes give. |
 
 How it is made: every sentence is either a note quoted as the database holds it or composed from rows; the HTML comment after each paragraph names the rows (`place:<id>`, `place_note:<place>/<aspect>`, `region_note:<region>/<aspect>`, `culture:<id>`, `place_give:<place>/<seq>`, `place_source:<place>/<rank>`, `travel_route:<from>/<to>/<mode>`, and so on). Hooks are each place's hooks note, then every sentence of its other notes (and its region's) that names a tension, shortage, rivalry, mystery or loss. Roads are read from the road graph, place to place through junctions. A place is built when its draft has written newworld/places/<id>/ledger.jsonl.
 

@@ -32,6 +32,7 @@
   {"id": "guard", "about": "A hold's or a lord's standing guard."},
   {"id": "garrison", "about": "Soldiers of a power quartered in the place (a legion fort, an Imperial or Dunmer post)."},
   {"id": "warband", "about": "A clan's or a camp's fighters."},
+  {"id": "band", "about": "The lookouts of a smugglers' or bandits' band, who guard its goods and answer to its boss."},
   {"id": "militia", "about": "Townsfolk under arms, turn by turn."}
  ],
  "household_role": [

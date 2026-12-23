@@ -1,0 +1,30 @@
+{
+ "idea": "An Imperial watch tower leaning over the delta channel: the Watch Track from Gideon comes over two viaducts to the tower's terrace, and two flights of steps go down from it to the smugglers' pier.",
+ "heart": [
+  -231342,
+  -14008
+ ],
+ "landmarks": [
+  {
+   "id": "tower",
+   "name": "the leaning signal tower",
+   "refs": [
+    "imperial-ruin-m25-m85.8YH1743NAG48K1KR7RYJGMB11B"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "track",
+   "name": "the Watch Track from Gideon",
+   "kind": "road",
+   "threshold": [
+    -231411,
+    -11450
+   ],
+   "why": "the city kit's own road from Gideon (path K32F...H7A) is the one way in by land; the threshold is where it steps off its second viaduct onto the tower's bank, where the travel power lands",
+   "landmark": "tower",
+   "road": "Gideon"
+  }
+ ]
+}

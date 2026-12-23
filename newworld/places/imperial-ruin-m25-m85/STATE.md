@@ -19,7 +19,7 @@ Done (landed unless said):
   lookout's stash on the lantern floor (ruling tower-top-loot), the pier's sack and purse; possessions with the
   smugglers' kit as an `exception` (a band, not a levy). Promises 16 rows, all built or accepted.
 - Hatch: crates and a cask beside it, a trodden track from the terrace's east grade; the Watch Track's land runs.
-- Seams: 85 held pieces along every kit piece's foot (ruling seams-dressed).
+- Seams: 63 held pieces along every kit piece's foot (ruling seams-dressed).
 - Land: two stale rows 20 km west removed; the kit ground's edge eased over a 12-vertex band where it ended in a
   dry cliff; every vertex written in each cell that shares it.
 
@@ -38,12 +38,11 @@ MN06 build: tally and chest settled to 173/200: QuestForm.Seat's Surfaces finds 
   post (reach yes 72 m, no squeeze); seam dressing out of walks, stair mouths and door ground.
 Draft check: this place's findings 0; left are main's (land tears in Gideon's and Giovesse's cells, Giovesse's
   levelled sack, world-file links): ~/.argonia/state/main-findings-not-south-watch.md.
-Rooms: whole-place plan, room plans, held list, studies and layouts as relations in
-  ~/.argonia/state/southwatch-room-plans/ (cellar 57 things with replaces, lantern floor 5 with box, keep_free post
-  at 7.37 m over the land, on_ways). Owner's order 2026-12-20: nothing placed with the current placing tool; the two
-  layouts are fixtures for its rebuild; resume when the rebuilt tool is proved: one check and apply, re-point p09 to
-  the new Tally refs, three stills to the lead, commit, land.
-Held read 2026-12-20: the read set had dropped effects (webs) and 3,904 judge excludes (rope coils, plates); cured in
-  tools/places/pieces.py (new rows in chunks of their own; a read profile reads only those). Cellar now has three
-  rope coils and three webs; dice and spyglass not held, designed without. Lantern floor's ArrowRack is 2 m tall:
-  judge by picture at the next run.
+Records (2026-12-23): record, promises, stock and MN06's text level with what is built (hidden cellar east of the
+  tower, buyers at the pier's tip, the boss on the lantern floor, one sack and one purse there); idea, conflict,
+  arrival and approaches.json (one way in, the Watch Track) written; doubles removed (the trial chest under MN06's own,
+  a bird, a grass clump, a reed). p09 says the tally on the lowest tread and points at the goods as they stand.
+  Plants measured: none deeper than 53 units (0.8 m) under water, reeds in the shallows. LOD: the tower flagged. Hostile: no talk.
+Waiting (starts when the lead says the furnishing lane's Gideon room is proved): rooms (plans, held list, studies and
+  layouts in ~/.argonia/state/southwatch-room-plans/; the ArrowRack is 2 m tall, judge by picture), containers'
+  contents and p09's refs to the re-laid goods, the outdoor plan's dressing, seam dressing.
