@@ -210,12 +210,6 @@ cast:
     role: the raft-master at Tsonac's quay, who poles the raft between Tsonac and Thorn (the place record's raft and its
       operator)
     home: tsonac
-    personality:
-      situation: her raft is loaded with stone and she would like a paying passenger or two before she casts off
-      attitude: civil
-      cares: the river and its bends; her load; passengers who sit still
-      register: brisk
-      why: she is always about to leave
   wants: paying passengers on a raft that otherwise goes down with stone alone
   knowledge: {}
 - id: npc.mn07.boatman
@@ -227,12 +221,6 @@ cast:
     role: the boatman on Thorn's quay, who sails to Archon and Seafalls and up the river to Tsonac (the place record's
       Dunmer boatman)
     home: thorn
-    personality:
-      situation: he works the quay his family has always worked, and his own forefather may be one of the dead who walk in the wreck
-      attitude: civil
-      cares: his boat; his family; the weather
-      register: plain
-      why: he is a working boatman who says what he thinks about the weather and little else
   wants: someone to put the mate of the Pale Harvest to rest, since he has never dared go down himself
   fears: the hold, where he would have to look for his own family's face
   knowledge:

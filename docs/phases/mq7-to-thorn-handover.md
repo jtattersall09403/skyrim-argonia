@@ -12,7 +12,7 @@ Kit names below are those of `jtattersall09403/codex-city-kit-builder`, branches
 
 | What | Record id | Kit spot or space |
 |---|---|---|
-| Meesh-Ralai, the raft-master: Tsonac's own raft operator, one person, `"cast": "npc.mn07.raft-master"` on her people row | `npc.mn07.raft-master` | |
+| Meesh-Ralai, the raft-master: Tsonac's own raft operator, one person | `npc.mn07.raft-master` | |
 | where she waits, in plain sight of a rider who has come up in the ring | `marker.mn07.raft` | point `raft-wait` |
 | the raft at its berth; boarding and landing | none | points `raft-board`, `raft-arrive` |
 | the ring where the worm comes up, with somebody beside it day and night to call it | none | points `root-ring`, `root-arrive`, `root-caller` |
@@ -22,7 +22,7 @@ Kit names below are those of `jtattersall09403/codex-city-kit-builder`, branches
 
 | What | Record id | Kit spot or space |
 |---|---|---|
-| Faldren Othril, the boatman: Thorn's own boat operator, one person, `"cast": "npc.mn07.boatman"` on his people row | `npc.mn07.boatman` | |
+| Faldren Othril, the boatman: Thorn's own boat operator, one person | `npc.mn07.boatman` | |
 | his seat and stand by the ferry bench, there by day and night while the quest is at 10 to 50 | `marker.mn07.ferry-bench` | `ferry-landing.sit`, `ferry-landing.stand` |
 | where a passenger lands | none | `ferry-landing.arrive` |
 | the way he tells, open in every state of the city: bridge, water gate, the grain scales, the market with the tall carved stone, left to the southern gate | none | spaces Bridge, WaterGate, WeighYard, GrainBend, Market, Coldbrine |
@@ -35,7 +35,7 @@ Kit names below are those of `jtattersall09403/codex-city-kit-builder`, branches
 |---|---|
 | the shore end of the jetty, as an arrival | `zone.mn07.ysan` |
 | the outer end of the jetty | `marker.mn07.ysan-jetty` |
-| Tsatva-Ru, the diver, on the jetty, with the knotted cords beside her; her sheet is in the record's cast | `npc.mn07.ysan-diver` |
+| Tsatva-Ru, the diver, on the jetty, with the knotted cords beside her; her sheet is in the record's cast and moves to Ysan's people file when it has one | `npc.mn07.ysan-diver` |
 
 Low land lies 139 to 218 m due east of Ysan, between it and the wreck (measured on the terrain). The lines send the player to swim to it, cross
 it and dive off its far shore, so the shore opposite the jetty and the shore above the wreck are left free to climb.

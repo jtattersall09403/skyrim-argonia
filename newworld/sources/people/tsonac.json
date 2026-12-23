@@ -1958,6 +1958,7 @@
   {
    "id": "tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y",
    "name": "Meesh-Ralai",
+   "cast": "npc.mn07.raft-master",
    "sex": "female",
    "race": "ArgonianRace",
    "culture_id": "sky-blue",

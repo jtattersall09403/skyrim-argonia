@@ -13,9 +13,9 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Invented, for 2.4 to write back to the registry: the whole persona
 
 ## Who you are to talk to (dialogue-write, "Who a person is")
-- situation now: he works the quay his family has always worked, and his own forefather may be one of the dead who walk in the wreck
+- situation now: he takes passengers to Archon, Seafalls and Tsonac and wants his father's boat found, which went down by the old quay at Ovezza
 - attitude to a stranger: civil
-- knows and cares about: his boat; his family; the weather
+- knows and cares about: his boat; his father's boat; the weather
 - register: plain; replies sit at the middle of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
 - why: he is a working boatman who says what he thinks about the weather and little else
 

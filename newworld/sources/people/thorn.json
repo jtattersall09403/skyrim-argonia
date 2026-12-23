@@ -2617,6 +2617,7 @@
   {
    "id": "thorn.3EM1J1REVEACSD7E6G3NGPX9FS",
    "name": "Faldren Othril",
+   "cast": "npc.mn07.boatman",
    "sex": "male",
    "race": "DarkElfRace",
    "culture_id": "crimson-red",
@@ -2665,7 +2666,7 @@
    "personality": {
     "situation": "he takes passengers to Archon, Seafalls and Tsonac and wants his father's boat found, which went down by the old quay at Ovezza",
     "attitude": "civil",
-    "cares": "his boat; his father's boat; tides and weather",
+    "cares": "his boat; his father's boat; the weather",
     "register": "plain",
     "why": "he is a working boatman who says what he thinks about the weather and little else"
    }
