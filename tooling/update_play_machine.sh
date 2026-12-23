@@ -76,7 +76,7 @@ finish() { echo; echo "Summary:"
   [ ${#owed[@]} = 0 ] || { echo "  OWED, said first and not stopping this update ($(( ${#owed[@]} )); main is not ready until each is paid):"
     for s in "${owed[@]}"; do echo "    ! $s"; done; }
   for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"
-  if [ $dry = 0 ]; then rm -f "$state/play-machine-updating"; python3 "$repo/tooling/board_refresh.py" poke "update ended" || true; fi
+  if [ $dry = 0 ]; then rm -f "$state/play-machine-updating" "$state/update-lays"; python3 "$repo/tooling/board_refresh.py" poke "update ended" || true; fi
   exit "$1"; }
 # the ready commit's list, by what reaches the play machine (stack.py list-key): a row's note or reason moves nothing
 mods_key() { git show "${ready:-HEAD}:mods/dependencies.json" | python3 "$gpu/stack.py" list-key -; }
@@ -173,6 +173,8 @@ PY
     finish 0
   fi
   touch "$state/play-machine-updating"
+  # mods to lay: lanes' runs that read them wait from here until they are laid, never the update behind one of them
+  { [ -n "$stale" ] || [ "$(python3 "$gpu/stack.py" plan 2>/dev/null | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["restage"]))' 2>/dev/null)" != 0 ]; } && echo $$ > "$state/update-lays"
   rt=$(mktemp -d "$HOME/.argonia/wt/upd-fast.XXXXXX"); rmdir "$rt"
   fail() { git worktree remove --force "$rt" 2>/dev/null; for t in "${times[@]}"; do say "  $t"; done; say "$1"; finish 1; }
   git worktree add -q --detach "$rt" "$tip" && "$gpu/run.sh" up >/dev/null || fail "The play machine could not be started; nothing was copied."
@@ -203,6 +205,7 @@ PY
       && python3 infra/gpu-box/stack.py push) || fail "The mods could not be copied (above)."
     say "Mods: the mod list moved beyond argonia-skse: every changed mod copied."
   fi
+  rm -f "$state/update-lays"
   sha256sum < "$state/play-machine-deps.json" | cut -c1-16 > "$state/play-machine-mods.key"
   tick "mods"
   if [ -n "$places" ] && map_moved; then
@@ -342,6 +345,7 @@ if mods_moved || [ -n "$skse_why" ]; then
     mods_moved && say "Mods: the mod list changed since the play machine's last update; the changed mods and the game profile would be copied."
   else
     echo "== Our SKSE plugins, the mods and the game profile"
+    echo $$ > "$state/update-lays"     # lanes' runs that read the mods wait from here until they are laid
     rt=$(mktemp -d "$HOME/.argonia/wt/upd-mods.XXXXXX"); rmdir "$rt"
     fail() { git worktree remove --force "$rt" 2>/dev/null; say "$1"; finish 1; }
     git worktree add -q --detach "$rt" "$ready" && "$gpu/run.sh" up >/dev/null || fail "The play machine could not be started; nothing was copied."
@@ -361,6 +365,7 @@ if mods_moved || [ -n "$skse_why" ]; then
         && ARGONIA_COPY_COMMIT=${bo:+$ready} python3 infra/gpu-box/stack.py stage --ready && python3 infra/gpu-box/stack.py push) \
       || fail "The mods could not be copied (above); nothing else was copied, so the machine is as it was."
     git worktree remove --force "$rt" 2>/dev/null
+    rm -f "$state/update-lays"
     sha256sum < "$state/play-machine-deps.json" | cut -c1-16 > "$state/play-machine-mods.key"
     say "Mods: the changed mods and the game profile were copied."
     if [ $rebuilt = 1 ]; then

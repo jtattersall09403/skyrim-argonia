@@ -426,6 +426,22 @@ def holder_of(d: Path, e: dict) -> dict | None:
     return next((r for _, r in _entries(d, "running") if r.get("pid") in up), None) if up else None
 
 
+UPDATE_LAYS = "update-lays"     # <state>/update-lays: the pid of an update of the play machine with mods still to lay
+
+
+def update_lays() -> int:
+    """The pid of the running update of the play machine that has mods still to lay (tooling/update_play_machine.sh
+    writes the file at its start and takes it away once they are laid), else 0; a dead update's file counts for nothing."""
+    try:
+        pid = int((Path(os.environ.get("ARGONIA_STATE") or Path.home() / ".argonia/state") / UPDATE_LAYS).read_text().split()[0])
+        os.kill(pid, 0)
+    except PermissionError:
+        return pid
+    except (OSError, ValueError, IndexError):
+        return 0
+    return pid
+
+
 def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
     """Whether the world is free for this waiter now: a writer when no reader or writer runs; a reader when no writer
     runs and no older writer waits that fits for memory, unless a holder of many steps (the shared test's pass, a
@@ -441,6 +457,9 @@ def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
         # a holder that has given way (paused, none of its own steps running) reads nothing now
         busy = [r for m, r in running if m in ("read", "write") and not paused_idle(r, [x for _, x in running])]
         return (not busy, "" if not busy else f"the world is read by {busy[0]['kind']} pid {busy[0]['pid']}")
+    up = update_lays()
+    if up and not ticket.name.startswith("0-") and up not in (e.get("ancestors") or []):
+        return False, f"an update of the play machine (pid {up}) has mods to lay: readers wait until they are laid"
     w = next((r for m, r in running if m == "write"), None)
     if w:
         return False, f"the world is being written by {w['kind']} pid {w['pid']}"

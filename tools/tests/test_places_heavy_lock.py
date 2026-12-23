@@ -1376,3 +1376,20 @@ def test_a_waiting_line_is_said_again_for_another_job_never_for_a_moved_figure()
     assert HL._gist(a) == HL._gist("9 runnable, passes in 7 s; running: place check gideon 3.4 GB pid 12")
     assert HL._gist(a) != HL._gist("4 runnable; running: build_db 3.1 GB pid 12")
     assert HL._gist("5 runnable, 3 s left") == HL._gist("8 runnable, 1 s left")
+
+
+def test_readers_wait_for_an_update_with_mods_to_lay_and_the_update_for_none_of_them(tmp_path, monkeypatch):
+    """2026-12-23: the owner's update waited four minutes behind a lane's reader of the staged mods."""
+    HL, d = _pool(tmp_path, monkeypatch, mem_gb=12.0)
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path))
+    lane, le = _waiting(d, "1-0001-1", "place layout", "read", 0.5)
+    own, oe = _waiting(d, "0-0002-2", "place build", "read", 0.5)
+    none, ne = _waiting(d, "1-0003-3", "kit bake", "none", 0.5)
+    assert HL.world_free(d, lane, le, _queue(HL, d))[0]
+    (tmp_path / HL.UPDATE_LAYS).write_text(f"{os.getpid()}\n")
+    ok, why = HL.world_free(d, lane, le, _queue(HL, d))
+    assert not ok and "mods to lay" in why
+    assert HL.world_free(d, own, oe, _queue(HL, d))[0] and HL.world_free(d, none, ne, _queue(HL, d))[0]
+    assert HL.world_free(d, lane, dict(le, ancestors=[os.getpid()]), _queue(HL, d))[0]      # its own step
+    (tmp_path / HL.UPDATE_LAYS).write_text("999999999\n")                                  # an update that died
+    assert HL.world_free(d, lane, le, _queue(HL, d))[0]

@@ -952,7 +952,10 @@ def ready_tree(a):
 
 
 def cmd_stage(a):
-    """The stage of the build VM's own stack holds the world for writing (tools/places/heavy_lock.py): the shared test
+    """A stage of the build VM's own stack that has a row to lay holds the world for writing (tools/places/heavy_lock.py;
+    it never touches the world file: the lock keeps readers off a half-laid row); one with none asks for no part of it
+    and waits on nobody (2026-12-23: the owner's update waited four minutes on a lane's reader for a three-second stage
+    that laid nothing). The profile's lists are swapped in whole either way. The shared test
     reads the staged plugins and models whole, and a pass that ran while a row was half laid went red on a plugin that
     was not there (red-626dcc: bmv restaged under it). Inside a job that already holds the world (the shared test's
     own SKSE stage) its grant covers this one; a scratch stage (--into) touches nothing the test reads."""
@@ -960,8 +963,17 @@ def cmd_stage(a):
         return _stage(a)
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
     from tools.places.heavy_lock import heavy_lock
-    with heavy_lock("mod stage", world="write", fixed_gb=1.0):
+    with heavy_lock("mod stage", world="write" if lays(a) else "none", fixed_gb=1.0):
         return _stage(a)
+
+
+def lays(a) -> bool:
+    """Whether this stage has a row to lay, or an old one to take away."""
+    rows = chosen(manifest(), a.dev)
+    ids = {m["id"] for m in rows} | {"pandora-output", LODS, ALIASES, RECOLOURS}
+    gone = (MO2 / "mods").is_dir() and any(d.name not in ids for d in (MO2 / "mods").iterdir())
+    return bool(getattr(a, "again", None)) or gone or any(
+        not staged_ok(m, stage_key(m), STACK / "staged", MO2 / "mods", MO2 / "tools") for m in rows)
 
 
 def _stage(a):
@@ -1106,7 +1118,8 @@ def _stage(a):
         prows = profile_rows(rows, profile)
         pids = {m["id"] for m in prows}
         names = [n for n in all_names if n in pids or n not in ids]  # derived folders (LODs, Pandora) in both
-        prof = MO2 / "profiles" / profile
+        laid = MO2 / "profiles" / profile
+        prof = laid.with_name(f"{profile}.new")     # written aside, then swapped in: a reader never finds half a list
         shutil.rmtree(prof, ignore_errors=True)
         prof.mkdir(parents=True)
         (prof / "modlist.txt").write_text("".join(f"+{n}\r\n" for n in reversed(names)))  # MO2 order: highest first
@@ -1134,6 +1147,12 @@ def _stage(a):
         print("\n".join(f"  (one group: {u})" for u in unmet))
         (prof / "plugins.txt").write_text("".join(f"*{p}\r\n" for p in plugins))
         (prof / "loadorder.txt").write_text("".join(f"{p}\r\n" for p in vanilla_plugins() + plugins))
+        old = laid.with_name(f"{profile}.old")
+        shutil.rmtree(old, ignore_errors=True)
+        if laid.exists():
+            laid.rename(old)
+        prof.rename(laid)
+        shutil.rmtree(old, ignore_errors=True)
         files = {}
         for n in names:  # later mods win
             hf = keys / f"{n}.files.json"  # the row's own file hashes, kept with its key: a skipped row is not re-hashed

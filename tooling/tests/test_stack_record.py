@@ -62,5 +62,34 @@ def test_the_mods_are_never_thinned():
 def test_a_stage_of_the_stack_holds_the_world_for_writing():
     s = (ROOT / "infra" / "gpu-box" / "stack.py").read_text()
     body = s[s.index("def cmd_stage(a):"):s.index("def _stage(a):")]
-    assert 'heavy_lock("mod stage", world="write"' in body and "return _stage(a)" in body
+    assert 'heavy_lock("mod stage", world="write" if lays(a) else "none"' in body and "return _stage(a)" in body
     assert '"--again"' in s
+
+
+def test_a_stage_with_no_row_to_lay_asks_for_no_part_of_the_world(tmp_path, monkeypatch):
+    import argparse
+    import sys
+    sys.path.insert(0, str(ROOT / "infra" / "gpu-box"))
+    import stack as S
+    row = {"id": "a", "group": "g"}
+    monkeypatch.setattr(S, "MO2", tmp_path)
+    monkeypatch.setattr(S, "manifest", lambda: {})
+    monkeypatch.setattr(S, "chosen", lambda doc, dev: [row])
+    monkeypatch.setattr(S, "stage_key", lambda m: "k")
+    (tmp_path / "mods" / "a").mkdir(parents=True)
+    a = argparse.Namespace(dev=False, again=None)
+    monkeypatch.setattr(S, "staged_ok", lambda *x: True)
+    assert not S.lays(a) and S.lays(argparse.Namespace(dev=False, again=["a"]))
+    monkeypatch.setattr(S, "staged_ok", lambda *x: False)
+    assert S.lays(a)
+    monkeypatch.setattr(S, "staged_ok", lambda *x: True)
+    (tmp_path / "mods" / "gone").mkdir()
+    assert S.lays(a)
+
+
+def test_the_update_says_it_has_mods_to_lay_until_they_are_laid():
+    s = (ROOT / "tooling" / "update_play_machine.sh").read_text()
+    for start in ('upd-fast.XXXXXX', 'upd-mods.XXXXXX'):
+        i = s.index(start)
+        assert s.rfind('> "$state/update-lays"', 0, i) > 0 and 'rm -f "$state/update-lays"' in s[i:]
+    assert 'rm -f "$state/play-machine-updating" "$state/update-lays"' in s      # and at every end
