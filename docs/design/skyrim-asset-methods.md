@@ -174,17 +174,7 @@ by 40 m; Skyrim's own single pieces of a city span 80 to 160 m). Doors stay thei
 corners (the format's limit). Before that, the cheaper way: join the shapes of one material in a building, use 9
 materials at most in it, and put small materials on one shared sheet.
 
-### 2.9 A city by night
-
-Measured in Skyrim.esm on its five walled cities. A street lantern is a light record beside the lantern, not in it:
-Solitude's `SLightCandleStreet01` and Whiterun's `WRLightFireStreet01`, radius 512, 24 to 30 lights in a city, none with a
-shadow, the light 21 to 108 units from the lantern (57 in the middle). 29 of Solitude's 30 take their strength by the hour
-from the region `FXLightRegionInvertLightsWhiterun` (Skyrim.esm:08282B): 83, 60, 34 by day and 238, 184, 70 by night. The
-glass shines by its own shader: own emission, colour 1, .804, .463. A window lit from inside is the glow shader (type 2)
-with a glow picture, multiple 2 to 2.5, and all 76 such pieces in the cities take the hour from a region the same way.
-A kit's lantern glass is one material of its own, and so is a window's pane, or neither can be lit.
-
-### 2.10 Not drawing what cannot be seen
+### 2.9 Not drawing what cannot be seen
 
 - Outside: occlusion planes, upright, wholly inside closed solid mass. Skyrim sets them in its walled cities (26 to
   45 in each) and in the open world alike: 525 in Tamriel, at most 21 in one cell and 31 in 25 cells, and 53 on
@@ -209,6 +199,16 @@ their heaviest square, none with shadows.
 The walking mesh is made from the collision by our build, never by the kit. A static is a BSFadeNode with
 BSTriShapes, a lit shader and a texture set each; names, blocks and flags as `tools/newworld/niflod` and the kit's
 writer make them, read back after writing. 70 units a metre.
+
+### 2.12 A city by night
+
+Measured in Skyrim.esm on its five walled cities. A street lantern is a light record beside the lantern, not in it:
+Solitude's `SLightCandleStreet01` and Whiterun's `WRLightFireStreet01`, radius 512, 24 to 30 lights in a city, none with a
+shadow, the light 21 to 108 units from the lantern (57 in the middle). 29 of Solitude's 30 take their strength by the hour
+from the region `FXLightRegionInvertLightsWhiterun` (Skyrim.esm:08282B): 83, 60, 34 by day and 238, 184, 70 by night. The
+glass shines by its own shader: own emission, colour 1, .804, .463. A window lit from inside is the glow shader (type 2)
+with a glow picture, multiple 2 to 2.5, and all 76 such pieces in the cities take the hour from a region the same way.
+A kit's lantern glass is one material of its own, and so is a window's pane, or neither can be lit.
 
 ## 3. Where our own papers disagreed, settled
 
