@@ -806,7 +806,7 @@ def register(lib: dict) -> dict:
 
 # ---- the reed lodges' own ----
 @piece("a narrow bed of lashed poles, a woven deck and a rush mattress, a red cloth folded at its foot", kind="bed",
-       sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, -11.1827, 37.0931, 0.0, 2, 12)],
+       sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, 4.55, 37.0931, pi, 2, 12)],
        why="the held rustic Argonian bed is 1.48 m wide and stood across both sleeping places of a lodge, which are 0.84 m")
 def reed_pallet(f, w=.80, d=2.0, deck=.36, top=.52, cloth="madder"):
     for i in (-1, 1):
@@ -854,7 +854,7 @@ def reed_pallet(f, w=.80, d=2.0, deck=.36, top=.52, cloth="madder"):
 
 
 @piece("the same narrow bed with a cloth never dyed, for a house with no money for red", kind="bed",
-       sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, -11.1827, 37.0931, 0.0, 2, 12)],
+       sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, 4.55, 37.0931, pi, 2, 12)],
        why="as the reed pallet; dyed cloth over the bed of a household that lives on coins read as wealth")
 def reed_pallet_plain(f):
     reed_pallet(f, cloth="ivory")

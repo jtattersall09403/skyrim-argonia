@@ -172,6 +172,12 @@ room of ours is furnished. Every door, hatch and gate leaf the kit built (its DO
 kit's, never placed, moved, swapped or fitted by us, and an opening it left without a leaf stays as built
 (`place-doors`, rule 3).
 
+A bed or a seat the kit modelled itself is taken in as furniture, never as a static: nobody can lie or sit on a static.
+Its row (`kits/core/furnish/made/<city>.json` in the kit) says `enter`, and `lie` or `sit`.
+`tools/places/ware/use.py` `use_of(row)` gives the held record it is copied from and the marker, whose heading looks to a
+sleeper's feet and the way a sitter faces; `tools/places/ware/build.py` `seated` writes the marker into the model. A row
+without `lie` or `sit`, or a model without a solid of its own, goes back to the kit agents.
+
 ## 5. The ground
 
 The kit's ground is written only where the kit's own patch reaches, with the kit's heights there, falling to our
