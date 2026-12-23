@@ -197,9 +197,10 @@ writer make them, read back after writing. 70 units a metre.
 | Triangles a square metre, middle | 191 | 4 to 24 | 8 to 45 |
 | Shapes a model, middle / nine in ten | 4 / 14 | 3 to 5 / 6 to 15 | 1 |
 | Texture pixels a metre, middle | 1,170 | 481 to 644 | 2 |
-| A whole building (49 of them): triangles, middle | 525,812 | 5,091 | 103 |
-| shapes, middle | 36 | 9 | 4 |
-| textures, middle | 14 | 8 | 1.8 |
+| A home's inside, one mesh and still empty (49 of them): triangles, middle | 525,812 | 266,763, a whole furnished interior | 2 |
+| the most | 1,881,556 (Dibellaseum) | 2,964,582, the heaviest dungeon | |
+| draws, middle | 36 | 916, furnished | |
+| The heaviest outside roof (Hip11x3) | 610,083 | 39,493, the heaviest whole building | 15 |
 | Heaviest 25 cells: triangles | 61,088,922 | 909,137 to 979,674 | 62 to 67 |
 | draws | 14,006 | 2,778 to 3,477 | 4 to 5 |
 | placed things | 2,604 | 1,095 to 1,188 | 2.2 |
@@ -208,10 +209,11 @@ writer make them, read back after writing. 70 units a metre.
 | occlusion planes | 0 | 38 to 45 | |
 | vertex colours | none | nearly every mesh | |
 
-Where the triangles are: in Gideon's Home25 (1,152,970) oak and cedar timber are 1,007,792 of them, at 790 to 920 a
-square metre, edges about 2 to 3 cm long; its plaster, brick and paving are at 8 to 22 a square metre, already
-Skyrim's. So the kit's walls are right and its joinery, metal and leaf stock is not. The cure is in the timber, iron
-and patina constructors and in what is drawn though never seen, not in the design of the buildings.
+Where the triangles are, outside, of 63.4 million placed in Gideon and Giovesse: oak 10.1 million, dressed stone 9.3,
+fired tile and brick 6.2, weathered copper 5.6, iron 5.4, driftwood 4.8, cedar 3.0, smoked tile 2.6, ivory stone 2.4, cord
+2.3, bronze 2.1. The walls (plaster, ochre, brick, ashlar, wash) come to 0.8 million together. So the walls are right
+already, and the timber, the carved stone, the roof tile and the metal are modelled at 2 to 3 cm where Skyrim uses the
+normal map. The kit's own far cut of the same models comes to 1.43 million, inside reach of the budget.
 
 Its texture memory goes to 20 of its 86 textures at 4096 square, where Skyrim's towns stop at 2048. At 2048 throughout
 all 86 would take 344 MB, and the dressing has room.
