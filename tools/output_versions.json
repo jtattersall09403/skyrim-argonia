@@ -18,6 +18,13 @@
    "tools/ArgoniaPlaces/Build/*.cs"
   ]
  },
+ "places-kit-mesh": {
+  "version": 1,
+  "why": "2026-12-23: the plan of a kit-built place alone: no walking mesh inside a shut shell (shut_in.py), a mesh of ours in each cell past the province's edge its solids stand in, and its rooms meshed on the finer grid (navmesh/params.ROOM)",
+  "code": [
+   "tools/places/shut_in.py"
+  ]
+ },
  "places-write": {
   "version": 4,
   "why": "2026-12-23: a copied record keeps its id for life (newworld/places/copyids.json); before 4, 2026-12-15: a rootworm travel INFO carries a Journey message and the fade imods and shake as properties (Boat.cs); before 3 (#128 item 9): the dump carries each base's name (base_name) for the takeable check",
@@ -28,14 +35,16 @@
  },
  "places-check": {
   "version": 2,
-  "why": "2026-12-15 (#128 item 9): the takeable check (a thing to take or open is named; no clutter rolls untakeable), and the dump carries base_name; parity 3 (2026-12-18, #128 item 72): a texture the base's alternate textures replace is never owed",
-  "checks": {"parity": 3},
+  "why": "people 3 and navmesh 3 (2026-12-23): in a kit-built place every spot of a person is judged a body close to the mesh the arrival reaches, and a shut shell carries no mesh; 2026-12-15 (#128 item 9): the takeable check (a thing to take or open is named; no clutter rolls untakeable), and the dump carries base_name; parity 3 (2026-12-18, #128 item 72): a texture the base's alternate textures replace is never owed",
+  "checks": {"parity": 3, "people": 3, "navmesh": 3},
   "code": [
    "tools/places/check.py",
    "tools/places/footing.py",
    "tools/places/outline_overlap.py",
    "tools/places/facing.py",
-   "tools/places/takeable.py"
+   "tools/places/takeable.py",
+   "tools/places/people_mesh.py",
+   "tools/places/shut_in.py"
   ]
  },
  "argonia": {

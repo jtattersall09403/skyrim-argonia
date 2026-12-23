@@ -433,7 +433,7 @@ def load(place_id: str, out: Path, shared: dict | None = None) -> dict:
         n.space = edid.get(n.space, n.space) if n.space != "exterior" else n.space
     from tools.places.stock import verify as stock_verify
     return {"place_id": place_id, "plan": plan, "dump": dump, "facts": facts, "navs": navs, "gives": gives_of(place_id),
-            "place_dir": B.PLACES / place_id, "stock": stock_verify.load(place_id, plan, dump, esp), "esp": esp}
+            "place_dir": B.PLACES / place_id, "shard": out / "shards" / place_id, "stock": stock_verify.load(place_id, plan, dump, esp), "esp": esp}
 
 
 def gives_of(place_id: str) -> list[dict]:
@@ -1164,7 +1164,15 @@ def check_people(ctx) -> list[str]:
             if prev is not None and comp.get(prev) != comp.get(nd):
                 bad.append(f"{who}: {p['edid']} is not reachable from the stop before")
             prev = nd
+    if kit_place(ctx):   # a kit's city has no maker's spots that were ever walked: each is judged a body close
+        from tools.places import people_mesh
+        bad += people_mesh.faults(ctx, comp)
     return bad
+
+
+def kit_place(ctx) -> bool:
+    from tools.places import navgroup
+    return bool(ctx.get("place_dir")) and navgroup.is_kit(Path(ctx["place_dir"]))
 
 
 
@@ -1286,6 +1294,10 @@ def check_navmesh(ctx) -> list[str]:
     bad += contract.size_limit(mine_navs)
     # islands that hold a door or a routine stop of the place
     comp = components(navs, door_pairs(ctx))
+    if kit_place(ctx):
+        from tools.places import shut_in
+        bad += shut_in.left(mine_navs, comp, shut_in.solids(ctx),
+                            [r["teleport"]["pos"] for r in ctx["plan"]["refs"] if r.get("teleport") and r["teleport"].get("pos")])
     sizes = defaultdict(int)
     for k, c in comp.items():
         sizes[c] += 1

@@ -66,7 +66,9 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
 ## A person, a household or a work stop
 
 - Every person's schedule stop (**people**) must stand on the walking mesh, in a room that exists, at an hour the
-  person is not elsewhere. The command above shows it.
+  person is not elsewhere. The command above shows it. In a kit-built place every spot is judged a body close: on the
+  mesh the place's arrival reaches, in no wall or piece, with no shut island in its ring. After a build,
+  `python -m tools.places people_mesh <place>` names each one that is not, in seconds.
 - The number of people (**population**) stays within the place's kind, at most four to a room.
 - A person works in a public room or one whose lock list holds them: a home's or a shop's household, or a public
   hall, inn, temple or barracks; anyone else sent to work there makes a player who follows them trespass. The draft
@@ -112,7 +114,7 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   than its row, the row deleted when cured). A lean-to resting on a house still needs its front poles in the ground.
   The command above shows it;
   `python -m tools.places footing <place>` lists it from the place files in about a minute.
-- The walking mesh joins across the place (**navmesh**); every door leads somewhere and back (**doors**).
+- The walking mesh joins across the place, and in a kit-built place no shut shell has any inside it (**navmesh**); every door leads somewhere and back (**doors**).
 
 ## Accepting a check's finding
 

@@ -330,7 +330,7 @@ placements:
   anchor:
     place: gideon
     rule: navmesh
-    need: behind the counter of the stall in the south yard of Gideon's arena (the city kit's built RimStall)
+    need: at the counter of the stall in the south yard of Gideon's arena (the city kit's built RimStall)
   name: Ovinius Calo
   enabled: true
 - ref: thing.mn06.glass-eye

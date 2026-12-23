@@ -318,7 +318,32 @@ pieces there); a travel server stands at the boat or stop the kit built. The kit
 placed them (`place-signs`, A kit-built place's signs), and the draft check `kitsigns` judges them against this file.
 Make it again whenever the kit's commit changes.
 
-## 8. Findings on what the kit built
+## 8. Its people on its floors
+
+A kit gives where a thing stands (a stall, a capstan, a table), never where a person stands at it, and a kit
+building whose rooms are elsewhere is a shut shell with ground inside. So every person's spot is set and proven on
+the built mesh, once the cast has its days and before the place is handed on:
+
+1. Set each work stop beside the piece it serves, on floor a body wide that joins the street: the worker's side where
+   that side is open, else the walk in front of it with the piece at their back. A kit piece's own `pos` is inside the
+   piece and is never a stop. Read which side is open from the built mesh, not from the piece's plan: a stall set
+   against a wall has a bay behind its counter that nobody can enter.
+2. Build the place, then `python -m tools.places people_mesh <place>` (`--all` prints every spot): each person's first
+   spot, stops, bed, work spot and patrol points against the walking mesh the place's arrival (`arrival.json`)
+   reaches, through its doors. It names each spot `off` the mesh, `cut off`, with `no way out` of its room, `in a solid`, or
+   `beside a shut island`. Cure every one: `--fix` moves the points written in `people.jsonl`; a stop that is a room
+   alone stands on its door's arrival, so its cure is the room's floor or door (`place-streets`, A room's walking
+   mesh). Where a quest places the
+   same person, its row in `quests.jsonl`, the quest's placement words and the promise row take the same spot.
+3. A shut shell carries no walking mesh: the build drops the mesh inside one (`tools/places/shut_in.py`) and the
+   `navmesh` check fails one that is left. A building that should be entered needs its door or its open side, never
+   mesh left inside its walls.
+4. A quarter built out past the province's walked edge, where the world has no walking mesh, is meshed by the build
+   wherever the kit's solids stand (`build.edge_cells`): a door there that lands off the mesh is a fault of its landing.
+
+The built checks `people` and `navmesh` hold every kit place to both.
+
+## 9. Findings on what the kit built
 
 A check's finding that comes from the kit as it was built (a hatch named in camel case, a hostile band's sentry with
 no bed or patrol, a place with no source of its own) is settled once by a rule in the check that knows the kit's
@@ -333,4 +358,4 @@ place in kit metres, and take in what its hand-over lists by `python -m tools.pl
 ## Tested on
 
 `python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py tools/tests/test_kit_lights.py
-tools/tests/test_kit_ground_walked.py tools/tests/test_kit_economy.py`; then the place's build and `draft check` (`place-check`).
+tools/tests/test_kit_ground_walked.py tools/tests/test_kit_economy.py tools/tests/test_places_people_mesh.py`; then the place's build and `draft check` (`place-check`).

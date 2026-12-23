@@ -971,6 +971,23 @@ def navmesh_rasters(trees: list[Path], now: float = 0) -> list[tuple[Path, str]]
     return out
 
 
+def rm_raster(f: Path) -> bool:
+    """Delete one listed raster, judged again now under its build's own lock (tools/navmesh out_lock): the list is minutes
+    old by its turn, and a place's build runs one navmesh round after another, so a new round may have written it since."""
+    import fcntl
+    d = f.parent.parent
+    with open(d.parent / f".{d.name}.lock", "w") as lk:
+        try:
+            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return False   # a build is in this folder
+        stamp = d / "build.json"
+        if not (f.is_file() and stamp.is_file() and stamp.stat().st_mtime >= f.stat().st_mtime):
+            return False
+        _rm(f)
+        return True
+
+
 def _lanes(main: Path) -> list[dict]:
     try:
         return worktrees(main)
@@ -1162,7 +1179,7 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
         if not dry:
             for p, _ in items:
                 tick()
-                _rm(p)
+                (rm_raster if what == "navmesh input rasters" else _rm)(p)
     gone = [] if dry else empty_dirs(HOME / ".claude/projects") if (HOME / ".claude/projects").is_dir() else []
     for d in gone:
         d.rmdir()

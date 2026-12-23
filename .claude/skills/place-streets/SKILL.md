@@ -49,7 +49,8 @@ a way in seconds, so it is run after placing and before landing.
 - Ground on the walking mesh that nothing links to (no edge link, no door) is left as it is: nobody paths there,
   as nobody does on Skyrim's own unlinked ground. Nothing of the place stands on such ground: the `navmesh` check
   fails a stop, patrol point, marker, furniture or door arrival on it, and the fix is to move that thing onto the
-  linked mesh or give its ground a way on.
+  linked mesh or give its ground a way on. In a kit-built place the ground inside a shut shell carries no mesh at all:
+  the build drops it (`place-kit-intake`, section 8).
 - Entrances stay open like ways: a building's door and a tent's open end keep the ground before them clear for a
   walking width and a pace out (no other building, tent, stack or bedroll there), facing the walk they serve. The
   tool checks door ways; a tent's mouth is looked at, `look <place> at <tent> --eye` from the side it opens.
@@ -245,7 +246,9 @@ mesh.
 
 Every room has one, as every Skyrim interior does: it is how its people, its guards and what hunts the player move.
 A carried room keeps its source's while that still reaches every arrival and every bed, seat and work spot
-(`place-rooms`, Carried rooms); else, and for every room furnished anew or grown from a kit, the build meshes it.
+(`place-rooms`, Carried rooms); else, and for every room furnished anew or grown from a kit, the build meshes it, a
+kit's room on a finer grid than the streets (`tools/navmesh/params.ROOM`), since its halls run between counters and
+stairs and its cellars are low.
 What a hand must keep true for it:
 
 - One island: from each door's arrival to every bed, chair, workbench, container a person uses and quest spot, up

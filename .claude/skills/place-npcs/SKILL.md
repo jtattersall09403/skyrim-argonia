@@ -79,7 +79,9 @@ the kneel) stands beside the worker's piece, a `pos` a metre or two off with a s
 their own, never on it; the life check's rule 41 fails each pair. A
 person whose role the source has no furniture for gets it added beside the place's own (`place-adapt`). Look at
 each spot (`look at <person>`): every stop, and the whole circle a wander stop's radius sweeps, stands on the walking
-mesh over dry ground or a deck; only a trade worked in the water (a fisher at a weir) stands in it.
+mesh over dry ground or a deck; only a trade worked in the water (a fisher at a weir) stands in it. Then prove them all
+on the built place: `python -m tools.places people_mesh <place>` names every spot that is not on the mesh the place's
+arrival reaches, by a body's width, and `--fix` moves those written as points.
 
 The place record's `arrival` note names the two people of the arrival moment, their spot in sight of a way in and
 their hours. Give each of them a work or day stop there for those hours, a few metres apart, so the player who arrives
@@ -249,7 +251,9 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
    service's `sells: "near_self"`), and both posts are their work stops. A scene meets them before or after their
    hours, never between shifts. The keeper may sleep in the shop (Belethor) or come in from home (Arcadia, Angeline).
 4. **The spot they stand on.** On the post's floor where a buyer walks up to them:
-   - on the room's walking mesh, never in a bench, a table or a wall: the game stands a person whose mark is off the
+   - on the walking mesh the arrival reaches, in a room or outdoors, a body clear of any wall, never in a bench, a table
+     or a stall and never at the piece's own origin; behind a counter only where the keeper can walk in there, else in
+     front of it at its end, their back to it (`people_mesh`, above, judges it): the game stands a person whose mark is off the
      mesh on the nearest mesh instead, wherever that is;
    - reached a body wide from the door's arrival: `python -m tools.places reach <place> --from <the arrival> --to
      <spot> --space <room>` says yes with no strip under a body (a carried cave's rock is read by reach, never by eye);

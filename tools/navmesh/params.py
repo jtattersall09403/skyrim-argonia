@@ -34,19 +34,26 @@ OBJECT_AGENT_RADIUS = 16.0  # the erosion in a cell that holds placed collision:
 HOLE_MIN = 0.85  # the least share of placed things taller than an actor that the navmesh is cut round: Skyrim's own
 # hand-made navmesh cuts round 0.97 of its trees whatever the trunk (0.95 at a radius of 8 to 12) and 0.87 of its
 # rocks that top 128; lower things it mostly leaves on the mesh (tools/navmesh/vanilla.py, docs/research/world/nw-02-walk5-navmesh.md)
+# a room made from a kit is meshed finer (recast(room=True)): at the world's voxels a hall between counters and stairs
+# came out as scraps that do not join, with no mesh under the door's arrival (Gideon's Custody House, 7 pieces; one
+# floor from the door up its stair at 8), and a cellar 133 high under its beams lost its floor to the rounding of its
+# head room (Gideon's CoastHold)
+ROOM = {"cs": 8.0,   # the CK's own voxel for placed meshes
+        "ch": 4.0,
+        "agentHeight": 120.0}   # the walking body's own height, 119.5 (places.reach.BODY_HEIGHT)
 PLACED_SOME = 1000  # a build with this many placed references and none fed is a fault
 TOLERANCE_Z = 32.0  # L1: a vertex within this of the ground (two detail errors), or of the water surface
 SEAM_DZ = 64.0  # a cross-cell edge pair links when both its ends are within this height
 ISLAND_REPORT_M2 = 100.0  # L1: every island (a component apart from the main one) larger than this is listed, m^2
 
 
-def recast() -> dict:
-    """The parameters ArgoniaNav reads from grid.json."""
+def recast(room: bool = False) -> dict:
+    """The parameters ArgoniaNav reads from grid.json; `room`: those of a room made from a kit (ROOM)."""
     return {"snapMax": SNAP_MAX, "cs": CELL_SIZE, "ch": CELL_HEIGHT, "maxSlopeDeg": MAX_SLOPE_DEG, "agentHeight": AGENT_HEIGHT,
             "agentRadius": AGENT_RADIUS, "objAgentRadius": OBJECT_AGENT_RADIUS, "agentClimb": AGENT_CLIMB, "edgeMaxLen": EDGE_MAX_LEN,
             "edgeMaxError": EDGE_MAX_ERROR, "detailSampleDist": DETAIL_SAMPLE_DIST,
             "detailSampleMaxError": DETAIL_SAMPLE_MAX_ERROR, "waterMaxDepth": WATER_MAX_DEPTH, "weldZ": WELD_Z,
             "borderSamples": BORDER_SAMPLES, "regionMinSize": REGION_MIN_SIZE,
-            "regionMergeSize": REGION_MERGE_SIZE, "vertsPerPoly": VERTS_PER_POLY}
+            "regionMergeSize": REGION_MERGE_SIZE, "vertsPerPoly": VERTS_PER_POLY, **(ROOM if room else {})}
 SKYRIM_UNDER_16 = 0.0677  # the share of Skyrim's navmesh (Tamriel, every 20th cell, 685,148 samples on a 64-unit grid)
 # lying more than 16 units under its LAND (python -m tools.navmesh.land_gap); ours never more

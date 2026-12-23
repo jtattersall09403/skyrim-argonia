@@ -27,6 +27,7 @@ import argparse
 import base64
 import gzip
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -254,6 +255,14 @@ def versioned(code: str | None) -> bool:
 
 # ---- form ids -------------------------------------------------------------------------------------------------------
 
+def block_holds_edge_navm(n: int) -> bool:
+    """Whether a place's id block would hold the ids kept for the walking mesh of cells past the province's edge
+    (own_edge_cells: the world's number for the cell's navmesh, as ours)."""
+    from tools.navmesh.stitch import NAVM_FIRST
+    first = BLOCK_FIRST + n * BLOCK_SIZE
+    return first < NAVM_FIRST + 0x10000 and first + BLOCK_SIZE > NAVM_FIRST
+
+
 class Ids:
     """Our keys -> form ids, stable for life: newworld/places/<place>/formids.json, the place's block from
     <places>/formid_blocks.json. A key never seen gets the next id of the block; nothing is ever renumbered."""
@@ -262,7 +271,8 @@ class Ids:
         self.blocks_path = places / "formid_blocks.json"
         blocks = json.loads(self.blocks_path.read_text()) if self.blocks_path.exists() else {}
         if place_id not in blocks:
-            blocks[place_id] = max(blocks.values(), default=-1) + 1
+            blocks[place_id] = next(n for n in itertools.count(max(blocks.values(), default=-1) + 1)
+                                    if not block_holds_edge_navm(n))
             atomic_json(self.blocks_path, blocks)
         self.first = BLOCK_FIRST + blocks[place_id] * BLOCK_SIZE
         if self.first + BLOCK_SIZE > 0xFFFFFF:
@@ -338,6 +348,10 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
     paved = walkclear.paving(pdir)
     if paved:   # the ground a kit city's paving lies over, kept bare of grass: a re-cut tile moves it
         h.update(json.dumps(paved).encode())
+    from tools.places import navgroup
+    if navgroup.is_kit(pdir):   # how a kit place's streets and rooms are meshed: no other place's plan follows it
+        from tools import output_versions
+        h.update(output_versions.version("places-kit-mesh").encode())
     return h.hexdigest()
 
 
@@ -1909,7 +1923,8 @@ def recast_refs(rows: list[dict], work: Path, tag: str, ground: bool, ramps: boo
     """Collision of `rows` (refs of one interior) meshed by the same Recast run as the world's (ArgoniaNav, the same
     params): moved into synthetic cells, meshed, moved back and welded. `ground`: a plane just under the lowest
     collision (the floor a room's walls stand on), cut away outside the collision's bounds. `ramps`: each stair
-    walked as a ramp over its treads (stair_ramps). -> (verts, tris)."""
+    walked as a ramp over its treads (stair_ramps), the room meshed on the finer voxel (params.ROOM).
+    -> (verts, tris)."""
     from tools.navmesh import params
     from tools.navmesh.__main__ import NAV_BIN, build_tool as nav_tool
 
@@ -1927,11 +1942,11 @@ def recast_refs(rows: list[dict], work: Path, tag: str, ground: bool, ramps: boo
     # the room's mesh is a function of its collision, the Recast parameters and the mesher: kept by them
     nav_tool()
     kept = tool_cache("interior_navmesh", [hashlib.sha256(np.ascontiguousarray(tris, np.float64).tobytes()).hexdigest(),
-                                           tag, bool(ground), params.recast(), file_sha(Path(NAV_BIN))])
+                                           tag, bool(ground), params.recast(ramps), file_sha(Path(NAV_BIN))])
     if kept.exists():
         got = json.loads(kept.read_text())
         return got["verts"], got["tris"]
-    out = _recast_refs(tris, work, tag, ground)
+    out = _recast_refs(tris, work, tag, ground, ramps)
     tmp = kept.with_suffix(".json.tmp")
     kept.parent.mkdir(parents=True, exist_ok=True)
     tmp.write_text(json.dumps({"verts": out[0], "tris": out[1]}))
@@ -1939,7 +1954,7 @@ def recast_refs(rows: list[dict], work: Path, tag: str, ground: bool, ramps: boo
     return out
 
 
-def _recast_refs(tris, work: Path, tag: str, ground: bool) -> tuple[list, list]:
+def _recast_refs(tris, work: Path, tag: str, ground: bool, room: bool = False) -> tuple[list, list]:
     from tools.navmesh import params, stitch
     from tools.navmesh.__main__ import NAV_BIN, build_tool as nav_tool
     lo, hi = tris.reshape(-1, 3).min(axis=0), tris.reshape(-1, 3).max(axis=0)
@@ -1958,7 +1973,7 @@ def _recast_refs(tris, work: Path, tag: str, ground: bool) -> tuple[list, list]:
     (tris + shift).astype(np.float32).tofile(d / "in" / "objects.f32")
     (d / "in" / "grid.json").write_text(json.dumps({"rows": rows_n, "cols": cols_n, "x0": -mg * 128.0, "ytop": float(ncy * CELL) + mg * 128.0, "step": 128.0,
                                                     "cells": [0, 0, ncx - 1, ncy - 1], "build_id": f"interior:{tag}", "water": -1e9,
-                                                    "params": params.recast(), "objects": len(tris)}, indent=1))
+                                                    "params": params.recast(room), "objects": len(tris)}, indent=1))
     nav_tool()
     r = subprocess.run([str(NAV_BIN), "cells", "--in", str(d / "in"), "--out", str(d)], env=DOTNET_ENV, capture_output=True, text=True)
     if r.returncode:
@@ -2213,18 +2228,22 @@ def room_partition(copy_of: str, refs: list[dict], work: Path) -> dict:
     return {"rooms": {k: {"refs": set(v["refs"]), "mesh": v["mesh"]} for k, v in rooms.items()}}
 
 
-def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path, cleared=(), carry=None, walk=()) -> tuple[list[dict], dict]:
+def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path, cleared=(), carry=None, walk=(),
+                     arrivals=None) -> tuple[list[dict], dict]:
     """tools.navmesh over the window (touched cells + NAV_RING rings) with the place's land and collision, cut
     round everything the world has placed there (its refs shards, as the world's own navmesh is) but the world
     refs the place switches off (`cleared`: their positions); the touched cells and their first ring are ours
     (their seams are re-split at the changed neighbour), the second ring must come out byte-equal to the world's
     own NAVM (the join is then edge for edge). The owner's walking zones outside (`walk`, walk.jsonl rows) are applied
-    after the carried mesh and before the seams are linked (walknav.apply_exterior)."""
+    after the carried mesh and before the seams are linked (walknav.apply_exterior). `arrivals`: a kit place's (or its
+    group's) outside door arrivals, given for a kit place alone: the mesh inside its shut shells is dropped (shut_in)."""
     from tools.navmesh import __main__ as nav, meshes, nvnm, stitch, world
     from tools.navmesh import placed as placed_mod
     land = world.Land.load(WORLD_DIR)
     xs = [c[0] for c in touched]
     ys = [c[1] for c in touched]
+    past = edge_cells(objects, land) if arrivals is not None else set()
+    cells = world.navmesh_cells(land) | past if past else None
     heights = None
     if patched:
         g = land.grid
@@ -2250,7 +2269,7 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
         meshes.PROFILE = "NewWorld"  # the world's placed meshes are found by the new world's mod order
         try:
             res = nav.build(out, box, WORLD_DIR, run_check=False, objects=objects, heights=heights, polylines=polylines, land=land,
-                            refs=WORLD_DIR / "refs", cleared=cleared)
+                            refs=WORLD_DIR / "refs", cleared=cleared, cells=cells)
         finally:
             stitch.STACKED, meshes.PROFILE = was
         pl = res.get("placed") or {}
@@ -2324,7 +2343,39 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
     seam["one_way_unlinked"] = unlink_one_way(mine, kept)
     # a carried cell meets a generated one up to a climb and a detail error apart in height (carrynav.WELD_Z)
     seam["joined_edges"] = join_seams(mine, 48.0 if carry is not None else 32.0)
+    if arrivals is not None:
+        from tools.places import shut_in
+        seam["shut_in"] = shut_in.drop(mine, objects, arrivals)
+        own_edge_cells(mine, past)
     return mine, {"box": list(box), "seam": seam}   # never its timings: the result is kept and made again to compare
+
+
+def edge_cells(objects, land) -> set:
+    """The cells past the province's walked edge (the world makes no walking mesh there) that a kit place's solids
+    stand in: a quarter built out over the border is walked like the rest of its town."""
+    from tools.navmesh import world
+    if objects is None or not len(objects):
+        return set()
+    c = np.floor(np.asarray(objects, float).reshape(-1, 3, 3)[:, :, :2].mean(axis=1) / CELL).astype(int)
+    x0, y0, x1, y1 = land.box
+    return {(int(x), int(y)) for x, y in np.unique(c, axis=0) if x0 < x < x1 and y0 < y < y1} - world.navmesh_cells(land)
+
+
+def own_edge_cells(mine: list[dict], cells: set) -> None:
+    """The navmeshes of `cells` (edge_cells) become records of ours: the world file has none for them to override, so
+    each takes our plugin's index before the number the world would give the cell, and every link into it follows."""
+    from tools.navmesh.stitch import SELF
+    ours = {n["fid"]: raw_fid(NAV_SELF, n["fid"] & 0xFFFFFF) for n in mine
+            if n["space"] == "exterior" and tuple(n["cell"]) in cells and n["fid"] >> 24 == SELF}
+    for n in mine:
+        links = n["nv"].links
+        for j in range(len(links)):
+            to = ours.get(int(links[j]["navm"]))
+            if to is not None:
+                links[j]["navm"] = to
+                n["joined"] = True   # its NVMI names the meshes it links to: made again (finish_navmesh)
+        if n["fid"] in ours:
+            n["fid"], n["nvmi"] = ours[n["fid"]], None
 
 
 def walk_cells(rows: list[dict]) -> set:
@@ -2687,15 +2738,16 @@ def group_navmesh(pid: str, members: list[str], mine_in: dict, places: Path, out
     land_cells = {(math.floor(g[0] / 32), math.floor(g[1] / 32)) for d in parts.values() for g in d["patched"]}
     U = navgroup.union(parts, navgroup.owners(land_cells, members, places))
     gdir = navgroup.store_dir(out, members)
+    arrivals = sorted([float(x) for x in d["at"][:3]] for d in U["doors"])
     args = [sorted(U["touched"]), U["objects"], sorted(U["patched"].items()), U["polylines"], str(out), U["cleared"],
-            U["walk"], file_sha(WORLD_ESM)]
+            U["walk"], file_sha(WORLD_ESM), arrivals]
 
     def make():
         from tools.places import edits
         edits.PEOPLE_LAZY = True
         try:
             return exterior_navmesh(set(U["touched"]), U["objects"], U["patched"], U["polylines"], gdir, U["cleared"],
-                                    None, U["walk"])
+                                    None, U["walk"], arrivals)
         finally:
             edits.PEOPLE_LAZY = False
     ext, info = rowcache.cached(f"build-navmesh/group.{'+'.join(members)}", make, args=args, pickled=True)
@@ -3218,12 +3270,14 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             if INPUTS_ONLY[0]:   # a neighbour's navmesh inputs alone, for its group's mesh (navgroup)
                 return {"inputs": mine_in}
             members = [] if carry is not None else navgroup.group(pid, pdir.parent, NAV_RING)
+            shut = (sorted([float(x) for x in d["at"][:3]] for d in mine_in["doors"])   # a kit place's shells are shut
+                    if carry is None and navgroup.is_kit(pdir) else None)
             def ext_mesh():
                 from tools.places import edits   # the place's people are read only where the mesh asks for them
                 edits.PEOPLE_LAZY = True
                 try:
                     return exterior_navmesh(touched, objects, patched, polylines, out / "navmesh" / pid, cleared_at, carry,
-                                            walk_ext)
+                                            walk_ext, shut)
                 finally:
                     edits.PEOPLE_LAZY = False
             if members:   # one mesh over the group's union, each cell carried by one member (navgroup)
@@ -3235,7 +3289,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
                 ext, nav_info = rowcache.cached(
                     f"build-navmesh/{pid}", ext_mesh,
                     args=[sorted(touched), objects, sorted(patched.items()), polylines, str(out), cleared_at, carry is not None,
-                          ways, walk_ext, file_sha(WORLD_ESM)], pickled=True)
+                          ways, walk_ext, file_sha(WORLD_ESM), *([shut] if shut is not None else [])], pickled=True)
             STEP_TIMES['exterior navmesh'] = round(time.time() - t0, 1)
             nav_info["collision"] = tally
             notes += [f"walking zone: {w}" for w in (nav_info.get("seam", {}).get("walk") or {}).get("refused", [])]

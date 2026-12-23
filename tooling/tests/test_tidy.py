@@ -466,6 +466,22 @@ def test_navmesh_rasters_go_once_their_build_ended(tmp_path):
     assert new not in [p for p, _ in tidy.navmesh_rasters([tmp_path])]
 
 
+def test_a_raster_a_new_round_wrote_since_the_listing_stays(tmp_path):
+    import fcntl
+    f = tmp_path / "navmesh/group/in/height.f32"
+    write(f, "x")
+    _age(f, 2)
+    write(f.parent.parent / "build.json", "{}")
+    _age(f.parent.parent / "build.json", 1)
+    with open(tmp_path / "navmesh/.group.lock", "w") as lk:   # a build is in the folder
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        assert not tidy.rm_raster(f) and f.exists()
+    write(f, "y")                                             # the next round's, newer than the last build.json
+    assert not tidy.rm_raster(f) and f.exists()
+    _age(f, 2)
+    assert tidy.rm_raster(f) and not f.exists()
+
+
 def test_pack_cut_keeps_what_anything_names(tmp_path):
     import pack_cut
     mods = tmp_path / "mods"
