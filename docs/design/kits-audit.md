@@ -314,7 +314,7 @@ Each is held to the bar of section 2 when its maker writes its brief; the counts
 | 8 Drowned Xanmeer | about 78 | 4 | 3 | it is all inside | 8 |
 | 9 Kothringi Deep | about 76 | 4 | 3 | it is all inside | 8 |
 | 10 Imperial Workings | about 78 | 4 | 3 | it is all inside | 20 |
-| 11 Wild Deep | about 108 | 6 | 3 | it is all inside | 23 |
+| 11 Wild Deep | about 108 | 6 | 3 | it is all inside | 25 |
 | 12 Spore Tree | about 58 | 4 | 2 | 8 | 1 |
 | 13 Woven reed | about 70 | 4 | 3 | one for each curve | 28 |
 | 14 Canopy and hung rooms | about 70 | 4 | 2 | each hung room | 13 |

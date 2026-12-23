@@ -35,7 +35,9 @@ to 8 run far enough to grade one).
    first, the mass before the words, until `python3 -m tools.newworld.place_designs check` is clean
    (`docs/design/province-silhouettes.md`, section 7). When the kit has laid the place out, compare it with its design:
    `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`. The inside is as
-   much its own as the outside. Then what the kit makes, and the role and gives it must serve (`place-design`).
+   much its own as the outside: the design's `inside` says what kind of room it is and the one thing that sets it apart,
+   and its rooms are laid out now, when the place is built. Then what the kit makes, and the role and gives it must serve
+   (`place-design`).
    Everything promised is something the kit can build.
 5. Write the choice and its reason in the place's design (`newworld/places/<place>/design.md`, first section): custom
    from which kits and what is made new for it, or the owner's words allowing a source, with the best candidate's

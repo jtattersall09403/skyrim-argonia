@@ -9,7 +9,9 @@ our new kit-based approach".
 This page says what makes a place recognisable, what each people builds, what a settlement in the water can be, how the
 difference between places is measured, and which kits the designs need. The design of each place is one row of
 [place_designs.jsonl](../../newworld/sources/styles/place_designs.jsonl), and nothing about how a place is built is
-written anywhere else: the database takes its building style, its "look" and its "built from" from that row.
+written anywhere else: the database takes its building style, its "look" and its "built from" from that row. The row's `inside` says
+what kind of room the place is remembered by and the one thing that sets it apart; its rooms are laid out when the place
+is built.
 
 ## 1. The rule
 
@@ -162,7 +164,7 @@ kits`.
 | Living root | Root and Sap | 13 | root arches and buttresses out of doors, beside its tunnels |
 | Black Velothi stone | Velothi stone (new) | 12 | twelve ruins of twelve plans, each with halls of its own |
 | White Ayleid stone | Ayleid white stone (new) | 9 | an amphitheatre, a sunken court, broken colonnades, joined to the pieces we have |
-| Under the ground and the sea | Drowned Xanmeer 8, Kothringi Deep 8, Imperial Workings 20, Wild Deep 23, Spore Tree 1 | 60 | as planned; the Fire-Vein set for Percar Scar and Ashfall Cut |
+| Under the ground and the sea | Drowned Xanmeer 8, Kothringi Deep 8, Imperial Workings 20, Wild Deep 25, Spore Tree 1 | 62 | as planned; the Fire-Vein set for Percar Scar and Ashfall Cut |
 
 Nenria and Urvyn Farm are custom built or made from a source place, decided when each is reached. A place counts once for each kit it uses.
 

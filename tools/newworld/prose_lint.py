@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RESEARCH = "newworld/sources/research"
 DESIGNS = "newworld/sources/styles/place_designs.jsonl"
-DESIGN_FIELDS = ("tradition", "silhouette", "form", "landmark", "environment", "reason", "offers", "role", "story_needs", "builds")
+DESIGN_FIELDS = ("tradition", "silhouette", "form", "landmark", "environment", "reason", "offers", "role", "story_needs", "builds", "inside")
 LINT = ROOT / ".claude/skills/dialogue-write/lint.py"
 
 

@@ -59,3 +59,9 @@ def test_a_built_place_is_compared_with_its_design(tmp_path, up):
     assert pd.built(ds, where, "a", box(6, 30), up, 1.0)[1] == []
     assert pd.built(ds, where, "a", box(40, 6), up, 1.0)[1]
     assert outlines.floating("b0,6,30") == 0
+
+
+def test_a_kit_place_says_what_its_inside_is():
+    d = design("a", "d0,20,9", method="kit", kit="k")
+    assert any("inside is empty" in e for e in pd.check([d], at("a"), {"k"}))
+    assert not any("inside" in e for e in pd.check([d | {"inside": "The hall. A boat hangs in it."}], at("a"), {"k"}))
