@@ -44,7 +44,7 @@ startWhen:
   - '='
   - 90
 start: 0
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from main-plot.md §5 quest 7. Kept: the wreck off Ysan''s jetty past slaughterfish, air in the hull, the
   drowned crew in the hold and the captain beside his strongbox, the ways through (fight for the captain''s key, or steal
   past and pick the Adept lock), the Kothringi keystone on a chain, Nesh-Deeka sending the player to the Chime-Keepers of
@@ -117,7 +117,7 @@ truth:
     earlier voyages that her captain slept with his strongbox's key round his neck. He never came home from this one, and each
     father has told his son so.
 - id: t4
-  when: a few years ago
+  when: last year
   who:
   - npc.mn07.ysan-diver
   where: the wreck
@@ -728,7 +728,7 @@ stages:
     - - {by: rootworm, to: tsonac, fare: 25}
       - {by: foot, to: thorn, way: road, heading: east}
       - {by: foot, to: ysan, way: road, heading: south, past: ["place:mine-28-m65", "place:outpost-29-m66", "sign:42"]}
-  journalText: "The boatman on Thorn's quay is dead, so I will have to find the Pale Harvest without him. She lies off Ysan, a stone-cutters' landing on the coast south of Thorn. A raft leaves for Thorn from the quay at Tsonac, just below the stone ring where the rootworm comes up. From Thorn I should go south to Ysan and look for the wreck."
+  journalText: "The boatman on Thorn's quay is dead, so I will have to find the Pale Harvest without him. She lies off Ysan, a stone-cutters' landing on the coast south of Thorn. I should leave Thorn by the southern gate and look for the signpost to Ysan."
   objectives:
   - id: ysan-alone
     text: text.objective.mn07.ysan-alone
@@ -828,8 +828,8 @@ stages:
   place: shipwreck-33-m67
   journal: text.journal.mn07.40
   journalText: "I have come to the stone jetty at Ysan. The Pale Harvest lies under the water a short swim to the east. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked."
-  directions: 'From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part
-    of it is recorded as standing above the surface.'
+  directions: 'From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull
+    leaning on grey silt.'
   objectives:
   - id: box
     text: text.objective.mn07.box
@@ -1035,7 +1035,7 @@ topics:
   stages:
   - 0
   essential: true
-  intent: 'Nesh-Deeka, in the Runners'' Room, once the setting has been read (MN06 at 90). Tells: the Pale Harvest sank off Ysan, a stone-cutters'' landing on the coast south of Thorn, the walled city on the north-east coast. The Unbound drain the trees to reach the Eye of Argonia at the Root, so the player should be first to whatever the ship can tell them about it. The dealer may have shipped something better than silver, and a captain locks the best of a cargo in his own strongbox: open it and bring her what is inside. Nesh-Deeka has never been to Ysan, so ask the boatman on Thorn''s quay how to reach the wreck. Ride Cheeval-Xu''s rootworm for twenty-five gold to Tsonac, the stone-cutters'' city in the jungle to the north-east. The worm comes up in a ring of stone just above the quay, where a raft takes passengers down to Thorn for fifteen gold. The road costs nothing: from the watch arch at Tsonac go east past Thornway Watch and Cutbank Camp and take the right-hand way at the fork, to the fort with the toll bar outside Thorn. The quay is on the far side of the city, over a bridge. Come home the same way. Checks: nothing. Does: sets stage 10.'
+  intent: 'Nesh-Deeka, in the Runners'' Room, once the setting has been read (MN06 at 90). Tells: the Pale Harvest sank off Ysan, a stone-cutters'' landing on the coast south of Thorn, the walled city on the north-east coast. The Unbound drain the trees to reach the Eye of Argonia at the Root, so the player should be first to whatever the ship can tell them about it. The dealer may have shipped something better than silver, and a captain locks the best of a cargo in his own strongbox: open it and bring her what is inside. Nesh-Deeka has never been to Ysan, so ask the boatman on Thorn''s quay how to reach the wreck. Ride Cheeval-Xu''s rootworm for twenty-five gold to Tsonac, the stone-cutters'' city in the jungle to the north-east. The worm comes up in a ring of stone just above the quay, where a raft takes passengers down to Thorn for fifteen gold. Or go on foot from the watch arch at Tsonac, east past Thornway Watch and Cutbank Camp and take the right-hand way at the fork, to the fort with the toll bar outside Thorn. The quay is on the far side of the city, over a bridge. Come home the same way. Checks: nothing. Does: sets stage 10.'
   uses:
   - fact.mn07.off-ysan
   - fact.mn07.strongbox
@@ -1125,7 +1125,7 @@ topics:
   essential: false
   intent: 'Meesh-Ralai. Tells: a rich walled city that lives on its saltrice. The player will know it from the water by the two winged
     towers on the palace and by the blue domes beside them. Dark Elves of House Dres once ruled there and worked Argonian slaves in the
-    fields; the slaves'' grandchildren''s children own many of those fields now. Watch your purse, for the guards are paid not to. Does:
+    fields; the slaves'' descendants own many of those fields now. Watch your purse, for the guards are paid not to. Does:
     nothing.'
   new: true
 - id: topic.mn07-raft-who
@@ -1239,7 +1239,7 @@ topics:
   person: npc.mn07.ysan-diver
   stages: [40]
   essential: false
-  intent: 'Tsatva-Ru. Tells: she and some divers from Arorha emptied the cabins on the deck years ago, and an old silver setting went to Gideon from there. The air behind the door is bad but good enough to breathe. The feet were a good many, so she shut the door again and swam home. The captain''s strongbox must still be in there, for nobody has brought it up. Does: nothing.'
+  intent: 'Tsatva-Ru. Tells: she and some divers from Arorha emptied the cabins on the deck last year and sold an old silver setting to Gideon. The air behind the door is bad but good enough to breathe. The feet were a good many, so she shut the door again and swam home. The captain''s strongbox must still be in there, for nobody has brought it up. Does: nothing.'
   uses:
   - fact.mn07.air
   - fact.mn07.crew
@@ -1434,3 +1434,13 @@ review:
     ids: [stages.10, stages.25, topic.mn07-raft-dead]
     finding: A boatman killed before the quest was not caught.
     answer: 'fixed: the raft-master says that he is dead and sets stage 25. A walker who never meets her reads at stage 20 that Ysan is to the south'
+  - id: R11
+    severity: blocking
+    ids: [topic.mn07-way]
+    finding: The road was called free, and two posts on it take tolls.
+    answer: 'fixed: the claim is cut'
+  - id: R12
+    severity: high
+    ids: [stages.25, topic.mn07-raft-thorn, topic.mn07-dived, stages.40]
+    finding: The entry for a dead boatman left out the gate and the signpost; three small facts were off.
+    answer: 'fixed: the entry gives both; the slaves'' descendants, last year''s dive, and no claim that the hull shows from the jetty'

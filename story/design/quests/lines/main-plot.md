@@ -327,8 +327,8 @@ From far off the player sees:
   climb to a lone watch arch.
 - Thorn: a long pale wall with two winged towers above the palace, and three blue domes and a gold one beside them.
 - Ysan: a pale stone jetty below a smoking white lime kiln.
-- The wreck: a dark hull leaning on grey silt, seen through the water from the end of the jetty. Nothing of it is recorded
-  above the surface.
+- The wreck: nothing of it is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning
+  on grey silt.
 
 **8. The Drowned Street** (Toklea, a Chime-Keepers town in the Tulmek Washes; Zul-Etha, a drowned village). The
 Chime-Keepers' elder, Hums-the-Long-Note, knows the keystone and names her price. Her family's grave-stake (King of

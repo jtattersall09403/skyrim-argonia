@@ -19,7 +19,7 @@ each point is checked again when the city is taken in. The people come from the 
 4. Faldren Othril, the boatman, sits by the ferry bench there. **The first build ends when the player reaches him.**
 5. Later: over the bridge, through the city, out of the southern gate and down the road to Ysan's jetty, then the swim to the wreck.
 
-A player who will not pay for the raft walks from Tsonac's watch arch by Thornway Watch, Cutbank Camp and Fort Thornmoth.
+A player who will not pay for the raft walks, past two posts that take tolls, from Tsonac's watch arch by Thornway Watch, Cutbank Camp and Fort Thornmoth.
 
 ## What each place looks like from far off
 
@@ -27,7 +27,7 @@ A player who will not pay for the raft walks from Tsonac's watch arch by Thornwa
   lone watch arch.
 - **Thorn:** a long pale wall with two winged towers above the palace, and three blue domes and a gold one beside them.
 - **Ysan:** a pale stone jetty below a smoking white lime kiln.
-- **The wreck:** a dark hull leaning on grey silt, seen through the water from the end of the jetty.
+- **The wreck:** nothing of it is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 
 ## What Tsonac must hold
 

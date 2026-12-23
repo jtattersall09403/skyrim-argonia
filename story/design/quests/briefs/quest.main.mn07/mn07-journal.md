@@ -16,7 +16,7 @@ with a full stop and no "I" or "you", naming its target.
 - The player knows: the Hist, the Toh-Reel-Ka, the Xeech-Leel, the Unbound, the Eye of Argonia, the Root, Voh-Vastei, Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer, the rootworm and Cheeval-Xu, the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard, fact.mn07.off-ysan, fact.mn07.strongbox
 
 ## Stage 25 (`text.journal.mn07.25`)
-- Draft: The boatman on Thorn's quay is dead, so I will have to find the Pale Harvest without him. She lies off Ysan, a stone-cutters' landing on the coast south of Thorn. A raft leaves for Thorn from the quay at Tsonac, just below the stone ring where the rootworm comes up. From Thorn I should go south to Ysan and look for the wreck.
+- Draft: The boatman on Thorn's quay is dead, so I will have to find the Pale Harvest without him. She lies off Ysan, a stone-cutters' landing on the coast south of Thorn. I should leave Thorn by the southern gate and look for the signpost to Ysan.
 - The player knows: the Hist, the Toh-Reel-Ka, the Xeech-Leel, the Unbound, the Eye of Argonia, the Root, Voh-Vastei, Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer, the rootworm and Cheeval-Xu, the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard, fact.mn07.off-ysan, fact.mn07.strongbox
 
 ## Stage 30 (`text.journal.mn07.30`)
@@ -26,7 +26,7 @@ with a full stop and no "I" or "you", naming its target.
 
 ## Stage 40 (`text.journal.mn07.40`)
 - Draft: I have come to the stone jetty at Ysan. The Pale Harvest lies under the water a short swim to the east. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked.
-- Directions: From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions: From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - The player knows: the Hist, the Toh-Reel-Ka, the Xeech-Leel, the Unbound, the Eye of Argonia, the Root, Voh-Vastei, Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer, the rootworm and Cheeval-Xu, the Pale Harvest, a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard, fact.mn07.off-ysan, fact.mn07.strongbox, fact.mn07.crew, fact.mn07.air, fact.mn07.key, fact.mn07.mate, fact.mn07.ysan-road
 
 ## Stage 50 (`text.journal.mn07.50`)

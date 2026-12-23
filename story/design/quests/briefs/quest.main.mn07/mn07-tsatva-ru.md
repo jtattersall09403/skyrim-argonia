@@ -45,7 +45,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Restoration: turn-the-dead (the drowned crew)
   - Sneak: sneak-past (the drowned crew)
   - Lockpicking: pick-a-lock (the strongbox)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Tsatva-Ru's knowledge at stage 40:
   - `fact.mn07.air`: knows
   - `fact.mn07.crew`: suspects
@@ -70,7 +70,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn07.ysan-road`: The road to Ysan leaves Thorn by the southern gate, crosses the saltrice fields, passes Coldbrine Mine and Marshgate Watch, and forks at a signpost with an arm for Ysan.
 
 ### What did you find when you dived to the wreck? (`topic.mn07-dived`; stages [40]; not essential)
-- Intent: Tsatva-Ru. Tells: she and some divers from Arorha emptied the cabins on the deck years ago, and an old silver setting went to Gideon from there. The air behind the door is bad but good enough to breathe. The feet were a good many, so she shut the door again and swam home. The captain's strongbox must still be in there, for nobody has brought it up. Does: nothing.
+- Intent: Tsatva-Ru. Tells: she and some divers from Arorha emptied the cabins on the deck last year and sold an old silver setting to Gideon. The air behind the door is bad but good enough to breathe. The feet were a good many, so she shut the door again and swam home. The captain's strongbox must still be in there, for nobody has brought it up. Does: nothing.
 - May state:
   - `fact.mn07.air`: There is air in the wreck's hold, behind the door in her hull.
   - `fact.mn07.crew`: The drowned crew and captain walk the hold and attack whoever they see.
@@ -80,7 +80,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Restoration: turn-the-dead (the drowned crew)
   - Sneak: sneak-past (the drowned crew)
   - Lockpicking: pick-a-lock (the strongbox)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Tsatva-Ru's knowledge at stage 40:
   - `fact.mn07.air`: knows
   - `fact.mn07.crew`: suspects
@@ -113,7 +113,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Restoration: turn-the-dead (the drowned crew)
   - Sneak: sneak-past (the drowned crew)
   - Lockpicking: pick-a-lock (the strongbox)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Tsatva-Ru's knowledge at stage 40:
   - `fact.mn07.air`: knows
   - `fact.mn07.crew`: suspects
@@ -146,7 +146,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Restoration: turn-the-dead (the drowned crew)
   - Sneak: sneak-past (the drowned crew)
   - Lockpicking: pick-a-lock (the strongbox)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: the wreck is a dark hull leaning on grey silt, seen through the water from the end of the jetty. No part of it is recorded as standing above the surface.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning on grey silt.
 - Tsatva-Ru's knowledge at stage 40:
   - `fact.mn07.air`: knows
   - `fact.mn07.crew`: suspects
