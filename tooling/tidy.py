@@ -1003,8 +1003,102 @@ def git_housekeeping(main: Path, dry: bool, log) -> None:
     log(f"git gc --prune=2.weeks.ago: {'done' if r.returncode == 0 else 'failed: ' + r.stderr.strip()[:200]} ({loose} loose objects before)")
 
 
+def unnamed_sets(state: Path, now: float, days: float = 1) -> list[tuple[Path, str]]:
+    """The sets of game files (<state>/seals/<key>) no mark names: not the one the play machine holds, the last checked
+    nor the ready one (infra/gpu-box/deploy_keys.sh seal_named), and a day old, so never one a run is making. None go
+    while no mark's own set is on the disk: the newest would be all there is."""
+    named = set()
+    for f in ("play-machine", "copyable", "ready"):
+        try:
+            named.add(json.loads((state / f"{f}.json").read_text()).get("build"))
+        except (OSError, ValueError):
+            pass
+    sets = [d for d in sorted((state / "seals").glob("*")) if d.is_dir() and not d.is_symlink()]
+    if not any(d.name in named for d in sets):
+        return []
+    return [(d, "a set of game files no mark names") for d in sets if d.name not in named and now - d.stat().st_mtime > days * DAY]
+
+
+def unread_place_caches(main: Path, now: float, days: float) -> list[tuple[Path, str]]:
+    """What the place tools make again on need from the mods and the place files, each kept under a key of its inputs, and
+    neither read nor written for `days`: pieces' surfaces (shapes, an older version's among them), drawn meshes and
+    textures, the measured hulls, sights and collisions; and the C# tool's builds of sources no tree has had since."""
+    p = main / "out/places"
+    dirs = [p / "shapes", p / "assets/mesh", p / "assets/tex", *(p / "cache" / d for d in ("carry", "collision", "hulls", "interior_navmesh", "sight"))]
+    out = [(Path(r) / f, "a place tool's cached piece nothing reads (made again on need)")
+           for d in dirs if d.is_dir() and not d.is_symlink() for r, _, fs in os.walk(d) for f in fs
+           if now - _last_use(Path(r) / f) > days * DAY]
+    bins = HOME / ".argonia/plugin-bin"
+    return out + [(d, "a build of the C# tool from sources nothing has now") for d in sorted(bins.glob("src-*"))
+                  if d.is_dir() and now - d.stat().st_mtime > days * DAY]
+
+
+def in_bucket(p: Path) -> bool:
+    """The bucket's mods/ holds an archive of this name and size."""
+    r = subprocess.run(["aws", "s3api", "head-object", "--bucket", "argonia-private-050977237313", "--key", f"mods/{p.name}",
+                        "--query", "ContentLength", "--output", "text"], capture_output=True, text=True)
+    return r.returncode == 0 and r.stdout.strip() == str(p.stat().st_size)
+
+
+def old_archives(mods: Path, listed: set[str], now: float, held=in_bucket) -> list[tuple[Path, str]]:
+    """In the mod archives' folder: a download cut off over a day ago, and an earlier pack of ours no manifest row names
+    that the bucket holds at the same size (`stack.py evict` sees only the archives rows name)."""
+    out = []
+    for f in sorted(mods.iterdir()) if mods.is_dir() else ():
+        if f.name.endswith(".part") and now - f.stat().st_mtime > DAY:
+            out.append((f, "a mod download cut off over a day ago"))
+        elif f.name.startswith("built-") and f.suffix == ".tar" and f.name not in listed and now - f.stat().st_mtime > DAY and held(f):
+            out.append((f, "an earlier pack of ours, in the bucket"))
+    return out
+
+
+def evict_archives(main: Path, dry: bool, log) -> int:
+    freed, verb = 0, "would delete" if dry else "deleted"
+    # cached mod archives the bucket's mods/ holds: stack.py evict checks each against the manifest's hash, uploads
+    # what the bucket lacks, then deletes the local copy; a restage fetches it back. Archives no manifest row names
+    # stay. Only once they are worth it (EVICT_GB) or the disk is under its floor: a small cache saves refetching.
+    mods, stack = HOME / ".argonia/mods", main / "infra/gpu-box/stack.py"
+    py = HOME / ".argonia/venv/bin/python"
+    if mods.is_dir() and stack.exists() and py.exists():
+        r = subprocess.run([str(py), "-c", "import sys,json; sys.path.insert(0, sys.argv[1]); import stack; "
+                            "print(sum(stack.archive_path(m).stat().st_size for m in stack.manifest()['mods'] "
+                            "if stack.archive_path(m).exists()))", str(stack.parent)], capture_output=True, text=True)
+        n = int(r.stdout.strip() or 0) if r.returncode == 0 else 0
+        if n > EVICT_GB * 2**30 or (n and free_gb() < FLOOR_GB):
+            freed += n
+            log(f"{verb} {n / 2**30:.1f} GB of cached mod archives the bucket's mods/ holds (stack.py evict; a restage fetches them back)")
+            if not dry:
+                subprocess.run([str(py), str(stack), "evict"], capture_output=True, text=True)
+    return freed
+
+
+def big_first(main: Path, dry: bool, log) -> int:
+    """The large and quick ones, before the slow scans: a pass that stops at its budget has done these (2026-12-23: 4 GB
+    of them stood at 8 GB free while every pass spent its 90 s on temp folders)."""
+    now, freed, verb = time.time(), 0, "would delete" if dry else "deleted"
+    try:
+        rows = json.loads((main / "mods/dependencies.json").read_text())["mods"]
+        listed = {m.get("archive") or "" for m in rows if not m.get("sha256")}      # (stack.py archive_path: a pack of ours
+        listed |= {f"{Path(m.get('archive') or '').stem}-{m['sha256'][:12]}.tar" for m in rows if m.get("sha256")}   # by its hash)
+        old = old_archives(HOME / ".argonia/mods", listed, now)
+    except (OSError, ValueError, KeyError):
+        old = []
+    by: dict[str, list[Path]] = {}
+    for p, what in (*unnamed_sets(HOME / ".argonia/state", now), *old,
+                    *unused_keyed(HOME / ".argonia/state/bundle-parsed", now, JOB_DAYS, "a parsed source bundle nothing reads (parsed again on need)"),
+                    *(unread_place_caches(main, now, JOB_DAYS) if free_gb() < FLOOR_GB else ())):
+        by.setdefault(what, []).append(p)
+    for what, ps in by.items():
+        n = sum(_size(p) for p in ps)
+        freed += n
+        log(f"{verb} {len(ps)} ({what}; {n / 2**20:.0f} MB; first {ps[0]})")
+        for p in ps if not dry else ():
+            _rm(p)
+    return freed + evict_archives(main, dry, log)
+
+
 def tidy_disk(main: Path, dry: bool, log) -> int:
-    now, freed = time.time(), 0
+    now, freed = time.time(), big_first(main, dry, log)
     verb = "would delete" if dry else "deleted"
     try:   # look daemons of checkouts that are gone (tools/places/look/daemon.py reap)
         import sys
@@ -1076,21 +1170,6 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
     git_housekeeping(main, dry, log)
     if HOME == Path(os.path.expanduser("~")):   # the real machine, never a test's home
         system_caches(dry, log)
-    # cached mod archives the bucket's mods/ holds: stack.py evict checks each against the manifest's hash, uploads
-    # what the bucket lacks, then deletes the local copy; a restage fetches it back. Archives no manifest row names
-    # stay. Only once they are worth it (EVICT_GB) or the disk is under its floor: a small cache saves refetching.
-    mods, stack = HOME / ".argonia/mods", main / "infra/gpu-box/stack.py"
-    py = HOME / ".argonia/venv/bin/python"
-    if mods.is_dir() and stack.exists() and py.exists():
-        r = subprocess.run([str(py), "-c", "import sys,json; sys.path.insert(0, sys.argv[1]); import stack; "
-                            "print(sum(stack.archive_path(m).stat().st_size for m in stack.manifest()['mods'] "
-                            "if stack.archive_path(m).exists()))", str(stack.parent)], capture_output=True, text=True)
-        n = int(r.stdout.strip() or 0) if r.returncode == 0 else 0
-        if n > EVICT_GB * 2**30 or (n and free_gb() < FLOOR_GB):
-            freed += n
-            log(f"{verb} {n / 2**30:.1f} GB of cached mod archives the bucket's mods/ holds (stack.py evict; a restage fetches them back)")
-            if not dry:
-                subprocess.run([str(py), str(stack), "evict"], capture_output=True, text=True)
     return freed
 
 

@@ -797,3 +797,41 @@ def test_a_kit_pieces_older_builds_leave_the_decoded_cache(tmp_path):
         write(c / f"{name}.npz", "x")
         os.utime(c / f"{name}.npz", (now - h * 3600,) * 2)
     assert sorted(p.stem for p, _ in tidy.superseded(c, now, 2, "w")) == ["A_lod_0-111", "A_lod_0-222"]
+
+
+def test_sets_no_mark_names_and_earlier_packs_go(tmp_path):
+    import os
+    st, now = tmp_path / "state", time.time()
+    for k in ("held", "old", "making"):
+        write(st / "seals" / k / "manifest.json", "{}")
+        if k != "making":
+            os.utime(st / "seals" / k, (now - 3 * 86400,) * 2)
+    assert tidy.unnamed_sets(st, now) == []                        # no mark's set on the disk: nothing goes
+    write(st / "play-machine.json", '{"build": "held"}')
+    assert [d.name for d, _ in tidy.unnamed_sets(st, now)] == ["old"]
+    mods = tmp_path / "mods"
+    for n in ("built-a-111.tar", "built-a-222.tar", "built-b.tar", "x.7z.part", "x.7z"):
+        write(mods / n, "x")
+        os.utime(mods / n, (now - 3 * 86400,) * 2)
+    got = [p.name for p, _ in tidy.old_archives(mods, {"built-a-222.tar"}, now, held=lambda p: p.name != "built-b.tar")]
+    assert got == ["built-a-111.tar", "x.7z.part"]
+
+
+def test_the_large_quick_ones_go_before_the_slow_scans():
+    with open(tidy.__file__, encoding="utf-8") as f:
+        s = f.read()
+    b = s[s.index("def tidy_disk("):]
+    assert b.index("big_first(") < b.index("stale_scratch(")
+
+
+def test_a_place_tools_unread_pieces_go(tmp_path, monkeypatch):
+    import os
+    monkeypatch.setattr(tidy, "HOME", tmp_path / "home")
+    now, p = time.time(), tmp_path / "out/places"
+    for rel, d in (("shapes/v5/a.npz", 5), ("shapes/v6/b.npz", 0), ("assets/mesh/00/c.glb", 5), ("assets/reports/r.json", 5),
+                   ("cache/hulls/k/d.json", 5), ("cache/yaml/e.json", 5)):
+        write(p / rel, "x")
+        os.utime(p / rel, (now - d * 86400,) * 2)
+    write(tmp_path / "home/.argonia/plugin-bin/src-old/x.dll", "x")
+    os.utime(tmp_path / "home/.argonia/plugin-bin/src-old", (now - 5 * 86400,) * 2)
+    assert sorted(f.name for f, _ in tidy.unread_place_caches(tmp_path, now, 2)) == ["a.npz", "c.glb", "d.json", "src-old"]

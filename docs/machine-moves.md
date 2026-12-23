@@ -104,7 +104,10 @@ is never touched), tool scratch under `/tmp` untouched for two days, a session's
 has ended (no process of it runs, its transcript has not been written for three days) and nothing in the folder
 changed for two days, and the cached mod archives the
 bucket's `mods/` holds once they pass 1 GB or the disk is under its floor (`stack.py evict` checks each against the
-manifest's hash first; `stack.py fetch` takes it back in minutes). Also: subagent transcripts
+manifest's hash first; `stack.py fetch` takes it back in minutes). Before the slow scans, every pass deletes the large
+and quick ones (`big_first`): sets of game files no mark names, downloads cut off, earlier packs of ours the bucket
+holds, parsed source bundles unread for two days and, under the floor, the place tools' cached pieces and the C# tool's
+builds unread for two days (11.8 GB on 2026-12-23). Also: subagent transcripts
 (`~/.claude/projects/<project>/<session>/subagents/`) unwritten for 7 days, of a session that has ended by the
 same test (top-level session transcripts are never touched); VS Code CLI servers (`~/.vscode/cli/servers/Stable-*`)
 but the newest and any a running process uses; Claude CLI versions (`~/.local/share/claude/versions`) but the one
