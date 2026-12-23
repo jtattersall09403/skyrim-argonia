@@ -12,7 +12,10 @@ talk.work	Smokes-the-Eel has the other stall in the court. He smokes his fish be
 talk.place	To my people the Hist, the great trees of the marsh, are sacred. In a garden in Gideon grows a young one, raised from a cutting. People all over the city are quarrelling about it.
 talk.place	Only at my stall do I feel the quarrel. Heem-Tolu at the rootworm stop and Ree-Sheeh on her herb boat know what it is about.
 talk.place	The boatmen argue about it in the fish court. So do the council's men, who collect the toll. I do not care who wins. I want the shouting at my stall to stop.
-talk.directions	Leyawiin folk reach us by the Blackwood Road. They cross the East Bridge to the Coach Gate, on the east edge of the city. To leave by road, go back out the way they came.
-talk.directions	If you want a cart, go to the Coach Gate and walk west from it, inside the wall. Ma'zahra waits there with her carts.
-talk.directions	For a boat, go to the quay. Seeks-Kesh works at the root of the second pier, by the Soulrest coaster, and pilots boats.
-talk.directions	For the rootworm, start at the Coach Gate and go south-west. Heem-Tolu tends the stop there. A rootworm swallows its riders whole and carries them through the Hist roots to another stop.
+talk.directions	Leyawiin folk reach us by the Blackwood Road. They cross the East Bridge to the Coach Gate, on the east edge of the city. To reach that gate from my stall, walk east past Ovinius Calo's stall and the Arena Forge, both on your right. Then go straight on.
+talk.directions	If you want a cart, walk toward the Coach Gate in the same way, but stop before you go through it. Ma'zahra waits with her carts just inside the wall.
+talk.directions	Seeks-Kesh pilots boats from the quay. For the rootworm, see Heem-Tolu in the Hist garden. Ask me about either of them if you need to find the way.
+talk.name:gideon.QYAS53JGQG7SHYKSVRMXE96744	Seeks-Kesh is the pilot who takes boats through the channels. By day he is on the quay, where the second pier begins, beside the Soulrest coaster.
+talk.name:gideon.QYAS53JGQG7SHYKSVRMXE96744	Go north-west from my stall, past the Eel Dealer's House. At the quay, turn north. The salt barge on your left there is called the Salt Lighter's Hold. He is a little way past it.
+talk.name:gideon.G1C2JF83N7X3MP6Z37EJJQH84N	Heem-Tolu works in the Hist garden until eight in the evening. She sees riders onto the rootworm, a great worm that swallows them whole and carries them through the Hist roots to another stop.
+talk.name:gideon.G1C2JF83N7X3MP6Z37EJJQH84N	Walk east from my stall until you are past the Arena Forge. Then turn right and go out through the Causeway Gate in the south wall. The stop is a short way south-east of the gate.

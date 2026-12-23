@@ -8,7 +8,7 @@ talk.place	Gideon's people worship Dibella, a devotion taken from the Kothringi,
 talk.directions	The arena, the temple and the baths all stand on Blackwood Way, the long street from the Coach Gate to the harbour quay.
 talk.directions	The council sits in the Governor's Mansion on the hill, with the courthouse and the Hall of Records beside it.
 talk.directions	For Leyawiin, leave by the Coach Gate in the east wall and cross the East Bridge to the Blackwood Road.
-talk.directions	The Causeway Gate in the south wall leads to the Hist garden, where the rootworm stop stands on red clay.
+talk.directions	The Causeway Gate in the south wall leads to the Hist garden. The rootworm, a giant worm that people travel in, stops there on red clay.
 talk.directions	For Giovesse and its castle ruin, leave by the Castle Gate in the north wall and follow Castle Road.
 talk.directions	The Market Gate and the Water Gate in the west wall open onto the quay, with the boatman and the customs table.
 talk.directions	Across the harbour lies the water district, nine reed lodges on piles.
@@ -16,11 +16,11 @@ talk.services	Junia Seeleesh runs the Blackwood Baths inn on Blackwood Way, with
 talk.services	On that street Titus Faenius sells Leyawiin's goods and red-clay pots at Blackwood Way Provisions.
 talk.services	Gaxeel Ironhand sells arms and armour at the Arena Forge by the arena, while Meeh-Sei sells herbs and potions at the Marsh Physic.
 talk.services	For spells, see Calvia Ennodius at the Temple of Dibella or Earanwe at the Topal Bay Company House on the harbour.
-talk.services	Ma'zahra drives carts inside the Coach Gate. Seeks-Kesh ferries from the quay. Heem-Tolu seats riders on the rootworm.
+talk.services	Ma'zahra drives carts by the Coach Gate. Seeks-Kesh ferries from the quay. Heem-Tolu seats riders on the giant rootworm.
 talk.services	All of them except the innkeeper work from eight in the morning until eight at night, with an hour's break at two.
 talk.services	Cassius Nerva of the council teaches Speech at the Governor's Mansion by day, while the priestess teaches Restoration at the temple.
 talk.services	Drusus Faleria buys stolen goods in the Ruction Ring under the arena, from two in the afternoon until two in the morning.
-talk.news	The whole city argues over the Hist garden beyond the south wall. Heem-Tolu, who sees travellers onto the rootworm, says the garden is her family's. She has an old deed to prove it.
+talk.news	The whole city argues over the Hist garden beyond the south wall. Heem-Tolu, who works beside it, says the garden is her family's. She has an old deed to prove it.
 talk.news	She brings the deed to the judge every week. The tenders in the water district answer that a Hist belongs to the people who look after it, whatever a clerk wrote.
 talk.news	Council merchants hope the judge honours the old deed. Boatmen and families from the reed lodges say whoever tends the Hist owns it. The judge has had the matter before her for a season now.
 talk.name:gideon.00VGN61H54DBBTYDY7P9TAMMN3	Neeta Kur weaves baskets for carrying herbs. In daylight she sells herbs to pilgrims in the Pilgrim court. She spends her evenings at the Basket Weavers' House.
@@ -36,7 +36,7 @@ talk.name:gideon.AC7CZ7ZADEKY5V61DDDXK9X6XZ	Teeka-Vel collects the tolls at the 
 talk.name:gideon.C9954SNWVQEPT7814WGPQKGDK6	Hixal carves the needles that nets are knotted with. He makes them at Hixal's Lodge, which is also where he sleeps.
 talk.name:gideon.D93Y806C7C5RV77M0G8J0NV3W4	Dips-the-Wick makes candles for the temple. In the daytime he sells offerings at the entry of the Temple of Dibella. At night he is at the Chandler's House.
 talk.name:gideon.DNMW35MBAWKKFDXTR772KXW7EN	Paxa is the son of the landing guide. The boy stays at Jeela-Ruus's Lodge all day long.
-talk.name:gideon.G1C2JF83N7X3MP6Z37EJJQH84N	Heem-Tolu sees riders onto the rootworm at the Hist garden, through the Causeway Gate. It is her family that has the old deed to the garden. She works there until eight in the evening and sleeps at Tsaxi House.
+talk.name:gideon.G1C2JF83N7X3MP6Z37EJJQH84N	Heem-Tolu sees riders onto the rootworm, a worm so big that people travel inside it. Her stop is in the Hist garden, through the Causeway Gate. It is her family that has the old deed to the garden. She works there until eight in the evening and sleeps at Tsaxi House.
 talk.name:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP	Ma'zahra is the Khajiit carter. She waits with her cart just inside the Coach Gate until evening, then leaves for the Carter's House.
 talk.name:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF	Pullus Deeh bakes for the arcade by the arena. From five until three he sells bread at the food stand by the arena's west passage. Later in the day he is back at the Arcade Bakery.
 talk.name:gideon.JBXNW9TRZX0HHQ3YVX500AXG3K	Nuxal-Tei looks after the trade of the Topal Bay Company as its factor. She has her desk at the Company's house on the harbour. She lives at the Factor's House and is there after six.
