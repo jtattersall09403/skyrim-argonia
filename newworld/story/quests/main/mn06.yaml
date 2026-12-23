@@ -256,7 +256,7 @@ things:
   kind: item
   name: Cellar Tally
   source: 'new: Skyrim''s note'
-  where: on the smugglers' crates at the foot of the cellar stair
+  where: on the lowest tread of the cellar stair, beside the smugglers' crates
   text: "Down this moon: brandy, eleven casks. Moon sugar, four sacks, dry. Leyawiin cloth, two bolts, wet. Silver for the melt, one setting, in the box. Whoever has the post: feed the brazier and face the box. The drain is dry to the strongroom till the rains. Stack nothing in it."
 - id: thing.mn06.chest
   kind: container

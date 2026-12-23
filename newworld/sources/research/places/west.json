@@ -3781,6 +3781,57 @@
    "aliases": [],
    "notes": [
     {
+     "aspect": "idea",
+     "text": "The Empire built this tower to stop smugglers coming up the delta. The Empire left, and now the smugglers stand watch in it, looking out for Gideon's patrol boats.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "reasoning",
+       "title": "the place as the city kit built it and its cast (newworld/sources/people/imperial-ruin-m25-m85.json)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "reasoning",
+       "title": "main quest 6, which sends the player here",
+       "locator": "newworld/story/quests/main/mn06.yaml"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Captain Severus Arrius of the Gideon watch wants the pier cleared and rows down himself when the smugglers grow bold. Some of Gideon's merchants buy the moon sugar that lands there, and Marus Venatus knows which of them ask no questions. The Smuggler Boss sells to the town and hides from its captain, and he carries the key to the strongroom himself.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "reasoning",
+       "title": "the place as the city kit built it and its cast (newworld/sources/people/imperial-ruin-m25-m85.json)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "reasoning",
+       "title": "main quest 6, which sends the player here",
+       "locator": "newworld/story/quests/main/mn06.yaml"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "The Watch Track comes off its second bridge in sight of the leaning tower, with the Smuggler Boss standing on the open top. At any hour Nuxi-Lah is on the landing and Marus Venatus is at the tip of the pier, each with a crossbow, and both look out over the channel, so a traveller who comes by the track is behind them.",
+     "tier": "AGENT_INVENTED",
+     "sources": [
+      {
+       "kind": "reasoning",
+       "title": "the place as the city kit built it and its cast (newworld/sources/people/imperial-ruin-m25-m85.json)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "reasoning",
+       "title": "main quest 6, which sends the player here",
+       "locator": "newworld/story/quests/main/mn06.yaml"
+      }
+     ]
+    },
+    {
      "aspect": "overview",
      "text": "A ruined Imperial watch tower in the Kotherra Mangroves, on the south side of Gideon, built to watch the delta approaches.",
      "tier": "CANON_DERIVED",
@@ -3821,7 +3872,7 @@
     },
     {
      "aspect": "present",
-     "text": "The tower has no master. Smugglers who bring goods up through the delta channels moor at the tip of its pier and keep their goods in the cellar below the hatch. A few bandits use the lantern floor at the top to watch for guard patrols.",
+     "text": "The tower has no master. Smugglers who bring goods up through the delta channels moor at the tip of its pier and keep their goods in the cellar below the hatch. Their boss watches the channel for Gideon's patrols from the open lantern floor at the top.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3843,7 +3894,7 @@
     },
     {
      "aspect": "people",
-     "text": "The tower is uninhabited. Smugglers meet their buyers at its foot, and Gideon's watch rows down now and then to move them on.",
+     "text": "Nobody lives at the tower. Smugglers meet their buyers' boats at the tip of the pier, and Gideon's watch rows down now and then to move them on.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3933,7 +3984,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A hidden cellar under the tower where moon sugar comes ashore, a Gideon buyer who meets the boats here or Gideon's watch wanting the pier cleared.",
+     "text": "A hidden cellar east of the tower, where the moon sugar landed at the pier is stored; a Gideon buyer who meets the boats here; Gideon's watch wanting the pier cleared.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3950,7 +4001,7 @@
     },
     {
      "aspect": "source",
-     "text": "Gideon South Watch is built from the owner's city kit, codex-city-kit-builder (github.com/jtattersall09403/codex-city-kit-builder, commit 94ea501), which sets the leaning tower, its landing on the channel, the unlit shrine on the stair and a hidden hatch to the east that leads down to the South Watch cellar: five bays, the last of them the smugglers' strongroom, where their chest stands. It takes no source place; Old Laboratory (King of the Murkmire) is no longer used here.",
+     "text": "Gideon South Watch is built from the owner's city kit, codex-city-kit-builder (github.com/jtattersall09403/codex-city-kit-builder, commit 94ea501), which sets the leaning tower, its landing on the channel and a hidden hatch to the east that leads down to the South Watch cellar: five bays, the last of them the smugglers' strongroom, where their chest stands and where the watch's old Akatosh candle-niche is cut into the wall. It takes no source place; Old Laboratory (King of the Murkmire) is no longer used here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3988,7 +4039,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "moon-sugar sacks and purses on the pier",
+     "detail": "a sack of moon sugar and a coin purse at the tip of the pier",
      "count": 2
     }
    ],

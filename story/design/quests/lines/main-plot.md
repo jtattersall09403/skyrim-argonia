@@ -301,7 +301,7 @@ way into the smugglers' cellar for a small fee or a little Speech. The player go
 made silver setting, nw-art A9) from the smugglers' chest, which has an Apprentice lock; their boss carries its key on the tower's lantern floor. They fight the smugglers and take the
 key from the boss, or pass them by stealth and pick the lock (Sneak and Lockpicking); smugglers who see a quiet player
 attack. Gideon South Watch is built from the owner's city kit (codex-city-kit-builder); the chest stands in the
-strongroom of the cellar under the tower, reached by a hidden hatch. The Collector got there first and left the
+strongroom of the cellar east of the tower, reached by a hidden hatch. The Collector got there first and left the
 player a courteous note in the chest. He took nothing. The setting was of no use to him. *Leads on:* a ship's name is scratched inside the
 setting. Nesh-Deeka knows it. The *Pale Harvest* sank in Hatandros Bight with a Gideon dealer's whole stock aboard.
 She marks the wreck. She already knows that two Unbound asked after the glass Eye in Gideon a month ago.

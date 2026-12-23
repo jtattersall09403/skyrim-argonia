@@ -1,6 +1,6 @@
 {
  "place_id": "imperial-ruin-m25-m85",
- "about": "Gideon South Watch's stock (place-stock): a smugglers' drop-point in a ruined Imperial tower, nobody's but the band's; their goods at the cellar's stair foot match the Cellar Tally, the strongroom chest is main quest 6's, the lookout's stash on the lantern floor is the owner's ruling (tower-top-loot), and the pier holds the record's moon-sugar sacks and purses. The mix leans foreign (about 44% against 16%): four smugglers of a delta band carry what came up the river with them, Imperial and corsair leathers and Dawnguard crossbows, as the record makes them (smugglers with crossbows); no resident's goods stand here to weigh it back.",
+ "about": "Gideon South Watch's stock (place-stock): a smugglers' drop-point in a ruined Imperial tower, nobody's but the band's; their goods at the cellar's stair foot match the Cellar Tally, the strongroom chest is main quest 6's, the lookout's stash on the lantern floor is the owner's ruling (tower-top-loot), and the pier's tip has the record's sack of moon sugar and coin purse. The mix leans foreign (about 44% against 16%): four smugglers of a delta band carry what came up the river with them, Imperial and corsair leathers and Dawnguard crossbows, as the record makes them (smugglers with crossbows); no resident's goods stand here to weigh it back.",
  "facts": {
   "wealth": null,
   "ceiling": "T3",
@@ -105,7 +105,7 @@
      "why": "moon sugar landed from a boat and not yet carried up"
     }
    ],
-   "why": "a moon-sugar sack on the pier's tip deck (record give: 'moon-sugar sacks and purses on the pier'): open (S0), T2",
+   "why": "a moon-sugar sack on the pier's tip deck (record give: 'a sack of moon sugar and a coin purse at the tip of the pier'): open (S0), T2",
    "cites": [
     "place_give:imperial-ruin-m25-m85/3"
    ]
@@ -130,7 +130,7 @@
  "possessions": [
   {
    "person": "imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG",
-   "why": "Nuxi-Lah: poles the band's flat-boat and keeps the landing with a crossbow (people source, place note dangers), kit pirate (a smuggler), W1",
+   "why": "Nuxi-Lah: poles the band's flat-boat and keeps the landing with a crossbow (people source, place note dangers), kit pirate (a smuggler), W2",
    "items": [
     {
      "item": "Dawnguard.esm:000801",
@@ -184,7 +184,7 @@
   },
   {
    "person": "imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF",
-   "why": "Marus Venatus: an Imperial of Gideon's old Nibenese families who meets the buyers and keeps the pier's tip with a crossbow (people source), kit pirate, W1",
+   "why": "Marus Venatus: an Imperial of Gideon's old Nibenese families who meets the buyers and keeps the pier's tip with a crossbow (people source), kit pirate, W2",
    "items": [
     {
      "item": "Dawnguard.esm:000801",
@@ -238,7 +238,7 @@
   },
   {
    "person": "imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29",
-   "why": "the cellar keeper: stands the post by the brazier with a short blade (MN06 cast), kit pirate, W1",
+   "why": "the cellar keeper: stands the post by the brazier with a short blade (MN06 cast), kit pirate, W2",
    "items": [
     {
      "item": "Skyrim.esm:01397E",
