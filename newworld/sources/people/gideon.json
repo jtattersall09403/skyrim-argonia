@@ -958,7 +958,7 @@
    "personality": {
     "situation": "An Altmer the Company hired out of Leyawiin; she sells the old schools of Destruction and Conjuration to anyone with Company coin",
     "attitude": "grand",
-    "cares": "the the Company's mage, the household's living and the city's quarrel over the Hist cutting",
+    "cares": "the Company's mage, the household's living and the city's quarrel over the Hist cutting",
     "register": "careful",
     "why": "follows from the trade (the Company's mage), their standing in the city and their own lot"
    }
@@ -1005,7 +1005,7 @@
    "personality": {
     "situation": "A Redguard sellsword who watches the Company's strongroom door",
     "attitude": "civil",
-    "cares": "the the Company's sworn guard, the household's living and the city's quarrel over the Hist cutting",
+    "cares": "the Company's sworn guard, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",
     "why": "follows from the trade (the Company's sworn guard), their standing in the city and their own lot"
    }
@@ -1146,7 +1146,7 @@
    "personality": {
     "situation": "A smith out of Gul-Tej who came downriver with the salt and iron trade and stayed in the lamp repairer's old house by the smithy; he works the Company's iron under contract and forges its banded shield, and mends the fighters' blades at the smith bay of the arena yard, under its anvil sign, in the afternoons",
     "attitude": "curt",
-    "cares": "the the town smith by the arena, the Company's smith, the household's living and the city's quarrel over the Hist cutting",
+    "cares": "the town smith by the arena, the Company's smith, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",
     "why": "follows from the trade (the town smith by the arena, the Company's smith), their standing in the city and their own lot"
    }
@@ -1271,7 +1271,7 @@
    "personality": {
     "situation": "A fixer who buys cheap and sells dear from a screened counter under the arena, and sleeps in the old pilgrims' wash room a short walk from the Ring",
     "attitude": "warm",
-    "cares": "the a fixer of the Ruction Ring, the household's living and the city's quarrel over the Hist cutting",
+    "cares": "the fixer of the Ruction Ring, the household's living and the city's quarrel over the Hist cutting",
     "register": "arch",
     "why": "follows from the trade (a fixer of the Ruction Ring), their standing in the city and their own lot"
    }
@@ -1797,7 +1797,7 @@
    "personality": {
     "situation": "Jo'zhira, called Who-Strikes in the Ring, came up the Leyawiin road as a caravan cat and stayed for the fights; she fights the novice bouts and loses more than she wins",
     "attitude": "curt",
-    "cares": "the the Ruction Ring's novice fighter, the household's living and the city's quarrel over the Hist cutting",
+    "cares": "the Ruction Ring's novice fighter, the household's living and the city's quarrel over the Hist cutting",
     "register": "brisk",
     "why": "follows from the trade (the Ruction Ring's novice fighter), their standing in the city and their own lot"
    }
@@ -1997,7 +1997,7 @@
    "personality": {
     "situation": "A Breton singer from Leyawiin who rents the old laundry rooms off the quay and sings at the temple; on some days she walks to the hall at Kyrenos to hear its columns sing",
     "attitude": "civil",
-    "cares": "the the temple's bard and singer, the household's living and the city's quarrel over the Hist cutting",
+    "cares": "the temple's bard and singer, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",
     "why": "follows from the trade (the temple's bard and singer), their standing in the city and their own lot"
    }
@@ -2057,7 +2057,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Khajiit who brings red-clay pots from the Onkobra delta and sells them in the Spice market; she ships her pots on the Soulrest coaster and sleeps in its hold while it lies at the quay.",
+     "text": "A Khajiit who brings red-clay pots from the Onkobra delta and sells them in the Spice market; her pots come up on the Soulrest coaster, and she lodges in the north streets.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -2067,7 +2067,7 @@
    ],
    "relations": [],
    "personality": {
-    "situation": "A Khajiit who brings red-clay pots from the Onkobra delta and sells them in the Spice market; she ships her pots on the Soulrest coaster and sleeps in its hold while it lies at the quay",
+    "situation": "A Khajiit who brings red-clay pots from the Onkobra delta and sells them in the Spice market; her pots come up on the Soulrest coaster, and she lodges in the north streets",
     "attitude": "warm",
     "cares": "the seller of Onkobra pottery, the household's living and the city's quarrel over the Hist cutting",
     "register": "salesman",

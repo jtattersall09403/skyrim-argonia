@@ -1,6 +1,6 @@
 {
  "place_id": "gideon",
- "about": "Derived by `python -m tools.places stock derive gideon`: a first draft for the place-stock skill, not yet the source.",
+ "about": "Gideon's stock, first derived by `python -m tools.places stock derive gideon`, its sellers' lists then authored by hand to their gives and their own words; the containers' contents wait for the rooms' furnishing.",
  "facts": {
   "wealth": "P5",
   "ceiling": "T5",
@@ -1612,6 +1612,50 @@
      "item": "Skyrim.esm:0800E4",
      "count": 6,
      "why": "leather strips, every recipe's binding"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 12,
+     "why": "lockpicks from Leyawiin, carried up the Blackwood Road (give 2)",
+     "use": "lockpicks: open locks"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 10,
+     "why": "torches from Leyawiin, carried up the Blackwood Road (give 2)",
+     "use": "a torch: light in the dark"
+    },
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 2,
+     "why": "an iron pickaxe, one of the store's Leyawiin iron tools (give 2)",
+     "use": "a pickaxe: mines ore"
+    },
+    {
+     "item": "Skyrim.esm:02F2F4",
+     "count": 2,
+     "why": "a woodcutter's axe, one of the store's Leyawiin iron tools (give 2)",
+     "use": "a woodcutter's axe: chops wood"
+    },
+    {
+     "item": "Skyrim.esm:01397D",
+     "count": 40,
+     "why": "iron arrows from Leyawiin, for the bows he sells (carried in)"
+    },
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 3,
+     "why": "an Imperial cure for the swamp's fevers, for a traveller who does not trust a marsh remedy (give 2; carried in)"
+    },
+    {
+     "item": "Skyrim.esm:0B9BD2",
+     "count": 4,
+     "why": "glazed red-clay pots of the Onkobra delta's kind (give 2; made in the region)"
+    },
+    {
+     "item": "Skyrim.esm:0B9BCC",
+     "count": 4,
+     "why": "glazed red-clay bowls of the Onkobra delta's kind (give 2; made in the region)"
     }
    ],
    "why": "a Nibenese general store on Blackwood Way: Leyawiin's goods (lockpicks, torches, iron tools, Imperial potions) and Onkobra red-clay pottery: vanilla's trader-general gold times P5's 1.5; tiers T1 to T5, fewer of each tier upward, within a list value of 4500",
@@ -1754,6 +1798,26 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1979CF",
      "count": 1,
      "why": "an obsidian blade, T5: rare marsh obsidian worked by the arena's smith for the Ruction Ring's fighters (carried in)"
+    },
+    {
+     "item": "Skyrim.esm:05ACE4",
+     "count": 6,
+     "why": "iron ingots for people who work metal (give 3)"
+    },
+    {
+     "item": "Skyrim.esm:05ACE5",
+     "count": 5,
+     "why": "steel ingots for people who work metal (give 3)"
+    },
+    {
+     "item": "Skyrim.esm:05AD93",
+     "count": 3,
+     "why": "corundum ingots, for steel work (give 3)"
+    },
+    {
+     "item": "Skyrim.esm:01397F",
+     "count": 30,
+     "why": "steel arrows for the watch and the arena's hunters (made here)"
     }
    ],
    "why": "the town smith by the arena: steel and Imperial weapons, light and heavy armour, ingots: vanilla's trader-blacksmith gold times P5's 1.5; tiers T1 to T5, fewer of each tier upward, within a list value of 4500",
@@ -1841,6 +1905,56 @@
      "item": "Skyrim.esm:03EAE6",
      "count": 1,
      "why": "T5 RestoreStamina (grade 5)"
+    },
+    {
+     "item": "Skyrim.esm:057F91",
+     "count": 6,
+     "why": "hanging moss from the cypresses by the causeway, a swamp herb (give 7; made here)"
+    },
+    {
+     "item": "Skyrim.esm:07E8B7",
+     "count": 5,
+     "why": "swamp fungal pods, bought from the Hixinoag dealers (give 7; made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+     "count": 5,
+     "why": "swamp leaf, bought from the Hixinoag dealers (give 7; made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 4,
+     "why": "somnalius fronds, bought from the Hixinoag dealers (give 7; made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFB8",
+     "count": 4,
+     "why": "mucksponge from the harbour's mud banks (give 7; made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFB5",
+     "count": 3,
+     "why": "stinkhorn, dried in her loft (give 7; made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+     "count": 1,
+     "why": "bog beacon, the dearest of her marsh herbs (give 7; made here)"
+    },
+    {
+     "item": "Skyrim.esm:02F44C",
+     "count": 3,
+     "why": "nightshade, bought from the Hixinoag dealers (give 7; made here)"
+    },
+    {
+     "item": "Skyrim.esm:06F950",
+     "count": 4,
+     "why": "scaly pholiota from fallen trunks (give 7; made here)"
+    },
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 3,
+     "why": "her cure for marsh fever, brewed so that a foreigner can drink it (give 7; made here)"
     }
    ],
    "why": "a Lukiul herbalist selling swamp herbs and potions: vanilla's trader-apothecary gold times P5's 1.5; tiers T1 to T5, fewer of each tier upward, within a list value of 4500",
@@ -2610,6 +2724,245 @@
      "count": 2,
      "why": "soul gems, second-hand"
     }
+   ]
+  },
+  {
+   "person": "gideon.X4BVTJG92MYC7NSKV32JWV7JS9",
+   "give_seq": 19,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 10,
+     "why": "fresh eel of Okeel-Wan's catch (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:440027",
+     "count": 5,
+     "why": "eel scales, which an alchemist buys (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+     "count": 4,
+     "why": "eel roe (made here)"
+    }
+   ],
+   "why": "an eel seller in the Castle Gate court: fresh eel, eel scales and roe for the pot and the alchemist (give 19): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/19"
+   ]
+  },
+  {
+   "person": "gideon.JVDBNYH7PMSBAM735PK943G7S9",
+   "give_seq": 20,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+     "count": 6,
+     "why": "swamp leaf dried at home and tied by the bundle (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 5,
+     "why": "somnalius fronds, dried (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 4,
+     "why": "swamp pad, dried (made here)"
+    },
+    {
+     "item": "Skyrim.esm:057F91",
+     "count": 5,
+     "why": "hanging moss, dried (made here)"
+    }
+   ],
+   "why": "a herb dryer's stall in the Castle Gate court: dried swamp herbs by the bundle (give 20): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/20"
+   ]
+  },
+  {
+   "person": "gideon.Z6PEPKXD510V8SKSGFF6T0NT8F",
+   "give_seq": 21,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+     "count": 10,
+     "why": "eel smoked in his own smokehouse (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
+     "count": 5,
+     "why": "smoked swamp ray (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+     "count": 5,
+     "why": "smoked trogfish (made here)"
+    },
+    {
+     "item": "Skyrim.esm:064B3B",
+     "count": 5,
+     "why": "smoked river fish (made here)"
+    }
+   ],
+   "why": "a fish smoker's stall in the fish court: smoked eel and smoked river fish (give 21): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/21"
+   ]
+  },
+  {
+   "person": "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3",
+   "give_seq": 22,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 8,
+     "why": "eel bought from the fishers of Olvani (made in the region)"
+    },
+    {
+     "item": "Skyrim.esm:065C9F",
+     "count": 8,
+     "why": "salt-fish from Olvani (made in the region)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+     "count": 4,
+     "why": "sea fish from the Olvani boats (made in the region)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+     "count": 6,
+     "why": "oysters from the Olvani boats (made in the region)"
+    }
+   ],
+   "why": "an eel dealer's stall in the fish court: eel, salt-fish and shellfish from Olvani (give 22): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/22"
+   ]
+  },
+  {
+   "person": "gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y",
+   "give_seq": 23,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:02F44C",
+     "count": 3,
+     "why": "nightshade, sorted clean (made here)"
+    },
+    {
+     "item": "Skyrim.esm:0516C8",
+     "count": 3,
+     "why": "deathbell, sorted clean (made here)"
+    },
+    {
+     "item": "Skyrim.esm:06F950",
+     "count": 4,
+     "why": "scaly pholiota (made here)"
+    },
+    {
+     "item": "Skyrim.esm:07E8B7",
+     "count": 4,
+     "why": "swamp fungal pods (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFB8",
+     "count": 5,
+     "why": "mucksponge (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:516174",
+     "count": 5,
+     "why": "jungle moss (made here)"
+    }
+   ],
+   "why": "a herb sorter's stall in the Spice market: sorted swamp herbs and fungus (give 23): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/23"
+   ]
+  },
+  {
+   "person": "gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF",
+   "give_seq": 24,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 10,
+     "why": "bread from his own oven (made here)"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 8,
+     "why": "saltrice flatbread from his own oven (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BDB",
+     "count": 5,
+     "why": "skewers of duckbill meat, small game (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+     "count": 4,
+     "why": "skewers of crocodile meat (made here)"
+    }
+   ],
+   "why": "the baker's food stand by the arena's west vomitory: bread and skewers (give 24): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/24"
+   ]
+  },
+  {
+   "person": "gideon.HRWPX92WFG2X0N8QWG6B03MM5E",
+   "give_seq": 25,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 5,
+     "why": "leeks of the garden ward (made here)"
+    },
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 5,
+     "why": "carrots of the garden ward (made here)"
+    },
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 4,
+     "why": "cabbages of the garden ward (made here)"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 8,
+     "why": "wheat seed, picked over by hand (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:37E802",
+     "count": 4,
+     "why": "duckbill meat, the hunters' small game (made here)"
+    },
+    {
+     "item": "Skyrim.esm:023D6F",
+     "count": 6,
+     "why": "marsh-bird eggs (made here)"
+    }
+   ],
+   "why": "the garden ward's stall in the arena's east yard: vegetables, seed grain and game (give 25): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/25"
    ]
   }
  ],

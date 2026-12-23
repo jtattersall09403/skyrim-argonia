@@ -43,7 +43,7 @@
     },
     {
      "line": "whose the city is: the council's",
-     "by": "the kit's own heron and reed devices at the civic buildings and gates; no Xeech-Leel banner (the council denies the party); the Topal Bay Company's banner and board at its house; trade signs at each shop (place-signs)"
+     "by": "the kit's own heron and reed devices at the civic buildings and gates; no Xeech-Leel banner (the council denies the party); the kit's own sail sign and cog cloth at the Topal Bay Company's house; the kit's own trade signs at each shop"
     }
    ],
    "gives": [
@@ -114,6 +114,34 @@
     {
      "kind": "coach-stop",
      "by": "Ma'zahra at the East abutment cart stands inside the Coach Gate"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Neetra-Ussa: an eel seller in the Castle Gate court: fresh eel, eel scales and roe for the pot and the alchemist"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Tsalla-Mei: a herb dryer's stall in the Castle Gate court: dried swamp herbs by the bundle"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Smokes-the-Eel: a fish smoker's stall in the fish court: smoked eel and smoked river fish"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Tavius Sharp-Tooth: an eel dealer's stall in the fish court: eel, salt-fish and shellfish from Olvani"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Oleen-Ta: a herb sorter's stall in the Spice market: sorted swamp herbs and fungus"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Pullus Deeh: the baker's food stand by the arena's west vomitory: bread and skewers"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Vibius Tsaxi: the garden ward's stall in the arena's east yard: vegetables, seed grain and game"
     }
    ],
    "structures": [

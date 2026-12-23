@@ -208,7 +208,7 @@ Company's cog cloth is its own banner, so ours is not added.
 | 58 | Water district | Tsux-Nei's Lodge | Lodge6 | home of Tsux-Nei; fibre dresser | Tsux-Nei (fibre dresser, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
 | 59 | Water district | Uxith-Tal's Lodge | Lodge9 | home of Uxith-Tal; tide watcher | Uxith-Tal (tide watcher, always-day) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
 | 60 | Water district | Water District Cookhouse | Lodge5 | a workroom | - | private home | the household's own things and chest |
-| 61 | Water district | Weeska's Lodge | Lodge3 | home of Weeska; canoe-cloth mender | Weeska (canoe-cloth mender, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
+| 61 | Water district | Weesha-Tel's Lodge | Lodge3 | home of Weesha-Tel; canoe-cloth mender | Weesha-Tel (canoe-cloth mender, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
 
 ## Designed and not yet built
 
