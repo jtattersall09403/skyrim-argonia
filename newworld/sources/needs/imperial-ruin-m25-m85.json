@@ -1,0 +1,25 @@
+{
+    "place_id": "imperial-ruin-m25-m85",
+    "needs": [
+        {
+            "seq": 0,
+            "from": [
+                "d3d962cc93"
+            ],
+            "thing": "the smugglers' locked chest in the inner room, with the Eye's old setting and the Collector's note",
+            "line": "main",
+            "rests": {
+                "space": "WatchCellar"
+            },
+            "signs": [
+                {
+                    "sign": "look",
+                    "detail": "the only chest in the strongroom, on its plinth at the end of the cellar"
+                }
+            ],
+            "met": true,
+            "why": "The kit's strongroom under the hidden hatch, the chest at the kit's own chest spot, stocked by the quest.",
+            "tier": "AGENT_INVENTED"
+        }
+    ]
+}

@@ -1,0 +1,907 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "tsonac",
+ "title": "Tsonac",
+ "read_at": {
+  "exterior": "f9683c6",
+  "interior": "5e9c077"
+ },
+ "who": [
+  "Tsonac is the one city of the Stone-Sleepers (Tsona-Kaleel), Argonians who build in stone. They learned it themselves and never took captives to do it. They are proud, unhurried and tidy. The town is sunlit and clean.",
+  "Nearly everyone is Argonian. The few outsiders are Dunmer buyers from Thorn who lodge by the quay and one or two traders who stayed. No Argonian house has a Dunmer ancestor shelf or an Imperial shrine in it.",
+  "They are masons, carvers, quarry crews, timber-cutters, hunters, a smith, stall keepers and raft hands. They sell stone, hardwood, hides and carved goods to Thorn. They buy saltrice, cloth and iron.",
+  "Most households are two to four people in one or two rooms. They cook at shared kitchens or a small hearth, eat on the floor or at a low table, and own few things of good quality. Stone tools, reed mats, dyed cloth, carved amulets and jars of sap are right. Books are rare outside the Tree-Minders' Hall.",
+  "The Hist in the square is asleep. The tree-minder hears its dreams. People treat it as a living elder, speak low near it and never do anything that might wake it."
+ ],
+ "rule": [
+  "A council of elders and the tree-minder rule together. There is no king, governor or lord. The elders sit in the Xanmeer in the open, where anyone may come in and listen. They also talk to people at their own doors.",
+  "The law is the Argonian one. There is no jail, no cell and no prisoner anywhere in Tsonac. A person who does wrong is set days of labour for the town, called the Owing. It needs three things: a place outdoors where the work is done with a bedroll beside it, a spot on a street where the person is let go afterwards, and one locked chest of stolen goods in the room of whoever looks after the law.",
+  "The watch belongs to the elders. They are townspeople with spears, not soldiers. Their job is the gates, the road to Thorn and the west way."
+ ],
+ "soft": [
+  "The number of people. Earlier papers say 31. Build beds for the people and trades listed here and we will take the count from what you build.",
+  "The size of the city. Earlier papers give a radius of 320 metres. Your approved plan decides it.",
+  "The exact split between peoples, beyond nearly all being Argonian.",
+  "Which house belongs to which of the unnamed households. Your present choices are good and we will follow them."
+ ],
+ "day": [
+  [
+   "Morning, 7 to 12",
+   "work at the spots below; stalls and shops open at 8"
+  ],
+  [
+   "Midday, 12 to 1",
+   "a meal: at the inn's tables, at a cook's fire or bench in the open, or at home"
+  ],
+  [
+   "Afternoon, 1 to 7",
+   "work"
+  ],
+  [
+   "Evening, 7 to 10",
+   "the inn, a shrine or the Hist, a seat in a court, or home"
+  ],
+  [
+   "Night, 10 to 7",
+   "every resident is asleep in a bed of their own, apart from the watch on duty and the people marked as there day and night"
+  ]
+ ],
+ "forbidden": [
+  "A cell, jail, stocks or prisoner.",
+  "A throne, a ruler's bedroom or a governor's office.",
+  "Banners or carved marks of any power other than those already in the approved signs. The Sisei-Xul banner hangs on the Tree-Minders' Hall and nowhere else.",
+  "Thatch as the main roofing, Imperial or Dunmer house fronts, anything Nordic.",
+  "A made model of the Hist. The Hist is always the finished tree we already own. Yours is a stand-in for its size and place.",
+  "A closed or locked gate on the road from the quay to the Thorn gate. It is walkable at every hour.",
+  "Loose things a visitor could pick up, modelled into a room. They are put in later from the game's own things."
+ ],
+ "needs": [
+  {
+   "id": "council-hall",
+   "kind": "rule",
+   "what": "The council of elders sits here in open session",
+   "must": [
+    "seats for at least three elders facing open floor",
+    "a place for two people who disagree to stand",
+    "benches or a standing edge for people who listen",
+    "the way in is never locked in the day"
+   ],
+   "firm": "firm",
+   "where": [
+    "Xanmeer"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/northeast.json (tsonac held_by, look)"
+  },
+  {
+   "id": "old-foundations",
+   "kind": "quest",
+   "what": "The old foundations under the Xanmeer: the player goes down to see what the city stands on",
+   "must": [
+    "a stair down from the council hall behind a door that can be locked",
+    "older Velothi and Ayleid stonework with Argonian piers built through it",
+    "at the bottom a cut where masons have been taking stone, in two states: open and raw, and closed up with fitted stone",
+    "room for three people to stand and talk at the cut",
+    "a way out again that does not mean walking the whole stair twice, or a stair short enough not to need one",
+    "no beds, no shop, no tomb"
+   ],
+   "firm": "firm",
+   "where": [
+    "Xanmeer"
+   ],
+   "state": "missing",
+   "todo": "The hall is built and the stair, foundations and cut are not. The tree-minder opens the door and later gives the player a lasting blessing for having the cut closed, so a whole reward has nowhere to happen.",
+   "by": "interior",
+   "source": "newworld/sources/research/places/northeast.json (tsonac gives: communion; hooks)",
+   "gives": [
+    "tsonac/17"
+   ]
+  },
+  {
+   "id": "hist-ring",
+   "kind": "faith",
+   "what": "The sleeping Hist, its ring of stone steps and the place of blessing",
+   "must": [
+    "the ring is open to walk up to from the square",
+    "one clear spot at the ring where a person kneels or touches the stone and is blessed",
+    "one standing spot for the tree-minder beside the ring",
+    "seats or steps where people sit in the evening"
+   ],
+   "firm": "firm",
+   "where": [
+    "hist-square"
+   ],
+   "state": "part",
+   "todo": "The square and ring are built. Record the blessing spot and the tree-minder's spot as named points in the exterior data.",
+   "by": "exterior",
+   "source": "newworld/sources/research/places/northeast.json (tsonac gives: shrine-blessing); story/design/quests/lines/sisei-xul.md:436",
+   "gives": [
+    "tsonac/16"
+   ],
+   "story": [
+    "6b1754c9c4"
+   ]
+  },
+  {
+   "id": "tree-minders-hall",
+   "kind": "service",
+   "what": "The tree-minder teaches, her pupil sells spells, and members of her order are received",
+   "must": [
+    "two beds: the tree-minder and the pupil",
+    "a teaching floor for four or five",
+    "a sales spot for the pupil at the door or under the porch",
+    "a table where a member can work and a chest members may use",
+    "a view of the Hist from the door"
+   ],
+   "firm": "firm",
+   "where": [
+    "TreeMindersHall",
+    "ListeningRoom"
+   ],
+   "state": "part",
+   "todo": "Beds, teaching and selling are there. Mark one work table and one chest for members of the order.",
+   "by": "interior",
+   "source": "newworld/sources/research/places/northeast.json (tsonac gives: trader-spells, trainer); story/design/quests/lines/sisei-xul.md",
+   "gives": [
+    "tsonac/10",
+    "tsonac/11"
+   ]
+  },
+  {
+   "id": "inn",
+   "kind": "service",
+   "what": "The Quay House: food, drink and a bed for the night by the water",
+   "must": [
+    "a counter the innkeeper stands behind",
+    "a hearth with a cooking pot a visitor can use",
+    "tables and seats for at least six in the evening",
+    "the innkeeper's own bed, apart from the guests",
+    "one bed that is let to a visitor, in a room or alcove of its own with a chest",
+    "two more beds for buyers from Thorn"
+   ],
+   "firm": "firm",
+   "where": [
+    "QuayHouse"
+   ],
+   "state": "part",
+   "todo": "It has two beds and needs four. It has no hearth or pot marked. As it is, renting the bed would turn out the innkeeper or the buyer who already sleeps in it.",
+   "by": "interior",
+   "source": "newworld/sources/research/places/northeast.json (tsonac gives: trader-innkeeper, inn-room, cooking-pot; people)",
+   "gives": [
+    "tsonac/13",
+    "tsonac/14",
+    "tsonac/15"
+   ]
+  },
+  {
+   "id": "forge",
+   "kind": "service",
+   "what": "The smith Gam-Meesh works, sells and teaches in the open",
+   "must": [
+    "a forge, an anvil, a grindstone and an armour workbench, each with room to stand and use it",
+    "a counter with room for a customer",
+    "shelter from rain",
+    "in use from 8 to 7"
+   ],
+   "firm": "firm",
+   "where": [
+    "Forge",
+    "hearth-court"
+   ],
+   "state": "part",
+   "todo": "The open forge is built. Mark the standing point of each of the four stations in the exterior data. Three separate quests and services use them.",
+   "by": "exterior",
+   "source": "newworld/sources/research/places/northeast.json (tsonac gives); story/design/quests/lines/sisei-xul.md:222",
+   "gives": [
+    "tsonac/2",
+    "tsonac/3",
+    "tsonac/4",
+    "tsonac/5",
+    "tsonac/6",
+    "tsonac/12"
+   ],
+   "story": [
+    "6b1754c9c4"
+   ]
+  },
+  {
+   "id": "general-trade",
+   "kind": "service",
+   "what": "The carver family sells general goods near the quay",
+   "must": [
+    "a counter with stock behind it",
+    "a stock bay that locks",
+    "a bench where carving is done in view of customers"
+   ],
+   "firm": "firm",
+   "where": [
+    "CarversYard",
+    "cargo"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/northeast.json (tsonac gives: trader-general)",
+   "gives": [
+    "tsonac/1"
+   ]
+  },
+  {
+   "id": "apothecary",
+   "kind": "service",
+   "what": "The sap-seller sells potions and ingredients",
+   "must": [
+    "a counter",
+    "an alchemy table a visitor can reach without going behind the counter",
+    "a home of two beds"
+   ],
+   "firm": "firm",
+   "where": [
+    "SapSeller",
+    "ApothecaryStores"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/northeast.json (tsonac gives: trader-apothecary, alchemy-lab)",
+   "gives": [
+    "tsonac/8",
+    "tsonac/9"
+   ]
+  },
+  {
+   "id": "tanning",
+   "kind": "service",
+   "what": "A tanning rack a visitor can use",
+   "must": [
+    "outdoors beside the hunters' house",
+    "free standing room in front of it"
+   ],
+   "firm": "firm",
+   "where": [
+    "HuntersHouse",
+    "SmokeHouse",
+    "cart-pass"
+   ],
+   "state": "part",
+   "todo": "Four hide frames stand in the city. Mark one near the hunters as the working tanning rack.",
+   "by": "exterior",
+   "source": "newworld/sources/research/places/northeast.json (tsonac gives: tanning-rack)",
+   "gives": [
+    "tsonac/7"
+   ]
+  },
+  {
+   "id": "market",
+   "kind": "trade",
+   "what": "Fruit, sap, cloth, tools and food",
+   "must": [
+    "stalls with a standing spot for the seller and for a customer",
+    "one stall of cloth and one of tools: people walk from the village of Tselan to buy them",
+    "one cook's stall or bench where people eat at midday"
+   ],
+   "firm": "firm",
+   "where": [
+    "market",
+    "market-north",
+    "LowerMarket",
+    "FruitReturn"
+   ],
+   "state": "part",
+   "todo": "Say in the data which stall sells what and which one serves food at midday.",
+   "by": "both",
+   "source": "newworld/sources/ties/ties.jsonl (tselan.tselan-buys-from-tsonac)"
+  },
+  {
+   "id": "raft-boarding",
+   "kind": "travel",
+   "what": "The raft to Thorn, and the raft-master who runs it",
+   "must": [
+    "a raft moored where it can be seen from the quay",
+    "a waiting spot with a seat and a lamp, used day and night: the raft-master is always there",
+    "a safe spot on the quay where a passenger arrives",
+    "no door between it and the street"
+   ],
+   "firm": "firm",
+   "where": [
+    "quay",
+    "RaftStore"
+   ],
+   "state": "part",
+   "todo": "The raft and quay are built. Mark the waiting spot, the boarding spot and the arrival spot.",
+   "by": "exterior",
+   "source": "newworld/sources/research/places/northeast.json (tsonac gives: travel-boat); newworld/story/quests (mn07.raft)",
+   "gives": [
+    "tsonac/0"
+   ]
+  },
+  {
+   "id": "root-landing",
+   "kind": "travel",
+   "what": "The rootworm landing: a great worm rises through the mud and carries people to Helstrom",
+   "must": [
+    "a ring of open mud by the quay, with bubbles, as your plan has it",
+    "in plain sight of the raft and close enough to call across",
+    "a standing spot at the edge where the person who calls the worm waits at every hour",
+    "a safe spot on firm ground where a passenger arrives",
+    "it is a hollow of mud and never the Hist's sap pool"
+   ],
+   "firm": "firm",
+   "where": [
+    "quay",
+    "quay-terrace"
+   ],
+   "state": "part",
+   "todo": "Your plan speaks of the ring. Record its centre, its size, the caller's spot and the arrival spot as named points.",
+   "by": "exterior",
+   "source": "newworld/sources/research/places/northeast.json (tsonac gives: travel-rootworm); docs/rulings-index.jsonl:54",
+   "gives": [
+    "tsonac/18"
+   ]
+  },
+  {
+   "id": "thorn-gate",
+   "kind": "travel",
+   "what": "The low carved gate on the road to Thorn, with the elders' watch",
+   "must": [
+    "open at every hour",
+    "a guard's standing spot by day and by night",
+    "room for a cart to pass",
+    "the paved way joins the road outside without a step or a gap"
+   ],
+   "firm": "firm",
+   "where": [
+    "thorn-causeway",
+    "LowWatch"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/northeast.json (tsonac present, look)"
+  },
+  {
+   "id": "west-gate",
+   "kind": "travel",
+   "what": "The way to Tselan and the hills, where travellers are warned about raiders",
+   "must": [
+    "a guard's spot where a traveller must pass within speaking distance"
+   ],
+   "firm": "firm",
+   "where": [
+    "west-way",
+    "HighWatch"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/ties/ties.jsonl (tribal-camp-12-m71.sarpa-raid-tsonac-road)"
+  },
+  {
+   "id": "stone-landing",
+   "kind": "trade",
+   "what": "Cut stone comes down the river from the Xanuc diggings and is stacked for the carvers and for Thorn",
+   "must": [
+    "room at the water's edge for a stone raft",
+    "the crane reaches it",
+    "stacks of blocks with a way round them"
+   ],
+   "firm": "firm",
+   "where": [
+    "cargo",
+    "CarversYard"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/ties/ties.jsonl (mine-16-m69.stone-floated-to-tsonac)"
+  },
+  {
+   "id": "owing-work",
+   "kind": "law",
+   "what": "The labour the law sets",
+   "must": [
+    "an outdoor work spot: breaking stone suits this town",
+    "a bedroll beside it, under a roof edge or an awning",
+    "the let-go spot on a street more than 6 metres away from the work spot"
+   ],
+   "firm": "firm",
+   "where": [
+    "breakers-court",
+    "masons-lane"
+   ],
+   "state": "missing",
+   "todo": "Breakers' Court is the right place. Reserve the work spot and bedroll there and the let-go spot on Masons' Lane.",
+   "by": "exterior",
+   "source": ".claude/skills/place-law/SKILL.md; docs/design/law.md"
+  },
+  {
+   "id": "stolen-goods",
+   "kind": "law",
+   "what": "One locked chest of stolen goods",
+   "must": [
+    "on the floor against a wall in the papers room of the elder who looks after the law",
+    "reachable by someone who breaks in",
+    "nobody sleeps within arm's reach of it"
+   ],
+   "firm": "firm",
+   "where": [
+    "ElderEast"
+   ],
+   "state": "missing",
+   "todo": "The Elder's House East already receives petitions, so it suits. Reserve the chest there.",
+   "by": "interior",
+   "source": ".claude/skills/place-law/SKILL.md"
+  },
+  {
+   "id": "caravan",
+   "kind": "quest",
+   "what": "The caravan owners whose guards were killed on the road, and a dead guard's family",
+   "must": [
+    "the owners' beds and their ledger desk",
+    "at least one bed for a guard's widow or child, here or in Market Homes",
+    "a room where five people can sit and talk"
+   ],
+   "firm": "firm",
+   "where": [
+    "CaravanHouse",
+    "CartStore"
+   ],
+   "state": "part",
+   "todo": "Two beds are asked to serve the owners and the guards' families. Add one or two family beds.",
+   "by": "interior",
+   "source": "newworld/sources/ties/ties.jsonl (tsonac.tsonac-caravan-bodies)"
+  },
+  {
+   "id": "rival-masons",
+   "kind": "colour",
+   "what": "Two mason families who do not agree",
+   "must": [
+    "two houses that face or adjoin each other",
+    "one of them has an old man who asks about his grandfather's chisel"
+   ],
+   "firm": "firm",
+   "where": [
+    "MasonWest",
+    "MasonEast"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/ties/ties.jsonl (tsonac.chisel)"
+  },
+  {
+   "id": "dream-visitors",
+   "kind": "faith",
+   "what": "Elders from Ayiin, Oxayo, Tselan and Guxal walk here to tell or hear dreams",
+   "must": [
+    "beds for visitors",
+    "a quiet room where one person speaks and another listens"
+   ],
+   "firm": "firm",
+   "where": [
+    "DreamLodgings",
+    "ListeningRoom",
+    "dream-court"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/ties/ties.jsonl (ayiin.elder-dreams, oxayo.oxayo-elder-dreams, tselan.tselan-elder-dreams)"
+  },
+  {
+   "id": "quay-cart",
+   "kind": "quest",
+   "what": "Later in the story a young carter trades from his father's cart on the quay",
+   "must": [
+    "a free pitch about 4 by 3 metres on the quay, on level paving, with a customer's standing room"
+   ],
+   "firm": "firm",
+   "where": [
+    "quay"
+   ],
+   "state": "missing",
+   "todo": "Leave one pitch free of fixed things and record it. It starts empty.",
+   "by": "exterior",
+   "source": "story/design/quests/lines/chainbreakers-newworld.md:535"
+  },
+  {
+   "id": "watch-beds",
+   "kind": "people",
+   "what": "Beds for the watch",
+   "must": [
+    "two gates watched by day and by night need four people",
+    "each has a bed"
+   ],
+   "firm": "soft",
+   "where": [
+    "HighWatch",
+    "LowWatch"
+   ],
+   "state": "part",
+   "todo": "There are three beds. One more in the Low Watch or a watchman's home elsewhere would complete it.",
+   "by": "interior",
+   "source": ""
+  },
+  {
+   "id": "water-wash",
+   "kind": "routine",
+   "what": "Drawing water and washing",
+   "must": [
+    "a basin or fountain with standing room for two",
+    "a place on the water where cloth is washed"
+   ],
+   "firm": "soft",
+   "where": [
+    "fountain",
+    "quay"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": ""
+  },
+  {
+   "id": "evening-seats",
+   "kind": "routine",
+   "what": "Somewhere to sit after work other than the inn",
+   "must": [
+    "benches in the square and Dream Court"
+   ],
+   "firm": "soft",
+   "where": [
+    "hist-square",
+    "dream-court"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": ""
+  }
+ ],
+ "people": [
+  {
+   "id": "akeeta-sul",
+   "name": "Akeeta-Sul",
+   "role": "tree-minder; teaches Alteration; has the key to the old foundations",
+   "race": "Argonian, a woman",
+   "sleeps": [
+    "TreeMindersHall"
+   ],
+   "works": [
+    "hist-square",
+    "TreeMindersHall",
+    "Xanmeer"
+   ],
+   "day": "by the Hist ring in the day, teaching in the late afternoon, at the council when it sits",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "pupil",
+   "name": "not yet given a name",
+   "role": "the tree-minder's pupil; sells spells at the hall door",
+   "race": "Argonian",
+   "sleeps": [
+    "TreeMindersHall"
+   ],
+   "works": [
+    "TreeMindersHall"
+   ],
+   "day": "at the door of the hall from 8 to 8",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "worm-caller",
+   "name": "not yet given a name",
+   "role": "calls the rootworm; the earlier plan had the pupil do this and sell spells, which one person cannot do at once",
+   "race": "Argonian",
+   "sleeps": [
+    "Wheelwright",
+    "RaftStore"
+   ],
+   "works": [
+    "root-landing"
+   ],
+   "day": "at the root ring day and night",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "Needs a bed near the quay all the same, so the house reads as theirs.",
+   "source": "newworld/story/quests (mn07)",
+   "count": 1
+  },
+  {
+   "id": "raft-master",
+   "name": "Meesh-Ralai",
+   "role": "raft-master to Thorn",
+   "race": "Argonian, a woman",
+   "sleeps": [
+    "RaftStore"
+   ],
+   "works": [
+    "raft-boarding"
+   ],
+   "day": "by the raft day and night",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "The Raft Store has no bed. Add one in the loft with a small chest.",
+   "source": "newworld/story/quests (npc.mn07.raft-master)",
+   "count": 1
+  },
+  {
+   "id": "gam-meesh",
+   "name": "Gam-Meesh",
+   "role": "smith; teaches Smithing; the player's contact in one story line",
+   "race": "Argonian, a man",
+   "sleeps": [
+    "GamMeeshHouse"
+   ],
+   "works": [
+    "Forge"
+   ],
+   "day": "forge 8 to 7, the inn in the evening",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "innkeeper",
+   "name": "not yet given a name",
+   "role": "runs the Quay House",
+   "race": "Argonian",
+   "sleeps": [
+    "QuayHouse"
+   ],
+   "works": [
+    "QuayHouse"
+   ],
+   "day": "behind the counter from 8 to midnight",
+   "firm": "firm",
+   "state": "part",
+   "todo": "Own bed apart from the let beds.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "sap-seller",
+   "name": "not yet given a name",
+   "role": "apothecary",
+   "race": "Argonian",
+   "sleeps": [
+    "SapSeller"
+   ],
+   "works": [
+    "SapSeller"
+   ],
+   "day": "counter 8 to 8",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "carver",
+   "name": "not yet given a name",
+   "role": "head of the carver family, general trader; a relation's cart was lost on the road",
+   "race": "Argonian",
+   "sleeps": [
+    "CarversHomes"
+   ],
+   "works": [
+    "CarversYard"
+   ],
+   "day": "counter 8 to 8",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 4
+  },
+  {
+   "id": "elders",
+   "name": "the elders, about three, not yet given names",
+   "role": "the council",
+   "race": "Argonian",
+   "sleeps": [
+    "ElderWest",
+    "ElderEast"
+   ],
+   "works": [
+    "Xanmeer",
+    "petition-court"
+   ],
+   "day": "sitting in the Xanmeer from 10 to 4, at home in the evening",
+   "firm": "firm",
+   "state": "met",
+   "todo": "Four beds in two houses are enough for three elders and one wife or husband.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 3
+  },
+  {
+   "id": "watch",
+   "name": "four of the watch",
+   "role": "the elders' watch",
+   "race": "Argonian",
+   "sleeps": [
+    "HighWatch",
+    "LowWatch"
+   ],
+   "works": [
+    "thorn-causeway",
+    "west-way"
+   ],
+   "day": "two by day, two by night",
+   "firm": "soft",
+   "state": "part",
+   "todo": "Three beds for four people.",
+   "source": "",
+   "count": 4
+  },
+  {
+   "id": "stall-keepers",
+   "name": "fruit seller, cloth and tool sellers",
+   "role": "market traders",
+   "race": "Argonian",
+   "sleeps": [
+    "MarketHomes"
+   ],
+   "works": [
+    "market",
+    "market-north"
+   ],
+   "day": "stalls 8 to 6",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "",
+   "count": 3
+  },
+  {
+   "id": "masons",
+   "name": "two mason families",
+   "role": "masons",
+   "race": "Argonian",
+   "sleeps": [
+    "MasonWest",
+    "MasonEast"
+   ],
+   "works": [
+    "masons-lane"
+   ],
+   "day": "benches 8 to 6",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "",
+   "count": 4
+  },
+  {
+   "id": "quarry-crew",
+   "name": "the quarry crew and porters",
+   "role": "cut and carry stone, some of it from the old walls of Kaochalit",
+   "race": "Argonian",
+   "sleeps": [
+    "QuarryHouse",
+    "QuarryBunks"
+   ],
+   "works": [
+    "breakers-court",
+    "cargo"
+   ],
+   "day": "yard and landing 7 to 6",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "",
+   "count": 9
+  },
+  {
+   "id": "hunters",
+   "name": "the hunters",
+   "role": "hunt, tan and smoke",
+   "race": "Argonian",
+   "sleeps": [
+    "HuntersHouse"
+   ],
+   "works": [
+    "cart-pass",
+    "SmokeHouse"
+   ],
+   "day": "hide frames in the day",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 3
+  },
+  {
+   "id": "caravan-owners",
+   "name": "the caravan owners",
+   "role": "send stone to Thorn; lost three guards",
+   "race": "Argonian",
+   "sleeps": [
+    "CaravanHouse"
+   ],
+   "works": [
+    "CaravanHouse",
+    "cargo"
+   ],
+   "day": "ledger in the morning, quay after midday",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "",
+   "count": 2
+  },
+  {
+   "id": "guard-widow",
+   "name": "a dead guard's family",
+   "role": "asks for the bodies to be brought home",
+   "race": "Argonian",
+   "sleeps": [
+    "CaravanHouse",
+    "MarketHomes"
+   ],
+   "works": [
+    "petition-court"
+   ],
+   "day": "waits to be heard in the day",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "No bed is set aside for them.",
+   "source": "",
+   "count": 1
+  },
+  {
+   "id": "thorn-buyers",
+   "name": "two buyers from Thorn",
+   "role": "buy stone and carvings; one wants an old Ayleid stone",
+   "race": "Dunmer",
+   "sleeps": [
+    "QuayHouse"
+   ],
+   "works": [
+    "cargo",
+    "QuayHouse"
+   ],
+   "day": "quay in the day, inn at night",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "No bed is set aside for them.",
+   "source": "",
+   "count": 2
+  },
+  {
+   "id": "wheelwright",
+   "name": "the wheelwright",
+   "role": "wheels and carts",
+   "race": "Argonian",
+   "sleeps": [
+    "Wheelwright"
+   ],
+   "works": [
+    "cart-pass"
+   ],
+   "day": "yard in the day",
+   "firm": "soft",
+   "state": "missing",
+   "todo": "The Wheelwright has no bed. Add one, or share Market Homes.",
+   "source": "",
+   "count": 1
+  }
+ ],
+ "sites": [
+  "tsonac"
+ ]
+}

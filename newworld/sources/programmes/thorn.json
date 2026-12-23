@@ -1,0 +1,1180 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "thorn",
+ "title": "Thorn, with Fort Thornmoth",
+ "read_at": {
+  "exterior": "2b81a4c",
+  "interior": "6022e00"
+ },
+ "who": [
+  "Thorn is the richest city of the north-east. Its wealth is saltrice, the Tear road, tolls and smuggling. It is beautiful and dangerous: purses are cut in the market and the guards look away.",
+  "About three residents in every four are Argonian. About one in five is Dunmer, many of them from mixed families. A few are Imperial by descent. The Dunmer built much of what stands and House Dres ruled here once. They lost the city long ago. So the buildings can be as Dunmer as the approved pictures show, and most of the people who sleep in them now are Argonian.",
+  "Who sleeps in a room decides what is in it. An Argonian family in an old Dunmer house has reed mats, bright cloth, clay jars, nets, tools for the paddies and a sprig or charm from the Hist. A Dunmer family has an ancestor shelf, a few old good things from Morrowind and a table with chairs. Mixed families have both.",
+  "The people are field-owners, saltrice gangs, porters, dock hands, brokers, weavers, tanners, boatmen, shopkeepers and smugglers. Many families are the children of people who worked these fields in chains. Some are the children of people who managed them. Who owns which field is the quarrel of the city."
+ ],
+ "rule": [
+  "Thorn has no king, prince, governor or lord. One to three Vicecanons, chosen in the city, settle disputes, together with the families who own the saltrice fields.",
+  "Thorn Palace is therefore a public building. It is where the Vicecanons and field-owners receive people, meet and give dinners. It has guest rooms and a steward. It is nobody's royal home.",
+  "The law is the Argonian one. There is no jail or cell inside Thorn. A person who does wrong is set days of labour, called the Owing. It needs an outdoor work spot with a bedroll, a spot on a street where the person is let go, and one locked chest of stolen goods with the people who look after the law.",
+  "The watch belongs to the Vicecanons and is easily bribed. Its people are Argonian and Dunmer, not Imperial, even where their building is an old Imperial keep.",
+  "Fort Thornmoth is separate. The Archwardens hold it: Argonians of old land-managing families who keep Imperial ways. It has its own foreign law with a real cell, and it takes the toll on the road into Thorn."
+ ],
+ "soft": [
+  "The number of people. Earlier papers say 70 for Thorn and 10 for the fort. Build for the people and trades listed here and we will take the count from what you build.",
+  "The size of the city. Earlier papers give a radius of 440 metres. The approved plan decides it.",
+  "Earlier papers describe Fort Thornmoth as two towers with an arch across the road. The approved plan puts it on its own hill to the west. The plan is right and our papers change.",
+  "Which private house belongs to which unnamed household. The share between peoples is firm. The choice of house is yours."
+ ],
+ "day": [
+  [
+   "Morning, 7 to 12",
+   "work at the spots below; stalls and shops open at 8"
+  ],
+  [
+   "Midday, 12 to 1",
+   "a meal: at the inn's tables, at a cook's fire or bench in the open, or at home"
+  ],
+  [
+   "Afternoon, 1 to 7",
+   "work"
+  ],
+  [
+   "Evening, 7 to 10",
+   "the inn, a shrine or the Hist, a seat in a court, or home"
+  ],
+  [
+   "Night, 10 to 7",
+   "every resident is asleep in a bed of their own, apart from the watch on duty and the people marked as there day and night"
+  ]
+ ],
+ "forbidden": [
+  "A ruler, a throne, a royal bedroom or a royal household anywhere in Thorn.",
+  "A cell or prisoner inside the city. The only cells are at Fort Thornmoth.",
+  "A Hist inside the walls. The city's one Hist stands at the edge of the fields outside, and it is always the finished tree we already own.",
+  "New flags or marks of a power. Use only the approved signs.",
+  "Slave pens, chains for show or an auction block. That trade is over here. What is left of it is hidden.",
+  "A sign, a note or an open display that shows what Llaros Seloth's house is for. From the street it is a quiet house with two lanterns.",
+  "Anything Nordic.",
+  "Loose things a visitor could pick up, modelled into a room. They are put in later from the game's own things."
+ ],
+ "needs": [
+  {
+   "id": "ferry-landing",
+   "kind": "quest",
+   "what": "The boatman's ferry bench on the island quay, where most players first set foot in Thorn",
+   "must": [
+    "a bench with a board or post showing the fares",
+    "the boatman stands or sits there at every hour of the day and night, under a lamp",
+    "a clear landing spot for arriving passengers within 10 metres",
+    "a way from it over the bridge to the water gate that is never shut",
+    "open level paving round it, so that an arrival is noticed on the quay and not from across the water"
+   ],
+   "firm": "firm",
+   "where": [
+    "Arrival",
+    "ShipQuay",
+    "Bridge"
+   ],
+   "state": "part",
+   "todo": "The quay, bridge and lamps are built. There is no bench or fare board. Add them in the Arrival space and record the spots.",
+   "by": "exterior",
+   "source": "newworld/story/quests (npc.mn07.boatman, marker.mn07.ferry-bench, zone.mn07.thorn)",
+   "gives": [
+    "thorn/0"
+   ]
+  },
+  {
+   "id": "saltrice-queen",
+   "kind": "quest",
+   "what": "The Saltrice Queen: a trading ship at the quay that two story lines end on",
+   "must": [
+    "moored alongside the island quay with a gangplank a person can walk at any hour",
+    "standing room on deck for four people and on the quay beside it for four more",
+    "a cabin or hold door that locks with a master lock",
+    "inside: a hold with barrels and room for a fight of five people, a strongbox, one large carved stone, a table or shelf for one satchel, bunks for a crew of three and a small master's cabin",
+    "it can be shown as sailed or closed afterwards without leaving a hole in the quay"
+   ],
+   "firm": "firm",
+   "where": [
+    "ShipQuay",
+    "QuestBerth"
+   ],
+   "state": "missing",
+   "todo": "A berth is reserved and model ships are moored. No ship can be boarded and no inside exists. This is the largest gap in the city.",
+   "by": "both",
+   "source": "story/design/quests/lines/house-cardruhn.md:325,403,435; story/design/quests/lines/sisei-xul.md:327",
+   "story": [
+    "237fe5a700",
+    "405fceb638",
+    "cee05e3cd0"
+   ]
+  },
+  {
+   "id": "cardruhn-stall",
+   "kind": "service",
+   "what": "Ervyn Cardruhn's stall in the market square: general goods, and the way into House Cardruhn",
+   "must": [
+    "a stall in the Market that can be told from its neighbours",
+    "a counter, stock and a strongbox behind it that locks",
+    "open standing room of at least 5 by 5 metres in front, in his sight, where the player shows him a spell",
+    "he is there from 8 to 8"
+   ],
+   "firm": "firm",
+   "where": [
+    "Market"
+   ],
+   "state": "part",
+   "todo": "Seven stalls stand in the Market. Say which one is his, give it a fixed strongbox place and leave the floor in front free.",
+   "by": "exterior",
+   "source": "newworld/sources/research/places/northeast.json (thorn gives: trader-general); story/design/quests/lines/consistency.md:74",
+   "gives": [
+    "thorn/1"
+   ],
+   "story": [
+    "2f7dc982ac",
+    "df9b31d6a0"
+   ]
+  },
+  {
+   "id": "cardruhn-house",
+   "kind": "quest",
+   "what": "House Cardruhn's rooms",
+   "must": [
+    "beds for Ervyn and one or two of the house",
+    "a small ancestor shrine",
+    "a shipping desk with letters"
+   ],
+   "firm": "firm",
+   "where": [
+    "Cardruhn"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "story/design/quests/lines/house-cardruhn.md:333"
+  },
+  {
+   "id": "smith",
+   "kind": "service",
+   "what": "The smith by the west gate, with a second worker's place",
+   "must": [
+    "forge, anvil, grindstone, armour workbench and smelter, each with room to use it",
+    "a counter",
+    "a second standing place in the yard for Huzei, who comes to work here later",
+    "beds for the smith and for Huzei"
+   ],
+   "firm": "firm",
+   "where": [
+    "WestForge",
+    "SmithYard"
+   ],
+   "state": "part",
+   "todo": "Forge, anvil and grindstone are marked. The armour workbench and the smelter are not. Put them in the yard or the forge room and record the spots.",
+   "by": "both",
+   "source": "newworld/sources/research/places/northeast.json (thorn gives); story/design/quests/lines/chainbreakers-newworld.md:530",
+   "gives": [
+    "thorn/2",
+    "thorn/3",
+    "thorn/4",
+    "thorn/5",
+    "thorn/6",
+    "thorn/7"
+   ]
+  },
+  {
+   "id": "tanner",
+   "kind": "service",
+   "what": "A tanning rack at the hide quay",
+   "must": [
+    "a working rack outdoors with room in front"
+   ],
+   "firm": "firm",
+   "where": [
+    "HideYard",
+    "HideStore"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/northeast.json (thorn gives: tanning-rack)",
+   "gives": [
+    "thorn/8"
+   ]
+  },
+  {
+   "id": "apothecary",
+   "kind": "service",
+   "what": "The resin seller",
+   "must": [
+    "a counter",
+    "an alchemy table a visitor can reach",
+    "a home"
+   ],
+   "firm": "firm",
+   "where": [
+    "ResinShop",
+    "ResinShopReturn1"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/northeast.json (thorn gives: trader-apothecary, alchemy-lab)",
+   "gives": [
+    "thorn/9",
+    "thorn/10"
+   ]
+  },
+  {
+   "id": "enchanter",
+   "kind": "service",
+   "what": "The enchanter and spell seller in the Conclave of the One",
+   "must": [
+    "a counter",
+    "an enchanting table a visitor can use freely",
+    "a bed for the enchanter, here or in a house nearby"
+   ],
+   "firm": "firm",
+   "where": [
+    "ConclaveOne"
+   ],
+   "state": "part",
+   "todo": "The trader has no bed anywhere. Give them a small room behind, or tell us which private house is theirs.",
+   "by": "interior",
+   "source": "newworld/sources/research/places/northeast.json (thorn gives: trader-spells, arcane-enchanter)",
+   "gives": [
+    "thorn/11",
+    "thorn/12"
+   ],
+   "story": [
+    "ae3ebd851f"
+   ]
+  },
+  {
+   "id": "tavern",
+   "kind": "service",
+   "what": "The dock tavern: drink, food, a rented bed, and trouble",
+   "must": [
+    "a bar the innkeeper stands behind",
+    "a hearth with a cooking pot a visitor can use",
+    "seats for eight or more in the evening",
+    "the innkeeper's own bed",
+    "at least one bed let to a visitor, in a room of its own with a chest",
+    "a quiet corner for the purse-cutter who teaches picking pockets"
+   ],
+   "firm": "firm",
+   "where": [
+    "DockTavern"
+   ],
+   "state": "part",
+   "todo": "Both beds are let. The innkeeper has none. Mark the hearth as the cooking spot for visitors.",
+   "by": "interior",
+   "source": "newworld/sources/research/places/northeast.json (thorn gives: trader-innkeeper, inn-room, cooking-pot, trainer)",
+   "gives": [
+    "thorn/13",
+    "thorn/14",
+    "thorn/15",
+    "thorn/18"
+   ]
+  },
+  {
+   "id": "quay-fence",
+   "kind": "service",
+   "what": "A smuggler on the quay who buys stolen goods",
+   "must": [
+    "a spot on the quay out of the lamps' light, or a back corner of the hide store",
+    "a bed somewhere by the water"
+   ],
+   "firm": "firm",
+   "where": [
+    "ShipQuay",
+    "HideStore",
+    "PuntLane"
+   ],
+   "state": "missing",
+   "todo": "No spot or home is set aside.",
+   "by": "both",
+   "source": "newworld/sources/research/places/northeast.json (thorn gives: fence)",
+   "gives": [
+    "thorn/16"
+   ]
+  },
+  {
+   "id": "factor-teaches",
+   "kind": "service",
+   "what": "The Vicecanon's factor, who receives reports and teaches the art of talking people round",
+   "must": [
+    "a bench or desk in the Vicecanons' hall by day",
+    "a seat in the Market at some hours",
+    "a bed"
+   ],
+   "firm": "firm",
+   "where": [
+    "Vicecanons",
+    "Market"
+   ],
+   "state": "part",
+   "todo": "The bench in the hall is there. No bed is set aside: a guest room in Thorn Palace or a private house near the Hearing would do.",
+   "by": "interior",
+   "source": "newworld/sources/research/places/northeast.json (thorn gives: trainer); story/design/quests/lines/sisei-xul.md",
+   "gives": [
+    "thorn/17"
+   ]
+  },
+  {
+   "id": "vicecanons-hall",
+   "kind": "rule",
+   "what": "The Vicecanons' hall: field disputes are heard here and a ship's log is handed in",
+   "must": [
+    "a bench for one to three Vicecanons",
+    "floor for two parties and seats for listeners",
+    "a receiving desk where the player gives the log to the factor",
+    "open to everyone in the day"
+   ],
+   "firm": "firm",
+   "where": [
+    "Vicecanons",
+    "Hearing"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/northeast.json (thorn held_by, present); story/design/quests/lines/sisei-xul.md",
+   "story": [
+    "df9b31d6a0"
+   ]
+  },
+  {
+   "id": "palace",
+   "kind": "rule",
+   "what": "Thorn Palace: reception and council house of the Vicecanons and field-owners",
+   "must": [
+    "a reception room",
+    "a dining table for eight: the captain of Fort Thornmoth dines here some evenings",
+    "a room of field maps and claims",
+    "bedrooms for a Vicecanon, a steward and guests, all much alike in rank"
+   ],
+   "firm": "firm",
+   "where": [
+    "ThornPalace"
+   ],
+   "state": "wrong",
+   "todo": "The rooms are written as the seat of a ruler with the ruler's bed and household. Change those words and the furniture that follows from them: no throne, no single grand bedroom. The building itself can stay as it is.",
+   "by": "interior",
+   "source": "newworld/sources/research/places/northeast.json (thorn held_by); newworld/sources/ties/ties.jsonl (fort-thornmoth.captain-dines)"
+  },
+  {
+   "id": "watch-house",
+   "kind": "law",
+   "what": "The watch: a bounty can be paid here",
+   "must": [
+    "a desk with a guard at it at every hour",
+    "beds for the watch",
+    "no cell"
+   ],
+   "firm": "firm",
+   "where": [
+    "OldKeep",
+    "OldKeepReturn1"
+   ],
+   "state": "part",
+   "todo": "The rooms are right. The people in the data are marked Imperial. The watch are Argonian and Dunmer.",
+   "by": "interior",
+   "source": "newworld/sources/research/places/northeast.json"
+  },
+  {
+   "id": "stolen-goods",
+   "kind": "law",
+   "what": "One locked chest of stolen goods",
+   "must": [
+    "with the Vicecanons' evidence"
+   ],
+   "firm": "firm",
+   "where": [
+    "Vicecanons"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": ".claude/skills/place-law/SKILL.md"
+  },
+  {
+   "id": "owing-work",
+   "kind": "law",
+   "what": "The labour the law sets, in the saltrice fields",
+   "must": [
+    "a work spot at the edge of a paddy that is reached dry from the south (Coldbrine) gate",
+    "a bedroll under a field shelter beside it",
+    "the let-go spot at the Hearing"
+   ],
+   "firm": "firm",
+   "where": [
+    "Coldbrine",
+    "Hearing"
+   ],
+   "state": "part",
+   "todo": "The let-go court is there. Reserve the work spot and shelter by the nearest paddy. Ervyn Cardruhn is set to work there too in one ending, so leave room for two.",
+   "by": "exterior",
+   "source": "docs/design/law.md; story/design/quests/lines/house-cardruhn.md"
+  },
+  {
+   "id": "two-lanterns",
+   "kind": "quest",
+   "what": "Llaros Seloth's house, a safe house",
+   "must": [
+    "a front door with exactly two iron lanterns and his name",
+    "a bed and a chest the player may use, in a room away from the street",
+    "a repair bench as its visible trade",
+    "it can be shut up, or opened as a shop, later in the story"
+   ],
+   "firm": "firm",
+   "where": [
+    "TwoLanterns",
+    "TwoLanternsReturn1"
+   ],
+   "state": "part",
+   "todo": "The rooms are right. We could not find the two iron lanterns or the name at the door in the exterior's data: please fix both to the front.",
+   "by": "exterior",
+   "source": "story/design/quests/lines/chainbreakers-newworld.md:207,602",
+   "story": [
+    "28dafb5bec"
+   ]
+  },
+  {
+   "id": "ulvarys",
+   "kind": "quest",
+   "what": "House Ulvarys' counting-house on the quay: the player breaks in at night",
+   "must": [
+    "the family's name at the door and a lock an expert picks",
+    "two watchmen who walk it at night, each with a bed",
+    "the factor's room with a letter chest",
+    "a separate strongbox of 400 gold",
+    "somewhere to hide and a second way out"
+   ],
+   "firm": "firm",
+   "where": [
+    "Ulvarys"
+   ],
+   "state": "met",
+   "todo": "One of the two buildings' bed notes speaks of a single watchman. Two beds must read as the two watchmen's, and the factor needs one of his own somewhere.",
+   "by": "interior",
+   "source": "story/design/quests/lines/chainbreakers-newworld.md (11, The Counting-House); story/design/quests/lines/owing-house.md",
+   "story": [
+    "2f298aef70"
+   ]
+  },
+  {
+   "id": "roris-shrine",
+   "kind": "faith",
+   "what": "The shrine of Saint Roris",
+   "must": [
+    "one altar where a visitor is blessed",
+    "standing or kneeling room for four",
+    "priests' beds"
+   ],
+   "firm": "firm",
+   "where": [
+    "SaintRoris",
+    "SaintRorisReturn1",
+    "ShrineCourt"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/northeast.json (thorn gives: shrine-blessing)",
+   "gives": [
+    "thorn/19"
+   ]
+  },
+  {
+   "id": "nine",
+   "kind": "faith",
+   "what": "A few shrines of the Nine in the old Imperial quarter",
+   "must": [
+    "small, quiet and little used"
+   ],
+   "firm": "firm",
+   "where": [
+    "Nine",
+    "NineCourt"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/northeast.json (thorn faith)"
+  },
+  {
+   "id": "field-hist",
+   "kind": "faith",
+   "what": "The Hist at the field edge, where the Argonians of Thorn worship",
+   "must": [
+    "reached dry on foot from the west gate or the Coldbrine gate",
+    "standing room for ten and a place to leave small gifts",
+    "in the evening it is the busiest place of worship in the city"
+   ],
+   "firm": "firm",
+   "where": [
+    "field-hist"
+   ],
+   "state": "part",
+   "todo": "Its place is reserved. Record a ring of standing spots and an offering spot on its city side.",
+   "by": "exterior",
+   "source": "newworld/sources/research/places/northeast.json (thorn faith)"
+  },
+  {
+   "id": "paddies",
+   "kind": "trade",
+   "what": "Saltrice to harvest, and people working it",
+   "must": [
+    "six plants or patches near a dry path",
+    "work spots for a gang of four with a foreman"
+   ],
+   "firm": "firm",
+   "where": [
+    "paddies"
+   ],
+   "state": "part",
+   "todo": "Record the six harvest spots and the gang's spots.",
+   "by": "exterior",
+   "source": "newworld/sources/research/places/northeast.json (thorn gives: harvest)",
+   "gives": [
+    "thorn/20"
+   ]
+  },
+  {
+   "id": "guild-store",
+   "kind": "colour",
+   "what": "The old Mages Guild hall, shut long ago, now a saltrice store",
+   "must": [
+    "grain in rooms that were plainly once something finer"
+   ],
+   "firm": "firm",
+   "where": [
+    "GuildGranary"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/northeast.json (thorn look)"
+  },
+  {
+   "id": "buyers",
+   "kind": "trade",
+   "what": "People in the market and halls who buy what the country round sends in",
+   "must": [
+    "a buyer of stone and timber",
+    "a buyer of pots, clay and dye",
+    "a buyer of salt, hides and sap",
+    "sellers of cloth, rope, iron and rice",
+    "a Dunmer dealer in old Velothi things, with a small shop or stall"
+   ],
+   "firm": "firm",
+   "where": [
+    "MerchantHall",
+    "StoneMarket",
+    "WeighYard",
+    "Market",
+    "StoneQuay"
+   ],
+   "state": "part",
+   "todo": "There is room for all of them. The dealer in old things has no shop: Canal25, a house with a small shop, or the Merchants' Hall would suit.",
+   "by": "interior",
+   "source": "newworld/sources/ties/ties.jsonl (thorn.ash-urn-buyer, thorn.thorn-relic-seller-ring, ysan.ysan-thorn-stone-trade)"
+  },
+  {
+   "id": "homes",
+   "kind": "people",
+   "what": "Private homes, about three in four of them Argonian",
+   "must": [
+    "each bed belongs to someone",
+    "what is in each home follows who lives in it",
+    "the watch families' house by the west gate stays"
+   ],
+   "firm": "firm",
+   "where": [
+    "the Canal houses"
+   ],
+   "state": "wrong",
+   "todo": "Of 99 beds in private homes, 53 are marked Dunmer, 38 Argonian, 7 mixed and 1 Imperial. With the shrine, the traders and the lodgings that makes Thorn a mostly Dunmer city. Leave Canal08, Canal11, Canal19, Canal21 and Canal22 Dunmer (12 beds). Mark the other Dunmer homes Argonian or mixed: they are the same rooms with other people's things in them.",
+   "by": "interior",
+   "source": "story/design/world/92-demographics.md:53; story/lore/extrapolation/argonia-4e201-state.md:499"
+  },
+  {
+   "id": "gates",
+   "kind": "travel",
+   "what": "The ways through the city",
+   "must": [
+    "from the water gate to the Coldbrine gate, and from the west gate to the water gate, on foot at every hour",
+    "no gate that shuts across either way"
+   ],
+   "firm": "firm",
+   "where": [
+    "WaterGate",
+    "Coldbrine",
+    "FortRoad"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/story/quests (mn07)"
+  },
+  {
+   "id": "fort-road",
+   "kind": "travel",
+   "what": "The road from Fort Thornmoth to the west gate",
+   "must": [
+    "one unbroken road or causeway a cart can use"
+   ],
+   "firm": "firm",
+   "where": [
+    "FortRoad"
+   ],
+   "state": "part",
+   "todo": "About 160 metres between the fort and the city still has no road in our world. Finish yours to the edge of your ground and record its end point. We join it.",
+   "by": "exterior",
+   "source": "origin/story/mq7-to-thorn:docs/phases/mq7-to-thorn-handover.md"
+  },
+  {
+   "id": "washing",
+   "kind": "routine",
+   "what": "Water and washing",
+   "must": [
+    "the cistern, with room for three and seats",
+    "a place to wash cloth"
+   ],
+   "firm": "soft",
+   "where": [
+    "Cistern",
+    "YardCut"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": ""
+  },
+  {
+   "id": "midday-food",
+   "kind": "routine",
+   "what": "Food in the open at midday",
+   "must": [
+    "one cook's stall with seats in the Market or the Weigh Yard"
+   ],
+   "firm": "soft",
+   "where": [
+    "Market",
+    "WeighYard"
+   ],
+   "state": "part",
+   "todo": "Say which pitch serves food.",
+   "by": "exterior",
+   "source": ""
+  },
+  {
+   "id": "fort-toll",
+   "kind": "law",
+   "what": "Fort Thornmoth: the toll on the road",
+   "must": [
+    "a toll post with a guard by day and by night",
+    "room for a cart to stop",
+    "a second guard's spot at the gate, where a cart is let through unsearched"
+   ],
+   "firm": "firm",
+   "where": [
+    "fort-thornmoth"
+   ],
+   "state": "part",
+   "todo": "Record the toll guard's spots.",
+   "by": "exterior",
+   "source": "newworld/sources/research/places/northeast.json (fort-thornmoth)",
+   "story": [
+    "953b2b6307"
+   ]
+  },
+  {
+   "id": "fort-jetty",
+   "kind": "travel",
+   "what": "Fort Thornmoth: the watch boat's jetty and the north door",
+   "must": [
+    "a jetty for one boat, reached from the yard without passing the toll gates"
+   ],
+   "firm": "firm",
+   "where": [
+    "fort-thornmoth"
+   ],
+   "state": "part",
+   "todo": "Record the jetty and its mooring as an outdoor space of the fort.",
+   "by": "exterior",
+   "source": "newworld/sources/ties/ties.jsonl (fort-thornmoth.word-past-gate)"
+  },
+  {
+   "id": "fort-cells",
+   "kind": "law",
+   "what": "Fort Thornmoth: cells for the fort and for two watch posts on the road",
+   "must": [
+    "one cell with a bed, a lock and an evidence chest outside it, and a let-go spot in the yard",
+    "a store that locks, with goods taken from smugglers"
+   ],
+   "firm": "firm",
+   "where": [
+    "MothBond"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "docs/design/law.md",
+   "gives": [
+    "fort-thornmoth/5"
+   ]
+  },
+  {
+   "id": "fort-services",
+   "kind": "service",
+   "what": "Fort Thornmoth: the quartermaster sells arms and armour",
+   "must": [
+    "a counter",
+    "a grindstone and an armour workbench in the yard",
+    "a small Imperial shrine in the yard",
+    "one bed lent to a visitor in the barracks",
+    "the captain, who teaches Block, has a room"
+   ],
+   "firm": "firm",
+   "where": [
+    "MothArms",
+    "MothBarracks",
+    "MothCaptain"
+   ],
+   "state": "part",
+   "todo": "The grindstone is indoors, which is fine. No armour workbench or shrine is marked.",
+   "by": "both",
+   "source": "newworld/sources/research/places/northeast.json (fort-thornmoth gives)",
+   "gives": [
+    "fort-thornmoth/0",
+    "fort-thornmoth/1",
+    "fort-thornmoth/2",
+    "fort-thornmoth/3",
+    "fort-thornmoth/4"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "boatman",
+   "name": "Faldren Othril",
+   "role": "ferryman; also wants his father's sunk boat found",
+   "race": "Dunmer, a man",
+   "sleeps": [
+    "Canal24",
+    "DockTavern"
+   ],
+   "works": [
+    "ferry-landing"
+   ],
+   "day": "at the ferry bench day and night",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "Give him a home by the quay. Canal24 opens on the arrival quay.",
+   "source": "newworld/story/quests (npc.mn07.boatman)",
+   "count": 1
+  },
+  {
+   "id": "ervyn",
+   "name": "Ervyn Cardruhn",
+   "role": "general trader; head of House Cardruhn's trade here",
+   "race": "Dunmer, a man",
+   "sleeps": [
+    "Cardruhn"
+   ],
+   "works": [
+    "cardruhn-stall"
+   ],
+   "day": "stall 8 to 8, home at night",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "ship-crew",
+   "name": "three of the Saltrice Queen's crew",
+   "role": "sailors",
+   "race": "Dunmer and Argonian",
+   "sleeps": [
+    "saltrice-queen"
+   ],
+   "works": [
+    "ShipQuay"
+   ],
+   "day": "on the quay and deck by day, aboard at night",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "They sleep aboard, so they need the ship.",
+   "source": "story/design/quests/lines/house-cardruhn.md:435",
+   "count": 3
+  },
+  {
+   "id": "smith",
+   "name": "not yet given a name",
+   "role": "smith",
+   "race": "Argonian",
+   "sleeps": [
+    "WestForge"
+   ],
+   "works": [
+    "WestForge",
+    "SmithYard"
+   ],
+   "day": "forge 8 to 7",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "huzei",
+   "name": "Huzei",
+   "role": "works in the smith's yard later in the story",
+   "race": "Argonian",
+   "sleeps": [
+    "WestForge"
+   ],
+   "works": [
+    "SmithYard"
+   ],
+   "day": "yard 8 to 7",
+   "firm": "firm",
+   "state": "met",
+   "todo": "The bed starts empty.",
+   "source": "story/design/quests/lines/chainbreakers-newworld.md:530",
+   "count": 1
+  },
+  {
+   "id": "resin-seller",
+   "name": "not yet given a name",
+   "role": "apothecary",
+   "race": "Dunmer",
+   "sleeps": [
+    "ResinShop"
+   ],
+   "works": [
+    "ResinShop"
+   ],
+   "day": "counter 8 to 8",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "enchanter",
+   "name": "not yet given a name",
+   "role": "enchanter and spell seller",
+   "race": "Dunmer",
+   "sleeps": [
+    "ConclaveOne"
+   ],
+   "works": [
+    "ConclaveOne"
+   ],
+   "day": "counter 8 to 8",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "No bed.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "innkeeper",
+   "name": "not yet given a name",
+   "role": "runs the dock tavern",
+   "race": "Argonian or Dunmer",
+   "sleeps": [
+    "DockTavern"
+   ],
+   "works": [
+    "DockTavern"
+   ],
+   "day": "bar from 8 to 2 at night",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "No bed.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "purse-cutter",
+   "name": "not yet given a name",
+   "role": "teaches picking pockets",
+   "race": "any",
+   "sleeps": [
+    "Canal23Stilt",
+    "DockTavern"
+   ],
+   "works": [
+    "DockTavern",
+    "Market"
+   ],
+   "day": "market by day, tavern by night",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "No bed set aside.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "fence",
+   "name": "not yet given a name",
+   "role": "smuggler who buys stolen goods",
+   "race": "any",
+   "sleeps": [
+    "HideStore"
+   ],
+   "works": [
+    "quay-fence"
+   ],
+   "day": "quay from dusk",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "No bed set aside.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "vicecanons",
+   "name": "one to three Vicecanons, not yet given names",
+   "role": "settle disputes, mostly over fields",
+   "race": "mostly Argonian, one may be Dunmer",
+   "sleeps": [
+    "ThornPalace",
+    "Canal12"
+   ],
+   "works": [
+    "Vicecanons",
+    "Hearing",
+    "ThornPalace"
+   ],
+   "day": "hearings 10 to 4, dinner at the palace",
+   "firm": "firm",
+   "state": "part",
+   "todo": "Mark their beds as theirs.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 2
+  },
+  {
+   "id": "factor",
+   "name": "not yet given a name",
+   "role": "the Vicecanon's factor",
+   "race": "Argonian or Dunmer",
+   "sleeps": [
+    "ThornPalace",
+    "Canal27"
+   ],
+   "works": [
+    "Vicecanons",
+    "Market"
+   ],
+   "day": "hall by day",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "No bed set aside.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 1
+  },
+  {
+   "id": "field-owners",
+   "name": "two or three field-owning families",
+   "role": "own paddies; quarrel over them",
+   "race": "Argonian",
+   "sleeps": [
+    "Canal12",
+    "Canal11"
+   ],
+   "works": [
+    "Hearing",
+    "WeighYard"
+   ],
+   "day": "weigh yard in the morning, hearings later",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "Give at least two of the better houses to them.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 4
+  },
+  {
+   "id": "watch",
+   "name": "the watch, up to ten",
+   "role": "guards who look away",
+   "race": "Argonian and Dunmer",
+   "sleeps": [
+    "OldKeep",
+    "OldKeepReturn1",
+    "Canal07"
+   ],
+   "works": [
+    "FortRoad",
+    "Coldbrine",
+    "WaterGate",
+    "OldKeep"
+   ],
+   "day": "by day and by night in turn",
+   "firm": "firm",
+   "state": "part",
+   "todo": "Change Imperial to Argonian and Dunmer.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 10
+  },
+  {
+   "id": "llaros",
+   "name": "Llaros Seloth",
+   "role": "mends rope and cord",
+   "race": "Dunmer, a man",
+   "sleeps": [
+    "TwoLanterns"
+   ],
+   "works": [
+    "TwoLanterns"
+   ],
+   "day": "at his bench 8 to 8",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "story/design/quests/lines/chainbreakers-newworld.md",
+   "count": 1
+  },
+  {
+   "id": "ulvarys-factor",
+   "name": "the Ulvarys factor and two watchmen",
+   "role": "run the counting-house",
+   "race": "Dunmer, watchmen any",
+   "sleeps": [
+    "Ulvarys"
+   ],
+   "works": [
+    "Ulvarys"
+   ],
+   "day": "factor by day, watchmen by night",
+   "firm": "firm",
+   "state": "part",
+   "todo": "A bed for the factor.",
+   "source": "story/design/quests/lines/owing-house.md",
+   "count": 3
+  },
+  {
+   "id": "relic-dealer",
+   "name": "not yet given a name",
+   "role": "buys old Velothi things",
+   "race": "Dunmer",
+   "sleeps": [
+    "Canal25"
+   ],
+   "works": [
+    "Canal25"
+   ],
+   "day": "shop 8 to 6",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "No shop or bed set aside.",
+   "source": "newworld/sources/ties/ties.jsonl",
+   "count": 1
+  },
+  {
+   "id": "grandmother",
+   "name": "not yet given a name",
+   "role": "wants an ancestor mask brought back",
+   "race": "Dunmer",
+   "sleeps": [
+    "Canal21"
+   ],
+   "works": [
+    "ShrineCourt"
+   ],
+   "day": "shrine court in the morning",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "One old woman's bed near the shrine.",
+   "source": "newworld/sources/ties/ties.jsonl (thorn.ancestor-mask)",
+   "count": 1
+  },
+  {
+   "id": "divers",
+   "name": "two divers",
+   "role": "dive on a wreck up the coast",
+   "race": "Argonian",
+   "sleeps": [
+    "Canal23"
+   ],
+   "works": [
+    "ShipQuay"
+   ],
+   "day": "quay",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "One dock home with diving gear.",
+   "source": "newworld/sources/ties/ties.jsonl (thorn.thorn-divers-strongbox)",
+   "count": 2
+  },
+  {
+   "id": "gang",
+   "name": "a saltrice gang and its foreman",
+   "role": "work the paddies",
+   "race": "Argonian",
+   "sleeps": [
+    "Canal14",
+    "Canal16",
+    "Canal17"
+   ],
+   "works": [
+    "paddies"
+   ],
+   "day": "paddies 7 to 6",
+   "firm": "firm",
+   "state": "part",
+   "todo": "Say which homes are theirs.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 5
+  },
+  {
+   "id": "priests",
+   "name": "Temple priests",
+   "role": "tend Saint Roris",
+   "race": "Dunmer",
+   "sleeps": [
+    "SaintRorisReturn1"
+   ],
+   "works": [
+    "SaintRoris"
+   ],
+   "day": "shrine by day",
+   "firm": "firm",
+   "state": "met",
+   "todo": "Six beds is generous. Two or three may be for pilgrims.",
+   "source": "newworld/sources/research/places/northeast.json",
+   "count": 3
+  },
+  {
+   "id": "fort-garrison",
+   "name": "the captain, the Dunmer quartermaster and the garrison",
+   "role": "hold Fort Thornmoth for the Archwardens; eight of them take turns at two posts on the road",
+   "race": "Argonian, the quartermaster Dunmer",
+   "sleeps": [
+    "MothBarracks",
+    "MothCaptain",
+    "MothArms"
+   ],
+   "works": [
+    "fort-thornmoth"
+   ],
+   "day": "by day and by night in turn; the captain is away some evenings",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/sources/research/places/northeast.json; newworld/sources/ties/ties.jsonl",
+   "count": 10
+  }
+ ],
+ "sites": [
+  "thorn",
+  "fort-thornmoth"
+ ]
+}

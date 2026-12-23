@@ -35,14 +35,16 @@ to 8 run far enough to grade one).
      solves something another place will meet writes it in the city's `lessons.md`, from where it joins that page.
    - What the place needs and no kit gives is a held piece or a made one, as `docs/design/skyrim-asset-methods.md` (when
      a piece is worth making) decides, a made piece or kit by its methods, nothing Nordic in it.
-4. Write the brief from the place's design (its row of `newworld/sources/styles/place_designs.jsonl`: its
+4. Write the place's programme first ([place-programme](../../../docs/design/place-programme.md)): what its people,
+   stories, services and law need of each building, room and street, exported to the kit repository's main before
+   anything is designed. Then write the brief from the place's design (its row of `newworld/sources/styles/place_designs.jsonl`: its
    **silhouette**, outline, form, landmark and kits). Where the ground or the story asks for another form, change the row
    first, the mass before the words, until `python3 -m tools.newworld.place_designs check` is clean
    (`docs/design/province-silhouettes.md`, section 7). When the kit has laid the place out, compare it with its design:
    `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`. Its interiors are as
    much its own as its outside: the design's `interiors` says about how many it has and of what kinds, and what sets
-   them apart, as a set, from other places'. They are laid out now, when the place is built. Then what the kit makes, and the role and gives it must serve
-   (`place-design`).
+   them apart, as a set, from other places'. They are laid out now, when the place is built. Then what the kit makes, and the needs of the
+   programme each part serves.
    Everything promised is something the kit can build.
 5. Write the choice and its reason in the place's design (`newworld/places/<place>/design.md`, first section): custom
    from which kits and what is made new for it, or the owner's words allowing a source, with the best candidate's

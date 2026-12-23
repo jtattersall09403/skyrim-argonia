@@ -16,6 +16,13 @@ same skills as any other (`place-system`, from step 3a). Decision 0043; the desi
 Never re-design the kit's work during an intake (a fault goes to the kit agents with the model's name), never combine its survey-frame output with its project
 output, and never apply its transform twice: use only `work/<City>/ProjectDraft`, at our coordinates already.
 
+## Before the intake: the kit serves the place's programme
+
+`python -m tools.places programme check <place> --kit <the kit's cities/<city>>` (one `--kit` a branch where the outside
+and the rooms are on two) lists each need of the place's programme no building, room or space serves, and each person
+with no bed ([place-programme](../../../docs/design/place-programme.md)). A firm need left on the list goes back to the kit
+agents before the intake; a soft one is settled by changing our records to what is built.
+
 ## 1. Rebuild the kit
 
 A city built on the light kit is remade by the commands in its own `cities/<city>/draft/handover.md`, and hands over

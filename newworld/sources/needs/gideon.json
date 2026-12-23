@@ -1,0 +1,149 @@
+{
+    "place_id": "gideon",
+    "needs": [
+        {
+            "seq": 0,
+            "from": [
+                "a1ed048c73"
+            ],
+            "thing": "a relic dealer's stall in the market with a glass Eye for sale",
+            "line": "main",
+            "rests": {
+                "person": "gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
+            },
+            "signs": [
+                {
+                    "sign": "person",
+                    "detail": "Ovinius Calo stands behind his counter in the south arena yard with the glass Eye on it",
+                    "person": "gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
+                }
+            ],
+            "met": true,
+            "why": "The kit's built stall in the south arena yard, staffed by the relic dealer; the glass Eye lies on its counter in view from the walk.",
+            "tier": "AGENT_INVENTED"
+        },
+        {
+            "seq": 1,
+            "from": [
+                "3145005b61"
+            ],
+            "thing": "the Topal Bay Company House, with Nuxal-Tei, Opilia and a strong room",
+            "line": "merchants",
+            "rests": {
+                "space": "HomeCompany"
+            },
+            "signs": [
+                {
+                    "sign": "label",
+                    "detail": "its door shows Topal Bay Company House"
+                },
+                {
+                    "sign": "person",
+                    "detail": "Opilia Cassena and Nuxal-Tei work in its hall by day",
+                    "person": "gideon.MAC010PX303N4V4XG7BDM7JSMQ"
+                }
+            ],
+            "met": true,
+            "why": "The kit's Company house on the harbour, with its vault behind its own door on the ground floor.",
+            "tier": "AGENT_INVENTED"
+        },
+        {
+            "seq": 2,
+            "from": [
+                "61877de2ef"
+            ],
+            "thing": "the Ruction Ring, a pit under the city with Drusus Faleria and a novice pit fighter",
+            "line": "merchants",
+            "rests": {
+                "space": "RuctionHall"
+            },
+            "signs": [
+                {
+                    "sign": "label",
+                    "detail": "its door shows Ruction Ring"
+                },
+                {
+                    "sign": "person",
+                    "detail": "Drusus Faleria works there",
+                    "person": "gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+                }
+            ],
+            "met": true,
+            "why": "The kit's hall under the arena, with Drusus in it by day; the novice, Khajiit-Who-Strikes, trains in the arena yard above.",
+            "tier": "AGENT_INVENTED"
+        },
+        {
+            "seq": 3,
+            "from": [
+                "500b5f9713"
+            ],
+            "thing": "the town smith by the arena, who teaches the recipes",
+            "line": "merchants",
+            "rests": {
+                "space": "SmithyShop"
+            },
+            "signs": [
+                {
+                    "sign": "person",
+                    "detail": "Gaxeel Ironhand works the Arena Forge",
+                    "person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP"
+                }
+            ],
+            "met": true,
+            "why": "The Arena Forge by the arena, worked by Gaxeel Ironhand.",
+            "tier": "AGENT_INVENTED"
+        },
+        {
+            "seq": 4,
+            "from": [
+                "00ef84d022"
+            ],
+            "thing": "the Topal Bay Company House with its strong room, where Opilia is fought",
+            "line": "pirates",
+            "rests": {
+                "space": "HomeCompany"
+            },
+            "signs": [
+                {
+                    "sign": "label",
+                    "detail": "its door shows Topal Bay Company House"
+                }
+            ],
+            "met": true,
+            "why": "The vault on the Company house's ground floor, behind its own door.",
+            "tier": "AGENT_INVENTED"
+        },
+        {
+            "seq": 5,
+            "from": [
+                "e27a2f709b"
+            ],
+            "thing": "the captain, Gideon's guards, the Company's sellswords and One-Eye's crews in the assault on the city",
+            "line": "pirates",
+            "rests": {
+                "person": "gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5"
+            },
+            "signs": [],
+            "met": false,
+            "why": "The captain walks his round by the gate. The sellswords and the crews come with the quest, which is not built yet.",
+            "fit": "The Castle Gate, the street to the Company house and the harbour front as built have room for the fight; the quest places its own fighters there.",
+            "tier": "AGENT_INVENTED"
+        },
+        {
+            "seq": 6,
+            "from": [
+                "0c902d41e5"
+            ],
+            "thing": "Brethren crews in the guards' places and Selvo's stall on the quay, after the ending",
+            "line": "pirates",
+            "rests": {
+                "space": "exterior"
+            },
+            "signs": [],
+            "met": false,
+            "why": "It is a state of the city after the pirates' ending, which is not built yet.",
+            "fit": "The guards' posts as they stand, and one of the kit's pitches on the quay for the stall: it stays empty until the ending.",
+            "tier": "AGENT_INVENTED"
+        }
+    ]
+}

@@ -297,7 +297,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source is the city of Baan Malur (Journey to Baan Malur), a Dunmer and Imperial city of 242 people and 134 interiors, with Cormaris (same mod), a walled Imperial keep town, carried for its Imperial quarter. The owner chose this source (#125, 2026-12-14). The earlier source, Thorn in Black Marsh & Valenwood, is retired. Measured, it has about 55 houses, 3 opening doors, all to one ship, and no dialogue. The interiors for the tavern, the apothecary's shop and the smithy come from Lilmoth (King of the Murkmire), which has a tavern, an apothecary and an ironworks. Still to add: the Conclave of the One, the Temple shrine of Saint Roris and the Vicecanons' hall as interiors built from Imperial and Dunmer pieces, the saltrice paddies round the walls and the Hist tree outside the gate.",
+     "text": "Thorn is built custom from the city kit, with Fort Thornmoth on its own hill to the west, to the picture the owner chose: a long climb from the working quay to a stepped palace, an old keep on the left, the Velothi shrine court on the right, stilt homes over the inlet, an island quay reached by a bridge and saltrice paddies outside the southern gate. Its rooms are built with it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2297,7 +2297,7 @@
     },
     {
      "aspect": "people",
-     "text": "Thirty-one people live here: masons, timber-cutters, hunters, the tree-minder who hears the Hist's dreams, the tree-minder's pupil and the buyers from Thorn who lodge by the quay.",
+     "text": "Masons, carvers, quarrymen, timber-cutters, hunters and raft hands live here with the tree-minder who hears the Hist's dreams and the tree-minder's pupil. Buyers from Thorn lodge by the quay.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2458,7 +2458,7 @@
     },
     {
      "aspect": "source",
-     "text": "Tsonac is designed and placed by hand from King of the Murkmire's Xanmeer pieces, because every city source would have to be mostly thrown away to read as Argonian stone. Its Xanmeer is King of the Murkmire's four-stair pyramid with a temple on top, with the Xanmeer door and pillars that stand at the foot of Ixtaxh-Thtithil-Meht's pyramid. The Xanmeer's rooms are made from the Xanmeer interior kit, because every Xanmeer interior in our mods already serves another place. King of the Murkmire's open stone pavilions and colonnades serve the forge, the carver and the market, and the houses are built from the Xanmeer stone kit with rooms of their own. The design is in newworld/places/tsonac/design.md.",
+     "text": "Tsonac is built custom from the city kit in carved stone, to the pictures the owner chose: the Xanmeer and the square of the sleeping Hist on the hilltop, terraces of joined flat-roofed houses below them, and the market and the raft quay at the water. Its rooms are built with it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2566,7 +2566,7 @@
     },
     {
      "kind": "rootworm-stop",
-     "detail": "the root landing in the stone ring below the sleeping Hist's mound, where the tree-minder's pupil calls the rootworm",
+     "detail": "the root landing by the quay, a ring of open mud in plain sight of the raft, where a caller stands day and night to call the rootworm",
      "count": 1
     }
    ],

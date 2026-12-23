@@ -204,7 +204,7 @@ and two lanterns, put in a room of the place that the table names.
 | Place | The safe house |
 |---|---|
 | Stormhold | the Well-Room in the Silyanorn tunnels, the seat, with Mere-Halu |
-| Thorn | Llaros Seloth's house in the Argonian timber quarter |
+| Thorn | Llaros Seloth's house by the market |
 | Tenmal | the back room of the long wayhouse (the Guides' Quarters of Seekhat Yol, which has four beds and partition rooms) |
 | Ranvos Landing | a bed of the roadhouse, run by the ferry-keeper's family (after quest 5, if the roll is burned) |
 | Ysan | a mat and a chest under the reed roof of a loading shed on the landing (Ysan has no interior) |
@@ -599,7 +599,7 @@ player chooses, the journal says what each gives and costs.
 | Stormhold | the crystal galleries of the tunnels (Nchuand-Zel's interiors), with a side gallery round the main one | 2. The Catchers Below | The player turns the catchers away and Mim-Teeus slips out. | a marker on the galleries |
 | Stormhold | House Ulvarys' factor at a stall in the Ayleid compound | Who Breaks Chains | He offers to buy a roll. | he speaks of rolls |
 | Stormhold | Speaks-at-the-Falls's hall | 13. The Vicecanon's Price; 15. The Hearing | She sets her price, and holds the hearing. | its door shows her office; a marker |
-| Thorn | Llaros Seloth's house in the Argonian timber quarter, with a bed, a chest and two lanterns | Who Breaks Chains; 1. The Salt Shed; 11. The Counting-House | The player's first safe house. | its door shows his name; a marker |
+| Thorn | Llaros Seloth's house by the market, with a bed, a chest and two lanterns | Who Breaks Chains; 1. The Salt Shed; 11. The Counting-House | The player's first safe house. | its door shows his name; a marker |
 | Thorn | a saltrice store by the quay as House Ulvarys' counting-house, its door with an Expert lock, two watchmen, a letter chest in the factor's room | 11. The Counting-House | The player breaks in by night and takes the letters. | the door shows the family's name; a marker on the room |
 | Coldbrine Mine | a bunk shed with a Novice lock (added hut), the overseer's hut and key, the old giant mudcrab's burrow by the walled gallery in the older shaft, with Huzei's father's bones and the boss chest | 1. The Salt Shed | The player frees the diggers and brings out the bones. | the overseer speaks first; markers on the shed and the shaft |
 | Tenmal Pits | a locked timber door in the old wall (added to the record's wall piece), its key in the pit-boss's hut chest (Apprentice lock), three delvers beyond it among the spiders | 3. Behind the Old Wall | The player opens the wall and brings the delvers out. | the pit-boss speaks first; markers on the hut and the galleries |

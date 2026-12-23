@@ -87,7 +87,11 @@ Before any source is looked at, list everything the place is promised to be: `ne
    naming it (its tree's scar, the deed's things and the minder are promises: `state` and `quest` rows), and its
    culture's `people_cast`. Each is a promise row, so the source is chosen with the seller's hall, the scar's tree and
    the deed's site in view. A place named in `communion_rules.no_communion` has a blessing and no scar.
-7. `python -m tools.places promises <place_id> --check` lists what is still unsaid or unbuilt; `draft check` and the
+7. **A place built from kits has its programme.** Each promise a building, room or street must meet is a need of
+   `newworld/sources/programmes/<place_id>.json` ([place-programme](../../../docs/design/place-programme.md)), and the
+   promise row's `why` gives the need's id. `python -m tools.places programme check <place_id>` lists a give or a story
+   row no need covers.
+8. `python -m tools.places promises <place_id> --check` lists what is still unsaid or unbuilt; `draft check` and the
    build's `promises` check fail on the same, so the list is met as the draft goes, not at hand-over. When a record,
    person or quest text changes, `--gather --new` shows the new sentences and the check names the rows whose words
    went.
