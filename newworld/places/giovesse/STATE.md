@@ -15,30 +15,35 @@ lodger Gratian Muro, and Meeka-Sul, who sells at Gideon's Castle Gate in the mor
   scenes built, read-back 0, talkreach 0. Everyone is in the town faction (fact:town).
 - GG01's two Restless Shades have spots in the Gaol (remand cell, records vault), on the mesh by reach; p04 built.
 
-**Last checks (2026-12-20 17:20).** Draft check fast phase 0 problems, from 65: GRAS reeds swapped to the held
-cattail (00GV_TreeCattail at 0.5); 10 clashing pieces removed; lamp posts at scale 1 accepted (at 1.86 they cut the
-huts' eaves); the scree's back foot met by a land patch; the land graded up along the reed court's, 0BSBCM's and the
-hut packing's walked edges only (48 bed, 96 shoulder, clear of the gate stair's foot); 4 ferns off the way road.
-seams PASS, probe --all 0, lanecheck PASS. The draft check's build phase needs gideon's plan in the worktree.
+**Last checks.** 2026-12-20: draft check 0 problems, seams PASS, probe --all 0, lanecheck PASS. The draft check's build
+phase needs gideon's plan in the worktree. 2026-12-23: the checks named below only; the whole draft check was stopped
+unfinished after 15 minutes.
 
-**Decisions.**
-- The kit's pieces stay where the kit built them. A finding about one is answered with a reason and a still, never by
-  moving the piece.
-- The ground stays as on main until South Watch's agent settles the shared ground.
+**Decision.** The kit's pieces stay where the kit built them; a finding about one is answered with a reason and a still.
 
 **Room plans (place-interiors 1-5).** In ~/.argonia/state/giovesse-room-plans/: _whole.md (haunted ruin),
 Outshut1-3.md and Gaol.md with study-read Design sections; layout files as relations (14, 15, 15, 31 things), every
 base in the catalogue. No lacks: the catalogue holds shackles, bones, broken furniture, cobwebs (generic FX, not
 Nordic), ImpBrazier01, a satchel and the Murkmire fish basket.
 
-**Gaol furnishing: stopped by the owner's order** ("sort the approach out then use it"); resumed once the rebuilt
-placing tool is proved. Nothing is committed from the tool. Uncommitted: the look session holds round 1-2 strokes
-(12 things: vault, remand cell with the shackled skeleton, hall bench, sluice crate); stills in
-~/.argonia/state/giovesse-room-plans/rounds/. The layouts are the tool's fixtures: Gaol.layout.json (31 things, on
-the new face names of a5de1793a) and Outshut1-3.layout.json (old face names, not re-pointed).
-Last run on a5de1793a (Gaol): 22 clear. Refusals judged wrong, for the rebuilt tool: postdesk on w38 "no floor at 195"
-where a crate stands clear on the same run; gallerystraw on w66 "no floor at 160" where the broken bench stands
-clear; webs "wall not flat" on plain walls; the shackle lying flat; hallbench refused only when courturn is placed
-`at` it (clear without it).
+**Read against what is built, 2026-12-23.** Nothing that places no thing is owed:
+- People: 3, with beds, days, work spots, households and the town faction; identities, services, talk, personality
+  and echoes checks 0.
+- Quest people: Neetra-Lai is at her desk in Outshut2 every waking hour; both Restless Shades have spots in the Gaol.
+- No trader and no stock list: the kit built no stall here, no quest needs one and the record promises none. Meeka-Sul
+  sells at Gideon's Castle Gate in the morning.
+- Stock rows flagged 0, promises PASS. LOD: every kit model placed here that has a LOD mesh is in lod_models.json;
+  the five creeper and ivy models have none.
 
-**Next.** On the proved tool: one run of Gaol.layout.json, then Outshut1-3 (re-point their face names first).
+**Waits until the lead says the furnishing method is proved in Gideon's room.**
+1. Gaol furnished (Gaol.layout.json, 31 things). The round 1-2 strokes are fixtures, never committed: a copy is in
+   ~/.argonia/state/giovesse-room-plans/session/Gaol-r1r2.session.json.
+2. Outshut1-3 furnished (layouts there; re-point their old face names): each hut's lamp and light, the keykeeper's
+   key rail, the yam-grower's tools, Gratian's things, the guest hut's seat; seats (0, fault under 4), idle markers
+   (0, fault under 2) and three point sounds.
+3. Contents of any container the furnishing adds.
+4. The stair, the ward and the ducal gate dressed; the seams looked at again.
+5. Small life: a day insect or bird spawner within 20.5 m of the arrival and of the road's threshold (-235308,3278),
+   and along 15 of 96 walk points; set by hand or laid by the world's next ecology patch. No calm animals.
+6. The gate leaf of Tavia's cell (p08): the kit designs it and ships no mesh.
+7. The refresh with every built check, then the walk of the fewest new shapes.
