@@ -373,7 +373,7 @@ def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -
         # _free: its place is found already, from the real triangles; the stroke is written as found
         ops.append({"op": "ref.add", "space": room, "call": "fault", "_free": True, "ref": {
             "id": rid[tid], **ref, "layer": "place", "flags": [], "layout": owner,
-            "seat": {"mode": "free", "dz": 0.0}, "why": t.get("why") or t.get("role") or tid,
+            "seat": {"mode": "free", "dz": 0.0}, "why": f"with {tid.split('~')[0].split('.')[0]}" if ("." in tid or "~" in tid) and "space" in lay else t.get("why") or t.get("role") or tid,
             "tier": "AGENT_INVENTED"}})
         lit = light_row(ops[-1]["ref"], rid[tid] + "L", exterior=False)     # what burns gives the light it gives in the game
         if lit:
