@@ -102,6 +102,43 @@ def test_saves_round_trip_and_conflict(env):
     run(env, after_restart)
 
 
+def test_a_look_page_builds_its_own_place_alone(env, monkeypatch):
+    from tools.places import variant
+    from tools.places.studio import server
+    built = []
+
+    async def fresh(app, pid):
+        built.append(pid)
+    monkeypatch.setattr(server, "fresh_draft", fresh)
+    monkeypatch.setattr(variant, "game_places", lambda d: ["fxplace", "another"])
+
+    async def body(c):
+        rows = await (await c.get("/api/places", params={"place": "fxplace"})).json()
+        assert [p["place_id"] for p in rows] == ["fxplace"] and built == ["fxplace"]
+    run(env, body)
+
+
+def test_the_status_counts_the_search_rows_without_loading_them(env, monkeypatch):
+    from tools.places.search.index import Index
+    d = env / "out" / "search"
+    n = len(Index.open(d).rows)
+    monkeypatch.setattr(Index, "_open", {})
+    monkeypatch.setenv("STUDIO_WARM_SEARCH", "0")   # as the look daemon starts it
+
+    async def body(c):
+        assert (await (await c.get("/api/status")).json())["versions"]["search_rows"] == n > 0
+        assert not Index._open
+    run(env, body)
+
+
+def test_json_rows_share_their_field_names_and_name_a_bad_line():
+    from tools.places.jsonrows import rows
+    got = rows('{"alpha": 1}\n\n{"alpha": 2}\n')
+    assert got == [{"alpha": 1}, {"alpha": 2}] and next(iter(got[0])) is next(iter(got[1]))
+    with pytest.raises(ValueError):
+        rows('{"a": 1}\n{"a": \n')
+
+
 def test_status_seat_heartbeat_assets_runs(env):
     async def body(c):
         s = await (await c.get("/api/status")).json()

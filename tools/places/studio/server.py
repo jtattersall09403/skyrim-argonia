@@ -91,7 +91,8 @@ def _compress(src: Path, enc: str) -> bytes:
 
 async def send_file(req: web.Request, p: Path, cache: str = "no-cache") -> web.StreamResponse:
     """A file with its ETag; compressed when the client accepts it and no range is asked (a range is served from
-    the plain file). Compressed afresh for each full send and never kept on disk: the browser keeps it by its ETag
+    the plain file; STUDIO_COMPRESS=0, a look daemon's studio, whose one page is on this machine: always the plain
+    file). Compressed afresh for each full send and never kept on disk: the browser keeps it by its ETag
     (a reload of an unchanged file is a 304), and a kept copy was read again for 12 of 38,794 copies written."""
     st = p.stat()
     ctype = mimetypes.guess_type(p.name)[0] or "application/octet-stream"
@@ -101,7 +102,7 @@ async def send_file(req: web.Request, p: Path, cache: str = "no-cache") -> web.S
     headers = {"Cache-Control": cache, "Content-Type": ctype, "Vary": "Accept-Encoding"}
     ae = req.headers.get("Accept-Encoding", "")
     enc = "br" if "br" in ae else "gzip" if "gzip" in ae else None
-    if enc and "Range" not in req.headers and st.st_size > 1024 and p.suffix.lower() not in NO_COMPRESS:
+    if enc and os.environ.get("STUDIO_COMPRESS") != "0" and "Range" not in req.headers and st.st_size > 1024 and p.suffix.lower() not in NO_COMPRESS:
         key = hashlib.sha1(f"{p}|{st.st_size}|{st.st_mtime_ns}".encode()).hexdigest()
         # the ETag names the source file's state, so a reload of an unchanged bundle costs a 304, not megabytes
         etag = f'"{key[:20]}-{enc}"'
@@ -158,6 +159,8 @@ async def fresh_draft(app: web.Application, pid: str) -> str | None:
 
 
 async def places(req: web.Request) -> web.Response:
+    """Every place with a draft, each draft bundle brought level first; `?place=<id>`: that place alone, so the look's
+    page (one place) never rebuilds the others' bundles (measured 2026-12-23: 40 to 49 s and 0.2 to 0.3 GB a fresh daemon)."""
     cfg: Config = req.app["cfg"]
     await served.ensure(req.app)   # the latest landed version of every place, before the start sheet reads them
     behind = served.places_behind(req.app)
@@ -167,7 +170,8 @@ async def places(req: web.Request) -> web.Response:
     from tools.places.studio import ingame
     ids = variant.game_places(cfg.places)
     ids = [x for p in ids for x in [p] + [variant.variant_id(p, v) for v in variant.variants_of(p, cfg.places)]]
-    for pid in ids:   # each place, then its variant drafts under it
+    only = req.query.get("place")
+    for pid in [x for x in ids if only in (None, x)]:   # each place, then its variant drafts under it
         pj = cfg.places / pid / "place.json"
         draft_error = await fresh_draft(req.app, pid)
         draft = bundle_stamp(cfg, f"draft.{pid}")
@@ -842,9 +846,9 @@ async def status(req: web.Request) -> web.Response:
         g = await asyncio.get_running_loop().run_in_executor(None, links.ground_status)
     except Exception as e:  # the check failing is itself the answer the studio shows
         g = {"ground_sha": None, "deployed_sha": None, "match": False, "error": str(e)[:300]}
-    ix = Index.open(req.app["cfg"].out / "search")
+    n = Index.count(req.app["cfg"].out / "search")
     return jok(g | {"versions": {"studio": req.app["sha"], "repo_head": git_sha(), "python": platform.python_version(),
-                                 "aiohttp": version("aiohttp"), "search_model": MODEL, "search_rows": len(ix.rows),
+                                 "aiohttp": version("aiohttp"), "search_model": MODEL, "search_rows": n,
                                  "web": offline.web_version(req.app["cfg"].web)},
                     "awake": {"job_alive": awake.job_alive(), "release_after_s": awake.HOLD},
                     "frame": frames.stamp(frames.current(req.app["cfg"].sources))})

@@ -63,12 +63,11 @@
   "source": "admission-128.md round 6 (fad97d3a1)"
  },
  "look daemon": {
-  "date": "2026-12-16",
-  "what": "looked at: no holder over 6% of the tree (catalogue 125 MB needed by every asset resolve); single-room mode and a 5 min idle close",
-  "before": "4.30 GB one record",
-  "after": "1.9-2.1 GB measured for overview and views",
-  "source": "admission-128.md round 6",
-  "cut": false
+  "date": "2026-12-23",
+  "what": "its studio builds only the place looked at, counts the search rows without loading them, sends files uncompressed and reads the catalogue as one parse (field names shared); the page keeps a model's normals as signed bytes and its index in two bytes (each held twice, by the page and the software graphics context)",
+  "before": "one room 2,145 MB, 86 s; the whole of Gideon 4,679 MB, 450 s",
+  "after": "one room 1,514 MB, 45 s; the whole of Gideon 3,513 MB, 402 s (summed PSS of the tree at its peak); the stills the same but for edge pixels",
+  "source": "measured 2026-12-23, look gideon overview, room Home21 and whole"
  },
  "time": {
   "date": "2026-12-18",
@@ -109,12 +108,11 @@
   "cut": false
  },
  "studio": {
-  "date": "2026-12-18",
-  "what": "looked at: under 1 GB, the small-job line; nothing worth a cut",
-  "before": "0.86-0.96 GB",
-  "after": "unchanged",
-  "source": "~/.argonia/state/process-128b.md round 3",
-  "cut": false
+  "date": "2026-12-23",
+  "what": "a look daemon's own studio, as the row look daemon says; the owner's studio only by the catalogue's one parse and the status that no longer loads the search index",
+  "before": "1,036 MB in a look daemon",
+  "after": "384 MB (room), 409 MB (whole Gideon)",
+  "source": "measured 2026-12-23, look gideon overview"
  },
  "proto.py": {
   "date": "2026-12-18",

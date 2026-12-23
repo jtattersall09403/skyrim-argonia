@@ -1,5 +1,6 @@
 // Placed things drawn fast: one instanced mesh per base (a box of its bounds until its model arrives, and the
 // box again far away), frustum and distance culling, models fetched lazily nearest first.
+import { packGeometry } from './pack.js';
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three-0.170.0/addons/loaders/GLTFLoader.js';
 import { getMesh } from './api.js';
@@ -211,6 +212,7 @@ export function loadModel(model, pri = 0, level = 0, kind = 'other', tint = null
               for (let i = 0; i < c4.count; i++) { c3[3 * i] = c4.getX(i); c3[3 * i + 1] = c4.getY(i); c3[3 * i + 2] = c4.getZ(i); }
               g.setAttribute('color', new THREE.BufferAttribute(c3, 3));
             }
+            packGeometry(THREE, g);
             parts.push({ geometry: g, material: plainMaterial(o.material, kind, tint) });
           });
           if (!level || !readyParts.has(String(model).toLowerCase())) readyParts.set(String(model).toLowerCase(), parts);

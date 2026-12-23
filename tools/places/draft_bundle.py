@@ -126,7 +126,8 @@ def rain_copy(base: str, rows: dict | None = None, registry: Path = WORLD_FORMID
 
 def jsonl(p: Path) -> list[dict]:
     p = Path(p)
-    return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
+    from tools.places.jsonrows import rows
+    return rows(p.read_text(encoding="utf-8")) if p.exists() else []
 
 
 def write_jsonl(p: Path, rows) -> None:

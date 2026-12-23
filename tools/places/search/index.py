@@ -126,6 +126,19 @@ class Index:
         ix.reload_if_changed()
         return ix
 
+    @classmethod
+    def count(cls, d: Path) -> int:
+        """How many rows the index holds, without loading it: an open index's own count, else its vectors' header (the
+        studio's status asks it at every page load, and a look daemon's studio never searches: 0.2 GB unloaded)."""
+        ix = cls._open.get(str(d))
+        if ix is not None:
+            ix.reload_if_changed()
+            return len(ix.rows)
+        try:
+            return int(np.load(d / "vectors.npy", mmap_mode="r").shape[0])
+        except (OSError, ValueError):
+            return 0
+
     def load(self) -> None:
         """Read the index from disk. Everything a query reads is one tuple (`_state`), swapped in whole, so a query
         on another thread sees the old index or the new one, never rows of one against vectors of the other."""

@@ -209,7 +209,8 @@ class Daemon:
                 break
             time.sleep(0.1)
         # the working tree as it stands (the numbers read it too), never the last commit
-        env = dict(os.environ, PLACES_OUT=str(data_out()), STUDIO_COMMIT="0", STUDIO_BUCKET_SYNC="0", STUDIO_AWAKE="0", STUDIO_WARM_SEARCH="0",
+        env = dict(os.environ, PLACES_OUT=str(data_out()), STUDIO_COMMIT="0", STUDIO_BUCKET_SYNC="0", STUDIO_AWAKE="0", STUDIO_WARM_SEARCH="0", STUDIO_COMPRESS="0",
+                   MALLOC_ARENA_MAX="2",   # its many short threads otherwise each hold freed memory of their own
                    # the studio sees no request while the daemon probes, moves or settles: it leaves with the daemon,
                    # never on its own idle clock first (2026-12-15: it left after 320 s mid-room and took the daemon)
                    STUDIO_IDLE_S=str(WORKING_IDLE_S + 300),

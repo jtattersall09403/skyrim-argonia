@@ -117,7 +117,8 @@ def cleared_ids(world_refs: list[dict], clears: list[dict]) -> set:
 
 
 def _jsonl(p: Path) -> list[dict]:
-    return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
+    from tools.places.jsonrows import rows
+    return rows(p.read_text(encoding="utf-8")) if p.exists() else []
 
 
 _STATIC: dict[str, dict] = {}

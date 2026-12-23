@@ -46,7 +46,7 @@ const NEEDS_MACHINE = {
 };
 const isNetFail = (e) => e instanceof TypeError || /: 5\d\d$/.test(String(e?.message));
 const online = {
-  places: () => getJSON('/places'),
+  places: (only = null) => getJSON('/places' + (only ? `?place=${encodeURIComponent(only)}` : '')),
   status: () => getJSON('/status'),
   search: (q) => getJSON('/search?' + new URLSearchParams(q)),
   saves: (id) => getJSON(`/place/${id}/saves`),

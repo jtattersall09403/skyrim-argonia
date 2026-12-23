@@ -57,6 +57,8 @@ export const AGENT = new URLSearchParams(location.search).get('agent') === '1';
 // One room alone (/?place=<id>&agent=1&room=<space id>): the look inside a room loads that room, never the town, its
 // land or its source (2026-12-15: Helstrom's town took about 5 GB to show one room).
 export const ROOM = AGENT ? new URLSearchParams(location.search).get('room') : null;
+// The agent view opens one place: only that one is asked for, so no other place's bundle is built for a look.
+const AGENT_PLACE = AGENT ? new URLSearchParams(location.search).get('place') : null;
 if (AGENT) document.documentElement.classList.add('agent');
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
@@ -91,7 +93,7 @@ class Studio {
     this.offline.render();
     // every place's work held in this browser goes to the build machine first, by itself, so the place opens on it
     if (b.online && !AGENT) await this.offline.autoSend().catch(() => {});
-    this.places = await api.places();
+    this.places = await api.places(AGENT_PLACE);
     if (!this.places?.length) { this.loading('No place has a draft yet. Run the draft step for a place first.'); return; }
     const sel = $('#place-pick'); sel.innerHTML = '';
     // a variant draft is listed under its place, labelled as a draft of it
@@ -113,7 +115,7 @@ class Studio {
     try { await this.openPlace(id, again); }
     catch (e) {
       if (e?.draftMoved && again) {
-        try { this.places = await api.places(); } catch { /* the retry below reports it */ }
+        try { this.places = await api.places(AGENT_PLACE); } catch { /* the retry below reports it */ }
         return this.openPlaceSafe(id, false);
       }
       console.error(e); report('load-failed', { message: String(e?.stack || e).slice(0, 700) });
