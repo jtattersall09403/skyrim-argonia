@@ -183,6 +183,6 @@ or floats more than 6 units over the hearth's triangles under it (the maker's li
 under it (its base more than 24 units over the ground or a deck), a camp fire's light or embers with no flame
 beside it, and a standing lamp (a brazier) with a foot on nothing, by its real triangles. A lamp's own flame is
 tested by the lamp's feet, not as a fire. A kit's fire is tested by what lies under its bed, whatever model that is
-part of: the bed within 6 units of the surface, and its rim held all round. A place's `cooks_owed.jsonl` lists the pots and fires its own agent
+part of: the bed within 6 units of the surface, and its rim held all round or hidden by the wall or rim it meets. A place's `cooks_owed.jsonl` lists the pots and fires its own agent
 still owes to the Skyrim way: relay each with `fires.cook_fire` and strike its row; the check says a row whose pot is
 relaid.

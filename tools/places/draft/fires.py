@@ -325,10 +325,15 @@ def bed_faults(f: dict, h: dict, bases: dict, where: str = "") -> list[str]:
 def kit_fire_faults(f: dict, live: list[dict], bases: dict, where: str = "") -> list[str]:
     """A kit's fire (tools/places/kit_fires.py) lies on what the kit built for it, a fixture or a part of a whole
     building, by the real triangles of everything about it: its bed neither over the surface nor sunk in it by more than
-    BED_GAP, and no more than an eighth of the bed's rim past the edge of what holds it."""
+    BED_GAP, and no more than an eighth of the bed's rim past the edge of what holds it. A part of the bed behind a
+    hearth's wall or a bowl's rim is hidden, so it counts as held. A candle's wick stands on its wax or in its oil; a
+    torch hangs on its wall with nothing under it."""
     from tools.places import xform
     from tools.places.signhang import _ray_mesh
-    p, r = np.asarray(f["pos"], float), BED_RADIUS * float(f.get("scale") or 1.0)
+    burns = (f.get("kit") or {}).get("burns")
+    if burns in ("torch", "smoke"):
+        return []
+    p, r = np.asarray(f["pos"], float), 2.0 if burns == "candle" else BED_RADIUS * float(f.get("scale") or 1.0)
     near = []
     for q in live:
         b = (bases.get(q.get("base")) or {}).get("bounds")
@@ -344,9 +349,13 @@ def kit_fire_faults(f: dict, live: list[dict], bases: dict, where: str = "") -> 
     W = np.concatenate(near) if near else np.zeros((0, 3, 3))
     if not len(W):
         return [f"fire {f['id']}{where}: nothing under it"]
-    spots = [p] + [p + [r * s * math.cos(a), r * s * math.sin(a), 0] for s in (.5, 1.0) for a in np.arange(8) * math.pi / 4]
+    spots = [p] if burns == "candle" else [p] + [p + [r * s * math.cos(a), r * s * math.sin(a), 0] for s in (.5, 1.0) for a in np.arange(8) * math.pi / 4]
     up = [None if t is None else 14.0 - t for t in (_ray_mesh(s + [0, 0, 14.0], np.array([0.0, 0.0, -1.0]), W) for s in spots)]
-    past = sum(u is None or u < -3 * BED_GAP for u in up[9:])
+    past = 0
+    for s, u in list(zip(spots, up))[9:]:
+        if u is None or u < -3 * BED_GAP:
+            t = _ray_mesh(p + [0, 0, 4.0], (s - p) / r, W)
+            past += t is None or t > r
     held = [u for u in up if u is not None]
     mid = float(np.median(held)) if held else -math.inf
     if mid < -BED_GAP or mid > BED_GAP:

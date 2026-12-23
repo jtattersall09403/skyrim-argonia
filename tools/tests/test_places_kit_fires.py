@@ -62,3 +62,20 @@ def test_a_kits_flame_lies_on_its_bed(monkeypatch, z, half, words):
     got = fires.faults(live, bases, None, room="Inn")
     assert (not got) if words is None else (len(got) == 1 and words in got[0])
     assert lights.station_lights("p", live, {}) == []      # a fire the kit leaves without a light gets none
+
+
+def test_a_bed_against_a_hearths_back_wall_and_a_candle_on_its_wax_are_held(monkeypatch):
+    back = np.array([[[-60, 20, 0], [60, 20, 0], [60, 20, 90]], [[-60, 20, 0], [60, 20, 90], [-60, 20, 90]]], float)
+    floor = slab(35, 60)
+    floor[..., 1] = np.minimum(floor[..., 1], 20)
+    tris = {"hearth.nif": np.concatenate([floor, back]), "candle.nif": slab(20, 3)}
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: tris.get(m))
+    bases = {"hearth": {"edid": "ArgoniaKitThorn_Hearth", "model": "hearth.nif", "bounds": [[-60, -60, 0], [60, 20, 90]]},
+             "wax": {"edid": "ArgoniaKitThorn_Wax", "model": "candle.nif", "bounds": [[-3, -3, 0], [3, 3, 20]]},
+             "Skyrim.esm:033DA4": {"edid": "FXfireWithEmbersHeavy", "model": "fx.nif"},
+             "Skyrim.esm:0B9FAD": {"edid": "TESTCandleFlame01", "model": "Effects/FXCandleFlame01.nif"}}
+    burn = [{"id": "h", "kind": "brazier", "at": [0, 0, .5], "width": .9, "light": False, "why": "a test"},
+            {"id": "c", "kind": "candle", "at": [5, 5, 20 / 70], "light": False, "why": "a test"}]
+    live = [{"id": "p.h", "base": "hearth", "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0]},
+            {"id": "p.w", "base": "wax", "kind": "static", "pos": [350, 350, 0], "rot": [0, 0, 0]}, *kit_fires.rows(burn, "p", "Inn")]
+    assert fires.faults(live, bases, None, room="Inn") == []
