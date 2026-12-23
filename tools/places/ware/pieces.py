@@ -808,7 +808,7 @@ def register(lib: dict) -> dict:
 @piece("a narrow bed of lashed poles, a woven deck and a rush mattress, a red cloth folded at its foot", kind="bed",
        sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, -11.1827, 37.0931, 0.0, 2, 12)],
        why="the held rustic Argonian bed is 1.48 m wide and stood across both sleeping places of a lodge, which are 0.84 m")
-def reed_pallet(f, w=.80, d=2.0, deck=.36, top=.52):
+def reed_pallet(f, w=.80, d=2.0, deck=.36, top=.52, cloth="madder"):
     for i in (-1, 1):
         x = i * (w / 2 - .035)
         for y, h in ((-d / 2 + .06, deck + .14), (d / 2 - .06, deck + .52)):
@@ -846,11 +846,18 @@ def reed_pallet(f, w=.80, d=2.0, deck=.36, top=.52):
     y0, y1 = -b + .10, -b + .56
     for lift, g in ((.012, 0), (.027, .02)):
         z = top + lift
-        f.loft("madder", [[(x, y0 + g, zz - .010), (x, y1 - g, zz - .010), (x, y1 - g, zz), (x, y0 + g, zz)] for x, zz in
+        f.loft(cloth, [[(x, y0 + g, zz - .010), (x, y1 - g, zz - .010), (x, y1 - g, zz), (x, y0 + g, zz)] for x, zz in
                           ((-a - .035, z - .13), (-a - .022, z - .035), (-a + .02, z), (0, z - .004), (a - .02, z), (a + .022, z - .035),
                            (a + .035, z - .12))], wrap=True)
     f.hit(0, 0, top / 2, w, d, top)
     f.hit(0, d / 2 - .06, (top + deck + .5) / 2, w, .07, deck + .5 - top)
+
+
+@piece("the same narrow bed with a cloth never dyed, for a house with no money for red", kind="bed",
+       sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, -11.1827, 37.0931, 0.0, 2, 12)],
+       why="as the reed pallet; dyed cloth over the bed of a household that lives on coins read as wealth")
+def reed_pallet_plain(f):
+    reed_pallet(f, cloth="ivory")
 
 
 @piece("a coil of mooring line laid down flat, its end tucked across it", kind="ware",

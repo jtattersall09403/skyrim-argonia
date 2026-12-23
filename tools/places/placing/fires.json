@@ -1,0 +1,12 @@
+{
+ "King of the Murkmire.esp:1AD5CF": {
+  "fire": "Skyrim.esm:0CD823",
+  "at": [
+   -0.25,
+   0.0,
+   0.585
+  ],
+  "scale": 0.3,
+  "what": "the clay wood burner: its bed read down through its open top"
+ }
+}

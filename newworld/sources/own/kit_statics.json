@@ -20034,5 +20034,26 @@
   "sig": "STAT",
   "kit": "Cord75",
   "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0046": {
+  "edid": "ArgoniaKitTownware_ReedPalletPlain",
+  "model": "Argonia/Townware/ReedPalletPlain.nif",
+  "bounds": [
+   [
+    -30,
+    -71,
+    -1
+   ],
+   [
+    29,
+    71,
+    62
+   ]
+  ],
+  "sig": "FURN",
+  "kit": "ReedPalletPlain",
+  "namespace": "townware",
+  "copy": "Skyrim.esm:030091",
+  "name": "Bed"
  }
 }

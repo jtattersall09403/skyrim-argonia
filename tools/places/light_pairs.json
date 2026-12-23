@@ -10319,6 +10319,34 @@
 "placed": 2,
 "edid": "EVGSirenVarlaSapphire",
 "class": "crystal"
+},
+"ArgoniaOwn.esp:0F0018": {
+"light": "Skyrim.esm:0B735D",
+"offset": [
+0,
+0,
+-40
+],
+"how": "ours, as the held candle lantern's",
+"lit": 0,
+"placed": 0,
+"edid": "ArgoniaKitTownware_HungLantern",
+"class": "lamp",
+"like": "Skyrim.esm:02D847"
+},
+"ArgoniaOwn.esp:0F0006": {
+"light": "Skyrim.esm:088238",
+"offset": [
+0,
+0,
+10
+],
+"how": "ours, as the held candle's",
+"lit": 0,
+"placed": 0,
+"edid": "ArgoniaKitTownware_CandleDish",
+"class": "flame",
+"like": "Skyrim.esm:0368C2"
 }
 }
 }

@@ -129,7 +129,7 @@
    "bed": "ware:ReedPallet",
    "wood burner": "King of the Murkmire.esp:1AD5CF",
    "cooking pot": "King of the Murkmire.esp:1AD5D1",
-   "firewood": "King of the Murkmire.esp:00AF42",
+   "firewood": "ware:SplitLogs",
    "stool": "King of the Murkmire.esp:08EAD4",
    "bowl": "ArgonianLakeHouse.esl:00000B",
    "cup": "ArgonianLakeHouse.esl:00000B",
@@ -169,6 +169,15 @@
    "rope": "ware:RopeCoil",
    "fish": "ccBGSSSE001-Fish.esm:000882",
    "shell": "King of the Murkmire.esp:0B7A9B"
+  }
+ },
+ "reed lodge poor": {
+  "takes": [
+   "reed lodge"
+  ],
+  "roles": {
+   "bed": "ware:ReedPalletPlain",
+   "hung lantern": "Journey to Baan Malur.esp:005A89"
   }
  }
 }

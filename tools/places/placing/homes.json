@@ -2,6 +2,13 @@
  "palettes": [
   {
    "when": {
+    "builder": "~saxhleel",
+    "wealth": "<2"
+   },
+   "palette": "reed lodge poor"
+  },
+  {
+   "when": {
     "builder": "~saxhleel"
    },
    "palette": "reed lodge"

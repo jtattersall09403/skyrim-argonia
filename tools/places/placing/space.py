@@ -54,7 +54,7 @@ def person(name: str, p, kind: str = "person", of=None) -> Kept:
 def _ways(m: np.ndarray) -> np.ndarray:
     """The open floor a person's width passes through, each joined part with its number."""
     from scipy import ndimage
-    return ndimage.label(ndimage.distance_transform_edt(m) * 0.05 >= RADIUS + 0.03)[0]      # as wide as the kit's mesh asks
+    return ndimage.label(ndimage.distance_transform_edt(m) * 0.05 >= RADIUS + 0.05)[0]      # the kit's walking mesh rounds a person's width up to its own cells
 
 
 def _way_at(lab: np.ndarray, c, near: int = 9) -> int:

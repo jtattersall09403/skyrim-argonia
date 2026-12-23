@@ -25,6 +25,7 @@ from .space import RADIUS, UNDER, Kept, Space, person
 STEP = 0.05          # how far apart the places along a wall face are tried
 FAR, NEAREST = 9.0, 10   # a side of the room, or `wall`: its faces within this of the datum, at most this many
 CORDS = tuple(range(25, 401, 25))      # the lengths a cord is made in (ware/pieces.py), in centimetres
+NEAR = 1.7               # how far from its set a part may stand when its own side there is taken
 AIR = ("hung", "over")   # nothing under it holds it
 AIRY = 0.12          # the least air between two hanging things
 STOOP = 0.8          # and between a hanging thing and the top of what a person works at
@@ -859,6 +860,10 @@ class Placer:
                 why = e.why
             except StopIteration:
                 why = no("NO_PLACE", "no place for it")
+            if why is not None and m.kind == "at" and t.raw.get("stands"):   # both its sides taken: near by, on its own
+                got = self._near(m, t, c)
+                if got is not None:
+                    (p, on, notes), why = got, None
             if why is None:
                 res[mid] = dict(pose=p, on=on, notes=notes, whys=[])
                 fail = self._members(m, c, res, strict)
@@ -869,6 +874,22 @@ class Placer:
                 self._drop(m, res)
             else:
                 return mid, why
+        return None
+
+    def _near(self, m: Thing, t: Thing, c: Ctx):
+        """A place of its own within a step of the thing it goes with, for one whose sides there are taken: the stool
+        drawn up across the fire, the wood stacked at the next wall."""
+        raw = {k: v for k, v in m.raw.items() if k not in ("at", "walls")}
+        raw["stands"] = {"as": "wall" if m.raw.get("walls") else "free", "like": {t.id: 4}}
+        q = type(m)(m.id, raw, "walls" if m.raw.get("walls") else "from", body=m.body, users=m.users, takes=m.takes)
+        at = c.placed[t.id].at
+        try:
+            for p, on, notes, allow in itertools.islice(self.places(q, c), 14):
+                if np.linalg.norm(p.at[:2] - at[:2]) < NEAR and abs(p.at[2] - at[2]) < 0.4 \
+                        and self._accept(m, p, on, notes, allow, c) is None:
+                    return p, on, notes
+        except Unplaced:
+            pass
         return None
 
     def _along(self, t: Thing, res: dict, ctx: Ctx):

@@ -76,7 +76,7 @@ class Use:
 
     def __init__(self, sc, meas: dict, by_raw: dict, rid: dict, layout):
         self.sc, self.meas, self.by_raw, self.rid, self.layout = sc, meas, by_raw, rid, layout
-        self.back = {v: k.removesuffix(".cord") for k, v in rid.items()}
+        self.back = {v: k.removesuffix(".cord").removesuffix(".fire") for k, v in rid.items()}
         self._m: dict = {}
 
     def piece(self, tid: str, p) -> dict | None:
@@ -160,6 +160,8 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     tag = room if not lay.get("name") else f"{room}#{lay['name']}"
     rid = {t["id"]: layout.ref_id(tag, t["id"]) for t in things if t.get("id")}
     cord_of = {t["id"] + ".cord": t["id"] for t in things if t.get("id") and relations.kind_of(t) == "over"}
+    fires = json.loads((Path(__file__).parent / "fires.json").read_text())     # where the fire burns in a piece held cold
+    cord_of.update({t["id"] + ".fire": t["id"] for t in things if t.get("id") and t.get("base") in fires})
     rid.update({c: layout.ref_id(tag, c) for c in cord_of})
     session = layout.session_ops(place)
     old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
@@ -182,7 +184,15 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         refs = {tid: layout.ref_of(by_raw[tid], {"position": [*map(float, r["pose"].at), float(np.radians(r["pose"].yaw))]},
                                    meas[tid], sc.origin)
                 for tid, r in by.items() if r["pose"] is not None and tid in meas}
-        for c, tid in cord_of.items():      # what lets a hung thing down from a high roof goes and stays with it
+        for c, tid in cord_of.items():      # what lets a hung thing down from a high roof, and a hearth's fire, stay with it
+            if c.endswith(".fire"):
+                if tid in refs:
+                    f = fires[by_raw[tid]["base"]]
+                    at = by[tid]["pose"].world([f["at"]])[0]
+                    by_raw[c] = dict(id=c, base=f["fire"], role="fire", why=f"the fire in {tid}")
+                    refs[c] = {"base": f["fire"], "kind": "static", "rot": [0.0, 0.0, 0.0], "scale": f["scale"],     # a flame is
+                               "pos": [round(float(v) * layout.UNITS + float(o), 2) for v, o in zip(at, sc.origin)]}  # drawn about its own origin
+                continue
             got = next((v for k, v in by.get(tid, {}).get("notes", ()) if k == "cord"), None) if tid in refs else None
             if got:
                 by_raw[c] = dict(id=c, base=ware_key(f"Cord{got[0]}"), role="cord", why=f"lets {tid} down from the roof")
@@ -212,7 +222,8 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
             for tid, (_near, words) in bad.items():
                 by[tid].update(result="OPTIONAL_OMITTED", pose=None, reasons=[no("PROOF", "its proof failed there: " + words)])
                 refs.pop(tid)
-                refs.pop(tid + ".cord", None)
+                for c in (tid + ".cord", tid + ".fire"):
+                    refs.pop(c, None)
                 res["ctx"].placed.pop(tid, None)
                 proofs.pop(rid[tid], None)
             break
@@ -227,7 +238,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                                 pose=None, on=None, notes=[])
         result, reasons = r["result"], [w.to_json() for w in r["reasons"]]
         if r["pose"] is not None and (tid in failed or tid in cut):   # placed, and its proof still fails
-            result = UNSATISFIED
+            result = "OPTIONAL_OMITTED" if t.get("optional") and tid not in cut else UNSATISFIED
             reasons = [dict(code="PROOF", kind="refused", rule=f["rule"],
                             text=use.plain(f["text"].split(": settle it")[0].split(": place it again")[0]))
                        for f in failed.get(tid, [])] \
@@ -327,13 +338,15 @@ def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -
     """The strokes that leave the room as proposed: only what changed is written (a thing standing where the last
     run stood it keeps its row untouched)."""
     import math
+
+    from tools.places.light_pairs import light_row
     was = {r["id"].split(".")[-1]: r for r in old}
     for tid, n in refs.items():
         w = was.get(rid[tid])
         if w and w.get("base") == n["base"] and max(abs(a - b) for a, b in zip(w["pos"], n["pos"])) <= 0.5 \
                 and all(abs((a - b + math.pi) % (2 * math.pi) - math.pi) <= 0.002 for a, b in zip(w["rot"], n["rot"])):
             same.add(tid)
-    kept = {rid[i] for i in same}
+    kept = {rid[i] + e for i in same for e in ("", "L")}
     ops = [{"op": "ref.remove", "space": room, "id": r["id"], "call": "fault", "before": filed(r)} for r in old
            if r["id"].split(".")[-1] not in kept]
     for tid, ref in refs.items():
@@ -345,6 +358,10 @@ def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -
             "id": rid[tid], **ref, "layer": "place", "flags": [], "layout": owner,
             "seat": {"mode": "free", "dz": 0.0}, "why": t.get("why") or t.get("role") or tid,
             "tier": "AGENT_INVENTED"}})
+        lit = light_row(ops[-1]["ref"], rid[tid] + "L", exterior=False)     # what burns gives the light it gives in the game
+        if lit:
+            ops.append({"op": "ref.add", "space": room, "call": "fault", "_free": True, "ref": {**lit, "layout": owner,
+                        "tier": "AGENT_INVENTED"}})
     return ops
 
 
