@@ -380,26 +380,6 @@ def moved_cam(cam: dict | None, d) -> dict | None:
     return out
 
 
-class _LazyFaults:
-    """The scene's fault ids, read the first time a label asks whether a piece is one."""
-    def __init__(self, sc):
-        self.sc, self.ids = sc, None
-
-    def _get(self) -> set:
-        if self.ids is None:
-            self.ids = {x["id"] for x in self.sc.faults()}
-        return self.ids
-
-    def __contains__(self, k):
-        return k in self._get()
-
-    def __iter__(self):
-        return iter(self._get())
-
-    def __len__(self):
-        return len(self._get())
-
-
 def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") -> dict:
     t0 = time.time()
     d.open(place, space)
@@ -419,12 +399,11 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
-    faults = _LazyFaults(sc)   # judged only when a label asks (a --plain still never does: 42 s of a town's first view)
     plain = bool(o.get("plain"))
     height = "eye" if o.get("eye") else "high" if o.get("high") else "top" if o.get("top") else "oblique"
     side = o.get("from", "se")
     timing = {"scene_s": round(time.time() - t0, 2), "open_s": round(t_open - t0, 2),
-              "build_s": round(t_scene - t_open, 2), "faults_s": round(time.time() - t_scene, 2)}
+              "build_s": round(t_scene - t_open, 2)}
     mesh_facts: dict = {}
     M = marks = None
     if o.get("mesh"):
@@ -502,7 +481,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             o["stand"] = f"{street['stand'][0]},{street['stand'][1]}"
         if cam:   # a hand's before and after, or a compare: the same camera twice
             img, r = shot(cam, th)
-            res = {"cam": cam, "img": img if plain else draw.annotate(img, cam, sc, th, faults, th["name"], grid=bool(o.get("grid")))[0]}
+            res = {"cam": cam, "img": img if plain else draw.annotate(img, cam, sc, th, th["name"], grid=bool(o.get("grid")))[0]}
         elif o.get("stand"):   # the camera at an explicit point a person stands on, looking at the subject
             pt = [float(v) for v in str(o["stand"]).split(",")]
             if len(pt) not in (2, 3):
@@ -542,7 +521,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                     cap += f" ({street['walked_m']:g} m walked along {street['way']})"
                 if moved:
                     cap += f" (STAND MOVED from {','.join(f'{v:.0f}' for v in moved['from'])}: {moved['why']})"
-                img, _ = draw.annotate(img, c, sc, th, faults, cap,
+                img, _ = draw.annotate(img, c, sc, th, cap,
                                        grid=bool(o.get("grid")))
             res = {"cam": c, "img": img, "street": street}
             if not keep:
@@ -555,7 +534,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                 if "ids_arr" in r:
                     save_ids(res["png"], [{"ids": r["ids_arr"], "table": r["table"], "id0": r["id0"]}])
         else:
-            got = framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, shot, past_trees)
+            got = framed(sc, place, th, side, height, w, h, o, inside, space, plain, shot, past_trees)
             timing |= got.pop("timing")
             img = got["img"]
             res = {"cam": got["cam"], "img": img}
@@ -576,7 +555,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             img, r = shot(c, th)
             rms.append(r["ms"])
             if not plain:
-                img, _ = draw.annotate(img, c, sc, th, faults, f"from {s.upper()}", grid=bool(o.get("grid")))
+                img, _ = draw.annotate(img, c, sc, th, f"from {s.upper()}", grid=bool(o.get("grid")))
             tiles.append(img)
             caps.append({"side": s} | (r.get("score") or {}))
         timing |= {"shot_ms": rms}
@@ -619,7 +598,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                 caps.append({"stop": k, "at": [round(v) for v in st0[:2]], "capture": "failed", "why": "; ".join(why)})
                 continue
             if not plain:
-                img, _ = draw.annotate(img, c, sc, th, faults, f"{labels[k]} from {c['pos'][0]:.0f},{c['pos'][1]:.0f}",
+                img, _ = draw.annotate(img, c, sc, th, f"{labels[k]} from {c['pos'][0]:.0f},{c['pos'][1]:.0f}",
                                        grid=bool(o.get("grid")))
             tiles.append(img)
             caps.append({"stop": k, "label": labels[k], "at": [round(v) for v in c["pos"][:2]], "looking_at": [round(v) for v in ahead[:2]],
@@ -664,7 +643,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             rms.append(r["ms"])
             heading = (math.degrees(math.atan2(dv[0], dv[1])) + 360) % 360
             if not plain:
-                img, _ = draw.annotate(img, c, sc, None, faults, f"{i + 1}/{n} heading {heading:.0f}", grid=False)
+                img, _ = draw.annotate(img, c, sc, None, f"{i + 1}/{n} heading {heading:.0f}", grid=False)
             tiles.append(img)
         timing |= {"shot_ms": rms}
         res = {"cam": None, "img": draw.sheet(tiles, 3) if keep else None}
@@ -693,7 +672,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         img, r = shot(cam)
         timing |= {"shot_ms": r["ms"], "draw_ms": r["draw_ms"]}
         if not plain:
-            img = draw.annotate_section(img, cam, sc, prof, crossed, faults, title + f" (slab {say(slab)} each side, looking {_facing(cam)})")
+            img = draw.annotate_section(img, cam, sc, prof, crossed, title + f" (slab {say(slab)} each side, looking {_facing(cam)})")
         res = {"cam": cam, "img": img}
         if not keep:
             res = {"png": _save(img, _out(place, "section"), cam), "line": [A, B], "crossed": crossed}
@@ -702,7 +681,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         img, r = shot(cam)
         name = sc.info.get("name") or space
         if not plain:
-            img, _ = draw.annotate(img, cam, sc, None, faults, f"{name}: as a player arrives ({cam['by']})", grid=False)
+            img, _ = draw.annotate(img, cam, sc, None, f"{name}: as a player arrives ({cam['by']})", grid=False)
         timing |= {"shot_ms": r["ms"]}
         res = {"cam": cam, "img": img}
         if not keep:
@@ -714,14 +693,14 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         name = sc.info.get("name") or space
         if not plain:
             th = {"name": name, "lo": c2["box"][0], "hi": c2["box"][1]}
-            i1, _ = draw.annotate(i1, c1, sc, None, faults, f"{name}: from its door, eye height", grid=False)
-            i2, _ = draw.annotate(i2, c2, sc, th, faults, f"{name} from above, ceiling cut at {c2['ceiling']:.0f}", grid=bool(o.get("grid")))
+            i1, _ = draw.annotate(i1, c1, sc, None, f"{name}: from its door, eye height", grid=False)
+            i2, _ = draw.annotate(i2, c2, sc, th, f"{name} from above, ceiling cut at {c2['ceiling']:.0f}", grid=bool(o.get("grid")))
         tiles, rms = [i2, i1], [r1["ms"], r2["ms"]]
         if o.get("walls"):   # the room's sheet: each wall at eye height from the furnished middle, in the same call
             for cw in wall_cams(sc, c2, w, h):
                 iw, rw = shot(cw)
                 if not plain:
-                    iw, _ = draw.annotate(iw, cw, sc, None, faults, f"{name}: {cw['label']}, eye height", grid=False)
+                    iw, _ = draw.annotate(iw, cw, sc, None, f"{name}: {cw['label']}, eye height", grid=False)
                 tiles.append(iw)
                 rms.append(rw["ms"])
         img = draw.sheet(tiles, 2 if len(tiles) <= 2 else 3)
@@ -743,8 +722,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         i1, r1 = shot(c1)
         i2, r2 = shot(c2)
         if not plain:
-            i1, _ = draw.annotate(i1, c1, sc, th, faults, f"{place} from {side.upper()}", grid=bool(o.get("grid")))
-            i2, _ = draw.annotate(i2, c2, sc, th, faults, f"{place} from above", grid=bool(o.get("grid")))
+            i1, _ = draw.annotate(i1, c1, sc, th, f"{place} from {side.upper()}", grid=bool(o.get("grid")))
+            i2, _ = draw.annotate(i2, c2, sc, th, f"{place} from above", grid=bool(o.get("grid")))
         img = draw.sheet([i1, i2], 2)
         timing |= {"shot_ms": [r1["ms"], r2["ms"]]}
         res = {"cam": None, "img": img}
@@ -1008,13 +987,13 @@ def make_cam(sc, place, th, side, height, w, h, o, inside, scale, gz) -> dict | 
 TRY_IDS_ONLY = os.environ.get("LOOK_TRY_IDS_ONLY", "1") != "0"   # `at`'s framing tries scored without a colour render
 
 
-def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, shot, past_trees) -> dict:
+def framed(sc, place, th, side, height, w, h, o, inside, space, plain, shot, past_trees) -> dict:
     """`at`: the asked view, judged; when it fails, the next try (other sides, further, higher, the canopy cut) until
     one is good or none is to be had. A tall thing (a great tree, a pyramid) is framed whole, and a second view shows
     its base."""
     t0 = time.time()
     if inside and height in ("oblique", "eye") and th.get("pieces"):
-        return room_framed(sc, place, th, side if o.get("from") else None, w, h, o, space, faults, plain, shot, t0)
+        return room_framed(sc, place, th, side if o.get("from") else None, w, h, o, space, plain, shot, t0)
     gz = sc.ground_under(th["lo"], th["hi"])
     tall =not inside and framing.is_tall(th["lo"], th["hi"]) and height in ("oblique", "eye")
     attempts, metas, idl = [], [], []
@@ -1042,7 +1021,7 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
             img, r = shot(c, th)
             sco = r.get("score") or {"capture": "good"}
             if not plain:
-                img, _ = draw.annotate(img, c, sc, sub, faults, f"{th['name']}{title} from {s.upper()}, {hh}"
+                img, _ = draw.annotate(img, c, sc, sub, f"{th['name']}{title} from {s.upper()}, {hh}"
                                        f"{', x%.1f' % scale if scale != 1 else ''}{', canopy cut' if cut else ''}", grid=bool(o.get("grid")))
             att |= {k: v for k, v in sco.items()}
             got = (img, r, c, att)
@@ -1057,7 +1036,7 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
             img, r = shot(c, th)
             att = {"view": title, **(r.get("score") or {})}
             if not plain:
-                img, _ = draw.annotate(img, c, sc, sub, faults, f"{th['name']}{title}", grid=bool(o.get("grid")))
+                img, _ = draw.annotate(img, c, sc, sub, f"{th['name']}{title}", grid=bool(o.get("grid")))
             best = (img, r, c, att)
         if best is None:
             return None
@@ -1086,6 +1065,9 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
     out = {"thing": th["name"], "kind": th["kind"], "side": final[0].get("side", side), "views": final, "img": img,
            "cam": metas[0], "meta": meta, "ids": [x for x in idl if x] or None,
            "timing": {"tries": len(attempts) + len(final), "framed_s": round(time.time() - t0, 2)}}
+    out["capture"] = "failed" if any(v.get("capture") == "failed" for v in final) else "good"
+    if out["capture"] == "failed":
+        out["why"] = "no good capture to be had: " + "; ".join(sorted({a.get("why", "") for a in attempts}))[:600]
     if attempts:
         out["failed_tries"] = [{k: a[k] for k in ("view", "side", "height", "distance", "canopy_cut", "why", "png") if k in a}
                                for a in attempts]
@@ -1112,7 +1094,7 @@ def subject_lum(img, r: dict, th: dict) -> float | None:
     return float((a[..., 0] * 0.2126 + a[..., 1] * 0.7152 + a[..., 2] * 0.0722)[m].mean())
 
 
-def room_framed(sc, place, th, side, w, h, o, space, faults, plain, shot, t0) -> dict:
+def room_framed(sc, place, th, side, w, h, o, space, plain, shot, t0) -> dict:
     """`at` inside a room: the stand on the room's floor that sees most of the thing whole with no void in the frame
     (roomstand: rays order the stands, the id buffer judges the best few); where none sees ROOM_SEEN of it, the
     cut-away from above with the ceiling cut just over the thing, when it shows more, and a finding with the best
@@ -1164,16 +1146,18 @@ def room_framed(sc, place, th, side, w, h, o, space, faults, plain, shot, t0) ->
         cap = f"{th['name']} from {','.join(f'{v:.0f}' for v in c['pos'])} ({view_})"
         if c.get("lum"):
             cap += f"; fill light added (the room's own light left it at {c['lum']['own_light']:.0f}/255)"
-        img, _ = draw.annotate(img, c, sc, th, faults, cap, grid=bool(o.get("grid")))
+        img, _ = draw.annotate(img, c, sc, th, cap, grid=bool(o.get("grid")))
     att = {"view": view_, **sco}
     out = {"thing": th["name"], "kind": th["kind"], "side": side or "room", "views": [att], "img": img, "cam": c, "meta": c,
            "ids": [{"ids": r["ids_arr"], "table": r["table"], "id0": r["id0"]}] if "ids_arr" in r else None,
            "timing": {"tries": len(tries) + 1, "rays_s": rays_s, "rays": dict(roomstand.SPENT), "framed_s": round(time.time() - t0, 2)},
-           "stand": c["pos"], "room_tries": tries}
+           "capture": sco.get("capture", "good"), "stand": c["pos"], "room_tries": tries}
     if finding:
         out["finding"] = finding
     if c.get("lum"):
         out["light"] = c["lum"]
+    if sco.get("capture") == "failed":
+        out["why"] = sco.get("why")
     return out
 
 

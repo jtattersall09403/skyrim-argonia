@@ -67,7 +67,7 @@ eye over the walkable mesh where it is loaded, else a deck, bridge or walkway, e
 Light is not judged from the viewer: the game lights a place differently.
 
 Labels are on by default: structure ids where they stand, a 1.8 m figure at the
-subject, a north arrow, the side seen from, red outlines on what `probe --all` faults. `--grid` adds the ground grid
+subject, a north arrow, the side seen from. `--grid` adds the ground grid
 with its spacing (off by default: it hides the place). `--plain` drops all of them. Every view is 1920x1440 (4:3):
 a single view, each panel of an orbit, a walk and an overview; `--size WxH` sets it (per panel). Every label, line,
 figure and outline is drawn in proportion to the width (768 wide is the unit), so a label reads the same at any size.
@@ -179,7 +179,7 @@ z, or `above` dz over the ground there). `land <x,y> <radius> <dz> --why "<why>"
 the place's footprint, eased to nothing at the radius, as `land.jsonl` rows: a mound under legs that stop short, a
 ramp to an added door; a vertex past the land bound (`fit.patch_max`; carried ground by `draft.ground_cap`) is
 refused. A probe fault seen to be right as built is accepted in `place.json` `draft.accepted_faults` `[{id, fault,
-why}]`: `probe --all` lists it under `accepted` and the views draw it without red.
+why}]`: `probe --all` lists it under `accepted`.
 
 `undo` takes back the last stroke; `snapshot <name>` keeps the session's state; `restore <name>` returns to it;
 `compare <a> <b> <view verb...>` shows one look at two states side by side (`now` is the current state); `reset`

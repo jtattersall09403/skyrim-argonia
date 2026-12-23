@@ -1,5 +1,5 @@
 """Labels on a look: structure ids where they stand (set-of-mark), a person's height at the subject, a north arrow
-and the side seen from, the ground grid and its spacing, red outlines on faulted pieces; for a section, the ground
+and the side seen from, the ground grid and its spacing; for a section, the ground
 profile, the water, a height scale and each crossed piece's height over the ground. Contact sheets."""
 from __future__ import annotations
 
@@ -13,7 +13,6 @@ from tools.places.look import geom
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-RED = (230, 30, 30, 255)
 
 
 def _grid_z(scene, x, y) -> float:
@@ -152,7 +151,7 @@ def figure_foot(cam: dict, ground_height, subject: dict) -> tuple[float, float, 
     return gx, gy, float(ground_height(gx, gy) or lo[2])
 
 
-def annotate(img: Image.Image, cam: dict, scene, subject: dict | None, fault_ids: set[str], side_text: str,
+def annotate(img: Image.Image, cam: dict, scene, subject: dict | None, side_text: str,
              grid: bool = False) -> tuple[Image.Image, list[dict]]:
     """A perspective look's labels. Returns the image and the labels drawn [{text, at}]."""
     w, h = img.size
@@ -180,16 +179,6 @@ def annotate(img: Image.Image, cam: dict, scene, subject: dict | None, fault_ids
                 if len(seg) > 1:
                     d.line(seg, fill=(255, 255, 255, 70), width=max(1, round(k)))
     draw_ring(d, cam, scene, w, h, k)
-    # red outlines on faulted pieces in frame
-    for p in scene.pieces:
-        if p["id"] not in fault_ids:
-            continue
-        pp = geom.project(cam, geom.corners(p))
-        if (pp[:, 2] <= 0).any() or not any(_inside(q, w, h) for q in pp):
-            continue
-        hl = geom.hull(pp[:, :2])
-        if len(hl) > 2:
-            d.polygon(hl, outline=RED, width=max(2, round(3 * k)))
     # structure ids where they stand
     seen = []
     cl = scene.clusters()
@@ -205,8 +194,7 @@ def annotate(img: Image.Image, cam: dict, scene, subject: dict | None, fault_ids
         if any(abs(q[0] - s[0]) < 40 * k and abs(q[1] - s[1]) < 16 * k for s in seen):
             continue
         seen.append(q)
-        bad = any(p["id"] in fault_ids for p in ps)
-        tag(d, (q[0], q[1]), cid, fill=(255, 220, 220, 235) if bad else (255, 255, 255, 225), size=12)
+        tag(d, (q[0], q[1]), cid, fill=(255, 255, 255, 225), size=12)
         labels.append({"text": cid, "at": [round(float(q[0])), round(float(q[1]))]})
     # a person's height at the subject, on the ground
     if subject is not None:
@@ -235,8 +223,7 @@ def annotate(img: Image.Image, cam: dict, scene, subject: dict | None, fault_ids
     return Image.alpha_composite(img, over), labels
 
 
-def annotate_section(img: Image.Image, cam: dict, scene, prof, crossed: list[dict], fault_ids: set[str],
-                     title: str) -> Image.Image:
+def annotate_section(img: Image.Image, cam: dict, scene, prof, crossed: list[dict], title: str) -> Image.Image:
     """A section's labels: ground line, water line, a height scale, each crossed piece's height over the ground."""
     w, h = img.size
     k = unit(w)
@@ -288,31 +275,28 @@ def annotate_section(img: Image.Image, cam: dict, scene, prof, crossed: list[dic
     x1, _ = px(sd, zc)
     d.line([(x0 + 70 * k, h - 14 * k), (x1 + 70 * k, h - 14 * k)], fill=(0, 0, 0, 255), width=round(4 * k))
     tag(d, ((x0 + x1) / 2 + 70 * k, h - 18 * k), f"{sd:.0f} u = {sd / geom.UNITS_PER_M:.1f} m", size=11)
-    # crossed pieces: outline (red when faulted) and their lowest point over the ground
+    # crossed pieces: outline and their lowest point over the ground
     placed = []
     from tools.places.look import outline
     for c in crossed:   # every crossed piece by its mesh's own outline in the slab (its box only when it has no mesh)
         p = scene.by_id[c["id"]]
         pp = geom.project(cam, geom.corners(p))
-        bad = p["id"] in fault_ids
         ol = outline.piece_outline(cam, p, (w, h), float(cam.get("slab", 96.0)))
         if ol is not None:
-            ink = Image.new("RGBA", (w, h), RED if bad else (255, 255, 255, 200))
+            ink = Image.new("RGBA", (w, h), (255, 255, 255, 200))
             over.paste(ink, (0, 0), ol.point(lambda v: 255 if v else 0))
-            if bad:
-                over.paste(ink, (0, 0), outline.edge(ol.filter(outline.ImageFilter.MaxFilter(2 * max(1, round(k)) + 1))).point(lambda v: 255 if v else 0))
         else:
             hl = geom.hull(pp[:, :2])
             if len(hl) > 2:
-                d.polygon(hl, outline=RED if bad else (255, 255, 255, 150), width=round((3 if bad else 1) * k))
-        if bad or c.get("label"):
+                d.polygon(hl, outline=(255, 255, 255, 150), width=round(k))
+        if c.get("label"):
             xm, ym = float(pp[:, 0].mean()), float(pp[:, 1].min())
             txt = f"{c['id'].split('.')[-1][:6]} {c.get('edid') or ''} {'+' if (c['over'] or 0) >= 0 else ''}{c['over']:.0f}" if c["over"] is not None else c["id"][-6:]
             yy = ym - 4 * k
             while any(abs(yy - q[1]) < 17 * k and abs(xm - q[0]) < 140 * k for q in placed):
                 yy -= 17 * k
             placed.append((xm, yy))
-            tag(d, (xm, yy), txt, fill=(255, 220, 220, 235) if bad else (255, 255, 255, 220), size=11)
+            tag(d, (xm, yy), txt, fill=(255, 255, 255, 220), size=11)
     tag(d, (w / 2, 22 * k), title, size=13)
     for name, q in zip("AB", cam["line"]):   # the line's ends, at the foot of the frame
         x = float(geom.project(cam, [[q[0], q[1], cam["target"][2]]])[0][0])

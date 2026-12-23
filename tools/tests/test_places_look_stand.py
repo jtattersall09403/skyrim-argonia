@@ -115,7 +115,7 @@ def test_a_survey_sheet_spends_no_more_than_its_budget():
         import tempfile
         from pathlib import Path
         with tempfile.TemporaryDirectory() as d:
-            got = survey.sheet(D(), "p", [], sc, th, set(), Path(d), budget=0.0)
+            got = survey.sheet(D(), "p", [], sc, th, Path(d), budget=0.0)
     finally:
         survey._cam = orig
     assert Page.calls == 0 and got["failed"] == got["tiles"]

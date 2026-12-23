@@ -258,7 +258,7 @@ writes it as your draft edit.
 
 1. `overview`, `probe --all` and `measure`; the measure table's flags are the fault list to start from. A probe
    fault seen to be the source's own arrangement and reading as built (posts on roots, a span's end on a deck) is
-   accepted in `place.json` `draft.accepted_faults` `[{id, fault, why}]`: listed apart, drawn without red.
+   accepted in `place.json` `draft.accepted_faults` `[{id, fault, why}]`: listed apart.
 2. For each fault a `section` through it; `pick` anything in the image the probe did not name. A fault seen in a
    game still is found from the still's own stand: `at <x,y,z> --stand <the still's pos, eye 120 up> --plain`, then
    `pick` at the fault's pixel; the answer's `ground` is the world point to cure, never a point guessed from the

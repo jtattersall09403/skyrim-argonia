@@ -114,7 +114,7 @@ def _cam(sc, place, th, t, gz, retry=False):
     return c
 
 
-def sheet(d, place, strokes, sc, th, faults, out_dir: Path, budget: float | None = None) -> dict:
+def sheet(d, place, strokes, sc, th, out_dir: Path, budget: float | None = None) -> dict:
     """One structure's sheet: its tiles drawn one page call each, failed tiles retried once; once the sheet has taken
     `budget` seconds (SHEET_BUDGET) the tiles left are failed with that reason, so no structure (a great tree whose
     every frame is a crown of leaves in software drawing) holds the daemon without end."""
@@ -153,9 +153,9 @@ def sheet(d, place, strokes, sc, th, faults, out_dir: Path, budget: float | None
             img = capture.hatch(img, ids, r["table"], r["id0"], verbs.helper_label(sc))
             title = f"{th['name']} {tiles[i]['name']}"
             if c.get("_section"):
-                img = draw.annotate_section(img, c, sc, c["_section"][1], c["_section"][0], faults, title)
+                img = draw.annotate_section(img, c, sc, c["_section"][1], c["_section"][0], title)
             else:
-                img, _ = draw.annotate(img, c, sc, th, faults, title)
+                img, _ = draw.annotate(img, c, sc, th, title)
             imgs[i], ids_keep[i] = img, {"ids": ids, "table": r["table"], "id0": r["id0"]}
             rows[i] = {"tile": tiles[i]["name"], "side": tiles[i].get("side"), "height": tiles[i].get("height"),
                        "distance": tiles[i].get("scale")} | s
@@ -183,7 +183,7 @@ def sheet(d, place, strokes, sc, th, faults, out_dir: Path, budget: float | None
             from PIL import Image
             imgs[i] = Image.new("RGBA", (TW, TH), (60, 60, 60, 255))
         if r.get("capture") == "failed":
-            imgs[i] = capture.strike(verbs.mark(imgs[i], r))
+            imgs[i] = capture.strike(imgs[i])
         cap = r["tile"] + (f"  seen {r.get('subject_seen', 0):.0%}" if "subject_seen" in r else "")
         if tiles[i].get("own_light"):
             cap = f"{th['name']}: {OWN_LIGHT}"
@@ -225,7 +225,6 @@ def run(d, place: str, strokes, args: list[str]) -> dict:
     t0 = time.time()
     pos, o = verbs._opts(args, {"changed": False, "all": False})
     sc = d.scene(place, strokes, "exterior")
-    faults = {x["id"] for x in sc.faults()}
     root = LOOK_OUT / place / "survey"
     state_p = root / "state.json"
     now = structure_hashes(sc.files["spaces"]["exterior"]["refs"])
@@ -253,7 +252,7 @@ def run(d, place: str, strokes, args: list[str]) -> dict:
                 out.append({"structure": n, "sheet": "", "failed": 0, "tiles": 0, "tiles_dir": "", "s": 0, "page_calls_s": [],
                             "why": str(e)})
                 continue
-        out.append(sheet(d, place, strokes, sc, th, faults, root / ("place" if n == "_place" else n)))
+        out.append(sheet(d, place, strokes, sc, th, root / ("place" if n == "_place" else n)))
     last = json.loads(state_p.read_text()) if state_p.exists() else {}
     last |= {n: now[n] for n in names if n in now}
     root.mkdir(parents=True, exist_ok=True)

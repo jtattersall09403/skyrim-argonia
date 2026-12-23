@@ -49,6 +49,6 @@ def test_at_tries_are_judged_by_ids_alone_and_only_the_good_one_is_drawn(monkeyp
         img = None if c.get("ids_only") else Image.new("RGB", (8, 6))
         return img, {"score": {"capture": "good" if good else "failed", "subject_seen": 0.5}}
     th = {"name": "jug", "kind": "piece", "lo": [0, 0, 0], "hi": [1, 1, 1], "pieces": []}
-    out = verbs.framed(S(), "p", th, "se", "eye", 8, 6, {}, "room", "room", set(), True, shot, lambda c, t: c)
+    out = verbs.framed(S(), "p", th, "se", "eye", 8, 6, {}, "room", "room", True, shot, lambda c, t: c)
     assert calls == [True, True, True, False]          # three tries by ids, one picture
     assert out["capture"] == "good" and out["timing"]["tries"] == 3

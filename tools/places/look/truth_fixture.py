@@ -366,7 +366,7 @@ def scoring(d, sc, root, check):
     for name, cam, verdict, occ in cases:
         img, r = shot(d, cam, subject=hs)
         s, _ = verbs.judge(sc, cam, r, house, False)
-        png = save(verbs.mark(img, s), root, f"a3-{name.replace(' ', '-')}")
+        png = save(img, root, f"a3-{name.replace(' ', '-')}")
         w, h = r["ref"]
         want, wid = oracle(sc, cam, w // 2, h // 2)
         k = wid.index(f"{PLACE}.house") if f"{PLACE}.house" in wid else None

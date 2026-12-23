@@ -866,7 +866,7 @@ def test_a_call_reset_under_it_is_retried_once(monkeypatch):
 
 
 def test_an_accepted_probe_fault_is_kept_apart_from_the_open_ones():
-    """place.json draft.accepted_faults [{id, fault, why}]: the fault leaves the open list (no red outline, no count)
+    """place.json draft.accepted_faults [{id, fault, why}]: the fault leaves the open list (no count)
     and is listed as accepted with its why; a different fault of the same piece stays open."""
     from tools.places.look.scene import split_accepted
     found = [{"id": "a", "fault": "floats"}, {"id": "a", "fault": "buried"}, {"id": "b", "fault": "floats"}]
