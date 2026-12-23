@@ -77,6 +77,23 @@ Positions are in our world units, the same as `refs.jsonl`. Sizes are metres. Tu
   town the space is seen from.
 - Give every open space a row, a plain street included. A space with no row is not dressed.
 
+## If you furnish and dress the space yourself
+
+Write one folder a space, `cities/<city>/draft/outdoors/<space>/`, in the room's form (`docs/furnish-while-building.md`
+in the kit's repository): `room.json`, `furnish.json` and `solids.json`. Four things are asked of a space that a room
+does not need:
+
+- `room.json` says `world`: the point in our world units where the folder's metres are zero, and `turn` if its axes are
+  turned against ours.
+- The folder's name is the space's `id` in `spaces.json`. Its outline, its ways and its neighbours are read there.
+- `room.json` has `people`, a row for each person who works or waits there:
+  `{"who": "the potter", "at": "bench", "side": "back", "does": "sells"}`. `at` is the `id` of one of your rows.
+  The spot is kept clear and the person is stood on it.
+- The city's `refs` and models are on the same commit. What a thing stands on and against is read from those.
+
+Your small goods are rows by kind and amount. Say how full a space is by what people do there. In front of plain
+houses, Skyrim's own cities have about 1.7 things a door at most, and more than half of the doors have none.
+
 ## Cost
 
 Leave a third of each square's triangles and draws for the dressing. The budgets are in the kit repository's
