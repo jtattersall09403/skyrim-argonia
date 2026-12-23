@@ -25,3 +25,15 @@ def test_the_spread_reads_its_middle_and_its_ninth_tenth():
     assert B.quant(list(range(1, 11)), .5) == 6
     assert B.quant([None, 5], .9) == 5
     assert B.quant([], .5) is None
+
+
+def test_no_picture_starts_blender_outside_the_admission(monkeypatch, tmp_path):
+    from pathlib import Path
+
+    from tools.kits import __main__ as M
+    (tmp_path / ".argonia" / "bin").mkdir(parents=True)
+    (tmp_path / ".argonia" / "bin" / "heavy").touch()
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    assert M.blender_line("block.py", "x")[0].endswith("bin/heavy")
+    for f in Path(M.__file__).parent.glob("*.py"):
+        assert f.name == "__main__.py" or "[BLENDER" not in f.read_text(), f.name

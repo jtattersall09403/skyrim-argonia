@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from tools.kits import budgets as B
-from tools.kits.__main__ import BLENDER, HERE
+from tools.kits.__main__ import blender_line
 from tools.places.assets import dds, nifglb
 from tools.places.kit_intake import DERIVED, load
 
@@ -122,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
         cfg = {"jobs": jobs, "tex": tex, "to": ((pts[1] - pts[0]) / B.UNITS).tolist(), "lens": o.lens, "size": o.size, "out": t,
                "rows": o.rows.split(","), "samples": o.samples, "land": str(land) if land.is_file() else None, "eye": pts[0].tolist()}
         (Path(t) / "job.json").write_text(json.dumps(cfg))
-        r = subprocess.run([BLENDER, "-b", "-P", str(HERE / "blender" / "block.py"), "--", str(Path(t) / "job.json")],
+        r = subprocess.run(blender_line("block.py", str(Path(t) / "job.json")),
                            capture_output=True, text=True)
         if r.returncode or "Error" in r.stderr:
             raise SystemExit((r.stdout + r.stderr)[-2000:])

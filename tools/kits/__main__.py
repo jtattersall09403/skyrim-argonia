@@ -24,8 +24,14 @@ BLENDER = os.environ.get("KITS_BLENDER", os.path.expanduser("~/.argonia/tools/bl
 PY = os.environ.get("KITS_PY", os.path.expanduser("~/.argonia/tools/kits-venv/bin/python"))
 
 
+def blender_line(script: str, *args: str) -> list[str]:
+    """Blender on one of our scripts, always inside the machine's admission: a render is about a gigabyte."""
+    heavy = Path.home() / ".argonia" / "bin" / "heavy"
+    return [*([str(heavy)] if heavy.is_file() else []), BLENDER, "-b", "-P", str(HERE / "blender" / script), "--", *args]
+
+
 def blender(script: str, *args: str) -> int:
-    return subprocess.run([BLENDER, "-b", "-P", str(HERE / "blender" / script), "--", *args]).returncode
+    return subprocess.run(blender_line(script, *args)).returncode
 
 
 def main(argv: list[str]) -> int:
