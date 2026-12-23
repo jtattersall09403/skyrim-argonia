@@ -48,17 +48,17 @@ recordStatus: reviewed
 foundation: 'Built from main-plot.md §5 quest 7. Kept: the wreck off Ysan''s jetty past slaughterfish, air in the hull, the
   drowned crew in the hold and the captain beside his strongbox, the ways through (fight for the captain''s key, or steal
   past and pick the Adept lock), the Kothringi keystone on a chain, Nesh-Deeka sending the player to the Chime-Keepers of
-  Toklea, what she already knows of the Unbound, and the hundred gold. Reworked on 2026-12-23 because Tsonac and Thorn are to
-  be built from the owner''s city kits (jtattersall09403/codex-city-kit-builder, branches codex/tsonac at d5792ec and
-  codex/thorn at 0755efd): the journey is now one step at a time, each step met by something in those plans. The rootworm comes
-  up in Tsonac''s Root Landing, a ring of stone just above the raft quay (blocks/district.json, authority/programme.json
-  RootLanding and Quay); the raft puts the player off at the public landing on Thorn''s island quay, at the foot of the bridge
-  to the eastern gate (blocks/district.json spaces Arrival, "ferry bench and fare mark"); the road to Ysan leaves by the
-  southern gate through the saltrice (fields/README.md). Filled, smallest reading first: a hidden stage 0 on Nesh-Deeka''s
-  opening line, as MN06 has; the boatman of Thorn''s quay (the place record''s Dunmer boatman) made the one who tells the last
-  stretch, with a forefather lost on the ship as his reason to care; a diver of Ysan (the place record''s salvagers) who has
-  been to the hull. The hull is written with no source: which ship it is built from is the owner''s open question
-  (docs/phases/mq7-to-thorn-handover.md).'
+  Toklea, what she already knows of the Unbound, and the hundred gold. The journey is one step at a time, each step met by
+  something in the two cities as the owner''s city kit has built them (jtattersall09403/codex-city-kit-builder, branches
+  build/tsonac-exterior at 0e5fe001 and build/thorn-exterior at 8cef859b). The rootworm comes up in a ring of stone on
+  Tsonac''s raft quay, in sight of the raft (draft/points.json root-ring, root-arrive, raft-wait); the raft puts the player off at
+  the public landing on Thorn''s island quay, by the boatman''s bench and the bridge to the eastern gate (draft/spots.json
+  ferry-landing); the road to Ysan leaves by the southern gate through the saltrice. Filled, smallest reading first: a hidden
+  stage 0 on Nesh-Deeka''s opening line, as MN06 has; the boatman of Thorn''s quay (the place record''s Dunmer boatman) made
+  the one who tells the last stretch, with a forefather lost on the ship as his reason to care; a diver of Ysan (the place
+  record''s salvagers) who has been to the hull and pays the share that Ysan''s boatmen offer in the wreck''s record. The hull is
+  built from our own kit, the crew are bare bones and one yard of the ship shows above the water (the lead for the owner,
+  2026-12-23).'
 recordSources:
   places:
   - shipwreck-33-m67
@@ -98,8 +98,9 @@ truth:
   when: the last years before the secession, some hundred and ninety years ago
   who: []
   where: Hatandros Bight
-  what: The Pale Harvest, a saltrice freighter of the East Empire Company, ran onto a sandbar on her way from Thorn to Archon
-    with a Gideon dealer's whole stock aboard. She sank off the shore where Ysan now stands. Her captain had locked the
+  what: The Pale Harvest, a saltrice freighter of the East Empire Company, took in water on her way from Thorn to Archon
+    with a Gideon dealer's whole stock aboard. Her wet saltrice swelled and burst her seams. She sank off the shore where Ysan now
+    stands. Her captain had locked the
     dealer's best piece, a Kothringi keystone on a chain, in his own strongbox
     with the ship's coin, a hundred and fifty gold.
 - id: t2
@@ -122,7 +123,8 @@ truth:
   - npc.mn07.ysan-diver
   where: the wreck
   what: Divers of Ysan and Arorha took what they could from the cabins on the wreck's deck, the dealer's old silver setting among
-    it. One of them, Tsatva-Ru, opened the door in her hull, heard feet on the planks of the hold and swam home.
+    it. One of them, Tsatva-Ru, opened the door in her hull, heard feet on the planks of the hold and swam home. Ysan's boatmen
+    have since put seventy-five gold together for whoever clears the dead out of the hold.
 - id: t5
   when: this year
   who:
@@ -161,6 +163,10 @@ facts:
   from: t3
 - id: fact.mn07.air
   claim: There is air in the wreck's hold, behind the door in her hull.
+  from: t4
+- id: fact.mn07.share
+  claim: Ysan's boatmen pay seventy-five gold to whoever clears the drowned dead out of the hold, so that their divers can bring
+    up the rest of the cargo.
   from: t4
 - id: fact.mn07.chime-keepers
   claim: The Chime-Keepers of Toklea keep what is left of Kothringi lore.
@@ -232,9 +238,10 @@ cast:
     sex: female
     role: a diver of Ysan who brings up salvage between stone loads (the place record's salvagers of Ysan)
     home: ysan
-  wants: to hear that the feet she heard have stopped
+  wants: to hear that the feet she heard have stopped, so that Ysan's divers can work the hold
   fears: the hold
   knowledge:
+    fact.mn07.share: knows
     fact.mn07.air: knows
     fact.mn07.crew: suspects
     fact.mn07.off-ysan: knows
@@ -314,8 +321,8 @@ placements:
   anchor:
     place: tsonac
     rule: navmesh
-    need: the raft-master beside the raft at the top of the quay steps, in plain sight of a rider who has just come up in the
-      stone ring of the root landing (the city kit's Quay, its boarding lip); Tsonac's own raft operator, one person
+    need: the raft-master at the seat and lamp beside the raft steps on the raft quay, in plain sight of a rider who has just come up
+      in the stone ring on the same quay (the city kit's point raft-wait); Tsonac's own raft operator, one person
   name: Meesh-Ralai
   enabled: true
   waits:
@@ -331,7 +338,7 @@ placements:
   anchor:
     place: tsonac
     rule: navmesh
-    need: where the raft-master stands at the top of the quay steps, beside the raft
+    need: where the raft-master waits beside the raft steps on the raft quay (the city kit's point raft-wait)
 - ref: npc.mn07.boatman
   kind: person
   base:
@@ -340,8 +347,8 @@ placements:
   anchor:
     place: thorn
     rule: navmesh
-    need: the boatman beside the ferry bench on the public landing of the island quay (the city kit's space Arrival), a few steps
-      from where the raft's passengers stand, by day and by night; Thorn's own boat operator, one person
+    need: the boatman beside the ferry bench on the public landing of the island quay (the city kit's spots
+      ferry-landing.sit and ferry-landing.stand), a few steps from where the raft's passengers land, by day and by night; Thorn's own boat operator, one person
   name: Faldren Othril
   enabled: true
   waits:
@@ -357,7 +364,7 @@ placements:
   anchor:
     place: thorn
     rule: navmesh
-    need: where the boatman stands or sits at the ferry bench on the public landing
+    need: where the boatman sits or stands at the ferry bench on the public landing (the city kit's spot ferry-landing.stand)
 - ref: marker.mn07.ysan-jetty
   kind: marker
   name: Ysan Jetty
@@ -406,7 +413,7 @@ placements:
   base:
     kind: template_person
     id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare bones, as MN15's flu-dead have; their look is the owner's open question
+    about: EncSkeleton01Melee1Hshield, bare bones, as MN15's flu-dead have
   anchor:
     place: shipwreck-33-m67
     room: The Pale Harvest
@@ -422,7 +429,7 @@ placements:
   base:
     kind: template_person
     id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare bones, as MN15's flu-dead have; their look is the owner's open question
+    about: EncSkeleton01Melee1Hshield, bare bones, as MN15's flu-dead have
   anchor:
     place: shipwreck-33-m67
     room: The Pale Harvest
@@ -437,7 +444,7 @@ placements:
   base:
     kind: template_person
     id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare bones, as MN15's flu-dead have; their look is the owner's open question
+    about: EncSkeleton01Melee1Hshield, bare bones, as MN15's flu-dead have
   anchor:
     place: shipwreck-33-m67
     room: The Pale Harvest
@@ -452,7 +459,7 @@ placements:
   base:
     kind: template_person
     id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare bones, as MN15's flu-dead have; their look is the owner's open question
+    about: EncSkeleton01Melee1Hshield, bare bones, as MN15's flu-dead have
   anchor:
     place: shipwreck-33-m67
     room: The Pale Harvest
@@ -467,7 +474,7 @@ placements:
   base:
     kind: template_person
     id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare bones, as MN15's flu-dead have; their look is the owner's open question
+    about: EncSkeleton01Melee1Hshield, bare bones, as MN15's flu-dead have
   anchor:
     place: shipwreck-33-m67
     room: The Pale Harvest
@@ -551,7 +558,7 @@ shapeData:
   gate: slaughterfish round the hull, then the door in the hull, with the drowned crew behind it and the Adept lock on the
     strongbox at the far end
   prize: the Kothringi keystone
-  return: the road back to Thorn, the river or the road to Tsonac and the rootworm to Helstrom; at Thorn the player can tell
+  return: Ysan's jetty, where the diver pays the boatmen's share to a player who left none of the dead walking; the road back to Thorn, the river or the road to Tsonac and the rootworm to Helstrom; at Thorn the player can tell
     the boatman how they left the mate
   prepHints:
   - the boatman of Thorn, whose family has told of the drowned crew and the captain's key for generations
@@ -585,15 +592,15 @@ stages:
     lines:
     - topic.mn07-way
     routes:
-    - - {by: rootworm, to: tsonac, fare: 25, note: "comes up in the stone ring of the root landing, just above the raft quay"}
-      - {by: boat, to: thorn, fare: 15, note: "the raft, from the foot of the quay steps to the public landing on Thorn's island quay"}
+    - - {by: rootworm, to: tsonac, fare: 25, note: "comes up in the stone ring on the raft quay"}
+      - {by: boat, to: thorn, fare: 15, note: "the raft, from the steps of the same quay to the public landing on Thorn's island quay"}
     - - {by: rootworm, to: tsonac, fare: 25}
-      - {by: foot, to: thorn, way: road, heading: east, note: "out by the watch arch on the Thorn road, east past Thornway Watch and Cutbank Camp, the right-hand arm at the unsigned fork, past Fort Thornmoth and its toll bar to Thorn's western gate, then through the city to the eastern gate and over the bridge"}
-  journalText: "Nesh-Deeka told me that the Pale Harvest sank off Ysan, a stone-cutters' landing on the coast south of Thorn. She thinks that the Gideon dealer may have shipped something better than silver, which the captain would have locked in his own strongbox. I should ask the boatman on Thorn's quay how to reach the wreck. Cheeval-Xu's rootworm runs from Helstrom to Tsonac for twenty-five gold. It comes up in a ring of stone above the quay, where a raft leaves for Thorn for fifteen. I can also walk from the watch arch at Tsonac, east past Thornway Watch and Cutbank Camp, then right at the fork to the fort outside Thorn. The quay is over a bridge on the far side of the city."
-  directions: 'From far off: Tsonac is a stepped stone shrine with twin stairs on its face, one crooked tree beside it on a ring
-    of steps and flat stone roofs climbing the hill behind to a lone watch arch. Thorn is a long pale wall with two winged towers
-    above its palace, three blue domes and a gold one beside them. A player who rides the worm first sees Tsonac from inside it:
-    the market stairs climb west to the tree and the shrine, and the raft lies behind him, below the ring.'
+      - {by: foot, to: thorn, way: road, heading: east, note: "up from the quay to the market and out by the Thorn Gate on its far side, east past Thornway Watch and Cutbank Camp, the right-hand arm at the unsigned fork, past Fort Thornmoth and its toll bar to Thorn's western gate, then through the city to the eastern gate and over the bridge"}
+  journalText: "Nesh-Deeka told me that the Pale Harvest sank off Ysan, a stone-cutters' landing on the coast south of Thorn. She thinks that the Gideon dealer may have shipped something better than silver, which the captain would have locked in his own strongbox. I should ask the boatman on Thorn's quay how to reach the wreck. Cheeval-Xu's rootworm runs from Helstrom to Tsonac for twenty-five gold. It comes up in a ring of stone on the quay there, a few steps from the raft that goes down to Thorn for fifteen. I can also walk. The road leaves Tsonac by the Thorn Gate, on the far side of the market above the quay. It runs east past Thornway Watch and Cutbank Camp to a fork, where I should go right to reach the fort outside Thorn. The boatman's quay is over a bridge on the far side of the city."
+  directions: 'From far off: Tsonac is a stepped stone temple with a stair down each side of its face, one spreading tree in front of
+    it and flat stone roofs coming down the hill to the quay. Thorn is a pale wall round a hill, with two tall towers at the top that
+    carry gilded wings, and blue domes and a gold one beside them. A player who rides the worm first sees Tsonac from inside it: the
+    stairs climb from the quay to the tree and the temple, and the raft lies at the steps of the same quay.'
   objectives:
   - id: thorn
     text: text.objective.mn07.thorn
@@ -827,9 +834,9 @@ stages:
 - id: 40
   place: shipwreck-33-m67
   journal: text.journal.mn07.40
-  journalText: "I have come to the stone jetty at Ysan. The Pale Harvest lies under the water a short swim to the east. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked."
-  directions: 'From far off: nothing of the wreck is recorded above the surface, so the marker leads to it. Under water it is a dark hull
-    leaning on grey silt.'
+  journalText: "I have come to the stone jetty at Ysan. The Pale Harvest lies under the water a short swim to the east, where one of her yards sticks up out of the sea with gulls sitting on it. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked."
+  directions: 'From far off: one cross-yard stands out of the water with gulls on it. Under water the ship is a round-bellied hull,
+    upright and tilted on grey silt.'
   objectives:
   - id: box
     text: text.objective.mn07.box
@@ -1035,7 +1042,7 @@ topics:
   stages:
   - 0
   essential: true
-  intent: 'Nesh-Deeka, in the Runners'' Room, once the setting has been read (MN06 at 90). Tells: the Pale Harvest sank off Ysan, a stone-cutters'' landing on the coast south of Thorn, the walled city on the north-east coast. The Unbound drain the trees to reach the Eye of Argonia at the Root, so the player should be first to whatever the ship can tell them about it. The dealer may have shipped something better than silver, and a captain locks the best of a cargo in his own strongbox: open it and bring her what is inside. Nesh-Deeka has never been to Ysan, so ask the boatman on Thorn''s quay how to reach the wreck. Ride Cheeval-Xu''s rootworm for twenty-five gold to Tsonac, the stone-cutters'' city in the jungle to the north-east. The worm comes up in a ring of stone just above the quay, where a raft takes passengers down to Thorn for fifteen gold. Or go on foot from the watch arch at Tsonac, east past Thornway Watch and Cutbank Camp and take the right-hand way at the fork, to the fort with the toll bar outside Thorn. The quay is on the far side of the city, over a bridge. Come home the same way. Checks: nothing. Does: sets stage 10.'
+  intent: 'Nesh-Deeka, in the Runners'' Room, once the setting has been read (MN06 at 90). Tells: the Pale Harvest sank off Ysan, a stone-cutters'' landing on the coast south of Thorn, the walled city on the north-east coast. The Unbound drain the trees to reach the Eye of Argonia at the Root, so the player should be first to whatever the ship can tell them about it. The dealer may have shipped something better than silver, and a captain locks the best of a cargo in his own strongbox: open it and bring her what is inside. Nesh-Deeka has never been to Ysan, so ask the boatman on Thorn''s quay how to reach the wreck. Ride Cheeval-Xu''s rootworm for twenty-five gold to Tsonac, the stone-cutters'' city in the jungle to the north-east. The worm comes up in a ring of stone on the quay there, and a raft at the same quay takes passengers down to Thorn for fifteen gold. Or go on foot: climb from the quay to the market, leave by the Thorn Gate on its far side, go east past Thornway Watch and Cutbank Camp and take the right-hand way at the fork, to the fort with the toll bar outside Thorn. The quay is on the far side of the city, over a bridge. Come home the same way. Checks: nothing. Does: sets stage 10.'
   uses:
   - fact.mn07.off-ysan
   - fact.mn07.strongbox
@@ -1082,8 +1089,8 @@ topics:
   essential: false
   intent: 'Cheeval-Xu, at the landing under Helstrom''s tree. Tells: the worm runs north-east through the roots to Tsonac for
     twenty-five gold. Tsonac is a city of stone houses on a jungle hill, built round a young Hist that has not woken. The player will
-    come up in a ring of stone at the foot of the hill, with the raft to Thorn below it at the quay. The tree-minder''s pupil there
-    calls the worm for the ride back. Checks: nothing (the fare is the travel network''s). Does: nothing.'
+    come up in a ring of stone on the quay at the foot of the hill, a few steps from the raft to Thorn. Somebody waits beside the ring by
+    day and night to call the worm for the ride back. Checks: nothing (the fare is the travel network''s). Does: nothing.'
   new: true
 - id: topic.mn07-raft
   label: I need to get down to Thorn.
@@ -1123,8 +1130,8 @@ topics:
   person: npc.mn07.raft-master
   stages: [10]
   essential: false
-  intent: 'Meesh-Ralai. Tells: a rich walled city that lives on its saltrice. The player will know it from the water by the two winged
-    towers on the palace and by the blue domes beside them. Dark Elves of House Dres once ruled there and worked Argonian slaves in the
+  intent: 'Meesh-Ralai. Tells: a rich walled city that lives on its saltrice. The player will know it from the water by the two tall
+    towers with gilded wings on them and by the blue domes beside them. Dark Elves of House Dres once ruled there and worked Argonian slaves in the
     fields; the slaves'' descendants own many of those fields now. Watch your purse, for the guards are paid not to. Does:
     nothing.'
   new: true
@@ -1142,7 +1149,7 @@ topics:
   core: true
   stages: [10, 20]
   essential: true
-  intent: 'Faldren Othril, boatman of Thorn, by the ferry bench on its quay. Tells: he gives his name; he knows that ship better than he would like. She carried saltrice for the East Empire Company, the Empire''s merchants, before the marsh threw the Empire out. The mate was an Othril, and his family has worked this quay ever since. She lies on the bottom off Ysan. The divers there told him of a door in her hull with air behind it, and of feet walking about inside. He thinks that her drowned crew are up and will go for anyone they see. The mate used to tell his family how her captain slept with the key to his strongbox round his neck, so he will have drowned with it. The stone boats to Ysan take no passengers, and it is near enough to walk. Cross the bridge, go through the city to its southern gate and follow the road through the saltrice, past Coldbrine Mine and the toll bar at Marshgate Watch. Where the signpost stands, take the arm marked Ysan down to a stone jetty. The wreck is a short swim east of it, and slaughterfish hunt round her. If the player meets the mate down there, Faldren asks them to make it quick. Checks: nothing. Does: sets stage 30.'
+  intent: 'Faldren Othril, boatman of Thorn, by the ferry bench on its quay. Tells: he gives his name; he knows that ship better than he would like. She carried saltrice for the East Empire Company, the Empire''s merchants, before the marsh threw the Empire out. The mate was an Othril, and his family has worked this quay ever since. She lies on the bottom off Ysan. The divers there told him of a door in her hull with air behind it, and of feet walking about inside. He thinks that her drowned crew are up and will go for anyone they see. The mate used to tell his family how her captain slept with the key to his strongbox round his neck, so he will have drowned with it. The stone boats to Ysan take no passengers, and it is near enough to walk. Cross the bridge, go through the city to its southern gate and follow the road through the saltrice, past Coldbrine Mine and the toll bar at Marshgate Watch. Where the signpost stands, take the arm marked Ysan down to a stone jetty. The wreck is a short swim east of it, where one of her yards still sticks up out of the water, and slaughterfish hunt round her. If the player meets the mate down there, Faldren asks them to make it quick. Checks: nothing. Does: sets stage 30.'
   uses:
   - fact.mn07.off-ysan
   - fact.mn07.crew
@@ -1239,10 +1246,41 @@ topics:
   person: npc.mn07.ysan-diver
   stages: [40]
   essential: false
-  intent: 'Tsatva-Ru. Tells: she and some divers from Arorha emptied the cabins on the deck last year and sold an old silver setting to Gideon. The air behind the door is bad but good enough to breathe. The feet were a good many, so she shut the door again and swam home. The captain''s strongbox must still be in there, for nobody has brought it up. Does: nothing.'
+  intent: 'Tsatva-Ru. Tells: she and some divers from Arorha emptied the cabins on the deck last year and sold an old silver setting to Gideon. The air behind the door is bad but good enough to breathe. The feet were a good many, so she shut the door again and swam home. The captain''s strongbox must still be in there, for nobody has brought it up. The boatmen of Ysan have put seventy-five gold together for whoever clears the dead out of that hold, because the divers would bring up the rest of the cargo if they dared. Does: nothing.'
   uses:
   - fact.mn07.air
   - fact.mn07.crew
+  - fact.mn07.share
+  new: true
+- id: topic.mn07-share
+  label: The dead in the Pale Harvest's hold are at rest.
+  person: npc.mn07.ysan-diver
+  stages: [50, 90]
+  essential: false
+  when:
+    all:
+    - not:
+        npcAlive: npc.mn07.drowned-captain
+    - not:
+        npcAlive: npc.mn07.crew-1
+    - not:
+        npcAlive: npc.mn07.crew-2
+    - not:
+        npcAlive: npc.mn07.crew-3
+    - not:
+        npcAlive: npc.mn07.crew-4
+    - flag:
+      - flag.mn07.share-paid
+      - false
+  intent: 'Tsatva-Ru, on the jetty, told that the drowned captain and his whole crew are at rest. Tells: then there are no more feet, and she
+    can dive to that hold again. The boatmen gave her seventy-five gold to look after for whoever did it, and she hands it over. She will go
+    down herself for the rest of the cargo. Checks: the captain and all four of the crew are dead; not paid yet. Does: gives seventy-five
+    gold once.'
+  grants:
+  - giveGold: 75
+  - setFlag: [flag.mn07.share-paid, true]
+  uses:
+  - fact.mn07.share
   new: true
 - id: topic.mn07-cords
   label: What are the knotted cords for?
@@ -1379,14 +1417,14 @@ review:
     - stages.20.journalText
     - topics.topic.mn07-raft-thorn
     finding: What Tsonac and Thorn look like from far off, the island quay, the bridge and the root landing above the raft.
-    answer: 'extrapolation: the owner''s city kit concepts (codex/tsonac at d5792ec, codex/thorn at 0755efd), which are plans and are not
-      built; checked again when the two places are taken in'
+    answer: 'extrapolation: the two cities as the owner''s city kit has built them (build/tsonac-exterior at 0e5fe001,
+      build/thorn-exterior at 8cef859b), read from their points, spaces and pictures; checked again when the two places are taken in'
   - id: R1
     severity: blocking
     ids: [topic.mn07-way, stages.10]
     finding: The way on foot from Tsonac named a southern arch and going straight on at a fork that has only a left and a right arm.
-    answer: 'fixed: the watch arch on the Thorn road and the right-hand arm. Which side of Tsonac the arch stands on, the unsigned fork and
-      the missing road from the fort to Thorn are in the handover'
+    answer: 'fixed: the watch arch on the Thorn road and the right-hand arm. The arch is now the kit''s Thorn Gate, past the market; the unsigned
+      fork and the road from the fort to Thorn wait on the intake'
   - id: R2
     severity: blocking
     ids: [topic.mn07-wreck, stages.30]
@@ -1407,7 +1445,7 @@ review:
     ids: [stages.20]
     finding: Stage 20 repeats the errand of stage 10.
     answer: 'stands: stage 10 is the journey and 20 is the arrival at Thorn''s quay, which the owner asked to be built up to. The arrival spot
-      must be on the quay itself (handover)'
+      is on the quay itself (the city kit''s ferry-landing.arrive)'
   - id: R6
     severity: high
     ids: [topic.mn07-way]

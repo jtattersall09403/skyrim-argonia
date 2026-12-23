@@ -306,25 +306,17 @@ player a courteous note in the chest. He took nothing. The setting was of no use
 setting. Nesh-Deeka knows it. The *Pale Harvest* sank in Hatandros Bight with a Gideon dealer's whole stock aboard.
 She sends the player to it. She already knows that two Unbound asked after the glass Eye in Gideon a month ago.
 
-<<<<<<< HEAD
-**7. The Pale Harvest** (the Wreck of the Pale Harvest, a shipwreck in Hatandros Bight). The wreck lies in shallow
-water off Ysan's jetty, a short dive past slaughterfish. Air has stayed inside the hull. The drowned crew walk the
-hold, and their captain stands beside his strongbox. The player fights them and takes the key from the captain, or
-steals past and picks the strongbox's Adept lock; the drowned attack whoever they see. The wreck is a round-bellied
-freighter upright on the sea floor, whose hold is full of rotted sacks, crates and chests, entered by a
-door in her hull; the drowned crew are Skyrim's draugr. Inside is a keystone on a chain, of Kothringi
-=======
 **7. The Pale Harvest** (Thorn; Ysan; the Wreck of the Pale Harvest, a shipwreck in Hatandros Bight). The player
-rides the rootworm to Tsonac, comes up in the stone ring of its root landing and takes the raft from the quay just below it
-to Thorn's island quay. The boatman there, Faldren Othril, had a forefather who drowned as the ship's mate. He tells the
+rides the rootworm to Tsonac, comes up in a ring of stone on its quay and takes the raft from the same quay to Thorn's
+island quay. The boatman there, Faldren Othril, had a forefather who drowned as the ship's mate. He tells the
 player about the drowned crew, the key round the captain's neck and the road to Ysan. The wreck lies on the bottom off
-Ysan's jetty, a short swim past slaughterfish. A diver on the jetty, Tsatva-Ru, has opened the door in the hull, found air
-behind it and heard feet. The drowned crew walk the hold, and their captain stands near his strongbox. The player fights them
-and takes the key from the captain, or steals past and picks the strongbox's Adept lock; the drowned attack whoever they see.
-If the boatman is dead, the player goes on to Ysan alone. The ship the wreck is built from (it was to be Katariah, the large
-Imperial ship of Skyrim) and the look of the drowned crew are open questions for the owner
-(`docs/phases/mq7-to-thorn-handover.md`). In the strongbox are the captain's coin and a keystone on a chain, of Kothringi
->>>>>>> 2969f523a (MN07 The Pale Harvest: reviewed rework, playtests, briefs and handover to Thorn)
+Ysan's jetty, a short swim past slaughterfish, and one of her yards stands out of the water. A diver on the jetty, Tsatva-Ru,
+has opened the door in the hull, found air behind it and heard feet. The drowned crew walk the hold, and their captain
+stands near his strongbox. The player fights them and takes the key from the captain, or steals past and picks the
+strongbox's Adept lock; the drowned attack whoever they see. If the boatman is dead, the player goes on to Ysan alone. A player
+who leaves none of the dead walking is paid seventy-five gold by Ysan's boatmen, through Tsatva-Ru. The wreck is a round-bellied
+freighter, upright and tilted on the sea floor, built from our own kit, whose hold is full of rotted sacks; the drowned crew
+are bare bones (Skyrim's skeletons). In the strongbox are the captain's coin and a keystone on a chain, of Kothringi
 make (Here There Be Monsters' Kothringi keystone amulet; as the key to quest 9's door it is a key record that uses
 the amulet's mesh). *Leads on:* Nesh-Deeka does not know the keystone. She knows that the Unbound lost the trail at
 Gideon and have not found the wreck. The Chime-Keepers of Toklea keep the Kothringi lore that survives, she says. She
@@ -332,12 +324,11 @@ sends the player to their town.
 
 From far off the player sees:
 
-- Tsonac: a broad stepped shrine with twin stairs, one crooked tree on a ring of stone steps beside it, and flat roofs that
-  climb to a lone watch arch.
-- Thorn: a long pale wall with two winged towers above the palace, and three blue domes and a gold one beside them.
+- Tsonac: a stepped stone temple with a stair down each side of its face, one spreading tree in front of it, and flat stone
+  roofs coming down the hill to the quay.
+- Thorn: a pale wall round a hill, two tall towers at the top that carry gilded wings, and blue domes and a gold one beside them.
 - Ysan: a pale stone jetty below a smoking white lime kiln.
-- The wreck: nothing of it is recorded above the surface, so the marker leads to it. Under water it is a dark hull leaning
-  on grey silt.
+- The wreck: one cross-yard standing out of the water with gulls on it, and under it a round-bellied hull tilted on grey silt.
 
 **8. The Drowned Street** (Toklea, a Chime-Keepers town in the Tulmek Washes; Zul-Etha, a drowned village). The
 Chime-Keepers' elder, Hums-the-Long-Note, knows the keystone and names her price. Her family's grave-stake (King of
@@ -677,7 +668,7 @@ places, which a later piece of work names and marks (section 9).
   The side quests' rewards answer the venom and the roaming heads. It gets a boss track of its own, which we make
   with Fal in the style of our existing music (owner, 2026-11-17).
 - **Creatures and people from what we hold:** crocodiles, mudcrabs and slaughterfish from our ecology's bindings;
-  the drowned crew of the Pale Harvest (bare bones in its record until the owner settles their look) and the restless dead of Eurydike, Kyrenos, Orestheia and Vorannuhl from Skyrim's draugr,
+  the drowned crew of the Pale Harvest (bare bones, Skyrim's skeletons) and the restless dead of Eurydike, Kyrenos, Orestheia and Vorannuhl from Skyrim's draugr,
   skeletons and wraiths; the Sarpa raiders of Fort Chalkmoth and Vorannuhl from King of the Murkmire's Argonian
   raiders (`newworld/sources/ecology/bindings.json`, "Sarpa raiders"), which have no wings; the Naga of Karsh-Naal
   and Blackrose as Argonians of the Naga breed's look in our ecology.
@@ -751,18 +742,13 @@ place its rows, and the place is built to them.
 | Helstrom | the Unbound go-between, Keel-Raa, lodging at the Boatmen's Lodge, the city's inn (the source's ship interior), among the crates at the far end of the hold, with his two hired men beside him, and his pack (his own knapsack, Skyrim's container) on the crates behind them with a jar of stolen sap in it | 5. The Handler | The player lifts the jar from the pack unseen, buys it (he gives them the pack) or fights the three for it. | Nesh-Deeka tells them; markers; the pack and the jar are named things |
 | Gideon | a relic dealer's stall in the market with a glass Eye for sale (the source city's market stalls) | 6. The Glass Eye | The player learns the Eye is glass and where its setting went. | the dealer shows it; a marker |
 | Gideon South Watch | the smugglers' locked chest in the inner room, with the Eye's old setting and the Collector's note (the cellar's strongroom, under a hidden hatch) | 6. The Glass Eye | The player takes the setting by force or by stealth. | a marker; the setting and the note are named things |
-<<<<<<< HEAD
-| Wreck of the Pale Harvest | a ship that can be entered, with air inside, the drowned crew in the hold and the captain's locked strongbox, its key on the captain | 7. The Pale Harvest | The player swims out from Ysan's jetty and opens the strongbox. | the game names the wreck and the strongbox; a marker |
-| Toklea | the Chime-Keepers' elder, in the town's greathouse | 8. The Drowned Street | The elder trades the keystone's story for her family's grave-stake. | she speaks of the keystone; a marker |
-=======
-| Tsonac | the stone ring of the root landing where the rootworm comes up, the raft quay in sight just below it, and the raft-master, Meesh-Ralai, beside her raft (the owner's city kit: RootLanding and Quay) | 7. The Pale Harvest | The player gets off the worm and takes the raft to Thorn. | Nesh-Deeka and Cheeval-Xu tell them; its look; a marker on Meesh-Ralai |
-| Tsonac | the watch arch at the head of the road to Thorn (the owner's city kit: ThornCauseway) | 7. The Pale Harvest | A player who saves the raft fare leaves by it. | Nesh-Deeka tells them; its look |
+| Tsonac | the stone ring on the raft quay where the rootworm comes up, and the raft-master, Meesh-Ralai, beside her raft at the same quay (the city kit's Raft Quay) | 7. The Pale Harvest | The player gets off the worm and takes the raft to Thorn. | Nesh-Deeka and Cheeval-Xu tell them; its look; a marker on Meesh-Ralai |
+| Tsonac | the Thorn Gate past the market, at the head of the road to Thorn (the city kit's Thorn Gate) | 7. The Pale Harvest | A player who saves the raft fare leaves by it. | Nesh-Deeka tells them; its look |
 | Thorn | the public landing on the island quay with its ferry bench, at the foot of the bridge to the eastern gate, and the boatman, Faldren Othril, beside the bench by day and night (the owner's city kit: Arrival) | 7. The Pale Harvest | The player lands here and hears of the drowned crew, the captain's key and the road to Ysan. | Nesh-Deeka and Meesh-Ralai tell them; a marker on Faldren |
 | Thorn | a way on foot from the island quay over the bridge and through the city to the southern gate and the road through the saltrice, open in every state of the city | 7. The Pale Harvest | The player walks to Ysan. | Faldren tells them |
 | Ysan | a dry-stone jetty where the road comes down to the water, with knotted cords for sailors lost at sea and a diver, Tsatva-Ru, beside them | 7. The Pale Harvest | The player hears what is behind the hull's door and swims out. | Faldren tells them; a marker; Tsatva-Ru speaks first |
 | Wreck of the Pale Harvest | a ship that can be entered by a door in the hull, with air inside, the drowned crew and their mate in the hold and the captain's locked strongbox behind him, its key on the captain | 7. The Pale Harvest | The player swims out from Ysan's jetty and opens the strongbox. | Faldren and Tsatva-Ru tell them; the game names the wreck and the strongbox; a marker |
-| Toklea | the Chime-Keepers' elder, in the town's greathouse (the source town's one interior) | 8. The Drowned Street | The elder trades the keystone's story for her family's grave-stake. | she speaks of the keystone; a marker |
->>>>>>> 2969f523a (MN07 The Pale Harvest: reviewed rework, playtests, briefs and handover to Thorn)
+| Toklea | the Chime-Keepers' elder, in the town's greathouse | 8. The Drowned Street | The elder trades the keystone's story for her family's grave-stake. | she speaks of the keystone; a marker |
 | Zul-Etha | a chest under water in the drowned street, holding the grave-stake, with crocodiles on the roof peaks above (the record has the chest and the crocodiles) | 8. The Drowned Street | The player kills, calms or swims under the crocodiles to the chest. | a marker; the stake is a named thing |
 | Eurydike | the knight-captain's tomb behind a sealed door that the keystone opens, with the bronze disc inside | 9. The Knights' Tomb | The player goes past the dead and the Unbound and opens the tomb. | the door is named; a marker |
 | Eurydike | the Unbound's packs in the barracks, with bottles of paralysis poison | 9. The Knights' Tomb | The player learns what the grey paste is. | the game names the bottles |

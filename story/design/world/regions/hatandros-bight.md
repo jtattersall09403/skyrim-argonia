@@ -312,6 +312,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Wreck of the Pale Harvest.**
 
-- Ysan's boatmen offer a share to a diver who clears the drowned dead from the hold and brings up the captain's strongbox. <!-- place_note:shipwreck-33-m67/hooks -->
+- Ysan's boatmen pay seventy-five gold to whoever clears the drowned dead from the hold, so that their divers can bring up the rest of her cargo; the diver Tsatva-Ru pays it on the jetty in the main quest. <!-- place_note:shipwreck-33-m67/hooks -->
 - The crew drowned with the ship and remain aboard as drowned dead. <!-- place_note:shipwreck-33-m67/people -->
 - Local Argonians leave a knotted cord on the nearest shore for sailors lost at sea, as the Spray-Folk do at Seafalls. <!-- place_note:shipwreck-33-m67/faith -->
