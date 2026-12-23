@@ -8,8 +8,9 @@ with are the poses that are written.
 """
 from __future__ import annotations
 
+import itertools
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -31,11 +32,12 @@ class Ctx:
     """What stands so far in one line of the search."""
     placed: dict = field(default_factory=dict)     # id -> Posed
     on: dict = field(default_factory=dict)         # id -> the id it rests on (None: the floor)
+    wall: dict = field(default_factory=dict)       # id -> the wall face it stands against
     users: list = field(default_factory=list)      # Kept boxes where the placed things' users stand
     filled: set = field(default_factory=set)       # reserves taken, by their own key
 
     def copy(self) -> "Ctx":
-        return Ctx(dict(self.placed), dict(self.on), list(self.users), set(self.filled))
+        return Ctx(dict(self.placed), dict(self.on), dict(self.wall), list(self.users), set(self.filled))
 
 
 def yaw_to(d, front: str = "-y") -> float:
@@ -275,6 +277,10 @@ class Placer:
     def places(self, t: Thing, ctx: Ctx):
         """The places the thing's relation gives, best first: (Posed, what it rests on, notes, allow). A thing
         with one place gives one. Raises Unplaced when its own words cannot be met."""
+        if t.raw.get("stands"):
+            from . import stands
+            yield from stands.places(self, t, ctx)
+            return
         yield from getattr(self, "_" + t.kind)(t, ctx)
 
     def _rest(self, t: Thing, p: Posed, z: float, on: Posed | None = None, **kw) -> Posed:
@@ -379,6 +385,22 @@ class Placer:
         r, at = t.raw, t.raw["at"]
         o = self._parent(at["of"], ctx)
         side = at["side"]
+        if side in ("@free", "@other"):       # along its neighbour's wall: the way there is most room, or the other
+            c = np.mean(o.box(), axis=0)
+            far = {s: float(self.space.fab_rays.cast([c], (*o.side(s), 0.0), 9.0)[0][0]) for s in ("+x", "-x")}
+            sides = sorted(far, key=lambda s: -far[s])
+            last = None
+            for s in sides if side == "@free" else sides[::-1]:
+                try:
+                    yield from self._at(replace(t, raw=dict(r, at=dict(at, side=s))), ctx)
+                except Unplaced as e:
+                    last = e
+            if last is not None:
+                raise last
+            return
+        if "@wall" in (r.get("walls") or {}):     # the wall its neighbour stands against, where it stands at one
+            own = ctx.wall.get(at["of"])
+            r = dict(r, walls={own if k == "@wall" else k: v for k, v in r["walls"].items() if own or k != "@wall"})
         own_side = side in SIDES
         if not own_side and side not in COMPASS:
             raise Unplaced(Why("BAD_SIDE", f"a side '{side}': n, e, s, w of the room, or the neighbour's own -y, +y, "
@@ -496,7 +518,7 @@ class Placer:
                     gap = min(gap, float(t2.min()))
         return gap
 
-    def _wall_thing(self, t: Thing, ctx: Ctx, f, near, hung: float | None, side: bool = False):
+    def _wall_thing(self, t: Thing, ctx: Ctx, f, near, hung: float | None, side: bool = False, us=None):
         """The places along one wall for the thing, its back to the wall, nearest the datum first. A face given by
         its own label holds the thing's middle; a side of the room (n, e, s, w, `wall`) is the wall on that side
         as far as it runs. Either way the wall must truly be behind the thing over its width, and that is read
@@ -521,8 +543,10 @@ class Placer:
             lo_u, hi_u = 0.0, f.length
             a_u, b_u = min(half, f.length / 2), max(f.length - half, f.length / 2)
             want = min(max(want if r.get("near") or r.get("d") else f.length / 2, a_u), b_u)
-        us = [want]
         k = 1
+        if us is not None:     # the one place that is asked about
+            want, k = us[0], 10 ** 6
+        us = [want]
         while want - k * STEP >= lo_u - 1e-9 or want + k * STEP <= hi_u + 1e-9:
             us += [u for u in (want + k * STEP, want - k * STEP) if lo_u - 1e-9 <= u <= hi_u + 1e-9]
             k += 1
@@ -777,6 +801,10 @@ class Placer:
         for k, v in notes:
             if k == "slot":
                 c.filled.add(v)
+            elif k == "face":
+                c.wall[t.id] = v
+        if t.id not in c.wall and t.kind == "at" and t.parent in c.wall and t.raw.get("walls"):
+            c.wall[t.id] = c.wall[t.parent]
         for role in t.takes:
             q = next((q for q in self.space.reserves if q["role"] == role and q["id"] not in c.filled), None)
             if q is not None:
@@ -790,8 +818,13 @@ class Placer:
             m = self.things[mid]
             why = None
             try:
-                p, on, notes, allow = next(self.places(m, c))
+                got = itertools.islice(self.places(m, c), 4 if m.kind in ("at", "over") else 1)
+                p, on, notes, allow = next(got)
                 why = self._accept(m, p, on, notes, allow, c)
+                while why is not None and (more := next(got, None)) is not None:     # its other side, the next tie
+                    p, on, notes, allow = more
+                    if self._accept(m, p, on, notes, allow, c) is None:
+                        why = None
             except Unplaced as e:
                 why = e.why
             except StopIteration:
@@ -811,7 +844,7 @@ class Placer:
     def _along(self, t: Thing, res: dict, ctx: Ctx):
         """Where a wall thing's neighbours on its own wall have no place, the measure that says why: how long
         they are together, and how long the wall is."""
-        if t.kind != "walls" or res[t.id]["pose"] is None:
+        if t.kind != "walls" or t.raw.get("stands") or res[t.id]["pose"] is None:
             return
         name = next(iter(t.raw["walls"]))
         if name in COMPASS or name == "wall":
@@ -844,7 +877,7 @@ class Placer:
         walls: dict = {}
         for t in self.things.values():
             names = list(t.raw.get("walls") or {}) if t.kind in ("walls", "at") else []
-            if not names or names[0] in COMPASS or names[0] == "wall":
+            if not names or names[0] == "@wall" or names[0] in COMPASS or names[0] == "wall":
                 continue
             try:
                 f = self._face(names[0], (0.0, 0.0, 0.0))

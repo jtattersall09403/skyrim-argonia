@@ -175,6 +175,8 @@ class Space:
     # ---- named points ----
     def datum(self, name: str, placed: dict | None = None):
         """A named point of the room, of a piece standing in it or of a thing already placed: [x, y, z]."""
+        if isinstance(name, (list, tuple)):
+            return [float(v) for v in name]
         name = str(name)
         if placed and name in placed:
             return [float(v) for v in placed[name].at]

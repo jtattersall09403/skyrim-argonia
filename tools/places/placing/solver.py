@@ -13,7 +13,7 @@ from __future__ import annotations
 import itertools
 import time
 
-from .proposal import Ctx, Placer
+from .proposal import AIR, Ctx, Placer
 from .relations import compile_layout
 from .result import INTERNAL_ERROR, PLACED, Why, no, result_of
 
@@ -36,6 +36,8 @@ def order_roots(things: dict, roots: list) -> list:
     def free(r):
         t = things[r]
         corner = t.kind == "walls" and len(t.raw.get("walls") or {}) == 2
+        if t.raw.get("stands"):       # what finds its own place comes in the room's own order, the hung things last
+            return (2.5 + (t.kind in AIR), roots.index(r))
         return (1 if corner else FREEDOM[t.kind], roots.index(r))
     while left:
         ready = sorted((r for r in left if after[r] <= set(out)), key=free)

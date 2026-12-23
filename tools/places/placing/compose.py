@@ -102,8 +102,14 @@ class Room:
 
     # ---- the list ----
     def expand(self) -> list:
+        used: dict = {}
         for t in self.file.get("things") or []:
+            t = {"set": t} if isinstance(t, str) else t      # a set by its word alone finds its own place (stands.py)
             if t.get("set"):
+                w = t["set"].replace(" ", "")
+                used[w] = used.get(w, 0) + 1
+                if used[w] > 1 and not t.get("id"):
+                    t = dict(t, id=f"{w}{used[w]}")
                 self._set(t)
             else:
                 self._thing(dict(t), t.get("id"), t.get("lay"))
@@ -127,9 +133,13 @@ class Room:
         why = t.get("why") or s.get("about") or name
         anchor = {**s["anchor"], **{k: v for k, v in t.items() if k not in OWN and k != "id"}}
         if any(k in t for k in ("walls", "from", "fills", "at", "on", "hung", "over")):   # the room's relation, whole
-            for k in ("walls", "from", "fills", "at", "on", "hung", "over"):
+            for k in ("walls", "from", "fills", "at", "on", "hung", "over", "stands"):
                 if k not in t:
                     anchor.pop(k, None)
+        elif s["anchor"].get("stands"):
+            st = {**s["anchor"]["stands"], **(t.get("stands") or {})}
+            st["like"] = {k.replace(" ", "") if k in self.sets else k: v for k, v in (st.get("like") or {}).items()}
+            anchor.update(stands=st, seed=self.seed)
         anchor.setdefault("why", why)
         goods = t.get("lay", s["anchor"].get("lay"))
         there: dict = {}
@@ -146,13 +156,13 @@ class Room:
             there[part] = pid
             q = _named(q, sid, there)
             side = (q.get("at") or {}).get("side")
-            if side in ("@free", "@other"):
+            if side in ("@free", "@other") and not anchor.get("stands"):
                 side = _side(side, list(anchor.get("walls") or {}))
                 if side is None:
                     there.pop(part)
                     continue
                 q["at"]["side"] = side
-            if "@wall" in (q.get("walls") or {}):    # its back to the wall its anchor is set to, where there is one
+            if "@wall" in (q.get("walls") or {}) and not anchor.get("stands"):    # its back to the wall its anchor is set to, where there is one
                 own = next(iter(anchor.get("walls") or {}), None)
                 q["walls"] = {own if k == "@wall" else k: v for k, v in q["walls"].items() if own or k != "@wall"}
                 if not q["walls"]:

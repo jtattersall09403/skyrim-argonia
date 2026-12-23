@@ -5,7 +5,16 @@
    "role": "work table",
    "users": [
     "front"
-   ]
+   ],
+   "stands": {
+    "as": "free",
+    "floor": "living",
+    "like": {
+     "station": 1.2,
+     "window": 0.4,
+     "middle": 0.3
+    }
+   }
   },
   "parts": [
    {
@@ -447,7 +456,15 @@
      ],
      "untidy": 0.7
     }
-   ]
+   ],
+   "stands": {
+    "as": "free",
+    "floor": "living",
+    "like": {
+     "bakers table": 1.6,
+     "hearth": -0.3
+    }
+   }
   },
   "parts": [
    {
@@ -498,7 +515,18 @@
   "about": "flour and grain for the week, off the wet floor and out of the way",
   "anchor": {
    "role": "flour barrel",
-   "backing": "any"
+   "backing": "any",
+   "stands": {
+    "as": "corner",
+    "floor": [
+     "living",
+     "sleeping"
+    ],
+    "like": {
+     "bakers table": 0.6,
+     "hearth": -0.6
+    }
+   }
   },
   "parts": [
    {
@@ -595,7 +623,14 @@
      "deep": 2,
      "untidy": 0.7
     }
-   ]
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "living",
+    "like": {
+     "bakers table": 1
+    }
+   }
   },
   "parts": [
    {
@@ -616,7 +651,16 @@
  "table for two": {
   "about": "a meal at the window",
   "anchor": {
-   "role": "small table"
+   "role": "small table",
+   "stands": {
+    "as": "wall",
+    "floor": "living",
+    "like": {
+     "window": 1,
+     "hearth": 0.3,
+     "door": -0.3
+    }
+   }
   },
   "parts": [
    {
@@ -732,28 +776,80 @@
      ],
      "untidy": 0.6
     }
-   ]
+   ],
+   "stands": {
+    "as": "hung",
+    "height": 1.35,
+    "floor": [
+     "living",
+     "sleeping"
+    ],
+    "like": {
+     "station": 0.6,
+     "hearth": 0.4,
+     "low cupboard": 0.6,
+     "writing table": 0.3
+    }
+   }
   },
   "parts": []
  },
  "oven tools": {
   "about": "the peels and the ash bucket by the oven's mouth",
   "anchor": {
-   "role": "peel"
+   "role": "peel",
+   "stands": {
+    "as": "wall",
+    "floor": "living",
+    "like": {
+     "hearth": 2
+    },
+    "tuck": 0
+   }
   },
-  "parts": []
+  "parts": [
+   {
+    "part": "peel2",
+    "role": "peel",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0
+    },
+    "optional": true
+   }
+  ]
  },
  "door side": {
   "about": "what is put on and taken up on the way out",
   "anchor": {
-   "role": "apron rail"
+   "role": "apron rail",
+   "stands": {
+    "as": "hung",
+    "height": 0.72,
+    "floor": "living",
+    "like": {
+     "door": 1.2
+    }
+   }
   },
   "parts": []
  },
  "bedside": {
   "about": "his light and his few things by the bed",
   "anchor": {
-   "role": "stool"
+   "role": "stool",
+   "stands": {
+    "as": "wall",
+    "floor": "sleeping",
+    "like": {
+     "bed": 2
+    },
+    "tuck": 0.1
+   }
   },
   "parts": [
    {
@@ -789,7 +885,15 @@
    "role": "washstand",
    "users": [
     "front"
-   ]
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "sleeping",
+    "like": {
+     "window": 0.6,
+     "bed": 0.2
+    }
+   }
   },
   "parts": []
  },
@@ -812,7 +916,15 @@
      ],
      "untidy": 0.7
     }
-   ]
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "living",
+    "like": {
+     "table for two": 0.8,
+     "stair": 0.2
+    }
+   }
   },
   "parts": [
    {
@@ -846,7 +958,14 @@
  "counter side": {
   "about": "the day's flour, by the kneading counter",
   "anchor": {
-   "role": "open sack"
+   "role": "open sack",
+   "stands": {
+    "as": "wall",
+    "floor": "living",
+    "like": {
+     "station": 1.2
+    }
+   }
   },
   "parts": [
    {
@@ -878,7 +997,14 @@
  "writing table": {
   "about": "where the reckoning is done, in the window's light",
   "anchor": {
-   "role": "writing table"
+   "role": "writing table",
+   "stands": {
+    "as": "wall",
+    "floor": "sleeping",
+    "like": {
+     "window": 1.5
+    }
+   }
   },
   "parts": [
    {
@@ -941,7 +1067,15 @@
  "hung stores": {
   "about": "what is dried and stored in the warm air under the roof",
   "anchor": {
-   "role": "garlic"
+   "role": "garlic",
+   "stands": {
+    "as": "over",
+    "floor": "sleeping",
+    "like": {
+     "middle": 0.8,
+     "bed": -0.5
+    }
+   }
   },
   "parts": [
    {
@@ -1095,7 +1229,18 @@
       5
      ]
     }
-   ]
+   ],
+   "stands": {
+    "as": "corner",
+    "floor": [
+     "sleeping",
+     "living"
+    ],
+    "like": {
+     "stair": 0.3,
+     "bed": -0.6
+    }
+   }
   },
   "parts": [
    {
@@ -1138,5 +1283,168 @@
     "optional": true
    }
   ]
+ },
+ "broom and pail": {
+  "about": "the floor is swept and washed out of the door",
+  "anchor": {
+   "role": "broom",
+   "stands": {
+    "as": "wall",
+    "floor": "living",
+    "like": {
+     "door": 1.4
+    },
+    "tuck": 0
+   }
+  },
+  "parts": [
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.05
+    },
+    "optional": true
+   }
+  ]
+ },
+ "door mat": {
+  "about": "the wet stays at the door",
+  "anchor": {
+   "role": "mat",
+   "stands": {
+    "as": "free",
+    "floor": "living",
+    "like": {
+     "door": 3
+    }
+   }
+  },
+  "parts": []
+ },
+ "bed mat": {
+  "about": "warm under bare feet",
+  "anchor": {
+   "role": "mat",
+   "stands": {
+    "as": "free",
+    "floor": "sleeping",
+    "like": {
+     "bed": 2
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "firewood": {
+  "about": "wood for the fire",
+  "anchor": {
+   "role": "firewood",
+   "stands": {
+    "as": "wall",
+    "floor": "living",
+    "like": {
+     "hearth": 1.5
+    }
+   }
+  },
+  "parts": []
+ },
+ "cot": {
+  "about": "where he sleeps",
+  "anchor": {
+   "role": "cot",
+   "stands": {
+    "as": "berth",
+    "floor": "sleeping",
+    "like": {
+     "door": -0.5
+    }
+   }
+  },
+  "parts": []
+ },
+ "clothes chest": {
+  "about": "clothes and coin",
+  "anchor": {
+   "role": "chest",
+   "stands": {
+    "as": "wall",
+    "floor": "sleeping",
+    "like": {
+     "bed": 0.8
+    }
+   }
+  },
+  "parts": []
+ },
+ "cloak pegs": {
+  "about": "what is worn out of doors",
+  "anchor": {
+   "role": "cloak rail",
+   "stands": {
+    "as": "hung",
+    "height": 0.55,
+    "floor": [
+     "sleeping",
+     "living"
+    ],
+    "like": {
+     "clothes chest": 1.5
+    }
+   }
+  },
+  "parts": []
+ },
+ "dough at the counter": {
+  "about": "a batch shaped at the oven",
+  "anchor": {
+   "role": "dough board",
+   "stands": {
+    "as": "counter",
+    "floor": "living",
+    "like": {
+     "station": 1
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "flour at the counter": {
+  "about": "flour at the kneading counter",
+  "anchor": {
+   "role": "flour bowl",
+   "stands": {
+    "as": "counter",
+    "floor": "living",
+    "like": {
+     "station": 1
+    }
+   },
+   "optional": true
+  },
+  "parts": []
+ },
+ "jar at the counter": {
+  "about": "water for the dough",
+  "anchor": {
+   "role": "jar",
+   "stands": {
+    "as": "counter",
+    "floor": "living",
+    "like": {
+     "station": 0.6
+    }
+   },
+   "optional": true
+  },
+  "parts": []
  }
 }

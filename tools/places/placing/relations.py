@@ -30,6 +30,8 @@ class Thing:
 
 
 def kind_of(raw: dict) -> str | None:
+    if raw.get("stands"):     # it finds its own place (stands.py), and is then a thing of that kind
+        return {"free": "from", "hung": "hung", "over": "over", "counter": "on_room"}.get(raw["stands"].get("as"), "walls")
     if raw.get("fills"):
         return "fills"
     if raw.get("hung"):
@@ -80,6 +82,7 @@ def compile_layout(raws: list, standing=()) -> tuple[dict, list, dict]:
         named = {t.parent, r.get("near"), r.get("facing"), r.get("before"), (r.get("from") or {}).get("of")
                  if isinstance(r.get("from"), dict) else None, (r.get("over") or {}).get("of")
                  if isinstance(r.get("over"), dict) else None}
+        named |= set((r.get("stands") or {}).get("like") or {})
         t.needs = {n for n in named if n in things and n != t.id}
         if t.parent is not None and t.parent not in things and t.parent not in standing:
             wrong[t.id] = bad("NO_SUCH_THING", f"'{t.parent}', which it is placed by, is neither a thing of this "
