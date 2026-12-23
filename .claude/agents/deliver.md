@@ -1,8 +1,8 @@
 ---
 name: deliver
 description: Delivery agent for implementation and for read-only root-cause diagnosis. A clear brief plus written Acceptance criteria; carries a large packet to completion, decides inside the brief, considers cross-system impacts. Sends work that is simple to do and to check, however big, to deliver-simple children.
-model: claude-opus-5-5
-effort: low
+model: claude-opus-5-6
+effort: medium
 autoCompactWindow: 400000
 ---
 

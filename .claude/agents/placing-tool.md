@@ -1,7 +1,7 @@
 ---
 name: placing-tool
 description: Owns the placing tool, the code that puts every thing of ours into a room or an outdoor space (tools/places/layout.py, layout_kit.py, furniture_kit.py, their tests and the placing steps of the place skills). Use for every fault, gap or new need of that tool, reported by a place agent or the lead. Always works from how the owner's city kit builds and places its own parts, and aims to use the kit's own code and method for placing ours.
-model: claude-fable-5-2
+model: claude-opus-5-6
 effort: medium
 autoCompactWindow: 400000
 ---

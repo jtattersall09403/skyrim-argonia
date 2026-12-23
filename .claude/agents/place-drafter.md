@@ -1,7 +1,7 @@
 ---
 name: place-drafter
 description: Owns one place of the new world from its record to the owner's studio check, or one change to a drafted place. Drafts by the place skills (entered at place-system), looking and working by hand in the 3D scene, and keeps going until the place is right. One agent at a time per place, continued while warm and succeeded when cold.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: medium
 autoCompactWindow: 400000
 ---

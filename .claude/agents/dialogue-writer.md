@@ -1,7 +1,7 @@
 ---
 name: dialogue-writer
 description: Write one person's whole dialogue from a generated brief with the dialogue-write skill. For lines a review has flagged, use dialogue-rewriter (Sonnet), which a blind trial judged as good at rewrites at half the price; a whole person from a brief is this agent's, where Opus wrote the fuller and clearer talk.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: medium
 autoCompactWindow: 400000
 tools: Read, Grep, Glob, Bash, Write, Edit, Agent
