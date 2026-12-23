@@ -289,9 +289,10 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
    - An innkeeper is JobInnkeeperFaction with the rented bed owned by the inn's vendor faction until rented.
    - An operator's destinations and fares are the travel network's (`docs/design/travel-network.md`): every route is
      a pair; a ride is offered once its far end's operator is drafted; each operator has a fare-short line of their
-     own in `newworld/sources/travel/fare_short.json`, written in their voice by dialogue-write to the rules at the
-     file's head (two clauses are two sentences, never a comma and "and"), and `build.fare_short_problems` is run on the
-     file as soon as the line is in (the command: docs/design/what-your-change-is-tested-on.md). The operator of a
+     own in `newworld/sources/travel/fare_short.json`, written in the same commit that first gives them the
+     service, before their place is built or its talk begun, in their voice by dialogue-write to the rules at the
+     file's head (two clauses are two sentences, never a comma and "and"); `python -m tools.places.services_match
+     <place>` fails an operator with no line or a line that breaks them. The operator of a
      place's stop lists back every place whose stop lists this one (the promise list's `route` rows, place-plan, Make
      the promise list): drafting it is what builds each waiting route at both ends, the first end's build going stale
      by itself and built again in the same update.

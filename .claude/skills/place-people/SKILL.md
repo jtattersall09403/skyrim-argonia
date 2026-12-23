@@ -366,7 +366,10 @@ here are what a place's people say to a passer-by.
    flagged note whole, facts unchanged. Run the check again afterwards.
 4. `python3 -m tools.places draft people <place_id>` writes each name onto the person's placement row, re-reads
    each person's services from the record's promises and gives each resident's promise to its keeper. Read its counts, then run `python3 -m tools.places draft check <place_id>`.
-5. Commit the people source, the tables the load rewrote (`newworld/story/data/db/`) and `people.jsonl` by path (`tooling/lane_commit.sh`), with the place's
+5. `python -m tools.places.services_match <place_id>` shows 0 problems. It fails a service that differs from the
+   record's promise and a travel operator with no line for a player short of the fare: `place-npcs` (A service-giver,
+   step 5) writes that line now, and it is committed with the people.
+6. Commit the people source, the tables the load rewrote (`newworld/story/data/db/`) and `people.jsonl` by path (`tooling/lane_commit.sh`), with the place's
    counts in the message. The place is ready for the skill `place-stock`.
 
 ## Change a person narrowly

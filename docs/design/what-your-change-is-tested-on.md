@@ -144,8 +144,8 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
 - A kit-built place's signs and banners stand exactly as its kit placed them, with none of ours added (**kitsigns**), less
   the place's `kitsigns_owed.jsonl`: `python -m tools.places.kit_services <place>` shows it.
 - Each travel operator's fare-short line (`newworld/sources/travel/fare_short.json`) says the fare, is like no other's and
-  never joins two clauses by a comma and "and":
-  `python3 -c "from tools.places import build as B; print(B.fare_short_problems(B.fare_short_lines()))"` prints `[]`.
+  never joins two clauses by a comma and "and", and every operator in a people file has one:
+  `python -m tools.places.services_match <place>` shows 0 problems.
 - Each carried room is built whole (**rooms**), with its collision boxes (**primitives**); nothing Nordic is added
   (**nordic**); no piece breaks the place's standing rulings (**rulings**).
 - What the studio shows is what the game shows (**parity**); every link in the place's records resolves (**plugin**).

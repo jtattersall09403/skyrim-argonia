@@ -16,6 +16,10 @@ vendor faction will trade, worked out from the people file as the build works th
 their longest work stop, tools/places/people.vendor_hours): the built services check (said_hours_problems) meets the
 same fault only once the game files are made, and a change to talk alone never makes them. The lane check runs it
 whenever a talk file changes too.
+
+And it fails a travel operator (a boat's, a coach's, a rootworm's) with no line of their own for a player short of the
+fare (newworld/sources/travel/fare_short.json), or with one that breaks that file's rules, so a new place's people and
+their ride's line join main together.
 """
 from __future__ import annotations
 
@@ -27,6 +31,7 @@ from tools.places.draft.people import service_problems
 
 ROOT = Path(__file__).resolve().parents[2]
 PLACES = Path("newworld/places")
+FARE_SHORT = Path("newworld/sources/travel/fare_short.json")
 GIVES = Path("newworld/story/data/db/place_give.jsonl")
 
 
@@ -60,6 +65,19 @@ def said_hours_problems(people: list[dict], pid: str, root: Path = ROOT) -> list
     return out
 
 
+def fare_short_missing(people: list[dict], root: Path = ROOT) -> list[str]:
+    """A travel operator with no fare-short line of their own, or one that breaks the file's rules."""
+    ops = [p for p in people if any(str(s.get("kind", "")).endswith("-stop") for s in p.get("services") or [])]
+    if not ops:
+        return []
+    from tools.places.build import fare_short_lines, fare_short_problems
+    lines = fare_short_lines(root / FARE_SHORT)
+    ids = {p["id"] for p in ops}
+    return ([f"{p.get('name') or p['id']} ({p['id']}): a travel operator with no fare-short line; write it in their voice in "
+             f"{FARE_SHORT} (place-npcs, A service-giver, step 5)" for p in ops if p["id"] not in lines]
+            + [b for b in fare_short_problems(lines) if b.split(":")[0] in ids])
+
+
 def problems(places: list[str] | None = None, root: Path = ROOT) -> list[str]:
     gives: dict[str, list[dict]] = {}
     for g in _jsonl(root / GIVES):
@@ -72,6 +90,7 @@ def problems(places: list[str] | None = None, root: Path = ROOT) -> list[str]:
         people = _jsonl(f)
         out += [f"{pid}: {b}" for b in service_problems(people, gives.get(pid, []))]
         out += [f"{pid}: {b}" for b in said_hours_problems(people, pid, root)]
+        out += [f"{pid}: {b}" for b in fare_short_missing(people, root)]
     return out
 
 

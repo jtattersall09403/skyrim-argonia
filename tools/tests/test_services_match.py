@@ -54,3 +54,21 @@ def test_a_trader_who_says_other_hours_than_their_day_fails(tmp_path):
 def test_a_trader_who_says_their_days_hours_passes(tmp_path):
     _trader(tmp_path, "I sell blades at the Market Smithy from eight in the morning until eight at night.")
     assert S.problems(root=tmp_path) == []
+
+
+def test_a_travel_operator_with_no_fare_short_line_fails(tmp_path):
+    # Tsonac's people landed with a rootworm caller before the line for a player short of the fare was written
+    (tmp_path / "newworld/places/r").mkdir(parents=True)
+    (tmp_path / "newworld/story/data/db").mkdir(parents=True)
+    (tmp_path / "newworld/sources/travel").mkdir(parents=True)
+    (tmp_path / "newworld/story/data/db/place_give.jsonl").write_text(json.dumps(
+        {"place_id": "r", "seq": 0, "give_kind_id": "rootworm-stop", "detail": "the root landing"}) + "\n")
+    (tmp_path / "newworld/places/r/people.jsonl").write_text(json.dumps(
+        {"id": "r.A", "name": "Uta-Xeel", "services": [{"seq": 0, "kind": "rootworm-stop"}]}) + "\n")
+    f = tmp_path / "newworld/sources/travel/fare_short.json"
+    f.write_text(json.dumps({"lines": {}}))
+    bad = S.fare_short_missing(json.loads("[" + (tmp_path / "newworld/places/r/people.jsonl").read_text() + "]"), tmp_path)
+    assert len(bad) == 1 and "Uta-Xeel" in bad[0], bad
+    assert any("no fare-short line" in b for b in S.problems(root=tmp_path))
+    f.write_text(json.dumps({"lines": {"r.A": "{fare} gold, or the worm stays down."}}))
+    assert not any("fare-short" in b for b in S.problems(root=tmp_path))
