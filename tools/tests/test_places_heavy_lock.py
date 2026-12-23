@@ -1316,3 +1316,11 @@ def test_heavy_without_a_command_says_how_and_never_a_traceback(tmp_path):
     p = subprocess.run([sys.executable, str(ROOT / "tooling/heavy"), "--list"], capture_output=True, text=True,
                        env={**env, "ARGONIA_HEAVY_LIB": str(ROOT / "tools/places")})
     assert p.returncode == 0 and "admission " in p.stdout and "Traceback" not in p.stderr
+
+
+def test_a_waiting_line_is_said_again_for_another_job_never_for_a_moved_figure():
+    from tools.places import heavy_lock as HL
+    a = "4 runnable, passes in 31 s; running: place check gideon 3.1 GB pid 12"
+    assert HL._gist(a) == HL._gist("9 runnable, passes in 7 s; running: place check gideon 3.4 GB pid 12")
+    assert HL._gist(a) != HL._gist("4 runnable; running: build_db 3.1 GB pid 12")
+    assert HL._gist("5 runnable, 3 s left") == HL._gist("8 runnable, 1 s left")

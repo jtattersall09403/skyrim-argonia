@@ -76,6 +76,23 @@ only as the household needs, judged by eye against Skyrim's comparable rooms, ne
 we lack out of others (chairs bled through a wall to make a shelf, a heap of small rocks for a stair): take another
 held piece that does the job, or name the gap to the lead.
 
+## Things people use
+
+A seat, a bed, a work station or a container works because of its record and the marker in its model, never its shape.
+Use the held piece wherever it looks right. A made look for one is a copy of the held record, as the load order's
+winner has it, with our model on it, and our model carries the same marker at the same place:
+
+| Thing | Record | What makes it work |
+|---|---|---|
+| Seat | FURN | a sit marker in the model (34 units over the floor) and the record's own marker rows |
+| Bed | FURN | a lie-down marker, the keyword `RaceToScale` (a bedroll `FurnitureBedRoll` too), the owner on the placed bed |
+| Cooking pot, grindstone, enchanter, alchemy bench | FURN | the record's bench type, its keywords, one standing marker |
+| Barrel, sack | CONT | a still model of one body |
+| Chest, cupboard, wardrobe, end table | CONT | a model with its open and close movements |
+
+Whatever moves (a lid, a door, a bellows) and every crafting station stays the held piece. The room's list says which
+containers open and whose they are, and `place-stock` fills those; the rest are fixed dressing.
+
 ## Walls of one colour
 
 No wall, floor or ceiling a player sees is one plain colour, and one plain board laid over every wall is one plain

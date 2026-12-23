@@ -5,7 +5,8 @@ a room made new from a kit (`place-kit-rooms`). Every thing in it will be ours. 
 [place-interiors](../SKILL.md) differs:
 
 - **Step 1, the whole place.** The kit's own records say what the building is and which cells make it: `room.json`
-  in the kit's room folder (name, brief, operator, services), `kit_intake spots <room folder>` for its reserved
+  in the kit's room folder (name, brief, operator, services; where the kit writes them, `uses`, the parts of the room by what is done there, and
+  `built`, for whom and by whom), `kit_intake spots <room folder>` for its reserved
   spaces by role (berth, wake, a station such as "baking station"), `python -m tools.places building <place> <room>`
   for its floors. The kit's labels and briefs are its agents' notes: a built thing is staffed first, then an empty
   pitch is made up from kit pieces. Kit signs, doors and lights stay exactly as the kit built them.

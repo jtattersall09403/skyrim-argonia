@@ -18,7 +18,12 @@ output, and never apply its transform twice: use only `work/<City>/ProjectDraft`
 
 ## 1. Rebuild the kit
 
-The whole rebuild below is for a place's first intake. After a change to a kit, remake only the models and rooms it
+A city built on the light kit is remade by the commands in its own `cities/<city>/draft/handover.md`, and hands over
+what `docs/light-kit.md` in the kit repository (section 4) lists: models and bases, placements, doors by slot, rooms,
+lights, ground, far models, reserved spots, spaces, expected counts and its cost against the budget. Read the handover
+against that list first; a thing that is missing goes back to the kit agents, never made up here.
+
+The whole rebuild below is the first kit's (`kits/blackwood`: Gideon and its forts), for a place's first intake. After a change to a kit, remake only the models and rooms it
 touches and rerun only the steps of sections 2 to 7 that read them; a kit change never waits on a long run.
 
 1. Clone the kit's branch beside the main checkout (`/home/ubuntu/codex-city-kit-builder`, never inside the repo)
@@ -114,6 +119,11 @@ A city built on the light kit (`docs/light-kit.md` in the kit repository) export
 models' own triangles and solids, and writes the room's place files without its street door, which is the exterior's
 model. Those place files stay on the furnishing lane's branch: a `place.json` on main joins the place to every build,
 so it goes there with the city's own intake.
+
+A room is ready to furnish when it offers what
+[rooms made to be furnished](../../../docs/design/rooms-for-furnishing.md) lists: its free walls and clear floor by use,
+every fixed fitting built in, nothing loose standing in it, and in `room.json` its arrival, checks, routes, views,
+reserves, `uses` and `built`. A room of a new kit that lacks one goes back to the kit agents before it is furnished.
 
 The kit's `reserves` (a bed, a chest, a seat, a sentry's or a follower's spot, a cell's gate) and `lights` in
 `room.json` are the kit's spots for things of ours; they make nothing by themselves. `python -m tools.places.kit_intake

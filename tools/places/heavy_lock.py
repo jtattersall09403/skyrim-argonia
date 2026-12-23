@@ -1198,7 +1198,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
             if first and (prio == "0" or time.time() - t0 > PASS_HEAD_S.get(prio, 600.0)) and time.time() - release_asked() > 60:
                 ask_release(kind)   # what the play machine waits on: every look daemon finishes its call and quits
             line = why if first else f"{why}; queue head {q[0][1]['kind']} pid {q[0][1]['pid']}"
-            head = line.split("; running:")[-1] if "running:" in line else line   # said again only when the jobs change
+            head = _gist(line)
             if head != said:
                 print(f"heavy: waiting: {line}", flush=True)
                 said = head
@@ -1206,6 +1206,11 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
             time.sleep(2.0)
     finally:
         ticket.unlink(missing_ok=True)
+
+
+def _gist(line: str) -> str:
+    """What a waiting line says of the jobs it waits for: it is said again when they change, never for a figure that moved."""
+    return re.sub(r"[\d.,]+", "", line.split("; running:")[-1])
 
 
 def fits_now(kind: str) -> tuple[bool, str]:

@@ -99,7 +99,9 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
       `placements` person row anchored at the place in `newworld/story/quests/`, and what the story database says
       of them), and the planned presence of every faction at the place (a company's headquarters, a guild's hall, a
       temple's priests), found by the thorough search (`tooling/plan_find.py` with the place's and the factions'
-      names, the story database, the lore, the rulings), each in the building made for it.
+      names, the story database, the lore, the rulings), each in the building made for it. A kit-built place's list
+      starts from the people its kit was briefed with (`place-source`, section 0), each with the bed and spot built for
+      them.
    3. **The services.** A kit-built place's services are what its kit built (`place-kit-intake`, What the kit built
       for its services): every service building, stall, pitch, moored boat and travel stop of that table is staffed.
       A carried place gives the services a place of its standing gives a player (`place-npcs`, A service-giver, step

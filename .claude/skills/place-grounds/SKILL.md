@@ -18,13 +18,18 @@ thing is set (its setting-things reference). What differs outside:
 - **The spaces.** The whole-place plan splits the outdoors into its spaces (a square, a market, a court, a yard, a
   lane, a landing, a gate's mouth, the ground before each door) and asks of each what it is for, who uses it and
   when, what stands there for that (stalls, benches, a well, crates of a trade, a cart, a boat), and what frames it
-  (walls, trees, the seams of what is built). A kit-built place's spaces and their uses are the kit's (its zones,
-  `spaces`, arrivals and reserves); its signs, doors and lights stay exactly as the kit built them.
+  (walls, trees, the seams of what is built). Before anything is dressed, the plan gives a spot, left free, to each
+  person and thing a quest stands there, to the law's labour with its bedroll and to where it lets a person go
+  (`place-law`), to a meal at midday and seats in the evening, and to each ride that leaves from it. A kit-built
+  place's spaces and their uses are the kit's (its zones, `spaces`, arrivals and reserves); its signs, doors and
+  lights stay exactly as the kit built them.
 - **Covered and open-sided spaces** (an arcade, an open-sided hall or room, a porch, a market stall under its awning)
   are a kind of space of their own, each with its own plan and layout file in the outdoor cell. Under the cover it is
   planned as a room: who uses it, its groups along the back wall and round the posts, its light, what hangs from the
   beams. At each open side it is a street: the way past and the way in stay clear, and it is judged from outside as
-  well as from under the cover.
+  well as from under the cover. Goods that rain spoils (bread, cloth, paper, salt, spices) are laid only under a
+  cover. A stall is one group with one holder: the counter on its pitch, that seller's own goods (`place-stock`,
+  Goods on show), the seller's spot behind and the buyer's before it.
 - **The views** are the ways a player walks, at eye height: each way in from its arrival, each space from where
   its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`).
 - **Placing.** Each space is one layout file, as a room is (`place-interiors` step 6), with a `box` (the space's

@@ -49,6 +49,11 @@ placement read before Black Marsh & Valenwood's), or is swapped or left out. The
 - **The place record is the brief.** `python3 -m tools.newworld.place_card <place_id>`: summary, `look`, people,
   promises (`gives`), dangers, hooks and the `source` note. What the record does not support is pruned; what it
   needs and the source lacks is added.
+- **Every builder works from the whole of what the world says of the place**: its story, quests, people by race,
+  services, law and rulings. Those who model a kit's outside and its rooms are given it before they model anything
+  (`place-source`, section 0); whoever furnishes a room or dresses a space is given it for that room or space
+  (`place-interiors`, The loop, step 1). What the lore, a quest, a ruling or a named person's role fixes is met; the
+  record's number of people, its radius and its unnamed households are estimates that the build settles.
 - **The place's character is the brief for every layer**: the record's `idea`, `conflict` and `arrival` notes,
   written at `place-plan` step 1 (`docs/design/town-character.md`). People, routines, rooms, dressing, stock, story
   and talk are each made against them.
@@ -78,7 +83,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's); its number of people and its radius early estimates the built place replaces | `place-research` |
 | 2 | Read the record as the brief, with the place's lore dossier and UESP page; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
 | 2a | A kit-built place: the kit rebuilt and checked against its counts, its models, bases and refs taken in, its ground patched, its doors paired with its interiors, its lamps lit, its walking mesh made and finished, its records matched to what is built, the table of what it built for its services and its signs (in place of 2b, 3 and 4) | `place-kit-intake` |
-| 2b | How the place is made: custom from kits (its brief and silhouette written, then 2a), or a source the owner allows. A carried place: find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
+| 2b | How the place is made: custom from kits (its programme, brief and silhouette written before anything is modelled, then 2a), or a source the owner allows. A carried place: find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 3a | The settlement's design, sized to its kind and the source's grade: quarters, the cast (who lives here and why, from the built place, the stories, the culture and the services), a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building | `place-design` |
 | 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
@@ -124,6 +129,10 @@ Which skill for a common job:
 | An outdoor stone structure no source holds whole (a plaza, terrace, shrine platform, quay edge, stone house) | `place-kit-structures` |
 | A door: its leaf against its frame, a gap or a crossing, a door in thin air, a door given a room, swapped, moved or scaled; its pair, arrival or the name it shows | `place-doors` |
 | A room's fit to its building, its light, water or private flag | `place-rooms` (Fitting the building outside, Cell settings) |
+| Whether a thing is a held piece or a made one | `docs/design/skyrim-asset-methods.md` (When a piece is worth making) |
+| A kit's outside or its rooms to be briefed; a kit's stone, timber or metal to be made | `place-source` (section 0) |
+| A kit-built room to furnish before its city's outside is taken in | `place-kit-intake` (section 4) |
+| An arcade, an open-sided hall, a porch, a market stall | `place-grounds` (Covered and open-sided spaces) |
 | Furnishing any interior, its tableware, soft goods, books and hangings | `place-interiors` (The loop, and its family's reference); what containers hold, `place-stock` |
 | A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-signs` (Banners and signs) |
 | A light, lantern or fire: a glow with no fixture, a dark room, a lantern in the air | `place-light` |

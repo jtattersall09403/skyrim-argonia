@@ -27,9 +27,14 @@ to 8 run far enough to grade one).
 2. Not allowed: the place is custom from kits. Write sections 1 and 2 (what the place is, the test list), which are
    the kit build's brief; sections 3 to 8 are not run.
 3. Read what the kits offer for the place's kind (`newworld/places/kits.jsonl`, each module's docstring in
-   `kits/blackwood/` and `kits/core/`, the places already built from them). Code and pieces are reused; what the place
-   needs and no kit gives is a held piece or a made one, as `docs/design/skyrim-asset-methods.md` (when a piece is
-   worth making) decides, a made piece or kit by its methods, nothing Nordic in it.
+   `kits/blackwood/` and `kits/core/`, the places already built from them). Code is reused, never another place's look:
+   - A new place's kit is a light kit (`docs/light-kit.md` in the kit repository: the one mesh, export and hand-over,
+     and the budgets), costed as Skyrim's own by every one of its methods, never by triangles alone.
+   - Its timber, stone, plaster, metal and cloth, their wear and their weather come from the shared recipes
+     (`docs/materials-and-methods.md` there), each given this place's own kind, colour, working and age. A builder who
+     solves something another place will meet writes it in the city's `lessons.md`, from where it joins that page.
+   - What the place needs and no kit gives is a held piece or a made one, as `docs/design/skyrim-asset-methods.md` (when
+     a piece is worth making) decides, a made piece or kit by its methods, nothing Nordic in it.
 4. Write the brief from the place's design (its row of `newworld/sources/styles/place_designs.jsonl`: its
    **silhouette**, outline, form, landmark and kits). Where the ground or the story asks for another form, change the row
    first, the mass before the words, until `python3 -m tools.newworld.place_designs check` is clean

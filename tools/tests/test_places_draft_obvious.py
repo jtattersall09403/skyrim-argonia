@@ -1,5 +1,6 @@
 """`draft check` refuses an obviously wrong piece (tools/places/draft/obvious.py): a stand-in box or a model that does
 not resolve, a piece floating (by the look tool's rules, tools/places/look/geom.py) with nothing under it, a bridge without support at both ends."""
+from tools.places import occlusion
 from tools.places.draft import obvious
 from tools.places.seat import Ground
 
@@ -31,6 +32,9 @@ def test_a_bare_collision_box_or_an_unresolved_model_is_refused():
     house = ref("h", 0, 0, 0, "house")
     box["seat"] = {"mode": "on", "on": "h", "dz": 0}
     assert obvious.faults([house, box], BASES, flat()) == []
+    # an occlusion plane inside closed mass has no model and is never drawn: check_parity judges it, not this
+    plane = ref("p", 0, 0, 90, occlusion.PLANE, kind="marker", primitive={"type": "Plane", "bounds": [300, 1, 90]})
+    assert obvious.faults([plane], BASES, flat()) == []
 
 
 def test_a_floating_piece_is_refused_unless_something_carries_it():

@@ -227,7 +227,7 @@ def test_a_quest_change_touching_no_place_writes_this_commits_places_never_anoth
                    "echo b >> newworld/story/q.yaml")
     r = subprocess.run(["bash", str(SH.parent / "check_my_quests.sh")], cwd=repo, env=env, capture_output=True, text=True)
     out = r.stdout + r.stderr
-    assert "VERB refresh ['helstrom', 'p1'] ['helstrom', 'p1']" in out, out
+    assert "VERB refresh ['--no-level', 'helstrom', 'p1'] ['helstrom', 'p1']" in out, out
     assert "could not be written for this commit" in out and str(tmp_path / "main") not in out
 
 

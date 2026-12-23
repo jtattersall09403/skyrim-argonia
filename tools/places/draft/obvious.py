@@ -9,7 +9,7 @@ tool draws no markers). A disabled piece (parked under the world by its source) 
 """
 from __future__ import annotations
 
-from tools.places import xform
+from tools.places import occlusion, xform
 from tools.places.look import geom as look
 from tools.places.seat import model_bounds
 
@@ -46,7 +46,7 @@ def faults(refs: list[dict], bases: dict, G, world_refs: list[dict] = (), accept
     by_id = {r["id"]: r for r in refs}
     pieces = []
     for r in refs:
-        if not _seen(r):
+        if not _seen(r) or r.get("base") == occlusion.PLANE:   # a plane hides what is behind it and is never drawn
             continue
         base = bases.get(r.get("base"))
         if r.get("base") in COLLISION_BASES or (r.get("primitive") and not (base or {}).get("model")):
