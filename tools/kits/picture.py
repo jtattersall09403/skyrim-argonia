@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from tools.kits import budgets as B
-from tools.kits.__main__ import BLENDER, HERE
+from tools.kits.__main__ import blender_line
 from tools.places.assets import dds, nifglb
 
 
@@ -82,7 +82,7 @@ def main(argv: list[str] | None = None) -> int:
             d.mkdir()
             jobs.append({**pack(path, d), "label": label or Path(path).stem, "out": str(d)})
         (Path(t) / "jobs.json").write_text(json.dumps({"jobs": jobs, "az": o.az, "rows": o.rows.split(","), "size": o.size}))
-        r = subprocess.run([BLENDER, "-b", "-P", str(HERE / "blender" / "picture.py"), "--", str(Path(t) / "jobs.json")],
+        r = subprocess.run(blender_line("picture.py", str(Path(t) / "jobs.json")),
                            capture_output=True, text=True)
         if r.returncode or "Error" in r.stderr:
             raise SystemExit((r.stdout + r.stderr)[-1500:])
