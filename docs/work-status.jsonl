@@ -1275,3 +1275,4 @@
 {"item": "ask:room-look-speed:landed", "state": "done", "evidence": "a0c3743af: a room's things in one stroke; 0a7382adf: a look at a room 45 s, measured 2026-12-23", "at": "2026-12-23T14:59:45Z"}
 {"item": "ask:kit-lessons-shared:landed", "state": "start", "by": "kit-lessons ae0f7138475cfa967", "evidence": "kit-lessons ae0f7138475cfa967", "at": "2026-12-23T15:37:37Z"}
 {"item": "ask:blended-spaces-dressing:landed", "state": "start", "by": "outdoor a7b4ae40ec2f2ff7f", "evidence": "outdoor a7b4ae40ec2f2ff7f", "at": "2026-12-23T15:38:09Z"}
+{"item": "ask:blended-spaces-dressing:deployed", "state": "start", "by": "outdoor a7b4ae40ec2f2ff7f", "evidence": "outdoor a7b4ae40ec2f2ff7f", "at": "2026-12-23T15:38:41Z"}
