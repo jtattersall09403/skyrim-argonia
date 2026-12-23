@@ -1303,3 +1303,4 @@
 {"item": "ask:kit-register:landed", "state": "done", "evidence": "our repo c95eeaa0e; kit repo bc8f6b8 kits/register.json, docs/kits.md", "at": "2026-12-23T18:23:06Z"}
 {"item": "ask:kit-lessons-shared:landed", "state": "done", "evidence": "kit repo 1805ecd docs/materials-and-methods.md; PRs 3-6 told; gallery kit-lessons 01-18", "at": "2026-12-23T18:23:06Z"}
 {"item": "ask:i131-25", "state": "start", "by": "trees-dec23", "evidence": "trees-dec23", "at": "2026-12-23T18:49:43Z"}
+{"item": "ask:early-gideon-walk:landed", "state": "done", "evidence": "210b2070d: Places whose ground meets write one ground: Gideon's paint reaches the plugin, and nothing grows under a kit city's pavi", "at": "2026-12-23T19:20:51Z"}
