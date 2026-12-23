@@ -226,16 +226,17 @@ def test_lane_jobs_run_at_low_priority_and_what_the_play_machine_waits_on_does_n
     """2026-12-07: the shared test before an update ran 41 minutes beside five lane checks (it took 404 s alone)."""
     # 2026-12-10: the film cut takes only idle cores: lane checks first. 2026-12-15: the shared test is a job like a
     # lane's (at the idle class under load its Argonia.esp build took 1,199 s against 113 s), first for an update
-    for name, want, env in (("cmq-naming", "10", {}), ("ready-build", "10", {}), ("ready-build", "0", {"READY_FINAL": "1"}),
-                            ("film-cut-session-x", "19", {}), ("upm3", "0", {})):
+    for name, want, env in (("cmq-naming", "10", {}), ("ready-build", "10", {}), ("ready-build", "first", {"READY_FINAL": "1"}),
+                            ("film-cut-session-x", "19", {}), ("upm3", "first", {})):
         r = guard(tmp_path, "run", name, "--", "bash", "-c", "ps -o ni= -p $$ | tr -d ' '",
                   env={"JOB_GUARD_NO_SYSTEMD": "1", **env})
         assert r.returncode == 0, r.stderr
         assert guard(tmp_path, "wait", name, env={"JOB_GUARD_NO_SYSTEMD": "1"}).returncode == 0
         # nice adds to the niceness the test itself runs at (the whole suite run as a job is already niced)
         base = __import__("os").nice(0)
-        assert (tmp_path / ".argonia/jobs" / f"{name}.log").read_text().strip().splitlines()[-1] == \
-            str(min(19, base + int(want))), name
+        got = (tmp_path / ".argonia/jobs" / f"{name}.log").read_text().strip().splitlines()[-1]
+        # what the play machine waits on lowers its own level to -5 where the machine lets it, else runs as started
+        assert got in (("-5", str(base)) if want == "first" else (str(min(19, base + int(want))),)), name
 
 
 def test_waiting_on_a_name_it_never_started_is_refused_at_once(tmp_path):
