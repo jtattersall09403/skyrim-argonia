@@ -118,11 +118,11 @@ stations in those rooms stay as the old trade's things.
 | Weaver, shuttle guild board | linen | Gemma Ruso |
 | Dyer, drop medallion | dyed cloth | Dyes-Her-Hands |
 | Arena yard cloth bay, shears reed sign | mending of gear | Faustina Ree |
-| South arena yard stall (built, counter); east arena yard stall (built, counter) | relics; hunting produce | Ovinius Calo; Vibius Tsaxi |
-| Spice market pitches (empty envelopes): herb, pottery | stalls | Oleen-Ta; Ri'shana |
-| Fish court: two fish stalls | fish | Smokes-the-Eel; Tavius Sharp-Tooth |
-| Upper gate court: eel and herb sellers | eels, herbs | Neetra-Ussa; Tsalla-Mei |
-| Temple entry offering seller; West vomitory food seller; Pilgrim court herb seller | stalls | Dips-the-Wick; Pullus Deeh; Neeta Kur |
+| South arena yard stall (built, counter); east arena yard stall (built, counter) | relics; greens, seed grain and small game (25) | Ovinius Calo; Vibius Tsaxi |
+| Spice market pitches (empty envelopes): herb, pottery | sorted herbs (23); pots, sold to the city's people only | Oleen-Ta; Ri'shana |
+| Fish court: two fish stalls | smoked eel and fish (21); eel, salt-fish and shellfish (22) | Smokes-the-Eel; Tavius Sharp-Tooth |
+| Upper gate court: eel and herb sellers | fresh eel (19); dried herbs (20) | Neetra-Ussa; Tsalla-Mei |
+| Temple entry offering seller; West vomitory food seller; Pilgrim court herb seller | offerings; bread and skewers (24); herb baskets | Dips-the-Wick; Pullus Deeh; Neeta Kur |
 | Warden court toll table; Upper gate toll | tolls | Teeka-Vel; Marcia Tullus |
 | Barracks court weapon rack; Custody | the watch, the jail | Captain Severus Arrius; two warders |
 | Netmakers lane net rack; Castle bank cart stand; charcoal bay, crate stack, handcart, cloth barrow | work spots, no service | props, nobody |
@@ -212,8 +212,8 @@ Company's cog cloth is its own banner, so ours is not added.
 
 ## Designed and not yet built
 
-- The rooms' furniture at the kit's reserved spots, and each room dressed for its household.
-- The people's rows (beds, work, routines), their stock and their general lines.
-- The rooms' lights and the street lamps the kit set.
-- Signs at each shop and hall.
-- The walking mesh's hand finish at the arena's west slot and the four wicket doors.
+- The rooms' furniture, each room for its own household, and what its chests hold.
+- The sellers' pitches in the fish court, the Castle Gate court, the Spice market and by the arena, with their goods.
+- The seams where the walls and paving meet the ground, the bare banks by the gates, and the streets' own things.
+- Seats, idle spots and the sounds of the city's working places.
+- The Hist cutting in the Hist garden, and the forced cellar door in the closed Ayleid quarter.
