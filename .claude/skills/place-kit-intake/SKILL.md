@@ -192,20 +192,31 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    wall's outer foot, its top 3 units into the foot, course under course until the lowest lies in the bed, every top
    under the water, so the look from the bank is unchanged; each block a row of the place's `refs.jsonl` with its
    `why`, looked at from the bed (`at x,y --stand x,y --eye --plain --height -20`).
-7. The kit's ground paint (`ProjectDraft/ground-intent.json`, textures by editor id) goes to each place's
-   `paint.jsonl` by `kit_intake.paint_rows`: each stroke to the place nearest its middle, each editor id resolved to the
-   land texture key of the same id in the world (`ANW_Ground_<id>` is `ltex:<id>` in
-   `newworld/sources/world_formids.json`: the kit's earth track is our `earth_track`, gravel track our `gravel_track`),
-   whether or not the place's ground bundle lists it yet (the studio's land table holds every world ground material,
-   `tools/places/assets/land.world_ltex`, and the draft check refuses a paint key that table lacks); a light kit says its ground in plain
-   words (`want`, `ground`: "trodden dark earth"), and `paint_rows` takes a table of those words to our keys, each
-   chosen by looking at the texture; only an id the world lacks takes our nearest, chosen by its look against the kit's draft. Then read the painted road cold, from
-   above and from eye height beside it with both edges in frame: a track that reads as the ground round it, or as a
-   coloured wash, is wrong. Judge it by difference: the same stand with the stroke and without it (a raised view from
-   beside the road and one at eye height 6 to 8 m off it, a large structure as the subject so the capture passes). On
-   marsh the world's track textures (`mud_track`, `gravel_track`, `verge`) are as dark as the ground and vanish; the
-   kit's earth track narrowed to about 5 m with a crisp edge (softness 0.15) reads as a worn track with the marsh's
-   own grassed ground either side.
+7. The kit's ground paint (`ProjectDraft/ground-intent.json`, textures by editor id), in this order:
+   - The rows: `kit_intake.paint_rows` writes each place's `paint.jsonl`, each stroke to the place nearest its middle,
+     each editor id as the world's own land texture key (`ANW_Ground_<id>` is `ltex:<id>` in
+     `newworld/sources/world_formids.json`: the kit's earth track is our `earth_track`, gravel track our
+     `gravel_track`), whether or not the place's ground bundle lists it yet (the studio's land table holds every world
+     ground material, `tools/places/assets/land.world_ltex`, and the draft check refuses a paint key that table
+     lacks). A light kit says its ground in plain words (`want`, `ground`: "trodden dark earth"): `paint_rows` takes a
+     table of those words to our keys, each chosen by looking at the texture. Only an id the world lacks takes our
+     nearest, by its look against the kit's draft.
+   - Under paving: every land vertex beneath the kit's streets, yards and squares is painted with a grassless texture
+     (its GNAM list is empty), as Whiterun's is under its road and stairs (`LDirt01`, `LFieldGrass01NoGrass`; no
+     grassy layer above 0 on any of the 126 vertices round them). Any opacity above 0 of a grassy texture grows its
+     grass at full density up through the paving.
+   - In the plugin: build the place (`python -m tools.places build <place>`), then
+     `python -m tools.places ground-paint <place>` (ten seconds), which reads the plugin's own LAND records. The
+     plugin holds one LAND a cell, so places whose ground meets (Gideon, Castle Giovesse, South Watch) each lay all
+     their paths and paint together (`neighbour_land.ground_rows`) and are planned again together when one's rows
+     change; the build refuses plans that disagree on a cell. A plan or a studio picture that shows the paint is not
+     this proof.
+   - By eye: read the painted road cold, from above and from eye height beside it with both edges in frame: a track
+     that reads as the ground round it, or as a coloured wash, is wrong. Judge it by difference: the same stand with
+     the stroke and without it (a raised view from beside the road and one at eye height 6 to 8 m off it, a large
+     structure as the subject so the capture passes). On marsh the world's track textures (`mud_track`,
+     `gravel_track`, `verge`) are as dark as the ground and vanish; the kit's earth track narrowed to about 5 m with a
+     crisp edge (softness 0.15) reads as a worn track with the marsh's own grassed ground either side.
 8. Where the kit's own road meets the world's, the gap between them inside the place's pad is the intake's, never a
    world patch: find the world road's last dry point (a road that ends on a map pin in water stops being used where it
    gets wet), lay the kit's road from its gate to that point with the rows of steps 3 to 5 and 7 (its ground, its

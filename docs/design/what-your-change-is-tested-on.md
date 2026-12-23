@@ -103,6 +103,9 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   The command above shows it.
 - Every outdoor piece sits on the built ground (**seat**, **land**), is cleared of world plants where it stands
   (**clear**), and does not sink into another piece (**overlap**).
+- Each place's paint is in the plugin's own ground, and nothing grows under what it paints bare or under a kit city's
+  paving (**land**): after a build, `python -m tools.places ground-paint <place>` reads the plugin in ten seconds.
+  Places whose ground meets are planned together, and the build refuses plans that disagree on a cell.
 - Every leg of every structure, carried or ours, stands on the game's land or on a standing piece, never more than
   Skyrim's own 56 units over it, and no outside door has the ground over its sill by more than Skyrim's 8 units
   unless its source sinks it so (**footing**), but for the findings each place's `footing_owed.jsonl` lists (each owed to that place's agent, no worse

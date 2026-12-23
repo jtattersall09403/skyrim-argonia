@@ -97,3 +97,13 @@ def test_a_later_listed_quest_thing_is_reported_not_failed(tmp_path, monkeypatch
         {"id": "quest thing thing.b", "grassy": 1, "vertices": 4, "worst": 1.0, "at": [0, 0], "grown_by": "g"}]})
     got = wc.place_faults("p", places=tmp_path)
     assert len(got) == 1 and "thing.b" in got[0]
+
+
+def test_the_ground_under_a_kit_citys_paving_is_whole_land_squares_from_its_real_triangles():
+    # it lies over squares (0,0), (1,0) and (0,1); square (1,1), which only its bounding box holds, is left alone
+    T = np.array([[[10.0, 10.0, 5.0], [230.0, 10.0, 5.0], [10.0, 230.0, 5.0]]])
+    got = {tuple(v) for v in wc.under(T)}
+    assert {(0, 0), (1, 0), (0, 1), (1, 1), (2, 0), (0, 2)} <= got and (2, 2) not in got
+    assert wc.zero_vertices([{"id": "paving a", "points": [], "verts": sorted(got)}]) == got
+    turned = wc.posed(T, {"pos": [1000.0, 0.0, 0.0], "rot": [0, 0, np.pi / 2]})
+    assert np.allclose(turned[0, 1], [1010.0, -230.0, 5.0])

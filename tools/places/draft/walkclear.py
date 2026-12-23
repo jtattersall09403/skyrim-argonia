@@ -13,21 +13,26 @@ on the zero set (zero_vertices), which the places build (build.py plan_paths) pa
   porch or vestibule the door stands at the back of is bare;
 - a quest thing: each outside quest thing of the place (quests.jsonl, a `thing.` ref in the exterior) within
   QUEST_THING_HALF of its spot, so no grass grows over what a player must aim at to take or read (quest_things);
+- paving: each land square under a kit city's own ground tiles, its streets and yards (paving, from the tiles' real
+  triangles): the ground under them lies a hand below, and its grass would stand up through them;
 - a trodden area: each vertex the place's paint (paint.jsonl) gives a grassless texture at half or more (a yard, a
   square, a beaten floor);
 - then every vertex sharing a land triangle with one of those (roadpatch.tri_ring: the SE-NW split).
 
-At each the grass-bearing weight is read from the land the game loads: the place build's own land rows
-(`out/places/shards/<place>/plan.json`, written one to one into ArgoniaNWPlaces.esp) where the place rewrites a
-quadrant, else the world file's paint (roadpatch.tex_row, its grassless twins included). A grassy alpha layer above 0
+At each the grass-bearing weight is read from the ground the place's plan writes: the place build's own land rows
+(`out/places/shards/<place>/plan.json`; that the plugin holds them is `ground_paint.py`'s check, on the plugin itself:
+it holds one LAND a cell, so two places' plans of one cell must agree) where the place rewrites a quadrant, else the world file's paint (roadpatch.tex_row, its grassless twins included). A grassy alpha layer above 0
 is a fault, and a grassy base showing more than the build writes as nothing (BASE_NOISE, the alpha's rounding);
 a texture whose grass is unknown counts as grassy; a vertex over open water (a deck, a ford) is not judged.
 Nothing when the build's plan or the world's paint is not on this machine.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -61,7 +66,74 @@ def walks(place_id: str, places: Path = PLACES, db: Path = DB) -> list[dict]:
             mine = R == str(w.get("road"))
             half = float(H[mine].max()) if mine.any() else rp.HALF_M["minor"] * UPM
             out.append({"id": f"way {w.get('id')}", "points": route, "half": half, "road": True})
-    return out + doorsteps(pdir) + quest_things(pdir)
+    return out + doorsteps(pdir) + quest_things(pdir) + paving(pdir)
+
+
+PAVING = re.compile(r"(?:Lane|Yard)[EW]\d+[NS]\d+")   # the city kit's ground tiles: a street with its pavements, a yard
+FINE = 32.0            # the step a tile's triangles are read at
+
+
+def paving(pdir: Path) -> list[dict]:
+    """[{id, points: [], verts [[x, y]]}] one row for each outside ground tile of a city kit: the land vertices (global
+    indices) of every land square its real triangles lie over."""
+    refs = pdir / "spaces" / "exterior" / "refs.jsonl"
+    if not refs.exists():
+        return []
+    st = refs.stat()
+    return [dict(r) for r in _paving(refs, st.st_mtime_ns, st.st_size)]
+
+
+@lru_cache(maxsize=32)
+def _paving(refs: Path, _mtime: int, _size: int) -> tuple[dict, ...]:
+    from tools.places.own_bases import KIT_STATICS
+    tiles = {k: r["model"].lower() for k, r in KIT_STATICS.items() if PAVING.search(r.get("kit") or "")}
+    rows = [r for r in _jsonl(refs) if r.get("base") in tiles and r.get("pos")]
+    if not rows:
+        return ()
+    from tools.places import assets
+    from tools.places.assets import cache
+    from tools.places.look import outline
+    # kept by each tile's model file as it stands and its pose: a re-cut or moved tile is read again
+    ident = [[str(assets.resolver().ident(assets.norm(tiles[r["base"]], "meshes"))), r["pos"], r.get("rot"), r.get("scale"), r["id"]] for r in rows]
+    kept = cache.root() / "paving" / f"{hashlib.sha256(json.dumps([FINE, ident]).encode()).hexdigest()[:24]}.json"
+    if kept.exists():
+        return tuple(json.loads(kept.read_text()))
+    out = []
+    for r in rows:
+        T = outline.model_tris(tiles[r["base"]])
+        if T is None:
+            raise ValueError(f"{r['id']}: its paving {tiles[r['base']]} cannot be read here, so the ground under it cannot be kept bare")
+        out.append({"id": f"paving {r['id']}", "points": [], "verts": under(posed(T, r))})
+    cache.write(kept, json.dumps(out).encode())
+    return tuple(out)
+
+
+def posed(T: np.ndarray, r: dict) -> np.ndarray:
+    """A model's triangles [N, 3, 3] where the row stands them (a ground tile turns about the upright alone)."""
+    a = -float((r.get("rot") or [0, 0, 0])[2])
+    c, s = np.cos(a), np.sin(a)
+    R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]) * float(r.get("scale") or 1)
+    return np.asarray(T, float) @ R.T + np.asarray(r["pos"][:3], float)
+
+
+def under(T: np.ndarray) -> list[list[int]]:
+    """The land vertices of every land square triangles [N, 3, 3] lie over: read at their corners and at each point of
+    a FINE grid inside them."""
+    P = T[:, :, :2]
+    lo, hi = np.ceil(P.min(1) / FINE).astype(int), np.floor(P.max(1) / FINE).astype(int)
+    n = np.clip(hi - lo + 1, 0, None)
+    m = n[:, 0] * n[:, 1]
+    k = np.repeat(np.arange(len(P)), m)
+    i = np.arange(len(k)) - np.repeat(np.cumsum(m) - m, m)
+    G = (lo[k] + np.c_[i % np.maximum(n[k, 0], 1), i // np.maximum(n[k, 0], 1)]) * FINE
+    a, b, c = P[k, 0], P[k, 1], P[k, 2]
+
+    def side(p, q):
+        return (q[:, 0] - p[:, 0]) * (G[:, 1] - p[:, 1]) - (q[:, 1] - p[:, 1]) * (G[:, 0] - p[:, 0])
+    s = np.stack([side(a, b), side(b, c), side(c, a)])
+    pts = np.concatenate([P.reshape(-1, 2), G[(s >= 0).all(0) | (s <= 0).all(0)]])
+    sq = set(map(tuple, np.floor(pts / QUAD).astype(int).tolist()))
+    return [list(v) for v in sorted({(x + i, y + j) for x, y in sq for i in (0, 1) for j in (0, 1)})]
 
 
 QUEST_THING_HALF = 64.0   # a quest thing's bare ground: the thing and what it rests on (a crate, a jar), each side
@@ -124,7 +196,11 @@ def zero_vertices(walk_rows: list[dict], paint_rows: list[dict] | None = None,
     area's (paint of a texture `grassless(key)` says grows none, at TRODDEN or more), and every vertex sharing a land
     triangle with one of them. walk_rows: [{points, half}] as walks() gives them."""
     core: set[tuple[int, int]] = set()
+    whole: set[tuple[int, int]] = set()     # paving's: whole land squares already
     for w in walk_rows:
+        if "verts" in w:
+            whole |= {(int(x), int(y)) for x, y in w["verts"]}
+            continue
         for x, y in corridor(w["points"], w["half"]):
             core.add((int(round(x / QUAD)), int(round(y / QUAD))))
     if paint_rows:
@@ -133,7 +209,7 @@ def zero_vertices(walk_rows: list[dict], paint_rows: list[dict] | None = None,
             tw = sum((v for k, v in Wc.items() if grassless(k)), np.zeros((pt.VERTS, pt.VERTS)))
             for r, c in zip(*np.nonzero(tw >= TRODDEN)):
                 core.add((cx * 32 + int(c), cy * 32 + int(r)))
-    return core | {(x + dx, y + dy) for x, y in core for dx, dy in RING}
+    return whole | core | {(x + dx, y + dy) for x, y in core for dx, dy in RING}
 
 
 class Ground:

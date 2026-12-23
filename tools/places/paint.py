@@ -193,6 +193,20 @@ def plan(rows: list[dict]) -> dict[tuple[int, int], tuple[np.ndarray, dict[str, 
     return out
 
 
+def over(stacks: list[list[dict]]) -> dict[tuple[int, int], tuple[np.ndarray, dict[str, np.ndarray]]]:
+    """Several places' paint in one ground, in the order given: each place's strokes and erasers among themselves
+    (`plan`), its result over the places' before it."""
+    out: dict = {}
+    for rows in stacks:
+        for c, (P, W) in plan(rows).items():
+            P0, W0 = out.get(c, (np.zeros((VERTS, VERTS)), {}))
+            w = {k: v * (1 - P) for k, v in W0.items()}
+            for k, v in W.items():
+                w[k] = w.get(k, 0.0) + v
+            out[c] = (P0 * (1 - P) + P, w)
+    return out
+
+
 def next_id(rows: list[dict]) -> str:
     n = max((int(r["id"].split(".")[-1]) for r in rows if r.get("id", "").split(".")[-1].isdigit()), default=0)
     return f"paint.{n + 1:04d}"

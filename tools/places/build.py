@@ -327,7 +327,20 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
     near = neighbour_land_key(pdir)
     if near:   # the other places' land rows its LAND overrides carry (plan_land): only those near its own rows
         h.update(near.encode())
+    ground = neighbour_ground_key(pdir)
+    if ground:   # the paths and paint of the places whose ground meets its own, laid with its own (plan_paths)
+        h.update(ground.encode())
+    from tools.places.draft import walkclear
+    paved = walkclear.paving(pdir)
+    if paved:   # the ground a kit city's paving lies over, kept bare of grass: a re-cut tile moves it
+        h.update(json.dumps(paved).encode())
     return h.hexdigest()
+
+
+def neighbour_ground_key(pdir: Path) -> str:
+    """The key of the paths, paint and walks of the places whose ground meets this one's; empty when none does."""
+    from tools.places import neighbour_land
+    return neighbour_land.ground_key(pdir.name, pdir.parent)
 
 
 def land_reach(cells) -> set:
@@ -357,7 +370,7 @@ def key_parts(pdir: Path, world_key: str) -> dict:
     from tools.places.stock import plan as stockplan
     travel = travel_part(pdir.name)
     return {"world": world_key, "code": code_key(), "stock": stockplan.key(pdir.name),
-            "travel": hashlib.sha256(travel.encode()).hexdigest()[:16]}
+            "travel": hashlib.sha256(travel.encode()).hexdigest()[:16], "ground beside it": neighbour_ground_key(pdir)}
 
 
 def plan_why(pdir: Path, shard: Path, world_key: str) -> list[str]:
@@ -741,7 +754,8 @@ def path_road_set(x: float, y: float) -> tuple[str, str, str]:
 
 def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
                paint_rows: list[dict] | None = None,
-               zero: set | None = None) -> dict[tuple[int, int], list[dict]]:
+               zero: set | None = None, others: list[dict] | None = None, pid: str = "",
+               also=()) -> dict[tuple[int, int], list[dict]]:
     """Paths -> the land textures of every quadrant they reach, painted by the world's road rule
     (tools/newworld/world/roadpaint.py, which the studio's path_paint.js follows): from the path's edge (its half width)
     its straight ramp (full on the path, 0 by 8.55 m out for a road or a street, 6.8 m for a path, a dirt track or a
@@ -764,7 +778,14 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
     global vertex indices) carries no grass-bearing texture at all: the engine grows a grassy texture's grass at full
     density at any opacity above 0. Every quadrant holding one is repainted; there each grassy texture's weight goes
     to its grassless twin (the world's ANW_Ground_<id>~nograss, the same look with no grass), and what a quadrant
-    cannot keep of a twin to the grassless textures it keeps; such a quadrant's base is grassless."""
+    cannot keep of a twin to the grassless textures it keeps; such a quadrant's base is grassless.
+
+    `others` (neighbour_land.ground_rows: [{place, paths, paint, zero}]): the places whose ground meets this one's.
+    The plugin holds one LAND a cell, the last place written winning, so every one of them lays all their paths and
+    paint, in one order (by place name: each place's strokes and erasers among themselves, its result over the
+    places' before it), and a cell reads the same whichever is written last. What comes back is then the cells this
+    place (`pid`) writes: those its own paths, paint or zero set reach and the ring round them, and `also` (the cells
+    whose heights it overrides)."""
     from tools.newworld.world import roadpaint as rp, texture as tx
     from tools.newworld.world import groundtex as gtx
     from tools.newworld.world.roadpatch import GRASS_REACH_M
@@ -774,6 +795,10 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
     from tools.newworld.world.roadpatch import TWIN
     twin_of = {fk: ltex[e.split("~")[0] + TWIN] for fk, e in edid_of.items() if e.split("~")[0] + TWIN in ltex}
     zero = zero or set()
+    own_zero = zero
+    members = sorted([{"place": pid, "paths": paths, "paint": paint_rows or []}, *(others or [])], key=lambda m: m["place"])
+    for m in others or []:
+        zero = zero | m["zero"]
     if all("grass" in t for t in facts["ltex"]):
         grassy = {t["edid"] for t in facts["ltex"] if t["grass"]}
         road_edids = {e for e in ltex if e and e.startswith(gtx.PREFIX) and e[len(gtx.PREFIX):].split("~")[0] in set(rp.ROAD_MATERIALS)}
@@ -786,10 +811,10 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
         return next((fk for e, fk in ltex.items() if e and e.lower() == (WORLD_LTEX_PREFIX + mid).lower()), None)
 
     specs = []
-    for p in paths:
+    for p, own in [(p, m["place"] == pid) for m in members for p in m["paths"]]:
         style = str(p.get("style") or p.get("kind") or "path")
         if style == "trodden":   # a walked line over ground that already reads as walked: routed, never painted
-            if walked is not None:
+            if walked is not None and own:
                 r = float(p.get("width", 256)) / 2 + PATH_WALK_REACH
                 for q in p["points"]:
                     for dx in (-r, 0.0, r):
@@ -811,9 +836,10 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             if None in keys:
                 problem(f"path {p['id']}: no world land texture for style {style!r} ({', '.join(want)})")
                 continue
-        specs.append((p, style, keys, lanes.scale_of(style)))
+        specs.append((p, style, keys, lanes.scale_of(style), own))
     from tools.places import paint as pt
-    painted = pt.plan(paint_rows or [])
+    painted = pt.over([m["paint"] for m in members])
+    mine_cells = {tuple(c) for c in also} | set(pt.plan(paint_rows or []) if others else ())
     paint_keys = {k for _, W in painted.values() for k in W}
     for k in sorted(paint_keys):
         if k not in world_keys and split_key(k)[0] not in PLACE_MASTERS:
@@ -822,7 +848,7 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
         return {}
     # per cell vertex: the path with the strongest pull there, and its materials' weights
     best: dict[tuple[int, int], dict] = {}
-    for p, style, keys, scale in specs:
+    for p, style, keys, scale, own in specs:
         pts = np.asarray([q[:2] for q in p["points"]], float)
         half = float(p.get("width", 256)) / 2
         reach = half + rp.reach_m(scale) / rp.M_PER_UNIT
@@ -854,10 +880,12 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
                         wet = cell_steps(c) * VHGT_STEP_UNITS < w - 8
                         pull, wa, wb, wv = (np.where(wet, 0.0, v) for v in (pull, wa, wb, wv))
                         on = on & ~wet
-                if walked is not None and on.any():
+                if walked is not None and own and on.any():
                     walked.add((cx, cy))
                 if not (pull > 1e-3).any():
                     continue
+                if own:
+                    mine_cells.add((cx, cy))
                 cur = best.setdefault((cx, cy), {"pull": np.zeros((VERTS, VERTS)), "w": {}, "paths": set()})
                 cur["corr"] = cur.get("corr", np.zeros((VERTS, VERTS), bool)) | whole
                 take = pull > cur["pull"]
@@ -878,7 +906,7 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
         for k, v in Wp.items():
             cur["w"][k] = cur["w"].get(k, np.zeros((VERTS, VERTS))) + v
         cur["pull"] = cur["pull"] * (1 - Pp) + Pp
-    spec_keys = {k for _, _, keys, _ in specs for k in keys}
+    spec_keys = {k for _, _, keys, _, _ in specs for k in keys}
     path_keys = spec_keys | paint_keys
     by_cell = facts.get("by_cell", {})
 
@@ -1146,6 +1174,10 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
                  for k in range(len(order) - 1)]
         out.setdefault(Q["cell"], []).append({"quadrant": Q["quadrant"], "base": keep[order[0]], "layers": [a for a in alpha if a["alpha"]],
                                               "paths": Q["paths"], "dropped": round(Q["dropped"], 4)})
+    if others:
+        ring1 = {(c[0] + i, c[1] + j) for c in mine_cells | {((x - i) // 32, (y - j) // 32) for x, y in own_zero for i in (0, 1) for j in (0, 1)}
+                 for i in (-1, 0, 1) for j in (-1, 0, 1)}
+        out = {c: v for c, v in out.items() if c in ring1}
     return out
 
 
@@ -3110,20 +3142,24 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     ask = set()
     for c in ext_cells | land_cells | path_cells | clear_cells:
         ask |= {(c[0] + dx, c[1] + dy) for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)}
+    from tools.places import neighbour_land
+    beside = neighbour_land.ground_rows(pid, pdir.parent)   # the places whose ground meets this one's
+    ask |= {(c[0] + dx, c[1] + dy) for m in beside for c in m["cells"] for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
     facts = world_facts(ask, tmp)
     STEP_TIMES['facts'] = round(time.time() - t0, 1)
     from tools.navmesh import world as navworld
     land_build = navworld.Land.load(WORLD_DIR).build_id
     if land_build not in (facts.get("description") or ""):
         raise SystemExit(f"the world ESM is not of the land build {land_build} its navmesh inputs hold: rebuild the world first")
-    from tools.places import neighbour_land
     land, patched, land_changed = plan_land(P["land"], facts, neighbour_land.rows_for(pid, land_reach(land_cells), pdir.parent))
     STEP_TIMES['land'] = round(time.time() - t0, 1)
     path_walked: set = set()
     from tools.places.draft import walkclear as wcl
     grassless = {t["fk"] for t in facts["ltex"] if "grass" in t and not t["grass"]}
     zero = wcl.zero_vertices(wcl.walks(pid, pdir.parent), P["paint"], lambda k: k in grassless)
-    path_layers = plan_paths(P["paths"], facts, path_walked, P["paint"], zero)
+    for m in beside:
+        m["zero"] = wcl.zero_vertices(wcl.walks(m["place"], pdir.parent), m["paint"], lambda k: k in grassless)
+    path_layers = plan_paths(P["paths"], facts, path_walked, P["paint"], zero, beside, pid, {(r["x"], r["y"]) for r in land})
     STEP_TIMES['paths'] = round(time.time() - t0, 1)
     clear = plan_clear(P["clear"], facts)
     STEP_TIMES['clear'] = round(time.time() - t0, 1)
@@ -3414,6 +3450,14 @@ def group_shards(out: Path, root: Path, named, games: list[str]) -> list[str]:
     return games
 
 
+def torn_ground(shards: list[str], root: Path) -> list[str]:
+    """Each land cell two of the plans about to be written disagree on, among the places whose ground meets."""
+    from tools.places import neighbour_land
+    by = {Path(s).parent.name: Path(s) for s in shards}
+    met = [p for p in by if any(q in by for q in neighbour_land.ground_group(p, root))]
+    return neighbour_land.disagreeing({p: {"land": (_read_json(by[p]) or {}).get("land")} for p in met})
+
+
 def _read_json(f: Path):
     try:
         return json.loads(f.read_text())
@@ -3427,13 +3471,19 @@ def with_stale_members(out: Path, root: Path, ids: list[str]) -> list[str]:
     carried by one member and a member left out takes its cells with it while the others' meshes still link into them.
     2026-12-20: Gideon's lane plugin left Giovesse out (its plan read world records a rebuild moved); Gideon's 604DEE
     linked 134 times into Giovesse's 604DEF, which the game then held as the world's own mesh."""
-    from tools.places import navgroup
+    from tools.places import navgroup, neighbour_land
     got = list(ids)
     for pid in ids:
         for q in navgroup.group(pid, root, NAV_RING):
             sh = out / "shards" / q
             if q not in got and (sh / "plan.json").exists() and not world_stands(q, sh):
                 log(f"build: {q} is in {pid}'s navmesh group and its plan reads world records a rebuild moved: planned here too")
+                got.append(q)
+        for q in neighbour_land.ground_group(pid, root):
+            sh = out / "shards" / q
+            if q not in got and (sh / "plan.json").exists() \
+                    and (_read_json(sh / "keyparts.json") or {}).get("ground beside it") != neighbour_ground_key(root / q):
+                log(f"build: {q}'s ground meets {pid}'s and its plan was made on other paths or paint than are there now: planned here too")
                 got.append(q)
     return got
 
@@ -3649,6 +3699,9 @@ def main(argv: list[str]) -> int:
         from tools.places import navgroup
         members = set().union(*(navgroup.group(pid, root, NAV_RING) for pid in ids)) - set(ids)
         shards = [navmesh_only_shard(out, Path(s)) if Path(s).parent.name in members else s for s in shards]
+    if bad := torn_ground(shards, root):   # one LAND a cell: the last plan written would put its own ground there
+        raise SystemExit(f"write: {len(bad)} land cells two places write differently, e.g. {'; '.join(bad[:3])}: build "
+                         "those places again (their plans were made on other place files), then write")
     esp = out / "plugin" / PLUGIN
     esp.parent.mkdir(parents=True, exist_ok=True)
     t2 = time.time()

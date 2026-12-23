@@ -1441,6 +1441,10 @@ def check_land(ctx) -> list[str]:
             if o is not None and not np.array_equal(s[mine_edge], o[their_edge]):
                 bad.append(f"land {cx},{cy}: tears at the seam with {cx + dx},{cy + dy} ({int(np.abs(s[mine_edge] - o[their_edge]).max() * 8)} units)")
     del quantize
+    if ctx.get("esp") and ctx.get("place_dir"):   # the place's paint is in the plugin's own ground (ground_paint.py)
+        from tools.places import ground_paint
+        pdir = Path(ctx["place_dir"])
+        bad += ground_paint.faults(pdir.name, pdir.parent, ctx["plan"], ground_paint.built_ground(ctx["esp"]))
     return bad
 
 

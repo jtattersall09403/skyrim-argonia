@@ -96,21 +96,27 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    road where it runs through, carried on by a painted street (`kind` street, `style` street, 256 wide or more), lit
    at least every 30 m, its first services' signs facing it. A second street is narrower and lighter (192, `style`
    path). Lanes are 192, painted as paths, each serving several houses; a door's or an outlier's own walk is 128,
-   painted as a path. Every street, lane and walk on the ground, every door's step and its yard, is grassless ground:
-   the game grows grass and reeds from the ground's own texture at full density wherever a grass-bearing texture
-   weighs anything above 0, and a blade leans out from where it grows, so the cure is the paint under the street:
-   every grass-bearing texture is exactly 0 on every land vertex of every triangle a walk's corridor (its half width
-   plus a grass blade's reach, `roadpatch.GRASS_REACH_M`, 1.06 m) or a trodden area (a yard or a square painted a
-   grassless texture at half or more) touches (`walkclear.zero_vertices`), whatever lies or is brushed under it,
-   its weight on the texture's grassless twin (the same look, no grass), then the ground; never a cleared plant. What stands low on the ground (a deck, a stair, a fire, a bedroll, a sap
-   pool) gets the same paint under it from the `bare` stage (`place-grounds`, Bare ground). A road's way in
-   (`approaches.json`, kind road) is kept clear of the world's plants by the `clearance` stage like a street, from its
-   route through its threshold to the nearest street. The draft check's build check reads every vertex of those
-   triangles, for every walk, way and trodden area, on the land the game loads (the place's land rows over the
-   world file's paint) and fails on any grassy weight above 0 (`tools/places/draft/walkclear.py`), naming the walk
-   and the texture that grows it. Judge it in a look with grass drawn as the game draws it (`strip`,
-   which draws the grass the land grows) and on the walk (`place-walk`); a walk that runs out of texture slots beside a square takes the square's own
-   texture (its `style` the land texture's key). Where two streets meet, make the
+   painted as a path. Every street, lane and walk on the ground, every door's step, every yard and all ground under a
+   kit city's paving is grassless ground. The game grows grass and reeds from the ground's own texture at full
+   density wherever a grass-bearing texture weighs anything above 0, up through whatever lies on it, and a blade
+   leans out from where it grows; so the cure is always the paint underneath, never a cleared plant:
+   - What must read 0: every grass-bearing texture, at every land vertex of every triangle touched by a walk's
+     corridor (its half width plus a grass blade's reach, `roadpatch.GRASS_REACH_M`, 1.06 m), a trodden area (a yard
+     or a square painted a grassless texture at half or more) or a kit's street and yard tiles
+     (`walkclear.zero_vertices`). The build paints it so by itself, the weight going to the texture's grassless twin
+     (the same look, no grass). What stands low on the ground (a deck, a stair, a fire, a bedroll, a sap pool) gets
+     the same paint from the `bare` stage (`place-grounds`, Bare ground).
+   - One cell, one ground: the plugin holds one land record a cell. Places whose ground meets lay all their paths and
+     paint together and are planned together (`neighbour_land.ground_group`), so build a place by its own command and
+     its neighbours are planned with it; never write a plan of one of them made on the other's older rows (the build
+     refuses two plans that disagree on a cell).
+   - Proof, in this order: the draft check's build check reads the plan (`tools/places/draft/walkclear.py`) and says
+     the walk and the texture that grows on it; `python -m tools.places ground-paint <place>` reads the plugin itself
+     once it is written (ten seconds; the check `land` runs it); a look with grass drawn as the game draws it
+     (`strip`); the walk (`place-walk`).
+   A road's way in (`approaches.json`, kind road) is kept clear of the world's plants by the `clearance` stage like a
+   street, from its route through its threshold to the nearest street. A walk that runs out of texture slots
+   beside a square takes the square's own texture (its `style` the land texture's key). Where two streets meet, make the
    junction deliberate (a widening, a lamp post, a sign). Lay a street a stretch at a time on the plan, then
    `look <place> probe --all` says what stands in it and `look <place> along <street> [--no-plants]` shows it.
 6. **Keep the landmarks in sight.** From each way's stations the landmark is seen at eye height through the canopy:
