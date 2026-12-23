@@ -278,6 +278,8 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                 seconds=dict(cpu=round(time.process_time() - cpu0, 1), gather=round(t1 - t0, 1), survey=round(t2 - t1, 1), shapes=round(t3 - t2, 1),
                              solve_and_proof=round(t4 - t3, 1)),
                 peak_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2))
+    if out_:
+        full["posts"] = outdoors.posts_of(sp, res["ctx"].placed, list(by_raw.values()), sc.origin)
     full["fullness"] = fullness.read(sp, res["ctx"].placed, rows)
     if out is not None:
         out.mkdir(parents=True, exist_ok=True)
@@ -373,7 +375,8 @@ def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -
 
 def main(argv: list[str]) -> int:
     proof = "--no-proof" not in argv
-    argv = [a for a in argv if a != "--no-proof"]
+    people = "--people" in argv        # the sellers of an outdoor space stood behind their stalls, in the place's people file
+    argv = [a for a in argv if a not in ("--no-proof", "--people")]
     place, room, path, out = argv[:4]
     full = place_layout(place, room, json.loads(Path(path).read_text()), Path(out), proof)
     for r in full["things"]:
@@ -382,6 +385,9 @@ def main(argv: list[str]) -> int:
     w = full["walking"]
     print(f"walking: {w.get('status')}" + (f" ({w.get('why')})" if w.get("why") else "")
           + (f"; the layout's things cut: {w['own']}" if w.get("own") else ""))
+    if people and full["verdict"] == "clear":
+        from .outdoors import stand
+        print("stood behind their stalls:", ", ".join(stand(place, full.get("posts") or [])) or "nobody moved")
     print(f"{room}: {full['verdict']}; {full['counts']}; proof rounds {full['proof_rounds']}; {full['seconds']}; "
           f"peak {full['peak_gb']} GB")
     return 0 if full["verdict"] == "clear" else 1

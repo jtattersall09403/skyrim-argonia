@@ -57,11 +57,26 @@
    "optional": true
   },
   {
-   "set": "traps and rope",
+   "set": "drying net",
    "optional": true
   },
   {
-   "set": "drying net",
+   "set": "net mending",
+   "optional": true
+  },
+  {
+   "set": "green wood",
+   "holder": "gideon.Z6PEPKXD510V8SKSGFF6T0NT8F",
+   "optional": true
+  },
+  {
+   "set": "fish frame",
+   "id": "saltfish",
+   "holder": "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3",
+   "optional": true
+  },
+  {
+   "set": "empty casks",
    "optional": true
   }
  ]

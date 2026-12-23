@@ -37,7 +37,12 @@
    ],
    "fish frame": "ArgonianLakeHouse.esl:000036",
    "basket": "ware:RoundBasket",
-   "bench": "King of the Murkmire.esp:08EAC9"
+   "bench": "King of the Murkmire.esp:08EAC9",
+   "wood stack": [
+    "King of the Murkmire.esp:00AF41",
+    "King of the Murkmire.esp:00AF42"
+   ],
+   "chopping block": "Skyrim.esm:02F590"
   }
  }
 }

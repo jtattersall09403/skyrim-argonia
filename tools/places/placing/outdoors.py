@@ -38,7 +38,8 @@ from .space import Kept
 MARGIN = 4.0             # how far past the space its surroundings are read
 UP, DOWN = 4.6, 4.0      # how far over and under its ground
 BACK = 2.9            # behind a stall, to the middle of its seller's working ground (skyrim_markets.json, "behind")
-YARD = 5.0            # how far about a zone its own yard may reach
+YARD = 10.0           # how far behind a zone its own yard may reach
+EDGE = 2.5            # and at its other sides
 PART = 24.0              # the longest side of a part surveyed at once
 FALL = 0.06             # the kit's own: a stall or a cart tolerates a 6% fall (ground_dress)
 CLEAR = 0.6              # half the clear way a pavement keeps past what stands on it (1.2 m)
@@ -227,20 +228,69 @@ def walked_by(site_dir: Path, area, step: float = 1.5) -> np.ndarray:
 
 
 def yard(zone, roads: list):
-    """A zone with the open ground about it as far as the street on one side and its walls on the others (a wall is no
-    walked ground, so the reading stops there by itself)."""
+    """A zone with the ground that goes on behind it, away from the street that passes, as far as YARD (a wall is no
+    walked ground, so the reading stops there by itself), and EDGE of it at its other sides. Never past the street."""
     import shapely as sh
-    wide = zone.buffer(YARD, join_style="mitre")
+    from shapely import affinity
     lines = []
     for r in roads:
         q = np.asarray([p[:2] for p in r], float)
         if len(q) > 1:           # a street that ends by it bounds it still: drawn on past its end
             a, b = q[0] - q[1], q[-1] - q[-2]
             q = np.vstack((q[0] + a / max(np.linalg.norm(a), 1e-9) * 2 * YARD, q, q[-1] + b / max(np.linalg.norm(b), 1e-9) * 2 * YARD))
-            lines.append(sh.LineString(q).buffer(0.05))
-    left = wide.difference(sh.union_all(lines)) if lines else wide
-    bits = list(getattr(left, "geoms", [left]))
-    return max(bits, key=lambda q: q.intersection(zone).area)
+            lines.append(sh.LineString(q))
+    wide = zone.buffer(EDGE, join_style="mitre")
+    if not lines:
+        return wide
+    c = zone.centroid
+    near = min(lines, key=lambda q: q.distance(c))
+    foot = near.interpolate(near.project(c))
+    d = np.array([c.x - foot.x, c.y - foot.y])
+    d /= max(np.linalg.norm(d), 1e-9)
+    wide = sh.union_all([wide, *(affinity.translate(zone, *(d * k)) for k in np.arange(0.5, YARD + 0.1, 0.5))]).buffer(0.3).buffer(-0.3)
+    left = wide.difference(sh.union_all([q.buffer(0.05) for q in lines]))
+    return max(getattr(left, "geoms", [left]), key=lambda q: q.intersection(zone).area)
+
+
+def posts_of(sp, placed: dict, things: list, origin) -> list:
+    """Where each holder of a stall stands to sell, from the stall as it was placed: behind its counter on the ground
+    there. [{who, stall, pos (the world's), heading}]: a person's work and meals at the stall are kept there."""
+    out = []
+    for t in things:
+        p = placed.get(t["id"])
+        if p is None or not t.get("holder") or not t.get("fills"):
+            continue
+        hi = p.body.hi[1]
+        for back in np.arange(hi * 0.65, hi + 1.0, 0.05):          # the first ground behind the counter a body's width clear
+            q = p.world([0.0, float(back), 0.0])
+            ring = [[0.0, 0.0], *([0.25 * math.cos(k * math.pi / 4), 0.25 * math.sin(k * math.pi / 4)] for k in range(8))]
+            o = np.array([[q[0] + x, q[1] + y, q[2] + 0.35] for x, y in ring])
+            if not np.isfinite(p.rays().cast(o, (0.0, 0.0, 1.0), 1.5)[0]).any():
+                break
+        out.append(dict(who=t["holder"], stall=t["id"], heading=round(-(p.yaw + 180.0) % 360, 1),
+                        pos=[round(float(q[0]) * UNITS + float(origin[0]), 1), round(float(q[1]) * UNITS + float(origin[1]), 1),
+                             round(sp.ground.level(np.asarray(q)[None, :2]) * UNITS + float(origin[2]), 1)]))
+    return out
+
+
+def stand(place: str, posts: list) -> list:
+    """Those people's work spot, and every stop of their day that was at it, moved to where their stall now is."""
+    f = Path(__file__).parents[3] / "newworld" / "places" / place / "people.jsonl"
+    want = {p["who"]: p["pos"] for p in posts}
+    lines, moved = f.read_text().splitlines(keepends=True), []
+    for n, line in enumerate(lines):
+        row = json.loads(line) if line.strip() else {}
+        work = row.get("work") or {}
+        if row.get("id") in want and work.get("space") == "exterior" and work.get("pos") != want[row["id"]]:
+            old = work["pos"]
+            for at in [work, *(r["at"] for r in row.get("routine") or [])]:
+                if at.get("pos") == old:
+                    at["pos"] = want[row["id"]]
+            lines[n] = json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
+            moved.append(row["name"])
+    if moved:
+        f.write_text("".join(lines))
+    return moved
 
 
 def outline_of(row: dict, zones: dict):

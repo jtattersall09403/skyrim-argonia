@@ -692,5 +692,161 @@
     "optional": true
    }
   ]
+ },
+ "green wood": {
+  "about": "green wood stacked to dry under the wall, for the smoking",
+  "anchor": {
+   "role": "wood stack",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "behind a stall": 0.2,
+     "way in": -0.4,
+     "door": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "block",
+    "role": "chopping block",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.7,
+     "along": 0.3
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.1
+    },
+    "optional": true
+   }
+  ]
+ },
+ "net mending": {
+  "about": "where the nets are mended, sat down out of the way",
+  "anchor": {
+   "role": "net basket",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "dryingnet": 1.0,
+     "way in": -0.3,
+     "door": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "seat",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.3
+    },
+    "optional": true
+   },
+   {
+    "part": "coil",
+    "role": "rope coil",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "optional": true
+   },
+   {
+    "part": "hamper",
+    "role": "fish hamper",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "empty casks": {
+  "about": "empties stood by the wall till the boats take them back",
+  "anchor": {
+   "role": "barrel",
+   "stands": {
+    "as": "corner",
+    "floor": "any",
+    "like": {
+     "way in": -0.4,
+     "door": -0.4,
+     "behind a stall": -0.1
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b2",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.04
+    },
+    "walls": {
+     "@wall": 0.05
+    },
+    "optional": true
+   },
+   {
+    "part": "b3",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.05
+    },
+    "optional": true
+   },
+   {
+    "part": "crate",
+    "role": "crate",
+    "at": {
+     "of": "@b2",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true,
+    "lay": [
+     {
+      "of": "crate",
+      "how": "stack",
+      "on": "in",
+      "n": [
+       1,
+       2
+      ],
+      "untidy": 0.8
+     }
+    ]
+   }
+  ]
  }
 }
