@@ -199,7 +199,7 @@ PY
       && python3 infra/gpu-box/stack.py push --only argonia-skse) || fail "argonia-skse could not be copied (above)."
     say "Mods: argonia-skse alone fetched, staged and pushed; the other rows not checked."
   else
-    (cd "$rt" && python3 infra/gpu-box/stack.py fetch && python3 infra/gpu-box/stack.py stage \
+    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --owed && python3 infra/gpu-box/stack.py stage \
       && python3 infra/gpu-box/stack.py push) || fail "The mods could not be copied (above)."
     say "Mods: the mod list moved beyond argonia-skse: every changed mod copied."
   fi
@@ -357,7 +357,7 @@ if mods_moved || [ -n "$skse_why" ]; then
       rebuilt=1
     fi
     cp "$rt/mods/dependencies.json" "$state/play-machine-deps.json"
-    (cd "$rt" && python3 infra/gpu-box/stack.py fetch && cmp -s mods/dependencies.json "$state/play-machine-deps.json" \
+    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --owed && cmp -s mods/dependencies.json "$state/play-machine-deps.json" \
         && ARGONIA_COPY_COMMIT=${bo:+$ready} python3 infra/gpu-box/stack.py stage --ready && python3 infra/gpu-box/stack.py push) \
       || fail "The mods could not be copied (above); nothing else was copied, so the machine is as it was."
     git worktree remove --force "$rt" 2>/dev/null

@@ -24,3 +24,14 @@ def test_stage_key_and_staged_ok(tmp_path):
     assert stack.stage_key(prose) == k
     (mods / "bmv").rmdir()  # the files gone: re-stage
     assert not stack.staged_ok(m, k, keys, mods, tools)
+
+
+def test_an_update_fetches_only_the_rows_a_stage_would_unpack(tmp_path):
+    """2026-12-23: every archive the build VM had dropped came back, 9.7 GB of a staged one, and filled the disk."""
+    rows = [{"id": i, "profile": "play", "sha256": "a"} for i in ("bmv", "moved", "new")]
+    for i in ("bmv", "moved"):
+        (tmp_path / "MO2/mods" / i).mkdir(parents=True)
+    (tmp_path / "staged").mkdir()
+    (tmp_path / "staged/bmv.json").write_text(json.dumps({"key": stack.stage_key(rows[0]), "fomod": []}))
+    (tmp_path / "staged/moved.json").write_text(json.dumps({"key": "old", "fomod": []}))
+    assert stack.fetch_owed({"mods": rows}, tmp_path) == {"moved", "new"}

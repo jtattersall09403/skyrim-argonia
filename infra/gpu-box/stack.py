@@ -249,12 +249,27 @@ def cmd_evict(a):
     print(f"evicted {freed >> 20} MB of archives; s3://{CACHE_BUCKET}/mods/ holds them")
 
 
+def fetch_owed(doc, stack=None):
+    """The rows whose archive a stage would read: those not staged under their present key, a row with no recorded
+    hash among them. An update downloaded every archive the build VM had dropped, 9.7 GB of one that was staged and
+    unchanged, and filled the disk (2026-12-23)."""
+    stack = stack or STACK
+    mo2 = stack / "MO2"
+    laid = {m["id"] for m in chosen(doc, True)
+            if m.get("sha256") and staged_ok(m, stage_key(m), stack / "staged", mo2 / "mods", mo2 / "tools")}
+    return {m["id"] for m in chosen(doc, False)} - laid
+
+
 def cmd_fetch(a):
     doc = manifest()
     MODS.mkdir(parents=True, exist_ok=True)
     key, bad, changed = secret("NEXUS_API_KEY"), [], False
+    owed = fetch_owed(doc) if getattr(a, "owed", False) else None
+    if owed is not None:
+        print(f"fetch: {len(owed)} of {len(doc['mods'])} rows owed (the rest are staged as the list records them): "
+              f"{' '.join(sorted(owed)) or 'none'}")
     for m in doc["mods"]:
-        if a.only and m["id"] not in a.only:
+        if (a.only and m["id"] not in a.only) or (owed is not None and m["id"] not in owed):
             continue
         try:
             path, how = fetch_one(m, key)
@@ -1713,6 +1728,7 @@ def main():
     f = sub.add_parser("fetch")
     f.add_argument("--record", action="store_true")
     f.add_argument("--only", nargs="*")
+    f.add_argument("--owed", action="store_true", help="only the rows a stage would unpack (an update of the play machine)")
     sub.add_parser("packs-present", help="every built pack the update copies is here or cached by its recorded hash")
     rb = sub.add_parser("record-built", help="record a lane's own skse pack (the sha256 skse_build.sh pack printed)")
     rb.add_argument("id")
