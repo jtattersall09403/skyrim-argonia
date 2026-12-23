@@ -79,7 +79,8 @@ def key_of(place: str, row: dict) -> str:
 
 def unlisted(place: str, zones: dict, table: dict) -> list:
     """The kit's zones no row names, filled or bare: a space nobody decided on."""
-    named = {z for r in table["spaces"] for z in r.get("zones") or []}
+    other = [json.loads(f.read_text()) for f in (ROOT / "newworld/places").glob("*/outdoors.json") if f.parent.name != place]
+    named = {z for t in [table, *other] for r in t["spaces"] for z in r.get("zones") or []}      # one survey may hold several places
     return sorted(set(zones) - named)
 
 

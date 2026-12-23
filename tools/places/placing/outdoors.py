@@ -45,6 +45,7 @@ YARD = 10.0           # how far behind a zone its own yard may reach
 EDGE = 2.5            # and at its other sides
 READ = "1"               # raised when `gather` takes its fabric another way: every space is then read again
 PART = 24.0              # the longest side of a part surveyed at once
+MERGED = re.compile(r"^(Fixed|Watch|Delta)")       # laid ground in one model with its steps, kerbs or walls: known by its shape alone
 FALL = 0.06             # the kit's own: a stall or a cart tolerates a 6% fall (ground_dress)
 CLEAR = 0.6              # half the clear way a pavement keeps past what stands on it (1.2 m)
 PERSON = 0.46            # half a person's own width
@@ -467,6 +468,8 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         trod = walked_by(work, area_kit)
         zones = [z["centre"] for n, z in zones_of(work).items() if n in (row.get("zones") or [])]
         heights = [z[2] for z in zones] or [p[2] for p in trod]
+        if row.get("level") is not None:       # said, in the kit's metres, where nothing of the kit's names the height
+            heights = [float(row["level"])]
         if not heights:             # no zone and no walk: the ground of the kit's own stall the space is made round
             by = {p["id"]: p for p in [*sc.pieces, *sc.world]}
             heights = [(float(by[i]["m"][2][3]) - project[2]) / UNITS for i in (row.get("standing") or {}).values() if i in by]
@@ -648,7 +651,7 @@ def read(sc: Scene):
                 kinds[m] = PAVEMENT
                 names[m] = g.call("a street's pavement")
             else:
-                laid = _level(f.ij[m], f.zs[m], g) if role_of(name, sc.prefix).startswith("Fixed") else np.zeros(int(m.sum()), bool)
+                laid = _level(f.ij[m], f.zs[m], g) if MERGED.match(role_of(name, sc.prefix)) else np.zeros(int(m.sum()), bool)
                 kinds[m] = np.where(laid, BED, KEPT)
                 names[m] = np.where(laid, g.call("the paving"), g.call(f"a built piece no thing beds on ({role_of(name, sc.prefix)})"))
         g.kind[f.ij[:, 0], f.ij[:, 1]] = kinds

@@ -170,6 +170,27 @@ def _entries(model, use_space) -> list:
     return out
 
 
+def standing_ids(place: str, room: str, session) -> set:
+    """What stands in the room with the session's strokes on it, each by the last part of its id."""
+    from tools.places.look.scene import Scene as Look
+    refs = Look(place, session or None, space=room).refs
+    return {str(r["id"]).split(".")[-1] for r in (refs.values() if isinstance(refs, dict) else refs)}
+
+
+def besides(beside, stands: set) -> list:
+    """The strokes of the spaces filled before this one, as far as they are still to come: what an earlier run added and
+    stands there now is not added again, and what is gone is not taken away twice."""
+    out, stands = [], set(stands)
+    for o in beside:
+        add = o["op"] == "ref.add"
+        i = str(o["ref"]["id"] if add else o.get("id")).split(".")[-1]
+        if (i in stands) == add:
+            continue
+        (stands.add if add else stands.discard)(i)
+        out.append(dict(o, n=10 ** 6 + len(out)))
+    return out
+
+
 def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, after=None, beside=()) -> dict:
     from tools.places import layout
     from tools.places.look.verbs import _filed
@@ -193,8 +214,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     cord_of.update({t["id"] + ".fire": t["id"] for t in things if t.get("id") and t.get("base") in fires})
     rid.update({c: layout.ref_id(tag, c) for c in cord_of})
     session = layout.session_ops(place)
-    has = {o["ref"]["id"] for o in session if o.get("op") == "ref.add"}         # applied since: it stands there already
-    session = session + [dict(o, n=10 ** 6 + k) for k, o in enumerate(beside) if (o.get("ref") or {}).get("id") not in has]      # `beside`: strokes of the spaces filled before this one, not yet applied
+    session = session + besides(beside, standing_ids(place, room, session) if beside else set())
     old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
     without = set(rid.values()) | {r["id"] for r in old}
     sc = outdoors.gather(place, lay, session, without=without) if out_ else scene.gather(place, room, session, without=without, his=bool(lay.get("his")))

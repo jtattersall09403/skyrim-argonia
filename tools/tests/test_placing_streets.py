@@ -125,6 +125,14 @@ class Draft(unittest.TestCase):
         self.assertAlmostEqual(r["position"][3], -1.5708)        # a draft's turn is clockwise from above
         self.assertGreater(actor[0], r["position"][0])           # its keeper stands behind, its buyer before
 
+    def test_a_neighbours_strokes_already_applied_are_not_made_twice(self):
+        from tools.places.placing.run import besides
+        add, gone = {"op": "ref.add", "ref": {"id": "A"}}, {"op": "ref.remove", "id": "town.A"}
+        self.assertEqual(besides([add], {"A"}), [])
+        self.assertEqual(besides([gone], set()), [])
+        self.assertEqual([o["op"] for o in besides([gone, add], {"A"})], ["ref.remove", "ref.add"])
+        self.assertEqual([o["n"] for o in besides([gone, add], {"A"})], [10 ** 6, 10 ** 6 + 1])
+
     def test_merged_paving_is_known_from_its_steps_and_kerbs(self):
         from types import SimpleNamespace
 

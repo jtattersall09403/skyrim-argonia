@@ -129,8 +129,9 @@ def kit_site(place: str) -> dict | None:
     if reg.exists() and all((work / f).exists() for f in ("survey/ground-dressing.json", "survey/spaces.json",
                                                           "survey/district.json", "atlas/city.json")):
         row = next((v for v in json.loads(reg.read_text()).values() if v.get("id") == place), None)
-        if row and not any(row.get("correction_m") or [0]):   # the survey's own metres, moved by nothing
-            site.update(dir=str(work), project=[float(v) for v in row["project"]])
+        if row:        # a survey may hold several places in one measure: where its zero fell when this one was set down
+            built = [*(row.get("built") or [0, 0]), 0.0][:3]
+            site.update(dir=str(work), project=[float(v) - 70.0 * b for v, b in zip(row.get("built_world") or row["project"], built)])
     return site
 
 

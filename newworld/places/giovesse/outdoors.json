@@ -1,0 +1,21 @@
+{
+ "defaults": {
+  "palette": "imperial street"
+ },
+ "spaces": [
+  {
+   "zones": [
+    "Giovesse common"
+   ],
+   "why": "the squatters' court: Neetra-Lai's guests, Gratian Muro's diggings and Meeka-Sul's yams share it; poor people, so what stands here is used",
+   "sets": [
+    "wood store",
+    "rain cask",
+    "household wash",
+    "basket work",
+    "wall bench",
+    "grain sacks"
+   ]
+  }
+ ]
+}
