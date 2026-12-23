@@ -1298,3 +1298,4 @@
 {"item": "ask:early-gideon-walk:landed", "state": "done", "evidence": "93723489f: A fast update reads what can stop it before it builds, and records the mods as sent only once they are", "at": "2026-12-23T18:15:40Z"}
 {"item": "ask:i131-37", "state": "judge", "evidence": "landed a5c80d521/b0f1ccda5; reaches the game files only at the one world run of the close (roads-131-stale.md), then the walk judges it", "at": "2026-12-23T18:18:03Z"}
 {"item": "ask:i131-38", "state": "judge", "evidence": "landed a5c80d521/b0f1ccda5; reaches the game files only at the one world run of the close (roads-131-stale.md), then the walk judges it", "at": "2026-12-23T18:18:41Z"}
+{"item": "ask:i131-roads-kit-method", "state": "judge", "evidence": "landed a5c80d521/b0f1ccda5; reaches the game files only at the one world run of the close (roads-131-stale.md), then the walk judges it", "at": "2026-12-23T18:19:06Z"}
