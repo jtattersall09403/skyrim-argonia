@@ -64,3 +64,18 @@ def test_a_shape_over_the_formats_limit_is_split():
     got = list(nifs.split(P, P[:, :2], P, I))
     assert len(got) > 1 and all(len(p) <= 65535 and len(i) <= 65535 for p, _, _, i in got)
     assert np.allclose(np.concatenate([p[i] for p, _, _, i in got]), P[I])
+
+
+def test_a_big_texture_gives_up_only_its_largest_copy():
+    import struct
+
+    from tools.kits.economy import textures as T
+    sizes = [max(1, s // 4) ** 2 * 8 for s in (16, 8, 4, 2, 1)]
+    head = bytearray(128)
+    head[:4], head[84:88] = b"DDS ", b"DXT1"
+    struct.pack_into("<II", head, 12, 16, 16)
+    struct.pack_into("<I", head, 28, 5)
+    got = T.smaller(bytes(head) + b"".join(bytes([i]) * n for i, n in enumerate(sizes)), 8)
+    assert struct.unpack_from("<II", got, 12) == (8, 8) and struct.unpack_from("<I", got, 28)[0] == 4
+    assert got[128:] == b"".join(bytes([i]) * n for i, n in enumerate(sizes) if i)
+    assert T.smaller(got, 8) is None
