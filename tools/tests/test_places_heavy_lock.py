@@ -420,12 +420,15 @@ def test_a_measurement_waiting_long_is_served_as_work(tmp_path):
     (d / "estimates.json").write_text(json.dumps({"big": [6.0], "small": [1.0]}))
     env = {**_env(lock, 7), "ARGONIA_HEAVY_PRIORITY": "2", "ARGONIA_HEAVY_AGE_S": "1"}
     holder = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\nimport time\n"
-                               "with heavy_lock('big'):\n    time.sleep(6)"], cwd=ROOT, env=_env(lock, 7))
+                               "with heavy_lock('big'):\n    time.sleep(15)"], cwd=ROOT, env=_env(lock, 7))
     time.sleep(1.5)
     low = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\n"
                             "with heavy_lock('small'):\n    pass"], cwd=ROOT, env=env)
-    time.sleep(4)
-    names = [p.name for p in (d / "queue").glob("*")] + [p.name for p in (d / "running").glob("*")]
+    end = time.time() + 12      # until its ticket has aged, however slowly a loaded machine starts it
+    names = ["2-"]
+    while time.time() < end and (len(names) < 2 or any(n.startswith("2-") for n in names)):
+        time.sleep(0.5)
+        names = [p.name for p in (d / "queue").glob("*")] + [p.name for p in (d / "running").glob("*")]
     holder.wait(30); low.wait(30)
     assert low.returncode == 0 and not any(n.startswith("2-") for n in names), names
 

@@ -139,6 +139,11 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   `owners_owed.jsonl` names one that still fails: a cure that takes a sign down or moves it makes its owed row stale,
   and the stale row fails until it is deleted in the same change. The draft check, in `make land`, runs it;
   `python3 -m tools.places.owners <place>` shows it.
+- A kit-built place's signs and banners stand exactly as its kit placed them, with none of ours added (**kitsigns**), less
+  the place's `kitsigns_owed.jsonl`: `python -m tools.places.kit_services <place>` shows it.
+- Each travel operator's fare-short line (`newworld/sources/travel/fare_short.json`) says the fare, is like no other's and
+  never joins two clauses by a comma and "and":
+  `python3 -c "from tools.places import build as B; print(B.fare_short_problems(B.fare_short_lines()))"` prints `[]`.
 - Each carried room is built whole (**rooms**), with its collision boxes (**primitives**); nothing Nordic is added
   (**nordic**); no piece breaks the place's standing rulings (**rulings**).
 - What the studio shows is what the game shows (**parity**); every link in the place's records resolves (**plugin**).
@@ -200,6 +205,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   (`places_deploy.sh --early-quests`, started by the refresh beside the place checks), and the lane check's own code
   imports nothing the small repos of `tooling/tests/test_land.py` lack without a guard: run that file whole when
   `tooling/land_gate.py` changes.
+- A tool that reads every place's folder takes the list from `variant.game_places()`, never a glob of its own, so a place's
+  variants stay out of the game and the gate: `pytest tools/tests/test_places_variant.py`. A new place check is written on
+  this page in the same commit, under the change it judges: `pytest tools/tests/test_what_your_change_is_tested_on.py`.
 - A new or tightened place check lands with its owed list for the drafted places, never red on them: one row a
   finding it makes in each drafted place that day, by piece and measure, in `<place>/<check>_owed.jsonl` (an empty
   file where it finds nothing; `OWED_LISTS` in tools/places/check.py), measured on the game files as the shared test

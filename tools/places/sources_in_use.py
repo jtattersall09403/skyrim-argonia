@@ -13,15 +13,17 @@ import json
 import sys
 from pathlib import Path
 
+from tools.places.variant import game_places
+
 PLACES = Path(__file__).resolve().parents[2] / "newworld" / "places"
 LISTS = ("sources.jsonl", "sources_mined.jsonl")
 
 
 def in_use(places: Path = PLACES) -> dict[str, list[str]]:
-    """{source id: who names it}, over every place with a place.json; a plugin's own file name is no source row."""
+    """{source id: who names it}, over every place the game holds (variant.game_places); a plugin's own file name is no source row."""
     out: dict[str, list[str]] = {}
-    for pj in sorted(places.glob("*/place.json")):
-        pid = pj.parent.name
+    for pid in game_places(places):
+        pj = places / pid / "place.json"
         named = [(json.loads(pj.read_text(encoding="utf-8")).get("source_id") or "", pid)]
         for f in sorted(pj.parent.glob("spaces/*/space.json")):
             copy = json.loads(f.read_text(encoding="utf-8")).get("copy_of") or ""
