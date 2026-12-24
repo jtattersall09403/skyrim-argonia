@@ -60,8 +60,7 @@
    "other_owed": "A stone landing where the blocks arrive.",
    "open": null,
    "said": [
-    "place_note:mine-16-m69/economy",
-    "place_note:mine-16-m69/history"
+    "place_note:mine-16-m69/economy"
    ]
   },
   {
@@ -108,7 +107,6 @@
    "other_owed": "A mother at Oxayo who speaks of her hurt child, who is not there, and of the herbalist's messages.",
    "open": null,
    "said": [
-    "place_note:kaochalit/hooks",
     "place_note:oxayo/present"
    ]
   },
@@ -161,17 +159,17 @@
   },
   {
    "id": "outpost-25-m71.grandson-and-ring-from-vorannuhl",
-   "who": "the elder grandson of Cypress Edge",
+   "who": "the grandson of Cypress Edge",
    "home": "outpost-25-m71",
    "other": "velothi-ruin-23-m73",
    "kind": "hook",
    "people": [],
-   "tie": "The elder grandson of Cypress Edge went to Vorannuhl on a dare and came back silent with a bronze ring that no family there has seen.",
+   "tie": "The grandson of Cypress Edge went to Vorannuhl on a dare and came back silent with a bronze ring that no family there has seen.",
    "home_owed": "Give the post the grandson and the ring.",
    "other_owed": "Place the spot in Vorannuhl where the ring came from.",
    "open": null,
    "said": [
-    "place_note:outpost-25-m71/present"
+    "place_note:outpost-25-m71/people"
    ]
   },
   {
@@ -297,8 +295,7 @@
    "other_owed": "Give Leaning Tree people who talk of the debt.",
    "open": null,
    "said": [
-    "place_note:mine-5-m64/economy",
-    "place_note:outpost-6-m65/present"
+    "place_note:mine-5-m64/economy"
    ]
   },
   {
@@ -330,7 +327,7 @@
    "open": null,
    "said": [
     "place_note:outpost-2-m96/present",
-    "place_give:outpost-2-m96/3"
+    "place_give:outpost-2-m96/7"
    ]
   },
   {
@@ -345,7 +342,8 @@
    "other_owed": "The quiet ways into the ruin.",
    "open": null,
    "said": [
-    "place_note:outpost-25-m71/present"
+    "place_note:outpost-25-m71/people",
+    "place_give:outpost-25-m71/3"
    ]
   },
   {
@@ -360,8 +358,7 @@
    "other_owed": "Give Tenmal buyers of hides and reeds, and sellers of lamp oil and iron.",
    "open": null,
    "said": [
-    "place_note:outpost-6-m65/economy",
-    "place_note:outpost-6-m65/present"
+    "place_note:outpost-6-m65/economy"
    ]
   },
   {
@@ -379,7 +376,7 @@
    "open": null,
    "said": [
     "place_note:outpost-7-m69/people",
-    "place_note:outpost-7-m69/present"
+    "place_note:outpost-7-m69/history"
    ]
   },
   {
@@ -409,13 +406,13 @@
    "people": [
     "thorn.VFH1WE474HYHY3JT1HHZ3R0AEE"
    ],
-   "tie": "A smith of Thorn will pay for the chest of Velothi bronze that hangs in a cabin in the harness hall under Balormaak.",
+   "tie": "A smith of Thorn will pay for the chest of Velothi bronze in one of the riding-hollows that hang in the harness hall under Balormaak.",
    "home_owed": "A smith who buys the metal.",
-   "other_owed": "The chest of bronze in a hanging cabin.",
+   "other_owed": "The chest of bronze in a hanging hollow.",
    "open": null,
    "said": [
-    "place_note:balormaak/present",
-    "place_note:balormaak/history"
+    "place_note:balormaak/economy",
+    "place_give:balormaak/2"
    ]
   },
   {
@@ -438,6 +435,71 @@
     "person:tsonac.3TRG2SYGEV16114WN2X99SBBMA/backstory",
     "person:tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ/trade",
     "person:tsonac.S4E6S8E8RSCEVQM792XN8S8180/trade"
+   ]
+  },
+  {
+   "id": "ayiin.stone-fish",
+   "who": "Ayiin sellers",
+   "home": "ayiin",
+   "other": "thorn",
+   "kind": "trades",
+   "people": [
+    "thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG"
+   ],
+   "tie": "Ayiin sells quarried stone and fish to Thorn's builders and buys grain and tools; the elder knows every carter on the Thorn road.",
+   "home_owed": "Stone and fish on offer and a carter.",
+   "other_owed": "Builders at Thorn who buy the stone.",
+   "open": null,
+   "said": [
+    "place_note:ayiin/economy",
+    "person:thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG/backstory"
+   ]
+  },
+  {
+   "id": "hirecan.books-illusions",
+   "who": "Hirecan Agaceph",
+   "home": "hirecan",
+   "other": "icalca",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Hirecan Agaceph trade books and illusion work by raft to Icalca.",
+   "home_owed": "Goods for the raft.",
+   "other_owed": "Buyers of books and illusions.",
+   "open": null,
+   "said": [
+    "place_note:hirecan/economy"
+   ]
+  },
+  {
+   "id": "hirecan.raft-to-port",
+   "who": "Hirecan Agaceph",
+   "home": "hirecan",
+   "other": "yulca",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Hirecan Agaceph go by raft to the free port's chandlers and docks of Alten Corimont.",
+   "home_owed": "Goods for the raft.",
+   "other_owed": "Chandlers at the port.",
+   "open": null,
+   "said": [
+    "place_note:hirecan/economy"
+   ]
+  },
+  {
+   "id": "fort-chalkmoth.fort-toll-on-lime-carts",
+   "who": "The toll-takers of Fort Chalkmoth",
+   "home": "fort-chalkmoth",
+   "other": "mine-20-m70",
+   "kind": "guards",
+   "people": [],
+   "tie": "The toll-takers charge the crew a toll on every cart that leaves Jawbone Kiln. The fort was sited to guard the pit.",
+   "home_owed": "A toll-taker at the fort, and a wall with a view of the white dust.",
+   "other_owed": "A toll post where carts leave the pit, and the crew who pay.",
+   "open": null,
+   "said": [
+    "place_note:fort-chalkmoth/present",
+    "place_note:fort-chalkmoth/economy",
+    "place_note:mine-20-m70/economy"
    ]
   }
  ],

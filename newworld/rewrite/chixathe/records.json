@@ -779,7 +779,7 @@
     },
     {
      "aspect": "present",
-     "text": "The door was found open in the spring. A voriplasm has lain by the pool since then, among clean bones. Water has to be carried from the river. The weaver's son went up Sawbeak Cliff for feathers and is missing.",
+     "text": "The door was found open in the spring. A voriplasm lives in the stone room now, and small clean bones lie on its sill. Water has to be carried from the river. The weaver's son went up Sawbeak Cliff for feathers and is missing.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -789,7 +789,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The voriplasm by the pool. It is quicker than it looks.",
+     "text": "The voriplasm in the stone room. It is quicker than it looks.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -834,7 +834,7 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "a voriplasm at the edge of the pool, before the door of the old chamber",
+     "detail": "a voriplasm on the carved floor of the old chamber",
      "count": 1,
      "reward": "treasure",
      "setting": "interior"

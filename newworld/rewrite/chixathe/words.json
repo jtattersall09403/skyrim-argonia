@@ -184,5 +184,191 @@
   "old": "| Telvanni mushroom towers | a wizards' house that is grown, not built | **The spore-tree halls** | three trees on the skyline of the inner swamp, each wider than a keep and as tall as a mountain's shoulder, their caps lost in mist, with lights in openings far up the trunks; a slow deep creak, like a ship's timbers, when the wind moves them | rooms inside the hollow trunk, its walls the living grain, steps grown out of it as shelf-fungus; the tree lets people live in it and can close a doorway by growing | canon: \"giant sapient spore trees of the innermost swamps, 'more ancient than all the races of man and mer'\" (`topics/hist-and-sap.md`). OURS: that people live inside them by the tree's leave | Orji-Hael, Ultherus Swamp | Spore Tree (kit 12) |",
   "new": "| Telvanni mushroom towers | a house that is grown, not built | **The great caps** | three pale stems of fungus over a swamp landing, as tall as watch-towers, each under a dark cap many times its width, with small lit windows cut in them | square rooms sawn in the soft stems, a stair of shelf fungus, white gill halls lit by beds of glowing caps; the walls grow back, and one doorway has closed over | canon: marsh giants suppress invasive fungi (`topics/fauna-hazards.md`), and fungi grow for a thousand years (UESP Lore:Telvanni). OURS: that three have been left to grow here, and that people live in them | Three Caps, Ultherus Swamp | Spore Tree (kit 12) |",
   "why": "The place is three great fungi that no giant has knocked down, and no longer a tree with a will."
+ },
+ {
+  "file": "story/data/quest_lines/mn16.json",
+  "old": "and a huge skull with smoke coming out of its eyes. Noota Nara",
+  "new": "and a huge jawbone with smoke standing over it. Noota Nara",
+  "why": "The kiln is a jaw and neck bones; this line tells the player the way on foot."
+ },
+ {
+  "file": "newworld/sources/people/thorn.json",
+  "old": "well.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_give:thorn/2\",\n      \"place_note:balormaak/hooks\"",
+  "new": "well.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_give:thorn/2\",\n      \"place_give:balormaak/2\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/thorn.json",
+  "old": "sellers.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:balormaak/hooks\"",
+  "new": "sellers.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_give:balormaak/2\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/thorn.json",
+  "old": "gone.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:ysan/economy\",\n      \"place_note:ayiin/economy\",\n      \"place_note:mine-25-m68/hooks\"",
+  "new": "gone.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:ysan/economy\",\n      \"place_note:ayiin/economy\",\n      \"place_note:mine-25-m68/look\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/thorn.json",
+  "old": "not.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:mine-25-m68/hooks\"",
+  "new": "not.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:mine-25-m68/look\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "Ayiin.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tsonac/faith\",\n      \"place_give:tsonac/8\",\n      \"place_note:ayiin/faith\"",
+  "new": "Ayiin.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tsonac/faith\",\n      \"place_give:tsonac/8\",\n      \"place_note:ayiin/people\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "poles.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/hooks\"",
+  "new": "poles.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/present\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "back.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/hooks\"",
+  "new": "back.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/present\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "then.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/hooks\"",
+  "new": "then.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/present\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "him.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/hooks\"",
+  "new": "him.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/present\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "anyway.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/hooks\"",
+  "new": "anyway.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/present\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "needs.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tsonac/economy\",\n      \"place_note:tsonac/people\",\n      \"place_note:tribal-camp-12-m71/hooks\"",
+  "new": "needs.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tsonac/economy\",\n      \"place_note:tsonac/people\",\n      \"place_note:tribal-camp-12-m71/present\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "her.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/hooks\"",
+  "new": "her.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tribal-camp-12-m71/present\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "them.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tsonac/dangers\",\n      \"place_note:tsonac/present\",\n      \"place_note:tribal-camp-12-m71/hooks\"",
+  "new": "them.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tsonac/dangers\",\n      \"place_note:tsonac/present\",\n      \"place_note:tribal-camp-12-m71/present\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "sense.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tsonac/faith\",\n      \"place_note:oxayo/faith\"",
+  "new": "sense.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tsonac/faith\",\n      \"place_note:oxayo/people\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/people/tsonac.json",
+  "old": "is.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tsonac/faith\",\n      \"place_note:tsonac/hooks\",\n      \"place_note:oxayo/faith\"",
+  "new": "is.\",\n     \"tier\": \"AGENT_INVENTED\",\n     \"cites\": [\n      \"place_note:tsonac/faith\",\n      \"place_note:tsonac/hooks\",\n      \"place_note:oxayo/people\"",
+  "why": "The one form has no such note; the cite names the note or give that now says it."
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "Below the Sarpa roost a shaman set two soul gems on the knoll",
+  "new": "Below the hackwing cliff a Sarpa shaman set two soul gems on the knoll",
+  "why": "Birds live in the cliff."
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "Inside the leviathan ribs on the bank by the Sarpa camp lies",
+  "new": "Inside the leviathan ribs on the bank by the robbers' camp lies",
+  "why": "Naga robbers hold the camp now."
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "on the bank by the Sarpa camp near Sahlpesh Cave",
+  "new": "on the bank by the robbers' camp near Sahlpesh Cave",
+  "why": "Naga robbers hold the camp now."
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Ayiin is seven quarry families in a few squared stone houses by a river ford and stone jetty below the mesa cliffs, too few for the generator.",
+  "new": "Ayiin is four families in terrace rooms behind the falling water of one pyramid, which a person places by hand.",
+  "why": "The place is new, or its people and houses are other in number."
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Eight residents in a handful of stilt houses make too small a place for the generator to help.",
+  "new": "Hirecan is seven people in rooms cut round the wall of a sinkhole, which a person places by hand.",
+  "why": "The place is new, or its people and houses are other in number."
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Myroleon is a family of six healers in five round houses under one enormous flower, a handful of buildings among channels.",
+  "new": "Myroleon is six healers in five round houses under one garden of hung gutters, a handful of buildings among channels.",
+  "why": "The place is new, or its people and houses are other in number."
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "A rebuilt wall ring needs a hand plan, but the dozen households inside are too few for the generator to do much.",
+  "new": "The two rows of houses along the glass need a hand plan, and there are too few of them for the generator to do much.",
+  "why": "The place is new, or its people and houses are other in number."
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Two families in tents on platforms are a handful of pieces on uneven ground, so the generator gains nothing.",
+  "new": "Leaning Tree is four huts on one leaning trunk, so the generator gains nothing.",
+  "why": "The place is new, or its people and houses are other in number."
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "A warband camp on a mesa shelf has a dozen people and few buildings on uneven ground.",
+  "new": "Winged Rock is a robbers' camp of seven people in tents on a mesa shelf, beside one rock stack.",
+  "why": "The place is new, or its people and houses are other in number."
+ },
+ {
+  "file": "docs/design/kits-audit.md",
+  "old": "A building that is a living thing ([wonders](wonders.md), the spore-tree halls). **Zones**: the root floor (the\ntree's feet, with doorways between roots); the trunk halls (rooms in the hollow trunk at four heights); the shelf\nstairs (shelf-fungus growing out as steps, inside and out); the cap (the crown in the mist).",
+  "new": "Rooms sawn in a living fungus ([wonders](wonders.md), the great caps). **Zones**: the white halls (the fungus's\nfoot, hung with gills); the stem rooms (square rooms sawn in the stem at four heights); the shelf\nstairs (shelf-fungus growing out as steps, inside and out); the cap (dark, and many times wider than its stem).",
+  "why": "The place that the kit serves is three great fungi and no longer a tree."
+ },
+ {
+  "file": "docs/design/kits-audit.md",
+  "old": "trunk in three sections, outer and inner (12); root arches and doorways (8);",
+  "new": "stem in three heights, outer and inner (12); gill halls and their doorways (8);",
+  "why": "The same."
+ },
+ {
+  "file": "docs/design/kits-audit.md",
+  "old": "grown doorways, open and closed (6); inner rooms in the grain (8);",
+  "new": "sawn doorways, open and grown shut (6); sawn rooms, clean and half closed (8);",
+  "why": "The same."
+ },
+ {
+  "file": "docs/design/kits-audit.md",
+  "old": "(4). About **58 pieces**, at a scale no other piece in the game has (each tree as tall as a mountain's shoulder).\n**Set pieces**: three trees on the skyline; a doorway that the tree grows shut. **Unlike any other kit**: buildings\nthat are alive and let people in.",
+  "new": "(4). About **58 pieces**, each fungus as tall as a watch-tower.\n**Set pieces**: three caps on the skyline; a doorway that has grown shut. **Unlike any other kit**: rooms\nwhose walls are alive and grow back.",
+  "why": "The same."
+ },
+ {
+  "file": "newworld/places/kits.jsonl",
+  "old": "\"look\": \"Halls and shelf stairs inside a tree as tall as a hill\", \"own\": [\"a living tree that lets people in\"]",
+  "new": "\"look\": \"Sawn rooms, gill halls and shelf stairs in fungi as tall as watch-towers\", \"own\": [\"rooms whose walls are alive and grow back\"]",
+  "why": "The place that the kit is first made for is three great fungi and no longer a tree."
+ },
+ {
+  "file": "docs/design/underground.md",
+  "old": "behind the machine-room of Ayiin",
+  "new": "beyond the hall of the gates at Ayiin",
+  "why": "The waterworks end in the hall of the gates."
  }
 ]
