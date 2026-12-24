@@ -6,9 +6,9 @@ place's pin; water 0.
 
 **Done.** The outside (340 pieces, 31 leaves, 9 signs, plants, fires, street lights), 27 rooms with every door paired,
 the ground patch and paint, the road and rope bridge to the Thorn Gate, the country up to the walls, wild life off the
-city's cells. 48 people with days, spots on the walking mesh and four patrols. Quest 7's spots. 79 of 83 promises built.
+city's cells. 48 people with days, spots on the walking mesh and four patrols. Quest 7's spots. 79 of 82 promises built.
 
-**Owed promises.** p18, the communion, is the quest's. p22, the hall's and the inn's music, is made by `hall-music`.
+**Owed promises.** p18, the communion, is the quest's.
 
 **Landed** at deed3e151 with the kit's fourth hand-over. All 27 rooms are furnished, with a bed for every resident.
 
