@@ -9,6 +9,8 @@
    stands in it.
 3. Each placed copy is cut again to the eye nearest to it (`px` metres of error a metre of distance), and everything in a
    square is joined by material.
+A light kit, whose models carry their shade in the colours of their corners, is right-sized as it is made: its pieces are
+joined whole, every face, normal and colour as the kit gave it, and steps 1 to 3's cuts are left out.
 Doors stay whole. `--out` leaves plain arrays a picture tool reads (tools/kits/shot.py). `--write` makes the game models
 under ~/.argonia/derived and the place's kit_blocks.json, which the build reads (tools/places/kit_blocks.py)."""
 from __future__ import annotations
@@ -31,6 +33,7 @@ from tools.places.kit_intake import DERIVED, load, pose_key
 
 ROOT = Path(__file__).resolve().parents[3]
 CACHE = Path.home() / ".argonia" / "cache" / "kit-blocks"
+LEAKS = Path.home() / ".argonia" / "state" / "kit-blocks"     # what each written cut left whole, by its first place
 UNITS = 70.0
 FIRST = 0.004                                   # metres: the once-a-model cut
 FINE = {"straw": .0015}                         # ... of what is made of strands no thicker than that
@@ -385,6 +388,47 @@ def join(work) -> tuple[dict, Counter]:
     return done, by
 
 
+# ---- a light kit ---------------------------------------------------------------------------------------------------
+
+def shaded(f: Path) -> bool:
+    """Whether a model carries its shade in its corners' colours."""
+    return any(k.startswith("C") for k in np.load(K.decoded(f)[0]).files)
+
+
+def as_made(f: Path) -> list:
+    """A model's drawn shapes: [((picture, its look), "model|shape", P metres, UV, N, I, C)]"""
+    from tools.places.assets import nifglb
+    out = []
+    for i, s in enumerate(nifglb.dump(f.read_bytes())["shapes"]):
+        if s["hidden"] or not s["tris"]:
+            continue
+        m = np.asarray(s["m"], float).reshape(3, 4)
+        look = short(sorted((k, repr(v)) for k, v in s["shader"].items() if k != "block"), repr(s.get("alpha")))
+        C = np.asarray(s["C"], "f4") if s["C"] is not None else np.ones((len(s["P"]), 4), "f4")
+        n = np.asarray(s["N"], float) @ m[:, :3].T
+        out.append(((nifglb.tex_uri(s["tex"][0]), look), f"{f.name}|{i}", (s["P"] @ m[:, :3].T + m[:, 3]) / UNITS,
+                    np.asarray(s["UV"], "f4"), n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None],
+                    np.asarray(s["I"], "i4").reshape(-1, 3), C))
+    return out
+
+
+def whole(copies: list, mid, memo: dict) -> dict:
+    """One square of a light kit: {(picture, look): (donor, P, U, N, I, C)} about its middle, nothing cut."""
+    out = defaultdict(list)
+    for f, p, R in copies:
+        if f not in memo:
+            memo[f] = as_made(f)
+        scale = np.linalg.norm(R[0])
+        for key, donor, P, U, N, I, C in memo[f]:
+            out[key].append((donor, (P @ R.T + p - mid).astype("f4"), U, (N @ R.T / scale).astype("f4"), I, C))
+    done = {}
+    for t, v in out.items():
+        at = np.cumsum([0] + [len(x[1]) for x in v[:-1]])
+        done[t] = (v[0][0], *(np.concatenate([x[k] for x in v]) for k in (1, 2, 3)),
+                   np.concatenate([x[4] + a for x, a in zip(v, at)]), np.concatenate([x[5] for x in v]))
+    return done
+
+
 # ---- a place ---------------------------------------------------------------------------------------------------------
 
 def rows_of(place: str) -> list[dict]:
@@ -410,6 +454,18 @@ def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
     t0, table = time.time(), load()
     rows = [(p, r, model_file(r, table)) for p in places for r in rows_of(p)]
     org = origin(places[0])
+    if any(shaded(f) for f in {f for *_, f in rows}):
+        squares, memo = defaultdict(list), {}
+        for p, r, f in rows:
+            pos = np.array(r["pos"]) / UNITS - org
+            squares[p, tuple((pos[:2] // B.SQUARE).astype(int))].append((r, f, pos, turn(*r["rot"]) * r["scale"]))
+        out = {}
+        for k in sorted(k for k in squares if not only or f"{k[1][0]}_{k[1][1]}" in only):
+            mid = np.array([(k[1][0] + .5) * B.SQUARE, (k[1][1] + .5) * B.SQUARE, 0])
+            out[k] = (mid, whole([x[1:] for x in squares[k]], mid, memo), [x[0] for x in squares[k]])
+        print(f"a light kit, joined as it is made: {len(out)} blocks, {sum(len(g[4]) for _, q, _ in out.values() for g in q.values()):,} "
+              f"triangles, {sum(len(q) for _, q, _ in out.values()):,} draws, {time.time() - t0:.0f}s")
+        return out, org
     with ProcessPoolExecutor(jobs) as pool:
         A = dict(pool.map(once, sorted({f for *_, f in rows}), chunksize=4))
         geo = {n: faces(f)[0] for n, f in A.items()}
@@ -490,8 +546,8 @@ def leave(got: dict, org, out: Path) -> None:
     listed = {}
     for (place, sq), (mid, groups, rows) in got.items():
         name = f"{place}_{sq[0]}_{sq[1]}"
-        np.savez(out / f"{name}.npz", tex=np.array(list(groups)),
-                 **{f"{k}{i}": x for i, g in enumerate(groups.values()) for k, x in zip("PUNI", g[1:])})
+        np.savez(out / f"{name}.npz", tex=np.array([t if isinstance(t, str) else t[0] for t in groups]),
+                 **{f"{k}{i}": x for i, g in enumerate(groups.values()) for k, x in zip("PUNIC", g[1:])})
         listed[name] = [(mid + org).tolist(), sum(len(g[4]) for g in groups.values()), len(groups), len(rows)]
     (out / "blocks.json").write_text(json.dumps(listed))
 
@@ -504,18 +560,24 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--set", nargs="*", default=[], help="name=value of " + ", ".join(SET))
     a.add_argument("--navmesh", type=Path, help="a built places plugin that holds these places (else the main tree's)")
     a.add_argument("--only", help="only these squares, by name (2_-3,...): a quick trial, never with --write")
-    a.add_argument("--mend", type=Path, help="leaks.json of the hole check: these pieces' materials are left whole and cut half as far")
+    a.add_argument("--mend", type=Path, help="leaks.json of the hole check: these pieces' materials are left whole and cut half as far "
+                                                 "(else those of the last cut that was written, LEAKS)")
     a.add_argument("--jobs", type=int, default=2, help="2 is 6 GB while the rays are cast")
     q = a.parse_args(argv)
     if q.only and q.write:
         a.error("--write takes the whole place")
     places = q.places.split(",")
+    last = LEAKS / f"{places[0]}.json"
+    q.mend = q.mend or (last if last.is_file() else None)
     got, org = make(places, SET | {k: float(v) for k, _, v in (s.partition("=") for s in q.set)}, q.jobs, q.navmesh,
                     set(q.only.split(",")) if q.only else None, json.loads(q.mend.read_text()) if q.mend else None)
     if q.out:
         leave(got, org, q.out)
     if q.write:
         write(places, got, org, q.jobs)
+        if q.mend and q.mend != last:
+            last.parent.mkdir(parents=True, exist_ok=True)
+            last.write_bytes(q.mend.read_bytes())
     return 0
 
 

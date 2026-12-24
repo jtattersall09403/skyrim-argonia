@@ -38,7 +38,7 @@ def _text(t) -> bytes:
     return struct.pack("<I", len(b)) + b
 
 
-def split(P, U, N, I):
+def split(P, U, N, I, C=None):
     """A shape in pieces the format can hold: at most 65,535 corners and triangles each."""
     a = 0
     while a < len(I):
@@ -46,17 +46,18 @@ def split(P, U, N, I):
         while len(np.unique(I[a:b])) > 65535:
             b = a + (b - a) // 2
         v, t = np.unique(I[a:b], return_inverse=True)
-        yield P[v], U[v], N[v], t.reshape(-1, 3)
+        yield P[v], U[v], N[v], t.reshape(-1, 3), None if C is None else C[v]
         a = b
 
 
 def _model(q: dict) -> bytes:
-    """q: path, name, far, groups [(donor nif, donor shape, P metres, UV, N, I)]"""
+    """q: path, name, far, groups [(donor nif, donor shape, P metres, UV, N, I[, the corners' colours])]"""
     parts = []
-    for donor, at, P, U, N, I in q["groups"]:
-        for p, u, n, i in split(P, U, N, I):
-            parts.append(_text(donor) + struct.pack("<III", at, len(p), len(i)) + (p * UNITS).astype("<f4").tobytes()
-                         + u.astype("<f4").tobytes() + n.astype("<f4").tobytes() + i.astype("<u2").tobytes())
+    for donor, at, *shape in q["groups"]:
+        for p, u, n, i, c in split(*shape):
+            parts.append(_text(donor) + struct.pack("<IIII", at, len(p), len(i), c is not None) + (p * UNITS).astype("<f4").tobytes()
+                         + u.astype("<f4").tobytes() + n.astype("<f4").tobytes() + i.astype("<u2").tobytes()
+                         + (b"" if c is None else c.astype("<f4").tobytes()))
     return _text(q["path"]) + _text(q["name"]) + struct.pack("<II", bool(q.get("far")), len(parts)) + b"".join(parts)
 
 

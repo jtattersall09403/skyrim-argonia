@@ -61,3 +61,19 @@ def test_the_built_checks_read_what_stands_there_never_the_block_that_draws_it(t
         r["fk"] = f"fk{i}"
     m = C.mine({"plan": {"refs": rows}, "dump": {"refs": [dict(r) for r in rows], "actors": [], "npcs": []}})
     assert [r["id"] for r in m["rows"].values()] == ["p.0", "p.1", "p.2"] and len(m["refs"]) == 3
+
+
+def test_a_light_kits_pieces_are_joined_as_they_are_made():
+    """Tsonac and Thorn carry their shade in the corners' colours; cutting them opened holes and lost it (2026-12-24)."""
+    import numpy as np
+
+    from tools.kits.economy import blocks as E
+    P, U = np.array([[0., 0, 0], [1, 0, 0], [0, 1, 0]]), np.zeros((3, 2), "f4")
+    N, tri, C = np.tile([0., 0, 1], (3, 1)), np.array([[0, 1, 2]], "i4"), np.full((3, 4), .5, "f4")
+    memo = {"a": [(("wall.dds", "x"), "a.nif|0", P, U, N, tri, C)],
+            "b": [(("wall.dds", "x"), "b.nif|0", P, U, N, tri, C * .5), (("wall.dds", "lit"), "b.nif|1", P, U, N, tri, C)]}
+    got = E.whole([("a", np.zeros(3), np.eye(3)), ("b", np.array([5., 0, 0]), np.eye(3) * 2)], np.zeros(3), memo)
+    assert set(got) == {("wall.dds", "x"), ("wall.dds", "lit")}          # one picture in two looks stays two shapes
+    donor, p, u, n, i, c = got["wall.dds", "x"]
+    assert donor == "a.nif|0" and i.tolist() == [[0, 1, 2], [3, 4, 5]] and p[4].tolist() == [7, 0, 0]
+    assert np.allclose(np.linalg.norm(n, axis=1), 1) and c[:, 0].tolist() == [.5] * 3 + [.25] * 3

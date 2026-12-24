@@ -382,6 +382,10 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
       streets drawn from them land in one landing, never the pieces first. Each written cut leaves its
       `leaks.json` for the next one, which starts from it without `--mend`; only the squares that changed are looked at again.
 
+A light kit (its shade in its models' corners) is right-sized as made, so nothing of it is cut and a to e are one command of
+seconds, `python -m tools.kits.economy.blocks <place> --write`, run after every hand-over and after the windows' glow, and
+landed with it.
+
 A light kit places its own street lights, one row each in `fires.json`: `kit_fires` lays them and gives them the night,
 so `kit_lights --outside --write` is not run for it. Its windows still take their night glow
 (`kit_lights <place> --windows --window <the kit's glass> --write`).

@@ -2,8 +2,8 @@
 // A built block of a kit as one drawn model, and each of its pieces as its collision alone. Link with nifly.
 // Driven by nifs.py; every file is read back before it counts.
 //   join  < stream: u32 models; each: text path, text name, u32 far, u32 groups; each group: text donor nif, u32 shape of
-//          the donor whose shader, textures and alpha it takes, u32 vertices, u32 triangles, float3 positions, float2 UVs,
-//          float3 normals, u16x3 triangles. Game units, the model's own frame.
+//          the donor whose shader, textures and alpha it takes, u32 vertices, u32 triangles, u32 whether its corners carry colours,
+//          float3 positions, float2 UVs, float3 normals, u16x3 triangles, float4 colours. Game units, its own frame.
 //   floor < stream: u32 models; each: text nif (changed in place), u32 material, u32 hulls; each hull: u32 corners, u32
 //          planes, float4 corners, float4 planes (outward, Havok metres). The model must have no collision yet.
 //   solid < stream: u32 models; each: text source nif, text path.
@@ -38,15 +38,15 @@ static void join() {
 	auto root = make_unique<BSFadeNode>(); root->name.get() = name; f.GetHeader().ReplaceBlock(0, move(root));
 	map<string, unique_ptr<NifFile>> donors; bool night = false;
 	for (unsigned g = 0; g < groups; g++) {
-		string from = text(); unsigned at = num(), nv = num(), nt = num();
+		string from = text(); unsigned at = num(), nv = num(), nt = num(), shaded = num();
 		if (!nv || nv > 65535 || !nt || nt > 65535) throw runtime_error("shape size in "+name);
-		auto pos = many<Vector3>(nv); auto uv = many<Vector2>(nv); auto nor = many<Vector3>(nv); auto tri = many<Triangle>(nt);
+		auto pos = many<Vector3>(nv); auto uv = many<Vector2>(nv); auto nor = many<Vector3>(nv); auto tri = many<Triangle>(nt); auto col = many<Color4>(shaded ? nv : 0);
 		auto& d = donors[from]; if (!d) { d = make_unique<NifFile>(); if (d->Load(filesystem::path(from))) throw runtime_error("load "+from); }
 		auto shapes = d->GetShapes(); if (at >= shapes.size()) throw runtime_error("no shape in "+from);
 		auto* s = dynamic_cast<BSTriShape*>(f.CloneShape(shapes[at], "part"+to_string(g), d.get())); if (!s) throw runtime_error("clone from "+from);
 		s->SetTransformToParent(MatTransform()); s->Create(f.GetHeader().GetVersion(), &pos, &tri, &uv, &nor); f.CalcTangentsForShape(s);
 		auto* sh = dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s)); if (!sh) throw runtime_error("shader from "+from);
-		sh->SetVertexColors(false); if (far) sh->shaderFlags1 = 0x80400300u;   // as Skyrim's own *_lod_*.nif
+		sh->SetVertexColors(shaded); if (shaded) f.SetColorsForShape(s, col); if (far) sh->shaderFlags1 = 0x80400300u;   // as Skyrim's own *_lod_*.nif
 		night |= bool(sh->shaderFlags1 & SLSF1_EXTERNAL_EMITTANCE);
 		want += nt;
 	}
