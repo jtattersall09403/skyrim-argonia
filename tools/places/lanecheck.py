@@ -45,7 +45,7 @@ QUIET = re.compile(r"(^|/)(edits|agent-edits)/|timelog.*\.jsonl$|walk-faults\.js
 # which rules a changed file reaches (the first match); a file matched by none reaches every rule
 REACH = (
     (re.compile(rf"^{PROGRAMME}$"), {"serves", "cast"}),
-    (re.compile(rf"^{STOCK}$|^stock_owed\.jsonl$"), {"stock"}),
+    (re.compile(rf"^{STOCK}$|^(stock|useful|spread)_owed\.jsonl$"), {"stock"}),
     (re.compile(r"^spaces/[^/]+/space\.json$"), {"doors", "glaze", "serves", "cast"}),
     (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors", "blocks", "kits", "stock"}),
     (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast", "serves", "kits", "stock"}),
