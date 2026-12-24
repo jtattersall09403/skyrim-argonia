@@ -30,6 +30,26 @@ def of(place: str, room: str) -> list:
 LOCKS = ("chest", "strongbox", "box", "locker", "cupboard", "wardrobe")     # what is worth a lock: no barrel, no night table, no drawers
 
 
+DEAR = 250            # worth more than this, a thing is behind a lock and never out on a counter (scale.json, T2)
+
+
+def sold(place: str, name: str) -> list:
+    """What the room's own seller sells, from his list in the place's stock source: what stands on his counter is what he has. Only
+    what a shop leaves out: no enchanted thing and none worth more than DEAR."""
+    from tools.places import serves
+    stock = serves.ROOT / "newworld/sources/stock"
+    f, folk = stock / f"places/{place}.json", serves.PLACES / place / "people.jsonl"
+    if not f.exists() or not folk.exists():
+        return []
+    trade = [g for g in of(place, name) if g["kind"].startswith("trader-") or g["kind"] == "fence"]
+    named = {g["person"] for g in trade if g.get("person")}
+    who = {p["id"] for p in map(json.loads, filter(str.strip, folk.read_text().splitlines()))
+           if p["name"] in named or ((p.get("home") == name if trade and not named else False) or (p.get("work") or {}).get("space") == name) and any(s["kind"].startswith("trader-") for s in p.get("services") or [])}
+    known = {i["id"]: i for i in json.loads((stock / "items.json").read_text())["items"]}
+    got = [i["item"] for t in json.loads(f.read_text()).get("traders") or [] if t["person"] in who for i in t["items"]]
+    return [b for b in dict.fromkeys(got) if (k := known.get(b)) and not k["enchanted"] and not k["never"] and (k["value"] or 0) <= DEAR]
+
+
 def is_chest(row: dict) -> bool:
     return row.get("role") == "container" and any(w in str(row.get("piece")).replace("chest of drawers", "") for w in LOCKS)
 

@@ -512,6 +512,13 @@ def asked_for(rows: list) -> tuple[dict, list]:
     return roles, odd
 
 
+def _has_shape(base: str) -> bool:
+    try:
+        return size(base) is not None
+    except Exception:  # noqa: BLE001 - an item nobody has a model of is sold and not shown
+        return False
+
+
 def told(words: str, story: dict, roles: dict) -> tuple[list, list]:
     """What a builder's own words for a goods row speak of: ([each thing's roles and held bases there are here], [the words
     of things nobody holds loose]). `goods: tools, why: harness laid open, an awl` is an awl before it is any tool."""
@@ -547,6 +554,9 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
             for n, of in enumerate(things_):
                 given[f"{r['id']} told {n + 1}"] = roles[f"{r['id']} told {n + 1}"] = [b for q in of for b in ([q] if ":" in q else roles[q] if isinstance(roles[q], list) else [roles[q]])]
                 his.setdefault(r["id"], []).append(f"{r['id']} told {n + 1}")
+            if r.get("goods") == "for sale" and furnish.get("sold"):       # the counter shows what its seller sells, before any goods of his trade
+                given[f"{r['id']} sold"] = roles[f"{r['id']} sold"] = list(furnish["sold"])
+                his.setdefault(r["id"], []).insert(0, f"{r['id']} sold")
             if none:
                 odd.append(f"{r['id']}: no held piece for {', '.join(none)}: make it or say another thing")
     for r in furnish["things"]:       # a list of two great jars sets out no stall: smaller ones of their sort stand between
@@ -744,7 +754,8 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     roles = {**json.loads((HERE / "goods.json").read_text())["roles"], **roles}
     named, lost = asked_for(rows)
     roles.update(named)
-    lay, built, odd = goods(dict(furnish, things=rows), laid, roles)
+    sold = [b for b in gives.sold(place, room) if _has_shape(b)]
+    lay, built, odd = goods(dict(furnish, things=rows, sold=sold), laid, roles)
     odd += [*lost, *ungiven]
     for at, book in books.items():
         roles["the book this room gives"] = book

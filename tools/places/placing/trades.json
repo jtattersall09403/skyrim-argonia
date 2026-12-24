@@ -305,7 +305,6 @@
      "Skyrim.esm:0ED030",
      "Skyrim.esm:01ACF2",
      "Skyrim.esm:01B267",
-     "Skyrim.esm:01B00A",
      "Skyrim.esm:0ED03A",
      "Journey to Baan Malur.esp:2E4CD2",
      "Valenwood.esp:0CD4BC"
@@ -358,7 +357,6 @@
      "Skyrim.esm:0ED030",
      "Skyrim.esm:01ACF2",
      "Skyrim.esm:01B267",
-     "Skyrim.esm:01B00A",
      "Skyrim.esm:0ED03A",
      "Journey to Baan Malur.esp:2E4CD2",
      "Valenwood.esp:0CD4BC",
@@ -622,7 +620,6 @@
      "Skyrim.esm:0ED030",
      "Skyrim.esm:01ACF2",
      "Skyrim.esm:01B267",
-     "Skyrim.esm:01B00A",
      "Skyrim.esm:0ED03A",
      "Journey to Baan Malur.esp:2E4CD2",
      "Valenwood.esp:0CD4BC"
@@ -719,8 +716,7 @@
     ],
     "trade tools": [
      "Journey to Baan Malur.esp:04EF1F",
-     "Skyrim.esm:05CAE1",
-     "Skyrim.esm:1019D4"
+     "Skyrim.esm:05CAE1"
     ],
     "trade stock": [
      "HearthFires.esm:00306C",
@@ -745,9 +741,7 @@
      "King of the Murkmire.esp:0F7AE7",
      "King of the Murkmire.esp:0A3267",
      "King of the Murkmire.esp:0F7AE8",
-     "Journey to Baan Malur.esp:1F1B51",
-     "Dawnguard.esm:00A2A7",
-     "Skyrim.esm:0F6910"
+     "Journey to Baan Malur.esp:1F1B51"
     ],
     "trade shelf goods": [
      "King of the Murkmire.esp:0A3267",
@@ -801,14 +795,12 @@
    },
    "cast": {
     "trade goods": [
-     "Skyrim.esm:0AD4AD",
      "Skyrim.esm:0DB5D2",
      "Skyrim.esm:0800E4",
      "King of the Murkmire.esp:000964"
     ],
     "trade tools": [
      "Skyrim.esm:104B40",
-     "Here There Be Monsters.esp:0043A7",
      "Skyrim.esm:0800E4",
      "Skyrim.esm:0DB5D2"
     ],
@@ -818,7 +810,6 @@
      "ware:DeepBasket"
     ],
     "trade shelf goods": [
-     "Skyrim.esm:0AD4AD",
      "Skyrim.esm:0DB5D2",
      "Skyrim.esm:0800E4",
      "King of the Murkmire.esp:000964"
@@ -889,8 +880,7 @@
    "cast": {
     "trade goods": [
      "ArgonianLakeHouse.esl:000008",
-     "King of the Murkmire.esp:098ECC",
-     "BosmerHeaddresses.esp:000D6B"
+     "King of the Murkmire.esp:098ECC"
     ],
     "trade stock": [
      "ware:DeepBasket",
@@ -898,8 +888,7 @@
     ],
     "trade shelf goods": [
      "ArgonianLakeHouse.esl:000008",
-     "King of the Murkmire.esp:098ECC",
-     "BosmerHeaddresses.esp:000D6B"
+     "King of the Murkmire.esp:098ECC"
     ]
    }
   },
@@ -913,12 +902,10 @@
    "cast": {
     "trade goods": [
      "Skyrim.esm:0A271E",
-     "Skyrim.esm:0A271A",
      "Skyrim.esm:01ACF2"
     ],
     "trade shelf goods": [
      "Skyrim.esm:0A271E",
-     "Skyrim.esm:0A271A",
      "Skyrim.esm:01ACF2"
     ],
     "trade stock": [
