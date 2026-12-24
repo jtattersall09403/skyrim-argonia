@@ -933,16 +933,39 @@ def _door_in(sc) -> dict | None:
     return ds[0] if ds else None
 
 
+def _as_its_maker_set_it(sc) -> set[str]:
+    """The room's own rows that stand as the source cell has them: the same base, place, turn and size (a chest given
+    only a name, a lock or a reason of ours)."""
+    src, of = getattr(sc, "maker_src", None), (getattr(sc, "info", None) or {}).get("copy_of")
+    own = {r.get("src") or r["id"]: r for r in (sc.files["spaces"].get(sc.space) or {}).get("refs") or []
+           if r.get("pos") and not r.get("removed") and not r.get("added")}
+    if not (src and of and own):
+        return set()
+    out = set()
+    with open(Path(src) / "spaces" / of.split("/", 1)[-1] / "refs.jsonl") as f:
+        for line in f:
+            m = json.loads(line)
+            r = own.get(m["id"])
+            if r and r.get("base") == m.get("base") and abs((r.get("scale") or 1) - (m.get("scale") or 1)) < 1e-3 \
+                    and all(abs(a - b) < 0.01 for k in ("pos", "rot") for a, b in zip(r.get(k) or [0, 0, 0], m.get(k) or [0, 0, 0])):
+                out.add(r["id"])
+    return out
+
+
 def hand_made(sc, also: set | None = None) -> set[str]:
     """The ids a hand placed, moved or swapped in the space: rows with a reason or a tier (added), a room's own
     overrides of its source copy (a moved source piece), and the ids a look session touched (`also`); a piece swapped
-    back to the source's own base is the source's arrangement again, not the hand's."""
+    back to the source's own base is the source's arrangement again, not the hand's, and so is a piece given only a
+    name or a lock where its maker set it."""
+    made = _as_its_maker_set_it(sc) if sc.space != "exterior" else set()
+
     def back(r):   # swapped and swapped back to the source's own piece: the source's arrangement again
         return r.get("swapped_from") and r.get("swapped_from") == r.get("base")
     ids = {r["id"] for r in sc.refs.values() if (r.get("why") or r.get("tier") or ".LOOK" in r["id"]) and not back(r)}
     if sc.space != "exterior":
         ids |= {r["id"] for r in (sc.files["spaces"].get(sc.space) or {}).get("refs") or []
                 if r.get("pos") and not r.get("removed") and not back(r)}
+    ids -= made
     return ids | ({i for i in (also or set()) if not back(sc.refs.get(i) or {})})
 
 

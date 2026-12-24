@@ -328,13 +328,6 @@
    "why": "the looter's pick beside his pack"
   },
   {
-   "id": "Nyhus.esp:0DE083",
-   "space": "NyhusAyleidRuin",
-   "item": "Skyrim.esm:03EAE3",
-   "count": 1,
-   "why": "a healing potion that lies in the hall where the source has it"
-  },
-  {
    "id": "nenria.TOPSTONE",
    "space": "exterior",
    "item": "ccBGSSSE037-Curios.esl:000800",

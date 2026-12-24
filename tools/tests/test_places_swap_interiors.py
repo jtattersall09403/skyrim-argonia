@@ -103,6 +103,20 @@ def test_a_piece_swapped_back_to_its_source_base_is_the_sources_again():
     assert interiors.hand_made(sc, {"S:1", "S:2"}) == {"S:2"}
 
 
+def test_a_piece_given_only_a_name_stands_as_its_maker_set_it(tmp_path):
+    import json
+    from types import SimpleNamespace
+    room = tmp_path / "spaces" / "Crypt"
+    room.mkdir(parents=True)
+    made = {"id": "S:1", "base": "Coffin", "pos": [1, 2, 3], "rot": [0, 0, 0], "scale": 1}
+    (room / "refs.jsonl").write_text("".join(json.dumps({**made, "id": i}) + "\n" for i in ("S:1", "S:2")))
+    named = {**made, "src": "S:1", "name": "Ayleid Reliquary", "why": "the boss chest"}
+    moved = {**made, "id": "S:2", "src": "S:2", "pos": [9, 2, 3], "why": "moved"}
+    sc = SimpleNamespace(space="Crypt", refs={r["id"]: r for r in (named, moved)}, maker_src=tmp_path,
+                         info={"copy_of": "src/Crypt"}, files={"spaces": {"Crypt": {"refs": [named, moved]}}})
+    assert interiors.hand_made(sc) == {"S:2"}
+
+
 def test_alike_flags_a_copied_room_and_passes_a_refurnished_one():
     def room(dx, bases):
         door = piece("d", "Door", "door", 0, 0)
