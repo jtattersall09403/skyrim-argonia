@@ -1835,6 +1835,11 @@
 {"place_id":"tsonac","give_seq":21,"seq":0,"by":"person","person_id":"tsonac.K46QHX3HH2KB3P46H91BPPM0BA","status":"delivered","why":"Tee-Zahkul (resident) gives it (people.jsonl services)"}
 {"place_id":"tsonac","give_seq":22,"seq":0,"by":"person","person_id":"tsonac.43FFC932HENKVMTST38GER96P0","status":"delivered","why":"Bol-Teeth (resident) gives it (people.jsonl services)"}
 {"place_id":"tsonac","give_seq":23,"seq":0,"by":"person","person_id":"tsonac.GNB2AD1RETYEFKRBXD73J884PF","status":"delivered","why":"Seetha-Lu (resident) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":24,"seq":0,"by":"person","person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","status":"delivered","why":"Nindu-Sei (resident) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":25,"seq":0,"by":"person","person_id":"tsonac.GAXWR5V0RK6F8FCNSMS3S3J4F3","status":"delivered","why":"Zeem-Kolai (guard) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":26,"seq":0,"by":"person","person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","status":"delivered","why":"Rexu (resident) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":27,"seq":0,"by":"person","person_id":"tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ","status":"delivered","why":"Ajum-Wei (resident) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":28,"seq":0,"by":"person","person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","status":"delivered","why":"Iskeel-Va (resident) gives it (people.jsonl services)"}
 {"place_id":"tydeos","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Archery, taught on the ledge by an uncle who shoots with his eyes shut at a pebble dropped by the pupil)"}
 {"place_id":"tydeos","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: two young hunters in the second hut, who buy hides and meat and sell arrows, bows and bone)"}
 {"place_id":"tydeos","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: a tanning rack at the far end of the ledge)"}

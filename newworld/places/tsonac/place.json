@@ -312,6 +312,26 @@
     {
      "kind": "trader-innkeeper",
      "by": "Seetha-Lu: the cook of Cook Row, who sells hot food at the row's hearths and in the market at noon"
+    },
+    {
+     "kind": "trader-clothier",
+     "by": "Nindu-Sei: a weaver, an elder's partner, who sells the tunics, reed clothes and hats she weaves at the west Elder's House"
+    },
+    {
+     "kind": "trainer",
+     "by": "Zeem-Kolai: Expert Block trainer, the captain of the elders' watch"
+    },
+    {
+     "kind": "fence",
+     "by": "Rexu: a stone porter who buys what others will not, by his bunk at the Quarry Bunks in the evening"
+    },
+    {
+     "kind": "trainer",
+     "by": "Ajum-Wei: Journeyman Archery trainer, the leader of the hunters"
+    },
+    {
+     "kind": "trader-jeweller",
+     "by": "Iskeel-Va: the polisher of amulets, who sells the carvers' finest pieces and polished stones at her bench in the Carvers' Yard"
     }
    ],
    "structures": [
