@@ -1,0 +1,69 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "The Eye",
+  "journal": "I'm at the last door in Teku-Sul Spire, and the Root is behind it. The roots of every Hist in the marsh meet there, with the Eye of Argonia set in the middle of them. The order wants me to use the Eye where it sits and never lift it. Once I put my hand on it, I'll have to make up my mind.",
+  "objectives": [
+   "Go to the Root and put your hand on the Eye of Argonia. (marker: The Eye of Argonia)"
+  ],
+  "plan": {
+   "going": "The Eye of Argonia is behind the last door. Used where it sits it heals every tree; lifted, it parts them, and some die.",
+   "next": "Go through the door and put a hand on the Eye.",
+   "ways": "the trees and the dreamers hang on which I do; there is no way to do neither once my hand is on it"
+  },
+  "answers": [
+   "I am a Ka-Deelith of the Toh-Reel-Ka, working for Never-Writes-Twice. I opened the Kings Gate under Teku-Sul Spire with the three seal-stones, killed Cuts-the-Old-Knot of the Unbound and then the hydra, and unlocked the last door. Beyond it is the Root, where the roots of all the Hist meet around the Eye of Argonia. It matters because a letter on Cuts-the-Old-Knot says people in the cellar of Fort Chalkmoth are fed Hist sap and dream what the trees see, and healing the trees would let the order look through all of them; lifting the Eye stops the dreams but kills some trees.",
+   "Go to the Root and put my hand on the Eye (marker: The Eye of Argonia). Orders: use it where it sits, never lift it, then bring the stones to Never-Writes-Twice in the Runners Room in the Xanmeer of Helstrom. The stones went into the gate and I do not have them now.",
+   "Use the Eye where it sits (heals the trees, per the letter gives the order its sight) or lift it (stops the dreams, kills some trees), against orders. I intend to use it.",
+   "I do not fully know what the order would do with the sight, how true the letter is, or what using the Eye does to the dreamers. I could find out by looking at the Root, reading my journal and the letter, or asking anyone there."
+  ],
+  "raw": "1. I am a Ka-Deelith of the Toh-Reel-Ka, working for Never-Writes-Twice. I opened the Kings Gate under Teku-Sul Spire with the three seal-stones, killed Cuts-the-Old-Knot of the Unbound and then the hydra, and unlocked the last door. Beyond it is the Root, where the roots of all the Hist meet around the Eye of Argonia. It matters because a letter on Cuts-the-Old-Knot says people in the cellar of Fort Chalkmoth are fed Hist sap and dream what the trees see, and healing the trees would let the order look through all of them; lifting the Eye stops the dreams but kills some trees. 2. Go to the Root and put my hand on the Eye (marker: The Eye of Argonia). Orders: use it where it sits, never lift it, then bring the stones to Never-Writes-Twice in the Runners Room in the Xanmeer of Helstrom. The stones went into the gate and I do not have them now. 3. Use the Eye where it sits (heals the trees, per the letter gives the order its sight) or lift it (stops the dreams, kills some trees), against orders. I intend to use it. 4. I do not fully know what the order would do with the sight, how true the letter is, or what using the Eye does to the dreamers. I could find out by looking at the Root, reading my journal and the letter, or asking anyone there."
+ },
+ {
+  "stage": 32,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Eye",
+  "journal": "I used the Eye of Argonia where it sits, and every tree in the marsh is healed. The order's dreamers can see through all of them again. The Kings' Gate has given back the three seal-stones, and Never-Writes-Twice wants them in her hands. She's in the Runners' Room of the Xanmeer in Helstrom. I go back up to Bell Station, by the boats to Lilmoth, Archon and Thorn, by the raft to Tsonac, and by the rootworm from there.",
+  "objectives": [
+   "Pick up the three seal-stones and bring them to Never-Writes-Twice. (marker: Seal-Stone of Blackrose, Never-Writes-Twice)"
+  ],
+  "plan": {
+   "going": "Every tree is healed, and the order's dreamers see again. The gate gave the stones back.",
+   "next": "Pick up the stones and take them to Never-Writes-Twice in Helstrom.",
+   "ways": "the way out is through the east halls, where two of the Unbound are waiting: fight them, shoot them down the hall, or go round by the side rooms"
+  },
+  "answers": [
+   "I work for Never-Writes-Twice of the Toh-Reel-Ka. I used the Eye of Argonia where it sits: every Hist is healed, but the dreamers in Fort Chalkmoth can see through all of them again, so the Xeech-Leel, who rule the province, will know what happens in Black Marsh. The light also reached people with too much sap in their blood. The gate gave back the three seal-stones.",
+   "Pick up the three seal-stones beside the plinth and take them to Never-Writes-Twice in the Runners Room of the Xanmeer in Helstrom.",
+   "Take the stones, then travel back up to Bell Station, go by boat to Lilmoth, Archon and Thorn, by raft to Tsonac, then by rootworm to Helstrom, or just travel to the marker. I see no other choice offered now; the Eye decision is made.",
+   "The journal does not say what happened to the dreamers or others with too much sap beyond them talking, and it is not explicit that the Xeech-Leel are the order itself or something above it. I could ask Never-Writes-Twice when I see her."
+  ],
+  "raw": "1. I work for Never-Writes-Twice of the Toh-Reel-Ka. I used the Eye of Argonia where it sits: every Hist is healed, but the dreamers in Fort Chalkmoth can see through all of them again, so the Xeech-Leel, who rule the province, will know what happens in Black Marsh. The light also reached people with too much sap in their blood. The gate gave back the three seal-stones. 2. Pick up the three seal-stones beside the plinth and take them to Never-Writes-Twice in the Runners Room of the Xanmeer in Helstrom. 3. Take the stones, then travel back up to Bell Station, go by boat to Lilmoth, Archon and Thorn, by raft to Tsonac, then by rootworm to Helstrom, or just travel to the marker. I see no other choice offered now; the Eye decision is made. 4. The journal does not say what happened to the dreamers or others with too much sap beyond them talking, and it is not explicit that the Xeech-Leel are the order itself or something above it. I could ask Never-Writes-Twice when I see her."
+ },
+ {
+  "stage": 90,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "The Eye",
+  "journal": "I gave the three seal-stones back to Never-Writes-Twice. She made me a Toh-Nassa, a Leader of the Secret, and there is no higher rank in the Toh-Reel-Ka. The keep of Fort Chalkmoth is my house now. The dreamers are still in the cellar underneath it.",
+  "objectives": [],
+  "plan": {
+   "going": "The trees are healed, I lead the Toh-Reel-Ka, and the keep of Fort Chalkmoth is mine.",
+   "next": "nothing more in this quest",
+   "ways": "none",
+   "terms": [
+    "Toh-Nassa: the highest rank of the Toh-Reel-Ka, Leader of the Secret"
+   ]
+  },
+  "answers": [
+   "The quest The Eye is complete. I used the Eye where it sits, so every Hist is healed and the dreamers can see through them again. I gave the three seal-stones to Never-Writes-Twice; the divers will shut the Kings Gate for good. I am now a Toh-Nassa, the highest rank of the Toh-Reel-Ka, and Fort Chalkmoth is my house, with the dreamers still in its cellar.",
+   "Nothing is required; there is no open objective.",
+   "I can collect the free lesson Never-Writes-Twice and Nesh-Deeka each offered, or go to Fort Chalkmoth and see the dreamers; no new choice about them has been offered.",
+   "The game said I am now 4 of Toh-Reel-Ka, though I was already the fourth rank as Ka-Deelith; perhaps it counts from zero, but I do not know. I also do not know what happens to the dreamers. I could ask Never-Writes-Twice or visit the cellar."
+  ],
+  "raw": "1. The quest The Eye is complete. I used the Eye where it sits, so every Hist is healed and the dreamers can see through them again. I gave the three seal-stones to Never-Writes-Twice; the divers will shut the Kings Gate for good. I am now a Toh-Nassa, the highest rank of the Toh-Reel-Ka, and Fort Chalkmoth is my house, with the dreamers still in its cellar. 2. Nothing is required; there is no open objective. 3. I can collect the free lesson Never-Writes-Twice and Nesh-Deeka each offered, or go to Fort Chalkmoth and see the dreamers; no new choice about them has been offered. 4. The game said I am now 4 of Toh-Reel-Ka, though I was already the fourth rank as Ka-Deelith; perhaps it counts from zero, but I do not know. I also do not know what happens to the dreamers. I could ask Never-Writes-Twice or visit the cellar."
+ }
+]

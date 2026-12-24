@@ -1,0 +1,57 @@
+{
+ "quest": "quest.main.mn18",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn18.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": "past",
+ "choose": null,
+ "know": "/home/ubuntu/.argonia/scratch/mq-c/know18b.md",
+ "created": "20261224T145924Z",
+ "stages": [
+  0,
+  6,
+  10,
+  15,
+  20,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn17.yaml",
+   "ending": 91
+  }
+ ],
+ "milestones": 4,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am a Ka-Deelith of the Toh-Reel-Ka, working for Never-Writes-Twice. I have the three seal-stones and stand before the Kings Gate at the bottom of Teku-Sul Spire. Her orders: open the gate, use the Eye of Argonia where it sits without lifting it, and bring the stones back to her. I killed Cuts-the-Old-Knot of the Unbound here; her letter claims people in the cellar of Fort Chalkmoth are fed Hist sap and dream what the trees see, healing the trees gives the order all of them to look through, and lifting the Eye ends the dreams but kills some trees. 2. Put the three seal-stones in the three sockets of the gate, here at Teku-Sul Halls. 3. The only way shown is setting the stones in the sockets; something alive is behind the gate. The bigger choice comes later at the Eye: use it in place as ordered, or lift it as the letter suggests would stop the dreaming. The ghost of Sul-Xeeth has appeared by the gate, so I might be able to talk to them. 4. I do not fully know who Sul-Xeeth is, what exactly the Eye of Argonia does, or what the beast is (MN13 only said it was there before the kings). I could find out by talking to the ghost, reading, and checking my journal.",
+  "look",
+  "go marker 1",
+  "talk Ghost of Sul-Xeeth",
+  "say 1",
+  "use Sockets of the Kings' Gate",
+  "answer 1. I serve Never-Writes-Twice as a Ka-Deelith of the Toh-Reel-Ka. I set the three seal-stones and the Kings Gate is now open. She wants the Eye of Argonia used where it sits, never lifted, and the stones brought back to her. The ghost of Sul-Xeeth says the beast behind the gate is a hydra that is still alive. 2. Go through the open Kings Gate, here in Teku-Sul Halls. 3. Beyond it I can fight the hydra, which goes under three times and leaves hunting heads behind, or keep to the ledge above the water that runs to the last door, since it cannot climb. The last door is locked and the key hangs round one of its necks, so I may have to get the key from it. Its bite and breath are venom, so I keep a cure ready. 4. I still do not know exactly who Sul-Xeeth was (she says she went in to look at it when all the people came) or what the Eye does beyond what the letter claims. Talking further and reading what I find should tell me.",
+  "use Kings' Gate",
+  "answer 1. I am on Never-Writes-Twice errand to the Eye, past the Kings Gate. A venomous hydra, the Guardian of the Root, lies in a black pool in this hall. 2. Get past the Guardian to the Door to the Root at the far end of the hall. 3. Stick to the ledge above the water (it cannot climb), or fight it. The door is locked: the ghost says the key hangs round one of its necks, though there are Lockpicks here so picking may also work. There is a Kings Chest to check too. 4. I do not know what the Root is exactly, or what is in the Kings Chest. I can find out by going on and looking.",
+  "take Lockpicks",
+  "use Door to the Root",
+  "pick Door to the Root win",
+  "use Door to the Root",
+  "answer 1. I serve Never-Writes-Twice. I picked the far door, the hydra sank with the draining water and the quest The Guardian is complete. I am now at The Root, on the way to the Eye. 2. Presumably go on into the Root to the Eye of Argonia, use it where it sits without lifting it, and take the seal-stones back to her in the Runners Room of Helstrom Xanmeer. The journal has not yet given a new objective. 3. At the Eye I expect the choice between using it in place as ordered or lifting it as the dead womans letter suggests. 4. I do not know what the Root really is, or what the Eye will do. Looking around and checking the journal should show me.",
+  "answer Notes for whoever picks up. DONE: the quest The Guardian is complete. I set all three seal-stones in the Kings Gate, went through, stayed clear of the hydra (Guardian of the Root), picked the master lock on the Door to the Root, and the hydra sank when the water drained. I am now at The Root. The three stones left my pack when they went into the sockets: Never-Writes-Twice wants them back, so check whether they can be taken out again. I did not open the Kings Chest in the Guardian Hall. STILL TO DO as far as I know (no new objective shown yet): find the Eye of Argonia, use it where it sits without lifting it, and report to Never-Writes-Twice in the Runners Room of Helstrom Xanmeer. I am a Ka-Deelith of the Toh-Reel-Ka. KNOW: the ghost of Sul-Xeeth was waiting at the gate. The letter from Cuts-the-Old-Knot (whom I killed) says people in the cellar of Fort Chalkmoth are fed Hist sap and dream what the trees see, healing the trees gives the order all of them to look through, and lifting the Eye stops the dreams and kills some trees. I have not verified it. HAVE: Divers Necklace, healing potions, three poison cures, about 900 gold, 5 lockpicks picked up in the hall, rank pike and boots."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.0822638,
+ "minutes": 0.9,
+ "turns": 16,
+ "tokens": {
+  "input_tokens": 32,
+  "output_tokens": 3753,
+  "cache_read_input_tokens": 108818,
+  "cache_creation_input_tokens": 8447
+ }
+}

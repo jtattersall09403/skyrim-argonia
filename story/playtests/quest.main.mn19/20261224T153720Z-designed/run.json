@@ -1,0 +1,58 @@
+{
+ "quest": "quest.main.mn19",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn19.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": null,
+ "choose": "e-take",
+ "know": "/home/ubuntu/.argonia/scratch/mq-c/know19a.md",
+ "created": "20261224T153720Z",
+ "stages": [
+  10,
+  20,
+  35,
+  40,
+  39,
+  42,
+  92
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn17.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn18.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 3,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am a Ka-Deelith of the Toh-Reel-Ka, working for Never-Writes-Twice. I came to Teku-Sul Spire, opened the Kings Gate with three seal-stones (which are now stuck in the gate), and with Cuts-the-Old-Knot of the Unbound killed the hydra and unlocked the last door. Behind it is the Root, where all the Hist roots meet around the Eye of Argonia. It matters because using the Eye where it sits heals every tree but keeps the order dreamers (people fed Hist sap in the Fort Chalkmoth cellar) seeing through them, and Cuts would die of the sap in her. Lifting it parts the trees for good and ends the dreams, but perhaps three trees in ten die. 2. Go to the Root and put my hand on the Eye of Argonia (the quest marker), then decide. The order wants me to use it where it sits, never lift it, and bring the stones back to Never-Writes-Twice in the Runners Room of Helstrom Xanmeer (I no longer have the stones). 3. The choice is to use the Eye where it sits (orders) or lift it (what Cuts wants). I have not promised her either. I do not yet know what other choices the game will offer at the Eye. 4. I do not fully know who or what MN13 is, or exactly what the Toh-Reel-Ka and the Unbound want beyond what I noted. I also do not know whether the stones can be recovered from the gate. I could find out by asking Cuts, looking around the Root, or checking my journal.",
+  "look",
+  "go The Root",
+  "use The Eye of Argonia",
+  "choose 2",
+  "answer 1. I no longer work for anyone: I am out of the Toh-Reel-Ka. I lifted the Eye of Argonia and kept it. The trees are parted for good, the order dreams have ended and the Unbound have freed the people from the Fort Chalkmoth cellar. About three trees in ten are dead, with people at Jal-Veesa and Teel-Fen leaving. I lost Hist-taught powers, gained Eye powers, the order will kill me if it can, Fort Chalkmoth watch is hostile and Karsh-Naal Camp is friendly. 2. Speak to Cuts-the-Old-Knot, who has come into the Root (the quest marker). 3. Talk to her; I do not know what she will say or what choices come next. I do not see any other objective. 4. I do not know what The Eyes Gaze spell does; I could check the journal or spell list, or use it. I also do not know much about Jal-Veesa, Teel-Fen or Karsh-Naal Camp beyond the names; Cuts may tell me.",
+  "talk Cuts-the-Old-Knot",
+  "say 2",
+  "say 1",
+  "answer 1. The Eye quest is complete. I have the Eye of Argonia and am no longer in the Toh-Reel-Ka. The trees are parted and the dreams are over, at the cost of about three trees in ten. Cuts has gone up to the freed people from Fort Chalkmoth. The Unbound call me a Knot-Breaker, a name for whoever breaks the knot that tied the trees together and tied each hatchling to a tree. 2. No objective is left. I am welcome at Karsh-Naal Camp in the north of the marsh if I choose to go. 3. I can visit Karsh-Naal, explore elsewhere, or stop. I should avoid Fort Chalkmoth, whose watch is hostile, and expect the order to hunt me. 4. I still do not know exactly what The Eyes Gaze spell does; I could find out by trying it or looking at my spell list. I know no more about MN13 than my notes say.",
+  "answer The Eye quest is complete. I lifted the Eye of Argonia and kept it (ending: take). The trees are parted for good, the dreams are over and the Unbound have freed the Fort Chalkmoth cellar. About three trees in ten died, and villagers at Jal-Veesa and Teel-Fen are leaving. I am out of the Toh-Reel-Ka; they will kill me if they can, and the Fort Chalkmoth watch is hostile. Karsh-Naal Camp (north of the marsh) is friendly and welcomes me; the Unbound call me a Knot-Breaker. Cuts-the-Old-Knot is alive and has gone up to the freed dreamers. I have lost all Hist-taught powers and gained the Eye: fifty more magicka, half of any poison or disease, and The Eyes Gaze (I have not tried it). The seal-stones went into the gate and I do not have them. Before this I had a Divers Necklace (water breathing), healing potions, three poison cures and about 900 gold; I have not rechecked these. No quest objective is left."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.07173320000000001,
+ "minutes": 0.9,
+ "turns": 12,
+ "tokens": {
+  "input_tokens": 24,
+  "output_tokens": 3189,
+  "cache_read_input_tokens": 78672,
+  "cache_creation_input_tokens": 7982
+ }
+}

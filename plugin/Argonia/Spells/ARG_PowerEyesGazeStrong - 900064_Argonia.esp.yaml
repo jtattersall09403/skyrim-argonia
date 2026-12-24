@@ -1,0 +1,25 @@
+FormKey: 900064:Argonia.esp
+EditorID: ARG_PowerEyesGazeStrong
+Name:
+  TargetLanguage: English
+  Value: The Eye's Gaze
+MenuDisplayObject: 10A046:Skyrim.esm
+EquipmentType: 025BEE:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+- AreaEffectIgnoresLOS
+Type: Power
+ChargeTime: 0.5
+CastType: FireAndForget
+Effects:
+- BaseEffect: 0B62E5:Skyrim.esm
+  Data:
+    Area: 60
+    Duration: 15
+- BaseEffect: 0B8F52:Skyrim.esm
+  Data:
+    Magnitude: 150
+    Area: 60

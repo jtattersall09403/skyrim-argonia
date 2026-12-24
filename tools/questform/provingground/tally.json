@@ -1,10 +1,5 @@
 {
  "shapes": {
-  "ending.completed": {
-   "used_by": [
-    "MN19"
-   ]
-  },
   "ending.failed": {
    "used_by": [
     "MN01",
@@ -35,8 +30,7 @@
     "MN10",
     "MN13",
     "MN14",
-    "MN16",
-    "MN19"
+    "MN16"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -102,7 +96,8 @@
     "MN13",
     "MN14",
     "MN16",
-    "MN17"
+    "MN17",
+    "MN19"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -159,7 +154,7 @@
     "MN15",
     "MN16",
     "MN17",
-    "MN18"
+    "MN19"
    ]
   },
   "line.tells": {
@@ -273,7 +268,8 @@
     "MN05",
     "MN12",
     "MN13",
-    "MN15"
+    "MN15",
+    "MN19"
    ]
   },
   "ref.allies": {
@@ -348,6 +344,7 @@
   },
   "result.ending_scene": {
    "used_by": [
+    "MN18",
     "MN19"
    ]
   },
@@ -355,7 +352,8 @@
    "used_by": [
     "MN03",
     "MN04",
-    "MN14"
+    "MN14",
+    "MN19"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -372,10 +370,20 @@
     "MN14"
    ]
   },
+  "result.forget_spell": {
+   "used_by": [
+    "MN19"
+   ]
+  },
   "result.give_ally": {
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.give_ally:person@inside": {
+   "used_by": [
+    "MN19"
    ]
   },
   "result.give_gold": {
@@ -431,7 +439,9 @@
    ]
   },
   "result.join_faction": {
-   "used_by": [],
+   "used_by": [
+    "MN19"
+   ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
    ]
@@ -451,9 +461,16 @@
    ]
   },
   "result.leave_faction": {
-   "used_by": [],
+   "used_by": [
+    "MN19"
+   ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.lock_door:door@inside": {
+   "used_by": [
+    "MN19"
    ]
   },
   "result.make_enemy": {
@@ -467,8 +484,7 @@
   },
   "result.make_peace": {
    "used_by": [
-    "MN12",
-    "MN19"
+    "MN12"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -509,7 +525,8 @@
   },
   "result.raise_skill": {
    "used_by": [
-    "MN01"
+    "MN01",
+    "MN19"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -552,14 +569,15 @@
   },
   "result.set_stage": {
    "used_by": [
-    "MN01"
+    "MN01",
+    "MN18",
+    "MN19"
    ]
   },
   "result.show_message": {
    "used_by": [
     "MN03",
-    "MN14",
-    "MN18"
+    "MN14"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -577,11 +595,6 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
-  "result.switch_off:activator@inside": {
-   "used_by": [
-    "MN19"
-   ]
-  },
   "result.switch_off:creature@inside": {
    "used_by": [
     "MN15",
@@ -597,15 +610,14 @@
   "result.switch_off:person@inside": {
    "used_by": [
     "MN14",
-    "MN17"
+    "MN17",
+    "MN19"
    ]
   },
   "result.switch_off:person@outside": {
    "used_by": [
     "MN04",
-    "MN14",
-    "MN18",
-    "MN19"
+    "MN14"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -701,7 +713,7 @@
    "used_by": [
     "MN01",
     "MN05",
-    "MN18"
+    "MN19"
    ],
    "planned_by": [
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
@@ -739,7 +751,8 @@
   "start.game": {
    "used_by": [
     "MN01",
-    "MN17"
+    "MN17",
+    "MN18"
    ]
   },
   "start.line": {
@@ -765,7 +778,6 @@
     "MN14",
     "MN15",
     "MN16",
-    "MN18",
     "MN19"
    ]
   },
@@ -807,7 +819,9 @@
   "trigger.death:person@inside": {
    "used_by": [
     "MN14",
-    "MN17"
+    "MN17",
+    "MN18",
+    "MN19"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -816,8 +830,7 @@
   "trigger.death:person@outside": {
    "used_by": [
     "MN07",
-    "MN14",
-    "MN19"
+    "MN14"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -858,7 +871,8 @@
     "MN14",
     "MN15",
     "MN16",
-    "MN17"
+    "MN17",
+    "MN19"
    ]
   },
   "trigger.line:topic:person@outside": {
@@ -875,8 +889,12 @@
     "MN12",
     "MN13",
     "MN14",
-    "MN16",
-    "MN19"
+    "MN16"
+   ]
+  },
+  "trigger.open:door@inside": {
+   "used_by": [
+    "MN18"
    ]
   },
   "trigger.open:door@outside": {
@@ -886,7 +904,8 @@
   },
   "trigger.quest_stage": {
    "used_by": [
-    "MN17"
+    "MN17",
+    "MN18"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -946,6 +965,7 @@
   },
   "trigger.use:activator@inside": {
    "used_by": [
+    "MN18",
     "MN19"
    ],
    "planned_by": [
@@ -953,9 +973,7 @@
    ]
   },
   "trigger.use:activator@outside": {
-   "used_by": [
-    "MN18"
-   ],
+   "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines",
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
@@ -976,7 +994,8 @@
   "trigger.use:door@inside": {
    "used_by": [
     "MN12",
-    "MN17"
+    "MN17",
+    "MN18"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -985,8 +1004,7 @@
   "trigger.use:door@outside": {
    "used_by": [
     "MN12",
-    "MN14",
-    "MN18"
+    "MN14"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -1072,9 +1090,7 @@
    ]
   },
   "result.unlock_door:door@outside + trigger.use:door@outside": {
-   "used_by": [
-    "MN18"
-   ],
+   "used_by": [],
    "planned_by": [
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
    ]
@@ -1124,6 +1140,16 @@
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
    ]
   },
+  "trigger.death:creature@inside > trigger.death:creature@inside": {
+   "used_by": [
+    "MN18"
+   ]
+  },
+  "trigger.death:creature@inside > trigger.open:door@inside": {
+   "used_by": [
+    "MN18"
+   ]
+  },
   "trigger.death:creature@inside > trigger.take:thing@inside": {
    "used_by": [],
    "planned_by": [
@@ -1133,6 +1159,12 @@
   "trigger.death:person@inside > trigger.take:container@outside": {
    "used_by": [
     "MN14"
+   ]
+  },
+  "trigger.death:person@inside > trigger.use:activator@inside": {
+   "used_by": [
+    "MN18",
+    "MN19"
    ]
   },
   "trigger.death:person@outside > trigger.arrive:marker@outside": {
@@ -1320,6 +1352,11 @@
     "MN04"
    ]
   },
+  "trigger.quest_stage > trigger.death:person@inside": {
+   "used_by": [
+    "MN18"
+   ]
+  },
   "trigger.quest_stage > trigger.line:topic:person@inside": {
    "used_by": [
     "MN17"
@@ -1327,7 +1364,13 @@
   },
   "trigger.quest_stage > trigger.quest_stage": {
    "used_by": [
-    "MN17"
+    "MN17",
+    "MN18"
+   ]
+  },
+  "trigger.quest_stage > trigger.use:activator@inside": {
+   "used_by": [
+    "MN18"
    ]
   },
   "trigger.take:container@outside > trigger.line:topic:person@inside": {
@@ -1418,7 +1461,7 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
-  "trigger.use:activator@outside > trigger.use:door@outside": {
+  "trigger.use:activator@inside > trigger.use:door@inside": {
    "used_by": [
     "MN18"
    ]
@@ -1436,7 +1479,9 @@
    ]
   },
   "trigger.use:door@inside > trigger.death:creature@inside": {
-   "used_by": [],
+   "used_by": [
+    "MN18"
+   ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
    ]
@@ -1446,15 +1491,15 @@
     "MN17"
    ]
   },
+  "trigger.use:door@inside > trigger.open:door@inside": {
+   "used_by": [
+    "MN18"
+   ]
+  },
   "trigger.use:door@inside > trigger.take:thing@inside": {
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
-   ]
-  },
-  "trigger.use:door@outside > trigger.death:creature@inside": {
-   "used_by": [
-    "MN18"
    ]
   },
   "trigger.use:door@outside > trigger.death:person@inside": {

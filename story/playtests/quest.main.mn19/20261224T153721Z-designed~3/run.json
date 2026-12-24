@@ -1,0 +1,56 @@
+{
+ "quest": "quest.main.mn19",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn19.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": null,
+ "choose": "e-give",
+ "know": "/home/ubuntu/.argonia/scratch/mq-c/know19a.md",
+ "created": "20261224T153721Z",
+ "stages": [
+  10,
+  20,
+  37,
+  40,
+  52,
+  96
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn17.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn18.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 3,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I serve Never-Writes-Twice of the Toh-Reel-Ka (rank Ka-Deelith). I came to Teku-Sul Spire, opened the gate with the three seal-stones, killed the hydra with Cuts-the-Old-Knot and unlocked the last door. Behind it is the Root, where all the Hist roots meet around the Eye of Argonia. It matters because using the Eye heals every tree but keeps the order's dreaming captives (and, she says, kills Cuts), while lifting it parts the trees, ends the dreams, and perhaps kills three trees in ten. 2. Go to the Root and put my hand on the Eye, then decide. My orders are to use it where it sits and bring the seal-stones back to her in the Runners Room of the Helstrom Xanmeer (though the stones went into the gate). 3. Use the Eye in place (as ordered) or lift it (as Cuts wants). I have not promised her anything. There may be other options once I touch it, but I do not know yet. 4. I do not fully know what the Eye itself is or what exactly happens to the Root or the captives after each choice; I only have Cuts' account. I also do not know what happens about the stones. I could look at the Eye, read the options when I touch it, and talk to Cuts again.",
+  "look",
+  "go marker 1",
+  "use The Eye of Argonia",
+  "choose 3",
+  "answer 1. I no longer work for anyone: I am out of the Toh-Reel-Ka, having let Cuts-the-Old-Knot lift the Eye, which is now hers. The trees are parted, the dreams ended and the Unbound freed the captives at Fort Chalkmoth, but about three trees in ten died and people at places like Jal-Veesa and Teel-Fen are leaving. I have lost Hist-taught powers, the order will kill me if it can, the Chalkmoth watch is hostile and Karsh-Naal Camp friendly. 2. Speak to Cuts-the-Old-Knot, who is standing at the plinth in the Root. 3. Talk to her and see what topics she offers. The choice about the Eye is made; I see no other choice yet. 4. I do not know what Cuts will do with the Eye or what it can do, or know much about Jal-Veesa and Teel-Fen. Asking Cuts is the way to find out.",
+  "talk Cuts-the-Old-Knot",
+  "say 1",
+  "answer 1. The quest is complete. Cuts-the-Old-Knot has the Eye and has gone up to the people from the Fort Chalkmoth cellar. The trees are parted and about three in ten are dead. I am now a Knot-Breaker of the Unbound, no longer Toh-Reel-Ka, and the order will try to kill me. 2. Nothing is required. I am welcome at Karsh-Naal Camp in the north of the marsh, where the longhouse is mine. 3. I can go to Karsh-Naal, or call Cuts for help in a fight with the Call power. There is no open choice. 4. I do not know the details of how the Knot-Breaker storm and Root Ward work, or what Cuts will do with the Eye later. I could try the spells and ask her or the people at Karsh-Naal.",
+  "answer The Eye quest is complete. I let Cuts-the-Old-Knot lift the Eye of Argonia at the Root under Teku-Sul Spire; she has it and went up to the freed people from the Fort Chalkmoth cellar. The dreams are over, the trees are parted for good, and about three in ten died (the pools at Jal-Veesa and Teel-Fen went cold and people are leaving). I am out of the Toh-Reel-Ka, which will try to kill me, and the Chalkmoth watch is hostile. I am a Knot-Breaker of the Unbound. I have lost all Hist-taught powers. I gained the powers Call Cuts-the-Old-Knot and Send Cuts-the-Old-Knot Home, the spells Knot-Breaker's Storm and Root Ward, and the longhouse and its cellar at Karsh-Naal Camp in the north, where Hesseth and others are and the camp is friendly. Before this I also had a Diver's Necklace, healing potions, three poison cures and about 900 gold; the seal-stones stayed in the gate. No open objectives."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.06672389999999999,
+ "minutes": 0.9,
+ "turns": 11,
+ "tokens": {
+  "input_tokens": 22,
+  "output_tokens": 2879,
+  "cache_read_input_tokens": 69259,
+  "cache_creation_input_tokens": 7741
+ }
+}

@@ -430,6 +430,9 @@ Run until all pass, before anyone else reads the quest:
    Every gift a line speaks ("take this", "here is your", "I give you", an intent's "Does: gives") is a give in
    that topic's `grants` or in the stage it sets (`giveItem`, `giveGold`, a container or ownership give);
    `python3 -m tools.questform.gifts` fails a spoken gift with none, and `gate` fails a new one.
+   A quest has 128 stage rows once built, and `result-limits` fails one over it. A hidden stage that only does something
+   and moves on carries `setStage` and no `successors`; people or things that come and go together hang on one marker
+   of the record (a placement's `parent`), switched by one action.
 3. `python3 -m tools.questform check --set out/<lane>/questform/<quest id>.json` with the forms of the quests it
    chains to (a quest another starts is judged with its starter's form): each failed rule is one line that gives the rule ([quest-form](../../../docs/design/quest-form.md) "The
    rules" says what each means). While its places are not drafted, `not-placed` and `door-new` are the only lines left standing;

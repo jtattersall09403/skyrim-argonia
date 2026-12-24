@@ -1,0 +1,170 @@
+{
+ "topic.mn18-ghost-stones": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "When all those people came, I went in to look at the beast. Now I have come back out. You have all three stones. I had stopped expecting anyone to bring them.",
+     "You should know that the beast behind the gate is still alive. I hear it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn18-ghost-open": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I haven't felt that air on me out here for a very long time. I will not go in again."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn18-ghost-fight": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "So you came back out. Is it still alive in there?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn18-ghost-end": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You have opened the last door. What did you see through it?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn18-ghost-guard": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get past the beast?",
+    "lines": [
+     "It is a hydra. It was in there before the kings built the gate. I don't know where it came from. Its bite is venom. So is its breath. Have a cure for poison with you before you go near it.",
+     "If you hurt it badly, it goes down under the water and comes up again. It will do that three times. The heads that it loses crawl off and hunt by themselves.",
+     "It is too heavy to climb out of the water. A ledge runs round the hall above it, where the priests stood to feed the beast. You can follow that ledge all the way to the last door, which opens on the Root.",
+     "The priests locked that door. They hung the key on a chain round one of the hydra's necks, because they could think of no safer place."
+    ],
+    "facts": [
+     "fact.mn18.guardian",
+     "fact.mn18.ledge",
+     "fact.mn18.key"
+    ]
+   }
+  ]
+ },
+ "topic.mn18-cuts-gate": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Go on, set your stones in the sockets. I came all this way without one, so I would like to see that gate open.",
+     "The moment it opens, I'm going in. Come in after me. The beast in there has venom in its breath, so have something ready to cure you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn18-cuts-beast": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you know about the thing in there?",
+    "lines": [
+     "I've read what the kings' people wrote about it. It is a hydra, a beast with several heads. There is venom in its breath.",
+     "All the sap that I drained from the trees went into a draught to help me fight it. I will burn it with lightning. You should do whatever you do best."
+    ],
+    "facts": [
+     "fact.mn18.guardian"
+    ]
+   }
+  ]
+ },
+ "topic.mn18-cuts-who": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Is that the name you were hatched with?",
+    "lines": [
+     "No. My name was something else when the order put me in that cellar. The Unbound gave me this one. I like it better."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn18-cuts-fight": {
+  "speaker": "npc.mn18.cuts-in-hall",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Not now. That beast is still alive."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn18-cuts-dead-beast": {
+  "speaker": "npc.mn18.cuts-in-hall",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I didn't think that we would both be standing at the end of this. I saw a key on the chain round its neck. You should be the one to take it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn18-cuts-after": {
+  "speaker": "npc.mn18.cuts-in-hall",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I will wait here. You heard me at the gate, so I won't say it all again. I only ask you to think of the people in the order's cellar when you have your hand on the Eye."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn18-cuts-you": {
+  "speaker": "npc.mn18.cuts-in-hall",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What if I use the Eye where it sits?",
+    "lines": [
+     "Then I will die here, I suppose. I would sooner do that than go back to the cellar."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

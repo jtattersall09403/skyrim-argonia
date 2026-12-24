@@ -533,10 +533,12 @@ who fights her before she has said it all finds the rest in a letter on her body
 **18. The Guardian** (Teku-Sul Spire, the hall beyond the gate). The player sets the three stones in their
 sockets, and the gate opens. Beyond is a great hall where the Root's guardian waits. It is a hydra, old beyond memory. The
 story does not explain it. The deep places of the world keep such things. It is highly venomous, and the air and
-the water round it are poison. It fights in phases. When it is badly hurt its heads grow back, and heads that come
-off crawl away and roam the hall as sentries. Its own music plays. If the player believed her, Cuts-the-Old-Knot is
-already in the hall when they step through, and she fights beside them as a battlemage. The guardian's body holds
-rich loot. *Leads on:* the door at the hall's far end.
+the water round it are poison. It fights in phases. When it is badly hurt it goes down under the water and comes up
+again with fewer heads, and heads that come off crawl away and roam the hall as sentries. A ledge runs round the hall
+above its pool, where the kings' priests fed it, and a player may also go round by the ledge unseen and pick the
+lock of the far door. Its own music plays. If the player believed her, Cuts-the-Old-Knot is
+already in the hall when they step through, and she fights beside them as a battlemage. The key to the far door and
+the last king's ring hang on the guardian's neck, and his gold lies in a chest at the bottom of its pool. *Leads on:* the door at the hall's far end.
 
 **19. The Eye** (Teku-Sul Spire, the Root). In the last chamber the Eye of Argonia sits on a plinth among the
 roots of every tree. The sounds that divers hear in the trench of Echo Deep nearby come up from here. The player
@@ -600,8 +602,8 @@ scenes are made in a later phase, and until then messages carry the whole vision
 world that has changed.
 
 **Use the Eye.** This is what the order sent the player to do. The player uses the Eye where it sits. Every tree is
-healed and the Root stays whole. The gate's sockets give the stones back as the gate closes behind the player, and
-the player carries them to Never-Writes-Twice.
+healed and the Root stays whole. The gate gives the stones back: they lie beside the plinth when the vision ends, and
+the player carries them to Never-Writes-Twice. Two of the Unbound wait for them in the east halls.
 
 - *The vision:* the trees across the marsh healing. Then, in words: every dreamer in the cellar seeing again, and
   the Xeech-Leel's rule over the province made fast for another age.
@@ -617,6 +619,8 @@ the player carries them to Never-Writes-Twice.
 
 - *The vision:* the trees across the marsh parting from each other, and about three in every ten dying. Then, in
   words: the Unbound opening the cellar of Fort Chalkmoth, and the order's people raging.
+- *Who comes:* Cuts-the-Old-Knot, if she lives. If not, one of her people, who came down to kill the player for her death,
+  tells them what they are to the Unbound now. Two warriors of the order wait in the east halls.
 - *It gives:* the Eye, an amulet that fortifies health and magicka and resists poison, with a power usable once a
   day, the Eye's Gaze, which paralyses every foe in sight. The Unbound's highest
   rank, Knot-Breaker: one who has broken the old knot that tied every tree to every other. Their trainers and traders as friends. If Cuts-the-Old-Knot lives, she thanks the player.
@@ -666,7 +670,7 @@ places, which a later piece of work names and marks (section 9).
   when their places are built, about three in ten of the province's, and each is a need of its place.
 - **The guardian:** the hydra of "Hydra (Creature Series pt.2) SE" by Skinwalker21, which the owner chose (row
   `hydra-skinwalker` in `mods/dependencies.json`). It is highly venomous and poisons the air and the water round
-  it. It fights in phases, and when it is badly hurt its heads grow back; heads that come off roam as sentries.
+  it. It fights in phases, and each time that it is badly hurt it comes up with fewer heads; heads that come off roam as sentries.
   The side quests' rewards answer the venom and the roaming heads. It gets a boss track of its own, which we make
   with Fal in the style of our existing music (owner, 2026-11-17).
 - **Creatures and people from what we hold:** crocodiles, mudcrabs and slaughterfish from our ecology's bindings;
@@ -738,9 +742,11 @@ place its rows, and the place is built to them.
 | Teel-Fen | the healed Hist, and the last wooden figure by the pool, smooth-faced until then, with Heem-Jasa's face | the Use ending | The player sees what the healed tree has made. | its look |
 | Teel-Fen | the same Hist dead and blackened and the egg house empty, with the wooden figures still standing | the Take and Give endings | The player sees what parting the trees cost. | its look |
 | Jal-Veesa | its Hist dead and blackened, its people gone | the Take and Give endings | The player sees what parting the trees cost. | its look |
+| Marzai, Korydon, Sarth-Hul Station, Uluo | its living Hist, pool and people on one switch, and the dead, blackened tree in the same spot when it is off | the Take and Give endings | The player sees what parting the trees cost. | its look |
 | Karsh-Naal Camp | a whole cage at the camp's west edge with Sesk in it, its key on a guard who stands at the fire (Skyrim's long metal cage, in the draft) | 4. The Sap Camp | The player sees the cage on arrival, speaks to Sesk, then opens the cage by picking it, stealing the key or killing the guards, and Sesk talks. | its look on arrival and the journal; markers on Sesk, then the cage and the guard |
 | Karsh-Naal Camp | jars of sap stacked by the longhouse | 4. The Sap Camp | The player sees the jars stacked by the longhouse and can tell that this is where the sap goes. | their look |
-| Karsh-Naal Camp | the longhouse and its cellar (the source camp's longhouse and cellar) | the Give ending | The longhouse becomes the player's stronghold. | Cuts-the-Old-Knot gives it to them |
+| Karsh-Naal Camp | the longhouse and its cellar (the source camp's longhouse and cellar), the cellar's door unlocked and the big bed and chests the player's; Hesseth and the others stay | the Give ending | The longhouse becomes the player's stronghold. | Cuts-the-Old-Knot gives it to them |
+| Karsh-Naal Camp | friendly talk from its people, and Hesseth selling sap and poison, once the trees are parted | the Take and Give endings | The player is one of the camp's own and trades there. | Cuts-the-Old-Knot or her boatman tells them that they are a Knot-Breaker |
 | Helstrom | the city tree with a root pool at its foot, the rootworm's stop, and Cheeval-Xu, its root-tender, beside it (the tree and Cheeval-Xu are in the draft; the pool is owed) | 5. The Handler; 6. The Glass Eye; every ride | The player arrives by the rootworm and leaves by it for Gideon. | its look; Cheeval-Xu speaks of it; a marker |
 | Helstrom | the Runners' Room of the Xanmeer, the east door behind the throne, its door showing "Runners' Room" (Adept lock, key on Raxeela-Hut, unlocked by quest 5), with a table, shelves and chests, where the handler, Nesh-Deeka, stands at the table by day and Never-Writes-Twice at the back; her house by the city landing stays her plain home | 5. The Handler; the reports of quests 6 to 13; the report with three stones that opens quest 17; the Use ending | Nesh-Deeka makes the player a Voh-Vastei and takes their reports; Never-Writes-Twice takes them from quest 10. | its door shows its name; a marker |
 | Helstrom | the Unbound go-between, Keel-Raa, lodging at the Boatmen's Lodge, the city's inn (the source's ship interior), among the crates at the far end of the hold, with his two hired men beside him, and his pack (his own knapsack, Skyrim's container) on the crates behind them with a jar of stolen sap in it | 5. The Handler | The player lifts the jar from the pack unseen, buys it (he gives them the pack) or fights the three for it. | Nesh-Deeka tells them; markers; the pack and the jar are named things |
@@ -762,7 +768,7 @@ place its rows, and the place is built to them.
 | Fort Chalkmoth | the wall captain at the gate, who carries the keep's key; three Sarpa raiders on the western approach; the keep, whose door opens only to that key, with the quartermaster's store behind an Adept lock, its key on the quartermaster, jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker | 12. The Cellar Door | The player kills the raiders or sneaks in, opens the store by lock, key, words or gold, faces the gaoler and hears the moaning. | the gaoler speaks first; the captain answers when asked; markers |
 | Fort Chalkmoth | the keep with its trainer, smith, bed and benches (in the place's record) | the Use ending | The keep becomes the player's house. | Never-Writes-Twice gives it to them |
 | Bell Station | the station's steward, who sells potions of waterbreathing, a head diver who knows the towers, and the divers' chart on her counter | 13. The Kings' Gate | The steward says that the tower is Teku-Sul, and marks it. | she speaks of the towers; a marker |
-| Teku-Sul Spire | east halls with air in them, where four Unbound keep watch beside their packs in quest 17, a great gate with three sockets, the ghost of a priest before it (in quest 17 Cuts-the-Old-Knot stands there instead), a great hall beyond the gate and a last chamber with a plinth | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
+| Teku-Sul Spire | east halls with air in them, where four Unbound keep watch beside their packs in quest 17, a great gate with three sockets, the ghost of a priest beside it (in quest 17 Cuts-the-Old-Knot stands there instead), a great hall beyond the gate with a wide black pool and a ledge above it that the hydra can't climb, a locked door at the ledge's far end, and a last chamber with a plinth among the roots that stays when the Eye is lifted out of it | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
 | Blackrose Prison | a gate-captain on the way in from Blackrose, out of sight and bowshot of the walls; ten of the garrison, whom the quest places, at posts that leave an unseen way from the gate to the hall; the chief's hall, its door called Raj-Kaal's Hall; the warden's vault, its door called Warden's Vault, behind an Expert lock round a corner from the chief's chair; and the Collector on a guest's bench in the hall | 14. The Thief's Stone | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
 | Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end  | 15. The Singing Door | The player lays the players to rest or brings the hammer, and she teaches the door's order. | she speaks first; the hammer is a named thing; markers |
 | Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith | 15. The Singing Door | The player strikes the chimes in the order she taught, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |

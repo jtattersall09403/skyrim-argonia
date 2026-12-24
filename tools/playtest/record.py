@@ -31,9 +31,10 @@ COND_TERMS = {"all", "any", "not", "topicHeardFrom", "hasItem", "goldAtLeast", "
               "placeEntered", "sequenceStruck", "sequenceWrong", "yielded"}
 ACT_TERMS = {"giveItem", "takeItem", "removeItem", "giveGold", "takeGold", "removeGold", "setFlag", "enableRef",
              "disableRef", "giveOwnership", "setStage", "killRef", "showMessage", "fadeToBlack", "showChoice",
-             "endingScene", "setPlayerName", "killNpc", "raiseSkill", "grantMapMarker", "setFactionRank", "makePeace",
+             "endingScene", "setPlayerName", "killNpc", "raiseSkill", "grantMapMarker", "setFactionRank", "makePeace", "joinFaction", "expel",
              "makeEnemy", "grantAbility", "giveHome", "addCounter", "setDoorAccess", "learnPower",
-             "changeDisposition", "fightToYield", "speakerHostile"}
+             "changeDisposition", "fightToYield", "giveAlly", "removeAbility",
+             "speakerHostile"}
 COMMANDS = ("look", "journal", "talk", "say", "take", "use", "read", "fight", "pick", "pickpocket", "go", "answer",
             "choose", "name")
 HELP = ("Commands: look, journal, talk <person>, say <topic or number> [pass|fail], take <thing>, use <thing or door>, "
@@ -155,9 +156,10 @@ class Record:
         return None
 
     def item_id(self, ref) -> str:
-        """What the player holds for a ref: a stock item's id (five lockpicks are `item.lockpick`), else the ref."""
+        """What the player holds for a ref: the item it is one of (a stock item, `item.lockpick`, or an item of the
+        record's things, laid out again by a later quest), else the ref."""
         base = (self.rows.get(ref) or {}).get("base") or {}
-        return base["id"] if base.get("kind") == "item" and str(base.get("id", "")).startswith("item.") else ref
+        return base["id"] if base.get("kind") == "item" and str(base.get("id", "")).startswith(("item.", "thing.")) else ref
 
     def name(self, ref) -> str | None:
         r = self.rows.get(ref) or {}
@@ -373,13 +375,15 @@ def _act_faults(R, v, where) -> list[str]:
             if not args[1]:
                 bad.append(f"{where}: endingScene {args[0]} has no messages")
             bad += _act_faults(R, args[2], f"{where} endingScene {args[0]} before")
-        if k in ("killNpc", "setDoorAccess", "fightToYield") and args and not R.known(args[0]):
+        if k in ("killNpc", "setDoorAccess", "fightToYield", "giveAlly") and args and not R.known(args[0]):
             bad.append(f"{where}: {k} {args[0]} is not a placement or cast row")
-        if k in ("grantMapMarker", "giveHome") and args and not R.known(args[0]) and args[0] not in R.places():
+        if k == "giveAlly" and len(args) != 3:
+            bad.append(f"{where}: giveAlly takes [person, the calling power's name, the sending power's name]")
+        if k in ("grantMapMarker", "giveHome") and args and not (k == "giveHome" and len(args) > 1) and not R.known(args[0]) and args[0] not in R.places():
             bad.append(f"{where}: {k} {args[0]} is not a placement or a place of the record")
         if k == "setDoorAccess" and (len(args) < 2 or args[1] not in ("unlocked", "locked")):
             bad.append(f"{where}: setDoorAccess takes [door, locked|unlocked], as the quest form does")
-        if k in ("raiseSkill", "setFactionRank", "grantAbility", "learnPower", "addCounter") and len(args) < 2:
+        if k in ("raiseSkill", "setFactionRank", "grantAbility", "removeAbility", "learnPower", "addCounter") and len(args) < 2:
             bad.append(f"{where}: {k} takes two values")
         if k in ("giveItem", "takeItem", "removeItem", "enableRef", "disableRef", "giveOwnership") and args \
                 and not R.known(args[0]) and not (k in ("giveItem", "takeItem") and _stock_key(args[0])):
@@ -437,6 +441,9 @@ class Game:
     def _enabled(self, ref) -> bool:
         if ref in self.s["enabled"]:
             return self.s["enabled"][ref]
+        up = (self.R.rows.get(ref) or {}).get("parent")
+        if up:                                  # on with the marker it hangs on
+            return self._enabled(up) != bool((self.R.rows.get(ref) or {}).get("parentOpposite"))
         return (self.R.rows.get(ref) or {}).get("enabled", True) is not False
 
     def where(self, ref):
@@ -678,9 +685,12 @@ class Game:
             elif k == "setFactionRank":
                 self.s["ranks"][a[0]] = a[1]
                 out.append(f"You are now {self.R.label(a[1])} of {self.R.label(a[0])}")
-            elif k in ("makePeace", "makeEnemy"):
-                self.s["peace"][a[0]] = k == "makePeace"
-                out.append(f"{self.R.label(a[0])} is now {'friendly' if k == 'makePeace' else 'hostile'} to you")
+            elif k in ("makePeace", "makeEnemy", "joinFaction"):
+                self.s["peace"][a[0]] = k != "makeEnemy"
+                out.append(f"{self.R.label(a[0])} is now {'hostile' if k == 'makeEnemy' else 'friendly'} to you")
+            elif k == "expel":
+                self.s["ranks"].pop(a[0], None)
+                out.append(f"You are no longer one of {self.R.label(a[0])}")
             elif k == "speakerHostile":     # a line's only: its speaker attacks
                 who = self.s["talking"]
                 self.s["peace"][who] = False
@@ -693,8 +703,15 @@ class Game:
                 if a[0] not in self.s["spells"]:
                     self.s["spells"].append(a[0])
                 out.append(f"Spell learned: {a[1]}")
+            elif k == "removeAbility":
+                if a[0] in self.s["spells"]:
+                    self.s["spells"].remove(a[0])
+                    out.append(f"Spell lost: {a[1]}")
+            elif k == "giveAlly":
+                self.s["spells"] += [x for x in a[1:] if x not in self.s["spells"]]
+                out += [f"Power learned: {x}" for x in a[1:]]
             elif k == "giveHome":
-                out.append(f"{self.R.label(a[0])} is now yours.")
+                out.append(f"{a[1] if len(a) > 1 else self.R.label(a[0])} is now yours.")
             elif k == "addCounter":
                 self.s["counters"][a[0]] = self.s["counters"].get(a[0], 0) + a[1]
             elif k == "setDoorAccess":
@@ -1078,10 +1095,15 @@ class Game:
         if k == "container" or contents:
             self._hook(r, "open")           # a container opened, never only tried: a locked one returned above
         if contents or k == "container" or any(row.get("container") == r for row in self.R.rows.values()):
-            if r not in self.s["opened"]:
+            first = r not in self.s["opened"]
+            goods = (self.R.rows.get(r) or {}).get("contents") or [] if first else []   # a new container's own goods
+            gold = sum(x.get("count", 1) for x in goods if str(x.get("item")).endswith("00000F"))
+            if first:
                 self.s["opened"].append(r)
-            return "\n".join(pre + [f"{self.R.must_name(r)} holds: " +
-                                    ("; ".join(self.R.must_name(x) for x in contents) or "nothing")])
+                self.s["gold"] += gold
+            held = [self.R.must_name(x) for x in contents] + ([f"{gold} gold (taken)"] if gold else []) \
+                + (["other goods worth taking"] if len(goods) > bool(gold) else [])
+            return "\n".join(pre + [f"{self.R.must_name(r)} holds: " + ("; ".join(held) or "nothing")])
         return "\n".join(pre + [f"You use {self.R.must_name(r)}."])
 
     def c_read(self, arg) -> str:

@@ -1,0 +1,66 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "The Eye",
+  "journal": "I'm at the last door in Teku-Sul Spire, and the Root is behind it. The roots of every Hist in the marsh meet there, with the Eye of Argonia set in the middle of them. The order wants me to use the Eye where it sits and never lift it. Once I put my hand on it, I'll have to make up my mind.",
+  "objectives": [
+   "Go to the Root and put your hand on the Eye of Argonia. (marker: The Eye of Argonia)"
+  ],
+  "plan": {
+   "going": "The Eye of Argonia is behind the last door. Used where it sits it heals every tree; lifted, it parts them, and some die.",
+   "next": "Go through the door and put a hand on the Eye.",
+   "ways": "the trees and the dreamers hang on which I do; there is no way to do neither once my hand is on it"
+  },
+  "answers": [
+   "I serve the Toh-Reel-Ka (fourth rank, Ka-Deelith) under Never-Writes-Twice. I opened the Kings Gate with three seal-stones, killed Cuts-the-Old-Knot, killed the hydra and unlocked the last door of Teku-Sul Spire. Behind it is the Root, where the roots of every Hist meet, with the Eye of Argonia in the middle. It matters because, going by the letter on her body, people in the cellar of Fort Chalkmoth are fed Hist sap and dream what the trees see; healing the trees gives the order all of them to look through, while lifting the Eye ends the dreams but kills some trees.",
+   "Go to the Root and put my hand on the Eye. The order wants it used where it sits, never lifted, and the stones brought back to Never-Writes-Twice in the Runners Room in Helstrom (though the stones went into the gate and I no longer have them).",
+   "Either use the Eye in place (heals trees, but the order gets their sight and the dreamers presumably stay), or lift it (dreams stop, some trees die). I intend to lift it and keep it for myself.",
+   "I do not fully know what the Eye is or what lifting it does to whoever holds it, who exactly the dreamers in Chalkmoth are, or whether the letter is true. MN13 who told me of the beast is also unclear to me. I could find out by reading the Eye options at the Root and checking my journal and items."
+  ],
+  "raw": "1. I serve the Toh-Reel-Ka (fourth rank, Ka-Deelith) under Never-Writes-Twice. I opened the Kings Gate with three seal-stones, killed Cuts-the-Old-Knot, killed the hydra and unlocked the last door of Teku-Sul Spire. Behind it is the Root, where the roots of every Hist meet, with the Eye of Argonia in the middle. It matters because, going by the letter on her body, people in the cellar of Fort Chalkmoth are fed Hist sap and dream what the trees see; healing the trees gives the order all of them to look through, while lifting the Eye ends the dreams but kills some trees. 2. Go to the Root and put my hand on the Eye. The order wants it used where it sits, never lifted, and the stones brought back to Never-Writes-Twice in the Runners Room in Helstrom (though the stones went into the gate and I no longer have them). 3. Either use the Eye in place (heals trees, but the order gets their sight and the dreamers presumably stay), or lift it (dreams stop, some trees die). I intend to lift it and keep it for myself. 4. I do not fully know what the Eye is or what lifting it does to whoever holds it, who exactly the dreamers in Chalkmoth are, or whether the letter is true. MN13 who told me of the beast is also unclear to me. I could find out by reading the Eye options at the Root and checking my journal and items."
+ },
+ {
+  "stage": 43,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Eye",
+  "journal": "I lifted the Eye of Argonia, and it's mine. Every tree in the marsh is parted from every other. The dreams are over, but about three trees in ten are dead, and I can't use any power that a Hist taught me. The Toh-Reel-Ka will kill me if they can. One of the Unbound is standing in the door of the Root. He hasn't attacked me.",
+  "objectives": [
+   "Speak to the man in the door. (marker: Drains-Her-Boots)"
+  ],
+  "plan": {
+   "going": "The trees are parted, some are dead, the dreams are over, and the order is my enemy.",
+   "next": "Speak to the man in the door.",
+   "ways": "speak, or fight"
+  },
+  "answers": [
+   "I no longer work for anyone: I am out of the Toh-Reel-Ka and they will kill me if they can. I lifted the Eye of Argonia and it is mine. The trees are parted from each other, about three in ten are dead, villages such as Jal-Veesa and Teel-Fen are being abandoned, and the Chalkmoth dreamers have stopped dreaming and been led out by the Unbound. I lost the powers a Hist taught me. The Chalkmoth watch is hostile and Karsh-Naal Camp is friendly.",
+   "Speak to the man in the door of the Root, Drains-Her-Boots, one of the Unbound.",
+   "Talk to him, or attack him: he has not attacked me, and my own notes say to kill any Unbound who comes near.",
+   "I do not know who Drains-Her-Boots is or what he wants, or what The Eyes Gaze spell does. I can find out by talking to him and checking my spell or journal."
+  ],
+  "raw": "1. I no longer work for anyone: I am out of the Toh-Reel-Ka and they will kill me if they can. I lifted the Eye of Argonia and it is mine. The trees are parted from each other, about three in ten are dead, villages such as Jal-Veesa and Teel-Fen are being abandoned, and the Chalkmoth dreamers have stopped dreaming and been led out by the Unbound. I lost the powers a Hist taught me. The Chalkmoth watch is hostile and Karsh-Naal Camp is friendly. 2. Speak to the man in the door of the Root, Drains-Her-Boots, one of the Unbound. 3. Talk to him, or attack him: he has not attacked me, and my own notes say to kill any Unbound who comes near. 4. I do not know who Drains-Her-Boots is or what he wants, or what The Eyes Gaze spell does. I can find out by talking to him and checking my spell or journal."
+ },
+ {
+  "stage": 94,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "The Eye",
+  "journal": "The Eye of Argonia is out of the Root, and every tree in the marsh is parted from every other. The one person who came to talk to me about it is dead, because I killed them.",
+  "objectives": [],
+  "plan": {
+   "going": "The trees are parted, and I killed the one person who came to talk to me.",
+   "next": "nothing more in this quest",
+   "ways": "none"
+  },
+  "answers": [
+   "The quest The Eye is complete. I hold the Eye of Argonia and work for nobody. The trees are parted, about three in ten are dead, the Chalkmoth dreams are over, and I killed Drains-Her-Boots, who had come to talk.",
+   "Nothing: the journal shows no further objective.",
+   "No choice is left in this quest. I can only move on with the Eye, avoiding the Toh-Reel-Ka, who want me dead.",
+   "I never learned who Drains-Her-Boots was or what he wanted to say, and I can no longer ask him. I have not tried The Eyes Gaze, so I do not know what it does; checking or using the spell would tell me."
+  ],
+  "raw": "1. The quest The Eye is complete. I hold the Eye of Argonia and work for nobody. The trees are parted, about three in ten are dead, the Chalkmoth dreams are over, and I killed Drains-Her-Boots, who had come to talk. 2. Nothing: the journal shows no further objective. 3. No choice is left in this quest. I can only move on with the Eye, avoiding the Toh-Reel-Ka, who want me dead. 4. I never learned who Drains-Her-Boots was or what he wanted to say, and I can no longer ask him. I have not tried The Eyes Gaze, so I do not know what it does; checking or using the spell would tell me."
+ }
+]

@@ -163,6 +163,40 @@
     "value": 345
    },
    "school": "Destruction"
+  },
+  {
+   "edid": "ARG_SpellRootWard",
+   "name": "Root Ward",
+   "template": "Skyrim.esm:#05AD5E",
+   "cost": 341,
+   "perk": "AlterationExpert75",
+   "effects": [
+    {
+     "mgef": "Odin - Skyrim Magic Overhaul.esp:ODN_ArmorFFSelf100",
+     "mag": 300,
+     "dur": 60
+    },
+    {
+     "mgef": "Magic.esp:aaaShieldFireResistanceFFSelf",
+     "mag": 30,
+     "dur": 60
+    },
+    {
+     "mgef": "Magic.esp:aaaShieldFrostResistanceFFSelf",
+     "mag": 30,
+     "dur": 60
+    },
+    {
+     "mgef": "Magic.esp:aaaShieldShockResistanceFFSelf",
+     "mag": 30,
+     "dur": 60
+    }
+   ],
+   "tome": {
+    "name": "Spell Tome: Root Ward",
+    "value": 650
+   },
+   "school": "Alteration"
   }
  ],
  "strong": 1.5,
@@ -352,6 +386,27 @@
    ],
    "area": 30,
    "dur": 10
+  },
+  {
+   "edid": "ARG_PowerEyesGaze",
+   "name": "The Eye's Gaze",
+   "place": "quest.main.mn19 (Take)",
+   "sources": [
+    "Skyrim.esm:#0B62E6"
+   ],
+   "area": 60,
+   "dur": 10,
+   "why": "every foe within 60 feet held still for ten seconds; above every communion power (magic.json communion_rules)"
+  },
+  {
+   "edid": "ARG_PowerKnotBreakersStorm",
+   "name": "Knot-Breaker's Storm",
+   "place": "quest.main.mn19 (Give)",
+   "sources": [
+    "Magic.esp:aaaWeatherShockSpell"
+   ],
+   "dur": 60,
+   "why": "lightning strikes foes round the bearer for a minute"
   }
  ],
  "about_summons": "`summons`: a summon of one of our creatures, made as Skyrim makes Conjure Familiar: a copy in Argonia.esp of the world file's own copy of the creature (ArgoniaNewWorld.esm, named by editor id), marked summonable, at the creature's fixed level (never levelled to the player), a summon effect of 60 seconds copied from `summon_template`'s, the spell copied from it with our cost and half-cost perk, and a tome. `power: true` makes it the communion's greater power instead (no tome, once a day). Skyrim keeps one summon at a time without the Twin Souls perk, so Call Vipers calls one.",

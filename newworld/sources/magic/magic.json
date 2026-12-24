@@ -372,7 +372,7 @@
    "seafalls (beyond any Hist's reach)"
   ],
   "learning": "the learn_power block: the minder sends the player to the scar (marker); a trigger round the tree plays QSTWordWallWhisper2DLPSD, the scar loops QSTWordWallGlowLPSD; activating the scar (an activator of ours placed by the place's story step) plays the Greybeards' word-giving look, LearnWordImod, UIShoutLearnSingle, then teach_spell",
-  "endings": "Use: every power gives its stronger copy; Take and Give: every communion power is taken (owner, #105)"
+  "endings": "Use: every power gives its stronger copy; Take and Give: every communion power is taken (owner, #105). MN19 does it for Wall of Trees (MN03); a later quest that teaches one reads MN19's stage 30 (stronger) and 40 (taken) and does it for its own. Every tree's sap pool and every Hist-shoot shrine gives no blessing from MN19's stage 40 on"
  },
  "communion": [
   {

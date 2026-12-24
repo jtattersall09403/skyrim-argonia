@@ -230,6 +230,8 @@ class Form:
         r = self.refs.get(ref_id)
         if r is None:
             return False
+        if r.get("parent"):                  # on with the marker it hangs on
+            return self.on_at(r["parent"], n) != bool(r.get("parent_opposite"))
         state = r["enabled"] or ref_id in (self.start_on or ())
         for at, ref, on in sorted((s for s in self.switches() if s[1] == ref_id), key=lambda s: (s[0], s[2])):
             if at <= n:
@@ -697,7 +699,7 @@ def _gifts(fm: Form):
                 elif not names.get(x["spell"]):
                     out.append(("spell", f"{where} {x['do']} {x['spell']}: the form's names give it no name the "
                                 "player sees"))
-            if x["do"] in ("make_enemy", "make_peace") and re.fullmatch(r"(town|guard):[a-z0-9@-]+", x["faction"]):
+            if x["do"] in ("make_enemy", "make_peace", "join_faction") and re.fullmatch(r"(town|guard):[a-z0-9@-]+", x["faction"]):
                 out.append(("not-placed", f"{where} {x['do']} {x['faction']}: not placed yet: the place has no people "
                             "of that group until it is drafted"))
             elif x["do"] in ("make_enemy", "make_peace") and not _form_key(x["faction"]):
@@ -734,6 +736,9 @@ def _powers(fm: Form):
                         for w in words if w in fm.refs and fm.refs[w]["kind"] != "thing"]
             elif do == "learn_ingredient" and x["item"] in fm.refs:
                 out.append(("recipe", f"{where} {do}: {x['item']} is a ref of the form: an ingredient is a form key of the load order"))
+            elif do == "own_room" and re.fullmatch(r"[a-z0-9@-]+:space:.+", x["cell"]):
+                out.append(("not-placed", f"{where} {do} {x['cell']}: not placed yet: the place has no such room until "
+                            "it is drafted"))
             elif do == "own_room" and not _form_key(x["cell"]):
                 out.append(("room", f"{where} {do} {x['cell']}: a home is an interior cell of the load order, by its "
                             "form key"))

@@ -1,0 +1,66 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "The Eye",
+  "journal": "I'm at the last door in Teku-Sul Spire, and the Root is behind it. The roots of every Hist in the marsh meet there, with the Eye of Argonia set in the middle of them. The order wants me to use the Eye where it sits and never lift it. Once I put my hand on it, I'll have to make up my mind.",
+  "objectives": [
+   "Go to the Root and put your hand on the Eye of Argonia. (marker: The Eye of Argonia)"
+  ],
+  "plan": {
+   "going": "The Eye of Argonia is behind the last door. Used where it sits it heals every tree; lifted, it parts them, and some die.",
+   "next": "Go through the door and put a hand on the Eye.",
+   "ways": "the trees and the dreamers hang on which I do; there is no way to do neither once my hand is on it"
+  },
+  "answers": [
+   "I am a Ka-Deelith of the Toh-Reel-Ka, working for Never-Writes-Twice. I came to Teku-Sul Spire, opened the Kings Gate with three seal-stones (which are now stuck in the gate), and with Cuts-the-Old-Knot of the Unbound killed the hydra and unlocked the last door. Behind it is the Root, where all the Hist roots meet around the Eye of Argonia. It matters because using the Eye where it sits heals every tree but keeps the order dreamers (people fed Hist sap in the Fort Chalkmoth cellar) seeing through them, and Cuts would die of the sap in her. Lifting it parts the trees for good and ends the dreams, but perhaps three trees in ten die.",
+   "Go to the Root and put my hand on the Eye of Argonia (the quest marker), then decide. The order wants me to use it where it sits, never lift it, and bring the stones back to Never-Writes-Twice in the Runners Room of Helstrom Xanmeer (I no longer have the stones).",
+   "The choice is to use the Eye where it sits (orders) or lift it (what Cuts wants). I have not promised her either. I do not yet know what other choices the game will offer at the Eye.",
+   "I do not fully know who or what MN13 is, or exactly what the Toh-Reel-Ka and the Unbound want beyond what I noted. I also do not know whether the stones can be recovered from the gate. I could find out by asking Cuts, looking around the Root, or checking my journal."
+  ],
+  "raw": "1. I am a Ka-Deelith of the Toh-Reel-Ka, working for Never-Writes-Twice. I came to Teku-Sul Spire, opened the Kings Gate with three seal-stones (which are now stuck in the gate), and with Cuts-the-Old-Knot of the Unbound killed the hydra and unlocked the last door. Behind it is the Root, where all the Hist roots meet around the Eye of Argonia. It matters because using the Eye where it sits heals every tree but keeps the order dreamers (people fed Hist sap in the Fort Chalkmoth cellar) seeing through them, and Cuts would die of the sap in her. Lifting it parts the trees for good and ends the dreams, but perhaps three trees in ten die. 2. Go to the Root and put my hand on the Eye of Argonia (the quest marker), then decide. The order wants me to use it where it sits, never lift it, and bring the stones back to Never-Writes-Twice in the Runners Room of Helstrom Xanmeer (I no longer have the stones). 3. The choice is to use the Eye where it sits (orders) or lift it (what Cuts wants). I have not promised her either. I do not yet know what other choices the game will offer at the Eye. 4. I do not fully know who or what MN13 is, or exactly what the Toh-Reel-Ka and the Unbound want beyond what I noted. I also do not know whether the stones can be recovered from the gate. I could find out by asking Cuts, looking around the Root, or checking my journal."
+ },
+ {
+  "stage": 42,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Eye",
+  "journal": "I lifted the Eye of Argonia, and it's mine. Every tree in the marsh is parted from every other. The dreams are over, but about three trees in ten are dead, and I can't use any power that a Hist taught me. The Toh-Reel-Ka will kill me if they can. Cuts-the-Old-Knot has come into the Root. She'll want to talk to me.",
+  "objectives": [
+   "Speak to Cuts-the-Old-Knot. (marker: Cuts-the-Old-Knot)"
+  ],
+  "plan": {
+   "going": "The trees are parted, some are dead, the dreams are over, and the order is my enemy.",
+   "next": "Speak to Cuts-the-Old-Knot.",
+   "ways": "speak, or fight"
+  },
+  "answers": [
+   "I no longer work for anyone: I am out of the Toh-Reel-Ka. I lifted the Eye of Argonia and kept it. The trees are parted for good, the order dreams have ended and the Unbound have freed the people from the Fort Chalkmoth cellar. About three trees in ten are dead, with people at Jal-Veesa and Teel-Fen leaving. I lost Hist-taught powers, gained Eye powers, the order will kill me if it can, Fort Chalkmoth watch is hostile and Karsh-Naal Camp is friendly.",
+   "Speak to Cuts-the-Old-Knot, who has come into the Root (the quest marker).",
+   "Talk to her; I do not know what she will say or what choices come next. I do not see any other objective.",
+   "I do not know what The Eyes Gaze spell does; I could check the journal or spell list, or use it. I also do not know much about Jal-Veesa, Teel-Fen or Karsh-Naal Camp beyond the names; Cuts may tell me."
+  ],
+  "raw": "1. I no longer work for anyone: I am out of the Toh-Reel-Ka. I lifted the Eye of Argonia and kept it. The trees are parted for good, the order dreams have ended and the Unbound have freed the people from the Fort Chalkmoth cellar. About three trees in ten are dead, with people at Jal-Veesa and Teel-Fen leaving. I lost Hist-taught powers, gained Eye powers, the order will kill me if it can, Fort Chalkmoth watch is hostile and Karsh-Naal Camp is friendly. 2. Speak to Cuts-the-Old-Knot, who has come into the Root (the quest marker). 3. Talk to her; I do not know what she will say or what choices come next. I do not see any other objective. 4. I do not know what The Eyes Gaze spell does; I could check the journal or spell list, or use it. I also do not know much about Jal-Veesa, Teel-Fen or Karsh-Naal Camp beyond the names; Cuts may tell me."
+ },
+ {
+  "stage": 92,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "The Eye",
+  "journal": "I have the Eye of Argonia, and Cuts-the-Old-Knot has gone up to the people from the cellar of Fort Chalkmoth. The Unbound call me a Knot-Breaker. They have no higher rank, and it belongs to whoever breaks the knot that tied the trees together. I'm welcome at Karsh-Naal Camp, up in the north of the marsh.",
+  "objectives": [],
+  "plan": {
+   "going": "I have the Eye, and I'm a Knot-Breaker.",
+   "next": "nothing more in this quest",
+   "ways": "none"
+  },
+  "answers": [
+   "The Eye quest is complete. I have the Eye of Argonia and am no longer in the Toh-Reel-Ka. The trees are parted and the dreams are over, at the cost of about three trees in ten. Cuts has gone up to the freed people from Fort Chalkmoth. The Unbound call me a Knot-Breaker, a name for whoever breaks the knot that tied the trees together and tied each hatchling to a tree.",
+   "No objective is left. I am welcome at Karsh-Naal Camp in the north of the marsh if I choose to go.",
+   "I can visit Karsh-Naal, explore elsewhere, or stop. I should avoid Fort Chalkmoth, whose watch is hostile, and expect the order to hunt me.",
+   "I still do not know exactly what The Eyes Gaze spell does; I could find out by trying it or looking at my spell list. I know no more about MN13 than my notes say."
+  ],
+  "raw": "1. The Eye quest is complete. I have the Eye of Argonia and am no longer in the Toh-Reel-Ka. The trees are parted and the dreams are over, at the cost of about three trees in ten. Cuts has gone up to the freed people from Fort Chalkmoth. The Unbound call me a Knot-Breaker, a name for whoever breaks the knot that tied the trees together and tied each hatchling to a tree. 2. No objective is left. I am welcome at Karsh-Naal Camp in the north of the marsh if I choose to go. 3. I can visit Karsh-Naal, explore elsewhere, or stop. I should avoid Fort Chalkmoth, whose watch is hostile, and expect the order to hunt me. 4. I still do not know exactly what The Eyes Gaze spell does; I could find out by trying it or looking at my spell list. I know no more about MN13 than my notes say."
+ }
+]

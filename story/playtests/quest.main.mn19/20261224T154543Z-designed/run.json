@@ -1,0 +1,57 @@
+{
+ "quest": "quest.main.mn19",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn19.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": null,
+ "choose": "e-parted-alone",
+ "know": "/home/ubuntu/.argonia/scratch/mq-c/know19d.md",
+ "created": "20261224T154543Z",
+ "stages": [
+  10,
+  20,
+  36,
+  40,
+  39,
+  43,
+  94
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn17.yaml",
+   "ending": 91
+  },
+  {
+   "record": "newworld/story/quests/main/mn18.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 3,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I serve the Toh-Reel-Ka (fourth rank, Ka-Deelith) under Never-Writes-Twice. I opened the Kings Gate with three seal-stones, killed Cuts-the-Old-Knot, killed the hydra and unlocked the last door of Teku-Sul Spire. Behind it is the Root, where the roots of every Hist meet, with the Eye of Argonia in the middle. It matters because, going by the letter on her body, people in the cellar of Fort Chalkmoth are fed Hist sap and dream what the trees see; healing the trees gives the order all of them to look through, while lifting the Eye ends the dreams but kills some trees. 2. Go to the Root and put my hand on the Eye. The order wants it used where it sits, never lifted, and the stones brought back to Never-Writes-Twice in the Runners Room in Helstrom (though the stones went into the gate and I no longer have them). 3. Either use the Eye in place (heals trees, but the order gets their sight and the dreamers presumably stay), or lift it (dreams stop, some trees die). I intend to lift it and keep it for myself. 4. I do not fully know what the Eye is or what lifting it does to whoever holds it, who exactly the dreamers in Chalkmoth are, or whether the letter is true. MN13 who told me of the beast is also unclear to me. I could find out by reading the Eye options at the Root and checking my journal and items.",
+  "journal",
+  "go marker 1",
+  "use The Eye of Argonia",
+  "choose 2",
+  "answer 1. I no longer work for anyone: I am out of the Toh-Reel-Ka and they will kill me if they can. I lifted the Eye of Argonia and it is mine. The trees are parted from each other, about three in ten are dead, villages such as Jal-Veesa and Teel-Fen are being abandoned, and the Chalkmoth dreamers have stopped dreaming and been led out by the Unbound. I lost the powers a Hist taught me. The Chalkmoth watch is hostile and Karsh-Naal Camp is friendly. 2. Speak to the man in the door of the Root, Drains-Her-Boots, one of the Unbound. 3. Talk to him, or attack him: he has not attacked me, and my own notes say to kill any Unbound who comes near. 4. I do not know who Drains-Her-Boots is or what he wants, or what The Eyes Gaze spell does. I can find out by talking to him and checking my spell or journal.",
+  "look",
+  "fight Drains-Her-Boots win",
+  "answer 1. The quest The Eye is complete. I hold the Eye of Argonia and work for nobody. The trees are parted, about three in ten are dead, the Chalkmoth dreams are over, and I killed Drains-Her-Boots, who had come to talk. 2. Nothing: the journal shows no further objective. 3. No choice is left in this quest. I can only move on with the Eye, avoiding the Toh-Reel-Ka, who want me dead. 4. I never learned who Drains-Her-Boots was or what he wanted to say, and I can no longer ask him. I have not tried The Eyes Gaze, so I do not know what it does; checking or using the spell would tell me.",
+  "answer Quest The Eye is complete. I lifted the Eye of Argonia at the Root of Teku-Sul Spire and kept it. About three trees in ten are dead (Jal-Veesa and Teel-Fen are being abandoned), the rest stand alone, and the Fort Chalkmoth dreamers are freed. I have the Eye of Argonia and three gains from it: fifty more magicka, half of any poison or disease, and the spell The Eyes Gaze (untried). I lost every Hist-taught power. I am out of the Toh-Reel-Ka and they will kill me if they can; the Fort Chalkmoth watch is hostile, Karsh-Naal Camp is friendly. I killed Drains-Her-Boots, the Unbound man at the door, without hearing him, so I do not know what he wanted. My journal listed no carried items or gold when I began, despite my earlier notes mentioning potions and about 900 gold. No objective remains."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.068436,
+ "minutes": 0.9,
+ "turns": 11,
+ "tokens": {
+  "input_tokens": 22,
+  "output_tokens": 3177,
+  "cache_read_input_tokens": 69100,
+  "cache_creation_input_tokens": 7428
+ }
+}

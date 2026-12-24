@@ -62,12 +62,12 @@ OP_OF = {
     "removeAbility": "forget_spell", "grantPerk": "add_perk", "removePerk": "remove_perk",
     "grantMapMarker": "mark_on_map", "setBounty": "set_bounty", "openRecipe": "open_recipe",
     "learnIngredient": "learn_ingredient", "giveHome": "own_room", "raiseSkill": "raise_skill",
-    "expel": "leave_faction", "makeEnemy": "make_enemy", "makePeace": "make_peace", "showMessage": "show_message",
+    "expel": "leave_faction", "joinFaction": "join_faction", "makeEnemy": "make_enemy", "makePeace": "make_peace", "showMessage": "show_message",
     "messages": "show_message",
-    "showChoice": "choice", "setPlayerName": "character_menu", "killNpc": "kill", "fightToYield": "fight_to_yield", "fadeToBlack": "fade",
+    "showChoice": "choice", "setPlayerName": "character_menu", "killNpc": "kill", "fightToYield": "fight_to_yield", "giveAlly": "give_ally", "fadeToBlack": "fade",
 }
 REF_OPS = {"switch_on", "switch_off", "lock_door", "unlock_door", "give_ownership", "mark_on_map", "change_regard",
-           "kill", "fight_to_yield"}
+           "kill", "fight_to_yield", "give_ally"}
 GATE_OF = {"questStage": "gate.stage", "stageEverReached": "gate.stage", "flag": "gate.number",
            "counterAtLeast": "gate.number", "factionRankAtLeast": "gate.rank", "hasItem": "gate.item",
            "goldAtLeast": "gate.gold", "skillAtLeast": "gate.skill", "npcAlive": "gate.alive",

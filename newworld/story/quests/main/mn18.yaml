@@ -7,22 +7,25 @@ group: main
 tier: 0
 status: concept
 shapes:
-- CONFRONTATION
+- EXPEDITION
 region: benthic-yobesh
 settlement: sunken-ruin-23-m112
 anchorPlaces:
 - sunken-ruin-23-m112
-premise: The player sets the three seal-stones in the Kings' Gate, goes through, and kills the Root's guardian, an ancient
-  venomous hydra, alone or with Cuts-the-Old-Knot beside them.
+premise: The player sets the three seal-stones in the Kings' Gate and goes through to the hall of the Root's guardian, an
+  ancient hydra in black water. They kill it, alone or with Cuts-the-Old-Knot beside them, or slip past it and pick the lock
+  of the door it guards.
 costTier: L
 milestone: 2
 touches:
 - id: npc.mn.cuts-the-old-knot
   access: write
-- id: npc.mn.root-guardian
+- id: npc.mn.priest-ghost
   access: write
-- id: flag.mn.cuts-believed
-  access: read
+- id: npc.mn18.cuts-in-hall
+  access: write
+- id: flag.mn18.cuts-in-hall
+  access: write
 - id: thing.mn.seal-stone-thief
   access: write
 - id: thing.mn.seal-stone-vault
@@ -35,174 +38,699 @@ sources:
 - §7
 - §9
 essentialTopics: []
-startWhen:
-  any:
-  - questStage:
-    - quest.main.mn17
-    - '='
-    - 90
-  - questStage:
-    - quest.main.mn17
-    - '='
-    - 91
-start: 10
-recordStatus: design
-foundation: 'Written 2026-11-17 from main-plot.md quest 18 and §7. Setting the stones (a use of the gate with all three
-  held) opens it and takes the stones into its sockets. Going through the open gate (a use of the gate as a door, which
-  loads the hall) is the stage that, if she was believed, switches Cuts-the-Old-Knot off at the gate and on in the hall
-  while the game loads it (§7); she is never seen to move. The hydra fights in phases (the mod''s own); its death ends the
-  quest and MN19 marks the door at the hall''s far end. Who must live: nobody (Cuts-the-Old-Knot may die in the fight; the
-  endings read her alive or dead), named in review.'
+start: 0
+recordStatus: reviewed
+foundation: 'Built from the main plot (main-plot.md §5 quest 18 and §7). A hidden first stage starts it on MN17''s end: 90,
+  the player believed Cuts-the-Old-Knot, or 91, they fought her. MN17 sent the ghost of Sul-Xeeth away behind the gate, and
+  a hidden stage on either way brings her back beside it while the screen is black. If the player believed Cuts-the-Old-Knot,
+  that stage also puts the Cuts of the hall in her place behind the shut gate. The gate opens in the dark, and behind that
+  the Cuts who stood before it is switched off: she has gone in first (§7), and nobody sees her move. Her rearguard of MN17
+  leaves the tower at the same moment, if any of it is still there. A player who killed her in MN17 finds her body where it
+  fell. If she is killed before the gate in this quest, a hidden stage takes her out of the hall too. The guardian is the
+  hydra of hydra-skinwalker in its own four phases, each a person of the hall switched on as the one before it dies, with
+  three severed heads each time (the mod''s own records: health 2750, 2000, 1250 and 500, and 300 for a head; read from Hydra.esp).
+  Its race walks and swims, stands four and a half times as high as a person, and its last phase does not fight in water (the
+  RACE records'' own flags), so it lives in a wide pool that it can stand in, deep only in the middle, and the ledge joins
+  the pool''s floor by nothing that it can walk through. The records come into our world without the mod''s script, which
+  would spawn the next phase itself. The door at the far end has a Master lock. Its key hangs on the guardian''s body, and
+  a player who gets past the beast unseen can pick the lock and leave its treasure at the bottom of the pool. When the door
+  opens, the hall is settled behind a black screen: whatever is left of the beast goes down under the water for good, so nobody
+  meets half a fight on the way back. Who the quest cannot go on without: no one. The ghost of Sul-Xeeth cannot be hurt, and
+  Cuts-the-Old-Knot may die in the fight.'
 recordSources:
-  place: 'python -m tools.newworld.place_card sunken-ruin-23-m112 --mined (Teeth of Sithis Halls: the gate; West Xanmeer:
-    the guardian''s hall and the Root''s chamber)'
+  place: 'the place record of sunken-ruin-23-m112 (newworld/story/data/db/place.jsonl, place_note.jsonl): the gate with its
+    three sockets, and beyond it halls that go down into the Undermarsh'
   lore:
-  - story/design/quests/lines/main-plot.md §5 quest 18, §6 (the side quests' rewards made for this fight), §9 (the hydra
-    of "Hydra (Creature Series pt.2) SE", row hydra-skinwalker; its own boss track)
-centrepiece: FIGHT-BOSS
+  - story/design/quests/lines/main-plot.md §5 quest 18, §7, §9
+  - Hydra.esp of hydra-skinwalker (mods/dependencies.json), its NPC_, RACE and SPEL records read 2026-12-24
+centrepiece: COMBAT
 actionPlan:
 - skill: Two-Handed
   use: fight
-  reason: 'the hydra (any fighting skill: One-Handed, Archery, Destruction)'
+  reason: the guardian at the water's edge (One-Handed alike)
+- skill: Archery
+  use: kill-from-range
+  reason: from the ledge round the hall, where it cannot follow (Destruction alike)
 - skill: Restoration
-  use: cure
-  reason: its venom and poisoned air (cure potions and spells, the side quests' amulet)
-- skill: Block
-  use: block
-  reason: its strikes
+  use: stand-a-hard-fight
+  reason: its venom
 - skill: Conjuration
-  use: summon
-  reason: a summoned fighter draws the roaming heads
+  use: summon-help
+  reason: someone else for its heads to bite
+- skill: Sneak
+  use: sneak-past
+  reason: round the ledge to the far door, whether the beast is asleep in its pool or busy with Cuts-the-Old-Knot
+- skill: Lockpicking
+  use: pick-a-lock
+  reason: the far door's Master lock
 truth:
 - id: t1
-  when: since before the kings
+  when: since before the last king
   who:
-  - npc.mn.root-guardian
-  where: the great hall beyond the gate
-  what: A hydra, old beyond memory, guards the way to the Root. Its venom poisons the air and water round it. Its heads
-    grow back when it is badly hurt, and heads cut off crawl away and roam the hall.
+  - npc.mn18.guardian-1
+  where: the great hall behind the gate
+  what: A hydra lives in the hall before the Root. It was there before the kings, and nobody knows where it came from. Its
+    breath and bite are venom. When it is badly hurt it goes down under the black water and comes up again with a head or
+    more gone, and the heads that it loses crawl off and hunt. The fourth time it does not come up.
+- id: t2
+  when: when the last king fell
+  who:
+  - npc.mn.priest-ghost
+  where: the door to the Root
+  what: The priests locked the door to the Root and hung its key on a chain round one of the beast's necks. The gold of the
+    last king was sunk in its pool, and his ring went on the same chain as the key. They used to feed it from a ledge that
+    runs round the hall above the water, which it is too heavy to climb.
 facts:
 - id: fact.mn18.guardian
-  claim: A great hydra guards the hall beyond the gate; its breath and the water round it are poison, its heads grow back
-    when it is badly hurt, and heads cut off roam the hall.
+  claim: A hydra guards the hall beyond the gate. Its bite and breath are venom. It goes under the water when it is badly
+    hurt and comes up again three times, and the heads that it loses crawl off and hunt.
   from: t1
+- id: fact.mn18.ledge
+  claim: A ledge runs round the hall above the water, all the way to the far door, and the guardian is too heavy to climb
+    it.
+  from: t2
+- id: fact.mn18.key
+  claim: The door to the Root is locked, and its key hangs on a chain round one of the guardian's necks.
+  from: t2
 cast:
+- id: npc.mn.priest-ghost
+  name: Sul-Xeeth
+  wants: the gate opened by someone who has brought all three stones, or not at all
+  persona:
+    invented: true
+    race: Argonian
+    sex: male
+    role: the ghost of a priest of the last king
+    personality:
+      situation: he has stood before the gate since he helped to shut it
+      attitude: patient; pleased to be asked something
+      cares: whether the world up there is still worth opening the gate for
+      register: careful
+      why: he has had a very long time to choose his words
+  knowledge: {}
 - id: npc.mn.cuts-the-old-knot
-  wants: the guardian dead and the Eye reached
+  name: Cuts-the-Old-Knot
+  wants: the guardian dead and the Eye lifted
+  persona:
+    status: existing in MN17
+    race: Argonian
+    sex: female
+    role: leader of the Unbound, once a dreamer in the cellar of Fort Chalkmoth for nine years
+    personality:
+      situation: she has got further than any of her people and has no stone of her own
+      attitude: blunt; she respects someone who heard her out
+      cares: that no one is ever chained in that cellar again
+      register: plain
+      why: she spent nine years saying only what she was told to say
   knowledge:
     fact.mn18.guardian: knows
+- id: npc.mn18.cuts-in-hall
   name: Cuts-the-Old-Knot
+  wants: the guardian dead and the Eye lifted
+  persona:
+    status: existing in MN17
+    race: Argonian
+    sex: female
+    role: leader of the Unbound, once a dreamer in the cellar of Fort Chalkmoth for nine years
+    personality:
+      situation: she has got further than any of her people and has no stone of her own
+      attitude: blunt; she respects someone who heard her out
+      cares: that no one is ever chained in that cellar again
+      register: plain
+      why: she spent nine years saying only what she was told to say
+  knowledge:
+    fact.mn18.guardian: knows
 things:
-- id: thing.mn17.gate
+- id: door.mn.kings-gate
   kind: door
-  name: The Kings' Gate
-  source: MN13's gate in the Halls (King of the Murkmire's crystal pedestals in a gate of its Xanmeer pieces), a door into
-    the West Xanmeer, locked with no key until the stones are set; once unlocked, using it sets flag.mn18.through
+  name: Kings' Gate
+  source: the place's own great gate (sunken-ruin-23-m112), stated alike in MN13, MN17, MN18 and MN19
+  where: at the end of the gallery in the Halls of Teku-Sul Spire
+  states:
+    before MN18 15: locked; nothing opens it but the three seal-stones
+    from MN18 15: unlocked
 - id: thing.mn18.sockets
   kind: activator
   name: Sockets of the Kings' Gate
-  source: the gate's three crystal pedestals (King of the Murkmire's, part of MN13's gate in the Halls), one activator;
-    using it sets flag.mn18.stones-set
-  where: before the Kings' Gate, in the Halls
-- id: thing.mn18.far-door
+  source: the three empty sockets of the place's own gate, one activator; using it sets flag.mn18.stones-set
+  where: in the face of the Kings' Gate
+- id: door.mn18.far-door
   kind: door
-  name: The Root
-  source: the door at the far end of the guardian's hall into the Root's chamber (in the West Xanmeer, the source's inner
-    door), stated alike in MN19
+  name: Door to the Root
+  source: the place's own door at the far end of the guardian's hall, stated alike in MN19
+  where: at the far end of the Guardian's Hall
+  states:
+    all: locked, Master; its key is on the guardian
+- id: thing.mn18.root-key
+  kind: item
+  name: Key to the Root
+  source: a key of ours
+  where: on a chain round the guardian's last neck
+- id: thing.mn18.kings-ring
+  kind: item
+  name: Ring of the Last King
+  source: 'new: a copy of Skyrim''s Ring of Peerless Regeneration (100E54, EnchRingHealRate06), health that comes back faster,
+    as the beast''s did'
+  where: on the same chain as the key
+- id: thing.mn18.hoard
+  kind: container
+  name: Kings' Chest
+  source: a chest of ours with the last king's gold
+  where: at the bottom of the guardian's pool
 - id: thing.mn.seal-stone-thief
   kind: item
   name: Seal-Stone of Blackrose
-  source: 'stated alike in MN14 to MN16: from Blackrose Prison (MN14)'
-  where: carried
+  source: 'stated alike in MN14 to MN19: from Blackrose Prison (MN14)'
+  where: carried by the player
 - id: thing.mn.seal-stone-vault
   kind: item
   name: Seal-Stone of Orestheia
-  source: 'stated alike in MN14 to MN16: from Orestheia (MN15)'
-  where: carried
+  source: 'stated alike in MN14 to MN19: from Orestheia (MN15)'
+  where: carried by the player
 - id: thing.mn.seal-stone-deep
   kind: item
   name: Seal-Stone of Vorannuhl
-  source: 'stated alike in MN14 to MN16: from Vorannuhl (MN16)'
-  where: carried
+  source: 'stated alike in MN14 to MN19: from Vorannuhl (MN16)'
+  where: carried by the player
 placements:
-- ref: npc.mn.root-guardian
-  kind: person
+- ref: door.mn.kings-gate
+  kind: door
+  enabled: true
+  name: Kings' Gate
+  placeName: Guardian's Hall
   base:
-    kind: template_person
-    id: the hydra of hydra-skinwalker (mods/dependencies.json)
+    kind: existing_base
+    id: the great carved gate with its three empty sockets, bound by its reference once Teku-Sul Spire is drafted
+  lock:
+    level: key
   anchor:
     place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
+    rule: surface
+    need: the great carved gate at the end of the gallery, shut, with three empty sockets the size of a fist, named "Kings'
+      Gate"
+- ref: npc.mn.priest-ghost
+  kind: person
+  enabled: false
+  name: Ghost of Sul-Xeeth
+  base:
+    kind: template_person
+    id: Skyrim.esm:04C735
+    about: WatchesTheRoots, Skyrim's own Argonian ghost, a man; the ghost flag and script are his own and no blow hurts him
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
     rule: navmesh
-    need: the middle of the great hall in the West Xanmeer, with water round it
+    need: to one side of the Kings' Gate, clear of its sockets, facing the way the player comes
+- ref: thing.mn18.sockets
+  kind: thing
+  enabled: true
+  name: Sockets of the Kings' Gate
+  base:
+    kind: existing_base
+    id: the three sockets in the face of the gate, one activator, bound by its reference once Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
+    rule: surface
+    need: the three empty sockets in the face of the Kings' Gate, one thing to use, within reach of someone standing before
+      it
+- ref: npc.mn.cuts-the-old-knot
+  kind: person
+  enabled: false
+  name: Cuts-the-Old-Knot
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
+    rule: navmesh
+    need: before the Kings' Gate, facing the way the player comes along the gallery, with room round her for a fight
+  base:
+    kind: template_person
+    id: 021D7D:ArgoniaNewWorld.esm
+    about: 'our copy of Black Marsh''s tribal Argonian woman (01TribalArgf): her looks alone, as MN17'
+  fightsAs: Skyrim.esm:0E1061
+  outfit: Skyrim.esm:10DD34
+  weapons: 10FCF4:Skyrim.esm
+  level: 45
+  killChoice: true
+- ref: npc.mn18.cuts-in-hall
+  kind: person
+  enabled: false
+  name: Cuts-the-Old-Knot
+  anchor:
+    place: sunken-ruin-23-m112
     room: Guardian's Hall
+    rule: navmesh
+    need: just inside the great hall, a step from the gate's door, on the ledge
+  base:
+    kind: template_person
+    id: 021D7D:ArgoniaNewWorld.esm
+    about: 'our copy of Black Marsh''s tribal Argonian woman (01TribalArgf): her looks alone, as MN17'
+  fightsAs: Skyrim.esm:0E1061
+  outfit: Skyrim.esm:10DD34
+  weapons: 10FCF4:Skyrim.esm
+  level: 45
+  killChoice: true
+- ref: thing.mn18.cuts-1
+  kind: thing
+  enabled: true
+  name: Cuts-the-Old-Knot's Draught
+  base:
+    kind: template_item
+    id: 0398F3:Skyrim.esm
+  carriedBy: npc.mn18.cuts-in-hall
+- ref: thing.mn18.cuts-2
+  kind: thing
+  enabled: true
+  name: 'Spell Tome: Thunderbolt'
+  base:
+    kind: item
+    id: 10F7F5:Skyrim.esm
+  carriedBy: npc.mn18.cuts-in-hall
+- ref: thing.mn18.cuts-3
+  kind: thing
+  enabled: true
+  name: 'Spell Tome: Chain Lightning'
+  base:
+    kind: item
+    id: 0A2708:Skyrim.esm
+  carriedBy: npc.mn18.cuts-in-hall
+- ref: npc.mn17.rearguard-1
+  kind: person
+  enabled: false
+  name: Unbound Rearguard
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  weapons: 020827:ArgoniaNewWorld.esm
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: a little way inside the first of the east halls, walking its length and back, with pillars and fallen stone down
+      one side to go behind
+- ref: npc.mn17.rearguard-2
+  kind: person
+  enabled: false
+  name: Unbound Rearguard
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  weapons: 0205A0:ArgoniaNewWorld.esm, 01397D:Skyrim.esm
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: on the steps at the far end of the first hall, watching the way in
+- ref: npc.mn17.rearguard-3
+  kind: person
+  enabled: false
+  name: Unbound Rearguard
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  weapons: 021314:ArgoniaNewWorld.esm
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: in the second hall, sitting beside a lamp and the packs, away from the way through
+- ref: npc.mn17.rearguard-4
+  kind: person
+  enabled: false
+  name: Unbound Rearguard
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  weapons: 02056A:ArgoniaNewWorld.esm
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: by the door to the gallery, whose beat takes it away from the door and back
+- ref: npc.mn18.guardian-1
+  kind: person
+  enabled: true
   name: Guardian of the Root
   level: 60
   hostile: true
-  enabled: true
-- ref: npc.mn18.cuts-in-hall
-  kind: person
   base:
     kind: template_person
-    id: npc.mn.cuts-the-old-knot (the same person standing in the hall; stated alike in MN17, MN18 and MN19)
+    id: the hydra of hydra-skinwalker, phase 1 (EncHydra of Hydra.esp, brought in without its script), bound when Teku-Sul
+      Spire is drafted
   anchor:
     place: sunken-ruin-23-m112
-    rule: navmesh
-    need: just inside the great hall, a step from the gate's door
     room: Guardian's Hall
-  name: Cuts-the-Old-Knot
+    rule: surface
+    need: in the middle of the great hall, in a wide pool of black water it can stand in, deep only in the middle, 20 metres
+      or more from the gate's door. A ledge runs round the hall well above the water, from the gate's door to the far door,
+      with pillars along it that a quiet player can stay behind, and old iron feeding hooks and gnawed bones at its edge.
+      A player on foot gets down to the pool by a narrow stair cut through the wall, too low for a body four and a half times
+      a person's height, and no walking mesh joins the ledge to the pool's floor any other way. A cold light from cracks in
+      the roof, which nobody has to tend. No other creature of the place is in this hall
+- ref: npc.mn18.guardian-2
+  kind: person
   enabled: false
-- ref: thing.mn17.gate
-  kind: door
-  formKey: MN13's gate door (read when built)
-  lock:
-    level: key
-    key: none
-  placeName: Guardian's Hall
-  name: The Kings' Gate
+  name: Guardian of the Root
+  level: 60
+  hostile: true
+  base:
+    kind: template_person
+    id: the hydra of hydra-skinwalker, phase 2 (EncHydraPhase2 of Hydra.esp, brought in without its script), bound when Teku-Sul
+      Spire is drafted
   anchor:
     place: sunken-ruin-23-m112
+    room: Guardian's Hall
     rule: surface
-    need: the gate in the Halls
-- ref: thing.mn18.sockets
+    need: the same pool, a few steps from where the beast stood before, so that it comes up out of the water
+- ref: npc.mn18.guardian-3
+  kind: person
+  enabled: false
+  name: Guardian of the Root
+  level: 60
+  hostile: true
+  base:
+    kind: template_person
+    id: the hydra of hydra-skinwalker, phase 3 (EncHydraPhase3 of Hydra.esp, brought in without its script), bound when Teku-Sul
+      Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: surface
+    need: the same pool, a few steps from where the beast stood before, so that it comes up out of the water
+- ref: npc.mn18.guardian-4
+  kind: person
+  enabled: false
+  name: Guardian of the Root
+  level: 60
+  hostile: true
+  base:
+    kind: template_person
+    id: the hydra of hydra-skinwalker, phase 4 (EncHydraPhase4 of Hydra.esp, brought in without its script), bound when Teku-Sul
+      Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: surface
+    need: the same pool, a few steps from where the beast stood before, so that it comes up out of the water
+- ref: thing.mn18.hoard
   kind: thing
+  enabled: true
   base:
     kind: existing_base
-    id: King of the Murkmire's crystal pedestal activator (read when built)
-  name: Sockets of the Kings' Gate
+    id: Skyrim.esm:07AA90
+  name: Kings' Chest
+  contents:
+  - item: Skyrim.esm:00000F
+    count: 2000
+  - item: Skyrim.esm:06851F
+    count: 2
+  - item: Skyrim.esm:068522
+    count: 2
+  - item: Skyrim.esm:068520
+    count: 2
+  - item: Skyrim.esm:068523
+    count: 2
   anchor:
     place: sunken-ruin-23-m112
+    room: Guardian's Hall
     rule: surface
-    need: the three empty crystal sockets in the face of the Kings' Gate
+    need: standing on a shelf of rock at the bottom of the deep middle of the guardian's pool, where someone looking down
+      from the ledge can see it
+- ref: thing.mn18.kings-ring
+  kind: thing
   enabled: true
-- ref: thing.mn18.far-door
-  kind: door
-  formKey: the source's inner door at the far end of the West Xanmeer's hall (read when built)
-  placeName: The Root
+  name: Ring of the Last King
+  base:
+    kind: template_item
+    id: 100E54:Skyrim.esm
+  carriedBy: npc.mn18.guardian-4
+- ref: thing.mn18.lockpicks
+  kind: thing
+  enabled: true
+  name: Lockpicks
+  count: 5
+  base:
+    kind: item
+    id: item.lockpick
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: surface
+    need: on the ledge beside the far door, by the old bones of someone who was shut in here and never got it open
+- ref: npc.mn18.head-2a
+  kind: person
+  enabled: false
+  name: Severed Head
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: the severed head of hydra-skinwalker (severedHydra of Hydra.esp), bound when Teku-Sul Spire is drafted
   anchor:
     place: sunken-ruin-23-m112
     room: Guardian's Hall
     rule: navmesh
-    need: Guardian's Hall
+    need: at the water's edge on the near side of the pool, half under the water
+- ref: npc.mn18.head-2b
+  kind: person
+  enabled: false
+  name: Severed Head
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: the severed head of hydra-skinwalker (severedHydra of Hydra.esp), bound when Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: navmesh
+    need: at the water's edge on the far side of the pool, half under the water
+- ref: npc.mn18.head-2c
+  kind: person
+  enabled: false
+  name: Severed Head
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: the severed head of hydra-skinwalker (severedHydra of Hydra.esp), bound when Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: navmesh
+    need: at the water's edge at the foot of the ledge, half under the water
+- ref: npc.mn18.head-3a
+  kind: person
+  enabled: false
+  name: Severed Head
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: the severed head of hydra-skinwalker (severedHydra of Hydra.esp), bound when Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: navmesh
+    need: at the water's edge on the near side of the pool, half under the water
+- ref: npc.mn18.head-3b
+  kind: person
+  enabled: false
+  name: Severed Head
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: the severed head of hydra-skinwalker (severedHydra of Hydra.esp), bound when Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: navmesh
+    need: at the water's edge on the far side of the pool, half under the water
+- ref: npc.mn18.head-3c
+  kind: person
+  enabled: false
+  name: Severed Head
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: the severed head of hydra-skinwalker (severedHydra of Hydra.esp), bound when Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: navmesh
+    need: at the water's edge at the foot of the ledge, half under the water
+- ref: npc.mn18.head-4a
+  kind: person
+  enabled: false
+  name: Severed Head
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: the severed head of hydra-skinwalker (severedHydra of Hydra.esp), bound when Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: navmesh
+    need: at the water's edge on the near side of the pool, half under the water
+- ref: npc.mn18.head-4b
+  kind: person
+  enabled: false
+  name: Severed Head
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: the severed head of hydra-skinwalker (severedHydra of Hydra.esp), bound when Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: navmesh
+    need: at the water's edge on the far side of the pool, half under the water
+- ref: npc.mn18.head-4c
+  kind: person
+  enabled: false
+  name: Severed Head
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: the severed head of hydra-skinwalker (severedHydra of Hydra.esp), bound when Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: navmesh
+    need: at the water's edge at the foot of the ledge, half under the water
+- ref: thing.mn18.root-key
+  kind: thing
+  enabled: true
+  base:
+    kind: template_item
+    id: 034C91:Skyrim.esm
+  carriedBy: npc.mn18.guardian-4
+  name: Key to the Root
+- ref: door.mn18.far-door
+  kind: door
+  enabled: true
+  name: Door to the Root
+  placeName: The Root
+  base:
+    kind: existing_base
+    id: the door at the far end of the guardian's hall, bound by its reference once Teku-Sul Spire is drafted
+  lock:
+    level: master
+    key: thing.mn18.root-key
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: surface
+    need: the door at the far end of the great hall, at the end of the ledge, shut and locked, named "The Root"
 hooks:
 - thing: thing.mn18.sockets
   hook: activate
   setsFlag: flag.mn18.stones-set
-- thing: thing.mn17.gate
+- thing: door.mn.kings-gate
   hook: activate
   setsFlag: flag.mn18.through
+- thing: door.mn18.far-door
+  hook: open
+  setsFlag: flag.mn18.far-open
 conclusions: []
 clues: []
 shapeData:
-  confrontation: the guardian; with or without Cuts-the-Old-Knot
+  rumour: Sul-Xeeth hears it behind the gate
+  route: through the Kings' Gate
+  gate: the guardian in its pool
+  prize: the door to the Root, and the treasure on the guardian's body
+  prepHints:
+  - Sul-Xeeth, on the venom, the ledge and the key
+  - Cuts-the-Old-Knot, on its venom and on fighting it with lightning
+  - the feeding hooks and the bones along the ledge
+  pointOfNoReturn: none; the gate stays open behind the player
+  nonLethalFailure: a player who is losing can go back out through the gate, and the beast stays in its pool
+  return: back along the ledge and out by the gate
 stages:
+- id: 0
+  place: sunken-ruin-23-m112
+  hidden: 1
+  successors:
+  - to: 5
+    when:
+      questStage:
+      - quest.main.mn17
+      - '='
+      - 90
+  - to: 6
+    when:
+      questStage:
+      - quest.main.mn17
+      - '='
+      - 91
+- id: 5
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - endingScene: ghost-with-cuts
+    before:
+    - enableRef: npc.mn18.cuts-in-hall
+    - setFlag:
+      - flag.mn18.cuts-in-hall
+      - true
+    - enableRef: npc.mn.priest-ghost
+    messages:
+    - The gallery goes dark for a moment. Cuts-the-Old-Knot swears under her breath. When you can see again, the ghost of
+      Sul-Xeeth is standing beside the gate.
+  - setStage:
+    - quest.main.mn18
+    - 10
+  successors:
+  - to: 10
+    when:
+      questStage:
+      - quest.main.mn18
+      - ≥
+      - 5
+- id: 6
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - endingScene: ghost-back
+    before:
+    - enableRef: npc.mn.priest-ghost
+    messages:
+    - The gallery goes dark for a moment. Then there is a pale light at the end of it, and the ghost of Sul-Xeeth is standing
+      beside the gate.
+  - setStage:
+    - quest.main.mn18
+    - 10
+  successors:
+  - to: 10
+    when:
+      questStage:
+      - quest.main.mn18
+      - ≥
+      - 6
 - id: 10
   place: sunken-ruin-23-m112
-  journal: text.journal.mn18.10
-  journalText: "The three seal-stones go into the empty sockets of the Kings' Gate."
   objectives:
   - id: set
     text: text.objective.mn18.set
-    objectiveText: Set the three seal-stones in the Kings' Gate.
+    objectiveText: Set the three seal-stones in the sockets of the Kings' Gate.
     target: thing.mn18.sockets
     completeWhen:
       questStage:
@@ -212,25 +740,53 @@ stages:
   successors:
   - to: 15
     when:
-      flag:
-      - flag.mn18.stones-set
-      - true
+      flag: flag.mn18.stones-set
+  - to: 12
+    when:
+      not:
+        npcAlive: npc.mn.cuts-the-old-knot
+    until: 15
+  journal: text.journal.mn18.10
+  journalText: I have all three seal-stones, and I'm in front of the Kings' Gate at the bottom of Teku-Sul Spire. The gate
+    has three empty sockets, one for each stone. Something is alive in the hall behind it.
   information:
-    going: Beyond the Kings' Gate lies the Root, where the roots of every Hist meet, and the Eye of Argonia, the old kings'
-      jewel, sits there. I stand before the gate with the three stones
-    next: set them in the gate's sockets
+    going: Behind this gate is the Root, where the roots of every Hist meet, and the Eye of Argonia is there. I have the three
+      stones that open the gate.
+    next: Set the stones in the sockets of the gate.
     ways: none; the stones are the key
     carriers:
-    - know: set the stones
+    - know: where the stones go
       by:
       - journal
       - objective
       - marker:thing.mn18.sockets
       - name:thing.mn18.sockets
+    - know: something is behind the gate
+      by:
+      - journal
+      - line:topic.mn18-ghost-stones
+      - ask:topic.mn18-ghost-guard
+    - know: whether Cuts the Old Knot comes too
+      by:
+      - line:topic.mn18-cuts-gate
+- id: 12
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - endingScene: cuts-dead
+    before:
+    - disableRef: npc.mn18.cuts-in-hall
+    - setFlag:
+      - flag.mn18.cuts-in-hall
+      - false
+    messages:
+    - Cuts-the-Old-Knot is dead in front of the gate. You will go in alone.
+  successors:
+  - to: 15
+    when:
+      flag: flag.mn18.stones-set
 - id: 15
   place: sunken-ruin-23-m112
-  journal: text.journal.mn18.15
-  journalText: "I set the three seal-stones in their sockets. The lock of the Kings' Gate gave way. Beyond it lies the hall of the Root's guardian. I mean to go through."
   onEnter:
   - takeItem:
     - thing.mn.seal-stone-thief
@@ -241,16 +797,24 @@ stages:
   - takeItem:
     - thing.mn.seal-stone-deep
     - 1
-  - setDoorAccess:
-    - thing.mn17.gate
-    - unlocked
-  - showMessage: The three stones settle into their sockets. Stone grinds on stone inside the Kings' Gate, and its lock
-      gives.
+  - endingScene: gate-opens
+    before:
+    - setDoorAccess:
+      - door.mn.kings-gate
+      - unlocked
+    - disableRef: npc.mn.cuts-the-old-knot
+    - disableRef: npc.mn17.rearguard-1
+    - disableRef: npc.mn17.rearguard-2
+    - disableRef: npc.mn17.rearguard-3
+    - disableRef: npc.mn17.rearguard-4
+    messages:
+    - The three stones sink into their sockets and turn. Something heavy slides back inside the wall, and dust comes down
+      until you can see nothing. When it clears, the Kings' Gate is open.
   objectives:
   - id: through
     text: text.objective.mn18.through
     objectiveText: Go through the Kings' Gate.
-    target: thing.mn17.gate
+    target: door.mn.kings-gate
     completeWhen:
       questStage:
       - quest.main.mn18
@@ -259,31 +823,174 @@ stages:
   successors:
   - to: 20
     when:
-      flag:
-      - flag.mn18.through
-      - true
+      flag: flag.mn18.through
+  journal: text.journal.mn18.15
+  journalText: The three stones are in their sockets, and the Kings' Gate is open. The next thing is to go through it.
   information:
-    going: the gate is unlocked; the stones are in its sockets
-    next: go through
+    going: The stones are set and the Kings' Gate is open.
+    next: Go through the gate.
     ways: none
     carriers:
-    - know: the gate is unlocked and the stones are in it
+    - know: the gate is open
       by:
       - message:15
       - journal
     - know: go through
       by:
       - objective
-      - marker:thing.mn17.gate
+      - marker:door.mn.kings-gate
 - id: 20
   place: sunken-ruin-23-m112
-  journal: text.journal.mn18.20
-  journalText: "Beyond the gate a hydra, older than any king, guards the hall. Its breath and the water round it are poison. When it is badly hurt its heads grow back, and heads that come off crawl away and hunt the hall. It has to die before I can reach the Root."
   objectives:
-  - id: kill
-    text: text.objective.mn18.kill
-    objectiveText: Kill the Guardian of the Root.
-    target: npc.mn.root-guardian
+  - id: past
+    text: text.objective.mn18.past
+    objectiveText: Get past the Guardian of the Root to the door at the far end of its hall.
+    target: door.mn18.far-door
+    completeWhen:
+      questStage:
+      - quest.main.mn18
+      - ≥
+      - 60
+  approaches:
+  - id: close
+    actions:
+    - skill: Two-Handed
+      use: fight
+      target: npc.mn18.guardian-1
+      note: One-Handed alike
+    - skill: Restoration
+      use: stand-a-hard-fight
+      target: npc.mn18.guardian-1
+      note: healing, and a cure or a potion for the venom
+  - id: ledge
+    actions:
+    - skill: Archery
+      use: kill-from-range
+      target: npc.mn18.guardian-1
+      note: Destruction alike; its venom still reaches the ledge, and so do the severed heads
+  - id: summon
+    actions:
+    - skill: Conjuration
+      use: summon-help
+      target: npc.mn18.guardian-1
+  - id: past
+    actions:
+    - skill: Sneak
+      use: sneak-past
+      target: npc.mn18.guardian-1
+      note: behind the pillars; if Cuts-the-Old-Knot came in, the beast is busy with her. If it sees the player it attacks
+        and this becomes the fight, with the gate still open behind them
+    - skill: Lockpicking
+      use: pick-a-lock
+      target: door.mn18.far-door
+      note: 'Master; whoever picks it goes without the guardian''s treasure '
+  successors:
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn18.guardian-1
+  - to: 90
+    when:
+      flag: flag.mn18.far-open
+  learns:
+  - fact.mn18.guardian
+  journal: text.journal.mn18.20
+  journalText: There's a hydra in the hall behind the Kings' Gate. It lies in a pool of black water, and the air in there
+    stinks of its venom. A ledge runs round the hall above the water, as far as a door at the other end. That door is my way
+    to the Root.
+  information:
+    going: A hydra guards the hall before the Root. Beyond it is the locked door to the Root.
+    next: Get to the far door, past the guardian or over its body.
+    ways: Fight it at the water's edge with a cure for venom to hand; shoot or burn it from the ledge, which it cannot climb;
+      send something summoned at it; or go round the ledge unseen and pick the Master lock of the far door. The key is on
+      the beast.
+    carriers:
+    - know: what the guardian is
+      by:
+      - journal
+      - look:npc.mn18.guardian-1
+      - ask:topic.mn18-ghost-guard
+    - know: the ledge and the far door
+      by:
+      - journal
+      - look:door.mn18.far-door
+      - marker:door.mn18.far-door
+    - know: the door is locked
+      by:
+      - look:door.mn18.far-door
+      - ask:topic.mn18-ghost-guard
+- id: 30
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - endingScene: guardian-2
+    before:
+    - disableRef: npc.mn18.guardian-1
+    - enableRef: npc.mn18.guardian-2
+    - enableRef: npc.mn18.head-2a
+    - enableRef: npc.mn18.head-2b
+    - enableRef: npc.mn18.head-2c
+    messages:
+    - The beast slides into the deep water, and the pool closes over it. The spray blinds you. Then the water heaves, and
+      it comes up again. Some of its heads are gone. They are crawling out on to the stone by themselves.
+  successors:
+  - to: 40
+    when:
+      not:
+        npcAlive: npc.mn18.guardian-2
+  - to: 90
+    when:
+      flag: flag.mn18.far-open
+- id: 40
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - endingScene: guardian-3
+    before:
+    - disableRef: npc.mn18.guardian-2
+    - enableRef: npc.mn18.guardian-3
+    - enableRef: npc.mn18.head-3a
+    - enableRef: npc.mn18.head-3b
+    - enableRef: npc.mn18.head-3c
+    messages:
+    - It goes down again, and the wave it leaves goes over your head. When you can see, it has come up with fewer heads than
+      before, and it is angrier.
+  successors:
+  - to: 50
+    when:
+      not:
+        npcAlive: npc.mn18.guardian-3
+  - to: 90
+    when:
+      flag: flag.mn18.far-open
+- id: 50
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - endingScene: guardian-4
+    before:
+    - disableRef: npc.mn18.guardian-3
+    - enableRef: npc.mn18.guardian-4
+    - enableRef: npc.mn18.head-4a
+    - enableRef: npc.mn18.head-4b
+    - enableRef: npc.mn18.head-4c
+    messages:
+    - It sinks for the third time. You hear it breathing before you see it. It has one neck left to lift.
+  successors:
+  - to: 60
+    when:
+      not:
+        npcAlive: npc.mn18.guardian-4
+  - to: 90
+    when:
+      flag: flag.mn18.far-open
+- id: 60
+  place: sunken-ruin-23-m112
+  objectives:
+  - id: key
+    text: text.objective.mn18.key
+    objectiveText: Take the key from the guardian's body and open the door to the Root.
+    target: npc.mn18.guardian-4, door.mn18.far-door
     completeWhen:
       questStage:
       - quest.main.mn18
@@ -292,79 +999,207 @@ stages:
   successors:
   - to: 90
     when:
-      not:
-        npcAlive: npc.mn.root-guardian
+      flag: flag.mn18.far-open
+  journal: text.journal.mn18.60
+  journalText: The Guardian of the Root went under the water three times and came up again. The fourth time it lay still.
+    A key and a ring hang on a chain round its last neck, and the Kings' Chest is at the bottom of the pool where it lay.
+    The door at the far end of the hall is locked.
   information:
-    going: the guardian of the Root stands before me; Cuts-the-Old-Knot fights beside me if I believed her, and otherwise
-      I am alone
-    next: kill the guardian
-    ways: fight it with any skill; cure its venom (potions, Restoration, the side quests' amulet and cures); cut down or
-      burn the roaming heads; Cuts-the-Old-Knot, if I believed her, fights as a battlemage at my side
+    going: The guardian is dead, and the door to the Root is locked.
+    next: Take the key from the guardian's body and open the far door.
+    ways: the key, or a pick
     carriers:
-    - know: what the guardian does
+    - know: the key
       by:
       - journal
-      - look:npc.mn.root-guardian
-      - name:npc.mn.root-guardian
-      - line:topic.mn18-cuts-hall
-    - know: kill it
-      by:
       - objective
-      - marker:npc.mn.root-guardian
-    - know: she is with me, if I believed her
+      - name:thing.mn18.root-key
+      - marker:npc.mn18.guardian-4
+    - know: the chest
       by:
-      - line:topic.mn18-cuts-hall
       - journal
-  actions:
-  - skill: Two-Handed
-    use: fight
-    target: the guardian
-    note: any fighting skill
-  - skill: Restoration
-    use: cure
-    target: the venom
-  - skill: Block
-    use: block
-    target: the guardian
+      - name:thing.mn18.hoard
+    - know: the far door
+      by:
+      - journal
+      - marker:door.mn18.far-door
 - id: 90
   place: sunken-ruin-23-m112
-  journal: text.journal.mn18.90
-  journalText: "The Guardian of the Root is dead. The treasure of ages is on its body. A door stands at the far end of its hall. Beyond it lies the Root."
   ending: complete
-  endingId: e-guardian
+  endingId: e-through
+  onEnter:
+  - endingScene: door-opens
+    before:
+    - disableRef: npc.mn18.guardian-1
+    - disableRef: npc.mn18.guardian-2
+    - disableRef: npc.mn18.guardian-3
+    - disableRef: npc.mn18.guardian-4
+    - disableRef: npc.mn18.head-2a
+    - disableRef: npc.mn18.head-2b
+    - disableRef: npc.mn18.head-2c
+    - disableRef: npc.mn18.head-3a
+    - disableRef: npc.mn18.head-3b
+    - disableRef: npc.mn18.head-3c
+    - disableRef: npc.mn18.head-4a
+    - disableRef: npc.mn18.head-4b
+    - disableRef: npc.mn18.head-4c
+    messages:
+    - A long way down, something opens at the same time as the door. The black water in the pool turns round once and drops,
+      and it takes the Guardian of the Root with it. Nothing comes up again.
+  journal: text.journal.mn18.90
+  journalText: The door at the far end of the guardian's hall is open, and the beast has gone down under the water. The Root
+    is on the other side of the door.
   information:
-    going: The Guardian of the Root is dead, and its body holds the treasure of ages. A door stands at the far end of its
-      hall. Beyond it lies the Root.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: The way to the Root is open.
+    next: Go through to the Eye (MN19).
     ways: none
     carriers:
     - know: what happened
       by:
       - journal
+      - look:door.mn18.far-door
 endings:
-- id: e-guardian
-  when: the guardian died
-  seen: 'its body with rich loot (hand-placed, fixed: the boss chest''s contents of the place card, gold and gems); the
-    door at the far end; Cuts-the-Old-Knot standing in the hall if believed and alive'
+- id: e-through
+  when: the player opened the door to the Root, with the key from the dead guardian or with a pick
+  gives: the Root; to whoever killed the guardian, the Ring of the Last King; and to whoever dives for it, the chest at the
+    bottom of the pool, with two thousand gold and eight flawless gems
+  costs: the hardest fight of the main quest, or the ring that only the guardian wore
+  seen: the far door open; the pool still, with nothing in it but the chest; Cuts-the-Old-Knot in the hall if she came in
+    and lived
 terms:
-- term: the Root's guardian
-  meets: 20, look and journal
-  told: an ancient venomous hydra
-  ask: topic.mn18-cuts-hall
+- term: the Guardian of the Root
+  meets: 20 name
+  told: a hydra in the hall before the Root
+  ask: topic.mn18-ghost-guard
+- term: Sul-Xeeth
+  meets: MN13
+  told: the ghost before the gate, a priest of the last king
+  ask: topic.mn18-ghost-guard
 topics:
-- id: topic.mn18-cuts-hall
+- id: topic.mn18-ghost-stones
+  label: (greeting)
+  person: npc.mn.priest-ghost
+  kind: greeting
+  stages:
+  - 10
+  - 12
+  essential: false
+  intent: 'The Ghost of Sul-Xeeth, before the gate, to a player who has all three stones. He leads: he went in to look at
+    it when all the people came, and now he has come back out; the player has all three, and he had stopped expecting that;
+    the player should know that the beast behind the gate is still alive, because he hears it. Does: nothing.'
+  leads: true
+  new: true
+- id: topic.mn18-ghost-open
+  label: (greeting)
+  person: npc.mn.priest-ghost
+  kind: greeting
+  stages:
+  - 15
+  essential: false
+  intent: 'The Ghost of Sul-Xeeth, once the gate is open. Tells: he has not felt that air on him for a very long time, and
+    he will not go in. Does: nothing.'
+  new: true
+- id: topic.mn18-ghost-fight
+  label: (greeting)
+  person: npc.mn.priest-ghost
+  kind: greeting
+  stages:
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  essential: false
+  intent: 'The Ghost of Sul-Xeeth, to a player who has come back out of the hall. Tells: he asks whether it is still alive
+    in there. Does: nothing.'
+  new: true
+- id: topic.mn18-ghost-end
+  label: (greeting)
+  person: npc.mn.priest-ghost
+  kind: greeting
+  stages:
+  - 90
+  essential: false
+  intent: 'The Ghost of Sul-Xeeth, after the player has opened the door to the Root. Tells: he asks what the player saw through
+    the last door. Does: nothing.'
+  new: true
+- id: topic.mn18-ghost-guard
+  label: How do I get past the beast?
+  person: npc.mn.priest-ghost
+  stages:
+  - 10
+  - 12
+  - 15
+  - 20
+  - 30
+  - 40
+  - 50
+  essential: false
+  intent: 'The Ghost of Sul-Xeeth. Tells: it is a hydra. It was there before the kings built the gate, and he doesn''t know
+    where it came from. Its bite is venom, and so is its breath, so the player should have a cure about them. Hurt it badly
+    and it goes down under the water and comes up again, three times, and the heads that it loses crawl off and hunt by themselves.
+    It cannot climb. There is a ledge round the hall above the water, where the priests stood to feed it, and the ledge goes
+    all the way to the last door. They locked that door and hung the key round one of its necks, since they could think of
+    no safer place. Does: nothing.'
+  uses:
+  - fact.mn18.guardian
+  - fact.mn18.ledge
+  - fact.mn18.key
+  new: true
+- id: topic.mn18-cuts-gate
+  label: (greeting)
+  person: npc.mn.cuts-the-old-knot
+  kind: greeting
+  stages:
+  - 10
+  essential: false
+  intent: 'Cuts-the-Old-Knot, before the gate, to the player who believed her. She leads: go on, the stones; she has come
+    all this way without one and she would like to see it open. The moment it opens she is going in, and the player should
+    come in after her. It has venom in its breath, so they should have something for that ready. Does: nothing.'
+  leads: true
+  new: true
+- id: topic.mn18-cuts-beast
+  label: What do you know about the thing in there?
+  person: npc.mn.cuts-the-old-knot
+  stages:
+  - 10
+  essential: false
+  intent: 'Cuts-the-Old-Knot. Tells: she has read what the kings'' people wrote about it: a hydra, with venom in its breath.
+    Everything she drained went into a draught to fight it with. She will burn it with lightning. The player should do whatever
+    they do best. Does: nothing.'
+  uses:
+  - fact.mn18.guardian
+  new: true
+- id: topic.mn18-cuts-who
+  label: Is that the name you were hatched with?
+  person: npc.mn.cuts-the-old-knot
+  stages:
+  - 10
+  essential: false
+  intent: 'Cuts-the-Old-Knot, asked about herself. Tells: her name was something else when they put her in the cellar; the
+    Unbound gave her this one, and she likes it better. Does: nothing.'
+  new: true
+- id: topic.mn18-cuts-fight
   label: (greeting)
   person: npc.mn18.cuts-in-hall
   kind: greeting
   stages:
   - 20
-  intent: 'Cuts, in the hall (said once, as the player comes in). Tells: there it is; its breath poisons, cut heads crawl
-    off and hunt, and it heals if it is given time; she drank her draught for this. Hit it hard and together. Does:
-    switches off npc.mn.cuts-the-old-knot, her place before the gate, out of the player''s sight.'
-  grants:
-  - disableRef: npc.mn.cuts-the-old-knot
-  uses:
-  - fact.mn18.guardian
+  - 30
+  - 40
+  - 50
+  essential: false
+  intent: 'Cuts-the-Old-Knot, spoken to while the guardian lives. Tells: not now. Does: nothing.'
+  new: true
+- id: topic.mn18-cuts-dead-beast
+  label: (greeting)
+  person: npc.mn18.cuts-in-hall
+  kind: greeting
+  stages:
+  - 60
+  essential: false
+  intent: 'Cuts-the-Old-Knot, with the guardian dead. Tells: she did not think that they would both be standing; there is
+    a key on that chain, and the player should be the one to take it. Does: nothing.'
   new: true
 - id: topic.mn18-cuts-after
   label: (greeting)
@@ -372,22 +1207,137 @@ topics:
   kind: greeting
   stages:
   - 90
-  intent: 'Cuts, after the guardian. Tells: the Root is through the far door; she will wait here; what is done there is
-    the player''s to choose, and she asks only that they not let the order have it.'
+  essential: false
+  intent: 'Cuts-the-Old-Knot, once the far door is open. Tells: she will wait here. The player heard her at the gate, and
+    she won''t say it all again. She asks them only to think of the people in that cellar when they have their hand on the
+    Eye. Does: nothing.'
+  new: true
+- id: topic.mn18-cuts-you
+  label: What if I use the Eye where it sits?
+  person: npc.mn18.cuts-in-hall
+  stages:
+  - 60
+  essential: false
+  intent: 'Cuts-the-Old-Knot, asked what she will do if the player uses the Eye. Tells: she will die here, she supposes, and
+    she would sooner do that than go back to the cellar. Does: nothing.'
   new: true
 review:
-  reviewer: writer's lore checks; quest-reviewer round to follow
   findings:
   - id: L1
     severity: lore
     ids:
-    - stages.20
-    finding: Cuts-the-Old-Knot appears in the hall without being seen to move.
-    answer: 'main-plot §7: the stage set by going through the gate switches her while the hall loads'
-  - id: R0
-    severity: medium
+    - truth.t1
+    finding: A hydra older than the kings lives in the hall before the Root.
+    answer: 'extrapolated: main-plot.md §5 quest 18 ( the creature is the owner''s choice, mods/dependencies.json hydra-skinwalker)'
+  - id: L2
+    severity: lore
     ids:
-    - failForward
-    finding: No who-must-live row.
-    answer: 'deliberate: the plot''s endings read Cuts alive or dead, and Never-Writes-Twice is not needed until the Use
-      ending''s hand-in, which MN19 gates on her alive'
+    - truth.t2
+    finding: The ledge from which the priests fed it, and the key round its neck.
+    answer: 'gap filled from the place: priests who shut a door for good and serve a beast there'
+  - id: B1
+    severity: blocking
+    finding: Who goes through the gate first was told two ways.
+    answer: MN17 now says that she goes in first, as the plot does.
+    ids: []
+  - id: B2
+    severity: blocking
+    finding: The ghost gave two origins for the beast.
+    answer: MN13, MN17 and MN18 all say that it was there before the kings and nobody knows where it came from.
+    ids: []
+  - id: B3
+    severity: blocking
+    finding: The messages described lamps and burning breath that are not there.
+    answer: 'Cut: dust at the gate, spray at the pool, a stink of venom.'
+    ids: []
+  - id: H1
+    severity: high
+    finding: The copy of Cuts-the-Old-Knot at the gate lost her talk and her belongings.
+    answer: The copy is gone; the person of MN17 stands there until the gate opens.
+    ids: []
+  - id: H2
+    severity: high
+    finding: Her opening line in the hall would not be heard, and the unseen way was unclear with her there.
+    answer: The warning is in her talk before the gate; the approach says that the beast is busy with her.
+    ids: []
+  - id: H3
+    severity: high
+    finding: The pool and the ledge rested on nothing measured.
+    answer: The RACE records are read and stated; the pool is one it can stand in, and the ledge joins it by a stair too low
+      for it.
+    ids: []
+  - id: H4
+    severity: high
+    finding: Whoever picked the door met half a fight on the way back.
+    answer: The hall is settled behind a black screen when the door opens; the gold and gems are in the chest at the bottom
+      of the pool, the ring on the guardian alone.
+    ids: []
+  - id: H5
+    severity: high
+    finding: The ghost fell silent if Cuts-the-Old-Knot was killed at the gate.
+    answer: Both topics hold through stage 12.
+    ids: []
+  - id: M1
+    severity: medium
+    finding: The sockets move the stage without testing for the stones.
+    answer: MN17 sees all three in the player's hands, and nothing takes them after; a player who hides one away on purpose
+      loses only the truth of one message.
+    ids: []
+  - id: M2
+    severity: medium
+    finding: The ghost and Cuts-the-Old-Knot were given one spot.
+    answer: The need of Cuts-the-Old-Knot is as MN17 states it; the ghost stands to one side, in MN13 as well.
+    ids: []
+  - id: M3
+    severity: medium
+    finding: The plot said that the heads grow back.
+    answer: main-plot.md now tells it as the record does.
+    ids: []
+  - id: M4
+    severity: medium
+    finding: The unseen way did not say what happens if the player is seen.
+    answer: It does.
+    ids: []
+  - id: M5
+    severity: medium
+    finding: Two hints to prepare instead of three.
+    answer: The feeding hooks and gnawed bones on the ledge are the third.
+    ids: []
+  - id: M6
+    severity: medium
+    finding: She could die in the hall with nothing noticing.
+    answer: killChoice, her things on her body, and MN19 reads whether she lives.
+    ids: []
+playerStart:
+- the Hist
+- the Toh-Reel-Ka
+- the Xeech-Leel
+- the Unbound
+- the Eye of Argonia
+- the Root
+- Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+- the rootworm and Cheeval-Xu
+- Jal-Veesa's sick Hist and its scar
+- the Kothringi keystone from the Pale Harvest
+- Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+- the knight-captain's bronze disc with the mark of Vicrium
+- the grey paste is a paralysis poison
+- Never-Writes-Twice, to whom the player reports
+- Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+- the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+- Ennodius Vanin, the Collector
+- the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+- Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+- the grey paste in the scars, a poison the Unbound use to seal a tree they have drained
+- the three seal-stones and the three places they came from
+- Teku-Sul Spire, the Kings' Gate and Sul-Xeeth, the ghost before it
+- the long dive to the tower and its east halls
+- 'Never-Writes-Twice''s last order: open the gate, use the Eye where it sits to heal the trees, never lift it, and bring
+  the stones back'
+- 'only if the player heard Cuts-the-Old-Knot out (or read the letter on her body): what Cuts-the-Old-Knot said at the gate:
+  the dreamers chained in the cellar of Fort Chalkmoth, through whom the order sees what every tree sees'
+- 'only if the player heard Cuts-the-Old-Knot out (or read the letter on her body): what the Eye does, as Cuts-the-Old-Knot
+  told it: used where it sits it heals every tree; lifted, it parts the trees from each other for good, and perhaps three
+  in ten die'
+- 'only if the player heard Cuts-the-Old-Knot out (or read the letter on her body): that the Eye, used while Cuts-the-Old-Knot
+  lives, will kill her through the sap in her blood'

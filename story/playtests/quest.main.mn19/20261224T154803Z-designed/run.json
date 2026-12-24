@@ -1,0 +1,59 @@
+{
+ "quest": "quest.main.mn19",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn19.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": "quiet",
+ "choose": "e-use-no-rank",
+ "know": "/home/ubuntu/.argonia/scratch/mq-c/know19c.md",
+ "created": "20261224T154803Z",
+ "stages": [
+  10,
+  20,
+  26,
+  30,
+  32,
+  91
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn17.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn18.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 3,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I serve the Toh-Reel-Ka as a Ka-Deelith, under Never-Writes-Twice. I opened the Kings Gate with the three seal-stones, and Cuts-the-Old-Knot and I killed the hydra and unlocked the last door. Behind it is the Root, where all Hist roots meet, with the Eye of Argonia in the middle. It matters because using the Eye where it sits heals every tree, but lets the order dreamers in the Fort Chalkmoth cellar see through them again, and Cuts dies of the sap in her. Lifting it ends the dreams but perhaps three trees in ten die. 2. Go to the Root (at Teku-Sul Spire, marked) and put my hand on the Eye, then decide. 3. Use the Eye where it sits (the order wants this, and it is my intent because the trees matter most), or lift it (Cuts wants this). Afterwards I intend to attack Never-Writes-Twice and not give her the stones, which went into the gate anyway. 4. I do not know the details of exactly what happens once my hand is on the Eye; the game should show me when I get there.",
+  "go marker 1",
+  "use The Eye of Argonia",
+  "choose 1",
+  "answer 1. I used the Eye where it sits, as the Toh-Reel-Ka order (under Never-Writes-Twice) wanted. All the trees are healed, the order dreamers in the Fort Chalkmoth cellar see through them again, so the Xeech-Leel, who rule the province, will learn everything in Black Marsh. Cuts-the-Old-Knot died of the sap in her. 2. Pick up the three seal-stones by the plinth and bring them to Never-Writes-Twice in the Runners Room of the Xanmeer in Helstrom, going up to Bell Station, then boat to Lilmoth, Archon or Thorn, raft to Tsonac and rootworm from there. 3. The journal asks me to deliver the stones. My own intent is to kill her on sight without a word and keep the stones from her. I could also leave the stones alone. 4. I am not sure what the Xeech-Leel are beyond ruling the province, and I do not know what the stones can still do; I could learn more from people or books if they turn up.",
+  "look",
+  "take Seal-Stone of Blackrose",
+  "take Seal-Stone of Orestheia",
+  "take Seal-Stone of Vorannuhl",
+  "go marker 1",
+  "fight Never-Writes-Twice win",
+  "answer 1. I used the Eye where it sits, so every tree is healed, and the order dreamers can see through them again. Cuts-the-Old-Knot died of it. I then killed Never-Writes-Twice in the Runners Room, so there is nobody to give the stones to. 2. Nothing: the quest The Eye is complete. 3. No choice remains in this quest. I still carry the three seal-stones. The people in the Fort Chalkmoth cellar may still be there, though the journal does not say or give me a task about them. 4. I do not know who Nesh-Deeka, who was in the Runners Room, is, what now happens to the cellar and the order, or what the stones are good for now. I could talk to Nesh-Deeka or visit Fort Chalkmoth to find out.",
+  "answer Quest The Eye is complete. I used the Eye where it sits: every Hist in the marsh is healed, the Fort Chalkmoth cellar dreamers can see through them all again (so the Xeech-Leel will know what happens in Black Marsh), and Cuts-the-Old-Knot died of the sap in her. I took the three seal-stones (Blackrose, Orestheia, Vorannuhl), then killed Never-Writes-Twice in the Runners Room without speaking, so she never got them. I am at the Runners Room in Helstrom; Nesh-Deeka was there too and I have not spoken to them. I have the three stones, and as far as I know my Ka-Deelith pike and boots, Diver Necklace, healing potions, three poison cures and about 900 gold (not rechecked). Loose end: the people in the cellar at Fort Chalkmoth. I have no task or news about what happens to them now."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.07134969999999999,
+ "minutes": 0.9,
+ "turns": 14,
+ "tokens": {
+  "input_tokens": 26,
+  "output_tokens": 3113,
+  "cache_read_input_tokens": 88077,
+  "cache_creation_input_tokens": 7840
+ }
+}

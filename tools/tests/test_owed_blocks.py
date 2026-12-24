@@ -157,6 +157,21 @@ def test_a_place_s_watch_is_turned_by_the_place_s_name():
     assert qc.place_group("039F26:Skyrim.esm") == "039F26:Skyrim.esm"
 
 
+def test_a_called_ally_and_a_home_in_a_place_compile_to_their_blocks():
+    c = _compiler({"id": "quest.main.mnxx", "stages": []})
+    assert c.results([{"giveAlly": ["npc.a", "Call Her", "Send Her Home"]}], "stage 92") == [
+        {"do": "give_ally", "ref": "npc.a", "call": "Call Her", "dismiss": "Send Her Home"}]
+    c.results([{"giveAlly": ["npc.a"]}], "stage 92")
+    assert c.refused and c.refused[-1][0] == "giveAlly"
+    home = c.results([{"giveHome": ["tribal-camp-m2-m68:space:DushnikhYalLonghouse", "Longhouse"]},
+                      {"giveHome": ["no-such-place:space:Keep", "Keep"]}], "stage 92")
+    assert home[0]["cell"].endswith(":ArgoniaNWPlaces.esp") and home[1]["cell"] == "no-such-place:space:Keep"
+
+
+def test_a_line_can_turn_its_speaker_on_the_player():
+    c = _compiler({"id": "quest.main.mnxx", "stages": []})
+    assert c.results([{"speakerHostile": True}], "topic t") == [{"do": "speaker_hostile"}]
+
 
 def test_a_person_met_before_the_quest_sends_the_player_is_marked_only_where_it_does():
     """MN13: the ghost before the gate answers a diver who comes to her before the steward has told of the tower."""
@@ -171,6 +186,19 @@ def test_a_person_met_before_the_quest_sends_the_player_is_marked_only_where_it_
                                active_objectives=lambda n: [{"targets": ["npc.ghost"]}] if n == 20 else [])
     assert qr._told_ahead(fm(ln), ln, 10)
     assert not qr._told_ahead(fm(other), ln, 10) and not qr._told_ahead(fm(ln), ln, 20)
+
+
+def test_the_player_joins_a_camp_and_a_set_hangs_on_one_marker():
+    from types import SimpleNamespace
+
+    from tools.questform import rules as qr
+    c = _compiler({"id": "quest.main.mnxx", "stages": []})
+    out = c.results([{"joinFaction": ["town:tribal-camp-m2-m68"]}], "stage 40")
+    assert out[0]["do"] == "join_faction" and out[0]["faction"].endswith(":ArgoniaNWPlaces.esp")
+    fm = SimpleNamespace(refs={"marker.a": {"enabled": False}, "npc.a": {"enabled": True, "parent": "marker.a"}},
+                         start_on=None, switches=lambda: [(20, "marker.a", True)])
+    fm.on_at = lambda r, n: qr.Form.on_at(fm, r, n)
+    assert not fm.on_at("npc.a", 10) and fm.on_at("npc.a", 20)
 
 
 def _view(placement):
@@ -203,3 +231,12 @@ def test_a_sequence_stays_open_at_a_next_stage_that_states_the_same_moves():
         c.mover({"sequenceStruck": ["a", "b"]}, frm, 40, f"stage {frm}")
         c.mover({"sequenceWrong": ["a", "b"]}, frm, 35, f"stage {frm}")
     assert c.sequences == {("a", "b"): {"prerequisite": 30, "sets": 40, "wrong": 35}} and not c.refused
+
+
+def test_a_quest_that_is_not_written_still_meets_the_row_limit(monkeypatch):
+    from tools.questform import __main__ as qm
+    monkeypatch.setattr(qm.qc, "compile_quest", lambda w, q: ({"quest": {"id": q}}, []))
+    monkeypatch.setattr(qm, "all_forms", lambda w: [])
+    monkeypatch.setattr(qm.rules, "check", lambda form, forms: [])
+    monkeypatch.setattr(qm.rules, "check_set", lambda forms: [("result-limits", "156 rows"), ("set-stages", "x")])
+    assert qm.terms_of(None, "quest.a")[1] == ["check:result-limits"]

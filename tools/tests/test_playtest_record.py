@@ -190,6 +190,16 @@ def test_the_other_actions_say_what_skyrim_says_and_the_name_is_asked():
     assert g.do("name Ssaren") == "You are Ssaren." and "You are Ssaren, at" in g.do("look")
 
 
+def test_an_ally_a_named_home_and_a_lost_spell_are_said():
+    g, _ = started()
+    out = g.apply([{"grantAbility": ["spell.x", "Mud Ward"]}, {"removeAbility": ["spell.x", "Mud Ward"]},
+                   {"removeAbility": ["spell.y", "Ring of Fire"]},
+                   {"giveAlly": ["npc.example.hanu", "Call Hanu", "Send Hanu Home"]},
+                   {"giveHome": ["yulca:space:Loft", "The Loft"]}])
+    assert out == ["Spell learned: Mud Ward", "Spell lost: Mud Ward", "Power learned: Call Hanu",
+                   "Power learned: Send Hanu Home", "The Loft is now yours."]
+
+
 def test_a_counter_gates_a_successor_and_a_spell_check_is_the_players_word():
     q = copy.deepcopy(rec())
     q["stages"][0]["successors"].insert(0, {"to": 20, "when": {"counterAtLeast": ["c.herbs", 2]}})
@@ -452,3 +462,28 @@ def test_a_line_gives_and_takes_what_its_grants_say():
     out = g._said(t)
     assert out[1] == "5 gold removed" and g.s["gold"] == 15 and g.s["flags"]["flag.a"] is True
     assert g.apply([{"speakerHostile": True}])[0].endswith("attacks you.")
+
+
+def test_a_chest_s_own_goods_are_shown_and_its_gold_is_taken_once():
+    q = copy.deepcopy(rec())
+    here = next(p["anchor"] for p in q["placements"] if p.get("anchor"))
+    q["placements"].append({"ref": "thing.a.hoard", "kind": "thing", "name": "Hoard", "anchor": here,
+                            "base": {"kind": "existing_base", "id": "Skyrim.esm:07AA90"},
+                            "contents": [{"item": "Skyrim.esm:00000F", "count": 40}, {"item": "Skyrim.esm:068522", "count": 2}]})
+    g, _ = started(q)
+    g.s["at"], before = g.R.at("thing.a.hoard") if hasattr(g.R, "at") else g.s["at"], g.s["gold"]
+    out = g.c_use("Hoard")
+    assert "40 gold" in out and "other goods" in out and g.s["gold"] == before + 40
+    g.c_use("Hoard")
+    assert g.s["gold"] == before + 40
+
+
+def test_a_thing_laid_out_again_is_the_item_it_is_one_of():
+    from types import SimpleNamespace
+
+    from tools.playtest import record as R
+    rows = {"thing.stone-1": {"base": {"kind": "item", "id": "thing.mn.seal-stone"}},
+            "thing.box": {"base": {"kind": "existing_base", "id": "x"}}}
+    cls = next(c for c in vars(R).values() if isinstance(c, type) and "item_id" in vars(c))
+    me = SimpleNamespace(rows=rows)
+    assert cls.item_id(me, "thing.stone-1") == "thing.mn.seal-stone" and cls.item_id(me, "thing.box") == "thing.box"

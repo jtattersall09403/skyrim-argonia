@@ -515,7 +515,12 @@ class Compiler:
             elif term == "learnIngredient":
                 out.append({"do": "learn_ingredient", "item": a[0]})
             elif term == "giveHome":
-                out.append({"do": "own_room", "cell": a[0]})
+                out.append({"do": "own_room", "cell": place_key(a[0]) or a[0]})
+            elif term == "giveAlly":            # a called ally: two powers, one that brings the person, one that sends them home
+                if len(a) != 3 or not all(a):
+                    self.refuse(term, where, "giveAlly is [<person>, <the calling power's name>, <the sending power's name>]")
+                else:
+                    out.append({"do": "give_ally", "ref": self.use(a[0], where), "call": a[1], "dismiss": a[2]})
             elif term == "raiseSkill":
                 sk = skill_of(str(a[0]))
                 if sk is None:
@@ -524,6 +529,8 @@ class Compiler:
                     out.append({"do": "raise_skill", "skill": sk, "by": int(a[1])})
             elif term == "expel":
                 out.append({"do": "leave_faction", "faction": a[0]})
+            elif term == "joinFaction":         # the player made one of a camp's own (its town faction is its people's ally)
+                out.append({"do": "join_faction", "faction": place_group(a[0])})
             elif term in ("makeEnemy", "makePeace"):
                 out.append({"do": "make_enemy" if term == "makeEnemy" else "make_peace",
                             "faction": place_group(a[0])})
@@ -1155,6 +1162,10 @@ class Compiler:
                 o["crime_faction"] = crime
             if r["kill_choice"]:
                 self.kill_choice.add(ref)
+            if self._view_word(ref, "parent"):  # one marker of ours switches a whole set (blocks.md, a place that changes)
+                o["parent"] = self.use(self._view_word(ref, "parent"), where)
+                if self._view_word(ref, "parentOpposite"):
+                    o["parent_opposite"] = True
             if r["lock_level"]:
                 o["lock"] = {"level": r["lock_level"]}
                 if r["lock_key"]:

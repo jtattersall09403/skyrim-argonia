@@ -1,0 +1,417 @@
+{
+ "topic.mn19-nwt-sees": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "There are people under Fort Chalkmoth who dream for the order. In their dreams they see through every Hist in the marsh. Every one of those dreamers started talking in the same minute. The woman who sits with them wrote until her hand gave out.",
+     "So I know what you did at the Root. Do you have the stones?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-stones": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Here are the three seal-stones.",
+    "lines": [
+     "One, two, three. They go into my drawer. The divers have orders to pull the Kings' Gate shut. It will never be opened again.",
+     "You are a Toh-Nassa now, a Leader of the Secret. There is no higher rank in the order. The keep of Fort Chalkmoth goes with it, so that is your house from now on.",
+     "Nesh-Deeka and I will each teach you something as well. Come and ask us when you want the lesson. We won't charge you for it."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "Here are the three seal-stones.",
+    "lines": [
+     "I want all three, but you haven't brought me three. The rest will be lying at the Kings' Gate, where they came out of it. Fetch them."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-nwt-cuts": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What about Cuts-the-Old-Knot?",
+    "lines": [
+     "She dreamed for us under Fort Chalkmoth for nine years. She was the best dreamer that we ever had. I am sorry about it, although not very sorry."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-nwt-cellar": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who is in the cellar of my house?",
+    "lines": [
+     "So you know about them. They are warm and they are fed. Because of them, there won't be a second Umbriel.",
+     "It's your house now, but the key to that door stays in my drawer. If the day comes when you are sure that you want to look, ask me for it. I have never looked myself."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-nwt-before": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "We have dreamers who listen to the trees. They've said nothing new, so I know that it isn't done. Why are you standing here?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-nwt-greets": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "A Toh-Nassa, no less. What do you need?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-nwt-teach": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What can you teach me?",
+    "lines": [
+     "I can show you how the order boils down sap. Use a wide pan and a low fire. Stir it the whole time, until the sap is thick enough to coat the spoon. If you hurry it, it burns.",
+     "Then scrub the pan out, because it's good for more than sap. You can boil down roots and herbs in it the same way, whether you want a healing draught or a poison."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-nwt-attacks-early": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I sent two people down after you, in case the Eye was lifted. I see now that it wasn't enough. This knife will have to do."
+    ],
+    "facts": [
+     "fact.mn19.sent-after"
+    ]
+   }
+  ]
+ },
+ "topic.mn19-nwt-attacks": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You got past both of the warriors that I sent to Teku-Sul. I should have sent more of them. Now I have to draw my own knife."
+    ],
+    "facts": [
+     "fact.mn19.sent-after"
+    ]
+   }
+  ]
+ },
+ "topic.mn19-nesh-before": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I had hoped that it would be over by now."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-nesh-greets": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "A runner has come in from Jal-Veesa. He could hardly speak. He says that the sap pool is warm. The people there still haven't been to bed."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-nesh-teach": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Will you teach me something?",
+    "lines": [
+     "I'll show you how a runner goes past a lit window. Bend low and stay close to the wall, so that you pass underneath the sill. Go slowly, while the people inside are talking.",
+     "Don't look in at the light. If you do, you won't be able to see where you're putting your feet when you come back into the dark."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-nesh-attacks-early": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "My last runner is back from Jal-Veesa. He told me that there isn't anyone left there to run to. That is Vosh-Leera's village. She sent you to me, so I took you in."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-nesh-attacks": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Vosh-Leera sent you to me from Jal-Veesa. I took you in. Now the last runner to go there has come back. He says that there isn't a soul left in her village for him to run to."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-cuts-waits": {
+  "speaker": "npc.mn18.cuts-in-hall",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Go on in. I'll wait here until you've decided."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-cuts-last": {
+  "speaker": "npc.mn18.cuts-in-hall",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Tell me again what the Eye will do.",
+    "lines": [
+     "If you use it where it sits, every tree in the marsh gets well. The order's dreamers will see through them again, so the cellar stays shut. I'll die of it, because of the sap in me.",
+     "If you lift it, the trees are parted from each other and the cellar opens. About three in ten of the trees will die. You'll also lose anything that a Hist has taught you.",
+     "Whoever lifts the Eye has it afterwards. If you'd sooner that I did it, I'll come in and lift it out myself. I would owe you for that, so I'd come whenever you called me.",
+     "The order will come after us both, whichever of us does it."
+    ],
+    "facts": [
+     "fact.mn19.three-ways"
+    ]
+   }
+  ]
+ },
+ "topic.mn19-cuts-order": {
+  "speaker": "npc.mn18.cuts-in-hall",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Will the order come after me?",
+    "lines": [
+     "I expect so. Never-Writes-Twice will have sent somebody down here behind you, to see that the Eye stays where it is. She always sent a second person after the first."
+    ],
+    "facts": [
+     "fact.mn19.sent-after"
+    ]
+   }
+  ]
+ },
+ "topic.mn19-cuts-in": {
+  "speaker": "npc.mn19.cuts-at-plinth",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I felt it go when you lifted the Eye. It was like a tooth coming out.",
+     "For the first time since I was a girl, there isn't a voice talking in my head. I don't often thank people, but I'm thanking you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-cuts-knot": {
+  "speaker": "npc.mn19.cuts-at-plinth",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What happens now?",
+    "lines": [
+     "My people have a name for whoever does what you've just done. We've never had to use it before. You are the Knot-Breaker.",
+     "The Unbound at Karsh-Naal Camp will open their doors to you.",
+     "By now my people should have broken down the cellar door at Fort Chalkmoth. I'm going up there to join them.",
+     "Some of the trees are dead. You and I killed them. I won't pretend otherwise."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-knot-breaker": {
+  "speaker": "npc.mn19.cuts-at-plinth",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is a Knot-Breaker?",
+    "lines": [
+     "The old knot is what tied every tree to every other tree. It also tied each hatchling to a tree. A Knot-Breaker is whoever puts an end to that.",
+     "The tribes used to throw out anyone who wasn't tied. The Unbound made a joke of it. Later on, the joke became a name."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-witness-in": {
+  "speaker": "npc.mn19.unbound-witness",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I came down here to kill you, because Cuts-the-Old-Knot is dead.",
+     "Then I got as far as the ledge and it all went quiet. She always said that it would go quiet if somebody lifted that thing."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-witness-knot": {
+  "speaker": "npc.mn19.unbound-witness",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Are you going to fight me?",
+    "lines": [
+     "No. She's dead, but you did what she wanted. I don't know what to do with that.",
+     "The Unbound have a name for whoever breaks the knot that tied the trees together. It's Knot-Breaker. I suppose it belongs to you.",
+     "You can come to our camp at Karsh-Naal. None of us will touch you.",
+     "My sister was one of the people locked in the cellar of Fort Chalkmoth. I'm going to see if she walked out of it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-witness-who": {
+  "speaker": "npc.mn19.unbound-witness",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I'm a boatman from Karsh-Naal. I was never much of a fighter. Cuts-the-Old-Knot told me that she needed someone who could row at night, so I rowed her and four others down here."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-cuts-has": {
+  "speaker": "npc.mn19.cuts-with-eye",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "It's lighter than I thought it would be. I was sure that you'd change your mind."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-cuts-give": {
+  "speaker": "npc.mn19.cuts-with-eye",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What happens now?",
+    "lines": [
+     "The Unbound call the one who breaks the knot between the trees the Knot-Breaker. I've decided that there can be two of us. You're a Knot-Breaker as well.",
+     "I have a storm to teach you. I'll also teach you a ward that I learned from a root.",
+     "The longhouse at Karsh-Naal is yours now too. Hesseth and the others who live there will stay, but the big bed and the chests are for you.",
+     "If you're ever in trouble, call me and I'll come. My people will have that cellar door down by now, so I'm going up to them."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-ally-greets": {
+  "speaker": "npc.mn19.cuts-ally",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Who needs burning?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-ally-cellar": {
+  "speaker": "npc.mn19.cuts-ally",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Did you open the cellar?",
+    "lines": [
+     "The door is down. Some of the people in there won't walk out of it yet, so I mean to sit with them until they do."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-ally-eye": {
+  "speaker": "npc.mn19.cuts-ally",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What have you done with the Eye?",
+    "lines": [
+     "I've sunk it in deep water, in a place where no diver goes. I won't tell anyone where that is, including you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn19-ally-trees": {
+  "speaker": "npc.mn19.cuts-ally",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Do you ever think about the trees that died?",
+    "lines": [
+     "I do. I mean to go to Jal-Veesa and stand under that tree for a while.",
+     "I would do it again. But I think people ought to know that I went and looked."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

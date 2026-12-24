@@ -76,6 +76,9 @@ def terms_of(w: db.World, qid: str) -> tuple[dict | None, list[str], list[str]]:
     terms = {t for t, _, _ in refused}
     if form is not None:
         fails = rules.check(form, all_forms(w))
+        # the rows its own stages add to it once built (a trigger waiting on a stage of the same quest), so that a quest
+        # whose places are not drafted, which no `check --set` can read yet, meets the limit as well
+        fails += [f for f in rules.check_set([form]) if f[0] == "result-limits" and f not in fails]
         terms |= {f"check:{r}" for r, _ in fails}
         lines += [f"check:{r}: {m}" for r, m in fails]
     return form, sorted(terms), lines

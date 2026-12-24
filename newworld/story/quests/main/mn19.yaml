@@ -7,7 +7,7 @@ group: main
 tier: 0
 status: concept
 shapes:
-- CHOICE
+- DISPUTE
 region: benthic-yobesh
 settlement: sunken-ruin-23-m112
 anchorPlaces:
@@ -17,192 +17,837 @@ anchorPlaces:
 - tribal-camp-m2-m68
 - jal-veesa
 - outpost-m6-m66
-premise: At the Root the player touches the Eye of Argonia and chooses to use it where it sits for the order, take it for
-  themselves, or give it to Cuts-the-Old-Knot, and walks back into a marsh that has changed.
+premise: 'At the Root the player puts a hand on the Eye of Argonia and decides what becomes of the trees: heal them all where
+  the Eye sits, as the order told them to, lift the Eye out and have it, or let Cuts-the-Old-Knot lift it. The marsh is changed
+  by it, and so are the people who are pleased to see them.'
 costTier: L
 milestone: 2
 touches:
-- id: npc.mn.never-writes-twice
+- id: npc.mn18.cuts-in-hall
   access: write
-- id: npc.mn.cuts-the-old-knot
-  access: write
-- id: faction.toh-reel-ka
-  access: write
-- id: faction.mn.unbound
-  access: write
-- id: flag.mn.trees-parted
+- id: flag.mn18.cuts-in-hall
   access: write
 - id: flag.mn.trees-healed
   access: write
-- id: thing.mn.seal-stone-thief
+- id: flag.mn.trees-parted
   access: write
-- id: thing.mn.seal-stone-vault
+- id: faction.toh-reel-ka
   access: write
-- id: thing.mn.seal-stone-deep
+- id: npc.mn.never-writes-twice
+  access: write
+- id: npc.mn.nesh-deeka
   access: write
 sources:
 - story/design/quests/lines/main-plot.md §3
 - §5 quest 19
 - §8
 - §9
-essentialTopics:
-- topic.mn19-stones
+essentialTopics: []
 startWhen:
   questStage:
   - quest.main.mn18
   - '='
   - 90
 start: 10
-recordStatus: design
-foundation: 'Written 2026-11-17 from main-plot.md quest 19 and §8. Touching the Eye (a use) shows the final choice on a
-  message box (the approved block): three buttons if Cuts-the-Old-Knot is alive, two if not (Give is open only while she
-  lives). Each button sets an ending stage whose start plays the staged ending scene; until the scenes are made, the scene''s
-  messages carry the whole vision on a black screen. Use gives the stones back from the gate, kills Cuts-the-Old-Knot if
-  she lives (the approved stage that kills one named person) and ends at the hand-in to Never-Writes-Twice (Toh-Nassa).
-  Take and Give part the trees: the dead Hists chosen at their places'' builds are switched on by flag.mn.trees-parted.
-  Give moves Cuts-the-Old-Knot to the plinth under the black screen of the ending scene. The world stays open after.'
+recordStatus: reviewed
+foundation: 'Built from the main plot (main-plot.md §5 quest 19 and §8). It starts on MN18''s end. Whether Cuts-the-Old-Knot
+  is alive decides which buttons the choice shows; hidden stages note her death and Never-Writes-Twice''s. Using the Eye puts
+  the choice on a message box; each button sets a hidden stage that plays its ending scene on a black screen, and behind the
+  black the trees and villages of the marsh, the people at the Root and the people waiting in the halls above are switched.
+  Use: the three seal-stones lie on the floor by the plinth, and the player takes them to Never-Writes-Twice for the order''s
+  highest rank and the keep of Fort Chalkmoth. If she is dead, or dies before they come, it ends there. Two of the Unbound
+  wait in the east halls on the way out. Take: the Eye is the player''s, and either Cuts-the-Old-Knot or, if she is dead,
+  one of her people comes to them and tells them what they are to the Unbound now. Give: she lifts the Eye, and she becomes
+  an ally who can be called. On both of these two of the order''s warriors wait in the east halls, Fort Chalkmoth''s people
+  turn on the player, and so do Nesh-Deeka and Never-Writes-Twice when they are met. The powers that a tree taught (communion)
+  are swapped for their stronger copies on Use and taken away on Take and Give (owner, #105; magic.json communion_rules):
+  Wall of Trees (MN03) here, and each later quest that teaches one reads this quest''s stage 30 or 40 and does the same with
+  its own. Karsh-Naal Camp''s people fall on every stranger, so on Take and Give the player joins the camp''s own people,
+  who never attack one another; the camp''s friendly greetings are owed by its place. The main quest ends here; the world
+  stays open.'
 recordSources:
-  place: 'python -m tools.newworld.place_card sunken-ruin-23-m112 --mined (West Xanmeer: the Root''s chamber behind the
-    far door); fort-chalkmoth (the keep with trainer, smith, bed and benches); tribal-camp-m2-m68 (the longhouse and its
-    cellar)'
+  place: the place records of sunken-ruin-23-m112, helstrom, jal-veesa, outpost-m6-m66 (Teel-Fen), tribal-camp-m2-m68 (Karsh-Naal
+    Camp) and fort-chalkmoth; the tree states of jal-veesa and outpost-m6-m66 (newworld/places/<place>/states.jsonl)
   lore:
-  - 'story/design/quests/lines/main-plot.md §3 (the Eye: our extrapolation; canon leaves it open, eye-of-argonia.md:6-8),
-    §8'
-  - story/lore/topics/hist-and-sap.md:78-80 (a tree's eggs die with its bond)
-  - story/lore/extrapolation/argonia-4e201-state.md §1, §2.5
-centrepiece: CHOOSE
+  - story/design/quests/lines/main-plot.md §3, §5 quest 19, §7, §8
+  - eye-of-argonia.md:6-8
+centrepiece: COMBAT
 actionPlan:
-- skill: Speech
-  use: report
-  reason: 'none needed: the choice is the act. The quest''s skill use was the guardian (MN18); this is the line''s planned
-    finale choice'
+- skill: One-Handed
+  use: fight
+  reason: whoever is waiting in the east halls on the way out (Two-Handed alike)
+- skill: Archery
+  use: kill-from-range
+  reason: the same two, down the length of a hall (Destruction alike)
+- skill: Sneak
+  use: sneak-past
+  reason: past the two, who are looking along the main hall
 truth:
 - id: t1
   when: since the kings
   who:
-  - the Eye of Argonia
-  where: the Root's chamber
-  what: The Eye sits on a plinth among the roots of every Hist. Used where it sits, it pours strength down every root. Lifted,
-    it parts every tree from every other for good.
+  - npc.mn.cuts-the-old-knot
+  where: the Root
+  what: The Eye joins every Hist to every other. Used where it sits, it pours strength down every root, and the order's dreamers
+    can see through every tree again. Whatever goes through the trees goes through anyone with much sap in their blood, and
+    Cuts-the-Old-Knot was fed it for nine years. Lifted, it parts the trees for good. The dreams end, and about three trees
+    in ten are too weak to live alone.
+- id: t2
+  when: 4E 201
+  who:
+  - npc.mn.never-writes-twice
+  where: Helstrom
+  what: Never-Writes-Twice did not trust anyone with the Eye. When the player went down to the gate she sent two of the order's
+    warriors after them, with orders to bring the Eye back if it was lifted.
 facts:
 - id: fact.mn19.three-ways
-  claim: 'Use the Eye where it sits: every tree healed, the order''s dreamers see again, the order''s rule made fast; Cuts-the-Old-Knot,
-    if alive, dies of it. Take it: the trees part, about three in ten die, the dreams end and the order hunts me. Give it
-    to her: the same, and the Eye is hers.'
+  claim: Used where it sits, the Eye heals every tree, and the order's dreamers can see again. Lifted, it parts every tree
+    from every other, about three in ten of them die, and the dreams end.
   from: t1
+- id: fact.mn19.sent-after
+  claim: Never-Writes-Twice sent two warriors after the player in case the Eye was lifted.
+  from: t2
 cast:
-- id: npc.mn.never-writes-twice
-  wants: the stones in her hands
-  knowledge: {}
-  name: Never-Writes-Twice
-- id: npc.mn.cuts-the-old-knot
-  wants: the Eye lifted
+- id: npc.mn18.cuts-in-hall
+  name: Cuts-the-Old-Knot
+  wants: the Eye lifted and the cellar opened
+  persona:
+    status: existing in MN17
+    race: Argonian
+    sex: female
+    role: leader of the Unbound, once a dreamer in the cellar of Fort Chalkmoth for nine years
+    personality:
+      situation: she has got further than any of her people and has no stone of her own
+      attitude: blunt; she respects someone who heard her out
+      cares: that no one is ever chained in that cellar again
+      register: plain
+      why: she spent nine years saying only what she was told to say
   knowledge:
     fact.mn19.three-ways: knows
+    fact.mn19.sent-after: suspects
+- id: npc.mn19.cuts-at-plinth
   name: Cuts-the-Old-Knot
+  wants: the Eye lifted and the cellar opened
+  persona:
+    status: existing in MN17
+    race: Argonian
+    sex: female
+    role: leader of the Unbound, once a dreamer in the cellar of Fort Chalkmoth for nine years
+    personality:
+      situation: she has got further than any of her people and has no stone of her own
+      attitude: blunt; she respects someone who heard her out
+      cares: that no one is ever chained in that cellar again
+      register: plain
+      why: she spent nine years saying only what she was told to say
+  knowledge:
+    fact.mn19.three-ways: knows
+    fact.mn19.sent-after: suspects
+- id: npc.mn19.cuts-with-eye
+  name: Cuts-the-Old-Knot
+  wants: the Eye lifted and the cellar opened
+  persona:
+    status: existing in MN17
+    race: Argonian
+    sex: female
+    role: leader of the Unbound, once a dreamer in the cellar of Fort Chalkmoth for nine years
+    personality:
+      situation: she has got further than any of her people and has no stone of her own
+      attitude: blunt; she respects someone who heard her out
+      cares: that no one is ever chained in that cellar again
+      register: plain
+      why: she spent nine years saying only what she was told to say
+  knowledge:
+    fact.mn19.three-ways: knows
+    fact.mn19.sent-after: suspects
+- id: npc.mn19.cuts-ally
+  name: Cuts-the-Old-Knot
+  wants: the Eye lifted and the cellar opened
+  persona:
+    status: existing in MN17
+    race: Argonian
+    sex: female
+    role: leader of the Unbound, once a dreamer in the cellar of Fort Chalkmoth for nine years
+    personality:
+      situation: she has got further than any of her people and has no stone of her own
+      attitude: blunt; she respects someone who heard her out
+      cares: that no one is ever chained in that cellar again
+      register: plain
+      why: she spent nine years saying only what she was told to say
+  knowledge:
+    fact.mn19.three-ways: knows
+    fact.mn19.sent-after: suspects
+- id: npc.mn.never-writes-twice
+  name: Never-Writes-Twice
+  wants: the trees healed and the stones back in her drawer
+  knowledge:
+    fact.mn19.three-ways: knows
+    fact.mn19.sent-after: knows
+- id: npc.mn.nesh-deeka
+  name: Nesh-Deeka
+  wants: the order to come through this
+  knowledge:
+    fact.mn19.sent-after: knows
+- id: npc.mn19.unbound-witness
+  name: Drains-Her-Boots
+  wants: to see for himself what the player did, and then to find his sister
+  persona:
+    invented: true
+    race: Argonian
+    sex: male
+    role: the boatman who rowed Cuts-the-Old-Knot and her four down to Teku-Sul and stayed with the boat
+    personality:
+      situation: he came after the player to kill them for Cuts-the-Old-Knot's death, and on the way the dreams stopped
+      attitude: angry, and too honest to go through with it
+      cares: his sister, who was in the cellar of Fort Chalkmoth
+      register: plain
+      why: he is a boatman who joined the Unbound to get his sister out
+  knowledge:
+    fact.mn19.three-ways: knows
 things:
 - id: thing.mn19.eye-plinth
   kind: activator
   name: The Eye of Argonia
-  source: 'new: the Eye on its plinth (a flawless garnet of Skyrim''s scaled up on King of the Murkmire''s pedestal, among
-    the roots), an activator; using it sets flag.mn19.touched'
-  where: the Root's chamber
+  source: 'new: Mihail''s Eye of Argonia (argonia/eye/eye.nif) set in the top of the place''s own plinth among the roots,
+    an activator by itself; using it sets flag.mn19.touched'
+  where: on the plinth in the Root
 - id: thing.mn.eye-of-argonia
   kind: item
   name: Eye of Argonia
-  source: 'new: an amulet on a flawless garnet''s look, enchanted (fixed: Fortify Health 50, Fortify Magicka 50, Resist
-    Poison 50) with a power usable once a day, the Eye''s Gaze (taught with it: Paralyse every foe in sight for 10 seconds)'
+  source: 'new: an amulet on Skyrim''s Necklace of Peerless Health with the Eye''s own look. Lifting it also gives the abilities
+    105F16 (50 magicka) and 0AA025 (half of any poison or disease) and the power Eye''s Gaze'
+  where: the player's, or Cuts-the-Old-Knot's
 - id: thing.mn19.dead-hists
   kind: static
   name: Dead Hist
-  source: 'main-plot §9: King of the Murkmire''s dead roots or Here There Be Monsters'' dark Hist bark switched on in place
-    of the living tree, with the village''s people switched off, at about three in ten Hist places chosen at their builds;
-    Jal-Veesa''s and Teel-Fen''s among them; under flag.mn.trees-parted'
+  source: 'the dead twin of each tree that dies, switched on in its place: Jal-Veesa''s and Teel-Fen''s by their places''
+    own state parents, and those of Marzai, Korydon, Sarth-Hul Station and Uluo by one parent marker for the four'
+  where: six places of the nineteen where a Hist stands
+- id: door.mn.kings-gate
+  kind: door
+  name: Kings' Gate
+  source: the place's own great gate (sunken-ruin-23-m112), stated alike in MN13, MN17, MN18 and MN19
+  where: at the end of the gallery in the Halls of Teku-Sul Spire
+  states:
+    before MN18 15: locked; nothing opens it but the three seal-stones
+    from MN18 15: unlocked
+- id: door.mn18.far-door
+  kind: door
+  name: Door to the Root
+  source: the place's own door at the far end of the guardian's hall, stated alike in MN18
+  where: at the far end of the Guardian's Hall
+  states:
+    all: open since MN18
 - id: thing.mn.seal-stone-thief
   kind: item
   name: Seal-Stone of Blackrose
-  source: 'stated alike in MN14 to MN16: from Blackrose Prison (MN14)'
-  where: carried
+  source: 'stated alike in MN14 to MN19: from Blackrose Prison (MN14)'
+  where: carried by the player
 - id: thing.mn.seal-stone-vault
   kind: item
   name: Seal-Stone of Orestheia
-  source: 'stated alike in MN14 to MN16: from Orestheia (MN15)'
-  where: carried
+  source: 'stated alike in MN14 to MN19: from Orestheia (MN15)'
+  where: carried by the player
 - id: thing.mn.seal-stone-deep
   kind: item
   name: Seal-Stone of Vorannuhl
-  source: 'stated alike in MN14 to MN16: from Vorannuhl (MN16)'
-  where: carried
+  source: 'stated alike in MN14 to MN19: from Vorannuhl (MN16)'
+  where: carried by the player
 placements:
-- ref: home.mn19.chalkmoth-keep
-  kind: marker
-  name: Keep of Fort Chalkmoth
-  anchor:
-    place: fort-chalkmoth
-    rule: navmesh
-    need: the keep, with its trainer, smith, bed and benches
-- ref: home.mn19.karsh-naal-longhouse
-  kind: marker
-  name: Karsh-Naal Longhouse
-  anchor:
-    place: tribal-camp-m2-m68
-    rule: navmesh
-    need: the camp's longhouse and its cellar
-- ref: thing.mn19.eye-plinth
-  kind: thing
+- ref: door.mn.kings-gate
+  kind: door
+  enabled: true
+  name: Kings' Gate
+  placeName: Guardian's Hall
   base:
     kind: existing_base
-    id: 'to choose: King of the Murkmire''s crystal pedestal with the garnet'
+    id: the great carved gate with its three empty sockets, bound by its reference once Teku-Sul Spire is drafted
+  lock:
+    level: key
   anchor:
     place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
     rule: surface
-    need: a plinth in the middle of the Root's chamber among great roots
-    room: The Root
+    need: the great carved gate at the end of the gallery, shut, with three empty sockets the size of a fist, named "Kings'
+      Gate"
+- ref: door.mn18.far-door
+  kind: door
+  enabled: true
+  name: Door to the Root
+  placeName: The Root
+  base:
+    kind: existing_base
+    id: the door at the far end of the guardian's hall, bound by its reference once Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Guardian's Hall
+    rule: surface
+    need: the door at the far end of the great hall, at the end of the ledge, named "The Root"
+- ref: thing.mn19.eye-plinth
+  kind: thing
+  enabled: true
   name: The Eye of Argonia
+  base:
+    kind: existing_base
+    id: the Eye alone, an activator set in the top of the plinth; the plinth is a fixed piece of the room and stays when the
+      Eye is lifted, bound by its reference once Teku-Sul Spire is drafted
+  anchor:
+    place: sunken-ruin-23-m112
+    room: The Root
+    rule: surface
+    need: a low plinth in the middle of a great round chamber, where the roots of every Hist come down through the roof and
+      meet, with the Eye set in the top of it; room to stand on every side
 - ref: npc.mn18.cuts-in-hall
   kind: person
-  base:
-    kind: template_person
-    id: npc.mn.cuts-the-old-knot (the same person standing in the hall; stated alike in MN17, MN18 and MN19)
+  enabled: false
+  name: Cuts-the-Old-Knot
   anchor:
     place: sunken-ruin-23-m112
-    rule: navmesh
-    need: just inside the great hall, a step from the gate's door
     room: Guardian's Hall
-  name: Cuts-the-Old-Knot
-  enabled: false
+    rule: navmesh
+    need: just inside the great hall, a step from the gate's door, on the ledge
+  base:
+    kind: template_person
+    id: 021D7D:ArgoniaNewWorld.esm
+    about: 'our copy of Black Marsh''s tribal Argonian woman (01TribalArgf): her looks alone, as MN17'
+  fightsAs: Skyrim.esm:0E1061
+  outfit: Skyrim.esm:10DD34
+  weapons: 10FCF4:Skyrim.esm
+  level: 45
+  killChoice: true
 - ref: npc.mn19.cuts-at-plinth
   kind: person
+  enabled: false
+  name: Cuts-the-Old-Knot
+  anchor:
+    place: sunken-ruin-23-m112
+    room: The Root
+    rule: navmesh
+    need: two steps from the plinth, on the side of the door
   base:
     kind: template_person
-    id: npc.mn.cuts-the-old-knot (the same person beside the plinth, switched on under the ending scene's black screen)
-  anchor:
-    place: sunken-ruin-23-m112
-    rule: navmesh
-    need: beside the plinth in the Root's chamber
-    room: The Root
+    id: 021D7D:ArgoniaNewWorld.esm
+    about: 'our copy of Black Marsh''s tribal Argonian woman (01TribalArgf): her looks alone, as MN17'
+  fightsAs: Skyrim.esm:0E1061
+  outfit: Skyrim.esm:10DD34
+  weapons: 10FCF4:Skyrim.esm
+  level: 45
+  killChoice: true
+  waits:
+    from: 20
+    to: 94
+    at: marker.mn19.plinth-near
+- ref: npc.mn19.cuts-with-eye
+  kind: person
+  enabled: false
   name: Cuts-the-Old-Knot
-- ref: thing.mn18.far-door
-  kind: door
-  name: The Root
-  placeName: The Root
-  formKey: stated alike in MN18
   anchor:
     place: sunken-ruin-23-m112
-    room: Guardian's Hall
-    rule: surface
-    need: the far door of the hall
+    room: The Root
+    rule: navmesh
+    need: at the plinth, on the far side of it from the door
+  base:
+    kind: template_person
+    id: 021D7D:ArgoniaNewWorld.esm
+    about: 'our copy of Black Marsh''s tribal Argonian woman (01TribalArgf): her looks alone, as MN17'
+  fightsAs: Skyrim.esm:0E1061
+  outfit: Skyrim.esm:10DD34
+  weapons: 10FCF4:Skyrim.esm
+  level: 45
+  killChoice: true
+  waits:
+    from: 20
+    to: 96
+    at: marker.mn19.plinth-far
+- ref: marker.mn19.plinth-near
+  kind: marker
+  enabled: true
+  name: Beside the plinth
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: sunken-ruin-23-m112
+    room: The Root
+    rule: navmesh
+    need: two steps from the plinth, on the side of the door
+- ref: marker.mn19.plinth-far
+  kind: marker
+  enabled: true
+  name: At the plinth
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: sunken-ruin-23-m112
+    room: The Root
+    rule: navmesh
+    need: at the plinth, on the far side of it from the door
+- ref: marker.mn19.root-door
+  kind: marker
+  enabled: true
+  name: In the door of the Root
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: sunken-ruin-23-m112
+    room: The Root
+    rule: navmesh
+    need: just inside the door of the Root, facing the plinth
+- ref: npc.mn19.cuts-ally
+  kind: person
+  enabled: false
+  name: Cuts-the-Old-Knot
+  anchor:
+    place: tribal-camp-m2-m68
+    room: tribal-camp-m2-m68:space:DushnikhYalLonghouse
+    rule: navmesh
+    need: in the middle of the longhouse of Karsh-Naal Camp, facing its door
+  base:
+    kind: template_person
+    id: 021D7D:ArgoniaNewWorld.esm
+    about: 'our copy of Black Marsh''s tribal Argonian woman (01TribalArgf): her looks alone, as MN17'
+  fightsAs: Skyrim.esm:0E1061
+  outfit: Skyrim.esm:10DD34
+  weapons: 10FCF4:Skyrim.esm
+  level: 45
+- ref: npc.mn19.unbound-witness
+  kind: person
+  enabled: false
+  anchor:
+    place: sunken-ruin-23-m112
+    room: The Root
+    rule: navmesh
+    need: just inside the door of the Root, facing the plinth
+  name: Drains-Her-Boots
+  level: 20
+  killChoice: true
+  waits:
+    from: 20
+    to: 94
+    at: marker.mn19.root-door
+  base:
+    kind: template_person
+    id: 0C3C9F:Skyrim.esm
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+- ref: npc.mn19.avenger-1
+  kind: person
+  enabled: true
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: in the last of the east halls before the way up, facing along it, with another way round through the side rooms
+      for someone who goes quietly
+  name: Unbound Avenger
+  parent: marker.mn19.avengers
+  weapons: 020827:ArgoniaNewWorld.esm
+  hostile: true
+  level: 30
+  base:
+    kind: template_person
+    id: 0C3C9F:Skyrim.esm
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+- ref: npc.mn19.hunter-1
+  kind: person
+  enabled: true
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: in the last of the east halls before the way up, facing along it, the same spots as the Unbound of the other ending
+  name: Reel-Ka Warrior
+  parent: marker.mn19.hunters
+  weapons: 021299:ArgoniaNewWorld.esm
+  outfit: 0206E2:ArgoniaNewWorld.esm
+  hostile: true
+  level: 30
+  base:
+    kind: template_person
+    id: 0C3C9F:Skyrim.esm
+    about: EncBandit01MagicArgonianM's body in the order's warrior kit
+- ref: npc.mn19.avenger-2
+  kind: person
+  enabled: true
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: behind a fallen pillar in the same hall, with another way round through the side rooms for someone who goes quietly
+  name: Unbound Avenger
+  parent: marker.mn19.avengers
+  weapons: 020827:ArgoniaNewWorld.esm
+  hostile: true
+  level: 30
+  base:
+    kind: template_person
+    id: 0C3C9F:Skyrim.esm
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+- ref: npc.mn19.hunter-2
+  kind: person
+  enabled: true
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: behind a fallen pillar in the same hall, the same spots as the Unbound of the other ending
+  name: Reel-Ka Warrior
+  parent: marker.mn19.hunters
+  weapons: 021299:ArgoniaNewWorld.esm
+  outfit: 0206E2:ArgoniaNewWorld.esm
+  hostile: true
+  level: 30
+  base:
+    kind: template_person
+    id: 0C3C9F:Skyrim.esm
+    about: EncBandit01MagicArgonianM's body in the order's warrior kit
+- ref: marker.mn19.avengers
+  kind: marker
+  enabled: false
+  name: The avengers
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: anywhere in the last of the east halls; one marker that switches the whole set on
+- ref: marker.mn19.hunters
+  kind: marker
+  enabled: false
+  name: The warriors
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: anywhere in the last of the east halls; one marker that switches the whole set on
+- ref: marker.mn19.stones
+  kind: marker
+  enabled: false
+  name: The stones
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: sunken-ruin-23-m112
+    room: The Root
+    rule: navmesh
+    need: beside the plinth; one marker that switches the whole set on
 - ref: npc.mn.never-writes-twice
   kind: person
-  base:
-    kind: template_person
-    id: as MN10 places her
+  enabled: true
+  formKey: helstrom:actor:helstrom.JVCV7101QV5QE2000KQ5RJ8WRY
+  name: Never-Writes-Twice
   anchor:
     place: helstrom
+    room: Runners' Room
     rule: navmesh
-    need: at the back of the Runners' Room in the Xanmeer, behind Nesh-Deeka's table; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka's house at night; the marker is on her, and no stage needs her at night
+    need: Never-Writes-Twice at the back desk of the Runners' Room in the Xanmeer, apart from Nesh-Deeka
+  waits:
+    from: 10
+    to: 52
+    at: helstrom:ref:helstrom.XANTALLYOFFICER
+  killChoice: true
+- ref: npc.mn.nesh-deeka
+  kind: person
   enabled: true
-  name: Never-Writes-Twice
+  formKey: helstrom:actor:helstrom.70XB8VD8S4A3J2CHESHXF26B2C
+  name: Nesh-Deeka
+  anchor:
+    place: helstrom
+    room: Runners' Room
+    rule: navmesh
+    need: Nesh-Deeka at the table of the Runners' Room in the Xanmeer, its door named "Runners' Room"
+  waits:
+    from: 10
+    to: 52
+    at: helstrom:ref:helstrom.XANTALLYNESH
+- ref: door.mn.tally-room
+  kind: door
+  enabled: true
+  formKey: helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C
+  anchor:
+    place: helstrom
+    rule: surface
+    need: the east door behind the throne in Helstrom's Xanmeer, named "Runners' Room"
+  placeName: Runners' Room
+- ref: thing.mn19.stone-1
+  kind: thing
+  enabled: true
+  name: Seal-Stone of Blackrose
+  parent: marker.mn19.stones
+  base:
+    kind: item
+    id: thing.mn.seal-stone-thief
+  anchor:
+    place: sunken-ruin-23-m112
+    room: The Root
+    rule: surface
+    need: on the floor beside the plinth, a hand apart from the other two, lit by the Eye
+- ref: thing.mn19.stone-2
+  kind: thing
+  enabled: true
+  name: Seal-Stone of Orestheia
+  parent: marker.mn19.stones
+  base:
+    kind: item
+    id: thing.mn.seal-stone-vault
+  anchor:
+    place: sunken-ruin-23-m112
+    room: The Root
+    rule: surface
+    need: on the floor beside the plinth, a hand apart from the other two, lit by the Eye
+- ref: thing.mn19.stone-3
+  kind: thing
+  enabled: true
+  name: Seal-Stone of Vorannuhl
+  parent: marker.mn19.stones
+  base:
+    kind: item
+    id: thing.mn.seal-stone-deep
+  anchor:
+    place: sunken-ruin-23-m112
+    room: The Root
+    rule: surface
+    need: on the floor beside the plinth, a hand apart from the other two, lit by the Eye
+- ref: thing.mn.eye-of-argonia
+  kind: thing
+  enabled: true
+  name: Eye of Argonia
+  base:
+    kind: template_item
+    id: 0FC03C:Skyrim.esm
+    model: argonia/eye/eye.nif
+  carriedBy: npc.mn19.cuts-with-eye
+- ref: marker.mn19.parted-places.living
+  kind: marker
+  enabled: true
+  name: The trees that would die
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: marzai
+    rule: surface
+    need: 'one parent marker for four places (Marzai, Korydon, Sarth-Hul Station and Uluo): on, each one''s living Hist, sap
+      pool and people are there; off, they are gone, and the dead twin of the Hist, blackened, stands in the same spot by
+      its opposite, with the pool cold'
+- ref: jal-veesa:ref:jal-veesa.STATE.HEALED
+  kind: marker
+  enabled: true
+  name: Healed
+  formKey: jal-veesa:ref:jal-veesa.STATE.HEALED
+  anchor:
+    place: jal-veesa
+    rule: surface
+    need: the place's own state parent (states.jsonl)
+- ref: jal-veesa:ref:jal-veesa.STATE.DEAD
+  kind: marker
+  enabled: true
+  name: Dead
+  formKey: jal-veesa:ref:jal-veesa.STATE.DEAD
+  anchor:
+    place: jal-veesa
+    rule: surface
+    need: the place's own state parent (states.jsonl)
+- ref: jal-veesa:ref:jal-veesa.STATE.SICK
+  kind: marker
+  enabled: true
+  name: Sick
+  formKey: jal-veesa:ref:jal-veesa.STATE.SICK
+  anchor:
+    place: jal-veesa
+    rule: surface
+    need: the place's own state parent (states.jsonl)
+- ref: outpost-m6-m66:ref:outpost-m6-m66.STATE.HEALED
+  kind: marker
+  enabled: true
+  name: Healed
+  formKey: outpost-m6-m66:ref:outpost-m6-m66.STATE.HEALED
+  anchor:
+    place: outpost-m6-m66
+    rule: surface
+    need: the place's own state parent (states.jsonl)
+- ref: outpost-m6-m66:ref:outpost-m6-m66.STATE.SICK
+  kind: marker
+  enabled: true
+  name: Sick
+  formKey: outpost-m6-m66:ref:outpost-m6-m66.STATE.SICK
+  anchor:
+    place: outpost-m6-m66
+    rule: surface
+    need: the place's own state parent (states.jsonl)
+- ref: outpost-m6-m66:ref:outpost-m6-m66.5088NN8EV33EH6CCZWK8JWA14B
+  kind: marker
+  enabled: true
+  name: 5088Nn8Ev33Eh6Cczwk8Jwa14B
+  formKey: outpost-m6-m66:ref:outpost-m6-m66.5088NN8EV33EH6CCZWK8JWA14B
+  anchor:
+    place: outpost-m6-m66
+    rule: surface
+    need: the place's own state parent (states.jsonl)
+- ref: jal-veesa:actor:jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E
+  kind: person
+  enabled: true
+  name: Vaxu-Teel
+  formKey: jal-veesa:actor:jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9
+  kind: person
+  enabled: true
+  name: Weeltul
+  formKey: jal-veesa:actor:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+  kind: person
+  enabled: true
+  name: Jeshun-Tal
+  formKey: jal-veesa:actor:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q
+  kind: person
+  enabled: true
+  name: Keeshu-Ra
+  formKey: jal-veesa:actor:jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6
+  kind: person
+  enabled: true
+  name: Dazhul-Tei
+  formKey: jal-veesa:actor:jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.66SDMA56E38FGAF0NT42B0GGE7
+  kind: person
+  enabled: true
+  name: Walks-To-Stormhold
+  formKey: jal-veesa:actor:jal-veesa.66SDMA56E38FGAF0NT42B0GGE7
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33
+  kind: person
+  enabled: true
+  name: Vosh-Leera
+  formKey: jal-veesa:actor:jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK
+  kind: person
+  enabled: true
+  name: Kuxan-Deel
+  formKey: jal-veesa:actor:jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+  kind: person
+  enabled: true
+  name: Mizeera
+  formKey: jal-veesa:actor:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.7W40EGBARBV6S6HWTT0D8284JX
+  kind: person
+  enabled: true
+  name: Azhuuk-Ma
+  formKey: jal-veesa:actor:jal-veesa.7W40EGBARBV6S6HWTT0D8284JX
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK
+  kind: person
+  enabled: true
+  name: Neexa-Sul
+  formKey: jal-veesa:actor:jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
+  kind: person
+  enabled: true
+  name: Sells-Dry-Fish
+  formKey: jal-veesa:actor:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: jal-veesa:actor:jal-veesa.PT329S5J02ND56EMP6XQYX391H
+  kind: person
+  enabled: true
+  name: Pezuul-Ja
+  formKey: jal-veesa:actor:jal-veesa.PT329S5J02ND56EMP6XQYX391H
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: outpost-m6-m66:actor:outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82
+  kind: person
+  enabled: true
+  name: Paa-shei
+  formKey: outpost-m6-m66:actor:outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82
+  anchor:
+    place: outpost-m6-m66
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: outpost-m6-m66:actor:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD
+  kind: person
+  enabled: true
+  name: Hulzeeth
+  formKey: outpost-m6-m66:actor:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD
+  anchor:
+    place: outpost-m6-m66
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: outpost-m6-m66:actor:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V
+  kind: person
+  enabled: true
+  name: Heem-Jasa
+  formKey: outpost-m6-m66:actor:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V
+  anchor:
+    place: outpost-m6-m66
+    rule: navmesh
+    need: their own spot, by their own day
+- ref: door.mn12.keep
+  kind: door
+  enabled: true
+  placeName: Fort Chalkmoth Keep
+  lock:
+    level: key
+    key: thing.mn12.keep-key
+  base:
+    kind: existing_base
+    id: the keep's own door off the yard, bound by its reference once Fort Chalkmoth is drafted
+  anchor:
+    place: fort-chalkmoth
+    rule: surface
+    need: the keep's door off the yard
 hooks:
 - thing: thing.mn19.eye-plinth
   hook: activate
@@ -210,18 +855,29 @@ hooks:
 conclusions: []
 clues: []
 shapeData:
-  choice: use, take, or give; each with its outcome table below; Give only while Cuts-the-Old-Knot lives
+  claims:
+  - who: the Toh-Reel-Ka (Never-Writes-Twice)
+    claim: 'use the Eye: the trees are healed, and the dreamers see everything, so that no second Umbriel can come'
+  - who: the Unbound (Cuts-the-Old-Knot)
+    claim: 'lift the Eye: the cellar opens and nobody rules the marsh through its trees, at the price of three trees in ten'
+  outcomes:
+  - use it where it sits
+  - lift it and have it
+  - let Cuts-the-Old-Knot lift it, while she is alive
+  revealOrder:
+  - the order's side since MN07
+  - the cellar's sounds and the jars at MN12
+  - Cuts-the-Old-Knot's side at MN17, by her own words or by the letter on her body
+  - the choice box, which says what each does
+  whyNow: the last gate and the last door are open, and both sides have people in the tower
+  afterwards: the trees, the villages, who attacks the player and who teaches them; the ending scenes and the switched places
 stages:
 - id: 10
   place: sunken-ruin-23-m112
-  journal: text.journal.mn19.10
-  journalText: "Beyond the guardian's hall lies the Root, where the roots of every Hist meet. The Eye of Argonia sits among those roots. If I use it where it sits, it will heal every tree. If I lift it, the trees will part for good. What I do with it is mine to decide."
-  onEnter:
-  - disableRef: npc.mn.cuts-the-old-knot
   objectives:
   - id: eye
     text: text.objective.mn19.eye
-    objectiveText: Go to the Eye of Argonia in the Root's chamber.
+    objectiveText: Go to the Root and put your hand on the Eye of Argonia.
     target: thing.mn19.eye-plinth
     completeWhen:
       questStage:
@@ -231,134 +887,216 @@ stages:
   successors:
   - to: 20
     when:
-      flag:
-      - flag.mn19.touched
-      - true
-  directions: Through the door at the far end of the guardian's hall.
+      flag: flag.mn19.touched
+  - to: 13
+    when:
+      not:
+        npcAlive: npc.mn18.cuts-in-hall
+    until: 20
+  journal: text.journal.mn19.10
+  journalText: I'm at the last door in Teku-Sul Spire, and the Root is behind it. The roots of every Hist in the marsh meet
+    there, with the Eye of Argonia set in the middle of them. The order wants me to use the Eye where it sits and never lift
+    it. Once I put my hand on it, I'll have to make up my mind.
   information:
-    going: 'The Root is where the roots of every Hist meet. The Eye of Argonia, the old kings'' jewel, sits among them:
-      used where it sits, it heals every tree; lifted, it parts them for good. the guardian is dead; the Eye is through
-      the far door'
-    next: go to the Eye
-    ways: 'I already know the choice: use it as the order ordered, take it, or (if Cuts-the-Old-Knot lives) let her lift
-      it'
+    going: The Eye of Argonia is behind the last door. Used where it sits it heals every tree; lifted, it parts them, and
+      some die.
+    next: Go through the door and put a hand on the Eye.
+    ways: the trees and the dreamers hang on which I do; there is no way to do neither once my hand is on it
     carriers:
-    - know: go to the Eye
+    - know: where the Eye is
       by:
       - journal
       - objective
       - marker:thing.mn19.eye-plinth
-      - name:thing.mn19.eye-plinth
+    - know: a choice is coming
+      by:
+      - journal
+      - ask:topic.mn19-cuts-last
+- id: 13
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - setFlag:
+    - flag.mn18.cuts-in-hall
+    - false
+  successors:
+  - to: 20
+    when:
+      flag: flag.mn19.touched
 - id: 20
   place: sunken-ruin-23-m112
-  journal: text.journal.mn19.20
-  journalText: "I laid my hand on the Eye of Argonia. Now I must choose what to do with it."
+  hidden: 1
   onEnter:
   - showChoice:
-      text: 'The Eye of Argonia sits among the roots of every tree. Under your hand you feel them all.
+      text: 'You can feel every Hist in the marsh under your hand.
 
 
-        USE IT where it sits, as the order ordered. Every tree is healed and the roots stay joined. The order''s dreamers
-        see through every tree again, and its rule is made fast. The gate gives the stones back, for Never-Writes-Twice.
-        If Cuts-the-Old-Knot lives, the sap in her blood will carry the Eye''s power through her, and she will die.
+        Use the Eye here, and every tree is healed. The order has people locked in the cellar of Fort Chalkmoth, drugged with
+        sap, who dream whatever the trees see. They will see through every tree again. It would kill anyone with as much sap
+        in their blood as Cuts-the-Old-Knot.
 
 
-        TAKE IT. Every tree is parted from every other for good. About three trees in ten die, with their villages. The
-        dreams end and the order is broken, and its people will hunt you. No Hist will bless you again. The Eye is yours.
-
-
-        GIVE IT to Cuts-the-Old-Knot, if she lives. She lifts it: the same parting and the same deaths. The Eye is hers,
-        and she stands with you.'
+        Lift it out, and the trees are parted from each other for good. The dreams end. About three trees in ten die, and
+        their villages with them. You lose every power that a Hist has taught you, and the order will hunt you. Whoever lifts
+        the Eye has it, and what it can do.'
       buttons:
-      - label: Use the Eye
-        sets: 30
+      - label: Use the Eye where it sits.
+        sets: 26
         when:
           all:
           - flag:
-            - flag.mn.cuts-believed
+            - flag.mn18.cuts-in-hall
             - true
-          - npcAlive: npc.mn18.cuts-in-hall
-          - npcAlive: npc.mn.cuts-the-old-knot
-      - label: Use the Eye
-        sets: 31
+          - npcAlive: npc.mn.never-writes-twice
+      - label: Use the Eye where it sits.
+        sets: 27
         when:
-          any:
+          all:
           - flag:
-            - flag.mn.cuts-believed
+            - flag.mn18.cuts-in-hall
+            - false
+          - npcAlive: npc.mn.never-writes-twice
+      - label: Use the Eye where it sits.
+        sets: 28
+        when:
+          all:
+          - flag:
+            - flag.mn18.cuts-in-hall
+            - true
+          - not:
+              npcAlive: npc.mn.never-writes-twice
+      - label: Use the Eye where it sits.
+        sets: 29
+        when:
+          all:
+          - flag:
+            - flag.mn18.cuts-in-hall
             - false
           - not:
-              npcAlive: npc.mn18.cuts-in-hall
-          - not:
-              npcAlive: npc.mn.cuts-the-old-knot
-      - label: Take the Eye
-        sets: 40
-      - label: Give it to Cuts-the-Old-Knot
-        sets: 50
+              npcAlive: npc.mn.never-writes-twice
+      - label: Lift the Eye out. It is mine.
+        sets: 35
         when:
-          all:
-          - flag:
-            - flag.mn.cuts-believed
-            - true
-          - npcAlive: npc.mn18.cuts-in-hall
-          - npcAlive: npc.mn.cuts-the-old-knot
-  objectives:
-  - id: choose
-    text: text.objective.mn19.choose
-    objectiveText: Choose what to do with the Eye of Argonia.
-    target: thing.mn19.eye-plinth
-    completeWhen:
-      questStage:
-      - quest.main.mn19
-      - ≥
-      - 30
-  information:
-    going: the choice is in front of me on the message box
-    next: choose
-    ways: use (heals all trees; the order's rule made fast; Cuts-the-Old-Knot dies; I get Toh-Nassa, a keep, training, stronger
-      blessings; the Unbound hunt me); take (trees part, three in ten die, dreams end; I get the Eye and Knot-Breaker, the Unbound's highest
-      rank; the order hunts me; no more blessings); give (the same parting; she keeps the Eye; I get her as an ally, her
-      spells and the Karsh-Naal longhouse)
-    carriers:
-    - know: the three choices and what each does
-      by:
-      - message:20
-      - journal
+          flag:
+          - flag.mn18.cuts-in-hall
+          - true
+      - label: Lift the Eye out. It is mine.
+        sets: 36
+        when:
+          flag:
+          - flag.mn18.cuts-in-hall
+          - false
+      - label: Let Cuts-the-Old-Knot lift it.
+        sets: 37
+        when:
+          flag:
+          - flag.mn18.cuts-in-hall
+          - true
+- id: 26
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - setStage:
+    - quest.main.mn19
+    - 30
+  - killNpc: npc.mn18.cuts-in-hall
+  - setStage:
+    - quest.main.mn19
+    - 32
+  successors: []
+- id: 27
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - setStage:
+    - quest.main.mn19
+    - 30
+  - setStage:
+    - quest.main.mn19
+    - 32
+  successors: []
+- id: 28
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - setStage:
+    - quest.main.mn19
+    - 30
+  - killNpc: npc.mn18.cuts-in-hall
+  - setStage:
+    - quest.main.mn19
+    - 91
+  successors: []
+- id: 29
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - setStage:
+    - quest.main.mn19
+    - 30
+  - setStage:
+    - quest.main.mn19
+    - 91
+  successors: []
 - id: 30
   place: sunken-ruin-23-m112
-  journal: text.journal.mn19.30
-  journalText: "I left the Eye where it sits and used it there. Every tree in the marsh healed while I watched. Cuts-the-Old-Knot died of it in the guardian's hall. She had drunk the sap, which carried the Eye's power through her. When the Kings' Gate closed, I had the three stones back. They belong with Never-Writes-Twice. I should take them to Helstrom, where she waits in the Runners' Room at the Xanmeer."
+  hidden: 1
   onEnter:
   - endingScene: use
+    before:
+    - enableRef: marker.mn19.stones
+    - enableRef: marker.mn19.avengers
+    - enableRef: jal-veesa:ref:jal-veesa.STATE.HEALED
+    - disableRef: jal-veesa:ref:jal-veesa.STATE.SICK
+    - enableRef: outpost-m6-m66:ref:outpost-m6-m66.STATE.HEALED
+    - disableRef: outpost-m6-m66:ref:outpost-m6-m66.STATE.SICK
+    - setFlag:
+      - flag.mn.trees-healed
+      - true
+    - removeAbility:
+      - 90001E:Argonia.esp
+      - Wall of Trees
+    - grantAbility:
+      - 90001F:Argonia.esp
+      - Wall of Trees, stronger
     messages:
-    - The roots under your hand warm. Light runs out along them, away into the dark, to every tree in the marsh.
-    - At Jal-Veesa the grey bark softens and the scar weeps sap. At Teel-Fen the young tree's pool grows warm again.
-      In Lilmoth, in Gideon, in a hundred villages, the trees stand green.
-    - Far off, in the cellar of Fort Chalkmoth, the dreamers stir and begin to speak. Through every tree they see everything again.
-      The Xeech-Leel's rule is made fast for another age.
-  - setFlag:
-    - flag.mn.trees-healed
-    - true
-  - giveItem:
-    - thing.mn.seal-stone-thief
-    - 1
-  - giveItem:
-    - thing.mn.seal-stone-vault
-    - 1
-  - giveItem:
-    - thing.mn.seal-stone-deep
-    - 1
-  - makeEnemy: faction.mn.unbound
-  - killNpc: npc.mn18.cuts-in-hall
+    - The roots grow warm under your hand, and light runs out along them to every tree in the marsh. At Jal-Veesa the grey
+      bark softens, and sap runs in the pool again. At Teel-Fen the young tree puts out new leaves, and the last of the wooden
+      figures kneeling round it has Heem-Jasa's face. In every village with a Hist, people come out of their houses to look
+      up. The light goes through everyone with sap in their blood as well, and some of them have too much.
+    - In the cellar of Fort Chalkmoth the dreamers sit up and begin to talk, all of them together. The woman who sits with
+      them can't write it all down fast enough. The Xeech-Leel, who rule the province, will know everything that happens in
+      Black Marsh for a long time to come.
+    - When you take your hand away, the three seal-stones are lying on the floor beside the plinth. They're wet, as if the
+      gate had only just let go of them.
+  successors: []
+- id: 32
+  place: sunken-ruin-23-m112
   objectives:
-  - id: stones
-    text: text.objective.mn19.stones
-    objectiveText: Bring the three seal-stones to Never-Writes-Twice in the Runners' Room of the Xanmeer, Helstrom.
-    target: npc.mn.never-writes-twice
+  - id: back
+    text: text.objective.mn19.back
+    objectiveText: Pick up the three seal-stones and bring them to Never-Writes-Twice.
+    target: thing.mn19.stone-1, npc.mn.never-writes-twice
     completeWhen:
       questStage:
       - quest.main.mn19
       - ≥
       - 90
+  approaches:
+  - id: fight
+    actions:
+    - skill: One-Handed
+      use: fight
+      target: npc.mn19.avenger-1
+    - skill: Archery
+      use: kill-from-range
+      target: npc.mn19.avenger-2
+  - id: quiet
+    actions:
+    - skill: Sneak
+      use: sneak-past
+      target: npc.mn19.avenger-1
+      note: whoever sees them attacks and it becomes a fight; nothing on the way out is locked
   successors:
   - to: 90
     when:
@@ -369,184 +1107,305 @@ stages:
     when:
       not:
         npcAlive: npc.mn.never-writes-twice
+    until: 90
+  journal: text.journal.mn19.32
+  journalText: I used the Eye of Argonia where it sits, and every tree in the marsh is healed. The order's dreamers can see
+    through all of them again. The Kings' Gate has given back the three seal-stones, and Never-Writes-Twice wants them in
+    her hands. She's in the Runners' Room of the Xanmeer in Helstrom. I go back up to Bell Station, then by boat to Lilmoth,
+    on to Archon and on again to Thorn, by the raft to Tsonac, and by the rootworm from there.
+  sends:
+    from: sunken-ruin-23-m112
+    to: helstrom
+    back: true
+    lines: []
+    routes:
+    - - by: foot
+        to: bell-station
+        way: swim
+        heading: north-east
+        note: out by the east halls, up past the wreck with the crane and over the black trench to the ledge, and along the
+          weighted rope to the hole under the bell
+      - by: boat
+        to: lilmoth
+        fare: 20
+      - by: boat
+        to: archon
+        fare: 25
+      - by: boat
+        to: thorn
+        fare: 45
+      - by: boat
+        to: tsonac
+        fare: 15
+      - by: rootworm
+        to: helstrom
+        fare: 25
+  directions: The Runners' Room is the east door behind the throne in the Xanmeer of Helstrom.
   information:
-    going: I healed every tree; the order's dreamers see through them again; the Unbound will now attack me on sight
-    next: bring the stones to Never-Writes-Twice in Helstrom for the order's highest rank
-    ways: none; the hand-in is the step
+    going: Every tree is healed, and the order's dreamers see again. The gate gave the stones back.
+    next: Pick up the stones and take them to Never-Writes-Twice in Helstrom.
+    ways: 'the way out is through the east halls, where two of the Unbound are waiting: fight them, shoot them down the hall,
+      or go round by the side rooms'
     carriers:
-    - know: the trees healed and what it means
+    - know: what I did
       by:
       - message:30
       - journal
-    - know: the Unbound hate me now
-      by:
-      - journal
-    - know: bring the stones to her
+    - know: the stones go to the officer
       by:
       - journal
       - objective
       - marker:npc.mn.never-writes-twice
-- id: 31
-  place: sunken-ruin-23-m112
-  journal: text.journal.mn19.31
-  journalText: "Every tree of the marsh healed when I used the Eye where it sits. The order's dreamers will see through the trees again. As the Kings' Gate closed, the three stones came back into my hands. Never-Writes-Twice wants them returned. The Xanmeer at Helstrom is where I go, to the Runners' Room."
-  onEnter:
-  - endingScene: use
-    messages:
-    - The roots under your hand warm. Light runs out along them, away into the dark, to every tree in the marsh.
-    - At Jal-Veesa the grey bark softens and the scar weeps sap. At Teel-Fen the young tree's pool grows warm again.
-      In Lilmoth, in Gideon, in a hundred villages, the trees stand green.
-    - Far off, in the cellar of Fort Chalkmoth, the dreamers stir and begin to speak. Through every tree they see everything again.
-      The Xeech-Leel's rule is made fast for another age.
-  - setFlag:
-    - flag.mn.trees-healed
-    - true
-  - giveItem:
-    - thing.mn.seal-stone-thief
-    - 1
-  - giveItem:
-    - thing.mn.seal-stone-vault
-    - 1
-  - giveItem:
-    - thing.mn.seal-stone-deep
-    - 1
-  - makeEnemy: faction.mn.unbound
-  objectives:
-  - id: stones
-    text: text.objective.mn19.stones
-    objectiveText: Bring the three seal-stones to Never-Writes-Twice in the Runners' Room of the Xanmeer, Helstrom.
-    target: npc.mn.never-writes-twice
-    completeWhen:
-      questStage:
-      - quest.main.mn19
-      - ≥
-      - 90
-  successors:
-  - to: 90
-    when:
-      topicHeardFrom:
-      - topic.mn19-stones
-      - npc.mn.never-writes-twice
-  - to: 91
-    when:
-      not:
-        npcAlive: npc.mn.never-writes-twice
-  information:
-    going: I healed every tree; the order's dreamers see through them again; the Unbound will now attack me on sight
-    next: bring the stones to Never-Writes-Twice in Helstrom for the order's highest rank
-    ways: none; the hand-in is the step
-    carriers:
-    - know: the trees healed and what it means
+    - know: the stones are by the plinth
       by:
       - message:30
-      - journal
-    - know: the Unbound hate me now
-      by:
-      - journal
-    - know: bring the stones to her
-      by:
-      - journal
-      - objective
-      - marker:npc.mn.never-writes-twice
-- id: 40
+      - marker:thing.mn19.stone-1
+- id: 35
   place: sunken-ruin-23-m112
-  journal: text.journal.mn19.40
-  journalText: "When I lifted the Eye of Argonia from its plinth, the trees parted. About three in ten of them died while I watched. The dreamers will see nothing now. The Unbound will open the cellar. They count me a Knot-Breaker now. It is their highest rank, given to one who has broken the old knot that tied every tree to every other. Every member and friend of the Toh-Reel-Ka will attack me. No Hist will give me its blessing again. I carry the Eye of Argonia away with me."
+  hidden: 1
   onEnter:
   - endingScene: take
+    before:
+    - disableRef: npc.mn18.cuts-in-hall
+    - enableRef: npc.mn19.cuts-at-plinth
     messages:
-    - You lift the Eye. The roots under it go slack, and a sound like a long breath runs away into the dark.
-    - 'Across the marsh the trees stand alone. The strong ones stay green. The weak ones grey and blacken: about three in
-      every ten. At Jal-Veesa and at Teel-Fen the pools go cold, and the people leave.'
-    - In Fort Chalkmoth the dreamers wake and see nothing. The Unbound break the cellar door. In Helstrom the order's people
-      rage, and they will know whose hand did it.
-  - setFlag:
-    - flag.mn.trees-parted
-    - true
-  - giveItem:
-    - thing.mn.eye-of-argonia
-    - 1
-  - grantAbility:
-    - spell.mn.eyes-gaze
-    - The Eye's Gaze
-  - makeEnemy: faction.toh-reel-ka
-  - makePeace: faction.mn.unbound
-  - setFactionRank:
-    - faction.mn.unbound
-    - 0
-  - setFlag:
-    - flag.mn.no-hist-blessing
-    - true
-  - disableRef: thing.mn19.eye-plinth
-  ending: complete
-  endingId: e-take
-  information:
-    going: I took the Eye; the trees parted and some died; the order is my enemy; the Unbound make me a Knot-Breaker, their
-      highest rank
-    next: the main quest is over; the marsh is open, and dead trees stand where I will see them
-    ways: none
-    carriers:
-    - know: what I did and what it cost
-      by:
-      - message:40
-      - journal
-- id: 50
+    - You lift the Eye. The roots go slack under it, and a sound like a long breath runs away from you into the dark.
+  - setStage:
+    - quest.main.mn19
+    - 40
+  - setStage:
+    - quest.main.mn19
+    - 39
+  - setStage:
+    - quest.main.mn19
+    - 42
+  successors: []
+- id: 36
   place: sunken-ruin-23-m112
-  journal: text.journal.mn19.50
-  journalText: "Cuts-the-Old-Knot lifted the Eye of Argonia from its plinth. The trees parted. About three in ten of them died before my eyes. The Eye is hers now. The dreamers will see nothing. She has made me a Knot-Breaker. That is the Unbound's highest rank. It makes me her equal among them. A Knot-Breaker is one who has broken the old knot that tied every tree to every other. If I call her, she will come. From now on the Toh-Reel-Ka and all their friends count me their enemy. Any of them will attack me. No Hist will bless me again."
+  hidden: 1
+  onEnter:
+  - endingScene: take-alone
+    before:
+    - enableRef: npc.mn19.unbound-witness
+    messages:
+    - You lift the Eye. The roots go slack under it, and a sound like a long breath runs away from you into the dark.
+  - setStage:
+    - quest.main.mn19
+    - 40
+  - setStage:
+    - quest.main.mn19
+    - 39
+  - setStage:
+    - quest.main.mn19
+    - 43
+  successors: []
+- id: 37
+  place: sunken-ruin-23-m112
+  hidden: 1
   onEnter:
   - endingScene: give
     before:
     - disableRef: npc.mn18.cuts-in-hall
-    - enableRef: npc.mn19.cuts-at-plinth
-    - disableRef: thing.mn19.eye-plinth
+    - enableRef: npc.mn19.cuts-with-eye
     messages:
-    - You step back. Cuts-the-Old-Knot comes through the far door and lays both hands on the Eye, and lifts it.
-    - 'Across the marsh the trees stand alone. The strong ones stay green. The weak ones grey and blacken: about three in
-      every ten. At Jal-Veesa and at Teel-Fen the pools go cold, and the people leave.'
-    - In Fort Chalkmoth the dreamers wake and see nothing. The Unbound break the cellar door. In Helstrom the order's people
-      rage.
-  - setFlag:
-    - flag.mn.trees-parted
-    - true
+    - Cuts-the-Old-Knot comes through the door with her staff over her shoulder. She puts both hands on the Eye, looks at
+      you to see if you mean it, and lifts. The roots go slack, and a sound like a long breath runs away into the dark.
+  - setStage:
+    - quest.main.mn19
+    - 40
+  - setStage:
+    - quest.main.mn19
+    - 52
+  successors: []
+- id: 39
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - giveItem:
+    - thing.mn.eye-of-argonia
+    - 1
   - grantAbility:
-    - spell.mn.call-cuts
-    - Call Cuts-the-Old-Knot
+    - 105F16:Skyrim.esm
+    - 'the Eye: fifty more magicka'
   - grantAbility:
-    - spell.mn.dismiss-cuts
-    - Send Cuts-the-Old-Knot Home
+    - 0AA025:Skyrim.esm
+    - 'the Eye: half of any poison or disease'
   - grantAbility:
-    - spell.mn.cuts-storm
-    - Knot-Breaker's Storm
-  - grantAbility:
-    - spell.mn.cuts-root-ward
-    - Root Ward
-  - makeEnemy: faction.toh-reel-ka
-  - makePeace: faction.mn.unbound
-  - setFactionRank:
-    - faction.mn.unbound
-    - 0
-  - setFlag:
-    - flag.mn.no-hist-blessing
-    - true
-  - giveHome: home.mn19.karsh-naal-longhouse
-  ending: complete
-  endingId: e-give
+    - 900063:Argonia.esp
+    - The Eye's Gaze
+  successors: []
+- id: 40
+  place: sunken-ruin-23-m112
+  hidden: 1
+  onEnter:
+  - endingScene: parted
+    before:
+    - enableRef: marker.mn19.hunters
+    - disableRef: thing.mn19.eye-plinth
+    - enableRef: jal-veesa:ref:jal-veesa.STATE.DEAD
+    - disableRef: jal-veesa:ref:jal-veesa.STATE.SICK
+    - disableRef: outpost-m6-m66:ref:outpost-m6-m66.STATE.SICK
+    - disableRef: outpost-m6-m66:ref:outpost-m6-m66.5088NN8EV33EH6CCZWK8JWA14B
+    - disableRef: jal-veesa:actor:jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E
+    - disableRef: jal-veesa:actor:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9
+    - disableRef: jal-veesa:actor:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+    - disableRef: jal-veesa:actor:jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q
+    - disableRef: jal-veesa:actor:jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6
+    - disableRef: jal-veesa:actor:jal-veesa.66SDMA56E38FGAF0NT42B0GGE7
+    - disableRef: jal-veesa:actor:jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33
+    - disableRef: jal-veesa:actor:jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK
+    - disableRef: jal-veesa:actor:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+    - disableRef: jal-veesa:actor:jal-veesa.7W40EGBARBV6S6HWTT0D8284JX
+    - disableRef: jal-veesa:actor:jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK
+    - disableRef: jal-veesa:actor:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
+    - disableRef: jal-veesa:actor:jal-veesa.PT329S5J02ND56EMP6XQYX391H
+    - disableRef: outpost-m6-m66:actor:outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82
+    - disableRef: outpost-m6-m66:actor:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD
+    - disableRef: outpost-m6-m66:actor:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V
+    - disableRef: marker.mn19.parted-places.living
+    - setFlag:
+      - flag.mn.trees-parted
+      - true
+    messages:
+    - All over the marsh the trees stand alone. Most of them stay green. About three in ten go grey, and then black. At Jal-Veesa
+      and at Teel-Fen the pools go cold, and the people pack what they can carry and leave.
+    - At Fort Chalkmoth the dreamers stop talking in the middle of a word. The Unbound break the cellar door down and lead
+      them out into the light, and the officers of the Toh-Reel-Ka shout at each other about whose fault it is.
+  - removeAbility:
+    - 90001E:Argonia.esp
+    - Wall of Trees
+  - makeEnemy: guard:fort-chalkmoth
+  - joinFaction:
+    - town:tribal-camp-m2-m68
+  - expel: faction.toh-reel-ka
+  successors: []
+- id: 42
+  place: sunken-ruin-23-m112
+  objectives:
+  - id: cuts
+    text: text.objective.mn19.cuts
+    objectiveText: Speak to Cuts-the-Old-Knot.
+    target: npc.mn19.cuts-at-plinth
+    completeWhen:
+      questStage:
+      - quest.main.mn19
+      - ≥
+      - 92
+  successors:
+  - to: 92
+    when:
+      topicHeardFrom:
+      - topic.mn19-cuts-knot
+      - npc.mn19.cuts-at-plinth
+  - to: 94
+    when:
+      not:
+        npcAlive: npc.mn19.cuts-at-plinth
+    until: 92
+  journal: text.journal.mn19.42
+  journalText: I lifted the Eye of Argonia, and it's mine. Every tree in the marsh is parted from every other. The dreams
+    are over, but about three trees in ten are dead, and I can't use any power that a Hist taught me. The Toh-Reel-Ka will
+    kill me if they can. Cuts-the-Old-Knot has come into the Root. She'll want to talk to me.
   information:
-    going: she lifted the Eye; the trees parted; she is my ally; I am a Knot-Breaker, the Unbound's highest rank
-    next: the main quest is over; I can call her with a power; the Karsh-Naal longhouse is mine
-    ways: none
+    going: The trees are parted, some are dead, the dreams are over, and the order is my enemy.
+    next: Speak to Cuts-the-Old-Knot.
+    ways: speak, or fight
     carriers:
-    - know: what happened and what I have
+    - know: what it did
       by:
-      - message:50
+      - message:40
       - journal
-      - line:topic.mn19-cuts-give
+    - know: who is here
+      by:
+      - look:npc.mn19.cuts-at-plinth
+      - objective
+      - marker:npc.mn19.cuts-at-plinth
+- id: 43
+  place: sunken-ruin-23-m112
+  objectives:
+  - id: witness
+    text: text.objective.mn19.witness
+    objectiveText: Speak to the man in the door.
+    target: npc.mn19.unbound-witness
+    completeWhen:
+      questStage:
+      - quest.main.mn19
+      - ≥
+      - 93
+  successors:
+  - to: 93
+    when:
+      topicHeardFrom:
+      - topic.mn19-witness-knot
+      - npc.mn19.unbound-witness
+  - to: 94
+    when:
+      not:
+        npcAlive: npc.mn19.unbound-witness
+    until: 93
+  journal: text.journal.mn19.43
+  journalText: I lifted the Eye of Argonia, and it's mine. Every tree in the marsh is parted from every other. The dreams
+    are over, but about three trees in ten are dead, and I can't use any power that a Hist taught me. The Toh-Reel-Ka will
+    kill me if they can. One of the Unbound is standing in the door of the Root. He hasn't attacked me.
+  information:
+    going: The trees are parted, some are dead, the dreams are over, and the order is my enemy.
+    next: Speak to the man in the door.
+    ways: speak, or fight
+    carriers:
+    - know: what it did
+      by:
+      - message:40
+      - journal
+    - know: who is here
+      by:
+      - look:npc.mn19.unbound-witness
+      - objective
+      - marker:npc.mn19.unbound-witness
+- id: 52
+  place: sunken-ruin-23-m112
+  objectives:
+  - id: give
+    text: text.objective.mn19.give
+    objectiveText: Speak to Cuts-the-Old-Knot.
+    target: npc.mn19.cuts-with-eye
+    completeWhen:
+      questStage:
+      - quest.main.mn19
+      - ≥
+      - 96
+  successors:
+  - to: 96
+    when:
+      topicHeardFrom:
+      - topic.mn19-cuts-give
+      - npc.mn19.cuts-with-eye
+  - to: 94
+    when:
+      not:
+        npcAlive: npc.mn19.cuts-with-eye
+    until: 96
+  journal: text.journal.mn19.52
+  journalText: Cuts-the-Old-Knot lifted the Eye of Argonia, and it's hers. Every tree in the marsh is parted from every other.
+    The dreams are over, but about three trees in ten are dead, and I can't use any power that a Hist taught me. The Toh-Reel-Ka
+    will kill me if they can. She is standing at the plinth.
+  information:
+    going: The trees are parted, some are dead, the dreams are over, and the order is my enemy.
+    next: Speak to Cuts-the-Old-Knot.
+    ways: speak, or fight
+    carriers:
+    - know: what it did
+      by:
+      - message:40
+      - journal
+    - know: who is here
+      by:
+      - look:npc.mn19.cuts-with-eye
+      - objective
+      - marker:npc.mn19.cuts-with-eye
 - id: 90
   place: helstrom
-  journal: text.journal.mn19.90
-  journalText: I gave the three seal-stones to Never-Writes-Twice. She made me Toh-Nassa, Leader of the Secret, and gave
-    me the keep of Fort Chalkmoth for my house. The dreamers sleep in the cellar beneath it.
+  ending: complete
+  endingId: e-use
   onEnter:
   - takeItem:
     - thing.mn.seal-stone-thief
@@ -560,130 +1419,387 @@ stages:
   - setFactionRank:
     - faction.toh-reel-ka
     - 4
-  - giveHome: home.mn19.chalkmoth-keep
-  - setFlag:
-    - flag.mn.order-free-training
-    - true
-  - setFlag:
-    - flag.mn.hist-blessing-strong
-    - true
-  ending: complete
-  endingId: e-use
+  - giveHome:
+    - fort-chalkmoth:space:Keep
+    - The keep of Fort Chalkmoth
+  - setDoorAccess:
+    - door.mn.kings-gate
+    - locked
+  - setDoorAccess:
+    - door.mn12.keep
+    - unlocked
+  journal: text.journal.mn19.90
+  journalText: I gave the three seal-stones back to Never-Writes-Twice. She made me a Toh-Nassa, a Leader of the Secret, and
+    there is no higher rank in the Toh-Reel-Ka. The keep of Fort Chalkmoth is my house now. The dreamers are still in the
+    cellar underneath it.
   information:
-    going: I gave the three seal-stones to Never-Writes-Twice. She made me Toh-Nassa, Leader of the Secret, and gave me
-      the keep of Fort Chalkmoth for my house. The dreamers sleep in the cellar beneath it.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: The trees are healed, I lead the Toh-Reel-Ka, and the keep of Fort Chalkmoth is mine.
+    next: nothing more in this quest
     ways: none
     carriers:
-    - know: what happened
+    - know: how it ended
       by:
       - journal
+      - message:30
 - id: 91
   place: sunken-ruin-23-m112
-  journal: text.journal.mn19.91
-  journalText: "With Never-Writes-Twice dead, nobody can take the stones from me or make me Toh-Nassa. Still, the trees are healed. Every Hist now blesses me more strongly than before."
-  onEnter:
-  - setFlag:
-    - flag.mn.hist-blessing-strong
-    - true
   ending: complete
   endingId: e-use-no-rank
+  journal: text.journal.mn19.91
+  journalText: I used the Eye of Argonia where it sits, and every tree in the marsh is healed. Never-Writes-Twice is dead,
+    so there's nobody to give the three seal-stones to.
   information:
-    going: Never-Writes-Twice is dead, and nobody is left to take the stones from me or make me Toh-Nassa. The trees are
-      healed all the same, and every Hist blesses me more strongly than before.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: The trees are healed, and Never-Writes-Twice is dead.
+    next: nothing more in this quest
     ways: none
     carriers:
-    - know: what happened
+    - know: how it ended
       by:
       - journal
+      - message:30
+- id: 92
+  place: sunken-ruin-23-m112
+  ending: complete
+  endingId: e-take
+  onEnter:
+  - fadeToBlack: true
+  - disableRef: npc.mn19.cuts-at-plinth
+  journal: text.journal.mn19.92
+  journalText: I have the Eye of Argonia, and Cuts-the-Old-Knot has gone up to the people from the cellar of Fort Chalkmoth.
+    The Unbound call me a Knot-Breaker. They have no higher rank, and it belongs to whoever breaks the knot that tied the
+    trees together. I'm welcome at Karsh-Naal Camp, up in the north of the marsh.
+  information:
+    going: I have the Eye, and I'm a Knot-Breaker.
+    next: nothing more in this quest
+    ways: none
+    carriers:
+    - know: how it ended
+      by:
+      - journal
+      - message:40
+- id: 93
+  place: sunken-ruin-23-m112
+  ending: complete
+  endingId: e-take-alone
+  onEnter:
+  - fadeToBlack: true
+  - disableRef: npc.mn19.unbound-witness
+  journal: text.journal.mn19.93
+  journalText: I have the Eye of Argonia. The man in the door came here to kill me for Cuts-the-Old-Knot, and instead he has
+    gone to find his sister, who was in the cellar of Fort Chalkmoth. The Unbound call me a Knot-Breaker. They have no higher
+    rank, and it belongs to whoever breaks the knot that tied the trees together. I'm welcome at Karsh-Naal Camp, up in the
+    north of the marsh.
+  information:
+    going: I have the Eye, and I'm a Knot-Breaker.
+    next: nothing more in this quest
+    ways: none
+    carriers:
+    - know: how it ended
+      by:
+      - journal
+      - message:40
+- id: 94
+  place: sunken-ruin-23-m112
+  ending: complete
+  endingId: e-parted-alone
+  journal: text.journal.mn19.94
+  journalText: The Eye of Argonia is out of the Root, and every tree in the marsh is parted from every other. The one person
+    who came to talk to me about it is dead, because I killed them.
+  information:
+    going: The trees are parted, and I killed the one person who came to talk to me.
+    next: nothing more in this quest
+    ways: none
+    carriers:
+    - know: how it ended
+      by:
+      - journal
+      - message:40
+- id: 96
+  place: sunken-ruin-23-m112
+  ending: complete
+  endingId: e-give
+  onEnter:
+  - endingScene: cuts-goes
+    before:
+    - disableRef: npc.mn19.cuts-with-eye
+    - enableRef: npc.mn19.cuts-ally
+    messages:
+    - Cuts-the-Old-Knot puts the Eye inside her robe and goes. You hear her on the ledge, and then on the stairs. After that
+      there's only the sea.
+  - giveAlly:
+    - npc.mn19.cuts-ally
+    - Call Cuts-the-Old-Knot
+    - Send Cuts-the-Old-Knot Home
+  - grantAbility:
+    - 900065:Argonia.esp
+    - Knot-Breaker's Storm
+  - grantAbility:
+    - 900067:Argonia.esp
+    - Root Ward
+  - giveHome:
+    - tribal-camp-m2-m68:space:DushnikhYalLonghouse
+    - The longhouse of Karsh-Naal Camp
+  - giveHome:
+    - tribal-camp-m2-m68:space:DushnikhYalCellar
+    - The cellar of the longhouse
+  journal: text.journal.mn19.96
+  journalText: Cuts-the-Old-Knot has the Eye of Argonia, and she has gone up to the people from the cellar of Fort Chalkmoth.
+    She taught me a storm and a ward, and she'll come and fight beside me when I call her. The Unbound call me a Knot-Breaker.
+    They have no higher rank, and it belongs to whoever breaks the knot that tied the trees together. I'm welcome at Karsh-Naal
+    Camp, up in the north of the marsh. The longhouse there is mine.
+  information:
+    going: Cuts-the-Old-Knot has the Eye, and she comes when I call her.
+    next: nothing more in this quest
+    ways: none
+    carriers:
+    - know: how it ended
+      by:
+      - journal
+      - message:40
 endings:
 - id: e-use
   when: the player used the Eye and gave the stones to Never-Writes-Twice
-  gives: Toh-Nassa, the order's highest rank; Fort Chalkmoth's keep as the player's house, with its trainer, smith, bed
-    and benches; free training from the order's members up to a set level; stronger blessings from every Hist
-  costs: Cuts-the-Old-Knot dead if she lived (her body in the guardian's hall gives the battlemage's loot); every Unbound
-    and friend of the Unbound attacks on sight; the dreamers stay in the cellar under the player's house
-  seen: every Hist green; Jal-Veesa's pool warm; the keep's door is the player's; the cellar door below still locked and
-    moaning
-  world:
-  - setFlag:
-    - flag.mn.trees-healed
-    - true
-  rewards:
-  - setFactionRank:
-    - faction.toh-reel-ka
-    - 4
+  gives: Toh-Nassa, the order's highest rank; the keep of Fort Chalkmoth as a house; a free lesson each from Never-Writes-Twice
+    and Nesh-Deeka; the powers that the Hists taught, stronger; every tree healed
+  costs: Cuts-the-Old-Knot dead; the dreamers still in the cellar under the player's house; the Unbound waiting in the east
+    halls, and Karsh-Naal Camp hostile for good; the Eye, her spells, her help and the longhouse given up
+  seen: Jal-Veesa's and Teel-Fen's trees green and their pools warm; the keep's door open to the player and the cellar's locked
 - id: e-use-no-rank
   when: the player used the Eye and Never-Writes-Twice is dead
-  gives: stronger blessings from every Hist
-  costs: the Unbound's enmity; no rank or house
-  seen: every Hist green
+  gives: the powers that the Hists taught, stronger; every tree healed; the three stones
+  costs: no rank and no house
+  seen: Jal-Veesa's and Teel-Fen's trees green
 - id: e-take
-  when: the player lifted the Eye
-  gives: 'the Eye (amulet: Fortify Health 50, Fortify Magicka 50, Resist Poison 50; a power once a day, the Eye''s Gaze);
-    Knot-Breaker, the Unbound''s highest rank; their trainers and traders as friends; Cuts-the-Old-Knot''s thanks if
-    she lives'
-  costs: every member and friend of the Toh-Reel-Ka attacks on sight; no Hist gives a blessing again; about three trees
-    in ten dead, Teel-Fen's and Jal-Veesa's among them
-  seen: dead Hists blackened at their places with their villages empty (Jal-Veesa, Teel-Fen and the others chosen at
-    their builds); the order's people hostile
-  world:
-  - setFlag:
-    - flag.mn.trees-parted
-    - true
+  when: the player lifted the Eye, and Cuts-the-Old-Knot was alive to see it
+  gives: the Eye (more health and magicka, half of any poison or disease, and the Eye's Gaze once a day); Knot-Breaker, one
+    of Karsh-Naal Camp's own, where Hesseth sells sap and poison
+  costs: Fort Chalkmoth's garrison attacks on sight, and Never-Writes-Twice and Nesh-Deeka when the player comes to them;
+    no Hist blesses the player or lends them a power again; six Hists and their villages are dead
+  seen: the dead trees and empty villages of Jal-Veesa and Teel-Fen; two warriors in the east halls
+- id: e-take-alone
+  when: the player lifted the Eye after Cuts-the-Old-Knot was dead, and spoke to her man
+  gives: as e-take
+  costs: Fort Chalkmoth's garrison attacks on sight, and Never-Writes-Twice and Nesh-Deeka when the player comes to them;
+    no Hist blesses the player or lends them a power again; six Hists and their villages are dead
+  seen: as e-take
+- id: e-parted-alone
+  when: the Eye was lifted, and the player killed Cuts-the-Old-Knot or her man beside it
+  gives: the Eye with its powers if they lifted it themselves, or the amulet alone from her body; whatever else the dead carried
+  costs: Fort Chalkmoth's garrison attacks on sight, and Never-Writes-Twice and Nesh-Deeka when the player comes to them;
+    no Hist blesses the player or lends them a power again; six Hists and their villages are dead; no one tells them that
+    they are a Knot-Breaker
+  seen: a body at the Root
 - id: e-give
   when: Cuts-the-Old-Knot lifted the Eye at the player's word
-  gives: Knot-Breaker, the Unbound's highest rank; Cuts-the-Old-Knot as an ally called with one power and sent away with another, fighting
-    as a battlemage; strong spells she teaches with a power once a day; the longhouse of Karsh-Naal Camp as the player's
-    stronghold
-  costs: as e-take, and the Eye is hers
-  seen: as e-take; Cuts-the-Old-Knot at the Karsh-Naal longhouse when not called
-  world:
-  - setFlag:
-    - flag.mn.trees-parted
-    - true
+  gives: Cuts-the-Old-Knot as an ally called with one power and sent home with another; Knot-Breaker's Storm once a day and
+    the Root Ward spell; the longhouse of Karsh-Naal Camp and its cellar as a house; Knot-Breaker
+  costs: Fort Chalkmoth's garrison attacks on sight, and Never-Writes-Twice and Nesh-Deeka when the player comes to them;
+    no Hist blesses the player or lends them a power again; six Hists and their villages are dead; the Eye is hers
+  seen: Cuts-the-Old-Knot in the longhouse when she is not called; otherwise as e-take
 terms:
 - term: the Root
-  meets: 10, journal
-  told: where the roots of every Hist meet, under the sea
-  ask: topic.mn-the-root
-- term: Knot-Breaker
-  meets: 40 and 50, journal
-  told: '"the Unbound''s highest rank: one who has broken the old knot that tied every tree to every other"'
-  ask: topic.mn19-knot-breaker
+  meets: MN13
+  told: the place under the sea where the roots of every Hist meet
+  ask: topic.mn19-cuts-last
 - term: Toh-Nassa
-  meets: 90, line:topic.mn19-stones
-  told: '"Leader of the Secret", the order''s highest rank'
-  ask: topic.mn-ranks
+  meets: '90'
+  told: the highest rank of the Toh-Reel-Ka, Leader of the Secret
+  ask: topic.mn19-stones
+- term: Knot-Breaker
+  meets: 92, 93, 96
+  told: 'the Unbound''s highest rank: whoever breaks the knot that tied the trees together'
+  ask: topic.mn19-knot-breaker
 topics:
-- id: topic.mn-ranks
-  label: What do the order's ranks mean?
-  person: npc.mn.never-writes-twice
+- id: topic.mn19-cuts-waits
+  label: (greeting)
+  person: npc.mn18.cuts-in-hall
+  kind: greeting
   stages:
-  - 30
-  - 31
-  - 90
-  intent: 'Never-Writes-Twice. Tells: the Toh-Reel-Ka''s ranks, lowest first, are Voh-Vastei, "Apprentice"; Toh-Wo, "Secret-Speaker";
-    Reel-Ka, "Warrior"; Ka-Deelith, "War-Teacher", who may teach the order''s fighters; and Toh-Nassa, "Leader of the Secret",
-    the order''s highest.'
-  new: false
-- id: topic.mn-the-root
-  label: What is the Root?
-  person: npc.mn.never-writes-twice
+  - 10
+  essential: false
+  intent: 'Cuts-the-Old-Knot in the guardian''s hall, once the last door is open. Tells: go on in; she''ll wait here until
+    the player has decided. Does: nothing.'
+  new: true
+- id: topic.mn19-cuts-last
+  label: Tell me again what the Eye will do.
+  person: npc.mn18.cuts-in-hall
   stages:
-  - 30
-  - 31
-  intent: 'Never-Writes-Twice. Tells: the Root is the place under the sea where the roots of every Hist meet; the Eye sits
-    there and binds them; it is sealed again now, as it should be.'
-  new: false
-- id: topic.mn19-stones
-  label: Here are the three seal-stones. The trees are healed.
-  person: npc.mn.never-writes-twice
+  - 10
+  essential: false
+  intent: 'Cuts-the-Old-Knot, asked once more. Tells: use it where it sits, and the trees are well, the cellar stays shut
+    and she dies of it, because of the sap in her. Lift it, and the cellar opens, and some of the trees die, and the player
+    loses whatever a Hist has taught them. Whoever lifts it has it. If the player would sooner that she did it, she will come
+    in and lift it, and she''ll owe them for that: she''ll come when they call her. The order will come after them both, whichever
+    of them does it. Does: nothing.'
+  uses:
+  - fact.mn19.three-ways
+  new: true
+- id: topic.mn19-cuts-order
+  label: Will the order come after me?
+  person: npc.mn18.cuts-in-hall
   stages:
-  - 30
-  - 31
+  - 10
+  essential: false
+  intent: 'Cuts-the-Old-Knot. Tells: Never-Writes-Twice will have sent somebody down behind the player, to see that the Eye
+    stays where it is. She always sent a second person after the first. Does: nothing.'
+  uses:
+  - fact.mn19.sent-after
+  new: true
+- id: topic.mn19-cuts-in
+  label: (greeting)
+  person: npc.mn19.cuts-at-plinth
+  kind: greeting
+  stages:
+  - 42
+  essential: false
+  intent: 'Cuts-the-Old-Knot, coming in to the player who lifted the Eye. She leads: she felt it go, like a tooth coming out.
+    There''s nobody talking in her head for the first time since she was a girl. She doesn''t thank people often, and she
+    is thanking the player. Does: nothing.'
+  leads: true
+  new: true
+- id: topic.mn19-cuts-knot
+  label: What happens now?
+  person: npc.mn19.cuts-at-plinth
+  core: true
+  stages:
+  - 42
   essential: true
+  intent: 'Cuts-the-Old-Knot, asked what happens now. Tells: her people have one name for whoever does this, and they''ve
+    never had to use it: Knot-Breaker. Karsh-Naal will open its doors to them. Her people will have that cellar door down
+    by now, and she is going up to them. Some trees are dead that the two of them killed, and she won''t pretend otherwise.
+    Does: sets stage 92.'
+  new: true
+- id: topic.mn19-knot-breaker
+  label: What is a Knot-Breaker?
+  person: npc.mn19.cuts-at-plinth
+  core: true
+  stages:
+  - 42
+  essential: true
+  intent: 'Cuts-the-Old-Knot. Tells: the old knot is what tied each tree to every other tree and each hatchling to a tree.
+    The tribes threw out anyone who wasn''t tied. The Unbound made a joke of that and then a name. Does: nothing.'
+  new: true
+- id: topic.mn19-witness-in
+  label: (greeting)
+  person: npc.mn19.unbound-witness
+  kind: greeting
+  stages:
+  - 43
+  essential: false
+  intent: 'Drains-Her-Boots, the boatman who brought the Unbound here, in the door of the Root, to the player who has just
+    lifted the Eye after Cuts-the-Old-Knot died. He leads: he came down here to kill the player because she is dead. Then,
+    on the ledge, it all went quiet. She always said that it would go quiet if somebody lifted that thing. Does: nothing.'
+  leads: true
+  new: true
+- id: topic.mn19-witness-knot
+  label: Are you going to fight me?
+  person: npc.mn19.unbound-witness
+  core: true
+  stages:
+  - 43
+  essential: true
+  intent: 'Drains-Her-Boots, asked if he is going to fight. Tells: no. She is dead, and the player did what she wanted, and
+    he doesn''t know what to do with that. The Unbound have a name for whoever breaks the knot. It''s the player''s, he supposes:
+    Knot-Breaker. They can come to Karsh-Naal and nobody will touch them. His sister was in that cellar, and he is going to
+    see if she walked out of it. Does: sets stage 93.'
+  new: true
+- id: topic.mn19-witness-who
+  label: Who are you?
+  person: npc.mn19.unbound-witness
+  core: true
+  stages:
+  - 43
+  essential: true
+  intent: 'Drains-Her-Boots. Tells: a boatman from Karsh-Naal. He was never much of a fighter. Cuts-the-Old-Knot said that
+    she needed someone who could row at night. Does: nothing.'
+  new: true
+- id: topic.mn19-cuts-has
+  label: (greeting)
+  person: npc.mn19.cuts-with-eye
+  kind: greeting
+  stages:
+  - 52
+  essential: false
+  intent: 'Cuts-the-Old-Knot, with the Eye in her hands. She leads: it''s lighter than she thought, and she was sure that
+    the player would change their mind. Does: nothing.'
+  leads: true
+  new: true
+- id: topic.mn19-cuts-give
+  label: What happens now?
+  person: npc.mn19.cuts-with-eye
+  core: true
+  stages:
+  - 52
+  essential: true
+  intent: 'Cuts-the-Old-Knot, asked what happens now. Tells: the Unbound have a name for the one who breaks the knot, and
+    she has decided there can be two of them: the player is a Knot-Breaker as well. She has a storm to teach them and a ward
+    that she learned from a root. The longhouse at Karsh-Naal is theirs too: Hesseth and the others stay, and the big bed
+    and the chests are the player''s. If they are ever in trouble they should call her, and she''ll come. Her people will
+    have that cellar door down by now, and she is going up to them. Does: sets stage 96.'
+  new: true
+- id: topic.mn19-ally-greets
+  label: (greeting)
+  person: npc.mn19.cuts-ally
+  kind: greeting
+  stages:
+  - 96
+  essential: false
+  intent: 'Cuts-the-Old-Knot at home in the longhouse of Karsh-Naal, or called to the player''s side. Tells: she asks who
+    needs burning. Does: nothing.'
+  new: true
+- id: topic.mn19-ally-cellar
+  label: Did you open the cellar?
+  person: npc.mn19.cuts-ally
+  stages:
+  - 96
+  essential: false
+  intent: 'Cuts-the-Old-Knot. Tells: the door is down. Some of them won''t walk out of it yet, and she means to sit with them
+    until they do. Does: nothing.'
+  new: true
+- id: topic.mn19-ally-eye
+  label: What have you done with the Eye?
+  person: npc.mn19.cuts-ally
+  stages:
+  - 96
+  essential: false
+  intent: 'Cuts-the-Old-Knot. Tells: she has sunk it in deep water where no diver goes, and she won''t tell anyone where,
+    the player included. Does: nothing.'
+  new: true
+- id: topic.mn19-ally-trees
+  label: Do you ever think about the trees that died?
+  person: npc.mn19.cuts-ally
+  stages:
+  - 96
+  essential: false
+  intent: 'Cuts-the-Old-Knot. Tells: she means to go to Jal-Veesa and stand under that tree for a while. She would do it again,
+    and she thinks that people ought to know she went and looked. Does: nothing.'
+  new: true
+- id: topic.mn19-nwt-sees
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  core: true
+  stages:
+  - 32
+  essential: true
+  intent: 'Never-Writes-Twice, when the player comes in after the healing. Tells: every dreamer in the cellar started talking
+    in the same minute, and the woman who sits with them wrote until her hand gave out; so she knows what the player did,
+    and she asks if they have the stones. Does: nothing.'
+  leads: true
+  new: true
+- id: topic.mn19-stones
+  label: Here are the three seal-stones.
+  person: npc.mn.never-writes-twice
+  core: true
+  stages:
+  - 32
+  essential: true
+  intent: 'Never-Writes-Twice, given the three stones. Tells: all three; she counts them into her drawer, and the divers have
+    orders to pull the gate shut. Nobody will ever open it again. The player is a Toh-Nassa now, a Leader of the Secret, and
+    there is no higher rank in the order. The keep of Fort Chalkmoth goes with it. Nesh-Deeka and she will each teach them
+    something for nothing. Checks: the player has all three stones. Does: sets stage 90.'
+  fallback: 'Never-Writes-Twice, to a player without all three stones. Tells: she wants all three, and they will be lying
+    where the gate let go of them.'
   when:
     all:
     - hasItem:
@@ -695,114 +1811,315 @@ topics:
     - hasItem:
       - thing.mn.seal-stone-deep
       - 1
-  intent: 'Never-Writes-Twice. Tells: she takes the stones; nobody will open that gate again; she names the player Toh-Nassa,
-    Leader of the Secret, and gives them the keep of Fort Chalkmoth for their house, with its smith and its trainer; the
-    order''s members will teach them without charge. If asked about the cellar, she says the dreamers are the reason there
-    will be no second Umbriel, and the player now keeps the house above them. Does: sets stage 90. Fallback when the stones
-    are not held: bring all three.'
   new: true
-- id: topic.mn19-cuts-give
+- id: topic.mn19-nwt-cuts
+  label: What about Cuts-the-Old-Knot?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 90
+  essential: false
+  intent: 'Never-Writes-Twice. Tells: Cuts-the-Old-Knot was the best dreamer that they ever had, and she is sorry about it,
+    although not very. Does: nothing.'
+  new: true
+- id: topic.mn19-nwt-cellar
+  label: Who is in the cellar of my house?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 90
+  essential: false
+  intent: 'Never-Writes-Twice, asked about the people in the cellar. Tells: so the player knows about them. They are warm
+    and they are fed, and because of them there won''t be a second Umbriel. It''s the player''s house now. The key to that
+    door stays in her own drawer, and they can come and ask her for it on the day that they are sure they want to look. She
+    never has. Does: nothing.'
+  new: true
+- id: topic.mn19-nwt-before
   label: (greeting)
-  person: npc.mn19.cuts-at-plinth
+  person: npc.mn.never-writes-twice
   kind: greeting
   stages:
-  - 50
-  intent: 'Cuts, with the Eye. Tells: it is done; the dreams are over; she will not forget what it cost the trees. The player
-    stands beside her at the head of the Unbound; the power that she taught calls her to their side, the other sends her home
-    to Karsh-Naal, and the longhouse there is theirs.'
+  - 10
+  - 13
+  essential: false
+  intent: 'Never-Writes-Twice, to a player who has come back to Helstrom without touching the Eye. Tells: the dreamers have
+    said nothing new, so it isn''t done; she asks why they are standing here. Does: nothing.'
   new: true
-- id: topic.mn19-knot-breaker
-  label: What is a Knot-Breaker?
-  person: npc.mn18.cuts-in-hall
-  stages:
-  - 40
-  - 50
-  when:
-    npcAlive: npc.mn18.cuts-in-hall
-  intent: 'Cuts-the-Old-Knot. Tells: the old knot is the bond that tied every tree to every other and every hatchling to
-    a tree, the bond that cast out the tribeless; the Unbound take their name from being out of it. A Knot-Breaker is
-    one who has cut it, the highest the Unbound name anyone; she took her own name from the same work, and her storm
-    spell carries it. The player is one now. Checks: nothing. Does: nothing.'
-  new: true
-- id: topic.mn19-cuts-take
+- id: topic.mn19-nesh-before
   label: (greeting)
-  person: npc.mn18.cuts-in-hall
+  person: npc.mn.nesh-deeka
   kind: greeting
   stages:
-  - 40
+  - 10
+  - 13
+  essential: false
+  intent: 'Nesh-Deeka, to that player. Tells: she had hoped that it would be over by now. Does: nothing.'
+  new: true
+- id: topic.mn19-nwt-greets
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 90
+  essential: false
+  intent: 'Never-Writes-Twice, to a Toh-Nassa. Tells: she uses the rank, a little drily, and asks what they need. Does: nothing.'
+  new: true
+- id: topic.mn19-nwt-teach
+  label: What can you teach me?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 90
+  essential: false
+  intent: 'Never-Writes-Twice, asked for a lesson. Tells: she shows the player how the order boils down sap, and what else
+    the same pan is good for. Does: teaches Alchemy, once.'
   when:
-    npcAlive: npc.mn18.cuts-in-hall
-  intent: 'Cuts, in the guardian''s hall after the Take ending. Tells: she felt it go; the Eye is the player''s, and she
-    thanks them; the Unbound are theirs to lead beside her.'
+    flag:
+    - flag.mn19.lesson-officer
+    - false
+  grants:
+  - raiseSkill:
+    - Alchemy
+    - 5
+  - setFlag:
+    - flag.mn19.lesson-officer
+    - true
+  new: true
+- id: topic.mn19-nesh-greets
+  label: (greeting)
+  person: npc.mn.nesh-deeka
+  kind: greeting
+  stages:
+  - 32
+  - 90
+  - 91
+  essential: false
+  intent: 'Nesh-Deeka, after the trees are healed. Tells: a runner came in from Jal-Veesa this morning, and he could hardly
+    speak; the pool is warm, and nobody there has been to bed. Does: nothing.'
+  new: true
+- id: topic.mn19-nesh-teach
+  label: Will you teach me something?
+  person: npc.mn.nesh-deeka
+  stages:
+  - 90
+  essential: false
+  intent: 'Nesh-Deeka, asked for a lesson. Tells: she shows the player how a runner goes past a lit window. Does: teaches
+    Sneak, once.'
+  when:
+    flag:
+    - flag.mn19.lesson-runner
+    - false
+  grants:
+  - raiseSkill:
+    - Sneak
+    - 5
+  - setFlag:
+    - flag.mn19.lesson-runner
+    - true
+  new: true
+- id: topic.mn19-nwt-attacks-early
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 42
+  - 43
+  - 52
+  essential: false
+  intent: 'Never-Writes-Twice, to the player who lifted the Eye, or let it be lifted. Tells: she sent two people down after
+    them, and she sees that it wasn''t enough. She draws a knife. Does: she attacks.'
+  grants:
+  - speakerHostile: true
+  uses:
+  - fact.mn19.sent-after
+  new: true
+- id: topic.mn19-nwt-attacks
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 92
+  - 93
+  - 94
+  - 96
+  essential: false
+  intent: 'Never-Writes-Twice, to the player who lifted the Eye, or let it be lifted. Tells: she sent two people down after
+    them, and she sees that it wasn''t enough. She draws a knife. Does: she attacks.'
+  grants:
+  - speakerHostile: true
+  uses:
+  - fact.mn19.sent-after
+  new: true
+- id: topic.mn19-nesh-attacks-early
+  label: (greeting)
+  person: npc.mn.nesh-deeka
+  kind: greeting
+  stages:
+  - 42
+  - 43
+  - 52
+  essential: false
+  intent: 'Nesh-Deeka, to that player. Tells: the last runner back from Jal-Veesa said that there''s nobody left there to
+    run to, and Vosh-Leera sent the player to her from that village, and she took them in. Does: she attacks.'
+  grants:
+  - speakerHostile: true
+  new: true
+- id: topic.mn19-nesh-attacks
+  label: (greeting)
+  person: npc.mn.nesh-deeka
+  kind: greeting
+  stages:
+  - 92
+  - 93
+  - 94
+  - 96
+  essential: false
+  intent: 'Nesh-Deeka, to that player. Tells: the last runner back from Jal-Veesa said that there''s nobody left there to
+    run to, and Vosh-Leera sent the player to her from that village, and she took them in. Does: she attacks.'
+  grants:
+  - speakerHostile: true
   new: true
 review:
-  reviewer: writer's lore checks; quest-reviewer round to follow
   findings:
   - id: L1
     severity: lore
     ids:
-    - stages.20
-    finding: The final choice on a message box; the staged ending scene with messages as fallback; a stage that kills one
-      named person.
-    answer: owner-bar (six additions, OR 2026-11-16); quest-form blocks; main-plot §8
+    - truth.t1
+    finding: What the Eye does used, and lifted.
+    answer: 'sourced: main-plot.md §3 and §8 (extrapolation from eye-of-argonia.md:6-8)'
   - id: L2
     severity: lore
     ids:
-    - stages.50
-    finding: Cuts-the-Old-Knot moved to the plinth under the scene's black screen.
-    answer: 'gap filled: §8 has her lift the Eye though she waits in the hall (§7); the ending scene may switch things in
-      view under its fade (blocks.md row)'
-  - id: L3
-    severity: lore
-    ids:
-    - things.thing.mn.eye-of-argonia
-    finding: The Eye's enchantments and power.
-    answer: gap filled with fixed values; plot says "strong enchantments and a power usable once a day"
-  - id: R0
+    - truth.t2
+    finding: The two warriors sent after the player.
+    answer: 'gap filled from the officer: she watches everything through someone else and trusts nobody with the Eye'
+  - id: B1
+    severity: blocking
+    finding: 156 rows once built, over the engine's 128.
+    answer: The hidden stages move on by their own results alone, and sets of people and things hang on one marker each.
+    ids: []
+  - id: B2
+    severity: blocking
+    finding: The Eye vanished when it was used where it sits.
+    answer: It stays; the plinth is a piece of the room, and only lifting takes the Eye away.
+    ids: []
+  - id: B3
+    severity: blocking
+    finding: The cellar was opened twice, by different people.
+    answer: The Unbound open it in the vision; everyone else goes up to the people who came out.
+    ids: []
+  - id: B4
+    severity: blocking
+    finding: People who had gone were still standing there.
+    answer: They leave behind a black screen.
+    ids: []
+  - id: B5
+    severity: blocking
+    finding: Karsh-Naal still attacked its Knot-Breaker.
+    answer: The player joins the camp's own people (joinFaction); its friendly greetings are in the needs.
+    ids: []
+  - id: B6
+    severity: blocking
+    finding: A player who obeyed orders never heard who the dreamers are.
+    answer: The choice box tells it; what the player knows says when.
+    ids: []
+  - id: B7
+    severity: blocking
+    finding: Nesh-Deeka did not send the player to Jal-Veesa.
+    answer: Vosh-Leera sent the player to her.
+    ids: []
+  - id: B8
+    severity: blocking
+    finding: The cellar's key was promised and not given.
+    answer: Never-Writes-Twice has it in her drawer.
+    ids: []
+  - id: B9
+    severity: blocking
+    finding: The garrison did not turn on the player.
+    answer: guard:fort-chalkmoth, as MN12.
+    ids: []
+  - id: B10
+    severity: blocking
+    finding: The order's warriors were dressed as bandits.
+    answer: The An-Xileel warrior outfit 0206E2 and the pike.
+    ids: []
+  - id: B11
+    severity: blocking
+    finding: A box under a bed that is not there.
+    answer: She has sunk the Eye in deep water.
+    ids: []
+  - id: B12
+    severity: blocking
+    finding: Letting her lift it was told as free of the order's anger.
+    answer: She says that the order comes after them both.
+    ids: []
+  - id: H1
+    severity: high
+    finding: What each choice gives was not told.
+    answer: The box and her last talk tell it.
+    ids: []
+  - id: H2
+    severity: high
+    finding: Two houses that may not open.
+    answer: The keep's door is unlocked at 90; the longhouse cellar's door is in the needs.
+    ids: []
+  - id: H3
+    severity: high
+    finding: The player stayed a Ka-Deelith of the order that hunts them.
+    answer: Expelled at 40.
+    ids: []
+  - id: H4
+    severity: high
+    finding: The report was loose.
+    answer: Core exchange, a leading greeting and a line for missing stones.
+    ids: []
+  - id: H5
+    severity: high
+    finding: Use cost the player nothing.
+    answer: Its costs say what is given up, and Karsh-Naal stays hostile.
+    ids: []
+  - id: H6
+    severity: high
+    finding: Knot-Breaker opened nothing on Take.
+    answer: The camp is friendly and Hesseth sells there (in the needs).
+    ids: []
+  - id: H7
+    severity: high
+    finding: Three powers were not in the plugin.
+    answer: The magic patch is built with them.
+    ids: []
+  - id: M
     severity: medium
-    ids:
-    - failForward
-    finding: No who-must-live row.
-    answer: 'deliberate: every ending reads with Never-Writes-Twice or Cuts-the-Old-Knot dead (e-use-no-rank; Give closed)'
-  - id: L4
-    severity: lore
-    ids:
-    - stages.40
-    - stages.50
-    - terms
-    finding: The Unbound's highest rank was unnamed.
-    answer: 'gap filled: Knot-Breaker, a translated title as the Unbound name themselves and their leader in plain words
-      (main-plot §1 and §4; Cuts-the-Old-Knot), from their aim of cutting the old bond (argonia-4e201-state.md §11.3: the
-      tribeless are cast out of a tree''s bond) and Cuts-the-Old-Knot''s own spell, Knot-Breaker''s Storm (main-plot §8);
-      a plain-word title like the faction''s own name, where the order''s ranks are Jel (retired-names.json)'
-rumours:
-- place: outpost-m6-m66
-  person: outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD
-  text: The old ones say there is an eye of stone at the Root, where the roots of every Hist meet. Strangers who come up
-    this creek ask about it more often than they used to.
-- place: outpost-m6-m66
-  person: outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD
-  text: More strangers go down the creek looking for the Root than come back up it. That is all I know of it.
-- place: outpost-m6-m66
-  person: outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82
-  text: My mother told me that every Hist drinks from one Root, far to the south, and that something sits there which the
-    trees guard.
-- place: outpost-m6-m66
-  person: outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82
-  text: If you mean to look for the Root, ask a tree-minder. We fishers hear only what the minders let slip.
-- place: jal-veesa
-  person: jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E
-  text: Travellers on the road speak of a stone eye at the Root, the place where every Hist drinks. I watch the road, so
-    I hear such things, but I do not know if they are true.
-- place: jal-veesa
-  person: jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
-  text: The buyers from Stormhold ask me about something they call the Eye of Argonia, at the Root. I sell fish, so I
-    tell them to ask a tree-minder.
-- place: helstrom
-  person: helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F
-  text: The Unbound who lodged here spoke of the Root when they thought nobody was listening. They called something there
-    the Eye. I keep a lodge. I do not ask my guests their business.
-- place: helstrom
-  person: helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA
-  text: Strangers off the rafts ask us porters the way south to the Root. They talk about an eye of stone that lies there,
-    and they stop talking when I come near.
+    finding: Thirteen smaller points (M1 to M13).
+    answer: All cured as proposed.
+    ids: []
+playerStart:
+- the Hist
+- the Toh-Reel-Ka
+- the Xeech-Leel
+- the Unbound
+- the Eye of Argonia
+- the Root
+- Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+- the rootworm and Cheeval-Xu
+- Jal-Veesa's sick Hist and its scar
+- the Kothringi keystone from the Pale Harvest
+- Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+- the knight-captain's bronze disc with the mark of Vicrium
+- the grey paste is a paralysis poison
+- Never-Writes-Twice, to whom the player reports
+- Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+- the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+- Ennodius Vanin, the Collector
+- the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+- Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+- the grey paste in the scars, a poison the Unbound use to seal a tree they have drained
+- the three seal-stones and the three places they came from
+- Teku-Sul Spire, the Kings' Gate and Sul-Xeeth, the ghost before it
+- the long dive to the tower and its east halls
+- 'Never-Writes-Twice''s last order: open the gate, use the Eye where it sits to heal the trees, never lift it, and bring
+  the stones back'
+- 'only if the player heard Cuts-the-Old-Knot out (or read the letter on her body): what Cuts-the-Old-Knot said at the gate:
+  the dreamers chained in the cellar of Fort Chalkmoth, through whom the order sees what every tree sees'
+- 'only if the player heard Cuts-the-Old-Knot out (or read the letter on her body): what the Eye does, as Cuts-the-Old-Knot
+  told it: used where it sits it heals every tree; lifted, it parts the trees from each other for good, and perhaps three
+  in ten die'
+- 'only if the player heard Cuts-the-Old-Knot out (or read the letter on her body): that the Eye, used while Cuts-the-Old-Knot
+  lives, will kill her through the sap in her blood'

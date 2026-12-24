@@ -109,9 +109,11 @@ on that word shows the topic's `fallback` and the topic is not heard.
 | `raiseSkill: [skill, n]` | "<Skill> increased by n." |
 | `grantMapMarker: <ref or place>` | "Map marker added: <name>" |
 | `setFactionRank: [faction, rank]` | "You are now <rank> of <faction>" |
-| `makePeace`, `makeEnemy: <faction>` | "<faction> is now friendly to you", "<faction> is now hostile to you" |
+| `makePeace`, `joinFaction`, `makeEnemy: <faction>` | "<faction> is now friendly to you", "<faction> is now hostile to you" |
 | `grantAbility: [spell id, name]` | "Spell learned: <name>" |
-| `giveHome: <ref or place>` | "<name> is now yours." |
+| `giveHome: <ref or place>`, or `[<place>:space:<room>, name]` | "<name> is now yours." |
+| `giveAlly: [person, call, send]` | "Power learned: <call>", "Power learned: <send>" |
+| `removeAbility: [spell id, name]` | "Spell lost: <name>", said only if it was known |
 | `addCounter: [counter, n]` | nothing (state a `counterAtLeast` reads) |
 | `setDoorAccess: [door, locked\|unlocked]` | the door's state on `look` ("(locked)", "(unlocked)"); a locked door opens by key or pick |
 | `enableRef`, `disableRef`, `setFlag`, `setStage`, `killRef`, `giveOwnership` | the ref appears or goes; the rest are silent |
