@@ -41,7 +41,7 @@
    "look": [
     {
      "line": "a spiral of white columns on a green mound, each a little taller than the last",
-     "by": "eleven columns stacked from Ranmora's own round drums, 4.6 m to 20.6 m, winding in to the hall (nenria.COL01D1 to COL11)"
+     "by": "eleven columns stacked from Ranmora's own round drums, 4.6 m to 20.0 m, winding in to the hall (nenria.COL01D1 to COL11)"
     },
     {
      "line": "up to one with nothing on it; the tallest column is hollow",
@@ -252,6 +252,7 @@
   "agent-20261224T092556",
   "agent-20261224T115817",
   "agent-20261224T123856",
-  "agent-20261224T141815"
+  "agent-20261224T141815",
+  "agent-20261224T150003"
  ]
 }

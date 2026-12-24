@@ -1,0 +1,2430 @@
+{
+ "save_id": "agent-20261224T150003",
+ "place_id": "nenria",
+ "name": "Column joints closed; climbers narrower",
+ "at": "2026-12-24T15:00:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL01D2",
+   "before": {
+    "pos": [
+     -55464.69,
+     143405.54,
+     1010.67
+    ],
+    "rot": [
+     0,
+     0,
+     5.62485
+    ],
+    "scale": 0.652,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55464.69,
+     143405.54,
+     1001.67
+    ],
+    "rot": [
+     0,
+     0,
+     5.62485
+    ],
+    "scale": 0.652,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL02D2",
+   "before": {
+    "pos": [
+     -56647.38,
+     142965.46,
+     1146.83
+    ],
+    "rot": [
+     0,
+     0,
+     3.47301
+    ],
+    "scale": 0.879,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56647.38,
+     142965.46,
+     1137.83
+    ],
+    "rot": [
+     0,
+     0,
+     3.47301
+    ],
+    "scale": 0.879,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL03D2",
+   "before": {
+    "pos": [
+     -57154.88,
+     141936.81,
+     1102.59
+    ],
+    "rot": [
+     0,
+     0,
+     0.31938
+    ],
+    "scale": 0.737,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -57154.88,
+     141936.81,
+     1093.59
+    ],
+    "rot": [
+     0,
+     0,
+     0.31938
+    ],
+    "scale": 0.737,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL03D3",
+   "before": {
+    "pos": [
+     -57155.07,
+     141938.18,
+     1284.2
+    ],
+    "rot": [
+     0,
+     0,
+     3.71638
+    ],
+    "scale": 0.737,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -57155.07,
+     141938.18,
+     1266.2
+    ],
+    "rot": [
+     0,
+     0,
+     3.71638
+    ],
+    "scale": 0.737,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL04D2",
+   "before": {
+    "pos": [
+     -57256.26,
+     140932.97,
+     1100.79
+    ],
+    "rot": [
+     0,
+     0,
+     5.57601
+    ],
+    "scale": 0.888,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -57256.26,
+     140932.97,
+     1091.79
+    ],
+    "rot": [
+     0,
+     0,
+     5.57601
+    ],
+    "scale": 0.888,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL04D3",
+   "before": {
+    "pos": [
+     -57257.71,
+     140935.53,
+     1320.48
+    ],
+    "rot": [
+     0,
+     0,
+     0.55018
+    ],
+    "scale": 0.888,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -57257.71,
+     140935.53,
+     1302.48
+    ],
+    "rot": [
+     0,
+     0,
+     0.55018
+    ],
+    "scale": 0.888,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL05D2",
+   "before": {
+    "pos": [
+     -56909.58,
+     140064.58,
+     1022.05
+    ],
+    "rot": [
+     0,
+     0,
+     4.89312
+    ],
+    "scale": 0.779,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56909.58,
+     140064.58,
+     1013.05
+    ],
+    "rot": [
+     0,
+     0,
+     4.89312
+    ],
+    "scale": 0.779,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL05D3",
+   "before": {
+    "pos": [
+     -56908.4,
+     140066.08,
+     1214.37
+    ],
+    "rot": [
+     0,
+     0,
+     1.2899
+    ],
+    "scale": 0.779,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56908.4,
+     140066.08,
+     1196.37
+    ],
+    "rot": [
+     0,
+     0,
+     1.2899
+    ],
+    "scale": 0.779,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL05D4",
+   "before": {
+    "pos": [
+     -56913.35,
+     140068.13,
+     1406.69
+    ],
+    "rot": [
+     0,
+     0,
+     3.09228
+    ],
+    "scale": 0.779,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56913.35,
+     140068.13,
+     1379.69
+    ],
+    "rot": [
+     0,
+     0,
+     3.09228
+    ],
+    "scale": 0.779,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL06D2",
+   "before": {
+    "pos": [
+     -56250.91,
+     139499.45,
+     1054.46
+    ],
+    "rot": [
+     0,
+     0,
+     2.74537
+    ],
+    "scale": 0.893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56250.91,
+     139499.45,
+     1045.46
+    ],
+    "rot": [
+     0,
+     0,
+     2.74537
+    ],
+    "scale": 0.893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL06D3",
+   "before": {
+    "pos": [
+     -56254.16,
+     139505.23,
+     1275.34
+    ],
+    "rot": [
+     0,
+     0,
+     2.85303
+    ],
+    "scale": 0.893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56254.16,
+     139505.23,
+     1257.34
+    ],
+    "rot": [
+     0,
+     0,
+     2.85303
+    ],
+    "scale": 0.893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL06D4",
+   "before": {
+    "pos": [
+     -56252.77,
+     139504.23,
+     1496.21
+    ],
+    "rot": [
+     0,
+     0,
+     3.94304
+    ],
+    "scale": 0.893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56252.77,
+     139504.23,
+     1469.21
+    ],
+    "rot": [
+     0,
+     0,
+     3.94304
+    ],
+    "scale": 0.893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL07D2",
+   "before": {
+    "pos": [
+     -55479.31,
+     139327.69,
+     1049.22
+    ],
+    "rot": [
+     0,
+     0,
+     2.46947
+    ],
+    "scale": 0.805,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55479.31,
+     139327.69,
+     1040.22
+    ],
+    "rot": [
+     0,
+     0,
+     2.46947
+    ],
+    "scale": 0.805,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL07D3",
+   "before": {
+    "pos": [
+     -55475.24,
+     139326.1,
+     1247.96
+    ],
+    "rot": [
+     0,
+     0,
+     6.19682
+    ],
+    "scale": 0.805,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55475.24,
+     139326.1,
+     1229.96
+    ],
+    "rot": [
+     0,
+     0,
+     6.19682
+    ],
+    "scale": 0.805,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL07D4",
+   "before": {
+    "pos": [
+     -55475.27,
+     139329.15,
+     1446.71
+    ],
+    "rot": [
+     0,
+     0,
+     1.62783
+    ],
+    "scale": 0.805,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55475.27,
+     139329.15,
+     1419.71
+    ],
+    "rot": [
+     0,
+     0,
+     1.62783
+    ],
+    "scale": 0.805,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL07D5",
+   "before": {
+    "pos": [
+     -55475.45,
+     139329.49,
+     1645.45
+    ],
+    "rot": [
+     0,
+     0,
+     5.4189
+    ],
+    "scale": 0.805,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55475.45,
+     139329.49,
+     1609.45
+    ],
+    "rot": [
+     0,
+     0,
+     5.4189
+    ],
+    "scale": 0.805,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL08D2",
+   "before": {
+    "pos": [
+     -54778.68,
+     139518.83,
+     1076.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.64779
+    ],
+    "scale": 0.746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54778.68,
+     139518.83,
+     1067.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.64779
+    ],
+    "scale": 0.746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL08D3",
+   "before": {
+    "pos": [
+     -54775.72,
+     139524.0,
+     1259.99
+    ],
+    "rot": [
+     0,
+     0,
+     0.97667
+    ],
+    "scale": 0.746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54775.72,
+     139524.0,
+     1241.99
+    ],
+    "rot": [
+     0,
+     0,
+     0.97667
+    ],
+    "scale": 0.746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL08D4",
+   "before": {
+    "pos": [
+     -54777.51,
+     139518.04,
+     1443.98
+    ],
+    "rot": [
+     0,
+     0,
+     2.25938
+    ],
+    "scale": 0.746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54777.51,
+     139518.04,
+     1416.98
+    ],
+    "rot": [
+     0,
+     0,
+     2.25938
+    ],
+    "scale": 0.746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL08D5",
+   "before": {
+    "pos": [
+     -54778.77,
+     139519.39,
+     1627.97
+    ],
+    "rot": [
+     0,
+     0,
+     0.27699
+    ],
+    "scale": 0.746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54778.77,
+     139519.39,
+     1591.97
+    ],
+    "rot": [
+     0,
+     0,
+     0.27699
+    ],
+    "scale": 0.746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL08D6",
+   "before": {
+    "pos": [
+     -54777.38,
+     139523.41,
+     1811.96
+    ],
+    "rot": [
+     0,
+     0,
+     1.2638
+    ],
+    "scale": 0.746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54777.38,
+     139523.41,
+     1766.96
+    ],
+    "rot": [
+     0,
+     0,
+     1.2638
+    ],
+    "scale": 0.746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL09D2",
+   "before": {
+    "pos": [
+     -54304.07,
+     139972.4,
+     1154.26
+    ],
+    "rot": [
+     0,
+     0,
+     5.95348
+    ],
+    "scale": 0.822,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54304.07,
+     139972.4,
+     1145.26
+    ],
+    "rot": [
+     0,
+     0,
+     5.95348
+    ],
+    "scale": 0.822,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL09D3",
+   "before": {
+    "pos": [
+     -54303.51,
+     139975.33,
+     1357.29
+    ],
+    "rot": [
+     0,
+     0,
+     3.93765
+    ],
+    "scale": 0.822,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54303.51,
+     139975.33,
+     1339.29
+    ],
+    "rot": [
+     0,
+     0,
+     3.93765
+    ],
+    "scale": 0.822,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL09D4",
+   "before": {
+    "pos": [
+     -54307.25,
+     139976.17,
+     1560.31
+    ],
+    "rot": [
+     0,
+     0,
+     3.72151
+    ],
+    "scale": 0.822,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54307.25,
+     139976.17,
+     1533.31
+    ],
+    "rot": [
+     0,
+     0,
+     3.72151
+    ],
+    "scale": 0.822,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL09D5",
+   "before": {
+    "pos": [
+     -54305.29,
+     139974.56,
+     1763.34
+    ],
+    "rot": [
+     0,
+     0,
+     4.85846
+    ],
+    "scale": 0.822,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54305.29,
+     139974.56,
+     1727.34
+    ],
+    "rot": [
+     0,
+     0,
+     4.85846
+    ],
+    "scale": 0.822,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL09D6",
+   "before": {
+    "pos": [
+     -54307.33,
+     139971.58,
+     1966.37
+    ],
+    "rot": [
+     0,
+     0,
+     2.21462
+    ],
+    "scale": 0.822,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54307.33,
+     139971.58,
+     1921.37
+    ],
+    "rot": [
+     0,
+     0,
+     2.21462
+    ],
+    "scale": 0.822,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL10D2",
+   "before": {
+    "pos": [
+     -54127.06,
+     140531.52,
+     1151.97
+    ],
+    "rot": [
+     0,
+     0,
+     4.70364
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54127.06,
+     140531.52,
+     1142.97
+    ],
+    "rot": [
+     0,
+     0,
+     4.70364
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL10D3",
+   "before": {
+    "pos": [
+     -54126.04,
+     140530.97,
+     1341.74
+    ],
+    "rot": [
+     0,
+     0,
+     1.15876
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54126.04,
+     140530.97,
+     1323.74
+    ],
+    "rot": [
+     0,
+     0,
+     1.15876
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL10D4",
+   "before": {
+    "pos": [
+     -54125.39,
+     140531.56,
+     1531.51
+    ],
+    "rot": [
+     0,
+     0,
+     3.15059
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54125.39,
+     140531.56,
+     1504.51
+    ],
+    "rot": [
+     0,
+     0,
+     3.15059
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL10D5",
+   "before": {
+    "pos": [
+     -54125.57,
+     140532.69,
+     1721.28
+    ],
+    "rot": [
+     0,
+     0,
+     3.70916
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54125.57,
+     140532.69,
+     1685.28
+    ],
+    "rot": [
+     0,
+     0,
+     3.70916
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL10D6",
+   "before": {
+    "pos": [
+     -54128.43,
+     140529.05,
+     1911.05
+    ],
+    "rot": [
+     0,
+     0,
+     0.3511
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54128.43,
+     140529.05,
+     1866.05
+    ],
+    "rot": [
+     0,
+     0,
+     0.3511
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL10D7",
+   "before": {
+    "pos": [
+     -54130.51,
+     140527.95,
+     2100.82
+    ],
+    "rot": [
+     0,
+     0,
+     4.25712
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54130.51,
+     140527.95,
+     2046.82
+    ],
+    "rot": [
+     0,
+     0,
+     4.25712
+    ],
+    "scale": 0.769,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL11D2",
+   "before": {
+    "pos": [
+     -54231.36,
+     141039.14,
+     1165.93
+    ],
+    "rot": [
+     0,
+     0,
+     2.31192
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54231.36,
+     141039.14,
+     1156.93
+    ],
+    "rot": [
+     0,
+     0,
+     2.31192
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL11D3",
+   "before": {
+    "pos": [
+     -54231.93,
+     141037.28,
+     1372.01
+    ],
+    "rot": [
+     0,
+     0,
+     4.12545
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54231.93,
+     141037.28,
+     1354.01
+    ],
+    "rot": [
+     0,
+     0,
+     4.12545
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL11D4",
+   "before": {
+    "pos": [
+     -54226.85,
+     141038.15,
+     1578.1
+    ],
+    "rot": [
+     0,
+     0,
+     2.42628
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54226.85,
+     141038.15,
+     1551.1
+    ],
+    "rot": [
+     0,
+     0,
+     2.42628
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL11D5",
+   "before": {
+    "pos": [
+     -54229.02,
+     141034.44,
+     1784.19
+    ],
+    "rot": [
+     0,
+     0,
+     2.12324
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54229.02,
+     141034.44,
+     1748.19
+    ],
+    "rot": [
+     0,
+     0,
+     2.12324
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL11D6",
+   "before": {
+    "pos": [
+     -54229.73,
+     141034.81,
+     1990.27
+    ],
+    "rot": [
+     0,
+     0,
+     5.23815
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54229.73,
+     141034.81,
+     1945.27
+    ],
+    "rot": [
+     0,
+     0,
+     5.23815
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.COL11D7",
+   "before": {
+    "pos": [
+     -54227.82,
+     141035.69,
+     2196.36
+    ],
+    "rot": [
+     0,
+     0,
+     5.11099
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54227.82,
+     141035.69,
+     2142.36
+    ],
+    "rot": [
+     0,
+     0,
+     5.11099
+    ],
+    "scale": 0.834,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "bedded into the drum below, so no sky shows in the joint",
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY010",
+   "before": {
+    "pos": [
+     -55491.92,
+     143471.71,
+     917.54
+    ],
+    "rot": [
+     0,
+     0,
+     2.7365
+    ],
+    "scale": 0.36,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55493.65,
+     143475.75,
+     866.3
+    ],
+    "rot": [
+     0,
+     0,
+     2.7365
+    ],
+    "scale": 0.238,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY011",
+   "before": {
+    "pos": [
+     -55497.3,
+     143352.7,
+     885.36
+    ],
+    "rot": [
+     0,
+     0,
+     0.5365
+    ],
+    "scale": 0.27,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55502.31,
+     143344.28,
+     846.72
+    ],
+    "rot": [
+     0,
+     0,
+     0.5365
+    ],
+    "scale": 0.178,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY020",
+   "before": {
+    "pos": [
+     -56656.55,
+     143056.6,
+     937.22
+    ],
+    "rot": [
+     0,
+     0,
+     3.03056
+    ],
+    "scale": 0.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56657.44,
+     143064.55,
+     894.38
+    ],
+    "rot": [
+     0,
+     0,
+     3.03056
+    ],
+    "scale": 0.198,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY030",
+   "before": {
+    "pos": [
+     -57229.86,
+     141953.04,
+     971.76
+    ],
+    "rot": [
+     0,
+     0,
+     1.75963
+    ],
+    "scale": 0.36,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -57234.18,
+     141953.87,
+     920.52
+    ],
+    "rot": [
+     0,
+     0,
+     1.75963
+    ],
+    "scale": 0.238,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY031",
+   "before": {
+    "pos": [
+     -57120.17,
+     141871.08,
+     945.09
+    ],
+    "rot": [
+     0,
+     0,
+     5.84281
+    ],
+    "scale": 0.27,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -57115.99,
+     141862.21,
+     906.45
+    ],
+    "rot": [
+     0,
+     0,
+     5.84281
+    ],
+    "scale": 0.178,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY040",
+   "before": {
+    "pos": [
+     -57337.46,
+     140983.03,
+     894.39
+    ],
+    "rot": [
+     0,
+     0,
+     2.08868
+    ],
+    "scale": 0.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -57344.41,
+     140986.99,
+     851.55
+    ],
+    "rot": [
+     0,
+     0,
+     2.08868
+    ],
+    "scale": 0.198,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY050",
+   "before": {
+    "pos": [
+     -56974.87,
+     140004.93,
+     871.01
+    ],
+    "rot": [
+     0,
+     0,
+     0.81626
+    ],
+    "scale": 0.36,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56978.08,
+     140001.92,
+     819.77
+    ],
+    "rot": [
+     0,
+     0,
+     0.81626
+    ],
+    "scale": 0.238,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY051",
+   "before": {
+    "pos": [
+     -56835.76,
+     140048.05,
+     863.72
+    ],
+    "rot": [
+     0,
+     0,
+     4.89945
+    ],
+    "scale": 0.27,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56826.13,
+     140046.23,
+     825.08
+    ],
+    "rot": [
+     0,
+     0,
+     4.89945
+    ],
+    "scale": 0.178,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY060",
+   "before": {
+    "pos": [
+     -56339.85,
+     139466.48,
+     839.57
+    ],
+    "rot": [
+     0,
+     0,
+     1.14716
+    ],
+    "scale": 0.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -56347.15,
+     139463.19,
+     796.73
+    ],
+    "rot": [
+     0,
+     0,
+     1.14716
+    ],
+    "scale": 0.198,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY070",
+   "before": {
+    "pos": [
+     -55464.13,
+     139243.46,
+     890.3
+    ],
+    "rot": [
+     0,
+     0,
+     6.1567
+    ],
+    "scale": 0.36,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55463.57,
+     139239.09,
+     839.06
+    ],
+    "rot": [
+     0,
+     0,
+     6.1567
+    ],
+    "scale": 0.238,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY071",
+   "before": {
+    "pos": [
+     -55415.49,
+     139386.38,
+     885.29
+    ],
+    "rot": [
+     0,
+     0,
+     3.9567
+    ],
+    "scale": 0.27,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55408.35,
+     139393.1,
+     846.65
+    ],
+    "rot": [
+     0,
+     0,
+     3.9567
+    ],
+    "scale": 0.178,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY080",
+   "before": {
+    "pos": [
+     -54795.16,
+     139447.31,
+     915.49
+    ],
+    "rot": [
+     0,
+     0,
+     0.20373
+    ],
+    "scale": 0.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54796.78,
+     139439.47,
+     872.65
+    ],
+    "rot": [
+     0,
+     0,
+     0.20373
+    ],
+    "scale": 0.198,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY090",
+   "before": {
+    "pos": [
+     -54227.71,
+     139931.91,
+     994.1
+    ],
+    "rot": [
+     0,
+     0,
+     5.21488
+    ],
+    "scale": 0.36,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54223.85,
+     139929.79,
+     942.86
+    ],
+    "rot": [
+     0,
+     0,
+     5.21488
+    ],
+    "scale": 0.238,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY091",
+   "before": {
+    "pos": [
+     -54316.66,
+     140058.28,
+     969.79
+    ],
+    "rot": [
+     0,
+     0,
+     3.01488
+    ],
+    "scale": 0.27,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54317.9,
+     140068.0,
+     931.15
+    ],
+    "rot": [
+     0,
+     0,
+     3.01488
+    ],
+    "scale": 0.178,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY100",
+   "before": {
+    "pos": [
+     -54076.26,
+     140473.15,
+     989.72
+    ],
+    "rot": [
+     0,
+     0,
+     5.54362
+    ],
+    "scale": 0.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54070.87,
+     140467.24,
+     946.88
+    ],
+    "rot": [
+     0,
+     0,
+     5.54362
+    ],
+    "scale": 0.198,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY110",
+   "before": {
+    "pos": [
+     -54149.61,
+     141076.34,
+     998.26
+    ],
+    "rot": [
+     0,
+     0,
+     4.27126
+    ],
+    "scale": 0.36,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54145.63,
+     141078.22,
+     947.02
+    ],
+    "rot": [
+     0,
+     0,
+     4.27126
+    ],
+    "scale": 0.238,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.IVY111",
+   "before": {
+    "pos": [
+     -54306.7,
+     141078.55,
+     966.06
+    ],
+    "rot": [
+     0,
+     0,
+     2.07126
+    ],
+    "scale": 0.27,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54315.31,
+     141083.26,
+     927.42
+    ],
+    "rot": [
+     0,
+     0,
+     2.07126
+    ],
+    "scale": 0.178,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "narrower than the face of the drum it climbs, so no strand hangs in the air",
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-24T15:00:03Z"
+  }
+ ]
+}

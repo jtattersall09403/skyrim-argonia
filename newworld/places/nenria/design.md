@@ -61,7 +61,7 @@ Nenria needs exist today in a source graded at 70 per cent kept. What was looked
   to face the road's end. The round hall is the record's tallest, hollow column. Ranmora's northern trees, dirt cliffs
   and bridge feet are left out; the green mound is already our own ground, so none of the source's ground is brought.
 - **The spiral of columns** is eleven columns built up of Ranmora's own round white drums, the stone its hollow hall is made
-  of, rising from 4.6 m to 20.6 m as they wind in to the hall. Skyrim's square Ayleid columns were tried first and read
+  of, rising from 4.6 m to 20.0 m as they wind in to the hall. Skyrim's square Ayleid columns were tried first and read
   as slabs; King of the Murkmire's are green. Twelve drums of the fallen ramp lie between them. No new piece is made.
 - **Inside**, one of the two cells is carried: the Lower Sanctum holds a hall, a chapel and, 660 units (9.4 m) under
   them, a crypt with a stair down to it, which is both of the record's levels in one room. The Crown Sanctum is left
