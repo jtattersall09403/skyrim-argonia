@@ -1,0 +1,45 @@
+{
+ "about": "What a room has more of where its builder left it barer than Skyrim's rooms of its kind (fuller.py; newworld/sources/life/skyrim_rooms.json). `kinds`: the kind of room in Skyrim each kind of ours is read against; `rich` stands for a home of wealth 4. `stand`: what stands along its walls, the first the most fitting, by whose house it is; words of the piece table. `hang`: what hangs there. `goods`: what lies on a shelf or a top nobody said anything of.",
+ "kinds": {"home": "home", "lodge": "home", "hold": "home", "shop": "general store", "market": "general store", "inn": "inn", "office": "store or works", "store": "store or works", "works": "smith",
+  "temple": "temple", "hall": "hall", "court": "hall", "ring": "hall", "guard": "guard room", "books": "books and learning"},
+ "rich": "rich house",
+ "trades": [
+  {"of": "herb|physic|apothec|seed|spice|heal|alchem", "stand": ["open shelf", "tall jar", "wide basket", "deep basket", "store barrel"], "over": ["drying elves ear", "drying frost mirriam", "hanging basket"]},
+  {"of": "fish|eel|smoker|\\bnet|pilot|boat|paddle|tide|landing|ferry", "stand": ["fish basket", "net basket", "open shelf", "store barrel", "rope coil"], "over": ["hanging fish", "hanging basket"]},
+  {"of": "weav|linen|dyer|cloth|fibre|tailor|robe", "stand": ["loom", "cloth rack", "spinning wheel", "open shelf", "deep basket", "tied sack"]},
+  {"of": "smith|armou?r|fletch", "stand": ["armour stand", "weapon rack", "shield stand", "open shelf", "store barrel", "crate"]},
+  {"of": "guard|watch|captain|warder|fighter|soldier|levy", "stand": ["weapon rack", "armour stand", "shield stand", "straw post", "store barrel", "crate"]},
+  {"of": "clerk|scholar|copyist|judge|speaker|bank|factor|harbour|toll|courier|scribe|book|librar|trainer", "stand": ["bookcase", "scroll chest", "mid shelf", "low shelf", "candle stand", "crate"]},
+  {"of": "bak|eating|cook|provision|inn|brew|baths", "stand": ["open shelf", "store barrel", "tied sack", "sack", "firewood", "deep basket"], "over": ["hanging basket"]},
+  {"of": "carter|cobbl|hide|tann|leather|hunt|trap", "stand": ["hide frame", "open shelf", "crate", "rope coil", "sack"]},
+  {"of": "potter|relic|carv|mason|stone|joiner|wheel|wright", "stand": ["open shelf", "crate", "tall jar", "store barrel", "rope coil", "firewood"]},
+  {"of": "priest|temple|chandler|bard|elder|minder", "stand": ["candle stand", "scroll chest", "tall jar", "low shelf"]}
+ ],
+ "one": ["loom", "spinning wheel", "hide frame", "straw post", "shield stand", "cloth rack", "scroll chest", "cupboard", "wardrobe", "dresser", "chest of drawers"],
+ "stand": {
+  "home": {
+   "saxhleel": ["wicker basket", "painted urn", "saxhleel low cupboard", "deep basket", "saxhleel mid shelf", "net basket", "tied sack", "saxhleel low drawers", "murk jar", "wide jar", "fish basket", "small chest", "lidded basket"],
+   "dunmer": ["dunmer urn", "dunmer low shelf", "dunmer box", "deep basket", "dunmer short shelf", "tied sack", "ashlander basket", "tall jar", "small chest", "lidded basket"],
+   "": ["store barrel", "small low shelf", "tied sack", "dresser", "deep basket", "crate", "sack", "open shelf", "washstand", "short firewood", "wide jar", "back bench", "small chest", "tall jar", "lidded basket"]},
+  "rich": {
+   "saxhleel": ["woven urn", "saxhleel cupboard", "painted urn", "woven bookcase", "wicker basket", "saxhleel log chest", "wide jar", "lidded basket"],
+   "dunmer": ["dunmer urn", "dunmer fine low shelf", "dunmer long box", "dunmer fine cabinet", "tall jar", "small chest"],
+   "": ["chest of drawers", "candle stand", "fine bookcase", "tall jar", "fine chest", "night table", "low shelf", "lidded basket", "wide jar"]},
+  "shop": {"": ["mid shelf", "store barrel", "open shelf", "crate", "tied sack", "small low shelf", "deep basket", "sack", "wide jar", "tall jar"],
+   "saxhleel": ["saxhleel mid shelf", "wicker basket", "open shelf", "tied sack", "deep basket", "wide jar", "net basket", "painted urn", "crate"],
+   "dunmer": ["dunmer mid shelf", "dunmer urn", "dunmer short shelf", "crate", "tied sack", "deep basket", "tall jar"]},
+  "inn": {"": ["store barrel", "small low shelf", "tied sack", "crate", "dresser", "sack", "open shelf", "deep basket", "candle stand", "firewood", "wide jar", "small chest"],
+   "saxhleel": ["painted urn", "saxhleel mid shelf", "wicker basket", "store barrel", "saxhleel low cupboard", "tied sack", "wide jar", "deep basket"],
+   "dunmer": ["dunmer urn", "dunmer low shelf", "store barrel", "dunmer box", "tied sack", "deep basket"]},
+  "works": {"": ["open shelf", "work table", "store barrel", "firewood", "crate", "tied sack", "long shelf", "wide jar", "deep basket", "small low shelf", "sack", "short firewood", "back bench", "tall jar", "rope coil"]},
+  "store": {"": ["open shelf", "crate", "store barrel", "long shelf", "sack", "tied sack", "deep basket", "work table", "tall jar", "small low shelf", "firewood", "rope coil", "wide jar"]},
+  "office": {"": ["low shelf", "chest of drawers", "small chest", "mid shelf", "candle stand", "back bench", "crate", "scroll chest", "tall jar", "deep basket"]},
+  "temple": {"": ["candle stand", "tall jar", "small low shelf", "wide jar", "lidded basket", "small chest"], "saxhleel": ["painted urn", "woven urn", "wicker basket", "murk jar", "lidded basket"]},
+  "hall": {"": ["candle stand", "low shelf", "back bench", "fine chest", "tall jar", "chest of drawers", "bookcase", "store barrel"], "saxhleel": ["woven urn", "painted urn", "back bench", "saxhleel mid shelf", "wicker basket"],
+   "dunmer": ["dunmer urn", "dunmer fine low shelf", "back bench", "dunmer long box", "tall jar"]},
+  "guard": {"": ["weapon rack", "store barrel", "crate", "small low shelf", "armour stand", "shield stand", "tied sack", "small chest", "short firewood"]},
+  "books": {"": ["bookcase", "mid shelf", "low shelf", "scroll chest", "candle stand", "open shelf", "small low shelf", "crate"], "dunmer": ["dunmer bookcase", "dunmer mid shelf", "dunmer low shelf", "scroll chest", "dunmer short shelf", "dunmer box"]}
+ },
+ "hang": {"saxhleel": ["wall shelf", "saxhleel wall rack", "woven panel", "feather hanging", "flat basket", "woven star"], "dunmer": ["wall shelf", "tapestry", "flat basket", "mirror"], "rich": ["tapestry", "wall shelf", "painting", "mirror", "wall candle"], "": ["wall shelf", "small hanging", "flat basket", "wall candle"]},
+ "goods": {"home": "household", "rich": "household", "shop": "for sale", "inn": "kitchen", "works": "tools", "store": "stores", "office": "papers", "temple": "offerings", "hall": "household", "guard": "tools", "books": "papers"}
+}

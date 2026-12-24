@@ -1,0 +1,4468 @@
+{
+ "save_id": "agent-20261224T162924",
+ "place_id": "gideon",
+ "name": "Goods on the rooms' own shelves and counters, each where it has room",
+ "at": "2026-12-24T16:29:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY00B3692A25PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY00B3692A25PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "kind": "clutter",
+    "pos": [
+     -49.67,
+     -184.95,
+     83.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.52647
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY0283619B8FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0283619B8FPLACE",
+    "base": "Skyrim.esm:03133B",
+    "kind": "clutter",
+    "pos": [
+     104.35,
+     199.26,
+     71.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31126
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY0366A96BDCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0366A96BDCPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     96.66,
+     -215.85,
+     310.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.90482
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY05799DB1ACPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY05799DB1ACPLACE",
+    "base": "Skyrim.esm:03133B",
+    "kind": "clutter",
+    "pos": [
+     366.16,
+     -196.33,
+     71.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.96022
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY0652C2150APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0652C2150APLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -2.74,
+     83.68,
+     72.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19863
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY08E0435A4CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY08E0435A4CPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -132.34,
+     215.21,
+     311.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.17652
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY0CE3138817PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0CE3138817PLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     286.35,
+     -210.94,
+     309.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.87786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY14171DB503PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY14171DB503PLACE",
+    "base": "Skyrim.esm:023D6F",
+    "kind": "clutter",
+    "pos": [
+     -365.44,
+     -191.62,
+     76.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.31494
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY20A762DE99PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY20A762DE99PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -368.39,
+     200.44,
+     310.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.84849
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY21CFB2E8ECPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY21CFB2E8ECPLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     -380.7,
+     211.34,
+     309.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6873
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY26356619B0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY26356619B0PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     30.15,
+     85.15,
+     90.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0014
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY26BFFAC6A7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY26BFFAC6A7PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -109.63,
+     214.35,
+     310.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.72283
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY2A12FA9710PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2A12FA9710PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -69.26,
+     -193.34,
+     311.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.54167
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY2CD14EF6FBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2CD14EF6FBPLACE",
+    "base": "Skyrim.esm:03133B",
+    "kind": "clutter",
+    "pos": [
+     121.85,
+     199.87,
+     71.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.97898
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY388955C66FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY388955C66FPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     142.92,
+     214.47,
+     72.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.68055
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY3908959380PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3908959380PLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     422.5,
+     -174.55,
+     69.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.47499
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY4299506B0FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4299506B0FPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -367.74,
+     -202.14,
+     72.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.01084
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY437727A229PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY437727A229PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -79.14,
+     -200.72,
+     310.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25155
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY4AD912470CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4AD912470CPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "kind": "clutter",
+    "pos": [
+     -109.14,
+     -196.23,
+     309.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.41371
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY4C6375D171PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4C6375D171PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -116.82,
+     193.6,
+     310.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.4624
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY4D35B87D56PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4D35B87D56PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -323.35,
+     195.75,
+     72.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.43032
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY50CB2CB5C3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY50CB2CB5C3PLACE",
+    "base": "Skyrim.esm:03133B",
+    "kind": "clutter",
+    "pos": [
+     326.25,
+     -199.75,
+     309.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.48214
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY5512FCE196PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5512FCE196PLACE",
+    "base": "Skyrim.esm:03133B",
+    "kind": "clutter",
+    "pos": [
+     87.52,
+     194.44,
+     71.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.78887
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY55804BF1E3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY55804BF1E3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "kind": "clutter",
+    "pos": [
+     -342.25,
+     199.97,
+     309.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.86063
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY6DB1EDDD4CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6DB1EDDD4CPLACE",
+    "base": "Skyrim.esm:023D6F",
+    "kind": "clutter",
+    "pos": [
+     43.49,
+     70.48,
+     77.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.2114
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY6EA73C7526PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6EA73C7526PLACE",
+    "base": "Skyrim.esm:023D6F",
+    "kind": "clutter",
+    "pos": [
+     -98.67,
+     -182.56,
+     89.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.10733
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY71673CC2F8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY71673CC2F8PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     125.42,
+     215.26,
+     73.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.33677
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY73025A01CFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY73025A01CFPLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     -385.65,
+     210.45,
+     71.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68968
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY7D4D5ED085PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7D4D5ED085PLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     156.85,
+     -210.23,
+     309.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.376
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY888C800F54PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY888C800F54PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "kind": "clutter",
+    "pos": [
+     -142.06,
+     -182.32,
+     83.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.98701
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY92BF7D6D98PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY92BF7D6D98PLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     305.95,
+     -204.64,
+     309.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.76544
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY9B8429DA4APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9B8429DA4APLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -137.14,
+     198.39,
+     309.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.42833
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAY9BB0AA9525PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9BB0AA9525PLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     128.1,
+     189.34,
+     71.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.64307
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYA04A8B82BFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA04A8B82BFPLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     425.3,
+     -28.95,
+     69.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.36739
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYAB9E7252C3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAB9E7252C3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "kind": "clutter",
+    "pos": [
+     -307.95,
+     199.27,
+     71.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.62905
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYB8D957067APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB8D957067APLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "kind": "clutter",
+    "pos": [
+     58.87,
+     75.4,
+     72.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.13898
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYBBB859629BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBBB859629BPLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     18.22,
+     102.63,
+     72.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.40565
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYC15E959F0EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC15E959F0EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "kind": "clutter",
+    "pos": [
+     56.72,
+     99.2,
+     72.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.10598
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYC274035B77PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC274035B77PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "kind": "clutter",
+    "pos": [
+     -81.87,
+     -184.77,
+     83.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.03652
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYC5B7F1C889PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC5B7F1C889PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -307.25,
+     215.35,
+     72.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.07672
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYCCE06BCED6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCCE06BCED6PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "kind": "clutter",
+    "pos": [
+     65.83,
+     90.82,
+     72.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12215
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYD1F9947FA7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD1F9947FA7PLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     -62.97,
+     -183.47,
+     83.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.96711
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYD2E807E2E9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD2E807E2E9PLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     144.95,
+     -204.63,
+     309.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.92471
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYD83EB57153PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD83EB57153PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -130.16,
+     -195.57,
+     309.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4072
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYE4A574E04APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE4A574E04APLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:805D0A",
+    "kind": "clutter",
+    "pos": [
+     -93.77,
+     -191.29,
+     312.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74903
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYE6B4989076PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE6B4989076PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     346.55,
+     -192.75,
+     309.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.41981
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYE7AE4123CFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE7AE4123CFPLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     -62.27,
+     -188.42,
+     309.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.85742
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYEA2CA96FB2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEA2CA96FB2PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "kind": "clutter",
+    "pos": [
+     314.34,
+     -194.16,
+     309.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.21278
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "BathInn",
+   "id": "LAYED1B37EC10PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYED1B37EC10PLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     371.05,
+     -220.75,
+     308.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.73908
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6086522D5CPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -49.06,
+     184.29,
+     89.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.26854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY85C86991F5PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -68.61,
+     190.04,
+     94.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.002
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9B6733CD52PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -86.87,
+     183.18,
+     89.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05501
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBCF45118FAPLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     -107.82,
+     188.94,
+     89.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08985
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7B68D3CAB6PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -42.21,
+     164.64,
+     90.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.09682
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY56D89027C3PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -53.41,
+     164.73,
+     94.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12546
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1324E36BA1PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -67.4,
+     166.23,
+     89.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.01557
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDDC7E6AC15PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -82.82,
+     163.55,
+     94.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.2869
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB20A865C4DPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -94.01,
+     165.04,
+     89.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.98613
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1595FE146FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -106.59,
+     166.53,
+     90.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.25164
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY02E23025F8PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -11.54,
+     83.89,
+     73.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.85527
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6AFD34CC20PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -17.12,
+     72.68,
+     77.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.9844
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0F31185994PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -11.56,
+     93.69,
+     73.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.71963
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD989DD0282PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     5.27,
+     78.32,
+     72.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.4224
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY665217902APLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     24.89,
+     71.37,
+     77.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.27026
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7A42DC4176PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -1.76,
+     95.11,
+     73.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.20008
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF457906497PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     57.04,
+     95.24,
+     72.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75812
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC70427885CPLACE",
+    "base": "Skyrim.esm:0C5348",
+    "kind": "clutter",
+    "pos": [
+     78.02,
+     100.88,
+     72.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.55325
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAA8487E413PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     44.48,
+     72.81,
+     72.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03326
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BathInn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY1CEA5A4A3BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1CEA5A4A3BPLACE",
+    "base": "Skyrim.esm:0B08C5",
+    "kind": "clutter",
+    "pos": [
+     84.51,
+     210.53,
+     84.37
+    ],
+    "rot": [
+     4.74768,
+     5.21828,
+     3.0889
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY28D0F1AAA0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY28D0F1AAA0PLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     208.92,
+     105.77,
+     313.43
+    ],
+    "rot": [
+     4.80216,
+     5.7703,
+     3.45972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY68D1FE7BEEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY68D1FE7BEEPLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     -219.19,
+     -135.08,
+     313.32
+    ],
+    "rot": [
+     4.87792,
+     5.20631,
+     3.35781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY743A999775PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY743A999775PLACE",
+    "base": "Skyrim.esm:077E1E",
+    "kind": "clutter",
+    "pos": [
+     213.04,
+     79.62,
+     313.32
+    ],
+    "rot": [
+     4.89632,
+     1.1295,
+     3.67051
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY74F0257046PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY74F0257046PLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     215.91,
+     98.5,
+     313.44
+    ],
+    "rot": [
+     4.8443,
+     0.93487,
+     3.6102
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY7833A60B4FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7833A60B4FPLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     127.53,
+     210.18,
+     75.34
+    ],
+    "rot": [
+     5.00775,
+     1.2991,
+     3.78898
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY85F581799DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY85F581799DPLACE",
+    "base": "Skyrim.esm:077E1E",
+    "kind": "clutter",
+    "pos": [
+     214.96,
+     97.73,
+     75.3
+    ],
+    "rot": [
+     1.49214,
+     0.10836,
+     0.35374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY892D411D0APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY892D411D0APLACE",
+    "base": "Skyrim.esm:077E1E",
+    "kind": "clutter",
+    "pos": [
+     216.43,
+     131.46,
+     75.41
+    ],
+    "rot": [
+     1.47111,
+     0.66825,
+     0.30037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY947850AC82PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY947850AC82PLACE",
+    "base": "Skyrim.esm:0B08C5",
+    "kind": "clutter",
+    "pos": [
+     -209.83,
+     -132.86,
+     322.42
+    ],
+    "rot": [
+     4.73105,
+     5.87173,
+     3.11231
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYA679FB91B9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA679FB91B9PLACE",
+    "base": "Skyrim.esm:077E1D",
+    "kind": "clutter",
+    "pos": [
+     118.11,
+     214.74,
+     75.47
+    ],
+    "rot": [
+     1.47215,
+     5.62838,
+     0.42247
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYA86A33284BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA86A33284BPLACE",
+    "base": "Skyrim.esm:077E1D",
+    "kind": "clutter",
+    "pos": [
+     216.76,
+     116.79,
+     75.37
+    ],
+    "rot": [
+     5.50608,
+     1.46101,
+     4.29453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYB23409A3CEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB23409A3CEPLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     126.02,
+     218.82,
+     75.32
+    ],
+    "rot": [
+     4.79666,
+     5.90154,
+     3.47241
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYBF7E4F818CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBF7E4F818CPLACE",
+    "base": "Skyrim.esm:077E1E",
+    "kind": "clutter",
+    "pos": [
+     -211.76,
+     -78.55,
+     315.96
+    ],
+    "rot": [
+     4.8289,
+     5.44928,
+     3.4174
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYC94A1C75FBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC94A1C75FBPLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     210.08,
+     115.96,
+     313.42
+    ],
+    "rot": [
+     1.48983,
+     0.26175,
+     0.34127
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYCA2C94D831PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCA2C94D831PLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     -209.13,
+     -147.99,
+     313.2
+    ],
+    "rot": [
+     1.49153,
+     0.16415,
+     0.34929
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYCF1BD30637PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCF1BD30637PLACE",
+    "base": "Skyrim.esm:077E1E",
+    "kind": "clutter",
+    "pos": [
+     -212.75,
+     -85.32,
+     313.4
+    ],
+    "rot": [
+     5.01956,
+     4.97371,
+     3.2065
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYDA40D60E05PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDA40D60E05PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     181.58,
+     180.84,
+     1.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tallow",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYE152700754PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE152700754PLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     219.33,
+     85.94,
+     75.29
+    ],
+    "rot": [
+     4.95801,
+     1.24374,
+     3.73694
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYEDA6CB9269PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEDA6CB9269PLACE",
+    "base": "Skyrim.esm:0B08C5",
+    "kind": "clutter",
+    "pos": [
+     -214.81,
+     -108.7,
+     322.66
+    ],
+    "rot": [
+     1.55273,
+     0.32823,
+     6.25554
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home15",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA40D60E05PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     176.96,
+     179.93,
+     1.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tallow",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 2,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY24B5D6509DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY24B5D6509DPLACE",
+    "base": "Skyrim.esm:06F950",
+    "kind": "clutter",
+    "pos": [
+     -46.25,
+     101.33,
+     91.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0652
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY3AF9B9127FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3AF9B9127FPLACE",
+    "base": "Skyrim.esm:06F950",
+    "kind": "clutter",
+    "pos": [
+     -48.84,
+     170.48,
+     91.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.71893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY4B53E460D7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4B53E460D7PLACE",
+    "base": "Skyrim.esm:06F950",
+    "kind": "clutter",
+    "pos": [
+     -272.47,
+     -207.2,
+     39.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.10084
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY5A76CDC711PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5A76CDC711PLACE",
+    "base": "Skyrim.esm:06F950",
+    "kind": "clutter",
+    "pos": [
+     -187.47,
+     -207.82,
+     39.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.01637
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY62FF398BB7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY62FF398BB7PLACE",
+    "base": "Skyrim.esm:06F950",
+    "kind": "clutter",
+    "pos": [
+     -425.62,
+     202.5,
+     314.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.17592
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY672ECF2EDBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY672ECF2EDBPLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     251.35,
+     212.97,
+     72.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.68816
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY69146EEEE3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY69146EEEE3PLACE",
+    "base": "Skyrim.esm:0516C8",
+    "kind": "clutter",
+    "pos": [
+     -226.29,
+     -207.18,
+     36.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.20421
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY7E10BA8DB2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7E10BA8DB2PLACE",
+    "base": "Skyrim.esm:06F950",
+    "kind": "clutter",
+    "pos": [
+     191.28,
+     220.96,
+     314.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.98547
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY81A9DD575APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY81A9DD575APLACE",
+    "base": "Skyrim.esm:0516C8",
+    "kind": "clutter",
+    "pos": [
+     -249.78,
+     -207.14,
+     36.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.08427
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY8FB527ECE6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8FB527ECE6PLACE",
+    "base": "Skyrim.esm:06F950",
+    "kind": "clutter",
+    "pos": [
+     216.77,
+     212.88,
+     75.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.53003
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAYA1CC4E2A24PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA1CC4E2A24PLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     -48.5,
+     153.45,
+     88.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.36428
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAYA346FFC046PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA346FFC046PLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     -50.04,
+     82.07,
+     93.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.91736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAYB9A169721BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB9A169721BPLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     212.68,
+     213.31,
+     310.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.47795
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAYBE1CD571AAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBE1CD571AAPLACE",
+    "base": "Skyrim.esm:0516C8",
+    "kind": "clutter",
+    "pos": [
+     -50.72,
+     195.5,
+     88.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.92154
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAYCC8299194DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCC8299194DPLACE",
+    "base": "Skyrim.esm:0516C8",
+    "kind": "clutter",
+    "pos": [
+     -611.25,
+     -220.42,
+     311.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.3897
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAYE63F90C529PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE63F90C529PLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     -647.29,
+     -220.87,
+     310.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.95691
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAYF3DC2E7566PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF3DC2E7566PLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     -46.34,
+     87.27,
+     87.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71642
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAYF9984E5861PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF9984E5861PLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     -813.16,
+     153.92,
+     310.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25607
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 3,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY08286D7B84PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY08286D7B84PLACE",
+    "base": "King of the Murkmire.esp:5D8195",
+    "kind": "clutter",
+    "pos": [
+     243.44,
+     218.17,
+     311.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.21865
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 4,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY1128E459E0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1128E459E0PLACE",
+    "base": "ArgoniaOwn.esp:0E05A7",
+    "kind": "static",
+    "pos": [
+     292.88,
+     -188.21,
+     1.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hot loaves go here first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 4,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY16D7CB7FC7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY16D7CB7FC7PLACE",
+    "base": "King of the Murkmire.esp:5D8195",
+    "kind": "clutter",
+    "pos": [
+     205.6,
+     218.2,
+     74.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.83227
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 4,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY26AEEEAD4BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY26AEEEAD4BPLACE",
+    "base": "King of the Murkmire.esp:5D8195",
+    "kind": "clutter",
+    "pos": [
+     2.97,
+     216.85,
+     73.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.65611
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 4,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY4C0B2A5BF9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4C0B2A5BF9PLACE",
+    "base": "King of the Murkmire.esp:5D8195",
+    "kind": "clutter",
+    "pos": [
+     -15.96,
+     212.78,
+     72.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.96194
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 4,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY4EF90312A1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4EF90312A1PLACE",
+    "base": "King of the Murkmire.esp:5D8195",
+    "kind": "clutter",
+    "pos": [
+     205.64,
+     218.39,
+     311.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.89297
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 4,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY66EE55AE0DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY66EE55AE0DPLACE",
+    "base": "King of the Murkmire.esp:5D8195",
+    "kind": "clutter",
+    "pos": [
+     223.12,
+     215.49,
+     75.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.91733
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 4,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY8354F2488BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8354F2488BPLACE",
+    "base": "King of the Murkmire.esp:5D8195",
+    "kind": "clutter",
+    "pos": [
+     224.54,
+     217.58,
+     311.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.76132
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 4,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAYE753DDB538PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE753DDB538PLACE",
+    "base": "King of the Murkmire.esp:5D8195",
+    "kind": "clutter",
+    "pos": [
+     -34.83,
+     217.11,
+     73.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.6313
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 4,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1128E459E0PLACE",
+    "base": "ArgoniaOwn.esp:0E05A7",
+    "kind": "static",
+    "pos": [
+     291.06,
+     -188.42,
+     1.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hot loaves go here first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 4,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home34",
+   "id": "LAY141AE462DCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY141AE462DCPLACE",
+    "base": "ArgoniaOwn.esp:0E05A1",
+    "kind": "static",
+    "pos": [
+     277.2,
+     184.31,
+     1.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home34",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dyed reed laid out to dry",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 5,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home34",
+   "call": "fault",
+   "ref": {
+    "id": "LAY141AE462DCPLACE",
+    "base": "ArgoniaOwn.esp:0E05A1",
+    "kind": "static",
+    "pos": [
+     273.42,
+     184.45,
+     1.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home34",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dyed reed laid out to dry",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 5,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeUpperGateEelSeller",
+   "id": "LAYF804145641PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF804145641PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -167.32,
+     176.36,
+     238.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35724
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateEelSeller",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 6,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeUpperGateEelSeller",
+   "call": "fault",
+   "ref": {
+    "id": "LAY87CED9F250PLACE",
+    "base": "Skyrim.esm:0C2A06",
+    "kind": "container",
+    "pos": [
+     -160.86,
+     207.48,
+     238.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateEelSeller",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for a painted egg, a shell, a drawing of a house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 6,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeUpperGateEelSeller",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF804145641PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -345.37,
+     176.36,
+     238.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35724
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateEelSeller",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 6,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeUpperGateEelSeller",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB53C1DE378PLACE",
+    "base": "Skyrim.esm:023D6F",
+    "kind": "clutter",
+    "pos": [
+     -174.16,
+     203.98,
+     306.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.62792
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateEelSeller",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a painted egg, a shell, a drawing of a house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 6,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeUpperGateEelSeller",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5691810F02PLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     -160.41,
+     214.52,
+     301.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.5263
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateEelSeller",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a painted egg, a shell, a drawing of a house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 123,
+   "stroke": 6,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeUpperGateEelSeller",
+   "call": "fault",
+   "ref": {
+    "id": "LAY781ECCCE1FPLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     -144.57,
+     215.63,
+     301.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.35852
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateEelSeller",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a painted egg, a shell, a drawing of a house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 6,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeUpperGateEelSeller",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9D1433A592PLACE",
+    "base": "Skyrim.esm:023D77",
+    "kind": "clutter",
+    "pos": [
+     -175.56,
+     215.18,
+     306.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.97802
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateEelSeller",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a painted egg, a shell, a drawing of a house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 125,
+   "stroke": 6,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeUpperGateEelSeller",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6AF6E7C284PLACE",
+    "base": "Skyrim.esm:023D6F",
+    "kind": "clutter",
+    "pos": [
+     -166.46,
+     196.28,
+     306.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.78075
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateEelSeller",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a painted egg, a shell, a drawing of a house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 126,
+   "stroke": 6,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeUpperGateEelSeller",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8BBD574FDDPLACE",
+    "base": "Skyrim.esm:023D77",
+    "kind": "clutter",
+    "pos": [
+     -148.96,
+     199.08,
+     306.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.75603
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateEelSeller",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a painted egg, a shell, a drawing of a house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 127,
+   "stroke": 6,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeUpperGateHerbDryer",
+   "id": "LAY3C54D4EBBBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3C54D4EBBBPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+    "kind": "clutter",
+    "pos": [
+     -134.86,
+     27.07,
+     82.88
+    ],
+    "rot": [
+     1.23037,
+     6.12479,
+     6.05164
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateHerbDryer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 7,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeUpperGateHerbDryer",
+   "id": "LAY6CF67D8DDAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6CF67D8DDAPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+    "kind": "clutter",
+    "pos": [
+     319.92,
+     -5.03,
+     307.55
+    ],
+    "rot": [
+     1.43483,
+     5.12003,
+     3.37893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateHerbDryer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 129,
+   "stroke": 7,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeUpperGateHerbDryer",
+   "id": "LAY9454D25B3CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9454D25B3CPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+    "kind": "clutter",
+    "pos": [
+     -105.68,
+     6.22,
+     291.61
+    ],
+    "rot": [
+     4.84122,
+     5.14393,
+     6.27844
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateHerbDryer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 7,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeUpperGateHerbDryer",
+   "id": "LAYC659EC9B30PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC659EC9B30PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+    "kind": "clutter",
+    "pos": [
+     304.47,
+     19.26,
+     69.65
+    ],
+    "rot": [
+     1.23271,
+     4.87513,
+     3.58792
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateHerbDryer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 7,
+   "at": "2026-12-24T16:29:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeUpperGateHerbDryer",
+   "id": "LAYE7F72D7321PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE7F72D7321PLACE",
+    "base": "Skyrim.esm:057F91",
+    "kind": "clutter",
+    "pos": [
+     -96.28,
+     24.64,
+     76.59
+    ],
+    "rot": [
+     5.47242,
+     1.29864,
+     3.6996
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeUpperGateHerbDryer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 7,
+   "at": "2026-12-24T16:29:24Z"
+  }
+ ]
+}
