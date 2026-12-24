@@ -9,7 +9,8 @@ the outside's (`plants.json`, world units); each room's come from its room.json 
 KINDS: the held plants of each kind, one chosen for each row by its id, so a rebuild keeps it. Each was looked at and
 measured from its own triangles on 2026-12-23, in metres at scale 1: `tall` from its origin to its top, `across` twice the
 radius that holds nine in ten of its points, `scale` the least and most it is laid at, `pot` where its foot is narrow enough
-for one, `low` how far its foot stands over its origin. A kind or a size this table lacks stops the intake."""
+for one, `low` how far its foot stands over its origin. The two from Black Marsh.esm are there because no bush in flower was
+found in the other mods. A kind or a size this table lacks stops the intake."""
 from __future__ import annotations
 
 import argparse
@@ -35,7 +36,7 @@ KINDS = {
              {"base": KOTM + "3A3F9D", "tall": 1.89, "across": 1.6, "scale": (.6, 1.38)}],                          # palmokeseedling01, 708
     "banana": [{"base": KOTM + "7FD0F4", "tall": 13.67, "across": 6.16, "scale": (.3, .74)},                        # bananapalm01, 312
                {"base": KOTM + "7FD0F5", "tall": 15.65, "across": 7.7, "scale": (.26, .64)}],                       # bananapalm02, 336
-    "slim": [{"base": KOTM + "0EB93B", "tall": 10.46, "across": 3.96, "scale": (.34, 1.06)}],                       # shrubtree07, 229
+    "slim": [{"base": KOTM + "7FD0FA", "tall": 11.44, "across": 5.36, "scale": (.31, .97)}],                        # gkbjungletreenew14v3, 1,505: the narrowest
     "tree": [{"base": KOTM + "7FD0F9", "tall": 7.91, "across": 4.88, "scale": (.45, 1.2)},                          # gkbjungletreenew12v3, 1,179
              {"base": KOTM + "7FD0FA", "tall": 11.44, "across": 5.36, "scale": (.35, 1.14)},                        # gkbjungletreenew14v3, 1,505
              {"base": KOTM + "7FD0F8", "tall": 11.5, "across": 7.1, "scale": (.35, 1.14)}],                         # gkbjungletreenew11v3, 2,327
