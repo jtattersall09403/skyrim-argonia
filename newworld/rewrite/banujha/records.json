@@ -37,17 +37,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A bare crown stands over a circle of roofs that all slant one way, toward the trunk. Slanting walkways join the halls over deep black water. Where two walls met they have broken through, so that one floor runs down into the next. Moss hangs from the eaves. The air smells of wet rot and burnt sugar.",
+     "text": "An almost bare crown stands over a circle of roofs that all slant one way, toward the trunk. Slanting walkways join the halls over deep black water. Where two walls met they have broken through, so that one floor runs down into the next. Moss hangs from the eaves. The air smells of wet rot and burnt sugar.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A hollow opens between the rotted roots. The village staked its dead there, each under a carved post with a small gift beside it. Many posts lie fallen in the mud. The pits next to them are empty. The headman's was the largest.",
+     "text": "A hollow opens between the rotted roots. The village staked its dead there, each under a carved post with a small gift beside it. Many posts lie fallen in the mud, each beside an empty pit. The largest pit was the headman's.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Seven Khajiit smugglers live in the two dry halls and bar the doors at dusk. People from Rootsling come by day to lay a fish on the old shrine stone. A stranger who takes it insults them.",
+     "text": "Seven Khajiit smugglers live in the two dry halls, one of them the headman's, and bar the doors at dusk. People from Rootsling come by day to lay fish on the shrine stone. A stranger who takes it insults them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -57,7 +57,7 @@
     },
     {
      "aspect": "present",
-     "text": "Posts fall as the roots rot, and more of the dead get up. After dark they climb to the walkways and try the doors. The captain has lost two men but will not leave a season's sugar behind.",
+     "text": "Posts fall as the roots rot, and more of the dead get up. The headman took his tree-minder's staff with him. After dark they try the doors. The captain has lost two men but will not leave a season's sugar behind.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -78,7 +78,7 @@
       "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md"
      },
-     "rests": "houses built on the marsh's soft soil sink"
+     "rests": "the Empire's houses built on Murkmire's soil sank"
     },
     {
      "source": {
@@ -86,7 +86,7 @@
       "title": "story/lore/soulrest.md",
       "locator": "story/lore/soulrest.md"
      },
-     "rests": "the Empire sent the Expeditionary Force against these tribes after the risings of 3E 427"
+     "rests": "the Empire sent the Expeditionary Force against these tribes after the risings of 3E 427; that its soldiers cut the ring is ours"
     },
     {
      "source": {
@@ -148,7 +148,7 @@
      "asked_by": [
       "Lampbearers 13, The Witness in the Dead Village"
      ],
-     "needs": "The headman's hall, with the smugglers' captain and room for Drips-From-Eaves in it, reached by the slanting walkways; room on the walkways outside for three Shadowscales; water under them deep enough to swim away. The captain can be paid, fought or passed."
+     "needs": "The headman's hall, with the smugglers' captain and room for Drips-From-Eaves in it, reached by the slanting walkways; room on the walkways outside for three Shadowscales; water under them deep enough to swim away. The player can pay the captain, fight the smugglers or sneak past them."
     }
    ],
    "made": {
@@ -173,6 +173,7 @@
      "timber hall tipped at three angles, with a floor that can be walked",
      "wall broken through between two halls",
      "ring of bark round a held Hist, half healed",
+     "one bough in red flower for a held Hist",
      "grave-stake, standing and fallen, with its pit"
     ]
    },
@@ -209,7 +210,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A red mangrove stands over the old cookhouse on nine bowed legs, each as thick as a cart. They came down round the house and in through the roof. A stovepipe still sticks out at the shoulder. In the cellar a root has closed round an axe, blade and all.",
+   "summary": "A red mangrove stands over the old cookhouse on nine bowed legs, each as thick as a cart. They came down round the house and in through the roof. A stovepipe still sticks out at the shoulder. One leg has been sawn half through.",
    "name_from": {
     "from": "built",
     "by": "the salvage crew from Soulrest who camp in its yard",
@@ -233,12 +234,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The house has two storeys of sawn boards. Daylight falls between the legs in bars. One side is charred, and the company's brand is burnt into the door. Saws, chains and cart tyres lie stacked beside three tents. Red bark is drying on poles. The yard smells of rust and wet wood.",
+     "text": "The house has two storeys of sawn boards. Daylight falls between the legs in bars. One side is charred, and the company's brand is burnt into the door. Saws, chains and cart tyres lie stacked beside three tents. Bark from fallen trunks dries on poles. The yard smells of rust and wet wood.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A stair goes down from the kitchen to a cellar and the tool store behind it. Roots have come through the ceiling in thick curtains. Rats nest in the flour bins. Felling tools hang along the far wall.",
+     "text": "A stair goes down from the kitchen to a cellar and the tool store behind it. Roots have come through the ceiling in thick curtains. Rats nest in the flour bins. Felling tools hang along the far wall, and a root has closed round the blade of one axe.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -253,7 +254,7 @@
     },
     {
      "aspect": "present",
-     "text": "The upper floor is giving way under the roots. The crew sleep outside and want the tool store emptied while the stair is sound. Rats drove them out of the cellar twice.",
+     "text": "A new hand took a saw to one of the legs last week. The house has tipped a hand's width since. The Mine-Burners are sure to see the cut. The foreman wants the tool store emptied before they come.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -292,7 +293,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "Weeper, a feller's axe that takes health from whatever it cuts and gives it to its bearer, shut in a root on the cellar wall",
+     "detail": "Weeper, a feller's axe that takes health from whatever it cuts and gives it to its bearer, held by its blade in a root on the cellar wall, with the haft free to pull",
      "count": 1,
      "sharp": true
     },
@@ -355,7 +356,8 @@
      "mangrove on nine bowed legs that a house stands inside",
      "two-storey sawn house, half charred, with roots through its roof",
      "root curtain for a room, three widths",
-     "axe closed in a root"
+     "root closed round an axe's blade, haft out",
+     "leg sawn half through"
     ]
    },
    "demographics": {
@@ -391,7 +393,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Thousands of copper tubes hang from one great willow at Oeneas, green with age. They ring together whenever the wind gets up. The Kothringi hung each new chime here to hear whether it was true. One tube near the top is cut with teeth like a key.",
+   "summary": "Thousands of copper tubes hang from one great willow at Oeneas, green with age. They ring together in the wind. The Kothringi hung each new chime here to hear whether it was true. One tube near the top is cut with teeth like a key.",
    "name_from": {
     "from": "map"
    },
@@ -399,7 +401,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The willow fills the islet. Its fringe of tubes comes down almost to the path. A plank stair winds up the trunk to ways laid along the boughs. Four low round houses of fieldstone and thatch stand underneath. Broken clay moulds lie in the grass. Bridges come in from the east. A track leaves to the west.",
+     "text": "The willow fills the islet. Its fringe of tubes comes down almost to the path. A plank stair winds up the trunk to ways laid along the boughs. Three low round houses of fieldstone and thatch stand underneath. Broken clay moulds lie in the grass. Bridges come in from the east. A bridge and a track lead west.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -414,12 +416,12 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell chimes and copper rope. Two cousins have a stall at Kharaxos.",
+     "text": "They sell chimes and copper rope. Two cousins sell them at Kharaxos.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "A giant mudcrab has the slag cave. The smith melts old slag for new tubes and has none left, so cracked ones hang silent on the lower boughs. The old couple want news of the cousins.",
+     "text": "Boatmen cut down forty tubes in one night for the copper. The boughs over the landing are bare. The cousins went to look for the thieves in the market at Kharaxos. The smith wants slag from the cave to cast new ones.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -534,7 +536,7 @@
       "part": "the slag cave"
      }
     ],
-    "interiors": "Four round houses of one room each and the slag cave.",
+    "interiors": "Three round houses of one room each and the slag cave.",
     "pieces": [
      "great willow with a walked stair and plank ways in its crown",
      "copper tube, six lengths, whole and cracked",
@@ -601,7 +603,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The clay lies in bands of brown, red, grey and yellow, one for each generation. The taller neck is sooty at the lip. A timber hut stands on the shoulder between the two, with a ladder path down to a landing. Nothing grows on the hill. The clay is warm to the hand and smells of struck flint.",
+     "text": "The clay lies in bands of brown, red, grey and yellow, one for each generation. The taller neck is sooty at the lip. A timber hut stands on the shoulder between the two, with steps cut down to a landing. Nothing grows on the hill. A door stands open at the foot of the cold neck. The clay smells of struck flint.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -621,12 +623,12 @@
     },
     {
      "aspect": "present",
-     "text": "Diggers from Soulrest tunnelled in from the river after the company's gold. They cut up the iron door that starved the fire of air. It has burned a gallery nearer the house. The elders at Jarecai have to be told.",
+     "text": "Diggers from Soulrest tunnelled in from the river after the company's gold. They cut up the iron door that starved the fire. The fire has come a gallery nearer the house. The elders at Jarecai have to be told.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The tribes fired this gold mine in 3E 427. A lookout was posted against diggers. He built up both shafts in clay to carry the fumes over his roof.",
+     "text": "The tribes fired this gold mine in 3E 427. A lookout was posted against diggers. He began the clay necks, to carry the fumes over his roof.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -796,7 +798,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The tusk leans over the river with a round lodge about its foot. Crocodile hides are pegged out on frames all round. Planks lead in from the landing across bare warm mud, which is scored with wide belly-tracks. Smoke comes out beside the tusk. The place smells of tanning bark.",
+     "text": "The tusk leans over a bend of the river with a round lodge about its foot. Crocodile hides are pegged out on frames all round. Planks lead in from the landing across bare warm mud, which is scored with wide belly-tracks. Smoke comes out beside the tusk. The place smells of tanning bark.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -816,7 +818,7 @@
     },
     {
      "aspect": "present",
-     "text": "A bull crocodile has taken the wallow. At night he comes up through the floor. An egg is due and has to go to Jarecai before he finds it. The husband wants the elders there told.",
+     "text": "A bull crocodile has taken the wallow. The family has laid stones on the lid of the stair. An egg is due and has to go to Jarecai, away from him. The husband wants the elders there told.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -838,7 +840,7 @@
       "locator": "story/lore/topics/fauna-hazards.md"
      },
      "section": "Apex and set-piece creatures",
-     "rests": "swamp leviathans have tusks and spines, and their skeletons lie in the deep mire"
+     "rests": "swamp leviathans have tusks and spines, and their skeletons lie about Deepmire"
     },
     {
      "source": {
@@ -975,7 +977,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The outer fence stands no higher than a man's knee above the water. The inmost is level with the eaves. A plank runs along the top of it, round and up to the door. The house is narrow and steep, with dark reed down to the deck. Split fish hang from the rails in smoke.",
+     "text": "The fence stands no higher than a man's knee above the water at its mouth and is level with the deck at the house. A plank runs along its top, round and up to the door. The house is narrow and steep, with dark reed down to the deck. Split fish hang from the rails in smoke.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -995,7 +997,7 @@
     },
     {
      "aspect": "present",
-     "text": "The outer fence has gone at one turn and a ripper eel is in the lane. It killed two gars. The brother went in after it with the family's club and came out without it.",
+     "text": "Under the plank the outer fence has gone at one turn, and a ripper eel is in the lane. It killed two gars. The brother went in after it with the family's club and came out without it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1149,7 +1151,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The arch rises from a leafy head at each foot to a crown higher than the trees. Its steps are roots pared flat. The baskets hang at different heights, with rope stairs between them. Black water lies below. Lamps burn at the landing. The bark is pale and scored with fresh claw marks near the top.",
+     "text": "A leafy willow stands at each foot of the arch, whose top is higher than both. Its steps are roots pared flat. The baskets hang at different heights, with rope stairs between them. Black water lies below. Lamps burn at the landing. The bark is pale and scored with fresh claw marks near the top.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1307,7 +1309,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Seven red domes go down the bank at Red Wallow in a line, the last one half under the river. Each room inside is wetter than the one above it: dry floor, warm mud, cool mud, clear water. Finger-marks cover the walls, worn almost smooth in the deepest rooms.",
+   "summary": "Seven red domes go down the bank at Red Wallow in a line, the last one half under the river. Each room inside is wetter than the one above it: dry floor, warm mud, cool mud, clear water. Finger-marks cover the walls, worn almost smooth in the oldest rooms.",
    "name_from": {
     "from": "built",
     "by": "the Paatru family who dug it, for travellers",
@@ -1336,7 +1338,7 @@
     },
     {
      "aspect": "under",
-     "text": "The lower rooms run on beneath the river bed, dome after dome, with air under each roof and a few strokes of water between. Bow-staves lie in racks in the deepest mud. The river door stands open.",
+     "text": "The three lowest rooms are dug below the level of the river and stand full of water, with air under each roof and a few strokes between. Racks of bow-staves are sunk in the mud at the bottom. The last room is open to the river.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1351,7 +1353,7 @@
     },
     {
      "aspect": "present",
-     "text": "Giant leeches came in by the river door and have the three lowest rooms. The family's bow-wood is down there, with a stave that is ready to be taken up. The old hunter's bow broke this spring.",
+     "text": "Giant leeches came in by the river door and have the three lowest rooms. The family's bow-wood is down there, with one bow that is finished. The old hunter's bow broke this spring.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1389,7 +1391,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "Black Stave, a short bow of bog-oak that draws faster than other hunting bows, in the racks of the deepest room",
+     "detail": "Black Stave, a short bow of bog-oak that draws faster than other hunting bows, in the rack on the floor of the lowest room",
      "count": 1,
      "sharp": true
     },
@@ -1443,7 +1445,7 @@
       "part": "the drowned rooms"
      }
     ],
-    "interiors": "One interior of seven domed rooms in a line, dry at the top and full of water at the bottom.",
+    "interiors": "One interior of seven domed rooms in a line, four of them dry or muddy and three under water.",
     "pieces": [
      "clay dome room in seven sizes, each opening into the next",
      "mud floor, warm and cool",
@@ -1868,7 +1870,7 @@
     },
     {
      "aspect": "people",
-     "text": "An old woman, her nephew, his wife and her brother. They are Naka-Desh, river Argonians who care little for strangers but love a riddle. A guest is expected to bring one to supper.",
+     "text": "An old woman, her two daughters and the husband of one. They are Naka-Desh, river Argonians who care little for strangers but love a riddle. A guest is expected to bring one to supper.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1878,7 +1880,7 @@
     },
     {
      "aspect": "present",
-     "text": "The family has sold every length near the shaft. The good cable hangs beyond a nest of giant spiders. The nephew got halfway over the gap on the stretched cables and came back bitten.",
+     "text": "The family has sold every length near the shaft and has begun to sell the house. The top three turns of the wall are gone, and rain comes in. More good cable hangs beyond the gap in the hall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1944,7 +1946,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the nephew's wife sells arrows, leather, tools, lanterns and dried fish",
+     "detail": "the elder daughter sells arrows, leather, tools, lanterns and dried fish",
      "count": 1
     },
     {
@@ -1994,7 +1996,7 @@
     ],
     "interiors": "One round house of two floors, the shaft and one very long straight hall.",
     "pieces": [
-     "wall of coiled cable with a door",
+     "wall of coiled cable with a door, its top turns unwound",
      "shaft with a ledge round it",
      "vaulted hall in lengths, sound and fallen",
      "cable stretched across a gap that can be walked",
@@ -2031,7 +2033,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Three great bells of stitched skin hang at Standing Skins, each from its own bent pole and lit from within. A bell is made of the scales that one person shed in a lifetime. The largest is as big as a hut. Its lower lights are out.",
+   "summary": "Three great bells of stitched skin hang at Standing Skins, each from its own bent pole and lit from within. A bell is made of the scales that one person shed in a lifetime. The largest is as big as a hut. A strip as wide as a hand has been cut out of its side.",
    "name_from": {
     "from": "built",
     "by": "boatmen who pass it on the river",
@@ -2065,7 +2067,7 @@
     },
     {
      "aspect": "people",
-     "text": "A widow, her daughter, her son and his wife, all Mine-Burners, the tribes who burned the Empire's mines. A visitor may walk in under a dead person's bell. To open a living person's jar is an insult.",
+     "text": "A widow, her daughter, her son and his wife, all Mine-Burners, the tribes who burned the Empire's mines. A visitor may walk in under a dead person's bell. To open a living person's jar is a grave insult.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2075,7 +2077,7 @@
     },
     {
      "aspect": "present",
-     "text": "A giant snake has coiled up in the mother's bell, out of the rain. The torchbugs are dying and cannot be changed. The widow is about to send to Jarecai for hunters.",
+     "text": "The widow blames the boat crews for the cut in her mother's bell. Her son did it. He has promised the strip to a captain from Gul-Tej for armour and hidden it in his own jar.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2085,7 +2087,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A giant snake in the largest bell. Crocodiles and marsh snakes on the bank.",
+     "text": "Crocodiles lie on the bank and in the reeds. Marsh snakes come up to the yard at night.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2113,16 +2115,9 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "Second Skin, a light cuirass lacquered from the daughter's own sheddings, which makes its wearer better in light armour, given for the death of the snake",
+     "detail": "Second Skin, a light cuirass lacquered from the daughter's own sheddings, which makes its wearer better in light armour, given to whoever brings back the missing strip",
      "count": 1,
      "sharp": true
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "the giant snake in the largest bell",
-     "count": 1,
-     "reward": "unique-item",
-     "setting": "interior"
     },
     {
      "kind": "trainer",
@@ -2172,7 +2167,8 @@
      "bell of stitched scale-skin in three sizes, the largest entered",
      "bent pole with pegs",
      "jar of torchbugs, lit and dark",
-     "shedding jar with a personal sign"
+     "shedding jar with a personal sign",
+     "cut strip of scale-skin"
     ]
    },
    "demographics": {
@@ -2587,7 +2583,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs in the stone head. Kothringi dead walk at Eurydike, up the hill.",
+     "text": "Spider crabs in the stone head. Kothringi dead walk at Eurydike, up the hill.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2621,7 +2617,7 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "mudcrabs in the flooded chamber",
+     "detail": "spider crabs in the flooded chamber",
      "count": 3,
      "reward": "unique-item",
      "setting": "interior"

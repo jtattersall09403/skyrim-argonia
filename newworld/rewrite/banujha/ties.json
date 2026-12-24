@@ -109,7 +109,7 @@
    "other": "jarecai",
    "kind": "kin",
    "people": [],
-   "tie": "The family of Tusk Bend hatches its eggs and stakes its dead at Jarecai. The husband needs a message carried there by word of mouth: the bull crocodile comes up through the floor at night, and the egg that they are expecting must be hatched away from the house.",
+   "tie": "The family of Tusk Bend hatches its eggs and stakes its dead at Jarecai. The husband needs a message carried there by word of mouth: a bull crocodile has taken the wallow under the house, and the egg that they are expecting must be hatched away from it.",
    "home_owed": "The man of the house, who asks for the message to be carried.",
    "other_owed": "Give Jarecai the Hist and a person who receives the message.",
    "open": null,
@@ -124,7 +124,7 @@
    "other": "jarecai",
    "kind": "kin",
    "people": [],
-   "tie": "The family of Standing Skins takes its dead back to Jarecai and their stakes, two days by paddle. The widow has a message for the elders there: a snake lies in her mother's bell, and she asks for hunters if no one nearer will come.",
+   "tie": "The family of Standing Skins takes its dead back to Jarecai and their stakes, two days by paddle. The widow has a message for the elders there: her mother's bell has been cut, and she asks whether any boat has offered them skin for sale.",
    "home_owed": "The widow with the message, and the paddle.",
    "other_owed": "Give Jarecai the elders and the Hist.",
    "open": null,
@@ -140,12 +140,13 @@
    "other": "gul-tej",
    "kind": "trades",
    "people": [],
-   "tie": "Gul-Tej's boats buy skin lacquer, torchbug jars and light armour at Standing Skins. Their crews complain of the price every time and always pay, and one captain would like to buy a bell for his master's hall.",
+   "tie": "Gul-Tej's boats buy skin lacquer, torchbug jars and light armour at Standing Skins. Their crews complain of the price every time and always pay. One captain wants bell-skin for armour, and the widow's son has cut him a strip.",
    "home_owed": "The lacquer for sale and the quarrel over its price.",
-   "other_owed": "Gul-Tej crews who complain of the price, and the captain who wants a bell.",
+   "other_owed": "Gul-Tej crews who complain of the price, and the captain who was promised the strip.",
    "open": null,
    "said": [
-    "place_note:outpost-m16-m87/economy"
+    "place_note:outpost-m16-m87/economy",
+    "place_note:outpost-m16-m87/present"
    ]
   },
   {
