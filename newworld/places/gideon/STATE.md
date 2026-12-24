@@ -34,8 +34,7 @@ point sounds (item 5).
 4. Seams where wall and paving meet the ground (688 bare), the banks by the gates, the streets' own things.
 5. Seats, idle markers, point sounds.
 6. p006 the Hist cutting in the Hist garden; p008 the forced cellar door.
-7. Talk of eight people's ties to other places (p009, p040, p041, p044, p045, p055, p057): the talk step at finalise.
-8. Midday meals in the Water District Cookhouse: its floor narrows to 16 units by the seats, under a body's 41, so its
+7. Midday meals in the Water District Cookhouse: its floor narrows to 16 units by the seats, under a body's 41, so its
    furnishing settles it first. Okeel-Wan's knives, tubs and baskets in the Fish Cutting Room.
 
 **Waits on the world's rebuild (the world lane; measured 2026-12-23).** The city has no row in `terrain_held.json`, so
