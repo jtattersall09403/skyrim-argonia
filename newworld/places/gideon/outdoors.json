@@ -695,8 +695,19 @@
    ],
    "why": "people wait on these steps for their case; the ground before the doors stays clear",
    "sets": [
-    "petitioners' bench",
-    "votive corner"
+    {
+     "set": "petitioners' bench",
+     "stands": {
+      "as": "free",
+      "floor": "any",
+      "like": {
+       "house wall": 0.6,
+       "door": -0.4,
+       "way in": -0.3
+      }
+     }
+    },
+    "clay urns"
    ]
   },
   {
