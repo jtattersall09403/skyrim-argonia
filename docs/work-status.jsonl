@@ -1374,3 +1374,4 @@
 {"item": "ask:mn02-moss-three-ways", "state": "start", "by": "main-quest", "lane": "main-quest", "evidence": "named in a commit of main-quest", "at": "2026-12-24T22:29:11Z"}
 {"item": "ask:i131-43:landed", "state": "done", "evidence": "21ec45fcf: A neighbour's unchanged copy of a cell's mesh gives way in the write", "at": "2026-12-24T22:32:26Z"}
 {"item": "ask:chat-1224-stock-rules:landed", "state": "done", "evidence": "1d1c31f99, b36f41abf, 4bf0b56eb on main: stock rules judged on source rows in the lane", "at": "2026-12-24T22:38:05Z"}
+{"item": "ask:chat-1224-rock-kits:landed", "state": "done", "evidence": "c608f07f0, ee19dff71 on main: the rule and the one register of kits", "at": "2026-12-24T22:41:11Z"}
