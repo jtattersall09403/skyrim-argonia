@@ -1,73 +1,62 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-24T22:15:00Z",
- "by": "read from the ledgers of 24 December",
+ "at": "2026-12-24T23:23:18Z",
+ "by": "place-drafter Highwater",
  "items": {
   "outside": {
-   "pct": 80,
-   "why": "waits for the kit’s last cures",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):28",
-   "at": "2026-12-24T22:15:00Z"
+   "pct": 85,
+   "why": "the kit's nine cured views await their reading, then the intake",
+   "at": "2026-12-24T23:23:18Z"
   },
   "rooms": {
-   "pct": 80,
-   "why": "the cavern, the floating house and their doors",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):28",
-   "at": "2026-12-24T22:15:00Z"
+   "pct": 85,
+   "why": "cavern and floating house cured, awaiting the same reading",
+   "at": "2026-12-24T23:23:18Z"
   },
   "furnishing": {
    "pct": 85,
-   "why": "four small things left",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
-   "at": "2026-12-24T22:15:00Z"
+   "why": "every space at the middle of its kind; run again on the new models",
+   "at": "2026-12-24T23:23:18Z"
   },
   "people": {
    "pct": 90,
-   "why": "beds and days",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
-   "at": "2026-12-24T22:15:00Z"
+   "why": "four people, beds and staggered days; spots proved once the new floors are in",
+   "at": "2026-12-24T23:23:18Z"
   },
   "talk": {
-   "pct": 95,
-   "why": "written",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
-   "at": "2026-12-24T22:15:00Z"
+   "pct": 90,
+   "why": "on main",
+   "at": "2026-12-24T23:23:18Z"
   },
   "stock": {
    "pct": 95,
-   "why": "written",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
-   "at": "2026-12-24T22:15:00Z"
+   "why": "0 breaks",
+   "at": "2026-12-24T23:23:18Z"
   },
   "quests": {
    "pct": 90,
-   "why": "main quest 2’s spots",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
-   "at": "2026-12-24T22:15:00Z"
+   "why": "quest 2's spots and seat on main; reach to them not proved yet",
+   "at": "2026-12-24T23:23:18Z"
   },
   "ground": {
    "pct": 85,
-   "why": "laid",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):28",
-   "at": "2026-12-24T22:15:00Z"
+   "why": "patched; laid again from the new hand-over",
+   "at": "2026-12-24T23:23:18Z"
   },
   "records": {
    "pct": 100,
-   "why": "record and design",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):28",
-   "at": "2026-12-24T22:15:00Z"
+   "why": "record form check: no fault",
+   "at": "2026-12-24T23:23:18Z"
   },
   "law": {
    "pct": 0,
-   "why": "the last step, not begun",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):34",
-   "at": "2026-12-24T22:15:00Z"
+   "why": "the Owing is laid last, after the models",
+   "at": "2026-12-24T23:23:18Z"
   },
   "build": {
-   "pct": 45,
-   "why": "the mean of walking mesh 50 and checks 40",
-   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
-   "at": "2026-12-24T22:15:00Z"
+   "pct": 0,
+   "why": "waits for the kit's hand-over",
+   "at": "2026-12-24T23:23:18Z"
   }
  }
 }
