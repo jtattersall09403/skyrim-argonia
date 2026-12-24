@@ -201,12 +201,13 @@ Candidates:
 - **Takes**: the first tanner's cuirass of crocodile hide, light armour that gives its wearer more health (held effect), from her bones
   in the cave.
 - **Under it**: small. A dry cave with a Kothringi floor of river pebbles, laid as a picture of this bend with the round hole in it.
-  Crocodiles nest on the sand that floods have washed over it. The cave's floor is above
+  Floods have washed sand over half of it. The cave's floor is above
   the level of the river, inside the bank. The hole is open and has no door, and the dive is under ten metres.
 - **The picture on the sail**: the tanners have painted the same bend on the finished hides, copied from the floor that the first of them
   found. It is paint, and a player who reads it finds the hole.
 - **Outline**: tall thin masts with one vast square sail of brown patches hung across them, and a small low camp at its foot.
-- **Trouble**: crocodiles have taken the cave back. The tanner's grandmother went in for the last of the painted floor and is there still.
+- **Trouble**: crocodiles have moved into the shallows in front of the hole. The first tanner went in to copy the floor in her old age and
+  died there. The cave itself is empty: a nest in it made this the same swim as the dreugh's cave at Shellcutters' Landing.
 - **Ties**: a message for Gul-Tej; meat bought from the False Front; the relic-buyer who wants whole Kothringi bowls lodges here.
 - **Name**: English, from the boatmen of Gul-Tej, for what is seen. The old name without its article, since few of our names may begin
   with one. Like Broken Tusk (Online:Broken Tusk).
@@ -308,7 +309,8 @@ Candidates:
   builders are the Cantemiric Velothi of this shore (`story/lore/topics/lost-peoples.md:122-123`).
 - **Made by**: the Velothi, who roofed their harbour in stone. The slide's long scar is still in the hill behind the town.
 - **Does**: wades in at a door in the fourth arch, swims a short way down the flooded passage and comes up inside a dark boat-hall.
-- **Takes**: the pilot's spell tome of Lesser Swift Swim.
+- **Takes**: the pilot's circlet of black bronze, which gives its wearer more magicka (the held Fortify Magicka effect). It was a tome of
+  Lesser Swift Swim, which every seller of Alteration has (`newworld/sources/magic/magic.json`), so it was no reason to come here.
 - **Under it**: large. The boat-hall, with its own still water and a dry wharf round it. The hulls are half foundered; a few are held up by
   their pitch. Apart from that, the hall of House Cardruhn behind the spider door.
 - **Outline**: nine black arches stepping down into the water, each lower than the last, with one broken tower behind them.
@@ -454,7 +456,7 @@ Candidates:
 | Guxal | one drop hanging from a bough | climbs through rooms of clear gum | bow | place-names 178 |
 | Cutbank Camp | giant trunk with a square bite | climbs a tree's rotten heart | great axe | fauna-hazards 118 |
 | Thornway Watch | iron cage on a drum | opens a beast's gate | mace, fear | gideon 45 |
-| Ovezza | arches going down into a bay | swims a passage to a drowned hall | spell tome | waters 26 |
+| Ovezza | arches going down into a bay | swims a passage to a drowned hall | circlet, magicka | waters 26 |
 | Tselan | stair of flat roofs | walks a street under a street | staff of light | lost-peoples 130 |
 | Armanias | ring of glazed cones | comes up inside a sealed house | gloves, alchemy | material-culture 71 |
 | Boatbuilders' Slip | round hill with a dead tree | boards a ship under a hill | cloak against cold | lost-peoples 46 |
@@ -478,8 +480,35 @@ One place of the sixteen needs magic to be true.
 
 ## Needed outside this folder
 
+- `place_designs.SHAPES` on `main` lacks six shape words of these records: drop, plume, prow, bowl, slope and gate. The outlines themselves
+  are each their own, run with these places put into a copy of the table.
+
 - Nothing of `docs/design/place-record.md`: it reached `main` on 2026-12-24 after the records' first writing, and they were written again
   whole in its form and to its limits. The outlines passed `place_designs check` in a copy of the shared designs with these places put in.
   `discovery` and `place_designs` on `main` still read the old tables, so the lane has to run them again when the tables read the new form.
 - `git restore` is refused by the repository's own shell guard. The checks were run in a throwaway worktree, and the shared files of this
   branch were never changed.
+
+## The reading of the finished records by a second session, 2026-12-24
+
+A new reader, with none of the reasons, read the finished records after `main` was merged again, and failed all sixteen, mostly on small
+contradictions. What was cured is in the records. What changed in an idea:
+
+- **Hide Masts** and Shellcutters' Landing were the same swim to a cave with three nesting beasts. The crocodiles at Hide Masts are now
+  in the shallows before the hole, and the cave is empty.
+- **Snakeskin Hollow, Cutbank Camp, Xal-Jum and Quarry of Faces** each had somebody who had not come back. Only Cutbank Camp and Xal-Jum
+  have one now.
+- **Ovezza's** prize is a circlet, since the tome is sold all over the province.
+- **Boatbuilders' Slip**: the ring of stones is for crews who did not come home. The README gives the open shrine to Meliton and Calyphe.
+- **Shellcutters' Landing**: the thatch is no longer called long, since the README gives the very long thatch to Naxan and Weaverbird.
+  The page of this region gives the thatch that runs into the river to this place, so the form stands.
+- **Armanias**: the lowest hall is ankle-deep, because the held frogs cannot fight in water.
+- **Long Blind**: the trader who lost his mule is counted among the people.
+- **Canebrake Waystation**: the prisoners cut back the shoots that split the tower, so that the trouble belongs to the bamboo.
+- **Guxal** names Tsleeksa, whom Chainbreakers 7 sends home.
+
+What was not taken from the reader, and why:
+
+- Old names in the quests, Gideon's files, the caches and the ties: the brief moves plain mentions by one command from `names.json`.
+- One lore file under two places: the column of lore lines above has no line twice.
+- The portcullis: it is listed as owed, below.
