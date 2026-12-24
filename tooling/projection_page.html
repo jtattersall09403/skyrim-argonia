@@ -62,6 +62,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 #box figcaption{color:#eee;font-size:15px}#box button{align-self:flex-end;font:inherit;padding:6px 14px;background:#222;color:#eee;border:1px solid #666;cursor:pointer}
 @media(max-width:600px){.fig{height:420px}td.b,th.b{display:none}svg text{font-size:11px}}
 #pl-fig{height:clamp(440px,46vw,580px);touch-action:pan-y}#pl-tip{white-space:normal;width:270px}#pl-tip table{font-size:12px;margin-top:4px}#pl-tip td{padding:0 6px 0 0;border:0}#pl-tip td.n{padding:0;width:auto}
+@media(max-width:600px){#pl-tip{width:212px}}
 .pk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pk button,.pbar button{font:inherit;font-size:13px;display:flex;align-items:center;gap:7px;padding:4px 10px;min-height:34px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
 .pk button[aria-pressed=false]{color:var(--mute);text-decoration:line-through}.pk button[aria-pressed=false] svg{opacity:.25}.pk svg{width:24px;height:8px;flex:none}.pk b{font-variant-numeric:tabular-nums}
 .pbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.pbar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -194,7 +195,7 @@ function drawPlaces(){
  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(PL.target)}" y2="${y(PL.target)}" stroke="var(--ink)" stroke-width="1.5"/><text class="lab" x="${m.l+4}" y="${y(PL.target)-5}">target ${PL.target}</text>`;
  const hits=[],ends=[];
  PL.places.forEach((p,i)=>{if(plHide.has(p.id))return;const Q=p.points.filter(q=>T(q.t)>=t0),dim=plHot&&plHot!==p.id;let d='',told='',pen=false,prev=null;
-  for(const q of Q){if(q.pct==null){pen=false;prev=null;continue}const X=x(T(q.t)),Y=y(q.pct);hits.push({p,i,q,X,Y});if(prev&&prev.stated)told+=`M${prev.X.toFixed(1)},${prev.Y.toFixed(1)}L${X.toFixed(1)},${Y.toFixed(1)}`;else d+=(pen?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);if(prev&&prev.stated)d+=`M${X.toFixed(1)},${Y.toFixed(1)}`;pen=true;prev={X,Y,stated:q.stated}}
+  for(const q of Q){if(q.pct==null){pen=false;prev=null;continue}const X=x(T(q.t)),Y=y(q.pct);hits.push({p,i,q,X,Y});if(q.stated){if(prev)told+=`M${prev.X.toFixed(1)},${prev.Y.toFixed(1)}L${X.toFixed(1)},${Y.toFixed(1)}`}else{d+=(pen?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);pen=true}prev={X,Y,stated:q.stated}}
   g+=`<g opacity="${dim?.18:1}">${told?`<path d="${told}" fill="none" stroke="var(--s${i%8})" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>`:''}<path d="${d}" fill="none" ${plStroke(i)} stroke-width="${plHot===p.id?3.5:2}" stroke-linejoin="round"/>${Q.filter(q=>q.stated&&q.pct!=null).map(q=>`<circle cx="${x(T(q.t))}" cy="${y(q.pct)}" r="4" fill="var(--bg)" stroke="var(--s${i%8})" stroke-width="2"/>`).join('')}${prev?`<circle cx="${prev.X}" cy="${prev.Y}" r="4" fill="var(--s${i%8})" stroke="var(--bg)" stroke-width="1.5"/>`:''}</g>`;
   if(prev)ends.push({p,i,X:prev.X,Y:prev.Y,v:prev.Y,dim})});
  ends.sort((a,b)=>a.Y-b.Y);const gap=small?14:16;for(let k=1;k<ends.length;k++)ends[k].v=Math.max(ends[k].v,ends[k-1].v+gap);
@@ -210,7 +211,7 @@ function drawPlaces(){
 }
 function placesText(){
  if(!PL)return;const wt=PL.items.reduce((a,i)=>a+i.weight,0),n=PL.places.filter(p=>p.pct!=null&&p.pct>=PL.target).length;
- $('pl-lede').textContent=`${n} of ${PL.places.length} places are at ${PL.target} or over. As of ${fmtD(T(PL.as_of),1)}, with a new point about every 20 minutes. Point at a line or tap it to see its items; tap a place below the chart to show or hide it. An open ring is an earlier figure from a dated note by the place's agent.`;
+ $('pl-lede').textContent=`${n} of ${PL.places.length} places are at ${PL.target} or over. As of ${fmtD(T(PL.as_of),1)}, with a new point about every 20 minutes. Point at a line or tap it to see its items; tap a place below the chart to show or hide it. An open ring is an earlier figure from a dated note, by the agent's own count: it was not worked out as the lines are, so it is not joined to them.`;
  $('pl-bar').innerHTML=[['All of it',0],['Last 24 hours',24],['Last 6 hours',6]].map(([l,h])=>`<button type="button" data-h="${h}" aria-pressed="${plSpan===h}">${l}</button>`).join('')+'<button type="button" data-all="1">Show every place</button><button type="button" data-all="0">Hide every place</button>';
  $('pl-key').innerHTML=PL.places.map((p,i)=>`<button type="button" data-p="${p.id}" aria-pressed="${!plHide.has(p.id)}"><svg viewBox="0 0 24 8"><path d="M0,4H24" ${plStroke(i)} stroke-width="3"/></svg>${esc(p.name)} <b>${p.pct==null?'not known':p.pct}</b></button>`).join('');
  $('pl-table').innerHTML=`<table><thead><tr><th>Place</th><th>Whole</th>${PL.items.map(i=>`<th>${esc(i.label)}</th>`).join('')}</tr></thead><tbody>${PL.places.map(p=>{const q=p.points[p.points.length-1];return `<tr><td><b>${esc(p.name)}</b></td><td>${plN(p.pct)}</td>${q.items.map((v,k)=>`<td title="${esc(p.why[k])}"${typeof v==='number'?'':' class="q"'}>${plN(v)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
