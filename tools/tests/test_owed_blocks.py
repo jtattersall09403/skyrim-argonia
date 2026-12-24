@@ -99,7 +99,7 @@ def _compiler(rec):
     c = qc.Compiler.__new__(qc.Compiler)
     c.qid, c.rec, c.refused, c.used_refs = rec["id"], rec, [], set()
     c.casts, c.zones, c.rows = {}, {}, {}
-    c.use = lambda ref, where: ref
+    c.sequences, c.use = {}, lambda ref, where: ref
     return c
 
 
@@ -176,3 +176,12 @@ def test_a_person_met_before_the_quest_sends_the_player_is_marked_only_where_it_
 def test_a_line_can_turn_its_speaker_on_the_player():
     c = _compiler({"id": "quest.main.mnxx", "stages": []})
     assert c.results([{"speakerHostile": True}], "topic t") == [{"do": "speaker_hostile"}]
+
+
+def test_a_sequence_stays_open_at_a_next_stage_that_states_the_same_moves():
+    c = _compiler({"id": "quest.main.mnxx", "stages": [{"id": 30, "successors": [{"to": 32, "when": {}}]}]})
+    c.sequences, c.use = {}, lambda ref, where: ref
+    for frm in (30, 32):
+        c.mover({"sequenceStruck": ["a", "b"]}, frm, 40, f"stage {frm}")
+        c.mover({"sequenceWrong": ["a", "b"]}, frm, 35, f"stage {frm}")
+    assert c.sequences == {("a", "b"): {"prerequisite": 30, "sets": 40, "wrong": 35}} and not c.refused

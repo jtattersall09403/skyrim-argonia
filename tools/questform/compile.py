@@ -387,6 +387,10 @@ class Compiler:
             key = "sets" if term == "sequenceStruck" else "wrong"
             if key == "sets" and seq.get("sets") == to and seq.get("wrong") == frm:
                 return      # struck right from the wrong stage: the same sequence, still open there (until its stage)
+            came = [x["to"] for s in self.rec["stages"] if s["id"] == seq.get("prerequisite")
+                    for x in s.get("successors") or []]
+            if key in seq and seq[key] == to and frm in came and frm != seq.get("wrong"):
+                return      # a next stage that asks for the same order (the way told): the sequence is still open there
             if key in seq or seq.get("prerequisite", frm) != frm:
                 self.refuse(term, where, "one sequence of these things, from one stage, to one stage and one wrong stage")
                 return
