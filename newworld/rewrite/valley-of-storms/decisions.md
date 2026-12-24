@@ -37,7 +37,7 @@ No main quest names a place of this region, and none is owed to it. The Chainbre
 | Crooked Causeway | 4: Fenas Ulvarys and two men lodging, Saveri in the stone barn by night, crocodiles in the ditch | All stay. They are the overseer of an Owing and his hired men, which is lawful in 4E 201. Nobody is a slave-catcher. Saveri is a grown man |
 | Tenmal Pits | 3: a locked timber door in the miners' wall, its key in the pit-boss's hut, three delvers beyond it among giant spiders and a brood-mother | All stay, and the form now gives the reason: free miners will not work behind the wall |
 | Tenmal | 3: the wayhouse with a back room of four beds, Beeko-Raj | Both stay |
-| Ranvos Landing | 5: the inn's room, two lodgers, a chest, Gulu-Tasa, a moored barge, Naga to the south | All stay |
+| Ravos Landing | 5: the inn's room, two lodgers, a chest, Gulu-Tasa, a moored barge, Naga to the south | All stay |
 
 ## Ideas
 
@@ -46,14 +46,14 @@ No main quest names a place of this region, and none is owed to it. The Chainbre
 | Place | Form, and where it is met | Main mass | Act | Prize | Under it |
 |---|---|---|---|---|---|
 | Fort Willowmoth | a stockade grown into trees; from afar | a square green dome with a flagpole through it | goes down between roots through a split cellar wall | a shield of the fort's own willow | the Legion's cellars |
-| Thatched Reach (was Weaverbird) | woven reed; from afar, then inside | one long thatch across a river | dives from the plank walk into sunken barges | a barge-master's ring | four barges on the river bed |
-| Surkina | woven reed; from afar | six straw cones on mounds, one twice as tall | climbs a stair round a roof, finds the odd stake, wades to it | a buried box of a planter's gold | none |
+| Thatched Reach (was Weaverbird) | woven reed; from afar, then inside | one long thatch across a river | dives from the plank walk into sunken barges | an axe of the Black Fin's Legion | four barges on the river bed |
+| Surkina | woven reed; from afar | five low straw cones and a straw tower | climbs a stair round a roof, finds the odd stake, wades to it | a buried box of a planter's gold | none |
 | Crooked Causeway (was The Crooked Causeway) | a farm; from afar | three hide domes on a hooked bank, netch over them | wades under a low-hanging netch to kill what waits below her | netch jelly | none |
-| Tenmal Pits | delve; from afar, then inside | a cone of broken blue crystal | crosses a clay burying ground behind a walled-up door | a healing necklace of filled crystal | sprawling crystal halls |
-| Ranvos Landing | shell; from afar | a shell on six tall legs | climbs round a leg into a dead beast and sleeps there | the driver's prod | none |
+| Tenmal Pits | delve; from afar, then inside | a cone of broken blue crystal | crosses a floor of buried stones behind a timber door | a healing necklace of filled crystal | sprawling crystal halls |
+| Ravos Landing (was Ranvos Landing) | shell; from afar | a shell on six tall legs | climbs round a leg into a dead beast and sleeps there | the driver's prod | none |
 | Turtle Gate (was The Smallest Gate) | xanmeer; at the rim, then inside | one small stone gate in flat grass | goes down the outside of a pyramid under the ground | amber turtles | a cavern with a whole pyramid |
 | Tall Sedge (was Sedge-Kal Camp) | woven reed; from afar | a flat-topped block of green | threads cut lanes to a hidden hollow | a cloak of sedge | a small peat hollow |
-| Tenmal | a wall lived on; from afar, then inside | a long black wall with houses along the top | walks beside a painted crowd to the bottom of a well | the painted leader's eyes | painted halls and a well |
+| Tenmal | a wall lived on; from afar, then inside | a long black wall with houses along the top | walks beside a painted crowd into a hill | the painted leader's eyes | painted halls and a well |
 
 Magic: Tenmal Pits alone, with one documented power. The dead at Fort Willowmoth, Turtle Gate and Tenmal only fight, which the README
 does not count.
@@ -64,16 +64,17 @@ does not count.
   stockade from it green, the posts took root and the fort stands inside a square of old trees.
   Lore:Bog Willow (UESP Lore:Flora B): "A large tree found in the swamps of Murkmire, the pleasant-smelling oil it produces protects it
   from rot." Also `topics/fauna-hazards.md:96`, "bog willow", among the province's trees, and Lore:Fort Swampmoth, "a fortress in Black Marsh ... maintained
-  by the Imperial Legion during the time of the Third Empire". One change: the tree stands in a line, as a wall.
+  by the Imperial Legion during the time of the Third Empire". One change: the tree stands in a line, as a wall. That a green willow
+  stake roots where it is driven is true of real willows, which are planted that way to bind river banks.
 - **Who made it, and why here.** Legion carpenters of the Third Empire. They wanted posts that would not rot in a wet bank, and willow
   cut green roots where it is driven. A player sees it at once: the trunks stand shoulder to shoulder on four straight sides, with the
   Legion's iron bands sunk in the bark.
 - **From afar.** A square-shouldered dome of willow with its skirts to the ground, a flagpole out of the top and a corner of grey stone at
   either side. **Inside**, a green-lit yard, a forge, and roots that have come through the barrack walls.
-- **Act.** The roots have split the brick wall at the back of the cellar. The player goes down between them, through a gap as high as a
-  man, into the cells behind.
+- **Act.** The roots have split the brick wall at the back of the cellar. The player goes down between them, through a gap two metres high,
+  into the cells behind.
 - **Under it.** The Legion's cells and a store. When Umbriel's dead overran Stormhold in 4E 48 (`history-timeline.md`, the row 4E 48) the
-  garrison drove some of them into the cells and bricked them in. That some are still there is our extrapolation, which
+  Archwardens' garrison drove some of them into the cells and bricked them in. That some are still there is our extrapolation, which
   `topics/umbriel.md` allows: "undead left in structures along the Black Marsh leg".
 - **Prize.** The Willow Shield, split from one of the living posts for the captain of 4E 48, with Skyrim's Fortify Block. He is among the
   dead behind the wall and still has it on his arm.
@@ -92,15 +93,18 @@ does not count.
   `topics/material-culture.md:26-29`: "settlements **woven from reeds**, on **wooden stilts**, with platforms that ... hover above water
   and marsh". The cause: `fact.shadowfen-contested`, "a fetid mire that the Imperial Legion and Dunmer slavers often fought over", and
   `fact.keshu-black-fin-legion`, "For seasons it intercepted House Dres slave caravans between Morrowind and Stormhold". One change:
-  what the weaving stands over.
-- **Who made it, and why here.** Sedge-Wardens of the Second Era. A barge that came in under the thatch out of the sun was blind, among
+  what the weaving stands over. That some of those caravans came by river is our extrapolation, from the lore's own line that small boats
+  are the most common way to move people and goods here (`topics/material-culture.md`, "The small-draft doctrine").
+- **Who made it, and why here.** Sedge-Wardens of the Second Era, for the Black Fin's Legion. A barge that came in under the thatch out of the sun was blind, among
   stakes, with people above it. The stakes and the barges are still in the water, which is where a player learns it. The thatch is
   woven afresh as it rots, because Argonians build to be replaced. The present wardens go on weaving it because eels lie under a dark roof.
 - **From afar.** A shaggy loaf of thatch as long as a street, on thin posts, with a river going in at one side and out at the other.
   **Inside**, a dark hall with a river for its floor, a plank walk, racks of eels and light only at the two ends.
-- **Act.** The player dives from the plank walk among the stakes and swims into the hulls. The river bed there is six metres down.
+- **Act.** The player dives from the plank walk among the stakes and swims into the hulls. The river bed is
+  five metres down. The dive is extra: nothing that a quest or a service needs is down there.
 - **Under it.** Four Dres barges, one on another, with their irons still ringed to the ribs. Slaughterfish are in the lowest.
-- **Prize.** The barge-master's ring of water breathing (Skyrim's enchantment), on his bones in the last hull.
+- **Prize.** The Shackle Axe, a war axe of the Black Fin's Legion with Skyrim's fear enchantment, still sunk in the rib of the last hull
+  beside a cut chain. (It was a ring of water breathing, which four other regions now have.)
 - **Trouble.** The irons are being taken from the hulls at night. The wardens found a hull stripped, and a line tied to a post that none
   of them had tied.
 - **Outline.** One long uneven hump on many thin legs, taller at one end, level with both banks.
@@ -112,26 +116,29 @@ does not count.
 
 ### Surkina (new idea; woven reed; met from afar)
 
-- **The sentence.** The lore has woven Argonian villages that rise above the water; here, because the rivers flood several feet each
-  season and saltrice wants the lowest ground, the woven houses rise on mounds of earth instead of stilts.
-  `topics/material-culture.md:26-29`, as above: the platforms are "ascending from ground to hover above water and marsh". The cause:
-  `fact.seasonal-floods`, "Rivers in Black Marsh flood several feet each season". One change: what they are raised on.
-- **Who made it, and why here.** The farmers who stayed on a Dunmer planter's fields when he left. They faced the mounds with the fallen
-  stone of his house, which is another people's stone and the third of the four reasons (`fact.pf-border-ruin-housing`). A player reads
-  the cause on the tall cone: boats' mooring rings are set round it above the height of his head, over dry causeway.
-- **From afar.** Five steep straw cones on round stone feet, and a sixth twice as tall with a stair wound round it to a railed top, all of
-  them doubled in the flooded fields. **Inside** the tall one, a hollow straw tower with three rings of sleeping shelves, where the
-  village lives while the water is up.
-- **Act.** The player climbs the stair round the roof, sees from the top the one stake that stands out of its row, wades out to it and
+- **The sentence.** The lore has Argonians who build Flood Homes for the wet season and leave them when it is dry; here, because the rice has
+  to be tended in both seasons, the flood home stands in the middle of the dry village, a straw tower that all of its people share.
+  `fact.pf-red-dream-flood-homes` (`topics/loading-facts.md:801`): "build 'Flood Homes' in the traditional Argonian style. In dry times they retreat to nearby Ayleid and
+  Argonian ruins". The cause: `fact.seasonal-floods`, "Rivers in Black Marsh flood several feet each season". One change: where the flood
+  home stands.
+- **Who made it, and why here.** The farmers who stayed on a Dunmer planter's rice fields when he left, on the flood plain of the river below
+  Stormhold. Saltrice there is ours, from the lore's saltrice round Thorn under the Dres (`fact.thorn-saltrice`) and the Dres foothold at
+  Stormhold (`fact.dres-stormhold-foothold`). Low mounds lift the five family houses clear of the standing water of the fields. The
+  season's flood comes over their sills. Then the families go up into the tower. A player reads it on the straw: one brown water line
+  crosses all six roofs at the height of his chest, and the tower has its mooring rings and its wet-season door just above that line.
+- **From afar.** Five low cones of thatch and among them one three times as tall, with a stair wound round it to a railed top, all doubled in
+  the flooded fields. **Inside** the tall one, a hollow straw tower with rings of sleeping shelves, one for each family.
+- **Act.** The player climbs the stair round the tower, sees from the top the one stake that stands out of its row, wades out to it and
   opens the box sunk at its foot.
+- **Stone.** The feet of the houses are fallen blocks of the planter's house, another people's stone (`fact.pf-border-ruin-housing`).
 - **Prize.** Neetra's box: gold and garnets that she dug up where the planter's house stood.
 - **Trouble.** Neetra is away on an Owing that has grown from ninety days to two hundred and seventy (`topics/labour-and-bondage.md:277`).
   She sank the box before the men came for her, and her mother drove the stake. The next flood will take the stake.
 - **Outline.** Five small cones and one great one with a stepped edge.
 - **Name.** Surkina, from the map.
 - **Candidates.** (a) Terraced paddies on a hill. The ground is a flood plain. (b) One round straw hall with the whole village inside. It
-  is near the great domes of other regions. (c) Cones on flood mounds with a boat landing in the air. Chosen: the flood shaped all of it,
-  and the lookout is of use.
+  is near the great domes of other regions. (c) A dry village round its own flood home. Chosen: the flood shaped all of it, and the
+  lookout is of use.
 
 ### Crooked Causeway, `farm-m1-m64` (mended; a plain good place; met from afar)
 
@@ -152,40 +159,43 @@ does not count.
 
 ### Tenmal Pits, `mine-5-m64` (mended; delve; seen from afar, met inside)
 
-- **The sentence.** The lore has Hollow Crystals, in which the warden of Stormhold's prison stored the prison's corruption; here, because
-  they could not stay under the city, they were carried out to the hills and buried in the old workings.
-  `fact.hollow-crystals`: "Warden Varus kept the prison's corruption at bay by storing it in Hollow Crystals". Also
-  `regions/shadowfen.md:38-42` and `topics/fauna-hazards.md`, "Minerals". One change: where the hollow stones are.
-- **Who made it, and why here.** Priests of a nearly forgotten religion cut the inner chamber, Varus's prisoners the galleries, and free
-  miners the spoil heap. The seam runs from Stormhold into these hills. The miners tell it, and the prison's stamp is on the old carts.
+- **The sentence.** The lore has Stormhold Crystals, dug by prisoners in the tunnels under the city; here, because the diggers followed the
+  seam out of the city, they are dug from the hills and the waste of two centuries covers the slope.
+  `fact.stormhold-crystals`: "Tunnels beneath Stormhold hold Stormhold Crystals, made by the priests of a nearly forgotten religion and
+  found throughout Shadowfen". `fact.stormhold-tunnel-rats`: Varus "made prisoners called Tunnel Rats dig the haunted tunnels". One
+  change: where they are dug. A sound crystal is still rare, as the lore says, and the slope is the broken stone thrown away for each one.
+- **Who made it, and why here.** The priests cut the inner hall. Varus's prisoners broke into it in 3E 427 along the seam. Free miners have
+  thrown out the waste since. The stamp of the prison is on the old carts, and the miners tell the rest.
 - **From afar.** A steep cone of broken blue crystal, violet where it is thin, scooped at the top, with three huts on stilts standing out of
-  it. **Inside**, halls of standing blades that catch the player's own torch.
-- **Act.** The player goes through the timber door in the miners' wall and crosses the burying ground, thousands of black stones packed in
-  wet clay, to the hall that the priests cut.
-- **Magic.** One documented power: hollow stones store corruption. Nobody hears anything from them. What it has done is in what happened:
-  two crews who slept beside them turned on each other, as Varus's prisoners "went mad from the evil there"
-  (`fact.stormhold-tunnel-rats`). The wall was built after that. Beyond it are giant spiders and their brood-mother, at their held size.
+  it. **Inside**, a seam of standing blades that catch the player's own torch.
+- **Act.** The player goes through the timber door in the miners' wall and crosses a worked-out gallery floored with buried stones, to the
+  hall that the priests cut.
+- **Magic.** One documented power: Hollow Crystals store corruption (`fact.hollow-crystals`). The free miners strike some in the seam. They
+  pack each one in wet clay on the floor of the old gallery, since two crews who slept beside a heap of them turned on each other, as Varus's
+  prisoners "went mad from the evil there". Nothing speaks. After the second killing the miners walled the gallery off.
+- **Beyond the wall.** Giant spiders and their brood-mother, at their held size.
 - **Prize.** A necklace of filled Stormhold Crystal from the priests' throne. Filled crystals carry healing in the lore, and the effect is
   Skyrim's Fortify Healing Rate.
 - **Trouble.** Free miners will not work behind the wall, so the pit-boss has bought the Owings of three delvers and put them there.
 - **Cut.** The voices, the wax, the wraith and the Listener.
 - **Name.** Tenmal Pits: the pits of Tenmal, whose name is on the map. The village's people gave it, in English.
 
-### Ranvos Landing, `outpost-2-m68` (mended; bone and shell; met from afar)
+### Ravos Landing, `outpost-2-m68` (was Ranvos Landing; mended; bone and shell; met from afar)
 
 - **The sentence.** The lore has a compartment for passengers carved out of a silt strider's shell; here, because of the Red Year, one
   walked south with refugees and died standing in this river.
   `docs/research/places-of-wonder.md:343`, "a compartment carved out from the creature's shell"; UESP Lore:Silt Strider: they "grow to at
   least twenty feet tall, and commonly grow much taller". One change: its use after its death.
-- **Who made it, and why here.** Ranvos and eleven passengers, in 4E 5. It is where she stopped, and the shell was the only roof they had.
+- **Who made it, and why here.** Ravos and eleven passengers, in 4E 5. It is where she stopped, and the shell was the only roof they had.
   The driver's seat, the hooks and the cut edge of the shell are all still there to see.
 - **Act.** The player climbs the stair round the foreleg into the shell and sleeps in the hollow of the tail.
-- **Prize.** Ranvos's prod, the curved spike with which a driver touches a strider's nerves (UESP: "a curved vedran-prod"), a dagger with
+- **Prize.** Ravos's prod, the curved spike with which a driver touches a strider's nerves (UESP: "a curved vedran-prod"), a dagger with
   Skyrim's lowest shock enchantment.
-- **Trouble.** Two men have taken the back room and ask every traveller about runaways.
+- **Trouble.** One leg has split at the joint where the flood drives timber against it. It is lashed with the barge's chain, and the shell has
+  begun to lean. The two lodgers are the Chainbreakers' matter and stand in the people note.
 - **Cut.** The nerve that still answers, the call and the cooking.
-- **Name.** Ranvos is the driver, a Dunmer man. Landing is what is done there. Given by the ferry family. Like Camp Silken Snare and Captain
-  Bones' Ship, a place told by its owner.
+- **Name.** Ravos is the driver. It is a man's name on UESP's list Lore:Dunmer Names, and one letter from the old one, which is on no list.
+  Landing is what is done there. The ferry family gave it. Like Captain Bones' Ship, a place told by its owner.
 
 ### Turtle Gate, `outpost-m1-m61` (mended; xanmeer; met at the rim, then inside)
 
@@ -198,11 +208,11 @@ does not count.
 - **At the rim.** A squat stone gate with a worn stone turtle on it, alone in flat grass, with smoke beside it and cold air coming up between
   its posts. **Inside**, a pyramid standing whole in a cavern, going down terrace under terrace into the dark.
 - **Act.** The player goes down the outside of a building under the ground, from its top step to its front gate.
-- **Under it.** At the foot is the great gate, with the same turtle over it as large as a house. The turtle is a totem that sees "both the
-  very old and the very new" (UESP Lore:Turtle, `fact.bright-throat-turtle`).
-- **Prize.** Amber turtles from the offering shelves at the great gate. "Turtles carved out of amber by pre-Duskfall Argonians fetch a high
+- **Under it.** At the foot is the great gate, with the same turtle over it as large as a house. That the turtle was a totem here too is
+  ours, from the Bright-Throats of Murkmire (`fact.bright-throat-turtle`) and from the carved turtles of all pre-Duskfall Argonians.
+- **Prize.** Amber turtles from the offering shelves at the great gate, past the old priests' skeletons, which only fight. "Turtles carved out of amber by pre-Duskfall Argonians fetch a high
   price from collectors" (UESP Lore:Turtle).
-- **Trouble.** One of the diggers went below the fourth terrace nine days ago. Her lamp can still be seen on the sixth.
+- **Trouble.** One of the diggers went below the fourth terrace nine days ago. Her rope is still tied there and goes on down.
 - **Cut.** The laughing and the smile.
 - **Name.** The four who live there, in English, for the stone turtle on the gate. Like Teeth of Sithis, a ruin told by what is carved there.
 
@@ -210,34 +220,48 @@ does not count.
 
 - **The sentence.** The lore has Argonians who build to be replaced; here, because the sedge is cut every season, the cutters' camp is itself
   part of the standing crop.
-  `topics/material-culture.md:17`: "modern Argonians build to be replaced, deliberately". One change: what it is built of. Papyrus is a real sedge that
+  `topics/material-culture.md:15`: "modern Argonians build to be replaced, deliberately". One change: what it is built of. Papyrus is a real sedge that
   stands five metres high, so nothing is made larger than it grows.
 - **Who made it, and why here.** The cutters, with their sickles. The bed is here and is cut from spring to the first flood. Rooms and walls
   are the part not cut yet. The stubble on the floor of every lane is where a player reads it.
 - **From afar.** A flat-topped green block standing out of the marsh with square notches in its edge.
 - **Act.** The player threads the lanes to a dead end that is only bundled sedge leaned across a gap, and goes through to the peat hollow
   behind.
-- **Under it.** A dry hollow in the peat with the cutters' lost barge in it.
+- **Under it.** A hollow in the peat at the head of the cutters' old drain. The drain is a ditch as wide as a barge, and a curtain of
+  hung sedge hides its mouth from the marsh. The cutters' lost barge floats at the end of it, beside a dry ledge.
 - **Prize.** The Sedge Cloak, with Skyrim's Fortify Sneak. Runaways wore such cloaks when riders searched the beds.
-- **Trouble.** The barge has been missing for a week. It lies in the hollow, loaded with a smuggler's goods. The lanes are one fixed cut.
+- **Trouble.** The barge has been missing for a week. Smugglers poled it up the drain. It lies in the hollow with their goods. The lanes are one fixed cut.
 - **Cut.** The girl, the game, the dolls and the walls that change.
 - **Name.** The mat-makers of Stormhold, in English, for the crop. Like Rockgrove and Percolating Mire, a place told by what is there.
 
 ### Tenmal (mended; a form that was found; met from afar, then inside)
 
-- **The sentence.** The lore has Ten-Maur-Wolk, called Tenmar Wall, which Dunmer dissidents raised after they fled south; here, because they
-  had no other book of it, they painted their flight on the inside of the wall.
-  `fact.ten-maur-wolk-origin` and `regions/shadowfen.md:72`: "built by Boethiah/Vaermina-worshipping Dunmer dissidents after 1E 700".
-  One change: what is on its inner face.
-- **Who made it, and why here.** The dissidents built the wall and painted it. Pit workers put mud houses on top because it stands above the
-  floods. The painting tells its own story, and the painters put themselves at the end of it with brushes in their belts.
+- **The sentence.** The lore has Ten-Maur-Wolk, a temple that Dunmer dissidents built after they fled south; here, because the flight was what
+  they had to thank their princes for, they painted it on the inside of the temple's long front.
+  `fact.ten-maur-wolk-origin`: "Dunmer dissidents fled south after the Tribunal's rise in 1E 700 and built it as a temple to Boethiah and
+  Vaermina". Also `regions/shadowfen.md:72`. One change: what is on its inner face.
+- **Why it is a wall.** The front is what stands clear of the hill. The Empire's map-makers called the ruin Tenmar Wall
+  (`fact.tenmar-wall-renamed`), and a player who sees it knows why.
+- **Who made it, and why here.** The dissidents built it where their walk ended, against a hill by the river. Pit workers put mud houses on
+  top because it stands above the floods. The painting tells its own story, and the painters put themselves at the end of it with brushes
+  in their belts.
 - **From afar.** A high black wall across the whole view with a row of round-shouldered mud houses along the top and one end lost in a hill.
   **Inside**, a passage where a painted crowd, as large as life, walks beside the player.
-- **Act.** He walks with them the length of the wall and into the hill, and dives into the well where they arrive. The dive is optional and
-  eight metres deep.
-- **Under it.** The halls, the well and a painted meadow on its floor.
+- **Act.** He walks with them the length of the wall and into the hill, and stands on the rim of the well where they arrive.
+- **Under it.** The halls, the well and a painted meadow on its floor, for a player who can swim down to it. The dive is extra. The dead in
+  the halls are the temple's own skeletons, which only fight.
 - **Prize.** The leader's eyes, two flawless amethysts, if the player will cut them out.
 - **Trouble.** Faces are being cut from the plaster and sold in Stormhold. The old man who paints the village's door has begun to paint them
   back.
-- **Cut.** The child and his friend, the ghosts who guard the paint by touch, and Beeko-Raj asking for company.
+- **Cut.** The child and his friend, the painters' ghosts, and Beeko-Raj asking for company.
 - **Name.** Tenmal, from the map.
+
+## The first reading of the ideas
+
+A fresh reader opened every citation. Five passed. Four failed and were cured: Surkina (its mounds did not do their work, and its lore line was
+Thatched Reach's), Tenmal Pits (the sentence left out the hill of crystal, and the burying had no maker), Ranvos Landing (a trouble that fits
+any inn, and a name on no list) and Tenmal (the lore's building is a temple). Two decisions stand beside its report:
+
+- **Vandrel** is on no list of Dunmer names either. It is a family's name in two faction lines and not the name of a place, so it stays. The
+  lane that owns those lines can change it by one command.
+- **Water breathing** as a prize is in four other regions' ideas, so Thatched Reach gives it up.
