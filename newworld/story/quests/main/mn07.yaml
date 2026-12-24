@@ -57,8 +57,7 @@ foundation: 'Built from main-plot.md §5 quest 7. Kept: the wreck off Ysan''s je
   stage 0 on Nesh-Deeka''s opening line, as MN06 has; the boatman of Thorn''s quay (the place record''s Dunmer boatman) made
   the one who tells the last stretch, with a forefather lost on the ship as his reason to care; a diver of Ysan (the place
   record''s salvagers) who has been to the hull and pays the share that Ysan''s boatmen offer in the wreck''s record. The hull is
-  built from our own kit, the crew are bare bones and one yard of the ship shows above the water (the lead for the owner,
-  2026-12-23).'
+  Skyrim''s Katariah, laid over with her masts slanting out of the water (the owner, 2026-12-24); the crew are bare bones.'
 recordSources:
   places:
   - shipwreck-33-m67
@@ -796,8 +795,8 @@ stages:
   place: shipwreck-33-m67
   journal: text.journal.mn07.40
   journalText: "I have come to the stone jetty at Ysan. Across the water to the east is a low green island. The Pale Harvest lies on the bottom off its far shore, where her three masts lean up out of the sea. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked."
-  directions: 'From far off: one cross-yard stands out of the water with gulls on it. Under water the ship is a round-bellied hull,
-    upright and tilted on grey silt, on the seaward side of the low island.'
+  directions: 'From far off: three leaning masts stand out of the water with gulls round them. Under water the ship is a round-bellied hull,
+    laid over on her side on grey silt, on the seaward side of the low island.'
   objectives:
   - id: box
     text: text.objective.mn07.box
