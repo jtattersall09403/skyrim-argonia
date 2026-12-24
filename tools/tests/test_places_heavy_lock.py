@@ -1379,7 +1379,7 @@ def test_a_brief_job_never_waits_for_cores_and_a_fallen_job_is_owed_no_margin(tm
         (d / "running" / f"1-{i}-1{i}").write_text(json.dumps({"kind": f"x{i}", "pid": 10 + i, "cwd": "/w", "est": HL.GB, "t0": 0}))
     row = lambda k: {"kind": k, "pid": 5, "cwd": "/w"}   # noqa: E731
     assert HL.cpu_turn(d, row("faults add"), [], 0, "1") == (True, "")
-    assert not HL.cpu_turn(d, row("long"), [], 0, "1")[0] and not HL.cpu_turn(d, row("never seen"), [], 0, "1")[0]
+    assert not HL.cpu_turn(d, row("long"), [], 0, "1")[0] and HL.cpu_turn(d, row("never seen"), [], 0, "1")[0]
     shot = {"kind": "shot", "pid": 7, "est": 5.5 * HL.MARGIN * HL.GB, "held_peak": 5.5 * HL.GB, "t0": 0}
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.9 * HL.GB)
     swap = {7: 1.0}
@@ -1490,6 +1490,7 @@ def test_a_light_job_passes_at_once_whatever_the_machine_holds(tmp_path, monkeyp
     assert not runs("places extract ysan") and HL.cpu_turn(d, row("places extract ysan"), [], 0, "1")[0]   # brief: memory alone
     assert not HL.brief(d, "places draft ysan")                            # one place's run was long
     assert not HL.brief(d, "script a y.py")                                # a script says nothing of another
+    assert HL.brief(d, "script b x.py --more")                             # and its own runs by name, wherever it ran
 
 
 def test_a_running_job_is_charged_the_cores_it_uses_never_its_kinds_guess(tmp_path, monkeypatch):
@@ -1582,3 +1583,21 @@ def test_each_admission_leaves_its_wait(tmp_path, monkeypatch):
     HL.note_wait(tmp_path, "b", 0.0, "")
     rows = [json.loads(x) for x in (tmp_path / "waits.jsonl").read_text().splitlines()]
     assert rows[-1]["kind"] == "b" and len(rows) < 50000
+
+
+def test_a_lane_check_and_a_job_of_no_measure_wait_for_memory_alone(tmp_path, monkeypatch):
+    """2026-12-24 10:29: `places lanecheck farm-m6-m64`, never run for that place, waited 372 s for cores: Tsonac's of 244
+    core-seconds foretold it. A landing waits on every lane check, and a wait measures nothing."""
+    HL, d = _first(tmp_path, monkeypatch)
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "stopped", lambda pid: False)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    _held(d, 5)
+    HL.record(d, "places lanecheck tsonac", HL.GB, cores=1.0, run_s=244.0)
+    HL.record(d, "script a long.py gideon", HL.GB, cores=1.0, run_s=900.0)
+    turn = lambda k: HL.cpu_turn(d, {"kind": k, "pid": 5, "cwd": "/w"}, [], 0, "1")[0]   # noqa: E731
+    assert turn("places lanecheck farm-m6-m64") and turn("places lanecheck tsonac")
+    assert turn("script b new.py")                                         # no run of it anywhere: charged as it runs
+    assert not turn("script b long.py thorn")                              # its runs elsewhere were long
+    monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "1.2")
+    assert not HL._fits(d, "places lanecheck tsonac")[0] and not HL._fits(d, "script b new.py")[0]

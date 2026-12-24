@@ -22,8 +22,9 @@ process tree used of them over the last CPU_WINDOW_S (cpu_now: a job that sits w
 core), its kind's measure (its runs' processor seconds over their wall seconds) until it has run that long; a job
 starts when its kind's cores fit beside them within the machine's. Never the load or the runnable tasks of the moment:
 those count disk waits and passing work, and a gate on them held every job for an hour (2026-12-15). A job that has
-waited CPU_WAIT_S starts as soon as any core is unspoken for, so a big one is never passed for ever. Four start at
-once: what the play machine waits on and the first lanes' jobs (class 0), a step of a running holder, a look
+waited CPU_WAIT_S starts as soon as any core is unspoken for, so a big one is never passed for ever. Six wait for no
+core: a lane check (a landing waits on it), a job nothing measured says anything of (memory admits it, and it is
+charged what it uses as it runs), what the play machine waits on and the first lanes' jobs (class 0), a step of a running holder, a look
 daemon (an agent waits on its every answer), which is charged the cores of a draw while it draws (drawing), and a
 brief job (a measured core-minute at most). A light one (brief, and 0.5 GB at most: `light`) waits for memory neither:
 the admission is for jobs over half a gigabyte. Every admission's wait and its reason is a row of waits.jsonl.
@@ -997,11 +998,19 @@ def _step(kind: str, places: set[str]) -> tuple:
     return ("place" if w[0] == "place" else "places", w[1].replace("-", "_"), more)
 
 
+def _script(kind: str) -> str:
+    """The name of the script a kind runs (`script kits shot.py Bath`: shot.py), or ''."""
+    return next((w for w in kind.split()[:3] if w.endswith((".py", ".sh"))), "")
+
+
 def _measured_like(raw: dict, kind: str) -> list[str]:
-    """The kinds whose runs say what this one takes: itself once measured, else every measured run of its place step (of
-    the verb whole where its second word was never seen: a place not yet drafted, a new sub-command)."""
+    """The kinds whose runs say what this one takes: itself once measured; a script, every run of a script of its name,
+    whatever lane ran it and on what; a place step, every measured run of it (of the verb whole where its second word
+    was never seen: a place not yet drafted, a new sub-command). None: nothing measured says anything of it."""
     if _core_s(raw, kind):
         return [kind]
+    if name := _script(kind):
+        return [k for k in raw.get("_cpu") or {} if _script(k) == name and _core_s(raw, k)]
     places = known_places()
     step = _step(kind, places)
     if not step:
@@ -1011,8 +1020,8 @@ def _measured_like(raw: dict, kind: str) -> list[str]:
 
 
 def brief(d: Path, kind: str, raw: dict | None = None) -> bool:
-    """Whether every measured run of the kind took at most BRIEF_CORE_S of processor; a place step never measured for
-    this place, whether every run of the step for the others did."""
+    """Whether every measured run of the kind took at most BRIEF_CORE_S of processor; for a kind never measured, whether
+    every run that says what it takes did (_measured_like)."""
     raw = estimates(d) if raw is None else raw
     like = _measured_like(raw, kind)
     return bool(like) and all(max(_core_s(raw, k)) <= BRIEF_CORE_S for k in like)
@@ -1053,10 +1062,11 @@ def share_call(pid: int, unit: str, weight: int | None = None) -> list[str]:
 
 def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[bool, str]:
     """Whether the processors have room for this waiter now (cpu_fits); always for class 0, a first lane's job, a step
-    of a running holder, a look daemon and a brief job."""
+    of a running holder, a look daemon, a lane check, a brief job and one nothing measured says anything of."""
     cls = cls or next((f.name[0] for f, e in q if e.get("pid") == me.get("pid")), "1")
     if cls == "0" or is_first(me) or long_lived(me["kind"]) or holds_children(me) or holder_of(d, me) \
-            or brief(d, me["kind"]):
+            or me["kind"].split()[1:2] == ["lanecheck"] or brief(d, me["kind"]) \
+            or not ((estimates(d).get("_cpu") or {}).get(me["kind"]) or _measured_like(estimates(d), me["kind"])):
         return True, ""
     ok, why = cpu_fits(d, me["kind"], waited)
     if ok and waited < CPU_WAIT_S and (o := shorter(d, me, q)):
