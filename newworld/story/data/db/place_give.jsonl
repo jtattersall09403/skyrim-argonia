@@ -38,7 +38,6 @@
 {"place_id":"agia-nero","seq":3,"give_kind_id":"combat-boss","detail":"the skeleton of the captain who drowned with the watch, at the door of the lowest floor","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"agia-nero","seq":4,"give_kind_id":"boss-chest","detail":"the garrison's strongbox in the captain's room, with Legion steel and silver","count":1}
 {"place_id":"agia-nero","seq":5,"give_kind_id":"treasure","detail":"officers' silver in the old kitchen, two floors down","count":1}
-{"place_id":"agia-nero","seq":6,"give_kind_id":"free-bed","detail":"a made bed in the last garrison's barracks","count":1}
 {"place_id":"amalaja","seq":0,"give_kind_id":"unique-item","detail":"the Drake-Tooth Ring, which gives its wearer more health, on the ledge above the pool","count":1}
 {"place_id":"amalaja","seq":1,"give_kind_id":"combat-creature","detail":"the sea-drake in the pool","count":1,"reward_kind_id":"unique-item","setting":"interior"}
 {"place_id":"amalaja","seq":2,"give_kind_id":"trader-innkeeper","detail":"the cook in the cook-house above the pool, who sells smoked fish, rice cakes, palm wine and drake teeth","count":1}
@@ -353,8 +352,7 @@
 {"place_id":"fort-swiftmoth","seq":2,"give_kind_id":"combat-boss","detail":"the pirates' captain, who carries the key of the strongroom","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"fort-swiftmoth","seq":3,"give_kind_id":"boss-chest","detail":"stolen plate and silver in the strongroom off the lower hall, behind an Expert lock","count":1}
 {"place_id":"fort-swiftmoth","seq":4,"give_kind_id":"combat-creature","detail":"mud-crocodiles in the ditch and the drain","count":4,"reward_kind_id":"unique-item"}
-{"place_id":"fort-swiftmoth","seq":5,"give_kind_id":"free-bed","detail":"a straw mat among the travellers under the sails","count":1}
-{"place_id":"fort-swiftmoth","seq":6,"give_kind_id":"harvest-common","detail":"reeds and marsh herbs along the ditch","count":3}
+{"place_id":"fort-swiftmoth","seq":5,"give_kind_id":"harvest-common","detail":"reeds and marsh herbs along the ditch","count":3}
 {"place_id":"fort-thornmoth","seq":0,"give_kind_id":"trader-blacksmith","detail":"the Dunmer quartermaster, selling iron and steel arms and Imperial-pattern armour left from the Legion","count":1}
 {"place_id":"fort-thornmoth","seq":1,"give_kind_id":"grindstone","detail":"in the yard","count":1}
 {"place_id":"fort-thornmoth","seq":2,"give_kind_id":"armour-workbench","detail":"in the yard","count":1}
@@ -875,7 +873,7 @@
 {"place_id":"lujei-ferry","seq":5,"give_kind_id":"fishing","detail":"fishing from the plank landing","count":1}
 {"place_id":"lujei-ferry","seq":6,"give_kind_id":"treasure","detail":"the broken blade, on the bed of the western shallows, for which the family give silver","count":1}
 {"place_id":"luntoc","seq":0,"give_kind_id":"treasure","detail":"a stoppered horn of old trodh oil, a poison for a blade, stronger than what the family sells, on the ledge of the cistern","count":1}
-{"place_id":"luntoc","seq":1,"give_kind_id":"combat-creature","detail":"giant mudcrabs between the heaps of fish bones in the cistern","count":3,"reward_kind_id":"boss-chest","setting":"interior"}
+{"place_id":"luntoc","seq":1,"give_kind_id":"combat-creature","detail":"giant mudcrabs between the heaps of fish bones in the cistern","count":3,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"luntoc","seq":2,"give_kind_id":"boss-chest","detail":"the grandfather's box behind the last heap of bones, with orcish arms and pearls","count":1}
 {"place_id":"luntoc","seq":3,"give_kind_id":"trader-apothecary","detail":"the mother, who sells trodh oil and other poisons, dried herbs and fish scales","count":1}
 {"place_id":"luntoc","seq":4,"give_kind_id":"cooking-pot","detail":"a cooking pot over the perch fire","count":1}
@@ -1224,8 +1222,8 @@
 {"place_id":"outpost-m15-m73","seq":2,"give_kind_id":"tanning-rack","detail":"a tanning rack between the two huts","count":1}
 {"place_id":"outpost-m15-m73","seq":3,"give_kind_id":"cooking-pot","detail":"a cooking pot beside the smoke-house","count":1}
 {"place_id":"outpost-m15-m73","seq":4,"give_kind_id":"free-bed","detail":"a guest's bed in the larger hut","count":1}
-{"place_id":"outpost-m16-m68","seq":0,"give_kind_id":"treasure","detail":"three bottles of deep sap, draughts that heal for a long while, from the last hollow under the lake","count":1}
-{"place_id":"outpost-m16-m68","seq":1,"give_kind_id":"combat-boss","detail":"the rootworm that lies across the tunnel under the lake","count":1,"reward_kind_id":"gold-hoard","setting":"interior"}
+{"place_id":"outpost-m16-m68","seq":0,"give_kind_id":"unique-item","detail":"three bottles of deep sap, draughts that heal for a long while, from the last hollow under the lake","count":1}
+{"place_id":"outpost-m16-m68","seq":1,"give_kind_id":"combat-boss","detail":"the rootworm that lies across the tunnel under the lake","count":1,"reward_kind_id":"unique-item","setting":"interior"}
 {"place_id":"outpost-m16-m68","seq":2,"give_kind_id":"gold-hoard","detail":"the packs of three travellers whom the rootworm had swallowed, with gold and gems, on the floor behind it","count":1}
 {"place_id":"outpost-m16-m68","seq":3,"give_kind_id":"alchemy-lab","detail":"a table of root and bone in the lowest room, beside a bowl of sap","count":1}
 {"place_id":"outpost-m16-m68","seq":4,"give_kind_id":"trader-apothecary","detail":"one of the two sisters, who sells amber salve, potions that cure disease and poison, lake herbs and glass bottles","count":1}
@@ -1749,8 +1747,7 @@
 {"place_id":"tribal-camp-m9-m70","seq":0,"give_kind_id":"unique-item","detail":"the Champion's Claws, a pair of jade claws that now and then leave a foe unable to move, on the champion's hands","count":1}
 {"place_id":"tribal-camp-m9-m70","seq":1,"give_kind_id":"combat-boss","detail":"the champion of the band, on the sand of the pit","count":1,"reward_kind_id":"unique-item"}
 {"place_id":"tribal-camp-m9-m70","seq":2,"give_kind_id":"combat-foes","detail":"Naga of the band round the pit","count":6,"reward_kind_id":"boss-chest"}
-{"place_id":"tribal-camp-m9-m70","seq":3,"give_kind_id":"boss-chest","detail":"the band's winnings in a chest under the drum, with Imperial steel and rings","count":1}
-{"place_id":"tribal-camp-m9-m70","seq":4,"give_kind_id":"treasure","detail":"offerings of jade in the painted hall under the north steps","count":1}
+{"place_id":"tribal-camp-m9-m70","seq":3,"give_kind_id":"boss-chest","detail":"the band's winnings in a chest under the drum, with Imperial steel, rings and jade from the painted hall","count":1}
 {"place_id":"truowa","seq":0,"give_kind_id":"boat-stop","detail":"the lake ferry at the deep-water quay","count":1}
 {"place_id":"truowa","seq":1,"give_kind_id":"trader-general","detail":"a quay merchant: tin, salt and tools coming up from Lilmoth, iron arrows and hunting bows, lockpicks, feathers and sap from the lake","count":1}
 {"place_id":"truowa","seq":2,"give_kind_id":"trader-blacksmith","detail":"the harbour smith: iron and steel weapons, hide and scaled armour, ingots and tools","count":1}

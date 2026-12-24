@@ -32,7 +32,7 @@ Quarried stone, chalk and lime, hides and books come from Chixathe Mesa. They go
 
 In 4E 201 it is a thin, mixed country: Stone-Sleeper hamlets and quarries to the north and east, Warden fort at Chalkmoth, Root-Folk and Sedge-Warden outposts, an Agaceph hamlet in the south and Sarpa on the western edge. <!-- region_note:chixathe-mesa/present -->
 
-Law here, place by place: 9 under native law, 6 under no law and 1 under foreign law. <!-- place_law:region=chixathe-mesa -->
+Law here, place by place: 10 under native law, 5 under no law and 1 under foreign law. <!-- place_law:region=chixathe-mesa -->
 
 ## Its places
 
@@ -174,6 +174,23 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Noota Nara, 220 m away across the marsh on foot. Roads run from it to Fort Chalkmoth (track, 330 m west), Kaochalit (track, 510 m north), Cypress Edge (track, 810 m east), Joxhi (track, 1.0 km south-east), Daystone Cut (track, 1.2 km north-east) and Inoja (track, 1.5 km south-east). <!-- travel_approach:mine-20-m70; road_node:place=mine-20-m70 -->
 
 
+### Undercut Hill
+
+A quarry, about 70 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by the Stone-Sleepers of Oxayo; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-16-m69 -->
+
+One leg has cracked. The cousin went down to the old hall for timber to prop it. Giant spiders have come up from the caves. He hangs in their web, alive. The foreman will show strangers the ramp. <!-- place_note:mine-16-m69/present --> A foreman, his two brothers and a cousin of nineteen, who all sleep at Oxayo. Each puts a chip on a cairn on the way in and asks that if the hill falls it will fall on an empty quarry. <!-- place_note:mine-16-m69/people --> Oxayo's people never gave up stone. They began underground three hundred years ago. Later crews opened the hill to the air and went on cutting beneath it. <!-- place_note:mine-16-m69/history -->
+
+It is a wooded hill like those round it until the road bends. Then there is daylight under it. The ground beneath is cut in broad steps with an ox track down the middle. A smelter and a shelter stand against the fattest leg. Water drips from the edge of the slab. Echoes come back from overhead. <!-- place_note:mine-16-m69/look --> A ramp goes down to the first quarry, a hall as wide as the hill. The old crews left thick round pillars under the roof. Web hangs between them. Timber is stacked at the near end. A gallery at the far end runs into the caves under the mesa. <!-- place_note:mine-16-m69/under --> Blocks go by ox to the river and on by raft to Tsonac. <!-- place_note:mine-16-m69/economy -->
+
+Built custom from the kits Imperial Workings with its open quarry and Xanmeer stone with its quarry set. <!-- place_design:mine-16-m69 -->
+
+It promises the player: Unique item: the crew's own maul, whose blows take an enemy's stamina, where the cousin dropped it at the seventh pillar; Dangerous wildlife: giant spiders in the old hall (x5), inside; Boss fight: a giant spider at the head of the seventh pillar, inside; Boss chest: the first crews' strongbox at the head of the old hall; Lesser treasure: the packs of travellers who came up from the caves and were caught in the web; Ore or mineral vein: iron and quarried stone in the open cut; Smelter: a smelter against the fattest leg. <!-- place_give:mine-16-m69/0; place_give:mine-16-m69/1; place_give:mine-16-m69/2; place_give:mine-16-m69/3; place_give:mine-16-m69/4; place_give:mine-16-m69/5; place_give:mine-16-m69/6 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. Giant spiders below, one of them as large as an ox. <!-- place_note:mine-16-m69/dangers --> <!-- place_law:mine-16-m69; place_danger:mine-16-m69 -->
+
+The nearest stop is the boat stop at Noota Nara, 500 m away across the marsh on foot. No road reaches it. <!-- travel_approach:mine-16-m69; road_node:place=mine-16-m69 -->
+
+
 ### Balormaak
 
 A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by the Velothi dead, and House Cardruhn's hired men by night; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:balormaak -->
@@ -206,23 +223,6 @@ It promises the player: Dangerous wildlife: hackwings on the ledges and the sill
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses deadly ground; its loot is of the lethal band. Hackwings strike, fly off and come back. The serpent is above. The ledge has no rail. <!-- place_note:cave-11-m71/dangers --> <!-- place_law:cave-11-m71; place_danger:cave-11-m71 -->
 
 The nearest stop is the rootworm stop at Aroxhu, 910 m away across the marsh on foot. No road reaches it. <!-- travel_approach:cave-11-m71; road_node:place=cave-11-m71 -->
-
-
-### Undercut Hill
-
-A quarry, about 70 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by the Stone-Sleepers of Oxayo; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-16-m69 -->
-
-One leg has cracked. The cousin went down to the old hall for timber to prop it. Giant spiders have come up from the caves. He hangs in their web, alive. The foreman will show strangers the ramp. <!-- place_note:mine-16-m69/present --> A foreman, his two brothers and a cousin of nineteen, who all sleep at Oxayo. Each puts a chip on a cairn on the way in and asks that if the hill falls it will fall on an empty quarry. <!-- place_note:mine-16-m69/people --> Oxayo's people never gave up stone. They began underground three hundred years ago. Later crews opened the hill to the air and went on cutting beneath it. <!-- place_note:mine-16-m69/history -->
-
-It is a wooded hill like those round it until the road bends. Then there is daylight under it. The ground beneath is cut in broad steps with an ox track down the middle. A smelter and a shelter stand against the fattest leg. Water drips from the edge of the slab. Echoes come back from overhead. <!-- place_note:mine-16-m69/look --> A ramp goes down to the first quarry, a hall as wide as the hill. The old crews left thick round pillars under the roof. Web hangs between them. Timber is stacked at the near end. A gallery at the far end runs into the caves under the mesa. <!-- place_note:mine-16-m69/under --> Blocks go by ox to the river and on by raft to Tsonac. <!-- place_note:mine-16-m69/economy -->
-
-Built custom from the kits Imperial Workings with its open quarry and Xanmeer stone with its quarry set. <!-- place_design:mine-16-m69 -->
-
-It promises the player: Unique item: the crew's own maul, whose blows take an enemy's stamina, where the cousin dropped it at the seventh pillar; Dangerous wildlife: giant spiders in the old hall (x5), inside; Boss fight: a giant spider at the head of the seventh pillar, inside; Boss chest: the first crews' strongbox at the head of the old hall; Lesser treasure: the packs of travellers who came up from the caves and were caught in the web; Ore or mineral vein: iron and quarried stone in the open cut; Smelter: a smelter against the fattest leg. <!-- place_give:mine-16-m69/0; place_give:mine-16-m69/1; place_give:mine-16-m69/2; place_give:mine-16-m69/3; place_give:mine-16-m69/4; place_give:mine-16-m69/5; place_give:mine-16-m69/6 -->
-
-Law: no law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses deadly ground; its loot is of the deadly band. Giant spiders below, one of them as large as an ox. <!-- place_note:mine-16-m69/dangers --> <!-- place_law:mine-16-m69; place_danger:mine-16-m69 -->
-
-The nearest stop is the boat stop at Noota Nara, 500 m away across the marsh on foot. No road reaches it. <!-- travel_approach:mine-16-m69; road_node:place=mine-16-m69 -->
 
 
 ### Vorannuhl
@@ -396,6 +396,14 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The kiln-master wants a stranger to bring out his skull for burial. <!-- place_note:mine-20-m70/present -->
 - The people of Noota Nara burned lime here before the Legion came. <!-- place_note:mine-20-m70/history -->
 
+**Undercut Hill.**
+
+- One leg has cracked. <!-- place_note:mine-16-m69/present -->
+- The cousin went down to the old hall for timber to prop it. <!-- place_note:mine-16-m69/present -->
+- Giant spiders have come up from the caves. <!-- place_note:mine-16-m69/present -->
+- He hangs in their web, alive. <!-- place_note:mine-16-m69/present -->
+- The foreman will show strangers the ramp. <!-- place_note:mine-16-m69/present -->
+
 **Balormaak.**
 
 - Men hired by the Dunmer necromancers of House Cardruhn use the captain's tower at night. <!-- place_note:balormaak/present -->
@@ -410,14 +418,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Oxayo's egg basket is in a high nest. <!-- place_note:cave-11-m71/present -->
 - A man of Sunken Grove lies dead halfway up. <!-- place_note:cave-11-m71/present -->
 - The quarrymen of the mesa leave meat at the foot of the path so that the birds will not follow them home. <!-- place_note:cave-11-m71/people -->
-
-**Undercut Hill.**
-
-- One leg has cracked. <!-- place_note:mine-16-m69/present -->
-- The cousin went down to the old hall for timber to prop it. <!-- place_note:mine-16-m69/present -->
-- Giant spiders have come up from the caves. <!-- place_note:mine-16-m69/present -->
-- He hangs in their web, alive. <!-- place_note:mine-16-m69/present -->
-- The foreman will show strangers the ramp. <!-- place_note:mine-16-m69/present -->
 
 **Vorannuhl.**
 

@@ -1502,11 +1502,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D4",
    "danger_tier": "T4",
-   "wealth_score": null,
-   "band": null,
-   "open_tier": "T3",
-   "ceiling_tier": "T4",
-   "why": "inhabited: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)",
+   "wealth_score": 28,
+   "band": "P1",
+   "open_tier": "T1",
+   "ceiling_tier": "T1",
+   "why": "score 28 = quarry 6 + importance 3 15 + population 4 7 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D4 T4)",
    "owner": null
   },
   {

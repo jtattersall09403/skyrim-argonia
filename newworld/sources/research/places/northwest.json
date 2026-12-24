@@ -4590,7 +4590,7 @@
    ],
    "gives": [
     {
-     "kind": "treasure",
+     "kind": "unique-item",
      "detail": "three bottles of deep sap, draughts that heal for a long while, from the last hollow under the lake",
      "count": 1,
      "sharp": true
@@ -4599,7 +4599,7 @@
      "kind": "combat-boss",
      "detail": "the rootworm that lies across the tunnel under the lake",
      "count": 1,
-     "reward": "treasure",
+     "reward": "gold-hoard",
      "setting": "interior"
     },
     {

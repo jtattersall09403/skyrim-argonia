@@ -113,7 +113,7 @@
 {"place_id":"lujei-ferry","law_id":"native","why":"Argonian law, no cell: Lujei's ferry families"}
 {"place_id":"luntoc","law_id":"native","why":"Argonian law, no cell: a family of trodh fishers"}
 {"place_id":"marzai","law_id":"native","why":"Argonian law, no cell: the elders of Marzai, two of whom sit at Aroxhu"}
-{"place_id":"mine-16-m69","law_id":"none","why":"no one keeps law: friendly, inhabited"}
+{"place_id":"mine-16-m69","law_id":"native","why":"Argonian law, no cell: the Stone-Sleepers of Oxayo"}
 {"place_id":"mine-20-m70","law_id":"native","why":"Argonian law, no cell: Noota Nara's lime-burners"}
 {"place_id":"mine-25-m68","law_id":"native","why":"Argonian law, no cell: the Stone-Sleepers of Ayiin"}
 {"place_id":"mine-28-m65","law_id":"native","why":"Argonian law, no cell: the overseer of House Ulvarys"}

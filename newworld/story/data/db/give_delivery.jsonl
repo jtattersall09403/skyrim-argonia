@@ -38,7 +38,6 @@
 {"place_id":"agia-nero","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the skeleton of the captain who drowned with the watch, at the door of the lowest floor)"}
 {"place_id":"agia-nero","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the garrison's strongbox in the captain's room, with Legion steel and silver)"}
 {"place_id":"agia-nero","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: officers' silver in the old kitchen, two floors down)"}
-{"place_id":"agia-nero","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a made bed in the last garrison's barracks)"}
 {"place_id":"amalaja","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Drake-Tooth Ring, which gives its wearer more health, on the ledge above the pool)"}
 {"place_id":"amalaja","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the sea-drake in the pool)"}
 {"place_id":"amalaja","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the cook in the cook-house above the pool, who sells smoked fish, rice cakes, palm wine and drake teeth)"}
@@ -353,8 +352,7 @@
 {"place_id":"fort-swiftmoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the pirates' captain, who carries the key of the strongroom)"}
 {"place_id":"fort-swiftmoth","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: stolen plate and silver in the strongroom off the lower hall, behind an Expert lock)"}
 {"place_id":"fort-swiftmoth","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mud-crocodiles in the ditch and the drain)"}
-{"place_id":"fort-swiftmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a straw mat among the travellers under the sails)"}
-{"place_id":"fort-swiftmoth","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: reeds and marsh herbs along the ditch)"}
+{"place_id":"fort-swiftmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: reeds and marsh herbs along the ditch)"}
 {"place_id":"fort-thornmoth","give_seq":0,"seq":0,"by":"person","person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","status":"delivered","why":"Dulvas Raviel (smith) gives it (people.jsonl services)"}
 {"place_id":"fort-thornmoth","give_seq":1,"seq":0,"by":"person","person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","status":"delivered","why":"Dulvas Raviel (smith) gives it (people.jsonl services)"}
 {"place_id":"fort-thornmoth","give_seq":2,"seq":0,"by":"person","person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","status":"delivered","why":"Dulvas Raviel (smith) gives it (people.jsonl services)"}
@@ -1224,7 +1222,7 @@
 {"place_id":"outpost-m15-m73","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: a tanning rack between the two huts)"}
 {"place_id":"outpost-m15-m73","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot beside the smoke-house)"}
 {"place_id":"outpost-m15-m73","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a guest's bed in the larger hut)"}
-{"place_id":"outpost-m16-m68","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: three bottles of deep sap, draughts that heal for a long while, from the last hollow under the lake)"}
+{"place_id":"outpost-m16-m68","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: three bottles of deep sap, draughts that heal for a long while, from the last hollow under the lake)"}
 {"place_id":"outpost-m16-m68","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the rootworm that lies across the tunnel under the lake)"}
 {"place_id":"outpost-m16-m68","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the packs of three travellers whom the rootworm had swallowed, with gold and gems, on the floor behind it)"}
 {"place_id":"outpost-m16-m68","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: a table of root and bone in the lowest room, beside a bowl of sap)"}
@@ -1749,8 +1747,7 @@
 {"place_id":"tribal-camp-m9-m70","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Champion's Claws, a pair of jade claws that now and then leave a foe unable to move, on the champion's hands)"}
 {"place_id":"tribal-camp-m9-m70","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the champion of the band, on the sand of the pit)"}
 {"place_id":"tribal-camp-m9-m70","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Naga of the band round the pit)"}
-{"place_id":"tribal-camp-m9-m70","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the band's winnings in a chest under the drum, with Imperial steel and rings)"}
-{"place_id":"tribal-camp-m9-m70","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: offerings of jade in the painted hall under the north steps)"}
+{"place_id":"tribal-camp-m9-m70","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the band's winnings in a chest under the drum, with Imperial steel, rings and jade from the painted hall)"}
 {"place_id":"truowa","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: the lake ferry at the deep-water quay)"}
 {"place_id":"truowa","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a quay merchant: tin, salt and tools coming up from Lilmoth, iron arrows and hunting bows, lockpicks, feathers and sap from the lake)"}
 {"place_id":"truowa","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the harbour smith: iron and steel weapons, hide and scaled armour, ingots and tools)"}
