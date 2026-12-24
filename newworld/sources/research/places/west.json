@@ -193,7 +193,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Two families both claim a Hist cutting in the Ayleid gardens. A cellar door in the closed Ayleid quarter has been forced. In one week a Kothringi silver mask was sold twice, to two different buyers. Gideon's merchants have an old quarrel with Soulrest's merchant council over which of them ships the bay's trade.",
+     "text": "Two families both claim a Hist cutting in the Ayleid gardens. Somebody has forced the hatch of a cellar beside the old South Watch, and goods go in and out of it at night. In one week a Kothringi silver mask was sold twice, to two different buyers. Gideon's merchants have an old quarrel with Soulrest's merchant council over which of them ships the bay's trade.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -498,6 +498,11 @@
     {
      "kind": "trader-apothecary",
      "detail": "the herb dryer, who sells the same dried herbs off the drying beams at home while his partner is at the gate",
+     "count": 1
+    },
+    {
+     "kind": "inn-room",
+     "detail": "a pilgrim's bed to let at the Basket Weavers' House, cheaper than the baths",
      "count": 1
     }
    ],

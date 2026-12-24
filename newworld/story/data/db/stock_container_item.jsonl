@@ -22,6 +22,10 @@
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAY29AF67BB6EPLACE","item_id":"Skyrim.esm:00000A","count":4,"why":"taken off a thief"}
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAY29AF67BB6EPLACE","item_id":"Skyrim.esm:013790","count":1,"why":"taken off somebody"}
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAY29AF67BB6EPLACE","item_id":"Skyrim.esm:03B97C","count":1,"why":"waiting for its owner to be found"}
+{"place_id":"gideon","space_id":"Custody","ref_id":"gideon.34KT8VDJS8BPGN3JXJKPW6PYTE","item_id":"Skyrim.esm:00000A","count":6,"why":"a pickpocket's lockpicks"}
+{"place_id":"gideon","space_id":"Custody","ref_id":"gideon.34KT8VDJS8BPGN3JXJKPW6PYTE","item_id":"Skyrim.esm:057A7A","count":1,"why":"skooma taken off a boatman"}
+{"place_id":"gideon","space_id":"Custody","ref_id":"gideon.34KT8VDJS8BPGN3JXJKPW6PYTE","item_id":"Skyrim.esm:068521","count":1,"why":"a flawless garnet, cut out of a purse in the Spice market"}
+{"place_id":"gideon","space_id":"Custody","ref_id":"gideon.34KT8VDJS8BPGN3JXJKPW6PYTE","item_id":"Skyrim.esm:0877A7","count":1,"why":"a silver ring with an amethyst, whose owner has not been found"}
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAY552584B813PLACE","item_id":"Skyrim.esm:068521","count":2,"why":"flawless garnets"}
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAY552584B813PLACE","item_id":"Skyrim.esm:0F5CBB","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAYB6D3CEFF49PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
@@ -91,6 +95,7 @@
 {"place_id":"gideon","space_id":"Home30","ref_id":"LAYB738C161A5PLACE","item_id":"Skyrim.esm:0B08C5","count":1,"why":"wax to go with it"}
 {"place_id":"gideon","space_id":"Home30","ref_id":"LAYC580419704PLACE","item_id":"King of the Murkmire.esp:08666D","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home30","ref_id":"LAYC580419704PLACE","item_id":"Skyrim.esm:0800E4","count":3,"why":"cord, coiled"}
+{"place_id":"gideon","space_id":"Home30","ref_id":"LAYD991D06113PLACE","item_id":"Skyrim.esm:01AFD0","count":1,"why":"a book on smithing that he reads by the fire"}
 {"place_id":"gideon","space_id":"Home30","ref_id":"LAYD991D06113PLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"wood for the next burning"}
 {"place_id":"gideon","space_id":"Home31","ref_id":"LAY008ACB3B87PLACE","item_id":"Skyrim.esm:03452E","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home32","ref_id":"LAY11BB7E5DA2PLACE","item_id":"Skyrim.esm:06C1DA","count":1,"why":"clean, and folded away"}
@@ -103,6 +108,8 @@
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY01FA35C62FPLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY1A89714B7BPLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY1A89714B7BPLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
+{"place_id":"gideon","space_id":"Home33","ref_id":"LAY7AB1471E41PLACE","item_id":"Skyrim.esm:068521","count":1,"why":"a flawless garnet that somebody hoped would help their case"}
+{"place_id":"gideon","space_id":"Home33","ref_id":"LAY7AB1471E41PLACE","item_id":"Skyrim.esm:0877AB","count":1,"why":"a silver ring set with a garnet, from her mother"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY7AB1471E41PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY7AB1471E41PLACE","item_id":"Skyrim.esm:0F5CAF","count":1,"why":"a recipe worth having"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY95F29191E1PLACE","item_id":"Skyrim.esm:0261C0","count":1,"why":"clean, and folded away"}
@@ -146,6 +153,7 @@
 {"place_id":"gideon","space_id":"HomeUpperGateHerbDryer","ref_id":"LAYD8ABB17C13PLACE","item_id":"Skyrim.esm:077E1E","count":2,"why":"dried flowers"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY0561E12109PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY24C84EAADDPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY24C84EAADDPLACE","item_id":"Skyrim.esm:0CEE80","count":1,"why":"the fine linen dress she wove for her own wedding"}
 {"place_id":"gideon","space_id":"Lodge4","ref_id":"LAY36EA219886PLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic, kept dry"}
 {"place_id":"gideon","space_id":"Lodge4","ref_id":"LAY36EA219886PLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
 {"place_id":"gideon","space_id":"RiverCabin","ref_id":"LAY8068619DD4PLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"among the papers"}

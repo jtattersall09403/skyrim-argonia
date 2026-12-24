@@ -438,6 +438,7 @@
 {"place_id":"gideon","seq":43,"give_kind_id":"trader-apothecary","detail":"a tender of the Hist cutting who sells remedies and river herbs in her lodge in the afternoon","count":1}
 {"place_id":"gideon","seq":44,"give_kind_id":"trader-fletcher","detail":"a paddle maker who also shapes bows and staves in his lodge","count":1}
 {"place_id":"gideon","seq":45,"give_kind_id":"trader-apothecary","detail":"the herb dryer, who sells the same dried herbs off the drying beams at home while his partner is at the gate","count":1}
+{"place_id":"gideon","seq":46,"give_kind_id":"inn-room","detail":"a pilgrim's bed to let at the Basket Weavers' House, cheaper than the baths","count":1}
 {"place_id":"giovesse","seq":0,"give_kind_id":"boss-chest","detail":"the gaoler's chest in Tavia's old cell","count":1}
 {"place_id":"giovesse","seq":1,"give_kind_id":"free-bed","detail":"a squatter's bedroll in the one plank hut","count":1}
 {"place_id":"giovesse","seq":2,"give_kind_id":"harvest-common","detail":"yams from the hut beds; swamp fungus on the castle walls","count":1}
@@ -1691,6 +1692,9 @@
 {"place_id":"thorn","seq":51,"give_kind_id":"trader-bookseller","detail":"the clerk of public papers, who sells copied books, recipes and scrolls","count":1}
 {"place_id":"thorn","seq":52,"give_kind_id":"trader-general","detail":"a rope-mender who sells torches, lanterns, honeycomb and leather cord by the market","count":1}
 {"place_id":"thorn","seq":53,"give_kind_id":"trader-general","detail":"a chandler who sells torches, lanterns, incense resins and offerings for every faith in the city","count":1}
+{"place_id":"thorn","seq":54,"give_kind_id":"inn-room","detail":"a rented room over the landlady's own, with a hearth","count":1}
+{"place_id":"thorn","seq":55,"give_kind_id":"inn-room","detail":"a rented bed at the chapel's lodging house","count":1}
+{"place_id":"thorn","seq":56,"give_kind_id":"inn-room","detail":"a rented bed at the Tear traders' lodging house","count":1}
 {"place_id":"toklea","seq":0,"give_kind_id":"trader-general","detail":"chime-maker and general trader on the stone footing: tin and copper ingots, chimes, iron tools and picks, and metal-woven rope","count":1}
 {"place_id":"toklea","seq":1,"give_kind_id":"trader-jeweller","detail":"tin, copper and glass chime-smith who buys and sells ingots and gems","count":1}
 {"place_id":"toklea","seq":2,"give_kind_id":"trader-innkeeper","detail":"river-fork inn with rooms: eel stew, rice and ale","count":1}

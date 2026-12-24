@@ -2771,8 +2771,8 @@
    "race": "ArgonianRace",
    "culture_id": "pale-green",
    "household": {
-    "id": "gideon.household.Custody",
-    "role": "levy"
+    "id": "gideon.household.BathInn",
+    "role": "lodger"
    },
    "role": "guard",
    "trade": "guard of the Gideon watch, at the Castle Gate by day",
@@ -2847,8 +2847,8 @@
    "race": "ArgonianRace",
    "culture_id": "pale-green",
    "household": {
-    "id": "gideon.household.Custody",
-    "role": "levy"
+    "id": "gideon.household.Home20",
+    "role": "lodger"
    },
    "role": "guard",
    "trade": "guard of the Gideon watch, at the council seat by day",
@@ -2885,8 +2885,8 @@
    "race": "ArgonianRace",
    "culture_id": "pale-green",
    "household": {
-    "id": "gideon.household.Custody",
-    "role": "levy"
+    "id": "gideon.household.Home20",
+    "role": "lodger"
    },
    "role": "guard",
    "trade": "guard of the Gideon watch, at the council seat by night",
@@ -2961,8 +2961,8 @@
    "race": "ArgonianRace",
    "culture_id": "pale-green",
    "household": {
-    "id": "gideon.household.Custody",
-    "role": "levy"
+    "id": "gideon.household.BathInn",
+    "role": "lodger"
    },
    "role": "guard",
    "trade": "guard of the Gideon watch, in the Spice market by night",

@@ -1027,6 +1027,18 @@
     {
      "kind": "trader-general",
      "by": "Ildrene Moril, a chandler who sells torches, lanterns, incense resins and offerings for every faith in the city"
+    },
+    {
+     "kind": "inn-room",
+     "by": "Hloris Dravel: a rented room over the landlady's own, with a hearth"
+    },
+    {
+     "kind": "inn-room",
+     "by": "Quintus Marel: a rented bed at the chapel's lodging house"
+    },
+    {
+     "kind": "inn-room",
+     "by": "Selvura Hlaren: a rented bed at the Tear traders' lodging house"
     }
    ],
    "structures": [
