@@ -21,11 +21,14 @@ road measured by `places reach`). Kit names below are those of `jtattersall09403
 
 ## Ysan
 
-| What | Record id |
-|---|---|
-| the shore end of the jetty, as an arrival | `zone.mn07.ysan` |
-| the outer end of the jetty | `marker.mn07.ysan-jetty` |
-| Tsatva-Ru, the diver, on the jetty, with the knotted cords beside her; her sheet is in the record's cast and moves to Ysan's people file when it has one | `npc.mn07.ysan-diver` |
+Ysan is built from a kit of its own (kit repository, branch `build/ysan`): a stone giant that is being put back together on the beach, its
+head beside the jetty. The jetty and its spots are exported first; these rows are struck as it is taken in.
+
+| What | Record id | Kit spot |
+|---|---|---|
+| the shore end of the jetty, as an arrival | `zone.mn07.ysan` | `arrive.jetty` |
+| the outer end of the jetty | `marker.mn07.ysan-jetty` | `jetty.end` |
+| Tsatva-Ru, the diver, on the jetty, with the knotted cords beside her; her sheet is in the record's cast and moves to Ysan's people file when it has one | `npc.mn07.ysan-diver` | `diver.cords`, `cords` |
 
 Low land lies 139 to 218 m due east of Ysan, between it and the wreck (measured on the terrain). The lines send the player to swim to it, cross
 it and dive off its far shore, so the shore opposite the jetty and the shore above the wreck are left free to climb.

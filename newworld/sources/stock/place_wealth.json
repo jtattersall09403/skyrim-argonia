@@ -3348,11 +3348,11 @@
    "disposition_id": "wary",
    "reward_band_id": "D2",
    "danger_tier": "T2",
-   "wealth_score": 28,
+   "wealth_score": 29,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T1",
-   "why": "score 28 = outpost 6 + importance 2 10 + population 6 8 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (wary: its people's own goods, its wealth's T1; reward band D2 T2)",
+   "why": "score 29 = outpost 6 + importance 2 10 + population 7 9 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (wary: its people's own goods, its wealth's T1; reward band D2 T2)",
    "owner": null
   },
   {

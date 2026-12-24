@@ -1614,8 +1614,10 @@
 {"place_id":"yina","seq":5,"give_kind_id":"treasure","detail":"a raiders' dropped satchel","count":1}
 {"place_id":"ysan","seq":0,"give_kind_id":"trader-general","detail":"a Tsonac stone-trader's store at the landing: hide armour and hunting bows from Tsonac's hunters, iron tools and picks, Hist-sap and jungle ingredients carried down the river, with the landing's own cut stone and lime shipped out to Thorn; 750 gold","count":1}
 {"place_id":"ysan","seq":1,"give_kind_id":"cooking-pot","detail":"landing cook-fire","count":1}
-{"place_id":"ysan","seq":2,"give_kind_id":"combat-creature","detail":"crocodiles at the river mouth and skeevers among the stone stacks","count":3,"reward_kind_id":"treasure"}
-{"place_id":"ysan","seq":3,"give_kind_id":"treasure","detail":"smugglers' stashed goods under the jetty","count":1}
+{"place_id":"ysan","seq":2,"give_kind_id":"free-bed","detail":"a spare bed in the lime-burner's tent that any traveller may use","count":1}
+{"place_id":"ysan","seq":3,"give_kind_id":"unique-item","detail":"the giant's other eye, a disc of green stone worn at the neck, on a block in the dry room under the jetty","count":1}
+{"place_id":"ysan","seq":4,"give_kind_id":"combat-boss","detail":"a dreugh in the flooded hall under the jetty","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"ysan","seq":5,"give_kind_id":"treasure","detail":"smugglers' stashed goods in a hollow under the jetty, on the side away from the tents","count":1}
 {"place_id":"yulca","seq":0,"give_kind_id":"boat-stop","detail":"raft-masters at the town docks","count":1}
 {"place_id":"yulca","seq":1,"give_kind_id":"trader-general","detail":"a Dunmer chandler selling wreck-salvage (weapons, armour and tools off the wrecks), Dunmer chitin and Morrowind potions, rope and lake fish","count":1}
 {"place_id":"yulca","seq":2,"give_kind_id":"fence","detail":"a Khajiit fence in the beached ship's hold","count":1}

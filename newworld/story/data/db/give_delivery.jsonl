@@ -1614,8 +1614,10 @@
 {"place_id":"yina","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a raiders' dropped satchel)"}
 {"place_id":"ysan","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a Tsonac stone-trader's store at the landing: hide armour and hunting bows from Tsonac's hunters, iron tools and picks, Hist-sap and jungle ingredients carried down the river, with the landing's own cut stone and lime shipped out to Thorn; 750 gold)"}
 {"place_id":"ysan","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: landing cook-fire)"}
-{"place_id":"ysan","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles at the river mouth and skeevers among the stone stacks)"}
-{"place_id":"ysan","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: smugglers' stashed goods under the jetty)"}
+{"place_id":"ysan","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a spare bed in the lime-burner's tent that any traveller may use)"}
+{"place_id":"ysan","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the giant's other eye, a disc of green stone worn at the neck, on a block in the dry room under the jetty)"}
+{"place_id":"ysan","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a dreugh in the flooded hall under the jetty)"}
+{"place_id":"ysan","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: smugglers' stashed goods in a hollow under the jetty, on the side away from the tents)"}
 {"place_id":"yulca","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: raft-masters at the town docks)"}
 {"place_id":"yulca","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a Dunmer chandler selling wreck-salvage (weapons, armour and tools off the wrecks), Dunmer chitin and Morrowind potions, rope and lake fish)"}
 {"place_id":"yulca","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fence: a Khajiit fence in the beached ship's hold)"}

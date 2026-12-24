@@ -2019,19 +2019,19 @@
    "name": "Ysan",
    "status": "inhabited",
    "held_by": "Stone-Sleepers of Tsonac; the landing belongs to Tsonac",
-   "population": 6,
+   "population": 7,
    "footprint_radius_m": 40,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Blocks of Tsonac's stone wait here for a ship, sorted by size into piles as tall as houses, and the few people of the landing pitch their tents in the lanes between them. The jetty is dry-stone and dead straight. Skeevers go in and out under the largest stack with things that were never shipped by Tsonac.",
+   "summary": "At Ysan the Stone-Sleepers of Tsonac are putting a stone giant back together on the beach. It sits on the sand with its knees up and no head. The head is on its chin beside the jetty, and the divers live in it. The jetty is dry-stone and dead straight, and a door in its last arch leads under the water.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A hamlet at the bight's northern shore where the stone and timber of the Tsonac-Kaleel reach the sea. Its culture is that of Tsonac.",
+     "text": "A landing of seven people on a sand spit in Hatandros Bight. They dive for the blocks of a colossal seated figure that went under the bight with its temple, sort them by size along the shore, burn lime to set them, and build the figure again. Its body stands without a head, and the head lies beside the jetty.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2053,7 +2053,7 @@
     },
     {
      "aspect": "history",
-     "text": "Founded as a coast landing by Tsonac in the settled generations after 4E 48, when Thorn's builders began buying stone again. The freight path down from the jungle uplands is older than the hamlet.",
+     "text": "The Argonians of an older age set the figure over a temple at the water's edge, and both went under the bight after the stone building stopped. Stone-Sleepers from Tsonac came down to the spit in the settled generations after 4E 48, when Thorn began to buy stone again, and found that the straight reef beside their landing was the temple's causeway. They cleared it for a jetty and began to bring up the rest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2075,7 +2075,7 @@
     },
     {
      "aspect": "present",
-     "text": "A busy river-mouth landing with a stone jetty, a lime kiln and loading sheds. Thorn boats lie moored at the jetty.",
+     "text": "The knees, lap, trunk, shoulders and one hand of the figure are set. The other arm is a stump with scaffolding round it. The people live in woven tents, one in the hand, one in the lap and two on the sand, and the divers live inside the head. Boats for Thorn tie up at the jetty, below a smoking lime kiln and a loading shed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2097,7 +2097,7 @@
     },
     {
      "aspect": "people",
-     "text": "About six Argonians of Tsonac who move between the uplands and the shore, with a Thorn broker who lodges here while he buys.",
+     "text": "Six Argonians, most of them of Tsonac: a stone-seller and her husband the mason, a lime-burner, a diver and two boatmen. A Dunmer from Thorn lodges in a tent apart from them and buys stone for the broker Jeer-Moza.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2119,7 +2119,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Cut stone, hewn timber and lime go out to Thorn; salt, rope and cloth come in. The people of Tsonac set a high price on their stone, and Thorn's buyers complain of it.",
+     "text": "New-cut stone, hewn timber and lime from upriver go out to Thorn, and salt, rope and cloth come in. The people of Tsonac set a high price on their stone, and Thorn's buyers complain of it. Not one block that came out of the sea is for sale.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2136,7 +2136,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They carry small tokens of Tsonac's sleeping Hist and a tree-minder's charm of resin for sleeping. They do not pray to it in public.",
+     "text": "They say that the figure asked to sit up. Nobody sits down with his back to the head, and each morning one of them wets its open eye with seawater. They carry small tokens of Tsonac's sleeping Hist and a tree-minder's charm of resin for sleeping.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2153,7 +2153,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles in the river mouth and skeevers among the stone stacks. The Tsonac men turn away any trader who asks after labour.",
+     "text": "The water off the jetty is deep, and sailors have been lost in it. Something large lives in the flooded hall under the jetty. The Tsonac men turn away any trader who asks after labour.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2175,7 +2175,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A load of carved lintel stones for a Thorn client has gone missing between Tsonac and the jetty. The quarry-men suspect the smugglers on Skeith.",
+     "text": "Three carved lintels for a client in Thorn vanished this spring between Tsonac and the jetty. The quarry-men suspect the smugglers on Skeith. The lintels are in the drowned hall under the jetty, set in their old places over the doorways, and nobody at Ysan knows who put them there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2194,8 +2194,55 @@
        "locator": "story/lore/extrapolation/argonia-4e201-state.md 10.1-10.2"
       }
      ]
+    },
+    {
+     "aspect": "idea",
+     "text": "The people of Ysan are putting a stone giant back together on the beach, and its head is still waiting beside the jetty with a house in it. It is ordinary work to them. The other half of the work is going on below, where someone is mending the giant's temple.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Thorn's buyer wants the giant's head for a client's garden, and has been refused twice. The stone-seller will not lower her price for anyone who asks for it. The buyer will not pay for another load until the vanished lintels are found, and tells the landing that it sold them twice. The mason blames the smugglers of Skeith.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "The road comes over the neck of the spit and a pair of stone knees stands above the sand, then a back as tall as a tower with nothing on its shoulders. The cook fire burns between the giant's hand and the lime kiln. Past them the face looks out to sea, and the jetty runs straight out from beside its chin to a rail hung with knotted cords for sailors lost at sea.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
     }
    ],
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "Ysan is Tsonac's own landing, so its people are Argonians of Tsonac and of the shore. The one outsider is the buyer who lodges here for the stone broker of Thorn, a city where about one in four is Dunmer.",
+    "counts": {
+     "ArgonianRace": 6,
+     "DarkElfRace": 1
+    },
+    "why": {
+     "DarkElfRace": "the buyer from Thorn, sent by the broker Jeer-Moza to buy stone and to find out what became of the lintels"
+    }
+   },
    "terrain_needs": [
     {
      "id": "flat-pad",
@@ -2221,20 +2268,31 @@
      "count": 1
     },
     {
-     "kind": "combat-creature",
-     "detail": "crocodiles at the river mouth and skeevers among the stone stacks",
-     "count": 3,
-     "reward": "treasure"
+     "kind": "free-bed",
+     "detail": "a spare bed in the lime-burner's tent that any traveller may use",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the giant's other eye, a disc of green stone worn at the neck, on a block in the dry room under the jetty",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "a dreugh in the flooded hall under the jetty",
+     "count": 1,
+     "reward": "unique-item"
     },
     {
      "kind": "treasure",
-     "detail": "smugglers' stashed goods under the jetty",
+     "detail": "smugglers' stashed goods in a hollow under the jetty, on the side away from the tents",
      "count": 1
     }
    ],
    "discovery": {
-    "what": "landing among stacks of cut stone",
-    "only": "Lanes between house-high piles of stone blocks that are waiting for a ship."
+    "what": "headless stone giant on a beach",
+    "only": "A stone giant that is being put back together on the beach, with its head still waiting beside the jetty and a house inside it."
    }
   },
   {
