@@ -687,7 +687,7 @@ stages:
   journalText: The crag on the knights' map is the Grey Tooth, on Skeith Isle. Ennodius Vanin, the Collector, has sent hired
     men to dig in a small cave on its north face, and Never-Writes-Twice wants to know what they found there. I go by the
     rootworm to Tsonac and the raft to Thorn, then by boat to Archon, to Arorha and across to the south-west beach of the
-    isle. That is 130 gold in fares. The Grey Tooth is the grey-green spire inland, to the east. The Collector's men have
+    isle. That is 130 gold in fares. The Grey Tooth is the tall crag inland, to the east, leaning over like a bad tooth. The Collector's men have
     a fire at the foot of the goat-path on its south side. Part of the way up, a ledge runs round to the cave, high on the
     north side. A pirate lookout sits near the top. Smugglers camp above the beach and shoot at strangers.
   onEnter:
@@ -727,7 +727,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.never-writes-twice
-  directions: 'From far off: a grey-green spire of rock stands over the whole isle, like one tooth. The goat-path climbs its
+  directions: 'From far off: one tall grey crag, smooth-sided, leans over the whole isle like a bad tooth. The goat-path climbs its
     south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.'
   learns:
   - fact.mn11.collector-men
@@ -796,7 +796,7 @@ stages:
         to: peak-39-m79
         way: country
         heading: east
-        note: inland from the beach to the grey-green spire; the goat-path is on its south face and the cave on its north
+        note: inland from the beach to the leaning crag; the goat-path is on its south face and the cave on its north
           face
 - id: 20
   place: shipwreck-36-m82
@@ -1151,7 +1151,7 @@ endings:
 terms:
 - term: the Grey Tooth and Skeith Isle
   meets: 0 line
-  told: 'topic.mn11-way: a grey-green spire on an island off the east coast, reached by the boat from Arorha'
+  told: 'topic.mn11-way: a tall leaning crag on an island off the east coast, reached by the boat from Arorha'
   ask: topic.mn11-way
 - term: Ennodius Vanin, the Collector
   meets: 0 line
@@ -1182,7 +1182,7 @@ topics:
     the Eye as well, and he has men digging in a small cave on the north face of the crag. She wants to know what they found.
     Fight them or go round them, as the player likes. Go by Tsonac and Thorn, take the boat to Archon, another to Arorha,
     and a third across to the south-west beach of the isle. The fares come to a hundred and thirty gold. Smugglers camp above
-    the beach and shoot at strangers. The Grey Tooth is the grey-green spire inland to the east; the Collector''s men have
+    the beach and shoot at strangers. The Grey Tooth is the tall crag inland to the east, leaning over like a bad tooth; the Collector''s men have
     a fire at the foot of the goat-path on its south side, and a pirate lookout sits near the top. Part of the way up the
     goat-path a ledge runs round to the cave, which is high on the north side. Checks: nothing. Does: sets stage 10.'
   uses:

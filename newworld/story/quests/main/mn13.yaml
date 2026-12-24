@@ -57,7 +57,7 @@ recordStatus: reviewed
 foundation: 'Built from the main plot (main-plot.md §5 quest 13). The quest starts on MN11''s completed ending, beside the
   player''s own errand to Fort Chalkmoth (MN12); either may come first. The steward of Bell Station tells which tower it is
   and sells potions of waterbreathing; if she is dead her head diver tells it, and the station''s own dive chart tells it
-  to a player who has killed them both. The way down is the place''s own: the hole in the rock under the great bell, the weighted
+  to a player who has killed them both. The way down is the place''s own: the hole behind the cook''s stove, the weighted
   rope to the ledge, and the spires below it. The dead in the east halls are Xanmeer skeletons (ecology.md, The walking dead).
   The ghost speaks first; her answer to the player''s question moves the quest. She is a ghost as Skyrim''s are, whom no blow
   can hurt, so she needs no who-must-live row. The report gives the third rank, the armour and three hundred gold, marks the
@@ -147,7 +147,7 @@ facts:
     on the Lilmoth side. Its great gate has never been forced.
   from: t3
 - id: fact.mn13.dive
-  claim: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest
+  claim: The divers go down through the hole behind the cook's stove and follow a weighted rope to a ledge. Teku-Sul is the farthest
     spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter,
     a potion or a spell. There is air inside the tower.
   from: t3
@@ -256,7 +256,7 @@ things:
 
 
     TEKU-SUL. South-west of the ledge, on the Lilmoth side. The one with its top broken off. Cross the black trench high up,
-    because of the dreugh, and go on past the wreck with the crane. The way in is beside the fallen top. Dry halls inside,
+    because of the dreugh, and go on past the stone giant with the ship. The way in is beside the fallen top. Dry halls inside,
     on the east. The dead in there do not lie still. Great gate at the bottom that will not open. Upper floors cleared, nothing
     left worth a dive.
 
@@ -327,7 +327,7 @@ placements:
   anchor:
     place: bell-station
     rule: navmesh
-    need: by the racks of diving gear under the great bell
+    need: by the racks of diving gear at the head of the landing
   waits:
     from: 0
     to: 90
@@ -517,7 +517,7 @@ placements:
   anchor:
     place: bell-station
     rule: navmesh
-    need: beside the racks of diving gear under the great bell, where Sees-Below stands
+    need: beside the racks of diving gear at the head of the landing, where Sees-Below stands
 - ref: thing.mn13.dive-chart
   kind: thing
   enabled: true
@@ -649,7 +649,7 @@ shapeData:
   pointOfNoReturn: none; the east halls lead out the way the player came in
   nonLethalFailure: a player who runs short of breath can turn back to the ledge; one who is seen has the dead to fight or
     to run from
-  return: up the rope to the bell and home by the boats
+  return: up the rope to the station and home by the boats
 stages:
 - id: 0
   place: helstrom
@@ -729,8 +729,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.never-writes-twice
-  directions: 'From far off: one enormous bronze bell hangs in a timber frame on a bare rock out at sea, with a few huts round
-    its feet and a lantern mast on the landing.'
+  directions: 'From far off: one enormous thick arch stands on a bare rock out at sea, with a few huts tucked under it and a lantern mast above the landing.'
   information:
     going: 'The marker stone shows seven drowned towers off Lilmoth and one of them is marked. The hunt''s aim: find the Eye
       of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under the
@@ -875,9 +874,8 @@ stages:
   place: sunken-ruin-23-m112
   journal: text.journal.mn13.20
   journalText: I need to reach Teku-Sul Spire, the tower with its top broken off. It is the farthest of the seven from Bell
-    Station. The way there is down through the hole in the rock under the bell and along the weighted rope to a ledge, then
-    south-west. I should stay high over a long black trench, because of the dreugh along its edge, and go on past a wreck
-    with a crane. The way in is beside the fallen top. If I can't breathe water, I can wear the necklace from the steward's
+    Station. The way there is down through the hole behind the cook's stove and along the weighted rope to a ledge, then
+    south-west. I should stay high over a long black trench, because of the dreugh along its edge, and go on past a stone giant with a ship in his fist. The way in is beside the fallen top. If I can't breathe water, I can wear the necklace from the steward's
     counter. The dead in the east halls don't lie still. I have to find the great gate at the bottom, which the divers have
     never been able to open.
   onEnter:
@@ -984,9 +982,8 @@ stages:
         to: sunken-ruin-23-m112
         way: swim
         heading: south-west
-        note: down through the hole in the rock under the bell and along the weighted rope to a ledge, then the long swim
-          south-west to the farthest spire, the one nearest Lilmoth, high over the trench of Echo Deep and past the wreck
-          with the crane
+        note: down through the hole behind the cook's stove and along the weighted rope to a ledge, then the long swim
+          south-west to the farthest spire, the one nearest Lilmoth, high over the trench of Echo Deep and past the stone giant with the ship
 - id: 30
   place: helstrom
   journal: text.journal.mn13.30
@@ -1052,7 +1049,7 @@ stages:
         to: bell-station
         way: swim
         heading: north-east
-        note: up along the rope to the bell
+        note: up along the rope to the station
       - by: boat
         to: lilmoth
         fare: 20
@@ -1197,7 +1194,7 @@ topics:
     one of the seven towers on the stone is cut deeper than the rest, and its top is cut off short. She wants to know which
     it is. Meer-Tasi, the steward of Bell Station, sends divers down to those spires every day, so she is the one to ask.
     Go by Tsonac and Thorn, then by boat to Archon and to Lilmoth, and take the station''s own boat from Lilmoth''s quay.
-    It''s a hundred and thirty gold in fares. Look for one great bell on a bare rock. Do not tell the steward what the order
+    It''s a hundred and thirty gold in fares. Look for a bare rock with one enormous arch standing on it. Do not tell the steward what the order
     wants it for. Does: sets stage 10.'
   new: true
 - id: topic.mn13-on-foot
@@ -1252,9 +1249,9 @@ topics:
   - 10
   essential: true
   intent: 'Meer-Tasi, told of a carving of seven towers with one cut short. Tells: that''s Teku-Sul Spire, and it isn''t the
-    carver''s mistake, because its top has broken off. Go down through the hole in the rock under the bell and follow the
+    carver''s mistake, because its top has broken off. Go down through the hole behind the cook''s stove and follow the
     weighted rope to the ledge. Swim south-west from the ledge. There is a long black trench to cross, with dreugh along its
-    edge, so stay high above it. Past it is a wreck with a crane. Teku-Sul is the next thing standing, the farthest spire
+    edge, so stay high above it. Past it is a stone giant with a ship in his fist. Teku-Sul is the next thing standing, the farthest spire
     of the seven, with its broken top lying beside it, and the way in is next to that. Her divers have cleared the upper floors.
     At the bottom is a great gate that they have never got open. There is air in the halls, but it is the longest dive they
     have. Anyone who can''t breathe water can take the necklace that is lying beside the chart on her counter. It belonged
@@ -1296,18 +1293,17 @@ topics:
   - 20
   - 30
   essential: false
-  intent: 'Meer-Tasi. Tells: she is the steward here. The merchants of Lilmoth own the boat and the bell, so she weighs what
+  intent: 'Meer-Tasi. Tells: she is the steward here. The merchants of Lilmoth own the boat and pay for the huts, so she weighs what
     the divers bring up and puts the merchants'' share aside, and the crew sell the rest. Does: nothing.'
   new: true
 - id: topic.mn13-bell
-  label: What is the bell for?
+  label: Where is the bell?
   person: npc.mn.meer-tasi
   stages:
   - 20
   - 30
   essential: false
-  intent: 'Meer-Tasi. Tells: an Imperial salvage company cast it for diving in, before the flu. It hasn''t been in the water
-    in her lifetime. The four of them sleep in it, which is warmer than the huts. Does: nothing.'
+  intent: 'Meer-Tasi. Tells: the player is standing on it. The islet is the top of a bronze bell as big as a hill. The cook found it when the floor of his first kitchen fell in, and the divers go down through that hole, behind his stove. Iron must not be dropped here: the bell hums for hours, and dreugh come up to look. Does: nothing.'
   new: true
 - id: topic.mn13-teku-sul
   label: What is Teku-Sul?
@@ -1357,9 +1353,8 @@ topics:
   - 0
   - 11
   essential: true
-  intent: 'Sees-Below, once the steward is dead. Tells: Teku-Sul, the one with its top broken off. Down through the hole under
-    the bell and along the rope to the ledge. Swim south-west from the ledge. There is a long black trench to cross, with
-    dreugh along its edge, so stay high above it. Past it is a wreck with a crane. Teku-Sul is the next thing standing, the
+  intent: 'Sees-Below, once the steward is dead. Tells: Teku-Sul, the one with its top broken off. Down through the hole behind the cook''s stove and along the rope to the ledge. Swim south-west from the ledge. There is a long black trench to cross, with
+    dreugh along its edge, so stay high above it. Past it is a stone giant with a ship in his fist. Teku-Sul is the next thing standing, the
     farthest spire of the seven, with its broken top lying beside it, and the way in is next to that. He has had his hand
     on the gate at the bottom, and it was warm. There is air inside. For the swim, anyone who can''t breathe water can take
     the steward''s necklace from her counter, where it lies beside the chart. The dead who served the priests walk the east
@@ -1653,7 +1648,7 @@ topics:
   - 90
   - 95
   essential: false
-  intent: 'Meer-Tasi. Tells: she is the steward here. The merchants of Lilmoth own the boat and the bell, so she weighs what
+  intent: 'Meer-Tasi. Tells: she is the steward here. The merchants of Lilmoth own the boat and pay for the huts, so she weighs what
     the divers bring up and puts the merchants'' share aside, and the crew sell the rest. Does: nothing.'
   new: true
 - id: topic.mn13-diver-who-late

@@ -20,7 +20,7 @@
     "prompt": "Which of the drowned towers has its top cut off?",
     "lines": [
      "That's Teku-Sul Spire. If you saw it carved like that, the carver made no mistake. Its top has broken off.",
-     "Go down through the hole in the rock under the bell and follow the weighted rope to the ledge. Swim south-west and cross a long black trench. Stay high above it, because dreugh live along the edge. Past it there's a wreck with a crane. The next thing standing is Teku-Sul, the farthest of the seven spires. Its broken top lies beside it. The way in is next to that. There's air in the halls, but it's our longest dive.",
+     "Go down through the hole behind the cook's stove and follow the weighted rope to the ledge. Swim south-west and cross a long black trench. Stay high above it, because dreugh live along the edge. Past it there's a stone giant with a ship in his fist. The next thing standing is Teku-Sul, the farthest of the seven spires. Its broken top lies beside it. The way in is next to that. There's air in the halls, but it's our longest dive.",
      "My divers have cleared the upper floors, but they've never got the great gate at the bottom open. The dead who served the priests walk the east halls. They attack whoever they see. I won't send a diver with you.",
      "Take the necklace on my counter if you can't breathe water. It belonged to a diver who went down without it."
     ],
@@ -65,7 +65,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "I'm Meer-Tasi, the steward here. The merchants of Lilmoth own the boat and the bell. I weigh the divers' finds and put the merchants' share aside. The crew sell the rest."
+     "I'm Meer-Tasi, the steward here. The merchants of Lilmoth own the boat and pay for the huts. I weigh the divers' finds and put the merchants' share aside. The crew sell the rest."
     ],
     "facts": []
    }
@@ -76,9 +76,10 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "What is the bell for?",
+    "prompt": "Where is the bell?",
     "lines": [
-     "It was made for diving. An Imperial salvage company cast it before the Knahaten Flu. It hasn't been in the water in my lifetime. The four of us sleep in it, because it's warmer than the huts."
+     "You're standing on it. This whole islet is the top of a bronze bell as big as a hill. Our cook found it when the floor of his first kitchen fell in. We go down through the same hole now, behind his stove.",
+     "Don't drop any iron while you're here. The bell hums for hours if you do. The dreugh come up to see what the noise is."
     ],
     "facts": []
    }
@@ -105,7 +106,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "My name's Meer-Tasi. I'm in charge of Bell Station. When the divers come up, I weigh the things they've found. Part of it goes to the merchants of Lilmoth, because the boat and the bell are theirs. The other part is for the crew to sell."
+     "My name's Meer-Tasi. I'm in charge of Bell Station. When the divers come up, I weigh the things they've found. Part of it goes to the merchants of Lilmoth, because the boat and the huts are theirs. The other part is for the crew to sell."
     ],
     "facts": []
    }
@@ -145,7 +146,7 @@
     "prompt": "Which of the drowned towers has its top cut off?",
     "lines": [
      "You're thinking of Teku-Sul Spire. The top of that one has broken off. It's the farthest of the seven.",
-     "Drop through the hole under the bell and go down along the weighted rope until you're on a ledge. Swim south-west from there, over a long black trench. Stay well up from it, because of the dreugh on its edge. After that, look for a wreck that has a crane on it. The next tower standing after the wreck is Teku-Sul. You'll find the way in beside the piece that fell off. There's air once you're inside.",
+     "Climb down the hole behind the cook's stove and go along the weighted rope until you're on a ledge. Swim south-west from there, over a long black trench. Stay well up from it, because of the dreugh on its edge. After that, look for a giant made of stone. He's holding a ship up in one hand. The next tower standing after him is Teku-Sul. You'll find the way in beside the piece that fell off. There's air once you're inside.",
      "There's a great gate at the bottom which we've never managed to open. I've had my hand on it. It was warm.",
      "If you can't breathe water, take the steward's necklace for the swim. It's on her counter, beside the chart. Be careful in the east halls. The dead who served the priests are still in there. If they see you, they'll attack."
     ],
@@ -234,7 +235,7 @@
     "prompt": "How do I get to Bell Station?",
     "lines": [
      "One tower on the marker stone is cut deeper than the other six, and has its top cut off short. I want to know which of the spires that is. Ask Meer-Tasi, the steward of Bell Station. She sends divers down to them every day.",
-     "Go by Tsonac and Thorn again, then by boat to Archon and on to Lilmoth. The station has a boat of its own at Lilmoth's quay. You will need a hundred and thirty gold for the fares. Look for one great bell on a bare rock.",
+     "Go by Tsonac and Thorn again, then by boat to Archon and on to Lilmoth. The station has a boat of its own at Lilmoth's quay. You will need a hundred and thirty gold for the fares. Look for a bare rock with one enormous arch standing on it.",
      "Don't tell the steward what the order wants it for."
     ],
     "facts": []

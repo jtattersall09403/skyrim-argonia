@@ -508,7 +508,7 @@ stages:
   journalText: The keystone should open the knight-captain's tomb at Eurydike. Nesh-Deeka also wants to know what the grey
     paste is that the Unbound put into a tree's scar, so I should search their packs if I find them there. The rootworm runs
     to Gideon for 25 gold. From there I go out over the East Bridge and by the Coach Gate, then north-east past the hamlet
-    of Giovesse and over five small streams. Eurydike is a long grey hall without a roof. The tomb is at the far end of the
+    of Giovesse and over five small streams. Eurydike is a long grey hall without a roof, and the bones of a giant bird stand up out of the middle of it. The tomb is at the far end of the
     barracks, where the dead knights walk, and they attack anyone they see.
   directions: 'From far off: a long grey-white hall with its roof gone and one gable broken, on the left of the way from Gideon.
     The barracks wing stands at its back.'
@@ -791,7 +791,7 @@ topics:
     they will have packs with them: go through those too, because she still wants to know what the grey paste is that they
     put into a tree''s scar. Ride the rootworm to Gideon for twenty-five gold, leave the city over the East Bridge and by
     the Coach Gate, then go north-east, with the hamlet of Giovesse on the right, over five small streams. Eurydike is a long
-    grey hall with no roof, on the left. The tomb is at the far end of the barracks behind it. The knights still walk in there
+    grey hall with no roof, on the left, with the bones of a giant bird standing up out of the middle. The tomb is at the far end of the barracks behind it. The knights still walk in there
     and attack anyone they see, so be ready for them. Checks: nothing. Does: sets stage 10.'
   uses:
   - fact.mn09.eurydike-road
