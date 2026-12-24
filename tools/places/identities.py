@@ -33,6 +33,8 @@ from typing import Callable
 ROOT = Path(__file__).resolve().parents[2]
 QUESTS = ROOT / "newworld" / "story" / "quests"
 PLACES = ROOT / "newworld" / "places"
+STOCK_PLACES = ROOT / "newworld" / "sources" / "stock" / "places"
+PERSON_ITEMS = ROOT / "newworld" / "story" / "data" / "db" / "person_item.jsonl"
 WEALTH = ("W1", "W2", "W3", "W4", "W5")
 FIXED_ROLES = ("head", "partner")     # the drafter's household places an identity keeps
 SENTENCE = re.compile(r"[.!?](?:\s+|$)")
@@ -290,13 +292,31 @@ def check(place_id: str, places: Path = PLACES, resolve: Callable[[str], bool] |
     return bad
 
 
+def tables_behind(place_id: str, stock: Path = STOCK_PLACES, table: Path = PERSON_ITEMS) -> list[str]:
+    """People whose possessions in the stock source are not what the `person_item` table holds: the build reads the
+    table, so it would dress them in their base's own clothes."""
+    src = stock / f"{place_id}.json"
+    if not src.exists():
+        return []
+    want = {p["person"]: sorted((i["item"], i["count"], bool(i.get("worn"))) for i in p["items"])
+            for p in json.loads(src.read_text(encoding="utf-8")).get("possessions") or []}
+    have: dict[str, list] = defaultdict(list)
+    for ln in table.read_text(encoding="utf-8").splitlines():
+        r = json.loads(ln)
+        if r["person_id"] in want:
+            have[r["person_id"]].append((r["item_id"], r["count"], bool(r["worn"])))
+    off = [p for p, rows in want.items() if sorted(have[p]) != rows]
+    return [f"{place_id}: the possessions of {len(off)} people are not in the tables the build reads ({', '.join(off[:3])}): "
+            "run python3 -m tools.newworld.refresh and commit what it writes"] if off else []
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places identities")
     ap.add_argument("verb", choices=["check"])
     ap.add_argument("place")
     a = ap.parse_args(argv)
     from tools.places import ties
-    bad = check(a.place) + ties.unrecorded(only=a.place)
+    bad = check(a.place) + ties.unrecorded(only=a.place) + tables_behind(a.place)
     for b in bad:
         print(b)
     print(f"identities {a.place}: {len(read(a.place))} rows, {len(bad)} problems")

@@ -365,7 +365,7 @@
 {"place_id":"gideon","seq":38,"give_kind_id":"trader-clothier","detail":"a dyer selling dyed tunics, robes and fine clothes sewn from the weaver's linen","count":1}
 {"place_id":"gideon","seq":39,"give_kind_id":"trader-clothier","detail":"a linen weaver who sells plain clothes and robes and buys linen and cloth from anyone","count":1}
 {"place_id":"gideon","seq":40,"give_kind_id":"trader-fletcher","detail":"a needle maker who sells bone-headed arrows on reed and bamboo shafts from his lodge","count":1}
-{"place_id":"gideon","seq":41,"give_kind_id":"trader-clothier","detail":"a canoe-cloth mender who sells hats, arm wraps, shoes and clothes of waxed canoe cloth","count":1}
+{"place_id":"gideon","seq":41,"give_kind_id":"trader-clothier","detail":"a canoe-cloth mender who sells hats, shoes and clothes of waxed canoe cloth","count":1}
 {"place_id":"gideon","seq":42,"give_kind_id":"trainer","detail":"Journeyman Alchemy trainer, a tender of the Hist cutting, at the burner in her lodge","count":1}
 {"place_id":"gideon","seq":43,"give_kind_id":"trader-apothecary","detail":"a tender of the Hist cutting who sells remedies and river herbs in her lodge in the afternoon","count":1}
 {"place_id":"gideon","seq":44,"give_kind_id":"trader-fletcher","detail":"a paddle maker who also shapes bows and staves in his lodge","count":1}

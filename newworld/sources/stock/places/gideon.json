@@ -4625,11 +4625,6 @@
      "why": "a leather hat"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
-     "count": 4,
-     "why": "arm wraps of canoe cloth"
-    },
-    {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
      "count": 3,
      "why": "clothes of canoe cloth"
@@ -4650,7 +4645,7 @@
      "why": "shoes of canoe cloth"
     }
    ],
-   "why": "a canoe-cloth mender who sells hats, arm wraps, shoes and clothes of waxed canoe cloth (give 41): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "why": "a canoe-cloth mender who sells hats, shoes and clothes of waxed canoe cloth (give 41): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
    "cites": [
     "place_wealth:gideon",
     "place_give:gideon/41"

@@ -140,3 +140,19 @@ def test_a_name_is_checked_against_every_other_places_people(tmp_path):
     assert given == {"meshu-ka": "the name of y.a (y)"}
     bad = identities.check("x", tmp_path / "places", resolve=lambda c: c == "lore.md", names=(set(), given), story={})
     assert bad == ["x.a: 'Meshu-Ka' is already the name of y.a (y)"]   # the story's own people are no part of this fixture
+
+
+def test_possessions_missing_from_the_tables_are_said_with_their_cure(tmp_path):
+    import json
+    from tools.places import identities as I
+    src = {"possessions": [{"person": "x.A", "items": [{"item": "m:1", "count": 1, "worn": True}]},
+                           {"person": "x.B", "items": [{"item": "m:2", "count": 1, "worn": True}]}]}
+    (tmp_path / "x.json").write_text(json.dumps(src))
+    table = tmp_path / "person_item.jsonl"
+    a = {"person_id": "x.A", "item_id": "m:1", "count": 1, "worn": True}
+    table.write_text(json.dumps(a) + "\n")
+    got = I.tables_behind("x", tmp_path, table)
+    assert len(got) == 1 and "1 people" in got[0] and "x.B" in got[0] and "newworld.refresh" in got[0]
+    table.write_text(json.dumps(a) + "\n" + json.dumps({**a, "person_id": "x.B", "item_id": "m:2"}) + "\n")
+    assert I.tables_behind("x", tmp_path, table) == []
+    assert I.tables_behind("nowhere", tmp_path, table) == []

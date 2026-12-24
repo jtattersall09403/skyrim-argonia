@@ -374,7 +374,8 @@ here are what a place's people say to a passer-by.
 
 1. `python3 -m tools.newworld.refresh` loads the source into the database and brings the story digest and explorer level. A load error is mended in the source, never in the table.
 2. `python3 -m tools.places identities check <place_id>` shows 0 problems. It proves a row for every placed person
-   and a person for every row, roles equal to `people.jsonl`'s, names unique in the new world (every other place's
+   and a person for every row, every person's possessions in the tables the build reads (a person missing there is built
+   in their base's own clothes: do 1 again and commit the tables), roles equal to `people.jsonl`'s, names unique in the new world (every other place's
    people source, the story's roster, BM&V's talkers) and by the naming rules, one roof and one head for each
    household, the drafter's head and partner kept, every guard's trade naming the place's guard body, one or two
    sentences of backstory, every cite existing, and the story's people as one: a row's `cast` names a person a
