@@ -42,7 +42,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 ### (speaks first) (`topic.mn15-thalia-opens`; stages [10, 12]; essential: no refusal band)
 - Intent: The Ghost of Thalia Anthemis, beside her empty frame, as the player comes in. She speaks first: they've stopped. They heard somebody breathing, and it isn't one of them. They'll begin again as soon as the visitor has gone; they've been at it for nearly a thousand years and it gets worse. She is Thalia Anthemis, and she was chime-master of this hall. What has a living person come down here for (its answer is topic.mn15-thalia-door). Does: nothing.
 - May state:
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one row of eight tall stone columns stands against the sky, each with an iron bracket at its head, taller and taller towards one end.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: two long rows of tall stone columns stand against the sky with nothing on top of them but iron arms, taller and taller towards one end.
 - Thalia Anthemis's knowledge at stage 10:
   - `fact.mn15.door-sings`: knows
   - `fact.mn15.tune`: knows
@@ -77,7 +77,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - May state:
   - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
   - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one row of eight tall stone columns stands against the sky, each with an iron bracket at its head, taller and taller towards one end.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: two long rows of tall stone columns stand against the sky with nothing on top of them but iron arms, taller and taller towards one end.
 - Thalia Anthemis's knowledge at stage 10:
   - `fact.mn15.door-sings`: knows
   - `fact.mn15.tune`: knows
@@ -144,7 +144,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### Your players are at rest, all four of them. (`topic.mn15-at-rest`; stages [20]; essential: no refusal band)
-- Intent: The Ghost of Thalia Anthemis, told that the four are at rest. Checks: all four players destroyed. Tells: then nobody will begin again when the player goes, and she thanks them. They were good once, all four. Now the hymn: Kynareth, Dibella, Z'en, Mara. She says it twice and has the player say it back. The chimes in front of the door don't hang in that order, so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid behind the door. For anyone she hasn't taught they are only chimes, and neither the door nor the dead will listen. They'll listen to the player now. What the knights were guarding is in the kings' vault, at the bottom of the halls behind the door. Does: sets stage 30.
+- Intent: The Ghost of Thalia Anthemis, told that the four are at rest. Checks: all four players destroyed. Tells: then nobody will begin again when the player goes, and she thanks them. They were good once, all four. Now the hymn: Kynareth, Dibella, Z'en, Mara. She says it twice and has the player say it back. The chimes in front of the door don't hang in that order, so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid near the door. For anyone she hasn't taught they are only chimes, and neither the door nor the dead will listen. They'll listen to the player now. What the knights were guarding is in the kings' vault, at the bottom of the halls behind the door. Does: sets stage 30.
 - May state:
   - `fact.mn15.tune`: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and the first mistake wakes the dead who lie behind it. For anyone Thalia has not taught they are only chimes.
 - What the player does at these stages (set it up: who, where, what danger, what they need):
@@ -181,7 +181,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### I've brought your chime-hammer. (`topic.mn15-hammer`; stages [20]; essential: no refusal band)
-- Intent: The Ghost of Thalia Anthemis, given her hammer. Checks: the player has Thalia's Chime-Hammer. Tells: that's the one. When the player is well away she'll call in any of them who are left and play them down properly, and that will be the end of it. Now the hymn: Kynareth, Dibella, Z'en, Mara. She says it twice and has the player say it back. The chimes in front of the door don't hang in that order, so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid behind the door. For anyone she hasn't taught they are only chimes, and neither the door nor the dead will listen. They'll listen to the player now. What the knights were guarding is in the kings' vault, at the bottom of the halls behind the door. Does: takes the hammer; sets stage 30.
+- Intent: The Ghost of Thalia Anthemis, given her hammer. Checks: the player has Thalia's Chime-Hammer. Tells: that's the one. When the player is well away she'll call in any of them who are left and play them down properly, and that will be the end of it. Now the hymn: Kynareth, Dibella, Z'en, Mara. She says it twice and has the player say it back. The chimes in front of the door don't hang in that order, so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid near the door. For anyone she hasn't taught they are only chimes, and neither the door nor the dead will listen. They'll listen to the player now. What the knights were guarding is in the kings' vault, at the bottom of the halls behind the door. Does: takes the hammer; sets stage 30.
 - May state:
   - `fact.mn15.tune`: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and the first mistake wakes the dead who lie behind it. For anyone Thalia has not taught they are only chimes.
 - Saying the line does: takeItem ['thing.mn15.hammer', 1]

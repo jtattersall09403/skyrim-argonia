@@ -52,10 +52,10 @@ foundation: 'Built from main-plot.md §5 quest 15 (option B of the owner''s #128
   who speaks first, her four dead players to be laid to rest or slipped past for her hammer, the four chimes, the dead who
   wake at the first wrong one, the Unbound who camp before a door they cannot open, the wraith, the hoard and the kings''
   words on why the Root was sealed. The door answers only to somebody the chime-master has taught, so nobody opens it by trying
-  every order: the Unbound have tried. The hymn is written nowhere, at Kyrenos or at Orestheia, or the errand in the crypt
-  would be for nothing. The chime-master is a ghost as Skyrim''s are, whom no blow can hurt, so the quest never has to answer
-  for her death. The tablet in the vault is cut in the old kings'' writing, which the player cannot read. The knights'' own
-  copy of it, in plain words, lies beside it. Who the quest cannot go on without: Never-Writes-Twice.'
+  every order: the Unbound have tried. The tune cut into the beam of her chime-frame opens nothing by itself, so the errand
+  in the crypt is never for nothing. The chime-master is a ghost as Skyrim''s are, whom no blow can hurt, so the quest never
+  has to answer for her death. The tablet in the vault is cut in the old kings'' writing, which the player cannot read. The
+  knights'' own copy of it, in plain words, lies beside it. Who the quest cannot go on without: Never-Writes-Twice.'
 recordSources:
   places:
   - the place records orestheia and kothringi-ruin-m12-m93 (newworld/story/data/db/place.jsonl, place_note.jsonl, place_give.jsonl),
@@ -292,7 +292,7 @@ placements:
   anchor:
     place: kothringi-ruin-m12-m93
     rule: navmesh
-    need: the foot of the row of columns
+    need: the foot of the two rows of columns
 - ref: marker.mn13.orestheia
   kind: marker
   enabled: true
@@ -706,9 +706,10 @@ placements:
   name: Risen Knight
   anchor:
     place: orestheia
-    room: Chime Galleries
+    room: Royal Hall of Orestheia
     rule: navmesh
-    need: on the first bier in the first of the galleries, just inside the great door, on the only way on
+    need: on the first bier in the side hall behind the Unbound's camp, which opens on the royal hall with no door, out of
+      sight of the chimes
 - ref: npc.mn15.bier-dead-2
   kind: person
   enabled: false
@@ -723,9 +724,10 @@ placements:
   name: Risen Knight
   anchor:
     place: orestheia
-    room: Chime Galleries
+    room: Royal Hall of Orestheia
     rule: navmesh
-    need: on the second bier in the first of the galleries, just inside the great door, on the only way on
+    need: on the second bier in the side hall behind the Unbound's camp, which opens on the royal hall with no door, out of
+      sight of the chimes
 - ref: npc.mn15.deep-dead-1
   kind: person
   enabled: true
@@ -964,8 +966,8 @@ stages:
 - id: 10
   place: kothringi-ruin-m12-m93
   learns: []
-  directions: 'From far off: one row of eight tall stone columns stands against the sky, each with an iron bracket at its
-    head, taller and taller towards one end.'
+  directions: 'From far off: two long rows of tall stone columns stand against the sky with nothing on top of them but iron
+    arms, taller and taller towards one end.'
   sends:
     from: helstrom
     to: kothringi-ruin-m12-m93
@@ -1057,7 +1059,7 @@ stages:
   journalText: Never-Writes-Twice told me the way to Kyrenos. The rootworm goes to Korydon for 25 gold, and a boat goes from
     there to Kharaxos for another 25. I leave Kharaxos by the road north-west, take the signpost's arm for Oeneas and cross
     the bridges to that hamlet. Then I follow the road west over one more bridge and past the signpost for Nacydes. Kyrenos
-    is one row of tall columns against the sky, and steps behind the stage go down to the crypt.
+    is two rows of tall columns against the sky, and steps behind the stage go down to the crypt.
   objectives:
   - id: kyrenos
     text: text.objective.mn15.kyrenos
@@ -1230,7 +1232,7 @@ stages:
   journal: text.journal.mn15.30
   journalText: 'Thalia Anthemis taught me the knights'' hymn. The chimes in front of the great door in Orestheia are struck
     in this order: Kynareth, Dibella, Z''en, Mara. They don''t hang in that order, so I have to read them, and if I get it
-    wrong it will wake the dead who lie behind the door. What the knights guarded is in the kings'' vault, at the bottom of
+    wrong it will wake the dead who lie near the door. What the knights guarded is in the kings'' vault, at the bottom of
     the halls behind it. Orestheia is in the deep marsh south-east of Helstrom, past Ixu-Maan and Gaxu-Reet. From Kyrenos
     I go back by Oeneas, Kharaxos and Korydon to Helstrom first.'
   objectives:
@@ -1404,8 +1406,8 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn15.35
-  journalText: 'I struck a wrong chime, and Thalia said that would wake the dead who lie behind the door. I have to start
-    again from the first: Kynareth, Dibella, Z''en, Mara.'
+  journalText: 'I struck a wrong chime, and Thalia said that would wake the dead who lie near the door. I have to start again
+    from the first: Kynareth, Dibella, Z''en, Mara.'
   objectives:
   - id: again
     text: text.objective.mn15.again
@@ -1420,8 +1422,8 @@ stages:
     going: 'The second of the three seal-stones that open the Kings'' Gate is in Orestheia, behind a door that opens to the
       knights'' music. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root,
       where all the trees'' roots meet under the sea, before the Unbound do.'
-    next: Strike the hymn again from Kynareth, and be ready for the dead behind the door.
-    ways: The two dead behind the door can be fought, turned or slipped past.
+    next: Strike the hymn again from Kynareth, and be ready for the dead near the door.
+    ways: The two dead of the side hall can be fought, turned or slipped past.
     carriers:
     - know: start again
       by:
@@ -1604,8 +1606,8 @@ topics:
   intent: 'Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, then the boat to Kharaxos
     for twenty-five more. Leave Kharaxos by the road north-west and take the signpost''s arm for Oeneas. It''s four bridges
     to Oeneas, a hamlet under one great copper willow. From there follow the road west, over one more bridge and past the
-    signpost for Nacydes. Kyrenos is one row of tall columns against the sky, and there are steps down behind the stage. The
-    dead walk among the columns after dark. Does: sets stage 12.'
+    signpost for Nacydes. Kyrenos is two rows of tall columns against the sky, and there are steps down behind the stage.
+    The dead walk among the columns after dark. Does: sets stage 12.'
   new: true
 - id: topic.mn15-on-foot
   label: How do I walk to Kyrenos?
@@ -1685,10 +1687,10 @@ topics:
   intent: 'The Ghost of Thalia Anthemis, told that the four are at rest. Checks: all four players destroyed. Tells: then nobody
     will begin again when the player goes, and she thanks them. They were good once, all four. Now the hymn: Kynareth, Dibella,
     Z''en, Mara. She says it twice and has the player say it back. The chimes in front of the door don''t hang in that order,
-    so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid behind
-    the door. For anyone she hasn''t taught they are only chimes, and neither the door nor the dead will listen. They''ll
-    listen to the player now. What the knights were guarding is in the kings'' vault, at the bottom of the halls behind the
-    door. Does: sets stage 30.'
+    so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid near the
+    door. For anyone she hasn''t taught they are only chimes, and neither the door nor the dead will listen. They''ll listen
+    to the player now. What the knights were guarding is in the kings'' vault, at the bottom of the halls behind the door.
+    Does: sets stage 30.'
   uses:
   - fact.mn15.tune
   new: true
@@ -1703,7 +1705,7 @@ topics:
     one. When the player is well away she''ll call in any of them who are left and play them down properly, and that will
     be the end of it. Now the hymn: Kynareth, Dibella, Z''en, Mara. She says it twice and has the player say it back. The
     chimes in front of the door don''t hang in that order, so read the names. One mistake and the hymn has to begin again,
-    and the first will wake the dead who were laid behind the door. For anyone she hasn''t taught they are only chimes, and
+    and the first will wake the dead who were laid near the door. For anyone she hasn''t taught they are only chimes, and
     neither the door nor the dead will listen. They''ll listen to the player now. What the knights were guarding is in the
     kings'' vault, at the bottom of the halls behind the door. Does: takes the hammer; sets stage 30.'
   when:
@@ -1860,7 +1862,7 @@ review:
     ids:
     - quest.main.mn15
     finding: The dead woken by a mistake were in a cell the player never crosses.
-    answer: They lie in the first gallery, just inside the door.
+    answer: They lie in the side hall, which is open to the royal hall, and come out at the noise.
   - id: F9
     severity: blocking
     ids:

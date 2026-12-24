@@ -482,7 +482,7 @@ placements:
   anchor:
     place: kothringi-ruin-m12-m93
     rule: navmesh
-    need: the foot of the row of columns
+    need: the foot of the two rows of columns
 - ref: marker.mn13.vorannuhl
   kind: marker
   enabled: true

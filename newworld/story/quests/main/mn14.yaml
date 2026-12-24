@@ -826,8 +826,8 @@ stages:
 - id: 10
   place: blackrose-prison
   learns: []
-  directions: 'From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight
-    thick towers of different heights set close round it and fires burning along the walls.'
+  directions: 'From far off: a round grey fortress low in the marsh, eight fat towers set close round one that is twice as
+    tall, with fires burning along the tops of them.'
   sends:
     from: helstrom
     to: blackrose-prison
@@ -1026,8 +1026,8 @@ stages:
   journal: text.journal.mn14.11
   journalText: Never-Writes-Twice told me the way to Blackrose Prison. I take the rootworm to Korydon for 25 gold and the
     boat from there to Blackrose for 15. From Blackrose's quay I go east on foot, over the marsh and across one stream. It's
-    one great drum of dark stone with a broken top, on a mound, with eight thick towers set close round it. The gate-captain
-    stands outside, on this side of it. The thief's seal-stone is in the warden's vault inside.
+    a round grey fortress with eight towers set close round a taller one. The gate-captain stands outside, on this side of
+    it. The thief's seal-stone is in the warden's vault inside.
   objectives:
   - id: gate
     text: text.objective.mn14.gate
@@ -1797,10 +1797,10 @@ topics:
   - 10
   essential: false
   intent: 'Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, and then the boat to Blackrose
-    for fifteen. From Blackrose''s quay it''s on foot, east over the marsh and across one stream. It is one great round drum
-    of dark stone with a broken top, on a mound, with eight thick towers set close round it. The Empire built it as a prison,
-    and the people in it now are the descendants of the prisoners. Do not go up to the walls. Find their gate-captain first,
-    on this side of the prison, and see what he wants. The same boat and the same worm bring them back. Does: sets stage 11.'
+    for fifteen. From Blackrose''s quay it''s on foot, east over the marsh and across one stream. It is a round grey fortress
+    with eight towers set close round a taller one. The Empire built it as a prison, and the people in it now are the descendants
+    of the prisoners. Do not go up to the walls. Find their gate-captain first, on this side of the prison, and see what he
+    wants. The same boat and the same worm bring them back. Does: sets stage 11.'
   uses:
   - fact.mn14.hostile
   new: true
