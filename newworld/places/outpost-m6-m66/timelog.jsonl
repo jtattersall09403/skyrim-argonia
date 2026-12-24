@@ -579,3 +579,4 @@
 {"t": "phase", "at": 1798120406.44, "name": "plan", "note": "", "pass": "p1798120404"}
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "promises", "sub": "", "kind": "checking", "start": 1798121039.48, "end": 1798121050.38, "secs": 10.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798120404", "args": "outpost-m6-m66 --gather", "counts": {}}
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "programme", "sub": "", "kind": "other", "start": 1798121623.31, "end": 1798121640.77, "secs": 17.5, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798120404", "args": "check outpost-m6-m66", "counts": {}}
+{"t": "phase", "at": 1798125191.78, "name": "kit intake", "note": "", "pass": "p1798120404"}

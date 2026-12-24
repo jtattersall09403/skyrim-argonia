@@ -1,0 +1,10 @@
+{
+ "copy_of": "kingofthemurkmire.huluxinoaglocation/HuluxinoagRoots",
+ "cut": {
+  "empty": true
+ },
+ "name": "The room of hands",
+ "kit": {
+  "room": "RoomOfHands"
+ }
+}

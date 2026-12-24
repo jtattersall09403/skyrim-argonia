@@ -154,7 +154,20 @@ def kit_refs(draft: Path) -> list[dict]:
     for line in one.read_text().splitlines() if one.exists() else ():
         r = json.loads(line)
         out.append({"base": f"{PLUGIN}:{r['key']}", "rx": 0, "ry": 0, "rz": r["turn"], **r})
+    doors = draft / "interactions.json"
+    for d in json.loads(doors.read_text()) if out and one.exists() and doors.exists() else ():
+        # an opening with no leaf (a dark gap between two roots) is no piece of the building: only the door list has it
+        if d.get("leaf") is False and not any(r["base"].endswith(f":{d['key']}") and math.dist(r["pos"], d["pos"]) < 1 for r in out):
+            near = min(out, key=lambda r: math.dist(r["pos"], d["pos"]))
+            out.append({"id": d["id"], "base": f"{PLUGIN}:{d['key']}", "section": near["section"], "pos": d["pos"],
+                        "rx": 0, "ry": 0, "rz": d["turn"], "scale": 1})
     return out
+
+
+def models_folder(export: Path, namespace: str) -> Path:
+    """The export's folder of models under `meshes/Argonia`, however its maker wrote its capitals (TeelFen)."""
+    top = export / "Data" / "meshes" / "Argonia"
+    return next((d for d in top.iterdir() if d.name.lower() == namespace), top / namespace.title()) if top.is_dir() else top / namespace.title()
 
 
 def in_sections(sec: str, prefixes: list[str], exclude: list[str]) -> bool:
@@ -449,11 +462,11 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
 def room_statics(room: Path, namespace: str, path: Path = KIT_FILE, placed: list[dict] | None = None) -> dict:
     """A kit room's models as kit statics (bounds read from each NIF), keys kept as `statics` keeps them."""
     from tools.navmesh.nif_bounds import bounds
-    mesh_dir = room / "Data" / "meshes" / "Argonia" / namespace.title()
+    mesh_dir = models_folder(room, namespace)
     bases = {}
     for p in placed or json.loads((room / "survey" / "placements.json").read_text()):
         b = bounds((mesh_dir / f"{p['mesh']}.nif").read_bytes())
-        bases[p["mesh"]] = {"sig": p["type"], "model": f"Argonia\\{namespace.title()}\\{p['mesh']}.nif",
+        bases[p["mesh"]] = {"sig": p["type"], "model": f"Argonia\\{mesh_dir.name}\\{p['mesh']}.nif",
                             "obnd": [*map(math.floor, b["lo"]), *map(math.ceil, b["hi"])]}
     tmp = room / "Review" / "bases.json"
     tmp.parent.mkdir(exist_ok=True)
@@ -650,6 +663,19 @@ def street_leaves(listed: list[dict], by_kit: dict) -> dict[str, list]:
     return out
 
 
+def room_files(folder: Path) -> list:
+    """A room's record and what stands in it: `survey/placements.json`, or the `refs` a small place writes in the record."""
+    rec, f = json.loads((folder / "room.json").read_text()), folder / "survey" / "placements.json"
+    placed = json.loads(f.read_text()) if f.exists() else rec["refs"]
+    if placed and "key" in placed[0]:          # in the outside's own words: the piece's key, metres, one turn
+        for d in rec["doors"]:                 # and a door goes by its own id, which its partner outside gives
+            d["slot"] = d["id"]
+        placed = [{"mesh": p["key"], "type": kind, "slot": p.get("id") if kind == "DOOR" else None, "yaw": p["turn"],
+                   "position": [v * UNITS for v in p.get("pos") or p["position"]], "scale": p.get("scale", 1)}
+                  for kind, rows in (("STAT", placed), ("DOOR", rec["doors"])) for p in rows]
+    return [rec, placed]
+
+
 def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], heads: dict, namespace: str) -> dict[str, dict]:
     """A light-kit city's rooms with every street door paired with the exterior's leaf of the same slot, both ways, each
     leaf of a pair with its own (`draft`: the exterior's folder, whose interactions.json says which leaf is whose).
@@ -660,13 +686,22 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
     from tools.places.hands import write_rows
     data(export, namespace)
     title = namespace.title()
-    meshes = export / "Data" / "meshes" / "Argonia" / title
+    meshes = models_folder(export, namespace)
     pdir = ROOT / "newworld" / "places" / place_id
     ext_f = pdir / "spaces" / "exterior" / "refs.jsonl"
     ext = [json.loads(line) for line in ext_f.read_text().splitlines() if line.strip()]
     by_kit = {(r.get("kit") or {}).get("id"): r for r in ext}
-    leaves = street_leaves(json.loads((draft / "interactions.json").read_text()), by_kit)
-    recs = {n: [json.loads((export / "rooms" / n / f).read_text()) for f in ("room.json", "survey/placements.json")] for n in names}
+    listed = json.loads((draft / "interactions.json").read_text())
+    leaves, step, own = street_leaves(listed, by_kit), {}, {v["kit"]: k for k, v in load().items() if v["namespace"] == namespace}
+    for d in listed:                       # an opening with no leaf has no kit id of its own among the pieces: known by where it stands
+        leaf = leaves.get(d["slot"]) or [r for i in (d["id"],) if i in by_kit for r in [by_kit[i]]] or [
+            r for r in ext if d.get("key") and d.get("pos") and r["base"] == own.get(d["key"]) and math.dist(r["pos"], d["pos"]) < 1.0]
+        if not leaf:
+            continue
+        leaves[d["slot"]] = leaf
+        if d.get("partner") and d["partner"] not in by_kit:            # a small place says the room's own slot as the partner
+            leaves[d["partner"]], step[d["partner"]] = leaf, d
+    recs = {n: room_files(export / "rooms" / n) for n in names}
     table = room_statics(export, namespace, placed=[p for _, ps in recs.values() for p in ps if (meshes / f"{p['mesh']}.nif").exists()])
     keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
     out = {}
@@ -684,10 +719,14 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
                          "flags": [], "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "slot": p.get("slot")}})
         for d in rec["doors"]:
             outside = leaves[d["slot"]]
-            poses = hung(d, table[outside[0]["base"]]["bounds"], len(outside) == 2)
+            within = keys.get(d.get("base"))                           # a leaf made for the inside alone (a lid seen from below)
+            poses = hung(d, table[within or outside[0]["base"]]["bounds"], len(outside) == 2)
+            stood = [p for p in placed if p["type"] == "DOOR" and d["slot"] in step and p.get("slot") == d["slot"]]
+            if stood:                                                 # the leaf's own row says how its maker hung it
+                poses = [([round(float(v), 3) for v in p["position"]], round(float(p["yaw"]) % (2 * math.pi), 5)) for p in stood]
             for i, (o, (pos, turn)) in enumerate(zip(outside, poses, strict=True)):
                 rid = mint(place_id, "kit-room", name, "door", d["slot"], str(i))
-                row = {"id": rid, "edid": None, "base": o["base"], "kind": "door", "pos": pos, "rot": [0, 0, turn], "scale": 1,
+                row = {"id": rid, "edid": None, "base": within or o["base"], "kind": "door", "pos": pos, "rot": [0, 0, turn], "scale": 1,
                        "layer": "place", "flags": [], "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "slot": d["slot"]},
                        "door": {"to_space": "exterior", "to_ref": o["id"]}}
                 x, y, z, _ = d["arrival"]
@@ -696,6 +735,10 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
                              "to_rot": [0, 0, round(inward(d), 5)]}
                 b = table[o["base"]]["bounds"]
                 ways(o, row, b[1][0] if len(outside) == 2 else (b[0][0] + b[1][0]) / 2, back=i == 1)
+                if d["slot"] in step:                                 # the step out as the kit set it, looking away from the leaf
+                    m, at = step[d["slot"]]["middle"], [round(float(v), 2) for v in step[d["slot"]]["arrival"]]
+                    row["door"].update(to_pos=at, to_rot=[0, 0, round(math.atan2(at[0] - m[0], at[1] - m[1]) % (2 * math.pi), 5)])
+                    o["door"]["arrival"] = list(at)
                 rows.append(row)
                 n_doors += 1
         head = {**heads.get("*", {}), **heads.get(name, {})}
