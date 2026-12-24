@@ -145,7 +145,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Who and why here**: the water killed the tree and rot hollowed it. Root-Folk of Helstrom live in it and cut their rooms out of the
   dead wood. The player sees the tide-line of the old lake on the bark and the adze marks on every wall.
 - **What the player does**: climbs the ramp round the inside of the tree, from floor to floor, to the broken top.
-- **What the player takes**: the Heartwood Bow, black drowned cypress, dense and heavy to draw, which does the damage of a bow of the band above. It has no enchantment.
+- **What the player takes**: the Drowned Bow, black cypress from the lake, dense and heavy to draw, which does the damage of a bow of the band above. It has no enchantment.
 - **Under it**: small. The top of the tree lies where it fell, half in the lake: a hollow log to walk into, wet at the far end, with
   giant leeches in the flooded part and the last black heartwood beyond them.
 - **Outline**: one thick bare trunk, flat broken top, no branches.
@@ -156,7 +156,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
   not bear it. (c) The page's overturned tree with huts in its root plate: a fan of roots again, and the form given is a trunk. In (a) the
   trouble comes out of the walls.
 
-### Leaning Willow, was Uzu-Tegh (`outpost-9-m85`), D4, new idea
+### Basket Willow, was Uzu-Tegh (`outpost-9-m85`), D4, new idea
 
 - **Form**: one found, trained living wood. Met from afar: four round woven storeys, leaning, under one drooping green crown.
 - **Rule 2**: The lore has root and living wood trained into shape by Argonian hands; here, because a sandbar will not bear a post, a family
@@ -169,7 +169,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Outline**: a leaning stack of round baskets under a wide hanging crown.
 - **Now**: the roots have to be cut back under water every spring. Two years ago ripper eels came in after the catch, and nobody can put a hand
   in the water. The roots have choked one another, and the third storey, which they feed, is dying back.
-- **Name**: English, as travellers put it, for what is seen. Like Broken Tusk.
+- **Name**: English, by the boatmen of the lake, for the woven rooms and the trap. Like Broken Tusk.
 - **Beasts**: the page asks for leeches in the root chamber. Kaj-Uxith has them by the ruling, and an eel-trap is where ripper eels come.
 - **Candidates**: (a) this one. (b) A ring of willows with rooms between them: Oxayo's and Calyphe's shapes. (c) A willow bridge: Inoio and
   Slough Point are the bridges. (a) has the stays the page lists, and one craft makes the house and the trap.
@@ -339,7 +339,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 | Luntoc | wide funnel of racks | fights crabs between heaps of bones | blade poison | material-culture:134 |
 | Marzai | humps up a hill | climbs through a kiln | gauntlets | material-culture:71 |
 | Kaj-Uxith | bare broken trunk | climbs a ramp inside a tree | bow | kothringi:59 |
-| Leaning Willow | stacked baskets, green crown | wades into a living trap | shield | material-culture:314 |
+| Basket Willow | stacked baskets, green crown | wades into a living trap | shield | material-culture:314 |
 | Agia Nero | three leaning drums | goes down a well through a tower | cuirass | material-culture:28 |
 | Fort Rustmoth | keep with a swollen tower | mines a wall | mace | material-culture:57 |
 | Gandranen | half dome and slope | climbs a slide of books | skill books | shadowfen:73 |
@@ -356,7 +356,7 @@ Two of seventeen have magic in them. Names of ours: two Ayleid, two Jel, three E
 ## The first reading, and what it changed
 
 The reader passed eleven and failed six; it also read the set. Cured: Aransel (the dead do not step down, they are up when the player
-arrives); Luntoc (Lujei has the eel skins and the gizzard stone; at the later readings The Warm Seed was found to have the cast snake skin, and Xi-Inou the lit skin); Kaj-Uxith (leeches, as the ruling says, and Leaning Willow takes the ripper eels
+arrives); Luntoc (Lujei has the eel skins and the gizzard stone; at the later readings The Warm Seed was found to have the cast snake skin, and Xi-Inou the lit skin); Kaj-Uxith (leeches, as the ruling says, and Basket Willow takes the ripper eels
 that belong in an eel-trap); Agia Nero (a well through the tower, since Yina is the house that goes from dry to drowned); Loriasel (the trouble comes
 up the stair); Fort Gysilla (no slate, no peat, another act). The Ribcage goes up where Yalugo goes down. No two prizes share an effect.
 Prizes were also set against the other regions' decisions as they stood on their branches: no ring or helm for breathing water, no crossbow and no
@@ -376,7 +376,7 @@ All seventeen passed the independent reader on 2026-12-24, after six readings; t
 - They are in the one form of `docs/design/place-record.md`, which came on to main while they were being written.
 - `held_by` stands where no influence governs. Population is the sum of the demographics, or 0 in a ruin.
 - The rows of `ties.json` that change only in `said` point at sections which the new form no longer has (hooks, faith, overview).
-- Outlines new for the new masses: Luntoc, Kaj-Uxith, Leaning Willow, Agia Nero and the simplified roots of Tum-Deek. They were compared with the
+- Outlines new for the new masses: Luntoc, Kaj-Uxith, Basket Willow, Agia Nero and the simplified roots of Tum-Deek. They were compared with the
   whole province and with the records already on the other regions' branches: none above 0.80, no near neighbour above 0.70.
 - Two passages of the magic table agree with the records as they stand: the great snake in the reeds west of Tum-Deek for Call Vipers, and the wisp on the
   lake for Marzai's Blinding Light. The old draft's stolen lantern contradicted that table and is gone.
@@ -386,7 +386,7 @@ All seventeen passed the independent reader on 2026-12-24, after six readings; t
 - The powers that the Hist at Marzai and the sapling at Tum-Deek give are rows of the province's communion table (`newworld/sources/magic/magic.json`), which
   many settlements have and which this work does not own. They are not counted as marvels: neither place is about them.
 - After the first reading of the finished records: the raised slaves went from Vanua Nen (Aransel has them), the crabs from Agia Nero (Luntoc has them) and
-  two prizes are found and no longer handed over (Luntoc, Leaning Willow). A new tie joins Tum-Deek to the well at Agia Nero.
+  two prizes are found and no longer handed over (Luntoc, Basket Willow). A new tie joins Tum-Deek to the well at Agia Nero.
 
 Where an entry above and its record differ in a detail, the record is right: it was cured after the entry was written.
 
@@ -400,3 +400,22 @@ Rules 1 to 13 at the top were read again beside the finished records on 2026-12-
   records, which are not here: the exact held record of each is chosen when its place is stocked.
 - 10: the needs of quests stand in `quest_needs`. 11: compared by a script, the kept fields are as they were. 13: the branch changes this folder only.
 - Not run here, as the brief says: `make land`, the plugin, the database and the Atlas.
+
+## Read again on main as it stood on the evening of 2026-12-24
+
+`origin/main` was merged, every check run again, and the finished records given to two fresh readers, half the region each. Both read
+without this file or `review.md`. No idea failed. What changed:
+
+- **Names against the other regions**, whose records came after ours: Chixathe has Leaning Tree, Murkwood Leaning Stakes and Percar Leaning Idols, so
+  Leaning Willow is Basket Willow. Nha-Enasa has the Heartwood Axe, so Kaj-Uxith's bow is the Drowned Bow. The look of Kaj-Uxith no longer
+  opens with the words of Snakeskin Hollow's. Both are the trunks which the share gives them; ours is an island tower with a ramp, theirs a snake's den.
+- **Gemin**: the vaults belonged to the Conclave of Baal, and a failed spell of an initiate sank them (UESP, Lore:Vaults of Gemin and
+  Arena:Vaults of Gemin, read in a search engine's summary, since the site refuses a direct reading). The record had said that the lore knows only the
+  tablet. The Orma still cut them, which is our one change; the sinking now explains the leaning slabs and the flooded level.
+- **Gandranen** had Gemin's story, a missing scholar and a colleague who waits. Gemin's is owed to a tie, so Gandranen's three dead are brothers who sold the books.
+- **Slough Point** has the relic-hunters whom its tie to Aransel owes. **The Ribcage** says whose rite it is: the Dead-Water Nagas'.
+- **Luntoc**: the cistern has its own pieces and a stair down from the ash-hole.
+- The rest is wording: clauses that ended on a preposition, a drowned carver at Kaj-Uxith (no Argonian drowns), and sentences that could be read two ways.
+- Left as it is: the reason of Slough Point's first terrain need still names a customs house, since the terrain needs stay.
+- Outlines were compared with the records on the branches of Chixathe, Hatandros, Nha-Enasa, Okuwun and the Valley of Storms: none above 0.78, and the limit is 0.80.
+  Althii, Banujha, Murkwood, Nushara, Percar and Tulmek had no records to compare yet.
