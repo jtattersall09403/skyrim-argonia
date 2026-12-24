@@ -1,0 +1,119 @@
+{
+ "place_id": "nenria",
+ "source_id": "nyhus.cluster.ranmora.55.-43",
+ "similar": [],
+ "draft": {
+  "vary_interiors": true,
+  "add": []
+ },
+ "fit": {
+  "pivot": [
+   230573.5,
+   -176077.3
+  ],
+  "anchor": [
+   -55200.0,
+   140900.0
+  ],
+  "rot_deg": 55.0,
+  "cost": 0.0,
+  "clusters": {},
+  "separated": [],
+  "clusters_info": [],
+  "relief_norm": 212.0,
+  "patch_max": 105.0
+ },
+ "clearance": {
+  "tree": {
+   "building": 276.0,
+   "door": 768.0,
+   "street": 0.0,
+   "samples": 109
+  },
+  "low": {
+   "building": 17.8,
+   "door": 472.6,
+   "street": 0.0,
+   "samples": 44
+  }
+ },
+ "factions": [
+  {
+   "id": "nenria.crime",
+   "kind": "crime",
+   "name": "Nenria",
+   "jail": null,
+   "owing": null,
+   "law": "none",
+   "law_why": "no one keeps law: abandoned, ruined"
+  },
+  {
+   "id": "nenria.town",
+   "kind": "town",
+   "crime": "nenria.crime"
+  }
+ ],
+ "stations": {
+  "needed": [],
+  "found": {},
+  "missing": [],
+  "added": [],
+  "rent_bed": null
+ },
+ "lights": {
+  "added": []
+ },
+ "hang": {
+  "added": []
+ },
+ "sap": {
+  "added": []
+ },
+ "ground": {
+  "bundle": "ground.nenria",
+  "sha": "338c28ddfa1235ca0a72a18afca2467ca67f0a4a243f7768892c887d7b5632ca",
+  "stamp": "b426b5343f3c9755"
+ },
+ "source": {
+  "bundle": "src.nyhus.cluster.ranmora.55.-43",
+  "stamp": "432136f36d160b65"
+ },
+ "radius_m": 70,
+ "counts": {
+  "source_refs": 252,
+  "placed": 104,
+  "adapted": 0,
+  "replaced": 0,
+  "dropped": 148,
+  "exterior_refs": 102,
+  "clusters": 9,
+  "land_patches": 0,
+  "plants_cleared": 4,
+  "paths": 0,
+  "interiors": 3,
+  "people": {
+   "guard": 2,
+   "resident": 16
+  },
+  "beds": 28
+ },
+ "draft_key": "d357d6a711d2c8b6",
+ "wholesale": {
+  "offset": -4173.0,
+  "band": 512.0,
+  "pieces": 103,
+  "dropped": 106,
+  "raised_max": 0.0,
+  "lowered_max": -0.0,
+  "band_steepest_deg": 0.0,
+  "source_water_area_m2": 1595,
+  "held_by_water": 0,
+  "take": 2700.0,
+  "laid": "2026-12-24T08:59:25Z"
+ },
+ "agent_saves_applied": [
+  "agent-20261224T092339",
+  "agent-20261224T092531",
+  "agent-20261224T092556"
+ ]
+}

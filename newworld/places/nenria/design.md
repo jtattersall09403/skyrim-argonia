@@ -51,6 +51,22 @@ Ayleid stone from the held Ayleid kits (`cc-ayleid-resources`, `ayleid-ruins-bui
 buildings) and the share kept are written in `source.md` from the stills and `look --source ... units` when the build
 starts; the choice is pinned then (`JUDGED` and `sources-match --pin`).
 
+### The approach, decided (24 December 2026)
+
+Nenria is made by the source-place method, from Ranmora, and not custom from a kit. The owner left the choice open
+(#131, 2026-12-23) and the lead decided it: the white Ayleid kit is planned and not built, while both of the levels
+Nenria needs exist today in a source graded at 70 per cent kept. What was looked at and what is kept:
+
+- **Outside**, Ranmora's round roofless hall, its spiral stair, broken arch and ring walls are carried whole, turned
+  to face the road's end. The round hall is the record's tallest, hollow column. Ranmora's northern trees, dirt cliffs
+  and bridge feet are left out; the green mound is already our own ground, so none of the source's ground is brought.
+- **The spiral of columns** is nine held white columns from Skyrim's own Ayleid set (`ArgoniaOwn.esp` copies ArColumn01,
+  02 and 03), each taller than the one before, winding in to the hall. Tried first and enough: the same stone as
+  Ranmora's walls. King of the Murkmire's copies are green and do not match. No new piece is made.
+- **Inside**, one of the two cells is carried: the Lower Sanctum holds a hall, a chapel and, 660 units (9.4 m) under
+  them, a crypt with a stair down to it, which is both of the record's levels in one room. The Crown Sanctum is left
+  out: nothing the record promises needs a third level, and a small hall stays small.
+
 ## Its part in a playthrough
 
 Measured 2026-12-20 from the records: danger band D3; strength D4 (its boss), reach D2 (from a minor road), reward D4.
@@ -58,23 +74,25 @@ Measured 2026-12-20 from the records: danger band D3; strength D4 (its boss), re
 back from Karsh-Naal Camp to Jal-Veesa runs past it (`mn04.yaml`, the route's `past: place:nenria`).
 
 Role: **early warning** ([early-game-places](../../../docs/research/early-game-places.md), section 4): near the early
-main quest places and in a deadly band. A player hears of it and walks past it in the first hours and comes back
-later, as New Vegas's Quarry Junction or Elden Ring's Margit. Its foes are fixed at its band (D4, foes about level 35)
-and its reward is the band's in full (tier T4: glass weapons, ebony armour, 300 to 700 gold; a find worth at least
-700); nothing is softened because it lies near the start (0035).
+main quest places and in a deadly band. A player walks past it in the first hours on main quest 4 at about level 5 to
+8, with steel or leather, and comes back later. Its foes are fixed at its band (D4, about level 35) and its reward is
+the band's in full (tier T4); nothing is softened because it lies near the start, and nothing is levelled (0035).
 
-What it gives, and when:
-1. **Heard of first**: at Jal-Veesa, Jeshun-Tal's lights among the ruins at night and the youth seen at the mound at
-   dusk (ties `jal-veesa.lights-at-nenria`, `jal-veesa.youth-at-nenria`); the wardens who guard it.
-2. **Its danger plain before it hurts**: the pulled ward-stakes on the mound, and the Ayleid dead standing at the
-   broken arch, seen from the open mound top before the player is in reach, so a player passing on main quest 4's
-   way back knows to come back stronger.
-3. **Something for a first visit**: the mound top is open ground and its dry way in is from the Urvyn Farm side (the
-   record's `dangers` note). At its edge, out of the dead's sight, a find of the reach band's worth (D2, at least 80):
-   a looter's pack beside a pulled stake, holding the looter's pick and a Welkynd shard.
-4. **The return**: the skeletons and the ghost at the arch (4), the giant snakes in the drowned cellar (2), the
-   ghost-knight of the hall (the boss), and the boss chest at the undercroft altar (record gives 0 to 3); the Welkynd
-   stone that lights by itself in the undercroft.
+It is entered for three things a player can get nowhere else on these roads: **Welkynd stones to carry away**, each of
+which gives back magicka once when it is used; **a knight's gilded Ayleid armour and blade**; and **the altar's
+reliquary** at the bottom. Each step in is harder than the last and pays at once for the fight just won, so a player
+may turn back at any step with something.
+
+| Step | Why go there | The fight, fixed | What the player gets, in proportion |
+|---|---|---|---|
+| The mound's edge, on the way in from the road | a pulled ward-stake with a pack beside it, in plain sight of the path and out of the dead's sight | none | the reach band's find (D2, worth 80 or more): the looter's pick, one Welkynd stone to use, and a note that says what stands at the arch, that the blue stones are worth a mage's money, and that the water below is where his partner went under: what to bring before coming back |
+| The broken arch at the stair's foot | the only way up into the hall, seen from the open mound | four of the Ayleid dead: three skeletons and a ghost (level 24 to 28) | an Ayleid cask at the stair's foot: 120 to 300 gold and a fine piece (tier T3); the skeletons' own blades |
+| **First level: the hall** (dry, lit by Welkynd light) | the light seen down the hollow column; an open way to the chapel, where Welkynd stones stand in their holders | the ghost-knight, before the chapel's table (level 35, the boss) | two Welkynd stones from the holders; his gilded Ayleid cuirass and shield and his sword (tier T4), laid by his seat and guarded by him; the stair down, which he stands in front of |
+| **Second level: the undercroft** (flooded to the thigh) | the Welkynd stone that lights by itself, seen from the stair's foot across the water; six stone coffins; the altar | two giant snakes in the water (level 30) | the boss chest at the altar, an Ayleid reliquary: 300 to 700 gold, a glass or better weapon, a jewel and a Greater Varla or soul stone, worth 700 or more; grave goods in two of the coffins |
+
+What a player learns there and can act on: the looter's note is the warning; the youth's own ward-stake, cut fresh and
+laid by the pack, shows someone from Jal-Veesa has been setting them back, which is where the tie to the youth picks
+up when its quest is written.
 
 Not a second copy: Gemin, Gandranen and Loriasel are the region's other Ayleid ruins; Nenria is the small one by the
 first roads, the one a player is warned of first.

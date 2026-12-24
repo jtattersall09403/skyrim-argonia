@@ -1,0 +1,16 @@
+{
+ "space_id": "NyhusAyleidRuin",
+ "copy_of": "nyhus.cluster.ranmora.55.-43/NyhusAyleidRuin",
+ "name": "The Lower Sanctum",
+ "door_from": "nenria.M3GP6X53XWA3VSFX544P3AQR6Q",
+ "parent": "exterior",
+ "room": null,
+ "cut": {
+  "box": [
+   -660,
+   -3530,
+   2420,
+   1900
+  ]
+ }
+}

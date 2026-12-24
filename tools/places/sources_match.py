@@ -59,6 +59,11 @@ FIXED_WHY = {"helstrom": "the place is drafted from this source",
 # Sources judged by hand for the places the main quest uses (decision 0040, 4): place -> (source id, why). A source
 # may serve several places, each adapted differently (owner, 2026-11-19); the source note says how.
 JUDGED = {
+    "nenria": ("nyhus.cluster.ranmora.55.-43",
+               "a round roofless hall of white Ayleid stone with its stair, and under it one sanctum cell holding a "
+               "chapel and, down a stair, a crypt to drown: both of the record's levels stand today, while the "
+               "ayleid-white kit has no piece built (lead's decision under owner #131, 2026-12-23; source view, "
+               "2026-12-24)"),
     "outpost-m11-m63": ("kingofthemurkmire.marker.ree-an-wo",
                         "one small platform of Ree-An-Wo's pale hide tents with its landing and cooking pot, by the "
                         "creek beside the weir; the camp near Loreisian has no camp in the footprint (source view, "

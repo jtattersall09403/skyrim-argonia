@@ -1,0 +1,2672 @@
+{
+ "save_id": "agent-20261224T092556",
+ "place_id": "nenria",
+ "name": "Nenria's spiral of eleven columns, its fallen drums and its ring of ward-stakes",
+ "at": "2026-12-24T09:25:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL01D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55464.52,
+     143407.81,
+     846.32
+    ],
+    "rot": [
+     0,
+     0,
+     0.55005
+    ],
+    "scale": 0.684,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 1 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL01D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55464.69,
+     143405.54,
+     1010.67
+    ],
+    "rot": [
+     0,
+     0,
+     5.62485
+    ],
+    "scale": 0.652,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 1 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL02D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56646.32,
+     142964.83,
+     923.93
+    ],
+    "rot": [
+     0,
+     0,
+     0.63008
+    ],
+    "scale": 0.922,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 2 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL02D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56647.38,
+     142965.46,
+     1146.83
+    ],
+    "rot": [
+     0,
+     0,
+     3.47301
+    ],
+    "scale": 0.879,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 2 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL03D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -57151.76,
+     141938.12,
+     916.28
+    ],
+    "rot": [
+     0,
+     0,
+     3.07094
+    ],
+    "scale": 0.774,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 3 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL03D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -57154.88,
+     141936.81,
+     1102.59
+    ],
+    "rot": [
+     0,
+     0,
+     0.31938
+    ],
+    "scale": 0.737,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 3 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL03D3",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -57155.07,
+     141938.18,
+     1284.2
+    ],
+    "rot": [
+     0,
+     0,
+     3.71638
+    ],
+    "scale": 0.737,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 3 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL04D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -57256.26,
+     140936.77,
+     875.45
+    ],
+    "rot": [
+     0,
+     0,
+     5.12162
+    ],
+    "scale": 0.932,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 4 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL04D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -57256.26,
+     140932.97,
+     1100.79
+    ],
+    "rot": [
+     0,
+     0,
+     5.57601
+    ],
+    "scale": 0.888,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 4 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL04D3",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -57257.71,
+     140935.53,
+     1320.48
+    ],
+    "rot": [
+     0,
+     0,
+     0.55018
+    ],
+    "scale": 0.888,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 4 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL05D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56913.38,
+     140062.74,
+     824.76
+    ],
+    "rot": [
+     0,
+     0,
+     0.57832
+    ],
+    "scale": 0.818,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 5 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL05D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56909.58,
+     140064.58,
+     1022.05
+    ],
+    "rot": [
+     0,
+     0,
+     4.89312
+    ],
+    "scale": 0.779,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 5 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL05D3",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56908.4,
+     140066.08,
+     1214.37
+    ],
+    "rot": [
+     0,
+     0,
+     1.2899
+    ],
+    "scale": 0.779,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 5 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL05D4",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56913.35,
+     140068.13,
+     1406.69
+    ],
+    "rot": [
+     0,
+     0,
+     3.09228
+    ],
+    "scale": 0.779,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 5 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL06D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56254.16,
+     139505.12,
+     827.9
+    ],
+    "rot": [
+     0,
+     0,
+     1.06443
+    ],
+    "scale": 0.937,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 6 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL06D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56250.91,
+     139499.45,
+     1054.46
+    ],
+    "rot": [
+     0,
+     0,
+     2.74537
+    ],
+    "scale": 0.893,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 6 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL06D3",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56254.16,
+     139505.23,
+     1275.34
+    ],
+    "rot": [
+     0,
+     0,
+     2.85303
+    ],
+    "scale": 0.893,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 6 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL06D4",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56252.77,
+     139504.23,
+     1496.21
+    ],
+    "rot": [
+     0,
+     0,
+     3.94304
+    ],
+    "scale": 0.893,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 6 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL07D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55475.16,
+     139330.15,
+     845.34
+    ],
+    "rot": [
+     0,
+     0,
+     0.42236
+    ],
+    "scale": 0.845,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 7 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL07D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55479.31,
+     139327.69,
+     1049.22
+    ],
+    "rot": [
+     0,
+     0,
+     2.46947
+    ],
+    "scale": 0.805,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 7 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL07D3",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55475.24,
+     139326.1,
+     1247.96
+    ],
+    "rot": [
+     0,
+     0,
+     6.19682
+    ],
+    "scale": 0.805,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 7 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL07D4",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55475.27,
+     139329.15,
+     1446.71
+    ],
+    "rot": [
+     0,
+     0,
+     1.62783
+    ],
+    "scale": 0.805,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 7 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL07D5",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55475.45,
+     139329.49,
+     1645.45
+    ],
+    "rot": [
+     0,
+     0,
+     5.4189
+    ],
+    "scale": 0.805,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 7 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL08D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54779.58,
+     139522.74,
+     887.25
+    ],
+    "rot": [
+     0,
+     0,
+     1.27719
+    ],
+    "scale": 0.784,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 8 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL08D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54778.68,
+     139518.83,
+     1076.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.64779
+    ],
+    "scale": 0.746,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 8 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL08D3",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54775.72,
+     139524.0,
+     1259.99
+    ],
+    "rot": [
+     0,
+     0,
+     0.97667
+    ],
+    "scale": 0.746,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 8 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL08D4",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54777.51,
+     139518.04,
+     1443.98
+    ],
+    "rot": [
+     0,
+     0,
+     2.25938
+    ],
+    "scale": 0.746,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 8 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL08D5",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54778.77,
+     139519.39,
+     1627.97
+    ],
+    "rot": [
+     0,
+     0,
+     0.27699
+    ],
+    "scale": 0.746,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 8 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL08D6",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54777.38,
+     139523.41,
+     1811.96
+    ],
+    "rot": [
+     0,
+     0,
+     1.2638
+    ],
+    "scale": 0.746,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 8 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL09D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54306.05,
+     139974.96,
+     945.99
+    ],
+    "rot": [
+     0,
+     0,
+     4.49588
+    ],
+    "scale": 0.863,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 9 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL09D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54304.07,
+     139972.4,
+     1154.26
+    ],
+    "rot": [
+     0,
+     0,
+     5.95348
+    ],
+    "scale": 0.822,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 9 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL09D3",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54303.51,
+     139975.33,
+     1357.29
+    ],
+    "rot": [
+     0,
+     0,
+     3.93765
+    ],
+    "scale": 0.822,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 9 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL09D4",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54307.25,
+     139976.17,
+     1560.31
+    ],
+    "rot": [
+     0,
+     0,
+     3.72151
+    ],
+    "scale": 0.822,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 9 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL09D5",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54305.29,
+     139974.56,
+     1763.34
+    ],
+    "rot": [
+     0,
+     0,
+     4.85846
+    ],
+    "scale": 0.822,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 9 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL09D6",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54307.33,
+     139971.58,
+     1966.37
+    ],
+    "rot": [
+     0,
+     0,
+     2.21462
+    ],
+    "scale": 0.822,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 9 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL10D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54129.97,
+     140532.02,
+     957.3
+    ],
+    "rot": [
+     0,
+     0,
+     0.92563
+    ],
+    "scale": 0.808,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 10 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL10D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54127.06,
+     140531.52,
+     1151.97
+    ],
+    "rot": [
+     0,
+     0,
+     4.70364
+    ],
+    "scale": 0.769,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 10 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL10D3",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54126.04,
+     140530.97,
+     1341.74
+    ],
+    "rot": [
+     0,
+     0,
+     1.15876
+    ],
+    "scale": 0.769,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 10 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL10D4",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54125.39,
+     140531.56,
+     1531.51
+    ],
+    "rot": [
+     0,
+     0,
+     3.15059
+    ],
+    "scale": 0.769,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 10 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL10D5",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54125.57,
+     140532.69,
+     1721.28
+    ],
+    "rot": [
+     0,
+     0,
+     3.70916
+    ],
+    "scale": 0.769,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 10 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL10D6",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54128.43,
+     140529.05,
+     1911.05
+    ],
+    "rot": [
+     0,
+     0,
+     0.3511
+    ],
+    "scale": 0.769,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 10 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL10D7",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54130.51,
+     140527.95,
+     2100.82
+    ],
+    "rot": [
+     0,
+     0,
+     4.25712
+    ],
+    "scale": 0.769,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 10 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL11D1",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54231.75,
+     141037.56,
+     954.52
+    ],
+    "rot": [
+     0,
+     0,
+     1.74238
+    ],
+    "scale": 0.876,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 11 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL11D2",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54231.36,
+     141039.14,
+     1165.93
+    ],
+    "rot": [
+     0,
+     0,
+     2.31192
+    ],
+    "scale": 0.834,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 11 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL11D3",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54231.93,
+     141037.28,
+     1372.01
+    ],
+    "rot": [
+     0,
+     0,
+     4.12545
+    ],
+    "scale": 0.834,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 11 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL11D4",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54226.85,
+     141038.15,
+     1578.1
+    ],
+    "rot": [
+     0,
+     0,
+     2.42628
+    ],
+    "scale": 0.834,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 11 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL11D5",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54229.02,
+     141034.44,
+     1784.19
+    ],
+    "rot": [
+     0,
+     0,
+     2.12324
+    ],
+    "scale": 0.834,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 11 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL11D6",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54229.73,
+     141034.81,
+     1990.27
+    ],
+    "rot": [
+     0,
+     0,
+     5.23815
+    ],
+    "scale": 0.834,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 11 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.COL11D7",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54227.82,
+     141035.69,
+     2196.36
+    ],
+    "rot": [
+     0,
+     0,
+     5.11099
+    ],
+    "scale": 0.834,
+    "layer": "place",
+    "flags": [
+     "visible_when_distant"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "column 11 of the eleven that rise in a spiral to the hollow hall, built up of the source's own white drums",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL01",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55788.78,
+     143161.93,
+     832.41
+    ],
+    "rot": [
+     1.60838,
+     0,
+     1.931
+    ],
+    "scale": 0.826,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL02",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56312.21,
+     142980.84,
+     871.11
+    ],
+    "rot": [
+     1.49524,
+     0,
+     1.84178
+    ],
+    "scale": 0.866,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL03",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -57245.42,
+     141616.21,
+     850.66
+    ],
+    "rot": [
+     1.51565,
+     0,
+     4.6908
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL04",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -57400.17,
+     141334.21,
+     829.49
+    ],
+    "rot": [
+     1.57908,
+     0,
+     3.74273
+    ],
+    "scale": 0.879,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL05",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -57097.83,
+     140538.0,
+     809.26
+    ],
+    "rot": [
+     1.49272,
+     0,
+     3.99821
+    ],
+    "scale": 0.775,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL06",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56625.44,
+     139932.48,
+     784.22
+    ],
+    "rot": [
+     1.49545,
+     0,
+     6.14157
+    ],
+    "scale": 0.892,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL07",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -56570.38,
+     139598.85,
+     760.02
+    ],
+    "rot": [
+     1.48271,
+     0,
+     0.01039
+    ],
+    "scale": 0.865,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL08",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55974.16,
+     139366.43,
+     753.81
+    ],
+    "rot": [
+     1.48615,
+     0,
+     1.70933
+    ],
+    "scale": 0.773,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL09",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55290.75,
+     139607.28,
+     832.19
+    ],
+    "rot": [
+     1.65227,
+     0,
+     0.7559
+    ],
+    "scale": 0.708,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL10",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -55088.88,
+     139278.8,
+     790.25
+    ],
+    "rot": [
+     1.59062,
+     0,
+     2.53607
+    ],
+    "scale": 0.742,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL11",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54600.34,
+     139826.24,
+     888.49
+    ],
+    "rot": [
+     1.50542,
+     0,
+     0.00844
+    ],
+    "scale": 0.779,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.FALL12",
+    "base": "Nyhus.esp:06AD54",
+    "kind": "building",
+    "pos": [
+     -54322.62,
+     140301.01,
+     918.23
+    ],
+    "rot": [
+     1.56515,
+     0,
+     5.30521
+    ],
+    "scale": 0.757,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a drum of the fallen ramp's columns, half in the ground where it rolled",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE00",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF782",
+    "kind": "clutter",
+    "pos": [
+     -51924.6,
+     141302.17,
+     758.4
+    ],
+    "rot": [
+     0.02352,
+     -0.00868,
+     1.69297
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE01",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "clutter",
+    "pos": [
+     -52209.18,
+     142294.64,
+     691.99
+    ],
+    "rot": [
+     0.04671,
+     -0.0689,
+     2.00713
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE02",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF783",
+    "kind": "clutter",
+    "pos": [
+     -52786.53,
+     143150.59,
+     667.15
+    ],
+    "rot": [
+     -0.04436,
+     0.00029,
+     2.32129
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE03",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF782",
+    "kind": "clutter",
+    "pos": [
+     -53600.13,
+     143786.25,
+     711.45
+    ],
+    "rot": [
+     1.51844,
+     0,
+     4.35634
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake somebody has pulled up and thrown down",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE04",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "clutter",
+    "pos": [
+     -54570.33,
+     144139.37,
+     699.55
+    ],
+    "rot": [
+     0.03399,
+     -0.06986,
+     2.94961
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE05",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF783",
+    "kind": "clutter",
+    "pos": [
+     -55602.17,
+     144175.4,
+     731.28
+    ],
+    "rot": [
+     0.00112,
+     -0.02935,
+     3.26377
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE06",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF782",
+    "kind": "clutter",
+    "pos": [
+     -56594.64,
+     143890.82,
+     776.07
+    ],
+    "rot": [
+     -0.02847,
+     0.01837,
+     3.57792
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE07",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "clutter",
+    "pos": [
+     -57450.59,
+     143313.47,
+     781.18
+    ],
+    "rot": [
+     -0.04802,
+     -0.0182,
+     3.89208
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE08",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF783",
+    "kind": "clutter",
+    "pos": [
+     -58086.25,
+     142499.87,
+     757.72
+    ],
+    "rot": [
+     1.51844,
+     0,
+     5.5698
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake somebody has pulled up and thrown down",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE09",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF782",
+    "kind": "clutter",
+    "pos": [
+     -58439.37,
+     141529.67,
+     673.22
+    ],
+    "rot": [
+     1.51844,
+     0,
+     1.32742
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake somebody has pulled up and thrown down",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE10",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "clutter",
+    "pos": [
+     -58475.4,
+     140497.83,
+     654.53
+    ],
+    "rot": [
+     1.51844,
+     0,
+     2.40665
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake somebody has pulled up and thrown down",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE11",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF783",
+    "kind": "clutter",
+    "pos": [
+     -58190.82,
+     139505.36,
+     670.18
+    ],
+    "rot": [
+     -0.00894,
+     0.02079,
+     5.14872
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE12",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF782",
+    "kind": "clutter",
+    "pos": [
+     -57613.47,
+     138649.41,
+     625.25
+    ],
+    "rot": [
+     0.04272,
+     -0.02527,
+     5.46288
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE13",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "clutter",
+    "pos": [
+     -56799.87,
+     138013.75,
+     637.45
+    ],
+    "rot": [
+     -0.00012,
+     -0.0487,
+     5.77704
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE14",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF783",
+    "kind": "clutter",
+    "pos": [
+     -55829.67,
+     137660.63,
+     709.79
+    ],
+    "rot": [
+     -0.02947,
+     -0.00169,
+     6.0912
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE15",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF782",
+    "kind": "clutter",
+    "pos": [
+     -54797.83,
+     137624.6,
+     792.85
+    ],
+    "rot": [
+     -0.04171,
+     -0.03323,
+     6.40536
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE16",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "clutter",
+    "pos": [
+     -53805.36,
+     137909.18,
+     672.89
+    ],
+    "rot": [
+     -0.04088,
+     0.03354,
+     6.71952
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE17",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF783",
+    "kind": "clutter",
+    "pos": [
+     -52949.41,
+     138486.53,
+     621.25
+    ],
+    "rot": [
+     0.06294,
+     -0.05166,
+     7.03368
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE18",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF782",
+    "kind": "clutter",
+    "pos": [
+     -52313.75,
+     139300.13,
+     697.88
+    ],
+    "rot": [
+     0.04185,
+     0.03449,
+     7.34784
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.STAKE19",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "clutter",
+    "pos": [
+     -51960.63,
+     140270.33,
+     758.94
+    ],
+    "rot": [
+     0.0503,
+     0.05754,
+     7.662
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ward-stake of the ring Jal-Veesa's grandmothers set round the mound",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-24T09:25:56Z"
+  }
+ ]
+}
