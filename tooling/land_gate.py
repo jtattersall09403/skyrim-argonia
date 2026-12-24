@@ -602,12 +602,22 @@ RED_STEPS: list[str] = []   # this run's red steps, for the second-red ledger (t
 WALL_FACTOR = 4   # a step whose fair-share wall time passes this many budgets is hung or asleep, not slow
 
 
+def place_tool_absent(cmd: list[str]) -> bool:
+    """A step that runs one of the project's modules (`-m tools...`) in a tree with no place tools: a test's own small
+    repo, where every such step could only fail on the import (c12553da2's step reddened test_land.py on main)."""
+    mod = cmd[cmd.index("-m") + 1] if "-m" in cmd[:-1] else ""
+    return mod.startswith("tools.") and not (REPO / "tools/places").is_dir()
+
+
 def step(name: str, cmd: list[str], cure: str, budget: int | None = None, share=fair_share, cpu=tree_cpu) -> bool:
     """Run one step; a step past its budget is stopped and is red: a check cut off has not passed. The budget is
     processor seconds of the step's own processes (tree_cpu), which a loaded machine does not stretch (2026-12-15: a
     120 s wall budget missed at 189 s while load ran 28 to 45, and again at load 3 on a test file that waits 78 s
     using 2 s of processor). A step that uses no processor is stopped as hung when its wall time, counted at the
     share of a core one task gets now (fair_share), passes WALL_FACTOR budgets."""
+    if place_tool_absent(cmd):
+        print(f"land gate: {name} not asked: this tree has no place tools", flush=True)
+        return True
     t = time.time()
     p = subprocess.Popen(cmd, cwd=REPO)
     spent, last, used = 0.0, t, 0.0

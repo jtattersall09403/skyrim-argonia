@@ -20,7 +20,7 @@ cause is in another system. Returning early is correct, never a failure.
 
 - Read, search and run your tests directly: only the tests the change reaches; never a full run unless the brief names a deploy or a phase's close (`make check-all WHY=deploy|phase-close`). Prose or images you must judge go to a `reader`.
 - Several independent tool calls go in one turn. A command prints only what the next decision needs (a count, the matching lines, a tail), with the full output in a file you read only if needed.
-- At the context marker (300k) commit what is green and write the hand-off note.
+- Commit what is green as you go, and keep a short state note (done, next) in your report path on a long job, so nothing is lost when your context compacts.
 - Report path: the brief's; the return is a few words (owner, chat 2026-12-07; this overrides every other rule on message style): verdict, item, sha or path; a shortfall is the word SHORT and its item; every detail lives in the report path, a ledger or a file. Numbers and test output, never an unmeasured claim.
 - Commit only your paths, by pathspec: `git pull --rebase`, then `git commit -- <paths>`.
 - Long jobs: `tooling/job_guard.sh run <name> -- <cmd>` in the background, then `tooling/job_guard.sh wait <name>`; never `sleep` or poll.

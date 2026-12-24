@@ -187,3 +187,13 @@ def test_a_test_the_shared_test_recorded_red_on_main_never_stops_a_lane_that_did
     assert g.mains_red(["tools/tests/test_x.py"]) == {}
     (tmp_path / "tests-judged.json").write_text(json.dumps({"commit": "0" * 40, "red": ["tools/tests/test_x.py"]}))
     assert g.mains_red(["tools/a.py"]) == {}
+
+
+def test_a_step_of_the_place_tools_is_not_asked_in_a_tree_without_them(tmp_path, monkeypatch):
+    """A test's own small repo has no tools/places: every `-m tools...` step could only fail there on its import, and
+    one added without a guard reddened test_land.py on main (c12553da2)."""
+    monkeypatch.setattr(g, "REPO", tmp_path)
+    cmd = [sys.executable, "-m", "tools.places.sources_in_use"]
+    assert g.step("sources in use", cmd, "")
+    (tmp_path / "tools/places").mkdir(parents=True)
+    assert not g.place_tool_absent(cmd) and not g.place_tool_absent(["bash", "x.sh"])

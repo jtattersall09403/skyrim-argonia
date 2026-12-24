@@ -222,8 +222,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   file ([shared-test](shared-test.md), "Adding a step"), then two replays on a scratch tree with nothing changed
   (`python3 tooling/shared_test_replay.py setup <dir>`, then `pass <dir> <label>` twice): the second says `ran: nothing`. A variable a shared-test step reads is set before the early scenes-and-quests run
   (`places_deploy.sh --early-quests`, started by the refresh beside the place checks), and the lane check's own code
-  imports nothing the small repos of `tooling/tests/test_land.py` lack without a guard: run that file whole when
-  `tooling/land_gate.py` changes.
+  imports nothing the small repos of `tooling/tests/test_land.py` lack without a guard (a step run as `-m tools...`
+  through `step` is not asked there by itself): run that file whole when `tooling/land_gate.py` changes, above all
+  while the blackout trial has the lane check run no tests.
 - A tool that reads every place's folder takes the list from `variant.game_places()`, never a glob of its own, so a place's
   variants stay out of the game and the gate: `pytest tools/tests/test_places_variant.py`. A new place check is written on
   this page in the same commit, under the change it judges: `pytest tools/tests/test_what_your_change_is_tested_on.py`.
