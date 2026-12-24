@@ -122,6 +122,13 @@ def ground(total: dict):
     return lambda x, y: float(H[g.cy_top * 32 + 32 - y, x - g.cx0 * 32]) + total.get((x, y), 0.0)
 
 
+def water() -> float:
+    """The height the world's water stands at, units."""
+    from tools.navmesh import world
+    from tools.places.build import WORLD_DIR
+    return float(world.Land.load(WORLD_DIR).grid.water)
+
+
 def levelled(box: tuple[float, float, float, float], X, Y, Z, W, height) -> dict:
     """{vertex: units up} to the kit's ground (LAND.npz) inside the box, where the kit gives one whole and ours is lower."""
     (a, b), (c, d) = ((min(p), max(p)) for p in ((box[0], box[2]), (box[1], box[3])))

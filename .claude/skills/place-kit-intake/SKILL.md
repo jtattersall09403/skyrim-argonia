@@ -84,8 +84,7 @@ Where one kit draft holds two of our places (Thorn and Fort Thornmoth), or its r
 it first: `python -m tools.places.kit_stage <draft> <Data> <Interiors> <out> --place <City> --part <Name> x0 y0 x1 y1
 --own <Name> <section words>` writes one `ProjectDraft` whose sections begin with the place's name, the Hist as a piece,
 and each room beside it; every step below reads that folder with `--sections <Name>/`. A kit that paints its interior
-sheets itself paints them before the rooms' export (its `palette.py`); a missing picture shows as a missing texture in
-`data`. When the kit moves to a new commit, export only the models its change names and run the stage again.
+sheets itself paints them before the rooms' export (its `palette.py`). When the kit moves to a new commit, export only the models its change names and run the stage again.
 
 A city's occlusion planes (`occlusion.json`, or a light kit's `occluders.json`) go in once its pieces and ground stand:
 `python -m tools.places.kit_intake planes <ProjectDraft> <place>` lays each one that is wholly inside closed solids here
@@ -130,7 +129,8 @@ touches and rerun only the steps of sections 2 to 7 that read them; a kit change
    names the plugins' own paths hold (`python3 tooling/update_base.py kits <set of game files> <plugin>...` lists
    them), so a new kit needs no list extended. Models put into an export by hand come from the kit's own export, never
    from its `solids` folder, whose files are collision with nothing to see: the intake refuses those, and `draft check`
-   lists every piece of the place that would stand unseen. A kit folder made again after a build is built with again before it is
+   lists every piece of the place that would stand unseen. A place's, a room's and a road's intake each stop at a sheet
+   that the models name and nobody has painted, and print its name: paint it by the kit's own command and run again. A kit folder made again after a build is built with again before it is
    sent: the copy stops when the two differ.
 2. Give a new place its own block of keys first (`OWN_BLOCK` in `tools/places/kit_intake.py`, 0x1000 keys after the
    last), so two places taken in side by side never draw the same key; every tool reads the places' files as one table
@@ -157,7 +157,9 @@ touches and rerun only the steps of sections 2 to 7 that read them; a kit change
    only its collision, and the draft check lists every piece that has nothing to see.
    The run deletes the change's models once ours hold them all (`--keep` leaves them, for a second run).
    Walls, stairs, bridges and quays come with collision from the kit; one without is a kit fault. Roofs, chimneys,
-   creepers and drains need none.
+   creepers and drains need none. A ramp, a tilted slab or a leaf may be one convex solid: the walking mesh reads every
+   face of it, though rounding has left its corners a hair off one plane (`tools/navmesh/nif.py`, `_closed_hull`), so no
+   kit cuts its walked faces into threes for our sake.
 
 4. When the outside and every room are taken in, `python -m tools.places.kit_intake clear <ProjectDraft> <each room's
    export folder> --namespace <ns>` deletes the export's models and pictures, 1 to 3 GB a stage, after checking that
@@ -376,6 +378,11 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    same places in one run, finds paving on the rim of the kit's patch, where its ground gives way to ours, that stands
    over 40 units above the land with no wall between, and raises the land to it with a fall of 28 in 100 on every open
    side, so the city's roads run out onto the country; without `--write` it is the check (none printed).
+   No land stands in teeth before a wall: `python -m tools.places.kit_spikes <place[,place]> --write`, the same places in one
+   run, after every change of the pieces or of the ground. Land behind a wall that is higher than the land before it
+   climbs through the wall between two vertices 128 units apart, and what is on the near side shows as a row of brown
+   spikes; the run lowers the vertex behind it wherever the kit's own floor or road covers it, and lists the rest, where
+   the high ground is open: look at each over 60 units, and bring it down with the yard's own ground (`--level`) or a bank.
    The base's own rivers and shores drop straight into the water, which beside a wall or a moat stands as a bare cliff
    taller than the city: `python -m tools.places.kit_banks <place[,place]> --write`, the same places in one run, lowers
    such a hill to a bank rising from the shore at Skyrim's pitch, never under water, within 256 units of a piece, or

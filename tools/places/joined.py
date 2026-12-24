@@ -8,6 +8,9 @@ metres become one model, a shape for each material, every face and colour as its
 stands as its own collision. A model is named by what is in it, made once, and kept in ~/.argonia/derived/argonia-joined, a
 derived folder like a kit's, never committed. The place's own rows never change.
 
+A plant whose row says `still` (the weeds a tool sets by the hundred at the foot of a wall) is joined too, and stands
+without swaying, as Skyrim's own ivy and moss do; every other plant that sways stays its own.
+
 Left as it is: whatever moves, opens, is taken, named, scripted, lit or switched; a picture that is blended, swayed by
 the wind or exchanged by its record; a thing alone in its square or over GREAT units long; and all of it, with a note, where this machine lacks a model."""
 from __future__ import annotations
@@ -26,7 +29,7 @@ HOME = "Argonia/Joined"
 GREAT = 512.0     # units: a larger thing is drawn far off too, by its own far model, so it stays its own
 KINDS = {"static", "clutter", "rock", "plant", "furniture"}
 KNOWN = {"id", "base", "kind", "pos", "rot", "scale", "layer", "flags", "seat", "why", "tier", "layout", "src", "need", "space",
-         "cell", "fk", "edid", "persistent", "disabled", "visible_when_distant", "dont_havok_settle", "kit", "group", "set", "note"}
+         "cell", "fk", "edid", "persistent", "disabled", "visible_when_distant", "dont_havok_settle", "kit", "group", "set", "note", "still"}
 TREE_WIND, MODEL_SPACE, SKIN, DECAL = 1 << 29, 1 << 12, 1 << 1, (1 << 26) | (1 << 27)
 MOVES = (b"NiControllerManager", b"NiSwitchNode", b"NiBillboardNode", b"BSTreeNode", b"NiParticle", b"BSEffectShaderProperty",
          b"BSValueNode", b"BSMultiBound", b"BSBehaviorGraphExtraData", b"NiTransformController", b"BSOrderedNode")
@@ -34,12 +37,12 @@ MOVES = (b"NiControllerManager", b"NiSwitchNode", b"NiBillboardNode", b"BSTreeNo
 
 def fixed(row: dict) -> bool:
     """A row that is only a thing standing there."""
-    return row.get("kind") in KINDS and not (set(row) - KNOWN) and not row.get("persistent") and not row.get("disabled") \
+    return (row.get("kind") in KINDS or row.get("still") is True) and not (set(row) - KNOWN) and not row.get("persistent") and not row.get("disabled") \
         and not row.get("visible_when_distant") and not row.get("flags") and not (row.get("kit") or {}).get("sign")
 
 
-def plain(data: bytes) -> list | None:
-    """The model's shapes when all of it can be drawn joined; else None."""
+def plain(data: bytes, still: bool = False) -> list | None:
+    """The model's shapes when all of it can be drawn joined; else None. `still`: a swaying plant may, and is stilled."""
     from tools.places.assets import nifglb
     if any(w in data for w in MOVES):
         return None
@@ -49,19 +52,19 @@ def plain(data: bytes) -> list | None:
         if s["hidden"] or not s["tris"]:
             return None
         if s["block"] != "BSTriShape" or s["skinned"] or s["moves"] or s["posed"] or s["N"] is None or s["UV"] is None \
-                or sh.get("type") != "BSLightingShaderProperty" or sh["flags2"] & TREE_WIND or sh["flags1"] & (MODEL_SPACE | SKIN | DECAL) \
+                or sh.get("type") != "BSLightingShaderProperty" or (sh["flags2"] & TREE_WIND and not still) or sh["flags1"] & (MODEL_SPACE | SKIN | DECAL) \
                 or (s.get("alpha") or {}).get("flags", 0) & 1 or not s["tex"][0]:
             return None
     return shapes or None
 
 
-def model_of(base: str, table: dict, rows: dict) -> str | None:
-    """The model of a base that is a plain static, as its record names it."""
+def model_of(base: str, table: dict, rows: dict, still: bool = False) -> str | None:
+    """The model of a base that is a plain static, as its record names it; of a TREE too where it is to stand still."""
     t = table.get(base)
     if t:
         return t["model"] if t["sig"] == "STAT" else None
     r = rows.get(base)
-    return r["model"] if r and r.get("type") == "STAT" and r.get("model") and not r.get("alt_tex") else None
+    return r["model"] if r and r.get("type") in (("STAT", "TREE") if still else ("STAT",)) and r.get("model") and not r.get("alt_tex") else None
 
 
 def read(model: str, table_model: bool) -> bytes | None:
@@ -79,22 +82,23 @@ def read(model: str, table_model: bool) -> bytes | None:
 class Models:
     """Each base's model, read once: its file on disk, its content's name and its shapes, or None where it stays alone."""
 
-    def __init__(self, bases: set[str]):
+    def __init__(self, bases: set[str], still: set[str] = frozenset()):
         from tools.places.draft.io import catalogue_bases
         self.table = load()
         self.rows = catalogue_bases({b for b in bases if b not in self.table})
-        self.got: dict = {}
+        self.still, self.got = still, {}
         self.kept = Path.home() / ".argonia" / "cache" / "joined"
 
     def __call__(self, base: str):
         if base not in self.got:
-            m = model_of(base, self.table, self.rows)
+            still = base in self.still
+            m = model_of(base, self.table, self.rows, still)
             box = np.array((self.table.get(base) or self.rows.get(base) or {}).get("bounds") or [[0] * 3] * 2, float)
             if (box[1] - box[0]).max() > GREAT:
                 m = None
             data = read(m, base in self.table) if m else None
             out = None
-            if data is not None and plain(data):
+            if data is not None and plain(data, still):
                 sha = hashlib.sha1(data).hexdigest()[:12]
                 f = self.kept / f"{sha}.nif"
                 if not f.is_file():
@@ -106,10 +110,16 @@ class Models:
         return self.got[base]
 
 
+def models_for(refs: list[dict]) -> Models:
+    R = [r for r in refs if r.get("space") == "exterior" and fixed(r)]
+    return Models({r["base"] for r in R}, {r["base"] for r in R if r.get("still")})
+
+
 def squares(refs: list[dict], models) -> dict:
     out = defaultdict(list)
     for r in refs:
-        if r.get("space") == "exterior" and fixed(r) and models(r["base"]):
+        if r.get("space") == "exterior" and fixed(r) and models(r["base"]) \
+                and (r.get("still") or r["base"] not in getattr(models, "still", ())):
             out[tuple(int(v // (SIDE * UNITS)) for v in r["pos"][:2])].append(r)
     return {k: v for k, v in sorted(out.items()) if len(v) > 1}
 
@@ -119,7 +129,7 @@ def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None) 
     if not any(r.get("kit") for r in refs):
         return [], []
     from tools.kits.economy import blocks as E, nifs
-    models = models or Models({r["base"] for r in refs if r.get("space") == "exterior" and fixed(r)})
+    models = models or models_for(refs)
     home, tag = DERIVED / "argonia-joined" / "meshes", pid.replace("-", "")
     own, out, bare, memo, todo, solids = [], [], {}, {}, [], {}
     before = after = 0

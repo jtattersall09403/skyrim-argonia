@@ -154,7 +154,45 @@ def _hull_tris(pts: np.ndarray) -> np.ndarray:
                 ring = on[order]
                 for m in range(1, len(ring) - 1):
                     out.append([ring[0], ring[m], ring[m + 1]])
-    return np.array(out) if out else np.zeros((0, 3, 3))
+    out = np.array(out) if out else np.zeros((0, 3, 3))
+    return out if shut(out) else _closed_hull(pts, out)
+
+
+def shut(tris: np.ndarray) -> bool:
+    """Whether triangles close round a solid with no hole: no edge belongs to one of them alone."""
+    if not len(tris):
+        return False
+    i = np.unique(tris.reshape(-1, 3), axis=0, return_inverse=True)[1].reshape(-1, 3)
+    e = np.sort(np.concatenate([i[:, [0, 1]], i[:, [1, 2]], i[:, [2, 0]]]), axis=1)
+    return bool((np.unique(e, axis=0, return_counts=True)[1] > 1).all())
+
+
+def _faces(t: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Each triangle's normal, middle and area."""
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    a = np.linalg.norm(n, axis=1)
+    return n / np.maximum(a, 1e-12)[:, None], t.mean(axis=1), a / 2
+
+
+def _closed_hull(pts: np.ndarray, got: np.ndarray) -> np.ndarray:
+    """The hull by qhull where `got` lacks a face of it, or part of one: a solid whose faces are flat only to within the
+    rounding of its corners (a tilted slab, a ramp) loses them to the planes above, and nobody could then walk on it."""
+    from scipy.spatial import ConvexHull, QhullError
+    try:
+        h = ConvexHull(pts)
+    except (QhullError, ValueError):
+        return got
+    t = pts[h.simplices]
+    inward = np.einsum("ij,ij->i", np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), h.equations[:, :3]) < 0
+    t[inward] = t[inward][:, ::-1]
+    n, c, a = _faces(t)
+
+    def on(n2, c2, a2):       # of these triangles, the area that lies in each face's plane
+        flat = (np.abs(n @ n2.T) > 0.9998) & (np.abs(np.einsum("ij,ikj->ik", n, c[:, None] - c2[None])) < 1e-3)
+        return flat @ a2
+    whole = on(n, c, a)
+    has = on(*_faces(got)) if len(got) else 0 * whole
+    return t if ((has < 0.98 * whole) & (whole > 1e-3 * a.sum())).any() else got
 
 
 def _box_tris(lo, hi) -> np.ndarray:

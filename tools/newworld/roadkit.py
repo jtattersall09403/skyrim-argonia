@@ -415,8 +415,10 @@ SAMPLE = 1.5 * UPM                    # the seat check's sample step over each p
 
 def lay(routes_dir: Path, out: Path) -> dict:
     """Every built route's refs and statics into refs/roadkit; its models into our derived folder."""
+    from tools.places.kit_intake import painted
     refs, stats = [], {}
     for d in sorted(p for p in routes_dir.iterdir() if (p / "done.json").exists()):
+        painted(d / "ProjectDraft" / "Data")
         draft = d / "ProjectDraft"
         rid = json.loads((d / "route.json").read_text())["road_id"]
         bases = json.loads((draft / "bases.json").read_text())

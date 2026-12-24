@@ -2,6 +2,8 @@
 import json
 import math
 
+import pytest
+
 from tools.places import kit_intake as K
 
 
@@ -683,3 +685,16 @@ def test_a_bed_the_placer_set_in_a_tent_stands_inside_nothing_and_a_loose_thing_
     bed = {"id": "LAY1PLACE", "kind": "furniture", "space": "exterior", "pos": [20, 0, 10], "rot": [0, 0, 0], "scale": 1, "bounds": [-30, -70, 0, 30, 70, 66]}
     assert not check.overlap_lines([tent, {**bed, "layout": "Mason"}], [])
     assert check.overlap_lines([tent, bed], [])
+def test_every_way_in_asks_for_the_sheets(tmp_path, monkeypatch):
+    """A place's models, a room's and a road's are all stopped by a sheet nobody painted (Gideon's leaf cards, the roads' silt)."""
+    import inspect
+
+    from tools.newworld import roadkit
+    from tools.places import kit_intake as ki
+    (tmp_path / "x/Data/meshes").mkdir(parents=True)
+    (tmp_path / "x/Data/meshes/a.nif").write_bytes(b"textures\\Argonia\\Gideon\\leafcards.dds")
+    monkeypatch.setattr(ki, "DERIVED", tmp_path)
+    with pytest.raises(SystemExit, match="leafcards"):
+        ki.painted(tmp_path / "x/Data")
+    for way in (ki.data, ki._main, roadkit.lay):
+        assert "painted(" in inspect.getsource(way)

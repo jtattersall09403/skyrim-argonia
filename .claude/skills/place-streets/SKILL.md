@@ -291,6 +291,10 @@ strip, the pieces there), any view with `--mesh`, `look <place> playwalk`. `unit
 end that does not meet. Their distances are game units, written with their metres
 ([place-system](../place-system/SKILL.md), The working method).
 
+A walked piece that shows no mesh on it is read first at its collision: a solid gives the mesh every face it has, a
+tilted one too (`tools/navmesh/nif.py`), so a bare slab, leaf or ramp has no collision, or one of another shape than
+people see. A kit's piece is then cured at its intake (`place-kit-intake`, step 3 of the models), never by a zone over it.
+
 ## A failed check
 
 A reach failure is read from `python -m tools.places reach <place> --from A --to B` (yes with the route, or no with where the mesh ends), never from a walker's report of a thing it could not find a way to (`place-walk`, "Reaching a thing").

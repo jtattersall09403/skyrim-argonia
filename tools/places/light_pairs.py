@@ -11,11 +11,13 @@ use; `python -m tools.places.light_pairs <evidence.json>` writes it and reports 
 """
 from __future__ import annotations
 
+import base64
 import json
 import re
 import statistics
 import sys
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 TABLE = Path(__file__).with_name("light_pairs.json")
@@ -153,6 +155,7 @@ def mesh_offset(cls: str, model: str):
 
 
 _cache: dict | None = None
+MASTERS = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "Dragonborn.esm")
 
 
 def pairs() -> dict:
@@ -163,9 +166,27 @@ def pairs() -> dict:
     return _cache
 
 
+@lru_cache(None)
+def shadowless(light: str) -> str:
+    """The light to use out of doors for one that casts shadows: Skyrim's own of the nearest radius and colour that casts none
+    (most have a twin that differs in nothing else); itself where it casts none or nothing is near it."""
+    from tools.places.interiors import light_table
+    table = light_table()
+    v = table.get(light) or {}
+    if "Shadow" not in (v.get("flags") or ""):
+        return light
+
+    def far(w: dict) -> float:
+        a, b = (base64.b64decode(q["colour"])[:3] for q in (v, w))
+        return sum(abs(x - y) for x, y in zip(a, b)) + .3 * abs(w["radius"] - v["radius"]) + 20 * (("Flicker" in w["flags"]) != ("Flicker" in v["flags"]))
+    near = min(((far(w), k) for k, w in table.items() if k.split(":")[0] in MASTERS and w.get("radius") and "Shadow" not in (w.get("flags") or "")),
+               default=(1e9, light))
+    return near[1] if near[0] <= 60 else light
+
+
 def light_row(fix: dict, light_id: str, exterior: bool = True) -> dict | None:
     """The light a light source carries, as a place row: the table's light at its offset in the fixture's own frame
-    (turned and tilted with it, scaled with it), seated `on` it outside; None when the table holds no light for it."""
+    (turned and tilted with it, scaled with it), seated `on` it outside and there never one that casts shadows (Skyrim's are for rooms); None when the table holds no light for it."""
     from tools.places import xform
     t = pairs().get(fix.get("base"))
     if not t or fix.get("kind") == "light" or t.get("class") in ("unlit", "not a source"):
@@ -174,7 +195,7 @@ def light_row(fix: dict, light_id: str, exterior: bool = True) -> dict | None:
     R = xform.rotation(fix.get("rot") or [0, 0, 0])
     o = [sum(R[i][j] * t["offset"][j] * s for j in range(3)) for i in range(3)]
     pos = [round(fix["pos"][i] + o[i], 2) for i in range(3)]
-    row = {"id": light_id, "base": t["light"], "kind": "light", "pos": pos, "rot": [0.0, 0.0, 0.0], "scale": 1.0,
+    row = {"id": light_id, "base": shadowless(t["light"]) if exterior else t["light"], "kind": "light", "pos": pos, "rot": [0.0, 0.0, 0.0], "scale": 1.0,
            "layer": "place", "flags": [],
            "seat": {"mode": "on", "on": fix["id"], "dz": round(o[2], 2)} if exterior else {"mode": "free"},
            "why": f"the light {fix['base']} carries where the game places it"}

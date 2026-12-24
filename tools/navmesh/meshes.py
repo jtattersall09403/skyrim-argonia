@@ -156,18 +156,30 @@ def _collision_path(b: bytes) -> Path:
     return COLLISION_CACHE / _reader_key() / k[:2] / f"{k}.npz"
 
 
+BEFORE_SHUT = "ff5b7c0cebff"     # the reader that left a convex solid open where a face of it was not quite flat
+
+
 def cached_collision(b: bytes) -> nif.Collision | None:
-    """The solid collision read from these bytes before, by this code; None when not kept (or unreadable)."""
+    """The solid collision read from these bytes before, by this code; None when not kept (or unreadable). What the
+    reader before this one kept is the same, and is taken over, for a mesh with no convex solid or whose solids closed."""
+    import json
+    import numpy as np
     p = _collision_path(b)
-    if not p.exists():
-        return None
-    try:
-        import json
-        import numpy as np
-        z = np.load(p, allow_pickle=False)
-        return nif.Collision(z["tris"], z["layers"], json.loads(str(z["skipped"])))
-    except Exception:  # noqa: BLE001  a torn or old file: read the mesh again
-        return None
+    was = COLLISION_CACHE / BEFORE_SHUT / p.parent.name / p.name
+    for f in (p, was):
+        if not f.exists():
+            continue
+        try:
+            z = np.load(f, allow_pickle=False)
+            c = nif.Collision(z["tris"], z["layers"], json.loads(str(z["skipped"])))
+        except Exception:  # noqa: BLE001  a torn or old file: read the mesh again
+            continue
+        if f is p:
+            return c
+        if b"bhkConvexVerticesShape" not in b or nif.shut(c.tris):
+            store_collision(b, c)
+            return c
+    return None
 
 
 def store_collision(b: bytes, c: nif.Collision) -> None:

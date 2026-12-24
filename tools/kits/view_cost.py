@@ -49,9 +49,9 @@ def shape_of(data: bytes) -> dict | None:
 
 
 class Meshes:
-    def __init__(self, bases: set[str]):
+    def __init__(self, bases: set[str], still: set[str] = frozenset()):
         from tools.places import joined
-        self.j = joined.Models(bases)
+        self.j = joined.Models(bases, still)
         from tools.places.draft.io import catalogue_bases
         self.rows = catalogue_bases({b for b in bases if b not in self.j.table})
         self.name = lru_cache(None)(self._name)
@@ -95,7 +95,7 @@ def things(places: list[str], root: Path = ROOT, join: bool = True):
         lamps += [r for r in rows if r.get("kind") == "light"]
         eyes += [r["pos"] for r in rows if r.get("kind") == "door"]
         rows = [r | {"space": "exterior"} for r in rows if r.get("kind") not in ("light", "marker") and r["id"] not in done]
-        M = Meshes({r["base"] for r in rows})
+        M = Meshes({r["base"] for r in rows}, {r["base"] for r in rows if r.get("still")})
         if join and any(r.get("kit") for r in rows):
             for sq in joined.squares(rows, M.j).values():
                 got = [(r, M.cost(r["base"])) for r in sq]

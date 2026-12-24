@@ -47,6 +47,7 @@ static void join() {
 		s->SetTransformToParent(MatTransform()); s->Create(f.GetHeader().GetVersion(), &pos, &tri, &uv, &nor); f.CalcTangentsForShape(s);
 		auto* sh = dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s)); if (!sh) throw runtime_error("shader from "+from);
 		sh->SetVertexColors(shaded); if (shaded) f.SetColorsForShape(s, col); if (far) sh->shaderFlags1 = 0x80400300u;   // as Skyrim's own *_lod_*.nif
+		sh->shaderFlags2 &= ~(1u << 29);       // a joined plant stands still: the wind's sway is worked out about the plant's own root
 		night |= bool(sh->shaderFlags1 & SLSF1_EXTERNAL_EMITTANCE);
 		want += nt;
 	}

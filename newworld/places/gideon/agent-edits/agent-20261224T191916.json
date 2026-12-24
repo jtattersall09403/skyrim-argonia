@@ -1,0 +1,1162 @@
+{
+ "save_id": "agent-20261224T191916",
+ "place_id": "gideon",
+ "name": "Second pass: close gaps on the longer bare seams (i131 seams)",
+ "at": "2026-12-24T19:19:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2162BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -232508.73,
+     -2363.07,
+     208.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.41712
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2176BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -231892.71,
+     -1752.68,
+     263.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.97232
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2188BBPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -231335.68,
+     -1117.65,
+     329.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.71442
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2190BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -231250.81,
+     -988.65,
+     346.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.89104
+    ],
+    "scale": 1.16,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2202BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -231881.52,
+     -4889.29,
+     275.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.50764
+    ],
+    "scale": 1.13,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2204BBPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -231894.28,
+     -4770.85,
+     280.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.37004
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 3,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2207BBPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -231871.12,
+     -4654.62,
+     288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.33921
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 3,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2212BBPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -232525.73,
+     -4621.71,
+     247.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.60401
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 4,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2215BBPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -250331.64,
+     -16267.32,
+     -147.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.61507
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 5,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2221BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -228579.26,
+     -438.2,
+     414.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.51545
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 6,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2223BBPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -228419.91,
+     -390.7,
+     400.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.22791
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 6,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2229BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -229896.18,
+     101.32,
+     422.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.27012
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 7,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2232BBPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -230048.42,
+     72.32,
+     439.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.63818
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 7,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2241BBPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -230165.38,
+     51.01,
+     446.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.67244
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 7,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2243BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -230280.49,
+     11.43,
+     451.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.99269
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 7,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2246BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -229745.8,
+     130.45,
+     393.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.66178
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 7,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2249BBPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -222675.39,
+     5773.28,
+     452.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.63196
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 8,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2252BBPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -223162.92,
+     5472.64,
+     467.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.58337
+    ],
+    "scale": 1.04,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 8,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2267BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -231130.6,
+     -11259.32,
+     210.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.60913
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 9,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2281BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -231314.53,
+     -11479.24,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34883
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 10,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2293BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -249986.49,
+     -17140.74,
+     71.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.92678
+    ],
+    "scale": 1.11,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 11,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2298BBPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -237216.97,
+     -2190.22,
+     224.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.95521
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 12,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2304BBPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -237640.94,
+     -2548.73,
+     204.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.21939
+    ],
+    "scale": 1.08,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 13,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2307BBPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -237476.53,
+     -2637.23,
+     242.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4727
+    ],
+    "scale": 1.01,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 13,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2310BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -232478.05,
+     -2999.11,
+     251.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.05605
+    ],
+    "scale": 0.98,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 14,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2319BBPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -232482.39,
+     -3123.37,
+     265.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.50984
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 14,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2346BBPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -246483.01,
+     -12485.42,
+     118.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0631
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 15,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2352BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -237619.46,
+     1604.74,
+     187.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.16825
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 16,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2353BBPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -237329.69,
+     1298.8,
+     128.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.11657
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 17,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2356BBPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -246113.97,
+     -10537.64,
+     80.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05824
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 18,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2367BBPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -237246.2,
+     -1829.1,
+     236.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51714
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 19,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2370BBPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -241926.01,
+     -5064.71,
+     116.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.92468
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 20,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2373BBPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -241765.42,
+     -5035.85,
+     82.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.0582
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 20,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2376BBPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -240107.77,
+     3424.7,
+     223.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.32145
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 21,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2379BBPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -240314.5,
+     3475.8,
+     194.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36627
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 21,
+   "at": "2026-12-24T19:19:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK2382BBPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -247109.69,
+     2185.6,
+     16.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.48036
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "dress road-wall/lane foot (i131 seams)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 22,
+   "at": "2026-12-24T19:19:16Z"
+  }
+ ]
+}

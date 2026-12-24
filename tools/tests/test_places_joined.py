@@ -83,3 +83,20 @@ def test_a_joined_model_nothing_names_is_tidied(tmp_path):
         os.utime(f, (0, 0) if f != new else None)
     (root / "out/places/shards/p/plan.json").write_text(json.dumps({"m": [f"Argonia/Joined/{a.name}", f"Argonia/Joined/solids/{b.name}"]}))
     assert [f for f, _ in tidy.unused_joined([root], new.stat().st_mtime + 60, tmp_path, home)] == [c]
+
+
+def test_weeds_set_to_stand_still_are_joined_and_the_same_plant_that_sways_is_not(tmp_path, monkeypatch):
+    refs = [row(i, 10 * i, base="Jar", kind="tree", still=True) for i in range(3)] + [row(3, 40, base="Jar", kind="tree"), row(4, 50, base="Jar"), row(5, 60, kit={"id": "a"}, base="Box")]
+    monkeypatch.setattr(Models, "still", {"Jar"}, raising=False)
+    made, own, notes = run(tmp_path, monkeypatch, refs)
+    assert [r["base"].startswith("fk:stat:bare:") for r in refs[:6]] == [True, True, True, False, False, True]
+
+
+def test_no_lamp_set_out_of_doors_casts_shadows():
+    from tools.places import light_pairs as P
+    from tools.places.interiors import light_table
+    if not light_table():
+        return
+    P.shadowless.cache_clear()
+    assert P.shadowless("Skyrim.esm:02F363") == "Skyrim.esm:02F364"        # BleakFallsDraugrTorch02 and its twin with no shadow
+    assert P.shadowless("Skyrim.esm:088238") == "Skyrim.esm:088238"

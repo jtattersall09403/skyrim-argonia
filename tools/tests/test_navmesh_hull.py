@@ -1,0 +1,38 @@
+"""A convex solid comes back closed from the walking mesh's reader, so a tilted slab or ramp keeps the face a person walks on."""
+import numpy as np
+
+from tools.navmesh import meshes, nif
+
+
+def slab(n, tilt):
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    p = np.array([(4 * np.cos(t), 3.5 * np.sin(t), z) for t in a for z in (0.0, -0.3)])
+    c, s = np.cos(tilt), np.sin(tilt)
+    return p @ np.array([[1, 0, 0], [0, c, -s], [0, s, c]]).T
+
+
+def test_a_tilted_slab_keeps_its_top():
+    p = slab(30, 0.36)
+    t = nif._hull_tris(p)
+    assert nif.shut(t)
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]) / 2
+    top = n[n[:, 2] > 0.9 * np.linalg.norm(n, axis=1)]
+    want = 30 / 2 * 4 * 3.5 * np.sin(2 * np.pi / 30)
+    assert abs(np.linalg.norm(top, axis=1).sum() - want) < 0.01 * want
+
+
+def test_a_solid_that_closed_is_read_as_before(monkeypatch):
+    monkeypatch.setattr(nif, "_closed_hull", lambda *a: 1 / 0)
+    assert nif.shut(nif._hull_tris(np.array([(x, y, z) for x in (0, 2.0) for y in (0, 1.0) for z in (0, 0.5)])))
+
+
+def test_what_the_reader_before_kept_is_taken_over_but_for_an_open_solid(tmp_path, monkeypatch):
+    monkeypatch.setattr(meshes, "COLLISION_CACHE", tmp_path)
+    box = nif._box_tris(np.zeros(3), np.ones(3))
+    for name, tris in ((b"no hull", box[:4]), (b"bhkConvexVerticesShape shut", box), (b"bhkConvexVerticesShape open", box[:-1])):
+        with monkeypatch.context() as m:
+            m.setattr(meshes, "_reader_key", lambda: meshes.BEFORE_SHUT)
+            meshes.store_collision(name, nif.Collision(tris, np.ones(len(tris), np.uint8), {}))
+    assert len(meshes.cached_collision(b"no hull").tris) == 4
+    assert len(meshes.cached_collision(b"bhkConvexVerticesShape shut").tris) == 12
+    assert meshes.cached_collision(b"bhkConvexVerticesShape open") is None

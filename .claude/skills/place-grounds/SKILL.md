@@ -100,7 +100,9 @@ line drawn on the land: held plants, grasses, mud and dirt decals, stones or rub
 ground, varied along the run (never one piece repeated at a fixed spacing), each seated by its triangles on the ground
 and the piece's foot (`place-look`). No piece stands within a walker's width of a walk's line, on a stair's treads or
 in its mouth at either end, or on a door's or gateway's ground: a seam beside a walk is dressed on its far side, a
-stair's along its side walls. By water a seam is dressed at the waterline: reeds and cattails stand where the bed is no
+stair's along its side walls. The weeds of a kit place's seams carry `"still": true` on their rows: the build joins them by squares of ground with
+the other fixed dressing, so that a hundred of them cost a few draws (`tools/places/joined.py`); without it each plant
+that sways is a draw of its own, and a long wall's foot takes a tenth of what a view may cost. By water a seam is dressed at the waterline: reeds and cattails stand where the bed is no
 more than about 40 units under the surface, ferns, grass and shrubs only where the land stands above it, measured
 from the land and water heights at the spot (`seat.Ground`: `height` and `water`), never judged from a still; a seam
 that stands in deeper water (a pile, a pier's foot, a wreck) has no ground seam and is left bare. This holds for

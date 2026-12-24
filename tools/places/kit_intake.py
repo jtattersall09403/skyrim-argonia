@@ -88,9 +88,7 @@ def data(draft: Path, namespace: str, leave: tuple[str, ...] = ()) -> Path:
     if bad := [f.name for f in (draft / "Data" / "meshes").rglob("*.nif") if f.parent.name != "solids" and (s := ours.get(f.name))
                and s.stat().st_size == f.stat().st_size and s.read_bytes() == f.read_bytes()]:
         raise SystemExit(f"{len(bad)} models of the export are our collision-only copies, nothing taken in: {', '.join(sorted(bad)[:5])}")
-    if gone := unpainted(draft / "Data", *sorted(DERIVED.glob("argonia-*"))):
-        raise SystemExit(f"{len(gone)} sheets that the export's models name are neither in it nor in a folder of ours, nothing taken in: "
-                         f"{', '.join(gone[:8])}: paint them by the kit's own command first (its draft/handover.md)")
+    painted(draft / "Data")
     for sub in ("meshes", "textures"):
         src = draft / "Data" / sub
         if src.is_dir():
@@ -110,6 +108,13 @@ def unpainted(export: Path, *ours: Path) -> list[str]:
     held = {f"textures/argonia/{fam.name}/{f.relative_to(fam)}".lower() for root in (export, *ours)
             for fam in root.glob("[tT]extures/[aA]rgonia/*") if fam.name.lower() in families for f in fam.rglob("*.dds")}
     return sorted(want - held)
+
+
+def painted(export: Path) -> None:
+    """Stops an intake (a place's, a room's, a road's) whose models name a sheet that nobody has painted."""
+    if gone := unpainted(export, *sorted(DERIVED.glob("argonia-*"))):
+        raise SystemExit(f"{len(gone)} sheets that the export's models name are neither in it nor in a folder of ours, nothing taken in: "
+                         f"{', '.join(gone[:8])}: paint them by the kit's own command first (its draft/handover.md)")
 
 
 def unseen_by_a_stranger(export: Path, rooms: list[str] | None = None) -> list[str]:
@@ -1220,6 +1225,7 @@ def _main(argv: list[str]) -> int:
     if a.cmd == "room":
         from tools.places import kit_fires, kit_lights, kit_plants
         from tools.places.hands import write_rows
+        painted(a.room / "Data")
         room_statics(a.room, a.namespace)
         for sub_ in ("meshes", "textures"):
             if (a.room / "Data" / sub_).is_dir():
