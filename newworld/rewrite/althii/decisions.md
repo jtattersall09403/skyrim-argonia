@@ -388,7 +388,8 @@ so that one place alone, Fort Halfwall, is climbed on the outside. Fort Blackdoo
 
 The second reading passed 14 and failed 4: Palmwine House (no nest and no ring), Fort Blackdoor (the grating is leaded in), Sal-Axan (the planks
 stay out) and Toppled Tower (the hulls were wormed). All four were changed. The third passed Fort Blackdoor and Toppled Tower and failed two:
-Palmwine House (the keepsake is now two years old) and Sal-Axan (stakes under the middle house in place of a bar).
+Palmwine House (the keepsake is now two years old) and Sal-Axan (stakes under the middle house in place of a bar). The fourth
+passed both, so all 18 ideas have passed.
 
 ## Knock-ons seen so far
 
