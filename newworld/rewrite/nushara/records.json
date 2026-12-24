@@ -23,17 +23,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The sea bed is flat grey silt until the coral begins, as tall as trees. Below the lips the walls drop in shelves. Torn ends of black Hist root stick out of the rock, as hard as stone. Four wrecks lie on the shelves. The booming can be felt in the chest. Past the last wreck there is no light.",
+     "text": "Coral as tall as trees stands along both sides of the split. The sea bed beyond is flat grey silt. Below the lips the walls drop in shelves. Torn ends of dead Hist root, hard as stone, stick out of the rock. Four wrecks lie on the shelves, the lowest where the light ends.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The split runs on inside the rock as a cave, tower-high and a few strides wide. Dry ledges climb its sides above black water, joined by ramps of fallen rock. The stair in Stone Claws comes down to them. They end at a stone slab under Teku-Sul.",
+     "text": "The split runs on inside the rock as a cave, tower-high and a few strides wide. Dry ledges climb its sides above black water, joined by ramps of fallen rock. The stair in Stone Claws comes down to them. The ledges end at a stone slab under Teku-Sul.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The trench has no people. Bell Station's divers stop at the rim, where some of them pray. They do not call out to each other over the drop.",
+     "text": "The trench has no people. Bell Station's crew send no diver past the rim. Some of the divers pray there, and none of them calls out over the drop.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -43,12 +43,12 @@
     },
     {
      "aspect": "present",
-     "text": "Bell Station's crew send no diver past the rim. One of their divers went in by the stair and followed the booming along the ledges. He has not come back. His lamp still stands in front of the slab.",
+     "text": "Bell Station had a third diver. He went in by the stair and followed the booming along the ledges. His lamp still stands in front of the slab, with his bones beside it. The other divers wait for news.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The rock tore apart here when the old country sank. One band of black root ends in the west wall and goes on at the same height in the east.",
+     "text": "This was a river gorge before the old country sank. The eels stayed when the sea came in. One band of black root crosses between the walls, torn across.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -64,7 +64,15 @@
       "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md:68"
      },
-     "rests": "Kothringi folklore has bog-blue jaspers come from the gizzards of geels-ha butcher eels."
+     "rests": "In Kothringi folklore, bog-blue jaspers come from the gizzards of geels-ha butcher eels."
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md:663"
+     },
+     "rests": "The geels-ha butcher eel is a massive river eel."
     },
     {
      "source": {
@@ -75,7 +83,7 @@
      "rests": "The Root lies beside the trench, behind a sealed door under Teku-Sul."
     },
     {
-     "rests": "The stones of a thousand years of eels lie together in one bank, because one split has always been the eels' den."
+     "rests": "The stones of a thousand years of eels lie together in one bank, because this split was a river gorge before the land sank and its eels never left."
     }
    ],
    "gives": [
@@ -167,7 +175,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Four curved claws of stone stand out of the sea round a low cap with a timber hatch in it. The floor of the room under the hatch has dropped away. So have the three floors below that one. A lamp held over the edge shines on black water.",
+   "summary": "Out in the sea, four curved claws of stone stand round a low cap with a timber hatch in it. The floor of the room under the hatch has dropped away. So have the three floors below that one. Black water fills the hall at the bottom.",
    "name_from": {
     "from": "built",
     "by": "the divers of Bell Station, who steer their boats by it",
@@ -191,17 +199,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The claws are twice as tall as a man and lean in over the cap. Gulls nest between them. Under the surface the temple goes down in weedy steps. The room below the hatch is dry, with ropes, lamps and a cooking fire at one side. Gaping stone jaws are carved beside every lever. Each step echoes in the shaft.",
+     "text": "The claws are twice as tall as a man and lean in over the cap. Gulls nest between them. Under the surface the temple goes down in weedy steps. The room below the hatch is dry, with ropes, lamps and a cooking fire. Gaping stone jaws are carved round a lever in the wall. Voices echo in the shaft.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Four rooms stand one over another, with one shaft through all their floors. At the bottom is a flooded hall of pillars with a stone gallery round it, above the water. The priests' stair goes down beside the shaft. Another stair, behind the gallery, goes on down to Echo Deep.",
+     "text": "Four rooms stand one over another, with one shaft through all their floors. Pillars stand in deep water in the lowest hall. Steps lead up out of it to a gallery. The priests' stair goes down beside the shaft. A second stair leads from the gallery to Echo Deep.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Three divers from Bell Station work here by day and go home before dark. They jump down the shaft to save themselves the stair. They warn every visitor not to touch a lever.",
+     "text": "The two divers of Bell Station work here by day and go home before dark. They jump down the shaft to save themselves the stair. They touch no lever, because the temple's floors fell that way.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -211,7 +219,7 @@
     },
     {
      "aspect": "present",
-     "text": "The divers have cleared half of the temple, down as far as the pool. Dreugh have since come up from below and lie on the gallery. On the far side of it there is a shut door with a lever.",
+     "text": "The divers have cleared half of the temple, down as far as the flooded hall. Dreugh have since come up and lie on the gallery. At the far end of the gallery there is a shut door with a lever.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -221,7 +229,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Dreugh lie on the gallery and swim in the pool. A jump that misses the water can kill.",
+     "text": "Dreugh lie on the gallery and swim among the pillars. A jump that misses the water can kill.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -249,7 +257,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "a tusik, the old wooden club edged with volcanic glass, in the chamber of offerings on the gallery, whose door opens to the last lever",
+     "detail": "a tusik, the old wooden club edged with volcanic glass, in the chamber of offerings off the gallery, which the lever there opens",
      "count": 1,
      "sharp": true
     },
@@ -266,13 +274,13 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "dreugh in the pool",
+     "detail": "dreugh among the pillars of the flooded hall",
      "count": 2,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "bronzes on the bed of the pool, which fell with the floors",
+     "detail": "bronze offerings on the bed of the flooded hall, which fell with the floors",
      "count": 1
     }
    ],
@@ -315,7 +323,7 @@
    "what": "drowned town's light in a crocodile's jaws",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
-   "held_by": "a smuggling crew above, the lamp-keepers' dead below",
+   "held_by": "a smuggling crew above, the dead lamp-keepers below",
    "population": 0,
    "footprint_radius_m": 45,
    "siting": "seabed",
@@ -324,7 +332,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A crocodile's head of pale stone, as tall as a house, lies just clear of the open sea with a lamp between its jaws. A town built it to bring its boats home. The town is under the water. On some nights the lamp is lit.",
+   "summary": "A crocodile's head of pale stone, as tall as a house, stands just above the open sea. A drowned town's people built it to bring their boats home. There is a lamp between its jaws. Smugglers light it on some nights.",
    "name_from": {
     "from": "built",
     "by": "the Argonian boatmen of the delta, long after the town sank",
@@ -349,12 +357,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The head stands on a thick column with a ledge wound round it like the thread of a screw. Most of the column is under water. Broken towers, green with weed, stand round it on the sea floor. The way in is over the lower teeth and along the tongue. The flame is low, yellow and smoky.",
+     "text": "The head stands on a thick column with a ledge winding up it. Most of the column is under water. Broken towers, green with weed, stand round it on the sea floor. The way in is over the lower teeth and along the tongue. The flame is low, yellow and smoky.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A dry stair goes down the throat to six rooms, one below another. Smugglers use the first three, for oil, bales and beds. The dead lamp-keepers stand in wall niches in the next two. The sixth is empty but for a narrow stair, which leads down to the Undermarsh.",
+     "text": "A dry stair goes down the throat to six rooms, one below another. Smugglers use the first three, for oil, bales and beds. The dead lamp-keepers were stood in wall niches in the next two. The sixth is empty but for a narrow stair, which leads down to the Undermarsh.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -369,17 +377,17 @@
     },
     {
      "aspect": "present",
-     "text": "The lamp has been lit for three nights, for a boat that is late. Two of the crew went below for more oil and did not come back. Their captain has since stacked bales against the fourth room's door.",
+     "text": "The lamp has burned for three nights to guide in a late boat. Two of the crew tried to take the bronzes from the keepers' niches and the dead got up. The crew now sleep with their weapons beside them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "This light brought boats home to the furthest town of the drowned coast. It stood on the town's highest ground. A carving on the stair has the harbour in it.",
+     "text": "Sailors steered home by this lamp to the furthest town of the old country. It stood on the town's highest ground. The harbour is carved along the stair.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The crew fight on the tongue and the stair. The keepers' dead walk in the lower rooms.",
+     "text": "The crew fight on the tongue and the stair. The dead lamp-keepers walk in the fourth and fifth rooms.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -390,7 +398,7 @@
       "title": "story/lore/regions/murkmire.md",
       "locator": "story/lore/regions/murkmire.md:20"
      },
-     "rests": "Murkmire once went further south and was swallowed by the Southern Sea."
+     "rests": "Legend has Murkmire reach further south once, over land that is now under the Southern Sea."
     },
     {
      "source": {
@@ -407,7 +415,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the captain's gloves of black crocodile skin, whose wearer is harder to notice",
+     "detail": "the gloves of black crocodile skin on the captain's hands, whose wearer is harder to notice",
      "count": 1,
      "sharp": true
     },
@@ -430,7 +438,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "the lamp-keepers' skeletons in the lower rooms",
+     "detail": "the lamp-keepers' skeletons in the fourth and fifth rooms",
      "count": 4,
      "reward": "treasure"
     },
@@ -502,7 +510,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Two ragged peaks of sail and hide stand up out of a square stone keep near the Archon road. The Legion left it without a roof. Families on the road put one up. Each party mends a hole before leaving. Pirates have the hall at the foot of the stair.",
+   "summary": "Two ragged peaks of sail and hide rise from a square stone keep near the Archon road. The Legion left it without a roof. Families on the road put one up. Each party mends a hole before leaving. Pirates have the hall below.",
    "name_from": {
     "from": "map"
    },
@@ -510,12 +518,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The keep stands on a rise in a ditch of green water. One peak is taller than the other. Loose hide stirs along their edges. The gate stands open on a bare round stair. At the top of it mats lie in rows round two masts, in brown light. The hides creak like a ship.",
+     "text": "The keep stands on a rise with a ditch of green water round it. One peak is taller than the other. Loose hide stirs along their edges. The gate stands open on a bare round stair. At the top of it mats lie in rows round two masts, in brown light. Rain drips in at the seams.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The lower hall has the pirates' fires in it and a locked strongroom at one side. The Legion's brick drain comes in at the back, from the ditch. A tall man can walk up it. Mud-crocodiles have dug dens into the earth on both sides.",
+     "text": "The pirates' fires burn in the lower hall, with a locked strongroom at one side. The Legion's brick drain comes in at the back, from the ditch. A tall man can walk up it. Mud-crocodiles have dug dens into the earth on both sides.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -525,12 +533,12 @@
     },
     {
      "aspect": "economy",
-     "text": "The pirates store stolen goods here on the way inland. The families carry pots to Archon.",
+     "text": "The pirates store stolen goods here before they take them inland. The families carry pots to Archon.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Crocodiles came up the drain, broke its grating and got into the lower hall. The pirates drove them back down. They have moved their beds to the strongroom end, and the grating hangs open behind their watch.",
+     "text": "Crocodiles came up the drain, broke its grating and got into the lower hall. The pirates drove them out and moved their beds to the strongroom end. The broken grating hangs open behind their watch.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -611,7 +619,7 @@
      "asked_by": [
       "Topal Bay Company 11, The Scroll Store"
      ],
-     "needs": "Smugglers of the Brethren in the lower hall and their captain with the strongroom's key. The strongroom is a side room of the lower hall behind a locked door, with room in it for the store of scrolls. The drain does not lead into it."
+     "needs": "Smugglers who work for the Brethren in the lower hall, and their captain with the strongroom's key. The strongroom is a locked side room of the lower hall, large enough for the store of scrolls. The drain does not lead into it."
     },
     {
      "asked_by": [
@@ -673,7 +681,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A black stone dome on a green mound is split from its top down to the grass. Grey ash has blown out of the crack. Inside, the floor drops away into a long hall where a street of low tombs stands in drifts of ash. The ash is from Morrowind.",
+   "summary": "A black stone dome on a green mound is split from its top down to the grass. Grey ash from Morrowind has blown out of the crack. Inside, the floor drops away into a long hall where a street of low tombs stands in drifts.",
    "name_from": {
     "from": "built",
     "by": "the Dralas family, who built it before the Knahaten Flu",
@@ -699,17 +707,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Mangrove roots go in at the crack. On the east side there is a low door beside a niche of fresh offerings. One blade of green light falls through it across the hall. Brass lamps hang from the vault, set out as the stars stood over the family's old home. The air is dry and smells of cold fire.",
+     "text": "Mangrove roots go in at the crack. On the east side there is a low door beside a niche of fresh offerings. Inside, one blade of green light comes down from the crack. Brass lamps hang from the vault, set out as the stars stood over the family's old home. The air is dry and smells of old ash.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The street goes down the whole length of the hall. Halfway along, the ash turns to grey mud, and roots come through the wall. The last tombs lean in brown water. A stair inside the oldest of them goes down to the vault of the founders.",
+     "text": "The street runs the length of the hall. Halfway along, the ash turns to grey mud. Roots have broken through the wall there. The last tombs lean in knee-deep brown water. A stair behind a high sill in the oldest goes down to the founders' vault, which is dry.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The Dralas family died out in the Knahaten Flu. An old Dunmer family of Archon, who are no kin of theirs, bring the offerings and fill the lamps by the door. They smooth out their footprints as they leave.",
+     "text": "The Dralas family died out in the Knahaten Flu. An old Dunmer family of Archon, no kin of theirs, bring offerings and fill the lamps by the door. They step on no ash, because it is the dead themselves.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -719,7 +727,7 @@
     },
     {
      "aspect": "present",
-     "text": "The roots split the crack wider this year. Robbers are digging round it and emptying the upper tombs before the rest go under water. The family's dead have got up at the lower end of the street.",
+     "text": "The roots forced the crack wider this year and more water comes in. Robbers have dug round it and emptied the upper tombs. The family's dead have risen among the lower ones.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -729,11 +737,20 @@
     },
     {
      "aspect": "dangers",
-     "text": "The dead fight among the drowned tombs. Leeches lie in the brown water.",
+     "text": "The dead attack among the leaning tombs. Leeches lie in the brown water.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
+    {
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Dunmer",
+      "locator": "Lore:Dunmer",
+      "url": "https://en.uesp.net/wiki/Lore:Dunmer"
+     },
+     "rests": "Dunmer lay their dead in ash pits inside the family's tomb."
+    },
     {
      "source": {
       "kind": "dossier",
@@ -743,7 +760,7 @@
      "rests": "Dunmer dissidents from the north, the Cantemiric Velothi, settled the coast between Archon, Arnesia and Thorn and died in the Knahaten Flu."
     },
     {
-     "rests": "One family laid its dead in ash shipped from the north, because the ground here is wet and the ground at home was dry."
+     "rests": "One family's ash pit is as large as a street and its ash was shipped from the north, because the ground here is wet."
     }
    ],
    "gives": [
@@ -832,7 +849,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A red crown as wide as a village green spreads under clear water. It was a Hist. The tree died standing when its country sank, and coral has covered it down to the last twig. Among the top boughs is a square of old stone with a stair in it.",
+   "summary": "A red crown as wide as a village green spreads under clear water. The tree was a Hist and died standing when the country round it sank. Coral now covers every twig. Among the top boughs is a square of old stone with a door in it.",
    "name_from": {
     "from": "built",
     "by": "the divers of Bell Station",
@@ -856,17 +873,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Fish move between the boughs. The square of stone is the head of a tower, waist-deep in the sea. Far below it a paved road crosses white sand to a small stepped temple, clasped in the roots. A cut anchor chain hangs from one of the upper branches and knocks against the coral.",
+     "text": "Fish move between the boughs. The square of stone is the head of a tower, waist-deep in the sea. Far below it a paved road crosses white sand to a small stepped temple among the roots. A cut anchor chain hangs from one of the upper branches, down past the coral of the lower ones.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The tower's stair goes down beside the trunk to the temple. Two outer rooms are flooded, with a short dive between ledges. The inner rooms are dry. Sap ran down their walls and set hard. The temple's old dead lie on benches under it, seen as if through brown glass.",
+     "text": "The door opens on a dry stair, which goes down beside the trunk to the temple. Two outer rooms are flooded, with a short dive between ledges. The inner rooms are dry. The old dead lie there on benches, under sap that set hard as it ran.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Dreugh nest in the flooded rooms. Bell Station's divers come only in numbers. They break coral from the lowest boughs but never from the crown, out of respect for the Hist.",
+     "text": "Dreugh nest in the flooded rooms. Bell Station's divers come here only together. They break coral from the lowest boughs but never from the top, out of respect for the Hist.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -876,17 +893,17 @@
     },
     {
      "aspect": "present",
-     "text": "A boat anchored in the crown this season, and its chain was cut under the water. The crew went down after the anchor. Bell Station's divers found the end of the chain but none of the crew.",
+     "text": "A boat anchored in the crown this season and dreugh climbed its chain in the night. The crew cut the chain and fled. Bell Station's divers found the end of it and have moored nowhere near the tree since.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The people of this country built the temple round a young Hist, and it outgrew the walls. They added the tower later, to tend its crown.",
+     "text": "The people of this country built the temple round a young Hist. The tree outgrew the walls. They added the tower later, to tend its crown.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Dreugh swim among the roots and nest in both of the flooded rooms.",
+     "text": "Dreugh swim among the roots and in the flooded rooms.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -920,7 +937,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the largest of the dreugh, in the second flooded room",
+     "detail": "an old bull dreugh in the second flooded room",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -975,7 +992,7 @@
     "pieces": [
      "coral grown over the held Hist",
      "sheet of set sap over a bench",
-     "stair tower open at the head"
+     "stair tower with a door in its head"
     ]
    },
    "terrain_needs": [
@@ -1001,7 +1018,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "There are lights in the windows of a stepped pyramid at the bottom of the sea. The ancients built it to gather sunlight and stored what they gathered in one great stone. It still burns. Behind the windows the pyramid is dry, bright and hot.",
+   "summary": "There are lights in the windows of a stepped pyramid at the bottom of the sea. The ancients built it to gather sunlight and stored the light in one great stone. The stone still burns. Behind the windows it is dry, bright and hot.",
    "name_from": {
     "from": "built",
     "by": "the divers of Bell Station, for the light in its windows",
@@ -1030,12 +1047,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Every step of the pyramid is whole, with square panes of yellow glass in it. No weed grows on the sand near it, because of the heat. The top step is waist-deep and has four posts on it, an altar and a basin of Hist sap. After dark the sea glows green above it.",
+     "text": "Every step of the pyramid is whole, with square panes of yellow glass in it. No weed grows on the sand near it, because of the heat. The top step is waist-deep. Four posts stand on it round an altar, with a basin of Hist sap on top, clear of the water. After dark the sea glows green.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A door behind the altar opens on a dry stair. It leads down into one great hollow with terraces round its sides and dead thorn along them. The stone hangs over a floor of sand on four bronze chains. The walls tick with heat.",
+     "text": "A door behind the altar opens on a dry stair. It leads down into one great hollow with terraces round its sides and dead thorn along them. The sun stone hangs on four bronze chains over a floor of sand. The walls tick with heat.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1045,17 +1062,17 @@
     },
     {
      "aspect": "economy",
-     "text": "Bell Station's divers gather pearls outside the ring of bare sand.",
+     "text": "Bell Station's divers gather pearls beyond the bare sand.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Two of the divers opened the door this season. One came back with his scales cracked by the heat and has not worked since. The other lies on the second terrace.",
+     "text": "Three thieves from Lilmoth broke the door behind the altar this season to get at the stone. Bell Station's divers found it open. Two of the thieves lie dead on the second terrace.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The tribe's Hist willed them to build it, before the Duskfall. Reliefs along the stair are of men raising the stone on its chains.",
+     "text": "Before the Duskfall a Hist willed its tribe to build the pyramid. Reliefs along the stair are of the tribe raising the stone on its chains.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1088,7 +1105,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "a warden's bronze rod with a chip of the sun stone in it, a staff that makes the walking dead flee, on the walkway below the chains",
+     "detail": "a warden's bronze rod with a chip of the sun stone in it, a staff that makes the walking dead flee, on the lowest terrace, level with the stone",
      "count": 1,
      "sharp": true
     },
@@ -1111,7 +1128,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "pearls beyond the ring of bare sand",
+     "detail": "pearls beyond the bare sand round the pyramid",
      "count": 3
     }
    ],
@@ -1162,7 +1179,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Three clay towers stand over three small pools, one red, one yellow and one blue. The colours come up out of the ground. Red cloth hangs from the first tower and yellow from the second. The third has been bare for a month.",
+   "summary": "Red cloth hangs from one tall clay tower at Badal and yellow cloth from the next. The third tower is bare. At their feet are three small pools, red, yellow and blue. The colours come up out of the ground.",
    "name_from": {
     "from": "map"
    },
@@ -1170,22 +1187,22 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The towers are as tall as palms and lean a little. A round clay house stands at the foot of each. Walls a hand's breadth thick run between the pools and shut out the brown lake beyond them. Wet cloth as long as a boat flaps overhead. The paths are stained, and so are the villagers' hands.",
+     "text": "The towers are as tall as palms and lean a little. A round clay house stands at the foot of each. Walls a hand's breadth thick run between the pools and shut out the brown lake beyond them. Wet cloth as long as a boat flaps overhead. The paths and the villagers' hands are stained.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A clay stair winds down under each tower to the cavern where its spring comes up. One is red rock and one is crusted with yellow sulphur. In the last the earth is blue and the water is deep. Galleries tall enough to walk through join all three.",
+     "text": "A clay stair winds down under each tower to the cavern where its spring comes up. One cavern is red rock and another is crusted with yellow sulphur. In the third the earth is blue and the water is deep. Galleries tall enough to walk through join them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "An elder, the dyers of three houses, a potter and his son. Their families came from the mounds of Aroxhu and still hatch and bury at its Hist. Whatever has been dipped in one pool is never put into another.",
+     "text": "An elder, the dyers, a potter and his grown son live here. Their families came from Aroxhu and still hatch and bury at its Hist. Cloth that has been in one pool is never put into another.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "They sell dyed cloth, pots, dyes and saltrice to buyers in Archon and Thorn.",
+     "text": "They sell cloth, pots, dyes and saltrice to buyers in Archon and Thorn.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1209,9 +1226,17 @@
      "source": {
       "kind": "dossier",
       "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md:55"
+     },
+     "rests": "Argonians have worn dyed yarns since before the Duskfall."
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md:72"
      },
-     "rests": "The red clay of the Onkobra delta makes distinctive pottery."
+     "rests": "Red clay of the Onkobra delta makes distinctive pottery."
     },
     {
      "source": {
@@ -1222,7 +1247,7 @@
      "rests": "Giant leeches live in the marsh."
     },
     {
-     "rests": "The clay people here dye cloth straight from the ground, because three springs come up through three beds of coloured earth."
+     "rests": "The people here dye their cloth with coloured earth, straight from the ground, because three springs come up through three beds of it."
     }
    ],
    "gives": [
@@ -1335,7 +1360,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The road crosses the river inside a snake. An Ample Serpent died across the narrow channel. The ferry families stood its ribs up in hoops and stretched its hide over them, and now they live there. The skull looks down from a post at the east end.",
+   "summary": "The road crosses the river inside a snake. An Ample Serpent died across the narrow channel. The ferry families stood its ribs up in hoops and stretched its hide over them. They live inside. The skull is set on a post at the east end.",
    "name_from": {
     "from": "map"
    },
@@ -1343,7 +1368,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the bank it is one long low arch of black scale. The skull's jaws are shut. The way in is a cut in the neck beside it. Inside, the ribs stand over a deck of poles. A hearth and beds are set between them. The seam and its lashings run along the roof. It smells of old smoke.",
+     "text": "From the bank it is one long low arch of black scale. The skull's jaws are shut. The way in is a cut in the neck beside it. Inside, the ribs stand over a deck of poles. A hearth and beds are set between them. The seam and its lashings run along the roof. The hide smells of old smoke.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1353,7 +1378,7 @@
     },
     {
      "aspect": "people",
-     "text": "A ferry-master, whom Uluo's elder chose, a cook, a tanner and their families. They walk to Uluo when their eggs are due to hatch. Travellers stay in the middle of the deck, because the beds are at the sides.",
+     "text": "A ferry-master chosen by Uluo's elder lives here with a cook, a tanner and their families. They walk to Uluo when their eggs are due to hatch. Travellers walk down the middle, because the beds are at the sides.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1363,7 +1388,7 @@
     },
     {
      "aspect": "present",
-     "text": "The hide has split over the middle of the bridge and rain comes in on the beds. The shed skin in the burrow would mend it. A hunter went in to cut it and has not come out.",
+     "text": "The hide has split over the middle of the bridge and rain comes in on the beds. The shed skin in the burrow would mend it, but the serpent that shed it is still in there.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1373,7 +1398,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A giant serpent lives in the burrow. Slaughterfish swim in the channel.",
+     "text": "A giant serpent lives in the burrow. The channel has slaughterfish in it.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1384,7 +1409,7 @@
       "title": "story/lore/topics/fauna-hazards.md",
       "locator": "story/lore/topics/fauna-hazards.md:19"
      },
-     "rests": "Ample Serpents have reached the length of a dozen cattle laid end to end, and their hide is used."
+     "rests": "Ample Serpents have reached the length of a dozen cattle laid end to end. Their hide is put to use."
     },
     {
      "rests": "One serpent died across a narrow channel, so its body is the bridge."
@@ -1494,7 +1519,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Seven great mangroves stand in file across open water, on roots that bend like spiders' legs. Six have a round house across their backs. Rope bridges join them. The bridge to the seventh tree has been cut.",
+   "summary": "Seven great mangroves stand in file across open water, on roots that bend like spiders' legs. Six have a round house across their backs, with rope bridges between them. The bridge to the seventh tree has been cut.",
    "name_from": {
     "from": "map"
    },
@@ -1502,12 +1527,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The houses are woven reed and sit on the trees like saddles. Stairs of split trunk wind down the roots to landings. Old storm wrack is caught in the roots, higher than a man can reach. The whole village creaks like a boat. The seventh tree is grey and leafless, with white silk in its boughs.",
+     "text": "The houses are woven reed and sit on the trees like saddles. Stairs of split trunk wind down the roots to landings. Old storm wrack is caught in the roots, higher than a man can reach. The whole village creaks. The seventh tree is grey and leafless, with white silk in its boughs.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The seventh tree is dead and hollow. A split between its roots lets a swimmer or a boat in at the waterline. Inside the trunk three rooms hung with silk stand one over another. A slope of matted silk climbs through them.",
+     "text": "The seventh tree is dead and hollow. A split between its roots lets a swimmer or a boat in at the waterline. Inside the trunk are three rooms hung with silk, at three heights. Matted silk makes a ramp between them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1517,22 +1542,22 @@
     },
     {
      "aspect": "economy",
-     "text": "Fish, rope and palm ale, sold to the boatmen of Archon and Lilmoth who sleep at the hostel.",
+     "text": "Boatmen of Archon and Lilmoth sleep at the hostel and buy fish, rope and palm ale.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Giant spiders have strung silk along the last bridge. The families cut its ropes at their own end. A weaver had gone over for silk that morning. He is still on the other side.",
+     "text": "Giant spiders have strung silk along the last bridge. The families cut its ropes at their own end. A weaver was still on the far side, gathering silk. The families do not like to be asked about him.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Storm water took the first families' stilt houses twice. They built the third time on the trees, whose backs stand above the highest storm.",
+     "text": "The first families twice lost their stilt houses to storm water. They built the third time on the trees, above the highest wrack.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Giant spiders live in the seventh tree. Slaughterfish swim outside the line of roots.",
+     "text": "Giant spiders live in the seventh tree. There are slaughterfish outside the line of roots.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1543,7 +1568,7 @@
       "title": "story/lore/regions/murkmire.md",
       "locator": "story/lore/regions/murkmire.md:23"
      },
-     "rests": "The mangroves near Lilmoth stand like thousands of giant spiders with their legs interlocked, and folklore says that they were spiders."
+     "rests": "The mangroves near Lilmoth stand like thousands of giant spiders with their legs interlocked. In folklore they were spiders."
     },
     {
      "rests": "Houses are built on the mangroves' backs, because storm water here comes higher than any stilt."
@@ -1601,7 +1626,7 @@
       "part": "reed houses and landings"
      }
     ],
-    "interiors": "A hostel wrapped round a trunk, two family houses and three silk rooms inside a tree.",
+    "interiors": "A hostel wrapped round a trunk, five family houses and three silk rooms inside a tree.",
     "pieces": [
      "giant jointed mangrove in three poses",
      "round saddle house",
@@ -1639,7 +1664,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Four white hills with ridges like knives stand on the grey mud at Shalaia. They are made of empty shells. The raft families live in rooms dug into them. Behind the last room is an old door, and an older people's house lies below it.",
+   "summary": "Out of the flat grey mud at Shalaia rise four white hills with ridges like knives. They are made of empty shells. The raft families live in rooms dug into them. Behind the last room an old door leads down to an older people's house.",
    "name_from": {
     "from": "map"
    },
@@ -1647,17 +1672,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The sides of the hills are striped like a cut cake. Round doors open in them, and driftwood chimneys smoke above. The rooms are small, white and dry, with pearl-shell on the walls. Rafts lie on the mud with baskets of cockles on them. Every step crunches.",
+     "text": "The hills have round doors in their sides and are striped in white and grey. Driftwood chimneys smoke above. Every step crunches. The rooms are small, white and dry, with pearl-shell on the walls. Rafts lie on the mud below with baskets of cockles on them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Behind the old door the houses go down one below another. The first have narrow square doors and a bench of black stone, and were the Velothi's. The lowest rooms have a hearth in the middle and a fox painted on the round wall. The Lilmothiit, the fox-folk, built those.",
+     "text": "Behind the old door the houses go down through the shell. The first are the raft families' own older homes, left as the heaps grew. The lowest rooms have a hearth in the middle and a fox painted on the round wall. The Lilmothiit, the fox-folk, built those.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Two raft-masters and their households, kin to families at Tapauo and Uluo, and a trader. They throw every empty shell on the heap by the door and never in the water, because the next room is dug there.",
+     "text": "Two raft-masters live here with their households, kin to families at Tapauo and Uluo. A trader lodges with them. All their empty shells go on the heap by the door, because the next room will be dug there.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1667,17 +1692,17 @@
     },
     {
      "aspect": "present",
-     "text": "Mudcrabs have dug in from the flats behind the last family's wall. A shelf is pushed across the old door. The trader wants company on the road past Fort Gysilla to Truowa. The fort's patrol calls here.",
+     "text": "Mudcrabs have dug up from the flats into the old rooms. The last family bars the old door at night. The trader wants company on the road past Fort Gysilla to Truowa. The fort's patrol calls here.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Timber houses sank in this mud, but a heap of shell does not. The fox-folk lived on theirs. The Velothi dug into those, and the raft families came last.",
+     "text": "Timber houses sank in this mud, but a heap of shell does not. The fox-folk lived on theirs. The raft families came after them and dug down into it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs have the old rooms. Slaughterfish swim past the edge of the flats.",
+     "text": "Mudcrabs have the old rooms. The water past the flats has slaughterfish in it.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1699,15 +1724,7 @@
      "rests": "The Lilmothiit lived along the whole southern coast."
     },
     {
-     "source": {
-      "kind": "dossier",
-      "title": "story/lore/topics/lost-peoples.md",
-      "locator": "story/lore/topics/lost-peoples.md:122"
-     },
-     "rests": "Velothi settled the eastern shore."
-    },
-    {
-     "rests": "Each people of this shore has lived in the shell heaps of the one before, because a heap of shell does not sink in the mud as a house does."
+     "rests": "The raft families live in the shell heaps that the fox-folk left, because a heap of shell does not sink in the mud as a house does."
     }
    ],
    "gives": [
@@ -1719,14 +1736,14 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "mudcrabs in the old rooms behind the shelf",
+     "detail": "mudcrabs in the old rooms behind the last family's door",
      "count": 5,
      "reward": "treasure",
      "setting": "interior"
     },
     {
      "kind": "treasure",
-     "detail": "Velothi beads and silver tools on the floor of the room with the black bench",
+     "detail": "beads and silver tools on the floor of the first old room",
      "count": 1
     },
     {
@@ -1761,22 +1778,18 @@
     "shape": "heap",
     "crown": "the great heap, worn to a white ridge with two peaks",
     "outline": "M-18,40,15;c-26,17,18;c-14,15,17;M9,28,9;M30,21,13;c31,8,14.5;m44,13,3",
-    "materials": "White shell, driftwood props, pearl-shell, grey mud, black Velothi stone.",
+    "materials": "White shell, driftwood props, pearl-shell, grey mud.",
     "kits": [
      {
       "kit": "woven-reed",
       "part": "shell set"
      },
      {
-      "kit": "velothi-stone",
-      "part": "the middle rooms"
-     },
-     {
       "kit": "lilmothiit-den",
       "part": "the lowest rooms, with lintels above a tall man's head"
      }
     ],
-    "interiors": "Small bright homes above, and one way down through two older houses.",
+    "interiors": "Small bright homes above, and one way down through older homes to a fox-folk house.",
     "pieces": [
      "striped wall of shell",
      "round shell doorway",
@@ -1819,7 +1832,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Six thatched humps stand joined in a ring on slanting legs of reed. The ring ends at the gate in a centipede's head, with lamps for its eyes. The cutters weave a new ring every spring. The old ones stand behind it, each lower and blacker than the last.",
+   "summary": "A centipede of thatch, six humps long, lies curled in a ring on two rows of slanting legs. Its head is the gate, with lamps for eyes. The cutters weave a new ring every spring. The older ones stand behind it, lower and blacker with age.",
    "name_from": {
     "from": "map"
    },
@@ -1827,17 +1840,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "This year's thatch is gold. Sharpened stakes lean out all round it in two rows. Two long willow feelers stand up over the gate. Washing hangs round the yard inside. A bare square in the beds is where this year's reed was cut. The air smells of cut reed by the new ring and of rot by the old.",
+     "text": "This year's thatch is gold. The legs are sharpened stakes, and they lean out all round the ring. Two long willow feelers stand up over the gate. Washing hangs round the yard inside. A bare square in the reed beds is where the thatch was cut. The air smells of cut reed and of rot.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The oldest ring is a black mound with a slumped mouth. Its six rooms are still there under the thatch, one after another round the ring, on rotten props. A giant centipede has its nest in the last.",
+     "text": "The oldest ring is a black mound with a slumped mouth. Its six rooms are still there under the thatch, propped on rotten poles. Each opens into the next. A giant centipede has its nest in the last.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A reed-master, who answers to Uluo's elder, her husband, three cutters and a grandmother. They go to Uluo to hatch and to bury. The gate is tied shut at dusk, and late callers sleep outside it.",
+     "text": "A reed-master, who answers to Uluo's elder, lives here with her husband, three cutters and a grandmother. They go to Uluo to hatch and to bury. The gate is tied shut at dusk. Late callers sleep outside.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1847,17 +1860,17 @@
     },
     {
      "aspect": "present",
-     "text": "Giant centipedes come out of the reed beds at night. One of them has nested in the oldest ring, behind the new one. The way to the beds goes past its mouth, so the cutters have stopped work.",
+     "text": "Giant centipedes come out of the reed beds at night. One of them has nested in the oldest ring, behind the new one. The way to the beds goes past the nest, so the cutters have stopped work.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "A reed house rots in a year here, so the cutters weave another beside it. An early reed-master made the gate as a centipede's head to turn real ones away.",
+     "text": "A reed house rots in a year here, so the cutters weave another beside it. An early reed-master gave the ring its head and legs to scare centipedes away.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "A giant centipede nests in the oldest ring. Leeches lie in the black water beside it.",
+     "text": "One giant centipede is in the oldest ring. Leeches lie in the black water beside it.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1868,7 +1881,7 @@
       "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md:15"
      },
-     "rests": "Modern Argonians build to be replaced, deliberately."
+     "rests": "Modern Argonians deliberately build to be replaced."
     },
     {
      "source": {
@@ -1879,7 +1892,7 @@
      "rests": "Murkmire's houses are woven from reeds."
     },
     {
-     "rests": "Each spring's house is woven as a closed ring with stakes leaning out of it, because it lasts one year and beasts come out of the reed beds at night."
+     "rests": "Each spring's houses are woven as one centipede closed in a ring, with sharpened stakes for legs, because a reed house lasts one year and real centipedes come out of the beds at night."
     }
    ],
    "gives": [
@@ -1932,9 +1945,9 @@
     ],
     "interiors": "Six round reed rooms in a ring, and the same six rooms rotted.",
     "pieces": [
-     "reed hump on slanting legs, in four ages",
+     "reed hump on stake legs, in four ages",
      "centipede's head as a gate, with lamps",
-     "row of leaning stakes",
+     "row of leaning stake legs",
      "slumped thatch mouth"
     ]
    },
@@ -1981,17 +1994,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The figure has a wide thatch hat and a coat sewn from a hundred old garments. The straw is yellow where it is new and grey underneath. Rice dries along the arms. The barn and the round room over it are lit through the buttonholes. Saltrice grows all round on flat rafts, and the straw rustles.",
+     "text": "The figure has a wide thatch hat and a coat sewn from a hundred old garments. The straw is yellow where it is new and grey underneath. It rustles in any wind. Rice dries along the arms. The barn and the round room over it are lit through the buttonholes. Saltrice grows all round on flat rafts.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The left foot stands on a grain barge of House Dres, which sank at her mooring. The hatch leads down into her stern, which is dry. Her bow is flooded. The bones of her bargeman sit at the tiller.",
+     "text": "The left foot stands on a grain barge of House Dres, which sank at her mooring. The hatch leads down into her stern, which is dry. Her bow is flooded. The bones of her bargeman lie in the stern cabin.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The rice-warden, two couples, a cook and a raftsman, kin to the families at Shalaia. They sleep in hammocks in the chest. When one of them dies, a garment of theirs is sewn into the coat.",
+     "text": "The rice-warden lives here with two couples, a cook and a raftsman, all kin to the Shalaia families. They sleep in the straw man's chest. When one of them dies, a garment of theirs is sewn into the coat.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2001,17 +2014,17 @@
     },
     {
      "aspect": "present",
-     "text": "Rats breed in the barge and come up the leg into the barn. They have spoiled half of the rice that was sacked for Uluo. The loaded rafts are waiting for the rest.",
+     "text": "Rats breed in the barge and come up the leg into the barn. They have spoiled half of the rice that was bagged for Uluo. The rafts are waiting, half loaded, for the rest.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Birds took the harvest here, and there was no dry ground for a barn. The families raised their totem as tall as a tower and stored the rice inside it.",
+     "text": "Birds took the harvest here. There was no dry ground for a barn. The families raised their totem as tall as a tower and stored the rice inside it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Rats swarm in the barge. Slaughterfish swim in the outer channels.",
+     "text": "Rats swarm in the barge. Slaughterfish hunt in the outer channels.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2022,7 +2035,7 @@
       "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md:30"
      },
-     "rests": "Totems of wood, mud and plumage stand everywhere in Murkmire, rearing up like a malformed golem."
+     "rests": "Totems of wood, mud and plumage stand everywhere in Murkmire. The lore compares them to a malformed golem rearing up."
     },
     {
      "rests": "The village's totem is as tall as a tower and hollow, because birds take the rice and there is no dry ground for a barn."
@@ -2031,7 +2044,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the bargeman's rice knife, a short hooked blade that drains stamina, beside his bones at the tiller",
+     "detail": "the bargeman's rice knife, a short hooked blade that drains stamina, beside his bones in the stern cabin",
      "count": 1,
      "sharp": true
     },
@@ -2131,7 +2144,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "One round amber light, as large as a barn, lies on the black water where the channel forks below Archon. Pilots steer by it. Its walls are oiled wamasu hide. The lamp stands in the middle of the floor. Travellers sleep in bunks round it.",
+   "summary": "One round amber lantern, as large as a barn, lies on the black water where the channel forks below Archon. Pilots steer by it. Its walls are oiled wamasu hide. The lamp stands in the middle of the floor. Travellers sleep in bunks round it.",
    "name_from": {
     "from": "map"
    },
@@ -2139,7 +2152,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The lantern sits on a raft under a flat brass cap with a ring on it. A leviathan, a heron and a boat are painted dark on the lit skin. Inside, a gallery runs under the cap. A plank landing joins the raft to a quay with a shed. Logs are stacked and roped on the bank above.",
+     "text": "The lantern sits on a raft under a flat brass cap with a ring on it. A leviathan, a heron and a boat are painted dark on the lit skin. Inside, a gallery runs under the cap. A plank landing joins it to a quay, with a shed and a stilt house. Logs are stacked and roped on the bank.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2149,12 +2162,12 @@
     },
     {
      "aspect": "people",
-     "text": "The raft-master, his wife and two grown sons, a pilot's widow who has the inn, her cook and a trader. Pilots and boatmen of Archon come most nights. Guests hang nothing on the walls, because boats steer by the light.",
+     "text": "The raft-master lives on the quay with his wife and two grown sons. A pilot's widow has the inn, with a cook. A trader has the shed. Guests hang nothing on the walls, because Archon's pilots steer by them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Boatmen pay for beds and soup. Some cargo is landed here quietly, away from Archon's quay.",
+     "text": "Boatmen pay for beds and soup. Some cargo is smuggled ashore here, away from Archon's quay.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2164,12 +2177,12 @@
     },
     {
      "aspect": "history",
-     "text": "The banks at the fork are mud, and a tower would sink in them. Archon's pilots and the raft-master's family sewed the lantern and moored it here.",
+     "text": "A tower would sink in the mud banks at the fork. Archon's pilots and the raft-master's family sewed the lantern and moored it here.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish swim in the channel. Rethan and his two men will draw on whoever crosses them.",
+     "text": "Slaughterfish pass under the landing. Rethan and his two men will attack whoever crosses them.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2189,13 +2202,13 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "boots cut from the lantern's own hide, which protect their wearer against lightning, sold by the pilot's widow",
+     "detail": "boots cut from a spare hide of the lantern, which protect their wearer against lightning, sold by the pilot's widow",
      "count": 1,
      "sharp": true
     },
     {
      "kind": "inn-room",
-     "detail": "a cane bunk behind the black screen, on the dark side of the lamp",
+     "detail": "a cane bunk on the shaded side of the lamp",
      "count": 1
     },
     {
@@ -2230,7 +2243,7 @@
       "Shadowscales, the joining",
       "Shadowscales 1, The Drowned Man's Writ"
      ],
-     "needs": "A dead man's bones and a satchel under the plank landing. Golven Rethan and two crewmen at the end of the quay by night, with his boat beside it and a bank to shoot from. A stack of logs roped above the landing. A raft-master's family who will not touch the bones. Slaughterfish in the channel."
+     "needs": "A dead man's bones and a satchel under the plank landing. Golven Rethan and two crewmen at the end of the quay by night, with his boat beside it and a bank to shoot from. A stack of logs roped above the landing. The raft-master's family who will not touch the bones. Slaughterfish in the channel."
     }
    ],
    "made": {
@@ -2260,7 +2273,7 @@
    },
    "demographics": {
     "basis": "planned",
-    "reasoning": "The raft families and the inn are Argonians of the Three Waters. Trade between Archon and Morrowind has brought one Dunmer.",
+    "reasoning": "The raft-master's family and the inn's people are Argonians of the Three Waters. Trade between Archon and Morrowind has brought one Dunmer.",
     "counts": {
      "ArgonianRace": 6,
      "DarkElfRace": 1

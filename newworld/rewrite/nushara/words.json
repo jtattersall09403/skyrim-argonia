@@ -2,8 +2,8 @@
  {
   "file": "newworld/sources/research/regions/southeast.json",
   "old": "Two of the spires break the surface, the others stop short of it, and beyond them is a trench.",
-  "new": "The tops of four of the spires stand out of the sea, the others stop short of the surface, and beyond them is a trench.",
-  "why": "Stone Claws, Rormasu Spire, Drowned Tree and Sunstone Spire each have a way in at the surface"
+  "new": "Three of the spires stand out of the sea. A fourth comes within a man's height of the surface and the others stop short of it. Beyond them is a trench.",
+  "why": "Stone Claws and Rormasu Spire stand clear of the sea, and Sunstone Spire's shrine does; Drowned Tree's tower head is waist-deep"
  },
  {
   "file": "docs/design/underground.md",
@@ -20,13 +20,13 @@
  {
   "file": "docs/design/underground.md",
   "old": "| The Drowned Tree | a temple in the roots with its people cast in amber |",
-  "new": "| Drowned Tree | a temple in the roots whose old dead lie under set sap |",
+  "new": "| Drowned Tree | a temple among a dead Hist's roots, with its old dead lying under set sap |",
   "why": "only the dead who were laid there are in the amber"
  },
  {
   "file": "story/design/quests/lines/shadowscales.md",
   "old": "\"A drowned Argonian lies under the\nlanding at Xi-Inou",
-  "new": "\"A dead man lies under the\nlanding at Xi-Inou",
+  "new": "\"A drowned man lies under the\nlanding at Xi-Inou",
   "why": "no Argonian drowns; the bones are a smuggler's, as the same page says"
  },
  {
@@ -40,5 +40,41 @@
   "old": "Fort Swiftmoth, beside the road, has stood empty since the secession.",
   "new": "The Legion left Fort Swiftmoth, beside the road, at the secession. Travelling families and smugglers sleep in it now.",
   "why": "the keep is used, as its record and two quests say"
+ },
+ {
+  "file": "story/design/quests/lines/merchants.md",
+  "old": "an empty Imperial keep inland from Archon). Smugglers",
+  "new": "an old Imperial keep inland from Archon, roofed with travellers' sails). Smugglers",
+  "why": "travellers have roofed the keep and sleep in it"
+ },
+ {
+  "file": "story/design/quests/lines/merchants.md",
+  "old": "(the design has a keep whole and dry\non its upper floor, with the smugglers' stores in the lower hall; a",
+  "new": "(the design has a keep\nwhose open top is roofed with sails, where travellers sleep, with the smugglers' stores in the lower hall; a",
+  "why": "travellers have roofed the keep and sleep in it"
+ },
+ {
+  "file": "story/design/quests/lines/thieves.md",
+  "old": "(Fort Swiftmoth, an empty keep inland from Archon). Smugglers of",
+  "new": "(Fort Swiftmoth, an old Legion keep inland from Archon). Smugglers of",
+  "why": "travellers have roofed the keep and sleep in it"
+ },
+ {
+  "file": "story/design/quests/lines/thieves.md",
+  "old": "(the design has a keep whole and dry on its upper floor, with the\nsmugglers' stores in the lower hall; the",
+  "new": "(the design has a keep whose open top is roofed with sails, where travellers sleep, with the\nsmugglers' stores in the lower hall; the",
+  "why": "travellers have roofed the keep and sleep in it"
+ },
+ {
+  "file": "docs/design/wonders.md",
+  "old": "from a boat, seven dark shapes under clear water;",
+  "new": "from a boat, three stone tops standing out of the sea and four dark shapes under clear water;",
+  "why": "Stone Claws, Rormasu Spire and Sunstone Spire break the surface"
+ },
+ {
+  "file": "docs/design/wonders.md",
+  "old": "their insides go down tier by tier to the Undermarsh",
+  "new": "their insides go down tier by tier, some of them as far as the Undermarsh",
+  "why": "Drowned Tree and Sunstone Spire end at their own lowest rooms"
  }
 ]

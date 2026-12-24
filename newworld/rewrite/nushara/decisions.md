@@ -307,3 +307,17 @@ The records are the last word. Where an idea above says something else, this is 
 - **Inoio.** The new need of the ground is a `rise`, because a place has one row of each need and its `flat-pad` stands already.
 - **The reason (`why`) of a terrain need** is written again where it spoke of stilt houses that are not there. Each need's kind, size and facing are as they were.
 - **Ties.** Every tie that rested on a note of the old form (`faith`, `hooks`) now points to the section that says it. The words of those ties are unchanged.
+
+### After the first reading of the records
+
+- **Echo Deep.** The lore's butcher eel is a river eel, so the split was a river gorge before the land sank. That one cause bears both the eels and the stones.
+- **Bell Station** has two divers in its signed record. Stone Claws has those two. The one who died in Echo Deep was the third.
+- **Sunstone Spire.** Thieves from Lilmoth opened the door, and no diver was lost there.
+- **Dralas Tomb.** The citation is now of the Dunmer ash pit (UESP Lore:Dunmer, opened 2026-12-24), and the change is its size and where the ash came from.
+- **Badal.** Dyed yarn is cited beside the clay.
+- **Shalaia.** The Velothi are out. The lore gives them the coast from Archon to Thorn, and Dralas Tomb already rests on them. The hills have two peoples, the fox-folk and the raft families. The kit `velothi-stone` goes with them.
+- **Siluo.** The stakes are the woven centipede's legs, so its shape and its defence are one change.
+- **Drowned Tree.** A door in the tower's head shuts the sea out of the stair. The crew cut their own chain to get away from dreugh.
+- **Rormasu Spire.** Nothing blocks the way down.
+- **Inoio.** The hunter is only bones in the burrow. Too many places had somebody who went in and did not come back.
+- **Left as taste.** Beasts lie in the lower part of eight places, each a different beast in a different space.
