@@ -29,94 +29,94 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 
 - **Form**: a form of its own: eight timber halls tipped in against one dying Hist. Met from afar: a grey crown over a ring of leaning roofs.
 - **One change**: the lore has houses that sank because the marsh's soil does not bear them (`topics/material-culture.md:28`: "Imperial houses built on the same soil sank"); here, because the roots that bound this bank have rotted, the posts have sunk on the tree's side only, and all eight halls lean in to the trunk.
-- **Who made it, why here, where it is learnt**: villagers raised the halls on posts among the roots, close round their tree. The Legion that was sent in 3E 427 to punish the burning of the mines (`soulrest.md:45`) cut a ring through the bark and left the tree to die. The ring is there at a man's height, with a broken Legion axe in it. One bough still flowers red.
+- **Who made it, why here, where it is learnt**: Mine-Burner villagers raised the halls on posts among the roots, close round their tree. Soldiers of the Expeditionary Force (`soulrest.md:45`) cut a ring through half its bark after the mines were burned. A tree dies slowly of that. The last families left in their grandchildren's grandparents' time. The healed and unhealed halves of the ring are there at a man's height. One bough still flowers red. That the Legion did it is our extrapolation.
 - **Body**: he goes round the tree indoors, from hall to hall, up and down sloping floors and through the walls that broke into each other, then down between the rotted roots into the grave hollow.
-- **Takes**: the tree-minder's staff, cut from a branch while the tree was well (a tribe's staff of its own Hist's branch: `topics/hist-and-sap.md`, "Tribal Hist relics"). It paralyses, as a held staff does.
-- **Under it**: the hollow where the village pinned its dead among the roots. The rot has let the grave-stakes fall, and those dead are bog blights (`topics/fauna-hazards.md:25`). It is a fight and the consequence of the same rot.
+- **Takes**: the tree-minder's staff, cut from a branch while the tree was well. Such staves are in the lore; this one has a held staff's effect and paralyses.
+- **Under it**: the hollow where the village pinned its dead among the roots. The rot has let the grave-stakes fall, and those dead are bog blights (`topics/fauna-hazards.md:25`).
 - **Now**: Khajiit smugglers store moon sugar in the two halls that are still dry and bar the doors at dusk.
 - **Outline**: a wide low ring of roofs all slanting one way inward, with one thick bare trunk and a spread crown standing out of the middle.
 - **Name**: Jel, *xul* death and *uxith* nest: "nest of death". The basin's people gave it when the families left; before that every village's egg-place was its xal-uxith, "sacred nest" (the pattern).
 
-### 2. Cookhouse Stand (was The Swallowing Trees), `logging-camp-m19-m101`, D2, inland
+### 2. Old Cookhouse (was The Swallowing Trees), `logging-camp-m19-m101`, D2, inland
 
-- **Form**: a form of its own: a house shut into a tree. Met from afar: a stovepipe sticks out of the side of a giant red mangrove.
+- **Form**: a form of its own: a two-storey timber house caged in the legs of a giant red mangrove. Met from afar: the crown on its high legs, and a stovepipe standing out between them.
 - **One change**: the lore has the timber concessions behind Soulrest, which the tribes destroyed in 3E 427 (`soulrest.md:41-43`); here, because nobody came back to clear the stand, two centuries of growth have closed over the camp.
-- **Who, why, where learnt**: the Empire's fellers built a cookhouse, sheds and a saw-pit against the trees that they had not yet cut. The burnt beam-ends, the company's brand on a door and the bark lapping over the sill can all be read there. The new crew saws the lesser trunks open for the old iron.
-- **Body**: he goes in at the cookhouse's front door, out through the back wall into the hollow between bark and boards, and down the root-choked cellar stair to the tool store.
-- **Takes**: Weeper, a feller's axe that the wood had closed on. The player works it out of the trunk. It drains health to its bearer (a held effect).
-- **Under it**: the cookhouse cellar and saw-pit, roofed now by red roots. Giant snakes lie coiled there, as the lore says that they do beneath trees (`topics/loading-facts.md:787`).
-- **Now**: the crew has found the tool store under the biggest tree, and the snakes in it.
-- **Outline**: one very thick trunk with a house's square front set in its side and a crooked pipe out of its shoulder, above a yard of low split stumps.
-- **Name**: English, given by the crew of today: the cookhouse, and *stand*, the word of timber men for a group of trees.
+- **Who, why, where learnt**: the Empire's fellers built the cookhouse beside a tree that they had not yet cut. A mangrove lets down new legs as it spreads. They came down round the house and through its roof. The company's brand is on the door and scorched beam-ends show which half burned.
+- **Body**: he slips in between two legs and climbs through a window, goes from room to room round the roots that have come down through the ceilings, and down the cellar stair.
+- **Takes**: Weeper, a feller's axe that a root has closed on in the cellar; he works it out of the wood. It drains health to its bearer (a held effect).
+- **Under it**: the cellar and tool store, hung with root. Marsh rats have it, in numbers.
+- **Now**: a crew from Soulrest camps in the open yard and salvages the company's iron. They sleep in tents and will not sleep in the house, because the upper floor is giving way under the roots.
+- **Outline**: a flat wide crown on eight or nine bowed legs, a square house standing inside them, a crooked pipe out at the shoulder.
+- **Name**: English, given by the salvage crew for what it is.
 
 ### 3. Oeneas, `oeneas`, D4, island
 
 - **Form**: a form of its own: one great willow hung all over with metal. Met from afar.
-- **One change**: the lore has a Kothringi who "hung hundreds of tin and copper chimes from the branches" (`topics/kothringi.md:60`); here, because this islet was where chimes were cast, every caster hung his work on the same tree, and there are thousands.
-- **Who, why, where learnt**: the Kothringi hung each new chime to hear whether it rang true before it was sold. Broken moulds lie round the trunk. Chime-Keepers have lived here since the Flu and still cast, hang and sell.
-- **Body**: he climbs the casters' stair round the trunk into the crown and walks the boughs' plank ways among the tubes, to the one that is a key.
-- **Takes**: Withy, a copper sword of the old casters that strikes with lightning (a held effect), from the strongbox under the roots.
-- **Under it**: the slag cave, walls stained blue by copper, where the casters tipped their waste. A giant mudcrab lives in it.
-- **Now**: the crab has taken the cave, and the clay for moulds is behind it, so nothing has been cast since spring.
+- **One change**: the lore has a Kothringi who "hung hundreds of tin and copper chimes from the branches" (`topics/kothringi.md:60`); here, because this islet's makers all hung their work on the one tree, there are thousands.
+- **Who, why, where learnt**: the Kothringi hung each new chime to hear whether it rang true before it was sold. Broken moulds lie round the trunk. Chime-Keepers have lived here since the Flu. They tune what hangs, and melt down cracked tubes and old slag to make a few new ones, since new metal is very rare.
+- **Body**: he climbs the makers' stair round the trunk into the crown and walks the boughs' plank ways among the tubes, to the one that is a key.
+- **Takes**: Withy, a copper sword of the old makers that strikes with lightning (a held effect), from the strongbox under the roots.
+- **Under it**: the slag cave, walls stained blue by copper, where the makers tipped their waste. A giant mudcrab lives in it.
+- **Now**: the crab has taken the cave, and the metal for mending is behind it.
 - **Outline**: a wide round crown with a fringe of long tubes almost to the ground, over four low round roofs.
 - **Name**: on the map.
 
 ### 4. Black Mouths (was The Black Mouths), `outpost-m11-m102`, D4, riverbank
 
-- **Form**: shaped earth: four clay chimneys as tall as trees. Met from afar by the smoke.
-- **One change**: the lore has ground that burns below and vents "choking fumes" (`topics/fauna-hazards.md:58`); here, because the tribes fired a coal mine in 3E 427 and people live over it, the vents have been built up in clay to carry the fumes off above their roofs.
-- **Who, why, where learnt**: the Mine-Burners' first lookout family built the first course on each shaft-mouth and every generation has added one. The courses differ in colour and can be seen from the ground.
-- **Body**: he goes down the stair inside the one cold chimney and walks the company's street, cut in black coal, from its dark end to its burning end.
+- **Form**: shaped earth: one fat hill of baked clay with two necks, as tall as the trees. Met from afar by the smoke from one of them.
+- **One change**: the lore has ground that burns below and vents "choking fumes" (`topics/fauna-hazards.md:58-60`, with peat fire "a persistent western hazard"); here, because people live on top of it, the two mouths of a burnt mine have been built up in clay, to draw the fumes off above their roofs.
+- **Who, why, where learnt**: the tribes fired the gold mine in 3E 427 and the peat over it has burned since. The Mine-Burners' first lookout family raised the shaft-mouths, and every generation has added a course of clay in its own colour. Cold air goes down one neck and smoke comes up the other, as in any mine with two shafts.
+- **Body**: he goes in at the foot of the cold neck, down the stair that winds inside it, and walks the company's street from its dark end to its burning end.
 - **Takes**: the Air-Door, a shield made from the iron door that shut the draught off the galleries. It resists fire (a held effect).
-- **Under it**: the company town as the shift left it, all cut in the seam: bunk-rooms, a store, a chapel of Akatosh. The far end glows. No descendant of the shift lives.
-- **Now**: diggers from Soulrest have broken in from the river side after iron and coal. Their drift lets in air, and the fire has moved a gallery nearer the family's floor.
-- **Outline**: four tall crooked chimneys leaning together at the top, a trail of smoke from three, over a few low huts.
+- **Under it**: the company town as the shift left it, bunk-rooms, a store and a chapel of Akatosh cut in black peat between pillars of clay. The far end glows. No one of the shift lives. Old Goldseam near by is a flooded gallery under a fallen headworks; this is a dry street, and burns.
+- **Now**: diggers from Soulrest have broken in from the river side after the gold. Their drift lets in air, and the fire has moved a gallery nearer the family's floor.
+- **Outline**: a single broad clay hill splitting into two thick unequal necks that lean apart, smoke from the taller, with a hut on its shoulder.
 - **Name**: English, the Mine-Burners' own: the mouths of the mine, burnt black.
 
 ### 5. Tusk Bend (was The Basin Horn), `outpost-m13-m96`, D4, swamp
 
-- **Form**: bone and shell: one leviathan's tusk with a hide roof slung from it. Met from afar.
-- **One change**: the lore has the skeletons of swamp leviathans and their tusks (`topics/fauna-hazards.md:15`); here, because the river cut into its bank and washed one bare, a tusk still set in its jaw stands up out of the mud and people live beneath it.
-- **Who, why, where learnt**: the beast died in its wallow. The river uncovered it. A Mine-Burner family of hide-workers found the crocodiles basking on the warm mud round it and stretched their first tent from the tip. The tusk is as long as a river boat, and the root of it goes down into the ground at the tent's back.
-- **Body**: a tusk is hollow at the root. He climbs down inside it into the jaw, and wades between the teeth.
-- **Takes**: the Bull's Brow, a helm cut from the bull crocodile's skull by the hide-worker, which steadies an archer's hand (a held effect); and from the jaw a Kothringi leviathan horn "dyed silver-blue" (`topics/kothringi.md:61`) in a dancer's chest.
-- **Under it**: the buried jaw, a low flooded hall of bone with teeth for pillars, where the bull crocodile lies up.
-- **Now**: the bull has begun to come up at night through the floor of the tent.
-- **Outline**: one fang curving over like a wave, with a long triangle of patched hide falling from its tip to the mud.
+- **Form**: bone and shell: one leviathan's tusk standing up through the roof of a round hide lodge. Met from afar.
+- **One change**: the lore has the skeletons of swamp leviathans, beasts like "a mountain of spines", with tusks (`topics/fauna-hazards.md:15`); here, because the river cut into its bank and washed one bare, a single tusk stands up out of the mud and a family lives round its foot.
+- **Who, why, where learnt**: the beast died in its wallow. The Kothringi, who made horns of leviathan (`topics/loading-facts.md`, "bugles from the horns of swamp leviathans"), dug down for the other horns and sawed them off, and the stumps with their saw-marks are below. Mine-Burner hide-workers came after for the crocodiles, which lie up in the warm wallow. The tusk is about ten metres on its curve, and three through at the foot.
+- **Body**: a tusk is hollow at the root. He climbs down inside it and comes out in the wallow under the lodge, waist deep in the dark.
+- **Takes**: the Bull's Brow, a helm of crocodile skull that steadies an archer's hand (a held effect). The hide-worker has it ready from the last bull, and gives it when this one is dead. A horn-cutter's chest in the wallow has a finished leviathan horn "dyed silver-blue" (`topics/kothringi.md:61`).
+- **Under it**: the old wallow, a flooded cave of clay with sawn stumps of horn in its wall, where a bull crocodile lies up. No jaw and no teeth are seen.
+- **Now**: the bull has begun to come up at night through the lodge floor.
+- **Outline**: one fang curving over like a wave, out of a low round hump.
 - **Name**: English, the boatmen's: the tusk at the river's bend.
 
 ### 6. Gar Pens (was The Fetching Pool), `outpost-m14-m89`, D4, swamp
 
-- **Form**: a form of its own: a house that is a ring, standing in the river, with black water in the middle. Met from afar as a thatched ring; the pool opens inside.
-- **One change**: the lore has the Naka-Desh, who fish with "harnessed osheeja gars (bridled" (`topics/material-culture.md:104`); here, because crocodiles take a tethered gar in this reach, the pen is inside the house, and the house is built round it.
-- **Who, why, where learnt**: a Naka-Desh family drove a ring of stakes to the river bed and roofed the walk on top of it. The bridles hang on pegs all round the pool, and there are tooth-marks on the outer stakes.
-- **Body**: he walks the ring, dives through the middle of the house and swims out by the wicket in the stakes to the net yard on the bed, and back. The dive is under ten metres.
-- **Takes**: a pilot's ring of breathing water (a held effect) out of the wreck goods that the river has rolled against the stakes.
-- **Under it**: the pen, and beyond its wicket the sunken net yard among the timbers of lost boats.
-- **Now**: a stake has gone at the foot. Slaughterfish are in the net yard, and the gars will not go out.
-- **Outline**: a low broad ring of humped thatch on stakes, with a gap for boats, and one tall hoop over the gap.
+- **Form**: a form of its own: a spiral of wattle fence standing in the river, higher at each turn, with a tall narrow house at the heart. Met from afar.
+- **One change**: the lore has the Naka-Desh, who fish from rafts with "harnessed osheeja gars (bridled" (`topics/material-culture.md:104`); here, because the river is too wide for a gar to corner anything, they built it a lane to drive the fish along, and the lane winds in to a dead end under the house.
+- **Who, why, where learnt**: a Naka-Desh family that came down from the narrow rivers of Nha-Enasa. The lane narrows as it goes in, which shows what it is for. Bridles hang on pegs at the heart, a worn one for each gar that has been and been eaten (`topics/loading-facts.md`, "old gars eaten"). The live gars are only stock in a pen.
+- **Body**: he follows the lane inward, wading and then swimming between walls that rise over his head, or walks the plank along the top of the fence, round and up to the house.
+- **Takes**: Old-Gar, a tusik, the lore's club edged with blades, set here with the teeth of the family's best gar. It drains stamina (a held effect).
+- **Under it**: the end of the lane, a deep closed pool under the house floor, open to the lane by a gap.
+- **Now**: the outer fence has gone in one place and slaughterfish are in the lane. The club went into the pool with the man who took it to them, and he came back without it.
+- **Outline**: a low snail-shell of dark walls in the water, climbing turn by turn to one tall steep roof.
 - **Name**: English, what is done there.
 
 ### 7. Rootsling, `outpost-m9-m99`, D3, swamp
 
-- **Form**: living root: one root standing up out of black water in an arch as high as a bell-tower. Met from afar.
-- **One change**: the lore has the Hist's roots, which run beneath the soil and "out into distant lands" (`topics/hist-and-sap.md:17`); here, because the channel moved and washed the mud from under it, one of them stands bare.
-- **Who, why, where learnt**: the root belongs to the dying tree at Xul-Uxith and is the one that still feeds its last bough. Sap-gatherers hung their sleeping baskets under it, out of reach of snakes. A sap-speaker lives in the crook where it goes down (`topics/hist-and-sap.md`, "Communion").
-- **Body**: he walks up the back of the root by pegged steps to the top of the arch, and goes down a rope stair to the baskets, or down inside the hollow end.
-- **Takes**: beads of deep sap from the crown of the arch, the strongest thing that an alchemist can put in a pot. An outsider who licks it gets blood-hunger and no vision.
-- **Under it**: the dead end of the root, hollow, grey and dry, a tunnel that slopes away toward Xul-Uxith. Kotu gava nest in the pith.
-- **Now**: the grey has come a third of the way up the arch. The gatherers have stopped tapping, and the sap-speaker wants the nest burnt out before it reaches the living wood.
-- **Outline**: one bare arch in open water, with three long baskets hanging under it.
+- **Form**: living root: two willows on two banks whose roots have been led up and across to meet in one high arch. Met from afar.
+- **One change**: the lore of the inner swamp has root and limb "grafted, bent and tied over years into wall, floor, stair" (`topics/material-culture.md:288-289`); here, because the deep channel leaves no ground for a house, the thing trained is an arch over the water, and the beds hang from it. Real ones: the living root bridges of Meghalaya in India.
+- **Who, why, where learnt**: Root-Folk of Helstrom, who rest their sap-gatherers here on the way to the basin's trees. It is no Hist, and nothing is tapped. The youngest roots are still tied to their cane guides, so the way it was made can be seen from the landing.
+- **Body**: he walks up the back of the arch by its trained steps to the top, and down a rope stair into the hanging baskets.
+- **Takes**: the Bark-Walkers, soft boots of Hist-sap rubber (a plain product in the lore: `topics/hist-and-sap.md`) that the four wear so as not to bruise the root. They muffle a step (a held effect).
+- **Under it**: small: a dry store in the hollow between the roots of the older willow.
+- **Now**: hackwings have nested on the crown, where the two sides were grafted last year, and their claws are pulling the graft apart. From the baskets the lookout can see the smugglers' paths at Xul-Uxith.
+- **Outline**: one tall thin-topped arch over open water with a leafy head at each foot, and three long baskets under it.
 - **Name**: English, two plain words: the root, and the slings that people sleep in. The compound is like Branchgrove and Riverwalk.
 
 ### 8. Red Wallow (was The Breath Houses), `tribal-camp-m18-m91`, D2, riverbank
 
-- **Form**: shaped earth: a string of low red domes going down a bank into the river. Met at the bank; at night by the light in the round vents.
+- **Form**: shaped earth: a string of low red domes going down a bank into the river. Met at the bank, and at night by the light in the round vents; the wet rooms inside are the wonder.
 - **One change**: the lore has marsh-born Argonians who wallow "in cool mud" to stop their scales drying (`topics/loading-facts.md:139`); here, because the bank is deep clean clay, a hunting family has roofed its wallow and dug it on, room after room, below the river.
-- **Who, why, where learnt**: hunters who lie out in the sun for days in the dry reeds. The domes are clay over bent poles, hardened from inside with reed fires. Each is entered from the last, and finger-marks are in every wall.
-- **Body**: he wades from the dry upper domes down through warm mud, cool mud and at last clear water, putting up his head in one dome after another.
-- **Takes**: lessons in Archery from the old hunter, whose shooting slits are the vents of the top dome.
-- **Under it**: the old wallow, flooded clay rooms with a store in the deepest. Air stands under each dome, at most ten metres from the last.
+- **Who, why, where learnt**: hunters who lie out in the sun for days. Finger-marks are in every wall, older and smoother the lower one goes. The whole of the inside is one interior, with its water placed at its own heights.
+- **Body**: he wades from the dry upper rooms down through warm mud, cool mud and at last clear water, coming up under one dome after another, never more than ten metres apart.
+- **Takes**: a bow of black bog-oak from the lowest room. The family lays bow-wood down in the deep mud, which hardens it and lets nothing rot it, and takes it up a generation later. This one was never taken up.
+- **Under it**: the old wallow, with racks of staves in the mud and a store of skins.
 - **Now**: giant leeches have come in by the river door and have the three lowest rooms.
 - **Outline**: seven humps in a falling line, largest at the top, the last awash.
 - **Name**: English: red for the clay, and what is done there.
@@ -125,23 +125,23 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 
 - **Form**: a form of its own: five thin towers of reed and pole on the stumps of a brick fort, joined at the top by hung walks. Met from afar.
 - **One change**: the lore has platforms of woven reed and wood that "sometimes extend high into the air" (`topics/material-culture.md:27`); here, because the Legion pulled down its fort and left five stumps, the platforms are built on brick.
-- **Who, why, where learnt**: the Legion dismantled the fort at the secession. Wardens from Murkmire, who took it over in the generations after 4E 48, needed to see over the mangroves to the Gideon road and built in the way they knew. The brick stops at one height all round with the reed beginning above it. Another people's stone was standing there (the third reason for stone).
-- **Body**: he climbs from brick stair to reed stair and crosses the hung walks from tower to tower above the road.
-- **Takes**: Block, taught by Captain Tullan in the yard.
-- **Under it**: the Legion's store cellar, flooded to the knee, with large death hoppers in it, which are many round Gideon.
-- **Now**: the south-west stump is sinking. The tower on it leans, and its walk has been roped off.
-- **Outline**: five tall thin towers with wide flat heads, linked in a line of sagging walks, on one low square of brick.
+- **Who, why, where learnt**: the Legion dismantled the fort at the secession. Wardens from Murkmire, who took it over in the generations after 4E 48, have to watch the Gideon road over the mangroves, and built in the way they knew. The brick stops at one height all round with the reed beginning above it. Another people's stone was standing there (the third reason for stone).
+- **Body**: he climbs from brick stair to reed stair, crosses the hung walks from tower to tower above the road to the one that leans, and goes down inside it.
+- **Takes**: a Legion officer's silver sword, which bites the walking dead (a held kind), from the armoury under the leaning tower.
+- **Under it**: the Legion's armoury, flooded to the knee, with large death hoppers in it, which are many round Gideon. The leaning stump has jammed its own door at the ground, so the only way in is across the top and down.
+- **Now**: the south-west stump is sinking in the soil as the lore says that such houses do. The Wardens want the old arms out before it goes, and are too few to leave the road.
+- **Outline**: five tall thin towers with wide flat heads, linked in a line of sagging walks, one of them out of true, on one low square of brick.
 - **Name**: on the map.
 
 ### 10. Leafstone Shrine (was Calyphe), `kothringi-ruin-m24-m89`, D3, swamp
 
-- **Form**: living root: a dome of mangrove roots over a round floor. Met from afar as a flowering hump; the light is inside.
-- **One change**: the lore has shrines of the Kothringi open to the sky, and Dibella's with "leaf and flower carving" (`topics/kothringi.md:49-53`); here, because nobody has cut the mangroves back since 2E 560, their roots have closed over the ring and roofed it.
-- **Who, why, where learnt**: Kothringi of the Gideon country built it on the one firm bank of the channel. They hung lamps of dyed glass on the columns. The roots have grown round the lamps and lifted them, so the sun comes through red, blue and gold on the leaf-carved floor.
+- **Form**: living root: a dome of mangrove roots over a round floor. Met from afar as a leafy hump; the coloured light is inside.
+- **One change**: our written lore of the Kothringi has their shrines open to the sky, and Dibella's with "leaf and flower carving" (`topics/kothringi.md:49-53`); here, because nobody has cut the mangroves back since 2E 560, their roots have closed over the ring and roofed it.
+- **Who, why, where learnt**: Kothringi of the Gideon country, the makers of dyed glass, built it on the one firm bank of the channel and set tall panes of coloured glass between its columns. The roots grew against the panes and gripped them. The sun comes in low through the glass, red, blue and gold, on the leaf-carved floor.
 - **Body**: he goes in between the roots, down through the slab that diggers have prised up, and along the shelves of the cellar.
-- **Takes**: the Shrine-Keeper's Beads, a string of glass beads of the sort that the Kothringi wore to play upon (`topics/lost-peoples.md:33-34`), with the effect of Dibella's own amulet.
-- **Under it**: the votive cellar: shelves of small sealed jars and silver mirrors, gifts to Dibella. The last worshippers shut themselves in during the Flu, and they fight.
-- **Now**: Ovinius Calo of Gideon went down first. His friends heard the dead and ran, and he is in the far end behind a barred door.
+- **Takes**: the Leaf Pane, a pendant of dyed glass with Dibella's leaf in it, which has the effect of her own amulet.
+- **Under it**: the votive cellar: shelves of small sealed jars, dyed glass and silver mirrors, gifts to Dibella. No dead are in it.
+- **Now**: four diggers from Gideon opened it and fell out over the finds. Ovinius Calo has barred himself in the far end with the best of them. The other three are in the cellar with drawn blades.
 - **Outline**: a round hump of arched roots standing clear of the ground, broad leaves on its top, with open gaps all round its foot.
 - **Name**: English, given by Gideon's diggers, who sell the leaf-carved stone.
 
@@ -149,36 +149,36 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 
 - **Form**: a delve, The Kothringi Deep; above it a round house whose wall is coiled cable. Met from afar as a great coil on the water.
 - **One change**: the lore has the Kothringi's "rope woven with metal strands" (`topics/kothringi.md:35`); here, because the walk where they made it was left full in 2E 560, there is enough of it to build a house.
-- **Who, why, where learnt**: a ship's cable is laid out straight at its whole length, and there is no straight dry ground in the mangroves, so the Kothringi cut their walk under it. Naka-Desh, who had been their friends, came for the rope and stayed. Wire shows in every turn of the wall.
+- **Who, why, where learnt**: a ship's cable is laid out straight at its whole length, and there is no straight dry ground in the mangroves, so the Kothringi cut their walk under it. Naka-Desh, who had been their friends, came for the rope and stayed. Wire shows in every turn of the wall. Only the wired and tarred cable has lasted; the plain rope is dust on its hooks.
 - **Body**: he goes down the shaft by its ledge and crosses the walk's broken floor on the cables that are still stretched from end to end.
 - **Takes**: the Hauler's Gloves, of wire and gut, for a heavier pack (a held effect), from the hooks at the far end.
-- **Under it**: one vaulted gallery, very long and dead straight, with half-made cables on their hooks, and the hemp stores beside it. Giant spiders have webbed the near half.
-- **Now**: the near store is empty. The good cable is beyond the spiders.
+- **Under it**: one vaulted gallery, very long and dead straight, with half-made cables on their hooks. Giant spiders have webbed the near half.
+- **Now**: the near hooks are empty. The good cable is beyond the spiders.
 - **Outline**: a squat round coil, ridged from foot to top, with one plain hoist-beam over it.
 - **Name**: English, what the hall below was and what the family does.
 
 ### 12. Standing Skins (was The Standing Skins), `outpost-m16-m87`, D4, riverbank
 
-- **Form**: a form of its own: a row of tall lantern figures on a bank. Met from afar after dark.
-- **One change**: the lore has Argonians who "moult and sometimes need thick brushes to shed" (`topics/material-culture.md:163`); here, because the dead of this people go home to Jarecai and leave nothing on the river, the skins a person shed are saved and hung on one pole at the death.
-- **Who, why, where learnt**: a Mine-Burner family. The first figure is of a man who died at the burning of the mines, and a charred pick is its crossbar. The smallest skin is at the foot and the last at the top. Jars of torchbugs stand inside.
-- **Body**: he dives off the bank for the skins of the oldest figure, which the river has undercut and taken, and hangs them on the new pole.
-- **Takes**: Second Skin, a light cuirass of lacquered shed skin that helps its wearer move in light armour (a held effect).
-- **Under it**: small: a cool clay room dug behind the house, where the skins of the living wait on their pegs.
-- **Now**: the bank is going. Two more figures stand at the edge.
-- **Outline**: seven tall narrow figures with arms out, no two of a height, in a line along the water with one low roof at the end.
+- **Form**: a form of its own: three great lit bells of stitched scale-skin, each hung from one bent pole, round a low house. Met from afar after dark.
+- **One change**: the lore has Argonians who "moult and sometimes need thick brushes to shed" (`topics/material-culture.md:163`); here, because this family's dead go home to Jarecai and leave no stake on the river, what each person sheds in life is saved and stitched into one skin for that person.
+- **Who, why, where learnt**: a Mine-Burner family, the widow's mother, father and husband. A long life makes a large bell and a short one a small. The seams go round in rings like a tree's, close and pale at the crown where the hatchling's flakes are, wide and dark at the hem. Jars of torchbugs hang inside.
+- **Body**: he goes in under the hem of the largest, which is as big as a hut, and up the pegs of its pole through the lit rings to its crown.
+- **Takes**: Second Skin, a light cuirass that the daughter stitched and lacquered from her own sheddings. It helps its wearer move in light armour (a held effect). She gives it.
+- **Under it**: small: a cool clay room behind the house, where the sheddings of the living are kept in marked jars.
+- **Now**: a crocodile has taken to lying up inside the largest bell, on ground that the torchbugs' jars keep warm. The bugs are dying in the lower jars, and nobody can go in to change them.
+- **Outline**: three broad pale bells of three sizes, each under its own crook, and one low roof.
 - **Name**: English, what is to be seen.
 
 ### 13. Xal-Gah (was Olaxa), `outpost-m17-m97`, D3, swamp
 
 - **Form**: hollow trunk: a dead swollen cypress with a hatchery inside. Met from afar as a bottle-shaped tree; the wonder is inside.
-- **One change**: the lore has eggs that a tribe tends at its Hist (`topics/hist-and-sap.md:74-79`); here, because the Legion was marching on Jarecai in 3E 427, a clutch was hidden in a hollow tree that stands over the Hist's farthest root, and it hangs up the walls in rings.
-- **Who, why, where learnt**: a fire of the Great Burn went up inside the cypress and out at its neck, and the char is still on the wall. Egg-tenders found that the root of Jarecai's Hist came up through its floor and wept sap there. Eggs have been hung here in every laying season since.
-- **Body**: he climbs the stair that winds up the inside, between rings of eggs lit from below, and goes down among the roots under the floor.
+- **One change**: the lore has eggs that a tribe tends at its Hist, with tenders "who read nursery rhymes and play flutes to them" (`topics/hist-and-sap.md:74-76`); here, because Soulrest has no Hist and all its eggs come to Jarecai's (`research/cultures.json`, the Mine-Burners), there is no floor for them all, and they hang up the walls of a tree in rings.
+- **Who, why, where learnt**: Root-Folk egg-tenders, asked in by Jarecai. The cypress stands where the roots of Jarecai's Hist come up in a thicket and weep sap. Lightning hollowed it in the oldest tender's childhood, and the split is still open down one side. Each basket has the knot of the town that sent it.
+- **Body**: he climbs the stair that winds up the inside, between rings of eggs, past the reader who sits half-way at the one great lamp, and goes down among the roots under the floor.
 - **Takes**: the Brood-Wrap, an egg-tender's robe that mends its wearer's wounds faster (a held effect).
-- **Under it**: the root hollow, with a pool of Hist sap and the burrows of giant centipedes.
-- **Now**: the lowest ring has lost its lustre, which the tenders know for a sign of an ailing egg. Centipedes are gnawing the root.
-- **Outline**: a swollen bottle of a trunk with a thin open neck, alone in reeds.
+- **Under it**: the root thicket, with a pool of Hist sap, and tree-vipers.
+- **Now**: baskets in the lowest ring have been found empty. The vipers come up by the split in the trunk.
+- **Outline**: a swollen bottle of a trunk with a thin open neck, among low humped roots.
 - **Name**: Jel, *xal* sacred and *gah* basket: the egg-tenders' own, on the pattern of xal-uxith and thtithil-gah, "egg basket".
 
 ### 14. Glasswood (was Deshaa), `outpost-m19-m103`, D2, riverbank
@@ -188,48 +188,48 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 - **Who, why, where learnt**: fire made it. Mine-Burners moved into the tubes, which are dry and warm. The print of bark is on the inside of every wall.
 - **Body**: he climbs down inside a trunk into the galleries that the fire ate, among glass casts of roots.
 - **Takes**: Emberglass, a knife of black glass that burns (a held effect).
-- **Under it**: burnt galleries, lit red at one side and flooded at the other. A company of Legion sappers was caught there and is in the glass wall. Voriplasm lies in the flooded part.
+- **Under it**: burnt galleries, lit red at one side and flooded at the other. Legionaries from the post at Soulrest, who were sent to look at the fire when it came up here (`topics/loading-facts.md:595`), are in the glass of the wall. Voriplasm lies in the flooded part.
 - **Now**: one trunk has gone cold at the foot, because water has got into the seam, and the voriplasm has come with it. The family in that trunk has moved out.
 - **Outline**: a dozen straight black tubes of different heights, open at the top, on a hump of red clay.
 - **Name**: English, what is to be seen, on the pattern of the compound names (Murkwood).
 
 ### 15. Hixinoag, `hixinoag`, D1, swamp
 
-- **Form**: afloat: a great raft crowded with pieces of other places, aground. Met from afar.
-- **One change**: the lore has Hixinoag, a drifting village and "a jumble of huts half-sunk in mud" (`regions/secondary-settlements.md:47`); here, because it took in families who fled Gideon and the delta in 4E 48 and floated out what they could save, the huts are parts of the houses they left.
-- **Who, why, where learnt**: each household can point to its piece: half a Gideon town-house with its wallpaper to the weather, a prison window from Blackrose, a ferry's wheelhouse. Reed and mud close the raw edges.
-- **Body**: he dives under the raft, a short way, and goes in at the open mouth of the stone head on which it has grounded.
-- **Takes**: the Poler's Boots, which their wearer does not tire in (a held effect, stamina), from the first villagers' chest.
-- **Under it**: a drowned xanmeer. Only its carved reptile head stands clear of the silt. Behind the mouth is one dry chamber with mudcrabs in it.
+- **Form**: afloat: a great raft crowded with pieces of other places' houses, aground. Met from afar.
+- **One change**: the lore has Hixinoag, a drifting village and "a jumble of huts half-sunk in mud" (`regions/secondary-settlements.md:47`); here, because it took in families who fled the river country in 4E 48, on rafts made of what they could pull off their own houses, the huts are built of those pieces.
+- **Who, why, where learnt**: each household can point to its piece, all of it timber: the front of a boatman's house from Gideon's quay, the porch of a plantation hall, a ferry's wheelhouse, a delta reed-house on its own stilts. The raft-lashings are still on the beams. Mud and reed close the raw edges.
+- **Body**: he dives off the raft, a short way, and swims in at the open mouth of the stone head on which it has grounded.
+- **Takes**: the Poler's Boots, in which their wearer is slower to tire (a held effect, stamina), from the chest that the first villagers sank there as ballast.
+- **Under it**: a drowned xanmeer. Only the carved reptile head at its top stands clear of the silt. Behind the mouth is one flooded chamber with crabs that have taken pots for shells.
 - **Now**: the raft has been fast since the summer, and the mud is rising over the low side.
-- **Outline**: a town-house gable, a round hut, a wheelhouse and a stair to nothing, shoulder to shoulder on one flat raft.
+- **Outline**: a tall flat house-front, a porch, a wheelhouse and a hut on stilts, shoulder to shoulder on one flat raft.
 - **Name**: in the lore.
 
 ### 16. Olvani, `olvani`, D1, coast
 
-- **Form**: a form of its own: one tent of fishing nets on six leaning masts, over a ring of huts on posts. Met from afar; by night the water under it is lit.
+- **Form**: a form of its own: fishing nets hung to dry from six leaning ships' masts, like one great tent, over a ring of huts on posts. Met from afar; by night the water under it is lit.
 - **One change**: the lore has the Kothringi's moonstone statuary (`topics/lost-peoples.md:34`); here, because the barge that carried her foundered at its moorings, one statue lies on her back on the harbour bed.
-- **Who, why, where learnt**: Kothringi were taking a Kynareth, patron of sailors, along the coast. Lukiul fishers settled round the drowned moorings. They sink lanterns of wamasu organ, which burn without flame (`topics/loading-facts.md:719`), round her to draw fish at night, and white moonstone throws the light back.
-- **Body**: he swims down along her arm and in at the barge's broken side.
-- **Takes**: a copper and moonstone circlet that gives a caster more magicka (a held effect), from the barge's chest.
-- **Under it**: the barge, on its side and full of water, a short dive from the jetty.
-- **Now**: the net across the statue's wrist has been cut, and two fishing families blame each other. A diver's grown son cut it to get at the barge.
+- **Who, why, where learnt**: Kothringi were taking a Kynareth, patron of sailors, along the coast. Lukiul fishers settled round the moorings. Nets rot on this mud, so they are hung clear of it, on masts out of the ships that the bar has wrecked; the ships' names are still cut in them. The fishers sink lanterns of wamasu organ, which burn without flame (`topics/loading-facts.md:719`), to draw fish at night, and they sink them round the statue because white moonstone throws the light back.
+- **Body**: he dives from the jetty along her arm to the open hand.
+- **Takes**: a copper and moonstone circlet that gives a caster more magicka (a held effect), which was made with her and lies in that hand.
+- **Under it**: the statue, as long as a punt, among a few barge timbers.
+- **Now**: the net that closed the harbour's gap has been cut. Slaughterfish have come in to the lights, and the fishers cannot go down to change the lanterns, which are failing one by one. Two families blame each other. The cutter is one diver's grown son, who wanted a way out for a boat at night.
 - **Outline**: a wide sagging tent on six masts that lean outward, over low roofs.
 - **Name**: on the map.
 
 ## The candidates, and why each was chosen
 
-Forms: each place has the form that its page gives. No form is moved, so nothing is traded with another region. "Holds" below means that a rule would refuse it.
+Forms: each place has the form that its page gives. No form is moved, so nothing is traded with another region.
 
 | Place | Other candidates | Why the chosen one is the better place to find |
 |---|---|---|
 | Xul-Uxith | (a) A drowned lane of halls with the roofs just clear, swum from door to door: Nemeon has it. (b) A stockade of the village's own grave-stakes round the tree: Vesh-Aneel and Ixu-Maan have the stakes. | The lean is seen from afar and is the way through. The ring cut in the bark tells the cause with no word said. The witness's scene needs halls, walkways and deep water, and all three stand |
-| Cookhouse Stand | (a) A log flume come down in a heap over a gully: a plain wreck, with nothing inside. (b) A log road under the swamp, found by its stakes: nothing to see from afar. | A house in a tree is seen and gone into. Ordinary growth makes it, and the trade of the place is to open the rest |
+| Old Cookhouse | (a) A log flume come down in a heap over a gully: a plain wreck, with nothing inside. (b) A log road under the swamp, found by its stakes: nothing to see from afar. | A house in a tree is seen and gone into. Ordinary growth makes it. The first draft had the trunk itself close over the house: Cutbank Camp lives in a trunk, so here the legs came down round it |
 | Oeneas | (a) A casting floor of stone moulds, open to the sky: small, and the willow would be scenery. (b) A tree bent flat by its load of copper: a second change. | The willow stays for the main quest, and the lore's own picture is the place |
-| Black Mouths | (a) One shaft with a clay cone as high as a hill: The Red Chimney and the kilns are near it. (b) Homes in the warm flues: people would be breathing the fumes. | Four chimneys read at once as a thing that people were driven to build. The town below is another sort of space |
+| Black Mouths | (a) One shaft with a clay cone as high as a hill: The Red Chimney and the kilns are near it. (b) Homes in the warm flues: people would be breathing the fumes. | Two necks have a reason, one for air and one for smoke. Four chimneys, the old draft, are Four Smokes' outline. The town below is another sort of space |
 | Tusk Bend | (a) A row of claws as a fence: Tzel-Haar has claw-shaped masts. (b) A tannery inside the spine: The Ribcage and Skull Kiln have the ribs and the neck. | One curve is nobody else's outline, and a tusk that is hollow at the root is a true way down |
-| Gar Pens | (a) Great lift-nets on beams: the lore has them fish with gars and no nets, and Olvani is a tent of nets. (b) Rafts of cages: plain, and a fourth floating place near two others. | The ring has a use that can be read in it, the pool in the middle is the surprise, and he dives through a house |
-| Rootsling | (a) A house in the knot where two roots cross: Tazhul and Vel-Sapha are houses in roots. (b) A sap-works with troughs down the root: work and no wonder. | The bare arch is the plainest mass in the region, and its sickness ties it to its nearest neighbour by a thing that can be seen |
+| Gar Pens | (a) A house built as a ring round its pen: Guar Ring is that. (b) Rafts of cages: plain. (c) Great lift-nets on beams: Olvani is a tent of nets. | The spiral's use can be read in it as he follows it in, and it has two ways, on top of the wall and between the walls |
+| Rootsling | (a) One bare root of a Hist, tapped for sap: three places of other regions are tapped Hist roots, and a Hist is always the held model. (b) A house in the knot where two roots cross: Tazhul. | The arch stays as the page asks, and becomes a thing that people grew. The living root bridges of Meghalaya prove that it can be done |
 | Red Wallow | (a) Fired domes as houses alone: Armanias, two places away, is a village of fired houses. (b) A hide-camp in a clay pit: no form. | The mud is why it is there, and the row of rooms goes from dry to drowned under one roof line |
 | Fort Silvermoth | (a) A reed fort inside the brick one, like a lining: nothing shows. (b) One tower as high as five: Agia Nero is a tower built upward. | Five towers are the form that the page leaves standing, and the walks between them give the climb a reason. The yard, chain and stockade stay for both factions' scenes |
 | Leafstone Shrine | (a) A ring of stones with the jars set in the columns: Meliton and Kyrenos are rings and columns. (b) A garden sunk in the floor: a second change. | Coloured light in a cage of roots is met on going in, and it follows from lamps and time |
@@ -240,13 +240,20 @@ The four marked *mend* take their page's changes. Where a line of the page was n
 - **Olvani**: the page offers welkynd stones for the light. Nenria, Daystone Cut, Salt-Tooth Mound and The Toppled Tower have those now, and a stone's own light would count as a marvel here. The fishers' wamasu lanterns are documented, need no flame and have a use. The statue is Kynareth, patron of sailors, because Leafstone Shrine is Dibella's; and the blessing goes, as a second marvel.
 - **Tusk Bend**: the horn is the treasure of the jaw and the marked prize is the helm, because a player at D4 can wear a helm.
 - **Red Wallow**: the domes are fired with reed as the reviewer ruled, but the firing is only how they last. Fired houses are Armanias.
-- **Xul-Uxith and Rootsling**: the page has a dead Hist. Here it is dying, with one bough in flower, as the faction quest says ("one enormous grey dying tree"), so nothing has to be said of the seed that a Hist leaves at its death.
+- **Rootsling**: the page has an old Hist root with a sap-speaker. It is a trained willow root for the reason in the table.
+- **Black Mouths**: the page has four chimneys and a town in coal. No lore has coal here, and Four Smokes has the four.
+- **Leafstone Shrine**: the caretaker's ghost, the calmed dead and the flu-dead go. Ovinius Calo stays.
+- **Xul-Uxith**: the page has a dead Hist. Here it is dying, with one bough in flower, as the faction quest says ("one enormous grey dying tree"), so nothing has to be said of the seed that a Hist leaves at its death.
 
 ## Read down the columns
 
-- **Mass**: roofs leaning to a tree; a house in a trunk; a hung willow; four chimneys; one tusk; a ring on stakes; an arch; falling humps; five towers; a root dome; a coil; figures; a bottle tree; glass tubes; a raft of house-parts; a net tent. No two alike.
-- **Act**: round through halls; out of a house's back wall into a tree; up into a crown; down a chimney to a street; down a tusk; through the middle of a house; over an arch; dome to dome; tower to tower; between coloured roots to shelves; over a gap on cables; off a bank for lost skins; up between eggs; down a glass trunk; into a stone mouth; along a statue's arm.
-- **Prize**: paralysis staff; draining axe; lightning sword; fire shield; archer's helm; water ring; deep sap; Archery; Block; speech beads; carrying gloves; light cuirass; healing robe; burning knife; stamina boots; magicka circlet.
-- **Lore line**: no two rows cite the same sentence. Material-culture:27 (Silvermoth) and :28 (Xul-Uxith) are neighbours in one paragraph and are two facts.
-- **Fights**: blights and smugglers; snakes; mudcrab; diggers; crocodile; slaughterfish; kotu gava; leeches; death hoppers; Kothringi dead; spiders; crocodiles off a bank; centipedes; voriplasm; mudcrabs in the chamber; slaughterfish off the harbour.
+- **Mass**: roofs leaning to a tree; a house caged in legs; a hung willow; a two-necked clay hill; one tusk; a spiral in the river; an arch; falling humps; five towers; a root dome; a coil; three bells; a bottle tree; glass tubes; a raft of house-fronts; a net tent.
+- **Act**: round through halls; in at a window between legs; up into a crown; down a neck to a street; down a tusk; along a spiral lane; over an arch; room to wetter room; across the top and down; between glass to shelves; over a gap on cables; up inside a bell; up between eggs; down a glass trunk; into a stone mouth; along a statue's arm.
+- **Prize**: paralysis staff; draining axe; lightning sword; fire shield; archer's helm; stamina club; quiet boots; bog-oak bow; silver sword; persuading pendant; carrying gloves; light cuirass; healing robe; burning knife; stamina boots; magicka circlet.
+- **Fights**: blights and smugglers; rats; mudcrab; gold-diggers; a bull crocodile; slaughterfish; hackwings; leeches; death hoppers; quarrelling diggers; spiders; a crocodile; vipers; voriplasm; pot-crabs; slaughterfish.
+- **Lore line**: no two rows cite the same sentence for their X. Material-culture:27 (Silvermoth) and :28 (Xul-Uxith) are two facts.
 - **Magic**: none is needed for any idea. Worn and carried things have one effect that the game already has.
+
+## The readers
+
+- First read, 2026-12-24: 4 passed, 12 failed (twins with other regions above all). All twelve were redesigned and the notes on the four were taken.
