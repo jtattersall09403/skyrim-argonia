@@ -30,12 +30,12 @@ WALK_CLEAR = 70.0     # 1 m kept clear of a walk's line
 STRUCT_AREA = 4 * 4900.0   # a footprint of 4 m2 or more is a structure, smaller is dressing
 MIN_SEAM = 7 * 70.0   # a seam under 7 m is not judged
 MAX_BARE = 0.25       # the share of a seam left bare that fails (place-grounds; set again from a proved stretch)
-NATURAL = ("landscape/", "plants/", "clutter/")   # a model of the land itself (rock piles, boulders, plants) is dressing at any size
+NATURAL = ("landscape/", "plants/", "clutter/", "trees/")   # a model of the land itself (rock piles, boulders, plants, logs) is dressing at any size
 
 
 def structures(M: dict) -> set[str]:
-    """The ids whose seams are judged: a built piece of 4 m2 or more; a rock pile, boulder or plant (its model under
-    meshes/landscape, plants or clutter) is the dressing a seam is given, never a structure to dress, whatever its size."""
+    """The ids whose seams are judged: a built piece of 4 m2 or more; a rock pile, boulder, log or plant (its model under
+    meshes/landscape, plants, trees or clutter) is the dressing a seam is given, never a structure to dress, whatever its size."""
     models, bm = M.get("models") or {}, M.get("base_models") or {}
     out = set()
     for r in M.get("refs") or []:

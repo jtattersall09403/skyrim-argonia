@@ -307,6 +307,13 @@ def way_groups(enc: dict, bind: dict) -> dict[str, list[dict]]:
             for reg, e in enc["regions"].items()}
 
 
+def own_ground() -> set:
+    """The cells of each place held since the creatures were laid (place.laid_places): its streets, moats and wards lie
+    further from its pieces than clear_m in spots, and no hostile stands on any of it."""
+    laid = P.laid_places()
+    return {tuple(c) for n, p in json.loads(P.HELD.read_text())["places"].items() if n not in laid for c in p["cells"]}
+
+
 def friendly_points(out: Path) -> list[tuple[float, float]]:
     """Every exterior thing, person and marker a built place made, every way in and every landing."""
     from tools.newworld.ecology import approach as A
@@ -318,15 +325,17 @@ def friendly_points(out: Path) -> list[tuple[float, float]]:
 
 
 class Near:
-    """Nearest-point queries over many points, bucketed by cell."""
+    """Nearest-point queries over many points, bucketed by cell; a spot in one of the `ground` cells is 0 away."""
 
-    def __init__(self, pts: list):
-        self.b = defaultdict(list)
+    def __init__(self, pts: list, ground: set = frozenset()):
+        self.b, self.ground = defaultdict(list), ground
         for x, y in pts:
             self.b[(math.floor(x / CELL), math.floor(y / CELL))].append((x, y))
 
     def within(self, x: float, y: float, r_u: float) -> bool:
         cx, cy, k = math.floor(x / CELL), math.floor(y / CELL), int(r_u // CELL) + 1
+        if (cx, cy) in self.ground:
+            return True
         for dx in range(-k, k + 1):
             for dy in range(-k, k + 1):
                 for px, py in self.b.get((cx + dx, cy + dy), ()):
@@ -336,6 +345,8 @@ class Near:
 
     def nearest(self, x: float, y: float, r_u: float) -> float:
         cx, cy, k = math.floor(x / CELL), math.floor(y / CELL), int(r_u // CELL) + 1
+        if (cx, cy) in self.ground:
+            return 0.0
         return min((math.hypot(px - x, py - y) for dx in range(-k, k + 1) for dy in range(-k, k + 1)
                     for px, py in self.b.get((cx + dx, cy + dy), ())), default=1e12)
 
@@ -422,7 +433,7 @@ def faults(out_eco: Path, plugin: Path) -> list[str]:
     shards = {f.name: f.read_text().splitlines() for f in sorted(out_eco.glob("cy*.jsonl"))}
     _, _, foes = _foe_points(shards, acts)
     cells = {(c["x"], c["y"]): c for c in P.jsonl("cell")}
-    friends = Near(friendly_points(plugin))
+    friends = Near(friendly_points(plugin), own_ground())
     res = look_faults(json.loads((P.SRC / "bindings.json").read_text()), acts)
     for leg in legs():
         band, _ = leg_band(leg, cells)
@@ -443,7 +454,7 @@ def faults(out_eco: Path, plugin: Path) -> list[str]:
 
 
 def report(out_eco: Path, plugin: Path | None = None) -> None:
-    friends = Near(friendly_points(plugin or out_eco.parent))
+    friends = Near(friendly_points(plugin or out_eco.parent), own_ground())
     acts = {a["name"]: a for a in json.loads((out_eco / "actors.json").read_text())["actors"]}
     shards = {f.name: f.read_text().splitlines() for f in sorted(out_eco.glob("cy*.jsonl"))}
     _, _, foes = _foe_points(shards, acts)

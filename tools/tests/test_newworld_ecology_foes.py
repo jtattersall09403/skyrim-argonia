@@ -47,6 +47,19 @@ def test_near_holds_the_clearance():
     assert n.within(68 * U, 0.0, 69 * U) and not n.within(70 * U, 0.0, 69 * U)
 
 
+def test_no_encounter_stands_on_a_place_held_since_the_creatures_were_laid():
+    """Three serpents stood in Gideon's and Castle Giovesse's own ground, over clear_m from any piece (2026-12-23)."""
+    ground = F.own_ground()
+    laid = P.laid_places()
+    held = F.json.loads(P.HELD.read_text())["places"]
+    assert all(tuple(c) in ground for n in ("gideon", "giovesse") if n not in laid for c in held[n]["cells"])
+    cx, cy = sorted(ground)[0]
+    near = F.Near([], ground)
+    at = ((cx + .5) * F.CELL, (cy + .5) * F.CELL)
+    assert near.within(*at, U) and near.nearest(*at, U) == 0.0
+    assert not F.Near([]).within(*at, U)
+
+
 def test_placer_lets_an_encounter_stand_in_held_ground_at_d1():
     o = {"id": "foes/x/pair/npc/1/0", "cell": [0, 0], "hostile": True, "x": 0.0, "y": 0.0}
     assert P.clear_faults(o, {(0, 0)}, {(0, 0)}, {(0, 0): [(10.0, 0.0)]}) == []

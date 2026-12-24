@@ -62,8 +62,8 @@ def test_a_shape_over_the_formats_limit_is_split():
     P = np.random.default_rng(0).random((n, 3))
     I = np.arange(n - n % 3).reshape(-1, 3)
     got = list(nifs.split(P, P[:, :2], P, I))
-    assert len(got) > 1 and all(len(p) <= 65535 and len(i) <= 65535 for p, _, _, i in got)
-    assert np.allclose(np.concatenate([p[i] for p, _, _, i in got]), P[I])
+    assert len(got) > 1 and all(len(p) <= 65535 and len(i) <= 65535 for p, _, _, i, _ in got)
+    assert np.allclose(np.concatenate([p[i] for p, _, _, i, _ in got]), P[I])
 
 
 def test_a_big_texture_gives_up_only_its_largest_copy():

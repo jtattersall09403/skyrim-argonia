@@ -18,7 +18,7 @@ import numpy as np
 
 from tools.newworld.ecology import place as P
 from tools.newworld.ecology.foes import (APART_M, CELL, GROUP_M, LOW, U, WAY_BAND, WAY_OFF_M, Near, _foe_points,
-                                         along, clear_m, encounters_of, free_m, friendly_points, leg_band,
+                                         along, clear_m, encounters_of, free_m, friendly_points, leg_band, own_ground,
                                          legs, line_dist, reach_m, want, way_groups, way_kind)
 
 BANDS = ("D1", "D2", "D3", "D4", "D5")   # the bands the spacing row reaches (D0 is inside a town: guards keep it)
@@ -61,7 +61,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, mode: str 
     judge = P.RowJudge(out)
     given = {int(f, 16) for f in taken}
     every, calm, foes = _foe_points(shards, actors)
-    friends = Near(friendly_points(out))
+    friends = Near(friendly_points(out), own_ground())
     keep_u = clear_m() * U
     cast = P.hostile_spells()
     by_tag = {P.cast_tag(k, cast): v for k, v in cast.items() if v}
@@ -229,6 +229,9 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, mode: str 
             m = np.zeros(np.shape(wx), bool)
             for px, py in near:
                 m |= np.hypot(wx - px, wy - py) < keep_u
+            if friends.ground:
+                m |= np.array([(math.floor(x / CELL), math.floor(y / CELL)) in friends.ground
+                               for x, y in zip(np.ravel(wx), np.ravel(wy))], bool).reshape(m.shape)
             fmask[c] = m
         return fmask[c]
 
