@@ -27,7 +27,7 @@
 {"place_id":"jal-veesa","need_seq":1,"need_sign_id":"label","detail":"its door shows Vosh-Leera's House"}
 {"place_id":"jal-veesa","need_seq":1,"need_sign_id":"person","detail":"Vosh-Leera heads its household and is home there; Weeltul sends the player back to her house","person_id":"jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33"}
 {"place_id":"outpost-m11-m63","need_seq":0,"need_sign_id":"label","detail":"looking at the satchel, the game shows whose it is, and the moss is inside"}
-{"place_id":"outpost-m11-m63","need_seq":0,"need_sign_id":"look","detail":"moss growing on the stalk over the leaf where the moss-cutter camps, green-grey and cut short all round, and a dry brown curtain of the same moss on the ninth leaf outside"}
+{"place_id":"outpost-m11-m63","need_seq":0,"need_sign_id":"look","detail":"moss growing on the stalk over the leaf where the moss-cutter camps, soft and grey and cut short all round, and a dry brown curtain of the same moss on the ninth leaf outside"}
 {"place_id":"outpost-m13-m65","need_seq":0,"need_sign_id":"look","detail":"Black Marsh & Valenwood's Imperial ship moored along the camp's bank, masts up, its hold door in its waist, a jetty from the bank and a boarding plank from the jetty's end onto its forward deck"}
 {"place_id":"outpost-m13-m65","need_seq":1,"need_sign_id":"beside","detail":"in the Gang-Master's Hut, beside his hammock"}
 {"place_id":"outpost-m13-m65","need_seq":1,"need_sign_id":"label","detail":"the game shows \"Dralin's Strongbox\" on it"}
