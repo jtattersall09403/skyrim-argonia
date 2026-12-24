@@ -555,6 +555,11 @@ def moved_shapes(key: str, model: str, rows: list[dict] | None, read) -> list[st
     return out
 
 
+def own_copy(key: str) -> str:
+    """The form id name of a place's copy of a kit's own thing (a static, a chest, a door leaf)."""
+    return f"stat:own:{key}"
+
+
 def is_own(key: str) -> bool:
     return str(key).startswith(PLUGIN + ":")
 
@@ -664,7 +669,9 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
             r["base"] = HARVEST_REPLACES[r["base"]]
         elif r.get("base") in STILL_REPLACES:
             r["base"] = STILL_REPLACES[r["base"]]
-    used = sorted({r["base"] for r in refs if is_own(r.get("base", "")) and r.get("base") not in NAMED})
+    # a stocked chest's ref already holds its stock copy, which is made from our own: that one is needed too
+    used = sorted({k for r in refs for k in (r.get("base"), r.get("stock_base_from"))
+                   if is_own(k or "") and k not in NAMED})
     out, fk = [], {}
     # a palette banner or sign that is not one of ours made: a named activator over its own model, no script
     named_refs = [r for r in refs if r.get("base") in NAMED]
@@ -749,7 +756,7 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
                     "material": fk[t["material"]], "angle": t["angle"]})
     for k in [u for u in used if u in PACK_STATICS]:
         t = PACK_STATICS[k]
-        fk[k] = ids(f"stat:own:{k}")
+        fk[k] = ids(own_copy(k))
         if t.get("sig") == "DOOR":   # a kit's door leaf: a door record of ours over its model, the sounds of KIT_DOOR_COPY
             out.append({"kind": "modeldoor", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"],
                         "bounds": t["bounds"], "copy": t.get("copy") or KIT_DOOR_COPY})

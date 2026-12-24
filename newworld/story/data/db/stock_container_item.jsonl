@@ -62,3 +62,87 @@
 {"place_id":"tribal-camp-m2-m68","space_id":"exterior","ref_id":"tribal-camp-m2-m68.V59Z1SMNMX5M2Z46VTSTTTWK5Y","item_id":"Here There Be Monsters - Curse of Cipactli.esp:440029","count":3,"why":"ripper eggs from the reeds (kit food eggs)"}
 {"place_id":"tribal-camp-m2-m68","space_id":"exterior","ref_id":"tribal-camp-m2-m68.V59Z1SMNMX5M2Z46VTSTTTWK5Y","item_id":"King of the Murkmire.esp:0FD891","count":3,"why":"the camp's food by the cook fire: fat sleeper taken from the creek (kit fisher's catch; region good river-fish)"}
 {"place_id":"tribal-camp-m2-m68","space_id":"exterior","ref_id":"tribal-camp-m2-m68.V59Z1SMNMX5M2Z46VTSTTTWK5Y","item_id":"Skyrim.esm:0800E4","count":3,"why":"leather strips by the tanning rack for mending the camp's hides (hide-and-leather; hide is the valley's local material)"}
+{"place_id":"tsonac","space_id":"CaravanHouse","ref_id":"LAY7CB55F5DACPLACE","item_id":"Skyrim.esm:063B42","count":1,"why":"a ruby a Thorn buyer gave for a season of lintels, easier to hide on the road than coin"}
+{"place_id":"tsonac","space_id":"CaravanHouse","ref_id":"LAYC5BFD15E58PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"the week's flatbread for a widow and her daughter"}
+{"place_id":"tsonac","space_id":"CaravanHouse","ref_id":"LAYC5BFD15E58PLACE","item_id":"Skyrim.esm:106E18","count":1,"why":"a dried carp from the river"}
+{"place_id":"tsonac","space_id":"CaravanHouse","ref_id":"LAYF7E4A85CB1PLACE","item_id":"King of the Murkmire.esp:27A2BB","count":1,"why":"a spare pair for the haul road"}
+{"place_id":"tsonac","space_id":"CartStore","ref_id":"LAY0F325A7E58PLACE","item_id":"Skyrim.esm:0800E4","count":4,"why":"cut for traces and lashings"}
+{"place_id":"tsonac","space_id":"CartStore","ref_id":"LAY0F325A7E58PLACE","item_id":"Skyrim.esm:0DB5D2","count":2,"why":"for mending the draught harness"}
+{"place_id":"tsonac","space_id":"CartStore","ref_id":"LAY4FD9B1A587PLACE","item_id":"Skyrim.esm:10D666","count":4,"why":"split gourds the draught beasts are fed on the haul"}
+{"place_id":"tsonac","space_id":"CartStore","ref_id":"LAYD7E9400FE5PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:632A8E","count":6,"why":"cane tops, the rest of the feed"}
+{"place_id":"tsonac","space_id":"CarversHomes","ref_id":"LAY592734E33BPLACE","item_id":"Journey to Baan Malur.esp:19D459","count":3,"why":"baked for the carvers' midday"}
+{"place_id":"tsonac","space_id":"CarversHomes","ref_id":"LAY592734E33BPLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"bread for two households"}
+{"place_id":"tsonac","space_id":"CarversHomes","ref_id":"LAY799779F5E2PLACE","item_id":"PrvtI_ArgonianWeapons.esp:000826","count":1,"why":"an old knife, its point worn round with scribing patterns"}
+{"place_id":"tsonac","space_id":"CarversHomes","ref_id":"LAYB052F85465PLACE","item_id":"King of the Murkmire.esp:0C1E51","count":1,"why":"an amber ring taken in payment and never put on the stall"}
+{"place_id":"tsonac","space_id":"CarversYard","ref_id":"LAY399A086369PLACE","item_id":"Skyrim.esm:063B46","count":1,"why":"an amethyst for the eye of a door face, too good to leave on the bench overnight"}
+{"place_id":"tsonac","space_id":"CookRow","ref_id":"LAYABA82AB031PLACE","item_id":"King of the Murkmire.esp:005C40","count":2,"why":"saltrice noodles, dried for the pots"}
+{"place_id":"tsonac","space_id":"CookRow","ref_id":"LAYD415E21FEDPLACE","item_id":"King of the Murkmire.esp:005C43","count":4,"why":"flatbread for the morning's porters"}
+{"place_id":"tsonac","space_id":"CookRow","ref_id":"LAYD415E21FEDPLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"for the stew"}
+{"place_id":"tsonac","space_id":"DreamLodgings","ref_id":"LAY2641C31870PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"left by the tree-minder for a guest who wakes badly"}
+{"place_id":"tsonac","space_id":"DreamLodgings","ref_id":"LAYE9A4B4D822PLACE","item_id":"Journey to Baan Malur.esp:19D459","count":2,"why":"given to guests"}
+{"place_id":"tsonac","space_id":"DreamLodgings","ref_id":"LAYE9A4B4D822PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"given to guests"}
+{"place_id":"tsonac","space_id":"ElderEast","ref_id":"LAYD87830F79FPLACE","item_id":"Skyrim.esm:063B42","count":1,"why":"an elder's savings, put by for her granddaughter"}
+{"place_id":"tsonac","space_id":"ElderEast","ref_id":"LAYF8CD8ADE24PLACE","item_id":"King of the Murkmire.esp:090C04","count":1,"why":"claimed by two families; the judge has not ruled"}
+{"place_id":"tsonac","space_id":"ElderEast","ref_id":"LAYF8CD8ADE24PLACE","item_id":"Skyrim.esm:03B97C","count":1,"why":"a ring nobody has yet proved is theirs"}
+{"place_id":"tsonac","space_id":"ElderWest","ref_id":"LAYB2349B6155PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:440021","count":1,"why":"a crocodile hide, his share of the last timber raft he worked"}
+{"place_id":"tsonac","space_id":"ElderWest","ref_id":"LAYF0C11BAEE4PLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"brought by callers"}
+{"place_id":"tsonac","space_id":"ElderWest","ref_id":"LAYF0C11BAEE4PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried, brought by callers"}
+{"place_id":"tsonac","space_id":"FruitReturn","ref_id":"LAY06E870CB80PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:632A8E","count":5,"why":"pressed and laid down with the juice"}
+{"place_id":"tsonac","space_id":"FruitReturn","ref_id":"LAY06E870CB80PLACE","item_id":"Skyrim.esm:10D666","count":2,"why":"bruised fruit, saved for the barrel"}
+{"place_id":"tsonac","space_id":"GamMeeshHouse","ref_id":"LAY1C4226FAA8PLACE","item_id":"Skyrim.esm:05ACE3","count":1,"why":"kept from the inlay work"}
+{"place_id":"tsonac","space_id":"GamMeeshHouse","ref_id":"LAY1C4226FAA8PLACE","item_id":"Skyrim.esm:05AD9E","count":1,"why":"one bar, for the gilding the elders ask of him once in a year"}
+{"place_id":"tsonac","space_id":"GamMeeshHouse","ref_id":"LAYFCA75C12A5PLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"bread for the smith and his apprentice"}
+{"place_id":"tsonac","space_id":"GamMeeshHouse","ref_id":"LAYFCA75C12A5PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"fried and put down in salt"}
+{"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAY32814A4678PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:445196","count":2,"why":"smoked hard"}
+{"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAY32814A4678PLACE","item_id":"King of the Murkmire.esp:005C43","count":5,"why":"bread for a night on the wall"}
+{"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAYFB9DCEA7E0PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F7D","count":12,"why":"bamboo arrows for the wall"}
+{"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAYFB9DCEA7E0PLACE","item_id":"Skyrim.esm:01D4EC","count":3,"why":"for the night round"}
+{"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAYFB9DCEA7E0PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"for a spear who comes back cut"}
+{"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAY427116BFFEPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"under the salt"}
+{"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYB343BAA4ECPLACE","item_id":"King of the Murkmire.esp:005BCC","count":1,"why":"a swamp stalker hide, dressed and waiting for a buyer"}
+{"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYD3355224D0PLACE","item_id":"PrvtI_ArgonianWeapons.esp:00082B","count":8,"why":"bone-headed arrows, bundled"}
+{"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYD3355224D0PLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"for snares"}
+{"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":4,"why":"old coins a digger could not explain"}
+{"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","item_id":"Skyrim.esm:00000A","count":3,"why":"taken from a man who said he was a locksmith"}
+{"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","item_id":"Skyrim.esm:03B97C","count":1,"why":"taken at the gate from a hand it did not fit"}
+{"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAY1E20910B1APLACE","item_id":"King of the Murkmire.esp:27A2BB","count":1,"why":"a pair held back from the stall"}
+{"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYA5A267FC6FPLACE","item_id":"Skyrim.esm:03B97C","count":1,"why":"her one silver ring, put away on market days"}
+{"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYF40B8EFCF0PLACE","item_id":"Journey to Baan Malur.esp:19D459","count":3,"why":"for the stall and the pot"}
+{"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYF40B8EFCF0PLACE","item_id":"Skyrim.esm:10D666","count":3,"why":"for the stall and the pot"}
+{"place_id":"tsonac","space_id":"MasonEast","ref_id":"LAY04A1DCDA25PLACE","item_id":"Skyrim.esm:063B45","count":1,"why":"a deposit on a doorway, held until the work is done"}
+{"place_id":"tsonac","space_id":"MasonEast","ref_id":"LAY04BC324690PLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"bread for the two masons"}
+{"place_id":"tsonac","space_id":"MasonEast","ref_id":"LAY04BC324690PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":1,"why":"fried fish"}
+{"place_id":"tsonac","space_id":"MasonWest","ref_id":"LAY4C70B2A632PLACE","item_id":"Skyrim.esm:063B45","count":1,"why":"one stone of the set his partner wore"}
+{"place_id":"tsonac","space_id":"MasonWest","ref_id":"LAY7640A2DF5FPLACE","item_id":"Journey to Baan Malur.esp:19D459","count":2,"why":"baked roots"}
+{"place_id":"tsonac","space_id":"MasonWest","ref_id":"LAY7640A2DF5FPLACE","item_id":"Skyrim.esm:106E18","count":1,"why":"dried fish"}
+{"place_id":"tsonac","space_id":"MasonWest","ref_id":"LAY9A48FE4E32PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":1,"why":"black glass cut from the seam on the day it was opened"}
+{"place_id":"tsonac","space_id":"QuarryBunks","ref_id":"LAY47CABBD316PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:445196","count":1,"why":"fish"}
+{"place_id":"tsonac","space_id":"QuarryBunks","ref_id":"LAY47CABBD316PLACE","item_id":"King of the Murkmire.esp:005C43","count":4,"why":"hard bread for the quay stair"}
+{"place_id":"tsonac","space_id":"QuarryBunks","ref_id":"LAYE1CE7288A1PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"lent to porters who work past dark"}
+{"place_id":"tsonac","space_id":"QuarryHouse","ref_id":"LAY0C3A72F713PLACE","item_id":"Skyrim.esm:063B45","count":1,"why":"found in the seam; the crew will share its price"}
+{"place_id":"tsonac","space_id":"QuarryHouse","ref_id":"LAY5390A0A757PLACE","item_id":"King of the Murkmire.esp:005C40","count":2,"why":"the crew's supper"}
+{"place_id":"tsonac","space_id":"QuarryHouse","ref_id":"LAY5390A0A757PLACE","item_id":"King of the Murkmire.esp:005C43","count":4,"why":"the crew's bread"}
+{"place_id":"tsonac","space_id":"QuayHouse","ref_id":"LAY4A0867E6F7PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:440021","count":1,"why":"the best hide of the season, a sample for the house in Thorn"}
+{"place_id":"tsonac","space_id":"QuayHouse","ref_id":"LAY7F08AAB2C1PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:445196","count":2,"why":"smoked on the quay"}
+{"place_id":"tsonac","space_id":"QuayHouse","ref_id":"LAY7F08AAB2C1PLACE","item_id":"Skyrim.esm:034C5E","count":4,"why":"brought up from Thorn"}
+{"place_id":"tsonac","space_id":"QuayHouse","ref_id":"LAYA4A1B84EAAPLACE","item_id":"Skyrim.esm:01D4EC","count":1,"why":"left for whoever takes the bed"}
+{"place_id":"tsonac","space_id":"RaftStore","ref_id":"LAYC5EC6DE8B6PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":2,"why":"old coin a passenger paid with"}
+{"place_id":"tsonac","space_id":"SapSeller","ref_id":"LAY6B792BF2C6PLACE","item_id":"Skyrim.esm:106E18","count":1,"why":"dried, taken in trade for sap"}
+{"place_id":"tsonac","space_id":"SapSeller","ref_id":"LAY6B792BF2C6PLACE","item_id":"Skyrim.esm:10D666","count":2,"why":"dried, taken in trade for sap"}
+{"place_id":"tsonac","space_id":"SapSeller","ref_id":"LAY6EB0519260PLACE","item_id":"Skyrim.esm:063B46","count":2,"why":"a pair, bought with the profit of a fever year"}
+{"place_id":"tsonac","space_id":"SapSeller","ref_id":"LAYC98645DA34PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:0BDBA1","count":1,"why":"rootworm jelly, which she will not leave in reach"}
+{"place_id":"tsonac","space_id":"SapSeller","ref_id":"LAYC98645DA34PLACE","item_id":"Skyrim.esm:03EAE5","count":1,"why":"mixed to order and not yet fetched"}
+{"place_id":"tsonac","space_id":"SmokeHouse","ref_id":"LAY01081D588EPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:445196","count":2,"why":"in the salt"}
+{"place_id":"tsonac","space_id":"SmokeHouse","ref_id":"LAY076A088978PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:445196","count":1,"why":"in the salt"}
+{"place_id":"tsonac","space_id":"SmokeHouse","ref_id":"LAY076A088978PLACE","item_id":"Skyrim.esm:106E1A","count":1,"why":"in the salt"}
+{"place_id":"tsonac","space_id":"SmokeHouse","ref_id":"LAY270E67B5D6PLACE","item_id":"Skyrim.esm:0800E4","count":3,"why":"the offcuts"}
+{"place_id":"tsonac","space_id":"SmokeHouse","ref_id":"LAY270E67B5D6PLACE","item_id":"Skyrim.esm:0DB5D2","count":2,"why":"cured and folded"}
+{"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY0E8F3E65ACPLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"for a pupil who tries a spell too soon"}
+{"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY5EC7AB5CE2PLACE","item_id":"Journey to Baan Malur.esp:19D459","count":1,"why":"baked root"}
+{"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY5EC7AB5CE2PLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"bread"}
+{"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAYC0AA9C2AA1PLACE","item_id":"Skyrim.esm:063B46","count":1,"why":"an offering made to the Hist, held until it wakes"}
+{"place_id":"tsonac","space_id":"Wheelwright","ref_id":"LAY12896832CCPLACE","item_id":"Skyrim.esm:0800E4","count":4,"why":"for binding a split felloe"}
+{"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAY59C5420E9APLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":6,"why":"coins found with the face"}
+{"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAY59C5420E9APLACE","item_id":"Skyrim.esm:063B45","count":1,"why":"set in a stone face the masons lifted out of a filled stair"}
+{"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAYC21EBFB521PLACE","item_id":"Skyrim.esm:063B42","count":1,"why":"given with the quarters' first oath"}
+{"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAYC21EBFB521PLACE","item_id":"Skyrim.esm:063B44","count":1,"why":"given with the quarters' first oath"}

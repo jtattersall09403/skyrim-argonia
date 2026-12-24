@@ -60,11 +60,17 @@
 {"person_id":"gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BDB","count":5,"why":"skewers of duckbill meat, small game (made here)"}
 {"person_id":"gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BDF","count":4,"why":"skewers of crocodile meat (made here)"}
 {"person_id":"gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF","item_id":"King of the Murkmire.esp:005C43","count":8,"why":"saltrice flatbread from his own oven (made here)"}
+{"person_id":"gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF","item_id":"King of the Murkmire.esp:5D8195","count":2,"why":"ingredient: fanik goc bark, the spice of the skewers"}
+{"person_id":"gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF","item_id":"Skyrim.esm:034D22","count":6,"why":"T1 ingredient: garlic, for the skewers and for whoever mixes"}
+{"person_id":"gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF","item_id":"Skyrim.esm:03EAE5","count":2,"why":"T1 RestoreStamina: a draught sold to arena fighters with their bread"}
 {"person_id":"gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF","item_id":"Skyrim.esm:065C97","count":10,"why":"bread from his own oven (made here)"}
 {"person_id":"gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3","item_id":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E5","count":6,"why":"oysters from the Olvani boats (made in the region)"}
 {"person_id":"gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A2","count":4,"why":"sea fish from the Olvani boats (made in the region)"}
 {"person_id":"gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":8,"why":"eel bought from the fishers of Olvani (made in the region)"}
+{"person_id":"gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3","item_id":"PrvtI_ArgonianWeapons.esp:000826","count":2,"why":"T1 dagger: the fishing knife eels are opened with"}
+{"person_id":"gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3","item_id":"Skyrim.esm:03AD70","count":5,"why":"T1 ingredient: slaughterfish scales, what is left of the salt-fish"}
 {"person_id":"gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3","item_id":"Skyrim.esm:065C9F","count":8,"why":"salt-fish from Olvani (made in the region)"}
+{"person_id":"gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3","item_id":"Skyrim.esm:106E1A","count":4,"why":"T1 ingredient: river betty, whole"}
 {"person_id":"gideon.HRWPX92WFG2X0N8QWG6B03MM5E","item_id":"Here There Be Monsters - Curse of Cipactli.esp:37E802","count":4,"why":"duckbill meat, the hunters' small game (made here)"}
 {"person_id":"gideon.HRWPX92WFG2X0N8QWG6B03MM5E","item_id":"Skyrim.esm:023D6F","count":6,"why":"marsh-bird eggs (made here)"}
 {"person_id":"gideon.HRWPX92WFG2X0N8QWG6B03MM5E","item_id":"Skyrim.esm:04B0BA","count":8,"why":"wheat seed, picked over by hand (made here)"}
@@ -266,7 +272,10 @@
 {"person_id":"gideon.Z6PEPKXD510V8SKSGFF6T0NT8F","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BD9","count":5,"why":"smoked trogfish (made here)"}
 {"person_id":"gideon.Z6PEPKXD510V8SKSGFF6T0NT8F","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BDD","count":5,"why":"smoked swamp ray (made here)"}
 {"person_id":"gideon.Z6PEPKXD510V8SKSGFF6T0NT8F","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5AB","count":10,"why":"eel smoked in his own smokehouse (made here)"}
+{"person_id":"gideon.Z6PEPKXD510V8SKSGFF6T0NT8F","item_id":"King of the Murkmire.esp:0FD88D","count":4,"why":"T1 ingredient: thick-scaled mullet, unsmoked, for whoever mixes"}
+{"person_id":"gideon.Z6PEPKXD510V8SKSGFF6T0NT8F","item_id":"PrvtI_ArgonianWeapons.esp:000826","count":2,"why":"T1 dagger: the fishing knife a smoker guts with"}
 {"person_id":"gideon.Z6PEPKXD510V8SKSGFF6T0NT8F","item_id":"Skyrim.esm:064B3B","count":5,"why":"smoked river fish (made here)"}
+{"person_id":"gideon.Z6PEPKXD510V8SKSGFF6T0NT8F","item_id":"Skyrim.esm:106E18","count":4,"why":"T1 ingredient: histcarp, bought off the river boats"}
 {"person_id":"helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E","item_id":"Skyrim.esm:039BE8","count":2,"why":"a scale-groomer's balm: T2 RestoreStamina (grade 2)"}
 {"person_id":"helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E","item_id":"Skyrim.esm:03EADD","count":2,"why":"a scale-groomer's balm: T1 RestoreHealth (grade 1)"}
 {"person_id":"helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E","item_id":"Skyrim.esm:03EADE","count":2,"why":"a scale-groomer's balm: T2 RestoreHealth (grade 2)"}

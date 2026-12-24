@@ -137,7 +137,10 @@ class Records:
 
     def sig(self, key: str) -> str | None:
         r = self.raw.get(key)
-        return r.sig if r else None
+        if r is None:
+            from tools.places.own_bases import PACK_STATICS
+            return "CONT" if (PACK_STATICS.get(key) or {}).get("sig") == "CONT" else None   # a kit's own chest or barrel
+        return r.sig
 
     def edid(self, key: str) -> str | None:
         r = self.raw.get(key)
@@ -207,6 +210,11 @@ class Records:
     @lru_cache(maxsize=None)
     def cont(self, key: str) -> dict | None:
         rec = self.raw.get(key)
+        if rec is None and self.sig(key) == "CONT":   # a kit's own: built empty (Own.cs), so it holds what its row says
+            from tools.places.own_bases import PACK_STATICS
+            t = PACK_STATICS[key]
+            return {"key": key, "edid": t["edid"], "name": t.get("name"), "model": t["model"].lower(), "items": [],
+                    "respawns": False}
         if rec is None or rec.sig != "CONT":
             return None
         data = rec.sub("DATA")

@@ -106,6 +106,12 @@
      "why": "canoe-cloth mender: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit builder) (made here (an import gate or maker, 0 km by road))"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "canoe-cloth mender: Rough Fiber Boots, which tells this person from a neighbour in the same cloth"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 2,
      "worn": false,
@@ -472,6 +478,12 @@
      "why": "chandler to the temple: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "chandler to the temple: Rough Fiber Shoes, which tells this person from a neighbour in the same cloth"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 3,
      "worn": false,
@@ -494,6 +506,12 @@
      "count": 1,
      "worn": true,
      "why": "the landing guide's child: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "the landing guide's child: Sandals, which tells this person from a neighbour in the same cloth"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -710,6 +728,12 @@
      "count": 1,
      "worn": true,
      "why": "seed sorter of the garden ward: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "seed sorter of the garden ward: Leather Hat, which tells this person from a neighbour in the same cloth"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -1342,6 +1366,18 @@
      "why": "eel seller from Giovesse: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here (an import gate or maker, 0 km by road))"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "eel seller from Giovesse: Rough Fiber Boots, which tells this person from a neighbour in the same cloth"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "eel seller from Giovesse: Leather Hat, which tells this person from a neighbour in the same cloth"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 2,
      "worn": false,
@@ -1460,6 +1496,18 @@
      "count": 1,
      "worn": true,
      "why": "fish smoker: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "fish smoker: Rough Fiber Shoes, which tells this person from a neighbour in the same cloth"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "fish smoker: Leather Hat, which tells this person from a neighbour in the same cloth"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -2793,6 +2841,21 @@
      "item": "Skyrim.esm:064B3B",
      "count": 5,
      "why": "smoked river fish (made here)"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88D",
+     "count": 4,
+     "why": "T1 ingredient: thick-scaled mullet, unsmoked, for whoever mixes"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 4,
+     "why": "T1 ingredient: histcarp, bought off the river boats"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000826",
+     "count": 2,
+     "why": "T1 dagger: the fishing knife a smoker guts with"
     }
    ],
    "why": "a fish smoker's stall in the fish court: smoked eel and smoked river fish (give 21): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
@@ -2825,6 +2888,21 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
      "count": 6,
      "why": "oysters from the Olvani boats (made in the region)"
+    },
+    {
+     "item": "Skyrim.esm:03AD70",
+     "count": 5,
+     "why": "T1 ingredient: slaughterfish scales, what is left of the salt-fish"
+    },
+    {
+     "item": "Skyrim.esm:106E1A",
+     "count": 4,
+     "why": "T1 ingredient: river betty, whole"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000826",
+     "count": 2,
+     "why": "T1 dagger: the fishing knife eels are opened with"
     }
    ],
    "why": "an eel dealer's stall in the fish court: eel, salt-fish and shellfish from Olvani (give 22): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
@@ -2899,6 +2977,21 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
      "count": 4,
      "why": "skewers of crocodile meat (made here)"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 6,
+     "why": "T1 ingredient: garlic, for the skewers and for whoever mixes"
+    },
+    {
+     "item": "King of the Murkmire.esp:5D8195",
+     "count": 2,
+     "why": "ingredient: fanik goc bark, the spice of the skewers"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 2,
+     "why": "T1 RestoreStamina: a draught sold to arena fighters with their bread"
     }
    ],
    "why": "the baker's food stand by the arena's west vomitory: bread and skewers (give 24): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",

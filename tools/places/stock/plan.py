@@ -33,6 +33,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from tools.places.own_bases import is_own, own_copy
 from tools.places.stock import doors, hearing_stock, split
 from tools.places.stock.records import GOLD, ITEM_SIGS, Records
 
@@ -212,6 +213,7 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
     gone: set[str] = set()
     n_cont = 0
     seen_rows: set = set()
+    bare: list[str] = []
     for r in S["refs"]:
         base = r.get("base") or ""
         sig = rec.sig(base)
@@ -223,6 +225,9 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
             named = r.get("name")
             if row is None and not source_sig and not named and not split.container_kind(c, rules)[1]:
                 continue                                # set dressing: built as the source has it
+            if row is None and is_own(base) and not named:
+                bare.append(f"{sref} in {r['space']}")   # a kit's own chest with no row stays the kit's empty one
+                continue
             seen_rows.add((r["space"], sref))
             n_cont += 1
             items = [] if named else dressing(c["items"])
@@ -242,7 +247,9 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
                     r["lock"] = {"level": r["lock"], "key": kfk}
                 r["owner"] = owner(row.owner_person_id, row.owner_household_id, row.owner_faction, where)
             fk = ids(f"cont:stock:{r['space']}:{sref}")
-            out["containers"].append({"fk": fk, "edid": f"ANP_{pid}_Stock{n_cont:03d}", "from": base, "items": items,
+            # a kit's own chest is copied from the place's copy of it (own_bases.plan_own makes that record)
+            src = ids(own_copy(base)) if is_own(base) else base
+            out["containers"].append({"fk": fk, "edid": f"ANP_{pid}_Stock{n_cont:03d}", "from": src, "items": items,
                                       "ref": r["fk"], "row": row is not None, **({"name": named} if named else {})})
             out["taken_out"] += [{"holder": sref, "item": x} for x in source_sig]
             r["base"] = fk
@@ -413,6 +420,9 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
         for p in st.persons.values():
             if p.household_id == hid and p.id in npc_of and not any(f["faction"] == fk for f in npc_of[p.id]["factions"]):
                 npc_of[p.id]["factions"].append({"faction": fk, "rank": 0})
+    if bare:
+        notes.append(f"stock: {len(bare)} chests, barrels or sacks of a kit's own have no stock row and stand empty: "
+                     + ", ".join(bare[:6]) + (", ..." if len(bare) > 6 else ""))
     out["counts"] = {"containers": len(out["containers"]), "rows": sum(c["row"] for c in out["containers"]),
                      "outfits": len(out["outfits"]), "keys": len(out["keys"]), "kept_loose": len(out["kept_loose"]),
                      "placed_loose": len(out["placed_loose"]), "taken_out": len(out["taken_out"])}

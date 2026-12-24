@@ -70,3 +70,16 @@ def test_rock_twins_take_the_rock_moss_and_the_writer_reads_the_colours_and_link
         assert c is None or (len(c) == 3 and all(0 <= v <= 1 for v in c))
     src = (Path(__file__).resolve().parents[1] / "ArgoniaPlaces" / "Build" / "Own.cs").read_text()
     assert "ty == typeof(Color)" in src and src.count("ctx.Localize(") >= 2   # a copied static or furniture's links to its mod
+
+
+def test_a_kits_own_chest_is_read_as_a_container_and_its_stock_copy_is_made_from_the_places_copy():
+    from tools.places import own_bases as ob
+    from tools.places.stock.records import Records
+    k = next(k for k, t in ob.PACK_STATICS.items() if t.get("sig") == "CONT")
+    rec = Records()
+    assert rec.sig(k) == "CONT" and rec.cont(k)["items"] == [] and rec.sig(ob.SAP_POOL) is None
+    # the ref already swapped to its stock copy still brings the kit's own record that copy is made from
+    refs = [{"base": "Argonia.esp:000001", "stock_base_from": k}]
+    rows = ob.plan_own(refs, lambda n: f"Argonia.esp:{n}", "test-place")
+    assert [(r["kind"], r["fk"]) for r in rows] == [("container", f"Argonia.esp:{ob.own_copy(k)}")]
+    assert refs[0]["base"] == "Argonia.esp:000001"
