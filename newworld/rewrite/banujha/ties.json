@@ -16,8 +16,7 @@
    "said": [
     "place_note:kothringi-ruin-m24-m89/people",
     "place_note:kothringi-ruin-m24-m89/economy",
-    "place_note:kothringi-ruin-m24-m89/present",
-    "place_note:kothringi-ruin-m24-m89/hooks"
+    "place_note:kothringi-ruin-m24-m89/present"
    ]
   },
   {
@@ -45,9 +44,9 @@
    "other": "soulrest",
    "kind": "trades",
    "people": [],
-   "tie": "The crew of Old Cookhouse sell old iron, red mangrove timber and bark to Soulrest merchants. Argonians from Soulrest do the work under a Khajiit foreman from the port.",
+   "tie": "The crew of Old Cookhouse sell old iron, fallen timber and bark to Soulrest merchants. Argonians from Soulrest do the work under a Khajiit foreman from the port.",
    "home_owed": "A foreman and a crew who come from Soulrest and go back to it.",
-   "other_owed": "Merchants at Soulrest who buy iron, red mangrove timber and bark, and the families from whom the crew come.",
+   "other_owed": "Merchants at Soulrest who buy iron, fallen timber and bark, and the families from whom the crew come.",
    "open": null,
    "said": [
     "place_note:logging-camp-m19-m101/economy",
@@ -69,8 +68,7 @@
    "open": null,
    "said": [
     "place_note:olvani/economy",
-    "place_note:olvani/faith",
-    "place_note:olvani/hooks",
+    "place_note:olvani/present",
     "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3/backstory"
    ]
   },
@@ -86,8 +84,7 @@
    "other_owed": "Give Jarecai the Hist and a person who receives messages.",
    "open": null,
    "said": [
-    "place_note:outpost-m11-m102/faith",
-    "place_note:outpost-m11-m102/hooks"
+    "place_note:outpost-m11-m102/present"
    ]
   },
   {
@@ -117,8 +114,7 @@
    "other_owed": "Give Jarecai the Hist and a person who receives the message.",
    "open": null,
    "said": [
-    "place_note:outpost-m13-m96/faith",
-    "place_note:outpost-m13-m96/hooks"
+    "place_note:outpost-m13-m96/present"
    ]
   },
   {
@@ -133,8 +129,8 @@
    "other_owed": "Give Jarecai the elders and the Hist.",
    "open": null,
    "said": [
-    "place_note:outpost-m16-m87/faith",
-    "place_note:outpost-m16-m87/hooks"
+    "place_note:outpost-m16-m87/present",
+    "place_note:outpost-m16-m87/history"
    ]
   },
   {
@@ -149,8 +145,7 @@
    "other_owed": "Gul-Tej crews who complain of the price, and the captain who wants a bell.",
    "open": null,
    "said": [
-    "place_note:outpost-m16-m87/economy",
-    "place_note:outpost-m16-m87/hooks"
+    "place_note:outpost-m16-m87/economy"
    ]
   },
   {
@@ -179,9 +174,7 @@
    "home_owed": "People of Glasswood who make the long carry.",
    "other_owed": "The Hist at Jarecai, which receives the dead.",
    "open": null,
-   "said": [
-    "place_note:outpost-m19-m103/faith"
-   ]
+   "said": []
   },
   {
    "id": "outpost-m25-m90.fish-and-rope-to-gideon-boats",
@@ -215,7 +208,7 @@
    "open": null,
    "said": [
     "place_note:outpost-m9-m99/dangers",
-    "place_note:outpost-m9-m99/hooks"
+    "place_note:outpost-m9-m99/present"
    ]
   },
   {
@@ -230,9 +223,9 @@
    "other_owed": "The dying Hist and the old shrine stone with fish on it.",
    "open": "",
    "said": [
-    "place_note:outpost-m9-m99/history",
-    "place_note:outpost-m9-m99/faith",
-    "place_note:abandoned-village-m10-m100/faith"
+    "place_note:outpost-m9-m99/economy",
+    "place_note:outpost-m9-m99/people",
+    "place_note:abandoned-village-m10-m100/people"
    ]
   },
   {
@@ -263,6 +256,54 @@
    "open": null,
    "said": [
     "place_note:outpost-m17-m97/history"
+   ]
+  },
+  {
+   "id": "fort-silvermoth.captain-lost-land",
+   "who": "The captain's family",
+   "home": "fort-silvermoth",
+   "other": "gideon",
+   "kind": "kin",
+   "people": [],
+   "tie": "Captain Tullan's family once farmed near the fort, on the road out of Gideon, and lost the land to an estate. The captain asks travellers about the old fields.",
+   "home_owed": "The captain's talk of the old fields.",
+   "other_owed": "Talk at Gideon of the estate that took the fields.",
+   "open": null,
+   "said": [
+    "place_note:fort-silvermoth/history"
+   ]
+  },
+  {
+   "id": "gideon.smuggler-in-stockade",
+   "who": "The people of Gideon who want the smuggler",
+   "home": "gideon",
+   "other": "fort-silvermoth",
+   "kind": "wanted",
+   "people": [
+    "gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5"
+   ],
+   "tie": "Gideon wants a smuggler in the stockade handed over.",
+   "home_owed": "A person at Gideon who wants the smuggler handed over, and says why.",
+   "other_owed": "A prisoner in the stockade.",
+   "open": null,
+   "said": [
+    "place_note:fort-silvermoth/present",
+    "person:gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5/backstory"
+   ]
+  },
+  {
+   "id": "hixinoag.woodcutters-below-ruin",
+   "who": "woodcutters of Hixinoag",
+   "home": "hixinoag",
+   "other": "kothringi-ruin-m23-m76",
+   "kind": "works",
+   "people": [],
+   "tie": "Woodcutters from Hixinoag went north-east to Aithros, left their saws there after a fright and want them fetched.",
+   "home_owed": "Woodcutters of Hixinoag who ask for their saws.",
+   "other_owed": "The saws, left where the woodcutters took fright outside the heaps of broken bowls.",
+   "open": null,
+   "said": [
+    "place_note:hixinoag/present"
    ]
   }
  ],

@@ -82,5 +82,35 @@
   "old": "Four residents in one round house of coiled rope on the water, which a person places directly.",
   "new": "Four residents in one round house of coiled cable on the water, which a person places directly.",
   "why": "the wall is wired cable"
+ },
+ {
+  "file": "docs/design/d5-places.md",
+  "old": "**The Village That Did Not Stake Its Dead**",
+  "new": "**The Village That Leans on Its Hist**",
+  "why": "the dead were staked, and the stakes have fallen"
+ },
+ {
+  "file": "newworld/sources/people/gideon.json",
+  "old": "the shrine at Calyphe, and buys",
+  "new": "Leafstone Shrine, and buys",
+  "why": "the new name has the word shrine in it"
+ },
+ {
+  "file": "newworld/sources/programmes/gideon.json",
+  "old": "the shrine at Calyphe, and buys",
+  "new": "Leafstone Shrine, and buys",
+  "why": "the new name has the word shrine in it"
+ },
+ {
+  "file": "newworld/sources/programmes/gideon.json",
+  "old": "the shrine at Calyphe, where the diggers",
+  "new": "Leafstone Shrine, where the diggers",
+  "why": "the new name has the word shrine in it"
+ },
+ {
+  "file": "newworld/story/talk/gideon/gideon.ZW43GDBJCWZH4V57HPXQH7AJXN.tsv",
+  "old": "Pelaxis was a boatyard and Calyphe was a shrine to Dibella.",
+  "new": "Pelaxis was a boatyard and the shrine was Dibella's.",
+  "why": "the new name has the word shrine in it"
  }
 ]

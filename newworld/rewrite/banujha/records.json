@@ -621,7 +621,7 @@
     },
     {
      "aspect": "present",
-     "text": "Diggers from Soulrest have tunnelled in from the river after the company's gold. They cut up the iron door that shut the air off from the fire. It has burned a gallery nearer the house.",
+     "text": "Diggers from Soulrest tunnelled in from the river after the company's gold. They cut up the iron door that starved the fire of air. It has burned a gallery nearer the house. The elders at Jarecai have to be told.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -772,7 +772,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A yellow tusk curves up through the roof of a hide lodge, ten paces long and wide enough at the root for a stair. The steps go down inside it into dark water. Horns were sawn from the beast below. Something has worn the mud beside their stumps smooth.",
+   "summary": "A yellow tusk curves up through the roof of a hide lodge, longer than a boat and wide enough at the root for a stair. The steps go down inside it into dark water. Horns were sawn from the beast below. Something has worn the mud beside their stumps smooth.",
    "name_from": {
     "from": "built",
     "by": "the boatmen of the basin",
@@ -1228,7 +1228,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "what the hackwings carried up to the nest, rings, coin and a dead smuggler's purse",
+     "detail": "what the hackwings carried up to the nest, rings, coin and a dead smuggler's dagger",
      "count": 1
     },
     {
@@ -1257,7 +1257,7 @@
     "family": "living root",
     "shape": "high arch over water",
     "crown": "the thin top of the arch, with a nest on it",
-    "outline": "A0,34,25,2.2;T-17,13,12,1.6;T17,13,12,1.6;b-6,.6,6,17;e-6,4,8,10;b1,.6,7,18;e1,4,8,8;b7,.6,4,18;e7,4,7,12;e0,5,2,24",
+    "outline": "A0,34,25,2.2;T-17,13,12,1.6;T17,13,12,1.6;b-6,1.4,8,17;e-6,4,8,10;b1,1.4,10,16;e1,4,8,8;b7,1.4,6,18;e7,4,7,12;d0,6,3,24",
     "materials": "Living root, cane, woven baskets, rope.",
     "kits": [
      {
@@ -1431,7 +1431,7 @@
     "family": "sculpted earth",
     "shape": "string of falling humps",
     "crown": "the highest and driest of seven domes",
-    "outline": "d-20,17,11;d-8,14,8.6;d2,12,6.6;d11,10,5;d18.5,9,3.6;d25,8,2.4;d31,7,1.4",
+    "outline": "e-24,14,13,2;m-24,17,5;e-10,12,10,.6;m-10,14,4;e2,10,8;e12.5,9,6.4;d22,9,4;d31,8,2.6;d39,7,1.4",
     "materials": "Red clay baked hard, wet mud, hide.",
     "kits": [
      {
@@ -1509,17 +1509,17 @@
     },
     {
      "aspect": "present",
-     "text": "The south-west stump is sinking. The captain wants the old arms out of it. Death hoppers have bred in the armoury, but the road needs every soldier. Gideon has asked for the smuggler in the stockade.",
+     "text": "The south-west stump is sinking. The captain wants the old arms out of it. Death hoppers have bred in the armoury, but he cannot spare a soldier from the road. Gideon has asked for the smuggler in the stockade.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Legion pulled most of its fort down when it left. After 4E 48 Archwardens from Murkmire built upward on the stumps, as they do at home.",
+     "text": "The departing Legion tore its fort down. After 4E 48 Archwardens from Murkmire built on the stumps, as at home. The captain's family farmed near by and lost the land.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Death hoppers in the armoury. The soldiers attack anyone who breaks open the stockade.",
+     "text": "Death hoppers in the armoury. The soldiers attack whoever breaks open the stockade.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1754,7 +1754,7 @@
      "rests": "the Kothringi were peerless crafters who worked in glass"
     },
     {
-     "rests": "nobody has cut the mangroves back since 2E 560, so their roots have roofed an open shrine"
+     "rests": "the mangroves have not been cut back since 2E 560, so their roots have roofed an open shrine"
     }
    ],
    "gives": [
@@ -2399,7 +2399,7 @@
     },
     {
      "aspect": "under",
-     "text": "Galleries run from trunk to trunk where the fire ate the ground away, among glass casts of roots. One side glows red. The other is flooded. Three Legion soldiers of the First Era stand in the glass of the wall, packs and all.",
+     "text": "Galleries run from trunk to trunk where fire burned the ground away, among glass casts of roots. One side glows red. The other is flooded. Three Legion soldiers of the First Era stand in the glass of the wall, packs and all.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2582,7 +2582,7 @@
     },
     {
      "aspect": "history",
-     "text": "A drifting village of poor huts took in families who fled the river country in 4E 48. They came on rafts built from their own houses.",
+     "text": "The old village floated from bank to bank and took in families who fled the river country in 4E 48. They came on rafts built from their own houses.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2724,7 +2724,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Nets hang to dry from six leaning masts over all the huts of Olvani, like one great tent. A white stone woman as long as a punt lies on her back in the harbour, among sunken lanterns. A groove round her brow is empty. The lanterns are going out.",
+   "summary": "Nets hang to dry from six leaning masts over all the huts of Olvani, like one great tent. A white stone woman lies on her back in the harbour, among sunken lanterns. Her brow is cut for a circlet, which is gone. The lanterns are going out.",
    "name_from": {
     "from": "map"
    },

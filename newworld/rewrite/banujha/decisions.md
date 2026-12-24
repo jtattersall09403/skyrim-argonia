@@ -1,6 +1,6 @@
 # Banujha Basin and Kotherra Mangroves: the sixteen places, decided
 
-Status: step 1 (ideas). Steps follow [the brief](../../../docs/briefs/minor-places-rewrite.md).
+Status: all five steps, see the end. Steps follow [the brief](../../../docs/briefs/minor-places-rewrite.md).
 
 ## The rules that bind this work
 
@@ -254,6 +254,21 @@ The four marked *mend* take their page's changes. Where a line of the page was n
 - **Lore line**: no two rows cite the same sentence for their X. Material-culture:27 (Silvermoth) and :28 (Xul-Uxith) are two facts.
 - **Magic**: none is needed for any idea. Worn and carried things have one effect that the game already has.
 
+## Changed when the records were written, 2026-12-24
+
+The records are the last word. Where a row above differs, this list says how and why.
+
+- **Black Mouths**: the shield called the Air-Door is a piece of the mine's fire-door, which the diggers cut up. Their leader bears it. That is also why the fire has moved, so the diggers, the prize and the trouble are one thing.
+- **Tusk Bend**: a stair, not a climb, goes down inside the tusk, so that every way is one that a player can walk.
+- **Red Wallow**: the bow is short and draws faster than others. Kaj-Uxith (Barsaebica) has a black cypress bow that hits hard.
+- **Glasswood**: Emberglass is a short sword. Noota Nara (Chixathe) has a dagger that burns. The hide that puts out torches has a reason, the gas in the ground (`topics/fauna-hazards.md:58`).
+- **Hixinoag**: the prize is a poler's bracers for two-handed weapons. Fort Gysilla (Barsaebica) has boots that bring stamina back.
+- **Olvani**: the circlet makes Alteration cheaper, since Daystone Cut (Chixathe) has a circlet that adds to magicka. It fell from the statue's brow and lies in the silt behind her head, so nothing is taken out of the hand that sailors touch. The diver still goes down along her arm.
+- **Old Cookhouse**: the crew take fallen timber only. The Mine-Burners' one condition is that no living tree is cut.
+- **Naka-Desh** (Gar Pens, Ropewalk): broad webs on the arms, as `story/lore/tribes.md` has them. They are not called turtle-people.
+- **Fort Silvermoth**: the captain teaches Block, as Merchants 3 says that he does.
+- **Outlines**: each was drawn and compared with the 259 designs on `main` and with every finished record of the other regions' branches.
+
 ## The readers
 
 - First read, 2026-12-24: 4 passed, 12 failed (twins with other regions above all). All twelve were redesigned and the notes on the four were taken.
@@ -267,7 +282,8 @@ The four marked *mend* take their page's changes. Where a line of the page was n
 - Red Wallow's people are Paatru by the map. No look of theirs is promised, since no toad-like body is held.
 - The ties `said` rows and the Gideon and Helstrom `promises.jsonl` quote the old ties; the promises are remade from the ties by the build.
 
+- `newworld/sources/styles/place_designs.jsonl` and `place_checks.jsonl` still have the old designs of these sixteen places. `made` and `quest_needs` in the records replace them.
+
 ## Where the work stands
 
-- Steps 1 and 2 are done.
-- Step 3 waits for `docs/design/place-record.md` and `tools/newworld/place_record.py`, which were not on `main` on 2026-12-24 at 19:20 UTC. The brief says to fetch `main` again before step 3.
+- Steps 1 to 4 are done. Step 5, the checks and the reader of the finished records, is in `review.md`.
