@@ -48158,7 +48158,7 @@
    [
     37,
     -1,
-    45
+    46
    ]
   ],
   "sig": "STAT",
@@ -48177,7 +48177,7 @@
    [
     40,
     -1,
-    45
+    46
    ]
   ],
   "sig": "STAT",
@@ -49187,5 +49187,24 @@
   "namespace": "tsonac",
   "copy": "Skyrim.esm:030091",
   "name": "Bed"
+ },
+ "ArgoniaOwn.esp:0F1444": {
+  "edid": "ArgoniaKitTsonac_ARGTsoInNet1401102",
+  "model": "Argonia/Tsonac/ARGTsoInNet1401102.nif",
+  "bounds": [
+   [
+    -46,
+    -10,
+    46
+   ],
+   [
+    46,
+    1,
+    144
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGTsoInNet1401102",
+  "namespace": "tsonac"
  }
 }

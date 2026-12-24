@@ -10,6 +10,7 @@ drawn bank steeper than a stair rises from where people walk."""
 from __future__ import annotations
 
 import argparse
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -21,6 +22,8 @@ from tools.places.kit_intake import load
 
 NEAR, DEEP, MOST, FEW, SKIN, BANK = .6, .25, 220, 8, .06, 2.5          # metres a foot may be off, a prism's depth, prisms a piece, the points that
 # make it walked, and what may lie on a floor without a solid of its own (an inlay, a joint), the square metres of a bank
+
+ROCK = re.compile(r"rock|boulder|crag|cliff", re.I)
 
 
 def solid(f: Path) -> bool:
@@ -59,6 +62,8 @@ def banks(rows: list, T: list, P: np.ndarray) -> list:
     from scipy.spatial import cKDTree
     walk, out = cKDTree(P), []
     for (_, f), t in zip(rows, T):
+        if ROCK.search(f.stem):           # a boulder's own side is no bank of the town's ground
+            continue
         x = t.reshape(-1, 3)
         n, a = M.face(x, np.arange(len(x)).reshape(-1, 3))
         k = np.flatnonzero((n[:, 2] < .76) & (n[:, 2] > .34) & (a > 1e-4))

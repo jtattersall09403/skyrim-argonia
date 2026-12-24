@@ -515,3 +515,12 @@ def test_a_torchbugs_landing_holds_no_ground(monkeypatch):
     ref = {"id": "x/landing/1", "space": "exterior", "pos": [0, 0, 0], "kind": "marker", "base": check.B.LANDING_MARKER}
     got = lambda base: check.held_triangles({"plan": {"refs": [{**ref, "base": base}]}}, {"n": 1})   # noqa: E731
     assert not got(check.B.LANDING_MARKER) and got("Skyrim.esm:000034") == {"n": {3: "marker x/landing/1 at [0, 0]"}}
+
+
+def test_a_rooms_furnishing_stays_when_its_shell_is_taken_again():
+    from tools.places import kit_intake as K
+    there = [{"id": "w1", "kit": {"room": "R"}, "pos": [0, 0, 0]}, {"id": "w2", "kit": {"room": "R"}}, {"id": "LAY1", "layout": "R"}]
+    rows, _, gone = K.taken_again(there, [{"id": "w1", "kit": {"room": "R"}, "pos": [0, 0, 5]}, {"id": "w3", "kit": {"room": "R"}}])
+    assert {r["id"] for r in rows} == {"w1", "w3", "LAY1"} and gone == 1 and rows[1]["pos"] == [0, 0, 5]
+    import inspect
+    assert "taken_again(there" in inspect.getsource(K.rooms_paired)

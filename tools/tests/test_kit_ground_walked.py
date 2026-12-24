@@ -27,6 +27,7 @@ def test_a_bank_where_people_walk_is_found_and_a_ramp_or_a_wall_is_not():
     foot = np.array([[0., 2, 0], [0, 1, 0]])
     found = lambda k: W.banks([({}, Path("a.nif"))], [_sheet(lambda x, y: k * x)], foot)   # noqa: E731
     assert len(found(1.2)) == 1 and not found(.5) and not found(6.)
+    assert not W.banks([({}, Path("ARGTsoRockSplitA.nif"))], [_sheet(lambda x, y: 1.2 * x)], foot)      # a boulder's side
 
 
 def test_land_goes_under_the_paving_and_no_deeper():

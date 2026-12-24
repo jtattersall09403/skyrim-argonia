@@ -18,6 +18,9 @@ static class Dump
         void Phase(string what) { var t = sw.Elapsed.TotalSeconds; Console.WriteLine($"dump: phase {what} {t - lap:F1} s"); lap = t; Survey.Lap(what); }
         var mod = SkyrimMod.CreateFromBinaryOverlay(esp, C.Rel, Survey.NoStrings);
         var world = C.Open(worldEsm);
+        // the plugin's own header says whether it was written on our own plugin too (a spell tome a mage sells)
+        if (mod.ModHeader.MasterReferences.Any(m => string.Equals(m.Master.FileName, Write.OwnPlugin, StringComparison.OrdinalIgnoreCase)))
+            Write.Masters = [.. Write.BaseMasters, Write.OwnPlugin];
         var lo = Write.Masters.Select(m => C.Open(m)).Append(world).Append(mod).ToList();
         var cache = lo.ToImmutableLinkCache();   // typed lookups only: an untyped one would table every record of the world
         var placed = Survey.Placed(lo);

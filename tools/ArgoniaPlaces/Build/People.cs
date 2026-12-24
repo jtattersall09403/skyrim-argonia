@@ -706,9 +706,14 @@ static class People
         return res;
     }
 
-    /// True when a container's items hold a levelled list.
+    /// True when a container's items hold a levelled list, a master's or one copied in with the container (Lvli): the
+    /// masters' cache alone passed a container copied from an asset-only plugin as holding nothing levelled.
     public static bool HoldsLevelled(IReadOnlyList<IContainerEntryGetter>? items) =>
-        items?.Any(i => Cache.TryResolve<ILeveledItemGetter>(i.Item.Item.FormKey, out var li) && Levelled(li, Cache)) == true;
+        items?.Any(i => Lvli(i.Item.Item.FormKey) is { } li && Scales(li)) == true;
+
+    static bool Scales(ILeveledItemGetter li, int depth = 0) =>
+        li.Entries?.Any(e => (e.Data?.Level ?? 1) > 1
+            || depth < 8 && e.Data is { } d && Lvli(d.Reference.FormKey) is { } inner && Scales(inner, depth + 1)) == true;
 
     /// The plugins the write copies from (Write.Ctx.Fc), set by the write: a base copied from a plugin that is no master
     /// names that plugin's levelled lists, which the masters' cache does not hold.

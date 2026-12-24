@@ -619,10 +619,13 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
         head = {**heads.get("*", {}), **heads.get(name, {})}
         sdir = pdir / "spaces" / name
         sdir.mkdir(parents=True, exist_ok=True)
-        (sdir / "space.json").write_text(json.dumps({"copy_of": head["copy_of"], "cut": {"empty": True},
-                                                     "name": head.get("name") or rec["title"], "kit": {"room": rec["shell"]}}, indent=1) + "\n")
+        was = json.loads((sdir / "space.json").read_text()) if (sdir / "space.json").exists() else {}
+        (sdir / "space.json").write_text(json.dumps({"copy_of": head.get("copy_of") or was["copy_of"], "cut": {"empty": True},
+                                                     "name": head.get("name") or rec["title"], **was, "kit": {"room": rec["shell"]}}, indent=1) + "\n")
         fires = kit_fires.rows(rec.get("fires") or [], place_id, name)
-        write_rows(sdir / "refs.jsonl", rows + fires + kit_lights.rows(rec, place_id, name, fires) + kit_plants.rows(rec.get("plants") or [], place_id, name))
+        there = [json.loads(line) for line in (sdir / "refs.jsonl").read_text().splitlines() if line.strip()] if was else []
+        write_rows(sdir / "refs.jsonl", taken_again(there, rows + fires + kit_lights.rows(rec, place_id, name, fires)
+                                                    + kit_plants.rows(rec.get("plants") or [], place_id, name))[0])   # its furnishing stays
         out[name] = {"pieces": len(rows) - n_doors, "doors": n_doors, "fires": len(fires), "lacks": lacks}
     write_rows(ext_f, ext)
     return out

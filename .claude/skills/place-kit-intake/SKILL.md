@@ -451,7 +451,9 @@ seam; a hole. For each, draw the kit's own model from the same stand first: what
 session with its place in kit metres, and what shows only on our side is the intake's or the street cut's. Then take in
 what its hand-over lists by `python -m tools.places.kit_intake changed`. A light kit's hand-over is exported whole and taken by
 `data`, `statics`, `refs`, `planes` and `clear-ways`, in that order: `refs` leaves our own rows, door pairs and the pieces
-a hand of ours moved, and prints those. `rooms` is not run again over a furnished room, for it writes the room whole.
+a hand of ours moved, and prints those. A new hand-over of the rooms is
+exported whole and taken by `rooms ... --draft`, then `clear-ways`: each shell, light and fire is taken again and the
+furnishing stays; whoever furnished is told the rooms where a piece of the kit is new or moved.
 
 The things a player works at are rows of their own, for a kit's forge or oven is only its shape: the anvil, grindstone,
 workbench and tanning rack go at the kit's standing points for the smith and the hunters (`points.json`) and are listed
