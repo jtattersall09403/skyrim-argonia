@@ -25,7 +25,7 @@ words are the `anchor.need` of its row in the quest's record.
 | Kyrenos | `kothringi-ruin-m12-m93` | 15 (13) | 10 |
 | Orestheia | `orestheia` | 15 (13) | 33 |
 | Vorannuhl | `velothi-ruin-23-m73` | 16 (13) | 21 |
-| Karsh-Naal Camp, the longhouse and its cellar at the endings | `tribal-camp-m2-m68` | 19 | 1 |
+| Karsh-Naal Camp, the longhouse and its cellar at the endings; its people's friendly talk and Hesseth's trade in sap and poison after Take and Give | `tribal-camp-m2-m68` | 19 | 1 |
 | Marzai, Korydon, Sarth-Hul Station and Uluo: their trees living or dead at the ending | `marzai` (the parent marker) | 19 | 1 |
 
 ## When a place is made
