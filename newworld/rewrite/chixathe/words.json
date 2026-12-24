@@ -1,0 +1,182 @@
+[
+ {
+  "file": "newworld/story/quests/main/mn16.yaml",
+  "old": "note: round the south foot of the mesa with the white fort and then a huge white skull with smoke coming out of it up on the left",
+  "new": "note: round the south foot of the mesa with the white fort and then a huge white jawbone with smoke standing over it up on the left",
+  "why": "The kiln is a jaw and neck bones and no longer a skull with smoking eyes; the waymark stays."
+ },
+ {
+  "file": "newworld/story/quests/main/mn16.yaml",
+  "old": "a huge white skull with smoke coming out of it up on my left",
+  "new": "a huge white jawbone with smoke standing over it up on my left",
+  "why": "The kiln is a jaw and neck bones and no longer a skull with smoking eyes; the waymark stays."
+ },
+ {
+  "file": "newworld/story/quests/main/mn16.yaml",
+  "old": "Go over the top between the smoking skull and the white walls",
+  "new": "Go over the top between the smoking jawbone and the white walls",
+  "why": "The kiln is a jaw and neck bones and no longer a skull with smoking eyes; the waymark stays."
+ },
+ {
+  "file": "newworld/story/quests/main/mn16.yaml",
+  "old": "Tells: go out by this gate and east round the foot of the mesa, with the white fort and then a huge white skull with smoke coming out of it up on the left",
+  "new": "Tells: go out by this gate and east round the foot of the mesa, with the white fort and then a huge white jawbone with smoke standing over it up on the left",
+  "why": "The kiln is a jaw and neck bones and no longer a skull with smoking eyes; the waymark stays."
+ },
+ {
+  "file": "story/data/quest_lines/mn16.json",
+  "old": "After that there is a huge white skull on the same side, with smoke coming out of its eyes. The lime-burners have their kiln in it.",
+  "new": "After that there is a huge white jawbone on the same side, with smoke standing over it. The lime-burners have their kiln in the throat.",
+  "why": "The kiln is a jaw and neck bones and no longer a skull with smoking eyes; the waymark stays."
+ },
+ {
+  "file": "story/design/quests/briefs/quest.main.mn16/mn16-journal.md",
+  "old": "a huge white skull with smoke coming out of it up on my left",
+  "new": "a huge white jawbone with smoke standing over it up on my left",
+  "why": "The kiln is a jaw and neck bones and no longer a skull with smoking eyes; the waymark stays."
+ },
+ {
+  "file": "story/design/quests/briefs/quest.main.mn16/mn16-leaves-two-tracks.md",
+  "old": "a huge white skull with smoke coming out of it up on the left",
+  "new": "a huge white jawbone with smoke standing over it up on the left",
+  "why": "The kiln is a jaw and neck bones and no longer a skull with smoking eyes; the waymark stays."
+ },
+ {
+  "file": "story/design/quests/briefs/quest.main.mn16/mn16-never-writes-twice.md",
+  "old": "between the smoking skull and the white walls",
+  "new": "between the smoking jawbone and the white walls",
+  "why": "The kiln is a jaw and neck bones and no longer a skull with smoking eyes; the waymark stays."
+ },
+ {
+  "file": "story/design/quests/lines/sisei-xul.md",
+  "old": "and Ayiin's children have seen torches there at night",
+  "new": "and Ayiin's quarrymen have seen torches there at night",
+  "why": "No Argonian child is met in the game."
+ },
+ {
+  "file": "story/design/quests/lines/sisei-xul.md",
+  "old": "Ayiin's children speak of torches",
+  "new": "Ayiin's quarrymen speak of torches",
+  "why": "No Argonian child is met in the game."
+ },
+ {
+  "file": "newworld/sources/magic/magic.json",
+  "old": "take fire salts from the Sarpa roost on the mesa edge",
+  "new": "take fire salts from the robbers' camp at Winged Rock on the mesa edge",
+  "why": "The camp is held by Naga now; the fire salts are the loads that they took."
+ },
+ {
+  "file": "newworld/sources/magic/magic.json",
+  "old": "\"things\": \"Sarpa as built; fire salts placed by the deed; forge as planned\"",
+  "new": "\"things\": \"the Naga of Winged Rock; fire salts placed by the deed; forge as planned\"",
+  "why": "The camp is held by Naga now."
+ },
+ {
+  "file": "newworld/story/talk/tsonac/tsonac.MWCHVDNTBT8TKY5Y8YRMW5Q5DR.tsv",
+  "old": "I'm from the Xanuc Diggings, a quarry upriver",
+  "new": "I'm from Undercut Hill, a quarry upriver",
+  "why": "The new name takes no article."
+ },
+ {
+  "file": "newworld/sources/programmes/tsonac.json",
+  "old": "from the Xanuc diggings and is stacked",
+  "new": "from Undercut Hill and is stacked",
+  "why": "The old name in small letters."
+ },
+ {
+  "file": "newworld/places/tsonac/promises.jsonl",
+  "old": "where the Xanuc crew float cut stone down",
+  "new": "where the crew of Undercut Hill float cut stone down",
+  "why": "The old name in short."
+ },
+ {
+  "file": "newworld/places/tsonac/promises.jsonl",
+  "old": "where every house has a piece of Xanuc hill in it",
+  "new": "where every house has a piece of Undercut Hill in it",
+  "why": "The row quotes the tie."
+ },
+ {
+  "file": "newworld/places/tsonac/promises.jsonl",
+  "old": "Sarpa warband of Hanaxi Roost: The Sarpa warband hunts and raids the Tsonac road.",
+  "new": "Naga robbers of Winged Rock: Naga robbers killed the Sarpa warband of Winged Rock and raid the Tsonac road from its camp. Tsonac has not seen them near and still blames the Sarpa.",
+  "why": "The row quotes the tie; what Tsonac shows does not change."
+ },
+ {
+  "file": "newworld/places/helstrom/promises.jsonl",
+  "old": "The family at Yuvexa sends its eggs the long walk to Helstrom's Hist. The Root-Folk of Helstrom think the supper table shameful and eat well at it when they visit. Owed here: Talk of Yuvexa's table at Helstrom",
+  "new": "The family at Cypress Edge sends its eggs the long walk to Helstrom's Hist, and its kin there think the house stands too near the edge. Owed here: Talk of Cypress Edge at Helstrom",
+  "why": "The row quotes the tie; the supper table is gone."
+ },
+ {
+  "file": "newworld/places/helstrom/promises.jsonl",
+  "old": "Two boys came from Helstrom to Nuxhal to be made useful.",
+  "new": "Two young men came from Helstrom to Leaning Tree to learn the cables.",
+  "why": "The row quotes the tie; no Argonian child is met."
+ },
+ {
+  "file": "newworld/places/helstrom/promises.jsonl",
+  "old": "Owed here: Kin of the boys at Helstrom",
+  "new": "Owed here: Kin of the two at Helstrom",
+  "why": "The row quotes the tie."
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "A Sarpa shaman of Sahlpesh Cave sets soul gems on the knoll below the roost to catch the souls of the dead.",
+  "new": "A shaman of the Sarpa warband that camped at Winged Rock set soul gems on the knoll below Sawbeak Cliff to catch the souls of the dead.",
+  "why": "Birds live in the cliff now, and the warband is dead."
+ },
+ {
+  "file": "docs/design/d5-places.md",
+  "old": "| **Sahlpesh Cave** (Chixathe Mesa) | **The Nest Chimney**: the winged Sarpa nest up a chimney inside the mesa. The cave goes up, not down. | a bone-strewn mouth in the cliff | the chimney: ledges and rope bridges rising to the nest gallery at the top | Sarpa archers and spearmen on the ledges; the war-leader in the nest gallery | the war-leader's bow (a named unique); the stolen Stone-Sleeper eggs | a climb upward inside a cave |",
+  "new": "| **Sawbeak Cliff** (Chixathe Mesa) | **The Rookery**: a cliff full of old river holes where the hackwings of the mesa roost. The way goes up inside it, not down. | the holed white face and the birds on its sills | an open shaft with three turns of ledge, from a pool to a hole of sky; the dry river bed behind the pool | hackwings; a feathered serpent on the top ledge | a greatsword made from a hackwing's beak (a named unique) | a climb upward inside a cliff |",
+  "why": "The row told the old idea."
+ },
+ {
+  "file": "docs/design/d5-places.md",
+  "old": "| **Hanaxi Roost** (Chixathe Mesa) | **The Shelf Above the Gorge**: the Sarpa warband's camp on a shelf, with its sky-shrine on a rock stack across the gorge, reached only by the warband's rope bridge. First sight from the road below: the bodies of a stone caravan's guards hung on the feather-poles against the sky. | the shelf, the tents and the feather-poles; then the rope bridge over the gorge to the sky-shrine on the stack, where the chief makes his stand | none | Sarpa archers on the shelf and on the stack, who shoot across the gorge while the player is on the bridge; the chief at the shrine | the chief's feather-cloak (a named unique) and the shrine's offerings, reached only by the bridge | short and in the open: the gorge and the bridge are the fight's turn |",
+  "new": "| **Winged Rock** (Chixathe Mesa) | **The Dead Warband's Wings**: a rock stack off the mesa's edge that a Sarpa warband hung with the wings of all its dead. Naga robbers have killed the warband and hold its camp. First sight from the road below: two vast wings, and the bodies of a stone caravan's guards on feathered poles. | the shelf, the tents and the poles; then the rope bridge over the gorge to the stack | none | Naga archers and spearmen on the shelf and the stack; their leader at the shrine | the dead chief's feather mantle (a named unique) | short and in the open: the gorge and the bridge are the fight's turn |",
+  "why": "The row told the old holders."
+ },
+ {
+  "file": "docs/design/kits-audit.md",
+  "old": "the Hanaxi roost",
+  "new": "Winged Rock",
+  "why": "The old name in small letters."
+ },
+ {
+  "file": "docs/design/law.md",
+  "old": "Tsonac, the Red Hum, the Ribcage",
+  "new": "Tsonac, Fly Racks, the Ribcage",
+  "why": "The old name in small letters."
+ },
+ {
+  "file": "newworld/sources/roads/builders.jsonl",
+  "old": "\"road_id\": \"133\", \"builder\": \"native\", \"class\": \"trail\", \"from\": \"junction near the Red Hum\"",
+  "new": "\"road_id\": \"133\", \"builder\": \"native\", \"class\": \"trail\", \"from\": \"junction near Fly Racks\"",
+  "why": "The old name in small letters."
+ },
+ {
+  "file": "newworld/sources/roads/builders.jsonl",
+  "old": "\"road_id\": \"134\", \"builder\": \"native\", \"class\": \"trail\", \"from\": \"junction near the Red Hum\"",
+  "new": "\"road_id\": \"134\", \"builder\": \"native\", \"class\": \"trail\", \"from\": \"junction near Fly Racks\"",
+  "why": "The old name in small letters."
+ },
+ {
+  "file": "newworld/sources/roads/builders.jsonl",
+  "old": "\"to\": \"junction near the Red Hum\"",
+  "new": "\"to\": \"junction near Fly Racks\"",
+  "why": "The old name in small letters."
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Yuvexa is two Root-Folk families in a few tents with drying racks, a goat pen and a lookout trunk facing the Vorannuhl ruins.",
+  "new": "Cypress Edge is one house of decks in three trees at the lip of the mesa.",
+  "why": "The place is new."
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Reeka-Veesa is a few tents on platforms, reed drying racks and a trunk lookout facing Sahlpesh Cave, a camp of a few families.",
+  "new": "Sunken Grove is woven houses on one ledge that winds down the wall of a sinkhole.",
+  "why": "The place is new."
+ }
+]
