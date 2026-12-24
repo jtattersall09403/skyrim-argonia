@@ -1054,7 +1054,7 @@
     },
     {
      "aspect": "present",
-     "text": "Ripper eels came into the trap two years ago, so nobody has cut the roots back since. The uncut roots have choked one another and no longer feed the third room. The father wants the trap cleared.",
+     "text": "Ripper eels came into the trap two years ago, so the family has not cut the roots back since. The uncut roots have choked one another and no longer feed the third room. The father wants the trap cleared.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1830,7 +1830,7 @@
     },
     {
      "aspect": "under",
-     "text": "The singers' stair goes down to a landing with two ways on. One leads to warm caverns with a river in them. The other leads to the citadel inside the hill, with its tombs, its guard hall and its hall of keystones.",
+     "text": "The singers' stair goes down to a landing with two passages. One leads to warm caverns with a river in them. The other leads to the citadel inside the hill, with its tombs, its guard hall and its hall of keystones.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2550,7 +2550,7 @@
       "source": "plain English for what is seen there"
      }
     ],
-    "means": "the ribs that people live in",
+    "means": "the ribs, where people live",
     "like": "The Shattered Xanmeer (Online:The Shattered Xanmeer)"
    },
    "under": "small",
