@@ -121,6 +121,34 @@
      "reasoning": "Who lives here and what each of them sees. Heem-Jasa kneels on the tree's west side by day and sleeps in the house. A low rise stands between, its crest about 100 m west of her: a line from her eyes to a standing man at the beast meets the ground (measured on the kit's height file, 24 December), and only the top of the beast's back shows. Paa-shei works at the pot and the creek, further east. Hulzeeth walks the line by night as far as the last figure, 65 m from the sap-takers, more than the 60 m that a place's people stay from an enemy, and the beast lies on its side with its smooth back towards him, so its body stands between his lantern and theirs. None of the wardens goes nearer, because they think that the tree is ashamed of it. The sap-takers face the water and the south, with their backs to the round hole of the neck."
     }
    ]
+  },
+  "owing_chest": {
+   "space": "exterior",
+   "pos": [
+    -77216.0,
+    142447.0,
+    152.0
+   ],
+   "rz": 3.4946,
+   "why": "against the south wall of the house, between the wardens' own store and their table: the three wardens are the only law here, and the house is their post"
+  },
+  "owing": {
+   "work": [
+    -77521.8,
+    142508.3,
+    153.7
+   ],
+   "back": [
+    -78130.0,
+    142046.0,
+    184.8
+   ],
+   "bed": [
+    -77640.0,
+    142600.0,
+    155.0
+   ],
+   "work_at": "beside Paa-shei's pot, where the wardens put a debtor to gutting gar and scraping hides for the rack"
   }
  },
  "factions": [
@@ -163,5 +191,12 @@
  ],
  "ground": {
   "sha": "8f94e7ee5be11964cb7e5bf959900ab3b894a51697960082a89e6af66cc0d581"
- }
+ },
+ "accepted_checks": [
+  {
+   "check": "overlap",
+   "finding": "outpost-m6-m66.LOOK022PLACE stands inside LAY0B408C1367PLACE",
+   "why": "the spot where Heem-Jasa kneels lies on her own kneeling mat, as it is meant to"
+  }
+ ]
 }
