@@ -172,8 +172,7 @@
    "other_owed": "Place the spot in Vorannuhl where the ring came from.",
    "open": null,
    "said": [
-    "place_note:outpost-25-m71/hooks",
-    "place_give:outpost-25-m71/0"
+    "place_note:outpost-25-m71/hooks"
    ]
   },
   {
@@ -220,7 +219,7 @@
    "people": [],
    "tie": "The elders accuse the camp of stealing a chime.",
    "home_owed": "Elders who make the accusation and a missing chime.",
-   "other_owed": "The chime, wrapped in hide in the meat pit, and hunters who say that they do not have it.",
+   "other_owed": "Hunters who say that they never had the chime.",
    "open": null,
    "said": [
     "place_note:tribal-camp-4-m91/hooks"

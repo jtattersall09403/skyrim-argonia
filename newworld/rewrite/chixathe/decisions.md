@@ -33,18 +33,18 @@ Checked before the ideas were settled, and again before the records were finishe
 | Place | Mass | Act | Prize | Under | X of the sentence |
 |---|---|---|---|---|---|
 | Sawbeak Cliff | holed white cliff | climbs a shaft from nest to nest | greatsword that gives health | dry river bed | hackwings that flock on rocks and steal |
-| Hirecan | sinkhole ringed with bright rafts | swims down steps into a dry library | amulet for Restoration | drowned terraces | Agaceph who looted Umpholo's books |
+| Hirecan | sinkhole ringed with bright rafts | goes through water to a dry library | amulet for Restoration | drowned terraces | Agaceph who looted Umpholo's books |
 | Daystone Cut | round pool in cut stone | swims a hole, fights down theatre rows | circlet of magicka | roofed Ayleid theatre | the amphitheatre of Loriasel |
-| Cypress Edge | three wind-flattened crowns at a lip | goes down a trunk and out over the drop | quiet bronze ring | floor of roots over air | the trained-tree house |
+| Cypress Edge | three wind-flattened crowns at a lip | goes down a trunk and out over the drop | lord's bow that drains magicka | floor of roots over air | the trained-tree house |
 | Sunken Grove | treetops level with the grass | walks a ledge down through a wood | glass axe that traps souls | ritual chamber | the Swallowed Grove |
 | Ayiin | pyramid under falling water | walks through a waterfall, pulls bars | collar against magic | waterworks | Xul-Haj's wellspring and gates |
 | Balormaak | towers with doors at the top | crosses planks from door to door | boots for a heavy load | harness hall | the silt strider's saddle |
 | Undercut Hill | wood on stone legs | walks in under a hill to a pillar hall | maul that tires | the first quarry | the tribe that never gave up stone |
-| Jawbone Kiln | jaw and smoking neck bones | walks in between teeth to a belly | pearl necklace for water breathing | galleries along bones | leviathan skeletons |
+| Jawbone Kiln | jaw and smoking neck bones | walks in between teeth to a belly | pearl necklace for water breathing | galleries into a belly | leviathan skeletons |
 | Noota Nara | glass trench and leaning spear | walks up glass into a dragon's print | burning dagger | mould of a head | the village that a dragon burned |
 | Leaning Tree | one long leaning trunk | climbs a trunk as a ramp | ring for blocking | root hollow | flint vine that hauls great loads |
 | Oxayo | tower bristling with points | goes out among the points | cuirass for heavy armour | shared bedroom in rock | the Stone-Nest's masons |
-| Winged Rock | pillar with two wings | crosses a bridge, climbs between wings | mantle for archery | nothing | gear made of the tribe's own dead |
+| Winged Rock | pillar with two wings | crosses a bridge, walks inside a wing | mantle for archery | nothing | gear made of the tribe's own dead |
 | Myroleon | red funnel over five roofs | walks in under a dripping bed | gloves for alchemy | sap cellar | dragon's-tongue |
 | Three Caps | three giant fungi | cuts open a grown-shut door | hood for locks | white halls | fungi that marsh giants keep down |
 | Fly Racks | four racks and a red haze | walks a lane of smoke | salve for going unseen | meat pit | pahnjees and fleshflies |
@@ -76,14 +76,19 @@ nobody in a tree. Cypress is one of the marsh's own trees; the old draft's figs 
 
 ## Decisions and their reasons
 
+- **The first reader failed fourteen of the sixteen ideas**, and each fault with a rule behind it was cured at its cause: pieces that a kit has to make are
+  named; Hirecan's swim is wholly inside; Daystone Cut's theatre has a door on dry stone; Ayiin's gates failed because they were bronze; Cypress Edge
+  lost its beast and its stealth ring, which repeated Leaning Tree and Fly Racks; Undercut Hill and Jawbone Kiln no longer tell Daystone Cut's story
+  of a break-in; Balormaak hangs what the lore names. The Naga-Kur citation at Winged Rock stays, because the region's page rules it.
 - **Which lore line each place has.** The page told both `outpost-25-m71` and `outpost-6-m65` to cite the trained-tree craft
   (`material-culture.md:286`). Two places may not share a line, so Cypress Edge has it and Leaning Tree has the cord of the same craft,
   flint vine (`:44`, `:295`). In the same way Undercut Hill has the Xit-Xaht, and Oxayo the Stone-Nest.
+- **Fly Racks has no chime.** Kothringi chimes belong to three places, and Korydon's elders only accuse the camp. The hunters did not take it.
 - **Fly Racks has racks of whole trunks.** The page lets the four racks stay, and they were of leviathan rib; the ruling for the whole set
   gives leviathan remains to five other places and "no other place". The ruling wins.
 - **Jawbone Kiln has no young beast inside it.** Yalugo has the leviathan's egg, so a beast with unborn young contradicts it. UESP's page has
   leviathans that form pearls in the stomach, and things swallowed whole; the belly is a better end to the dig than the hips.
-- **Three Caps needs no marvel.** The lore has invasive fungi that marsh giants suppress. Growth closes the door, and nobody asks it to.
+- **Three Caps needs no marvel.** The lore has invasive fungi that marsh giants suppress, and house-high fungi elsewhere. Growth closes the door, and nobody asks it to.
 - **Winged Rock.** Tsonac is a kept place and says that the Sarpa of this camp killed three guards in the spring. That stays true. The Naga have
   killed the warband since, and Tsonac does not know. The raiders of MN12 and MN16 are what is left of it.
 - **Welkynd light at Daystone Cut** is a held lamp of the Ayleids and is what the page's own ruling asks for, so it is not counted as a marvel.
@@ -104,33 +109,33 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Prize**: the Sawbeak, a greatsword that a dead hunter made from a hackwing's beak; its cuts give its owner health.
 - **Under**: behind the pool at the shaft's foot the dry river bed goes on, and joins the caves under the mesa (sprawling).
 - **Outline**: a square white cliff head pierced like a flute, ragged with stick nests, bone and stolen cloth hanging from the lowest holes.
-- **Now**: a feathered serpent has come up out of the river bed for the eggs and has the top ledge. The flock has moved to the outer sills and strikes at anything that comes near. In a nest on the third turn is a basket with a clutch of eggs in it, snatched from an egg-carrier of Oxayo.
-- **Delivered by**: Wild Deep kit (rock face, shaft, ledges); held hackwings (`ecology/bindings.json`) and the held feathered serpent; a basket that is picked up; a dead hunter as a still body.
+- **Now**: a feathered serpent has come up the shaft after the eggs and lies on the top ledge, so the flock is out on the sills and swarms at whatever comes near. On the second ledge is the body of a man of Sunken Grove, who climbed up for feathers. In a nest on the third turn is a basket with a clutch of eggs in it, snatched from an egg-carrier of Oxayo.
+- **Delivered by**: Wild Deep kit (rock face, shaft, ledges); held hackwings (`ecology/bindings.json`) and the held feathered serpent; a basket that is picked up; a still body. New pieces: the holed cliff front, stick nests in two sizes, the beak sword (a toothed blade on a held greatsword's record).
 - **Name**: English, given by the quarrymen of the mesa for the birds' beaks: saw, beak, cliff.
 
 ### 2. Hirecan (`hirecan`), D4
 - **Form**: pit or sinkhole, and the drowned stair, one of the six settlements half in the water; met at the rim.
-- **Sentence**: The lore has Agaceph who looted the dead Maran monastery at Umpholo for its books (`story/lore/tribes.md:92`); here, because a book in this country is soon stolen again, they have put the library down a sinkhole, and its best room is dry and has a door that only a swimmer reaches. The one change is where the library stands.
+- **Sentence**: The lore has Agaceph who looted the dead Maran monastery at Umpholo for its books (`story/lore/tribes.md:92`); here, because what is stolen can be stolen back, they have put the library down a sinkhole, and its best rooms are dry and can only be reached under water. The one change is where the library stands.
 - **Made by**: the limestone roof of a cave fell in, and the Agaceph cut rooms and steps back into its soft walls (Stone, reason 4: they cut into rock and raise nothing). Why here: the hole is beside the river that their one-person rafts came up. The crumbled rooms and the fresh-cut ones beside them, and the mission's crates used as doors, show it.
-- **Act**: goes down four terraces of house doors, then swims down two drowned terraces and up inside a dry room full of books.
+- **Act**: goes down four terraces of house doors, then in at the lowest door, down a stair into black water, along a flooded passage and up into a dry room full of books.
 - **Prize**: the amulet of the mission's last priest, which makes Restoration spells cost less, in the deepest room.
-- **Under**: the drowned terraces, a flooded passage of under ten metres and three dry rooms beyond it (small).
+- **Under**: behind the lowest door, a stair into water, a flooded passage of under ten metres and three dry rooms beyond it (small). Out of doors two more old terraces are seen going down in the pool, given up when the water took them.
 - **Outline**: at the river's bend a low rim with a fence of thin bright rafts stood on end, ruby, lemon, green and violet, and two tall white gabled houses at the head of the first stair.
-- **Now**: the last flood brought ripper eels up through the spring at the bottom. The deepest room has not been visited since, and the people want what is in it moved up a terrace.
-- **Water**: a swimmer goes from the lowest dry terrace to the book rooms; the teacher, the bookseller, the beds and everything a stranger needs are on the dry terraces.
-- **Delivered by**: Wild Deep kit (ring wall, steps, fronts); the swim lies beyond a door that stands in shallow water, inside, with a placed sheet of water; held ripper eels; a teacher and a bookseller on dry floors.
+- **Now**: the soft roof of the deepest room has begun to come down. The teacher wants what is in it brought up to the terraces before the rest falls. Ripper eels live in the passage, as they always have, and the people know when to go by them; a stranger does not.
+- **Water**: a swimmer goes from the lowest dry terrace to the book rooms; the teacher, the bookseller, the beds and everything that a stranger needs are on the dry terraces. The door stands above the water and the swim is wholly inside.
+- **Delivered by**: Wild Deep kit (ring wall, steps); a placed sheet of water in one inside cell; held ripper eels; a teacher and a bookseller on dry floors. New pieces: the cut house front in soft rock, the painted one-person raft stood on end, the tall white gabled house.
 - **Name**: on Project Tamriel's map.
 
 ### 3. Daystone Cut (`mine-25-m68`), D2
 - **Form**: flooded pit, met at the rim: a round pool of clear green water in cut stone, with two rings of ledge going down under it.
 - **Sentence**: The lore has the amphitheatre that the Barsaebic Ayleids built at Loriasel on a hilltop (`story/lore/regions/secondary-settlements.md:27`); here, because Ayleids built under the ground as well as on it, there is one inside the hill, roof and all. The one change is where it stands.
-- **Made by**: the Ayleids made the theatre. The Stone-Sleepers of Ayiin, who still cut stone (Stone, reason 1), dug the quarry above it for the same pale bed, struck a spring and lost the pit to the water. Tool marks run down into the pool, and the white dressed blocks at the bottom are not theirs.
-- **Act**: swims through a hole in the drowned north wall and fights down the rows of a buried theatre to its stage.
-- **Prize**: a player's circlet, which adds to magicka, on the stage.
+- **Made by**: the Ayleids made the theatre. The Stone-Sleepers of Ayiin, who still cut stone (Stone, reason 1), dug the quarry above it for the same pale bed, struck a spring and lost the pit to the water. Tool marks run down into the pool, and the white dressed blocks round the hole are not theirs.
+- **Act**: swims through a hole in the drowned north wall, comes up inside at a stone ledge with a white door, and fights down the rows of a buried theatre to its stage.
+- **Prize**: a performer's circlet, which adds to magicka, on the stage.
 - **Under**: the theatre, tier on tier of white seats under a vault, lit blue by welkynd stones (large). A stranger who does not swim loses nothing that he needs.
-- **Outline**: a raised lip of pale rubble with one uncut horn of stone standing on it.
+- **Outline**: a raised lip of pale rubble with a timber crane standing over the water, its rope hanging straight down.
 - **Now**: the cutter's daughter dived for a lost block, found the hole and came back with a shining stone and an old arrow in her arm. The crew sells the chips and will not go in again. The Ayleids' slaves were made to serve after death, as elsewhere in their halls (`story/lore/topics/lost-peoples.md`, Fenlords): some sit in the seats as bones, and some still walk the rows.
-- **Delivered by**: Ayleid white stone and Imperial workings kits; held Ayleid stones that glow; held skeletons, already up and walking; the pool is five metres deep and the hole is swum through, with no door under water, less than ten metres from air to air.
+- **Delivered by**: Ayleid white stone and Imperial workings kits; held Ayleid stones that glow; held skeletons, already up and walking. The pool is five metres deep. The hole leads into a walled pocket whose floor rises out of the water, under ten metres from air to air, and the door on its dry ledge is an ordinary load door into the theatre. New pieces: the quarry crane, still; the theatre's curved seats.
 - **Name**: English, the crew's word for the stones that shine without fire: day, stone, cut.
 
 ### 4. Cypress Edge (`outpost-25-m71`, was Yuvexa), D2
@@ -138,47 +143,47 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Sentence**: The lore of the interior is that its people do not build a house but train one, grafting and bending living limbs over years into walls and floors (`story/lore/topics/material-culture.md:286`); here, because hides rot in the wet low country and dry in the wind of the cliff, the trees that they trained stand on the edge, and the last floor hangs out beyond it. The one change is where the house stands.
 - **Made by**: four generations of one Root-Folk family of hunters. The oldest grafts are at the bottom and have healed over the withies; the newest are still tied. The hides on every deck say why.
 - **Act**: goes down inside the thickest trunk, through the lip of the cliff, and out on to a woven floor of roots with nothing under it.
-- **Prize**: a bronze ring that makes its wearer quieter, given by the grandson who found it at Vorannuhl.
+- **Prize**: a hunting bow made for a lord of Thorn, whose arrows drain magicka, out of the robbed goods.
 - **Under**: the root floor below the lip, a room as wide as a barn, where the old woman's brother hid what he robbed on the Thorn road (small).
 - **Outline**: one broad flat crown on three trunks, with a deck like a tongue standing out over empty air.
-- **Now**: the brother is dead of what nested in his hoard. Giant centipedes have the root floor, and their burrowing is loosening the lashings under the family's own beds.
-- **Delivered by**: canopy kit (trunks, crowns, ring decks) with Root and Sap; held giant centipedes; a trainer and a hunter's shop.
+- **Now**: the brother died in the winter. Three men who robbed with him have come up a rope from the foot of the cliff for their shares, and hold the root floor. The family has pulled the hatch shut over them, and they have begun to cut at it.
+- **Delivered by**: canopy kit (trunks, crowns, ring decks) with Root and Sap; three held robbers in a room below a hatch; a trainer and a hunter's shop. New pieces: the wind-flattened crown, the woven root floor over a drop.
 - **Name**: English, given by carters on the road below for what they see: cypress, edge.
 
 ### 5. Sunken Grove (`outpost-7-m69`, was Reeka-Veesa), D4
-- **Form**: pit or sinkhole, met at the rim: on a bare windy grassland a ring of treetops stands no higher than a man, and it is the top of a wood that grows down in a hole.
-- **Sentence**: The lore has the Swallowed Grove, a jungle in a sinkhole with an old ritual chamber deep within it (`story/lore/topics/loading-facts.md:854`); here, because the open mesa has no tree and no shelter from the wind, a village lives round the walls of one. The one change is its use.
+- **Form**: pit or sinkhole, met at the rim: on a bare windy shoulder of the mesa a ring of treetops stands no higher than a man, and it is the top of a wood that grows down in a hole.
+- **Sentence**: The lore has the Swallowed Grove, a jungle in a sinkhole with an old ritual chamber deep within it (`story/lore/topics/loading-facts.md:854`); here, because the wind on this western shoulder tears down whatever stands up in it, a village lives round the walls of one. The one change is its use.
 - **Made by**: a limestone roof fell in and the wood grew up toward the light. Sedge-Wardens of Jal-Veesa, reed-weavers, hung their woven houses on the ledge that winds down inside it. The torn hoops of their first camp are still on the grass above.
 - **Act**: walks down round the wall on one long ledge, from the crowns of the trees to their roots.
 - **Prize**: an old axe edged with volcanic glass that traps the souls of what it kills, in the ritual chamber.
-- **Under**: the ritual chamber behind the pool, a round stone room older than the Duskfall with a floor that is a carved plan of the mesa (small).
+- **Under**: the ritual chamber behind the pool, a round stone room (small). The Argonians of before the Duskfall cut it to keep their rites at the water, as in the lore's own grove: their square-cut reptile heads look down from its lintel, and the floor is a carved plan of the mesa with a basin at each spring, worn smooth by hands.
 - **Outline**: a low dome of leaves sitting on the grass like a bush as wide as a village green, with smoke coming through it.
-- **Now**: a voriplasm, the lore's crawling green slime that slips back into its pool, has come into the water at the bottom from the chamber behind it. Small clean bones lie along the edge, and the village carries its water from the river. A weaver's grown son went up Sawbeak Cliff for feathers to trade and has not come back; his body is on the second ledge there.
+- **Now**: a voriplasm, the lore's crawling green slime that slips back into its pool, lies in the chamber and comes out to the water's edge. Small clean bones lie along it, and the village carries its water from the river. A weaver's grown son went up Sawbeak Cliff for feathers to trade and has not come back.
 - **Delivered by**: Wild Deep kit (ring wall, ledge ramp), woven-reed kit (houses), trees; held voriplasm, met on dry stone; the ground is 10 metres above the water at the low lip and over twice that on the uphill side.
 - **Name**: English, given by the carters of the mesa for what is seen there, like the lore's Swallowed Grove: sunken, grove.
 
 ### 6. Ayiin (`ayiin`), D3
 - **Form**: xanmeer, met from afar: a black stepped pyramid with water pouring from its top down all four sides.
-- **Sentence**: The lore has a great stone work over a wellspring, its water "directed through hand-carved tunnels, and controlled by a series of water gates" (Xul-Haj, `docs/research/places-of-wonder.md:389`); here, because nobody has mended it since the Duskfall, the gates have failed and the spring comes out at the top. The one change is how much of it still works.
-- **Made by**: the first Argonians built it over the spring to water the mesa. A few Stone-Sleeper families live in the terrace rooms behind the falls because no enemy walks through them, and mend nothing, since the old work is a warning. The dry channels leading away from the foot show what it was for.
+- **Sentence**: The lore has a great stone work over a wellspring, its water "directed through hand-carved tunnels, and controlled by a series of water gates" (Xul-Haj, `docs/research/places-of-wonder.md:389`); here, because the gates were bronze and hardly any metal has been worked since the Duskfall (`story/lore/topics/material-culture.md:53`), they have failed one after another and the spring comes out at the top. The one change is how much of it still works.
+- **Made by**: the first Argonians built it over the spring to water the mesa. A few Stone-Sleeper families live in the terrace rooms behind the falls because no enemy walks through them. They mend the stairs and the houses (Stone, reason 1) and cannot mend bronze. The dry channels leading away from the foot, and green stumps of gate in their slots, show what it was for.
 - **Act**: walks through a falling river to a front door, and below it pulls nine stone bars in the order that their lintels give.
-- **Prize**: the gate-priest's bronze collar, which resists magic.
+- **Prize**: the gate-keeper's bronze collar, which resists magic, in his tomb beside the last gate.
 - **Under**: the waterworks, a dungeon of settling halls, bar chambers and the hall of the gates, with a passage as wide as a street going on under the mesa (sprawling).
 - **Outline**: a stepped pyramid sheeted in white water with a standing cloud of spray and green gardens at its corners.
-- **Now**: a young quarryman pulled a bar out of order, and stone guardians have been awake below since. The families hear them behind their back walls.
-- **Delivered by**: xanmeer-stone and drowned-xanmeer kits; held falling water; the sequence block; held guardians and a skeleton; four homes and one empty house kept for people on the run.
+- **Now**: another gate has gone, and crocodiles have come up through it from the river caves into the halls below the houses. The families hear them behind their back walls.
+- **Delivered by**: xanmeer-stone and drowned-xanmeer kits; held falling water; the sequence block, which opens a door; held crocodiles; four homes and one empty house kept for people on the run.
 - **Name**: on Project Tamriel's map.
 
 ### 7. Balormaak (`balormaak`), D3
 - **Form**: a ruined town, form of its own, met from afar: two rows of tall black houses whose only doors are four storeys up.
 - **Sentence**: The lore has the silt strider, twenty feet tall and more, with "a compartment carved out from the creature's shell" for riders (UESP Lore:Silt Strider; `docs/research/places-of-wonder.md:343`); here, because the Velothi who came south rode them into a land whose ground they feared, a whole town was built at the height of the saddle. The one change is what was built for it.
-- **Made by**: Cantemiric Velothi, dead of the Knahaten Flu since 2E 560. The mounting block in the street, the landing lips under the doors and the saddles in the hall below explain each other.
+- **Made by**: Cantemiric Velothi, dead of the Knahaten Flu since 2E 560. The mounting block in the street, the landing lips under the doors and the cut shells and drivers' hooks in the hall below explain each other.
 - **Act**: climbs the mounting block and goes from door to door over planks, high above the street.
 - **Prize**: a strider-driver's boots, which let the wearer carry more, inside the highest door.
-- **Under**: one harness hall beneath all the houses, with the striders' saddles and closed cabins hanging in rows, and the captain's crypt at its end (large).
+- **Under**: one harness hall beneath all the houses, where the riding-compartments cut from dead striders' shells hang on chains in rows, with the drivers' hooks beside each, and the captain's crypt at its end (large).
 - **Outline**: two straight rows of narrow black towers with flat stone lips near their tops, and a stepped block between them.
 - **Now**: House Cardruhn's hired men are in the captain's tower, come and go by night, and draw their plank in after them.
-- **Delivered by**: Velothi stone kit; still planks; skeletons, skeevers and men held already.
+- **Delivered by**: Velothi stone kit; still planks; skeletons, skeevers and men held already. New pieces, ours: the tall house with a high door and a lip, the mounting block, the hanging shell compartment with its benches.
 - **Name**: on Project Tamriel's map.
 
 ### 8. Undercut Hill (`mine-16-m69`, was Xanuc Diggings), D4
@@ -187,21 +192,21 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Made by**: the quarrymen of Oxayo, a people that never stopped building in stone (Stone, reason 1), over three hundred years. Wedge marks, ox track and waiting blocks show it. The best stone left in the hill is in the legs.
 - **Act**: walks in under a hill, between its legs, and down into a dark hall of pillars to fight what has webbed it.
 - **Prize**: the crew's own maul, whose blows take an enemy's stamina.
-- **Under**: the first quarry, which the same people cut before they learned to leave the roof open: a hall as wide as the hill, its pillars dressed as tree trunks, and a gallery beyond that joins the caves under the mesa (sprawling).
+- **Under**: the first quarry, which the same people cut before they opened the hill to the air: a hall as wide as the hill, its pillars dressed as tree trunks, where they still store their timber. Its back gallery runs into the caves under the mesa (sprawling).
 - **Outline**: a flat slab of forest on rough stone legs, with daylight between them.
-- **Now**: the crew broke through into the old hall last week. Giant spiders have it. The youngest hand went in and hangs in the web, alive, and the others have put down their tools.
-- **Delivered by**: Imperial workings kit and the xanmeer-stone quarry set; held giant spiders; a man in a web, freed by an activator.
+- **Now**: giant spiders have come up the back gallery and webbed the old hall. The youngest hand went down for props and hangs in the web, alive. The others will not work with the floor under them full of spiders.
+- **Delivered by**: Imperial workings kit and the xanmeer-stone quarry set; held giant spiders; a man in a web, freed by an activator. New pieces: the hill's lid with its underside, the uncut leg in four thicknesses, the pillar dressed as a trunk.
 - **Name**: English, the crew's own word for what they did to it: undercut, hill.
 
 ### 9. Jawbone Kiln (`mine-20-m70`, was Skull Kiln), D4
 - **Form**: bone, met from afar: a white jaw as long as a barge lies open on the lake shore with carts between its teeth, and smoke comes up through a row of neck bones behind it.
 - **Sentence**: The lore has swamp leviathans whose skeletons are found lying in the marsh (`story/lore/topics/fauna-hazards.md:15`); here, because one died in a chalk bank and the lime set round it, its throat is a ready flue, and lime-burners have their fire in it. The one change is its use.
 - **Made by**: the beast died; Noota Nara's lime-burners dug it out and lit it, since their clay needs lime. The bones stand in the walls of every gallery.
-- **Act**: walks in between the teeth, down the neck and along the spine to the belly.
+- **Act**: walks in between the teeth, down the neck and past the shoulder to the belly.
 - **Prize**: a necklace set with a chip of the beast's belly-pearl, which gives water breathing. The lore has leviathans that form pearls in the stomach (UESP Lore:Swamp Leviathan).
-- **Under**: galleries dug along the bones, neck, shoulder, ribs, and a bricked Legion store off the first (large).
+- **Under**: galleries dug along the neck, past the shoulder and into the belly, and a bricked Legion store off the first (large).
 - **Outline**: a long low jaw with tusks, lying on white ground, and four blunt neck bones behind it with smoke standing over them.
-- **Now**: the diggers broke through the last ribs into the belly and found the skeleton of a man whom the beast had swallowed. No lime is burnt from that end until somebody carries him out to be buried, and skeevers from the Legion store have got in among the bones.
+- **Now**: the diggers have come through into the belly and found the skeleton of a man whom the beast had swallowed. They burn lime from the other end and leave him alone until somebody carries him out to be buried. Skeevers from the Legion store have got in among the bones.
 - **Delivered by**: Imperial workings kit with a new bone set; held smoke and fire; held skeevers; a still skeleton.
 - **Name**: English, for what stands there: jawbone, kiln.
 
@@ -215,7 +220,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Outline**: one leaning spear, its shaft a whole tree, over a double row of low domed roofs that get smaller toward the water, inside a fence of burned spears.
 - **Now**: the smithy fire was lit from the dragon's and has never been let go out. It is an ordinary fire. The smiths want fire salts for one more blade; robbers on the mesa's edge took the last loads.
 - **Kept for the main quest**: the boat landing with the raft-master and the way to Inoja; the fence of burned spears and the gate, with the single burned post just inside it and the hunter Leaves-Two-Tracks beside it; the road up to Fort Chalkmoth; the Hist with its sap pool and a tree-minder who knows the garrison.
-- **Delivered by**: red-clay-mound kit with a new glass trench; the held Hist model with a charred side; forge, dagger and boat stop as held.
+- **Delivered by**: red-clay-mound kit; the held Hist model with a charred side; forge, dagger and boat stop as held. New pieces: the melted glass trench, the great leaning spear, the fence of burned spears, the glass hollow with the print of a dragon's jaws.
 - **Name**: in the lore and on the map.
 
 ### 11. Leaning Tree (`outpost-6-m65`, was Nuxhal), D2
@@ -232,49 +237,49 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 
 ### 12. Oxayo (`oxayo`), D3
 - **Form**: a tower, form of its own, met from afar: one round stone tower of stacked houses with hundreds of pointed stones sticking out of it, and a long stone horn at its top.
-- **Sentence**: The lore has Argonians "renowned for their stonework" who live within stone and maintain it (the Stone-Nest, UESP Lore:Stone-Nest; `docs/design/places-of-wonder.md`, Stone); here, because hackwings from the cliff strike at whoever stands still, the long stones that tie the wall together are left sticking out and filed to points, so that nothing can land. The one change is the shape of the tie-stones.
+- **Sentence**: The lore has Argonians "renowned for their stonework" who live within stone and maintain it (the Stone-Nest, UESP Lore:Stone-Nest; `docs/design/places-of-wonder.md`, Stone); here, because hackwings travel in flocks, swarm and snatch what people carry (UESP Lore:Hackwing; `story/lore/topics/loading-facts.md:347`), the long stones that tie the wall together are left sticking out and filed to points, so that nothing can land. The one change is the shape of the tie-stones.
 - **Made by**: Stone-Sleeper masons (Stone, reason 1) with rock from Undercut Hill. The scratches of claws on the lower points and the dried hackwing on a high one tell why.
 - **Act**: goes out by the lookout on to the ledge among the points to cut down what has caught there.
 - **Prize**: a cuirass from the oldest mason that strengthens its wearer in heavy armour, for the egg basket brought home.
 - **Under**: one round bedroom cut in the river rock, with a niche for each sleeper (small).
-- **Outline**: a squat round-shouldered tower bristling like a teasel, with one horn of stone.
+- **Outline**: a squat round-shouldered stone drum, its sides toothed with short stone points in rings, with one long horn of stone leaning out from the top.
 - **Now**: a clutch of eggs was on its way to Tsonac's Hist when a hackwing took the basket off the carrier's back. It is in a nest at Sawbeak Cliff. The family will give what it has to get it home.
 - **Delivered by**: xanmeer-stone quarry set; held hackwings on the river path; a held basket; a shop and a grindstone.
 - **Name**: on Project Tamriel's map.
 
 ### 13. Winged Rock (`tribal-camp-12-m71`, was Hanaxi Roost), D5
 - **Form**: a rock stack, form of its own, met from afar: a red pillar standing off the mesa's edge with two vast ragged feathered wings spread from its sides.
-- **Sentence**: The lore has a people who make their gear out of the bodies of their own dead, and think it an honour to the dead (the Naga-Kur, `story/lore/topics/material-culture.md:75`); here, because the Sarpa's dead leave wings (`story/lore/regions/middle-argonia.md:33`), a warband sewed them all into one pair. The one change is what is made.
+- **Sentence**: The lore has Argonians who honour their dead by making things of their bodies, scales, hide and bone (the Naga-Kur, `story/lore/topics/material-culture.md:75`); here, because this warband's dead left wings, what they made is one pair of wings for a rock. The one change is what is made.
 - **Made by**: the Sarpa warband that camped here, over many lifetimes. The stitches are old at the shoulder and new at the tips. No Sarpa is met.
-- **Act**: crosses a rope bridge under arrows and climbs the stack between the wings to the shrine at its top.
+- **Act**: crosses a rope bridge under arrows and walks out along the timber frame inside a wing, with feathers on both sides, to the shrine on its shoulder.
 - **Prize**: the dead chief's mantle of shoulder feathers, which strengthens archery.
 - **Under**: nothing. A gorge.
 - **Outline**: a thin red pillar with two enormous wings half raised.
-- **Now**: tribeless Naga robbers hold it. They killed the warband in the rains and work the Tsonac road from its camp, and Tsonac still blames the Sarpa. The newest wings on the rock are not sewn. They are nailed.
-- **Delivered by**: Wild Deep kit (stack), new wing pieces on a frame, still bridge; held Naga; three dead caravan guards on poles as still bodies.
+- **Now**: tribeless Naga robbers hold it. They killed the warband in the spring and work the Tsonac road from its camp, and Tsonac still blames the Sarpa. The newest wings at the tips are fixed on with nails, and they are the warband's own.
+- **Delivered by**: Wild Deep kit (stack), still bridge; held Naga; three dead caravan guards on poles as still bodies. New pieces: the great wing on its timber frame, left and right, with a walk inside it.
 - **Name**: English, given by Tsonac's carters for what they see from the road: winged, rock.
 
 ### 14. Myroleon (`myroleon`), D2
 - **Form**: a hanging bed, form of its own, met from afar: a red funnel as wide as a village green, held up above five round houses.
-- **Sentence**: The lore has dragon's-tongue, lethal to the touch, with fire-red fronds round a golden flower, which Argonians harvest for its sap (`story/lore/topics/loading-facts.md:124` and `:574`) and which is commonest round this swamp (`:573`); here, because the floods rot it in the ground, healers grow it overhead in copper gutters. The one change is where it stands.
-- **Made by**: the Chime-Keeper healers, who took over a dead Kothringi village and hung their gutters from roof to roof. The flood line on the house walls is as high as a man's chest, and the lowest gutter is above it.
+- **Sentence**: The lore has dragon's-tongue, lethal to the touch, with fire-red fronds round a golden flower, which Argonians harvest for its sap (`story/lore/topics/loading-facts.md:124` and `:574`); here, because the rivers rise several feet each season (`:25`) and would carry the beds away, healers grow it overhead in copper gutters. The one change is where it stands.
+- **Made by**: the Chime-Keeper healers, who took over a dead Kothringi village and beat its old copper into gutters from roof to roof. The flood line on the house walls is as high as a man's chest, and the lowest gutter is above it.
 - **Act**: walks in under the dripping plants by the one covered way, to the table where every gutter ends.
 - **Prize**: gatherer's gloves that strengthen alchemy, from the healers.
 - **Under**: a round fieldstone cellar with the sap jars, the Kothringi healers' own cairn-shelves along one wall (small).
 - **Outline**: a wide shallow funnel of red and gold on thin poles over five little domed roofs, its point hanging down in the middle.
-- **Now**: a man of Blackrose asked to buy the sap for a killing and was refused. He cut his own by night with bare hands and got as far as his boat. The healers do not know who sent him.
-- **Delivered by**: Kothringi stone and the Chime-Keepers' set; many plants of the held kind at their real size; the held spriggan on an outer hummock; a still body in a moored boat.
+- **Now**: a Dunmer of Blackrose asked to buy the sap for a killing and was refused. He cut his own by night with bare hands and got as far as his boat. The healers do not know who sent him.
+- **Delivered by**: Kothringi stone and the Chime-Keepers' set; many plants of the held kind at their real size; a still body in a moored boat; held crocodiles in the channels. New pieces: the planted gutter in straight and curved lengths, the spout and table at the middle.
 - **Name**: on Project Tamriel's map.
 
 ### 15. Three Caps (`outpost-2-m96`, was Orji-Hael), D3
-- **Form**: fungus, met from afar: three pale stems as tall as watch-towers under dark caps, with lit windows and a stair of shelf fungus.
-- **Sentence**: The lore has fungi that overrun the marsh where marsh giants do not knock them down (`story/lore/topics/fauna-hazards.md:17`; UESP Lore:Marsh Giant); here, because no giant has crossed the deep water to this island, three have grown for longer than anybody can say, and people live in the stems. The one change is their size.
-- **Made by**: growth. On the shore across the water the same fungus lies broken in rounds. Root-Folk boatmen cut rooms in the soft stems and must keep cutting, because the walls grow back.
+- **Form**: fungus, met from afar: three pale stems as tall as watch-towers under dark caps, with small square windows cut in them and a stair of shelf fungus.
+- **Sentence**: The lore has fungi that spread through the marsh wherever marsh giants do not knock them down (`story/lore/topics/fauna-hazards.md:17`; UESP Lore:Marsh Giant), and records fungi that grow for a thousand years to the size of towers (UESP Lore:Telvanni, `docs/research/places-of-wonder.md:331`); here, because no giant has crossed the deep water to this island, three have been left to grow. The one change is how long they have stood.
+- **Made by**: growth. On the shore across the water the same fungus lies broken in rounds. Root-Folk boatmen cut square rooms in the soft stems with saws and must keep cutting, because the walls grow back. No wizard shaped them.
 - **Act**: cuts through a doorway that has grown shut, and goes down into the white halls behind it.
-- **Prize**: a hood of tanned gill that helps its wearer pick locks, in the shut room.
-- **Under**: white halls in the root of the fungus, soft-floored and hung with gills, once lodgings (large).
+- **Prize**: a hood made of cured fungus skin that helps its wearer pick locks, in the shut room.
+- **Under**: white halls in the foot of the fungus, once lodgings, hung with gills and lit by the beds of glowing caps that the boatmen planted for their lamps (large).
 - **Outline**: three pale stems of different heights, each under a dark cap many times its width.
-- **Now**: a Dunmer herb-buyer took the cheapest room, the lowest, drank a sleeping draught and slept too long. The doorway had closed over before the boatmen missed him. He is still in the bed, dead, with white threads grown over him.
+- **Now**: a Dunmer trader died of swamp fever in the lowest room at the start of the winter. The boatmen left the door shut for fear of the fever, and the wall has grown over it. His brother has written to ask for his things.
 - **Delivered by**: spore-tree kit; a locked door whose key is a pruning-saw; held shroom beetles in the halls; a still body.
 - **Name**: English, given by crews on the water for what they steer by: three, caps.
 
@@ -284,8 +289,8 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Made by**: Tumnatu hunters, who were driven from four camps before they found that a cloud of flies is a wall. Clean bones lie all round in the shallow water.
 - **Act**: walks in under smoke between two racks, along a lane one person wide.
 - **Prize**: fly-grease, a black salve that makes its wearer far harder to notice, from the herb-wife.
-- **Under**: a cold pit where the meat hangs until it is bad enough, with a stolen Kothringi chime wrapped in hide at the back (small).
+- **Under**: a cold pit where the meat hangs until it is bad enough, with the dried weed stored round its walls (small).
 - **Outline**: four tall frames of whole trunks leaning in over a huddle of low huts, ragged with hanging things.
-- **Now**: the marshweed for the smoke-pots grows in the beds behind the camp, where bog blights have come up out of an old burying ground whose stakes have rotted. The racks hide the camp from them and the flies stop them, but the weed cannot be cut. When the last pots go out nobody can leave.
-- **Delivered by**: stilt kit's tribal set; the red haze as a still effect with a hurt in it; held bog blights; a sneaking potion for the salve.
+- **Now**: the marshweed for the smoke-pots grows in the beds behind the camp, and giant spiders have moved in there. When the last pots go out nobody can leave.
+- **Delivered by**: stilt kit's tribal set; the red haze as a still effect with a hurt in it; held spiders; a sneaking potion for the salve. New piece: the leaning rack of whole trunks.
 - **Name**: English, for what stands there: fly, racks.
