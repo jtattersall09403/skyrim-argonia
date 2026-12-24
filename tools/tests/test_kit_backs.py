@@ -71,3 +71,17 @@ def test_the_check_reads_the_model_the_kit_gave_never_our_cut_of_it(monkeypatch)
     monkeypatch.setattr(B.K, "shapes", lambda f: {"wall.dds": (0, P, None, I)})
     monkeypatch.setattr(B.K, "once", lambda f: 1 / 0)
     assert len(B.city([], [{"id": "x", "rot": [0, 0, 0], "pos": [0, 0, 0]}])[0]) == 1
+
+
+def test_a_street_door_behind_its_own_wall_is_listed():
+    """Thorn's eight timber, reed and stone houses: a doorway standing on the wall's foot was filled in (2026-12-24)."""
+    leaf = np.array([[[-.6, .3, 0], [.6, .3, 0], [.6, .3, 2.2]], [[-.6, .3, 0], [.6, .3, 2.2], [-.6, .3, 2.2]]])
+    house = np.array([[[-3., 0, 0], [3, 0, 0], [3, 0, 4]], [[-3., 0, 0], [3, 0, 4], [-3, 0, 4]]])
+    names = [("Leaf", "wood", "d", False), ("House", "reed", "h", False)]
+    for yaw in (0., 1.1):
+        turn = B.K.turn(0, 0, yaw)
+        T, own = np.concatenate([leaf, house]) @ turn.T + 5, np.array([0, 0, 1, 1])
+        got = B.shut(T, own, names, {"d": turn})
+        assert len(got) == 1 and "House reed" in got[0]
+        T[2:] += turn @ [0, 2., 0]                             # the wall stands behind the leaf
+        assert B.shut(T, own, names, {"d": turn}) == []

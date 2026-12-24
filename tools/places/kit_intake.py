@@ -23,6 +23,7 @@ import math
 import os
 import re
 import shutil
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -896,6 +897,15 @@ def ensure_bundle(bundle_id: str, root: Path) -> bool:
 
 @__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("kit_intake")
 def main(argv: list[str] | None = None) -> int:
+    from tools.places.heavy_lock import heavy_lock
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] in (["planes"], ["clear-ways"]):         # the whole place's meshes in memory
+        with heavy_lock(f"places kit_intake {argv[0]} {argv[-1]}", world="none"):
+            return _main(argv)
+    return _main(argv)
+
+
+def _main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="kit_intake")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("statics", "data", "sections"):

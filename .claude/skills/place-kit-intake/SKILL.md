@@ -381,6 +381,8 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    them its back, which the game does not draw, so a wall, a road's side or a roof turned about is a hole there. A
    listed model is refused: it goes back to the kit's session with its spot (its own check is
    `lite.faces.backs(triangles, eyes)`, and its previews draw one side), and only its model is taken again.
+   The same run looks at each street door's leaf from the step before it and lists a door that stands behind its own
+   wall (`lite.leaves.hidden` is the kit's check, before it exports): the house is refused the same way.
 2. `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the glow Skyrim gives
    a lit window and sets Solitude's street light, brighter by night, at the glass of as many lanterns as can have one
    8.4 m or more from the next. The glass is the kit's texture for it (`--glass`, Gideon's `amber`). It fails on a
@@ -415,6 +417,9 @@ seconds, `python -m tools.kits.economy.blocks <place> --write`, run and landed a
 A light kit places its own street lights, one row each in `fires.json`: `kit_fires` lays them and gives them the night,
 so `kit_lights --outside --write` is not run for it. Its windows still take their night glow
 (`kit_lights <place> --windows --window <the kit's glass> --write`).
+
+4. A round basin the kit built (a well, a cistern, a court's pool) and left dry is filled with `ArgoniaBasinWater`
+   (`own_bases.BASIN`), one ref at the basin's middle and its water's height, its scale the basin's radius over 512.
 
 ## 6. Records to what is built
 

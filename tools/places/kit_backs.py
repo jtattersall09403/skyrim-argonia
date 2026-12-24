@@ -10,12 +10,14 @@ stands in the scene, so a wall's buried back is not met through a hill. Eyes und
 a house are left out. A model fails where a stretch of over LEAST square metres shows its
 back to OFTEN glances or more. With --rooms it looks at the
 places' rooms instead, one at a time, from every half metre of floor with headroom: the shell and each piece of furniture a
-kit made, whoever placed it; there OWN square metres of back are enough. Exits 1 while a model fails."""
+kit made, whoever placed it; there OWN square metres of back are enough. The outdoor run also lists each street door whose leaf
+nobody sees from the step before it, with what stands in the way (`shut`). Exits 1 while a model or a door fails."""
 from __future__ import annotations
 
 import argparse
 import json
-from collections import defaultdict
+import math
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -173,6 +175,42 @@ def charge(T, own, names, behind, met, least: float) -> tuple[dict, int]:
     return {k: v for k, v in by.items() if v[0] > least and v[2] >= OFTEN}, int(behind.sum())
 
 
+def leaves_of(place: str) -> list[dict]:
+    """The kit's own street door leaves of a place that open on a room."""
+    f = L.ROOT / "newworld" / "places" / place / "spaces" / "exterior" / "refs.jsonl"
+    rows = (json.loads(x) for x in f.read_text().splitlines() if x.strip())
+    got = [r for r in rows if r.get("kit") and not r.get("removed") and (r.get("door") or {}).get("to_space", "exterior") != "exterior"]
+    # of a pair, the leaf that hangs turned about looks into the house: its partner is looked at
+    return [r for r in got if not any(q["id"] < r["id"] and q["door"]["to_space"] == r["door"]["to_space"] and math.dist(q["pos"], r["pos"]) < 200
+                                      and math.cos(q["rot"][2] - r["rot"][2]) < 0 for q in got)]
+
+
+def shut(T: np.ndarray, own: np.ndarray, names: list, doors: dict[str, np.ndarray], step: float = .9) -> list[str]:
+    """The street doors behind a wall: fewer than half of nine sight lines from `step` metres before the leaf (its -y side)
+    reach it. `doors` is {row id: the turn of its leaf}. A post or a pot further out than that is walked round (`clear_ways`)."""
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+    ids, out, lo_, hi_ = np.array([n[2] for n in names]), [], T.min(1), T.max(1)
+    for who, turn in doors.items():
+        mine = ids[own] == who
+        if not mine.any():
+            continue
+        P = T[mine].reshape(-1, 3)
+        q = (P - P.mean(0)) @ turn
+        lo, hi, front = q.min(0), q.max(0), -turn[:, 1]
+        near = np.flatnonzero((lo_ < P.mean(0) + 8).all(1) & (hi_ > P.mean(0) - 8).all(1))
+        s = EmbreeScene()
+        TriangleMesh(s, np.ascontiguousarray(T[near] - P.mean(0), "f4"))
+        O = np.array([turn @ [lo[0] + u * (hi[0] - lo[0]), lo[1] - step, lo[2] + v * (hi[2] - lo[2])]
+                      for u in (.25, .5, .75) for v in (.35, .6, .85)])
+        h = s.run(O.astype("f4"), np.tile(-front, (9, 1)).astype("f4"))
+        met = [names[own[near[i]]] if i >= 0 else ("nothing", "", "", False) for i in h]
+        if sum(m[2] == who for m in met) < 5:
+            way = Counter(f"{m[0]} {m[1]}".strip() for m in met if m[2] != who).most_common(1)[0][0]
+            out.append(f"{who} at {(P.mean(0) * UNITS).round().astype(int).tolist()}: {way} stands before it")
+    return out
+
+
 def tell(bad: dict, head: str) -> None:
     print(f"{head}; {len(bad)} models")
     for (m, t), v in sorted(bad.items(), key=lambda kv: -kv[1][2])[:40]:
@@ -212,7 +250,10 @@ def main(argv: list[str] | None = None) -> int:
     behind, met = (x[:len(T)] for x in backs(np.concatenate([T, land(at, lo, hi)]), E))
     bad, n = charge(T, own, names, behind, met, LEAST)
     tell(bad, f"{met.sum():,} glances met a face, {n:,} its back ({100 * n / max(met.sum(), 1):.2f} in 100)")
-    return bool(bad)
+    leaves = [r for p in places for r in leaves_of(p)]
+    closed = shut(*city([], [r for p in places for r in K.rows_of(p)] + leaves), {r["id"]: K.turn(*r["rot"]) for r in leaves}) if leaves else []
+    print(f"{len(leaves)} street doors, {len(closed)} behind a wall", *closed, sep="\n  ")
+    return bool(bad or closed)
 
 
 if __name__ == "__main__":
