@@ -49206,5 +49206,309 @@
   "sig": "STAT",
   "kit": "ARGTsoInNet1401102",
   "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F1445": {
+  "edid": "ArgoniaKitTsonac_ARGYsaJettyEnd",
+  "model": "Argonia/Tsonac/ARGYsaJettyEnd.nif",
+  "bounds": [
+   [
+    0,
+    -219,
+    -378
+   ],
+   [
+    565,
+    219,
+    188
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaJettyEnd",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F1446": {
+  "edid": "ArgoniaKitTsonac_ARGYsaJettyHoist",
+  "model": "Argonia/Tsonac/ARGYsaJettyHoist.nif",
+  "bounds": [
+   [
+    0,
+    -219,
+    -378
+   ],
+   [
+    700,
+    298,
+    652
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaJettyHoist",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F1447": {
+  "edid": "ArgoniaKitTsonac_ARGYsaJettyRoot",
+  "model": "Argonia/Tsonac/ARGYsaJettyRoot.nif",
+  "bounds": [
+   [
+    0,
+    -219,
+    -378
+   ],
+   [
+    700,
+    219,
+    145
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaJettyRoot",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F1448": {
+  "edid": "ArgoniaKitTsonac_ARGYsaJettySteps",
+  "model": "Argonia/Tsonac/ARGYsaJettySteps.nif",
+  "bounds": [
+   [
+    0,
+    -277,
+    -378
+   ],
+   [
+    700,
+    219,
+    145
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaJettySteps",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F1449": {
+  "edid": "ArgoniaKitTsonac_ARGYsaKiln",
+  "model": "Argonia/Tsonac/ARGYsaKiln.nif",
+  "bounds": [
+   [
+    -193,
+    -255,
+    -35
+   ],
+   [
+    193,
+    193,
+    411
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaKiln",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F144A": {
+  "edid": "ArgoniaKitTsonac_ARGYsaLime",
+  "model": "Argonia/Tsonac/ARGYsaLime.nif",
+  "bounds": [
+   [
+    -57,
+    -20,
+    0
+   ],
+   [
+    63,
+    59,
+    42
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaLime",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F144B": {
+  "edid": "ArgoniaKitTsonac_ARGYsaLintel",
+  "model": "Argonia/Tsonac/ARGYsaLintel.nif",
+  "bounds": [
+   [
+    -119,
+    -56,
+    0
+   ],
+   [
+    153,
+    56,
+    75
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaLintel",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F144C": {
+  "edid": "ArgoniaKitTsonac_ARGYsaPileGreat",
+  "model": "Argonia/Tsonac/ARGYsaPileGreat.nif",
+  "bounds": [
+   [
+    -260,
+    -253,
+    -25
+   ],
+   [
+    260,
+    260,
+    682
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaPileGreat",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F144D": {
+  "edid": "ArgoniaKitTsonac_ARGYsaPileLow",
+  "model": "Argonia/Tsonac/ARGYsaPileLow.nif",
+  "bounds": [
+   [
+    -259,
+    -261,
+    -25
+   ],
+   [
+    260,
+    260,
+    334
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaPileLow",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F144E": {
+  "edid": "ArgoniaKitTsonac_ARGYsaPileMiddle",
+  "model": "Argonia/Tsonac/ARGYsaPileMiddle.nif",
+  "bounds": [
+   [
+    -259,
+    -260,
+    -25
+   ],
+   [
+    259,
+    261,
+    479
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaPileMiddle",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F144F": {
+  "edid": "ArgoniaKitTsonac_ARGYsaPileSmall",
+  "model": "Argonia/Tsonac/ARGYsaPileSmall.nif",
+  "bounds": [
+   [
+    -252,
+    -256,
+    -25
+   ],
+   [
+    259,
+    259,
+    569
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaPileSmall",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F1450": {
+  "edid": "ArgoniaKitTsonac_ARGYsaPileTall",
+  "model": "Argonia/Tsonac/ARGYsaPileTall.nif",
+  "bounds": [
+   [
+    -259,
+    -260,
+    -25
+   ],
+   [
+    261,
+    261,
+    837
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaPileTall",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F1451": {
+  "edid": "ArgoniaKitTsonac_ARGYsaPileTally",
+  "model": "Argonia/Tsonac/ARGYsaPileTally.nif",
+  "bounds": [
+   [
+    -256,
+    -327,
+    -25
+   ],
+   [
+    327,
+    258,
+    406
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaPileTally",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F1452": {
+  "edid": "ArgoniaKitTsonac_ARGYsaPlatform",
+  "model": "Argonia/Tsonac/ARGYsaPlatform.nif",
+  "bounds": [
+   [
+    -235,
+    -254,
+    -53
+   ],
+   [
+    235,
+    217,
+    30
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaPlatform",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F1453": {
+  "edid": "ArgoniaKitTsonac_ARGYsaShed",
+  "model": "Argonia/Tsonac/ARGYsaShed.nif",
+  "bounds": [
+   [
+    -236,
+    -196,
+    -28
+   ],
+   [
+    236,
+    197,
+    313
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaShed",
+  "namespace": "tsonac"
+ },
+ "ArgoniaOwn.esp:0F1454": {
+  "edid": "ArgoniaKitTsonac_ARGYsaTimbers",
+  "model": "Argonia/Tsonac/ARGYsaTimbers.nif",
+  "bounds": [
+   [
+    -256,
+    -138,
+    1
+   ],
+   [
+    252,
+    133,
+    147
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGYsaTimbers",
+  "namespace": "tsonac"
  }
 }

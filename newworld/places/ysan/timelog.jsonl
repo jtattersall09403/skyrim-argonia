@@ -1,0 +1,5 @@
+{"t": "pass", "at": 1798105871.29, "edge": "start", "what": "Ysan from record to 90 per cent, custom from kits", "id": "p1798105871", "tree": "/home/ubuntu/argonia-wt/ysan", "branch": "ysan"}
+{"t": "phase", "at": 1798105871.7, "name": "site", "note": "", "pass": "p1798105871"}
+{"t": "cmd", "place": "ysan", "verb": "extract", "sub": "", "kind": "other", "start": 1798105872.23, "end": 1798106647.38, "secs": 775.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798105871", "args": "--ground ysan --radius-m 260", "counts": {}}
+{"t": "cmd", "place": "ysan", "verb": "look", "sub": "overview", "kind": "looking", "start": 1798107493.42, "end": 1798107586.65, "secs": 93.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798105871", "args": "ysan overview", "counts": {}}
+{"t": "cmd", "place": "ysan", "verb": "look", "sub": "overview", "kind": "looking", "start": 1798107595.19, "end": 1798107649.33, "secs": 54.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798105871", "args": "ysan overview", "counts": {}}
