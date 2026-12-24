@@ -5,7 +5,7 @@ Citations are files under `story/lore/`, opened and quoted.
 
 ## The rules that bind this work
 
-Checked again before the finish; the last section says how each came out.
+Checked again on the finished records, by the readings in [review.md](review.md).
 
 1. "wonder and discovery. Ground everything in lore"; "Mainly (but not exclusively) I am interested in these places being
    *physically* places of wonder"; "so it's not just random AI made up rubbish" (owner).
