@@ -340,6 +340,25 @@ def tucks(a: dict, b: dict) -> bool:
     return int((over & (P[:, 2] > T.hi[2] - 4.0)).sum()) < 3
 
 
+def _skins_apart(a: dict, b: dict) -> bool:
+    """Whether two things found to share space by their columns (cells of 23 cm, the outline half a cell out) do not by
+    their triangles: no edge of either goes through a face of the other, and neither's box is whole inside the other's. A desk 3 cm clear of a wall's skirting read as cut 12 cm into the wall (Gideon's Archive)."""
+    import numpy as np
+    from tools.places import shape
+    from tools.places.look import outline
+    from tools.places.placing.clash import crossing
+    T = []
+    for p in (a, b):
+        t = shape._REG.get(str(p.get("model")).lower())
+        t = t if t is not None else outline.model_tris(p["model"]) if shape.REAL else None
+        if t is None or not len(t):
+            return False
+        M = np.asarray(p["m"], float)
+        T.append(np.asarray(t, float).reshape(-1, 3, 3) @ M[:3, :3].T + M[:3, 3])
+    (alo, ahi), (blo, bhi) = [(t.reshape(-1, 3).min(0), t.reshape(-1, 3).max(0)) for t in T]
+    return not ((alo >= blo) & (ahi <= bhi)).all() and not ((blo >= alo) & (bhi <= ahi)).all() and not crossing(*T, tol=1.0)
+
+
 def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
     """Hard things another hard thing or a wall cuts into by more than margin, measured both ways (each one's surface
     inside the other's mesh): [{id, edid, into, into_edid, depth}], the smaller of the two named as the bleeder. A
@@ -375,7 +394,7 @@ def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
             if shape.boxes_apart(pa, pb):
                 continue
             depth = max(cut_depth(pa, pb, margin), cut_depth(pb, pa, margin) if b not in walls else 0.0)
-            if depth <= margin:
+            if depth <= margin or (depth <= shape.CELL and _skins_apart(a, b)):
                 continue
             va, vb = float((pa.hi - pa.lo).prod()), float((pb.hi - pb.lo).prod())
             small, big = (a, b) if va <= vb or b in walls else (b, a)
@@ -1057,10 +1076,16 @@ def furniture_like(p: dict) -> bool:
     return p.get("kind") in ("furniture", "container") or (p.get("kind") == "static" and FURNITURE_WORDS.search(p.get("edid") or ""))
 
 
+KIT_HEARTH = "the kit's hearth"
+STOREY = 120.0        # units: a goal this far above or below a door is on another floor, come to by the stairs
+
+
 def ways(pieces: list[dict], arrivals=(), hearths=(), tris=None) -> list[tuple]:
     """Where a walker must go in a room: [(label, plan A, plan B, z)], each a segment (a point is a segment of no
     length): a stair's head and foot, a door's walk-through point (DOOR_STEP out of it into the room), a door's
-    arrival point, a hearth's mouth, and the clear way from each doorway to each hearth's mouth and stair's foot."""
+    arrival point, a hearth's mouth, and the clear way from each doorway to each hearth's mouth and stair's foot of its
+    own floor. A kit room's hearth has no straight way kept to it: the room is walked round what stands in it, on the
+    kit's own walker (placing/validate.walk), when it is furnished."""
     import numpy as np
 
     def T(p):
@@ -1100,7 +1125,9 @@ def ways(pieces: list[dict], arrivals=(), hearths=(), tris=None) -> list[tuple]:
     doors_ = [(lb, a, z) for lb, a, b, z in ways if lb.startswith("the doorway of")]
     goals = [(lb, a, z) for lb, a, b, z in ways if lb.startswith("the mouth of") or (lb.startswith("the foot of"))]
     for dl, a, z in doors_:
-        for gl, g, _gz in goals:
+        for gl, g, gz in goals:
+            if gl.endswith(KIT_HEARTH) or abs(gz - z) > STOREY:
+                continue
             ways.append((f"the way from {dl[4:]} to {gl[4:]}", a, g, z))
     return ways
 
@@ -1217,7 +1244,7 @@ def _hearths(sc) -> list:
         v = None
     if v:
         t = v["target"]
-        out.append(([t[0], t[1], 0.0], "the kit's hearth"))
+        out.append(([t[0], t[1], 0.0], KIT_HEARTH))
     return out
 
 

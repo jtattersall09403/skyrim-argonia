@@ -170,9 +170,16 @@ def look_of(place: str, room: str, ops=None):
     return _LOOK[key]
 
 
-def gather(place: str, room: str, ops=None, without=()) -> Scene:
+def as_furnished(rec: dict) -> dict:
+    """The record of a room its builder furnished: the stairs' ways and the reserves stand; the spots, ways and objects the shell
+    was first drawn with (a desk to copy at, the way to it) give way to his things, whose own users the walk goes to."""
+    return {**{k: v for k, v in rec.items() if k != "objects"}, "checks": {},
+            "routes": {k: v for k, v in (rec.get("routes") or {}).items() if k.startswith(("rise", "stair"))}}
+
+
+def gather(place: str, room: str, ops=None, without=(), his: bool = False) -> Scene:
     """A room of a place of ours, as it stands (with the look session's strokes where `ops` gives them), less the
-    pieces named in `without` (a layout's own earlier pieces, and what it replaces)."""
+    pieces named in `without` (a layout's own earlier pieces, and what it replaces). `his`: its builder furnished it."""
     from tools.places import interiors, kit_intake, layout
     from tools.places.look import outline
     rd = kit_intake.room_dir(place, room)
@@ -218,6 +225,7 @@ def gather(place: str, room: str, ops=None, without=()) -> Scene:
         os.chdir(here)
         root = work / "atlas" / "rooms"
         rec = next(r for r in nav.read(root / "index.json").values() if r["shell"] == room)
+        rec = as_furnished(rec) if his else rec
         atlas = root / room / "atlas"
         city = nav.read(atlas / "city.json")
         drawn, d_own, solid, _s_own, names, panes, cloth = kit_fabric(nav, atlas, city)

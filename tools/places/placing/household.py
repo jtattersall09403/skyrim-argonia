@@ -113,11 +113,11 @@ def holds(when: dict, f: dict) -> bool:
 
 def stand_ins(place: str, room: str, rows=None) -> list:
     """What stands in the room for want of a furnisher: a bedroll put at a kit's spot when the place was taken in, and
-    an earlier layout by hand. The kit's own pieces, the fire and anything of the owner's are never among them."""
+    what a hand of ours laid (LAY) or stood there in the look (LOOK) before the room was furnished. The kit's own pieces, the fire and anything of the owner's are never among them."""
     f = ROOT / "newworld/places" / place / "spaces" / room / "refs.jsonl"
     rows = rows if rows is not None else [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
     return [r["id"] for r in rows if not r.get("kit") and r.get("layout") != room
-            and ("(kit_intake spots)" in (r.get("why") or "") or r["id"].startswith("LAY"))]
+            and ("(kit_intake spots)" in (r.get("why") or "") or r["id"].split(".")[-1].startswith(("LAY", "LOOK")))]
 
 
 def describe(place: str, room: str, programme: dict, people: dict | None = None, table: dict | None = None) -> dict:

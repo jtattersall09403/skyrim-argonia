@@ -197,7 +197,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     session = session + [dict(o, n=10 ** 6 + k) for k, o in enumerate(beside) if (o.get("ref") or {}).get("id") not in has]      # `beside`: strokes of the spaces filled before this one, not yet applied
     old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
     without = set(rid.values()) | {r["id"] for r in old}
-    sc = outdoors.gather(place, lay, session, without=without) if out_ else scene.gather(place, room, session, without=without)
+    sc = outdoors.gather(place, lay, session, without=without) if out_ else scene.gather(place, room, session, without=without, his=bool(lay.get("his")))
     t1 = time.time()
     sp = outdoors.read(sc) if out_ else Space(sc)
     lost = sp.name_faces(lay.get("faces"))

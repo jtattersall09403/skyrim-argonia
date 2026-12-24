@@ -151,3 +151,44 @@ def test_a_carvers_shop_sells_carvings_and_works_with_chisels():
     own = household.cast(dict(what="carvers' yard stone-carver and trader in the carvers' yard trader-general", race="Argonian", wealth=2))
     pots = household.cast(dict(what="trader-general", race="Argonian", wealth=2))["trade goods"]
     assert not set(own["trade goods"]) & set(pots) and own["trade tools"]
+
+
+STORY = json.loads((PLACING / "story.json").read_text())
+
+
+def test_what_the_builders_words_name_is_what_lies_there():
+    from tools.places.placing.furnish import told
+    got, none = told("harness laid open for mending: two knives, a boot, brass buckles in a dish", STORY, {"plate": ["a"], "bowl": ["b"]})
+    assert got == [STORY["things"]["knife"], STORY["things"]["boot"], ["plate", "bowl"]] and none == ["harness", "buckle"]
+    assert told("what is left of the week", STORY, {}) == ([], [])
+
+
+def test_a_thing_whose_role_the_palette_lacks_is_said_to_be_lacking():
+    from tools.places.placing.furnish import told
+    assert told("a rope", STORY, {}) == ([], ["rope"]) and told("a rope", STORY, {"rope": "ware:RopeCoil"}) == ([["rope"]], [])
+
+
+def test_the_story_table_says_a_word_once_and_no_piece_of_ours():
+    assert not set(STORY["things"]) & set(STORY["none"])
+    assert not [b for q in STORY["things"].values() for b in q if b.startswith(("ware:", "ArgoniaOwn"))]
+
+
+def test_a_spot_its_builder_stood_a_table_on_is_no_station():
+    from types import SimpleNamespace
+
+    from tools.places.placing.validate import furnished_over
+    table = SimpleNamespace(box=lambda: (np.array([-1.0, -1.0, 0.0]), np.array([1.0, 1.0, .8])))
+    marks = {"central": [.2, .2, 0.0], "work": [3.0, 0.0, 0.0], "arrival": [0.0, 0.0, 0.0], "loft": [0.0, 0.0, 3.4]}
+    assert furnished_over(marks, [table]) == ["central"]
+
+
+def test_a_room_its_builder_furnished_keeps_its_stairs_and_reserves_and_drops_the_shells_first_spots():
+    from tools.places.placing.scene import as_furnished
+    rec = {"shell": "A", "reserves": [1], "checks": {"copy": [0, 0, 0]}, "objects": {"desk": [0] * 6}, "routes": {"copy": [[0, 0, 0]], "rise0": [[1, 1, 0]]}}
+    assert as_furnished(rec) == {"shell": "A", "reserves": [1], "checks": {}, "routes": {"rise0": [[1, 1, 0]]}} and rec["checks"]
+
+
+def test_a_bed_a_hand_stood_before_the_room_was_furnished_gives_way():
+    from tools.places.placing.household import stand_ins
+    rows = [{"id": "gideon.LOOK001BQPLACE"}, {"id": "gideon.LAY0", "layout": "BathInn"}, {"id": "LAY9"}, {"id": "gideon.7S48", "kit": {}}, {"id": "gideon.QST1"}]
+    assert stand_ins("gideon", "BathInn", rows) == ["gideon.LOOK001BQPLACE", "LAY9"]

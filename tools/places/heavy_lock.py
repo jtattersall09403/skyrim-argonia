@@ -23,7 +23,7 @@ within the machine's cores. What is charged is what was admitted, never the load
 those count disk waits and passing work, and a gate on them held every job for an hour (2026-12-15). A job that has
 waited CPU_WAIT_S starts as soon as any core is unspoken for, so a big one is never passed for ever. Three start at
 once: what the play machine waits on and the first lanes' jobs (class 0), a step of a running holder, and a look
-daemon (an agent waits on its every answer).
+daemon (an agent waits on its every answer), which is charged the cores of a draw while it draws (drawing).
 
 The class is the processor priority too (cpu_class): a class 0 job runs in a control group of its own whose share of a
 busy core is PLAY_WEIGHT (what the play machine waits on) or FIRST_WEIGHT (a first lane) to everything else's 100 and is never niced; it takes the cores it can use and leaves the
@@ -788,14 +788,14 @@ def cpu_need(d: Path, kind: str) -> float:
 
 
 def cpu_charged(d: Path) -> tuple[float, list[str]]:
-    """The cores the running jobs are charged and who holds them: each its kind's measured cores; nothing for a look
-    daemon (it draws when asked), a holder whose steps are admitted themselves, or a job that is stopped; and one for
+    """The cores the running jobs are charged and who holds them: each its kind's measured cores; a look
+    daemon what a draw was measured to take, while it draws, and nothing between; nothing for a holder whose steps are admitted themselves, or a job that is stopped; and one for
     each test run that holds a turn of its own (tooling/cpu_turn.py)."""
     total, who = 0.0, []
     for _, e in _entries(d, "running"):
-        if long_lived(e.get("kind")) or holds_children(e) or e.get("braked") or stopped(int(e["pid"])):
+        if long_lived(e.get("kind")) and not e.get("draws") or holds_children(e) or e.get("braked") or stopped(int(e["pid"])):
             continue
-        n = cpu_need(d, e["kind"])
+        n = cpu_need(d, DRAW if long_lived(e["kind"]) else e["kind"])
         total += n
         who.append(f"{e['kind'][:60]} {n:.1f}")
     tests = d.parent.glob("cpu.run.*") if d == lock_dir() else ()
@@ -1357,42 +1357,73 @@ CHILDREN = "ARGONIA_HEAVY_CHILDREN"   # set by `run --children` for its own admi
 
 
 
-def relabel(kind: str) -> None:
-    """A running job that learns what it works on (a look daemon opening a place) takes that kind: its charge becomes
-    the larger of what it holds now and that kind's measured peak, and its peak is recorded under it when it ends."""
-    # the running entry of whichever copy of this module admitted the job (a worktree's import runs the main tree's)
+def _amend(change) -> dict | None:
+    """The running entry of this process, changed by `change(entry)` -> the fields to set, or None for none. The entry of
+    whichever copy of this module admitted the job (a worktree's import runs the main tree's)."""
     held = getattr(sys.modules.get(heavy_lock.__module__), "_held", None) or _held
-    if held is None:
-        return
     try:
-        e = json.loads(held.read_text())
+        e = json.loads(held.read_text()) if held is not None else None
     except (OSError, ValueError):
-        return
-    if e.get("kind") == kind:
-        return
-    est = estimate(lock_dir(), kind)
-    e.update(kind=kind, est=max(tree_rss(os.getpid()), est if est else e.get("est", 0.0)))
+        return None
+    new = change(e) if e is not None else None
+    if new is None:
+        return None
+    e.update(new)
     tmp = held.parent.parent / f"tmp-{held.name}"
     tmp.write_text(json.dumps(e))
     tmp.replace(held)
+    return e
+
+
+def relabel(kind: str) -> None:
+    """A running job that learns what it works on (a look daemon opening a place) takes that kind: its charge becomes
+    the larger of what it holds now and that kind's measured peak, and its peak is recorded under it when it ends."""
+    def change(e):
+        if e.get("kind") == kind:
+            return None
+        est = estimate(lock_dir(), kind)
+        return dict(kind=kind, est=max(tree_rss(os.getpid()), est if est else e.get("est", 0.0)))
+    _amend(change)
+
+
+DRAW = "look draw"   # what a look daemon's draws are measured as
+
+
+def tree_cpu(pid: int) -> float:
+    """The processor seconds a process and everything it started have had."""
+    total = 0.0
+    for p in _descendants(pid) | {pid}:
+        try:
+            with open(f"/proc/{p}/stat") as f:
+                total += sum(int(x) for x in f.read().rsplit(")", 1)[1].split()[11:13])
+        except (OSError, IndexError, ValueError):
+            pass
+    return total / os.sysconf("SC_CLK_TCK")
+
+
+@contextmanager
+def drawing():
+    """A look daemon's draw: its entry is charged the cores a draw was measured to keep busy (its browser draws in
+    software) until it ends, so that the next job waits for them; the draw's own measure joins the record."""
+    _amend(lambda e: {"draws": True})
+    t0, c0 = time.time(), tree_cpu(os.getpid())
+    try:
+        yield
+    finally:
+        _amend(lambda e: {"draws": False})
+        if (took := time.time() - t0) > 2.0:   # a shorter one says little
+            record(lock_dir(), DRAW, tree_rss(os.getpid()), max(tree_cpu(os.getpid()) - c0, 0.0) / took)
+
 
 def settle() -> None:
     """A long-lived job whose work is loaded (a look daemon after a call: its scene open) is charged from now on what
     it holds and the margin, never its load-time estimate (charge)."""
-    held = getattr(sys.modules.get(heavy_lock.__module__), "_held", None) or _held
-    if held is None:
-        return
-    try:
-        e = json.loads(held.read_text())
-    except (OSError, ValueError):
-        return
-    now = tree_rss(os.getpid())
-    if e.get("settled") and e.get("recent", 0) >= now:
-        return
-    e.update(settled=True, recent=max(now, e.get("recent", 0.0) if e.get("settled") else now))
-    tmp = held.parent.parent / f"tmp-{held.name}"
-    tmp.write_text(json.dumps(e))
-    tmp.replace(held)
+    def change(e):
+        now = tree_rss(os.getpid())
+        if e.get("settled") and e.get("recent", 0) >= now:
+            return None
+        return dict(settled=True, recent=max(now, e.get("recent", 0.0) if e.get("settled") else now))
+    _amend(change)
 
 
 @contextmanager

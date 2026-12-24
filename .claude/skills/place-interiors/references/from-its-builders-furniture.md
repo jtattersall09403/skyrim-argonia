@@ -18,13 +18,19 @@ front, tops, seats and beds). A piece the table lacks is measured and added by u
 
 The rooms' shells are taken in first (`place-kit-intake` section 4). Each room or space is placed, proved, applied to the
 look session, drawn with its real pieces from its best eyes, and hung in the gallery with a caption that counts what the
-picture shows. Only what changed since the last run is done again. One room alone is `placing furnish <place> <room>
+picture shows. Only what changed since the last run is done again. Run one city at a time: the renderer takes a core and more while
+it draws, and the run closes the look it opened when it ends. One room alone is `placing furnish <place> <room>
 --from <its folder>`; one space is `placing space <place> <space> --from <its folder> --draft <ProjectDraft>`.
 
 **What the run settles, so nobody writes it:**
 
 - which held item each row of goods is, by the household's kind, trade, culture and wealth (`goods.json`,
-  `palettes.json`, `trades.json`), or by the builder's own list (`items`);
+  `palettes.json`, `trades.json`), or by the builder's own list (`items`). The things a row's `why` speaks of lie there
+  first and in sight, with fewer of the general kind beside them (`story.json`: the words, and the held things that are
+  each); a word nobody holds a loose piece for is said back by row id, and the builder makes it as a fixed thing or
+  says another. The same words stand in the kit's `kits/core/furnish/words.json`: change both together;
+- what gives way: a bed or a layout a hand of ours stood there before, and the spots and ways the bare shell was first
+  drawn with. The room's reserves, stairs and doors stand;
 - how each thing lies: as Skyrim's own cells lay it (`resting.json`, measured from every placement we hold; `python -m
   tools.places.placing.resting` measures again when a mod is added). A hammer lies on its side, a jug stands;
 - how many of one thing a surface takes: two of a tool, two to four of anything else, so a stall is never a heap of

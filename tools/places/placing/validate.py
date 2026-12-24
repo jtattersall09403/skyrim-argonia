@@ -26,6 +26,24 @@ def judge(place: str, room: str, session_ops, ops: list, ids: set) -> dict:
     return out
 
 
+WAY_SPOTS = ("arrival", "gallery", "foot", "landing", "wake", "head", "door")      # where the room itself is come into and gone through
+
+
+def furnished_over(marks: dict, his: list) -> list:
+    """The room's old spots its builder has since stood furniture on or against (a table in the middle of the floor, a chest
+    where evidence was handed over): who comes there comes to the thing's own side, which is a station of its own."""
+    out = []
+    for k, at in marks.items():
+        if k.startswith(WAY_SPOTS):
+            continue
+        for p in his:
+            lo, hi = p.box()
+            if abs(lo[2] - at[2]) < 0.5 and float(np.hypot(*np.maximum(np.maximum(lo[:2] - at[:2], at[:2] - hi[:2]), 0))) < 0.35:
+                out.append(k)
+                break
+    return out
+
+
 def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
     """The kit's walking check of the room with the layout's floor things solid: {status, issues, own (the issues
     the layout's things make), cut_by {thing id: [issues it alone makes]}, stations}. A room the kit did not
@@ -59,6 +77,10 @@ def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
                     marks.pop(q["id"], None)
         for u in ctx.users:
             marks[u.id] = [float(u.centre[0]), float(u.centre[1]), float(u.centre[2] - u.half[2] - 0.03)]
+        his = [ctx.placed[i] for i in floor if (things[i].raw or {}).get("put_at")]
+        for k in furnished_over({k: v for k, v in marks.items() if k not in {u.id for u in ctx.users}}, his):
+            gone = marks.pop(k)
+            lines = {n: v for n, v in lines.items() if min(float(np.hypot(*np.subtract(v[e][:2], gone[:2]))) for e in (0, -1)) > 0.05}
         _key, driver = nav.recast(_recast_dir(nav))
 
         def run(ids):

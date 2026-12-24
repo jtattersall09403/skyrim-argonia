@@ -90,3 +90,24 @@ def test_a_bed_standing_at_the_head_level_blocks_it():
     assert got and "head of stair" in got[0]["blocks"] and got[0]["dist"] <= 40
     ps, sh = room((0, 280), -300)      # a floor below the loft is no block
     assert [x for x in run(ps, sh) if x["rule"] == "way"] == []
+
+
+def test_no_straight_way_is_kept_to_a_kit_rooms_hearth_nor_to_one_on_another_floor():
+    door = piece("door", "door", "Leaf", 0, 0, 0)
+
+    def ways_to(*hearth):
+        return [w for w in interiors.ways([door], hearths=[hearth], tris=lambda p: None) if w[0].startswith("the way from")]
+    assert ways_to([300, 0, 0], "hearth A") and not ways_to([300, 0, 0], interiors.KIT_HEARTH) and not ways_to([300, 0, -240], "hearth A")
+
+
+def test_a_desk_clear_of_a_walls_skirting_by_its_triangles_is_no_cut_and_one_through_it_is():
+    from tools.places import shape
+    wall = np.concatenate([box((-120, 0, 0), (120, 36, 240)), box((-120, 36, 0), (120, 42, 13))])
+    for name, t in (("t_wall", wall), ("t_desk", box((-45, 0, 0), (45, 60, 63)))):
+        shape.register(name, t.reshape(-1, 3), np.arange(len(t) * 3).reshape(-1, 3))
+
+    def cut(y):
+        ps = [{**piece("t_desk", "furniture", "Desk", 0, y), "lo": [-45, y, 0], "hi": [45, y + 60, 63]},
+              {**piece("t_wall", "static", "KitWall"), "lo": [-120, 0, 0], "hi": [120, 42, 240]}]
+        return interiors.bleeders(ps)
+    assert not cut(44.0) and cut(24.0)

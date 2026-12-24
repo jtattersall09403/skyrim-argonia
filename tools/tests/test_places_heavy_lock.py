@@ -1288,10 +1288,20 @@ def test_the_processors_are_admitted_by_the_cores_running_jobs_are_charged(tmp_p
     assert HL.cpu_turn(d, row("look daemon gideon", 7), [], 0, "1")[0]
     (d / "running" / "1-3-12").write_text(json.dumps(row("shared test", 12, holds_children=True)))
     assert HL.cpu_turn(d, {**build, "ancestors": [12]}, [], 0, "1")[0]
-    # nothing is charged for a daemon, a holder of steps or a stopped job
+    # nothing is charged for a daemon between its draws, a holder of steps or a stopped job
     for f, r in (("1-4-13", row("look daemon helstrom", 13)), ("1-5-99", row("patch apply", 99))):
         (d / "running" / f).write_text(json.dumps(r))
     assert abs(HL.cpu_charged(d)[0] - 3.7) < 1e-6
+    # a daemon that draws is charged what a draw was measured to take, and the next job waits for it (2026-12-24: two
+    # furnishing batches with a software renderer each at load 15, the admission charging the renderers nothing)
+    held = d / "running" / "1-4-13"
+    monkeypatch.setattr(HL, "_held", held)
+    monkeypatch.setattr(HL, "lock_dir", lambda: d)
+    (d / "running" / "1-1-10").unlink()
+    HL.record(d, HL.DRAW, HL.GB, cores=1.3)
+    with HL.drawing():
+        assert abs(HL.cpu_charged(d)[0] - 2.3) < 1e-6 and not HL.cpu_turn(d, patch, [], 0, "1")[0]
+    assert abs(HL.cpu_charged(d)[0] - 1.0) < 1e-6 and HL.cpu_turn(d, patch, [], 0, "1")[0]
     assert HL.cpu_need(d, "audit") == HL.LEAST_CORES and HL.cpu_need(d, "never seen") == 1.0
 
 

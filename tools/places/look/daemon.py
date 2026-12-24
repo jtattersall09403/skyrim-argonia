@@ -424,7 +424,8 @@ class Daemon:
             key = watchdog.key_of(verb, args)
             limit = watchdog.deadline(key, watchdog.history(LOG))
             note_busy(verb, place, limit + watchdog.GRACE_S)
-            with browser_slot(f"look {place} {verb}", interactive=True), \
+            from tools.places import heavy_lock
+            with browser_slot(f"look {place} {verb}", interactive=True), heavy_lock.drawing(), \
                     watchdog.Watch(key, limit, threading.get_ident(), getattr(self, "page_errors", None),
                                    log=lambda m: print(m, flush=True), wedged=lambda: end_wedged(self)) as w:
                 try:

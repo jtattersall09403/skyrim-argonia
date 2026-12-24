@@ -16,10 +16,12 @@ import sys
 import time
 from pathlib import Path
 
+from tools.places import look
+
 HERE = Path(__file__).parent
 GALLERY = Path.home() / ".argonia/state/gallery/furnishing"
 READ = ("furnish.json", "room.json", "solids.json")
-CODE = ("furnish.py", "open_air.py", "proposal.py", "space.py", "validate.py", "lay.py", "table.py", "compose.py", "resting.py", "resting.json", "goods.json", "palettes.json", "trades.json", "words.json")
+CODE = ("furnish.py", "scene.py", "open_air.py", "proposal.py", "space.py", "validate.py", "lay.py", "table.py", "compose.py", "resting.py", "resting.json", "goods.json", "story.json", "palettes.json", "trades.json", "words.json")
 LITTLE = 3        # a space whose own furniture stands in the city's refs is seen from its builder's eyes, not from about the one jar we added
 SIZE = (1280, 930)       # a still less the strip of text at its foot
 
@@ -99,7 +101,7 @@ def main(argv: list) -> int:
     names = only.split(",") if only else sorted(p.name for p in src.iterdir() if (p / "furnish.json").exists())
     todo = due([src / n for n in names], last, "--again" in argv)
     print(f"{place}: {len(todo)} of {len(names)} rooms to do")
-    bad = 0
+    bad, opened = 0, not look._alive()
     if todo:
         _look(place, "reset")            # a session with an old run's removals in it would strip the new one
     for f in todo:
@@ -135,4 +137,6 @@ def main(argv: list) -> int:
         bad += row["verdict"] != "clear"
         print(f"{room}: {row['verdict']}, {row['seconds']} s; {len(row.get('stills', []))} stills" + "".join(f"\n  {i}: {w}" for i, w in (row.get("back") or {}).items())
               + "".join(f"\n  {w}" for w in [*(row.get("walking") or []), *(row.get("goods") or []), *(f"no picture: {w}" for w in row.get("undrawn") or [])]) + (f"\n  {row['said']}" if "said" in row else ""), flush=True)
+    if todo and opened:            # the look this run opened goes with it, its browser too
+        look.kill_daemon()
     return 1 if bad else 0
