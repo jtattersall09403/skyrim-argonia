@@ -453,21 +453,25 @@ the warden's vault on the upper floor of its central drum. The player has three 
 
 - *At the gate.* The gate-captain stops the player and speaks first. The player pays a toll of 300 gold, persuades
   him (Speech 75) or duels him. If persuasion fails, only the toll and the duel are left. In the duel he yields when
-  he is badly hurt. Each of these makes the garrison the player's host. It no longer attacks them.
+  he is badly hurt. Each of these makes the garrison the
+  player's host: behind a short fade the hostile garrison is changed for one of hosts, who turn on the player only for
+  a theft or blood that they see.
 - *Unseen.* A player who gets past the gate without being stopped (Sneak, or Illusion's Invisibility) is inside, and
   the garrison is still hostile. If a guard sees them, the guards attack, as they would any stranger.
 - *By force.* If the player kills the captain of the gate or fights their way in, the garrison fights them.
 
 Inside, there are three states. *A guest*: the garrison is friendly. The chief sells the vault key for 1,000 gold.
-The player can also pick his pocket, or pick the vault's Expert lock at night. *Unseen:* the player picks the
+The
+player can also pick his pocket, or pick the vault's Expert lock, round a corner from his chair. Buying the key makes
+the player a guest too. *Unseen:* the player picks the
 vault's lock or lifts the key from the chief, and if they are seen, the garrison attacks. *An enemy:* the player
 fights the guards in the yard and the chief in his hall, and takes the key from his body.
 
 The Collector is in the hall as the chief's guest. He has offered a price for the stone and been told to wait. He
-stands apart from the garrison and never fights. He wears a ring of Kothringi silver that the player can use (a
-ring of Skyrim's, enchanted to fortify Lockpicking and Pickpocket by 15). In every state the player may talk to
+stands apart from the garrison. He wears a silver ring from a Kothringi barrow (Skyrim's own Ring of Major
+Lockpicking). In every state the player may talk to
 him, lift the ring from his finger (Pickpocket, hard), kill him for it or leave him. Alive, he offers a side quest
-(section 6) whose reward is made for the guardian. Dead, he gives the ring and his purse of 400 gold, and his side
+(section 6) whose reward is made for the guardian. Dead, he gives the ring and a sapphire worth 400 gold, and his side
 quest is lost. *Leads on:* the journal still marks the stones that are left.
 
 **15. The Singing Door** (Kyrenos, a Kothringi music-hall of the Banujha Basin; Orestheia, the Kothringi capital in
@@ -476,23 +480,23 @@ opens. Never-Writes-Twice knows where the capital stands, a walk into the deep m
 one place where Kothringi music is still remembered: Kyrenos, whose dead still play at night. Both are marked.
 *At Kyrenos.* In the crypt below the music-hall's stage stands the ghost of its chime-master, Thalia Anthemis, beside
 her empty chime-frame. She speaks first. Her four dead players walk the crypt and will not lie down, and she cannot
-rest while they play out of tune. She knows the knights' door: it was tuned in this hall. She will sing its order to a
-player who lays her players to rest, or who brings her the chime-hammer they took from her, which lies at the crypt's
+rest while they play out of tune. She is a ghost whom no blow can hurt. She knows the knights' door: it was tuned in this hall. She will teach its order to a player who lays her players to rest, or who brings her the chime-hammer they took from her, which lies at the crypt's
 far end. The player destroys the four players (any fighting skill, or Restoration's power over the dead), or slips past
-them and takes the hammer (Sneak); the players attack whoever they see. Then she sings the order: Kynareth, Dibella,
-Z'en, Mara. The journal writes it down. *At Orestheia.* The player walks out of Helstrom into the heart of the marsh,
+them and takes the hammer (Sneak); the players attack whoever they see. Then she teaches the order: Kynareth, Dibella,
+Z'en, Mara. The journal writes it down. The order is written nowhere else, and the door and the dead behind it answer
+only to somebody she has taught. *At Orestheia.* The player walks out of Helstrom into the heart of the marsh,
 the deadliest country in the game. The knights' restless dead walk the ruined streets and the barracks. Inside, an
-Unbound rearguard has camped before the great door. They have no tune and cannot open it; a note in their packs says
-they are waiting for a singer. The player fights them or slips past them; they attack whoever they see. Before the
+Unbound rearguard has camped before the great door. They have no tune and cannot open it; a note by their fire asks their
+leader for somebody who has been taught the music. The player fights them or slips past them; they attack whoever they see. Before the
 door hang four chimes, each carved with its god's sign and each called by its god's name: the Chime of Kynareth, the
 Chime of Dibella, the Chime of Z'en and the Chime of Mara. Struck in the order the chime-master sang, they open the
-door. A wrong chime jars, the door's ring falls silent and the player begins again; the first jar also wakes the knights'
-dead laid in the hall behind the Unbound's camp, who come out at the noise. Beyond lie the deep halls with
+door. A wrong chime jars and the player begins again; the first jar also wakes two
+of the knights' dead who lie in the first gallery, just behind the door. Beyond lie the deep halls with
 more of the dead, the richest hoard of the hunt, and in the lowest hall the second stone, guarded by the wraith of the
-knights' captain, who attacks whoever it sees. Beside the stone is a tablet that the kings cut (a carved tablet of
-King of the Murkmire's, under our name). It tells the player, in plain words, why the kings sealed the Root. Whoever
+knights' captain, who attacks whoever it sees. Beside the stone is the kings' own carved tablet, which nobody can
+read, and the knights' copy of it on a page. The page tells the player, in plain words, why the kings sealed the Root. Whoever
 uses the Eye where it sits sends strength down every root, and whoever lifts it parts the trees. The kings trusted
-neither act to one hand. A player who reaches the door before Kyrenos finds it shut and the chimes silent; the journal
+neither act to one hand. A player who reaches the door before Kyrenos strikes the chimes and nothing happens; the journal
 sends them to Kyrenos. Orestheia is a new place, one of "the vast complicated ruins of the Kothringi capitals" that canon puts in the deep interior
 (`topics/lost-peoples.md:17`, `regions/middle-argonia.md:87`); it is built by kit, to its design. Kyrenos is a
 roofless music-hall of rising rows of columns before a stage, with the crypt below the stage.
@@ -674,7 +678,7 @@ places, which a later piece of work names and marks (section 9).
   the Murkmire's crystal and its pedestal), the cage and its key (Skyrim's cage door and key), Sithis' beard (Here
   There Be Monsters' moss), the paralysis poison (Skyrim's), the cup of sap and the jars (Skyrim's potion bottle and
   clay jars), the glass Eye and its setting (our made models on copies of Skyrim's flawless garnet, nw-art A9), the parchment map
-  (Skyrim's treasure map), the Collector's ring (a Skyrim ring with Skyrim's enchantments), the marker stone and the
+  (Skyrim's treasure map), the marker stone and the
   kings' tablet (King of the Murkmire's carved stones), the grave-stake (King of the Murkmire's), and notes, the
   rubbing and the recipe (Skyrim's note). Each is under our name.
 - **The order's gear:** Sign of Cipactli's light Argonian armour, Stormhold Warrior Armor for the heavier set (row
@@ -756,10 +760,10 @@ place its rows, and the place is built to them.
 | Fort Chalkmoth | the wall captain at the gate, who carries the keep's key; three Sarpa raiders on the western approach; the keep, whose door opens only to that key, with the quartermaster's store behind an Adept lock, its key on the quartermaster, jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker | 12. The Cellar Door | The player kills the raiders or sneaks in, opens the store by lock, key, words or gold, faces the gaoler and hears the moaning. | the gaoler speaks first; the captain answers when asked; markers |
 | Fort Chalkmoth | the keep with its trainer, smith, bed and benches (in the place's record) | the Use ending | The keep becomes the player's house. | Never-Writes-Twice gives it to them |
 | Bell Station | the station's steward, who sells potions of waterbreathing, a head diver who knows the towers, and the divers' chart on her counter | 13. The Kings' Gate | The steward says that the tower is Teku-Sul, and marks it. | she speaks of the towers; a marker |
-| Teku-Sul Spire | east halls with air in them, a great gate with three sockets, the ghost of a priest before it, a great hall beyond the gate and a last chamber with a plinth | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
-| Blackrose Prison | a gate-captain outside the gate, a hostile garrison in the yard, the chief's hall, the warden's vault behind an Expert lock off the hall, and the Collector in the hall | 14. The Thief's Stone | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
-| Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end  | 15. The Singing Door | The player lays the players to rest or brings the hammer, and she sings the door's order. | she speaks first; the hammer is a named thing; markers |
-| Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone and the kings' tablet in the lowest hall, guarded by the knights' captain's wraith | 15. The Singing Door | The player strikes the chimes in the sung order, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
+| Teku-Sul Spire | east halls with air in them, a great gate with three sockets, the ghost of a priestess before it, a great hall beyond the gate and a last chamber with a plinth | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
+| Blackrose Prison | a gate-captain on the way in from Blackrose, out of sight and bowshot of the walls; ten of the garrison, whom the quest places, at posts that leave an unseen way from the gate to the hall; the chief's hall, its door called Raj-Kaal's Hall; the warden's vault, its door called Warden's Vault, behind an Expert lock round a corner from the chief's chair; and the Collector on a guest's bench in the hall | 14. The Thief's Stone | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
+| Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end  | 15. The Singing Door | The player lays the players to rest or brings the hammer, and she teaches the door's order. | she speaks first; the hammer is a named thing; markers |
+| Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; two dead on biers just inside the door; deep halls with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith | 15. The Singing Door | The player strikes the chimes in the order she taught, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
 | Vorannuhl | the third seal-stone in the vault that a bronze key opens, the key on a Sarpa raider in the outer yard | 16. The Deepest Hall | The player takes the key and the stone in the hunt's hardest place. | markers; the stone is a named thing |
 
 
@@ -781,7 +785,8 @@ in the game.
 
 The professions need nothing new. Each is a line that sets a stage, and the stage raises five skills by five. The
 go-between's band in quest 5 is a faction of ours with Skyrim's flag that reports no crimes against its members.
-Blackrose's garrison is placed hostile, and the gate's toll, persuasion or yield makes peace with its faction.
+Blackrose's garrison is placed hostile, and the gate's toll, persuasion or yield changes its ten for ten hosts at the
+same posts, because Skyrim's bandits attack anyone whatever their faction says (their aggression, read from the records).
 
 ### What it changes elsewhere
 
