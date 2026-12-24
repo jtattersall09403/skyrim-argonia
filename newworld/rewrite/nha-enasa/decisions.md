@@ -471,11 +471,8 @@ One place of the sixteen needs magic to be true.
 
 ## Needed outside this folder
 
-- `docs/design/place-record.md` and `tools/newworld/place_record.py` are not on `main` (fetched again 2026-12-24, before step 3), so
-  `place_record check` could not be run. The brief says to fetch again and does not say to stop. The records are therefore in the form of
-  `newworld/sources/research/FORMAT.md`, with the three parts that the brief speaks of and FORMAT.md does not have: `lore` (what the lore
-  has, its source and the one change), `design` (the row of `place_designs.jsonl`, shortened, with `trick`, `quest_needs`, `kits` and
-  `made.pieces`) and `name_from`. The sessions of Okuwun-Rahei and the Valley of Storms did much the same. When the page lands, the
-  fields have to be put into its names and limits. No content waits on it.
-- `git restore` is refused by the repository's own shell guard, so the shared checks were run in a throwaway worktree. The shared files of
-  this branch were never changed.
+- Nothing of `docs/design/place-record.md`: it reached `main` on 2026-12-24 after the records' first writing, and they were written again
+  whole in its form and to its limits. The outlines passed `place_designs check` in a copy of the shared designs with these places put in.
+  `discovery` and `place_designs` on `main` still read the old tables, so the lane has to run them again when the tables read the new form.
+- `git restore` is refused by the repository's own shell guard. The checks were run in a throwaway worktree, and the shared files of this
+  branch were never changed.
