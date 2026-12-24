@@ -127,7 +127,79 @@
     "buildings": "one inside: the drowned hall under the jetty, three rooms, entered by the slab in the last arch"
    },
    "hostiles": []
-  }
+  },
+  "room_names": {
+   "DrownedHall": {
+    "name": "The Drowned Hall",
+    "why": "what the record calls the flooded hall under the jetty"
+   }
+  },
+  "accepted_checks": [
+   {
+    "check": "overlap",
+    "ids": [
+     "ysan.B05QRSWMBN4TDTK86BMWTB14M4",
+     "ysan.TENTBURNERPLACE"
+    ],
+    "why": "the tent stands on the kit's timber platform, made to carry it: the platform lies under the whole of the tent's floor"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "ysan.JGWBNN1JGR83KMKC8FYM424TFX",
+     "ysan.TENTBUYERPLACE"
+    ],
+    "why": "the tent stands on the kit's timber platform, made to carry it: the platform lies under the whole of the tent's floor"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "ysan.27W6Z1WYW7AWJCBD407ZTFA4XB",
+     "ysan.TENTMASONPLACE"
+    ],
+    "why": "the tent stands in the giant's lap, on the top of the stone legs, which lie under the whole of its floor"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "ysan.8THHJKQZF3FYH3S6EXJP1FTJNZ",
+     "ysan.TENTMASONPLACE"
+    ],
+    "why": "the tent stands in the giant's lap, on the top of the stone legs, which lie under the whole of its floor"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "ysan.TENTTRADERPLACE",
+     "ysan.WW4FQ0YKWSYJ2MFN7DQNCXZ0V5"
+    ],
+    "why": "the store's tent stands in the giant's open stone hand, which lies under the whole of its floor"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "ysan.HERBSPLACE",
+     "ysan.TENTTRADERPLACE"
+    ],
+    "why": "the bundles of elves ear hang to dry from the poles of the store's own tent, as their row says"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "ysan.4HQ8ZC1VWN5TBX9RDKPM6GJ2SC",
+     "ysan.T4KDW13G92ZWJYXTF3QG5RESDV"
+    ],
+    "why": "the smugglers' chest stands in the hollow that the kit left open in the root of the jetty"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "ysan.2KK85JA0BCD7Q7H2VZCJ7KE30C",
+     "ysan.POTPLACE"
+    ],
+    "why": "the pot hangs from the bar of the cook fire's own stand, over its flame"
+   }
+  ]
  },
  "agent_saves_applied": [
   "agent-20261224T133111",

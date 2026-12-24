@@ -171,3 +171,4 @@ def test_a_boatmans_house_is_not_aboard():
 def test_a_bunk_is_a_bed():
     from tools.places.draft import interiors
     assert interiors.is_bed({"edid": "ArgoniaKitThorn_ARGThoInBunk2"})
+    assert interiors.is_bed({"edid": "ArgoniaKitTownware_ReedPallet"})

@@ -674,3 +674,11 @@ def test_a_small_places_room_hangs_its_doors_as_its_own_rows_say(tmp_path, monke
     door = json.loads((tmp_path / "newworld/places/p/spaces/Hall/refs.jsonl").read_text())
     assert (door["base"], door["pos"], door["rot"]) == ("o:2", [-42.0, 9.0, 70.0], [0, 0, 0.0])
     assert door["door"]["to_ref"] == "p.A" and door["door"]["to_pos"] == [100.0, 84.0, 5.0] and door["door"]["to_rot"] == [0, 0, 0.0]
+
+
+def test_a_bed_the_placer_set_in_a_tent_stands_inside_nothing_and_a_loose_thing_does():
+    from tools.places import check
+    tent = {"id": "p.TENT", "kind": "static", "space": "exterior", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1, "bounds": [-200, -200, 0, 200, 200, 250]}
+    bed = {"id": "LAY1PLACE", "kind": "furniture", "space": "exterior", "pos": [20, 0, 10], "rot": [0, 0, 0], "scale": 1, "bounds": [-30, -70, 0, 30, 70, 66]}
+    assert not check.overlap_lines([tent, {**bed, "layout": "Mason"}], [])
+    assert check.overlap_lines([tent, bed], [])

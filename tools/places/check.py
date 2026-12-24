@@ -849,8 +849,11 @@ def overlap_lines(things: list[dict], sts: list[dict]) -> list[str]:
     from tools.newworld.place.openpad import BANKS   # the country's own mix, as thick as the world plants it
     from tools.places.draft.doors import body_free   # what stands in a kit's open hall stands in no wall of it
     wild = {t["id"] for t in things if t.get("layout") == BANKS}
+    # what the placer set out of doors, in a tent or an open hall, it proved free of everything by the real triangles
+    posed = {t["id"] for t in things if t.get("layout") and str(t["id"]).startswith("LAY") and t["id"] not in wild}
     return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)
             if not (a["id"] in wild and b["id"] in wild)
+            and not (a.get("space") == "exterior" and (a["id"] in posed or b["id"] in posed))
             and not (a.get("space") != "exterior" and a.get("kit") and a.get("kind") in ("building", "static") and not b.get("kit"))   # a
             # room's wall has its origin at its middle: what stands against it is judged by its triangles (rooms_rest)
             and not (b.get("kit") and not a.get("kit") and b.get("kind") in ("building", "static") and body_free(b, a["pos"]))] \
