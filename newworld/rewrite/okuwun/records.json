@@ -10,7 +10,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A white house of salt blocks stands on the flat behind Seafalls, slumped at every corner, with a stack that leans toward the sea. Some of it washes away in every rain. The family cuts new blocks from the pans to mend it, and what has washed off sets again in the cellar. Last month a cellar wall slumped and uncovered a dead man.",
+   "summary": "A white house of salt blocks stands on the flat behind Seafalls, slumped at every corner, with a stack that leans toward the sea. Some of it washes away in every rain. The family cuts new blocks from the pans to mend it. What has washed off sets again in the cellar. Last month a cellar wall slumped and uncovered a dead man.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -53,7 +53,7 @@
     },
     {
      "aspect": "history",
-     "text": "The first house here was of drift timber. The family burnt the last of it in one winter of boiling. The family has built in salt since then. The oldest blocks are worn as round as soap and the newest still show the saw.",
+     "text": "The first house here was of drift timber. The family burnt the last of it in one winter of boiling. They have built in salt since then. The oldest blocks are worn as round as soap and the newest still show the saw.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -70,7 +70,7 @@
     },
     {
      "aspect": "present",
-     "text": "The wall of the melt cellar slumped after heavy rain. The dead man in it is a robber off the Vicrium road. He hid in the cellar from a storm, and the wet salt came down on him.",
+     "text": "The wall of the melt cellar slumped after heavy rain. The dead man in it is a robber off the Vicrium road. He hid in the cellar from a storm. The wet salt came down on him.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -323,7 +323,7 @@
     },
     {
      "aspect": "history",
-     "text": "The family lost most of its first herd to sloughskin. The family left Seafalls after the pilot-elder accused them of losing her boat. The quarrel has not been made up.",
+     "text": "The family lost most of its first herd to sloughskin. They left Seafalls after the pilot-elder accused them of losing her boat. The quarrel has not been made up.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1088,7 +1088,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "A root as thick as a house comes up out of black water, goes under and comes up again, four times. It belongs to the Hist at Aroxhu, half a mile away. The soil has washed off it here. The Root-Folk have hung lodges in its arches, and they tend eggs against it where it goes back into the bank.",
+   "summary": "A root as thick as a house comes up out of black water, goes under and comes up again, four times. It belongs to the Hist at Aroxhu, half a mile away. The soil has washed off it here. The Root-Folk have hung lodges in its arches. They tend eggs against it where it goes back into the bank.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1744,7 +1744,7 @@
     },
     {
      "aspect": "present",
-     "text": "House Cardruhn of Thorn has a store of grave-stakes behind the door, which is shut from the far side. Its necromancers have bound the lord of the household there as a guard. The river goes over the vault with a hum, and the hum is loudest at the door.",
+     "text": "House Cardruhn of Thorn has a store of grave-stakes behind the door, which is shut from the far side. Its necromancers have bound the lord of the household there as a guard. The hum of the river going over the vault is loudest at the door.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1891,7 +1891,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the River-Warden's Greatsword, elven, whose cold slows a foe, on the wall of the tower in the river",
+     "detail": "the Chain-Lord's Greatsword, elven, whose cold slows a foe, on the wall of the tower in the river",
      "count": 1,
      "sharp": true
     },
@@ -2281,7 +2281,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "One great ragged cone of painted blades stands on the black water at Xibcan, broader than a barn and taller than the trees. The blades are rafts. The Agaceph ride them alone, steering with the tail. When a rider dies his raft is stood on end against the others, and the village lives inside.",
+   "summary": "One great ragged cone of painted blades stands on the black water at Xibcan, broader than a barn and taller than the trees. The blades are rafts. The Agaceph ride them alone, steering with the tail. When a rider dies his raft is stood on end against the others. The people live inside the cone.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2445,7 +2445,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The rider of the third raft is dead, by what the others saw, and the eldest wants his pole for the cone. She will also pay in scrolls for a carved prow of her mother's, which was sold to a trader at Seafalls.",
+     "text": "The others saw the third rider die. The eldest wants his pole for the cone. She will also pay in scrolls for a painted prow of her mother's, which was sold to a trader at Seafalls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2541,7 +2541,7 @@
     "met": "from afar",
     "silhouette": "One broad ragged cone of upright blades, open at the tip.",
     "approach": "The trees are grey. Red, yellow and violet come through between them.",
-    "form": "The rafts are lashed three high round a frame of poles. The inside is one tall round hall with sleeping ledges, and a ramp winds up its wall. Light comes in stripes between the blades. The rafts of the living lean outside by the door.",
+    "form": "The rafts are lashed three high round a frame of poles. The inside is one tall round hall with sleeping ledges. A ramp winds up its wall. Light comes in stripes between the blades. The rafts of the living lean outside by the door.",
     "under": {
      "scale": "small",
      "text": "Eel baskets hang under the deck."
@@ -2578,7 +2578,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D4",
    "importance": 2,
-   "summary": "Seven curved towers float in a ring on the western lake. Under them hang seven clay bells, full of air and lined with books. The Agaceph scholars who live in the towers have a dead mission's library, and on land its pages rotted. In the bells, sealed with sap rubber, they have stayed dry for two hundred years.",
+   "summary": "Seven curved towers float in a ring on the western lake. Under them hang seven clay bells, full of air and lined with books. The Agaceph scholars who live in the towers have a dead mission's library. On land its pages rotted. In the bells, sealed with sap rubber, they have stayed dry for two hundred years.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2654,7 +2654,7 @@
     },
     {
      "aspect": "people",
-     "text": "Seven scholars. The eldest knows the library best and teaches.",
+     "text": "Seven scholars. The eldest knows the library best.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2790,11 +2790,6 @@
     {
      "kind": "trader-spells",
      "detail": "Illusion tomes to Apprentice, with scrolls of calm and of fear",
-     "count": 1
-    },
-    {
-     "kind": "trainer",
-     "detail": "Journeyman Illusion, from the eldest",
      "count": 1
     },
     {
@@ -3037,7 +3032,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Tower-Warden's Axe, an elven war axe that strikes with lightning, in the lowest room of the tower",
+     "detail": "the White Axe, an elven war axe that strikes with lightning, in the lowest room of the tower",
      "count": 1,
      "sharp": true
     },
@@ -3406,7 +3401,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Five spear-bearers are posted on the road between Renhu and Seafalls. They drum when they need help. Their mound is the drum. It is hollow, with wamasu hides sewn together and stretched across the top. The sound goes out through four mouths in the sides.",
+   "summary": "Five spear-bearers are posted on the road between Renhu and Seafalls. They drum when they need help. Their mound is a hollow drum, with wamasu hides sewn together and stretched across the top. The sound goes out through four mouths in the sides.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3732,7 +3727,7 @@
     },
     {
      "aspect": "present",
-     "text": "The dreugh stopped eating nine days ago, and then tore open a net-boat.",
+     "text": "The dreugh stopped eating nine days ago. Then they tore open a net-boat.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3907,7 +3902,7 @@
     "form": "The largest mound is the guesthouse. The causeway goes through the foot of all three and is broad enough for two people with a basket.",
     "under": {
      "scale": "small",
-     "text": "The causeway goes on across the bed of the inlet, deep enough to cover a tall man. The last stretch to the cave is a swim of a few breaths, with air on the ledge at the end. The cave has a ledge above the water and a flat stone with sixty years of fish-scale on it."
+     "text": "The causeway goes on across the bed of the inlet, deep enough to cover a tall man. The last stretch to the cave is a short swim. Inside, a ledge stands above the water beside a flat stone with sixty years of fish-scale on it."
     },
     "now": "The dreugh have stopped eating.",
     "sense": "Baskets knocking on the causeway at slack water.",
@@ -3952,7 +3947,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "This is the one village of the Spray-Folk, a coast people who live too far from any tree to hear the Hist. They pilot for Archon, and their boats run to Archon and Thorn.",
+     "text": "This is the one village of the Spray-Folk, a coast people who live too far from any tree to hear the Hist. They pilot for Archon. Their boats run to Archon and Thorn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4106,7 +4101,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The pupil wants the slaughterfish killed before her dive. A burnt barge-store stands on the shore. The elders sentenced the man who burned it to days of labour for its owner, and his debt was sold on to Thorn.",
+     "text": "The pupil wants the slaughterfish killed before her dive. A burnt barge-store stands on the shore. The elders sentenced the man who burned it to days of labour for its owner. His debt was sold on to Thorn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4548,7 +4543,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "One corner of the house went down into the marsh in a night. The rest of it stayed in one piece. It leans there still, black and enormous, with its high corner over the trees. Everything inside that was not built in has slid to the bottom, and the dead of the family walk among it.",
+   "summary": "One corner of the house went down into the marsh in a night. The rest of it stayed in one piece. It leans there still, black and enormous, with its high corner over the trees. Everything inside that was not built in has slid to the bottom. The family's dead walk among it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],

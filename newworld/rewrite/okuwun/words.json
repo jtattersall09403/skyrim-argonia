@@ -60,6 +60,24 @@
   "why": "as above"
  },
  {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "a thief brought a ring up from Sethiral's lower halls",
+  "new": "a thief brought a ring up from the hall under the river at Ald Sethan",
+  "why": "the ruin's new form"
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "Somebody went down into Sethiral's lower halls for a ring and left it in a hollow stump above the ruin.",
+  "new": "A thief went down into the humming hall under Ald Sethan for a ring and left it in a hollow stump above the ruin.",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "Sethiral's lower halls hum, and the household's ghosts walk them. Somebody went down anyway, came up with a ring that restores magicka, and left it in a hollow stump above the ruin.",
+  "new": "The hall under the river at Ald Sethan hums, and the household's dead walk above it. A thief went down there, came up with a ring that restores magicka and left it in a hollow stump above the ruin.",
+  "why": "as above"
+ },
+ {
   "file": "docs/design/landmark-rewards.md",
   "old": "Whatever shines goes into the Sarpa nest on the bank by the Bed Nest, so you will find an amber ring there.",
   "new": "A hackwing carries its kill to the nest on the bank by Hackwing Nest, so you will find an amber ring there.",
