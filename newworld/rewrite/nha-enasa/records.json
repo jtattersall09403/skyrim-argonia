@@ -1,0 +1,5044 @@
+{
+ "records": [
+  {
+   "id": "outpost-12-m63",
+   "name": "Snakeskin Hollow",
+   "name_from": {
+    "from": "built",
+    "by": "the Root-Folk hunters who sell skins there, in Tamrielic, for their buyers",
+    "language": "english",
+    "words": [
+     {
+      "word": "snakeskin",
+      "means": "the skins that hang down the trunk",
+      "source": "plain English"
+     },
+     {
+      "word": "hollow",
+      "means": "the inside of the dead tree",
+      "source": "plain English"
+     }
+    ],
+    "means": "the hollow tree with the snakeskins",
+    "like": "Echoing Hollow (Online:Echoing Hollow)"
+   },
+   "place_kind_id": "outpost",
+   "status": "inhabited",
+   "held_by": "four hunters of the Root-Folk of Helstrom",
+   "population": 4,
+   "footprint_radius_m": 40,
+   "siting": "inland",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "summary": "Long pale skins hang down the sides of a dead cypress at the western end of the jungle. The tree is broken off above the canopy and hollow from the roots to the break. Four hunters of the Root-Folk live in it. A giant snake sleeps under their floor, and they sell the skins that she casts.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The hunters came for the skins and stayed because no other beast comes near the tree. Their three floors are one above another. There is a barred hatch in the lowest.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The snake has gone in and out through the roots for longer than the oldest hunter has lived. Her sides have rubbed the rotten heart away, and the wall is smooth as high as she climbs. The first floor was built above that line.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The snake has laid her eggs and has not left the den since. The hunters cannot reach this year's skin. They have moved their beds up from the lowest floor, because the hatch shakes at night.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "An old trapper, his daughter-in-law and two young hunters from Helstrom.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "They sell pelts and snakeskin at Tselan. Weavers buy the skin to wrap fine cloth. Salt and arrowheads come back.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "They belong to Helstrom's Hist and go home to it for a naming. The trapper's two sons are staked in the wet ground below the rise.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The snake strikes at whoever comes down into the den. Giant centipedes hunt the jungle path below the gully.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The trapper has seen torches moving at night in the ruin at Kaochalit. The daughter-in-law wants the new skin brought up before the damp spoils it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the foot of the tree and the yard with the drying frames"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Belly-Scale Boots, light boots of snakeskin that turn poison, on a dead hunter's feet in the den",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trainer",
+     "detail": "Light Armor, Journeyman, taught by the old trapper on the top floor",
+     "count": 1
+    },
+    {
+     "kind": "trader-hunter",
+     "detail": "the old trapper buys hides and sells bows, arrows, snakeskin and smoked meat",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a hammock on the second floor",
+     "count": 1
+    },
+    {
+     "kind": "tanning-rack",
+     "detail": "a tanning rack beside the drying frames at the foot of the tree",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "the giant snake in the den under the hatch",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant centipedes on the jungle path",
+     "count": 1,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "the jungle path below the gully",
+     "bearing_deg": 80,
+     "distance_m": 120
+    },
+    {
+     "kind": "treasure",
+     "detail": "a trapper's pack and bow beside the jungle path",
+     "count": 1,
+     "setting": "nearby"
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "They are one family or band of the region's own people.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Giant snakes sleep coiled beneath the marsh's trees.",
+    "source": "story/lore/topics/loading-facts.md:787",
+    "changed": "the width of the hollow in the tree, which one snake has worn over many years"
+   },
+   "design": {
+    "what": "hollow tree over a snake's den",
+    "landmark": "A dead cypress is worn hollow by the giant snake that sleeps beneath it, and her cast skins hang down its sides.",
+    "met": "from afar",
+    "silhouette": "One thick grey trunk stands broken off short above the canopy, with long pale strips hung down from the break.",
+    "outline": "q0,13,31,0,1;q-9,7,5,0;q9,8,6,0;d-3,3,3,30;b6.8,3,29,0;b-6.8,2.6,27,0",
+    "approach": "The trunk is seen over the jungle from the river. Close to, the skins move a little in the wind and the ground at the foot is bare.",
+    "form": "A round door is cut between two roots. A stair goes up inside the wall past three round floors, each with a window through the bark. The hatch is in the lowest floor.",
+    "under": {
+     "scale": "small",
+     "text": "A sloping way between the taproots leads down to a round earth chamber. Old skins are trodden into its floor. The snake lies round her eggs at the far side."
+    },
+    "reason": "Rot opened the heart of the tree and the snake widened it. The hunters live there because the rise is dry and the skins sell.",
+    "now": "The snake has laid and will not leave the den.",
+    "sense": "dry skins rustling, and a smell like cucumber at the hatch",
+    "trick": {
+     "mass": "a broken hollow trunk hung with pale skins",
+     "odd": "a snake has worn a tree hollow",
+     "under": "a root den floored with cast skins",
+     "does": "lifts a hatch and goes down to a snake",
+     "takes": "snakeskin boots against poison"
+    },
+    "quest_needs": [
+     {
+      "quest": "ties with Tselan and Kaochalit",
+      "needs": "hunters who carry pelts to Tselan; a trapper who tells of the torches at Kaochalit"
+     }
+    ],
+    "kits": [
+     "canopy",
+     "root-and-sap",
+     "wild-deep"
+    ],
+    "made": {
+     "pieces": [
+      "hollow cypress trunk, broken at the top, with round floors and a wall stair",
+      "long cast snakeskin, hung and trodden flat",
+      "root den with taproots"
+     ]
+    }
+   }
+  },
+  {
+   "id": "imperial-ruin-m19-m82",
+   "name": "Canebrake Waystation",
+   "name_from": {
+    "from": "built",
+    "by": "the Empire's road-builders, under the Third Empire",
+    "language": "english",
+    "words": [
+     {
+      "word": "canebrake",
+      "means": "a thicket of tall cane, here bamboo",
+      "source": "plain English"
+     },
+     {
+      "word": "waystation",
+      "means": "a stopping place on a road",
+      "source": "plain English"
+     }
+    ],
+    "means": "the waystation in the cane",
+    "like": "Borderwatch (docs/research/place-names.md, section 2)"
+   },
+   "status": "occupied",
+   "held_by": "a bandit crew that robs the Gideon road",
+   "population": 0,
+   "footprint_radius_m": 40,
+   "siting": "inland",
+   "danger_band_id": "D4",
+   "importance": 2,
+   "summary": "A plume of bamboo stands over the Gideon road with a broken Imperial tower leaning in it. The tower has sunk by a whole storey. The bamboo came up through its floors, and the roots bound the mud before it could sink any further. Bandits go in and out by a door that was once a storey above the ground.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The bandits have the tower, and camp on the flat roof of the granary, which has gone down to its eaves. There are archers on the tower top.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The road-builders of the Third Empire cleared a canebrake because the ground under it was the firmest that they could find. Imperial houses sink in this soil, and this one began to in its first wet season. The cane that they had cut grew back through the stable.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The crew has taken carters off the road and has them chained in the tower until their kin pay. At dusk the leader comes down to the door, under the old portcullis, to look along the road.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "Eight bandits, and the carters whom they have taken prisoner.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "It was once a bed and a change of horses for the road. The crew lives on ransom and sells stolen goods in Gideon.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "A shrine of Zenithar stands broken beside the road. Travellers from Gideon still leave a coin on its step.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The archers can see the whole bend below them. The portcullis over the door can be dropped by its lever on the stair.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "A carter's wife in Gideon will pay for news of him. The street door of the waystation is still down there, with the road-warden's room behind it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 40,
+     "facing_deg": 90,
+     "why": "the sunken storey lies in the ground, and a hole in the ditch bank leads into it"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Road-Warden's Sword, a glass sword that drains the stamina of whoever it cuts, in the warden's room beside the buried stable",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "bandits on the granary roof, on the stair and on the tower top",
+     "count": 7,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the leader of the crew, at the tower door at dusk",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the crew's chest in the top room of the tower",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "stolen caravan goods under hides on the granary roof",
+     "count": 1
+    }
+   ],
+   "lore": {
+    "has": "Imperial houses built on the marsh's soil sank.",
+    "source": "story/lore/topics/material-culture.md:28",
+    "changed": "how much of the house is left standing, because the roots of the bamboo stopped it halfway"
+   },
+   "design": {
+    "what": "sunken tower gripped by bamboo",
+    "landmark": "Bamboo grew up through a sinking tower and stopped it halfway down.",
+    "met": "from afar",
+    "silhouette": "A tall feathered plume of cane, broad at the top, has one broken square tower leaning in it and a low flat roof at its foot.",
+    "outline": "d3,30,13,17;e3,24,20,8;q-7,8,18,0,-2;b-19,14,2.6,0;q12,3,14,0",
+    "approach": "The road from Gideon comes round a bend, and the plume stands over it. Stems knock together in the wind. The tower is seen only from the near side.",
+    "form": "The door at road level was an upper gate and still has its portcullis, with the lever on the stair inside. Living stems as thick as a leg have opened one wall and stand in the stair. The carters are chained in the room above the door. The granary block stands beside the tower, sunk to the eaves.",
+    "under": {
+     "scale": "small",
+     "text": "The stair goes down past the door to the old ground floor. It is a vaulted stable with earth against its street door and white roots through its roof. The first cut stumps are there with the new stems growing out of them. A hole under the root mat comes out in the roadside ditch."
+    },
+    "reason": "The road-builders wanted firm ground a day from Gideon and cleared the cane to have it.",
+    "now": "Carters are chained in the tower for ransom.",
+    "sense": "hollow stems knocking overhead",
+    "trick": {
+     "mass": "a plume of bamboo with a tower leaning in it",
+     "odd": "roots stopped a tower as it sank",
+     "under": "a stable with its street door underground",
+     "does": "goes in upstairs and down to a buried stable",
+     "takes": "a warden's sword that tires its victims"
+    },
+    "quest_needs": [
+     {
+      "quest": "Shadowscales 8, The Signal Tower",
+      "needs": "a square Imperial tower on the road north of Gideon; its leader at the door at dusk; a portcullis over that door with a lever on the stair; archers on the top; the granary roof as the bandits' yard, in shot from the cane; carters in shackles behind an Expert lock or the leader's key"
+     },
+     {
+      "quest": "ties with Gideon",
+      "needs": "the broken shrine of Zenithar with a coin on its step"
+     }
+    ],
+    "kits": [
+     "imperial-frontier",
+     "imperial-workings"
+    ],
+    "made": {
+     "pieces": [
+      "bamboo stand at its true size, with stems through a floor and a wall",
+      "tower set a storey down in the ground",
+      "vaulted stable with roots through the roof"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kothringi-ruin-m19-m79",
+   "name": "Ship Cairn",
+   "name_from": {
+    "from": "built",
+    "by": "the Naka-Desh of the river, friends of the Kothringi, who knew what lay in the hill",
+    "language": "english",
+    "words": [
+     {
+      "word": "ship",
+      "means": "the shape of the grave",
+      "source": "plain English"
+     },
+     {
+      "word": "cairn",
+      "means": "a grave of piled stones",
+      "source": "plain English"
+     }
+    ],
+    "means": "the cairn that is built as a ship",
+    "like": "Tomb of Many Spears (docs/research/place-names.md, 1.5)"
+   },
+   "status": "occupied",
+   "held_by": "grave-robbers from the river road",
+   "population": 0,
+   "footprint_radius_m": 50,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "The prow of a stone ship stands out of a hillside, with raw earth under it where the slope has fallen away. The Kothringi buried a drowned crew here and built their cairn in the shape of the ship. The crew are still in it, each under a pile of stones on the deck. Robbers have got in ahead of the scholars.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The robbers sleep on the lowest deck and break open one cairn a night. They have reached the middle of the ship.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The ship went down off the Topal coast in the First Era and the crew were carried home by their own town. The town built the ship again in fieldstone with three decks. Then they turfed it over.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Last winter's rains took the turf and stones off the bow. Lucan Severinus, a scholar of Gideon, comes out on fine days to copy the lintel that lies below it. He does not know that the robbers are inside.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "A gang of robbers and their leader, all from the river road.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "It was a grave and never earned anything. The robbers sell bronze and silver in Gideon, where fortune hunters have always dug for Kothringi goods.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The Kothringi prayed to Z'en, god of toil. A hand is carved at the head of each cairn.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Snakes lie on the warm stones below the prow. The robbers will fight to stay, and their lookout sits just inside the hatch.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "Lucan Severinus wants the last panel of the lintel copied, and it lies on the side where the snakes are. The captain's cairn is in the stern and has not been opened.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 50,
+     "facing_deg": 180,
+     "why": "the prow stands out of a steep bank"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Stroke Oar's Ring, silver, which gives its wearer more stamina, in the captain's cairn in the stern",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "grave-robbers on the three decks",
+     "count": 5,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the leader of the robbers, beside the captain's cairn",
+     "count": 1,
+     "reward": "unique-item"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the robbers' sacks of Kothringi bronze and silver on the lowest deck",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "snakes on the stones below the prow",
+     "count": 2,
+     "reward": "treasure"
+    }
+   ],
+   "lore": {
+    "has": "The Kothringi were buried in cairns.",
+    "source": "story/lore/topics/lost-peoples.md:37",
+    "changed": "the shape of the cairn, because the dead are one ship's crew"
+   },
+   "design": {
+    "what": "crew's grave built as a stone ship",
+    "landmark": "A Kothringi crew lie in a cairn that is built as their ship.",
+    "met": "on arriving",
+    "silhouette": "A high stone prow thrusts out of a steep green slope, over a raw scar of fallen earth.",
+    "outline": "M-13,44,18;s4,16,9,3;q18,7,15,3,8;b11,14,7,5",
+    "approach": "A path goes up a dry valley with river shells in the turf. The prow comes into view over a rise and points down the valley.",
+    "form": "Fallen stones make a rough stair up the side of the bow to the breach behind the prow. A wooden hatch that the robbers have laid over the breach leads down. The carved lintel lies on the grass below, with the wave, the ship and the carrying home on it.",
+    "under": {
+     "scale": "large",
+     "text": "Three low decks of dry stone lie one below another, each as long as the ship. Cairns stand on them in two rows. The captain lies in the stern of the lowest. Behind him the builders' passage goes back into the hill, to a round domed hall with a stone table where the mourners ate."
+    },
+    "reason": "The town built it for its own drowned, from the fieldstone of the valley.",
+    "now": "Robbers are breaking open the graves.",
+    "sense": "stone knocked against stone, far below",
+    "trick": {
+     "mass": "a stone prow out of a green hillside",
+     "odd": "a cairn built as a whole ship",
+     "under": "three stone decks with a crew's graves in rows",
+     "does": "goes down through the decks of a grave",
+     "takes": "a silver ring for a rower's wind"
+    },
+    "quest_needs": [
+     {
+      "quest": "tie with Gideon, Lucan Severinus",
+      "needs": "the carved lintel on the grass below the prow, and a spot beside it where the scholar can sit and copy"
+     }
+    ],
+    "kits": [
+     "kothringi-stone",
+     "kothringi-deep"
+    ],
+    "made": {
+     "pieces": [
+      "dry-stone ship's prow and bow with a breach",
+      "low stone deck with a hatch",
+      "single cairn, closed and opened",
+      "carved lintel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "outpost-m18-m84",
+   "name": "Shellcutters' Landing",
+   "name_from": {
+    "from": "built",
+    "by": "the boatmen of the river, for the family who work there",
+    "language": "english",
+    "words": [
+     {
+      "word": "shellcutters",
+      "means": "people who cut shell, here dreugh shell",
+      "source": "plain English"
+     },
+     {
+      "word": "landing",
+      "means": "a place where boats tie up",
+      "source": "plain English"
+     }
+    ],
+    "means": "the landing of the people who cut shell",
+    "like": "Egg-Tenders' Quarters (docs/research/place-names.md, 1.5)"
+   },
+   "status": "inhabited",
+   "held_by": "a family of four Naka-Desh",
+   "population": 4,
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "summary": "One long thatch runs down the river bank and on under the water. Above it is a shop with a counter and a stove. Below it, on the river bed, is the workroom, where red shells stand on racks and the front is open to anything that swims. The family cuts dreugh shell, and the dreugh have lately come back.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The Naka-Desh breathe water, so the lower half of the house is as much use to them as the upper. A stranger comes in by the plank walk and buys at the dry counter.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Dreugh",
+       "locator": "Lore:Dreugh",
+       "url": "https://en.uesp.net/wiki/Lore:Dreugh",
+       "section": "Life Cycle"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The shellcutter's mother found the cave in the bank with the empty shells in it. She built over the deep pool beside it, and the shell for all her work came from that beach.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Dreugh",
+       "locator": "Lore:Dreugh",
+       "url": "https://en.uesp.net/wiki/Lore:Dreugh",
+       "section": "Life Cycle"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Land dreugh have nested in the cave again, and the family cannot fetch shell from its beach. What stands on the racks is the last of it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Dreugh",
+       "locator": "Lore:Dreugh",
+       "url": "https://en.uesp.net/wiki/Lore:Dreugh",
+       "section": "Life Cycle"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "The shellcutter, her husband, who runs a ferry, and their two grown sons.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Dreugh",
+       "locator": "Lore:Dreugh",
+       "url": "https://en.uesp.net/wiki/Lore:Dreugh",
+       "section": "Life Cycle"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Cut shell goes to Gul-Tej by boat as plates, bowls and pieces of armour. Rope, iron and rice come back.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Dreugh",
+       "locator": "Lore:Dreugh",
+       "url": "https://en.uesp.net/wiki/Lore:Dreugh",
+       "section": "Life Cycle"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "They visit their own Hist at each naming and speak well of the Kothringi, who played music for their grandmothers' people.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Dreugh",
+       "locator": "Lore:Dreugh",
+       "url": "https://en.uesp.net/wiki/Lore:Dreugh",
+       "section": "Life Cycle"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The dreugh in the cave attack whoever comes near their mud nest. Slaughterfish swim in the channel between the shop and the cave.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Dreugh",
+       "locator": "Lore:Dreugh",
+       "url": "https://en.uesp.net/wiki/Lore:Dreugh",
+       "section": "Life Cycle"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "A net has to go to Gul-Tej by the ferry. The shellcutter would like to know whether the shells on the beach are still whole.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Dreugh",
+       "locator": "Lore:Dreugh",
+       "url": "https://en.uesp.net/wiki/Lore:Dreugh",
+       "section": "Life Cycle"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the dry half of the house and the plank walk"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 40,
+     "why": "the house runs down the bank into the river, with a pool dug at its foot for the workroom, deeper than a person is tall"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Dreugh Helm, cut from one head-shell, which lets its wearer breathe under water, on the last rack in the workroom",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the shellcutter sells shell shields and helms, fish-spears, knives and arrows at the dry counter",
+     "count": 1
+    },
+    {
+     "kind": "spell-tome",
+     "detail": "a tome of Waterbreathing for sale at the counter",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "lines and nets at the end of the plank walk",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "land dreugh at their nest in the cave",
+     "count": 3,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "the cave in the river bank, downstream of the house",
+     "bearing_deg": 180,
+     "distance_m": 110
+    },
+    {
+     "kind": "treasure",
+     "detail": "dreugh wax, pearls and a drowned fisher's silver among the shells on the cave's beach",
+     "count": 1,
+     "setting": "nearby"
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "They are one family or band of the region's own people.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Dreugh shell was worked into spoons at Bogmother.",
+    "source": "story/lore/topics/loading-facts.md:243",
+    "changed": "where the shell is worked, because the cutters breathe water"
+   },
+   "design": {
+    "what": "shell-cutters' house with a drowned workroom",
+    "landmark": "The lower half of the shop stands on the river bed, where its cutters go about their work under water.",
+    "met": "on arriving",
+    "silhouette": "One steep thatch slopes from a short gable on the bank down into the river, beside a rack of red shells.",
+    "outline": "q-7,7,9,0;s3,16,8.4,6,1;b-14,6,5;q-23,8,4;b-2,3,12",
+    "approach": "A plank walk leads out from the bank. After dark a pale green light comes up through the water beside it.",
+    "form": "The dry half is one room with a counter, a stove and beds above. The thatch goes on past it, down into the pool, and shelters a lower half that has walls but no floor and an open front on the river side.",
+    "under": {
+     "scale": "small",
+     "text": "On the river bed are benches, tools and racks of soaking shell, lit by glowing fungus. The bed runs on to a cave in the bank. Its mouth is waist-deep, and its floor rises to a dry beach where whole empty dreugh shells stand along the wall."
+    },
+    "reason": "The pool is the deepest near the cave, and the shell comes from there.",
+    "now": "Dreugh have nested where the family gets its shell.",
+    "sense": "wet horn and stove smoke",
+    "trick": {
+     "mass": "a long thatch running down into a river",
+     "odd": "a workroom on the river bed",
+     "under": "a beach of empty dreugh shells",
+     "does": "swims in at a drowned shopfront",
+     "takes": "a shell helm for breathing water"
+    },
+    "quest_needs": [
+     {
+      "quest": "tie with Gul-Tej",
+      "needs": "a rack of drying fish on the plank walk, and a ferryman who deals with Gul-Tej's boats"
+     }
+    ],
+    "kind_of_water": "living above, work below",
+    "kits": [
+     "woven-reed",
+     "argonian-stilt-reed",
+     "wild-deep"
+    ],
+    "made": {
+     "pieces": [
+      "long thatch slope that goes into the water",
+      "lower half with walls and no floor",
+      "rack of whole and cut dreugh shell",
+      "mud nest"
+     ]
+    }
+   }
+  },
+  {
+   "id": "outpost-m20-m77",
+   "name": "Hide Masts",
+   "name_from": {
+    "from": "built",
+    "by": "the boatmen of Gul-Tej, for what they steer by",
+    "language": "english",
+    "words": [
+     {
+      "word": "hide",
+      "means": "the skin of a beast, here a crocodile",
+      "source": "plain English"
+     },
+     {
+      "word": "masts",
+      "means": "the masts of the wrecked ships",
+      "source": "plain English"
+     }
+    ],
+    "means": "the masts with the hides on them",
+    "like": "Broken Tusk (Online:Broken Tusk)"
+   },
+   "status": "inhabited",
+   "held_by": "a family of four Naka-Desh tanners",
+   "population": 4,
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "summary": "From two bends away a great brown sail stands over the river, but there is no ship under it. The sail is made of crocodile hides, laced edge to edge and hung to dry on the masts of a wrecked fleet. A picture is painted across them. It shows this bend of the river and a round hole in the bank.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [
+    {
+     "alias": "Nahk-Zeel"
+    }
+   ],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The tanners live on a deck at the foot of the masts, out of the wind. They sell armour and leather, and take each hide down when it is dry.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "Traders' ships were driven on to the gravel bar in one season's flood, long before the tanners came. The hulls have gone to pieces and the masts have stood because the family tars them every year.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Crocodiles have moved back into the cave behind the round hole. The first tanner of the family went in to finish copying its floor, and did not come out.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "The tanner, his son and daughter, who hunt, and an uncle who runs the shop. A relic-buyer from Cyrodiil lodges with them.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Leather goes down to Gul-Tej. The guards at the False Front sell them meat.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "They ask a beast's pardon before the first cut. They remember the Kothringi as friends of their people.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Crocodiles lie on the gravel bar and in the cave. The deck is safe.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The relic-buyer pays well for unbroken Kothringi bowls. A message for Gul-Tej is waiting for a boat.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the deck and the shop"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 40,
+     "why": "the masts stand in the shallows and the hole is in the foot of the bank"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the First Tanner's Cuirass, light armour of crocodile hide that gives its wearer more health, on her bones in the cave",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trader-hunter",
+     "detail": "the uncle sells hide and scaled armour, bows, arrows and smoked meat in the shop on the deck",
+     "count": 1
+    },
+    {
+     "kind": "tanning-rack",
+     "detail": "a tanning rack beside the bark vats at the end of the deck",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "lines and a bait barrel on the river side of the deck",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "crocodiles on the nests in the cave",
+     "count": 3,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "a crocodile on the gravel bar",
+     "count": 1,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "the gravel bar, downstream of the deck",
+     "bearing_deg": 90,
+     "distance_m": 120
+    },
+    {
+     "kind": "treasure",
+     "detail": "a boatman's oilskin bag under the ribs of a wreck on the gravel bar",
+     "count": 1,
+     "setting": "nearby"
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "They are one family or band of the region's own people.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Crocodile hide is worked into armour and travel bags.",
+    "source": "story/lore/topics/ecology-encounters-loot.md:125",
+    "changed": "where the hides are dried, because the masts are the only tall dry timber on the river"
+   },
+   "design": {
+    "what": "painted sail of crocodile hides",
+    "landmark": "Crocodile hides hang on the masts of a wrecked fleet, laced into one sail as big as a hillside.",
+    "met": "from afar",
+    "silhouette": "Tall thin masts carry one vast square sail of patches, with a small low camp at its foot.",
+    "outline": "b0,46,1.4;q-21,1.5,20,0;q-7,1.5,24,0;q7,1.5,23,0;q21,1.5,19,0;b-7,27,15,6;b14,14,12,7;b2,7,4,1.4;b-9,5,3,1.4",
+    "approach": "The sail comes into sight over the trees at the second bend. At the first bend the seams show, and then the paint.",
+    "form": "The deck stands on posts among the masts, with the shop, the vats and two huts on it. Ribs and planks of the old ships lie in the shallows below.",
+    "under": {
+     "scale": "small",
+     "text": "The round hole is in the foot of the bank, a short dive down, and it has no door. A flooded stair behind it climbs into a dry cave inside the bank. The Kothringi laid its floor in river pebbles as a picture of the bend. Floods have washed sand over half of it, and crocodiles nest there."
+    },
+    "reason": "Hides want wind to dry, and there is no other tall timber on this reach. The painting is a copy of the cave's floor.",
+    "now": "Crocodiles have taken the cave where the first tanner died.",
+    "sense": "tan-bark, tar and creaking leather",
+    "trick": {
+     "mass": "one vast patched sail over a river",
+     "odd": "a sail of hides with no ship under it",
+     "under": "a pebble floor where crocodiles nest",
+     "does": "finds a hole in the bank by a painting",
+     "takes": "a tanner's crocodile cuirass"
+    },
+    "quest_needs": [
+     {
+      "quest": "ties with Gul-Tej, the False Front and Aithros",
+      "needs": "a tanner with a message for Gul-Tej; a buyer of meat; a Cyrodilic relic-buyer who wants unbroken Kothringi bowls"
+     }
+    ],
+    "kits": [
+     "argonian-stilt-reed",
+     "wreck-timber",
+     "kothringi-deep"
+    ],
+    "made": {
+     "pieces": [
+      "laced sail of hides with the painted bend, between masts",
+      "tarred mast with a yard",
+      "round hole in a bank with a flooded stair",
+      "pebble picture floor, half under sand"
+     ]
+    }
+   }
+  },
+  {
+   "id": "outpost-m23-m80",
+   "name": "Xal-Jum",
+   "name_from": {
+    "from": "built",
+    "by": "its own Root-Folk, when they wove the first band",
+    "language": "jel",
+    "words": [
+     {
+      "word": "Xal",
+      "means": "sacred",
+      "source": "The Sharper Tongue: A Jel Primer"
+     },
+     {
+      "word": "Jum",
+      "means": "weave",
+      "source": "Loremasters Archive: Murkmire Q&A"
+     }
+    ],
+    "means": "the sacred weave",
+    "like": "Xal-uxith, sacred nest (Lore:Jel)"
+   },
+   "status": "inhabited",
+   "held_by": "four Root-Folk of Helstrom",
+   "population": 4,
+   "footprint_radius_m": 40,
+   "siting": "swamp",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "A tower of black and white reed stands in open swamp with the red-flowering crown of a tree coming out of the top. A young Hist grows inside it. The builders of the xanmeers shut their Hist away in a chamber of stone. These people do not build in stone, so they have woven one.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The tower has two walls with a stair between them. The tree stands in the middle with its pool of sap at its foot, and the four sleep in niches in the inner wall.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/lilmoth.md",
+       "locator": "story/lore/lilmoth.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "A root of Helstrom's Hist sent up a shoot here, as the third Hist of Lilmoth grew from the root of the second. Helstrom's tree-minder sent the first weavers. They add a band each year, black and then white.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/lilmoth.md",
+       "locator": "story/lore/lilmoth.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The hunter who went out to cut reed for this year's band has not come back. He was heard shouting from the reed beds to the south.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/lilmoth.md",
+       "locator": "story/lore/lilmoth.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "A tree-minder, a fisher, an archer and a midwife, all Root-Folk. The hunter is the fifth.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/lilmoth.md",
+       "locator": "story/lore/lilmoth.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Resin and the first shells of eggs go to Helstrom as gifts. Rice and arrows come back.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/lilmoth.md",
+       "locator": "story/lore/lilmoth.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The four belong to this tree now. The tree-minder sleeps against it and tells the others about her visions.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/lilmoth.md",
+       "locator": "story/lore/lilmoth.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Crocodiles hunt the reed beds. The causeway and the tower are safe.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/lilmoth.md",
+       "locator": "story/lore/lilmoth.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "Find the hunter in the reeds and see him home. The drowned roots under the causeway have a hollow in them where the first weavers lived.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/lilmoth.md",
+       "locator": "story/lore/lilmoth.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the floor of the tower and the head of the causeway"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Resin Bead, a necklace that blunts lightning, in the hollow under the causeway",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "communion",
+     "detail": "the power Hide in the Reeds, given at the tree to whoever brings the hurt hunter home",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "hardened beads of Hist resin on the inside of the weave",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Archery, Journeyman, taught by the archer on the rim",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot at the first turn of the stair",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "crocodiles round the hurt hunter",
+     "count": 3,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "the reed beds south of the tower",
+     "bearing_deg": 210,
+     "distance_m": 120
+    },
+    {
+     "kind": "treasure",
+     "detail": "a bundle of arms and coin on a drowned raft in the reed beds",
+     "count": 1,
+     "setting": "nearby"
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "They are one family or band of the region's own people.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Each xanmeer had a chamber to house its tribe's Hist and shut out invaders.",
+    "source": "story/lore/topics/material-culture.md:39",
+    "changed": "the material, because living Root-Folk do not build in stone"
+   },
+   "design": {
+    "what": "woven tower round a young Hist",
+    "landmark": "Root-Folk have woven a tower of reed round a Hist, as the xanmeers' builders shut theirs in stone.",
+    "met": "from afar",
+    "silhouette": "A slender reed tower in bands of black and white flares at the lip. Red flowers stand above it on the boughs of a tree.",
+    "outline": "q0,13,19,0;q0,15.5,7,13;d0,19,9,20;b14,16,1.6;b25,8,1.2",
+    "approach": "The bands are seen across black water by day and the glow of the flowers by night. A causeway of living root runs out to a low round door.",
+    "form": "The stair winds up between the two walls to a walk round the rim, level with the crown. The inner wall is open to the sky. A drying rack stands by the causeway.",
+    "under": {
+     "scale": "small",
+     "text": "A gap beside the causeway's knot leads down among the roots to a dry hollow. The first weavers slept here before the walls were up, and their reed-knives and mats are still in it."
+    },
+    "reason": "The shoot came up in open water, where crocodiles and sap-thieves could reach it.",
+    "now": "The reed-cutter lies hurt among crocodiles.",
+    "sense": "resin, and wind passing through reed",
+    "trick": {
+     "mass": "a banded reed tower with a tree in it",
+     "odd": "a xanmeer's inmost chamber made of reed",
+     "under": "a root hollow where the weavers first slept",
+     "does": "climbs between two woven walls to a tree's crown",
+     "takes": "a resin bead against lightning"
+    },
+    "quest_needs": [
+     {
+      "quest": "main quest 19, the parted trees",
+      "needs": "the living Hist, its sap pool and the people here on one switch shared by the parted places, and a dead, blackened twin of the tree on the same spot with its pool cold when the switch is off"
+     },
+     {
+      "quest": "communion",
+      "needs": "a lost, hurt hunter in the reeds and a way home for him"
+     },
+     {
+      "quest": "tie with Helstrom",
+      "needs": "a drying rack; people who send resin and shells to Helstrom's tree-minders"
+     }
+    ],
+    "kits": [
+     "woven-reed",
+     "root-and-sap"
+    ],
+    "made": {
+     "pieces": [
+      "double-walled woven tower in two colours, with a stair between the walls",
+      "living-root causeway",
+      "sleeping niche"
+     ]
+    }
+   }
+  },
+  {
+   "id": "guxal",
+   "name": "Guxal",
+   "name_from": {
+    "from": "map"
+   },
+   "place_kind_id": "hamlet",
+   "status": "inhabited",
+   "held_by": "a clan of the Root-Folk of Helstrom",
+   "population": 7,
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "summary": "At dusk Guxal is one gold light hanging over the bay. A bough of the great depassa tree broke long ago, and its gum ran and set for generations until it was a drop as tall as a house. Seven Root-Folk live inside it. A hunter who died on the bough is in the wall of the top room, with his bow on his back.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The gum of the depassa sets as hard as horn. The clan's grandparents melted four rooms in the drop with hot irons, and the walls are clear enough to see the moons by.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "Snakes hunt the mud bank at night and will not climb the gum. The first family slept under the drop, and then made a room in it. Archein landlords once took half of the gum. The clan has paid them nothing since the secession.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The last storm cracked the drop from the dead hunter's shoulder to the open air. New gum has run down the trunk and over the root where the clutch lies, and the eggs are late.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "A headwoman who is an archer, her son and his wife, a brother who taps the trees, two grown granddaughters and an uncle who sits with the eggs.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Gum, smoked fish, hides and feathers go to Thorn by dugout and come back as salt and cloth. The sawyers of Cutbank Camp buy food and rope here.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "A root of Helstrom's Hist comes up through the bank behind the tree. They lay their eggs against it and return their dead to the ground beside it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "A jaguar hunts the path behind the fish racks. The bay is quiet.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The headwoman wants Tsonac's tree-minder to see the clutch before more gum runs. A smuggler's raft is hidden in the reeds below the bank.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the stilt platforms"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 40,
+     "why": "canoes land on the shore"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Gum-Black Bow, loose in the cracked wall of the top room, whose arrows tire whatever they hit",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trainer",
+     "detail": "Archery, Apprentice, taught by the headwoman in the top room",
+     "count": 1
+    },
+    {
+     "kind": "trader-hunter",
+     "detail": "the headwoman's son buys hides and sells smoked fish, bows and arrows",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "his wife sells food, rope, knives, arrows, lockpicks and salt on the smoking floor",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "clear gum from the cups on the shore trees",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a hammock in the second room",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot over the fire on the smoking floor",
+     "count": 1
+    },
+    {
+     "kind": "tanning-rack",
+     "detail": "a tanning rack beside the fish racks",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fish from the dugouts on the mud bank",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "a jaguar on the jungle path",
+     "count": 1,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "the jungle path behind the drying racks",
+     "bearing_deg": 200,
+     "distance_m": 110
+    },
+    {
+     "kind": "treasure",
+     "detail": "a dead trapper's snares and arrows beside the jungle path",
+     "count": 1,
+     "setting": "nearby"
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "They are one family or band of the region's own people.",
+    "counts": {
+     "ArgonianRace": 7
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "The depassa is a tree whose gum sets very hard.",
+    "source": "docs/research/place-names.md:178",
+    "changed": "the size of the lump, because one broken bough has run for generations"
+   },
+   "design": {
+    "what": "hamlet inside a drop of gum",
+    "landmark": "A drop of tree gum as tall as a house hangs from one bough, with a family living in it.",
+    "met": "from afar",
+    "silhouette": "A broad dark tree on the shore has one arm held out over the mud, with a single huge drop hanging from its end.",
+    "outline": "T-10,34,44,5;b8,26,3,27;c18,8,15,14;e18,14,15,2.5",
+    "approach": "By day the sun throws a yellow patch on the mud under the drop. At night torchbug jars light the rooms and the things that are set in the walls.",
+    "form": "A plank stair goes up from the smoking floor to a hole in the drop's side. The four round rooms are one above another, each smaller than the last. No flame is carried up. The marks of the irons are in every wall.",
+    "under": {
+     "scale": "small",
+     "text": "A short way between the roots behind the tree opens on a warm hollow in the bank. The Hist's root crosses it like a beam, with the clutch in leaves against it and new gum shining on the wood."
+    },
+    "reason": "The tree made the drop and the snakes drove the first family into it.",
+    "now": "New gum is running over the root where the eggs lie.",
+    "sense": "pepper and warm resin",
+    "trick": {
+     "mass": "one hanging drop of clear gum",
+     "odd": "a family lives in the gum of a broken bough",
+     "under": "a root hollow where a late clutch lies",
+     "does": "climbs four see-through rooms one above another",
+     "takes": "a dead hunter's bow out of the wall"
+    },
+    "quest_needs": [
+     {
+      "quest": "main quest 7, The Pale Harvest",
+      "needs": "a hamlet on the south side of the way from Tsonac to Thorn, at its present spot"
+     },
+     {
+      "quest": "Chainbreakers 7, Out by Sea",
+      "needs": "a home for Tsleeksa, who comes back to her family here and trains Light Armor"
+     },
+     {
+      "quest": "Sisei-Xul 2, The Painless Cup",
+      "needs": "three imp stools on the banks"
+     },
+     {
+      "quest": "ties with Tsonac and Thorn",
+      "needs": "the late clutch and the headwoman's request; gum resin sold to Thorn"
+     }
+    ],
+    "kits": [
+     "canopy",
+     "spore-tree",
+     "root-and-sap"
+    ],
+    "made": {
+     "pieces": [
+      "drop of gum in one piece with four rooms and clear walls",
+      "dead hunter in gum, with a bow that comes away",
+      "Hist root crossing a hollow"
+     ]
+    }
+   }
+  },
+  {
+   "id": "logging-camp-25-m63",
+   "name": "Cutbank Camp",
+   "name_from": {
+    "from": "built",
+    "by": "its sawyers, from Thorn",
+    "language": "english",
+    "words": [
+     {
+      "word": "cutbank",
+      "means": "the steep side of a river that the water has cut away",
+      "source": "plain English"
+     },
+     {
+      "word": "camp",
+      "means": "where the sawyers live",
+      "source": "plain English"
+     }
+    ],
+    "means": "the camp on the cut bank",
+    "like": "Toad-Tongue War Camp (docs/research/place-names.md, 1.5)"
+   },
+   "place_kind_id": "logging-camp",
+   "status": "inhabited",
+   "held_by": "a field-owning family of Thorn, through its gang boss",
+   "population": 6,
+   "footprint_radius_m": 25,
+   "siting": "riverbank",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "No saw is long enough for the tree at Cutbank, so the sawyers cut it from inside. The notch in its foot is as high as a house by now, and their huts stand in it with the whole trunk overhead. Last month the saw went through into the tree's rotten heart. Spiders came out.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "A cypress stands over the inlet, as thick as a fort. A square bite has been sawn out of its foot, and a camp of three huts is built in the bite.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "An Archein family began the cut to roof its houses. The field-owners took over the saws when the Archeins fell. The oldest marks are at the mouth of the notch and the newest are at the back.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The spiders took one sawyer before the gang nailed boards over the breach. The others will not saw while something is moving behind it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "A gang boss, the cook, who is married to her, and four sawyers from Thorn's river villages.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Boards and beams go down by raft to Thorn's builders and to the garrison at Fort Thornmoth. The cook buys fish and rope from Guxal.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "Grave-stakes stand among the southern roots, and that side of the tree is not cut. A sawyer who comes off shift puts a thumb of gum on the fresh wood and asks the tree's pardon.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Forest spiders live in the heart of the tree behind the boards. The camp itself is safe by day and night.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The gang boss's best raft broke loose and has lodged at Ovezza's quay. The sawyer who climbed after the spiders took the good axe with him.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "story/lore/topics/ecology-encounters-loot.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 25,
+     "why": "the sawing yard and bunkhouse"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 40,
+     "why": "logs are floated down from the landing"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Heartwood Axe, a battleaxe that takes health from what it cuts, beside the sawyer who climbed up with it, under the crown",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the cook sells food, rope, woodcutter's axes, arrows and lamp oil",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a bunk in the bunkhouse",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot on the cook's fire at the lip of the notch",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fish from the end of the timber slide",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "forest spiders in the heart of the tree",
+     "count": 5,
+     "reward": "unique-item",
+     "setting": "interior"
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "Its crew comes from Thorn's riverside villages, which are part Dunmer.",
+    "counts": {
+     "ArgonianRace": 4,
+     "DarkElfRace": 2
+    },
+    "why": {
+     "DarkElfRace": "Sawyers from Thorn's Dunmer minority, hired by the shift."
+    }
+   },
+   "lore": {
+    "has": "Timber was felled in the marsh for sale.",
+    "source": "story/lore/topics/fauna-hazards.md:118",
+    "changed": "the size of the tree, which is wider than any saw is long"
+   },
+   "design": {
+    "what": "sawyers' camp inside one giant tree",
+    "landmark": "Sawyers have cut a notch as high as a house in one living cypress, and they live in the notch.",
+    "met": "from afar",
+    "silhouette": "A trunk like a cliff stands under a flat broad crown, with a square bite out of its foot and small lit gables in the bite.",
+    "outline": "b14,40,46;q14,54,14;d10,112,24,40;b10,96,5,37;-b0,18,18;b0,20,3;G2,9,8,3;G-7,7,5,3;s-22,14,3,3;b-34,7,3",
+    "approach": "The road from the west runs through shade for some time before the traveller sees that one tree makes all of it. Then he makes out lamps at the bottom of the trunk.",
+    "form": "Bunkhouse, cook-house and drying shed stand on a floor of planed wood, under a ceiling of raw timber. A saw-pit is at the mouth. A timber slide runs from the lip to the water. The breach is at the back, behind boards and a barred door.",
+    "under": {
+     "scale": "small",
+     "text": "The heart is a tall dark well of dead wood, webbed from side to side. Shelves of fungus go up round it like a stair to a hole under the crown, where daylight comes in. The lost sawyer is there."
+    },
+    "reason": "It is the nearest great timber to Thorn that the field-owners have in their own right.",
+    "now": "Spiders have come out of the tree's heart, and the saws have stopped.",
+    "sense": "resin, sawdust and a creak overhead",
+    "trick": {
+     "mass": "one colossal trunk with a square bite sawn out",
+     "odd": "a tree felled from the inside",
+     "under": "the rotten heart of a living tree",
+     "does": "climbs fungus shelves up a hollow heart",
+     "takes": "a sawyer's axe that feeds its bearer"
+    },
+    "quest_needs": [
+     {
+      "quest": "main quest 7, The Pale Harvest",
+      "needs": "the name Cutbank Camp, spoken as a waymark; seen from the road between Thornway Watch and the fork"
+     },
+     {
+      "quest": "ties with Thorn, Guxal and Ovezza",
+      "needs": "the gang boss who asks for her raft; a cook who sells food and rope; wet timber sent to Thorn; a saw-pit with sawdust"
+     }
+    ],
+    "kits": [
+     "spore-tree",
+     "argonian-stilt-reed"
+    ],
+    "made": {
+     "pieces": [
+      "giant cypress foot with a sawn notch",
+      "planed wooden floor and raw ceiling",
+      "rotten heart shaft with fungus shelves and webs"
+     ]
+    }
+   }
+  },
+  {
+   "id": "outpost-23-m64",
+   "name": "Thornway Watch",
+   "name_from": {
+    "from": "built",
+    "by": "the garrison of Fort Thornmoth",
+    "language": "english",
+    "words": [
+     {
+      "word": "thorn",
+      "means": "the city of Thorn",
+      "source": "plain English"
+     },
+     {
+      "word": "way",
+      "means": "the road that goes there",
+      "source": "plain English"
+     },
+     {
+      "word": "watch",
+      "means": "a guard post",
+      "source": "plain English"
+     }
+    ],
+    "means": "the guard post on the road to Thorn",
+    "like": "Borderwatch (docs/research/place-names.md, section 2)"
+   },
+   "place_kind_id": "outpost",
+   "status": "garrisoned",
+   "held_by": "four soldiers of the Archwardens' garrison at Fort Thornmoth",
+   "population": 5,
+   "footprint_radius_m": 25,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "At night Thornway Watch is a lit cage in a black wood. Giant snakes hunt this road after dark, and the soldiers have moved in behind the bars to sleep. The Legion built the cage for animals. Under the floor is the pit where it tried them before they were shipped to the arenas, and the sergeant has filled the pens again.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The cage is as tall as a tower and stands on a stone drum beside the track. Four bunks, a hearth and a water barrel are inside it, round an iron grate that looks down into the pit.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The Legion's beast-catchers worked here while the arenas paid. When the Empire left, Fort Thornmoth's garrison took the post over. The pit stayed shut until this sergeant came.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The sergeant has bought a jaguar for the third pen and asks any traveller with a weapon to go down. The guards stand round the grate during a fight and call down advice.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "A sergeant, three soldiers and a Dunmer runner, who each serve a season here. The runner sells dye and takes the bets.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Fort Thornmoth sends flour. Soup, bets and the snakes' cast skins bring in the rest.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "Stone-Sleeper carters leave a clay egg on the lowest step for a safe road.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Two giant snakes lie by the well from dusk to dawn. A beast comes out of its pen only when its gate is opened. The guards fight if they are attacked or robbed.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "A Tsonac carver's cart stands abandoned up the track, its ox dead of snake bite. The fourth pen is scorched black inside. A wamasu burst its bars in the Legion's time and went into the jungle.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 25,
+     "why": "watch house and yard"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Beast-Handler's Goad, an iron mace that puts an enemy to flight, on the back wall of the fourth pen",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "a crocodile, giant centipedes and a jaguar in the pit, each behind its own gate",
+     "count": 1,
+     "reward": "treasure",
+     "setting": "interior"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the packs of three beaten fighters, one in each pen, with arms and septims",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a bunk inside the cage",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the guards sell soup, water, dried fish and bread",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "a pair of giant snakes beside the well after dark",
+     "count": 2,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "the well across the track",
+     "bearing_deg": 20,
+     "distance_m": 40
+    },
+    {
+     "kind": "treasure",
+     "detail": "a locked chest on the stone-carver's abandoned cart beyond the well, with carved amber and a moonstone",
+     "count": 1,
+     "setting": "nearby"
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "A detachment of the fort's garrison with one runner from Thorn.",
+    "counts": {
+     "ArgonianRace": 4,
+     "DarkElfRace": 1
+    },
+    "why": {
+     "DarkElfRace": "The runner, a Dunmer of Thorn who carries word to the fort and sells dye."
+    }
+   },
+   "lore": {
+    "has": "An arena was dug beneath Gideon for fights.",
+    "source": "story/lore/gideon.md:45",
+    "changed": "the use of the cage over a pit like that one, because giant snakes hunt the road at night"
+   },
+   "design": {
+    "what": "soldiers' cage over a beast pit",
+    "landmark": "Four soldiers sleep in an iron beast cage as tall as a tower, over the pit where its beasts once fought.",
+    "met": "from afar",
+    "silhouette": "A domed cage of iron stands on a stone drum, higher than the trees, with a hide tent on its shoulder.",
+    "outline": "b0,18,8;b-6.4,1.6,14,8;b-2.2,1.6,20,8;b2.2,1.6,20,8;b6.4,1.6,14,8;b0,14.4,1.6,15;d0,14.4,8,22;q0,2,5,29;b9,7,2,16;b10,5,3,18;s-14,10,8,4",
+    "approach": "The track comes out of the jungle from the west and the cage stands on the right. After dark its light reaches as far as the snakes.",
+    "form": "Stone steps go up through the drum to the plank floor. A second flight goes on to a scaffold with a tent and a small barred pen. The stair to the pit goes down beside the grate. A chain across the track is made fast to the drum.",
+    "under": {
+     "scale": "large",
+     "text": "The pit is a ring of sand with stone benches round it and the grate in its roof. Three pens have beasts in them. The fourth is taller, and its bars are bent outward."
+    },
+    "reason": "The bars stop a snake, and the post is the only safe bed on this stretch of the road.",
+    "now": "The sergeant wants a fighter for his new jaguar.",
+    "sense": "lamplight falling in squares on sand",
+    "trick": {
+     "mass": "an iron cage as tall as a tower",
+     "odd": "soldiers sleep in a cage made for beasts",
+     "under": "a sand pit with four beast gates",
+     "does": "opens a gate and fights what comes out",
+     "takes": "a goad that sends enemies running"
+    },
+    "quest_needs": [
+     {
+      "quest": "main quest 7, The Pale Harvest",
+      "needs": "the name Thornway Watch, spoken as a waymark; it stands beside the way on its south side"
+     },
+     {
+      "quest": "Chainbreakers 6, The Toll Chain",
+      "needs": "four wardens and their sergeant; a chain across the track, with Romi-Tei's cart at it; a pen of iron bars with an Adept lock on the scaffold and the carter's son in it; by night two asleep and one at the chain; the pair of snakes at the well after dark"
+     },
+     {
+      "quest": "ties with Tsonac and Fort Thornmoth",
+      "needs": "the carver's abandoned cart and dead ox up the track; guards who serve a season and a runner to the fort"
+     }
+    ],
+    "kits": [
+     "imperial-frontier",
+     "imperial-workings"
+    ],
+    "made": {
+     "pieces": [
+      "great iron cage in ribs, dome and floor grate",
+      "beast pen with an iron gate, in two heights",
+      "ring of pit benches"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ovezza",
+   "name": "Ovezza",
+   "name_from": {
+    "from": "map"
+   },
+   "place_kind_id": "velothi-ruin",
+   "status": "ruined",
+   "held_by": "the plague-dead, and House Cardruhn beneath",
+   "population": 0,
+   "footprint_radius_m": 70,
+   "siting": "riverbank",
+   "danger_band_id": "D3",
+   "importance": 3,
+   "summary": "Nine black arches walk down the shore at Ovezza and into the bay, each lower than the last. They were the covered quay of a Velothi port. In the plague year the clay under it slid, and the boat-hall at its end went to the bottom in one piece. It has a door in the fourth arch, and there is still air inside.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "Behind the quay are the broken houses of the town and a market square with a tree grown through it. Off the shore the roof of the boat-hall shows through green water.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "It was a fish market and harbour of the Cantemiric Velothi. The Flu reached it in 2E 560. The people had loaded their boats to leave when the shore went from under them.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Fishers have seen lights on the water side at night. House Cardruhn has dug from its cellar toward the boat-hall and is bringing out the cargo.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "The town is empty. People of House Cardruhn come and go by night through the cellar.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "The town is dead. Bronze boat fittings from it turn up on Thorn's stalls.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The spider carved on the cellar door is Mephala's, whom the Velothi followed into the marsh.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Ghosts of the plague-dead attack in the market square. Slaughterfish swim over the drowned arches. A wraith guards the inner door of the house's hall.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "A Thorn ferryman wants his father's boat found, which went down at the old quay with a harpoon in it. The sawyers' best raft has lodged under the fifth arch.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 30,
+     "why": "the lower rooms are cut into a bank",
+     "facing_deg": 0
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 40,
+     "why": "the old quay is on the water"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Pilot's Book, a spell tome of Lesser Swift Swim, in the pilot's house on the inner wharf",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "ghosts of the plague-dead in the market square",
+     "count": 4,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "slaughterfish over the drowned arches",
+     "count": 3,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "sea-chests on the wharf of the boat-hall, packed for a voyage",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "the Thorn ferryman's boat under the eighth arch, with his father's harpoon and savings",
+     "count": 1
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "a Velothi wraith before the inner door of the house's hall",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "a chest in the study behind the wraith, with House Cardruhn's gold and soul gems",
+     "count": 1
+    }
+   ],
+   "lore": {
+    "has": "A xanmeer in the Deepmire lies under water.",
+    "source": "story/lore/topics/loading-facts.md:478",
+    "changed": "which building went under: a harbour hall of the Velothi, when a clay shore slid"
+   },
+   "design": {
+    "what": "Velothi harbour under the bay",
+    "landmark": "A whole vaulted boat-hall lies on the floor of the bay at the end of its sunken quay.",
+    "met": "from afar",
+    "silhouette": "Nine black arches stand in a row, each lower than the one before, with one broken tower behind them.",
+    "outline": "q-54,8,22,0,3;b-45,10,12;a-34,13,17;a-22,12,14;a-11,11,11;a-1,10,8.5;a8,9,6;a16,8,3.6;a23,7,1.8",
+    "approach": "The road comes along the roof of the quay, and a player can walk out on it dry until it goes under. A long raw scar runs down the hill behind the town.",
+    "form": "Water is waist-deep at the door in the fourth arch. The other arches are open and are swum through. Behind the shore stand three house walls, the square, and a cellar door with a spider on it.",
+    "under": {
+     "scale": "large",
+     "text": "Past the door in the arch the covered way slopes under water for a short swim and comes up in the boat-hall. The hall has its own still water, with a dry wharf round three sides. Most of the hulls are half foundered, and a few float on their pitch. Behind the spider door a stair goes down to a long vault. The bound dead of House Cardruhn stand there in rows, and an enchanter's room and a study lie beyond."
+    },
+    "reason": "The Velothi roofed their harbour in stone. When the clay slid, the hall went down the slope upright.",
+    "now": "House Cardruhn is robbing the drowned boats.",
+    "sense": "small waves slapping wood in the dark",
+    "trick": {
+     "mass": "nine black arches stepping down into a bay",
+     "odd": "a harbour hall that slid whole to the sea floor",
+     "under": "moored hulls in a dark flooded hall",
+     "does": "swims a covered quay and comes up beside a wharf",
+     "takes": "a pilot's book of swift swimming"
+    },
+    "quest_needs": [
+     {
+      "quest": "main quest 7, The Pale Harvest",
+      "needs": "a Velothi ruin on the south side of the way from Tsonac to Thorn, at its present spot"
+     },
+     {
+      "quest": "House Cardruhn 8, Below the Spider, and 12; Sisei-Xul 10, The Barred Cellar",
+      "needs": "a cellar door behind the market, carved with Mephala's spider, locked to a key and barred from inside; the house's hall with its bound dead in rows, clear floor at the stair's foot, an enchanter's table, the wraith before the inner door, Morvayn or Dalvela in the inner room, and his sealed letter there; ghosts in the market square"
+     },
+     {
+      "quest": "ties with Thorn, Guxal and Cutbank Camp",
+      "needs": "the father's boat with the harpoon; the lodged raft; lights in the old hall at night"
+     }
+    ],
+    "kits": [
+     "velothi-stone",
+     "wreck-timber"
+    ],
+    "made": {
+     "pieces": [
+      "arch of the quay in nine heights",
+      "vaulted boat-hall with its own water and a wharf",
+      "long vault with rows for the dead"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tselan",
+   "name": "Tselan",
+   "name_from": {
+    "from": "map"
+   },
+   "place_kind_id": "hamlet",
+   "status": "inhabited",
+   "held_by": "its elder, for the Stone-Sleepers of Tsonac",
+   "population": 7,
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "The people of Tselan walk on one another's roofs. Four rows of stone houses go down the hill to the river, and the roof of each row is the street of the row above. Under the lowest street there is another street. It is black and paved and roofed over, and the Velothi built it.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The Stone-Sleepers never gave up building in stone, as the Stone-Nest of Solstice never did. They build in steps, as xanmeers are built, and stand on whatever sound stone they find.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/duskfall.md",
+       "locator": "story/lore/duskfall.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The Velothi of the lower street died in 2E 560. Families from Tsonac came west along the river long afterwards, dug for footings and struck a roof that was still whole. They built on it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/duskfall.md",
+       "locator": "story/lore/duskfall.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Quarrymen shoring up the old street broke through its end wall into a sealed chamber. The dead in it have got up. A hired man whom the elder does not know is in there now with a chisel.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/duskfall.md",
+       "locator": "story/lore/duskfall.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "An elder and her sister, Akeeta-Sul with two quarrymen, a boatman and his wife.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/duskfall.md",
+       "locator": "story/lore/duskfall.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Cut stone goes to Tsonac by raft, and cloth and tools come back. The elder buys pelts from the hunters at Snakeskin Hollow.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/duskfall.md",
+       "locator": "story/lore/duskfall.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "A cairn stands where another village would have its tree. The elder dreams, and walks to Tsonac to tell its tree-minder about her dreams.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/duskfall.md",
+       "locator": "story/lore/duskfall.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Bare skeletons walk in the broken chamber. A crocodile lies below the quarry in wet weather.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/duskfall.md",
+       "locator": "story/lore/duskfall.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The hired man was sent by a house in Thorn. The elder wants Tsonac's tree-minder here before anything else is opened.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/duskfall.md",
+       "locator": "story/lore/duskfall.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "houses and a stone store"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 50,
+     "why": "it stands on the river"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Lamplighter's Staff, bronze, which throws a white light that stays where it lands, in a lamp store halfway along the lower street",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a bed in the elder's house",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the elder's family sells picks, lamps, arrows, healing herbs, river fish and fruit",
+     "count": 1
+    },
+    {
+     "kind": "ore-vein",
+     "detail": "quarried stone at the quarry above the top terrace",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fish from the stone quay",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "bare Velothi skeletons in the broken chamber",
+     "count": 4,
+     "reward": "treasure",
+     "setting": "interior"
+    },
+    {
+     "kind": "treasure",
+     "detail": "a Velothi urn of old coin in the chamber",
+     "count": 1
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "They are one family or band of the region's own people.",
+    "counts": {
+     "ArgonianRace": 7
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Every great city of the marsh stands on an older people's bones.",
+    "source": "story/lore/topics/lost-peoples.md:130",
+    "changed": "how much of the older place is left: a whole street"
+   },
+   "design": {
+    "what": "stepped hamlet over a buried street",
+    "landmark": "A street of dead Velothi shops runs whole under a street of living houses.",
+    "met": "on arriving",
+    "silhouette": "A broad stair of flat roofs climbs from the river, with a stone crane leaning out over the quay.",
+    "outline": "s-6,58,20,4;b32,20,2.4;b27,5,9;L29,2.2,20,8,14;b42,1.4,14,12;b42,4,3,10",
+    "approach": "A traveller on the river path sees people walking about on a flight of giant steps, with smoke rising between their feet.",
+    "form": "Gourds and onions grow along the roof edges, and short stairs fill the breaks. Round smoke-holes with stone rims are set down the lowest street. Each evening a lamp moves along below them, carried by the elder's sister, who goes down to light the old street for the night.",
+    "under": {
+     "scale": "large",
+     "text": "A stair by the elder's house goes down from pale stone into black. The hamlet stores roots and cheeses in the old shopfronts, where it is cool. A dry fountain stands halfway. At the far end is the broken wall, and behind it a family tomb with a welkynd stone in its wall."
+    },
+    "reason": "A sound roof is the best footing that a mason can have.",
+    "now": "The dead are up in a chamber that the quarrymen broke open.",
+    "sense": "cold stone and lamp oil",
+    "trick": {
+     "mass": "a stair of flat roofs with a leaning crane",
+     "odd": "a dead street in use beneath a living one",
+     "under": "a roofed Velothi street with shopfronts",
+     "does": "walks a buried street to a broken tomb",
+     "takes": "a lamplighter's staff that throws light"
+    },
+    "quest_needs": [
+     {
+      "quest": "House Cardruhn 6, The Mason's Stone; Sisei-Xul 4, Under the Oldest Foundation",
+      "needs": "the sealed Velothi chamber under the oldest foundation, with its skeletons and a welkynd stone in its wall; Akeeta-Sul and two quarrymen at its door; a broken wall as the way in; the hired man at the stone, and room to pass him unseen"
+     },
+     {
+      "quest": "ties with Tsonac and Snakeskin Hollow",
+      "needs": "an elder who is away on some days; a buyer of pelts; cloth and tools bought from Tsonac"
+     }
+    ],
+    "kits": [
+     "xanmeer-stone",
+     "velothi-stone"
+    ],
+    "made": {
+     "pieces": [
+      "terrace house whose roof is a street",
+      "roofed Velothi street with shopfronts and smoke-holes",
+      "stone quay crane"
+     ]
+    }
+   }
+  },
+  {
+   "id": "armanias",
+   "name": "Armanias",
+   "name_from": {
+    "from": "map"
+   },
+   "status": "inhabited",
+   "held_by": "four families of potters",
+   "population": 8,
+   "footprint_radius_m": 60,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "The potters of Armanias build a house as they build a jar, coil on coil. Then they fill it with wood and set light to it, and it comes out in one piece, glazed and shining. Eight of these houses stand on a rise of red clay. Three are sealed shut, with a seam where the door was. One of the three has cracked.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "Smooth cones of brown, green and blue stand in a loose ring round the firing ground. The potters live in five of them.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
+       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The first potters dug clay here and lost their reed houses to the rot. They moved into the pits and fired one from inside to dry it, and it stayed dry. The houses above are made in the same way.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
+       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "A gallery has fallen in below, and the crack runs up through the floor of a sealed house. Water has got into the lowest hall. Death hoppers have come in with it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
+       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "Eight potters in four families. The eldest is a glazer who has no kin left.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
+       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Pots go to Gideon packed in saltrice, and both are sold.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
+       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "They belong to Gideon's Hist, and stake their dead in the wet ground below the fields. When a family ends, its house is shut with clay and fired again to stay dry. In time the potters break it up and grind it into the clay of a new one.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
+       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Death hoppers spit poison in the lowest hall. The village and the upper galleries are safe.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
+       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The potters want the hoppers driven out before the damp brings down another gallery. A buyer in Gideon wants the lost blue glaze, and one gallery is lined with it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/gideon.md",
+       "locator": "story/lore/gideon.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
+       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "kilns, houses and paddies"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Glazer's Gloves, whose wearer makes stronger potions, on a bench in the sealed house that is reached from below",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "the glazer sells bottles, fire salts, ground minerals and potions from the house nearest the road",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot beside the firing ground",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a clay bed in the guest-house",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "saltrice in the wet fields below the racks",
+     "count": 1
+    },
+    {
+     "kind": "ore-vein",
+     "detail": "corundum in the glaze-stone of the lower galleries",
+     "count": 3
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "death hoppers in the lowest hall of the galleries",
+     "count": 4,
+     "reward": "unique-item",
+     "setting": "interior"
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "They are one family or band of the region's own people.",
+    "counts": {
+     "ArgonianRace": 8
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Argonians make pottery of red clay.",
+    "source": "story/lore/topics/material-culture.md:71",
+    "changed": "the size of the pot, because reed rotted on this rise"
+   },
+   "design": {
+    "what": "village of houses fired like jars",
+    "landmark": "Every house is one pot, built by hand round a stack of wood and fired whole.",
+    "met": "from afar",
+    "silhouette": "Eight tall smooth cones, glossy in the sun and no two of one height, stand in a loose ring.",
+    "outline": "c0,9,14;c-10,7,10;c10,8,11.5;c-19,6,8;c19,6,8.5;c-27,6,10;c27,6,9;c35,5,7;q0,1.6,2.4,13;b10,2.4,1.4,10;b-19,2.2,1.2,6.6;b27,2.4,1.4,7.2;b43,7,2",
+    "approach": "The village flashes in the sun from the road. A half-built house on the firing ground still shows its coils.",
+    "form": "Doors are round, with a rolled lip. The three sealed houses have only a seam. Racks of drying pots go down the slope to the clay pits, where the way into the galleries is.",
+    "under": {
+     "scale": "large",
+     "text": "Each gallery was fired as it was left, so that it would not fall in. The tunnels are smooth, first brown, then green, then a blue that the potters can no longer make. They open on round halls like the insides of bottles. The lowest is flooded to the knee. A crack beside it climbs into the sealed house."
+    },
+    "reason": "Reed rots on this rise and fired clay does not.",
+    "now": "A fallen gallery has let water and death hoppers in.",
+    "sense": "woodsmoke and wet clay",
+    "trick": {
+     "mass": "glossy cone houses like upturned jars",
+     "odd": "houses fired whole in their own fires",
+     "under": "glazed tunnels opening on bottle-shaped halls",
+     "does": "comes up a crack into a house without a door",
+     "takes": "a glazer's gloves for potions"
+    },
+    "quest_needs": [
+     {
+      "quest": "tie with Gideon",
+      "needs": "racks of drying pots by the firing ground, and a potter who sends them to Gideon"
+     }
+    ],
+    "kits": [
+     "red-clay-mound"
+    ],
+    "made": {
+     "pieces": [
+      "glazed cone house in eight heights",
+      "half-built house with its coils showing",
+      "seam and lid of a sealed house",
+      "glazed tunnel in three colours",
+      "bottle-shaped hall"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kothringi-ruin-m17-m86",
+   "name": "Boatbuilders' Slip",
+   "name_from": {
+    "from": "built",
+    "by": "the boatwrights and diggers of Gideon, for the part that they have found",
+    "language": "english",
+    "words": [
+     {
+      "word": "boatbuilders",
+      "means": "the dead people who worked there",
+      "source": "plain English"
+     },
+     {
+      "word": "slip",
+      "means": "a ramp where boats are built and launched",
+      "source": "plain English"
+     }
+    ],
+    "means": "the slip of the people who built boats",
+    "like": "Deep Swamp Forge (docs/research/place-names.md, 1.5)"
+   },
+   "status": "ruined",
+   "held_by": "the dead crew of the ship",
+   "population": 0,
+   "footprint_radius_m": 50,
+   "siting": "riverbank",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "A round grass hill stands by the river with one dead tree on top and a black mouth at the water. A stone slip goes in there, to a boat-house with a hull half planked. The boatwrights of Gideon come to draw the hull. Behind the fallen stones at the back is the ship that the Kothringi built to get away from the Flu.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The hill was built. It is a vault of fieldstone with turf over it, and the Kothringi made their boats inside it, out of the rain.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The Crimson Ship had gone west with one load of refugees. The people of this quay built a second in 2E 560, and painted her red as well. The river fell that summer, too low to float her out. They shut the doors with the sick aboard.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "A boatwright from Gideon has begun to shift the stones at the back of the boat-house. Something behind them has started to move.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "The place is empty but for boatwrights and diggers from Gideon, who come by day.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "The quay built shallow boats with paddles and a sail for the whole river. Gideon's boatwrights still learn from the half-planked hull.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "Seven standing stones on the hilltop are open to the sky, as Kothringi shrines are.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Crocodiles lie below the slip. The boatbuilders' skeletons walk in the rope-walk and the sail-loft, and the ship's dead stand on her deck with their master.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The boatwright wants company before he moves another stone. The ship's rail is cut with a list of landing places, going west.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 50,
+     "facing_deg": 180,
+     "why": "the ruin's entrance is cut into a bank"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Crimson Cloak, cut from the ship's unused sail, which turns cold, in the sail-loft",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "skeletons of Kothringi boatbuilders in the rope-walk and the sail-loft",
+     "count": 5,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the ship's master, a skeleton in bronze at the steering oar",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the master's sea-chest in the stern",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "arm-rings and silver left on the stone beds of the ward",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "crocodiles below the slip",
+     "count": 2,
+     "reward": "treasure"
+    }
+   ],
+   "lore": {
+    "has": "The Crimson Ship carried Kothringi away from the Flu.",
+    "source": "story/lore/topics/lost-peoples.md:46",
+    "changed": "the number: there was a second, and the river fell too low to float her"
+   },
+   "design": {
+    "what": "refugee ship shut in a hill",
+    "landmark": "A red Kothringi ship floats finished under a hill that she was too late to leave.",
+    "met": "inside",
+    "silhouette": "A perfectly round grass hill has one bare dead tree on top and a square black mouth at the river's edge.",
+    "outline": "M0,54,13;T0,9,15,1.5,11;b30,10,4;q-17,2.4,7,2;q18,2.4,6,2",
+    "approach": "The hill is too round to be a hill. The slip runs down out of its foot into the river, worn in two grooves by keels.",
+    "form": "The boat-house is just inside the mouth, with the half-planked hull on its blocks. At the back a fall of stone hides a pair of tall doors, and there is a gap at one side of it.",
+    "under": {
+     "scale": "sprawling",
+     "text": "Galleries lead past a rope-walk, a ward of stone beds and a sail-loft where one scarlet sail lies spread on the floor. They end at a round-vaulted dock, large enough for the ship to float in with her mast stepped. A gangplank is down. Her dead stand about the deck."
+    },
+    "reason": "The quay had always built under its hill. The ship was meant to take the whole town.",
+    "now": "A boatwright is clearing the stones before the doors.",
+    "sense": "pitch, still sharp",
+    "trick": {
+     "mass": "a round hill with one dead tree",
+     "odd": "a second Crimson Ship that never sailed",
+     "under": "a dock vault with a red ship afloat",
+     "does": "boards a ship under a hill",
+     "takes": "a cloak of crimson sailcloth"
+    },
+    "quest_needs": [
+     {
+      "quest": "tie with Gideon",
+      "needs": "the slip and the half-planked hull in the boat-house, with a spot where a boatwright stands and draws"
+     }
+    ],
+    "kits": [
+     "kothringi-stone",
+     "kothringi-deep",
+     "wreck-timber"
+    ],
+    "made": {
+     "pieces": [
+      "turfed round vault with a slip",
+      "fallen stones before tall doors",
+      "dock vault with its own water",
+      "red Kothringi ship with oars and a stepped mast"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kothringi-ruin-m21-m84",
+   "name": "Quarry of Faces",
+   "name_from": {
+    "from": "built",
+    "by": "relic-diggers from the river",
+    "language": "english",
+    "words": [
+     {
+      "word": "quarry",
+      "means": "where stone is cut out of the ground",
+      "source": "plain English"
+     },
+     {
+      "word": "faces",
+      "means": "what is carved on its walls",
+      "source": "plain English"
+     }
+    ],
+    "means": "the quarry with the faces in it",
+    "like": "Glade of Chimes (docs/research/place-names.md, 1.5)"
+   },
+   "status": "ruined",
+   "held_by": "its dead",
+   "population": 0,
+   "footprint_radius_m": 50,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "Hundreds of stone faces look down into one round pool. The Kothringi of this bank carved a likeness of each of their dead in the wall of a quarry, for as long as there was a town. The top rows are crowded and sharp, and were all cut in the year of the Flu. The last head is blank.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The wall goes three quarters of the way round the bowl. A ledge runs under each row. The faces can be seen upside down in the pool in the middle.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The lowest rows are of the First Era and worn almost smooth. The carving went on until 2E 560. The carver of the top rows died before his own head was cut.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Relic-diggers levered one head round last winter and found that they could walk in behind it. Their ropes and lamps are still on the ledge.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "The place is empty but for relic-diggers, who come up from the river by day.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "The town cut its building stone here. Diggers now look for moonstone and silver to sell to the relic-buyer at Hide Masts.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "Dibella, whom these Kothringi loved, is in the lowest row with leaves carved round her.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The bowl is quiet. The dead of the plague year walk the galleries behind the wall, and the upper ledges are narrow.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "One of the diggers had a brother at Hide Masts, who has asked after him. The same people's walled town is a short walk away, at Knocking Gate.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 50,
+     "facing_deg": 180,
+     "why": "the ruin's entrance is cut into a bank"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Carver's Chisel, a steel dagger that now and then stops a man where he stands, in the carver's hand",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "Kothringi skeletons, the dead of the Flu, in the galleries behind the faces",
+     "count": 6,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the carver, a skeleton on the top gallery behind the blank head",
+     "count": 1,
+     "reward": "unique-item"
+    },
+    {
+     "kind": "treasure",
+     "detail": "silver and moonstone in the niches of the upper galleries",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "nightshade on the ledges",
+     "count": 5
+    }
+   ],
+   "lore": {
+    "has": "The Kothringi made moonstone statues.",
+    "source": "story/lore/topics/lost-peoples.md:34",
+    "changed": "the number: one town cut a likeness of each of its dead"
+   },
+   "design": {
+    "what": "quarry wall carved with a town's dead",
+    "landmark": "A whole town's faces are cut in the wall of its quarry, one for each of its dead.",
+    "met": "on arriving",
+    "silhouette": "A tall grey wall of rock curves round a bowl and goes down in steps at one side, with a row of whole stone heads along the top.",
+    "outline": "b-20,14,27;b-7,12,22;b4,10,15;b13,8,8;b22,12,3;e-24,4.4,5,26.5;e-18,4.4,5,26.5;e-9,4.4,5,21.5;e-3.6,4,4.6,21.5;e3,4,4.6,14.5",
+    "approach": "The path goes in by a cut in the rock, and the faces are above the player before he has looked up. They are turned a little downward.",
+    "form": "The way in is behind the head that the diggers turned, on the second ledge. The blank head is at the end of the top row. A pair of posts for the carver's scaffold still stands beside it.",
+    "under": {
+     "scale": "large",
+     "text": "Galleries go round behind the rows, one above another, with a small cairn in the niche behind each face. The eyes are cut through, so that light comes in by them and a player can look out over the bowl. The lowest gallery goes down to a round chamber below the pool, where the first of the town lie."
+    },
+    "reason": "The quarry was at the town's door, and its people were carvers.",
+    "now": "Diggers went in behind a face and have not come back for their lamps.",
+    "sense": "water dripping behind stone",
+    "trick": {
+     "mass": "a curved wall of carved heads",
+     "odd": "a portrait for each of a town's dead",
+     "under": "galleries ringed behind the faces",
+     "does": "looks out through the eyes of the wall",
+     "takes": "a carver's chisel that stops a man"
+    },
+    "kits": [
+     "kothringi-stone",
+     "kothringi-deep",
+     "wild-deep"
+    ],
+    "made": {
+     "pieces": [
+      "curved rock wall in rows, with forty faces in three states of wear",
+      "turned head with the way in behind it",
+      "eye-window gallery with niches",
+      "blank head"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tribal-camp-m16-m82",
+   "name": "Long Blind",
+   "name_from": {
+    "from": "built",
+    "by": "the hunters who wove it",
+    "language": "english",
+    "words": [
+     {
+      "word": "long",
+      "means": "as long as the river bend",
+      "source": "plain English"
+     },
+     {
+      "word": "blind",
+      "means": "a screen that a hunter hides behind",
+      "source": "plain English"
+     }
+    ],
+    "means": "the long hunters' screen",
+    "like": "Deep Graves (docs/research/place-names.md, section 2)"
+   },
+   "status": "inhabited",
+   "held_by": "a family of six Paatru",
+   "population": 6,
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "summary": "One bank of this river bend is false. The Paatru wove it out of wattle and turfed it, and six of them live behind it and shoot the deer that come down to drink. Just beyond it a second green mound has appeared. It is the back of a haj mota, which has dug itself in to hunt the same beach.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [
+    {
+     "alias": "Ixha-Neeth"
+    }
+   ],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "A roofed gallery runs the length of the screen, with slits at the height of a seated eye. Hide curtains divide it into rooms.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "A flood took the old bank, and the hunters lost their cover. They built it again in wattle for one season. It worked so well that they moved in.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The haj mota took a trader's mule last week with the packs on. The hunters cannot shoot through its shell, and the deer are beginning to stay away.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "Two old hunters, their daughter and her husband, and two grown sons. The trader who lost the mule is staying until he has his packs back.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Cured hides go to Gul-Tej. Paatru of the inner marsh kill strangers, but this family has sold to Gul-Tej for sixty years.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "They ask each deer's pardon at the water's edge and give its heart to the river.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The haj mota spits poison and bites whoever walks on to the beach beside it. The gallery is safe.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The trader wants one letter out of the lost packs. A stack of hides has to go to Gul-Tej.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "lean-tos and a hearth"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "trainer",
+     "detail": "Sneak, Journeyman, taught in the gallery by the oldest hunter",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trader-hunter",
+     "detail": "the daughter sells hunting bows, arrows, snares and cured hides behind the second curtain",
+     "count": 1
+    },
+    {
+     "kind": "tanning-rack",
+     "detail": "a tanning rack at the landward end of the gallery",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot behind the third curtain",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "rods beside a flap in the turf",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "the haj mota in the second bank, or in its burrow",
+     "count": 1,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "the second bank, across the beach",
+     "bearing_deg": 340,
+     "distance_m": 120
+    },
+    {
+     "kind": "treasure",
+     "detail": "the trader's packs, with old helmets and silver bits, on the floor of the haj mota's burrow",
+     "count": 1,
+     "setting": "nearby"
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "They are one family or band of the region's own people.",
+    "counts": {
+     "ArgonianRace": 6
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "The haj mota, the hidden hunter, waits in concealment for its prey.",
+    "source": "story/lore/topics/loading-facts.md:710",
+    "changed": "where it lies: beside the hunters' own screen, which brings the deer to it"
+   },
+   "design": {
+    "what": "false river bank beside a hidden beast",
+    "landmark": "Hunters live inside a woven river bank, and a haj mota has dug itself in beside them.",
+    "met": "on arriving",
+    "silhouette": "A very long low hump of turf lies along a river bend, level on top with thin willows on it, and a shorter mound beyond.",
+    "outline": "b-22,34,3.4;q-32,1.4,6,3;e-32,4,3,8.4;q-18,1.4,6,3;e-18,3.6,3,8.4;d18,22,6;b35,8,2.4",
+    "approach": "Hides are drying behind the bend, and smoke comes out of the grass. A voice from the nearer bank tells the player not to walk on the beach.",
+    "form": "On the river side the screen is turf to the water. On the landward side the wattle shows, with a door in it, racks and a tannery. The beast lies across the beach with grass on its back.",
+    "under": {
+     "scale": "small",
+     "text": "The haj mota's burrow goes into the true bank behind it, by a hole in the landward side. It is a low round chamber with bones, saddles and helmets trodden into the floor."
+    },
+    "reason": "Deer come to this beach from both sides of the river.",
+    "now": "A haj mota is hunting the hunters' beach.",
+    "sense": "mint, woodsmoke and old meat",
+    "trick": {
+     "mass": "a long turfed screen along a river bend",
+     "odd": "two hunters lie hidden at one beach",
+     "under": "a burrow floored with swallowed gear",
+     "does": "shoots from inside a false bank",
+     "takes": "a hunter's lesson in going unseen"
+    },
+    "quest_needs": [
+     {
+      "quest": "tie with Gul-Tej",
+      "needs": "cured hides for Gul-Tej on the drying rack"
+     }
+    ],
+    "kits": [
+     "woven-reed",
+     "wild-deep"
+    ],
+    "made": {
+     "pieces": [
+      "turfed wattle bank with a gallery behind it",
+      "turf flap and slits",
+      "burrow with trodden gear"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tribal-camp-m22-m83",
+   "name": "Knocking Gate",
+   "name_from": {
+    "from": "built",
+    "by": "the Paatru who camp before it",
+    "language": "english",
+    "words": [
+     {
+      "word": "knocking",
+      "means": "the sound that comes from behind it",
+      "source": "plain English"
+     },
+     {
+      "word": "gate",
+      "means": "the bricked-up gate of the town",
+      "source": "plain English"
+     }
+    ],
+    "means": "the gate where knocking is heard",
+    "like": "Singing Grotto (docs/research/place-names.md, 1.5)"
+   },
+   "status": "inhabited",
+   "held_by": "a family of six Paatru, before the gate",
+   "population": 6,
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "summary": "A tall round-headed gate stands in a hillside, bricked up from top to bottom. The people of the country did it in the year of the Flu, with a Kothringi town still alive behind it. In the evenings there is a knocking on the other side. The Paatru who camp here have never opened it.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "Hide tents stand in a half-ring before the gate, with racks at one side. The bricks are of every kind that was near on the day.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The river floods several feet each season, and the Kothringi of this bank moved their houses into a cavern in the hill, above the flood lines that still mark the rock. The gate was bricked up in 2E 560. The Paatru came to the empty valley to hunt.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The stream has washed the grille out of the old drain beside the gate, and there is a way in. The knocking has been louder since. The old hide-seller will not send her sons.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "An old hide-seller, her two sons and their wives, and a hunter who learnt Cyrodilic from Gideon's boatmen.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Hides go by boat to Gideon, where Uta-Meeh buys them.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The Paatru stake their own dead a long way from the gate.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The camp is safe. Skeletons of the town guard still stand in the last stretch of the street, where they were posted to stop people from leaving.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The hide-seller would sleep better if the gate were open. Uta-Meeh in Gideon is waiting for the season's hides.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "lean-tos and a hearth"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Gate-Guard's Shield, round and bronze, which strengthens its bearer's block, on a hook inside the gate",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trader-hunter",
+     "detail": "the old hide-seller sells hides, bows, arrows, traps and dried meat beside the gate",
+     "count": 1
+    },
+    {
+     "kind": "tanning-rack",
+     "detail": "a tanning rack beside the gate",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot over the fire in the half-ring of tents",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a bed of hides in the tent nearest the wall",
+     "count": 1
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "Kothringi skeletons of the town guard in the last street before the gate",
+     "count": 5,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "treasure",
+     "detail": "silver and glass in the houses of the town",
+     "count": 1
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "They are one family or band of the region's own people.",
+    "counts": {
+     "ArgonianRace": 6
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Kothringi spirits are said to linger in Gideon, where many Kothringi lived.",
+    "source": "story/lore/topics/lost-peoples.md:39",
+    "changed": "they are shut in, because one town was walled up in the Flu"
+   },
+   "design": {
+    "what": "walled-up town with its dead inside",
+    "landmark": "The dead of a town that was bricked up alive still knock on the inside of its gate.",
+    "met": "on arriving",
+    "silhouette": "One tall round-headed gate stands in a low hillside, its top above the slope, filled with rough brick, with hide tents in front of it.",
+    "outline": "M12,46,9;q-3,17,13,0;d-3,17,8,13;L-20,7,4.4,0,2;L-29,6,4,0,-2;b-13,5,2",
+    "approach": "A paved road, too wide for a camp, goes straight to a wall of brick. The knocking is heard from the stream at dusk.",
+    "form": "A low wicket door shows in the foot of the gate, where the Paatru took bricks for their hearths. It is barred on the other side. The drain comes out beside it, higher than a person and ankle-deep.",
+    "under": {
+     "scale": "large",
+     "text": "The drain comes up inside one tall wall. Behind it the cavern is as large as a village, with a ring street of round stone houses and a roof painted as a sky. Tables are laid. The ghosts of the people stand at their doors and do no harm. The street ends at the gate, and lifting the bars opens the wicket on the camp."
+    },
+    "reason": "The Kothringi went into the hill to be above the floods. Fear of the Flu shut them there.",
+    "now": "The drain is open, and the knocking is louder.",
+    "sense": "knocking on wood, behind brick",
+    "trick": {
+     "mass": "a tall round gate filled with brick",
+     "odd": "the dead knock to be let out",
+     "under": "a round-house town beneath a painted sky",
+     "does": "goes up a drain and unbars a gate from within",
+     "takes": "a gate-guard's bronze shield"
+    },
+    "marvel": "the spirits of the town, at the gate and at their doors",
+    "quest_needs": [
+     {
+      "quest": "tie with Gideon, Uta-Meeh",
+      "needs": "hides sold to Gideon, and a hunter who speaks Cyrodilic from trading with Gideon's boats"
+     }
+    ],
+    "kits": [
+     "kothringi-stone",
+     "kothringi-deep",
+     "argonian-stilt-reed"
+    ],
+    "made": {
+     "pieces": [
+      "tall round-headed gate with a fill of every kind of brick",
+      "wicket door with bars on its inner side",
+      "stream drain higher than a person",
+      "cavern roof painted as a sky",
+      "ring street of round stone houses"
+     ]
+    }
+   }
+  }
+ ]
+}
