@@ -780,10 +780,13 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
         if t.piece["kind"] == "bed":
             built += by_bed(room, i, roles, table["own"])
     said |= set(lay)
+    small = [b for b in furnish.get("sold") or [] if _has_shape(b) and max(size(b)) < STOCKED] if furnish.get("kind") in SHOPS else []
+    if small:                              # in a shop it is what the shop sells: no fish in an enchanter's basket
+        given["shop basket"] = roles["shop basket"] = small
     for i, t in room.things.items():       # an open basket has something in it
         if t.piece.get("open") and i not in said | empty and (of := pick(table["own"]["baskets"], "store")):
             sold = next((r["sells"] for r in furnish["things"] if r["id"] == i and r.get("sells")), None)
-            lay[i] = [dict(of=[f"{sold} items"] if f"{sold} items" in roles else of, how="heap", on="in", n=5, why="what the basket is for")]
+            lay[i] = [dict(of=[f"{sold} items"] if f"{sold} items" in roles else ["shop basket"] if small else of, how="heap", on="in", n=5, why="what the basket is for")]
     for t in built:
         t.setdefault("takes", held)
     return lay, built, odd

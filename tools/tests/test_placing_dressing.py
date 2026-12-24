@@ -26,3 +26,15 @@ def test_what_hangs_from_the_roof_is_never_hung_on_a_wall():
     assert got["rail"]["kind"] == "over" and "foot" not in got["rail"] and got["rail"]["base"] == got["rail"]["makes"][""]
     low = dressing.said({n: dict(piece, make=m, hang=1.2) for m, n in names.items()}, {f"k{n}": dict(kit=n, namespace="dressing") for n in names.values()})
     assert low["rail"]["kind"] == "hung" and low["rail"]["foot"] == 1.2
+
+
+def test_a_basket_in_a_shop_holds_what_the_shop_sells(monkeypatch):
+    from types import SimpleNamespace as N
+
+    from tools.places.placing import furnish
+    monkeypatch.setattr(furnish, "size", lambda b: (0.1, 0.1, 0.1) if b == "Skyrim.esm:02E4F4" else (0.5, 0.5, 1.2))
+    monkeypatch.setattr(furnish, "bases_of", lambda roles, of: [])
+    room = N(record={}, things={"b": N(piece={"open": True, "kind": "store"})})
+    lay = lambda **of: furnish.goods(dict(things=[], **of), room, roles := {})[0]["b"][0]["of"] + [roles.get("shop basket")]  # noqa: E731
+    assert lay(kind="shop", sold=["Skyrim.esm:02E4F4", "Skyrim.esm:0STAFF"]) == ["shop basket", ["Skyrim.esm:02E4F4"]]
+    assert "raw fish" in lay(kind="home", sold=[])
