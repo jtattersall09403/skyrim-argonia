@@ -613,9 +613,11 @@ def test_a_hand_over_with_a_part_no_stranger_has_read_is_refused(tmp_path, capsy
     assert K.unseen_by_a_stranger(draft) == ["in no picture: fort"]
     assert K._main(["data", str(draft), "--namespace", "x"]) == 1 and "fort" in capsys.readouterr().out
     (draft / "seen.json").write_text(json.dumps([{"room": "A", "read": "good"}, {"room": "B", "read": "basic", "says": "bare walls"},
-                                                 {"room": "C", "read": "basic", "says": "x", "cured": "done"}, {"room": "D"}]))
-    got = K.unseen_by_a_stranger(draft, ["A", "B", "C", "D", "E"])
-    assert [g.split(":")[0] for g in got] == ["room B", "room D", "room E"]
+                                                 {"room": "C", "read": "basic", "says": "x", "cured": "done"}, {"room": "D"},
+                                                 {"room": "F", "read": "basic", "says": "x", "meant": "brief, 4"},
+                                                 {"room": "G", "read": "broken", "says": "a hole", "cured": "done"}]))
+    got = K.unseen_by_a_stranger(draft, ["A", "B", "C", "D", "E", "F", "G"])
+    assert [g.split(":")[0] for g in got] == ["room B", "room D", "room E", "room G"]
 
 
 def test_an_opening_with_no_leaf_stands_from_the_door_list_and_its_room_in_the_outsides_words_is_read(tmp_path):

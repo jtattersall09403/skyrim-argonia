@@ -119,7 +119,7 @@ def painted(export: Path) -> None:
 
 def unseen_by_a_stranger(export: Path, rooms: list[str] | None = None) -> list[str]:
     """Why a light kit's hand-over is not taken in: a district, outwork, outlying building or room of it in no picture, or
-    a picture nobody without a brief has read, or one found basic or broken and not cured. The kit's own
+    a picture nobody without a brief has read, one found broken, or one found basic and neither cured nor answered. The kit's own
     tools/handover.py judges the outside; `rooms` are judged one by one, so a batch waits on no other room."""
     root = next((p for p in export.resolve().parents if (p / "tools" / "register.py").is_file()), None)
     if root is None or not (root / "tools" / "handover.py").is_file():
@@ -130,7 +130,8 @@ def unseen_by_a_stranger(export: Path, rooms: list[str] | None = None) -> list[s
     rows = {r["room"]: r for f in root.glob("cities/*/draft/seen.json") for r in json.loads(f.read_text(encoding="utf-8")) if r.get("room")}
     return [f"room {n}: " + ("in no picture" if n not in rows else "no stranger has read its picture" if not rows[n].get("read")
                              else f"{rows[n]['read']}: {rows[n].get('says', '')}")
-            for n in rooms if n not in rows or not (rows[n].get("read") == "good" or rows[n].get("read") and rows[n].get("cured"))]
+            for n in rooms if n not in rows or not (rows[n].get("read") == "good" or rows[n].get("read") == "basic"
+                                                    and any(rows[n].get(k) for k in ("cured", "was", "meant")))]      # the kit's own rule: broken never passes
 
 
 def clear(folder: Path, namespace: str) -> int:
