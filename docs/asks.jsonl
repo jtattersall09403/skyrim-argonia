@@ -328,3 +328,4 @@
 {"slug": "quest:MN18", "title": "MN18 on main as a record", "steps": ["landed", "deployed", "seen"], "evidence": "354791c5e", "at": "2026-12-24T18:47:28Z"}
 {"slug": "quest:MN19", "title": "MN19 on main as a record", "steps": ["landed", "deployed", "seen"], "evidence": "354791c5e", "at": "2026-12-24T18:50:29Z"}
 {"slug": "quest:MN14", "title": "MN14 on main as a record", "steps": ["landed", "deployed", "seen"], "evidence": "af7f0b762", "at": "2026-12-24T19:43:37Z"}
+{"slug": "quest:MN15", "title": "MN15 on main as a record", "steps": ["landed", "deployed", "seen"], "evidence": "af7f0b762", "at": "2026-12-24T19:45:25Z"}
