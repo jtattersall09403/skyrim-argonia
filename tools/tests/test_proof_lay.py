@@ -43,7 +43,8 @@ def test_the_owners_cards_pass_neither_hand_nor_proof():
 def test_the_switch_reaches_the_lay_through_the_card():
     s = (GPU / "stack.ps1").read_text()
     assert "-Hand:$Hand -Proof:$Proof @sh" in s  # menu -> card
-    assert "-Hand:$Hand -Proof:$Proof\n" in s     # card -> on
+    lays = [ln for ln in s.splitlines() if "$PSCommandPath on" in ln and "play-newworld" in ln]    # card -> on
+    assert lays and all("-Hand:$Hand -Proof:$Proof" in ln for ln in lays), lays
     py = (GPU / "stack.py").read_text()
     assert 'world += " -Proof" if getattr(a, "proof", False)' in py
 

@@ -28,6 +28,7 @@ plugin/patch/tex/
 plugin/tex/
 # files of the owner's city kit repository (jtattersall09403/codex-city-kit-builder), named where we follow its method; one line a file, wherever it is named
 docs/argonia.md
+docs/cost.md
 docs/fire-kit.md
 docs/plant-kit.md
 docs/furnish-while-building.md
@@ -47,5 +48,8 @@ docs/terrain-delta.md
 targets/skyrim-se/writer.cpp
 tools/changed.py
 tools/city.py
+tools/handover.py
 tools/register.py
 tools/terrain_delta.py
+# the folder a region's rewrite session writes on its own branch (docs/briefs/minor-places-rewrite.md), never on main
+newworld/rewrite/

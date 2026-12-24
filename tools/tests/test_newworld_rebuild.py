@@ -117,6 +117,8 @@ NOT_READ = {("place", "tools/newworld/verify.py"): "place calls verify.assets() 
             ("road-paint", "tools/newworld/world/roadclear.py"): "roadpatch.check alone imports it, for paint_faults, "
             "which the stage's check_reads name (defs:); apply and count never call it",
             ("ecology", "tools/newworld/place/place.py"): "the base stage runs patch.py's adopt alone; the ground reader is the ecology-patch stage's landing",
+            ("db", "tools/places/kit_table.py"): "place_designs' register of kits reads the pieces' table (used, unregistered, reading); "
+            "build_db takes from place_designs the designs, their looks and the kits' names alone",
             ("terrain", "tools/newworld/rebuild.py"): "the terrain takes from it the list of what its stage reads, each digested itself",
             ("ecology-patch", "tools/newworld/rebuild.py"): "the patch's prefix cache takes from it the list of what its stage "
             "reads, each digested itself (patch.prefix_key_of)",

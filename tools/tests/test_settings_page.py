@@ -64,7 +64,9 @@ def test_the_script_reads_its_marker_lists_from_records_never_properties():
     script = (REPO / "papyrus" / "ARG_Settings.psc").read_text()
     ids = json.loads((REPO / "plugin" / "questform-formids.json").read_text())
     block = next(v for k, v in _walk(ids) if isinstance(v, dict) and "flst:ARG_CitiesOnMap" in v)
-    assert "Property Cities" not in script
+    # Cities stays declared, for the saves that hold it, and is read nowhere
+    code = "\n".join(ln.split(";")[0] for ln in re.sub(r"\{.*?\}", "", script, flags=re.S).splitlines())
+    assert re.findall(r".*\bCities\b.*", code) == ["ObjectReference[] Property Cities Auto"]
     assert f'GetFormFromFile({int(block["flst:ARG_CitiesOnMap"], 16):#x}, "Argonia.esp")' in script
     assert f'GetFormFromFile({int(block["flst:ARG_MapMarkersRetired"], 16):#x}, "Argonia.esp")' in script
     assert "ArgoniaLocalMap.HideIfUnfound" in script

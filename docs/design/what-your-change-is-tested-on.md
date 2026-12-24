@@ -13,6 +13,13 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
   removes it itself (`monkeypatch.delenv`); run them first as the shared test does:
   `READY_IN_TREE=1 ~/.argonia/venv/bin/python -m pytest -q <your test files>`.
 
+- A path named in a comment, a docstring or a doc is in the tree: `python3 tooling/dead_paths.py --changed` (a second)
+  before the commit. A file of the kit repository, or a folder another branch or a tool makes, gets its line in
+  `tooling/dead_paths_allow.txt` in the commit that first names it.
+
+- A line of a script (.ps1, .psc, .sh) that a test reads as text is found before the line is moved or reworded:
+  `grep -rln <the file's name> tools/tests tooling/tests`, and those tests run in the same commit.
+
 - Any script of yours that may hold over about 1 GB (a scratch audit over several places, a loop of builds) runs
   inside the machine's memory admission: `HEAVY_NEED_MB=<what its first run is expected to hold> ~/.argonia/bin/heavy
   <command>` (once measured, its own peaks are its charge). When
@@ -23,6 +30,10 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 - Two keys of one place on one form id (two lanes adding pieces to one place side by side) make the plugin's write fail
   on main. `make land` fails such a place (`python -m tools.places.formids clashes <place>` shows it), and `land.sh`
   gives a lane's new keys ids main has not taken after its rebase; `formids renumber <place> <the later key>` cures one.
+
+- One landing command at a time in a worktree: `make land` and `tooling/land.sh` hold one lock, and a second one there is
+  refused at once, saying which is at work. No `git rebase`, commit or checkout of yours runs in the worktree while either
+  does: `make land` commits and stamps nothing once HEAD moved under it, and says which files to put back.
 
 - What `make land`'s own steps write from your files (form ids, the time log, place files put in canonical order, the
   world tables, the story digest, the block-shape tally) it commits by path itself, the blackout trial on or off; it
@@ -351,6 +362,10 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   ARGONIA_NW_ROOT=/home/ubuntu/skyrim-argonia tools/newworld/rebuild.sh small` has ended green in the lane; until
   then `rebuild.sh run` refuses every world patch. First, in a second: `pytest tools/tests/test_newworld_music.py -k
   master`, which fails a master (Skyrim.esm, Update.esm, a DLC) opened with no read parameters.
+
+- An import added to a module a stage's tool runs makes its file part of that stage: `pytest tools/tests/test_newworld_rebuild.py
+  -k reads_the_code` (under a minute). The file joins the stage's `reads`, or, when nothing the stage writes comes through
+  it, `NOT_READ` in that test with the reason.
 
 - A settlement, a fort, a road or a travel stop, added or changed: `python -m tools.newworld.build_db`, then
   `python -m tools.newworld.roadnet check` (two seconds). Every one with people has a road, a travel stop or a marked
