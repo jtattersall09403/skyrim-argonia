@@ -1537,7 +1537,7 @@
       "locator": "Lore:Swamp Leviathan",
       "url": "https://en.uesp.net/wiki/Lore:Swamp_Leviathan"
      },
-     "rests": "Leviathans swallow whole clutches of eggs, and large pearls form in their stomachs. The peoples of the marsh use their remains."
+     "rests": "Leviathans swallow whole clutches of eggs. Large pearls form in their stomachs. The peoples of the marsh use their remains."
     },
     {
      "rests": "The throat of one, set in chalk, is a lime kiln."
@@ -1570,6 +1570,11 @@
     {
      "kind": "smelter",
      "detail": "the kiln, which also melts ore",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "the swallowed man's skull, to take up for burial",
      "count": 1
     }
    ],
@@ -2245,12 +2250,12 @@
     },
     {
      "aspect": "present",
-     "text": "The caravan owners of Tsonac blame the Sarpa and want their three guards back. Each guard still wears a badge. Noota Nara's smiths want their salts. The robbers nailed the wings of the murdered Sarpa on as a jeer.",
+     "text": "The caravan owners of Tsonac blame the Sarpa and want their three guards back. Each guard still wears a badge. Noota Nara's smiths want their salts. As a jeer the robbers nailed the murdered warband's wings to the tips.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Sarpa believe that their dead fly with the living while the dead wings face the wind. The few who were away raiding still roam the west edge.",
+     "text": "The Sarpa believe that their dead fly with the living while the wings of the dead face the wind. The few who were away raiding still roam the west edge.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2314,6 +2319,11 @@
     {
      "kind": "harvest-rare",
      "detail": "loads of fire salts under a hide in the robbers' camp",
+     "count": 3
+    },
+    {
+     "kind": "treasure",
+     "detail": "a caravan badge on each of the three dead guards",
      "count": 3
     }
    ],
@@ -2410,7 +2420,7 @@
     },
     {
      "aspect": "history",
-     "text": "Kothringi healers built the houses and died in the Knahaten Flu of 2E 560. The Chime-Keepers beat their copper pans into gutters. Floods have marked the walls man-high.",
+     "text": "Kothringi healers built the houses and died in the Knahaten Flu of 2E 560. The Chime-Keepers beat those healers' copper pans into gutters. Floods have marked the walls man-high.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2593,7 +2603,7 @@
     },
     {
      "aspect": "present",
-     "text": "A Dunmer trader died of swamp fever in the lowest bedroom. The wall closed over the door. The boatmen have promised his amulet to his brother at Blackrose. Glowing caps are wanted at Korydon. Robbers are stripping a Blackrose boat.",
+     "text": "A Dunmer trader died of swamp fever in the lowest bedroom. The wall closed over the door. The boatmen have promised his amulet to his brother at Blackrose. A herb-gatherer wants glowing caps taken to Korydon. Robbers strip a Blackrose boat.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2655,7 +2665,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the trader's strongbox under his bed",
+     "detail": "the trader's strongbox under his bed, with his amulet in it",
      "count": 1
     },
     {
@@ -2787,7 +2797,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "It looks like the smoke of a big fire until the wind blows. Then it stays where it is. Four tall frames of whole trunks lean in over six low cattail huts, hung with haunches and fish-heads. Clean bones lie in the shallows. Pots of smouldering marshweed mark one lane between two racks. There are no flies inside the smoke.",
+     "text": "It looks like the smoke of a big fire until the wind blows. Then it stays where it is. Four tall frames of whole trunks lean in over six low cattail huts, hung with haunches and fish-heads. Clean bones lie in the shallows. Pots of smouldering marshweed mark one lane between two racks. No fly crosses the marshweed smoke.",
      "tier": "EXTRAPOLATED"
     },
     {
