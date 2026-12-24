@@ -230,7 +230,8 @@ writes the room as an empty copy of the header cell (its lighting template, soun
 every kit piece a row in the room's frame, and the room's door paired with the exterior door both ways, the arrival
 where the kit set it. The exterior door is the one whose kit slot (`interactions.json` `slot`) the room's
 `room.json` names. Choose the header cell by what the room is, from a Skyrim.esm cell whose editor id is read from the
-plugin first (a name that is not there fails the plan): an Imperial cellar, gaol or hold `AbandonedPrison01` or
+plugin first (a name that is not there fails the plan; a flooded room says its `water` in `space.json`): an Imperial
+cellar, gaol or hold, or an old stone hall `AbandonedPrison01` or
 `RiftenRatway01`, a home `WhiterunAmrensHouse`, an inn `WhiterunBanneredMare`, a shop or smithy the Whiterun one of
 its trade, a temple `MarkarthTempleofDibella` or `SolitudeTempleoftheDivines`, a hall of rule
 `WindhelmPalaceoftheKings` or `SolitudeCastleDour`. A kit place's rooms are taken in by one loop over

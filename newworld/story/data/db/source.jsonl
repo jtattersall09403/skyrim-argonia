@@ -9,6 +9,7 @@
 {"id":"cite-newworld-story-quests-main-mn03-yaml","kind":"dossier","title":"newworld/story/quests/main/mn03.yaml","locator":"newworld/story/quests/main/mn03.yaml"}
 {"id":"cite-newworld-story-quests-main-mn04-yaml","kind":"dossier","title":"newworld/story/quests/main/mn04.yaml","locator":"newworld/story/quests/main/mn04.yaml"}
 {"id":"cite-newworld-story-quests-main-mn06-yaml","kind":"dossier","title":"newworld/story/quests/main/mn06.yaml","locator":"newworld/story/quests/main/mn06.yaml"}
+{"id":"cite-newworld-story-quests-main-mn07-yaml","kind":"dossier","title":"newworld/story/quests/main/mn07.yaml","locator":"newworld/story/quests/main/mn07.yaml"}
 {"id":"cite-person-farm-m6-m64-galm1svrvynfarmer0000000001","kind":"dossier","title":"person:farm-m6-m64.GALM1SVRVYNFARMER0000000001","locator":"person:farm-m6-m64.GALM1SVRVYNFARMER0000000001"}
 {"id":"cite-person-gideon-00vgn61h54dbbtydy7p9tammn3","kind":"dossier","title":"person:gideon.00VGN61H54DBBTYDY7P9TAMMN3","locator":"person:gideon.00VGN61H54DBBTYDY7P9TAMMN3"}
 {"id":"cite-person-gideon-0v6cswm5x5hmqx0a542143tc3y","kind":"dossier","title":"person:gideon.0V6CSWM5X5HMQX0A542143TC3Y","locator":"person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"}
@@ -122,6 +123,12 @@
 {"id":"cite-person-tsonac-x23n13jsscwtjbxff69mf81zjc","kind":"dossier","title":"person:tsonac.X23N13JSSCWTJBXFF69MF81ZJC","locator":"person:tsonac.X23N13JSSCWTJBXFF69MF81ZJC"}
 {"id":"cite-person-tsonac-x2eahp635k6yf2c6ye2jkb38jw","kind":"dossier","title":"person:tsonac.X2EAHP635K6YF2C6YE2JKB38JW","locator":"person:tsonac.X2EAHP635K6YF2C6YE2JKB38JW"}
 {"id":"cite-person-tsonac-zhth9mtznnpp9v1372vhbe413t","kind":"dossier","title":"person:tsonac.ZHTH9MTZNNPP9V1372VHBE413T","locator":"person:tsonac.ZHTH9MTZNNPP9V1372VHBE413T"}
+{"id":"cite-person-ysan-34tr4j22tqa3pad9wex8txg23d","kind":"dossier","title":"person:ysan.34TR4J22TQA3PAD9WEX8TXG23D","locator":"person:ysan.34TR4J22TQA3PAD9WEX8TXG23D"}
+{"id":"cite-person-ysan-3mkv8s2wv05j7r2dw4xaxkysbr","kind":"dossier","title":"person:ysan.3MKV8S2WV05J7R2DW4XAXKYSBR","locator":"person:ysan.3MKV8S2WV05J7R2DW4XAXKYSBR"}
+{"id":"cite-person-ysan-gsz2kpb534v0s8jtzadwdkcgbb","kind":"dossier","title":"person:ysan.GSZ2KPB534V0S8JTZADWDKCGBB","locator":"person:ysan.GSZ2KPB534V0S8JTZADWDKCGBB"}
+{"id":"cite-person-ysan-sgb0prqh1r828fkyckve2nvmz6","kind":"dossier","title":"person:ysan.SGB0PRQH1R828FKYCKVE2NVMZ6","locator":"person:ysan.SGB0PRQH1R828FKYCKVE2NVMZ6"}
+{"id":"cite-person-ysan-vpsd8behapexezt2de9z4s3004","kind":"dossier","title":"person:ysan.VPSD8BEHAPEXEZT2DE9Z4S3004","locator":"person:ysan.VPSD8BEHAPEXEZT2DE9Z4S3004"}
+{"id":"cite-person-ysan-w3he4pv1mjwmj51r2bazg1zkqg","kind":"dossier","title":"person:ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG","locator":"person:ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG"}
 {"id":"cite-place-give-farm-m6-m64-1","kind":"reasoning","title":"place_give:farm-m6-m64/1","locator":"place_give:farm-m6-m64/1"}
 {"id":"cite-place-give-farm-m6-m64-6","kind":"reasoning","title":"place_give:farm-m6-m64/6","locator":"place_give:farm-m6-m64/6"}
 {"id":"cite-place-give-fort-thornmoth-0","kind":"reasoning","title":"place_give:fort-thornmoth/0","locator":"place_give:fort-thornmoth/0"}
@@ -254,6 +261,9 @@
 {"id":"cite-place-give-tsonac-26","kind":"reasoning","title":"place_give:tsonac/26","locator":"place_give:tsonac/26"}
 {"id":"cite-place-give-tsonac-28","kind":"reasoning","title":"place_give:tsonac/28","locator":"place_give:tsonac/28"}
 {"id":"cite-place-give-tsonac-8","kind":"reasoning","title":"place_give:tsonac/8","locator":"place_give:tsonac/8"}
+{"id":"cite-place-give-ysan-0","kind":"reasoning","title":"place_give:ysan/0","locator":"place_give:ysan/0"}
+{"id":"cite-place-give-ysan-2","kind":"reasoning","title":"place_give:ysan/2","locator":"place_give:ysan/2"}
+{"id":"cite-place-give-ysan-5","kind":"reasoning","title":"place_give:ysan/5","locator":"place_give:ysan/5"}
 {"id":"cite-place-note-aroxhu-economy","kind":"reasoning","title":"place_note:aroxhu/economy","locator":"place_note:aroxhu/economy"}
 {"id":"cite-place-note-aroxhu-hooks","kind":"reasoning","title":"place_note:aroxhu/hooks","locator":"place_note:aroxhu/hooks"}
 {"id":"cite-place-note-ayiin-economy","kind":"reasoning","title":"place_note:ayiin/economy","locator":"place_note:ayiin/economy"}
@@ -361,9 +371,14 @@
 {"id":"cite-place-note-tsonac-people","kind":"reasoning","title":"place_note:tsonac/people","locator":"place_note:tsonac/people"}
 {"id":"cite-place-note-tsonac-present","kind":"reasoning","title":"place_note:tsonac/present","locator":"place_note:tsonac/present"}
 {"id":"cite-place-note-virtluush-hooks","kind":"reasoning","title":"place_note:virtluush/hooks","locator":"place_note:virtluush/hooks"}
+{"id":"cite-place-note-ysan-conflict","kind":"reasoning","title":"place_note:ysan/conflict","locator":"place_note:ysan/conflict"}
+{"id":"cite-place-note-ysan-dangers","kind":"reasoning","title":"place_note:ysan/dangers","locator":"place_note:ysan/dangers"}
 {"id":"cite-place-note-ysan-economy","kind":"reasoning","title":"place_note:ysan/economy","locator":"place_note:ysan/economy"}
 {"id":"cite-place-note-ysan-hooks","kind":"reasoning","title":"place_note:ysan/hooks","locator":"place_note:ysan/hooks"}
+{"id":"cite-place-note-ysan-look","kind":"reasoning","title":"place_note:ysan/look","locator":"place_note:ysan/look"}
+{"id":"cite-place-note-ysan-overview","kind":"reasoning","title":"place_note:ysan/overview","locator":"place_note:ysan/overview"}
 {"id":"cite-place-note-ysan-people","kind":"reasoning","title":"place_note:ysan/people","locator":"place_note:ysan/people"}
+{"id":"cite-place-note-ysan-present","kind":"reasoning","title":"place_note:ysan/present","locator":"place_note:ysan/present"}
 {"id":"cite-place-wealth-farm-m6-m64","kind":"dossier","title":"place_wealth:farm-m6-m64","locator":"place_wealth:farm-m6-m64"}
 {"id":"cite-place-wealth-fort-thornmoth","kind":"dossier","title":"place_wealth:fort-thornmoth","locator":"place_wealth:fort-thornmoth"}
 {"id":"cite-place-wealth-gideon","kind":"dossier","title":"place_wealth:gideon","locator":"place_wealth:gideon"}
@@ -376,6 +391,7 @@
 {"id":"cite-place-wealth-thorn","kind":"dossier","title":"place_wealth:thorn","locator":"place_wealth:thorn"}
 {"id":"cite-place-wealth-tribal-camp-m2-m68","kind":"dossier","title":"place_wealth:tribal-camp-m2-m68","locator":"place_wealth:tribal-camp-m2-m68"}
 {"id":"cite-place-wealth-tsonac","kind":"dossier","title":"place_wealth:tsonac","locator":"place_wealth:tsonac"}
+{"id":"cite-place-wealth-ysan","kind":"dossier","title":"place_wealth:ysan","locator":"place_wealth:ysan"}
 {"id":"cite-region-arnesian-jungle","kind":"reasoning","title":"region:arnesian-jungle","locator":"region:arnesian-jungle"}
 {"id":"cite-region-murkwood","kind":"reasoning","title":"region:murkwood","locator":"region:murkwood"}
 {"id":"cite-story-design-quests-35-cast-md","kind":"dossier","title":"story/design/quests/35-cast.md","locator":"story/design/quests/35-cast.md"}

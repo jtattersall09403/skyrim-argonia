@@ -1,10 +1,14 @@
 {
- "copy_of": "kingofthemurkmire.wajeemkronalocation/WajeemKronaInterior",
+ "copy_of": "Skyrim.esm/AbandonedPrison01",
  "cut": {
   "empty": true
  },
  "name": "The Drowned Hall",
  "kit": {
   "room": "DrownedHall"
+ },
+ "water": {
+  "height": 0,
+  "type": "Skyrim.esm:0CC7B4"
  }
 }
