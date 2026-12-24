@@ -259,7 +259,7 @@ def check(text: str, list_text: str) -> list[str]:
 
 
 def ledgers(word: str = "") -> list[Path]:
-    got = sorted(STATE.glob("*.md"), key=lambda p: -p.stat().st_mtime)
+    got = sorted((p for p in STATE.glob("*.md") if p.exists()), key=lambda p: -p.stat().st_mtime)   # a link may lead nowhere
     return [p for p in got if word in p.stem and HEADING in p.read_text(encoding="utf-8", errors="ignore").splitlines()]
 
 
