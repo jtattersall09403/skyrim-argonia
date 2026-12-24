@@ -1,0 +1,38 @@
+[
+ {
+  "file": "newworld/sources/research/regions/southeast.json",
+  "old": "Two of the spires break the surface, the others stop short of it, and beyond them is a trench.",
+  "new": "The tops of four of the spires stand out of the sea, the others stop short of the surface, and beyond them is a trench.",
+  "why": "Stone Claws, Rormasu Spire, Drowned Tree and Sunstone Spire each have a way in at the surface"
+ },
+ {
+  "file": "docs/design/underground.md",
+  "old": "the stair from the Held Breath into the dry caves of Echo Deep",
+  "new": "the stair behind the dreughs' gallery in Stone Claws, which goes down to the dry ledges of Echo Deep and ends at a slab",
+  "why": "the new place and what its stair reaches"
+ },
+ {
+  "file": "docs/design/underground.md",
+  "old": "| Nyrath-Ven | a whole ashen country under one black dome |",
+  "new": "| Dralas Tomb | one long hall floored with ash from the north, with a street of tombs going down into mud |",
+  "why": "the hall is dug and has a size"
+ },
+ {
+  "file": "docs/design/underground.md",
+  "old": "| The Drowned Tree | a temple in the roots with its people cast in amber |",
+  "new": "| Drowned Tree | a temple in the roots whose old dead lie under set sap |",
+  "why": "only the dead who were laid there are in the amber"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "\"A drowned Argonian lies under the\nlanding at Xi-Inou",
+  "new": "\"A dead man lies under the\nlanding at Xi-Inou",
+  "why": "no Argonian drowns; the bones are a smuggler's, as the same page says"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "drowned a raft-boy who saw his cargo",
+  "new": "killed a raft-boy who saw his cargo",
+  "why": "no Argonian drowns"
+ }
+]

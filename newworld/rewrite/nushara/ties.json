@@ -1,0 +1,36 @@
+{
+ "rows": [
+  {
+   "id": "archon.archon-ruin-grave-goods",
+   "who": "an old family and grave-robbers of Archon",
+   "home": "archon",
+   "other": "velothi-ruin-23-m97",
+   "kind": "travels",
+   "people": [],
+   "tie": "An old Dunmer family of Archon tends the niche at Dralas Tomb and fills the lamps by its door. Robbers come out from the city for the beakers in the tombs, which fetch a month's rent in Archon. People say that the Velothi dead still walk in the hall under the dome.",
+   "home_owed": "The old family and the robbers, and their talk of the offerings and the beakers.",
+   "other_owed": "The niche with its offerings, the grave-goods, the diggers' marks round the crack in the dome and the dead who walk the lower end of the hall.",
+   "open": null,
+   "said": [
+    "place_note:velothi-ruin-23-m97/people",
+    "place_note:velothi-ruin-23-m97/economy"
+   ]
+  },
+  {
+   "id": "echo-deep.echo-gate",
+   "who": "The divers of Bell Station",
+   "home": "echo-deep",
+   "other": "sunken-ruin-23-m112",
+   "kind": "knows",
+   "people": [],
+   "tie": "The divers of Bell Station say that the booming in Echo Deep rises from the sealed gate under Teku-Sul Spire. One of them followed it in through the caves and did not come back.",
+   "home_owed": "The booming, and the lamp and bones of the diver who followed it.",
+   "other_owed": "The sealed gate from which the booming comes.",
+   "open": null,
+   "said": [
+    "place_note:echo-deep/hooks"
+   ]
+  }
+ ],
+ "drop": []
+}
