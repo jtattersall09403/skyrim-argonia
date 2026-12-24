@@ -43,7 +43,7 @@
    "open": null,
    "said": [
     "place_note:mine-5-m64/economy",
-    "place_note:outpost-6-m65/hooks"
+    "place_note:outpost-6-m65/economy"
    ]
   },
   {
@@ -184,8 +184,7 @@
    "other_owed": "Give Tenmal buyers of hides and reed, and sellers of iron and salt.",
    "open": null,
    "said": [
-    "place_note:outpost-6-m65/economy",
-    "place_note:outpost-6-m65/hooks"
+    "place_note:tenmal/economy"
    ]
   }
  ],

@@ -57,7 +57,7 @@
     },
     {
      "aspect": "history",
-     "text": "Legion carpenters drove the posts under the Third Empire. The Archwardens have garrisoned the fort since the Empire left. In 4E 48, when Umbriel's dead overran Stormhold, the wardens forced a band of them down into the cells and bricked up the door. Their captain was shut in with the dead. None of them was ever staked, and bog blights are what they have become.",
+     "text": "Legion carpenters drove the posts under the Third Empire. The Archwardens have garrisoned the fort since the Empire left. In 4E 48, when Umbriel's dead overran Stormhold, the wardens forced a band of them down into the cells and bricked up the door. Their captain was shut in with the dead. None of them was ever staked, so they have risen as bog blights.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -96,7 +96,7 @@
     },
     {
      "aspect": "present",
-     "text": "A root as thick as a barrel has pushed through the bricks and left a gap wide enough for a warden. There are steps behind it at night. The wardens cannot cut the root, because the cellar roof rests on it.",
+     "text": "A root as thick as a barrel has pushed through the bricks and left a gap wide enough for a warden. The wardens hear footsteps behind it at night. They cannot cut the root, because the cellar roof rests on it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -344,7 +344,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Willow Shield, split from a living post of the stockade, which gives its bearer more health; it lies in the last cell, beside the dead captain",
+     "detail": "the Willow Shield, split from a living post of the stockade, which gives its bearer more health; it lies in the last cell, where the dead captain walks",
      "count": 1,
      "sharp": true
     },
@@ -626,7 +626,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The wardens belong to Jal-Veesa's Hist. Their own dead from the fights under the roof were staked on the near bank, and a carved stake is set again whenever one leans.",
+     "text": "The wardens belong to Jal-Veesa's Hist. Their own dead from the fights under the roof were staked on the near bank. The wardens set a carved stake upright again whenever it leans.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -752,7 +752,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Shackle Axe, a war axe that puts whoever it strikes to flight, left in a rib of the lowest barge beside the chain that it cut; the dive is less than ten metres, down and back",
+     "detail": "the Shackle Axe, a war axe that puts whoever it strikes to flight, left in a rib of the lowest barge beside the chain that it cut, a short dive under the plank walk",
      "count": 1,
      "sharp": true
     },
@@ -926,7 +926,7 @@
     },
     {
      "aspect": "present",
-     "text": "Neetra is away, working off a debt. A household's rice store burned down because she had left a lamp in it, and the elders sentenced her to ninety days of labour for them. That is called an Owing. A stranger bought the debt from the household and charges her for her food, so that she now owes two hundred and seventy days. Before his men came for her she sank a box in the rice.",
+     "text": "Neetra is away, working off a debt. A household's rice store burned down because she had left a lamp in it. The elders sentenced her to ninety days of labour for that household, which is called an Owing. A stranger bought the debt from the household and charges her for her food, so that she now owes two hundred and seventy days. Before his men came for her she sank a box in the rice.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1121,7 +1121,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Neetra's mother drove one stake out of line with the rest to mark the box. A person at the top of the stair can pick it out among the hundreds of others. The mother would like the box brought in before the next flood takes the stake.",
+     "text": "Neetra's mother drove one stake out of line with the rest to mark the box. A person at the top of the stair can pick it out among the hundreds of others. The mother wants the box brought in before the next flood, when the stake may be lost. She asks only for the garnet ring that was Neetra's own and leaves the rest to whoever wades out for it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1169,7 +1169,7 @@
    "gives": [
     {
      "kind": "treasure",
-     "detail": "Neetra's box, sunk in the rice at the foot of the stake that stands out of its row, with a planter's gold and garnets that she dug up under his house",
+     "detail": "Neetra's box, sunk in the rice at the foot of the stake that stands out of its row, with Neetra's garnet ring and the planter's gold that she dug up under his house",
      "count": 1,
      "sharp": true
     },
@@ -1283,7 +1283,7 @@
     },
     {
      "aspect": "present",
-     "text": "The oldest cow is heavy with calf and has left the herd. She hangs over the outer ditch, and crocodiles have gathered in the water under her.",
+     "text": "The oldest cow is heavy with calf and has left the herd. She hangs over the outer ditch. Crocodiles have gathered in the water under her.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1612,7 +1612,7 @@
     },
     {
      "aspect": "present",
-     "text": "Hollow stones store corruption. Two crews once slept beside a heap of them. By morning they had killed one another. The miners buried the heap in the old gallery and walled it off, and will not work there. The pit-boss has bought the debts of three delvers, who owe him days of labour, and has put them behind the wall.",
+     "text": "Hollow stones store corruption. Two crews once slept beside a heap of them. By morning they had killed one another. The miners buried the heap in the old gallery and walled it off. They will not work there. The pit-boss has bought the debts of three delvers, who owe him days of labour, and has put them behind the wall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2118,7 +2118,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "Ranor's Prod, the curved spike with which he drove the strider, a dagger that strikes with a small shock; it still stands in the dead nerve in front of the driver's seat, where he left it, for whoever pulls it out",
+     "detail": "Ranor's Prod, the curved spike with which he drove the strider, a dagger that strikes with a small shock; it still stands in the dead nerve in front of the driver's seat, where he left it",
      "count": 1,
      "sharp": true
     },
@@ -2187,7 +2187,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The gate is a little taller than a man on a guar. A stall with a striped awning and two mud huts are beside it. Below the field is a cavern of packed silt with roots for a roof, and the pyramid goes down through it terrace under terrace.",
+     "text": "The gate is a little taller than a man on a guar. A stall with a striped awning and two mud huts are beside it. Below the field is a cavern of packed silt with roots for a roof. The pyramid goes down through it terrace under terrace.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2216,7 +2216,7 @@
     },
     {
      "aspect": "history",
-     "text": "Argonians built it before the Duskfall. Floods buried it to the lintel. Long afterwards a stream found a way in at the bottom and carried the silt off again. The bands of a thousand floods can be seen in the cavern wall.",
+     "text": "Argonians built it before the Duskfall. Floods buried it to the lintel. Long afterwards a stream broke in at the bottom and carried the silt off again. The bands of a thousand floods can be seen in the cavern wall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2516,7 +2516,7 @@
     },
     {
      "aspect": "history",
-     "text": "Cutters have come to this bed since before Stormhold had walls. Runaways from the Dres hid in it, because riders could not search it. They wore cloaks of cut sedge and stood still.",
+     "text": "Cutters have come to this bed since before Stormhold had walls. Runaways from the Dres hid in it, because riders could not search it. They wore cloaks of cut sedge and stood still. The cutters still plait such cloaks against the rain.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2642,7 +2642,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "At the end of one lane the sedge is dry where the rest is green. Cut bundles have been leaned there beside a gap wide enough to walk through.",
+     "text": "At the end of one lane the sedge is dry where the rest is green. Cut bundles hide a gap there, wide enough to walk through.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3018,7 +3018,7 @@
     },
     {
      "kind": "gold-hoard",
-     "detail": "offerings at the bottom of the well, a dive of less than ten metres down and back, on a floor painted as a meadow, with gold, garnets and an enchanted dagger",
+     "detail": "offerings at the bottom of the well, a short dive down, on a floor painted as a meadow, with gold, garnets and an enchanted dagger",
      "count": 1
     },
     {
@@ -3048,7 +3048,7 @@
    },
    "discovery": {
     "what": "painted crowd inside a temple wall",
-    "only": "A hollow temple wall, painted inside with a life-size crowd on the march."
+    "only": "A hollow temple wall with a life-size crowd painted along the inside."
    },
    "demographics": {
     "basis": "planned",

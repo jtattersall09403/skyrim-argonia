@@ -133,7 +133,7 @@ does not count.
 - **Act.** The player climbs the stair round the tower, sees from the top the one stake that stands out of its row, wades out to it and
   opens the box sunk at its foot.
 - **Stone.** The feet of the houses are fallen blocks of the planter's house, another people's stone (`fact.pf-border-ruin-housing`).
-- **Prize.** Neetra's box: gold and garnets that she dug up where the planter's house stood.
+- **Prize.** Neetra's box: the planter's gold, dug up where his house stood, and a garnet ring of hers that her mother wants back.
 - **Trouble.** Neetra is away on an Owing that has grown from ninety days to two hundred and seventy (`topics/labour-and-bondage.md:277`).
   She sank the box before the men came for her, and her mother drove the stake. The next flood will take the stake.
 - **Outline.** Five small cones and one great one with a stepped edge.
@@ -281,7 +281,7 @@ prize by a rule that no block delivers. Turtle Gate promised a missing warden an
 every fault of consistency and nearly every sentence that it marked. What was decided against its advice:
 
 - The names of the places in the quest pages are moved by the lane's own command from `names.json`, so they are not rows of `words.json`.
-- `words.json` is empty. Every passage of the quests and the lore stays true of the new records.
+- `words.json` is empty: Every passage of the quests and the lore stays true of the new records.
 
 ## What the lane of the minor places has to know
 
