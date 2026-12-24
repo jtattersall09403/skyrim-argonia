@@ -65,7 +65,7 @@
     },
     {
      "aspect": "history",
-     "text": "Families of Old Goldseam's diggers trained it for roofs. In 3E 426 an overseer walled the men in. They dug out here, under an empty village, and left their boots.",
+     "text": "Families of Old Goldseam's diggers trained the vine for roofs. In 3E 426 an overseer walled the men in. They dug out under an empty village and left their boots.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -225,7 +225,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three Argonians work here, a foreman, a sawyer and a young logger. The Hist urge their people to avoid the giants, so they stay off the hill after dark. They ask guests not to lead one back.",
+     "text": "Three Argonians work here, a foreman, a sawyer and a young logger. The Hist urge their people to avoid the giants, so they stay off the hill after dark. They ask guests not to lead a giant to the heap.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -275,7 +275,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Concession Axe, a great felling axe whose cuts tire a foe until he cannot run, on the bench in the saw pit",
+     "detail": "the Concession Axe, a great felling axe whose cuts drain a foe's stamina, on the bench in the saw pit",
      "count": 1,
      "sharp": true
     },
@@ -403,7 +403,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Ragged black caps stand above the trees and glow faintly beneath. Each stalk is rooted in a charred beam and none in the clay beside it. A half-burned plank by the portal has the marks of Sithis cut in it. The place smells of wet char and cooking.",
+     "text": "Ragged black caps stand above the trees and glow faintly beneath. Each stalk is rooted in a charred beam. A half-burned plank by the portal has the marks of Sithis cut in it. The place smells of wet char and cooking.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -592,7 +592,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The hall is river cane bent over poles, as tall as a mill, on eight legs in a shallow ford. Two long lines of stakes spread upstream like open arms. Between the legs is a ring of old fieldstone with the three-armed sign of the Kothringi over its doorway. It smells of old smoke and fish.",
+     "text": "The hall is river cane bent over poles, as tall as a mill, on eight legs in a shallow ford. Two long lines of stakes spread upstream like open arms. Between the legs is a ring of old fieldstone with the three-armed sign of the Kothringi over its doorway. The hall smells of old smoke and fish.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -757,7 +757,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "On a flat black plain a slab of baked earth leans over a break in the ground like an open lid. Fire burns in the break and on ledges up the face of the slab, higher than any house. Behind the lowest flames there is room to walk in beneath.",
+   "summary": "On a flat black plain a slab of baked earth leans over a break in the ground like an open lid. Fire burns in the break and on ledges up the face of the slab, higher than any house. Behind the lowest flames is a way in under the slab.",
    "name_from": {
     "from": "map"
    },
@@ -937,7 +937,7 @@
     },
     {
      "aspect": "history",
-     "text": "The families' great-grandparents hauled the first hull ashore when she was past mending. She was a dry roof already. Each worn-out boat since was set down beside her.",
+     "text": "The families' great-grandparents hauled the first hull ashore when she was past mending. They turned her over for a roof. Each boat that has worn out since lies beside her.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1107,7 +1107,7 @@
     },
     {
      "aspect": "under",
-     "text": "Two dry levels of mine and a flooded side gallery lead to the valley. Holes in its roof let in the sun. It has a lake, a fern wood and a small stepped xanmeer carved with long-legged birds. A passage in its wall goes to Red Chimney.",
+     "text": "Two dry levels of mine and a flooded side gallery lead to the valley. Holes in its roof let in the sun. It has a lake, a fern wood and a small stepped xanmeer carved with long-legged birds. A passage in the valley's wall goes to Red Chimney.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1834,7 +1834,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the Percar road there is a row of seated giants on a green hill. Behind them the pit goes down in pale stone to a floor the size of a room, with a stair in it. Sledge ruts climb an old ramp to the lip. The stone necks are grooved by rope. Cut blocks stand in the yard.",
+     "text": "From the Percar road there is a row of seated stone figures on a green hill. Behind them the pit goes down in pale stone to a floor the size of a room, with a stair in it. Sledge ruts climb an old ramp to the lip. The stone necks are grooved by rope. Cut blocks stand in the yard.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1844,7 +1844,7 @@
     },
     {
      "aspect": "people",
-     "text": "The quarryman, his daughter and her husband are Imperials, who live in a cave on the third terrace. The Argonian carters of Chasepoint will not load a xanmeer's stone. They refuse passengers who have a piece of it.",
+     "text": "The quarryman, his wife and his brother, all Imperials, live in a cave on the third terrace. The Argonian carters of Chasepoint will not load a xanmeer's stone. They refuse passengers who have a piece of it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1854,7 +1854,7 @@
     },
     {
      "aspect": "present",
-     "text": "A builder in Soulrest is waiting for a great order. The quarryman set wedges in a figure to fill it. That night there were footsteps in the hall below. Work has stopped. The daughter wants to go to their kin.",
+     "text": "A builder in Soulrest is waiting for a great order. The quarryman set wedges in a figure to fill it. That night there were footsteps in the hall below. Work has stopped. His wife wants to go to her kin.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1969,7 +1969,7 @@
      "ImperialRace": 3
     },
     "why": {
-     "ImperialRace": "They come of Soulrest's old Imperial administration and took over the quarry that its builders had opened."
+     "ImperialRace": "They come of Soulrest's old Imperial administration and began to quarry the old pit."
     }
    },
    "terrain_needs": [
@@ -2006,7 +2006,7 @@
     },
     {
      "aspect": "under",
-     "text": "A hatch in the inn's cellar opens on the hold, one long trench from stern to bow. The ground rises toward the bow, so the trench was dug deepest there. It broke into a flooded crack in the limestone. Dreugh have come up it.",
+     "text": "A hatch in the inn's cellar opens on the hold, one long trench from stern to bow. The floor slopes down to the bow, where the diggers broke into a flooded crack in the limestone. Dreugh have come up it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2214,7 +2214,7 @@
     },
     {
      "aspect": "people",
-     "text": "The family is Argonian, a foreman, his daughter and the man whom she is to marry. They greet the dead of each floor as they climb through it. A stranger who goes by in silence offends them.",
+     "text": "The Argonian family is a foreman, his daughter and the man whom she is to marry. They greet the dead of each floor as they climb through it. A stranger who goes by in silence offends them.",
      "tier": "EXTRAPOLATED"
     },
     {

@@ -270,11 +270,10 @@ There is no magic in any of them. The dead fight at Ashfall Cut and Leaning Idol
 - **Red Chimney**: three people live on the eleventh floor, the foreman, his daughter and the man whom she is to marry. The uncle is cut.
 - **Mistfall Light**: the people are a father, a mother, a daughter and the captive son.
 - **Kaal-Tzel**: the war-captain's chest stands in the stern cabin.
-- **Chasepoint**: the hold was dug lowest at its forward end because the bow is the deepest part of the hull.
 - **Percar Scar**: the fire is held fire effects in four tiers, on ledges of the slab (`made.source_note`).
 - **After the first read of the records**, the text above is overruled where it differs:
-  - Leaning Idols no longer has a family that breaks through its own floor, because Red Chimney has that story. The stair was always there. The family set wedges in one of the five figures, and the dead under the pit began to walk. The statues are of Sithis, as the citation has it. The sledges are gone, because timber does not last there from the Duskfall, but their ruts are cut in the ramp.
-  - Chasepoint's ship was sawn into seven to be dragged, so her hold was rebuilt under the street and is not the uncut one. The trench is deepest at the bow because the ground rises there.
+  - Leaning Idols no longer has a family that breaks through its own floor, because Red Chimney has that story. The stair was always there. The family set wedges in one of the five figures, and the dead under the pit began to walk. The statues are of Sithis, as the citation has it. The family is a quarryman, his wife and his brother, so that it is not Red Chimney's household again. The sledges are gone, because timber does not last there from the Duskfall, but their ruts are cut in the ramp.
+  - Chasepoint's ship was sawn into seven to be dragged, so her hold was rebuilt under the street and is not the uncut one. The trench floor slopes down to the bow, where the diggers broke into the flooded crack.
   - Acra-Tiin has seven families. What hangs overhead is what was bolted to a cabin floor, the table and the bunks, and no wheel or lamp hooks.
   - Percar Scar's fire burns in the break and on ledges up the slab, and the way in is behind the lowest flames.
   - Kaal-Tzel stands on the aftermost mast, which is the one over the stern cabin. The bow is the War-Captain's Bow.
@@ -288,7 +287,7 @@ There is no magic in any of them. The dead fight at Ashfall Cut and Leaning Idol
 
 ## State
 
-- Every step of the brief is done but the last read, whose table goes in `review.md`.
+- Every step of the brief is done. All fourteen places pass the checks and the reader (`review.md`).
 - The checks were run in a throwaway copy of the repository, because the guard on shell commands refuses `git restore`. They read 14 places with no fault.
 
 ## Needed of the lane
