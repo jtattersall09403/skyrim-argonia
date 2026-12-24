@@ -30,6 +30,8 @@ the machine's admission tool.
         the layout placed whole and proved; ops.json only when every required thing stands
     python -m tools.places.placing streets <place> [<space> ...] [--jobs N] [--again] [--people] [--ground]
         every outdoor space of the place's outdoors.json filled in one run (streets.py)
+    python -m tools.places.placing stall <place> <ref id> --person <seller> [--write "<why>"]
+        a stall its city built whole, stocked from its seller's own list on its own boards (stall.py)
 """
 from __future__ import annotations
 
@@ -50,7 +52,7 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "batch", "space", "cell", "count",
-                                   "streets", "loose", "hangs"):
+                                   "streets", "stall", "loose", "hangs"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
@@ -77,6 +79,9 @@ def main(argv: list[str]) -> int:
     if verb == "streets":
         from . import streets
         return streets.main(rest)
+    if verb == "stall":
+        from . import stall
+        return stall.main(rest)
     if verb == "sizes":
         from . import queries
         for r in queries.sizes([dict(id=b, base=b) for b in rest if not b.startswith("--")]):

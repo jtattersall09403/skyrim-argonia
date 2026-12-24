@@ -100,11 +100,12 @@ def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
         for k in furnished_over({k: v for k, v in marks.items() if k not in {u.id for u in ctx.users}}, his):
             gone = marks.pop(k)
             lines = {n: v for n, v in lines.items() if min(float(np.hypot(*np.subtract(v[e][:2], gone[:2]))) for e in (0, -1)) > 0.05}
-        _near_direct(nav)
+        room = np.concatenate(room)
+        _near_direct(nav, room)
         _key, driver = nav.recast(_recast_dir(nav))
 
         def run(ids):
-            mesh = np.ascontiguousarray(np.concatenate(room + [ctx.placed[i].tris().astype("f") for i in ids]), "f")
+            mesh = np.ascontiguousarray(np.concatenate([room] + [ctx.placed[i].tris().astype("f") for i in ids]), "f")
             got = nav.validate(mesh, driver, 4, marks, lines, sc.room)
             got["issues"] = [i for i in got["issues"] if not _brush(i, got["direct"]) and i.partition("/")[2] not in narrow]
             return got
@@ -147,47 +148,63 @@ def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
         os.chdir(here)
 
 
-REACHED = 1.0    # m: what of the room lies this near a walked line in plan is all the body's sweep along it can meet
+REACHED = 0.55   # m: the body is 0.46 m about its line; what of the room lies farther from it in plan it never meets
 CELL = 0.25
 
 
-def near_lines(tri: np.ndarray, lines: dict) -> np.ndarray:
-    """The triangles whose plan reach comes within REACHED of any of the lines (a cell of the grid over)."""
+def bounds(tri: np.ndarray) -> tuple:
+    a, b, c = tri[:, 0], tri[:, 1], tri[:, 2]
+    return np.minimum(np.minimum(a, b), c), np.maximum(np.maximum(a, b), c)
+
+
+UNDER, OVER, SLAB = 0.6, 2.3, 1.0    # m: what lies lower or higher than this from a walked line neither bears the body nor meets it
+
+
+def near_lines(tri: np.ndarray, lines: dict, held: tuple | None = None) -> np.ndarray:
+    """The triangles that come within REACHED in plan of any of the lines (a cell of the grid over), between UNDER below that
+    line and OVER above it. `held`: their bounds, where they are known."""
     pts = []
     for line in lines.values():
-        q = np.asarray(line, float).reshape(-1, 3)[:, :2]
+        q = np.asarray(line, float).reshape(-1, 3)
         pts.append(q)
         for a, b in zip(q, q[1:]):
-            pts.append(np.linspace(a, b, int(np.hypot(*(b - a)) / CELL) + 2))
+            pts.append(np.linspace(a, b, int(np.hypot(*(b - a)[:2]) / CELL) + 2))
     if not pts or not len(tri):
         return tri
-    P = np.concatenate(pts)
-    lo = P.min(0) - REACHED - CELL
-    n = np.ceil((P.max(0) + REACHED + CELL - lo) / CELL).astype(int) + 1
-    on = np.zeros(tuple(n), bool)
-    k = np.floor((P - lo) / CELL).astype(int)
-    on[k[:, 0], k[:, 1]] = True
     from scipy import ndimage
+    P = np.concatenate(pts)
+    low, high = held if held is not None else bounds(tri)
+    lo = P[:, :2].min(0) - REACHED - CELL
+    n = np.ceil((P[:, :2].max(0) + REACHED + CELL - lo) / CELL).astype(int) + 1
     r = int(np.ceil(REACHED / CELL)) + 1
-    total = np.zeros(tuple(n + 1), int)          # how many marked cells lie before each corner: a box's count is four of them
-    total[1:, 1:] = ndimage.maximum_filter(on, 2 * r + 1).cumsum(0).cumsum(1)
-    t = tri[:, :, :2]
-    a = np.floor((np.minimum(np.minimum(t[:, 0], t[:, 1]), t[:, 2]) - lo) / CELL).astype(int)
-    b = np.floor((np.maximum(np.maximum(t[:, 0], t[:, 1]), t[:, 2]) - lo) / CELL).astype(int) + 1
-    a, b = np.clip(a, 0, n), np.clip(b, 0, n)
-    return tri[(total[b[:, 0], b[:, 1]] - total[a[:, 0], b[:, 1]] - total[b[:, 0], a[:, 1]] + total[a[:, 0], a[:, 1]]) > 0]
+    keep = np.zeros(len(tri), bool)
+    slab = np.floor(P[:, 2] / SLAB).astype(int)
+    for s in np.unique(slab):                    # the lines of one storey, or of one step of a stair, at a time
+        Q = P[slab == s]
+        ids = np.flatnonzero(~keep & (high[:, 2] > Q[:, 2].min() - UNDER) & (low[:, 2] < Q[:, 2].max() + OVER))
+        on = np.zeros(tuple(n), bool)
+        k = np.floor((Q[:, :2] - lo) / CELL).astype(int)
+        on[k[:, 0], k[:, 1]] = True
+        total = np.zeros(tuple(n + 1), int)      # how many marked cells lie before each corner: a box's count is four of them
+        total[1:, 1:] = ndimage.maximum_filter(on, 2 * r + 1).cumsum(0).cumsum(1)
+        a = np.clip(np.floor((low[ids, :2] - lo) / CELL).astype(int), 0, n)
+        b = np.clip(np.floor((high[ids, :2] - lo) / CELL).astype(int) + 1, 0, n)
+        keep[ids[(total[b[:, 0], b[:, 1]] - total[a[:, 0], b[:, 1]] - total[b[:, 0], a[:, 1]] + total[a[:, 0], a[:, 1]]) > 0]] = True
+    return tri[keep]
 
 
-def _near_direct(nav) -> None:
+def _near_direct(nav, room: np.ndarray) -> None:
     """The kit's own sweep of a body along each line, given only what lies by the lines: it sorts every triangle it is given
-    by size and place, and is asked again for each thing that may be what cuts a way."""
-    if getattr(nav.direct, "near", False):
-        return
-    whole = nav.direct
+    by size and place, and is asked again for each thing that may be what cuts a way. The room's triangles, `room`, come
+    first each time, so their bounds are taken once."""
+    whole = getattr(nav.direct, "whole", nav.direct)
+    known = bounds(room)
 
     def direct(tri, lines):
-        return whole(near_lines(np.asarray(tri), lines), lines)
-    direct.near = True
+        tri = np.asarray(tri)
+        more = bounds(tri[len(room):])
+        return whole(near_lines(tri, lines, tuple(np.concatenate(q) for q in zip(known, more))), lines)
+    direct.whole = whole
     nav.direct = direct
 
 

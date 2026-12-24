@@ -475,12 +475,6 @@
    "why": "the city's market in spice, herbs and pots",
    "sets": [
     {
-     "set": "counter of herbs",
-     "fills": "herb counter",
-     "holder": "gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y",
-     "must": true
-    },
-    {
      "set": "pots for sale",
      "stands": {
       "like": {
@@ -496,9 +490,6 @@
     "hung herbs",
     "cart stood by"
    ],
-   "standing": {
-    "herb counter": "gideon.ATJJAC4DJFW5VY3DJYYT5ANCBS"
-   },
    "looks_to": "street"
   },
   {

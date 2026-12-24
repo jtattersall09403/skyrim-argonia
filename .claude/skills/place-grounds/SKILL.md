@@ -42,6 +42,9 @@ thing is set (its setting-things reference). What differs outside:
   well as from under the cover. Goods that rain spoils (bread, cloth, paper, salt, spices) are laid only under a
   cover. A stall is one group with one holder: the counter on its pitch, that seller's own goods (`place-stock`,
   Goods on show), the seller's spot behind and the buyer's before it.
+  A stall the city built whole, taken in as one piece, is stocked by `python -m tools.places.placing stall <place>
+  <its ref> --person <seller> --at <where he stands, by the stall's axes> --write "<why>"`: its counter, steps and
+  shelves are found on its triangles and filled from that list; what stood there before goes with `--clears`.
 - **The views** are the ways a player walks, at eye height: each way in from its arrival, each space from where
   its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`).
 - **Placing.** One list for the whole place, `newworld/places/<place>/outdoors.json`, and one run that fills every

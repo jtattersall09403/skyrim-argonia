@@ -34,9 +34,10 @@ def by_a_stair(at, ways) -> bool:
 OPEN_SHELF = (1.2, 2.15)       # m over its floor: a board with the open roof over it is a shelf here; lower it is a ledge or a rail, higher a lintel
 
 
-def boards(tris: np.ndarray, cast, floors: list, ways=()) -> list:
+def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0) -> list:
     """[{at, t, f, wide, deep, head}]: each built shelf, `f` to its front. `floors`: [(z, the points a person stands at)];
-    `ways`: the lines of the stairs, whose treads and strings are no shelves."""
+    `ways`: the lines of the stairs, whose treads and strings are no shelves. `steps`: on a stall, whose wares stand on steps in
+    the open and whose roof timbers are no shelves, how high the uppermost is at most."""
     from scipy import ndimage
 
     from .geom import in_parts, normals
@@ -71,7 +72,7 @@ def boards(tris: np.ndarray, cast, floors: list, ways=()) -> list:
             if len(cells) * STEP * STEP >= BROAD[1] and (got := _counter(xy, z, cast, floors, len(cells))):
                 out.append(got)
                 continue
-            if not any(OPEN_SHELF[0] < z - fz < OPEN_SHELF[1] for fz, _p in floors):
+            if not any((LOW if steps else OPEN_SHELF[0]) < z - fz < (steps or OPEN_SHELF[1]) for fz, _p in floors):
                 continue
             head = HEAD[1]                 # the top shelf of a wall, open to the roof
         if head < HEAD[0]:
@@ -99,7 +100,7 @@ def boards(tris: np.ndarray, cast, floors: list, ways=()) -> list:
         if len(cells) * STEP * STEP < 0.5 * wide * deep:        # an edge that runs round something, no board
             continue
         out.append(dict(at=[*map(float, mid), z], t=[float(f[1]), float(-f[0])], f=[float(f[0]), float(f[1])], wide=wide, deep=deep, head=head, counter=False))
-    return [q for q in out if not by_a_stair(q["at"], ways)]
+    return [q for q in out if not by_a_stair(q["at"], ways) and (not steps or any(q["at"][2] - fz < steps for fz, _p in floors))]
 
 
 def _counter(xy: np.ndarray, z: float, cast, floors: list, n: int) -> dict | None:

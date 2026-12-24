@@ -1,0 +1,2458 @@
+{
+ "save_id": "agent-20261224T205439",
+ "place_id": "gideon",
+ "name": "Ri'shana's pots on the kit's own pottery stall, no gauntlets among them",
+ "at": "2026-12-24T20:54:39Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY014651EEEEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY014651EEEEPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -241293.14,
+     -3057.14,
+     243.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69983
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241293.14,
+     -3057.14,
+     243.7
+    ]
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY0FCBD0BC40PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0FCBD0BC40PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241240.75,
+     -2999.28,
+     207.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.85912
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241240.75,
+     -2999.28,
+     207.14
+    ]
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY16BE5F5F64PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY16BE5F5F64PLACE",
+    "base": "Skyrim.esm:03EAE5",
+    "kind": "clutter",
+    "pos": [
+     -241370.96,
+     -3032.6,
+     207.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.98123
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241370.96,
+     -3032.6,
+     207.24
+    ]
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY29F58462A1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY29F58462A1PLACE",
+    "base": "Skyrim.esm:0D8E3F",
+    "kind": "clutter",
+    "pos": [
+     -241337.07,
+     -3046.86,
+     225.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.00241
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241337.07,
+     -3046.86,
+     225.46
+    ]
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY2B2D0C7A1EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2B2D0C7A1EPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241318.84,
+     -3069.56,
+     249.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18158
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241318.84,
+     -3069.56,
+     249.83
+    ]
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY3FE1EAC444PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3FE1EAC444PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+    "kind": "clutter",
+    "pos": [
+     -241239.16,
+     -3022.91,
+     225.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.83912
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241239.16,
+     -3022.91,
+     225.51
+    ]
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY443B034E57PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY443B034E57PLACE",
+    "base": "Skyrim.esm:03EAE5",
+    "kind": "clutter",
+    "pos": [
+     -241302.97,
+     -3052.35,
+     243.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.84741
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241302.97,
+     -3052.35,
+     243.67
+    ]
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY498CCEBD9CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY498CCEBD9CPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241318.05,
+     -3058.04,
+     250.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.31608
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241318.05,
+     -3058.04,
+     250.71
+    ]
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY54AEC449EAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY54AEC449EAPLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -241297.5,
+     -3008.85,
+     207.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25569
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241297.5,
+     -3008.85,
+     207.27
+    ]
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY571BEA5EDAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY571BEA5EDAPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241310.9,
+     -3041.9,
+     224.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.90455
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241310.9,
+     -3041.9,
+     224.6
+    ]
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY5984ADE649PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5984ADE649PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241277.19,
+     -3057.55,
+     243.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241277.19,
+     -3057.55,
+     243.68
+    ]
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY59D884F19FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY59D884F19FPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241240.12,
+     -3044.13,
+     243.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.70093
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241240.12,
+     -3044.13,
+     243.69
+    ]
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY5A4C8EC0A9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5A4C8EC0A9PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -241315.59,
+     -3065.53,
+     243.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11884
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241315.59,
+     -3065.53,
+     243.71
+    ]
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY5EADBB8B0APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5EADBB8B0APLACE",
+    "base": "Skyrim.esm:0D8E3F",
+    "kind": "clutter",
+    "pos": [
+     -241297.63,
+     -3037.21,
+     225.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8535
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241297.63,
+     -3037.21,
+     225.45
+    ]
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY6D1F7158C2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6D1F7158C2PLACE",
+    "base": "Skyrim.esm:0D8E3F",
+    "kind": "clutter",
+    "pos": [
+     -241256.84,
+     -3027.23,
+     225.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.1788
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241256.84,
+     -3027.23,
+     225.48
+    ]
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY6F4F2410BEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6F4F2410BEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+    "kind": "clutter",
+    "pos": [
+     -241318.59,
+     -3016.9,
+     207.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.24061
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241318.59,
+     -3016.9,
+     207.26
+    ]
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY73EF5332E7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY73EF5332E7PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241312.97,
+     -3063.02,
+     250.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.56876
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241312.97,
+     -3063.02,
+     250.04
+    ]
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY73F285BD59PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY73F285BD59PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241318.54,
+     -3064.25,
+     248.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.32539
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241318.54,
+     -3064.25,
+     248.29
+    ]
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY7A317E0840PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7A317E0840PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -241282.01,
+     -3036.27,
+     225.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89702
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241282.01,
+     -3036.27,
+     225.47
+    ]
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY7BB82EA28CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7BB82EA28CPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+    "kind": "clutter",
+    "pos": [
+     -241376.51,
+     -3056.5,
+     225.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14741
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241376.51,
+     -3056.5,
+     225.41
+    ]
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY8DCAFE7EFFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8DCAFE7EFFPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -241384.23,
+     -3037.29,
+     207.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.06802
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241384.23,
+     -3037.29,
+     207.26
+    ]
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY9B7C56EF3FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9B7C56EF3FPLACE",
+    "base": "Kad_MoonMonkRobes.esp:0008DA",
+    "kind": "clutter",
+    "pos": [
+     -241255.68,
+     -2997.17,
+     206.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.13545
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241255.68,
+     -2997.17,
+     206.77
+    ]
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYA3122903FDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA3122903FDPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241273.72,
+     -3005.91,
+     207.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17878
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241273.72,
+     -3005.91,
+     207.24
+    ]
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYA5008CD689PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA5008CD689PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -241346.55,
+     -3080.34,
+     243.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.92003
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241346.55,
+     -3080.34,
+     243.69
+    ]
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYA9B749405CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA9B749405CPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241322.56,
+     -3059.34,
+     249.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56812
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241322.56,
+     -3059.34,
+     249.67
+    ]
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYAD1352F93EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAD1352F93EPLACE",
+    "base": "Skyrim.esm:03EAE5",
+    "kind": "clutter",
+    "pos": [
+     -241338.7,
+     -3071.21,
+     243.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26322
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241338.7,
+     -3071.21,
+     243.71
+    ]
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYBCCE51AA72PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBCCE51AA72PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241313.05,
+     -3066.68,
+     248.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.29769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241313.05,
+     -3066.68,
+     248.11
+    ]
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYBF0F56812BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBF0F56812BPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241361.46,
+     -3072.47,
+     243.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.71667
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241361.46,
+     -3072.47,
+     243.7
+    ]
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYC25C319AEEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC25C319AEEPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241258.15,
+     -3052.88,
+     243.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.582
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241258.15,
+     -3052.88,
+     243.68
+    ]
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYC4FD6C07D3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC4FD6C07D3PLACE",
+    "base": "Kad_MoonMonkRobes.esp:0008DA",
+    "kind": "clutter",
+    "pos": [
+     -241335.58,
+     -3018.17,
+     206.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25653
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241335.58,
+     -3018.17,
+     206.98
+    ]
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYCBE8F3FF75PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCBE8F3FF75PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241357.8,
+     -3050.48,
+     225.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11737
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241357.8,
+     -3050.48,
+     225.37
+    ]
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYCC6C900DF0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCC6C900DF0PLACE",
+    "base": "Skyrim.esm:03EAE5",
+    "kind": "clutter",
+    "pos": [
+     -241269.77,
+     -3033.28,
+     225.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.13594
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241269.77,
+     -3033.28,
+     225.51
+    ]
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYD03D574667PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD03D574667PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -241321.45,
+     -3045.92,
+     225.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10882
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241321.45,
+     -3045.92,
+     225.45
+    ]
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYDA9A22C242PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDA9A22C242PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241357.33,
+     -3023.5,
+     207.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.23466
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -241357.33,
+     -3023.5,
+     207.29
+    ]
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8DCAFE7EFFPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -241384.23,
+     -3037.29,
+     207.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.06802
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY16BE5F5F64PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+    "kind": "clutter",
+    "pos": [
+     -241368.91,
+     -3029.21,
+     207.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.23466
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA9A22C242PLACE",
+    "base": "Skyrim.esm:03EAE5",
+    "kind": "clutter",
+    "pos": [
+     -241354.64,
+     -3028.61,
+     207.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25653
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC4FD6C07D3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+    "kind": "clutter",
+    "pos": [
+     -241340.35,
+     -3022.22,
+     207.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.24061
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6F4F2410BEPLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -241319.59,
+     -3012.82,
+     207.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25569
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY54AEC449EAPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241295.47,
+     -3011.24,
+     207.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17878
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA3122903FDPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+    "kind": "clutter",
+    "pos": [
+     -241277.46,
+     -3008.27,
+     207.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.83702
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9B7C56EF3FPLACE",
+    "base": "Skyrim.esm:03EAE5",
+    "kind": "clutter",
+    "pos": [
+     -241261.84,
+     -3007.33,
+     207.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.85273
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0FCBD0BC40PLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -241244.46,
+     -2995.87,
+     207.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.13545
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7BB82EA28CPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+    "kind": "clutter",
+    "pos": [
+     -241376.51,
+     -3056.5,
+     225.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14741
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCBE8F3FF75PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241357.8,
+     -3050.48,
+     225.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11737
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY29F58462A1PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+    "kind": "clutter",
+    "pos": [
+     -241338.43,
+     -3047.19,
+     225.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21901
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD03D574667PLACE",
+    "base": "Skyrim.esm:0D8E3F",
+    "kind": "clutter",
+    "pos": [
+     -241320.75,
+     -3042.86,
+     225.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.00241
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY571BEA5EDAPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -241305.13,
+     -3041.93,
+     225.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10882
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5EADBB8B0APLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241294.58,
+     -3037.9,
+     224.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.90455
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7A317E0840PLACE",
+    "base": "Skyrim.esm:0D8E3F",
+    "kind": "clutter",
+    "pos": [
+     -241281.31,
+     -3033.22,
+     225.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8535
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCC6C900DF0PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -241264.33,
+     -3031.95,
+     225.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89702
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6D1F7158C2PLACE",
+    "base": "Skyrim.esm:03EAE5",
+    "kind": "clutter",
+    "pos": [
+     -241252.09,
+     -3028.95,
+     225.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.13594
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3FE1EAC444PLACE",
+    "base": "Skyrim.esm:0D8E3F",
+    "kind": "clutter",
+    "pos": [
+     -241239.16,
+     -3022.91,
+     225.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.1788
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5A4C8EC0A9PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -241315.59,
+     -3065.53,
+     243.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11884
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA9B749405CPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241322.56,
+     -3059.34,
+     249.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56812
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY498CCEBD9CPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241318.05,
+     -3058.04,
+     250.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.31608
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBCCE51AA72PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241313.05,
+     -3066.68,
+     248.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.29769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY73F285BD59PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241318.54,
+     -3064.25,
+     248.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.32539
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY73EF5332E7PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241312.97,
+     -3063.02,
+     250.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.56876
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2B2D0C7A1EPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "clutter",
+    "pos": [
+     -241318.84,
+     -3069.56,
+     249.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18158
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5984ADE649PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241277.19,
+     -3057.55,
+     243.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC25C319AEEPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241258.15,
+     -3052.88,
+     243.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.582
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBF0F56812BPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     -241361.46,
+     -3072.47,
+     243.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.71667
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY443B034E57PLACE",
+    "base": "Skyrim.esm:03EAE5",
+    "kind": "clutter",
+    "pos": [
+     -241302.97,
+     -3052.35,
+     243.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.84741
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAD1352F93EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+    "kind": "clutter",
+    "pos": [
+     -241243.5,
+     -3042.08,
+     243.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.70093
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY59D884F19FPLACE",
+    "base": "Skyrim.esm:03EAE5",
+    "kind": "clutter",
+    "pos": [
+     -241230.57,
+     -3036.02,
+     243.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.00981
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY014651EEEEPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -241293.14,
+     -3057.14,
+     243.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69983
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA5008CD689PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -241345.53,
+     -3078.65,
+     243.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.92003
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "stall gideon.3F57MWCZZ6B6ZE42MB8608RTTY",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale at the stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-24T20:54:39Z"
+  }
+ ]
+}

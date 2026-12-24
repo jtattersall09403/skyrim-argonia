@@ -121,11 +121,12 @@ def test_what_lies_by_a_walked_line_is_all_that_is_kept():
     line = {"way": [[-5, -5, 0], [3, 4, 0], [3, 9, 1]], "spot": [[12, 12, 0]]}
     got = validate.near_lines(tri, line)
     kept_ = {t.tobytes() for t in got}
-    pts = np.concatenate([np.linspace(a, b, 200) for a, b in zip(line["way"], line["way"][1:])] + [line["spot"]])[:, :2]
-    lo, hi = tri[:, :, :2].min(1), tri[:, :, :2].max(1)
-    d = np.hypot(*np.maximum(np.maximum(lo[:, None] - pts, pts - hi[:, None]), 0).transpose(2, 0, 1)).min(1)
-    assert all(t.tobytes() in kept_ for t in tri[d < validate.REACHED])
-    assert len(got) < len(tri) / 3
+    pts = np.concatenate([np.linspace(a, b, 200) for a, b in zip(line["way"], line["way"][1:])] + [line["spot"]])
+    lo, hi = tri.min(1), tri.max(1)
+    by = np.hypot(*np.maximum(np.maximum(lo[:, None, :2] - pts[:, :2], pts[:, :2] - hi[:, None, :2]), 0).transpose(2, 0, 1)) < validate.REACHED
+    level = (hi[:, None, 2] > pts[:, 2] - validate.UNDER) & (lo[:, None, 2] < pts[:, 2] + validate.OVER)
+    assert all(t.tobytes() in kept_ for t in tri[(by & level).any(1)])
+    assert len(got) < len(tri) / 10
 
 
 def test_a_room_done_is_let_go():
