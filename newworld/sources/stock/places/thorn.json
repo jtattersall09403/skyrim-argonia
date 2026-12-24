@@ -5281,11 +5281,6 @@
      "why": "a greater soul gem"
     },
     {
-     "item": "Skyrim.esm:02E4FC",
-     "count": 1,
-     "why": "a grand soul gem, kept under the counter"
-    },
-    {
      "item": "Skyrim.esm:01D4EC",
      "count": 6,
      "why": "torches"
@@ -6073,11 +6068,6 @@
      "why": "a greater soul gem"
     },
     {
-     "item": "Skyrim.esm:02E4FC",
-     "count": 1,
-     "why": "a grand soul gem"
-    },
-    {
      "item": "Skyrim.esm:02E4E5",
      "count": 2,
      "why": "a lesser soul gem, filled"
@@ -6521,11 +6511,6 @@
      "item": "Skyrim.esm:02E4F3",
      "count": 2,
      "why": "a filled soul gem, and no one asks with what"
-    },
-    {
-     "item": "Skyrim.esm:02E500",
-     "count": 1,
-     "why": "a black soul gem, wrapped in a cloth"
     },
     {
      "item": "King of the Murkmire.esp:0C1E51",
@@ -7535,11 +7520,6 @@
      "why": "hopper jelly, for the Tear trade"
     },
     {
-     "item": "Dragonborn.esm:01CD88",
-     "count": 1,
-     "why": "chitin gloves left by a lodger"
-    },
-    {
      "item": "Skyrim.esm:0B91D7",
      "count": 1,
      "why": "Cyrodilic brandy, which she does not recommend"
@@ -7813,11 +7793,6 @@
      "item": "Skyrim.esm:09659B",
      "count": 2,
      "why": "a scroll of candlelight"
-    },
-    {
-     "item": "Dragonborn.esm:01CDAB",
-     "count": 1,
-     "why": "a Temple robe"
     }
    ],
    "why": "a chandler who sells torches, lanterns, incense resins and offerings for every faith in the city (give 53): vanilla's apothecary gold 500 times P4's 1.25; one dealer's own trade",

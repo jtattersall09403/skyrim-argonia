@@ -11,8 +11,802 @@
  "goods": [],
  "containers": [
   {
-   "ref": "LAY3A8CBB36E3PLACE",
-   "space": "Home21",
+   "ref": "LAY18260DA467PLACE",
+   "space": "BathInn",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "gideon.household.BathInn",
+   "why": "sheets: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
+   ]
+  },
+  {
+   "ref": "LAY4E3574E819PLACE",
+   "space": "BathInn",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.BathInn",
+   "why": "for clothes, while their owner is in the mud: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
+   ]
+  },
+  {
+   "ref": "LAYC8536F8B42PLACE",
+   "space": "BathInn",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 80,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.BathInn",
+   "why": "her takings and her good dress; she has the key: best tier T2, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAYCCE4DD6F33PLACE",
+   "space": "BathInn",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.BathInn",
+   "why": "for a pie cut in six, cups: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
+   ]
+  },
+  {
+   "ref": "LAYD3C1512297PLACE",
+   "space": "BathInn",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "gideon.household.BathInn",
+   "why": "for a jug, folded linen, a flower: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
+   ]
+  },
+  {
+   "ref": "LAY0AF3976DE7PLACE",
+   "space": "CoastHold",
+   "kind": "chest",
+   "security": "S3",
+   "tier": "T3",
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:068521",
+     "count": 2,
+     "why": "flawless garnets"
+    }
+   ],
+   "lock": "Adept",
+   "owner_faction": "gideon.town",
+   "why": "it came aboard after dark, and somebody paid extra to have it behind the crates: best tier T3, behind an Adept lock (S3)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYE24A4FA92FPLACE",
+   "space": "CoastHold",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+     "count": 5,
+     "why": "smoked eelfin, put by"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "smoked eel for Soulrest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY01A81E247CPLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S4",
+   "tier": "T4",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B44",
+     "count": 1,
+     "why": "a sapphire"
+    }
+   ],
+   "lock": "Expert",
+   "owner_household": "gideon.household.Home36",
+   "why": "more of them; the Speaker has the key: best tier T4, behind an Expert lock (S4)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY0B48C91881PLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 160,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CB9",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_household": "gideon.household.Home36",
+   "why": "for a contract used for teaching, a ledger, a few coins: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAY53276B2826PLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home36",
+   "why": "for a dish of apples nobody dares touch: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAY57B87B054DPLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03133C",
+     "count": 2,
+     "why": "a bottle put by"
+    },
+    {
+     "item": "Skyrim.esm:03EADF",
+     "count": 1,
+     "why": "a strong draught, against need"
+    }
+   ],
+   "owner_household": "gideon.household.Home36",
+   "why": "for wine, a jug, silver goblets and one cup that does not match: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAYC44442928CPLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADF",
+     "count": 1,
+     "why": "a strong draught, against need"
+    }
+   ],
+   "owner_household": "gideon.household.Home36",
+   "why": "for the governor's plate: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAYDEB59C62FCPLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home36",
+   "why": "for cups for forty: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAYEFFA212FB1PLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_household": "gideon.household.Home36",
+   "why": "for a petition in one: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAYFB0B3F5C01PLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home36",
+   "why": "for a pen, notes in a quick hand: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAY29AF67BB6EPLACE",
+   "space": "Custody",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:013790",
+     "count": 1,
+     "why": "taken off somebody"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 4,
+     "why": "taken off a thief"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "why": "waiting for its owner to be found"
+    }
+   ],
+   "owner_faction": "gideon.guard",
+   "why": "for the book every prisoner signs, an inkwell tied down: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYDE52A1BD88PLACE",
+   "space": "Custody",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.guard",
+   "why": "for his cup, her cup, a note between them: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYB5F9A1D832PLACE",
+   "space": "Dibellaseum",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home19",
+   "why": "for one flower, a folded note: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAYFD4885827EPLACE",
+   "space": "Dibellaseum",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home19",
+   "why": "for flowers in every cup the temple owns: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAY552584B813PLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S3",
+   "tier": "T3",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:068521",
+     "count": 2,
+     "why": "flawless garnets"
+    },
+    {
+     "item": "Skyrim.esm:0F5CBB",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "lock": "Adept",
+   "owner_household": "gideon.household.Home33",
+   "why": "for a cup of water and a book of rulings; the sealed orders are in its drawer: best tier T3, behind an Adept lock (S3)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAYBB26F8846EPLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 95,
+   "items": [
+    {
+     "item": "Skyrim.esm:05ACE3",
+     "count": 1,
+     "why": "a bar of silver"
+    },
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_household": "gideon.household.Home33",
+   "why": "sealed orders in the judge's locked strongbox: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY329CF98184PLACE",
+   "space": "Home14",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    },
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 1,
+     "why": "wax to go with it"
+    }
+   ],
+   "owner_household": "gideon.household.Home14",
+   "why": "axle grease: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
+   ]
+  },
+  {
+   "ref": "LAY7BE7DC901APLACE",
+   "space": "Home14",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    },
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 1,
+     "why": "wax to go with it"
+    }
+   ],
+   "owner_household": "gideon.household.Home14",
+   "why": "hoof oil: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
+   ]
+  },
+  {
+   "ref": "LAY8A60A3F13FPLACE",
+   "space": "Home14",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home14",
+   "why": "what she owns that is not for carting: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
+   ]
+  },
+  {
+   "ref": "LAYB886C5D7E4PLACE",
+   "space": "Home15",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home15",
+   "why": "a second robe and very little else: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"
+   ]
+  },
+  {
+   "ref": "LAYDA40D60E05PLACE",
+   "space": "Home15",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    },
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 1,
+     "why": "wax to go with it"
+    }
+   ],
+   "owner_household": "gideon.household.Home15",
+   "why": "tallow: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"
+   ]
+  },
+  {
+   "ref": "LAY117FD6B9B1PLACE",
+   "space": "Home16",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 45,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Home16",
+   "why": "maps of where he digs, and money; he has the key: best tier T2, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.ZW43GDBJCWZH4V57HPXQH7AJXN",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY85AA7B46E4PLACE",
+   "space": "Home16",
+   "kind": "chest",
+   "security": "S4",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0A449B",
+     "count": 1,
+     "why": "a scroll that hardens the skin"
+    }
+   ],
+   "lock": "Expert",
+   "owner_household": "gideon.household.Home16",
+   "why": "the piece he shows last; he has the key on his neck: best tier T2, behind an Expert lock (S4)",
+   "cites": [
+    "fill:words",
+    "person:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.ZW43GDBJCWZH4V57HPXQH7AJXN",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAYA72BEDEEE7PLACE",
+   "space": "Home16",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home16",
+   "why": "it was here when he took the rooms, ink stains and all: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
+   ]
+  },
+  {
+   "ref": "LAYC2E166D42BPLACE",
+   "space": "Home16",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home16",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
+   ]
+  },
+  {
+   "ref": "LAYAFC334121FPLACE",
+   "space": "Home17",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06F993",
+     "count": 2,
+     "why": "wood for the next burning"
+    }
+   ],
+   "owner_household": "gideon.household.Home17",
+   "why": "ash, to keep the damp down: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
+   ]
+  },
+  {
+   "ref": "LAYD6C67EB726PLACE",
+   "space": "Home17",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1C",
+     "count": 3,
+     "why": "dried flowers"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "gideon.household.Home17",
+   "why": "seed, sorted in twists; the key is on the nail above: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAYDB40221846PLACE",
+   "space": "Home17",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1C",
+     "count": 3,
+     "why": "dried flowers"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home17",
+   "why": "her clothes, with lavender laid through them: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
+   ]
+  },
+  {
+   "ref": "LAY02F990F2A0PLACE",
+   "space": "Home18",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 40,
+   "items": [],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Home18",
+   "why": "bribes he turned down, noted; he has the key: best tier T2, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY4AD6D51D46PLACE",
+   "space": "Home18",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0209A6",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home18",
+   "why": "silk, on hooks, with camphor: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6"
+   ]
+  },
+  {
+   "ref": "LAY4B6A928DDEPLACE",
+   "space": "Home18",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home18",
+   "why": "for the guest's cup: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6"
+   ]
+  },
+  {
+   "ref": "LAY626812AF60PLACE",
+   "space": "Home18",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03133B",
+     "count": 2,
+     "why": "a bottle put by"
+    }
+   ],
+   "owner_household": "gideon.household.Home18",
+   "why": "wine: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6"
+   ]
+  },
+  {
+   "ref": "LAY8A348E3D8FPLACE",
+   "space": "Home18",
    "kind": "chest",
    "security": "S1",
    "tier": "T1",
@@ -29,17 +823,17 @@
      "why": "garlic"
     }
    ],
-   "owner_household": "gideon.household.Home21",
-   "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: best tier T1, owned and unlocked (S1)",
+   "owner_household": "gideon.household.Home18",
+   "why": "the scale stands on top where all can see it: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words",
-    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+    "person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6"
    ]
   },
   {
-   "ref": "LAY5A0979E6D6PLACE",
-   "space": "Home21",
-   "kind": "sack",
+   "ref": "LAYEC7FD25E51PLACE",
+   "space": "Home18",
+   "kind": "chest",
    "security": "S1",
    "tier": "T1",
    "gold": 0,
@@ -51,130 +845,152 @@
     },
     {
      "item": "Skyrim.esm:04B0BA",
-     "count": 2,
+     "count": 3,
      "why": "grain"
     }
    ],
-   "owner_household": "gideon.household.Home21",
-   "why": "the day's flour by the oven, as a maker set a barrel with its flat sacks: laid as its maker laid it: best tier T1, owned and unlocked (S1)",
+   "owner_household": "gideon.household.Home18",
+   "why": "bread and cheese; the cook comes by day: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words",
-    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+    "person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6"
    ]
   },
   {
-   "ref": "LAY62CE32DD99PLACE",
-   "space": "Home21",
-   "kind": "sack",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_household": "gideon.household.Home21",
-   "why": "the dry stock of grain in the loft over the oven's warmth: laid as its maker laid it: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
-   ]
-  },
-  {
-   "ref": "LAY6304AB3ADDPLACE",
-   "space": "Home21",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 5,
-   "items": [
-    {
-     "item": "King of the Murkmire.esp:0AD638",
-     "count": 1,
-     "why": "clean, and folded away"
-    }
-   ],
-   "owner_household": "gideon.household.Home21",
-   "why": "his few clothes and coin at the bed's foot: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
-   ]
-  },
-  {
-   "ref": "LAY7838533495PLACE",
-   "space": "Home21",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "King of the Murkmire.esp:0AD638",
-     "count": 1,
-     "why": "clean, and folded away"
-    }
-   ],
-   "owner_household": "gideon.household.Home21",
-   "why": "his clothes upstairs: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
-   ]
-  },
-  {
-   "ref": "LAY81B83DA37DPLACE",
-   "space": "Home21",
-   "kind": "sack",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_household": "gideon.household.Home21",
-   "why": "a sack beside the grain barrel: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
-   ]
-  },
-  {
-   "ref": "LAY89D51268EBPLACE",
-   "space": "Home21",
+   "ref": "LAY66A53AFFC6PLACE",
+   "space": "Home19",
    "kind": "chest",
    "security": "S1",
    "tier": "T1",
    "gold": 0,
    "items": [],
+   "owner_household": "gideon.household.Home19",
+   "why": "the words, large: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAY6DF77C65CEPLACE",
+   "space": "Home19",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home19",
+   "why": "wigs: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAY7D6C216A8APLACE",
+   "space": "Home19",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home19",
+   "why": "paint and powder: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAY061C86FC60PLACE",
+   "space": "Home20",
+   "kind": "chest",
+   "security": "S4",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAF",
+     "count": 1,
+     "why": "a recipe worth having"
+    },
+    {
+     "item": "Skyrim.esm:0F5CBB",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "lock": "Expert",
+   "owner_household": "gideon.household.Home20",
+   "why": "the deed to the Hist garden is behind the plates; the key is on her: best tier T1, behind an Expert lock (S4)",
+   "cites": [
+    "fill:words",
+    "person:gideon.G1C2JF83N7X3MP6Z37EJJQH84N"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.G1C2JF83N7X3MP6Z37EJJQH84N",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY46CB6A7AD7PLACE",
+   "space": "Home20",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAF",
+     "count": 1,
+     "why": "a recipe worth having"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "gideon.household.Home20",
+   "why": "her mother's things; the key is in the lock most days: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.G1C2JF83N7X3MP6Z37EJJQH84N"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.G1C2JF83N7X3MP6Z37EJJQH84N",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY2471902180PLACE",
+   "space": "Home21",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
    "owner_household": "gideon.household.Home21",
-   "why": "by the bed's head: best tier T1, owned and unlocked (S1)",
+   "why": "clean shirts and not much money: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words",
     "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
    ]
   },
   {
-   "ref": "LAY8ED8FB50D1PLACE",
+   "ref": "LAYC3780FB2F5PLACE",
    "space": "Home21",
-   "kind": "barrel",
+   "kind": "chest",
    "security": "S1",
    "tier": "T1",
    "gold": 0,
@@ -188,39 +1004,2377 @@
      "item": "Skyrim.esm:04B0BA",
      "count": 2,
      "why": "grain"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
     }
    ],
    "owner_household": "gideon.household.Home21",
-   "why": "the day's flour by the oven, as a maker set a barrel with its flat sacks: best tier T1, owned and unlocked (S1)",
+   "why": "floured, with a dough under a cloth: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words",
     "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
    ]
   },
   {
-   "ref": "LAYF75409FC4CPLACE",
-   "space": "Home21",
+   "ref": "LAY4EA6851C07PLACE",
+   "space": "Home22",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 10,
+   "items": [],
+   "lock": "Novice",
+   "owner_household": "gideon.household.Home22",
+   "why": "takings; the key is in a pot, and she forgets which: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY5D96EC471APLACE",
+   "space": "Home22",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 2,
+     "why": "leeks"
+    }
+   ],
+   "owner_household": "gideon.household.Home22",
+   "why": "moon sugar at the back: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK"
+   ]
+  },
+  {
+   "ref": "LAYB7CBD81CC4PLACE",
+   "space": "Home22",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home22",
+   "why": "half of it is price tags: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK"
+   ]
+  },
+  {
+   "ref": "LAYA1C9230EF8PLACE",
+   "space": "Home23",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home23",
+   "why": "the ones for tomorrow: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.66VS3V4VSRQNTAB4CECYHFH5G7"
+   ]
+  },
+  {
+   "ref": "LAYC4626421E0PLACE",
+   "space": "Home23",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home23",
+   "why": "little enough to carry: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.66VS3V4VSRQNTAB4CECYHFH5G7"
+   ]
+  },
+  {
+   "ref": "LAY3F0F6BD674PLACE",
+   "space": "Home24",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    },
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home24",
+   "why": "one clean shirt, in cloth against the smoke: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.Z6PEPKXD510V8SKSGFF6T0NT8F"
+   ]
+  },
+  {
+   "ref": "LAY64C7517FADPLACE",
+   "space": "Home24",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home24",
+   "why": "pushed out of the way of the wood: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.Z6PEPKXD510V8SKSGFF6T0NT8F"
+   ]
+  },
+  {
+   "ref": "LAY0BED42FC79PLACE",
+   "space": "Home25",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03133B",
+     "count": 2,
+     "why": "a bottle put by"
+    }
+   ],
+   "owner_household": "gideon.household.Home25",
+   "why": "for a novel, wine: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X0CWJ63Q640E9EE81RQY4GN245"
+   ]
+  },
+  {
+   "ref": "LAY3638FFFE88PLACE",
+   "space": "Home25",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home25",
+   "why": "grey, all of it good: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X0CWJ63Q640E9EE81RQY4GN245"
+   ]
+  },
+  {
+   "ref": "LAY46CDA9BE1CPLACE",
+   "space": "Home25",
+   "kind": "chest",
+   "security": "S5",
+   "tier": "T5",
+   "gold": 835,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B47",
+     "count": 1,
+     "why": "a diamond"
+    }
+   ],
+   "lock": "Master",
+   "owner_household": "gideon.household.Home25",
+   "why": "the bank; Flavia Castellan has the key and there is no second: best tier T5, behind a Master lock (S5)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X0CWJ63Q640E9EE81RQY4GN245"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.X0CWJ63Q640E9EE81RQY4GN245",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY18A79F309FPLACE",
+   "space": "Home26",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home26",
+   "why": "clothes, all of them pale: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.HRWPX92WFG2X0N8QWG6B03MM5E"
+   ]
+  },
+  {
+   "ref": "LAY79D0037BB9PLACE",
+   "space": "Home26",
    "kind": "barrel",
    "security": "S1",
    "tier": "T1",
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:064B40",
+     "item": "King of the Murkmire.esp:005C43",
      "count": 3,
-     "why": "vegetables for the pot"
+     "why": "saltrice bread from the last sack"
     },
     {
-     "item": "Skyrim.esm:106E18",
+     "item": "Skyrim.esm:04B0BA",
      "count": 2,
-     "why": "dried fish"
+     "why": "grain"
     }
    ],
-   "owner_household": "gideon.household.Home21",
-   "why": "the dry stock of grain in the loft over the oven's warmth: best tier T1, owned and unlocked (S1)",
+   "owner_household": "gideon.household.Home26",
+   "why": "bran for the pigs: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words",
-    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+    "person:gideon.HRWPX92WFG2X0N8QWG6B03MM5E"
+   ]
+  },
+  {
+   "ref": "LAY0BB002DB44PLACE",
+   "space": "Home27",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home27",
+   "why": "glass from home, set out like a dinner: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
+   ]
+  },
+  {
+   "ref": "LAY21B0DAD471PLACE",
+   "space": "Home27",
+   "kind": "chest",
+   "security": "S5",
+   "tier": "T3",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0877A7",
+     "count": 1,
+     "why": "a silver ring set with an amethyst"
+    }
+   ],
+   "lock": "Master",
+   "owner_household": "gideon.household.Home27",
+   "why": "what the Company would like to know about; it opens to her voice, she says: best tier T3, behind a Master lock (S5)",
+   "cites": [
+    "fill:words",
+    "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY3E7AC5E51BPLACE",
+   "space": "Home27",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    },
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 1,
+     "why": "wax to go with it"
+    }
+   ],
+   "owner_household": "gideon.household.Home27",
+   "why": "pitch, likewise: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
+   ]
+  },
+  {
+   "ref": "LAY6A568ABB26PLACE",
+   "space": "Home27",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    },
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 1,
+     "why": "wax to go with it"
+    }
+   ],
+   "owner_household": "gideon.household.Home27",
+   "why": "lamp oil, moved well back: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
+   ]
+  },
+  {
+   "ref": "LAYF83BF7A430PLACE",
+   "space": "Home27",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home27",
+   "why": "laid properly for one: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
+   ]
+  },
+  {
+   "ref": "LAYFDE4D73F96PLACE",
+   "space": "Home27",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home27",
+   "why": "robes by season: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
+   ]
+  },
+  {
+   "ref": "LAY055ECF7430PLACE",
+   "space": "Home28",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 4,
+     "why": "drawn off for the week"
+    }
+   ],
+   "owner_household": "gideon.household.Home28",
+   "why": "ale: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G"
+   ]
+  },
+  {
+   "ref": "LAY52ECEC4E5BPLACE",
+   "space": "Home28",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 10,
+   "items": [],
+   "lock": "Novice",
+   "owner_household": "gideon.household.Home28",
+   "why": "her share; the key is with the bacon: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY84B1C9BB9CPLACE",
+   "space": "Home28",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 5,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 2,
+     "why": "leeks"
+    }
+   ],
+   "owner_household": "gideon.household.Home28",
+   "why": "vinegar, and it has been served by mistake: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G"
+   ]
+  },
+  {
+   "ref": "LAY9C0998C152PLACE",
+   "space": "Home28",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 4,
+     "why": "drawn off for the week"
+    }
+   ],
+   "owner_household": "gideon.household.Home28",
+   "why": "cider: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G"
+   ]
+  },
+  {
+   "ref": "LAY471E8B514BPLACE",
+   "space": "Home29",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "gideon.household.Home29",
+   "why": "patched at two corners, and it holds what patches are cut from: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.E8AWFS8043Z8SHECCS9ZPVEGSE"
+   ]
+  },
+  {
+   "ref": "LAYAB701BEB78PLACE",
+   "space": "Home29",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home29",
+   "why": "upstairs, where it is quiet; she eats at it too: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.E8AWFS8043Z8SHECCS9ZPVEGSE"
+   ]
+  },
+  {
+   "ref": "LAY2C702892CDPLACE",
+   "space": "Home30",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "bread"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "garlic"
+    }
+   ],
+   "owner_household": "gideon.household.Home30",
+   "why": "he keeps his plates in it: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP"
+   ]
+  },
+  {
+   "ref": "LAYB738C161A5PLACE",
+   "space": "Home30",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    },
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 1,
+     "why": "wax to go with it"
+    }
+   ],
+   "owner_household": "gideon.household.Home30",
+   "why": "quench oil: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP"
+   ]
+  },
+  {
+   "ref": "LAYC580419704PLACE",
+   "space": "Home30",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 1,
+     "why": "clean, and folded away"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 3,
+     "why": "cord, coiled"
+    }
+   ],
+   "owner_household": "gideon.household.Home30",
+   "why": "his clothes, and a net he means to use: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP"
+   ]
+  },
+  {
+   "ref": "LAYD991D06113PLACE",
+   "space": "Home30",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06F993",
+     "count": 2,
+     "why": "wood for the next burning"
+    }
+   ],
+   "owner_household": "gideon.household.Home30",
+   "why": "charcoal: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP"
+   ]
+  },
+  {
+   "ref": "LAY008ACB3B87PLACE",
+   "space": "Home31",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03452E",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home31",
+   "why": "one court gown, four shirts: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.KS1R8HH0ZFT652AQKRDQBFWNK8"
+   ]
+  },
+  {
+   "ref": "LAYC93AC1EBB6PLACE",
+   "space": "Home31",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home31",
+   "why": "the piece he looks at: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.KS1R8HH0ZFT652AQKRDQBFWNK8"
+   ]
+  },
+  {
+   "ref": "LAY11BB7E5DA2PLACE",
+   "space": "Home32",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home32",
+   "why": "everything folded to one size: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5"
+   ]
+  },
+  {
+   "ref": "LAY197BE55809PLACE",
+   "space": "Home32",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 2,
+     "why": "bread"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "garlic"
+    }
+   ],
+   "owner_household": "gideon.household.Home32",
+   "why": "one of each thing, washed: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5"
+   ]
+  },
+  {
+   "ref": "LAY85FA88ECD8PLACE",
+   "space": "Home32",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 1,
+     "why": "clean, and folded away"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "for the night walk"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 1,
+     "why": "for a cut"
+    }
+   ],
+   "owner_household": "gideon.household.Home32",
+   "why": "two uniforms, one mourning band: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5"
+   ]
+  },
+  {
+   "ref": "LAY01FA35C62FPLACE",
+   "space": "Home33",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "bread"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "garlic"
+    }
+   ],
+   "owner_household": "gideon.household.Home33",
+   "why": "plain food, good plates: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY1A89714B7BPLACE",
+   "space": "Home33",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "gideon.household.Home33",
+   "why": "brandy: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY772151DCB2PLACE",
+   "space": "Home33",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home33",
+   "why": "for a glass: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY7AB1471E41PLACE",
+   "space": "Home33",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 80,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAF",
+     "count": 1,
+     "why": "a recipe worth having"
+    },
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_household": "gideon.household.Home33",
+   "why": "the judge's private letters, in a locked drawer: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY95F29191E1PLACE",
+   "space": "Home33",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0261C0",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home33",
+   "why": "three robes, black, and one green dress: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAYF10D46B135PLACE",
+   "space": "Home34",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home34",
+   "why": "clothes, with a basket for each kind: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.00VGN61H54DBBTYDY7P9TAMMN3"
+   ]
+  },
+  {
+   "ref": "LAYFB99C25130PLACE",
+   "space": "Home34",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CBB",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_household": "gideon.household.Home34",
+   "why": "letters, and a lump of home clay: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.00VGN61H54DBBTYDY7P9TAMMN3"
+   ]
+  },
+  {
+   "ref": "LAY2D3BFC3B04PLACE",
+   "space": "Home35",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    },
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 1,
+     "why": "wax to go with it"
+    }
+   ],
+   "owner_household": "gideon.household.Home35",
+   "why": "pitch, set hard: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
+   ]
+  },
+  {
+   "ref": "LAY5FBA66E434PLACE",
+   "space": "Home35",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 15,
+   "items": [],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Home35",
+   "why": "his pay; the key is round his neck: best tier T1, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.R76VGAAE893Z6S21RM1YF73GSA",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY9F3EE5E033PLACE",
+   "space": "Home35",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 2,
+     "why": "leeks"
+    }
+   ],
+   "owner_household": "gideon.household.Home35",
+   "why": "floats: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
+   ]
+  },
+  {
+   "ref": "LAYCDCC4BEEE5PLACE",
+   "space": "Home35",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    },
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 1,
+     "why": "wax to go with it"
+    }
+   ],
+   "owner_household": "gideon.household.Home35",
+   "why": "tar oil: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
+   ]
+  },
+  {
+   "ref": "LAYF0F1B6D8F8PLACE",
+   "space": "Home35",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 4,
+     "why": "cord, coiled"
+    }
+   ],
+   "owner_household": "gideon.household.Home35",
+   "why": "twine; he has looked and shut it again: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
+   ]
+  },
+  {
+   "ref": "LAY993DEDB060PLACE",
+   "space": "Home36",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B46",
+     "count": 1,
+     "why": "an amethyst"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Home36",
+   "why": "portraits, a ring, her mother's comb; she has the key: best tier T2, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY9C41B63ABEPLACE",
+   "space": "Home36",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 2,
+     "why": "bread"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "garlic"
+    }
+   ],
+   "owner_household": "gideon.household.Home36",
+   "why": "inlaid boxes, a gift at each birth: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAYADBC7E8C24PLACE",
+   "space": "Home36",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home36",
+   "why": "laid for two and used by one: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAYA2C484EA9FPLACE",
+   "space": "Home37",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home37",
+   "why": "and boots on it, her own worst pair: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.61MS89NJVGW1SKGK60JYMTSMXW"
+   ]
+  },
+  {
+   "ref": "LAY2BCF1C0F30PLACE",
+   "space": "Home38",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home38",
+   "why": "a scale with a thumb mark on it: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3"
+   ]
+  },
+  {
+   "ref": "LAYCB9D31C1F6PLACE",
+   "space": "Home38",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 20,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CBB",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Home38",
+   "why": "the toll receipts, and the money with them; he has the key: best tier T1, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAYE9B7653B8DPLACE",
+   "space": "Home38",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home38",
+   "why": "eels in brine: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3"
+   ]
+  },
+  {
+   "ref": "LAYE7E304904EPLACE",
+   "space": "Home39",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 2,
+     "why": "leeks"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "salt: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY693979B641PLACE",
+   "space": "Home40",
+   "kind": "chest",
+   "security": "S5",
+   "tier": "T3",
+   "gold": 165,
+   "items": [],
+   "lock": "Master",
+   "owner_household": "gideon.household.Home40",
+   "why": "what is owed; he has the only key: best tier T3, behind a Master lock (S5)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.X5BPK79DAEMN4M2JMP2YVS58ZH",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY6EB4827149PLACE",
+   "space": "Home40",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:02E4F3",
+     "count": 1,
+     "why": "a filled soul gem"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Home40",
+   "why": "towels on top; he has the key: best tier T2, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.X5BPK79DAEMN4M2JMP2YVS58ZH",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY6CCF0726FDPLACE",
+   "space": "Home41",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home41",
+   "why": "where it can be seen from the door: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.1FHTQCXW4NY503ADPTEEVT6ETT"
+   ]
+  },
+  {
+   "ref": "LAY8F3E416D89PLACE",
+   "space": "Home41",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03452E",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home41",
+   "why": "one silk shirt, for when she wins: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.1FHTQCXW4NY503ADPTEEVT6ETT"
+   ]
+  },
+  {
+   "ref": "LAYEEE70745AFPLACE",
+   "space": "Home41",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 25,
+   "items": [],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Home41",
+   "why": "her stake for the next fight, under the clean wraps; she has the key: best tier T1, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.1FHTQCXW4NY503ADPTEEVT6ETT"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.1FHTQCXW4NY503ADPTEEVT6ETT",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAYF3B568E33DPLACE",
+   "space": "Home41",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home41",
+   "why": "for a horn, a braid of horse hair, a shell: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.1FHTQCXW4NY503ADPTEEVT6ETT"
+   ]
+  },
+  {
+   "ref": "LAY5795622A07PLACE",
+   "space": "HomeCastleBankFactors",
+   "kind": "chest",
+   "security": "S4",
+   "tier": "T3",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0877B1",
+     "count": 1,
+     "why": "a silver ring set with a ruby"
+    }
+   ],
+   "lock": "Expert",
+   "owner_household": "gideon.household.HomeCastleBankFactors",
+   "why": "customs seals and what was taken; only he has the key and she has never asked: best tier T3, behind an Expert lock (S4)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JBXNW9TRZX0HHQ3YVX500AXG3K"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.JBXNW9TRZX0HHQ3YVX500AXG3K",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY8B64E4A255PLACE",
+   "space": "HomeCastleBankFactors",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.HomeCastleBankFactors",
+   "why": "hers above, his below: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JBXNW9TRZX0HHQ3YVX500AXG3K"
+   ]
+  },
+  {
+   "ref": "LAYB4605C46DFPLACE",
+   "space": "HomeCastleBankFactors",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeCastleBankFactors",
+   "why": "they talk about food here: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JBXNW9TRZX0HHQ3YVX500AXG3K"
+   ]
+  },
+  {
+   "ref": "LAY1F1FB83246PLACE",
+   "space": "HomeCastleBankTallyHouse",
+   "kind": "chest",
+   "security": "S3",
+   "tier": "T2",
+   "gold": 45,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "lock": "Adept",
+   "owner_household": "gideon.household.HomeCastleBankTallyHouse",
+   "why": "tallies, bank business; each has a key: best tier T2, behind an Adept lock (S3)",
+   "cites": [
+    "fill:words",
+    "person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.9MWK8HWRTXD2H97GA11HAPPHP2",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY564CA3C2D4PLACE",
+   "space": "HomeCastleBankTallyHouse",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeCastleBankTallyHouse",
+   "why": "columns: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2"
+   ]
+  },
+  {
+   "ref": "LAYA4A243D943PLACE",
+   "space": "HomeCastleBankTallyHouse",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeCastleBankTallyHouse",
+   "why": "folded: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2"
+   ]
+  },
+  {
+   "ref": "LAYE729A01D68PLACE",
+   "space": "HomeCastleBankTallyHouse",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeCastleBankTallyHouse",
+   "why": "a line of ink across the middle: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2"
+   ]
+  },
+  {
+   "ref": "LAY2D05D803CCPLACE",
+   "space": "HomeCastleGateTollHouse",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_household": "gideon.household.HomeCastleGateTollHouse",
+   "why": "for books of permits, true ones: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY"
+   ]
+  },
+  {
+   "ref": "LAY3C02C66800PLACE",
+   "space": "HomeCastleGateTollHouse",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeCastleGateTollHouse",
+   "why": "they eat in turns: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY"
+   ]
+  },
+  {
+   "ref": "LAYA3BEA84D7CPLACE",
+   "space": "HomeCastleGateTollHouse",
+   "kind": "chest",
+   "security": "S4",
+   "tier": "T2",
+   "gold": 70,
+   "items": [],
+   "lock": "Expert",
+   "owner_household": "gideon.household.HomeCastleGateTollHouse",
+   "why": "the toll money; it wants both their keys: best tier T2, behind an Expert lock (S4)",
+   "cites": [
+    "fill:words",
+    "person:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAYAB358C7120PLACE",
+   "space": "HomeCastleGateTollHouse",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.HomeCastleGateTollHouse",
+   "why": "his; seals, and one good shirt: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY"
+   ]
+  },
+  {
+   "ref": "LAYABEE548E15PLACE",
+   "space": "HomeCastleGateTollHouse",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeCastleGateTollHouse",
+   "why": "for wax, a knife, a pot of glue, a permit cut in half: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY"
+   ]
+  },
+  {
+   "ref": "LAY37AF83EA33PLACE",
+   "space": "HomeCompany",
+   "kind": "chest",
+   "security": "S5",
+   "tier": "T5",
+   "gold": 805,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B43",
+     "count": 2,
+     "why": "two emeralds"
+    },
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "lock": "Master",
+   "owner_household": "gideon.household.HomeCompany",
+   "why": "the Company's gold and letters; Opilia Cassena has the key: best tier T5, behind a Master lock (S5)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.MAC010PX303N4V4XG7BDM7JSMQ",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY3D06DC0CC9PLACE",
+   "space": "HomeCompany",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.HomeCompany",
+   "why": "velvet, and a plain sea coat: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
+   ]
+  },
+  {
+   "ref": "LAY81987F42FEPLACE",
+   "space": "HomeCompany",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeCompany",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
+   ]
+  },
+  {
+   "ref": "LAYD20A70969BPLACE",
+   "space": "HomeCompany",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03133C",
+     "count": 2,
+     "why": "a bottle put by"
+    }
+   ],
+   "owner_household": "gideon.household.HomeCompany",
+   "why": "for wine, two good cups: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
+   ]
+  },
+  {
+   "ref": "LAYE26AAB9EB2PLACE",
+   "space": "HomeCompany",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeCompany",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
+   ]
+  },
+  {
+   "ref": "LAYEB06832BD1PLACE",
+   "space": "HomeCompany",
+   "kind": "chest",
+   "security": "S4",
+   "tier": "T4",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B44",
+     "count": 1,
+     "why": "a sapphire"
+    },
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 3,
+     "why": "dried flowers"
+    }
+   ],
+   "lock": "Expert",
+   "owner_household": "gideon.household.HomeCompany",
+   "why": "hers; the key never leaves her: best tier T4, behind an Expert lock (S4)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.MAC010PX303N4V4XG7BDM7JSMQ",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY2E161231B9PLACE",
+   "space": "HomeDyer",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeDyer",
+   "why": "for bowls of colour in order, light to dark: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0"
+   ]
+  },
+  {
+   "ref": "LAY6DE3BCCD01PLACE",
+   "space": "HomeDyer",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.HomeDyer",
+   "why": "clothes, none of them white: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0"
+   ]
+  },
+  {
+   "ref": "LAY759759F20APLACE",
+   "space": "HomeHerbalist",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666F",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.HomeHerbalist",
+   "why": "three smocks, one dress: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.RWM7460DRZB3KHGBQR7Q168N89"
+   ]
+  },
+  {
+   "ref": "LAYFAB856E728PLACE",
+   "space": "HomeHerbalist",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "gideon.household.HomeHerbalist",
+   "why": "linen: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.RWM7460DRZB3KHGBQR7Q168N89"
+   ]
+  },
+  {
+   "ref": "LAY0C47E399B7PLACE",
+   "space": "HomeUpperGateEelSeller",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeUpperGateEelSeller",
+   "why": "a door on two crates: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
+   ]
+  },
+  {
+   "ref": "LAY87CED9F250PLACE",
+   "space": "HomeUpperGateEelSeller",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeUpperGateEelSeller",
+   "why": "for a painted egg, a shell, a drawing of a house: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
+   ]
+  },
+  {
+   "ref": "LAYA567A00334PLACE",
+   "space": "HomeUpperGateEelSeller",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeUpperGateEelSeller",
+   "why": "all they have, and room to spare: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
+   ]
+  },
+  {
+   "ref": "LAYA95AA068F5PLACE",
+   "space": "HomeUpperGateHerbDryer",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 2,
+     "why": "dried flowers"
+    }
+   ],
+   "owner_household": "gideon.household.HomeUpperGateHerbDryer",
+   "why": "clothes for two, smelling of sage: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JVDBNYH7PMSBAM735PK943G7S9"
+   ]
+  },
+  {
+   "ref": "LAYD8ABB17C13PLACE",
+   "space": "HomeUpperGateHerbDryer",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 2,
+     "why": "dried flowers"
+    }
+   ],
+   "owner_household": "gideon.household.HomeUpperGateHerbDryer",
+   "why": "leaves get into everything: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JVDBNYH7PMSBAM735PK943G7S9"
+   ]
+  },
+  {
+   "ref": "LAY0561E12109PLACE",
+   "space": "HomeWeaver",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "gideon.household.HomeWeaver",
+   "why": "a cloth on it, her own: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.XVQJTA74MXJDA2E1ZMC942E67Q"
+   ]
+  },
+  {
+   "ref": "LAY24C84EAADDPLACE",
+   "space": "HomeWeaver",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "gideon.household.HomeWeaver",
+   "why": "her wedding linen: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.XVQJTA74MXJDA2E1ZMC942E67Q"
+   ]
+  },
+  {
+   "ref": "LAY8F6F08D044PLACE",
+   "space": "HomeWeaver",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeWeaver",
+   "why": "big enough for a sheet: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.XVQJTA74MXJDA2E1ZMC942E67Q"
+   ]
+  },
+  {
+   "ref": "LAY22429A9111PLACE",
+   "space": "Lodge2",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Lodge2",
+   "why": "by the door, where he can see it from the block: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.C9954SNWVQEPT7814WGPQKGDK6"
+   ]
+  },
+  {
+   "ref": "LAYB7F382EBF6PLACE",
+   "space": "Lodge3",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Lodge3",
+   "why": "beside the door: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.23D4N8V7P82RYX1SDRK7SMEDF0"
+   ]
+  },
+  {
+   "ref": "LAY36EA219886PLACE",
+   "space": "Lodge4",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "garlic, kept dry"
+    }
+   ],
+   "owner_household": "gideon.household.Lodge4",
+   "why": "salt fish from Teth-Kasa, bought for the coaster: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.QYAS53JGQG7SHYKSVRMXE96744"
+   ]
+  },
+  {
+   "ref": "LAY5B0375B3FBPLACE",
+   "space": "Lodge4",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 10,
+   "items": [],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Lodge4",
+   "why": "the ferry money, the first thing to hand by the door; he has the key: best tier T1, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.QYAS53JGQG7SHYKSVRMXE96744"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.QYAS53JGQG7SHYKSVRMXE96744",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY29E2EFBFB7PLACE",
+   "space": "Lodge7",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Lodge7",
+   "why": "behind the bed: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.7ARD3QZYXBM2NH4748F5ESV51V"
+   ]
+  },
+  {
+   "ref": "LAY577DDC14EEPLACE",
+   "space": "Lodge8",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Lodge8",
+   "why": "by the door: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.BD6K01D3J37ETE5C6CPAFWWGKB"
+   ]
+  },
+  {
+   "ref": "LAY31D0EEF58FPLACE",
+   "space": "Lodge9",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Lodge9",
+   "why": "by the door: best tier T1, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.50FE4VS484CV1YZV605GDPEHN1"
+   ]
+  },
+  {
+   "ref": "LAY8068619DD4PLACE",
+   "space": "RiverCabin",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 65,
+   "items": [
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.RiverCabin",
+   "why": "the takings and the papers of whoever is aboard: locked, and in sight of the berth: best tier T2, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.87W8KT7WSDXBYR9PPV862M9F1R"
+   ]
+  },
+  {
+   "ref": "LAY4D3FE2B4C5PLACE",
+   "space": "RuctionHall",
+   "kind": "chest",
+   "security": "S5",
+   "tier": "T3",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0877B1",
+     "count": 1,
+     "why": "a silver ring set with a ruby"
+    }
+   ],
+   "lock": "Master",
+   "owner_household": "gideon.household.Home40",
+   "why": "what is not for sale to just anyone; Drusus Faleria has the key: best tier T3, behind a Master lock (S5)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.X5BPK79DAEMN4M2JMP2YVS58ZH",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY5A6670D8B9PLACE",
+   "space": "RuctionHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 3,
+     "why": "clean linen"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "for whoever lost"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "for linen, soap, teeth in a saucer: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAY9CFFF61AE6PLACE",
+   "space": "RuctionHall",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 5,
+     "why": "drawn off for the week"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "the other ale: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAYBE771BF9A0PLACE",
+   "space": "RuctionHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 3,
+     "why": "clean linen"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "for whoever lost"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "for bandages, a bottle, a bowl gone pink: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAYCC074FC8D5PLACE",
+   "space": "RuctionHall",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 5,
+     "why": "drawn off for the week"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "ale: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAY09B0767BD1PLACE",
+   "space": "Shopfloor",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_household": "gideon.household.Shopfloor",
+   "why": "for order books, a list that says who owes: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
+   ]
+  },
+  {
+   "ref": "LAY1929CC4A5DPLACE",
+   "space": "Shopfloor",
+   "kind": "chest",
+   "security": "S3",
+   "tier": "T2",
+   "gold": 45,
+   "items": [],
+   "lock": "Adept",
+   "owner_household": "gideon.household.Shopfloor",
+   "why": "takings; the key is on his belt: best tier T2, behind an Adept lock (S3)",
+   "cites": [
+    "fill:words",
+    "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY20454A2C3EPLACE",
+   "space": "Shopfloor",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_household": "gideon.household.Shopfloor",
+   "why": "pickled fish: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
+   ]
+  },
+  {
+   "ref": "LAY27542134BDPLACE",
+   "space": "Shopfloor",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Shopfloor",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
+   ]
+  },
+  {
+   "ref": "LAY2DC927440EPLACE",
+   "space": "Shopfloor",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Shopfloor",
+   "why": "a basket packed again each week: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
+   ]
+  },
+  {
+   "ref": "LAY54AC843996PLACE",
+   "space": "Shopfloor",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 5,
+     "why": "drawn off for the week"
+    }
+   ],
+   "owner_household": "gideon.household.Shopfloor",
+   "why": "ale: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
+   ]
+  },
+  {
+   "ref": "LAY5B7C773965PLACE",
+   "space": "Shopfloor",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "gideon.household.Shopfloor",
+   "why": "four generations of good shirts: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
+   ]
+  },
+  {
+   "ref": "LAY1EC13077E3PLACE",
+   "space": "SmithyShop",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01397D",
+     "count": 12,
+     "why": "arrows, points down"
+    }
+   ],
+   "owner_household": "gideon.household.Home30",
+   "why": "more, points down: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP"
+   ]
+  },
+  {
+   "ref": "LAY29EEF9A579PLACE",
+   "space": "Vesting",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "temple linen, folded; there is more than one priestess needs: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYD12A05C89APLACE",
+   "space": "Vesting",
+   "kind": "chest",
+   "security": "S3",
+   "tier": "T3",
+   "gold": 210,
+   "items": [
+    {
+     "item": "Skyrim.esm:0877A7",
+     "count": 1,
+     "why": "a silver ring set with an amethyst"
+    }
+   ],
+   "lock": "Adept",
+   "owner_faction": "gideon.town",
+   "why": "what people gave at the altar, counted here before it goes to the bank: best tier T3, behind an Adept lock (S3)",
+   "cites": [
+    "fill:words"
    ]
   },
   {
@@ -943,9 +4097,2416 @@
     "fill:words",
     "person:gideon.JTETGSPPCABYXBF660A51D1FHX"
    ]
+  },
+  {
+   "ref": "LAY1A3D0D0F18PLACE",
+   "space": "CoastHold",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "rice: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9C27A81AF7PLACE",
+   "space": "CoastHold",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C9F",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "empty, going home: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYDC2E6AD678PLACE",
+   "space": "CoastHold",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "reed cloth, folded: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYB6D3CEFF49PLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_household": "gideon.household.Home33",
+   "why": "sealed orders: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY58B3C68C89PLACE",
+   "space": "Home14",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    },
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 1,
+     "why": "wax to go with it"
+    }
+   ],
+   "owner_household": "gideon.household.Home14",
+   "why": "spare shafts, a jack, grease: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
+   ]
+  },
+  {
+   "ref": "LAYE02E9680AFPLACE",
+   "space": "Home15",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home15",
+   "why": "beeswax, paid for by the temple: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"
+   ]
+  },
+  {
+   "ref": "LAY3D9D9DF14CPLACE",
+   "space": "Home16",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home16",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
+   ]
+  },
+  {
+   "ref": "LAY2FF6FC6723PLACE",
+   "space": "Home21",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home21",
+   "why": "trays and tins: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAY0C6B901084PLACE",
+   "space": "HomeCompany",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 210,
+   "items": [],
+   "owner_household": "gideon.household.HomeCompany",
+   "why": "ship's money: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
+   ]
+  },
+  {
+   "ref": "LAYC8569B569FPLACE",
+   "space": "HomeCompany",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeCompany",
+   "why": "it shows whose room this is: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
+   ]
+  },
+  {
+   "ref": "LAYE5E02551E1PLACE",
+   "space": "Lodge7",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Lodge7",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.7ARD3QZYXBM2NH4748F5ESV51V"
+   ]
+  },
+  {
+   "ref": "LAYB1896A3DD7PLACE",
+   "space": "RuctionHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home40",
+   "why": "it shows whose room this is: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAY2F1B35DCD0PLACE",
+   "space": "Shopfloor",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Shopfloor",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
+   ]
+  },
+  {
+   "ref": "LAY6CB582A78CPLACE",
+   "space": "Shopfloor",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Shopfloor",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
+   ]
   }
  ],
- "loose": [],
+ "loose": [
+  {
+   "id": "LAY0CFB9D30A7PLACE",
+   "space": "Archive",
+   "item": "Skyrim.esm:01B012",
+   "count": 1,
+   "owner_person": "gideon.KS1R8HH0ZFT652AQKRDQBFWNK8",
+   "why": "laid out by the furnishing run: the book this room gives whoever reads it"
+  },
+  {
+   "id": "LAY05C21BF641PLACE",
+   "space": "CouncilSeat",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
+  },
+  {
+   "id": "LAY24B21A20CDPLACE",
+   "space": "CouncilSeat",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
+  },
+  {
+   "id": "LAY40CBA6CB1FPLACE",
+   "space": "CouncilSeat",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
+  },
+  {
+   "id": "LAY50C6144F64PLACE",
+   "space": "CouncilSeat",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
+  },
+  {
+   "id": "LAY541E1736EBPLACE",
+   "space": "CouncilSeat",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
+  },
+  {
+   "id": "LAY622B715AF3PLACE",
+   "space": "CouncilSeat",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "why": "laid out by the furnishing run: wine, a jug, silver goblets and one cup that does not match"
+  },
+  {
+   "id": "LAY88160A6780PLACE",
+   "space": "CouncilSeat",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
+  },
+  {
+   "id": "LAYBC64FEED40PLACE",
+   "space": "CouncilSeat",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
+  },
+  {
+   "id": "LAYD289C1B5B8PLACE",
+   "space": "CouncilSeat",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "why": "laid out by the furnishing run: wine, a jug, silver goblets and one cup that does not match"
+  },
+  {
+   "id": "LAY0C53CAC193PLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:0877AB",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY118216F795PLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:03B97C",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY1EE08D9631PLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:0877AB",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY3375488736PLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:03B97C",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY3567D6CBAFPLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:03B97C",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY3B41CE9E63PLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:03B97C",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY4AB3FFE183PLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:03B97C",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY70C1A14861PLACE",
+   "space": "Home16",
+   "item": "1AncientImperial.esp:000004",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: a silver bowl, a clay jar and a carved tusk, well apart"
+  },
+  {
+   "id": "LAY74F1EA881BPLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:0877AB",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY88EDEDDCFEPLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:0877AB",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY8D2B89A828PLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:03B97C",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYB8E86C985BPLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:0877AB",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYBB4CD1D199PLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:0877AB",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: carved heads, one plainly new"
+  },
+  {
+   "id": "LAYC7C115618APLACE",
+   "space": "Home16",
+   "item": "1AncientImperial.esp:000004",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: blocks of leaf carving off a broken wall, stood face out"
+  },
+  {
+   "id": "LAYD3F3855384PLACE",
+   "space": "Home16",
+   "item": "Skyrim.esm:0877AB",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYE65313EFE4PLACE",
+   "space": "Home16",
+   "item": "1AncientImperial.esp:000004",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: a silver bowl, a clay jar and a carved tusk, well apart"
+  },
+  {
+   "id": "LAYF78BF819FBPLACE",
+   "space": "Home16",
+   "item": "King of the Murkmire.esp:090C04",
+   "count": 1,
+   "owner_faction": "gideon.household.Home16",
+   "why": "laid out by the furnishing run: carved heads, one plainly new"
+  },
+  {
+   "id": "LAY026A7A5BD0PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY094D0F91E2PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY0AF2B2B32CPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY0D797D8A20PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY10D8AD7F79PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY218D858D30PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY31EDB3E9BAPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY334A108E54PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY35379C18A5PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: small jars with their best side out, a scoop"
+  },
+  {
+   "id": "LAY3AF0FBDCE0PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY3F755B0E80PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY40F1E86198PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY43FA8EDA1FPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY51A310FC0DPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: bowls to smell, each with its spoon"
+  },
+  {
+   "id": "LAY537F2CFC8FPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY54759BE54CPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: six small bowls: salt, sugar, garlic, herbs, honey, amber"
+  },
+  {
+   "id": "LAY56446569F4PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY5A63DCE3FDPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY623155CE1BPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY66037A2F7APLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY6A8D36C30EPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: six small bowls: salt, sugar, garlic, herbs, honey, amber"
+  },
+  {
+   "id": "LAY6CE6A023BAPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY6D9133B740PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY7BD003DCA8PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY842F545EE7PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY86EE99759FPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY87C3FB8613PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY89BF06CD4BPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: six small bowls: salt, sugar, garlic, herbs, honey, amber"
+  },
+  {
+   "id": "LAY8AB66F2527PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY8D25991C60PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY8ED7106B58PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY91C74E3A1APLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: six small bowls: salt, sugar, garlic, herbs, honey, amber"
+  },
+  {
+   "id": "LAY95A009C365PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY975B6ADBE3PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY9C34B9970APLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY9F0B492A1BPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYAB5B3BF7B1PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYAD5F15CFBCPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYAFD085DCC0PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYAFD096E47CPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYB617E6D489PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYBA814BAABFPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: bowls to smell, each with its spoon"
+  },
+  {
+   "id": "LAYD186539D27PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: bowls to smell, each with its spoon"
+  },
+  {
+   "id": "LAYD51B3C20DBPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYD84C6FFE9CPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYD8D8059AF5PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYDB44B65E8CPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYDF5177AE8BPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYE2077E7829PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYEA10660666PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYEE782EBEE8PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYEFF1AF0B2EPLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYF37465BAE1PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYF67933BA2APLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYFB5E7A9392PLACE",
+   "space": "Home18",
+   "item": "Skyrim.esm:0877D5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home18",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY7ABD172C21PLACE",
+   "space": "Home19",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_faction": "gideon.household.Home19",
+   "why": "laid out by the furnishing run: pots of colour, a dead flower, a lace glove"
+  },
+  {
+   "id": "LAYA273CFE05DPLACE",
+   "space": "Home19",
+   "item": "Skyrim.esm:01B00D",
+   "count": 1,
+   "owner_faction": "gideon.household.Home19",
+   "why": "laid out by the furnishing run: the book this room gives whoever reads it"
+  },
+  {
+   "id": "LAY00FEEBA909PLACE",
+   "space": "Home21",
+   "item": "King of the Murkmire.esp:5D8195",
+   "count": 1,
+   "owner_faction": "gideon.household.Home21",
+   "why": "laid out by the furnishing run: bread by the loaf, flat bread, flour in small jars"
+  },
+  {
+   "id": "LAYB0679F02CDPLACE",
+   "space": "Home21",
+   "item": "King of the Murkmire.esp:5D8195",
+   "count": 1,
+   "owner_faction": "gideon.household.Home21",
+   "why": "laid out by the furnishing run: bread by the loaf, flat bread, flour in small jars"
+  },
+  {
+   "id": "LAY28D4651E0EPLACE",
+   "space": "Home22",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home22",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY911D1D5675PLACE",
+   "space": "Home22",
+   "item": "Skyrim.esm:0D8E3F",
+   "count": 1,
+   "owner_faction": "gideon.household.Home22",
+   "why": "laid out by the furnishing run: fish, a bowl of sugar, a list of orders"
+  },
+  {
+   "id": "LAY9E20BB1CCCPLACE",
+   "space": "Home22",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home22",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYF0531627CBPLACE",
+   "space": "Home22",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home22",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYFB26A2DD27PLACE",
+   "space": "Home22",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_faction": "gideon.household.Home22",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY083D4A2F78PLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:02E4E4",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: stoppered bottles"
+  },
+  {
+   "id": "LAY1FA0E61BFCPLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: stoppered bottles"
+  },
+  {
+   "id": "LAY26083393D4PLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: primers, a scroll, a scorched glove"
+  },
+  {
+   "id": "LAY2B6600BAF3PLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:01AFE7",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: the book this room gives whoever reads it"
+  },
+  {
+   "id": "LAY398A0AE2FDPLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:02E4E4",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: stoppered bottles"
+  },
+  {
+   "id": "LAY4464FB05BDPLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: roots in water, a pestle, a stain"
+  },
+  {
+   "id": "LAY448201DE3CPLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:02E4E4",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: roots in water, a pestle, a stain"
+  },
+  {
+   "id": "LAY6A0BDC16E0PLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: primers, a scroll, a scorched glove"
+  },
+  {
+   "id": "LAY6AA1AD9462PLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:02E4E4",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: roots in water, a pestle, a stain"
+  },
+  {
+   "id": "LAY7434EBD082PLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:0A449B",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: roots in water, a pestle, a stain"
+  },
+  {
+   "id": "LAY8042A71939PLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: stoppered bottles"
+  },
+  {
+   "id": "LAY8C05F5237FPLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: roots in water, a pestle, a stain"
+  },
+  {
+   "id": "LAYB92C083E7DPLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:0A449B",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: roots in water, a pestle, a stain"
+  },
+  {
+   "id": "LAYCF764135EBPLACE",
+   "space": "Home27",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_faction": "gideon.household.Home27",
+   "why": "laid out by the furnishing run: primers, a scroll, a scorched glove"
+  },
+  {
+   "id": "LAY0036DECF6CPLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY203029424BPLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY2126C4CF3APLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY300809059CPLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY37F79E8497PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY41975E9DF9PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY500C9B1931PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY69A9D0492CPLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY7DE4BB5307PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY89B9A388B1PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY947160A2BFPLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYA645363ECFPLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYB14A05B547PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYBF1DDB5729PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYCC2E079AC5PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYCFC3B9DCA1PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYDF62D56E75PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYE163579DFDPLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYFA774D41F7PLACE",
+   "space": "Home28",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY3B41CF8126PLACE",
+   "space": "Home30",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_faction": "gideon.household.Home30",
+   "why": "laid out by the furnishing run: lamps in pieces, a vice, a file, wire"
+  },
+  {
+   "id": "LAYB4F1F80E68PLACE",
+   "space": "Home30",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_faction": "gideon.household.Home30",
+   "why": "laid out by the furnishing run: lamps in pieces, a vice, a file, wire"
+  },
+  {
+   "id": "LAYE6CADA11F3PLACE",
+   "space": "Home30",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_faction": "gideon.household.Home30",
+   "why": "laid out by the furnishing run: a hammer and tongs"
+  },
+  {
+   "id": "LAY348E861D7CPLACE",
+   "space": "Home37",
+   "item": "Skyrim.esm:013912",
+   "count": 1,
+   "owner_person": "gideon.61MS89NJVGW1SKGK60JYMTSMXW",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY4F69FB77EEPLACE",
+   "space": "Home37",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "gideon.61MS89NJVGW1SKGK60JYMTSMXW",
+   "why": "laid out by the furnishing run: a pair of boots, gloves, and her bread pushed aside"
+  },
+  {
+   "id": "LAY6B1BA4D0DFPLACE",
+   "space": "Home37",
+   "item": "Skyrim.esm:013921",
+   "count": 1,
+   "owner_person": "gideon.61MS89NJVGW1SKGK60JYMTSMXW",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY90FB88E871PLACE",
+   "space": "Home37",
+   "item": "Skyrim.esm:013921",
+   "count": 1,
+   "owner_person": "gideon.61MS89NJVGW1SKGK60JYMTSMXW",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYD2C9F887B4PLACE",
+   "space": "Home37",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "gideon.61MS89NJVGW1SKGK60JYMTSMXW",
+   "why": "laid out by the furnishing run: a pair of boots, gloves, and her bread pushed aside"
+  },
+  {
+   "id": "LAYDA8C091B9APLACE",
+   "space": "Home37",
+   "item": "King of the Murkmire.esp:00ADB2",
+   "count": 1,
+   "owner_person": "gideon.61MS89NJVGW1SKGK60JYMTSMXW",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYE13C7BBFCFPLACE",
+   "space": "Home37",
+   "item": "Skyrim.esm:013912",
+   "count": 1,
+   "owner_person": "gideon.61MS89NJVGW1SKGK60JYMTSMXW",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYE32E7B0E48PLACE",
+   "space": "Home37",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "gideon.61MS89NJVGW1SKGK60JYMTSMXW",
+   "why": "laid out by the furnishing run: a pair of boots, gloves, and her bread pushed aside"
+  },
+  {
+   "id": "LAY2BEC30C98BPLACE",
+   "space": "Home38",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_faction": "gideon.household.Home38",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY31F7B6DF2EPLACE",
+   "space": "Home38",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_faction": "gideon.household.Home38",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY336A88BD81PLACE",
+   "space": "Home38",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_faction": "gideon.household.Home38",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY6C97433C20PLACE",
+   "space": "Home38",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_faction": "gideon.household.Home38",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY9B8E45ADFEPLACE",
+   "space": "Home38",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_faction": "gideon.household.Home38",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY9E1D084AB9PLACE",
+   "space": "Home38",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_faction": "gideon.household.Home38",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYB156251745PLACE",
+   "space": "Home38",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_faction": "gideon.household.Home38",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYDF58E2BC31PLACE",
+   "space": "Home38",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_faction": "gideon.household.Home38",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYC5490DA6B2PLACE",
+   "space": "Home41",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "gideon.household.Home41",
+   "why": "laid out by the furnishing run: a horn, a braid of horse hair, a shell"
+  },
+  {
+   "id": "LAY698B5B24AFPLACE",
+   "space": "HomeCastleBankFactors",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_faction": "gideon.household.HomeCastleBankFactors",
+   "why": "laid out by the furnishing run: gloves, a silver cup"
+  },
+  {
+   "id": "LAYCD6E624B84PLACE",
+   "space": "HomeCastleBankFactors",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_faction": "gideon.household.HomeCastleBankFactors",
+   "why": "laid out by the furnishing run: gloves, a silver cup"
+  },
+  {
+   "id": "LAY2C64639B95PLACE",
+   "space": "HomeCompany",
+   "item": "Dawnguard.esm:0045B0",
+   "count": 1,
+   "owner_person": "gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY7BB14DFFD0PLACE",
+   "space": "HomeCompany",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW",
+   "why": "laid out by the furnishing run: a letter to Leyawiin, a chart, a dagger taken off a pirate"
+  },
+  {
+   "id": "LAYA27314D9C8PLACE",
+   "space": "HomeCompany",
+   "item": "Dawnguard.esm:0045B0",
+   "count": 1,
+   "owner_person": "gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYC2DA90AAD3PLACE",
+   "space": "HomeCompany",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW",
+   "why": "laid out by the furnishing run: a letter to Leyawiin, a chart, a dagger taken off a pirate"
+  },
+  {
+   "id": "LAYD5D12B26B4PLACE",
+   "space": "HomeCompany",
+   "item": "Skyrim.esm:0A26EB",
+   "count": 1,
+   "owner_person": "gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYDF5465782BPLACE",
+   "space": "HomeCompany",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW",
+   "why": "laid out by the furnishing run: a letter to Leyawiin, a chart, a dagger taken off a pirate"
+  },
+  {
+   "id": "LAYF10CCA2A09PLACE",
+   "space": "HomeDyer",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0",
+   "why": "laid out by the furnishing run: shirts and gowns folded by colour, a hood on top, gloves"
+  },
+  {
+   "id": "LAYFF0CB3BB9CPLACE",
+   "space": "HomeDyer",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0",
+   "why": "laid out by the furnishing run: shirts and gowns folded by colour, a hood on top, gloves"
+  },
+  {
+   "id": "LAY00F3D0BF79PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE7",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: jars, with a drawing before each: a head, a stomach, a foot"
+  },
+  {
+   "id": "LAY1CD4DA4D8DPLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE1",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: jars, with a drawing before each: a head, a stomach, a foot"
+  },
+  {
+   "id": "LAY2F7A54FD5CPLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY49A807AAE2PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE1",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY5085A154BAPLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY6CB7D1A6C6PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE6",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY7422DCEC0CPLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: stoppered bottles"
+  },
+  {
+   "id": "LAY843734A189PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: stoppered bottles"
+  },
+  {
+   "id": "LAY87295BCB87PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE7",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: stoppered bottles"
+  },
+  {
+   "id": "LAY927B31F1F2PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:039BE4",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYA164482FECPLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE4",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYA1D0571008PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE6",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYA66E6EFB71PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE4",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYA7E8DC4A54PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:039BE4",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYB4E9544A6EPLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE4",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYBAD78C388DPLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE7",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: stoppered bottles"
+  },
+  {
+   "id": "LAYBFF8E20F68PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:0AE723",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYCB14AC063EPLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE7",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: stoppered bottles"
+  },
+  {
+   "id": "LAYCEFC5B06E8PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE1",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYD1D638A447PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE1",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: jars, with a drawing before each: a head, a stomach, a foot"
+  },
+  {
+   "id": "LAYE3E0469893PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE6",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYE9A8E38B25PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EAE1",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYEB5856E410PLACE",
+   "space": "HomeHerbalist",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "why": "laid out by the furnishing run: stoppered bottles"
+  },
+  {
+   "id": "LAY5691810F02PLACE",
+   "space": "HomeUpperGateEelSeller",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "gideon.household.HomeUpperGateEelSeller",
+   "why": "laid out by the furnishing run: a painted egg, a shell, a drawing of a house"
+  },
+  {
+   "id": "LAY781ECCCE1FPLACE",
+   "space": "HomeUpperGateEelSeller",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "gideon.household.HomeUpperGateEelSeller",
+   "why": "laid out by the furnishing run: a painted egg, a shell, a drawing of a house"
+  },
+  {
+   "id": "LAY1DECDC90FDPLACE",
+   "space": "Lodge1",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "gideon.DNMW35MBAWKKFDXTR772KXW7EN",
+   "why": "laid out by the furnishing run: pebbles, shells and cord that stand for the walks and the lodges, moved about while she explains"
+  },
+  {
+   "id": "LAY74CFCE2ADCPLACE",
+   "space": "Lodge1",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "gideon.DNMW35MBAWKKFDXTR772KXW7EN",
+   "why": "laid out by the furnishing run: pebbles, shells and cord that stand for the walks and the lodges, moved about while she explains"
+  },
+  {
+   "id": "LAY1CF90E4135PLACE",
+   "space": "Lodge2",
+   "item": "PrvtI_ArgonianWeapons.esp:00082D",
+   "count": 1,
+   "owner_person": "gideon.C9954SNWVQEPT7814WGPQKGDK6",
+   "why": "laid out by the furnishing run: arrows: bone heads by size in a shell at one end, reed shafts in bundles at the other, and the pegs he began with"
+  },
+  {
+   "id": "LAY548D4BC5DDPLACE",
+   "space": "Lodge2",
+   "item": "PrvtI_ArgonianWeapons.esp:00082D",
+   "count": 1,
+   "owner_person": "gideon.C9954SNWVQEPT7814WGPQKGDK6",
+   "why": "laid out by the furnishing run: arrows: bone heads by size in a shell at one end, reed shafts in bundles at the other, and the pegs he began with"
+  },
+  {
+   "id": "LAYA8997B1AE0PLACE",
+   "space": "Lodge2",
+   "item": "PrvtI_ArgonianWeapons.esp:00082D",
+   "count": 1,
+   "owner_person": "gideon.C9954SNWVQEPT7814WGPQKGDK6",
+   "why": "laid out by the furnishing run: arrows: bone heads by size in a shell at one end, reed shafts in bundles at the other, and the pegs he began with"
+  },
+  {
+   "id": "LAYEBBD0ED4B1PLACE",
+   "space": "Lodge2",
+   "item": "PrvtI_ArgonianWeapons.esp:00082D",
+   "count": 1,
+   "owner_person": "gideon.C9954SNWVQEPT7814WGPQKGDK6",
+   "why": "laid out by the furnishing run: arrows: bone heads by size in a shell at one end, reed shafts in bundles at the other, and the pegs he began with"
+  },
+  {
+   "id": "LAYF1F7FA7445PLACE",
+   "space": "Lodge2",
+   "item": "PrvtI_ArgonianWeapons.esp:00082D",
+   "count": 1,
+   "owner_person": "gideon.C9954SNWVQEPT7814WGPQKGDK6",
+   "why": "laid out by the furnishing run: arrows: bone heads by size in a shell at one end, reed shafts in bundles at the other, and the pegs he began with"
+  },
+  {
+   "id": "LAY35EF58430FPLACE",
+   "space": "Lodge4",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "gideon.household.Lodge4",
+   "why": "laid out by the furnishing run: rolled channel charts, a few clay jars, and shells to hold them flat"
+  },
+  {
+   "id": "LAY8716A0CBFFPLACE",
+   "space": "Lodge4",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "gideon.household.Lodge4",
+   "why": "laid out by the furnishing run: rolled channel charts, a few clay jars, and shells to hold them flat"
+  },
+  {
+   "id": "LAYA004833AC1PLACE",
+   "space": "Lodge4",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "gideon.household.Lodge4",
+   "why": "laid out by the furnishing run: rolled channel charts, a few clay jars, and shells to hold them flat"
+  },
+  {
+   "id": "LAY106E5838D0PLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: dry leaf, bark and roots for the boat, in bundles"
+  },
+  {
+   "id": "LAY1ABBACBC3BPLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: small jars for the people who come to the door"
+  },
+  {
+   "id": "LAY2B9511A5D6PLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:03EAE0",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: small jars for the people who come to the door"
+  },
+  {
+   "id": "LAY37DB717342PLACE",
+   "space": "Lodge7",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAY3F0C2B38D6PLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:01AFC4",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: the book this room gives whoever reads it"
+  },
+  {
+   "id": "LAY55D357C30FPLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:0AE723",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: dry leaf, bark and roots for the boat, in bundles"
+  },
+  {
+   "id": "LAY7093CF97C4PLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: dry leaf, bark and roots for the boat, in bundles"
+  },
+  {
+   "id": "LAY87D6ECF923PLACE",
+   "space": "Lodge7",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAY9D0D5205D9PLACE",
+   "space": "Lodge7",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAYA019E51004PLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: small jars for the people who come to the door"
+  },
+  {
+   "id": "LAYA0F78E0BD2PLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: small jars for the people who come to the door"
+  },
+  {
+   "id": "LAYD23F842E0DPLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: small jars for the people who come to the door"
+  },
+  {
+   "id": "LAYEAD151FA4APLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: small jars for the people who come to the door"
+  },
+  {
+   "id": "LAYFEEF8378FBPLACE",
+   "space": "Lodge7",
+   "item": "Skyrim.esm:03EAE0",
+   "count": 1,
+   "owner_person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "why": "laid out by the furnishing run: small jars for the people who come to the door"
+  },
+  {
+   "id": "LAY25D8B331F6PLACE",
+   "space": "Lodge8",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "gideon.BD6K01D3J37ETE5C6CPAFWWGKB",
+   "why": "laid out by the furnishing run: three hulls whittled from offcuts"
+  },
+  {
+   "id": "LAY7C77604922PLACE",
+   "space": "Lodge8",
+   "item": "King of the Murkmire.esp:5D8195",
+   "count": 1,
+   "owner_person": "gideon.BD6K01D3J37ETE5C6CPAFWWGKB",
+   "why": "laid out by the furnishing run: a hull drawn on bark, a bowl on top of it, a cup"
+  },
+  {
+   "id": "LAY9517D87210PLACE",
+   "space": "Lodge8",
+   "item": "King of the Murkmire.esp:5D8195",
+   "count": 1,
+   "owner_person": "gideon.BD6K01D3J37ETE5C6CPAFWWGKB",
+   "why": "laid out by the furnishing run: a hull drawn on bark, a bowl on top of it, a cup"
+  },
+  {
+   "id": "LAYAAE18EDB3CPLACE",
+   "space": "Lodge8",
+   "item": "PrvtI_ArgonianWeapons.esp:00082B",
+   "count": 1,
+   "owner_person": "gideon.BD6K01D3J37ETE5C6CPAFWWGKB",
+   "why": "laid out by the furnishing run: bows, staves and paddles, short and long"
+  },
+  {
+   "id": "LAYB6E69D2F76PLACE",
+   "space": "Lodge8",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_person": "gideon.BD6K01D3J37ETE5C6CPAFWWGKB",
+   "why": "laid out by the furnishing run: three hulls whittled from offcuts"
+  },
+  {
+   "id": "LAY72C9870CCAPLACE",
+   "space": "RiverCabin",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "gideon.household.RiverCabin",
+   "why": "laid out by the furnishing run: the chart to Soulrest held flat by two shells, a cup, a pen"
+  },
+  {
+   "id": "LAY0108E89C13PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: knives, twine, candles, pegs in jars"
+  },
+  {
+   "id": "LAY086E96ACB2PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY0AB7942223PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAY1C43CAA888PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E2",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY296553AA70PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: knives, twine, candles, pegs in jars"
+  },
+  {
+   "id": "LAY2B6CC8D03CPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4F4",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: knives, twine, candles, pegs in jars"
+  },
+  {
+   "id": "LAY2C9BDCBC0DPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:0AE723",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAY31D67B832EPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:0AE723",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY3D2DC2A8EEPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAY43B47E5FC1PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: salt, hard cheese, dried fruit"
+  },
+  {
+   "id": "LAY46EB086B40PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E2",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY4AFCB543C8PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAY4E84A340FAPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4F4",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY4F23AC1279PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: salt, hard cheese, dried fruit"
+  },
+  {
+   "id": "LAY54896EFBB4PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: knives, twine, candles, pegs in jars"
+  },
+  {
+   "id": "LAY69813E8D00PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAY706AABE501PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: knives, twine, candles, pegs in jars"
+  },
+  {
+   "id": "LAY7547B5E7D7PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAY7BFFEBCA4FPLACE",
+   "space": "Shopfloor",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY7C301F9519PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E4",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY7DA2D57CC0PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EAE3",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY8412CB055CPLACE",
+   "space": "Shopfloor",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY8713C6AD70PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: salt, hard cheese, dried fruit"
+  },
+  {
+   "id": "LAY8C0523CC8BPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: buckets, a plough share, torches in a tub"
+  },
+  {
+   "id": "LAY90B77037F5PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E2",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY91FF9DFA30PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EAE3",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY93CE58A463PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAY9893295972PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E2",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYA5046B0316PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAYA65F186C1APLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: for sale"
+  },
+  {
+   "id": "LAYA7DC89D89FPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EAE3",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: rope by the coil"
+  },
+  {
+   "id": "LAYAE686ADFA7PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E2",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYB63FAAD89FPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:0AE723",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAYB6AC7EAE54PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:0AE723",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAYC26D5A9CFFPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:0AE723",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYC64B96E863PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAYC766C9CC76PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:0AE723",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAYCA7F53631FPLACE",
+   "space": "Shopfloor",
+   "item": "PrvtI_ArgonianWeapons.esp:000826",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYD26A6720EEPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E4",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYD3ABD9C01EPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: lamps, hinges, nails by the scoop"
+  },
+  {
+   "id": "LAYD84BA0C15APLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E4",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYDAF2F01DA7PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYDBA39C6273PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E6",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: knives, twine, candles, pegs in jars"
+  },
+  {
+   "id": "LAYEF51CF2BF5PLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E2",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYF1FC698DAAPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:03EAE3",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYFFF69050FCPLACE",
+   "space": "Shopfloor",
+   "item": "Skyrim.esm:02E4E4",
+   "count": 1,
+   "owner_person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY14B85CD908PLACE",
+   "space": "SmithyShop",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC7",
+   "count": 1,
+   "owner_person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY275F43D40CPLACE",
+   "space": "SmithyShop",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC7",
+   "count": 1,
+   "owner_person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY2DCED2065FPLACE",
+   "space": "SmithyShop",
+   "item": "EastEmpireCompanyArmor.esp:000809",
+   "count": 1,
+   "owner_person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY3FD278F395PLACE",
+   "space": "SmithyShop",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC7",
+   "count": 1,
+   "owner_person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY5AD232B820PLACE",
+   "space": "SmithyShop",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
+   "why": "laid out by the furnishing run: tongs and a hammer"
+  },
+  {
+   "id": "LAY5CD8F04A3EPLACE",
+   "space": "SmithyShop",
+   "item": "EastEmpireCompanyArmor.esp:000809",
+   "count": 1,
+   "owner_person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYEB73D99ACCPLACE",
+   "space": "SmithyShop",
+   "item": "King of the Murkmire.esp:2565F1",
+   "count": 1,
+   "owner_person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYFC64AF0C35PLACE",
+   "space": "SmithyShop",
+   "item": "Bamboo_Quarterstaffs_MasterCollection_4.5.esp:000D62",
+   "count": 1,
+   "owner_person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  }
+ ],
  "possessions": [
   {
    "person": "gideon.00VGN61H54DBBTYDY7P9TAMMN3",

@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -641,6 +642,20 @@ def stale_scratch(now: float, days: float = JOB_DAYS, tmp: Path = None, projects
     return out
 
 
+def unused_joined(roots: list[Path], now: float, seals: Path | None = None, home: Path | None = None, days: float = 2) -> list[tuple[Path, str]]:
+    """Joined models of fixed dressing (tools/places/joined.py) that no checkout's built place and no set of game files
+    names, over `days` old. A model is named by its content, so a changed square leaves its old one behind."""
+    home = home or HOME / ".argonia/derived/argonia-joined/meshes/Argonia/Joined"
+    old = [f for f in home.rglob("*.nif") if now - f.stat().st_mtime > days * 86400] if home.is_dir() else []
+    if not old:
+        return []
+    named = set()
+    for f in [*(p for r in roots for p in (r / "out/places/shards").glob("*/plan.json")), *(p for r in roots for p in (r / "out/places/plugin").glob("*.esp")),
+              *(seals or HOME / ".argonia/state/seals").glob("*/places/plugin/*.esp")]:
+        named |= {m.decode().lower() for m in re.findall(rb"([0-9a-f]{12,16})\\?\.nif", f.read_bytes())}
+    return [(f, "a joined model nothing built names") for f in old if f.stem.lower() not in named]
+
+
 # Prefixes of the temp folders and files our tools make in /tmp (each cured at its maker so it deletes its own; these
 # are what a killed run left). TEMP_LIMIT is how many of one prefix a tidy may find before it says so (check_temp).
 TEMP_PREFIXES = ("argonia-strings*", "argonia-nostrings*", "argonia-nobsa*", "argonia-test-state-*", "argonia-no-blackout-*",
@@ -1154,6 +1169,7 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
                         ("navmesh input rasters", navmesh_rasters([main, *(w["path"] for w in _lanes(main))], now)),
                         ("studio compressed copies (the studio keeps none now)",
                          whole_if_idle(HOME / ".argonia/cache/studio-z", now, 0, "the studio's old compressed copies")),
+                        ("joined dressing models", unused_joined([main, *(w["path"] for w in _lanes(main))], now)),
                         ("place builder copies", old_place_tools(main, [w["path"] for w in _lanes(main)])),
                         ("navmesh sample working files", navmesh_sample_leftovers(main, now)),
                         ("soundscape sources", whole_if_idle(HOME / ".argonia/cache/listen", now, 1,

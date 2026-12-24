@@ -43,6 +43,7 @@ FOLDER = "argonia-hist-states"
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
 SRC = "textures/skyfall/sleeping tree overhaul/"
 OUT = "textures/argonia/hist/"
+RICE = "textures/argonia/saltrice/"
 SIZE = 1024   # the outputs' side: the bark's 2048 halved (the game mips it further; the studio asks for 512)
 
 # output data path -> (source data path, look, seed)
@@ -52,6 +53,9 @@ PARAMS = {
     OUT + "sick_vines.dds": (SRC + "vinesb_col.dds", "sick_vines", 13),
     OUT + "dead_bark.dds": (SRC + "crackedbark.dds", "dead_bark", 14),
     OUT + "dead_vines.dds": (SRC + "vinesb_col.dds", "dead_vines", 15),
+    # white saltrice (own_bases.WHITE_RICE_PLANT): the held saltrice's leaf and ear, grown with no sun
+    RICE + "white_leaf.dds": ("textures/morrowind/pancake/plants/kreshweed_saltrice.dds", "white_rice", 16),
+    RICE + "white_ear.dds": ("textures/creationclub/bgssse037/clutter/ingredients/saltrice_d.dds", "white_rice", 17),
 }
 
 
@@ -160,7 +164,16 @@ def dead_vines(img: np.ndarray, seed: int) -> np.ndarray:
     return np.concatenate([out, _thin(img[..., 3], seed, 0.25)[..., None]], -1)
 
 
-LOOKS = {"sick_bark": sick_bark, "sick_leaves": sick_leaves, "sick_vines": sick_vines,
+def white_rice(img: np.ndarray, seed: int) -> np.ndarray:
+    """A plant that never saw the sun: its green drained to ivory, a breath of green left in the shadows, its veins
+    and its alpha kept."""
+    l = lum(img[..., :3])
+    t = np.clip(l / max(1.0, float(np.quantile(l[img[..., 3] > 64], 0.95)) if (img[..., 3] > 64).any() else 255.0), 0, 1)
+    out = np.stack([92 + 146 * t, 98 + 138 * t, 82 + 138 * t], -1)
+    return np.concatenate([out, img[..., 3:4]], -1)
+
+
+LOOKS = {"white_rice": white_rice, "sick_bark": sick_bark, "sick_leaves": sick_leaves, "sick_vines": sick_vines,
          "dead_bark": dead_bark, "dead_vines": dead_vines}
 
 

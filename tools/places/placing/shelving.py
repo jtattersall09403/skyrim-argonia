@@ -5,20 +5,38 @@ counter is one at a hand's height with nothing over it, broad enough to lay good
 from __future__ import annotations
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 STEP = 0.03                 # m: the cells the shell's level faces are read in
-LOW, HIGH = 0.3, 1.9        # m over the floor: where a hand puts a ware and an eye sees it
+LOW, HIGH = 0.3, 2.15       # m over the floor: where a hand puts a ware and an eye sees it
 HEAD = 0.13, 0.75           # clear height over a shelf: less takes nothing, more is a sill or a counter
 TOP = 0.7, 1.25             # m over the floor: a counter's top
 BROAD = 0.33, 0.35          # m the narrow way, m2: less is a sill, a kerb or a stair's tread
 SMALL = 0.012               # m2: less is a moulding
 DEEP = 0.6                  # m: how far in the back of a shelf may be
 OPEN = 0.9                  # m of clear air before it
+STAIR = 0.7                 # m: a body on a stair, and the arm's length of rail beside it
 REACH = 1.0                 # m from its front to where a person stands
 
 
-def boards(tris: np.ndarray, cast, floors: list) -> list:
-    """[{at, t, f, wide, deep, head}]: each built shelf, `f` to its front. `floors`: [(z, the points a person stands at)]."""
+def by_a_stair(at, ways) -> bool:
+    """Whether a level patch is a stair's own: beside the line somebody climbs, between the tread and his head."""
+    for line in ways:
+        for a, b in zip(line, line[1:]):
+            a, b = np.asarray(a[:3], float), np.asarray(b[:3], float)
+            d = b[:2] - a[:2]
+            t = float(np.clip((np.asarray(at[:2]) - a[:2]) @ d / max(d @ d, 1e-9), 0, 1))
+            if np.linalg.norm(a[:2] + t * d - at[:2]) < STAIR and -0.35 < at[2] - (a[2] + t * (b[2] - a[2])) < 1.9:
+                return True
+    return False
+
+
+OPEN_SHELF = (1.2, 2.15)       # m over its floor: a board with the open roof over it is a shelf here; lower it is a ledge or a rail, higher a lintel
+
+
+def boards(tris: np.ndarray, cast, floors: list, ways=()) -> list:
+    """[{at, t, f, wide, deep, head}]: each built shelf, `f` to its front. `floors`: [(z, the points a person stands at)];
+    `ways`: the lines of the stairs, whose treads and strings are no shelves."""
     from scipy import ndimage
 
     from .geom import in_parts, normals
@@ -41,17 +59,21 @@ def boards(tris: np.ndarray, cast, floors: list) -> list:
     out = []
     for q in np.split(order, np.flatnonzero(np.diff(own[order])) + 1):
         p = pts[q]
-        cells = np.unique(ij[q][:, :2], axis=0)
-        if len(cells) * STEP * STEP < SMALL or np.ptp(p[:, 2]) > 0.06:
-            continue
         z = float(np.median(p[:, 2]))
+        flat = np.abs(p[:, 2] - z) < 0.035          # a counter with a grille's foot on it is still one counter
+        cells = np.unique(ij[q][flat][:, :2], axis=0)
+        if len(cells) * STEP * STEP < SMALL or flat.mean() < 0.6:
+            continue
         xy = lo[:2] + (cells + 0.5) * STEP
         above = cast(np.column_stack((xy, np.full(len(xy), z + 0.02))), [0.0, 0.0, 1.0], 3.0)
         head = float(np.median(above)) + 0.02
         if HEAD[1] < head:
             if len(cells) * STEP * STEP >= BROAD[1] and (got := _counter(xy, z, cast, floors, len(cells))):
                 out.append(got)
-            continue
+                continue
+            if not any(OPEN_SHELF[0] < z - fz < OPEN_SHELF[1] for fz, _p in floors):
+                continue
+            head = HEAD[1]                 # the top shelf of a wall, open to the roof
         if head < HEAD[0]:
             continue
         v = np.linalg.svd(xy - xy.mean(0), full_matrices=False)[2][0] if len(xy) > 3 else np.array([1.0, 0.0])
@@ -72,14 +94,16 @@ def boards(tris: np.ndarray, cast, floors: list) -> list:
         step = mid + f * (deep / 2 + 0.35)
         if not any(LOW < z - fz < HIGH and len(fp) and np.linalg.norm(fp - step, axis=1).min() < REACH for fz, fp in floors):
             continue
+        if head == HEAD[1] and deep < 0.15:         # a string course or a frame's edge
+            continue
         if len(cells) * STEP * STEP < 0.5 * wide * deep:        # an edge that runs round something, no board
             continue
         out.append(dict(at=[*map(float, mid), z], t=[float(f[1]), float(-f[0])], f=[float(f[0]), float(f[1])], wide=wide, deep=deep, head=head, counter=False))
-    return out
+    return [q for q in out if not by_a_stair(q["at"], ways)]
 
 
 def _counter(xy: np.ndarray, z: float, cast, floors: list, n: int) -> dict | None:
-    if any(abs(z - fz) < 0.12 and len(fp) and np.linalg.norm(fp[:, None] - xy[::7], axis=2).min() < 0.1 for fz, fp in floors):
+    if any(abs(z - fz) < 0.12 and len(fp) and cKDTree(fp).query(xy[::7])[0].min() < 0.1 for fz, fp in floors):
         return None                                     # a landing or a dais: people walk there
     c = xy.mean(0)
     v = np.linalg.svd(xy - c, full_matrices=False)[2][0]
@@ -97,12 +121,99 @@ def _counter(xy: np.ndarray, z: float, cast, floors: list, n: int) -> dict | Non
     return dict(at=[*map(float, mid), z], t=[float(f[1]), float(-f[0])], f=[float(f[0]), float(f[1])], wide=wide, deep=deep, head=1.0, counter=True)
 
 
-def filled(tops: list, cast, kind: str, shapes: dict, roles: dict, much: dict, taken: list, tag: str) -> list:
+GRID = 0.02                 # m: the cells a board's free room is read in
+SHIFT = 0.45                # m: how far a thing is moved along a board to where it has room
+
+
+def settled(got: list, shapes: dict, at, t, f, near: np.ndarray, wide: float, deep: float) -> list:
+    """What was laid out on a board as if nothing stood round it, each thing moved to the nearest spot where its own shape has room among
+    the shell's real triangles (`near`: a jamb, an arch, a grille on the counter) and what lies there already; what has none is left off."""
+    from scipy import ndimage
+    from scipy.signal import fftconvolve
+
+    from .geom import in_parts
+    if not got:
+        return got
+    edge = 0.25
+    n = np.ceil([(wide + 2 * edge) / GRID, (deep + 2 * edge) / GRID]).astype(int) + 1
+    zero = -np.array([wide, deep]) / 2 - edge
+
+    def cells(xy):
+        ij = np.floor((xy - zero) / GRID).astype(int)
+        return ij[((ij >= 0) & (ij < n)).all(1)]
+    low = np.full(tuple(n), np.inf)          # how high over the board the lowest of the shell is, cell by cell
+    board = np.zeros(tuple(n), bool)
+    for _i, p in in_parts(near, step=GRID * 0.8) if len(near) else ():
+        q = p.reshape(-1, 3) - at
+        uv, h = np.column_stack((q[:, :2] @ t, q[:, :2] @ f)), q[:, 2]
+        ij = cells(uv[np.abs(h) < 0.02])
+        board[ij[:, 0], ij[:, 1]] = True
+        up = h > 0.02
+        ok = ((np.floor((uv[up] - zero) / GRID) >= 0) & (np.floor((uv[up] - zero) / GRID) < n)).all(1)
+        ij = cells(uv[up])
+        np.minimum.at(low, (ij[:, 0], ij[:, 1]), h[up][ok])
+    out, to = [], {}
+    used = np.zeros(tuple(n), bool)
+    for k, (base, pose, into) in enumerate(got):
+        if into is not None:
+            if into in to:
+                out.append((base, pose, to[into]))
+            continue
+        b, best = shapes[base], None
+        for turn in (0.0, 90.0):
+            a = np.radians(pose[3] + turn)
+            q = b.points()
+            r = np.column_stack((q[:, 0] * np.cos(a) - q[:, 1] * np.sin(a), q[:, 0] * np.sin(a) + q[:, 1] * np.cos(a)))
+            m = np.floor(r / GRID).astype(int)
+            off = m.min(0) - 2
+            foot = np.zeros(tuple(m.max(0) - off + 3), bool)
+            foot[tuple((m - off).T)] = True
+            foot = ndimage.binary_fill_holes(ndimage.binary_closing(foot, np.ones((3, 3)))).astype(np.float32)
+            if any(np.greater(foot.shape, n)):
+                continue
+            high = float(b.hi[2] - b.lo[2]) + 0.01
+
+            def meets(where):
+                return fftconvolve(where.astype(np.float32), foot[::-1, ::-1], mode="valid")
+            free = (meets((low < high) | used) < 0.5) & (meets(~board) < 0.15 * foot.sum())
+            if not free.any():
+                continue
+            at_ = np.argwhere(free)
+            xy = (at_ - off) * GRID + zero
+            d = np.hypot(*(xy - pose[:2]).T)
+            i = int(np.argmin(d))
+            if d[i] < SHIFT:
+                best = (at_[i], xy[i], foot, turn)
+                break
+        if best is None:
+            continue
+        c, xy, foot, turn = best
+        used[c[0]:c[0] + foot.shape[0], c[1]:c[1] + foot.shape[1]] |= foot > 0
+        to[k] = len(out)
+        out.append((base, (float(xy[0]), float(xy[1]), pose[2], pose[3] + turn), None))
+    return out
+
+
+def ware(name: str) -> str:
+    """The kind of thing a piece is, from the first two words of its name (SoulGemLesserFilled: a soul gem)."""
+    import re
+    return "".join(re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|\d+", name)[:2]).lower() or name
+
+
+def in_a_window(b: dict, panes: np.ndarray) -> bool:
+    """Whether a level patch is the sill of a window: glass over it, within a wall's depth of it."""
+    if not len(panes):
+        return False
+    c = panes.mean(1) - b["at"]
+    return bool(((np.abs(c[:, :2] @ b["t"]) < b["wide"] / 2 + 0.1) & (np.abs(c[:, :2] @ b["f"]) < 0.7) & (c[:, 2] > 0) & (c[:, 2] < 1.5)).any())
+
+
+def filled(tops: list, cast, kind: str, shapes: dict, roles: dict, much: dict, taken: list, tag: str, tris=None) -> list:
     """Things for every built shelf and counter (`tops`: boards) that the builder's own rows have put nothing on (`taken`: where
     they stand): `roles` {"boards", "counter", "vessels"} the pieces each takes. [(base, [x, y, z, turn], the way it may slide,
     which of the list it lies in)]."""
     from . import lay
-    out = []
+    out, held = [], {}
     for k, b in enumerate(tops):
         t, f, at = np.asarray(b["t"]), np.asarray(b["f"]), np.asarray(b["at"])
         d = np.asarray([q[:2] for q in taken if abs(q[2] - at[2]) < 0.25] or np.zeros((0, 2))) - at[:2]
@@ -119,10 +230,22 @@ def filled(tops: list, cast, kind: str, shapes: dict, roles: dict, much: dict, t
             fits = [(q, shapes[q]) for q in roles["boards"] if (s := np.sort((shapes[q].hi - shapes[q].lo)[:2]))[0] < b["deep"] - 0.02 and s[1] < max(b["wide"], b["deep"]) - 0.02
                     and (shapes[q].hi - shapes[q].lo)[2] < b["head"] - 0.03]
             if b["wide"] < 0.45:        # a pigeonhole: one kind to a hole, and here and there an empty one
-                one = sorted(fits, key=lambda q: lay.number(*seed, q[0]))[:1]
-                got = [] if lay.number(*seed, "bare") > much["fill"] + 0.05 else [(*q, None) for q in lay.strew(g, one, seed, 1 + int(lay.number(*seed, "n") * 2.5), 0.8)]
+                kin: dict = {}              # six sizes of soul gem are one ware among the shop's others, not six
+                for q in fits:
+                    kin.setdefault(ware(shapes[q[0]].name), []).append(q)
+                one = sorted(kin[min(kin, key=lambda k: (held.get(k, 0), lay.number(*seed, k)))], key=lambda q: lay.number(*seed, q[0]))[:1] if kin else []
+                bare = lay.number(*seed, "bare") > much["fill"] + 0.05
+                if one and not bare:
+                    k_ = ware(shapes[one[0][0]].name)
+                    held[k_] = held.get(k_, 0) + 1
+                got = [] if bare else [(*q, None) for q in lay.strew(g, one, seed, 1 + int(lay.number(*seed, "n") * 2.5), 0.8)]
             else:
                 got = [(*q, None) for q in lay.row(g, fits, seed, fill=max(much["fill"], 0.6), untidy=0.5, most=much["most"])]
+        if tris is not None:
+            c = np.concatenate((tris[:, :, :2].min(1) - at[:2], tris[:, :, :2].max(1) - at[:2]), 1)
+            r = np.hypot(b["wide"], b["deep"]) / 2 + 0.3
+            k_ = (c[:, 0] < r) & (c[:, 1] < r) & (c[:, 2] > -r) & (c[:, 3] > -r) & (tris[:, :, 2].max(1) > at[2] - 0.03) & (tris[:, :, 2].min(1) < at[2] + 1.0)
+            got = settled(got, shapes, at, t, f, tris[k_], b["wide"], b["deep"])
         a = np.arctan2(t[1], t[0])
         for base, (x, y, zz, yaw), into in got:
             if into is None:
