@@ -26,11 +26,11 @@
    "kind": "satchel",
    "lock": null,
    "security": "S0",
-   "tier": "T2",
+   "tier": "T1",
    "gold": 46,
    "items": [
     {
-     "item": "Skyrim.esm:03EADE",
+     "item": "Skyrim.esm:03EADD",
      "count": 1,
      "why": "a healing draught for whoever is cut"
     },
@@ -45,7 +45,7 @@
      "why": "lockpicks"
     },
     {
-     "item": "Skyrim.esm:03AD5F",
+     "item": "Skyrim.esm:02E4E2",
      "count": 1,
      "why": "a soul gem, part of what they were paid"
     }
@@ -62,11 +62,11 @@
    "kind": "corpse",
    "lock": null,
    "security": "S0",
-   "tier": "T2",
+   "tier": "T1",
    "gold": 31,
    "items": [
     {
-     "item": "Skyrim.esm:03EADE",
+     "item": "Skyrim.esm:03EADD",
      "count": 1,
      "why": "a healing draught that he was too weak to open"
     },
@@ -235,11 +235,6 @@
      "why": "frog, dried on a line"
     },
     {
-     "item": "Skyrim.esm:0F2012",
-     "count": 5,
-     "why": "empty bottles for a buyer who mixes his own"
-    },
-    {
      "item": "Skyrim.esm:03EADD",
      "count": 3,
      "why": "a small healing draught"
@@ -263,6 +258,16 @@
      "item": "Skyrim.esm:039BE8",
      "count": 1,
      "why": "a draught for stamina"
+    },
+    {
+     "item": "Skyrim.esm:039BE4",
+     "count": 1,
+     "why": "T2 RestoreHealth: the strongest draught that she makes"
+    },
+    {
+     "item": "Skyrim.esm:03EAE2",
+     "count": 1,
+     "why": "T2 RestoreMagicka, from the same fungus"
     }
    ],
    "why": "Heem-Jasa beside the tree (give 1): swamp fungus, cures for poison and rot-lung, dried frog and empty bottles; vanilla's trader-apothecary gold times P2's 0.75; tiers T1 to T2",
