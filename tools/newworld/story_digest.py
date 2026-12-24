@@ -414,7 +414,7 @@ class World:
         main = [r for r in rows if r["rank"] == 0]
         alts = [r for r in rows if r["rank"] > 0]
         out, cites = [], []
-        if main:
+        if main and "no longer its source" not in main[0]["why"]:
             s = self.sources[main[0]["source_place_id"]]
             out.append(f"It is to be built from {s['name']} in {s['plugin']} (a {s['kind'].replace('-', ' ')}: "
                        f"{plural(s['buildings'], 'building')}, {plural(s['interiors'], 'interior')}, "

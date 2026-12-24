@@ -353,8 +353,8 @@ So, by name and why:
 - **Soulrest**: an Imperial government quarter of stone on a harbour; the civic, house, quay and boat pieces.
 - **Lilmoth and Truowa**: rose-washed plaster on the merchants' houses and drowned Imperial villas below; the
   plaster houses and ruin pieces, with stilt houses above.
-- **Thorn's Imperial quarter**, "a walled keep town" in its style row: the walls and keep pieces beside its Dunmer
-  and Imperial source (Baan Malur and Cormaris, as he ruled on #125).
+- **Thorn's Imperial quarter**, "a walled keep town" in its style row: the walls and keep pieces beside the rest of
+  its kit-built city.
 - **The stone parts of the coast's farms, estates, quarries and mines** (Dunhallow Plantation, Mereweather Estate,
   Silt-Orrel Estate, Redbank and Stonecut Quarries, Old Goldseam, Ninth Shaft).
 

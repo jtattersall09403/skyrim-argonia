@@ -2036,11 +2036,11 @@ The game starts with quest markers off on the map, the compass and over the targ
 
 An agent's walk session in the game, and the wake that orders one, happen only when the owner has asked for a walk session: the lead records his ask with `python3 -m tools.ingame.walklist asked --words "<his words>"` (`~/.argonia/state/walk-asked.json`), and `walklist end` clears it. Without it nothing wakes the lead to update and walk, and no tool or tick tells the lead to start a walk; the loop's fixing goes on as before.
 
-## 2026-12-14: major cities each have their own source; size figures are rough; Tropical Skyrim for vanilla pieces; Thorn and South Watch sources (#125)
+## 2026-12-14: major cities each have their own source; size figures are rough; Tropical Skyrim for vanilla pieces; South Watch source (#125)
 
 "We can't have any major city repeat a source" (#125), then, later that day in chat: "You can use some donors from other cities. Basically I just don't want two cities to be clones of each other. You can mix and match some stuff"
 
-No two cities are clones of each other: two major cities (importance 5 in its record) never take the same source place as their base. Buildings and pieces may be carried as donors from another city's source, mixed and matched. Machine rule: test_major_cities_never_share_a_source (tools/tests/test_places_sources_match.py) fails on two importance-5 places with one base pin in the JUDGED pins and says nothing of donors; Archon is owed a new base source after Thorn took Baan Malur and is the one listed exception until it has one.
+No two cities are clones of each other: two major cities (importance 5 in its record) never take the same source place as their base. Buildings and pieces may be carried as donors from another city's source, mixed and matched. Machine rule: test_major_cities_never_share_a_source (tools/tests/test_places_sources_match.py) fails on two importance-5 places with one base pin in the JUDGED pins and says nothing of donors.
 
 "300m across was only ever a very rough estimate"
 
@@ -2050,15 +2050,15 @@ A place record's size figures (such as '300 m across') are rough estimates and n
 
 Things taken from vanilla Skyrim use Tropical Skyrim's pieces (its version of a piece where one exists). The snowy-to-mossy look swap is owed to the research lane: where it was found is recorded nowhere in docs, skills, rulings or the git log (grep of snow, snowy, moss, mossy); the nearest records are the moss and snow materials in docs/research/new-art/ruins-and-weathering.md, which settle no swap. How it is done is not yet written down.
 
-"yes to your suggestion"
-
-Thorn's source is Baan Malur's city with Cormaris for its Imperial quarter, both from the Journey to Baan Malur mod. Black Marsh & Valenwood's Thorn is retired as its source: measured, about 55 houses, 3 opening doors, all to one ship, and no dialogue. Archon, which also pinned Baan Malur, is owed a new source (under analysis; its row is unchanged).
-
 ## 2026-12-14: the second slice of places, and how its places are delivered (chat, #125)
 
-"Next set of slice places - this is my choice for issue 125 ... Let's make that selection be our next slice of places. Don't build them yet."
+"Next set of slice places - this is my choice for issue 125 ... Let's make that selection be our next slice of places."
 
-The second slice (nw-08) is twelve places: one small Ayleid ruin (chosen by the source analysis), Calvian Waystation, Gideon, Giovesse, Gideon South Watch, Urvyn Farm, Tsonac, Thorn, Fort Thornmoth, Marshgate Watch, Ysan, Wreck of the Pale Harvest. The rootworm route runs Helstrom to Tsonac to Thorn, so Truowa, Uluo and Archon leave the slice. Nothing is built until he says.
+The second slice (nw-08) is twelve places: one small Ayleid ruin (chosen by the source analysis), Calvian Waystation, Gideon, Giovesse, Gideon South Watch, Urvyn Farm, Tsonac, Thorn, Fort Thornmoth, Marshgate Watch, Ysan, Wreck of the Pale Harvest. The rootworm route runs Helstrom to Tsonac to Thorn, so Truowa, Uluo and Archon leave the slice. It is being built (phase nw-08), custom from kits except where he allows a source place.
+
+"Once Gideon is done (and everything else from the current work pile too) pick up the Tsonac and Thorn work that codex started in the codex-city-kit-builder repo as well, get them built and furnished and dressed and populated and dialogue done etc etc and in the game too and the next main quests up to the point of arrival in thorn." (#131, 2026-12-23)
+
+Thorn and Tsonac are built custom from kits, taking up the work begun in codex-city-kit-builder: built, furnished, dressed, populated, given dialogue and put in the game, with the next main quests up to the arrival in Thorn, after Gideon and the rest of the work pile. Neither takes a source place.
 
 "One of the small Ayleid ruins ... let's deliver it well and get the skills for ayleid ruins working well before we then apply to others of that place type. / Calvian way station - same - use as test case for developing imperial ruins skills as part of the skills network."
 

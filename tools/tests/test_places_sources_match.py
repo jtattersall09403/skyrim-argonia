@@ -92,8 +92,8 @@ def test_pin_adds_a_new_places_rows_and_replaces_a_known_ones():
 
 
 # Owner, #125, 2026-12-14: no two cities are clones: two major cities never share a base source; donors may be mixed.
-# Archon is owed a new source after Thorn took Baan Malur; it leaves this list when it has one.
-OWED_NEW_SOURCE = {"archon"}
+# Thorn is built custom from kits: its JUDGED row is a placeholder, not a base.
+KIT_BUILT = {"thorn"}
 
 
 def test_major_cities_never_share_a_source():
@@ -105,6 +105,6 @@ def test_major_cities_never_share_a_source():
         major |= {r["id"] for r in json.load(open(f))["records"] if r.get("importance") == 5}
     by = defaultdict(list)
     for pid, (sid, _why) in sm.JUDGED.items():
-        if pid in major and pid not in OWED_NEW_SOURCE:
+        if pid in major and pid not in KIT_BUILT:
             by[sid].append(pid)
     assert {s: p for s, p in by.items() if len(p) > 1} == {}

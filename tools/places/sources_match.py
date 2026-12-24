@@ -125,8 +125,8 @@ JUDGED = {
     "sunken-ruin-23-m112": ("kingofthemurkmire.teethofsithislocation",
                             "Xanmeer towers whose three interiors are the east halls, the great gate and the last chamber"),
     "thorn": ("journeytobaanmalur.baanmalurlocation",
-              "Baan Malur's Dunmer and Imperial city for the walled city of Thorn, with Cormaris "
-              "(journeytobaanmalur.cormarislocation) carried for its Imperial quarter (owner, #125, 2026-12-14)"),
+              "no longer its source: Thorn is built custom from kits (owner, #131, 2026-12-23); this row only keeps "
+              "the match from choosing another base until kit-built places have their own column"),
     "toklea": ("heretherebemonsterscurseofcipactli.cluster.toil-s-end.-15.0",
                "a Kothringi river town whose one interior, the greathouse, holds the Chime-Keepers' elder (MN8)"),
     "tribal-camp-m2-m68": ("kingofthemurkmire.marker.ree-an-wo",

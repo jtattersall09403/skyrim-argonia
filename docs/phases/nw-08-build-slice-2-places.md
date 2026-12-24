@@ -119,7 +119,7 @@ For Helstrom to Thorn for quest 7:
 - Lair of the Kraken source for Marshgate Watch. Either replace with something that makes more sense or just have the agent hand design it out of a few sensible pieces and dress appropriately, it sounds very small anyway
 - Ysan source - is it from the BM&V mod? Most source places from there aren't very good. Should be a small stone and timber place. [...]
 - Pale harvest - yes sounds good
-[...] Let's make that selection be our next slice of places. Don't build them yet."
+[...] Let's make that selection be our next slice of places."
 
 The slice is these twelve places, in the order of the list above ("Order of the places"). Each is built custom from kits, except the small Ayleid ruin (Nenria) and Urvyn Farm, which may use the source place method (owner, #131, 2026-12-23: "You can use/adapt the source place method for the ayleid ruin and the farm in this slice"):
 
@@ -138,4 +138,4 @@ The slice is these twelve places, in the order of the list above ("Order of the 
 
 Truowa, Uluo and Archon leave this slice: the route runs Helstrom to Tsonac to Thorn, so they are not needed for quest 7 here. The other places of the list above stay where they are for later slices.
 
-Nothing in this slice is built until he says. The kits, the Helstrom to Tsonac rootworm route and the traders are set by their own lanes, not by this section.
+The kits, the Helstrom to Tsonac rootworm route and the traders are set by their own lanes, not by this section.
