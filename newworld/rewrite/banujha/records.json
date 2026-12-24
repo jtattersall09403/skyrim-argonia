@@ -1451,7 +1451,7 @@
      "mud floor, warm and cool",
      "finger-marked wall, fresh and worn",
      "rack of bow-staves in mud",
-     "ragged gap in a clay wall, with the river behind it"
+     "narrow ragged gap in a clay wall, too tight for a person, with the river behind it"
     ]
    },
    "demographics": {
@@ -2423,7 +2423,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Great Burn, a peat fire lit at Stormhold in 1E 2828, reached this clay. Legionaries from Soulrest were caught. Rain has since washed the ground from round the glass.",
+     "text": "The Great Burn, the peat fire of 1E 2828, reached this clay. Legionaries from Soulrest were caught in it. Rain later washed the ground from round the glass.",
      "tier": "EXTRAPOLATED"
     },
     {
