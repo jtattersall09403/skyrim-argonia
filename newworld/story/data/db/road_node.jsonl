@@ -373,3 +373,6 @@
 {"id":"n-fort-willowmoth","kind":"place","place_id":"fort-willowmoth","px":1667.6,"py":546.2,"world_x":-27115.5,"world_y":174858.2}
 {"id":"n-logging-camp-m20-m107","kind":"place","place_id":"logging-camp-m20-m107","px":860.0,"py":2344.0,"world_x":-192512.0,"world_y":-193331.2}
 {"id":"n-noota-nara","kind":"place","place_id":"noota-nara","px":2426.5,"py":938.0,"world_x":128307.2,"world_y":94617.6}
+{"id":"on-278@link-noota-nara-fort-chalkmoth","kind":"junction","px":2423.13,"py":907.18,"world_x":127617.0,"world_y":100929.5}
+{"id":"on-342@link-urvyn-farm","kind":"junction","px":1422.18,"py":631.84,"world_x":-77377.5,"world_y":157319.2}
+{"id":"on-346@link-fort-thornmoth-thorn","kind":"junction","px":2764.07,"py":578.2,"world_x":197441.5,"world_y":168304.6}

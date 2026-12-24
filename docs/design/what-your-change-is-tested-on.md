@@ -342,6 +342,11 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   then `rebuild.sh run` refuses every world patch. First, in a second: `pytest tools/tests/test_newworld_music.py -k
   master`, which fails a master (Skyrim.esm, Update.esm, a DLC) opened with no read parameters.
 
+- A settlement, a fort, a road or a travel stop, added or changed: `python -m tools.newworld.build_db`, then
+  `python -m tools.newworld.roadnet check` (two seconds). Every one with people has a road, a travel stop or a marked
+  way, and two neighbours within 300 m are joined or a row says why not; a road laid or cut also passes
+  `python -m tools.newworld.roadpieces check` over a lay in a scratch folder (world-build, changes.md, Roads).
+
 ## The world's creatures
 
 - A change to an ecology patch row, an op of `tools/newworld/ecology/` or a source the ecology reads (bindings,

@@ -1479,7 +1479,7 @@
 {"x":-29,"y":-27,"region_id":"cape-percar","land_share":0.832,"margin":0,"natural_band_id":"D2","danger_band_id":"D2","danger_why":"0 cells from the province's edge D2"}
 {"x":-29,"y":-26,"region_id":"cape-percar","land_share":1.0,"margin":0,"natural_band_id":"D2","danger_band_id":"D1","danger_why":"0 cells from the province's edge D2; a major road lowers it to D1"}
 {"x":-29,"y":-25,"region_id":"topal-bay","land_share":1.0,"margin":0,"natural_band_id":"D2","danger_band_id":"D1","danger_why":"coastal water of Topal Bay D2; a major road lowers it to D1"}
-{"x":-29,"y":-24,"region_id":"topal-bay","land_share":0.734,"margin":0,"natural_band_id":"D2","danger_band_id":"D2","danger_why":"coastal water of Topal Bay D2"}
+{"x":-29,"y":-24,"region_id":"topal-bay","land_share":0.734,"margin":0,"natural_band_id":"D2","danger_band_id":"D1","danger_why":"coastal water of Topal Bay D2; a minor road lowers it to D1"}
 {"x":-29,"y":-23,"region_id":"topal-bay","land_share":0.106,"margin":0,"natural_band_id":"D2","danger_band_id":"D2","danger_why":"coastal water of Topal Bay D2"}
 {"x":-29,"y":-22,"region_id":"topal-bay","land_share":0.0,"margin":0,"natural_band_id":"D2","danger_band_id":"D2","danger_why":"coastal water of Topal Bay D2"}
 {"x":-29,"y":-21,"region_id":"topal-bay","land_share":0.0,"margin":0,"natural_band_id":"D2","danger_band_id":"D2","danger_why":"coastal water of Topal Bay D2"}

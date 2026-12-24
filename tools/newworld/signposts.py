@@ -21,6 +21,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from tools.newworld import roadnet
+
 REPO = Path(__file__).resolve().parents[2]
 DB = REPO / "newworld/story/data/db"
 PATCHES = REPO / "newworld/sources/signpost_patches.jsonl"   # posts the junction rule does not give, one row each
@@ -75,16 +77,12 @@ def named(place: dict) -> bool:
 
 def network(db: Path = DB):
     """nodes {id: row}, adjacency {node: [(road id, other node, length m)]}, each road's polyline from its from-node."""
-    nodes = {n["id"]: n for n in jsonl("road_node", db)}
-    roads = {r["id"]: r for r in jsonl("road", db)}
+    nodes, roads, line = roadnet.load(db)      # a road cut where a link meets it part way
     adj: dict[str, list] = defaultdict(list)
     for r in roads.values():
         adj[r["from_node_id"]].append((r["id"], r["to_node_id"], float(r["length_m"])))
         adj[r["to_node_id"]].append((r["id"], r["from_node_id"], float(r["length_m"])))
-    line: dict[str, list] = defaultdict(list)
-    for v in jsonl("road_vertex", db):
-        line[v["road_id"]].append(v)
-    poly = {rid: [(v["world_x"], v["world_y"]) for v in sorted(vs, key=lambda v: v["seq"])] for rid, vs in line.items()}
+    poly = {rid: [(v["world_x"], v["world_y"]) for v in vs] for rid, vs in line.items()}
     return nodes, roads, adj, poly
 
 

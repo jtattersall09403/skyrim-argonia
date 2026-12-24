@@ -491,5 +491,177 @@
    "class": "major",
    "why": "the solid road from Umpholo runs on under the GUL-TEJ label into Gul-Tej's glyph"
   }
+ ],
+ "about_link": "Roads the map leaves out and the records tell of. Each runs from the place 'from' through 'via' (map px, set by the land: least slope, dry) to the place 'to', or to a vertex of a standing road ('to_road', at the point 'at'), which stays whole. build_db.links lays them; the base's paint holds none, so each road's ground is its pieces' (builders.jsonl class main) or its place's own (class place).",
+ "link": [
+  {
+   "id": "link-fort-thornmoth-thorn",
+   "class": "minor",
+   "from": "thorn",
+   "to_road": "346",
+   "at": [
+    2764.07,
+    578.2
+   ],
+   "via": [
+    [
+     2835.5,
+     575.63
+    ],
+    [
+     2835.5,
+     587.68
+    ],
+    [
+     2808.3,
+     586.52
+    ],
+    [
+     2788.95,
+     586.71
+    ],
+    [
+     2785.53,
+     586.64
+    ],
+    [
+     2780.74,
+     584.32
+    ],
+    [
+     2769.46,
+     581.92
+    ],
+    [
+     2765.7,
+     578.16
+    ]
+   ],
+   "why": "the toll road, the city kit's own line (ARGThoTollRoad): from the fort's court on road 346 out of the toll gate, down to Thorn's west gate and up the main street; the map draws no line between the two places' squares",
+   "cite": "place_note:fort-thornmoth (the road into Thorn runs through the middle of this fort)"
+  },
+  {
+   "id": "link-fort-shellmoth-soulrest",
+   "class": "minor",
+   "from": "fort-shellmoth",
+   "to": "soulrest",
+   "via": [
+    [
+     632.8,
+     2373.5
+    ],
+    [
+     638.3,
+     2368.6
+    ],
+    [
+     643.7,
+     2363.2
+    ],
+    [
+     649.2,
+     2357.7
+    ],
+    [
+     654.7,
+     2352.6
+    ],
+    [
+     660.1,
+     2348.1
+    ],
+    [
+     665.6,
+     2344.2
+    ],
+    [
+     671.1,
+     2340.0
+    ]
+   ],
+   "why": "the garrison and the city it guards stand 209 m apart on dry, level ground, and no road joined their two networks",
+   "cite": "story/lore/soulrest.md:43"
+  },
+  {
+   "id": "link-noota-nara-fort-chalkmoth",
+   "class": "minor",
+   "from": "noota-nara",
+   "to_road": "278",
+   "at": [
+    2423.13,
+    907.18
+   ],
+   "via": [
+    [
+     2427.0,
+     929.8
+    ],
+    [
+     2427.0,
+     924.3
+    ],
+    [
+     2426.1,
+     918.9
+    ],
+    [
+     2424.7,
+     913.4
+    ]
+   ],
+   "why": "Noota-Nara's record: the road to Fort Chalkmoth leaves by the gate behind; it climbs to the fort's own road",
+   "cite": "place_note:noota-nara"
+  },
+  {
+   "id": "link-daystone-cut-ayiin",
+   "class": "minor",
+   "from": "mine-25-m68",
+   "to": "ayiin",
+   "via": [
+    [
+     2662.9,
+     777.9
+    ],
+    [
+     2667.0,
+     783.4
+    ],
+    [
+     2670.7,
+     788.9
+    ],
+    [
+     2674.9,
+     794.3
+    ],
+    [
+     2678.5,
+     800.9
+    ],
+    [
+     2684.0,
+     805.9
+    ],
+    [
+     2690.1,
+     810.7
+    ]
+   ],
+   "why": "Daystone Cut's record: a smashed cart lies on the Ayiin road, and its crew go home to Ayiin on feast days",
+   "cite": "place_note:mine-25-m68"
+  },
+  {
+   "id": "link-urvyn-farm",
+   "class": "minor",
+   "from": "farm-m6-m64",
+   "to_road": "342",
+   "at": [
+    1422.18,
+    631.84
+   ],
+   "via": [],
+   "why": "Urvyn Farm's record: it stands on the road between Jal-Veesa and Teel-Fen, its barn door to the road, which passed 31 m west of it unjoined",
+   "cite": "place.summary:farm-m6-m64"
+  }
  ]
 }

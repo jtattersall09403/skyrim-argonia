@@ -2,7 +2,7 @@
 
     write(out, land, box, cells, objects=None)
         out/grid.json and three rasters over the whole terrain grid (row 0 north):
-          height.f32  the ground as the game has it: the world plugin's limited VHGT steps x 8 (world.Land.heights)
+          height.f32  the ground as the game has it: the world plugin's VHGT steps x 8, its ground patches laid (world.Land.finished)
           water.f32   the one water level (the build's water_level_units) over a sample whose ground is below it,
                       else NaN
           flags.u8    bit 0: on a road (newworld road_vertex polylines, samples within ROAD_HALF_UNITS; segments
@@ -60,7 +60,7 @@ def write(out: Path, land: world.Land, box, cells: set, objects: np.ndarray | No
           cleared=None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     g = land.grid
-    h = land.heights() if heights is None else heights
+    h = land.finished() if heights is None else heights
     shape = h.shape
     step = float(world.VERTEX_SPACING_UNITS)
     x0u, ytop = float(g.origin_x), float(g.origin_y)
