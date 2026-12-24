@@ -141,6 +141,8 @@ Saxhleel's head".
 - Noota Nara's look shows the gate and the burned post, and its history says who raised the great spear.
 - Fly Racks' pit has a wooden lid: Tumnatu do not cut stone. Three Caps' new wall is the growth of a fungus that is still alive.
 
+The readers passed eight places at the second reading and the rest at the third.
+
 Not taken: Daystone Cut's stone horn. The page's list of what stays was written before the ruling that made it a flooded pit, Oxayo has a stone horn,
 and a crane says what the hole was. Undercut Hill's pillars stay plain, for the reason above.
 
