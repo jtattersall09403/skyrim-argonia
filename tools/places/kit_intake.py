@@ -618,7 +618,7 @@ def room_atlas(rec: dict, placements: list[dict], mesh_dir: Path, dest: Path) ->
             blob.append(v.astype("<f4").tobytes())
             runs.append([Path(sh["tex"][0].replace("\\", "/")).stem, at, len(v)])
             at += len(v) * 32
-        pieces[m] = {"0": runs, "1": [], "hulls": solid_boxes((c := collision(raw)).tris, c.parts), "sockets": []}
+        pieces[m] = {"0": runs, "1": [], "hulls": solid_boxes((c := collision(raw, whole=True)).tris, c.parts), "sockets": []}
     layout = [[p["mesh"], *(float(v) / UNITS for v in p["position"]), -float(p["yaw"]), rec["shell"], *[float(p["scale"])] * 3]
               for p in placements if p["mesh"] in pieces]
     (dest / "atlas").mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 ---
 name: place-kit-intake
-description: Take a place built whole by the owner's city kit (jtattersall09403/codex-city-kit-builder) into our world - rebuild the kit at its commit and check its counts, take its models, bases, placements and interiors in as statics, doors, refs and rooms of ours, patch our ground under it with the kit's own terrain tool, pair its doors, and match our records to what is built. Use for the first draft of a kit-built place, the way every place is made unless the owner allows it a source, and whenever the kit's commit changes; place-system routes here in place of place-site and place-adapt, after place-source settles the choice.
+description: Take a place built whole by the owner's city kit (jtattersall09403/codex-city-kit-builder) into our world - take the made models its session pushed, checked by hash against its commit, then its models, bases, placements and interiors in as statics, doors, refs and rooms of ours, patch our ground under it with the kit's own terrain tool, pair its doors, and match our records to what is built. Use for the first draft of a kit-built place, the way every place is made unless the owner allows it a source, and whenever the kit's commit changes; place-system routes here in place of place-site and place-adapt, after place-source settles the choice.
 ---
 
 # Taking in a kit-built place
@@ -53,10 +53,18 @@ site's middle and its turn, and writes `draft/refs.jsonl` in the staged pose (Ca
    the programme's `rooms`, its built beds from `built_first beds`.
 7. Commit the place's files before the map, the seams check or the build's checks: each reads the place from the commit.
 
-## 1. Rebuild the kit
+## 1. Take the kit's made models
 
-A city built on the light kit is remade by the commands in its own `cities/<city>/draft/handover.md`, and hands over
-what `docs/light-kit.md` in the kit repository (section 4) lists: models and bases, placements, doors by slot, rooms,
+**Nothing of a kit is built, drawn or tested here.** Its session does that and pushes what it made. In a kit checkout of
+your own, level with the kit's main: `python tools/export.py take <city> <commit of the hand-over>` fills
+`cities/<city>/draft/Data` from the branch `export/<city>` and stops when the export was made at another commit or a file
+is not the one its manifest lists; compare its count of models with the hand-over's. A batch of rooms is
+`take <city>-rooms <commit> <folder>`. When the branch is missing or stale, one line on the pull request asks its session
+for `tools/export.py push`. A build here (the commands in the city's own `draft/handover.md`, one to four minutes) is only
+for a piece that is made over a mesh of the game or of a mod, which no session has, or when the session is gone; it runs
+through the admission with one worker.
+
+A city built on the light kit hands over what `docs/light-kit.md` in the kit repository (section 4) lists: models and bases, placements, doors by slot, rooms,
 fires, plants, lights, ground, far models, reserved spots, spaces, expected counts and its cost against the budget. Read the handover
 against that list first; a thing that is missing goes back to the kit agents, never made up here.
 
@@ -67,10 +75,10 @@ reader subagent of its own with the message `python tools/handover.py reader <ci
 It waits for no verdict of ours, and we ask for none. `kit_intake data` runs `handover.py check` and refuses an outside
 while a big piece stands in no picture, a picture is unread or broken, or a finding is neither cured nor answered; rooms are
 taken before their reading (section 4, "Rooms before their reading"). A fault the intake
-itself finds goes on the pull request with its cure and the next item, so that nobody is left idle. Where only the
-pictures or the reading are missing, take them yourself in your own kit checkout, the same way, and commit `seen.json` there.
+itself finds goes on the pull request with its cure and the next item, so that nobody is left idle. A session that has ended with only pictures or readings missing is
+succeeded in the cloud; the drawing never moves to this machine.
 
-The remake takes one to four minutes. `statics` and `refs` below read a light kit's one `refs.jsonl` as they read the first kit's
+`statics` and `refs` below read a light kit's one `refs.jsonl` as they read the first kit's
 `refs/cy*.jsonl`.
 
 A light kit is taken in from worktrees of your own, one for the outside and one for the rooms, each inside a folder of
@@ -85,7 +93,7 @@ Where one kit draft holds two of our places (Thorn and Fort Thornmoth), or its r
 it first: `python -m tools.places.kit_stage <draft> <Data> <Interiors> <out> --place <City> --part <Name> x0 y0 x1 y1
 --own <Name> <section words>` writes one `ProjectDraft` whose sections begin with the place's name, the Hist as a piece,
 and each room beside it; every step below reads that folder with `--sections <Name>/`. A kit that paints its interior
-sheets itself paints them before the rooms' export (its `palette.py`). When the kit moves to a new commit, export only the models its change names and run the stage again.
+sheets itself paints them before the rooms' export (its `palette.py`). When the kit moves to a new commit, take its export again and run the stage again.
 
 A city's occlusion planes (`occlusion.json`, or a light kit's `occluders.json`) go in once its pieces and ground stand:
 `python -m tools.places.kit_intake planes <ProjectDraft> <place>` lays each one that is wholly inside closed solids here
@@ -98,8 +106,9 @@ comes at the master's own detail, four to seven times the triangles. `data` and 
 6,000 triangles, and a list of them is a hand-over made the wrong way: it goes back before anything is placed. The light
 kit (Tsonac, Thorn) has the one setting.
 
-The whole rebuild below is the first kit's (`kits/blackwood`: Gideon and its forts), for a place's first intake. After a change to a kit, remake only the models and rooms it
-touches and rerun only the steps of sections 2 to 7 that read them; a kit change never waits on a long run.
+The whole rebuild below is the first kit's alone (`kits/blackwood`: Gideon and its forts), for a place's first intake: it
+reads held things of the game's. After a change to a kit, take only the models and rooms it touches and rerun only the
+steps of sections 2 to 7 that read them; a kit change never waits on a long run.
 
 1. Clone the kit's branch beside the main checkout (`/home/ubuntu/codex-city-kit-builder`, never inside the repo)
    and read its `docs/handover.md` (the commit, the commands, the expected counts), `docs/argonia.md`,

@@ -13,7 +13,7 @@ def slab(n, tilt):
 
 def test_a_tilted_slab_keeps_its_top():
     p = slab(30, 0.36)
-    t = nif._hull_tris(p)
+    t = nif._hull_tris(p, whole=True)
     assert nif.shut(t)
     n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]) / 2
     top = n[n[:, 2] > 0.9 * np.linalg.norm(n, axis=1)]
@@ -23,7 +23,7 @@ def test_a_tilted_slab_keeps_its_top():
 
 def test_a_solid_that_closed_is_read_as_before(monkeypatch):
     monkeypatch.setattr(nif, "_closed_hull", lambda *a: 1 / 0)
-    assert nif.shut(nif._hull_tris(np.array([(x, y, z) for x in (0, 2.0) for y in (0, 1.0) for z in (0, 0.5)])))
+    assert nif.shut(nif._hull_tris(np.array([(x, y, z) for x in (0, 2.0) for y in (0, 1.0) for z in (0, 0.5)]), whole=True))
 
 
 def test_what_the_reader_before_kept_is_taken_over_but_for_an_open_solid(tmp_path, monkeypatch):
@@ -35,4 +35,15 @@ def test_what_the_reader_before_kept_is_taken_over_but_for_an_open_solid(tmp_pat
             meshes.store_collision(name, nif.Collision(tris, np.ones(len(tris), np.uint8), {}))
     assert len(meshes.cached_collision(b"no hull").tris) == 4
     assert len(meshes.cached_collision(b"bhkConvexVerticesShape shut").tris) == 12
-    assert meshes.cached_collision(b"bhkConvexVerticesShape open") is None
+    assert len(meshes.cached_collision(b"bhkConvexVerticesShape open").tris) == len(box) - 1    # a carried model: as before
+    assert len(meshes.cached_collision(b"bhkConvexVerticesShape shut", whole=True).tris) == 12
+    assert meshes.cached_collision(b"bhkConvexVerticesShape open", whole=True) is None
+
+
+def test_only_our_kits_models_are_read_whole():
+    """Every world cell under a cypress was made with the cypress as the reader first saw it (24 December 2026)."""
+    assert meshes.own_kit("Argonia\\Gideon\\anything.nif") and meshes.own_kit("argonia/thorn/a.nif")
+    for m in ("landscape\\trees\\cypress2.nif", "argonia\\trees\\cypress2.nif", "Argonia\\Road28\\bed.nif", "Argonia\\an-wamasu\\x.nif"):
+        assert not meshes.own_kit(m)
+    p = slab(30, 0.36)
+    assert not nif.shut(nif._hull_tris(p))

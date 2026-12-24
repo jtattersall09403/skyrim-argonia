@@ -119,9 +119,10 @@ def _affine(r: np.ndarray, t, s: float = 1.0) -> np.ndarray:
     return m
 
 
-def _hull_tris(pts: np.ndarray) -> np.ndarray:
+def _hull_tris(pts: np.ndarray, whole: bool = False) -> np.ndarray:
     """The triangles of the convex hull of a small point set (a convex-vertices shape): every face plane through
-    three points with all points on one side, fanned in angular order. O(n^4) worst case; shapes have tens of points."""
+    three points with all points on one side, fanned in angular order. O(n^4) worst case; shapes have tens of points.
+    `whole`: a face lost because it is flat only to within the rounding of its corners is given back (_closed_hull)."""
     pts = np.unique(np.round(pts, 4), axis=0)
     n = len(pts)
     if n < 4:
@@ -155,7 +156,7 @@ def _hull_tris(pts: np.ndarray) -> np.ndarray:
                 for m in range(1, len(ring) - 1):
                     out.append([ring[0], ring[m], ring[m + 1]])
     out = np.array(out) if out else np.zeros((0, 3, 3))
-    return out if shut(out) else _closed_hull(pts, out)
+    return _closed_hull(pts, out) if whole and not shut(out) else out
 
 
 def shut(tris: np.ndarray) -> bool:
@@ -225,8 +226,8 @@ def _capsule_tris(a: np.ndarray, b: np.ndarray, r: float, sides: int = 8) -> np.
 
 
 class _Reader:
-    def __init__(self, nif: Nif):
-        self.n = nif
+    def __init__(self, nif: Nif, whole: bool = False):
+        self.n, self.whole = nif, whole
         self.tris: list[np.ndarray] = []
         self.layers: list[int] = []
         self.skipped: dict[str, int] = {}
@@ -331,7 +332,7 @@ class _Reader:
             o += 4 + 4 + 24
             nv = n.u32(o)
             v = np.array(n.f(o + 4, 4 * nv) if nv > 1 else [n.f(o + 4, 4)]).reshape(-1, 4)[:, :3]
-            self.emit(_hull_tris(v), m, layer)
+            self.emit(_hull_tris(v, self.whole), m, layer)
         elif t == "bhkBoxShape":
             d = np.array(n.f(o + 4 + 4 + 8, 3))
             self.emit(_box_tris(-d, d), m, layer)
@@ -422,9 +423,11 @@ class _Reader:
             self.emit(v[tri], m, layer)
 
 
-def collision(data: bytes) -> Collision:
+def collision(data: bytes, whole: bool = False) -> Collision:
+    """`whole`: every convex solid with all its faces, for a model of our own kits (meshes.own_kit); a carried model is
+    read without, as the world's walking mesh was made, or the mesh of every place would meet the world's nowhere."""
     nif = Nif(data)
-    r = _Reader(nif)
+    r = _Reader(nif, whole)
     roots = [i for i, t in enumerate(nif.types) if r._is_av(i)]
     seen: set = set()
     for i in roots[:1] + roots[1:]:  # the root first; any other unparented tree after

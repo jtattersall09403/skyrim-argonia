@@ -335,6 +335,11 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   at nine), and a walk row whose stand asks a kind of speaker a topic none of that kind is given. The lane check runs
   it when a place's walk rows change too.
 
+- A change to code that reads a mesh's collision or makes the walking mesh (`tools/navmesh/`) leaves the world's own
+  cells as they stand, or every place's update stops with "unlike the world's" at its rings:
+  `~/.argonia/bin/heavy ~/.argonia/venv/bin/python -m tools.navmesh against` makes a hundred cells and sets them beside the
+  world's, about three minutes. What only our kits need is read for our kits alone (`meshes.own_kit`).
+
 ## A script
 
 - A changed script lands compiled: `make land` refuses a change to `papyrus/*.psc` until
@@ -487,3 +492,4 @@ A changed skill or agent definition (`.claude/skills/`, `.claude/agents/`) runs 
 | 2026-12-14 | **outpost-m13-m65 draft check** (15g displays): farm clothes on Okeeh's stand off his list, red since the stand rule landed on 2026-12-11 without a sweep, found when the place was next touched | A place check's rule | yes, now: a change to tools/places/displays.py or a stock place source runs `python3 -m tools.places.displays` over every drafted place in `make land` |
 | 2026-12-16 | **the loading screens showed no fact** (walk 128; owner #128, 2026-12-18): the recipe placed the field from its fader's placement, and `LoadingMenu.InitExtensions` then pinned the fader to the bottom right (`Lock("BR")`), which put the fact below the screen | The main menu and the loading screens | yes, now: `python -m tools.newart.menus shapes` draws it as the class runs it, and `menus check` fails while the fader is still pinned |
 | 2026-12-19 | **the menus left bars on his near-square screen and the list was in Futura** (owner #131): the off-game render gave the movie a `Stage.visibleRect` of the whole screen and the list the menu face under every name; in the game visibleRect is the 16:9 band and the list asks for `$EverywhereFont` | The main menu and the loading screens | yes, now: `menus shapes` gives visibleRect and SKSE as the game does, his 2352 x 2172 among the shapes; `menus check` fails while the entries do not ask for `$StartMenuFont`; `loading_check` fails on a screen not ours with more than the never-true condition |
+| 2026-12-24 | Helstrom's and three outposts' plans: the walking mesh unlike the world's six rings out | A change to the tools that make places | yes, now `python -m tools.navmesh against`, three minutes: the collision reader gave 17 carried trees faces the world's cells were made without |

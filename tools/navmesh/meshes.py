@@ -125,16 +125,17 @@ class Resolver:
         b = self.read(modl)
         if b is None:
             return None
-        got = cached_collision(b)
+        whole = own_kit(modl)
+        got = cached_collision(b, whole)
         if got is not None:
             return got
         try:
-            c = nif.collision(b)
+            c = nif.collision(b, whole)
         except (ValueError, IndexError, KeyError) as e:  # a layout we do not read: counted by the caller
             return nif.Collision(None, None, {f"error:{type(e).__name__}": 1})
         keep = [i for i, layer in enumerate(c.layers) if layer in nif.SOLID_LAYERS]
         out = nif.Collision(c.tris[keep] if len(c.tris) else c.tris, c.layers[keep], c.skipped)
-        store_collision(b, out)
+        store_collision(b, out, whole)
         return out
 
 
@@ -150,21 +151,39 @@ def _reader_key() -> str:
     return h.hexdigest()[:12]
 
 
-def _collision_path(b: bytes) -> Path:
+KIT_MODELS = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own" / "kit_statics"
+
+
+@lru_cache(maxsize=1)
+def _kit_folders() -> frozenset:
+    """The model folders of our own kits (argonia/gideon, ...), from the models their intakes wrote down."""
+    import re
+    return frozenset("/".join(m.lower().replace("\\", "/").split("/")[:2]) for f in KIT_MODELS.glob("*.json")
+                     for m in re.findall(r'"([^"]+\.nif)"', f.read_text().replace("\\\\", "/"), re.I))
+
+
+def own_kit(modl: str) -> bool:
+    """Whether a model is one of our kits'. Its convex solids are read whole (nif.collision); every carried model, the
+    world's plants among them, is read as the world's walking mesh was made."""
+    k = modl.replace("\\", "/").lower().lstrip("/").removeprefix("meshes/").split("/")
+    return len(k) > 2 and "/".join(k[:2]) in _kit_folders()
+
+
+def _collision_path(b: bytes, whole: bool = False) -> Path:
     import hashlib
     k = hashlib.sha256(b).hexdigest()
-    return COLLISION_CACHE / _reader_key() / k[:2] / f"{k}.npz"
+    return COLLISION_CACHE / (_reader_key() + ("-whole" if whole else "")) / k[:2] / f"{k}.npz"
 
 
 BEFORE_SHUT = "ff5b7c0cebff"     # the reader that left a convex solid open where a face of it was not quite flat
 
 
-def cached_collision(b: bytes) -> nif.Collision | None:
+def cached_collision(b: bytes, whole: bool = False) -> nif.Collision | None:
     """The solid collision read from these bytes before, by this code; None when not kept (or unreadable). What the
-    reader before this one kept is the same, and is taken over, for a mesh with no convex solid or whose solids closed."""
+    reader before kept is the same, and is taken over, but for a kit's model with a convex solid it left open."""
     import json
     import numpy as np
-    p = _collision_path(b)
+    p = _collision_path(b, whole)
     was = COLLISION_CACHE / BEFORE_SHUT / p.parent.name / p.name
     for f in (p, was):
         if not f.exists():
@@ -176,13 +195,13 @@ def cached_collision(b: bytes) -> nif.Collision | None:
             continue
         if f is p:
             return c
-        if b"bhkConvexVerticesShape" not in b or nif.shut(c.tris):
-            store_collision(b, c)
+        if not whole or b"bhkConvexVerticesShape" not in b or nif.shut(c.tris):
+            store_collision(b, c, whole)
             return c
     return None
 
 
-def store_collision(b: bytes, c: nif.Collision) -> None:
+def store_collision(b: bytes, c: nif.Collision, whole: bool = False) -> None:
     import json
     import numpy as np
     if not (isinstance(c.tris, np.ndarray) and isinstance(c.layers, np.ndarray)

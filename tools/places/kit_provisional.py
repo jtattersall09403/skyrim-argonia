@@ -49,7 +49,7 @@ def solids(placed: list[dict], meshes: Path, kept: dict):
         if p["type"] == "DOOR" or not f.exists():
             continue
         if p["mesh"] not in kept:
-            kept[p["mesh"]] = collision(f.read_bytes()).tris
+            kept[p["mesh"]] = collision(f.read_bytes(), whole=True).tris
         s, c = math.sin(float(p["yaw"])), math.cos(float(p["yaw"]))
         out.append(kept[p["mesh"]] * float(p["scale"]) @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]) + np.asarray(p["position"], "f8"))
     return np.concatenate(out)

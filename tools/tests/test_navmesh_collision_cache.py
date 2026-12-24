@@ -22,7 +22,7 @@ def test_a_mesh_is_parsed_once_across_runs(tmp_path, monkeypatch):
     monkeypatch.setattr(meshes, "COLLISION_CACHE", tmp_path / "coll")
     reads = []
     whole = nif.Collision(TRIS, np.array([1, 15, 1, 2, 30, 4], np.uint8), {})
-    monkeypatch.setattr(nif, "collision", lambda b: reads.append(b) or whole)
+    monkeypatch.setattr(nif, "collision", lambda b, _=False: reads.append(b) or whole)
     monkeypatch.setattr(meshes.Resolver, "read", lambda self, m: b"mesh three")
     r = meshes.Resolver.__new__(meshes.Resolver)
     first = meshes.Resolver.collision.__wrapped__(r, "x.nif")     # past the run's own lru_cache: a new run
@@ -35,7 +35,7 @@ def test_a_mesh_is_parsed_once_across_runs(tmp_path, monkeypatch):
 def test_a_run_holds_no_meshs_bytes_and_lets_its_collision_go(tmp_path, monkeypatch):
     """2026-12-23: every mesh a build read stayed in memory whole, through the steps that never ask for it."""
     monkeypatch.setattr(meshes, "COLLISION_CACHE", tmp_path / "coll")
-    monkeypatch.setattr(nif, "collision", lambda b: nif.Collision(TRIS, np.ones(6, np.uint8), {}))
+    monkeypatch.setattr(nif, "collision", lambda b, whole=False: nif.Collision(TRIS, np.ones(6, np.uint8), {}))
     r = meshes.Resolver.__new__(meshes.Resolver)
     r._loose, r.archives = {}, []
     for k in range(9):

@@ -117,7 +117,7 @@ def dds_head(b: bytes | None) -> tuple[int, int, str] | None:
     return w, h, fmt or "uncompressed"
 
 
-def _hull(pts: np.ndarray) -> np.ndarray:
+def _hull(pts: np.ndarray, whole: bool = False) -> np.ndarray:
     try:
         return pts[ConvexHull(pts).simplices]
     except (QhullError, ValueError):

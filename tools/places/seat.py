@@ -247,11 +247,12 @@ def top_at(tris, px: float = 0.0, py: float = 0.0) -> float | None:
 def _collision_tris(model: str):
     """The model's solid collision triangles (what the navmesh generator and the game walk on), or None."""
     from tools.navmesh import nif
+    from tools.navmesh.meshes import own_kit
     from tools.places import assets
     raw = assets.resolver().read(assets.norm(model, "meshes"))
     if raw is None:
         return None
-    c = nif.collision(raw)
+    c = nif.collision(raw, whole=own_kit(model))
     keep = [i for i, layer in enumerate(c.layers) if layer in nif.SOLID_LAYERS]
     return c.tris[keep] if len(keep) else None
 

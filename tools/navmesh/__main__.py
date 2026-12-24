@@ -16,6 +16,11 @@
     python -m tools.navmesh check [--out DIR]     the checks again over a built DIR
     python -m tools.navmesh current [--plugin DIR] [--out DIR]
         exit 0 when DIR/build.json's key is the key of today's inputs (build_key): the navmesh need not be rebuilt
+    python -m tools.navmesh against [--cells x0,y0,x1,y1]
+        the test of a change to code that reads or makes the mesh (nif.py, meshes.py, placed.py, solid.py, stitch.py):
+        a block of a hundred cells made by today's code, each cell three or more in from its edge set beside the world's own.
+        Every place's mesh is joined to the world's, so a change that moves the world's cells stops every place in an
+        update. Exit 1 when one differs. About three minutes, through the admission.
 
 Default DIR: out/newworld/plugin/navmesh, which `tools/newworld/world/world.sh` hands to the ESM write
 (tools/ArgoniaPlugin NewWorldNavmesh.cs). Interrupt-proof: both per-cell caches are keyed on each cell's own inputs,
@@ -314,6 +319,37 @@ def count(plugin: Path, out: Path) -> dict:
             "recast, stitched and checked only where their own inputs moved)", "rows": got["stale_rows"]}
 
 
+AGAINST = (-44, 26, -35, 35)      # wood, marsh and road with no place of ours: 1,549 solid things in a hundred cells
+
+
+def against(box=AGAINST) -> dict:
+    """Today's code against the world's standing mesh over `box`: the cells three or more in from its edge that differ (nearer, the
+    cut itself shows)."""
+    import gzip
+    import tempfile
+    from tools.navmesh import meshes, stitch
+    was = stitch.STACKED, meshes.PROFILE
+    stitch.STACKED, meshes.PROFILE = True, "NewWorld"
+
+    def rows(d: Path) -> dict:
+        got = {}
+        for p in sorted((d / "navm").glob("cy*.jsonl.gz")):
+            if box[1] <= int(p.name[2:6]) <= box[3]:
+                with gzip.open(p, "rt") as f:
+                    got.update({(e["x"], e["y"]): e["navm"] for e in map(json.loads, f)})
+        return got
+    try:
+        with tempfile.TemporaryDirectory(prefix="nav-against-", dir=world.PLUGIN.parent) as t:
+            build(Path(t), box, world.PLUGIN, run_check=False, objects=[], polylines=world.road_polylines(),
+                  land=world.Land.load(world.PLUGIN), refs=REFS)
+            now = rows(Path(t))
+    finally:
+        stitch.STACKED, meshes.PROFILE = was
+    then = rows(OUT)
+    inner = [(x, y) for x in range(box[0] + 3, box[2] - 2) for y in range(box[1] + 3, box[3] - 2)]
+    return {"cells": len(inner), "differ": [c for c in inner if now.get(c) != then.get(c)]}
+
+
 def game_data() -> Path:
     root = os.environ.get("ARGONIA_GAME_ROOT")
     return Path(root) / "Data" if root else Path.home() / "games" / "skyrimse" / "Data"
@@ -342,7 +378,13 @@ def main(argv=None) -> int:
     k = sub.add_parser("current", help="exit 0 when the standing navmesh was built from today's inputs; writes nothing")
     k.add_argument("--plugin", default=str(world.PLUGIN))
     k.add_argument("--out")
+    ag = sub.add_parser("against", help="today's code against the world's own cells, over one block")
+    ag.add_argument("--cells", default=",".join(map(str, AGAINST)))
     a = ap.parse_args(argv)
+    if a.cmd == "against":
+        got = against(tuple(int(v) for v in a.cells.split(",")))
+        print(f"navmesh: {len(got['differ'])} of {got['cells']} cells unlike the world's: {got['differ'][:12]}")
+        return int(bool(got["differ"]))
     if a.cmd == "current":
         try:
             stored, now = current(Path(a.plugin), Path(a.out or Path(a.plugin) / "navmesh"))

@@ -301,9 +301,11 @@ strip, the pieces there), any view with `--mesh`, `look <place> playwalk`. `unit
 end that does not meet. Their distances are game units, written with their metres
 ([place-system](../place-system/SKILL.md), The working method).
 
-A walked piece that shows no mesh on it is read first at its collision: a solid gives the mesh every face it has, a
-tilted one too (`tools/navmesh/nif.py`), so a bare slab, leaf or ramp has no collision, or one of another shape than
-people see. A kit's piece is then cured at its intake (`place-kit-intake`, step 3 of the models), never by a zone over it.
+A walked piece that shows no mesh on it is read first at its collision. A solid of one of our kits gives the mesh every
+face it has, a tilted one too (`tools/navmesh/meshes.py`, `own_kit`), so a bare slab, leaf or ramp of a kit has no
+collision, or one of another shape than people see: it is cured at its intake (`place-kit-intake`, step 3 of the models),
+never by a zone over it. A carried model is read as the world's own mesh was made, and may lack a tilted face: a walking
+zone gives it one.
 
 ## A failed check
 

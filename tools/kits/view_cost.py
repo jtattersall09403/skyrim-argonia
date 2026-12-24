@@ -25,6 +25,7 @@ BUDGET = {"draws": 1520, "triangles": 1_500_000, "textures": 330, "lamps": 35, "
 BARE, PER_DRAW = 24.4, .00315        # ms a frame, fitted to seventeen stands in Helstrom, Jal-Veesa and Gideon: within 2.5 on average, 4.4 at worst
 SKYRIM = "Skyrim's five walled cities: 2,099 to 2,890 draws, 0.54 to 0.92 M triangles, 280 to 364 textures, 20 to 34 lamps, no shadow lamp"
 CELL, EYE, FAR = 4096.0, 120.0, 10240.0
+PICTURE = 1.885         # the picture's own area one unit from the eye, 85 by 54 degrees
 
 
 def in_view(e: np.ndarray, way: float, C: np.ndarray, R: np.ndarray) -> np.ndarray:
@@ -45,7 +46,21 @@ def shape_of(data: bytes) -> dict | None:
         return None
     P = np.vstack([s["P"] @ (m := np.asarray(s["m"], float).reshape(3, 4))[:, :3].T + m[:, 3] for s in drawn])
     mats = [(tuple((t or "").lower() for t in (s.get("tex") or [])), json.dumps(s.get("shader"), sort_keys=True, default=str), str(s.get("alpha"))) for s in drawn]
-    return dict(tris=sum(s["tris"] for s in drawn), mats=mats, lo=P.min(0), hi=P.max(0))
+    return dict(tris=sum(s["tris"] for s in drawn), mats=mats, lo=P.min(0), hi=P.max(0), cards=sum(card_area(s) for s in drawn))
+
+
+def card_area(s: dict) -> float:
+    """The area of a shape whose material is see-through or cut out: the card shades every layer of it, one behind the other."""
+    if not (s.get("alpha") or {}).get("flags", 0) & 513:
+        return 0.
+    P, i = s["P"] @ np.asarray(s["m"], float).reshape(3, 4)[:, :3].T, np.asarray(s["I"])
+    return float(np.linalg.norm(np.cross(P[i[:, 1]] - P[i[:, 0]], P[i[:, 2]] - P[i[:, 0]]), axis=1).sum() / 2)
+
+
+def layers(got, k: np.ndarray, e: np.ndarray) -> float:
+    """How many times over leaves, cloth and other cut-out cards cover the whole picture from e, half of each turned away."""
+    pick = [got[i] for i in np.flatnonzero(k) if got[i][6]]
+    return sum(t[6] / 2 / max(float(np.linalg.norm(t[2] - e)), t[3], 60.) ** 2 for t in pick) / PICTURE
 
 
 class Meshes:
@@ -77,7 +92,7 @@ def turned(row: dict, m: dict) -> tuple[np.ndarray, float]:
 
 
 def things(places: list[str], root: Path = ROOT, join: bool = True):
-    """(what is drawn, lamps, eyes, rows whose model is not known). A thing: (kind, name, middle, radius, triangles, materials)"""
+    """(what is drawn, lamps, eyes, rows whose model is not known). A thing: (kind, name, middle, radius, triangles, materials, area of its cut-out cards)"""
     from tools.places import joined
     from tools.places.kit_blocks import DERIVED
     out, lamps, eyes, lost = [], [], [], Counter()
@@ -91,7 +106,7 @@ def things(places: list[str], root: Path = ROOT, join: bool = True):
                 if f.is_file():
                     m = shape_of(f.read_bytes())
                     done |= set(b["members"])
-                    out.append(("street blocks", "street blocks", np.array(b["pos"]) + (m["lo"] + m["hi"]) / 2, float(np.linalg.norm(m["hi"] - m["lo"]) / 2), m["tris"], m["mats"]))
+                    out.append(("street blocks", "street blocks", np.array(b["pos"]) + (m["lo"] + m["hi"]) / 2, float(np.linalg.norm(m["hi"] - m["lo"]) / 2), m["tris"], m["mats"], m["cards"]))
         lamps += [r for r in rows if r.get("kind") == "light"]
         eyes += [r["pos"] for r in rows if r.get("kind") == "door"]
         rows = [r | {"space": "exterior"} for r in rows if r.get("kind") not in ("light", "marker") and r["id"] not in done]
@@ -101,14 +116,14 @@ def things(places: list[str], root: Path = ROOT, join: bool = True):
                 got = [(r, M.cost(r["base"])) for r in sq]
                 at = np.array([(*turned(r, m)[0], turned(r, m)[1]) for r, m in got])
                 lo, hi = (at[:, :3] - at[:, 3:]).min(0), (at[:, :3] + at[:, 3:]).max(0)
-                out.append(("joined dressing", "joined dressing", (lo + hi) / 2, float(np.linalg.norm(hi - lo) / 2), sum(m["tris"] for _, m in got), sorted({x for _, m in got for x in m["mats"]})))
+                out.append(("joined dressing", "joined dressing", (lo + hi) / 2, float(np.linalg.norm(hi - lo) / 2), sum(m["tris"] for _, m in got), sorted({x for _, m in got for x in m["mats"]}), sum(m["cards"] * (r.get("scale") or 1) ** 2 for r, m in got)))
                 done |= {r["id"] for r in sq}
         for r in rows:
             if r["id"] in done:
                 continue
             m = M.cost(r["base"])
             if m:
-                out.append(("kit pieces" if r.get("kit") else "loose dressing", Path((M.name(r["base"]) or "").replace("\\", "/")).stem, *turned(r, m), m["tris"], m["mats"]))
+                out.append(("kit pieces" if r.get("kit") else "loose dressing", Path((M.name(r["base"]) or "").replace("\\", "/")).stem, *turned(r, m), m["tris"], m["mats"], m["cards"] * (r.get("scale") or 1) ** 2))
             else:
                 lost[M.name(r["base"]) or r["base"]] += 1
     return out, lamps, eyes, lost
@@ -158,7 +173,7 @@ def measure(got, lamps, eyes) -> dict:
     q, ql = np.floor(C[:, :2] / CELL), np.floor(L[:, :2] / CELL)
     c = max({tuple(x) for x in q}, key=lambda c: T[(np.abs(q - c) <= 2).all(1)].sum())
     here, hl = (np.abs(q - c) <= 2).all(1), (np.abs(ql - c) <= 2).all(1)
-    return dict(view=count(got, k, int(lit.sum()), int((lit & dark).sum())), stand=[*(int(v) for v in e - [0, 0, EYE]), h],
+    return dict(view=count(got, k, int(lit.sum()), int((lit & dark).sum())), layers=layers(got, k, e), stand=[*(int(v) for v in e - [0, 0, EYE]), h],
                 squares=count(got, here, int(hl.sum()), int((hl & dark).sum())), kinds=kinds, most=by.most_common(12),
                 shadow=[r["id"] for r, s in zip(lamps, dark) if s])
 
@@ -177,6 +192,7 @@ def main(argv=None) -> int:
     m = measure(got, lamps, eyes)
     said = lambda n: ", ".join(f"{v:,} {k}" for k, v in n.items())
     print(f"{a.places}: heaviest view {said(m['view'])}\n  stand {m['stand']}\n  heaviest squares {said(m['squares'])}")
+    print(f"  leaves and other cut-out cards cover the picture {m['layers']:.1f} times over")
     print(f"  about {frame(m['view']):.0f} ms a frame by day; the bar is 24 to 26 over a walk and under 33 in any one view")
     print("  draws by kind: " + ", ".join(f"{k} {v:,}" for k, v in m["kinds"].most_common()))
     print("  most draws: " + ", ".join(f"{k} {v}" for k, v in m["most"]))
