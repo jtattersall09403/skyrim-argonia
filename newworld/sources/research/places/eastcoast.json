@@ -1139,14 +1139,14 @@
    "siting": "seabed",
    "danger_band_id": "D2",
    "importance": 4,
-   "summary": "One great mast leans out of the sea off the island, with a yard still crossed on it and a rag of sail. The ship lies on her side just beneath. She sank with her hold full of saltrice, and the wet rice swelled until it burst her seams. Then it sprouted, and the crew, who had nowhere to go, began to tend it.",
+   "summary": "Three masts lean out of the sea off the island, with their rigging still on them. The ship lies on her side beneath. She sank with her hold full of saltrice, and the wet rice swelled until it burst her seams. Then it sprouted, and the crew, who had nowhere to go, began to tend it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The dead crew of a grain ship are growing her cargo, in rows, in the dark of the hold. Medium, a fat freighter heeled over in the shallows with one mast slanting far out of the sea.",
+     "text": "The dead crew of a grain ship are growing her cargo, in rows, in the dark of the hold. Medium, a fat freighter laid over on the sea bed with her three masts slanting out of the sea.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1192,7 +1192,7 @@
     },
     {
      "aspect": "present",
-     "text": "A diver from Ysan opened the hull door, heard feet and shut it again. The boatmen have put together a reward for whoever quiets the hold. Divers from Ysan leave a knotted cord on the mast for the crew before they go down, one knot for each man.",
+     "text": "A diver from Ysan opened the hull door, heard feet and shut it again. The boatmen have put together a reward for whoever quiets the hold. Divers from Ysan knot a cord on the island's shore for the crew before they go down, one knot for each man.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1327,7 +1327,7 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "skeletons of the drowned sailors, in the rags of Company coats, among the rows",
+     "detail": "skeletons of the drowned sailors, among the rows and on the deck above them",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -1339,7 +1339,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the Drowned Captain, a skeleton with his key round his neck, at the end of the hold",
+     "detail": "the Drowned Captain, a skeleton with the key to his strongbox, in his cabin at the end of the ship",
      "count": 1,
      "reward": "boss-chest"
     },

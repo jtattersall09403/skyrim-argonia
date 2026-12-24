@@ -6,6 +6,14 @@ import numpy as np
 
 REACH = 0.45         # a thing is on a wall when a real part of it is within this of the wall's face
 CELL = 0.1
+GRAIN = 0.02         # m: points nearer than this say the same of how full a room is
+
+
+def thin(pts: np.ndarray) -> np.ndarray:
+    """One point of each grain: a room of seven hundred things is a hundred million points as they are read for the proof."""
+    g = np.floor((pts - pts.min(0)) / GRAIN).astype(np.int64) if len(pts) else np.zeros((0, 3), np.int64)
+    n = g.max(0) + 1 if len(g) else (1, 1, 1)
+    return pts[np.unique(g[:, 0] + n[0] * (g[:, 1] + n[1] * g[:, 2]), return_index=True)[1]]
 
 
 def read(space, placed: dict, rows: list) -> dict:
@@ -16,7 +24,7 @@ def read(space, placed: dict, rows: list) -> dict:
     for s in space.survey.surfaces:
         if s.kind != "floor" or s.area < 3:
             continue
-        here = [p.points() for p in solid if s.z - 0.2 < p.box()[0][2] < s.z + 2.2]
+        here = [thin(p.points()) for p in solid if s.z - 0.2 < p.box()[0][2] < s.z + 2.2]
         pts = np.concatenate(here) if here else np.zeros((0, 3))
         low = pts[pts[:, 2] < s.z + 1.0]
         cells = {tuple(c) for c in np.floor(space.survey.centre(s.ij) / CELL).astype(int)}

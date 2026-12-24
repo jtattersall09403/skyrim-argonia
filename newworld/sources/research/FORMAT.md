@@ -19,31 +19,53 @@ names. Rebuild after writing: `/home/ubuntu/.argonia/venv/bin/python -m tools.ne
   (reasoned from canon, the region, comparable places and the 4E 201 state), `AGENT_INVENTED` (made up to fill a gap,
   consistent with all of the above). Where canon is silent, extrapolate: what would this place logically be in 4E
   201, given its kind, its culture, its region, its neighbours on the map and what similar places are like.
-- Cite: every note lists its sources (`kind` one of `uesp`, `dossier`, `extrapolation`, `map`, `reasoning`).
-  `reasoning` names the facts it reasons from in `title`.
+- Cite: a place's sources are its `lore`, each with what rests on it; a region's note lists its own (`kind` one of `uesp`,
+  `dossier`, `extrapolation`, `map`, `reasoning`; `reasoning` names the facts it reasons from in `title`).
 - No Nordic element reaches the player through what we add (decision 0006). Nothing is levelled to the player
   (decision 0035): danger is fixed by place.
 - Prose: plain, concrete, present tense for 4E 201, for a reader who knows nothing of the setting. No filler.
 
 ## Place record (`places/<batch>.json`)
 
+One form for every place, city and ruin alike. What each section says, its limit in words and the table that is its home are in
+[place-record](../../../docs/design/place-record.md); `python3 -m tools.newworld.place_record show <place>` prints a record as the
+Atlas shows it. The fields stand in this order:
+
 ```json
 {"id": "<place id from the database>",
- "name": "<the map's name; for an unlabelled or bracketed place, a name of ours: AGENT_INVENTED, for what is found there>",
+ "name": "<the map's name; for an unlabelled or bracketed place, a name of ours>",
+ "what": "<two to seven plain words: what it is, unlike any other place>",
  "place_kind_id": "<only if the research changes the kind, e.g. an unlabelled triangle that is a fort>",
  "status": "inhabited | garrisoned | abandoned | ruined | occupied | sunken | seasonal",
- "held_by": "<who holds or haunts it now>",
+ "held_by": "<who is in it now; only where no influence governs it>",
  "population": 0,
  "footprint_radius_m": 0,
  "siting": "riverbank | coast | island | lakeshore | inland | hilltop | swamp | seabed",
  "danger_band_id": "D0..D5 (the strength of what lives inside: docs/design/danger.md)",
- "importance": "5 shapes the province, 4 major, 3 regional, 2 local, 1 local colour",
- "summary": "<two or three sentences>",
- "lore_page": "Lore:<Name> or null",
+ "importance": 2,
  "statement_tier_id": "<the tier of the place's identity as a whole>",
+ "lore_page": "Lore:<Name> or null",
  "aliases": [{"alias": "...", "source": {"kind": "uesp", "title": "Lore:X", "locator": "Lore:X"}}],
+ "summary": "<the lead>",
+ "name_from": {"from": "map"},
+ "under": "none | small | large | sprawling",
+ "notes": [{"aspect": "look", "text": "...", "tier": "EXTRAPOLATED"}],
+ "lore": [{"source": {"kind": "uesp", "title": "Lore:Helstrom", "locator": "Lore:Helstrom",
+                      "url": "https://en.uesp.net/wiki/Lore:Helstrom"}, "section": "History", "rests": "<what of the place rests on it>"},
+          {"rests": "<the one thing changed, reasoned from the rows above: an extrapolation, so it has no source>"}],
+ "gives": [{"kind": "trainer", "detail": "Expert Alteration trainer", "count": 1},
+           {"kind": "combat-boss", "detail": "the smugglers' captain", "count": 1, "reward": "boss-chest"},
+           {"kind": "boss-chest", "detail": "the captain's chest in the stern cabin, with ...", "count": 1, "sharp": true}],
+ "quest_needs": [{"asked_by": ["mn07"], "needs": "<the people, rooms, things and ways that the quest uses here>"}],
+ "made": {"method": "kit | source | drafted | owner", "family": "...", "shape": "...", "crown": "...", "outline": "...",
+          "materials": "...", "kits": [{"kit": "<id in newworld/places/kits.jsonl>", "part": "..."}], "interiors": "...",
+          "pieces": ["<a piece to be made>"], "blocks": [{"what": "<a building block it waits for>", "example": "<Skyrim's own>"}],
+          "source_note": "<only where kits alone do not say it>"},
+ "demographics": {"basis": "planned", "reasoning": "<how its people differ from its region's, and why>",
+                  "counts": {"ArgonianRace": 26, "DarkElfRace": 3},
+                  "why": {"DarkElfRace": "<who they are and why they live here>"}},
  "influences": [{"faction": "The Xeech-Leel", "role": "state | governs | guards | hall | presence",
-                 "what": "<plain words: what its hand in the place is>", "spaces": ["<space id>", "..."],
+                 "what": "<plain words: what its hand in the place is>", "spaces": ["<space id>"],
                  "tier": "CANON | EXTRAPOLATED", "source": "<lore page and section, or the owner's ruling>"}],
  "the_state": {"xeech-leel": {"text": "<the party here: relation, views, politics, who serves it and how they are treated>",
                               "people": [{"name": "...", "job": "...", "trade": "<their people-source trade>",
@@ -51,30 +73,22 @@ names. Rebuild after writing: `/home/ubuntu/.argonia/venv/bin/python -m tools.ne
                               "hooks": "...", "tier": "EXTRAPOLATED", "source": "<lore section, story page>"},
                "toh-reel-ka": {"text": "<the order here: whether anyone, their cover, what a player meets by standing>",
                                "people": [], "hooks": "...", "tier": "EXTRAPOLATED", "source": "..."}},
- "notes": [{"aspect": "overview", "text": "...", "tier": "EXTRAPOLATED",
-            "sources": [{"kind": "uesp", "title": "Lore:Helstrom", "locator": "Lore:Helstrom",
-                         "url": "https://en.uesp.net/wiki/Lore:Helstrom", "section": "History"}]}],
- "terrain_needs": [{"id": "flat-pad", "radius_m": 200, "why": "the city's built area"}],
- "demographics": {"basis": "planned", "reasoning": "<how its people differ from its region's, and why>",
-                  "counts": {"ArgonianRace": 26, "DarkElfRace": 3, "KhajiitRace": 2},
-                  "why": {"DarkElfRace": "<who they are and why they live here>", "KhajiitRace": "<...>"}},
- "gives": [{"kind": "trainer", "detail": "Expert Alteration trainer", "count": 1},
-           {"kind": "combat-boss", "detail": "the smugglers' captain", "count": 1, "reward": "boss-chest"},
-           {"kind": "boss-chest", "detail": "the captain's chest in the stern cabin, with ...", "count": 1, "sharp": true}]}
+ "terrain_needs": [{"id": "flat-pad", "radius_m": 200, "why": "the city's built area"}]}
 ```
 
-Every place carries every field above (aliases and terrain needs may be empty lists), and one note for each of
-these aspects: `overview`, `history`, `present`, `people`, `economy`, `faith`, `look`, `dangers`, `hooks`
-(1-3 sentences each; `look` and `source` only for a place without a design of its own: for the others both are written by
-the build from the place's row in `newworld/sources/styles/place_designs.jsonl`; a ruin's `economy` says what it once was and what draws people now) and `source` (2-5
-sentences: the main source place and its mod, what it holds that matters (its buildings, each interior by what it
-is, doors, water, notable containers), how it serves this place and what must be added or changed for the record to
-be true; where it does not fit, say so and name the better-fitting alternate source; read from
-`python3 -m tools.newworld.place_card --mined <place>`). The atlas shows it as "Built from".
+Notes, one for each of these aspects: `look`, `under` (where something is under or inside it), `people`, `economy`, `present`,
+`history`, `dangers`; a drafted place also has `idea`, `conflict` and `arrival`. No other aspect exists for a place: belief and
+custom are part of `people`, and what a player can walk into is part of `present`.
+
+`population` is written only where the record has no `demographics`, whose counts it would repeat; a 0 beside them says that a
+band works the place and none of them lives there. `held_by` is written only where no influence governs the place. `lore`
+of a minor place has exactly one extrapolation. The fields of `made` are in
+[province-silhouettes](../../../docs/design/province-silhouettes.md), section 1. A tie with another place is a row of
+`newworld/sources/ties/ties.jsonl`, and is not a quest's need.
 
 Influences (`place_influence`): who has a hand in the place, one row per body and role. `state` is the body whose
-banner the place carries at its ways in, its seat and its civic buildings; `governs` decides day to day (`held_by`
-says it in prose; `"faction": "none"` when nobody runs the place); `guards` is the body whose people man its watch;
+banner the place carries at its ways in, its seat and its civic buildings; `governs` decides day to day (`"faction": "none"` when nobody
+runs the place, and `held_by` then says who is in it); `guards` is the body whose people man its watch;
 `hall` is a body's own building or part, its `spaces` the place's space ids; `presence` is a body there that runs
 nothing. `faction` is the body's plain name, as `newworld/sources/art/faction-banners.json` writes it for a faction
 with a banner. A place with no influences has not had its runner recorded; the place-research skill says how they
@@ -109,38 +123,12 @@ population, started from `python -m tools.places demographics suggest <place>` (
 differ. A place with no people gives none. The method: `story/design/world/92-demographics.md`.
 
 `symbol_id` (optional): the Atlas symbol, only where lore or the story sets a tier or kind other than the map
-glyph's, with the reason in the overview's sources (Helstrom, the capital, is a metropolis; Ashgate Landing, a work
+glyph's, with the reason in its `lore` (Helstrom, the capital, is a metropolis; Ashgate Landing, a work
 camp of the Owing, is a camp).
 
-Discovery (`place_discovery`, `tools/newworld/discovery.py`): every place but a city, a town and the proving ground is
-a marvel of its own. What it is stands in its row of `newworld/sources/styles/place_designs.jsonl`, and the record only
-marks one of its gives `sharp`, the one to go there for. Beside the fields of every design
-(docs/design/province-silhouettes.md), a minor place's row has:
-
-| Field | What it says |
-|---|---|
-| `what` | the headline under its name, in two to seven plain words |
-| `landmark` | the one odd thing found only there, in one sentence |
-| `overworld` | how large it is above the ground, and of what: the kind is a rough guide only |
-| `under` | `{"scale": "none, small, large or sprawling", "text": "what is under it"}`, whatever the size above |
-| `approach` | what a player sees, hears or smells on the way in |
-| `water`, `plants`, `ground` | how it stands with each |
-| `custom` | something its people do that a stranger gets wrong |
-| `now` | what is going on there |
-| `surprise` | what waits that the outside does not tell |
-| `sense` | its sound, light or smell |
-| `offers` | what a player carries away or learns |
-| `apart` | how it differs from its nearest neighbours, by name |
-| `trick` | `{"mass", "odd", "under", "does", "takes"}`, a few words each: no two places of the province share one |
-| `quest_needs` | `[{"quest", "needs"}]`: the people, things, rooms and ways that a quest uses there, which the place has to have |
-| `new_pieces` | what a kit has to make for it |
-
-`trick`, `quest_needs`, `story_needs` and `blocks_owed` stand in `newworld/sources/styles/place_checks.jsonl`, a row a place; the
-tools read the two files joined (`place_designs.rows`).
-
-No field speaks of tolls, tallies, records, clerks, weighing or dues, and none promises that a thing of the place moves.
-The build derives its role (early help, waypost, early warning or later goal) with the reason, and the Atlas shows it all.
-What each has to be is docs/design/places-of-wonder.md, with worked examples that pass and fail.
+No field speaks of tolls, tallies, records, clerks, weighing or dues, and none promises that a thing of the place moves. What a minor
+place has to be is docs/design/places-of-wonder.md. When a player meets it (early help, waypost, early warning or later goal) is worked
+out by the build (`place_role`).
 
 ## Gives
 
@@ -207,7 +195,7 @@ and weather, light and sound records. The engine does not have these, so no note
 - Building: nothing is built or destroyed during play except by enabling and disabling placed references. No
   machine works: no winch, crane, diving bell, lift or moving ship.
 - Structure: every building, interior, cellar, tunnel or flooded hall a note names is in the place's design
-  (`place_designs.jsonl`) and can be made from its kits, or is in its source place; nothing contradicts the record's `siting`.
+  (its `made`) and can be made from its kits, or is in its source place; nothing contradicts the record's `siting`.
 
 ## Region record (`regions/<batch>.json`)
 

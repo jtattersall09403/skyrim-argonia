@@ -81,6 +81,7 @@ def sees(model, use_space) -> str | None:
 
 
 ROUNDS = 8           # how many times the room is proved again after what failed was given another place, or let go
+ROUNDS_HIS = 3       # and where its builder has said where each thing stands: what still fails then is told him
 NEAR_USE = 1.5   # a thing put this near a seat, a bed or a container may take its user's room
 
 
@@ -200,6 +201,18 @@ def besides(beside, stands: set) -> list:
     return out
 
 
+def gives_way(cut_by: dict, rows: dict) -> dict:
+    """{thing: [ways]} of what has to move for the cut ways to open. Where a thing the room cannot do without cuts only the way to
+    one it can do without (a bed, and the way to the box beside it), the second gives way."""
+    out: dict = {}
+    for tid, issues in cut_by.items():
+        for i in issues:
+            to = i.split("/")[-1].partition(" user ")[0]
+            it = to if to in rows and rows[to].get("optional") and not rows.get(tid, {}).get("optional") else tid
+            out.setdefault(it, []).append(i)
+    return out
+
+
 def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, *, after=None, beside=(), read=None) -> dict:
     """`read`: the room as the caller has read it already ((its Space, what it was read without)), taken where it is the same room."""
     from tools.places import layout
@@ -243,7 +256,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     banned: dict = {}
     rounds, proofs, walking = 0, {}, dict(status="not run", why="no proof asked")
     use = Use(sc, meas, by_raw, rid, layout)
-    res, walked = None, {}
+    res, walked, judged = None, {}, {}
     while True:
         res = solver.solve(sp, [t for t in raws if not t.get("laid")], bodies, banned=banned, use=use, again=res)
         lay_on(res, [t for t in raws if t.get("laid")], bodies, banned)
@@ -275,10 +288,11 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         if not proof or not refs:
             break
         ops = _ops(place, room, owner, rid, refs, by_raw, old, set(), layout, _filed, lay)
-        proofs = {} if out_ else validate.judge(place, room, session, ops, {rid[t] for t in refs})
+        proofs = {} if out_ else validate.judge(place, room, session, ops, {rid[t] for t in refs}, judged)
+        hooked = {frozenset((rid[c], rid[tid])) for c, tid in cord_of.items() if not c.endswith(".fire")}      # a pot's bail goes over its hook
         for tid in by_raw:
             if rid.get(tid) in proofs:
-                kept = [f for f in proofs[rid[tid]] if use.on_fire(tid, [f["text"]])]
+                kept = [f for f in proofs[rid[tid]] if use.on_fire(tid, [f["text"]]) and frozenset((rid[tid], f["into"])) not in hooked and not (lay.get("his") and str(f["into"]).startswith("no wall within"))]      # a bed out in the room is its builder's own choice
                 proofs.update({rid[tid]: kept}) if kept else proofs.pop(rid[tid])
         taken = {x for i, t in res["compiled"].items() for x in t.takes if i in by and by[i]["pose"] is not None and "slot" not in dict(by[i]["notes"])}
         floor = repr(sorted((k, *np.round(p.at, 3), round(p.yaw, 2)) for k, p in res["ctx"].placed.items() if res["ctx"].on.get(k) is None))
@@ -290,10 +304,11 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         bad = {back[i]: (0.12, " ; ".join(use.plain(f["text"].split(": settle it")[0].split(": place it again")[0])
                                          for f in fs))
                for i, fs in proofs.items() if i in back and back[i] in refs and any(f["rule"] != "floats" for f in fs)}
-        for tid, issues in (walking.get("cut_by") or {}).items():   # a way is cut for a body's width about it
+        for tid, issues in gives_way(walking.get("cut_by") or {}, by_raw).items():   # a way is cut for a body's width about it
             bad[tid] = (0.5, (bad[tid][1] + " ; " if tid in bad else "") + "it cuts a way the room's people walk: "
                         + ", ".join(issues))
-        if not bad or rounds >= ROUNDS:
+        over = rounds - (ROUNDS_HIS if lay.get("his") else ROUNDS)       # past its rounds a room only goes without what it can go without
+        if not bad or over >= 2 or over >= 0 and not all(by_raw[t].get("optional") for t in bad):
             break
         rounds += 1
         let_go: list = []
@@ -301,7 +316,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
             top = tid
             while not res["compiled"][top].optional and res["compiled"][top].parent in res["compiled"]:
                 top = res["compiled"][top].parent
-            if banned.get(tid) and res["compiled"][top].optional:      # it failed at another place already: the room does without it
+            if (banned.get(tid) or over >= 0) and res["compiled"][top].optional:      # it failed at another place already: the room does without it
                 banned.setdefault(top, []).append((np.array(by[tid]["pose"].at), np.inf, "its proof failed wherever it stood: " + words))
                 if top not in bad:
                     let_go.append(top)

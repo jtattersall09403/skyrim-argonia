@@ -1,0 +1,40 @@
+{
+ "idea": "Three masts leaning out of open water with gulls round them, seen from Ysan's side of the bight and from the island; the whole ship is under them.",
+ "heart": [
+  248028.9,
+  130049.6
+ ],
+ "landmarks": [
+  {
+   "id": "mast",
+   "name": "the three leaning masts",
+   "refs": [
+    "shipwreck-33-m67.4CX3HXZ121QZ4XAYF8CWNM0K3H"
+   ]
+  },
+  {
+   "id": "cords",
+   "name": "the knotted cords on the shore",
+   "refs": [
+    "shipwreck-33-m67.YX7WPQEQM07VWD1PZQC2K6N5Z6",
+    "shipwreck-33-m67.77YXYG6JVKNN44JB0CA0Z5PPMW",
+    "shipwreck-33-m67.HR872X0STZ102DGT0B77QP7V4M",
+    "shipwreck-33-m67.XRE0HGSET7J7CEFDQTE9YX9WH8",
+    "shipwreck-33-m67.RNF43XKNRMKM6WX1RAVBPFH2S0"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "island",
+   "name": "over the low island from Ysan, and off its east shore",
+   "kind": "path",
+   "threshold": [
+    241000,
+    131000
+   ],
+   "axis": 98.0,
+   "landmark": "mast"
+  }
+ ]
+}

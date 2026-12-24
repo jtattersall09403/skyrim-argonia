@@ -114,6 +114,12 @@ ACTIVATORS = {
 # drinker to the Hist's visions (communion, "sap-speakers"), and poisons the one who takes too much (sap-poisoning).
 HIST_SAP = f"{PLUGIN}:00F000"
 HIST_SPIGOT = f"{PLUGIN}:00F001"
+# White saltrice, the crop the drowned crew of the Pale Harvest grow in her hold (the place record's harvest-rare give):
+# "eaten raw it gives breath under water and sight in the dark". The plant is the saltrice of Journey to Baan Malur's
+# model under our name; what it yields is a raw food of ours with vanilla's own two effects: the Potion of
+# Waterbreathing's, and the night eye of the Khajiit's power and the vampire's sight, each a self effect of a minute.
+WHITE_RICE = f"{PLUGIN}:00F002"
+WHITE_RICE_PLANT = f"{PLUGIN}:00F003"
 POTIONS = {
     HIST_SAP: {"edid": "ArgoniaHistSap", "copy": "Skyrim.esm:0AED90", "name": "Hist Sap",
                # (magic effect's editor id in Skyrim.esm, magnitude, duration in seconds)
@@ -121,6 +127,15 @@ POTIONS = {
                            ["AlchRestoreMagicka", 40, 0],      # communion: the Hist speaks through the sap
                            ["AlchFortifyIllusion", 10, 60],    # its visions
                            ["AlchDamageMagickaRate", 50, 60]]},  # sap-poisoning: the mind slow to recover
+    WHITE_RICE: {"edid": "ArgoniaWhiteSaltrice", "copy": "Skyrim.esm:0669A5", "name": "White Saltrice",
+                 "model": "creationclub/bgssse037/clutter/ingredients/saltrice.nif",
+                 "effects": [["AlchWaterbreathing", 0, 60], ["NightEyeEffect", 0, 60]]},
+}
+# A plant of ours that yields a food of ours: vanilla's harvested plant (its sound, yield and seasons) under our name
+# and a held model. The game's own harvest gives the crop, so no script is on it.
+CROPS = {
+    WHITE_RICE_PLANT: {"edid": "ArgoniaWhiteSaltricePlant", "copy": "Skyrim.esm:0F675F", "potion": WHITE_RICE,
+                       "model": "morrowind/pancake/plants/saltrice.nif", "bounds": [[-71, -76, -25], [87, 59, 107]]},
 }
 HARVESTS = {
     HIST_SPIGOT: {"edid": "ArgoniaHistSapSpigot", "copy": "Skyrim.esm:0E1FC1", "property": "PotionHarvested",
@@ -145,6 +160,17 @@ TEXTURE_SETS = {
     DEAD_VINES: {"edid": "ArgoniaHistDeadVines", "diffuse": "textures/argonia/hist/dead_vines.dds",
                  "normal": HIST_SRC + "vinesb_col_n.dds"},
 }
+# White saltrice's leaf and ear (hist_states.py makes them from the held plant's own textures)
+WHITE_LEAF, WHITE_EAR = f"{PLUGIN}:00F004", f"{PLUGIN}:00F005"
+TEXTURE_SETS |= {
+    WHITE_LEAF: {"edid": "ArgoniaWhiteSaltriceLeaf", "diffuse": "textures/argonia/saltrice/white_leaf.dds",
+                 "normal": "textures/morrowind/pancake/plants/kreshweed_saltrice_n.dds"},
+    WHITE_EAR: {"edid": "ArgoniaWhiteSaltriceEar", "diffuse": "textures/argonia/saltrice/white_ear.dds",
+                "normal": "textures/creationclub/bgssse037/clutter/ingredients/saltrice_n.dds"},
+}
+CROPS[WHITE_RICE_PLANT]["swaps"] = [["Ebene01:1", 0, WHITE_LEAF], ["Saltrice:36", 1, WHITE_EAR], ["Saltrice:28", 2, WHITE_EAR],
+                                    ["Saltrice:8", 3, WHITE_EAR], ["Saltrice:24", 4, WHITE_EAR], ["Saltrice:32", 5, WHITE_EAR],
+                                    [":15:12", 6, WHITE_LEAF], [":15:20", 7, WHITE_EAR], [":15:28", 8, WHITE_EAR]]
 # the shapes of the two Hist models (name, 3D index: the shape's place among the NIF's geometry)
 TREE01_BARK = (("Scene Root:16", 0), ("cedartree1:0", 1), ("Scene Root:0", 5))
 TREE01_CROWN = (("cedartree1:2", 2), ("cedartree1:1", 3))
@@ -618,7 +644,9 @@ def own_rows() -> list[dict]:
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": t["name"],
          "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t), "about": t["about"]} for k, t in SIGNS.items()] + [
         {"key": k, "edid": h["edid"], "type": "ACTI", "model": h["model"], "bounds": h["bounds"],
-         "name": POTIONS[h["potion"]]["name"], "plugin": PLUGIN, "keywords": []} for k, h in HARVESTS.items()]
+         "name": POTIONS[h["potion"]]["name"], "plugin": PLUGIN, "keywords": []} for k, h in HARVESTS.items()] + [
+        {"key": k, "edid": c["edid"], "type": "FLOR", "model": c["model"], "bounds": c["bounds"],
+         "name": POTIONS[c["potion"]]["name"], "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(c)} for k, c in CROPS.items()]
 
 
 # Every other banner and sign of the palette (newworld/sources/art/sign-palette.json, a row with `shown_name`): a held
@@ -741,13 +769,23 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
         fk[k] = ids(f"acti:own:{k}")
         out.append({"kind": "activator", "fk": fk[k], "edid": f"{a['edid']}_{tag}", "model_from": a["model_from"], "water": fk[a["water"]]}
                    | ({"model": a["model"], "bounds": a["bounds"]} if a.get("own_model") else {}))
-    for k in [u for u in used if u in HARVESTS]:
-        h = HARVESTS[k]
+    for k in [u for u in used if u in HARVESTS or u in CROPS]:
+        h = HARVESTS.get(k) or CROPS[k]
         pk, pt = h["potion"], POTIONS[h["potion"]]
         if pk not in fk:
             fk[pk] = ids(f"alch:own:{pk}")
             out.append({"kind": "potion", "fk": fk[pk], "edid": f"{pt['edid']}_{tag}", "copy": pt["copy"],
-                        "name": pt["name"], "effects": pt["effects"]})
+                        "name": pt["name"], "effects": pt["effects"]} | ({"model": pt["model"]} if pt.get("model") else {}))
+        if k in CROPS:
+            for tk in sorted({t for _, _, t in h.get("swaps") or []} - set(fk)):
+                fk[tk] = ids(f"txst:own:{tk}")
+                out.append({"kind": "txst", "fk": fk[tk], "edid": f"{TEXTURE_SETS[tk]['edid']}_{tag}",
+                            "diffuse": TEXTURE_SETS[tk]["diffuse"], "normal": TEXTURE_SETS[tk]["normal"]})
+            fk[k] = ids(f"flor:own:{k}")
+            out.append({"kind": "crop", "fk": fk[k], "edid": f"{h['edid']}_{tag}", "copy": h["copy"], "name": pt["name"],
+                        "model": h["model"], "bounds": h["bounds"], "potion": fk[pk],
+                        "swaps": [[sh, ix, fk[t]] for sh, ix, t in h.get("swaps") or []]})
+            continue
         fk[k] = ids(f"acti:own:{k}")
         out.append({"kind": "harvest", "fk": fk[k], "edid": f"{h['edid']}_{tag}", "copy": h["copy"],
                     "property": h["property"], "potion": fk[pk]})

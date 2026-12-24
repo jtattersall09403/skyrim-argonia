@@ -143,6 +143,20 @@ def _used(tris: np.ndarray, lo, hi, kind: str, marks: list, use_space) -> dict:
 
 
 def row(word: str, said: dict, exact: bool = False) -> dict:
+    """A piece's row of the table; `exact`: for put.py alone, from the last time it was measured (kept.py)."""
+    from tools.places.ware import key_of
+
+    from .kept import kept
+    if not exact:
+        return _row(word, said, exact)
+    base = key_of(said["base"][5:]) if said["base"].startswith("ware:") else said["base"]
+    import inspect
+
+    from .run import _entries, sees
+    return kept("row", base, (word, sorted((k, repr(v)) for k, v in said.items()), inspect.getsource(_entries), inspect.getsource(sees)), ("table.py", "body.py", "geom.py", "assets.py", "../use_space.py", "../layout.py"), lambda: _row(word, said, exact))
+
+
+def _row(word: str, said: dict, exact: bool = False) -> dict:
     from tools.places import use_space
     from tools.places.ware import key_of
 

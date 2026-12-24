@@ -113,6 +113,12 @@ VENDOR_WORDS = {
 }
 
 
+def _bed_name(r: dict) -> str:
+    """What a ref's base is called, lower case: a kit's own bed has its name in the kit table, not in the catalogue."""
+    from tools.places.own_bases import KIT_STATICS
+    return (r.get("base_edid") or (KIT_STATICS.get(r.get("base")) or {}).get("edid") or "").lower()
+
+
 def vendor_list(service: dict) -> str:
     """The vendor list a trader's service uses: its trade's, or the trade it says it deals as."""
     return TRADE[service.get("deals") or service["kind"]][1]
@@ -558,10 +564,10 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                     hb = by_id.get(p.get("bed") or "")
                     inn = hb["space"] if hb else (p.get("work") or {}).get("space") or p.get("home")
                     rb = next((r for r in S["refs"] if r["space"] == inn and r is not hb and r["id"] not in taken_beds
-                               and r.get("kind") == "furniture" and "bed" in (r.get("base_edid") or "").lower()), None)
+                               and r.get("kind") == "furniture" and "bed" in _bed_name(r)), None)
                 if rb is None:
                     beds = sorted(r.get("src") or r["id"] for r in S["refs"] if r["space"] == inn and r.get("kind") == "furniture"
-                                  and "bed" in (r.get("base_edid") or "").lower())
+                                  and "bed" in _bed_name(r))
                     raise Bad(f"people.jsonl: {who}: inn-room has no bed to rent: set room_bed, or leave a bed of {inn} that no "
                               f"resident sleeps in (its beds {beds} are all residents')")
                 rb["persistent"] = True
