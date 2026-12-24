@@ -367,8 +367,9 @@ follows on the other machines. The plan (next section) is the authority: the tab
 plan tells you what is so, and it knows only what each stage's `reads` in `tools/newworld/rebuild.py` lists. So a
 change that makes a stage's tool read a file or import a module it did not before (a new table, a `stylesdb.py`)
 adds that file to the stage's `reads` in the same commit, every module it imports at any depth (a read-back's
-`esm.py` too), and a new stage is never landed before `python -m pytest tools/tests/test_newworld_rebuild.py` is
-green: it fails a stage whose tool runs on a file its `reads` leaves out. A stage's tool never imports another stage's code: the
+`esm.py` too, a shared helper imported inside a function too, such as `tools/places/draft/rowcache.py`). After any
+edit to a stage's tool, and for a new stage, run `python -m pytest tools/tests/test_newworld_rebuild.py -k
+"reads_the_code and <stage>"` (half a minute): it names each file the `reads` leaves out. A stage's tool never imports another stage's code: the
 code both need moves into a module each stage reads.
 
 A change of ground is a patch, never a change to a base stage's rule or source:

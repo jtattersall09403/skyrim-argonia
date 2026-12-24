@@ -72,6 +72,18 @@ def imports(test: str, module: str) -> bool:
     return dotted in text or re.search(rf"from {re.escape(pkg)} import [^\n]*\b{re.escape(name)}\b", text) is not None
 
 
+def world_stages_of(paths: list[str]) -> list[str]:
+    """The world stages (tools/newworld/rebuild.py) whose `reads` name a changed Python file: each must still name every
+    file its tool now imports (2026-12-23: smithing.py began to keep its gear list by rowcache.py, no test of its own
+    says what the stage reads, and test_newworld_rebuild.py stayed red on main)."""
+    code = {f"src:{p}" for p in paths if p.endswith(".py") and "/tests/" not in p}
+    if not any(p.startswith("src:tools/") for p in code):
+        return []
+    sys.path.insert(0, str(REPO))
+    from tools.newworld import rebuild
+    return [s.name for s in rebuild.STAGES if code & set(s.reads + s.check_reads)]
+
+
 def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
     picked = [p for p in paths if Path(p).name.startswith("test_") and p.endswith(".py")
               and not p.startswith(SKIP_TESTS)]
@@ -954,6 +966,10 @@ def main(argv=None) -> int:
     if ok and tests:
         ok = step(f"tests ({len(tests)} files)", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "-m", "not deploy", *tests],
                   f"{_py()} -m pytest -q {' '.join(tests)}", budget=TEST_BUDGET)
+    if ok and "tools/newworld/rebuild.py" not in paths and (stages := world_stages_of(paths)):
+        ok = step(f"world stages' reads ({len(stages)})", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider",
+                  *(f"tools/tests/test_newworld_rebuild.py::test_each_stage_reads_the_code_its_tool_runs_on[{n}]" for n in stages)],
+                  "add each file it names to that stage's `reads` in tools/newworld/rebuild.py")
     if ok and any(p.startswith("skse/") for p in paths):
         ok = step("skse", ["bash", "skse/check.sh"], "bash skse/check.sh, and fix the C++ test it names")
     if ok and any(plugin_cpp(p) for p in paths):

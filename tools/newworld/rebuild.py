@@ -730,7 +730,8 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/world/smithing.py", "src:tools/newworld/world/reachable.py", "src:tools/places/stock/split.py",
                  "src:mods/dependencies.json", "src:newworld/sources/stock/cooking.json", "src:newworld/story/data/db/stock_container_item.jsonl",
                  "src:newworld/story/data/db/stock_loose.jsonl", "src:newworld/story/data/db/trader_item.jsonl",
-                 "src:newworld/story/data/db/person_item.jsonl", "src:tools/places/stock/records.py", "src:tools/argonia_world/esm.py", "src:tools/places/extract.py", "src:tools/places/stock/__init__.py"),
+                 "src:newworld/story/data/db/person_item.jsonl", "src:tools/places/stock/records.py", "src:tools/argonia_world/esm.py", "src:tools/places/extract.py", "src:tools/places/stock/__init__.py",
+                 "src:tools/places/draft/__init__.py", "src:tools/places/draft/rowcache.py"),   # its gear list is a kept row
           writes=("out:newworld/plugin/smithing/records.json",), gb=1.0, minutes=0.5),
     Stage("esm", "ArgoniaNewWorld.esm written, the map data applied, the isles made worldspaces of their own "
                  "(docs/design/worldspaces.md, proved against the file before), and the file's own check",
