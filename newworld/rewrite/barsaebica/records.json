@@ -1,0 +1,4443 @@
+{
+ "records": [
+  {
+   "id": "ayleid-ruin-m15-m69",
+   "name": "Aransel",
+   "status": "ruined",
+   "held_by": "Wild; the dead servants of a Barsaebic lord below",
+   "population": 0,
+   "footprint_radius_m": 60,
+   "siting": "swamp",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "The dead in the hall under the white arch have been standing for more than three thousand years. The Ayleid lord who lived here made sculptures out of his Argonian slaves, and what is left of them is bone on silver rods. There are rows of them on both sides of a white stair, with irons round their ankles. Some have a sword in the hand.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "built",
+    "by": "the Barsaebic lord who built it, soon after 1E 198",
+    "language": "ayleid",
+    "words": [
+     {
+      "word": "aran",
+      "means": "king",
+      "source": "Lore:Ayleidoon"
+     },
+     {
+      "word": "sel",
+      "means": "hall",
+      "source": "Lore:Ayleidoon"
+     }
+    ],
+    "means": "Hall of the King",
+    "like": "Loriasel, \"Darkness Hall\" (Lore:Ayleid Ruins)"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "A lone white arch on a bare mound is all that shows of a buried house. Its court lies at the bottom of a round shaft and is lit from above.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md (Barsaebic Ayleids)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much is left: the sculptures are bone, and all still in their places because raised servants guard them"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "Barsaebic Ayleids settled this country after 1E 198. The lord of Aransel was a sculptor as well as a master of slaves. He was buried in his own gallery, and the servants whom he raised still guard it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md (Barsaebic Ayleids)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much is left: the sculptures are bone, and all still in their places because raised servants guard them"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "A ruin-warden of the Veesa-Teeleel, the reed-cutting people of Jal-Veesa, plants a carved ward-stake on the mound for each of the dead below. Many are still blank. Soldiers from Fort Rustmoth pull stakes up when they come for white stone, and she sets them back at night.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md (Barsaebic Ayleids)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much is left: the sculptures are bone, and all still in their places because raised servants guard them"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "There are no living people in the ruin. The warden comes by the reed path after dark. Relic-hunters from Slough Point dig in the mound by day.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md (Barsaebic Ayleids)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much is left: the sculptures are bone, and all still in their places because raised servants guard them"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "White stone and silver rods are carried off to Slough Point and sold there.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md (Barsaebic Ayleids)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much is left: the sculptures are bone, and all still in their places because raised servants guard them"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The Veesa-Teeleel believe that the mound is sick ground. An Argonian who dies away from the Hist can go back to it once the bones are brought to the dirt, so the warden wants these bones out.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md (Barsaebic Ayleids)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much is left: the sculptures are bone, and all still in their places because raised servants guard them"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The raised servants stand among the posed dead and attack as soon as a visitor steps on to the floor of the court. Their lord is in the tomb behind it. There are snakes in the reeds round the mound.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md (Barsaebic Ayleids)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much is left: the sculptures are bone, and all still in their places because raised servants guard them"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The captives scratched their own marks inside their iron collars, and the collars lie loose at the plinths. The warden pays for each one, since she can carve on a blank stake what she reads there. A sergeant at Fort Rustmoth has been told to find out who is putting the stakes back.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md (Barsaebic Ayleids)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much is left: the sculptures are bone, and all still in their places because raised servants guard them"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 60,
+     "why": "a ruin on a marsh mound"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Sculptor's Knife, a silver Ayleid dagger that traps the soul of whatever it kills, on the bench in the lord's workroom",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "Argonian and Naga skeletons, the lord's raised servants, among the posed dead on the floor of the court",
+     "count": 5,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the lord of Aransel, a wraith, in the tomb behind the court",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the lord's white stone chest at the foot of his tomb, with elven arms and a silver circlet",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "silver rods, chisels and garnets in the cupboards of the workroom",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "snakes in the reeds round the mound",
+     "count": 2,
+     "reward": "treasure"
+    }
+   ],
+   "lore": {
+    "has": "Barsaebic Ayleids kept Argonians as slaves and made \"flesh sculptures\" of them.",
+    "source": "story/lore/topics/lost-peoples.md (Barsaebic Ayleids)",
+    "changed": "how much is left: the sculptures are bone, and all still in their places because raised servants guard them"
+   },
+   "design": {
+    "what": "gallery of slaves made into statues",
+    "landmark": "Rows of Argonian dead stand posed on silver rods in a white court under the marsh.",
+    "met": "inside",
+    "silhouette": "One tall thin arch alone on a bare mound, with short stakes leaning toward it.",
+    "approach": "The arch shows white above the reeds. The stakes round it are carved, and the carved faces look inward.",
+    "form": "A white stair goes down behind the arch and round a shaft that is open to the sky. At the bottom are a square court, a gallery on each side, a workroom and a tomb.",
+    "under": {
+     "scale": "large",
+     "text": "The stair, the court with its plinths, two galleries of posed dead, the sculptor's workroom and the lord's tomb."
+    },
+    "now": "The warden is short of the marks that she needs for the blank stakes.",
+    "sense": "Water dripping down the shaft, and white daylight on bone.",
+    "trick": {
+     "mass": "a lone arch on a bare mound",
+     "odd": "slaves posed as statues on silver rods",
+     "under": "a sunk white court lit by a shaft",
+     "does": "fights in a crowd of standing dead",
+     "takes": "a sculptor's silver knife"
+    },
+    "made": {
+     "pieces": [
+      "tall white arch",
+      "round light shaft with a stair round it",
+      "plinth with a pair of silver rods",
+      "posed skeletons, in eight poses",
+      "ward-stake, carved and blank"
+     ]
+    },
+    "kits": [
+     "ayleid-white",
+     "posed-bodies"
+    ]
+   }
+  },
+  {
+   "id": "ayleid-ruin-m8-m65",
+   "name": "Vanua Nen",
+   "status": "ruined",
+   "held_by": "Wild; the Veesa-Teeleel will not set foot on it",
+   "population": 0,
+   "footprint_radius_m": 60,
+   "siting": "swamp",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "White columns lean out of a brim-full stone basin as wide as a market square. The Ayleids sank the bath-house below the level of the marsh so that it would fill by itself, and the floods that come in each year have no way out. All its halls are under water now. Each has a dry ledge somewhere, a short swim from the last.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "built",
+    "by": "the Barsaebic Ayleids who built the bath, soon after 1E 198",
+    "language": "ayleid",
+    "words": [
+     {
+      "word": "vanua",
+      "means": "deep",
+      "source": "Lore:Ayleidoon"
+     },
+     {
+      "word": "nen",
+      "means": "water",
+      "source": "Lore:Ayleidoon"
+     }
+    ],
+    "means": "Deep Water",
+    "like": "Relleis Lor, \"Dark River\" (Lore:Ayleid Ruins)"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The basin was the open pool of a Barsaebic bath-house. The roofed halls lie round it and beneath it, drowned to the lintels.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.pf-border-ruin-housing"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how long: this one was sunk to hold water, so the floods cannot leave and it is drowned all year"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "Lords of the Barsaebic Ayleids built it after 1E 198 for their neighbours at Loriasel, who came by barge. They dug it low and set a stone gate in the bank that opens inward. The gate has been silted fast since they went.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.pf-border-ruin-housing"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how long: this one was sunk to hold water, so the floods cannot leave and it is drowned all year"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Relic-diggers pulled up the ward-stake on the west side to clear a path for a sledge. One of them lies on the rim, bitten through. The sledge is still there.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.pf-border-ruin-housing"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how long: this one was sunk to hold water, so the floods cannot leave and it is drowned all year"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "There are no people here. The wardens of Highwater can see the columns, but they stay on the far bank.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.pf-border-ruin-housing"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how long: this one was sunk to hold water, so the floods cannot leave and it is drowned all year"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "A relic-seller in Jal-Veesa buys Welkynd stones and will pay for the one on the altar.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.pf-border-ruin-housing"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how long: this one was sunk to hold water, so the floods cannot leave and it is drowned all year"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The altar on the rim was to Magnus. The Veesa-Teeleel believe that the ruin is sick ground, and they trust in the ring of ward-stakes round it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.pf-border-ruin-housing"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how long: this one was sunk to hold water, so the floods cannot leave and it is drowned all year"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Crocodiles lie in the open basin, and slaughterfish swim in the drowned halls. The bath's slaves were raised to go on serving there, and they wait on the dry floor of the last hall.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.pf-border-ruin-housing"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how long: this one was sunk to hold water, so the floods cannot leave and it is drowned all year"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "Hulzeeth of Teel-Fen wants the western stake put back. The relic-seller of Jal-Veesa wants the stone from the altar.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.pf-border-ruin-housing"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how long: this one was sunk to hold water, so the floods cannot leave and it is drowned all year"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 60,
+     "why": "a ruin on a marsh mound"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Bather's Ring, whose wearer's wounds close faster, on a hook above the last warm pool",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "crocodiles in the open basin",
+     "count": 2,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "slaughterfish in the drowned halls",
+     "count": 4,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "Argonian skeletons, the raised bath slaves, on the dry floor of the last hall",
+     "count": 4,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the bath-mistress's chest beside the last pool, with oils, rings and elven silver",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "a great Welkynd stone on the altar at the west end of the rim",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "nirnroot in the shade of the north wall",
+     "count": 2
+    }
+   ],
+   "lore": {
+    "has": "Old Ayleid settlements in the marsh lie under water for much of the year.",
+    "source": "story/lore/topics/loading-facts.md fact.pf-border-ruin-housing",
+    "changed": "how long: this one was sunk to hold water, so the floods cannot leave and it is drowned all year"
+   },
+   "design": {
+    "what": "drowned bath-house of the Ayleids",
+    "landmark": "A flooded white bath-house is swum from hall to hall, with a dry ledge in each.",
+    "met": "at the rim",
+    "silhouette": "A wide low wall with columns standing out of it at every angle.",
+    "approach": "A ring of stakes stands in the sedge. Behind it steps go up to a white rim, level with the eye, and the water is almost at the top.",
+    "form": "The rim is broad enough to walk round. A stair goes down from it into a robing hall with a dry gallery, and the flooded halls lie beyond.",
+    "under": {
+     "scale": "large",
+     "text": "A robing hall, a warm hall, a cold hall and a sluice chamber, flooded to the lintels, with a dry gallery, ledge or stair-head in each. No dive is longer than ten metres."
+    },
+    "now": "A stake is out of the ring and a digger is dead on the rim.",
+    "sense": "Green light through water, on white walls.",
+    "trick": {
+     "mass": "a white basin full of leaning columns",
+     "odd": "a bath that no flood ever leaves",
+     "under": "drowned halls with a dry ledge in each",
+     "does": "swims from hall to hall",
+     "takes": "a ring that closes wounds"
+    },
+    "made": {
+     "pieces": [
+      "basin wall and rim",
+      "leaning column, whole and broken",
+      "drowned hall with a dry ledge",
+      "inward sluice gate, silted"
+     ]
+    },
+    "kits": [
+     "ayleid-white"
+    ]
+   }
+  },
+  {
+   "id": "outpost-m16-m68",
+   "name": "Tum-Deek",
+   "culture_id": "forest-green",
+   "status": "inhabited",
+   "held_by": "Four sap-gatherers of the Root-Folk",
+   "population": 4,
+   "footprint_radius_m": 40,
+   "siting": "swamp",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "summary": "Seven bare roots as high as a hall arch up beside a black lake. They belonged to a Hist that has been dead for an age, and a young Hist is growing on top of them. The first eggs lie in a pool under the young tree. It cannot fill the pool yet, so four gatherers go down inside the dead roots for the sap that is left there.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "built",
+    "by": "the gatherers who came from Helstrom to tend the young tree",
+    "language": "jel",
+    "words": [
+     {
+      "word": "tum",
+      "means": "house",
+      "source": "Lore:Jel"
+     },
+     {
+      "word": "deek",
+      "means": "sapling",
+      "source": "Lore:Jel"
+     }
+    ],
+    "means": "Sapling House",
+    "like": "Tum-Taleel, \"Root-House People\" (Lore:Tum-Taleel)"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "Root-Folk of Helstrom live in four rooms of matting between the roots. The way down is a split in the largest one.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md (What the Hist are)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much of the tree is left: it is dead, so its people go down inside the roots for the sap"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The old Hist died in the First Era and its tribe went north. A sapling took root on its crown within living memory. The gatherers came back to tend it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md (What the Hist are)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much of the tree is left: it is dead, so its people go down inside the roots for the sap"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "A rootworm came up the dead root this summer, as rootworms travel in the roots of living trees. The root has fallen in farther on and the worm could not pass. It lies across the tunnel in front of the last full taps, and the pool is getting low.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md (What the Hist are)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much of the tree is left: it is dead, so its people go down inside the roots for the sap"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "An old alchemist, two sisters who gather sap and a hunter live here. All are Root-Folk of Helstrom.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md (What the Hist are)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much of the tree is left: it is dead, so its people go down inside the roots for the sap"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Salves of amber and lake herbs go north to Helstrom. Fort Rustmoth buys cures.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md (What the Hist are)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much of the tree is left: it is dead, so its people go down inside the roots for the sap"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The gatherers believe that the old tree and the young one are of one mind, as all Hist are. They touch the root before they go down.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md (What the Hist are)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much of the tree is left: it is dead, so its people go down inside the roots for the sap"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The rootworm attacks in the narrow part of the tunnel. A giant snake lives in the reeds to the west. The rooms are safe.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md (What the Hist are)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much of the tree is left: it is dead, so its people go down inside the roots for the sap"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "Word has to go to Helstrom that the first eggs have been laid under the sapling. The hunter took a carved white stone from Aransel, and he wants it put back. The gatherers drank from the well at Agia Nero until the winter, when the dead came out on its stair.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md (What the Hist are)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much of the tree is left: it is dead, so its people go down inside the roots for the sap"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the stand's huts"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "treasure",
+     "detail": "three bottles of deep sap, draughts that heal for a long while, from the last taps under the lake",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the rootworm that lies across the tunnel under the lake",
+     "count": 1,
+     "reward": "gold-hoard",
+     "setting": "interior"
+    },
+    {
+     "kind": "gold-hoard",
+     "detail": "the packs of three travellers whom the rootworm had swallowed, with gold and gems, on the floor behind it",
+     "count": 1
+    },
+    {
+     "kind": "alchemy-lab",
+     "detail": "a table of root and bone in the lowest room, beside a sap tap",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "one of the two sisters, who sells amber salve, potions that cure disease and poison, lake herbs and glass bottles",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "the old alchemist, an Adept trainer in Alchemy",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the power Call Vipers, given by the sapling to a player who has killed the giant snake in the reeds to the west",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "sap-moss and lake reeds between the roots",
+     "count": 4
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "All are Argonians, of the people who made the place.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Sap from a Hist's deep roots is known as deep sap.",
+    "source": "story/lore/topics/hist-and-sap.md (What the Hist are)",
+    "changed": "how much of the tree is left: it is dead, so its people go down inside the roots for the sap"
+   },
+   "design": {
+    "what": "house in a dead Hist's roots",
+    "landmark": "Gatherers go down inside the hollow roots of a dead Hist to feed the young one that grows on it.",
+    "met": "from afar",
+    "silhouette": "Bare roots arching from a wide stance to one knot, open underneath, with a small round tree on the knot.",
+    "approach": "The red flowers of the young tree show first, high over the water, and then the grey roots under it.",
+    "form": "Mats and reed screens make four rooms at different heights between the roots, joined by plank steps. The sap pool lies in a hollow of the knot.",
+    "under": {
+     "scale": "large",
+     "text": "Two hollow roots as high as a hall run out under the lake, with bone taps and bowls along the walls. One has fallen in at the far end."
+    },
+    "now": "The last full taps are behind the worm.",
+    "sense": "Warm dark, a sweet smell, and sap dripping into bowls.",
+    "trick": {
+     "mass": "a knot of giant bare roots",
+     "odd": "a dead tree's sap feeds a living one",
+     "under": "tapped root tunnels under a lake",
+     "does": "goes down inside a root",
+     "takes": "bottles of deep sap"
+    },
+    "made": {
+     "pieces": [
+      "great dead root, arched, in seven shapes",
+      "split root with a stair",
+      "hollow root tunnel with taps",
+      "root tunnel fallen in"
+     ]
+    },
+    "kits": [
+     "root-and-sap"
+    ]
+   }
+  },
+  {
+   "id": "luntoc",
+   "name": "Luntoc",
+   "status": "inhabited",
+   "held_by": "a family of trodh fishers",
+   "population": 5,
+   "footprint_radius_m": 40,
+   "siting": "island",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "summary": "Trodh are tiny fish that Argonians eat alive. Cooked, they are a deadly poison, and the family on this islet cooks them. A great funnel of racks stands over the hearth with thousands of fish in rows inside it. The oil that drips from them goes to hunters, a horn at a time. Herons that steal from the racks lie dead round the foot.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "map"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The islet has the racks, a press, one low hut and an open frame at the far end where perch are smoked for eating. A causeway of stones comes out to it through the shallows.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Food and drink)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: a family cooks them on purpose, because hunters pay for the poison"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The stone cistern under the hearth belonged to a Dunmer farm that is long gone. The present family's grandparents built the racks over it, because the shallows here are thick with trodh.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Food and drink)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: a family cooks them on purpose, because hunters pay for the poison"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Giant mudcrabs have bred among the warm fish bones in the cistern. They have dug out the footing of the hearth. The fire has been put out, and the season's catch hangs raw.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Food and drink)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: a family cooks them on purpose, because hunters pay for the poison"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "A mother, her brother, two daughters and a son live here. All are Argonian, so the poison does them no harm.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Food and drink)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: a family cooks them on purpose, because hunters pay for the poison"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Hunters come for the oil. Fort Gysilla sends a boat for smoked perch, which the family cooks at the other end of the islet with other pans.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Food and drink)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: a family cooks them on purpose, because hunters pay for the poison"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "They give the first live trodh of each catch back to the lake.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Food and drink)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: a family cooks them on purpose, because hunters pay for the poison"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The fish on the racks kill any traveller who eats them, apart from an Argonian. Giant mudcrabs are in the cistern under the hearth.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Food and drink)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: a family cooks them on purpose, because hunters pay for the poison"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The mother wants the crabs out before the catch rots. Gysilla's boat has gone home half empty twice.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Food and drink)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: a family cooks them on purpose, because hunters pay for the poison"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "island",
+     "radius_m": 40,
+     "why": "the hamlet sits on its own low island in the lake"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 30,
+     "why": "boat landing on the island's sheltered side"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "treasure",
+     "detail": "a stoppered horn of old trodh oil, a poison for a blade, stronger than what the family sells, given by the mother for clearing the cistern",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant mudcrabs between the heaps of fish bones in the cistern",
+     "count": 3,
+     "reward": "boss-chest",
+     "setting": "interior"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the grandfather's box on the ledge of the cistern, with orcish arms and pearls",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "the mother, who sells trodh oil and other poisons, dried herbs and fish scales",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot over the perch fire",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a mat in the hut",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fishing for perch off the causeway",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "swamp reeds along the causeway",
+     "count": 3
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "All are Argonians, of the people who made the place.",
+    "counts": {
+     "ArgonianRace": 5
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Argonians eat the small fish trodh alive, since cooked trodh is a deadly poison.",
+    "source": "story/lore/topics/material-culture.md (Food and drink)",
+    "changed": "the use: a family cooks them on purpose, because hunters pay for the poison"
+   },
+   "design": {
+    "what": "racks where fish are cooked into poison",
+    "landmark": "A funnel of racks hangs with thousands of tiny fish that kill whoever eats them cooked.",
+    "met": "from afar",
+    "silhouette": "A wide open funnel on a narrow foot, with one low hut beside it.",
+    "approach": "A thread of smell comes over the water before the racks are in sight. Dead herons lie on the last stones of the causeway.",
+    "form": "Twelve rows of racks lean outward round the hearth, so that each drips clear of the row under it. Reed matting covers them on the outside. There is one gap to walk in by.",
+    "under": {
+     "scale": "small",
+     "text": "A round stone cistern with a dry floor. Three generations of pressed fish have been thrown into it, and the bones stand in heaps."
+    },
+    "now": "The hearth is undermined and cold.",
+    "sense": "Cold smoke and fish oil.",
+    "trick": {
+     "mass": "a funnel of racks on its narrow end",
+     "odd": "fish that are cooked to make poison",
+     "under": "a cistern of fish bones",
+     "does": "goes down through a hearth among crabs",
+     "takes": "a horn of blade poison"
+    },
+    "made": {
+     "pieces": [
+      "leaning rack in twelve rows with reed matting",
+      "rack gap with a gutter",
+      "oil press",
+      "fish-bone heap, in three sizes"
+     ]
+    },
+    "kits": [
+     "woven-reed",
+     "argonian-stilt-reed"
+    ]
+   }
+  },
+  {
+   "id": "marzai",
+   "name": "Marzai",
+   "status": "inhabited",
+   "held_by": "the elders of Marzai, two of whom sit at Aroxhu",
+   "population": 16,
+   "footprint_radius_m": 60,
+   "siting": "lakeshore",
+   "danger_band_id": "D4",
+   "importance": 4,
+   "summary": "One kiln climbs the whole hill at Marzai, twelve red chambers from the landing to the top. The lake floods its shore every year and no timber grows there, so the village burns one fire, at the bottom, and the heat goes up through all twelve. Houses lean on both sides for the warmth. The seventh chamber has cracked, and there is something in the diggings under it.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "map"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "A village of the Clay-Mound People stands on both flanks of its own kiln. A stair runs up beside it to a small Hist on the summit.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how large the kiln is: one serves the whole village and climbs its hill, because there is little to burn"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "Potters from Aroxhu settled here for the hill, which is red clay to the core, and its slope makes the draught. They brought a cutting of Aroxhu's Hist with them. Each generation has added a chamber at the top.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how large the kiln is: one serves the whole village and climbs its hill, because there is little to burn"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "A voriplasm, a crawling green slime, got into the clay diggings two years ago and left the bones of the best stoker behind it. The potters bricked up the mouth. With the props untended a gallery has settled, and the chamber above it has split.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how large the kiln is: one serves the whole village and climbs its hill, because there is little to burn"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "Potters, stokers, a ferryman and the woman who tends the Hist live here. All are Clay-Mound people.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how large the kiln is: one serves the whole village and climbs its hill, because there is little to burn"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Pots go by canoe to Truowa and Aroxhu, and salt and tin come back. Offcuts of cypress for the fire are bought from Kaj-Uxith. The red glaze comes only out of the seventh chamber.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how large the kiln is: one serves the whole village and climbs its hill, because there is little to burn"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The small Hist stands on the summit in a ring of tiles, with its pool of sap in front of it. Eggs are brought to it by boat.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how large the kiln is: one serves the whole village and climbs its hill, because there is little to burn"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The two lowest chambers are hot enough to burn. The voriplasm is in the diggings. A wisp has been drawing egg-carriers into deep water at night, and slaughterfish swim off the jetty.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how large the kiln is: one serves the whole village and climbs its hill, because there is little to burn"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "A light has been seen on the lake at night where no boat should be. The ferryman has seen another, on a barge that moors below the kiln. The people of the Ribcage say that Marzai cut their net-line, and the potters say that they did not. Potters of Aroxhu would like the secret of the red glaze.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how large the kiln is: one serves the whole village and climbs its hill, because there is little to burn"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "the mound and its built ground"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 40,
+     "why": "canoe landing on the lake"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Kilnman's Gauntlets, which make their wearer better at smithing, on the bones of the stoker in the deepest gallery",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the voriplasm in the clay diggings",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "communion",
+     "detail": "the power Blinding Light, given by the Hist on the summit for killing the wisp that draws egg-carriers into deep water",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the potters' stall at the landing, with potions in glazed jars, lockpicks, arrows, lamp oil and dyed cloth",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot in the warm mouth of the third chamber",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a guest bed in a house against the fourth chamber, where the wall is warm",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fishing for perch off the jetty",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "slaughterfish round the sunken canoe",
+     "count": 3,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "round the sunken canoe",
+     "bearing_deg": 240,
+     "distance_m": 130
+    },
+    {
+     "kind": "treasure",
+     "detail": "a sealed jar in the sunken canoe, with silver in it",
+     "count": 1,
+     "setting": "nearby"
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "All are Argonians, of the people who made the place.",
+    "counts": {
+     "ArgonianRace": 16
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Pottery is commonplace among Argonians.",
+    "source": "story/lore/topics/material-culture.md (Craft and materials)",
+    "changed": "how large the kiln is: one serves the whole village and climbs its hill, because there is little to burn"
+   },
+   "design": {
+    "what": "village on one hill-long kiln",
+    "landmark": "Twelve kiln chambers climb a hill in a row, and one fire at the foot heats them all.",
+    "met": "from afar",
+    "silhouette": "Red humps climbing a slope from the lake, each higher than the last, with one small tree at the summit.",
+    "approach": "Smoke stands along the whole ridge of the hill. Nearer, there are pots drying on every roof and wall.",
+    "form": "The chambers are joined end to end by openings as high as a door. The houses share the kiln's walls. The stair runs up the east side from the landing to the Hist.",
+    "under": {
+     "scale": "large",
+     "text": "The clay diggings: propped galleries on two levels under the kiln, with a bricked-up mouth behind the seventh chamber."
+    },
+    "now": "The seventh chamber cannot be fired until the gallery under it is propped.",
+    "sense": "Hot brick, and wood smoke at every height of the hill.",
+    "trick": {
+     "mass": "a row of red humps climbing a hill",
+     "odd": "one fire for a whole village",
+     "under": "clay galleries with a slime in them",
+     "does": "climbs a hill inside a kiln",
+     "takes": "gauntlets for a smith"
+    },
+    "made": {
+     "pieces": [
+      "kiln chamber, in six sizes, with door and smoke-hole",
+      "fire-mouth",
+      "house that leans on the kiln",
+      "clay gallery with props",
+      "brick stopping, broken"
+     ]
+    },
+    "kits": [
+     "red-clay-mound",
+     "imperial-workings"
+    ]
+   }
+  },
+  {
+   "id": "outpost-14-m85",
+   "name": "Kaj-Uxith",
+   "status": "inhabited",
+   "held_by": "Root-Folk of Helstrom",
+   "population": 5,
+   "footprint_radius_m": 40,
+   "siting": "island",
+   "danger_band_id": "D4",
+   "importance": 2,
+   "summary": "A dead cypress stands alone in the lake, broken off at the top, with lamps in its windows. The water rose round it long ago and killed it, and the heart rotted out. Five Root-Folk live inside. They cut their rooms out of the wood and sell what they cut. On the lake side the wall is now as thin as a hand, and it has begun to split.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "built",
+    "by": "the Root-Folk who moved into the tree",
+    "language": "jel",
+    "words": [
+     {
+      "word": "kaj",
+      "means": "giant",
+      "source": "Lore:Jel"
+     },
+     {
+      "word": "uxith",
+      "means": "nest, home",
+      "source": "Lore:Jel"
+     }
+    ],
+    "means": "Giant Nest",
+    "like": "Xal-uxith, \"sacred nest\" (Lore:Jel)"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "Five floors stand one over another round an open middle, joined by a ramp along the inside of the bark. The top is open to the sky.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md (Music)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the size: a very old cypress has rotted hollow and is wide enough to live in, because the lake killed it standing"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The tree drowned when the lake spread over its shore. Root-Folk came from Helstrom to trap eels, found the trunk hollow and moved in. Their adze marks are on every wall.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md (Music)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the size: a very old cypress has rotted hollow and is wide enough to live in, because the lake killed it standing"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "In the last storm the trunk split from the third floor to the fifth. The five have stopped cutting. The sound wood that is left is in the top of the tree, which lies where it fell with its far end in the lake.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md (Music)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the size: a very old cypress has rotted hollow and is wide enough to live in, because the lake killed it standing"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "A bow-maker, two carvers, a boat-woman and an old man who cooks live here.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md (Music)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the size: a very old cypress has rotted hollow and is wide enough to live in, because the lake killed it standing"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "They sell paddles, bows and shafts to passing boats, and offcuts to Marzai for its kiln.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md (Music)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the size: a very old cypress has rotted hollow and is wide enough to live in, because the lake killed it standing"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The tree was a cypress and never a Hist. They go home to Helstrom to hatch and to be buried.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md (Music)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the size: a very old cypress has rotted hollow and is wide enough to live in, because the lake killed it standing"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Giant leeches live in the flooded end of the fallen top.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md (Music)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the size: a very old cypress has rotted hollow and is wide enough to live in, because the lake killed it standing"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The bow-maker wants the black heartwood out of the fallen top to brace the split. A cask on the landing carries the Truowa quay-mark, and its owner has not come for it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md (Music)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the size: a very old cypress has rotted hollow and is wide enough to live in, because the lake killed it standing"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "island",
+     "radius_m": 40,
+     "why": "the station is on its own islet"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 30,
+     "why": "the landing"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Heartwood Bow, of black drowned cypress, which does the damage of a far costlier bow, made by the bow-maker for whoever brings the heartwood",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant leeches in the flooded end of the fallen tree-top",
+     "count": 5,
+     "reward": "boss-chest",
+     "setting": "interior"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "a drowned carver's tool-chest at the dry end of the hollow, with glass arrows and an ebony dagger",
+     "count": 1
+    },
+    {
+     "kind": "trader-fletcher",
+     "detail": "the bow-maker, who sells bows, arrows and bone knives",
+     "count": 1
+    },
+    {
+     "kind": "fence",
+     "detail": "the boat-woman at the far landing after dark, who buys stolen goods",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot on the hearthstone of the lowest floor",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a bed in a carved room on the second floor",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fishing from the landing",
+     "count": 1
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "All are Argonians, of the people who made the place.",
+    "counts": {
+     "ArgonianRace": 5
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "The Kothringi made drums as large as a wamasu out of hollow logs.",
+    "source": "story/lore/topics/kothringi.md (Music)",
+    "changed": "the size: a very old cypress has rotted hollow and is wide enough to live in, because the lake killed it standing"
+   },
+   "design": {
+    "what": "five floors inside one dead tree",
+    "landmark": "People live inside a drowned cypress and sell the wood that they cut out of its walls.",
+    "met": "from afar",
+    "silhouette": "One thick bare trunk with a flat broken top and no branches.",
+    "approach": "The trunk is taken for a tower until the bark can be seen. The lamps in it are at five heights.",
+    "form": "A door in the bark opens on the hearth floor. The ramp winds up past carved rooms with windows cut through the wall. Daylight comes down the middle.",
+    "under": {
+     "scale": "small",
+     "text": "The fallen top of the tree, a hollow log to walk into upright. The far end lies in the lake and is under water."
+    },
+    "now": "The split is as wide as an arm at the fourth floor.",
+    "sense": "Fresh-cut wood, and the lake lapping at the bark.",
+    "trick": {
+     "mass": "one bare broken trunk",
+     "odd": "people who sell the walls of their house",
+     "under": "a fallen hollow tree-top half in the lake",
+     "does": "climbs from floor to floor inside a tree",
+     "takes": "a bow of drowned heartwood"
+    },
+    "made": {
+     "pieces": [
+      "cypress trunk, outside, with windows and a split",
+      "trunk hall with a ramp round the wall",
+      "carved room off the ramp",
+      "fallen hollow top, dry and wet lengths"
+     ]
+    },
+    "kits": [
+     "canopy",
+     "spore-tree"
+    ]
+   }
+  },
+  {
+   "id": "outpost-9-m85",
+   "name": "Leaning Willow",
+   "status": "inhabited",
+   "held_by": "an eel-trapping family of the Root-Folk",
+   "population": 5,
+   "footprint_radius_m": 40,
+   "siting": "island",
+   "danger_band_id": "D4",
+   "importance": 2,
+   "summary": "A sandbar in the lake will not bear a post, so the family there grew a house. Four round rooms of living willow lean one on another under a crown that hangs to the water. Each was trained by a different generation. The roots were trained as well, into an eel-trap as large as a room. Something that bites has got into the trap. The third room is dying.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "built",
+    "by": "the boatmen of the lake, who steer by it",
+    "language": "english",
+    "words": [
+     {
+      "word": "leaning",
+      "means": "standing aslant",
+      "source": "plain English for what is seen there"
+     },
+     {
+      "word": "willow",
+      "means": "the tree that the house is",
+      "source": "plain English for what is seen there"
+     }
+    ],
+    "means": "the willow that leans",
+    "like": "Broken Tusk (Online:Broken Tusk)"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "One willow is the kitchen, the lodging, the bedrooms and the trap. A woven stair winds up the outside of it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (settlement-root-v1, Grounding)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: one willow is trained into a whole house, because the sandbar will not bear a post"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The great-grandmother tied the first saplings together to have a dry place to sleep. Her ties have grown into the bark of the lowest room. Those on the top room are new.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (settlement-root-v1, Grounding)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: one willow is trained into a whole house, because the sandbar will not bear a post"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The roots have to be cut back under water every spring. Ripper eels came into the trap two years ago and the family has not been able to do it since. The roots have choked one another. The room that they feed is losing its leaves.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (settlement-root-v1, Grounding)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: one willow is trained into a whole house, because the sandbar will not bear a post"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "A mother and father, their grown son and his wife, and an aunt who smokes the catch live here. All are Root-Folk.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (settlement-root-v1, Grounding)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: one willow is trained into a whole house, because the sandbar will not bear a post"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Smoked eels go to Marzai and Julo. News goes to the tree-minder at Helstrom with any boat bound there.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (settlement-root-v1, Grounding)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: one willow is trained into a whole house, because the sandbar will not bear a post"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "They belong to Helstrom's Hist. The willow is only a willow to them.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (settlement-root-v1, Grounding)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: one willow is trained into a whole house, because the sandbar will not bear a post"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Ripper eels are in the root-trap under the house. Slaughterfish swim off the sandbar.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (settlement-root-v1, Grounding)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: one willow is trained into a whole house, because the sandbar will not bear a post"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The father will pay for the trap to be cleared before the third room dies. His son has started to train a fifth, which the roots cannot feed either.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (settlement-root-v1, Grounding)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the use: one willow is trained into a whole house, because the sandbar will not bear a post"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "island",
+     "radius_m": 40,
+     "why": "the station is on its own islet"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 30,
+     "why": "the landing"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Green Shield, a light round shield grown in one piece on the tree, which makes its bearer better at blocking, given by the father for clearing the trap",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "ripper eels in the root-trap, waist deep",
+     "count": 4,
+     "reward": "treasure",
+     "setting": "interior"
+    },
+    {
+     "kind": "treasure",
+     "detail": "a bundle caught in the back of the trap, with a drowned trader's gold, garnets and glass arrows",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the aunt, who sells smoked eel, eel pie, bread and willow beer",
+     "count": 1
+    },
+    {
+     "kind": "inn-room",
+     "detail": "the second room, let to travellers",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fishing for eels from the kitchen step",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "willow bark and lake reeds",
+     "count": 4
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "slaughterfish off the sandbar",
+     "count": 3,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "off the sandbar",
+     "bearing_deg": 10,
+     "distance_m": 120
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "All are Argonians, of the people who made the place.",
+    "counts": {
+     "ArgonianRace": 5
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Argonians train living root and wood into shape; root-training is one of their crafts.",
+    "source": "story/lore/topics/material-culture.md (settlement-root-v1, Grounding)",
+    "changed": "the use: one willow is trained into a whole house, because the sandbar will not bear a post"
+   },
+   "design": {
+    "what": "house and eel-trap of living willow",
+    "landmark": "A family has trained one living willow into a house above the water and an eel-trap below it.",
+    "met": "from afar",
+    "silhouette": "A leaning stack of round baskets under a wide hanging crown.",
+    "approach": "A single green tree stands out in the lake. There are doors in it, one above another, and eel-smoke coming out of the lowest.",
+    "form": "Each room is a ball of woven living stems, with a door of full height. The stair hangs on the outside.",
+    "under": {
+     "scale": "small",
+     "text": "The root-trap, a basket of living roots as large as a room, waist deep, with a dry shelf round the wall and a mouth toward the open lake."
+    },
+    "now": "Yellow leaves are falling from the third room.",
+    "sense": "Green light, wet leaves and smoke.",
+    "trick": {
+     "mass": "stacked green baskets under a crown",
+     "odd": "one tree that is house and trap",
+     "under": "a living eel-trap",
+     "does": "wades in at the mouth of a trap",
+     "takes": "a shield grown on a tree"
+    },
+    "made": {
+     "pieces": [
+      "woven willow room, in four sizes",
+      "hanging crown",
+      "outside stair of living stems",
+      "root basket with a mouth"
+     ]
+    },
+    "kits": [
+     "canopy",
+     "root-and-sap"
+    ]
+   }
+  },
+  {
+   "id": "agia-nero",
+   "name": "Agia Nero",
+   "status": "ruined",
+   "held_by": "Wild; its drowned garrison below",
+   "population": 0,
+   "footprint_radius_m": 50,
+   "siting": "inland",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "summary": "Every garrison at Agia Nero had the same trouble. The tower sank, and the best spring for miles was at the bottom of it. Each built another storey on top and carried the well up through it. Three storeys lean out of the reeds now. The well goes down through those and four more, with a stair round it, to the yard where the first soldiers drew their water.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "map"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "Three stone drums stand one on another, each leaning its own way. One round shaft runs down the middle of all of them.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was built on top: the garrison would not leave its spring, so it added a storey and more well each time"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The Legion built the tower in the early Third Era for the sake of the spring. It sank by a storey every few generations. One floor went down in a single wet night with its watch asleep. The last garrison marched out when the Empire left.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was built on top: the garrison would not leave its spring, so it added a storey and more well each time"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Each garrison bricked off a floor from the shaft when it was given up. One of those walls gave way last winter. The drowned watch have come out on to the stair. The marsh water that was behind the wall lies at the foot of the well.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was built on top: the garrison would not leave its spring, so it added a storey and more well each time"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "There are no people here. The gatherers of Tum-Deek came for water until the winter.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was built on top: the garrison would not leave its spring, so it added a storey and more well each time"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Squared blocks from the yard are carried off for hearthstones.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was built on top: the garrison would not leave its spring, so it added a storey and more well each time"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The spring was blessed in the name of the Nine. Small coins from the blessings are still on the bottom.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was built on top: the garrison would not leave its spring, so it added a storey and more well each time"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Skeletons of the watch walk the stair of the well. Their captain guards the lowest floor. Giant mudcrabs have come in with the marsh water.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was built on top: the garrison would not leave its spring, so it added a storey and more well each time"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The gatherers of Tum-Deek want their well back. They will pay in salves for the stair to be cleared.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was built on top: the garrison would not leave its spring, so it added a storey and more well each time"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 50,
+     "why": "the ruin's yard"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Spring Captain's Cuirass, bright Legion steel that gives its wearer more health, on a stand beside the first well-head",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "skeletons of the drowned watch, in Legion harness, on the stair of the well",
+     "count": 5,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant mudcrabs in the flooded floor",
+     "count": 2,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the skeleton of the captain who drowned with the watch, at the door of the lowest floor",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the garrison's strongbox in the captain's room, with Legion steel and silver",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "officers' silver in the old kitchen, two floors down",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a made bed in the last garrison's barracks",
+     "count": 1
+    }
+   ],
+   "lore": {
+    "has": "Imperial houses that were built on this soil sank.",
+    "source": "story/lore/topics/material-culture.md (Building)",
+    "changed": "what was built on top: the garrison would not leave its spring, so it added a storey and more well each time"
+   },
+   "design": {
+    "what": "sunken tower round one deep well",
+    "landmark": "A well with a stair round it goes down through seven storeys of a tower that sank.",
+    "met": "from afar",
+    "silhouette": "Three fat stone drums piled one on another, each leaning a different way.",
+    "approach": "The tower leans over the path, higher than the trees. A slope of fallen stone goes up to a window.",
+    "form": "Each storey is one round room with a hearth, with an arch in the inner wall that opens on the well. The arches of the lower floors are bricked up. One is broken.",
+    "under": {
+     "scale": "large",
+     "text": "Four older floors open off the shaft: a barracks, a kitchen, a flooded guardroom and a captain's room. At the foot is a cave that the spring has washed out round the first yard and its well-head."
+    },
+    "now": "The dead are on the stair.",
+    "sense": "A cold breath out of the shaft, and water a long way down.",
+    "trick": {
+     "mass": "three leaning stone drums",
+     "odd": "a well carried up as a tower sank",
+     "under": "older floors and a first yard in a cave",
+     "does": "goes down the inside of a well",
+     "takes": "a captain's bright cuirass"
+    },
+    "made": {
+     "pieces": [
+      "leaning tower drum, in three tilts",
+      "well shaft with a stair, by the storey",
+      "bricked arch, whole and broken",
+      "washed cave with a well-head"
+     ]
+    },
+    "kits": [
+     "imperial-frontier",
+     "imperial-workings"
+    ]
+   }
+  },
+  {
+   "id": "fort-rustmoth",
+   "name": "Fort Rustmoth",
+   "culture_id": "crimson-red",
+   "status": "garrisoned",
+   "held_by": "An Archwarden captain and his soldiers",
+   "population": 12,
+   "footprint_radius_m": 70,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 3,
+   "summary": "Red water comes up under the east wall of Fort Rustmoth. Iron grows wherever it dries, and it has been climbing the stone since the Legion laid it. The east tower is twice as thick as the other three, black and lumpy to the top. The smith does not send for ore. A soldier with a pick breaks it off the wall.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "map"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "A square Imperial keep of four towers stands on a red hill over the road to Slough Point. The Archwardens garrison it for the Xeech-Leel, who rule in Helstrom.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where it grows: a red spring rises under a stone wall, so the iron has crusted on the fort"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The Third Empire raised it among the forts called after moths. The builders chose the one hard hill beside the road. It was hard because it is full of iron. When the Empire left, an Archein family took the keys.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where it grows: a red spring rises under a stone wall, so the iron has crusted on the fort"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The drain of the spring is blocked and the water has come up under the armoury. Racks of spears are crusting to the wall. The captain wants the spring cleared before it reaches the beds.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where it grows: a red spring rises under a stone wall, so the iron has crusted on the fort"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "An Argonian captain and eight soldiers serve here. A Nibenese cook and her two grown children run the kitchen, as their family did for the Legion.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where it grows: a red spring rises under a stone wall, so the iron has crusted on the fort"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "The smith sends swords, nails and pots down to Gideon by cart. Flour, salt fish and pay come back.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where it grows: a red spring rises under a stone wall, so the iron has crusted on the fort"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The soldiers belong to the Hist of their own villages. The cook has a shrine to Zenithar behind the flour.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where it grows: a red spring rises under a stone wall, so the iron has crusted on the fort"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "A king spider crab and its young are in the spring cave.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where it grows: a red spring rises under a stone wall, so the iron has crusted on the fort"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "A sergeant wants to know who is putting the ward-stakes back at Aransel. The last man who went down to clear the drain has not come up.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Craft and materials)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where it grows: a red spring rises under a stone wall, so the iron has crusted on the fort"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 70,
+     "why": "a keep on a mound above the road"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Eastgate, a mace of the fort's own iron that drains the stamina of whatever it hits, forged by the smith for whoever clears the spring",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "a king spider crab in the spring cave",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "young spider crabs in the drain",
+     "count": 4,
+     "reward": "treasure",
+     "setting": "interior"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the coin, steel plate armour and gems of the soldier who went down first",
+     "count": 1
+    },
+    {
+     "kind": "ore-vein",
+     "detail": "iron ore on the outer face of the east tower, which the smith lets a visitor mine",
+     "count": 4
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the quartermaster, who sells steel arms and armour, arrows and iron ingots",
+     "count": 1
+    },
+    {
+     "kind": "forge",
+     "detail": "a forge in the yard",
+     "count": 1
+    },
+    {
+     "kind": "grindstone",
+     "detail": "a grindstone beside the forge",
+     "count": 1
+    },
+    {
+     "kind": "armour-workbench",
+     "detail": "an armour workbench under the lean-to",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "the captain, an Adept trainer in Heavy Armor",
+     "count": 1
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "An Archwarden garrison is Argonian; the kitchen has been in one Nibenese family since the Legion's time.",
+    "counts": {
+     "ArgonianRace": 9,
+     "ImperialRace": 3
+    },
+    "why": {
+     "ImperialRace": "a cook and her two grown children, whose family stayed on when the Legion left"
+    }
+   },
+   "lore": {
+    "has": "Bog iron is one of the materials that the marsh gives.",
+    "source": "story/lore/topics/material-culture.md (Craft and materials)",
+    "changed": "where it grows: a red spring rises under a stone wall, so the iron has crusted on the fort"
+   },
+   "design": {
+    "what": "fort with ore growing on it",
+    "landmark": "Iron ore has grown over a tower of the fort, and the garrison mines its own wall.",
+    "met": "from afar",
+    "silhouette": "A square keep with three neat towers and a fourth swollen to twice their girth.",
+    "approach": "Red water runs down every gully of the hill to the road. The black tower is the last to come into sight, above the trees.",
+    "form": "A yard with a tower at each corner and a hall between two of them. The windows on the east side have closed over with iron. The stair of the east tower stops after one turn.",
+    "under": {
+     "scale": "small",
+     "text": "The spring cave, as high as a hall, red from top to bottom, with iron hanging from the roof in strings. A drain leads out of it."
+    },
+    "now": "The armoury floor is wet and red.",
+    "sense": "The taste of iron, and a pick ringing on the wall.",
+    "trick": {
+     "mass": "a keep with one swollen black tower",
+     "odd": "ore growing on a wall",
+     "under": "a red spring cave",
+     "does": "mines a fort's own tower",
+     "takes": "a mace of the fort's iron"
+    },
+    "made": {
+     "pieces": [
+      "fort tower with an iron crust",
+      "iron-closed window",
+      "red spring cave with iron strings",
+      "red gully"
+     ]
+    },
+    "kits": [
+     "imperial-frontier",
+     "imperial-workings"
+    ]
+   }
+  },
+  {
+   "id": "gandranen",
+   "name": "Gandranen",
+   "status": "ruined",
+   "held_by": "The Fenlord and his dead",
+   "population": 0,
+   "footprint_radius_m": 100,
+   "siting": "swamp",
+   "danger_band_id": "D4",
+   "importance": 4,
+   "summary": "The library at Gandranen draws books to itself from every land and every age. Its maker died without ending the spell. The shelves filled, the floors filled, and at last the dome split down one side. Books have been sliding out into the swamp ever since. The slope is as high as the dome now. The way in is at the top.",
+   "lore_page": "Lore:Gandranen Ruins",
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "map"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "Half a white dome stands on a reed island with a hillside of books against it. Under the library is a far older tomb.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Gandranen Ruins",
+       "locator": "Lore:Gandranen Ruins"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the number of books: the spell was never ended, and they have burst the dome"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "Barsaebic Ayleids cut the tomb after 1E 198 for one of the Fenlords, their necromancer kings. An Ayleid sorceress devoted to Hermaeus Mora built the library over it. In the Second Era scholars read a book there that was not written until the Fourth.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Gandranen Ruins",
+       "locator": "Lore:Gandranen Ruins"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the number of books: the spell was never ended, and they have burst the dome"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The slope slipped in the spring rain and opened a tunnel near the top. It goes down through the packed books to the door of the tomb.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Gandranen Ruins",
+       "locator": "Lore:Gandranen Ruins"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the number of books: the spell was never ended, and they have burst the dome"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "There are no people here. Scholars from Stormhold come two or three times a year. Three of them went into the tunnels and are there still.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Gandranen Ruins",
+       "locator": "Lore:Gandranen Ruins"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the number of books: the spell was never ended, and they have burst the dome"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Books from the slope are sold at Stormhold. Most are damp.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Gandranen Ruins",
+       "locator": "Lore:Gandranen Ruins"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the number of books: the spell was never ended, and they have burst the dome"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "The spell is a service to Hermaeus Mora and goes on without a priest.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Gandranen Ruins",
+       "locator": "Lore:Gandranen Ruins"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the number of books: the spell was never ended, and they have burst the dome"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Giant centipedes nest in the tunnels. In the tomb the slaves whom the Fenlord raised are still cutting stone for him. They turn on whoever comes in. He sits at the end of the last hall.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Gandranen Ruins",
+       "locator": "Lore:Gandranen Ruins"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the number of books: the spell was never ended, and they have burst the dome"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "A scholar at the foot of the slope wants the notes that the lost three had with them.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Gandranen Ruins",
+       "locator": "Lore:Gandranen Ruins"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the number of books: the spell was never ended, and they have burst the dome"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "island",
+     "radius_m": 100,
+     "why": "the ruin sits among water on a reed island"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "skill-book",
+     "detail": "books that teach Alteration, Enchanting and Illusion, on the shelves under the dome",
+     "count": 3,
+     "sharp": true
+    },
+    {
+     "kind": "spell-tome",
+     "detail": "an Adept Alteration tome, half out of the tunnel wall",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant centipedes in the book tunnels",
+     "count": 4,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the packs of three dead scholars in a side tunnel, with scrolls, soul gems and gold",
+     "count": 1
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "Naga skeletons with mauls, the Fenlord's raised slaves, in the tomb halls",
+     "count": 8,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the Fenlord, an undead king, on a white throne at the end of the last hall",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the Fenlord's stone chest behind the throne, with glass arms and gold",
+     "count": 1
+    }
+   ],
+   "lore": {
+    "has": "Gandranen has a magical library that draws books, over the tomb of a Fenlord.",
+    "source": "story/lore/regions/shadowfen.md (Notable places)",
+    "changed": "the number of books: the spell was never ended, and they have burst the dome"
+   },
+   "design": {
+    "what": "library burst open by its own books",
+    "landmark": "A hillside of books has poured out of a split white dome into the swamp.",
+    "met": "from afar",
+    "silhouette": "Half of a cracked white dome with a long slope running down from the break.",
+    "approach": "Wet pages lie in the reeds a long way out. The slope beside the dome looks like a landslip until the spines can be seen.",
+    "form": "Feet have worn a path up the slope. At the top a gap leads in under the dome, where the shelves still stand. Tunnels as high as a door go down from there.",
+    "under": {
+     "scale": "sprawling",
+     "text": "Tunnels through pressed books, then scrolls, then clay tablets. Behind the tablets is the tomb door, and beyond it a run of high white halls with fresh-cut walls."
+    },
+    "now": "The new tunnel is open.",
+    "sense": "Old paper, and hammers far down.",
+    "trick": {
+     "mass": "half a dome and a hill of books",
+     "odd": "a spell that cannot stop calling books",
+     "under": "tunnels through paper to a tomb",
+     "does": "climbs a landslide of books",
+     "takes": "books that teach magic"
+    },
+    "made": {
+     "pieces": [
+      "half dome, split",
+      "slope of books, in sections",
+      "tunnel of pressed books, straight, bent and forked",
+      "tomb hall, finished and half cut"
+     ]
+    },
+    "kits": [
+     "ayleid-white",
+     "kothringi-deep"
+    ]
+   }
+  },
+  {
+   "id": "gemin",
+   "name": "Gemin",
+   "status": "ruined",
+   "held_by": "Wild; haunted",
+   "population": 0,
+   "footprint_radius_m": 90,
+   "siting": "swamp",
+   "danger_band_id": "D4",
+   "importance": 3,
+   "summary": "Two white slabs lean together over a slit in a hillside. The Vaults of Gemin go down behind it for five levels, without a lamp bracket in any of them. The Orma cut them, a people born without eyes who found their way by sound. The scholars who came after them brought torches. Those scholars are dead down there now, and a light brings them.",
+   "lore_page": "Lore:Vaults of Gemin",
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [
+    {
+     "alias": "Vaults of Gemin",
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Vaults of Gemin",
+      "locator": "Lore:Vaults of Gemin",
+      "url": "https://en.uesp.net/wiki/Lore:Vaults_of_Gemin"
+     }
+    }
+   ],
+   "name_from": {
+    "from": "map"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The vaults were made to be walked in the dark. On each level something can be heard from the head of the stair. The way on lies toward it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.orma"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Vaults of Gemin",
+       "locator": "Lore:Vaults of Gemin"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: whose the Vaults of Gemin were: the Orma cut them, so they have no light in them"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The Orma were gone from the province by the late Third Era. The Conclave of Baal, scholars of Stormhold, locked an ancient tablet away here that shows where Murkwood lies. The lower levels flooded and drowned the scholars on watch. The tablet was carried off later. Broken pieces of it were left.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.orma"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Vaults of Gemin",
+       "locator": "Lore:Vaults of Gemin"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: whose the Vaults of Gemin were: the Orma cut them, so they have no light in them"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "A scholar of Stormhold went in last month for fragments of the tablet and has not come back.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.orma"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Vaults of Gemin",
+       "locator": "Lore:Vaults of Gemin"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: whose the Vaults of Gemin were: the Orma cut them, so they have no light in them"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "There are no people here. A ruin-warden of Jal-Veesa stands outside from time to time.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.orma"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Vaults of Gemin",
+       "locator": "Lore:Vaults of Gemin"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: whose the Vaults of Gemin were: the Orma cut them, so they have no light in them"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Collectors in Stormhold buy fragments of the tablet.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.orma"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Vaults of Gemin",
+       "locator": "Lore:Vaults of Gemin"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: whose the Vaults of Gemin were: the Orma cut them, so they have no light in them"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "Each level has a niche worn smooth by hands. The niches are empty.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.orma"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Vaults of Gemin",
+       "locator": "Lore:Vaults of Gemin"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: whose the Vaults of Gemin were: the Orma cut them, so they have no light in them"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The drowned scholars walk the lower levels. A lit torch brings them sooner. Slaughterfish swim in the flooded hall. A dread wraith guards the lowest vault.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.orma"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Vaults of Gemin",
+       "locator": "Lore:Vaults of Gemin"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: whose the Vaults of Gemin were: the Orma cut them, so they have no light in them"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The missing scholar's colleague at Stormhold pays for news of her, and for any fragment.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.orma"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Vaults of Gemin",
+       "locator": "Lore:Vaults of Gemin"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: whose the Vaults of Gemin were: the Orma cut them, so they have no light in them"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 90,
+     "facing_deg": 180,
+     "why": "the sunk vault entrance cut into a slope"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Orma Shoes, soft shoes in which a step makes no noise, in a niche on the third level",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "skeletons of the drowned scholars, on the third and fifth levels",
+     "count": 6,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "slaughterfish in the flooded hall",
+     "count": 4,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "fragments of an ancient tablet and the scholar's pack, on the floor of the lowest vault",
+     "count": 1
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the vault's guardian, a dread wraith, in the lowest vault",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the Conclave's iron chest in the lowest vault, with glass armour, scrolls and gold",
+     "count": 1
+    }
+   ],
+   "lore": {
+    "has": "The Orma are a people of this marsh born without eyes, masters of touch and their other senses.",
+    "source": "story/lore/topics/loading-facts.md fact.orma",
+    "changed": "whose the Vaults of Gemin were: the Orma cut them, so they have no light in them"
+   },
+   "design": {
+    "what": "vaults cut by an eyeless people",
+    "landmark": "Five levels were cut without a single lamp, and the way through them is found by sound.",
+    "met": "at the rim",
+    "silhouette": "Two tall pale slabs propped against each other over a black gap.",
+    "approach": "A path of round stones goes up a wet slope to the slabs. The dark between them begins at the first step.",
+    "form": "The passages have rounded corners and a ridge along the wall at the height of a hand. A warning is carved at the head of each stair, deep enough to be felt, and a visitor can read it.",
+    "under": {
+     "scale": "sprawling",
+     "text": "Five levels. A drip leads across the first, falling water across the second and a low hum across the third. The fourth is flooded, with short dives between dry landings. The Conclave's vault is on the fifth."
+    },
+    "now": "The missing scholar's lamp is lying on the second stair.",
+    "sense": "Total dark, and one sound in it.",
+    "trick": {
+     "mass": "two slabs over a black slit",
+     "odd": "a place cut by people without eyes",
+     "under": "five levels with no light",
+     "does": "finds the way by listening",
+     "takes": "shoes that make no noise"
+    },
+    "made": {
+     "pieces": [
+      "leaning slab pair",
+      "round-cornered passage with a hand ridge",
+      "carved warning stone",
+      "flooded hall with dry landings"
+     ]
+    },
+    "kits": [
+     "wild-deep",
+     "ayleid-white"
+    ]
+   }
+  },
+  {
+   "id": "loriasel",
+   "name": "Loriasel",
+   "status": "ruined",
+   "held_by": "Lamias below; ruin-wardens of Jal-Veesa at the foot of the hill",
+   "population": 0,
+   "footprint_radius_m": 110,
+   "siting": "hilltop",
+   "danger_band_id": "D4",
+   "importance": 4,
+   "summary": "The Ayleids cut a theatre out of a hilltop above the fens and hid a stair behind the stage. Singers used to stand on it, out of sight. It goes down to caverns where lamias live now, and their noise comes up through the empty stage. Looters broke the bronze door that shut the stair. The lamias have begun to come up as well.",
+   "lore_page": "Lore:Loriasel",
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "map"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "A white half-circle of seats is cut into the top of a hill over the Venomous Fens. The citadel of its lord lies inside the hill. The caverns are under that.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Loriasel",
+       "locator": "Lore:Loriasel"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the two are joined: the builders cut a stair from the caves to the stage for hidden singers"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "Barsaebic Ayleids built it after 1E 198 to honour the Ten Ancestors. They wrung the magic out of Argonian captives and stored it in keystones. The lord bound his knights by their arms, and his Enchanter turned the binding on him. The knights' ghosts were freed in 2E 582, but the arms still move their bones.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Loriasel",
+       "locator": "Lore:Loriasel"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the two are joined: the builders cut a stair from the caves to the stage for hidden singers"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "A band of looters broke the bronze door to get at the keystones. One was caught. The others went down and have not been seen again. Lamias hunt on the stage.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Loriasel",
+       "locator": "Lore:Loriasel"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the two are joined: the builders cut a stair from the caves to the stage for hidden singers"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "Two ruin-wardens from Jal-Veesa, Azhuuk-Ma and Keeshu-Ra, take turns at a post at the foot of the hill. They do not go inside.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Loriasel",
+       "locator": "Lore:Loriasel"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the two are joined: the builders cut a stair from the caves to the stage for hidden singers"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Stormhold's traders pay the wardens in goods to turn looters away. A keystone sells there for more than a boat.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Loriasel",
+       "locator": "Lore:Loriasel"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the two are joined: the builders cut a stair from the caves to the stage for hidden singers"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "A shoot of the Hist grows beside the wardens' post. They lay a flower there for the captives. An old shrine to Azura stands outside the walls.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Loriasel",
+       "locator": "Lore:Loriasel"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the two are joined: the builders cut a stair from the caves to the stage for hidden singers"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Lamias are on the stage and in the caverns. The bound knights stand in the guard hall of the citadel. The Enchanter's wraith is in the hall of the keystones.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Loriasel",
+       "locator": "Lore:Loriasel"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the two are joined: the builders cut a stair from the caves to the stage for hidden singers"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The two wardens disagree about the looter whom they caught. The rest of the band are somewhere in the caverns.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md (Notable places)"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Loriasel",
+       "locator": "Lore:Loriasel"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the two are joined: the builders cut a stair from the caves to the stage for hidden singers"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 110,
+     "why": "the citadel stands on a hill over the fens"
+    },
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 50,
+     "facing_deg": 90,
+     "why": "the lamia caverns below open into the hill"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "altar-power",
+     "detail": "the last keystone, which teaches a power: once a day it gives back all magicka",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "lamias on the stage, on the singers' stair and in the caverns",
+     "count": 6,
+     "reward": "gold-hoard"
+    },
+    {
+     "kind": "gold-hoard",
+     "detail": "rings, mirrors and the looters' packs in the lamias' largest cavern",
+     "count": 1
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "skeletons of the lord's knights, in the citadel's guard hall",
+     "count": 5,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the wraith of the Enchanter in the hall of the keystones",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the lord's chest at the head of the hall of the keystones",
+     "count": 1
+    },
+    {
+     "kind": "arcane-enchanter",
+     "detail": "the Enchanter's own table",
+     "count": 1
+    }
+   ],
+   "lore": {
+    "has": "Loriasel is a Barsaebic citadel and theatre on a hill, with caves full of lamias beneath it.",
+    "source": "story/lore/regions/shadowfen.md (Notable places)",
+    "changed": "that the two are joined: the builders cut a stair from the caves to the stage for hidden singers"
+   },
+   "design": {
+    "what": "hilltop theatre joined to lamia caves",
+    "landmark": "The noise of lamias comes up a hidden stair and out of an empty stage.",
+    "met": "from afar",
+    "silhouette": "A broad hill with a white half-circle cut out of its top and one tall stone upright inside it.",
+    "approach": "The hill with a white bite in it can be seen from Ashgate Landing. Close to it there is hissing, which comes from the stage.",
+    "form": "Rows of seats look down on a round stage. Behind it is a wall of ten tall niches. Nine have their bronze gratings. The door in the tenth lies broken.",
+    "under": {
+     "scale": "sprawling",
+     "text": "The singers' stair goes down to a landing with two ways on. One leads to warm caverns with a river in them, and the other to the citadel's tombs, guard hall and hall of keystones."
+    },
+    "now": "The stair is open.",
+    "sense": "Hissing and calling out of a stone wall.",
+    "trick": {
+     "mass": "a hilltop with a white bite in it",
+     "odd": "a stage that carries the noise of a cave",
+     "under": "lamia caverns and an Ayleid citadel",
+     "does": "goes down behind a stage",
+     "takes": "a keystone's power"
+    },
+    "made": {
+     "pieces": [
+      "curved seats, by the wedge",
+      "stage wall of ten niches",
+      "singers' stair",
+      "keystone stand"
+     ]
+    },
+    "kits": [
+     "ayleid-white",
+     "wild-deep"
+    ]
+   }
+  },
+  {
+   "id": "slough-point",
+   "name": "Slough Point",
+   "culture_id": "pale-green",
+   "status": "inhabited",
+   "held_by": "Its own people",
+   "population": 8,
+   "footprint_radius_m": 70,
+   "siting": "riverbank",
+   "danger_band_id": "D3",
+   "importance": 3,
+   "summary": "Half of the white bridge at Slough Point is under the river. The Slough used to cover it for days at a time. Then one wet season took the ground from under the eastern piers. The road runs down a slope into the water and on along the bed, with carts still on it. The people live under the half that stands, in houses hung from the arches.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "map"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "Four white arches stand on the west bank with an inn, two shops and a few homes beneath them. A fifth tips down into the river.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/secondary-settlements.md",
+       "locator": "story/lore/regions/secondary-settlements.md (Book-only)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much still stands: a wet season undercut the eastern piers, and that half has stayed under"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The Imperial Commission built the bridge under the Third Empire to carry the road to Gideon. A Legion column was crossing with a governor's coach when the eastern half went. The masons' families moved in under the rest, out of the rain.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/secondary-settlements.md",
+       "locator": "story/lore/regions/secondary-settlements.md (Book-only)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much still stands: a wet season undercut the eastern piers, and that half has stayed under"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "A dreugh has made its den in the drowned gatehouse at the far end. It cuts any line that is let down over the road.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/secondary-settlements.md",
+       "locator": "story/lore/regions/secondary-settlements.md (Book-only)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much still stands: a wet season undercut the eastern piers, and that half has stayed under"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "Eight people live here: an innkeeper, a herb-woman, a coachman, a Khajiit shopkeeper, a woman who lives in a pier, and three who fish. Half are lukiul, Argonians raised in Imperial ways.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/secondary-settlements.md",
+       "locator": "story/lore/regions/secondary-settlements.md (Book-only)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much still stands: a wet season undercut the eastern piers, and that half has stayed under"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Fish, pots and reed come in from Umpholo. Brandy and cloth from Cyrodiil go the other way.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/secondary-settlements.md",
+       "locator": "story/lore/regions/secondary-settlements.md (Book-only)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much still stands: a wet season undercut the eastern piers, and that half has stayed under"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "A shrine to Dibella stands at the head of the ramp. Flowers are left there for the dead on the river bed.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/secondary-settlements.md",
+       "locator": "story/lore/regions/secondary-settlements.md (Book-only)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much still stands: a wet season undercut the eastern piers, and that half has stayed under"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Slaughterfish swim along the drowned road. The dreugh is in the gatehouse. The arches are safe.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/secondary-settlements.md",
+       "locator": "story/lore/regions/secondary-settlements.md (Book-only)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much still stands: a wet season undercut the eastern piers, and that half has stayed under"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "A trader of Gideon has been locked in the third pier since a fight at the inn. His brother there, Titus Faenius, sends him food with the carters. Relic-hunters at the bar talk about the white stone at Aransel.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/secondary-settlements.md",
+       "locator": "story/lore/regions/secondary-settlements.md (Book-only)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: how much still stands: a wet season undercut the eastern piers, and that half has stayed under"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 70,
+     "why": "the village around the customs house"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 70,
+     "why": "the river and the bridge head"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Governor's Sword, elven steel that takes magicka from whomever it cuts, under the seat of the drowned coach",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "slaughterfish along the drowned road",
+     "count": 4,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "a dreugh in the lower room of the drowned gatehouse",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "interior"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the column's pay-box on a cart beside the coach",
+     "count": 1
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the governor's travelling chest in the dry upper room of the gatehouse",
+     "count": 1
+    },
+    {
+     "kind": "coach-stop",
+     "detail": "a coach and driver on the road above, beside the shrine",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the inn under the widest arch, with ale, brandy and fried fish",
+     "count": 1
+    },
+    {
+     "kind": "inn-room",
+     "detail": "a room hung under the arch",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "a Khajiit's hanging shop, with rope, lockpicks, lanterns, arrows and Elsweyr cloth",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "the herb-woman, who sells herbs, cures, poisons and potions of waterbreathing",
+     "count": 1
+    },
+    {
+     "kind": "fence",
+     "detail": "the woman in the last dry pier, who buys stolen goods",
+     "count": 1
+    },
+    {
+     "kind": "shrine-blessing",
+     "detail": "a shrine of Dibella at the head of the ramp",
+     "count": 1
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "Descendants of an Imperial building gang and the Lukiul who fed them, with one Khajiit trader.",
+    "counts": {
+     "ArgonianRace": 4,
+     "ImperialRace": 3,
+     "KhajiitRace": 1
+    },
+    "why": {
+     "ImperialRace": "three descendants of the engineers who stayed",
+     "KhajiitRace": "the shopkeeper, who came with a caravan and liked the heights"
+    }
+   },
+   "lore": {
+    "has": "The white bridge at Slough Point is swamped by the river for days at a time.",
+    "source": "story/lore/regions/secondary-settlements.md (Book-only)",
+    "changed": "how much still stands: a wet season undercut the eastern piers, and that half has stayed under"
+   },
+   "design": {
+    "what": "village under half a drowned bridge",
+    "landmark": "Half of a great bridge lies on the river bed with a column of carts still on it.",
+    "met": "from afar",
+    "silhouette": "Four tall white arches crowded underneath with hanging houses, and a last span tilted into the water.",
+    "approach": "The road from Gideon runs up on to the bridge and then down a slope into the river.",
+    "form": "Stairs go down from the road through a hatch at each pier. The inn hangs in the widest arch, the shops in the next, and the homes over the water.",
+    "under": {
+     "scale": "large",
+     "text": "The road goes on along the river bed, eight metres down, with carts, bones in Legion armour and a black coach. The gatehouse at its end stands up out of the water. Its upper room is dry."
+    },
+    "now": "The fishing lines come up cut.",
+    "sense": "Water under the floor, and wheels overhead.",
+    "trick": {
+     "mass": "white arches and one tilted span",
+     "odd": "a road that goes on under a river",
+     "under": "a drowned column and a gatehouse",
+     "does": "opens a coach on a river bed",
+     "takes": "a governor's sword"
+    },
+    "made": {
+     "pieces": [
+      "white bridge arch",
+      "tilted span",
+      "house hung under an arch, in four kinds",
+      "drowned road with carts and coach",
+      "gatehouse, half drowned"
+     ]
+    },
+    "kits": [
+     "imperial-frontier",
+     "imperial-roads"
+    ]
+   }
+  },
+  {
+   "id": "tribal-camp-m9-m70",
+   "name": "Broken Spear Camp",
+   "status": "occupied",
+   "held_by": "a band of tribeless Naga under their champion",
+   "population": 7,
+   "footprint_radius_m": 45,
+   "siting": "swamp",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "Hundreds of spears stand in a ring in the swamp. Each was planted by a Naga who lost. Band after band has used the place. They have no tribe and no elders to settle who leads, so they settle it in the pit in the middle, a sunk stone court far older than any of them. A beaten fighter leaves his spear behind.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "built",
+    "by": "carters on the Slough Point road, for the snapped spears at the gap in the ring",
+    "language": "english",
+    "words": [
+     {
+      "word": "broken",
+      "means": "snapped",
+      "source": "plain English for what is seen there"
+     },
+     {
+      "word": "spear",
+      "means": "the weapon that is planted there",
+      "source": "plain English for what is seen there"
+     },
+     {
+      "word": "camp",
+      "means": "where the band lives",
+      "source": "plain English for what is seen there"
+     }
+    ],
+    "means": "the camp at the broken spears",
+    "like": "Broken Tusk (Online:Broken Tusk)"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "The ring of spears is thick enough to hide a camp. Inside are hide shelters, a fire and a stepped stone pit with sand on its floor.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.drakeeh-gauntlet"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where the arena stands: this band has no walls, so it uses the sunk court of an old xanmeer and fences it with the losers' spears"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The court belonged to a xanmeer that has gone under the mud. The marsh tribes will not use it, which is why the first band did. The oldest spears are nearest the pit.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.drakeeh-gauntlet"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where the arena stands: this band has no walls, so it uses the sunk court of an old xanmeer and fences it with the losers' spears"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The champion has killed two of his own band in a month. Bouts used to end at the first fall.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.drakeeh-gauntlet"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where the arena stands: this band has no walls, so it uses the sunk court of an old xanmeer and fences it with the losers' spears"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "Seven Naga live here. All are tribeless. Four of them were beaten here and stayed.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.drakeeh-gauntlet"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where the arena stands: this band has no walls, so it uses the sunk court of an old xanmeer and fences it with the losers' spears"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "They rob carts on the road to Slough Point.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.drakeeh-gauntlet"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where the arena stands: this band has no walls, so it uses the sunk court of an old xanmeer and fences it with the losers' spears"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "They swear by the jade death masks that hang in the hall under the steps. The masks are worn for rank.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.drakeeh-gauntlet"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where the arena stands: this band has no walls, so it uses the sunk court of an old xanmeer and fences it with the losers' spears"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The band attacks on sight. The champion waits on the sand.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.drakeeh-gauntlet"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where the arena stands: this band has no walls, so it uses the sunk court of an old xanmeer and fences it with the losers' spears"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "A soldier at Fort Rustmoth wants his grandfather's spear back out of the ring. Two of the band would be glad to see the champion beaten.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.drakeeh-gauntlet"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: where the arena stands: this band has no walls, so it uses the sunk court of an old xanmeer and fences it with the losers' spears"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 45,
+     "why": "camp"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Champion's Claws, a pair of jade claws that now and then leave a foe unable to move, on the champion's hands",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the champion of the band, on the sand of the pit",
+     "count": 1,
+     "reward": "unique-item"
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "Naga of the band round the pit",
+     "count": 6,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the band's winnings in a chest under the drum, with Imperial steel and rings",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "offerings of jade in the painted hall under the north steps",
+     "count": 1
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "All are Argonians, of the people who made the place.",
+    "counts": {
+     "ArgonianRace": 7
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "The Blackguards, a Naga band, had an arena for people who questioned their leader.",
+    "source": "story/lore/topics/loading-facts.md fact.drakeeh-gauntlet",
+    "changed": "where the arena stands: this band has no walls, so it uses the sunk court of an old xanmeer and fences it with the losers' spears"
+   },
+   "design": {
+    "what": "fighting pit fenced with losers' spears",
+    "landmark": "Each spear in a ring of hundreds was planted by a fighter who lost in the pit inside it.",
+    "met": "at the rim",
+    "silhouette": "A ring of planted spears, tallest at the far side and leaning outward.",
+    "approach": "A drum sounds over the swamp. The gap in the spears is as wide as one Naga. Snapped shafts lie in it.",
+    "form": "The spears stand in rows with cloth and shields still tied to some. Steps go down to the sand on all four sides of the pit.",
+    "under": {
+     "scale": "small",
+     "text": "A dry stair behind the north steps goes down to one long painted hall with jade masks on its pegs."
+    },
+    "now": "The sand has not been raked since the last bout.",
+    "sense": "A drum, hot sand and wood-smoke.",
+    "trick": {
+     "mass": "a ring of planted spears",
+     "odd": "rank settled in a pit",
+     "under": "a painted hall of jade masks",
+     "does": "fights a champion on the sand",
+     "takes": "a pair of jade claws"
+    },
+    "made": {
+     "pieces": [
+      "planted spears, in rows of four ages",
+      "stepped court with a sand floor",
+      "painted hall with mask pegs"
+     ]
+    },
+    "kits": [
+     "xanmeer-stone",
+     "argonian-stilt-reed"
+    ]
+   }
+  },
+  {
+   "id": "fort-gysilla",
+   "name": "Fort Gysilla",
+   "place_kind_id": "fort",
+   "status": "garrisoned",
+   "held_by": "Captain and commander of the Archein garrison",
+   "population": 20,
+   "footprint_radius_m": 40,
+   "siting": "island",
+   "danger_band_id": "D3",
+   "importance": 4,
+   "summary": "From across the lake Fort Gysilla is a hill of straw. A village strips its old thatch and lays new. The garrison on this islet never had enough hands to do that between two rains, so each coat went on over the last. The roof is three times as high as the fort. The soldiers live in it. There has been smoke in the lowest rooms for three days.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "map"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "A round curtain wall stands at the water with a low stone keep inside it. The peak of reed goes up from the keep's walls. It is full of rooms and ramps.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the old roof is still there: a garrison alone on an islet only ever laid new thatch over old"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "The Empire built the fort to guard the lake. Its last soldiers were Archein, an Argonian tribe that served the Empire. They stayed when it left, and their families moved up into the thatch as they grew.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the old roof is still there: a garrison alone on an islet only ever laid new thatch over old"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Reed that is packed wet heats by itself. The oldest coats have caught, down behind the vault. Three iron lids shut the air away from them. A young guard opened the lids to warm the prisoners' floor and has not told the captain.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the old roof is still there: a garrison alone on an islet only ever laid new thatch over old"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "A captain, a commander, a smith, a quartermaster and sixteen soldiers and kin live here. Most were born in the roof.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the old roof is still there: a garrison alone on an islet only ever laid new thatch over old"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "The garrison stops boats on the lake for the Archwardens. Grain and smoked fish come from Yalugo at a low price, and perch from Luntoc.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the old roof is still there: a garrison alone on an islet only ever laid new thatch over old"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "A chapel of the Nine has been cut into the fifth coat of the thatch. Its floor was once the outside of the roof.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the old roof is still there: a garrison alone on an islet only ever laid new thatch over old"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Skeevers live in the crushed coats behind the vault, where the reed is smouldering. Whoever fights in the fort fights the whole garrison. The soldiers warn a visitor not to carry a torch above the first ramp.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the old roof is still there: a garrison alone on an islet only ever laid new thatch over old"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The three lids have to be shut before the smoke reaches the sleeping-rooms. The captain has three runaways in a barred lock-room and is afraid that Stormhold will hear of it. Truowa's egg-boat is locked in the boat-shed. Truowa's council would pay to see the garrison replaced.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md (Building)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that the old roof is still there: a garrison alone on an islet only ever laid new thatch over old"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "island",
+     "radius_m": 40,
+     "why": "the fort stands on an islet at the lake's south"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 30,
+     "why": "the fort's landing and toll quay"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Thatcher's Boots, in which stamina comes back faster, in the crushed coats behind the third lid",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "skeevers in the crushed coats behind the vault",
+     "count": 6,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the smith in the stone yard, who sells steel arms, mail, shields and arrows",
+     "count": 1
+    },
+    {
+     "kind": "forge",
+     "detail": "a forge in the stone yard",
+     "count": 1
+    },
+    {
+     "kind": "armour-workbench",
+     "detail": "an armour workbench in the barracks",
+     "count": 1
+    },
+    {
+     "kind": "grindstone",
+     "detail": "a grindstone by the gate",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "the captain, a Journeyman trainer in One-handed",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "a chest in the vault with a tower shield, bolts and sealed brandy",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a bed in a sleeping-room on the third ramp",
+     "count": 1
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "All are Argonians, of the people who made the place.",
+    "counts": {
+     "ArgonianRace": 20
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Argonians build to be replaced.",
+    "source": "story/lore/topics/material-culture.md (Building)",
+    "changed": "that the old roof is still there: a garrison alone on an islet only ever laid new thatch over old"
+   },
+   "design": {
+    "what": "fort under a mountain of thatch",
+    "landmark": "No old coat was ever taken off the roof, so soldiers live between the layers of it.",
+    "met": "from afar",
+    "silhouette": "A tall straw peak like a hill on a squat round wall.",
+    "approach": "It is taken for an island until the lantern in the point is seen. A chain lies across the landing.",
+    "form": "The wall has one gate, a landing, a boat-shed and a stretch on the reed side where no guard walks. The keep has the barracks below, with an iron chest and two guards beside it, and a hall above. Ramps go up from the hall through the reed.",
+    "under": {
+     "scale": "large",
+     "text": "The vault has a barred lock-room with an Adept lock. Past an arch are the first coats of the roof, thrown down there when the keep was widened. They are crushed and charred, with their beams in them. A passage goes down between them past three iron lids."
+    },
+    "now": "Smoke is coming up through the floor of the lowest rooms.",
+    "sense": "Dry reed, and a smell of scorching.",
+    "trick": {
+     "mass": "a straw peak on a low round fort",
+     "odd": "soldiers who live inside a roof",
+     "under": "crushed old roofs that smoulder",
+     "does": "walks between coats of thatch and shuts three lids",
+     "takes": "a thatcher's boots"
+    },
+    "made": {
+     "pieces": [
+      "thatch peak, by the ring",
+      "room between two coats of reed",
+      "ramp through reed",
+      "crushed roof with charred beams",
+      "iron flue-lid"
+     ]
+    },
+    "kits": [
+     "woven-reed",
+     "imperial-frontier"
+    ]
+   }
+  },
+  {
+   "id": "tribal-camp-9-m83",
+   "name": "The Ribcage",
+   "place_kind_id": "tribal-camp",
+   "status": "inhabited",
+   "held_by": "the headwoman of the Ribcage",
+   "population": 8,
+   "footprint_radius_m": 30,
+   "siting": "swamp",
+   "danger_band_id": "D4",
+   "importance": 3,
+   "summary": "The hunters of this camp killed a swamp leviathan two generations ago, in open mire with no dry ground near it. They stretched hides between its ribs to get out of the rain and have lived there since. The jaw is the landing. The street runs up the inside. The catch is dried along the backbone, and lately hackwings have been coming for it.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "built",
+    "by": "the boatmen of the lake, for what stands there",
+    "language": "english",
+    "words": [
+     {
+      "word": "ribcage",
+      "means": "the ribs of the leviathan",
+      "source": "plain English for what is seen there"
+     }
+    ],
+    "means": "the ribs that people live in",
+    "like": "The Shattered Xanmeer (Online:The Shattered Xanmeer)"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "Two rows of ribs, twice as high as a house, stand along a humped spine. There is a hide room between each pair, with a lamp in it at night.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.dead-water-leviathan-rite"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was done with the kill: there was no dry ground near, so its hunters roofed the ribs and stayed"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "Killing a leviathan is how some hunters of the marsh win a name. These were Tumnatu, a fishing people of the lake. The marks of their spears are on the bones.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.dead-water-leviathan-rite"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was done with the kill: there was no dry ground near, so its hunters roofed the ribs and stayed"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "Hackwings, birds with beaks like saws, have taken to the backbone where the fish and the hides hang. They have killed a netter on the walk there. The racks are empty and the camp is eating what it meant to sell.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.dead-water-leviathan-rite"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was done with the kill: there was no dry ground near, so its hunters roofed the ribs and stayed"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "The headwoman and her two daughters, four netters and an old hide-scraper live here. All are Tumnatu.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.dead-water-leviathan-rite"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was done with the kill: there was no dry ground near, so its hunters roofed the ribs and stayed"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Fish, eels and reed mats go to Marzai and Julo. Pots come back.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.dead-water-leviathan-rite"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was done with the kill: there was no dry ground near, so its hunters roofed the ribs and stayed"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "They belong to the Hist of their tribe across the lake. The first catch of a season is hung on the skull.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.dead-water-leviathan-rite"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was done with the kill: there was no dry ground near, so its hunters roofed the ribs and stayed"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "Hackwings attack on the backbone. Swamp rats have got into the store in the old wallow. The street is safe.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.dead-water-leviathan-rite"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was done with the kill: there was no dry ground near, so its hunters roofed the ribs and stayed"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "A net-line has been cut and the camp blames Marzai. The headwoman wants a go-between who speaks for neither side. She will give the spear of the kill to whoever drives off the hackwings.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md fact.dead-water-leviathan-rite"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: what was done with the kill: there was no dry ground near, so its hunters roofed the ribs and stayed"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 30,
+     "why": "the camp's cleared ground"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Gravetusk, the two-handed spear that killed the leviathan, which wounds beasts more deeply, given by the headwoman for driving off the hackwings",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "hackwings on the backbone, high over the street",
+     "count": 3,
+     "reward": "unique-item"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "swamp rats at the back of the wallow",
+     "count": 5,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "a clay pot of Imperial coin sunk in the mud of the wallow",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "a netter's stall behind the teeth, with smoked fish, hide armour, bone arrows and mats",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot over the fire in the street",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fishing from the lower jaw",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a hammock between two ribs",
+     "count": 1
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "All are Argonians, of the people who made the place.",
+    "counts": {
+     "ArgonianRace": 8
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "Hunters sometimes kill a swamp leviathan as a rite of passage.",
+    "source": "story/lore/topics/loading-facts.md fact.dead-water-leviathan-rite",
+    "changed": "what was done with the kill: there was no dry ground near, so its hunters roofed the ribs and stayed"
+   },
+   "design": {
+    "what": "camp in a leviathan's ribs",
+    "landmark": "A tribe lives between the ribs of the leviathan that its own hunters killed.",
+    "met": "from afar",
+    "silhouette": "Two rows of curved ribs along a humped spine, ending in a long low skull with its mouth open.",
+    "approach": "At night the hides glow one behind another. By day birds are circling over the bones.",
+    "form": "The way in is between the teeth and up a ramp of planks. The street runs under the spine. A stair is pegged up one rib to a railed walk along the backbone. The skull is the headwoman's house.",
+    "under": {
+     "scale": "small",
+     "text": "The beast's wallow, a smooth burrow under the fourth rib, where the camp stores fish."
+    },
+    "now": "The racks on the backbone are bare.",
+    "sense": "Hides creaking, and wings overhead.",
+    "trick": {
+     "mass": "two rows of giant ribs",
+     "odd": "a camp in its own kill",
+     "under": "a leviathan's wallow used as a store",
+     "does": "climbs a rib to the backbone",
+     "takes": "the spear of the kill"
+    },
+    "made": {
+     "pieces": [
+      "leviathan rib, in five sizes",
+      "spine length with a walk",
+      "skull with a room in it",
+      "jaw landing",
+      "hide room between ribs"
+     ]
+    },
+    "kits": [
+     "argonian-stilt-reed"
+    ]
+   }
+  },
+  {
+   "id": "yalugo",
+   "name": "Yalugo",
+   "status": "inhabited",
+   "held_by": "two farming families who do not speak",
+   "population": 9,
+   "footprint_radius_m": 40,
+   "siting": "lakeshore",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "summary": "Two families farm rice on a clay bank by the lake. The sheds were there when they came. They are broken eggshells, each as big as a cart. This spring the rain washed the earth off a whole egg in the yard between the two houses. It is warm. A tunnel has been dug toward it from the lake.",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "name_from": {
+    "from": "map"
+   },
+   "notes": [
+    {
+     "aspect": "overview",
+     "text": "Two long farmhouses face each other across a yard with a speckled egg in the middle of it, as large as a cottage. Hens live in one old shell and hay is stored in another.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md (Apex and set-piece creatures)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: her egg: she lays in the one firm bank on this shore, and a farm stands on it"
+      }
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "A swamp leviathan lays in this bank, the one firm rise on the shore. She had not been seen for two generations. The first family settled on the bank and the second bought half of it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md (Apex and set-piece creatures)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: her egg: she lays in the one firm bank on this shore, and a farm stands on it"
+      }
+     ]
+    },
+    {
+     "aspect": "present",
+     "text": "The egg is due. The end of the tunnel comes nearer the yard each week. There are claw marks in it as long as a boat. One family wants to break the egg before the mother arrives. The other has begun to pack.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md (Apex and set-piece creatures)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: her egg: she lays in the one firm bank on this shore, and a farm stands on it"
+      }
+     ]
+    },
+    {
+     "aspect": "people",
+     "text": "Two farm families of four, and a cook of Archein descent who retired here from Fort Gysilla.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md (Apex and set-piece creatures)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: her egg: she lays in the one firm bank on this shore, and a farm stands on it"
+      }
+     ]
+    },
+    {
+     "aspect": "economy",
+     "text": "Grain and smoked fish go to Fort Gysilla for less than they are worth. The families are close to refusing the next load.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md (Apex and set-piece creatures)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: her egg: she lays in the one firm bank on this shore, and a farm stands on it"
+      }
+     ]
+    },
+    {
+     "aspect": "faith",
+     "text": "Both families hatch at Truowa. The cook has a small shrine of the Nine on his windowsill.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md (Apex and set-piece creatures)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: her egg: she lays in the one firm bank on this shore, and a farm stands on it"
+      }
+     ]
+    },
+    {
+     "aspect": "dangers",
+     "text": "The leviathan is in the tunnel. She is blind and hunts by sound. Leeches live in the wet end.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md (Apex and set-piece creatures)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: her egg: she lays in the one firm bank on this shore, and a farm stands on it"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The two families agree that the mother has to be dealt with and will pay for it together. The first farmer's grandson went down the tunnel with the farm's axe and has not come back.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md (Apex and set-piece creatures)"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: her egg: she lays in the one firm bank on this shore, and a farm stands on it"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the farmsteads on raised footings"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 30,
+     "why": "a small quay on the south shore"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Egg-Tooth, an axe edged with a hatchling's tooth that heals its bearer with each wound, beside the dead farmer in the tunnel",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the blind leviathan at the end of the tunnel",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant leeches in the first bend of the tunnel",
+     "count": 4,
+     "reward": "treasure",
+     "setting": "interior"
+    },
+    {
+     "kind": "treasure",
+     "detail": "a drowned traveller's pouch of uncut stones, in the clay of the tunnel",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the retired cook, who sells rice, smoked fish, onion soup and beer",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a cooking pot on the cook's stove",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "saltrice in the paddies",
+     "count": 6
+    },
+    {
+     "kind": "free-bed",
+     "detail": "the spare bed in the cook's cottage",
+     "count": 1
+    }
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "All are Argonians, of the people who made the place.",
+    "counts": {
+     "ArgonianRace": 9
+    },
+    "why": {}
+   },
+   "lore": {
+    "has": "The swamp leviathan is a blind beast with nine-foot claws, among the most dangerous in the marsh.",
+    "source": "story/lore/topics/fauna-hazards.md (Apex and set-piece creatures)",
+    "changed": "her egg: she lays in the one firm bank on this shore, and a farm stands on it"
+   },
+   "design": {
+    "what": "farm built on a leviathan's nest",
+    "landmark": "A leviathan's egg as big as a cottage stands in a farmyard, and its mother is digging toward it.",
+    "met": "from afar",
+    "silhouette": "One tall smooth egg standing over two long low farmhouses.",
+    "approach": "It is taken for a white boulder. Then there are hens walking out of something with the same speckles.",
+    "form": "The farm stands on a low round bank. The two houses face each other over the yard. A cellar door is let into the bank behind the cook's cottage.",
+    "under": {
+     "scale": "large",
+     "text": "The cellar opens on the nest, a round clay chamber with the foot of the egg in its roof. A tunnel as high as a barn goes from it to the lake."
+    },
+    "now": "Earth is falling from the cellar wall.",
+    "sense": "Something scraping, under the yard.",
+    "trick": {
+     "mass": "a giant egg between two houses",
+     "odd": "sheds made of old eggshell",
+     "under": "a beast's fresh tunnel to a nest",
+     "does": "fights a blind mother in her tunnel",
+     "takes": "an axe edged with an egg-tooth"
+    },
+    "made": {
+     "pieces": [
+      "whole egg, bedded",
+      "broken shell as a shed, in three shapes",
+      "clay nest chamber",
+      "clawed tunnel, dry and wet"
+     ]
+    },
+    "kits": [
+     "red-clay-mound",
+     "argonian-stilt-reed"
+    ]
+   }
+  }
+ ]
+}
