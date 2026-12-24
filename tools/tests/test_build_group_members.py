@@ -21,6 +21,17 @@ def test_standing_members_are_not_planned_again(tmp_path, monkeypatch):
     assert B.with_stale_members(tmp_path, tmp_path, ["gideon"]) == ["gideon"]
 
 
+def test_a_member_with_no_plan_anywhere_is_planned_first_not_missed_at_the_write(tmp_path, monkeypatch):
+    """2026-12-24: Thorn's build planned for 34 minutes, then refused to write: Ysan, taken in that day, had no plan."""
+    (tmp_path / "ysan").mkdir()
+    (tmp_path / "ysan" / "place.json").write_text("{}")
+    monkeypatch.setattr(navgroup, "group", lambda pid, root, ring: ["thorn", "ysan"])
+    monkeypatch.setattr(B, "plan_elsewhere", lambda q, out, root: None)
+    assert B.with_stale_members(tmp_path, tmp_path, ["thorn"]) == ["thorn", "ysan"]
+    monkeypatch.setattr(B, "plan_elsewhere", lambda q, out, root: tmp_path)
+    assert B.with_stale_members(tmp_path, tmp_path, ["thorn"]) == ["thorn"]
+
+
 def test_a_neighbours_plan_leaves_this_places_navmesh_inputs(tmp_path, monkeypatch):
     """2026-12-20: planning South Watch's inputs in Giovesse's build left NAV_INPUTS as South Watch's, and Giovesse's
     stored navinputs.pkl held them."""

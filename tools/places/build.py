@@ -3500,6 +3500,16 @@ def alone_here(a) -> bool:
     return os.environ.get("ARGONIA_PLACES_ALONE") == "1" or "/.claude/worktrees/" in str(ROOT.resolve())
 
 
+def plan_elsewhere(q: str, out: Path, root: Path) -> Path | None:
+    """Another out's plan of a place, made from the same place files: this tree's own build (which a draft check's own
+    out dir does not see), main's or the shared test's."""
+    from tools.places import navgroup
+    files = built_files(root / q)
+    return next((o / "shards" / q for o in (OUT, navgroup.MAIN_OUT, navgroup.READY_OUT)
+                 if o.resolve() != out.resolve() and (o / "shards" / q / "plan.json").exists()
+                 and _read_json(o / "shards" / q / "files.json") == files), None)
+
+
 def group_shards(out: Path, root: Path, named, games: list[str]) -> list[str]:
     """Every member of a named place's navmesh group is written with it (its cells are carried by one member each),
     and each member's plan takes its exterior rows from the group's store as it stands now. A member with no plan
@@ -3515,10 +3525,7 @@ def group_shards(out: Path, root: Path, named, games: list[str]) -> list[str]:
         sh = out / "shards" / q
         if (sh / "plan.json").exists():
             continue
-        files = built_files(root / q)
-        got = next((o / "shards" / q for o in (OUT, navgroup.MAIN_OUT, navgroup.READY_OUT)   # OUT: this tree's own build, which a draft check's own out dir does not see
-                    if o.resolve() != out.resolve() and (o / "shards" / q / "plan.json").exists()
-                    and _read_json(o / "shards" / q / "files.json") == files), None)
+        got = plan_elsewhere(q, out, root)
         if got is None:
             raise SystemExit(f"write: {q} is in the navmesh group of {', '.join(sorted(named))} and has no plan here, nor one "
                              f"of its present files on main: run `python -m tools.places build {q}` first")
@@ -3553,7 +3560,8 @@ def _read_json(f: Path):
 
 def with_stale_members(out: Path, root: Path, ids: list[str]) -> list[str]:
     """The named places and every member of their navmesh groups whose plan here no longer stands on the world file
-    (world_stands): such a member is planned in this run too, never left out of the write, since each group cell is
+    (world_stands), or who has none here nor on main: such a member is planned in this run too, asked before the long
+    plans are made and never found missing at the write. None is left out of the write, since each group cell is
     carried by one member and a member left out takes its cells with it while the others' meshes still link into them.
     2026-12-20: Gideon's lane plugin left Giovesse out (its plan read world records a rebuild moved); Gideon's 604DEE
     linked 134 times into Giovesse's 604DEF, which the game then held as the world's own mesh."""
@@ -3564,6 +3572,10 @@ def with_stale_members(out: Path, root: Path, ids: list[str]) -> list[str]:
             sh = out / "shards" / q
             if q not in got and (sh / "plan.json").exists() and not world_stands(q, sh):
                 log(f"build: {q} is in {pid}'s navmesh group and its plan reads world records a rebuild moved: planned here too")
+                got.append(q)
+            elif q not in got and not (sh / "plan.json").exists() and (root / q / "place.json").exists() \
+                    and plan_elsewhere(q, out, root) is None:
+                log(f"build: {q} is in {pid}'s navmesh group and has no plan here, nor one of its present files on main: planned here too")
                 got.append(q)
         for q in neighbour_land.ground_group(pid, root):
             sh = out / "shards" / q
