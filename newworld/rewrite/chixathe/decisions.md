@@ -129,6 +129,21 @@ Saxhleel's head".
   that lets people in; its row and its section in the kits' audit now say fungus. Its picture (`images/kits/spore-tree.jpg`) is of a tree and is owed.
 - Sunken Grove's voriplasm lay beside the pool out of doors and was marked as indoors. It is in the chamber now.
 
+**What two fresh readers changed after that audit** (each read all sixteen records and judged eight):
+
+- No block lets a player carry a body. The skull of the swallowed man, the bow of the elder's son, the badges of Tsonac's guards and the dead
+  trader's amulet are carried instead. Tsonac, a signed place, still says that it wants its guards back; the badge is what can be brought.
+- Undercut Hill's trouble comes out of its form now: a leg has cracked, and the cousin went down for the timber to prop it.
+- Sunken Grove's trouble does too: the village has lost the only water at the bottom of its hole.
+- Balormaak's outline was twice as tall as its four storeys. It is drawn to them.
+- Cypress Edge's root floor is a room behind the hatch with the drop built into it. From outside it is a mass of roots that nothing leads to.
+- Oxayo stands on a rise and its quay is down a path, as its terrain need says. Its points are long.
+- Noota Nara's look shows the gate and the burned post, and its history says who raised the great spear.
+- Fly Racks' pit has a wooden lid: Tumnatu do not cut stone. Three Caps' new wall is the growth of a fungus that is still alive.
+
+Not taken: Daystone Cut's stone horn. The page's list of what stays was written before the ruling that made it a flooded pit, Oxayo has a stone horn,
+and a crane says what the hole was. Undercut Hill's pillars stay plain, for the reason above.
+
 **What the lane of the minor places has to do**, since these files are not this session's:
 
 1. Four places need a ground patch, and there is no kind of terrain need for a pit: `hirecan`, `outpost-7-m69` and `mine-25-m68` (a bowl each;
@@ -142,7 +157,8 @@ Saxhleel's head".
 6. `culture_id` is left out of `cave-11-m71` and `tribal-camp-12-m71`. It said the Stone-Sleepers, and birds and Naga robbers live there.
 7. `docs/design/landmark-rewards.md`, `newworld/sources/travel/menu.json` and the cells' editor ids still have the old names and are written by tools.
 8. Signed talk in Tsonac still says that Sarpa camp at Winged Rock. That is what Tsonac believes, and it is wrong in the game on purpose.
-9. The held Hist model needs a charred side for Noota Nara; whether it may be retextured is the kit builder's to settle.
+9. Tsonac's talk asks for the three bodies themselves. A badge from each has to count as the answer.
+10. The held Hist model needs a charred side for Noota Nara; whether it may be retextured is the kit builder's to settle.
 
 **The rules checked again.** 1 to 4 by the readers' eleven questions; 5 by the table of hard facts (no Argonian sickens, no child is met, the
 stone-cutters have their reason in `lore`); 6 and 7: no Sarpa, companion or marvel; 8 and 9: the shared lines and the forms are as the page gives them;
@@ -205,7 +221,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Name**: English, given by carters on the road below for what they see: cypress, edge.
 
 ### 5. Sunken Grove (`outpost-7-m69`, was Reeka-Veesa), D4
-- **Form**: pit or sinkhole, met at the rim: on a bare windy shoulder of the mesa a ring of treetops stands no higher than a man, and it is the top of a wood that grows down in a hole.
+- **Form**: pit or sinkhole, met at the rim: on a bare windy shoulder of the mesa a ring of treetops stands no higher than a hut, and it is the top of a wood that grows down in a hole.
 - **Sentence**: The lore has the Swallowed Grove, a jungle in a sinkhole with an old ritual chamber deep within it (`story/lore/topics/loading-facts.md:854`); here, because the wind on this western shoulder tears down whatever stands up in it, a village lives round the walls of one. The one change is its use.
 - **Made by**: a limestone roof fell in and the wood grew up toward the light. Sedge-Wardens of Jal-Veesa, reed-weavers, hung their woven houses on the ledge that winds down inside it. The torn hoops of their first camp are still on the grass above.
 - **Act**: walks down round the wall on one long ledge, from the crowns of the trees to their roots.
@@ -248,7 +264,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Prize**: the crew's own maul, whose blows take an enemy's stamina.
 - **Under**: the first quarry, which the same people cut before they opened the hill to the air: a hall as wide as the hill, its thick round pillars left to bear the roof, where they still store their timber. Its back gallery runs into the caves under the mesa (sprawling).
 - **Outline**: a flat slab of forest on rough stone legs, with daylight between them.
-- **Now**: giant spiders have come up the back gallery and webbed the old hall. The youngest hand went down for props and hangs in the web, alive. The others will not work with the floor under them full of spiders.
+- **Now**: giant spiders have come up the back gallery and webbed the old hall. One leg has cracked and must be propped. The youngest hand went down for the timber and hangs in the web, alive.
 - **Delivered by**: Imperial workings kit and the xanmeer-stone quarry set; held giant spiders; a man in a web, freed by an activator. New pieces: the hill's lid with its underside, the uncut leg in four thicknesses, the thick round pillar.
 - **Name**: English, the crew's own word for what they did to it: undercut, hill.
 
@@ -260,7 +276,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Prize**: a necklace set with a chip of the beast's belly-pearl, which gives water breathing. The lore has leviathans that form pearls in the stomach (UESP Lore:Swamp Leviathan).
 - **Under**: galleries dug along the neck, past the shoulder and into the belly, and a bricked Legion store off the first (large).
 - **Outline**: a long low jaw with tusks, lying on white ground, and four blunt neck bones behind it with smoke standing over them.
-- **Now**: the diggers have come through into the belly and found the skeleton of a man whom the beast had swallowed. They burn lime from the other end and leave him alone until somebody carries him out to be buried. Skeevers from the Legion store have got in among the bones.
+- **Now**: the diggers have come through into the belly and found the skeleton of a man whom the beast had swallowed. They leave him alone, and want a stranger to bring out his skull to be buried. Skeevers from the Legion store have got in among the bones.
 - **Delivered by**: Imperial workings kit with a new bone set; held smoke and fire; held skeevers; a still skeleton.
 - **Name**: English, for what stands there: jawbone, kiln.
 
@@ -333,7 +349,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Prize**: a hood made of cured fungus skin that helps its wearer pick locks, in the shut room.
 - **Under**: white halls in the foot of the fungus, once lodgings, hung with gills and lit by the beds of glowing caps that the boatmen planted for their lamps (large).
 - **Outline**: three pale stems of different heights, each under a dark cap many times its width.
-- **Now**: a Dunmer trader died of swamp fever in the lowest room at the start of the winter. The boatmen shut the door on him and sent word to his kin at Blackrose. By the time an answer came the wall had grown over the doorway. His brother wants him and his goods brought out.
+- **Now**: a Dunmer trader died of swamp fever in the lowest room at the start of the winter. The boatmen shut the door on him and sent word to his kin at Blackrose. By the time an answer came the wall had grown over the doorway. The boatmen have promised his amulet to his brother.
 - **Delivered by**: spore-tree kit; a locked door whose key is a pruning-saw; held shroom beetles in the halls; a still body.
 - **Name**: English, given by crews on the water for what they steer by: three, caps.
 

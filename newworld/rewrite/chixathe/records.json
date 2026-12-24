@@ -59,7 +59,7 @@
     },
     {
      "aspect": "present",
-     "text": "A feathered serpent is after the hackwings' eggs and lies on the top ledge, so the flock is out on the sills. Oxayo's egg basket is in a high nest. A man of Sunken Grove lies dead on the second ledge.",
+     "text": "A feathered serpent is after the hackwings' eggs and lies on the top ledge, so the flock is out on the sills. Oxayo's egg basket is in a high nest. A man of Sunken Grove lies dead halfway up.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -583,7 +583,7 @@
     },
     {
      "aspect": "under",
-     "text": "A hatch in the thickest trunk opens on a stair grown inside a root. It comes out under the lip on a woven floor as wide as a barn. The dead brother's bales, a carriage lamp and a chest addressed to a house in Thorn stand where the roots are thickest.",
+     "text": "A hatch in the thickest trunk opens on a stair grown inside a root. It comes out under the lip on a woven floor as wide as a barn. A dead robber's bales, a carriage lamp and a chest addressed to a house in Thorn stand where the roots are thickest.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -598,7 +598,7 @@
     },
     {
      "aspect": "present",
-     "text": "The old woman's brother robbed travellers on the Thorn road until he died in the winter. Three of his partners have climbed a rope to the root floor for their shares. The family has shut the hatch, and they are chopping it.",
+     "text": "The old woman's brother robbed travellers on the Thorn road until he died in the winter. Three partners of his have climbed to the root floor for their shares. The family has shut the hatch. The robbers are chopping it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -780,12 +780,12 @@
     },
     {
      "aspect": "present",
-     "text": "The door was found open in the spring. A voriplasm lives in the stone room now and the pool cannot be used. All water is carried down the ledge from the river. The weaver's grown son is missing on Sawbeak Cliff.",
+     "text": "The door was found open in the spring. A voriplasm lives in the stone room now and the pool cannot be used. Water is carried down the ledge from the river. The weaver's grown son is missing on Sawbeak Cliff.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The limestone roof of a cave fell in long ago, and trees grew up to the light. The families came from Jal-Veesa two years ago. Their camp on the grass had blown away.",
+     "text": "The limestone roof of a cave fell in and trees grew up to the light. The families came from Jal-Veesa two years ago, after their first camp blew away.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -944,7 +944,7 @@
     },
     {
      "aspect": "people",
-     "text": "An elder, two quarrying couples, and a carver with a grown son who knows the bars by feel, all Stone-Sleepers. The elder tells her dreams at Tsonac. The Chainbreakers hide people in the empty fifth house.",
+     "text": "An elder, two quarrying couples and a carver, whose grown son knows the bars by feel. All are Stone-Sleepers. The elder tells her dreams at Tsonac. The Chainbreakers hide people in the empty fifth house.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1277,7 +1277,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The good stone lay at the bottom of this hill, so the quarrymen of Oxayo took the bottom and left the top. A wood grows on a slab of rock as thick as a house, which stands on legs that were never cut. The best stone left is in the legs.",
+   "summary": "The good stone lay at the bottom of this hill, so the quarrymen of Oxayo took the bottom and left the top. A wood grows on a slab of rock as thick as a house, which stands on uncut legs. The best stone left is in the legs.",
    "name_from": {
     "from": "built",
     "by": "the quarry crews of Oxayo, for their own work",
@@ -1321,7 +1321,7 @@
     },
     {
      "aspect": "present",
-     "text": "One leg has cracked and must be propped. The cousin went down to the old hall for timber. Giant spiders had come up from the caves, and he hangs in their web, alive. The foreman will show a willing stranger the ramp.",
+     "text": "One leg has cracked and must be propped. The cousin went down to the old hall for timber. Giant spiders had come up from the caves, and he hangs in their web, alive. The foreman will show a stranger the ramp.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1639,7 +1639,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the lake a road of black glass shines straight uphill to a leaning spear with a whole tree for its shaft. Low domed clay houses face each other across it, inside a fence of burned spears. Little bridges join them. One burned post stands inside the gate. The Hist, charred on one side, is halfway up.",
+     "text": "From the lake a road of black glass shines straight uphill to a leaning spear with a whole tree for its shaft. Low domed clay houses face each other across it, inside a fence of burned spears. Little bridges join them. One burned post stands inside the gate. Halfway up is the Hist, which is charred on one side.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1664,7 +1664,7 @@
     },
     {
      "aspect": "history",
-     "text": "The dragon came before 2E 864. The spear-smiths raised the great spear where it fell. Its head went to Stros M'Kai. The smithy's fire was lit from the dragon's and never went out.",
+     "text": "The dragon came before 2E 864. The spear-smiths raised the great spear where it fell. Its head went to Stros M'Kai. The smithy's fire was lit from the dragon's.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1880,7 +1880,7 @@
     },
     {
      "aspect": "people",
-     "text": "The elder, two young men from Helstrom who are learning the cables, and a widow who sells hides. The elder asks Helstrom's Hist before she names a hatchling. Each grown child sets a new pole, because the old poles rot.",
+     "text": "The elder, two young men from Helstrom who are learning the cables, and a widow who sells hides. The elder asks Helstrom's Hist what to name each hatchling. Each grown child sets a new pole, because the old poles rot.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2055,12 +2055,12 @@
     },
     {
      "aspect": "present",
-     "text": "A hackwing took a basket of eggs bound for Tsonac's Hist. The oldest mason will pay for its return from Sawbeak Cliff. The shopkeeper's daughter, hurt by another bird, is with kin at Tsonac. A Kaochalit herbalist keeps asking for the girl.",
+     "text": "A hackwing took a basket of eggs bound for Tsonac's Hist. The oldest mason will pay for its return from Sawbeak Cliff. The shopkeeper's daughter, hurt by another bird, is with kin at Tsonac. A Kaochalit herbalist asks for her.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Masons who never gave up stone raised the tower with rock from Undercut Hill. They filed the first points after a flock stripped their drying racks and hurt one of them.",
+     "text": "Masons who never gave up stone raised the tower with rock from Undercut Hill. They filed the first points after a flock stripped their drying racks and hurt a mason.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2245,7 +2245,7 @@
     },
     {
      "aspect": "present",
-     "text": "The caravan owners of Tsonac blame the Sarpa and want their three guards back. Each guard still wears a badge. Noota Nara's smiths want their salts. The robbers nailed the wings of the murdered Sarpa to the tips as a jeer.",
+     "text": "The caravan owners of Tsonac blame the Sarpa and want their three guards back. Each guard still wears a badge. Noota Nara's smiths want their salts. The robbers nailed the wings of the murdered Sarpa on as a jeer.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2593,7 +2593,7 @@
     },
     {
      "aspect": "present",
-     "text": "A Dunmer trader died of swamp fever in the lowest bedroom. The wall closed over the door. The boatmen have promised his amulet to his brother at Blackrose. A herb-gatherer needs glowing caps taken to Korydon. Robbers are stripping a boat.",
+     "text": "A Dunmer trader died of swamp fever in the lowest bedroom. The wall closed over the door. The boatmen have promised his amulet to his brother at Blackrose. Glowing caps are wanted at Korydon. Robbers are stripping a boat from Blackrose.",
      "tier": "EXTRAPOLATED"
     },
     {
