@@ -3,7 +3,7 @@
  "about": "Teel-Fen's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m6-m66/people.jsonl under the same ids. All three sleep in the egg-shaped house of root. The three Unbound sap-takers of the main quest's third quest are the quest's to place.",
  "guard_body": "levy",
  "guard_name": "Warden",
- "cast_from": "bfa3f3f987ed",
+ "cast_from": "fd7a629c96d4",
  "households": [
   {
    "id": "outpost-m6-m66.household.exterior",
