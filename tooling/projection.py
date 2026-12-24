@@ -1685,13 +1685,30 @@ def batches(out: Path, limit: float = BATCH_MIB) -> list[list[dict]]:
     return out_b + ([cur] if cur else [])
 
 
+PLACES_FILE = "place-progress.json"
+
+
+def write_places(out: Path) -> dict | None:
+    """The data of the chart of each place's progress (tooling/place_progress.py) beside the page; None, said, when it
+    cannot be made: the rest of the page never waits on it."""
+    sys.path.insert(0, str(ROOT / "tooling"))
+    try:
+        import place_progress
+        return json.loads(place_progress.write_board(out).read_text())
+    except Exception as e:  # noqa: BLE001
+        print(f"projection: no chart of the places ({type(e).__name__}: {e})", file=sys.stderr)
+        return None
+
+
 def write_board(out: Path, data: dict) -> Path:
-    """board.json beside the page (it reads it at load and every minute), and pp-board.json, the one-file publish."""
+    """board.json beside the page (it reads it and place-progress.json at load and every minute), and pp-board.json,
+    the publish of those two."""
     out.mkdir(parents=True, exist_ok=True)
     tmp = out / "board.json.tmp"
     tmp.write_text(json.dumps(data, separators=(",", ":")))
     tmp.replace(out / "board.json")
-    (out / "pp-board.json").write_text(json.dumps([{"as": "board.json", "path": str((out / "board.json").resolve())}]))
+    send = [out / "board.json"] + ([out / PLACES_FILE] if (out / PLACES_FILE).exists() else [])
+    (out / "pp-board.json").write_text(json.dumps([{"as": f.name, "path": str(f.resolve())} for f in send]))
     return out / "board.json"
 
 
@@ -1727,6 +1744,7 @@ def main(argv=None) -> int:
     if a.board_only:
         if not a.out:
             ap.error("--board-only needs --out")
+        write_places(Path(a.out).expanduser())
         out = write_board(Path(a.out).expanduser(), state(now))
         print(f"wrote {out}; send it alone: mcp__claude-artifacts__publish_files slug={SLUG} mode=patch, the files in "
               f"{out.parent / 'pp-board.json'}")
@@ -1761,6 +1779,7 @@ def main(argv=None) -> int:
         d["stills"] = place_stills(out / "stills")
         d["films"] = walk_films(out / "film")
         d["showcase"] = showcase_film(out / "film")
+        d["places"] = write_places(out)
         (out / "index.html").write_text(render(d))
         write_board(out, d["state"])
         for old in out.glob("pp-files-*.json"):

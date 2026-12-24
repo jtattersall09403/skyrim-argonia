@@ -1,0 +1,61 @@
+{
+ "place": "giovesse",
+ "at": "2026-12-24T16:25:00Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "rooms": {
+   "pct": 90,
+   "why": "stated as done: taken in with its doors and hatch",
+   "from": "newworld/places/giovesse/STATE.md:9",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "furnishing": {
+   "pct": 0,
+   "why": "none of its 4 rooms furnished yet",
+   "from": "~/.argonia/state/furnishing-dec23.md:9",
+   "at": "2026-12-24T16:25:00Z"
+  },
+  "people": {
+   "pct": 100,
+   "why": "three people, whole",
+   "from": "~/.argonia/state/people-dec24.md:56",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "talk": {
+   "pct": 100,
+   "why": "written and checked",
+   "from": "~/.argonia/state/people-dec24.md:20",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "stock": {
+   "pct": 100,
+   "why": "nothing owed; it has no trader",
+   "from": "~/.argonia/state/people-dec24.md:20",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "quests": {
+   "pct": 90,
+   "why": "stated as done: the keykeeper and both shades placed",
+   "from": "newworld/places/giovesse/STATE.md:32",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "ground": {
+   "pct": 90,
+   "why": "stated as done: the kit’s ground settled, the road in measured",
+   "from": "newworld/places/giovesse/STATE.md:13",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "records": {
+   "pct": 100,
+   "why": "every promise passes",
+   "from": "newworld/places/giovesse/STATE.md:35",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "build": {
+   "pct": 90,
+   "why": "stated as done: its checks found no problem",
+   "from": "newworld/places/giovesse/STATE.md:18",
+   "at": "2026-12-23T12:00:00Z"
+  }
+ }
+}

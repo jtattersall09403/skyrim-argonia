@@ -1,0 +1,37 @@
+{
+ "place": "outpost-m6-m66",
+ "at": "2026-12-24T21:04:00Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "furnishing": {
+   "pct": 90,
+   "why": "stated as done: six outdoor spaces furnished",
+   "from": "newworld/places/outpost-m6-m66/STATE.md:12",
+   "at": "2026-12-24T21:04:00Z"
+  },
+  "people": {
+   "pct": 90,
+   "why": "stated as done: beds and days",
+   "from": "newworld/places/outpost-m6-m66/STATE.md:12",
+   "at": "2026-12-24T21:04:00Z"
+  },
+  "stock": {
+   "pct": 90,
+   "why": "stated as done: stock, needs and uses",
+   "from": "newworld/places/outpost-m6-m66/STATE.md:12",
+   "at": "2026-12-24T21:04:00Z"
+  },
+  "quests": {
+   "pct": 90,
+   "why": "stated as done: the quests’ seven spots",
+   "from": "newworld/places/outpost-m6-m66/STATE.md:12",
+   "at": "2026-12-24T21:04:00Z"
+  },
+  "talk": {
+   "pct": 90,
+   "why": "stated as done: its words are on main",
+   "from": "~/.argonia/state/people-dec24.md:135",
+   "at": "2026-12-24T12:50:00Z"
+  }
+ }
+}

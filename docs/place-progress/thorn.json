@@ -1,0 +1,73 @@
+{
+ "place": "thorn",
+ "at": "2026-12-24T21:01:58Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "outside": {
+   "pct": 85,
+   "why": "some outworks are being made again by the kit",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:14",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "rooms": {
+   "pct": 85,
+   "why": "91 rooms with paired doors; the kit has newer rooms to take in",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:15",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "furnishing": {
+   "pct": 5,
+   "why": "the Dock Tavern only",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:22",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "people": {
+   "pct": 95,
+   "why": "151 people, their spots corrected on the built walking mesh",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:16",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "talk": {
+   "pct": 100,
+   "why": "directions talk written",
+   "from": "~/.argonia/state/people-dec24.md:40",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "stock": {
+   "pct": 95,
+   "why": "services staffed; containers and spare keys left",
+   "from": "~/.argonia/state/people-dec24.md:9",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "quests": {
+   "pct": 95,
+   "why": "the boatman and his bench for main quest 7",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:17",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "ground": {
+   "pct": 95,
+   "why": "one heap by the palace wall to look at",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:18",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "records": {
+   "pct": 95,
+   "why": "every promise passes",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:19",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "law": {
+   "pct": 75,
+   "why": "the Owing stands; the fort’s cell waits for the rebuilt fort",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:21",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "build": {
+   "pct": 80,
+   "why": "one stair joined by hand since the last build",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:23",
+   "at": "2026-12-24T21:01:58Z"
+  }
+ }
+}

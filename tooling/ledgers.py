@@ -57,6 +57,7 @@ LEDGERS: list[tuple[str, object]] = [
     ("docs/work-dropped.jsonl", _line),
     ("docs/asks-merged.jsonl", _line),
     ("docs/projection-history.jsonl", _line),
+    ("docs/place-progress-history.jsonl", _line),
     ("newworld/places/rulings.jsonl", _id),
     ("newworld/places/walks.jsonl", _line),
     ("newworld/places/*/rulings.jsonl", _id),

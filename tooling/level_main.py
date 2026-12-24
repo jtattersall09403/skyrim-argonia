@@ -274,7 +274,7 @@ def clear(tree: Path, rows: list[dict]) -> None:
 
 # append-only logs that jobs run from the main tree add rows to (a place's time log): never in the way of a level;
 # their unlanded rows are kept aside, the file levelled, and the rows appended again (de-duplicated)
-APPEND_ONLY = ("timelog.jsonl",)
+APPEND_ONLY = ("timelog.jsonl", "place-progress-history.jsonl")   # the second: a row a place at every tick
 
 
 def appended(tree: Path, rows: list[dict]) -> dict[str, list[str]]:

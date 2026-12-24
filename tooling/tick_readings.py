@@ -328,6 +328,21 @@ def duty_pages() -> tuple[list[str], list[str], list[str]]:
     return owed or ["every page as main has it"], owed, []
 
 
+def duty_places() -> tuple[list[str], list[str], list[str]]:
+    """A row a place in the history of the chart of progress to 90 per cent, the page's data written again, and each
+    place whose figure has not moved in its last three rows, owed an explanation this tick (owner, 2026-12-24)."""
+    out = Path(os.environ.get("BOARD_PUBLISH", Path.home() / ".argonia" / "projection"))
+    rc, got = run([PY, "tooling/place_progress.py", "collect", "--board", "--out", str(out)])
+    if rc:
+        raise RuntimeError(got[-300:])
+    rc, still = run([PY, "tooling/place_progress.py", "flat"])
+    if rc:
+        raise RuntimeError(still[-300:])
+    owed = [ln for ln in still.splitlines() if ln.startswith("place ")]
+    return [*got.splitlines(), f"send {out / 'place-progress.json'} to the work page (the lead)",
+            *([] if owed else [still])], owed, []
+
+
 def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
     now = now or time.time()
     prev = last_row(ledger)
@@ -336,7 +351,7 @@ def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
               "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "lane_reds": duty_lane_reds,
               "mains_findings": duty_mains_findings, "inbox": duty_inbox, "walk": duty_walk,
               "bypass": duty_bypass, "memory": duty_memory, "shared_test": lambda: duty_shared_test(since),
-              "rulings": duty_rulings, "pages": duty_pages}
+              "rulings": duty_rulings, "pages": duty_pages, "places": duty_places}
     got = {}
     for name, fn in duties.items():
         try:

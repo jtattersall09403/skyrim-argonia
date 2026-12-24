@@ -1,0 +1,67 @@
+{
+ "place": "tsonac",
+ "at": "2026-12-24T12:50:00Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "outside": {
+   "pct": 97,
+   "why": "taken in; the streets’ loose things were being placed",
+   "from": "~/.argonia/state/tsonac-intake-dec24.md:14",
+   "at": "2026-12-24T09:12:49Z"
+  },
+  "rooms": {
+   "pct": 95,
+   "why": "27 rooms with paired doors; the kit has newer rooms to take in",
+   "from": "~/.argonia/state/tsonac-intake-dec24.md:15",
+   "at": "2026-12-24T09:12:49Z"
+  },
+  "people": {
+   "pct": 100,
+   "why": "57 people, 12 of them guards",
+   "from": "~/.argonia/state/people-dec24.md:7",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "talk": {
+   "pct": 100,
+   "why": "written and checked",
+   "from": "~/.argonia/state/people-dec24.md:58",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "stock": {
+   "pct": 95,
+   "why": "services staffed; containers and spare keys left",
+   "from": "~/.argonia/state/people-dec24.md:9",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "quests": {
+   "pct": 100,
+   "why": "main quest 7’s spots set",
+   "from": "~/.argonia/state/tsonac-intake-dec24.md:20",
+   "at": "2026-12-24T09:12:49Z"
+  },
+  "ground": {
+   "pct": 95,
+   "why": "roads and ways measured as walkable",
+   "from": "~/.argonia/state/tsonac-intake-dec24.md:17",
+   "at": "2026-12-24T09:12:49Z"
+  },
+  "records": {
+   "pct": 95,
+   "why": "79 of 83 promises met",
+   "from": "~/.argonia/state/tsonac-intake-dec24.md:21",
+   "at": "2026-12-24T09:12:49Z"
+  },
+  "law": {
+   "pct": 100,
+   "why": "the Owing at the quay, its chest in the High Watch",
+   "from": "~/.argonia/state/people-dec24.md:58",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "build": {
+   "pct": 97,
+   "why": "built, walkable, on main",
+   "from": "~/.argonia/state/tsonac-intake-dec24.md:22",
+   "at": "2026-12-24T09:12:49Z"
+  }
+ }
+}

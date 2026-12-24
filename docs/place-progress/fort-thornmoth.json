@@ -1,0 +1,49 @@
+{
+ "place": "fort-thornmoth",
+ "at": "2026-12-24T21:02:31Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "furnishing": {
+   "pct": 0,
+   "why": "its four rooms wait for the rebuilt fort",
+   "from": "newworld/places/fort-thornmoth/STATE.md:10",
+   "at": "2026-12-24T21:02:31Z"
+  },
+  "people": {
+   "pct": 95,
+   "why": "11 people, spots corrected on the built walking mesh",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:16",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "talk": {
+   "pct": 100,
+   "why": "directions talk written",
+   "from": "~/.argonia/state/people-dec24.md:40",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "ground": {
+   "pct": 95,
+   "why": "the toll road joins the fort and Thorn",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:18",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "records": {
+   "pct": 95,
+   "why": "every promise passes",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:19",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "law": {
+   "pct": 75,
+   "why": "its cell waits for the rebuilt fort",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:21",
+   "at": "2026-12-24T21:01:58Z"
+  },
+  "build": {
+   "pct": 80,
+   "why": "built with Thorn; to be built again with the new fort",
+   "from": "~/.argonia/state/thorn-intake-dec24.md:23",
+   "at": "2026-12-24T21:01:58Z"
+  }
+ }
+}

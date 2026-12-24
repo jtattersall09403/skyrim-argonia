@@ -9,6 +9,7 @@ tools/questform/provingground/tally.json merge=remade
 newworld/places/walks.jsonl merge=jsonl-id
 newworld/places/rulings.jsonl merge=jsonl-id
 docs/projection-history.jsonl merge=jsonl-id
+docs/place-progress-history.jsonl merge=jsonl-id
 docs/work-status.jsonl merge=jsonl-id
 docs/owner-items.jsonl merge=jsonl-id
 newworld/places/*/timelog.jsonl merge=jsonl-id

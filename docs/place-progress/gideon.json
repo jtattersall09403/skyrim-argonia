@@ -1,0 +1,61 @@
+{
+ "place": "gideon",
+ "at": "2026-12-24T20:56:14Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "rooms": {
+   "pct": 98,
+   "why": "61 of 62 rooms handed over by the kit",
+   "from": "codex-city-kit-builder build/gideon-interior cities/gideon/progress/WORKLOG.md:3",
+   "at": "2026-12-24T20:56:14Z"
+  },
+  "people": {
+   "pct": 95,
+   "why": "74 people, 22 of them guards; bed ties left",
+   "from": "~/.argonia/state/people-dec24.md:6",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "talk": {
+   "pct": 100,
+   "why": "local news written for its people",
+   "from": "~/.argonia/state/people-dec24.md:20",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "stock": {
+   "pct": 95,
+   "why": "services staffed; containers and spare keys left",
+   "from": "~/.argonia/state/people-dec24.md:9",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "quests": {
+   "pct": 100,
+   "why": "the promises its quests need are on rows",
+   "from": "~/.argonia/state/people-dec24.md:41",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "ground": {
+   "pct": 90,
+   "why": "stated as done: ground, paint and walking mesh laid",
+   "from": "newworld/places/gideon/STATE.md:8",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "records": {
+   "pct": 98,
+   "why": "2 of 139 promises open",
+   "from": "newworld/places/gideon/STATE.md:17",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "law": {
+   "pct": 90,
+   "why": "stated as done: the jail in the Custody",
+   "from": "~/.argonia/state/people-dec24.md:51",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "build": {
+   "pct": 90,
+   "why": "stated as done: 436 spots all on the built walking mesh",
+   "from": "~/.argonia/state/people-dec24.md:16",
+   "at": "2026-12-24T12:50:00Z"
+  }
+ }
+}

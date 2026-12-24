@@ -372,10 +372,11 @@ def test_a_board_refresh_writes_the_board_alone_and_no_history_row(tmp_path, mon
     monkeypatch.setattr(P, "HISTORY", hist)
     monkeypatch.setattr(P, "state", lambda now: {"as_of": P.iso(now), "cards": [], "headline": "h"})
     monkeypatch.setattr(P, "compute", lambda now: (_ for _ in ()).throw(AssertionError("the whole projection ran")))
+    monkeypatch.setattr(P, "write_places", lambda out: (out.mkdir(), (out / P.PLACES_FILE).write_text("{}")))
     assert P.main(["--board-only", "--out", str(tmp_path / "out")]) == 0
     assert not hist.exists() and json.loads((tmp_path / "out" / "board.json").read_text())["headline"] == "h"
     files = json.loads((tmp_path / "out" / "pp-board.json").read_text())
-    assert [f["as"] for f in files] == ["board.json"]
+    assert [f["as"] for f in files] == ["board.json", "place-progress.json"]
     assert all(p["as"] != "pp-board.json" for b in P.batches(tmp_path / "out") for p in b)
 
 

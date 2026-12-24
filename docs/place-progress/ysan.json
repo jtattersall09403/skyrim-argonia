@@ -1,0 +1,61 @@
+{
+ "place": "ysan",
+ "at": "2026-12-24T20:30:13Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "outside": {
+   "pct": 85,
+   "why": "taken in; nine yards furnished",
+   "from": "~/.argonia/state/ysan-dec24.md:7",
+   "at": "2026-12-24T20:30:13Z"
+  },
+  "rooms": {
+   "pct": 80,
+   "why": "the drowned hall and the head room, doors paired",
+   "from": "~/.argonia/state/ysan-dec24.md:8",
+   "at": "2026-12-24T20:30:13Z"
+  },
+  "furnishing": {
+   "pct": 90,
+   "why": "stated as done: all furnishing placed",
+   "from": "newworld/places/ysan/STATE.md:5",
+   "at": "2026-12-24T20:30:00Z"
+  },
+  "people": {
+   "pct": 80,
+   "why": "seven people with beds and days",
+   "from": "~/.argonia/state/ysan-dec24.md:10",
+   "at": "2026-12-24T20:30:13Z"
+  },
+  "stock": {
+   "pct": 80,
+   "why": "the stock list is written",
+   "from": "~/.argonia/state/ysan-dec24.md:11",
+   "at": "2026-12-24T20:30:13Z"
+  },
+  "quests": {
+   "pct": 95,
+   "why": "marker and diver placed",
+   "from": "~/.argonia/state/ysan-dec24.md:9",
+   "at": "2026-12-24T20:30:13Z"
+  },
+  "ground": {
+   "pct": 90,
+   "why": "stated as done: the land",
+   "from": "newworld/places/ysan/STATE.md:5",
+   "at": "2026-12-24T20:30:00Z"
+  },
+  "records": {
+   "pct": 100,
+   "why": "16 of 16 promises met",
+   "from": "newworld/places/ysan/STATE.md:6",
+   "at": "2026-12-24T20:30:00Z"
+  },
+  "build": {
+   "pct": 40,
+   "why": "its second round of checks was running",
+   "from": "~/.argonia/state/ysan-dec24.md:12",
+   "at": "2026-12-24T20:30:13Z"
+  }
+ }
+}

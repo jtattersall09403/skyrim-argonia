@@ -1,0 +1,67 @@
+{
+ "place": "imperial-ruin-m25-m85",
+ "at": "2026-12-24T16:25:00Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "rooms": {
+   "pct": 90,
+   "why": "stated as done: tower and cellar taken in and lit",
+   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:9",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "furnishing": {
+   "pct": 0,
+   "why": "its rooms are not furnished yet",
+   "from": "~/.argonia/state/furnishing-dec23.md:10",
+   "at": "2026-12-24T16:25:00Z"
+  },
+  "people": {
+   "pct": 100,
+   "why": "the smugglers’ band, whole",
+   "from": "~/.argonia/state/people-dec24.md:56",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "talk": {
+   "none": true,
+   "why": "a hostile band: nobody there speaks to the player",
+   "from": "~/.argonia/state/people-dec24.md:20",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "stock": {
+   "pct": 100,
+   "why": "its goods are stocked",
+   "from": "~/.argonia/state/people-dec24.md:20",
+   "at": "2026-12-24T12:50:00Z"
+  },
+  "quests": {
+   "pct": 90,
+   "why": "stated as done: main quest 6’s marker, tally and chest",
+   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:10",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "ground": {
+   "pct": 90,
+   "why": "stated as done: ground, track and shore",
+   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:9",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "records": {
+   "pct": 100,
+   "why": "all 16 promises met or accepted",
+   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:20",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "law": {
+   "none": true,
+   "why": "a hostile band keeps no law",
+   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:6",
+   "at": "2026-12-23T12:00:00Z"
+  },
+  "build": {
+   "pct": 90,
+   "why": "stated as done: its checks found no problem of its own",
+   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:39",
+   "at": "2026-12-23T12:00:00Z"
+  }
+ }
+}

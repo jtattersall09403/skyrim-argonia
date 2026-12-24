@@ -261,7 +261,7 @@ def trailers(base: str, cwd: Path = ROOT) -> tuple[dict[str, str], dict[str, str
 
 
 # files that only say what is asked, ruled or marked: a commit of these alone records a card, it does not fix it
-RECORDS = re.compile(r"docs/(?:work-status|asks|owner-items|work-dropped|projection-history|rulings-index)\.jsonl$|docs/owner-rulings\.md$")
+RECORDS = re.compile(r"docs/(?:work-status|asks|owner-items|work-dropped|projection-history|place-progress-history|rulings-index)\.jsonl$|docs/owner-rulings\.md$")
 NAMED = re.compile(r"\bask:([a-z0-9-]+)|\b(i\d+-[a-z0-9-]+)\b")
 ITEMS = re.compile(r"#(\d+)[,:]? items? (\d+(?:(?:, | and |, and )\d+)*)(?![\d-]| to )", re.I)
 

@@ -1,0 +1,73 @@
+{
+ "place": "outpost-m11-m63",
+ "at": "2026-12-24T22:15:00Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "outside": {
+   "pct": 80,
+   "why": "waits for the kit’s last cures",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):28",
+   "at": "2026-12-24T22:15:00Z"
+  },
+  "rooms": {
+   "pct": 80,
+   "why": "the cavern, the floating house and their doors",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):28",
+   "at": "2026-12-24T22:15:00Z"
+  },
+  "furnishing": {
+   "pct": 85,
+   "why": "four small things left",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
+   "at": "2026-12-24T22:15:00Z"
+  },
+  "people": {
+   "pct": 90,
+   "why": "beds and days",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
+   "at": "2026-12-24T22:15:00Z"
+  },
+  "talk": {
+   "pct": 95,
+   "why": "written",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
+   "at": "2026-12-24T22:15:00Z"
+  },
+  "stock": {
+   "pct": 95,
+   "why": "written",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
+   "at": "2026-12-24T22:15:00Z"
+  },
+  "quests": {
+   "pct": 90,
+   "why": "main quest 2’s spots",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
+   "at": "2026-12-24T22:15:00Z"
+  },
+  "ground": {
+   "pct": 85,
+   "why": "laid",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):28",
+   "at": "2026-12-24T22:15:00Z"
+  },
+  "records": {
+   "pct": 100,
+   "why": "record and design",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):28",
+   "at": "2026-12-24T22:15:00Z"
+  },
+  "law": {
+   "pct": 0,
+   "why": "the last step, not begun",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):34",
+   "at": "2026-12-24T22:15:00Z"
+  },
+  "build": {
+   "pct": 45,
+   "why": "the mean of walking mesh 50 and checks 40",
+   "from": "newworld/places/outpost-m11-m63/STATE.md (branch highwater):29",
+   "at": "2026-12-24T22:15:00Z"
+  }
+ }
+}

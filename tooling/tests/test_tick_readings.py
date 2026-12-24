@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tick_readings as T  # noqa: E402
 
 DUTIES = ("jobs", "lost", "skills", "churn", "gap", "ended", "cures", "reds", "inbox", "walk", "bypass", "memory",
-          "shared_test", "lane_reds", "mains_findings", "rulings", "pages")
+          "shared_test", "lane_reds", "mains_findings", "rulings", "pages", "places")
 
 
 def _fake(monkeypatch, owed_skill=()):

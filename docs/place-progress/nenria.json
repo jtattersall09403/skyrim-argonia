@@ -1,0 +1,67 @@
+{
+ "place": "nenria",
+ "at": "2026-12-24T22:22:02Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "outside": {
+   "pct": 90,
+   "why": "the spiral of columns and the stakes",
+   "from": "newworld/places/nenria/STATE.md (branch nenria):22",
+   "at": "2026-12-24T22:22:02Z"
+  },
+  "rooms": {
+   "pct": 90,
+   "why": "hall, chapel and crypt",
+   "from": "newworld/places/nenria/STATE.md (branch nenria):23",
+   "at": "2026-12-24T22:22:02Z"
+  },
+  "furnishing": {
+   "pct": 90,
+   "why": "counted with the inside",
+   "from": "newworld/places/nenria/STATE.md (branch nenria):23",
+   "at": "2026-12-24T22:22:02Z"
+  },
+  "people": {
+   "pct": 90,
+   "why": "nobody lives there: its foes",
+   "from": "newworld/places/nenria/STATE.md (branch nenria):24",
+   "at": "2026-12-24T22:22:02Z"
+  },
+  "talk": {
+   "none": true,
+   "why": "nobody there speaks",
+   "from": "newworld/places/nenria/STATE.md (branch nenria):3",
+   "at": "2026-12-24T22:22:02Z"
+  },
+  "stock": {
+   "pct": 95,
+   "why": "stock and rewards",
+   "from": "newworld/places/nenria/STATE.md (branch nenria):25",
+   "at": "2026-12-24T22:22:02Z"
+  },
+  "ground": {
+   "pct": 90,
+   "why": "way in, marker and reach",
+   "from": "newworld/places/nenria/STATE.md (branch nenria):26",
+   "at": "2026-12-24T22:22:02Z"
+  },
+  "records": {
+   "pct": 95,
+   "why": "source, reason and design",
+   "from": "newworld/places/nenria/STATE.md (branch nenria):21",
+   "at": "2026-12-24T22:22:02Z"
+  },
+  "law": {
+   "none": true,
+   "why": "a ruin with no people",
+   "from": "newworld/places/nenria/STATE.md (branch nenria):3",
+   "at": "2026-12-24T22:22:02Z"
+  },
+  "build": {
+   "pct": 95,
+   "why": "the whole check passes",
+   "from": "newworld/places/nenria/STATE.md (branch nenria):27",
+   "at": "2026-12-24T22:22:02Z"
+  }
+ }
+}

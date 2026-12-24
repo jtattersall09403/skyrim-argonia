@@ -225,6 +225,13 @@ by tile.
 
 ## The hand-over bar
 
+The place's agent states how far each item stands, at the start of its work, whenever one moves, and at hand-over:
+`python3 tooling/place_progress.py set <place> outside=85 "<why, in one line>" talk=none "<why>" --by "<agent>"`, for the
+outside, rooms, furnishing, people, talk, stock, quests, ground, records, law and build (`none`: the place has no such
+thing). The figure is what is done against this bar and the 90 per cent bar above; what is not known is not stated. The
+owner's chart reads it from the worktree at once; commit the file with the work. A place not in
+`docs/place-progress/places.json` gets its row at the end.
+
 A place is drafted to this bar; the owner may open and edit it in the studio as soon as its files are committed,
 with builds and checks run beside his editing:
 

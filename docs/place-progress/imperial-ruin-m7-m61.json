@@ -1,0 +1,55 @@
+{
+ "place": "imperial-ruin-m7-m61",
+ "at": "2026-12-24T11:00:00Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "outside": {
+   "pct": 95,
+   "why": "arch, walls and tower stump",
+   "from": "~/.argonia/state/calvian-dec24.md:9",
+   "at": "2026-12-24T11:00:00Z"
+  },
+  "rooms": {
+   "none": true,
+   "why": "a roofless ruin with no rooms",
+   "from": "newworld/places/imperial-ruin-m7-m61/STATE.md:5",
+   "at": "2026-12-24T11:00:00Z"
+  },
+  "furnishing": {
+   "pct": 85,
+   "why": "the camp, tower and lookout",
+   "from": "~/.argonia/state/calvian-dec24.md:13",
+   "at": "2026-12-24T11:00:00Z"
+  },
+  "people": {
+   "pct": 95,
+   "why": "five, with beds and hours",
+   "from": "~/.argonia/state/calvian-dec24.md:14",
+   "at": "2026-12-24T11:00:00Z"
+  },
+  "stock": {
+   "pct": 95,
+   "why": "its chest",
+   "from": "~/.argonia/state/calvian-dec24.md:15",
+   "at": "2026-12-24T11:00:00Z"
+  },
+  "quests": {
+   "pct": 60,
+   "why": "spots designed; the quest is not built",
+   "from": "~/.argonia/state/calvian-dec24.md:16",
+   "at": "2026-12-24T11:00:00Z"
+  },
+  "ground": {
+   "pct": 90,
+   "why": "road and mud",
+   "from": "~/.argonia/state/calvian-dec24.md:11",
+   "at": "2026-12-24T11:00:00Z"
+  },
+  "build": {
+   "pct": 100,
+   "why": "built check 26 of 26",
+   "from": "newworld/places/imperial-ruin-m7-m61/STATE.md:9",
+   "at": "2026-12-24T11:00:00Z"
+  }
+ }
+}

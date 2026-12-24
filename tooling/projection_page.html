@@ -5,11 +5,14 @@
 /* VOICE: a station departures board: plain, exact, nothing decorative.
    IDEA: what is done, what is fixed and waiting, what is being fixed; no time left is reckoned (owner, #128).
    COLOUR and TYPE: white, black, one grey; a grotesque, numerals large.
-   LAYOUT: tabs on a thick top rule, one per session, every tab drawn by the one template (tabPanel) from the one
+   The places' chart alone has colours, eight hues in a fixed order, then the same eight dashed: a line is a place.
+   LAYOUT: each place's progress to 90 per cent; then tabs on a thick top rule, one per session, every tab drawn by the one template (tabPanel) from the one
    tab shape (projection.TAB_KEYS): tiles, the progress chart, every piece of work; then the films and stills. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#a0a0a0);
 --rule:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff4d5e);--soft:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.10));
---grey:light-dark(#999,#888);--fix:light-dark(#8a8a8a,#9a9a9a)}
+--grey:light-dark(#999,#888);--fix:light-dark(#8a8a8a,#9a9a9a);
+--s0:light-dark(#257de0,#338ced);--s1:light-dark(#f47230,#e76624);--s2:light-dark(#00b894,#00a888);--s3:light-dark(#f2a600,#d28e05);
+--s4:light-dark(#ee7fac,#e24d8b);--s5:light-dark(#008a17,#0aac23);--s6:light-dark(#6a4ce2,#9887ef);--s7:light-dark(#ec4647,#eb6263)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;overflow-x:clip}
@@ -58,14 +61,28 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 #box figure{margin:0;max-width:min(1280px,100%);display:flex;flex-direction:column;gap:8px}#box img{width:100%;height:auto;max-height:calc(100vh - 130px);object-fit:contain}
 #box figcaption{color:#eee;font-size:15px}#box button{align-self:flex-end;font:inherit;padding:6px 14px;background:#222;color:#eee;border:1px solid #666;cursor:pointer}
 @media(max-width:600px){.fig{height:420px}td.b,th.b{display:none}svg text{font-size:11px}}
+#pl-fig{height:clamp(440px,46vw,580px);touch-action:pan-y}#pl-tip{white-space:normal;width:270px}#pl-tip table{font-size:12px;margin-top:4px}#pl-tip td{padding:0 6px 0 0;border:0}#pl-tip td.n{padding:0;width:auto}
+.pk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pk button,.pbar button{font:inherit;font-size:13px;display:flex;align-items:center;gap:7px;padding:4px 10px;min-height:34px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.pk button[aria-pressed=false]{color:var(--mute);text-decoration:line-through}.pk button[aria-pressed=false] svg{opacity:.25}.pk svg{width:24px;height:8px;flex:none}.pk b{font-variant-numeric:tabular-nums}
+.pbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.pbar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wide{overflow-x:auto}.wide table{font-size:13px;color:var(--ink)}.wide th{vertical-align:bottom}.wide td,.wide th{padding-right:14px}.wide .q{color:var(--mute)}
 .tabs{display:flex;gap:4px;margin-top:18px;border-bottom:2px solid var(--ink)}.tabs button{font:inherit;font-weight:700;padding:8px 16px;border:1px solid var(--rule);border-bottom:0;background:var(--bg);color:var(--mute);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}[role=tabpanel][hidden]{display:none}
 </style></head><body>
 <header class="band">
 <h1 id="title">The work</h1>
 <p class="sub" id="asof"></p>
-<div class="tabs" role="tablist" id="tabs"></div>
 </header>
+<section class="band" id="places" hidden>
+<h2>Each place's progress to 90 per cent</h2>
+<p class="lede" id="pl-lede"></p>
+<div class="pbar" id="pl-bar"></div>
+<div class="fig" id="pl-fig"><svg role="img" aria-label="One line for each place: its progress in per cent over time, with a line at the target of 90"></svg><div class="tip" id="pl-tip"></div></div>
+<div class="pk" id="pl-key" aria-label="Show or hide a place"></div>
+<details><summary>How each place stands now, item by item</summary><div class="wide" id="pl-table"></div></details>
+<details><summary>How the figure is worked out</summary><p id="pl-how"></p></details>
+</section>
+<div class="band" style="padding-bottom:0"><div class="tabs" role="tablist" id="tabs"></div></div>
 <div id="panels"></div>
 <section class="band" id="showcase" hidden>
 <h2>The showcase film</h2>
@@ -162,11 +179,52 @@ function stills(){
 }
 if(D.showcase){const S=D.showcase;$('showcase').hidden=false;$('showabout').innerHTML=`Filmed ${esc(S.made||'')} UTC, ${Math.floor(S.secs/60)} min ${Math.round(S.secs%60)} s${S.sound===false?', without sound':''}. <button type="button" id="showsave">Download the film (${S.mib.toFixed(0)} MB, one file)</button> <span role="status"></span>`;$('showsave').addEventListener('click',e=>saveShowcase(e.target,S));playShowcase(S)}
 if(D.films&&D.films.length){$('film').hidden=false;const fcard=f=>`<h3>${esc(f.name)}</h3><video controls preload="metadata" playsinline src="${esc(f.file)}" style="width:100%;max-width:1280px;aspect-ratio:16/9;background:#000"></video><p class="none">Filmed ${esc(f.made||'')} UTC${f.secs?`, ${Math.round(f.secs/60)} min ${Math.round(f.secs%60)} s`:''}${f.parts>1?`, ${f.parts} parts joined`:''}${f.sound===false?', without sound':''}. <button type="button" data-film="${esc(f.file)}" data-name="${esc(f.place)}-walk.mp4">Download the film${f.mib?` (${f.mib.toFixed(1)} MB)`:''}</button> <span role="status"></span></p>`;const fg=(t,g)=>{const l=D.films.filter(f=>(f.group||'place')===g);return l.length?`<h3 style="margin-top:1.2em">${t}</h3>`+l.map(fcard).join(''):''};$('films').innerHTML=fg('Place walks','place')+fg('Quest walks','quest')}
-async function live(){try{const r=await fetch('board.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.as_of&&j.columns&&T(j.as_of)>=T(LB.as_of)){LB=j;head();draw()}}catch(e){}}
+// each place's progress to 90 per cent (tooling/place_progress.py): a line a place, its colour by its place in the list
+let PL=D.places||null,plHide=new Set(),plSpan=0,plHot=null;
+const plStroke=i=>`stroke="var(--s${i%8})"${i>=8?` stroke-dasharray="${i>=16?'2 4':'7 4'}"`:''}`,plN=v=>v==null?'not known':v==='none'?'has none':v+'%';
+function drawPlaces(){
+ if(!PL||!PL.places.length)return;$('places').hidden=false;
+ const fig=$('pl-fig'),s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,small=W<620,m={l:34,r:small?112:210,t:20,b:38};if(!W)return;
+ const t1=T(PL.as_of),all=Math.min(...PL.places.flatMap(p=>p.points.map(q=>T(q.t)))),t0=Math.min(plSpan?Math.max(all,t1-plSpan*H):all,t1-H);
+ const x=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),y=v=>Hh-m.b-v/100*(Hh-m.t-m.b),base=Hh-m.b;let g='';
+ for(const v of [0,20,40,60,80,100])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ const span=t1-t0,room=Math.max(2,Math.floor((W-m.l-m.r)/64)),st=[1,2,3,4,6,12,24,48,96,168].map(h=>h*H).find(v=>span/v<=room)||336*H;
+ for(let t=Math.ceil(t0/st)*st;t<=t1;t+=st){const d=new Date(t);g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${base}" y2="${base+4}" stroke="var(--mute)"/><text x="${x(t)}" y="${base+17}" text-anchor="middle">${d.getUTCHours()?p2(d.getUTCHours())+':00':fmtS(t)}</text>`}
+ g+=`<text x="${m.l}" y="${base+33}">${fmtS(t0)}${fmtS(t0)!==fmtS(t1)?' to '+fmtS(t1):''}, UTC</text><text x="${m.l}" y="${m.t-8}" style="fill:var(--ink)">per cent done</text>`;
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(PL.target)}" y2="${y(PL.target)}" stroke="var(--ink)" stroke-width="1.5"/><text class="lab" x="${m.l+4}" y="${y(PL.target)-5}">target ${PL.target}</text>`;
+ const hits=[],ends=[];
+ PL.places.forEach((p,i)=>{if(plHide.has(p.id))return;const Q=p.points.filter(q=>T(q.t)>=t0),dim=plHot&&plHot!==p.id;let d='',told='',pen=false,prev=null;
+  for(const q of Q){if(q.pct==null){pen=false;prev=null;continue}const X=x(T(q.t)),Y=y(q.pct);hits.push({p,i,q,X,Y});if(prev&&prev.stated)told+=`M${prev.X.toFixed(1)},${prev.Y.toFixed(1)}L${X.toFixed(1)},${Y.toFixed(1)}`;else d+=(pen?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);if(prev&&prev.stated)d+=`M${X.toFixed(1)},${Y.toFixed(1)}`;pen=true;prev={X,Y,stated:q.stated}}
+  g+=`<g opacity="${dim?.18:1}">${told?`<path d="${told}" fill="none" stroke="var(--s${i%8})" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>`:''}<path d="${d}" fill="none" ${plStroke(i)} stroke-width="${plHot===p.id?3.5:2}" stroke-linejoin="round"/>${Q.filter(q=>q.stated&&q.pct!=null).map(q=>`<circle cx="${x(T(q.t))}" cy="${y(q.pct)}" r="4" fill="var(--bg)" stroke="var(--s${i%8})" stroke-width="2"/>`).join('')}${prev?`<circle cx="${prev.X}" cy="${prev.Y}" r="4" fill="var(--s${i%8})" stroke="var(--bg)" stroke-width="1.5"/>`:''}</g>`;
+  if(prev)ends.push({p,i,X:prev.X,Y:prev.Y,v:prev.Y,dim})});
+ ends.sort((a,b)=>a.Y-b.Y);const gap=small?14:16;for(let k=1;k<ends.length;k++)ends[k].v=Math.max(ends[k].v,ends[k-1].v+gap);
+ let lim=base;for(let k=ends.length-1;k>=0;k--){ends[k].v=Math.min(ends[k].v,lim);lim=ends[k].v-gap}
+ const lx=W-m.r+(small?14:22),cut=n=>small&&n.length>14?n.slice(0,13)+'\u2026':n;
+ for(const e of ends)g+=`<g opacity="${e.dim?.3:1}" data-p="${e.p.id}" style="cursor:pointer"><path d="M${e.X+5},${e.Y}L${lx-3},${e.v}" stroke="var(--s${e.i%8})" fill="none"/><text class="lab" x="${lx}" y="${e.v+4}" style="font-weight:600">${esc(cut(e.p.name))}${small?'':' '+Math.round(e.p.pct)}</text></g>`;
+ s.innerHTML=g;const tp=$('pl-tip');
+ const at=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;const lab=ev.target.closest&&ev.target.closest('[data-p]');let b=null,bd=1e9;for(const h of hits){if(lab&&h.p.id!==lab.dataset.p)continue;const k=lab?-h.X:Math.hypot((h.X-px),(h.Y-py)*1.6);if(k<bd){bd=k;b=h}}
+  if(!b||(!lab&&bd>90)){tp.style.display='none';return}
+  tp.innerHTML=`<b>${esc(b.p.name)}: ${b.q.pct}%</b><br>${fmtD(T(b.q.t),1)}`+(b.q.items?`<table>${PL.items.map((it,k)=>`<tr><td>${esc(it.label)}</td><td class="n">${plN(b.q.items[k])}</td></tr>`).join('')}</table>`:'<br>The whole place as its agent put it then, by its own count; no figure for each item.');
+  tp.style.display='block';const L=b.X+16+tp.offsetWidth>fig.clientWidth?b.X-16-tp.offsetWidth:b.X+16;tp.style.left=Math.max(0,Math.min(fig.clientWidth-tp.offsetWidth,L))+'px';tp.style.top=Math.max(0,Math.min(Hh-tp.offsetHeight,b.Y-tp.offsetHeight/2))+'px'};
+ s.onpointermove=at;s.onpointerdown=at;s.onpointerleave=()=>{tp.style.display='none'};
+}
+function placesText(){
+ if(!PL)return;const wt=PL.items.reduce((a,i)=>a+i.weight,0),n=PL.places.filter(p=>p.pct!=null&&p.pct>=PL.target).length;
+ $('pl-lede').textContent=`${n} of ${PL.places.length} places are at ${PL.target} or over. As of ${fmtD(T(PL.as_of),1)}, with a new point about every 20 minutes. Point at a line or tap it to see its items; tap a place below the chart to show or hide it. An open ring is an earlier figure from a dated note by the place's agent.`;
+ $('pl-bar').innerHTML=[['All of it',0],['Last 24 hours',24],['Last 6 hours',6]].map(([l,h])=>`<button type="button" data-h="${h}" aria-pressed="${plSpan===h}">${l}</button>`).join('')+'<button type="button" data-all="1">Show every place</button><button type="button" data-all="0">Hide every place</button>';
+ $('pl-key').innerHTML=PL.places.map((p,i)=>`<button type="button" data-p="${p.id}" aria-pressed="${!plHide.has(p.id)}"><svg viewBox="0 0 24 8"><path d="M0,4H24" ${plStroke(i)} stroke-width="3"/></svg>${esc(p.name)} <b>${p.pct==null?'not known':p.pct}</b></button>`).join('');
+ $('pl-table').innerHTML=`<table><thead><tr><th>Place</th><th>Whole</th>${PL.items.map(i=>`<th>${esc(i.label)}</th>`).join('')}</tr></thead><tbody>${PL.places.map(p=>{const q=p.points[p.points.length-1];return `<tr><td><b>${esc(p.name)}</b></td><td>${plN(p.pct)}</td>${q.items.map((v,k)=>`<td title="${esc(p.why[k])}"${typeof v==='number'?'':' class="q"'}>${plN(v)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
+ $('pl-how').textContent=`Each place has twelve items, and each item has its own per cent. The whole figure is their weighted sum: ${PL.items.map(i=>`${i.label.toLowerCase()} ${i.weight}`).join(', ')}, out of ${wt}. An item a place does not have (talk in a ruin with nobody in it) is left out for that place and the rest are scaled up. An item nobody has reported on yet is marked not known and adds nothing, so a place may be further on than its line says. The place's own agent gives the figures. Where it has given none for the outside or the rooms, the average in the city kit's work log is used. An item called done with no number counts as 90, because builders stop at 90. "In the game files" is measured: a third when the place is on the project's main branch, two thirds when an update has put it on the play machine, and all of it when nothing about it has changed since that update.`;
+}
+$('places').addEventListener('click',e=>{const b=e.target.closest('button,[data-p]');if(!b)return;if(b.dataset.h)plSpan=+b.dataset.h;else if(b.dataset.all)plHide=new Set(b.dataset.all==='1'?[]:PL.places.map(p=>p.id));else if(b.dataset.p&&b.tagName==='BUTTON'){plHide.has(b.dataset.p)?plHide.delete(b.dataset.p):plHide.add(b.dataset.p)}else return;placesText();drawPlaces()});
+$('pl-key').addEventListener('pointerover',e=>{const b=e.target.closest('button');const h=b&&!plHide.has(b.dataset.p)&&e.pointerType==='mouse'?b.dataset.p:null;if(h!==plHot){plHot=h;drawPlaces()}});
+$('pl-key').addEventListener('pointerleave',()=>{if(plHot){plHot=null;drawPlaces()}});
+async function livePlaces(){try{const r=await fetch('place-progress.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.places&&(!PL||T(j.as_of)>T(PL.as_of))){PL=j;placesText();drawPlaces()}}catch(e){}}
+async function live(){livePlaces();try{const r=await fetch('board.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.as_of&&j.columns&&T(j.as_of)>=T(LB.as_of)){LB=j;head();draw()}}catch(e){}}
 const head=()=>{const tb=TABS[0];$('title').textContent='Issue '+tb.issue+': the work';$('asof').textContent='As of '+fmtD(T(LB.as_of),1)+'. This session started '+fmtD(T(tb.start),1)+'.'};
 const draw=()=>{const tb=TABS.find(t=>!$('p-'+t.key).hidden);if(tb)drawTab(tb)};
 const pick=key=>{TABS.forEach(t=>{$('t-'+t.key).setAttribute('aria-selected',t.key===key);$('p-'+t.key).hidden=t.key!==key});draw()};
 TABS.forEach((t,i)=>$('t-'+t.key).onclick=()=>{location.hash=i?t.key:'';pick(t.key)});
-pick(TABS.some(t=>'#'+t.key===location.hash)?location.hash.slice(1):TABS[0].key);head();stills();live();setInterval(live,60000);new ResizeObserver(draw).observe(document.body);
+pick(TABS.some(t=>'#'+t.key===location.hash)?location.hash.slice(1):TABS[0].key);head();placesText();drawPlaces();stills();live();setInterval(live,60000);new ResizeObserver(()=>{draw();drawPlaces()}).observe(document.body);
 }
 </script></body></html>

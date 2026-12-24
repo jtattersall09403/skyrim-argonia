@@ -126,6 +126,16 @@ on the main tree levelling; in `~/.argonia/scratch/board` (or the folder `--out`
 (slug in `SLUG`, mode replace; the command prints the call)
 and commit `docs/projection-history.jsonl`. `--dry-run` prints the counts and writes nothing.
 
+## Each place's progress to 90 per cent
+
+The first chart of the page: one line a place, time across, per cent up, the target line at 90. `tooling/place_progress.py`
+makes it; its head says what is read, how the figure is worked out and what "not known" means, and the page says the
+same in plain words. The places are the rows of `docs/place-progress/places.json` (a new place is one row at the end),
+each agent's own figures are `docs/place-progress/<place>.json`, and the history is
+`docs/place-progress-history.jsonl`, only ever added to: `collect` adds a row a place at each tick, and a row with
+`stated` is an earlier overall figure an agent gave in a dated note, drawn as an open ring. The page reads
+`place-progress.json` beside `board.json`, again every minute while open.
+
 ## Categories and the work pile
 
 Every piece of work carries one category, set in data: `tooling/work_pile.json` names the categories (the filter's

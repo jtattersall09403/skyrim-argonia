@@ -1,0 +1,67 @@
+{
+ "place": "shipwreck-33-m67",
+ "at": "2026-12-24T20:35:37Z",
+ "by": "read from the ledgers of 24 December",
+ "items": {
+  "outside": {
+   "pct": 95,
+   "why": "the ship laid over in her berth, breaches and cords",
+   "from": "~/.argonia/state/wreck-dec24.md:7",
+   "at": "2026-12-24T20:35:37Z"
+  },
+  "rooms": {
+   "pct": 90,
+   "why": "the inside, whole",
+   "from": "~/.argonia/state/wreck-dec24.md:8",
+   "at": "2026-12-24T20:35:37Z"
+  },
+  "furnishing": {
+   "pct": 90,
+   "why": "counted with the inside",
+   "from": "~/.argonia/state/wreck-dec24.md:8",
+   "at": "2026-12-24T20:35:37Z"
+  },
+  "people": {
+   "none": true,
+   "why": "nobody lives there",
+   "from": "newworld/places/shipwreck-33-m67/STATE.md:4",
+   "at": "2026-12-24T20:35:37Z"
+  },
+  "talk": {
+   "none": true,
+   "why": "nobody there speaks",
+   "from": "newworld/places/shipwreck-33-m67/STATE.md:4",
+   "at": "2026-12-24T20:35:37Z"
+  },
+  "stock": {
+   "pct": 95,
+   "why": "with promises and records",
+   "from": "~/.argonia/state/wreck-dec24.md:10",
+   "at": "2026-12-24T20:35:37Z"
+  },
+  "quests": {
+   "pct": 100,
+   "why": "twelve spots, all reachable",
+   "from": "~/.argonia/state/wreck-dec24.md:9",
+   "at": "2026-12-24T20:35:37Z"
+  },
+  "records": {
+   "pct": 95,
+   "why": "with stock and promises",
+   "from": "~/.argonia/state/wreck-dec24.md:10",
+   "at": "2026-12-24T20:35:37Z"
+  },
+  "law": {
+   "none": true,
+   "why": "nobody lives there",
+   "from": "newworld/places/shipwreck-33-m67/STATE.md:4",
+   "at": "2026-12-24T20:35:37Z"
+  },
+  "build": {
+   "pct": 100,
+   "why": "checked and on main",
+   "from": "~/.argonia/state/wreck-dec24.md:11",
+   "at": "2026-12-24T20:35:37Z"
+  }
+ }
+}
