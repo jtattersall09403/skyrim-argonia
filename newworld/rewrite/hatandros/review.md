@@ -1,65 +1,48 @@
 # Hatandros Bight and Aunike Ridge: the readers' last table
 
-Two readers with fresh context, given none of the author's reasons, read the finished records whole at commit `de7fa2d66`. All ten places
-pass. The ideas had three readings before this and the records four. `records.json`, `ties.json`, `words.json` and `names.json` have not changed since.
+Two readers with fresh context, given none of the author's reasons, read the finished records whole in the second session, with their ties,
+the main quest's needs and every changed quest passage in its place. Their first pass failed eight of the ten places: seven blocking faults
+in the ruins and Yuva-Goli, five on the ridge and at Arorha. All were cured, or answered from the brief's own rules. In their second pass
+all ten places pass with no blocking fault. The ten small wording faults that they still named were cured after it and were not sent back.
 
 ## The ruins of the bight, the camp and Yuva-Goli
 
 | | Bala Karag | Kornakim | Field of Many Swords | Virtluush | Yuva-Goli |
 |---|---|---|---|---|---|
-| 1 form, met | tomb towers, afar; yes | dune domes and hooked tower, afar; yes | sword totems, afar; yes | walls roofed in silk, afar; yes | canopy, afar; yes |
-| 2 sentence, citation | Velothi tombs and towers, stood in the sea; documented | quiet Flu villages, buried; documented | totems, plumed with swords; documented | Mephala's spider cults, house spun over; documented | nests hung on cliffs, hung in a tree; documented |
+| 1 form, met | tomb towers, afar | domes in a dune and a hooked tower, afar and inside | sword totems, afar | walls roofed in silk, afar and inside | canopy, afar |
+| 2 sentence, citation | Velothi tombs, stood in the sea | villages emptied by the Flu, buried by sand | totems, plumed with swords | a spider cult's house, spun over | nests hung on cliffs, hung in a tree |
 | 3 hard facts, stone | none broken | none broken | none broken | none broken | none broken |
-| 4 who, why, found where | Velothi; house footings show no ground | Velothi; shoal names in the watch-room | families; House marks, irons | Velothi; cages, tablets | Root-Folk; storm line |
-| 5 verb, give | crosses roofs; boots | climbs in by a dome; ring | walks under blades; lessons | goes down the pit, swims; amulet | crosses bridges; a nest |
-| 6 magic | none | none | none | none | none |
-| 7 whimsy, office | no | no | no | no | no |
-| 8 whose, where | Dunmer, this coast | Velothi coast | Argonians of the lost north | Velothi | Root-Folk, coast |
-| 9 story without form | partly (runaways) | no | no | no | no |
-| 10 delivery | yes | yes | yes | yes | yes |
-| 11 name | map | map | English, travellers, fits | map | map |
+| 4 maker, found where | lords' names over the ash pits, house footings | shoal names in the watch-room | trench, shields, irons | cages, pulley, tablets | flat shore, storm line |
+| 5 act, prize | crosses the arches; boots | climbs down the sand; ring | goes into the trench; lessons | goes down the pit, swims; amulet | crosses bridges; a nest |
+| 6 magic | the dead only fight | the dead only fight | the dead only fight | the dead only fight | sap brings visions, documented |
+| 7 to 11 | pass | pass | pass | pass | pass |
 | Verdict | PASS | PASS | PASS | PASS | PASS |
 
-House Cardruhn 3, 5 and 10, Chainbreakers 7 and Pirates 8 work with these places.
+House Cardruhn 3, 5 and 10, Chainbreakers 7, Pirates 8 and MN07 are delivered.
 
 ## The ridge and Arorha
 
-| place | 1 form | 2 one documented thing | 3 hard facts | 4 maker, reason | 5 verb, give | 6 magic | 7 tone | 8 difference | 9 story from form | 10 buildable | 11 name | verdict |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Nacydes | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | PASS |
-| Tydeos | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | PASS |
-| Aunike Crown | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | PASS |
-| Four Smokes | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | PASS |
-| Arorha | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | PASS |
+| | Nacydes | Tydeos | Aunike Crown | Four Smokes | Arorha |
+|---|---|---|---|---|---|
+| 1 form, met | cliff, afar | cliff, afar | leaning mast, afar, and cairn hall | four chimneys, afar | clay ring, rim and inside |
+| 2 sentence, citation | cave-dwellers, in a mined-out seam | harpoons, as a stair | beaded cairns, in a cavern | huts with chimneys, sunk in a hill | common pottery, a pit dug to the sea |
+| 3 to 11 | pass | pass | pass | pass | pass |
+| Verdict | PASS | PASS | PASS | PASS | PASS |
 
-MN07, MN11, Sisei-Xul 1, Merchants 7 and Pirates 7 were read against Arorha in the third pass and work.
+MN11, MN07, Sisei-Xul 1, Merchants 7 and Pirates 7 are delivered at Arorha.
 
 ## The checks
 
-Run in a throwaway worktree of `origin/main` at `639e5beeb` with this folder laid in and applied.
+Run in a throwaway worktree of this branch, with `origin/main` at `1a65937` merged in and this folder applied.
 
 | Check | Result |
 |---|---|
-| region_rewrite check | 10 of 10 written, 0 faults |
-| region_rewrite apply | 10 records put in, every passage found |
-| place_record check | 10 read, 0 faults |
+| region_rewrite check and apply | 10 of 10 written, 0 faults, every passage found |
+| place_record check | 10 read, 0 faults; every section within its limit |
 | place_names check | 10 read, 0 faults |
-| prose_lint | 0 hard hits, 9 warnings read: all are semicolons, but for the word "letter" in one quest need |
+| prose_lint | 0 hard hits; 9 warnings read: semicolons in lists, a quest's letter, and the scrolls of Frenzy |
 | discovery check | 10 read, 0 faults |
 | place_designs check | 259 places, every outline its own |
+| seller_lint | no trader of these places is short |
 
-## Left as they are
-
-The readers marked these as taste. None of them fails a place.
-
-- Bala Karag: history could say who laid the last lord's urn; gives has boots that "walk on water" for boots whose wearer does; the thieves of economy appear nowhere else.
-- Kornakim: history "killed them" would be plainer as "killed the household".
-- Field of Many Swords: history could say how the Dres dead came to lie in the rebels' trench; look's long grass sits beside the lead's bare ground.
-- Virtluush: dangers leave out the apprentice's raised dead; history says "family" twice.
-- Yuva-Goli: the station tie's "word goes home twice a year" is in no note.
-- Nacydes people: the custom a stranger gets wrong is not given. history and under both tell the walling-in.
-- Tydeos dangers: the fire that turns the centipedes back is in no other field. terrain_needs still says "at the ridge foot".
-- Four Smokes: the page does not say what grey and brown smoke mean.
-- Arorha summary and under both tell the drowned last firing (under adds where it is and its colour).
-- Arorha economy: a verbless line, and it omits the salt that Yuva-Goli's record and tie also send.
-- Arorha look: "at the end" of what (the quay).
+`record_check` reads the built database, so the lane runs it after its build. `make land` was not run, as the brief says.
