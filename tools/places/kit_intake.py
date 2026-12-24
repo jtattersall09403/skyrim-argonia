@@ -304,11 +304,12 @@ def told(v, became: dict[str, list[str]]):
 
 
 def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, origin: tuple[float, float],
-            leave: tuple[str, ...] = ()) -> dict:
+            leave: tuple[str, ...] = (), shift: dict[str, tuple] | None = None) -> dict:
     """A change to a taken-in city's own code (the kit's tools/changed.py) brought in alone: its models over ours, its
     new pieces as rows, the rows it took away gone, every other row as it is. `places` gives each place its kit
     sections' beginnings, the place with none taking the rest; `origin` is the city's own 0, 0 in our world; `leave`
-    names pieces not taken yet. A joined model whose member changed goes and its members (`of` it) stand apart; where
+    names pieces not taken yet; `shift` is how far, in metres, the first transfer set each place off its spot in the city's
+    plan (`applied_m` of its registration.json). A joined model whose member changed goes and its members (`of` it) stand apart; where
     we have already moved or taken out the joined model, ours stands and it is told in `ours`."""
     from tools.places.draft.io import mint
     from tools.places.hands import write_rows
@@ -317,9 +318,11 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
     data(work, namespace)
     table = room_statics(work, namespace, placed=rec["new"]) if rec["new"] else load()
     keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
-    at = lambda p: [round(p[0] + origin[0], 3), round(p[1] + origin[1], 3), round(p[2], 3)]   # noqa: E731
     rest = next((p for p, s in places.items() if not s), None)
     home = lambda sec: next((p for p, s in places.items() if s and sec.startswith(s)), rest)   # noqa: E731
+
+    def at(p, sec):
+        return [round(v + o + m * UNITS, 3) for v, o, m in zip(p, (*origin, 0), (shift or {}).get(home(sec), (0, 0, 0)))]
     files = {p: ROOT / "newworld" / "places" / p / "spaces" / "exterior" / "refs.jsonl" for p in places}
     rows = {p: [json.loads(line) for line in f.read_text().splitlines() if line.strip()] for p, f in files.items()}
     named = set()
@@ -332,8 +335,8 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
     spot = lambda v: tuple(round(x, 1) for x in v)   # noqa: E731
     done = {spot(p["of"]) for p in rec["new"] if p.get("of") and (p["id"] in there or p["here"] in there)}     # taken apart by an earlier change
     gone, ours = set(), []
-    for key, x, y, z, *_ in rec["gone"]:
-        q = at([x * UNITS, y * UNITS, z * UNITS])
+    for key, x, y, z, *_, sec in rec["gone"]:
+        q = at([x * UNITS, y * UNITS, z * UNITS], sec)
         hit = {r["id"] for rs in rows.values() for r in rs
                if table.get(r["base"], {}).get("kit", "").startswith(f"ARG{namespace[:3].title()}{key}")
                and max(abs(a - b) for a, b in zip(r["pos"], q)) < 2}
@@ -344,7 +347,7 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
         still = {p["id"] for p in rec["new"]}
         gone |= {r["id"] for rs in rows.values() for r in rs
                  if (k := (r.get("kit") or {}).get("id", "")).startswith(f"{namespace}/changed/") and k not in still}
-    apart = {tuple(at([v * UNITS for v in g[1:4]])): [] for g in rec["gone"] if g[0] == "Fixed"}
+    apart = {tuple(at([v * UNITS for v in g[1:4]], g[-1])): [] for g in rec["gone"] if g[0] == "Fixed"}
     joined = {spot(g[1:4]) for g in ours if g[0] == "Fixed"}
     new = {p: [] for p in places}
     for p in rec["new"]:
@@ -355,7 +358,7 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
             raise SystemExit(f"{p['mesh']}: its section {p['section']} belongs to none of {', '.join(places)}")
         kit = p["id"]
         row = {"id": mint(place, "kit", kit), "edid": None, "base": keys[p["mesh"]],
-               "kind": "door" if p["type"] == "DOOR" else "static", "pos": at(p["position"]), "rot": [0, 0, p["yaw"]],
+               "kind": "door" if p["type"] == "DOOR" else "static", "pos": at(p["position"], p["section"]), "rot": [0, 0, p["yaw"]],
                "scale": p["scale"], "layer": "place", "flags": [], "seat": {"mode": "free"},
                "kit": {"id": kit, "section": p["section"]}}
         row["kit"]["pose"] = pose_key(row)
@@ -364,7 +367,7 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
             row = old            # taken in before and set the same: ours, with what we have since done to it
         new[place].append(row)
         if p.get("of"):
-            apart.setdefault(tuple(at([v * UNITS for v in p["of"]])), []).append(row["id"])
+            apart.setdefault(tuple(at([v * UNITS for v in p["of"]], p["section"])), []).append(row["id"])
     became = {r["id"]: ids for q, ids in apart.items() if ids for rs in rows.values() for r in rs
               if r["id"] in gone and max(abs(a - b) for a, b in zip(r["pos"], q)) < 2}
     for p, f in files.items():
@@ -919,6 +922,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("work", type=Path, help="the folder the kit's tools/changed.py ran in")
     p.add_argument("places", nargs="+", help="each place the city was taken into, as place or place=Section,Section (the beginnings of its kit sections)")
     p.add_argument("--leave", default="", help="pieces not to take yet, comma apart")
+    p.add_argument("--registration", type=Path, help="registration.json of the first ProjectDraft: where each place was set")
     p.add_argument("--keep", action="store_true", help="leave the change's models on the disk")
     p.add_argument("--origin", type=float, nargs=2, required=True, help="the city's own 0, 0 in our world")
     p.add_argument("--namespace", default="gideon")
@@ -949,7 +953,10 @@ def main(argv: list[str] | None = None) -> int:
         return bool(short)
     if a.cmd == "changed":
         places = {p: tuple(filter(None, s.split(","))) for p, _, s in (q.partition("=") for q in a.places)}
-        got = changed(a.work, places, a.namespace, tuple(a.origin), tuple(filter(None, a.leave.split(","))))
+        if any(places.values()) and not a.registration:
+            raise SystemExit("a place of its own sections may stand off its spot in the city's plan: give --registration <ProjectDraft>/registration.json")
+        shift = {v["id"]: v["applied_m"] for v in json.loads(a.registration.read_text()).values()} if a.registration else {}
+        got = changed(a.work, places, a.namespace, tuple(a.origin), tuple(filter(None, a.leave.split(","))), shift)
         print(got["models"], "models,", got["new"], "new rows,", got["gone"], "gone")
         for key, *at in got["ours"]:
             print(f"  {key} at {at} is not in our rows as the kit set it: ours stands; look at it")

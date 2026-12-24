@@ -283,6 +283,26 @@ def test_a_change_takes_a_joined_model_apart_and_leaves_what_we_moved(tmp_path, 
     assert len({r["id"] for r in rows}) == 3            # two turned about one spot are two pieces
 
 
+def test_a_change_stands_where_its_own_place_was_set(tmp_path, monkeypatch):
+    """South Watch stands 20 m east and 22 m south of its spot in Gideon's plan; its covered cargo came in without that (2026-12-24)."""
+    import json
+
+    from tools.places import kit_intake as K
+    for p in ("town", "watch"):
+        (tmp_path / "newworld" / "places" / p / "spaces" / "exterior").mkdir(parents=True)
+        (tmp_path / "newworld" / "places" / p / "spaces" / "exterior" / "refs.jsonl").write_text("")
+    f = tmp_path / "newworld" / "places" / "watch" / "spaces" / "exterior" / "refs.jsonl"
+    f.write_text(json.dumps({"id": "old", "base": "c", "pos": [1500.0, -1340.0, 0.0], "rot": [0, 0, 0], "scale": 1}) + "\n")
+    monkeypatch.setattr(K, "ROOT", tmp_path)
+    monkeypatch.setattr(K, "data", lambda *a: None)
+    monkeypatch.setattr(K, "room_statics", lambda *a, **k: {"c": {"kit": "ARGGidCargo", "namespace": "gideon"}})
+    (tmp_path / "changed.json").write_text(json.dumps({"made": ["ARGGidCargo"], "gone": [["Cargo", 0, 0, 0, 0, 1, 1, 1, "Watch"]], "new": [
+        {"mesh": "ARGGidCargo", "type": "STAT", "yaw": 0, "scale": 1, "section": s, "position": [700, 0, 0]} for s in ("Watch", "Town")]}))
+    got = K.changed(tmp_path, {"town": (), "watch": ("Watch",)}, "gideon", (100.0, 200.0), shift={"watch": (20.0, -22.0, 0.0)})
+    assert [json.loads(x)["pos"] for x in f.read_text().splitlines()] == [[2200.0, -1340.0, 0.0]] and got["gone"] == 1
+    assert json.loads((f.parents[3] / "town" / "spaces" / "exterior" / "refs.jsonl").read_text())["pos"] == [800.0, 200.0, 0.0]
+
+
 def test_a_leaf_modelled_from_its_hinge_fills_its_opening_seen_from_within():
     """Tsonac's leaves run from x 0; laid at the middle of the opening each stood half in the wall (2026-12-24)."""
     import math

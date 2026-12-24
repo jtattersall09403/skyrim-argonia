@@ -95,7 +95,8 @@ touches and rerun only the steps of sections 2 to 7 that read them; a kit change
    prisms, so the walking mesh is then cut on the paving. It also lists each bank steeper than a stair that rises from
    where people walk: a town's ground meets a height with a wall or a stair, so a bank goes back to the kit agents, who
    change the city's own code and export that change alone (`tools/changed.py` in the kit repository), taken in by
-   `python -m tools.places.kit_intake changed <the folder it ran in> <place> [<place>=<Section>,...] --origin X Y` with
+   `python -m tools.places.kit_intake changed <the folder it ran in> <place> [<place>=<Section>,...] --origin X Y
+   --registration <the first ProjectDraft>/registration.json` (where the first transfer set each place off the city's plan) with
    every other row as it is: all the places the city was taken into in one run, each with the beginnings of its kit
    sections. A piece the transfer joined to its neighbours comes back apart, so its change is seen; the run prints each
    piece we had already moved or taken out, which stays ours.
@@ -375,8 +376,8 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
       and a tree's moss close to, since those are what a cut spoils.
    e. `blocks` with the same `--mend` and `--write` makes the game models and the place's `kit_blocks.json`. A piece
       changed later is drawn alone, right but dear, until this step runs again, so a hand-over's pieces and the
-      streets drawn from them land in one landing, never the pieces first. After a small hand-over start from the last
-      cut's `leaks.json`: only the squares that changed are looked at again.
+      streets drawn from them land in one landing, never the pieces first. Each written cut leaves its
+      `leaks.json` for the next one, which starts from it without `--mend`; only the squares that changed are looked at again.
 
 A light kit places its own street lights, one row each in `fires.json`: `kit_fires` lays them and gives them the night,
 so `kit_lights --outside --write` is not run for it. Its windows still take their night glow
