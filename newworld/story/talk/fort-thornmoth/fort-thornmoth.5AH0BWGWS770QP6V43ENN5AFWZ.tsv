@@ -5,14 +5,16 @@ talk.greet-friend	You. Good. You put things back where you found them.
 talk.greet-friend	Come in, sera, and shut the door. I'd like one honest face in here today.
 talk.self	Dulvas Raviel, quartermaster. When the Legion left this province, it left its arms behind. I have been selling them off for years. There were two centuries' worth of them. I'll be done in another two.
 talk.self	The keys of the locked store are mine. I count what is in it every night. I have never been wrong before.
-talk.place	The fort sits across the road. The road goes under a thick arch between two square towers. One is the barracks and the other is the store. The captain's room is over the arch.
-talk.place	A wall runs from the seaward tower to the jetty for the watch boat. There's a small yard behind it. It has a grindstone, a workbench and an Imperial shrine. The Empire's banner bracket is still on the arch, with reed cord hanging from it.
+talk.place	The fort sits across the road. It's square, with a wall all round it and one yard in the middle. The road comes in at one gate and goes out at the other. Nobody gets to Thorn this way without walking past me.
+talk.place	There's a jetty for the watch boat at the bottom of the hill, on the channel. The yard has a grindstone, a workbench and an Imperial shrine. The Empire's banner bracket is still on the gate, with reed cord hanging from it.
 talk.place	The garrison comes from old Argonian families who were overseers once. The captain answers to the Archwardens, the officers over the province's forts. He dines with the rulers of Thorn. I'm the only Dunmer who lives here. The rest are drivers waiting at the gate with their carts.
 talk.work	We take moon sugar off smugglers and we lock it up. There should be more of it in there than there is. Two people have keys and I'm one. The captain is the other. I know that it wasn't me.
 talk.work	He thinks the same thing the other way round, I dare say. So we are very polite to each other. Somebody here is enjoying that. A covered cart goes through at night and it isn't written in the book. I would start there, if I were the captain. I'm only the quartermaster.
 talk.news	Somebody has been into my locked store. The lock is whole, so whoever it was had a key.
 talk.services	I sell the Legion's old arms: swords, war axes, spears, bows and heavy armour. I buy arms too, if they're clean. I'm in the armoury from eight in the morning until eight at night, but for an hour at noon.
 talk.services	The grindstone and the workbench are out in the fort yard. Use them. Wipe them down after.
+talk.directions	The armoury is on the south side of the yard, by the toll gate. The captain is straight across from me. The jail is next door, and my locked store is in there with the cells.
+talk.directions	The grindstone and the workbench are by the barracks, on the north side. The shrine is next to them. It is not a place to put your boots.
 talk.name:fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ	That's me. I'm in the armoury until eight at night. After that I walk about in the yard and think about locks.
 talk.name:fort-thornmoth.X58ZBJ58V8JRHX57YHY7F851FH	Heshka looks after the cells and she's my friend. She has ducks in one of them. I gave her a helmet for them to nest in. It was a dented one.
-talk.name:fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9	I work for Captain Tullus Xoth-Mar. He's a good officer and he has the other key. I've served him for years and I'd like to be wrong. By day he drills them in the yard. In the evening he's in his room over the arch.
+talk.name:fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9	I work for Captain Tullus Xoth-Mar. He's a good officer and he has the other key. I've served him for years and I'd like to be wrong. By day he drills them in the yard. In the evening he's in his quarters, across the yard from me.
