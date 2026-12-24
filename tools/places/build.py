@@ -205,6 +205,8 @@ def tool_kind(args: tuple) -> str:
 
 
 def tool(*args: str) -> None:
+    if not TOOL.exists():   # a fresh worktree has not built it yet
+        build_tool()
     with heavy_lock(tool_kind(args)):   # admitted when the memory free covers this step's measured peak
         t0 = time.time()
         r = subprocess.run(["dotnet", str(TOOL), *args], env=DOTNET_ENV, capture_output=True, text=True)

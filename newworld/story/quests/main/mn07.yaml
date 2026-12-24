@@ -409,7 +409,7 @@ placements:
     need: the place itself, known as Wreck of the Pale Harvest
 - ref: door.mn07.hull
   kind: door
-  formKey: shipwreck-33-m67:door:PaleHarvest
+  formKey: shipwreck-33-m67:door:Katariah01
   enabled: true
   placeName: The Pale Harvest
 - ref: npc.mn07.drowned-captain
@@ -497,6 +497,58 @@ placements:
   outfit: none
   weapons: '02056A:ArgoniaNewWorld.esm'
   hostile: true
+  enabled: true
+- ref: npc.mn07.slaughterfish-1
+  kind: person
+  base:
+    kind: template_person
+    id: '020A02:ArgoniaNewWorld.esm'
+  name: Slaughterfish
+  level: 5
+  hostile: true
+  anchor:
+    place: shipwreck-33-m67
+    rule: navmesh
+    need: in the open water off her bow (the place record's slaughterfish round the hull)
+  enabled: true
+- ref: npc.mn07.slaughterfish-2
+  kind: person
+  base:
+    kind: template_person
+    id: '020A02:ArgoniaNewWorld.esm'
+  name: Slaughterfish
+  level: 5
+  hostile: true
+  anchor:
+    place: shipwreck-33-m67
+    rule: navmesh
+    need: in the open water over the breach in her side (the place record's slaughterfish round the hull)
+  enabled: true
+- ref: npc.mn07.slaughterfish-3
+  kind: person
+  base:
+    kind: template_person
+    id: '020A02:ArgoniaNewWorld.esm'
+  name: Slaughterfish
+  level: 5
+  hostile: true
+  anchor:
+    place: shipwreck-33-m67
+    rule: navmesh
+    need: in the open water between the island and her deck door (the place record's slaughterfish round the hull)
+  enabled: true
+- ref: npc.mn07.slaughterfish-4
+  kind: person
+  base:
+    kind: template_person
+    id: '020A02:ArgoniaNewWorld.esm'
+  name: Slaughterfish
+  level: 5
+  hostile: true
+  anchor:
+    place: shipwreck-33-m67
+    rule: navmesh
+    need: in the open water round her mainmast, a little under the surface (the place record's slaughterfish round the hull)
   enabled: true
 - ref: thing.mn07.strongbox
   kind: thing

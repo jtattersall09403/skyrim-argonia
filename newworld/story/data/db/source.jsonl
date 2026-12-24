@@ -291,6 +291,7 @@
 {"id":"cite-place-note-oxayo-faith","kind":"reasoning","title":"place_note:oxayo/faith","locator":"place_note:oxayo/faith"}
 {"id":"cite-place-note-shipwreck-32-m62-economy","kind":"reasoning","title":"place_note:shipwreck-32-m62/economy","locator":"place_note:shipwreck-32-m62/economy"}
 {"id":"cite-place-note-shipwreck-32-m62-hooks","kind":"reasoning","title":"place_note:shipwreck-32-m62/hooks","locator":"place_note:shipwreck-32-m62/hooks"}
+{"id":"cite-place-note-shipwreck-33-m67-history","kind":"reasoning","title":"place_note:shipwreck-33-m67/history","locator":"place_note:shipwreck-33-m67/history"}
 {"id":"cite-place-note-thorn-dangers","kind":"reasoning","title":"place_note:thorn/dangers","locator":"place_note:thorn/dangers"}
 {"id":"cite-place-note-thorn-economy","kind":"reasoning","title":"place_note:thorn/economy","locator":"place_note:thorn/economy"}
 {"id":"cite-place-note-thorn-faith","kind":"reasoning","title":"place_note:thorn/faith","locator":"place_note:thorn/faith"}
@@ -329,6 +330,7 @@
 {"id":"cite-place-wealth-jal-veesa","kind":"dossier","title":"place_wealth:jal-veesa","locator":"place_wealth:jal-veesa"}
 {"id":"cite-place-wealth-outpost-m13-m65","kind":"dossier","title":"place_wealth:outpost-m13-m65","locator":"place_wealth:outpost-m13-m65"}
 {"id":"cite-place-wealth-outpost-m6-m66","kind":"dossier","title":"place_wealth:outpost-m6-m66","locator":"place_wealth:outpost-m6-m66"}
+{"id":"cite-place-wealth-shipwreck-33-m67","kind":"dossier","title":"place_wealth:shipwreck-33-m67","locator":"place_wealth:shipwreck-33-m67"}
 {"id":"cite-place-wealth-thorn","kind":"dossier","title":"place_wealth:thorn","locator":"place_wealth:thorn"}
 {"id":"cite-place-wealth-tribal-camp-m2-m68","kind":"dossier","title":"place_wealth:tribal-camp-m2-m68","locator":"place_wealth:tribal-camp-m2-m68"}
 {"id":"cite-place-wealth-tsonac","kind":"dossier","title":"place_wealth:tsonac","locator":"place_wealth:tsonac"}

@@ -72,3 +72,9 @@ def test_a_draft_needs_its_plan_and_judges_each_structure():
     assert any("still stands" in m for m in plan_checks({"draft": {"plan": plan}}, refs))
     plan["structures"][0]["verdict"] = "kept"
     assert not plan_checks({"draft": {"plan": plan}}, refs)
+
+
+def test_a_trapdoor_is_a_door_never_a_trap():
+    from tools.places.draft import promised
+    assert not promised.is_trap({"edid": "ShipKatariahTrapdoor01"}) and not promised.is_trap({"edid": "FarmBTrapDoor02"})
+    assert promised.is_trap({"edid": "TrapBearTrap01"}) and promised.is_trap({"edid": "dunRattrapOil"})
