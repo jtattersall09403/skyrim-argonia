@@ -200,8 +200,8 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Prize**: an old axe edged with volcanic glass that traps the souls of what it kills, in the ritual chamber.
 - **Under**: the ritual chamber behind the pool, a round stone room (small). The Argonians of before the Duskfall cut it to keep their rites at the water, as in the lore's own grove: their square-cut reptile heads look down from its lintel, and the floor is a carved plan of the mesa with a basin at each spring, worn smooth by hands.
 - **Outline**: a low dome of leaves sitting on the grass like a bush as wide as a village green, with smoke coming through it.
-- **Now**: a voriplasm, the lore's crawling green slime that slips back into its pool, lies in the chamber and comes out to the water's edge. Small clean bones lie along it, and the village carries its water from the river. A weaver's grown son went up Sawbeak Cliff for feathers to trade and has not come back.
-- **Delivered by**: Wild Deep kit (ring wall, ledge ramp), woven-reed kit (houses), trees; held voriplasm, met on dry stone; new pieces: the ritual chamber with its reptile-headed lintel and its carved plan floor; the ground is 10 metres above the water at the low lip and over twice that on the uphill side.
+- **Now**: a voriplasm, the lore's crawling green slime that slips back into its pool, lies in the chamber among small clean bones, and the village fetches its water from the river, since nobody will go down to the pool. A weaver's grown son went up Sawbeak Cliff for feathers to trade and has not come back.
+- **Delivered by**: Wild Deep kit (ring wall, ledge ramp), woven-reed kit (houses), trees; held voriplasm, met inside the chamber (a creature that fights at a lived-in place lives in its interior: FORMAT, Gives); new pieces: the ritual chamber with its reptile-headed lintel and its carved plan floor; the ground is 10 metres above the water at the low lip and over twice that on the uphill side.
 - **Name**: English, given by the carters of the mesa for what is seen there, like the lore's Swallowed Grove: sunken, grove.
 
 ### 6. Ayiin (`ayiin`), D3
