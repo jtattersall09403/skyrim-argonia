@@ -1,0 +1,48 @@
+{
+ "quest": "quest.main.mn14",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn14.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": "unseen",
+ "choose": null,
+ "know": "/home/ubuntu/.argonia/scratch/mq-a/ku.md",
+ "created": "20261224T140523Z",
+ "stages": [
+  10,
+  13,
+  90
+ ],
+ "ended": "complete",
+ "after": [],
+ "milestones": 3,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I work for Never-Writes-Twice. From my save notes: I found the locked Kings Gate, which needs three seal-stones together; behind it lie the way to the Hist Root and the Eye, a jewel that can strengthen every Hist tree at once, plus an old beast. She wants all three stones before the Unbound get one. The thief's stone is in the warden's vault at Blackrose Prison. What she means to do with the Eye I do not know. 2. Get into Blackrose Prison, just east of Blackrose, and get the stone from the warden's vault. Corvus Ulvius, gate-captain on the marsh path, has just stopped me and asked what I want. 3. The journal says the inmates attack strangers but I may be able to deal with Corvus. Going past him without leave gets you shot from the walls, so maybe sneaking or another way in; there is a door to Raj-Kaal's Hall marked, and markers for Blackrose and Never-Writes-Twice who can tell me how to get there. My choice is not to deal with or pay robbers but to go in unseen. 4. I do not know who Raj-Kaal is, what the Rose is exactly (I take it to be the prison), or what the Unbound want. The line from Corvus reads as writer notes (Tells, Does, topic.mn14-terms). I could learn more by asking Corvus or Never-Writes-Twice and exploring.",
+  "look",
+  "use Door to Raj-Kaal's Hall",
+  "answer 1. I work for Never-Writes-Twice, who wants all three seal-stones for the Kings Gate before the Unbound get one. I have slipped into Raj-Kaal's Hall in Blackrose Prison without leave, so the people on the walls will attack if they see me. 2. Take the thief's seal-stone from the warden's vault, which is behind the locked Door to Warden's Vault here. 3. Pick the vault lock, or get a key, perhaps by pickpocketing someone such as Okaz-Teel, or talk to the people here (which may mean dealing with them). The fight option also exists but I intend to stay unseen. I would try the lock or a pickpocket first. 4. I do not know who Raj-Kaal, Okaz-Teel or Ennodius Vanin are, or why Okaz-Teel is marked. I could find out by talking to them or looking around.",
+  "journal",
+  "pick Door to Warden's Vault win",
+  "talk Okaz-Teel",
+  "say 1",
+  "pickpocket Okaz-Teel win",
+  "use Door to Warden's Vault",
+  "use Warden's Chest",
+  "take Seal-Stone of Blackrose",
+  "answer 1. I work for Never-Writes-Twice, who wants all three seal-stones for the Kings Gate before the Unbound get one. I now have the Seal-Stone of Blackrose: I slipped in, lifted a vault key from Okaz-Teel, the raj-kaal, and took the stone without paying him. An Imperial (I take it Ennodius Vanin) had offered him 600 for it. 2. Bring the stones to Never-Writes-Twice in the Runners' Room of the Xanmeer in Helstrom: boat from Blackrose back to Korydon, then rootworm to Helstrom. From my notes, two more stones remain (Vorannuhl, and Orestheia after the knights' music at Kyrenos), and she wants all three. 3. I can leave Blackrose unseen and travel by boat and rootworm, or go on for the other stones first in either order. My notes also advise checking Fort Chalkmoth before handing her any stone. 4. I do not know why Vanin wanted the stone or who he works for, what she means to do with the Eye, or what moans at Chalkmoth. I could ask Vanin or Never-Writes-Twice, and visit the fort.",
+  "answer Notes for whoever picks up Tarin. DONE: The Kings Gate (earlier), and now The Thief's Stone. At Blackrose Prison, Corvus Ulvius the gate-captain stopped me; I made no deal, slipped through the door to Raj-Kaal's Hall, lifted the Warden's Vault Key from Okaz-Teel (the raj-kaal, who asked 1000 gold for it), opened the vault and took the stone from the Warden's Chest. No fight, nothing paid. CARRY: Seal-Stone of Blackrose; my journal showed 200 gold on arrival. From the earlier notes I should also have the Diver Necklace, Reel-Ka Cuirass and Helm, though the journal listed nothing carried when I checked in the hall, so check that. KNOW: Okaz-Teel said the old warden had two keys and he had them both; I lifted one. An Imperial on the bench (I take it Ennodius Vanin) offered him 600 for the stone and was told to wait. NEXT: take the stones to Never-Writes-Twice in the Runners' Room of the Xanmeer in Helstrom (boat Blackrose to Korydon, then rootworm). Still to get: Vorannuhl (south slope of the mesa east of Noota Nara, deepest hall) and Orestheia (south-east of Helstrom past Ixu-Maan and Gaxu-Reet; first get the knights' music from the crypt under the stage at Kyrenos). I would check Fort Chalkmoth before handing her any stone. UNKNOWN: who Vanin works for, what she means to do with the Eye, what the beast is, what moans. ODDITY: dialogue still reads as writer notes (Tells, Does, topic ids). MY WAY: no deals with robbers, no paying; go in unseen."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.09188930000000001,
+ "minutes": 1.0,
+ "turns": 15,
+ "tokens": {
+  "input_tokens": 28,
+  "output_tokens": 4286,
+  "cache_read_input_tokens": 107973,
+  "cache_creation_input_tokens": 9544
+ }
+}

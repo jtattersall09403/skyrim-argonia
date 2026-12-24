@@ -1,0 +1,492 @@
+# Dialogue brief: Okaz-Teel (MN14 The Thief's Stone)
+
+Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
+
+## What the player can see
+- Argonian (Naga), male; Outfit: unknown
+
+## What the player cannot see
+- Role: raj-kaal, or war-chief, of the Blackguards' heirs in Blackrose Prison (npc)
+- Factions: none
+- Wants: the best price for a stone he has no use for
+- Fears: looking like a man who can be hurried
+- Invented, for 2.4 to write back to the registry: the whole persona
+
+## Who you are to talk to (dialogue-write, "Who a person is")
+- situation now: two people now want the same old stone, and he means to find out what it is worth
+- attitude to a stranger: slow, amused, never raises his voice
+- knows and cares about: what things fetch, and who had the nerve to ask
+- register: careful; replies sit at the middle to long end of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
+- why: he came out of the inner swamps with nothing and bargained or killed for everything since
+
+## Voice
+- Argonian (Naga): no voice card for 'Argonian (Naga)' (dialogue-write/voices.md)
+- No stance row for this person: 2.4 composes one before lines are written.
+
+## Others in the quest (the player may be sent to them)
+- Corvus Ulvius: gate-captain of Blackrose Prison, one of the Blackguards' heirs, born in it
+- Ennodius Vanin: a relic-hunter whom people call the Collector
+- Never-Writes-Twice: the order's officer
+
+## Things lines may name (and only these)
+- `thing.mn.seal-stone-thief`: item; in the Warden's Chest in the warden's vault; {'before': 'in the chest', 'after': 'carried until MN18'}
+- `thing.mn14.vault-chest`: container; the warden's vault; {'all': 'in the vault; the stone is all that is in it'}
+- `thing.mn14.vault-door`: door; round a corner off the raj-kaal's hall; {'all': 'locked until opened'}
+- `thing.mn14.vault-key`: item; on Okaz-Teel; {'all': 'on Okaz-Teel until bought, lifted or taken from his body'}
+- `thing.mn14.hall-door`: door; the yard; {}
+- `thing.mn14.collector-ring`: item; worn by the Collector; {}
+
+## Topics
+### (greeting) (`topic.mn14-okaz-visitor`; stages [10, 11, 12, 13]; not essential)
+- Intent: Okaz-Teel, in his chair, to a player whom nobody let in. He leads: there are ten people between the marsh and this chair, and here the player is anyway. He finds that he isn't angry. He is Okaz-Teel, the raj-kaal, and he'd like to hear what they have come for before his people come up the stairs. Does: nothing.
+- May state:
+  - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Speech: persuade (npc.mn.corvus-ulvius)
+  - One-Handed: duel (npc.mn.corvus-ulvius)
+  - Sneak: sneak-past (npc.mn14.heir-1)
+  - Archery: kill-from-range (npc.mn14.heir-3)
+  - Lockpicking: pick-a-lock (thing.mn14.vault-door)
+  - Pickpocket: lift-a-key (npc.mn.okaz-teel)
+  - One-Handed: fight (npc.mn14.heir-10)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round grey fortress low in the marsh, eight fat towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Okaz-Teel's knowledge at stage 10:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 10 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+
+### (greeting) (`topic.mn14-okaz-guest`; stages [20]; not essential)
+- Intent: Okaz-Teel, in his chair, to a guest. He leads: Corvus has sent up another one, so it must be a good week for old stones. What will this one pay? Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Speech: bargain (npc.mn.okaz-teel)
+  - Pickpocket: lift-a-key (npc.mn.okaz-teel)
+  - Lockpicking: pick-a-lock (thing.mn14.vault-door)
+- Okaz-Teel's knowledge at stage 20:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
+  - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
+  - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
+  - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
+  - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
+
+### I've heard there is an old stone in your vault. (`topic.mn14-okaz-stone`; stages [10, 11, 12, 13, 20]; not essential)
+- Intent: Okaz-Teel. Tells: there's a stone in the old warden's vault, round that corner. He had never given it a thought until the Imperial on the bench offered him six hundred for it, and he has told him to wait. The old warden had two keys to it, and he has them both. A thousand gold buys one of them and the stone in the strongbox, and it goes to whoever puts the gold in front of him first. Does: nothing.
+- May state:
+  - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
+  - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
+  - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Speech: persuade (npc.mn.corvus-ulvius)
+  - One-Handed: duel (npc.mn.corvus-ulvius)
+  - Sneak: sneak-past (npc.mn14.heir-1)
+  - Archery: kill-from-range (npc.mn14.heir-3)
+  - Lockpicking: pick-a-lock (thing.mn14.vault-door)
+  - Pickpocket: lift-a-key (npc.mn.okaz-teel)
+  - One-Handed: fight (npc.mn14.heir-10)
+  - Speech: bargain (npc.mn.okaz-teel)
+  - Pickpocket: lift-a-key (npc.mn.okaz-teel)
+  - Lockpicking: pick-a-lock (thing.mn14.vault-door)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round grey fortress low in the marsh, eight fat towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Okaz-Teel's knowledge at stage 10:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 10 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+
+### A thousand gold for the key. (`topic.mn14-buy-key`; stages [13, 20]; not essential)
+- Intent: Okaz-Teel, offered the money. Checks: a thousand gold. Tells: sold; here is a key, and what's in the strongbox belongs to the player now. Everything else in that room is his own, and he knows how much of it there is. He'll send word to the walls that nobody is to touch the player. Does: sets stage 22, which takes the thousand gold and gives the key.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Lockpicking: pick-a-lock (thing.mn14.vault-door)
+  - Pickpocket: lift-a-key (npc.mn.okaz-teel)
+  - One-Handed: fight (npc.mn14.heir-10)
+  - Speech: bargain (npc.mn.okaz-teel)
+  - Pickpocket: lift-a-key (npc.mn.okaz-teel)
+  - Lockpicking: pick-a-lock (thing.mn14.vault-door)
+- Okaz-Teel's knowledge at stage 13:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 13 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
+  - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
+  - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
+  - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
+  - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
+
+### (greeting) (`topic.mn14-okaz-bought`; stages [22]; not essential)
+- Intent: Okaz-Teel, after the sale. Tells: he says that the key turns to the left. Does: nothing.
+- May state:
+- Okaz-Teel's knowledge at stage 22:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 22 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
+  - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
+  - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
+  - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
+  - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
+
+### How does a Naga come to rule an Imperial prison? (`topic.mn14-okaz-who`; stages [20, 22]; not essential)
+- Intent: Okaz-Teel. Tells: the Naga live a long way into the swamp, and most who come out of it end up robbing people on a road. He did that for some years. Then he saw a fortress with no one in charge of it. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Speech: bargain (npc.mn.okaz-teel)
+  - Pickpocket: lift-a-key (npc.mn.okaz-teel)
+  - Lockpicking: pick-a-lock (thing.mn14.vault-door)
+- Okaz-Teel's knowledge at stage 20:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
+  - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
+  - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
+  - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
+  - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
+
+### (greeting) (`topic.mn14-okaz-feud`; stages [90]; not essential)
+- Intent: Okaz-Teel, in his chair, to a player who killed his people and has the stone. Tells: he counts his dead, and he asks if a stone was worth it. Does: he attacks the player.
+- May state:
+- Saying the line does: speakerHostile True
+- Okaz-Teel's knowledge at stage 90:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
+  - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
+  - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
+  - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
+  - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
+
+### (greeting) (`topic.mn14-okaz-war`; stages [30]; not essential)
+- Intent: Okaz-Teel, in his chair, to a player who has killed one of his people. Tells: he would have sold them the stone, and now there is nothing left to talk about. Does: he attacks the player.
+- May state:
+- Saying the line does: speakerHostile True
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - One-Handed: fight (npc.mn14.heir-6)
+  - Sneak: sneak-past (npc.mn14.heir-9)
+  - Lockpicking: pick-a-lock (thing.mn14.vault-door)
+- Okaz-Teel's knowledge at stage 30:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
+  - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
+  - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
+  - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
+  - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
+
+### (greeting) (`topic.mn14-okaz-end`; stages [90]; not essential)
+- Intent: Okaz-Teel, after the stone has gone. Tells: he says that the vault is empty now, that he can guess who emptied it, and that they had better go while he is still in a good temper. Does: nothing.
+- May state:
+- Okaz-Teel's knowledge at stage 90:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
+  - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
+  - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
+  - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
+  - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
+
+### (greeting) (`topic.mn14-okaz-end-bought`; stages [90]; not essential)
+- Intent: Okaz-Teel, after the sale. Tells: it was a fair price, and he has no more old stones. Does: nothing.
+- May state:
+- Okaz-Teel's knowledge at stage 90:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
+  - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
+  - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
+  - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
+  - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
+
+### (greeting) (`topic.mn14-okaz-over`; stages [95]; not essential)
+- Intent: Okaz-Teel, once the hunt is over. He says that he isn't buying or selling anything today. Does: nothing.
+- May state:
+- Okaz-Teel's knowledge at stage 95:
+  - `fact.mn14.stone-in-vault`: knows
+  - `fact.mn14.key-on-chief`: knows
+  - `fact.mn14.collector-here`: knows
+- The player already knows at stage 95 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
+  - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
+  - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
+  - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
+  - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
+
+
+## Surroundings
+- Not yet built: no measured surroundings. Describe nothing physical beyond the place facts above; the truth pass checks the lines once the quest is built.
+
+## Already said near you
+
+These people stand in the same place during the same stretch of play, and the player hears them one after another. Each fact below is theirs to say: do not restate it. Say what only you would say, from your own work and stake; where the player needs the fact, point to its owner by name ("ask Wuleen-Sei about the months") in a few words. Do not reuse their wording.
+
+- Nobody else speaks near this person.
+

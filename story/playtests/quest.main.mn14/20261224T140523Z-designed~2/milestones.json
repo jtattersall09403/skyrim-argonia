@@ -1,0 +1,69 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "The Thief's Stone",
+  "journal": "The thief's seal-stone is in the warden's vault at Blackrose Prison. The prison is just east of Blackrose, over the marsh from the quay. The people who live in it attack strangers, but their gate-captain stands outside, on the way from Blackrose, and I may be able to deal with him. Never-Writes-Twice can tell me how to get to Blackrose.",
+  "objectives": [
+   "Get into Blackrose Prison. (marker: Corvus Ulvius, Blackrose, Never-Writes-Twice, Door to Raj-Kaal's Hall)"
+  ],
+  "plan": {
+   "going": "One of the three seal-stones that open the Kings' Gate is in the warden's vault at Blackrose Prison. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Go to Blackrose Prison and deal with the gate-captain who stands outside it; Never-Writes-Twice can say how to get there.",
+   "ways": "none yet",
+   "terms": [
+    "Corvus Ulvius: the captain of the gate"
+   ]
+  },
+  "answers": [
+   "I work for Never-Writes-Twice. From my save notes: I found the locked Kings Gate, which needs three seal-stones together; behind it lie the way to the Hist Root and the Eye, a jewel that can strengthen every Hist tree at once, plus an old beast. She wants all three stones before the Unbound get one. The thief's stone is in the warden's vault at Blackrose Prison. What she means to do with the Eye I do not know.",
+   "Get into Blackrose Prison, just east of Blackrose, and get the stone from the warden's vault. Corvus Ulvius, gate-captain on the marsh path, has just stopped me and asked what I want.",
+   "The journal says the inmates attack strangers but I may be able to deal with Corvus. Going past him without leave gets you shot from the walls, so maybe sneaking or another way in; there is a door to Raj-Kaal's Hall marked, and markers for Blackrose and Never-Writes-Twice who can tell me how to get there. My choice is not to deal with or pay robbers but to go in unseen.",
+   "I do not know who Raj-Kaal is, what the Rose is exactly (I take it to be the prison), or what the Unbound want. The line from Corvus reads as writer notes (Tells, Does, topic.mn14-terms). I could learn more by asking Corvus or Never-Writes-Twice and exploring."
+  ],
+  "raw": "1. I work for Never-Writes-Twice. From my save notes: I found the locked Kings Gate, which needs three seal-stones together; behind it lie the way to the Hist Root and the Eye, a jewel that can strengthen every Hist tree at once, plus an old beast. She wants all three stones before the Unbound get one. The thief's stone is in the warden's vault at Blackrose Prison. What she means to do with the Eye I do not know. 2. Get into Blackrose Prison, just east of Blackrose, and get the stone from the warden's vault. Corvus Ulvius, gate-captain on the marsh path, has just stopped me and asked what I want. 3. The journal says the inmates attack strangers but I may be able to deal with Corvus. Going past him without leave gets you shot from the walls, so maybe sneaking or another way in; there is a door to Raj-Kaal's Hall marked, and markers for Blackrose and Never-Writes-Twice who can tell me how to get there. My choice is not to deal with or pay robbers but to go in unseen. 4. I do not know who Raj-Kaal is, what the Rose is exactly (I take it to be the prison), or what the Unbound want. The line from Corvus reads as writer notes (Tells, Does, topic.mn14-terms). I could learn more by asking Corvus or Never-Writes-Twice and exploring."
+ },
+ {
+  "stage": 13,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Thief's Stone",
+  "journal": "I got into the raj-kaal's hall in Blackrose Prison, and nobody gave me leave to be here. The people on the walls will attack me if they see me. The warden's vault is somewhere in here, and the thief's seal-stone is in it.",
+  "objectives": [
+   "Take the seal-stone from the warden's vault in Blackrose Prison. (marker: Door to Warden's Vault, Okaz-Teel, Seal-Stone of Blackrose, Corvus Ulvius)"
+  ],
+  "plan": {
+   "going": "One of the three seal-stones that open the Kings' Gate is in the warden's vault at Blackrose Prison. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Get the stone out of the vault without being seen, or go back out to the gate-captain and still deal with him.",
+   "ways": "Pick the vault's lock, lift the key from the raj-kaal, buy it from him, or fight. Being seen by the people in the yard means a fight."
+  },
+  "answers": [
+   "I work for Never-Writes-Twice, who wants all three seal-stones for the Kings Gate before the Unbound get one. I have slipped into Raj-Kaal's Hall in Blackrose Prison without leave, so the people on the walls will attack if they see me.",
+   "Take the thief's seal-stone from the warden's vault, which is behind the locked Door to Warden's Vault here.",
+   "Pick the vault lock, or get a key, perhaps by pickpocketing someone such as Okaz-Teel, or talk to the people here (which may mean dealing with them). The fight option also exists but I intend to stay unseen. I would try the lock or a pickpocket first.",
+   "I do not know who Raj-Kaal, Okaz-Teel or Ennodius Vanin are, or why Okaz-Teel is marked. I could find out by talking to them or looking around."
+  ],
+  "raw": "1. I work for Never-Writes-Twice, who wants all three seal-stones for the Kings Gate before the Unbound get one. I have slipped into Raj-Kaal's Hall in Blackrose Prison without leave, so the people on the walls will attack if they see me. 2. Take the thief's seal-stone from the warden's vault, which is behind the locked Door to Warden's Vault here. 3. Pick the vault lock, or get a key, perhaps by pickpocketing someone such as Okaz-Teel, or talk to the people here (which may mean dealing with them). The fight option also exists but I intend to stay unseen. I would try the lock or a pickpocket first. 4. I do not know who Raj-Kaal, Okaz-Teel or Ennodius Vanin are, or why Okaz-Teel is marked. I could find out by talking to them or looking around."
+ },
+ {
+  "stage": 90,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "The Thief's Stone",
+  "journal": "I have the Seal-Stone of Blackrose, out of the warden's vault. Never-Writes-Twice wants all three stones brought to her in the Runners' Room of Helstrom's Xanmeer. The boat from Blackrose goes back to Korydon, and the rootworm from there to Helstrom.",
+  "objectives": [],
+  "plan": {
+   "going": "I have the first seal-stone. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Take the stones that are still out there, then bring all three to Never-Writes-Twice in Helstrom.",
+   "ways": "none"
+  },
+  "answers": [
+   "I work for Never-Writes-Twice, who wants all three seal-stones for the Kings Gate before the Unbound get one. I now have the Seal-Stone of Blackrose: I slipped in, lifted a vault key from Okaz-Teel, the raj-kaal, and took the stone without paying him. An Imperial (I take it Ennodius Vanin) had offered him 600 for it.",
+   "Bring the stones to Never-Writes-Twice in the Runners' Room of the Xanmeer in Helstrom: boat from Blackrose back to Korydon, then rootworm to Helstrom. From my notes, two more stones remain (Vorannuhl, and Orestheia after the knights' music at Kyrenos), and she wants all three.",
+   "I can leave Blackrose unseen and travel by boat and rootworm, or go on for the other stones first in either order. My notes also advise checking Fort Chalkmoth before handing her any stone.",
+   "I do not know why Vanin wanted the stone or who he works for, what she means to do with the Eye, or what moans at Chalkmoth. I could ask Vanin or Never-Writes-Twice, and visit the fort."
+  ],
+  "raw": "1. I work for Never-Writes-Twice, who wants all three seal-stones for the Kings Gate before the Unbound get one. I now have the Seal-Stone of Blackrose: I slipped in, lifted a vault key from Okaz-Teel, the raj-kaal, and took the stone without paying him. An Imperial (I take it Ennodius Vanin) had offered him 600 for it. 2. Bring the stones to Never-Writes-Twice in the Runners' Room of the Xanmeer in Helstrom: boat from Blackrose back to Korydon, then rootworm to Helstrom. From my notes, two more stones remain (Vorannuhl, and Orestheia after the knights' music at Kyrenos), and she wants all three. 3. I can leave Blackrose unseen and travel by boat and rootworm, or go on for the other stones first in either order. My notes also advise checking Fort Chalkmoth before handing her any stone. 4. I do not know why Vanin wanted the stone or who he works for, what she means to do with the Eye, or what moans at Chalkmoth. I could ask Vanin or Never-Writes-Twice, and visit the fort."
+ }
+]
