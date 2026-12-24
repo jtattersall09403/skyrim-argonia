@@ -43,7 +43,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Now**: the Veesa-Teeleel set a ward-stake for each of the dead below. Soldiers from Rustmoth pull stakes up when they come for
   white stone, and a warden sets them back at night. She wants bones brought out, since an Argonian who dies away from the Hist can go back once
   the bones are brought to the dirt (`story/lore/extrapolation/settlement-register.md`, section 6, White Rose Prison). Collars lie loose at the
-  plinths, and the player who brings her one is paid for it.
+  plinths, and pays for each that is brought up, so that she can cut that person's stake.
 - **Name**: Ayleid, the lord's own: *aran* king, *sel* hall. "Hall of the King". Like Loriasel, "Darkness Hall".
 - **Candidates**: (a) this one. (b) A Fenlord's household, raised and still laying the table: the lore line is the tomb at
   Gandranen's, and a set table of skeletons is near a joke. (c) A garden court grown wild under a light shaft: pretty, with nothing in it
@@ -83,7 +83,8 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Outline**: bare roots arching from a wide stance to one knot, open underneath, a small round tree on the knot.
 - **Now**: a rootworm came up the dead root, as rootworms travel in Hist roots, and could get no farther where the root has fallen in.
   It lies across the passage and the last full taps are behind it, so it has to be killed. The gatherers live in four rooms of
-  matting between the roots. When the taps run again they can spare three bottles. The dead roots are the root-and-sap kit's, and the sapling is
+  matting between the roots. When the taps run again they can spare three bottles. Their drinking water came from the well at Agia Nero until the
+  winter. The dead roots are the root-and-sap kit's, and the sapling is
   the held Hist.
 - **Name**: Jel, by the gatherers: *tum* house, *deek* sapling. "Sapling House". Like Tum-Taleel, "Root-House People".
 - **Candidates**: (a) this one. (b) A house in the roots where the tribe's grave-stakes hang: Vesh-Aneel and Ixu-Maan have the stakes.
@@ -92,22 +93,24 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 
 ### Luntoc (`luntoc`), D2, new idea
 
-- **Form**: one found, hide and skin. Met from afar: a tall tent of stretched swamp-jelly bladders on an islet, orange, green, blue and plum,
-  with a fire behind it.
-- **Rule 2**: The lore has the swamp jelly's gas bladder used as a vessel; here, because the family's jellies die of age by the dozen, the
-  bladders are stretched on hoops and make the wall of the smokehouse. `story/lore/topics/material-culture.md:148`: "Fermented in a
-  swamp-jelly gas bladder". The change: the use. The four colours are the lore's (`loading-facts.md:489`: "cantaloupe, mint, blue and plum").
-- **Who and why here**: a fishing family. Flies ruin fish before it is smoked, and "a single swamp jelly can eat as many as a thousand bugs in a day"
-  (`loading-facts.md:633`), so the family has always raised jellies over the racks. Timber is a boat's journey away and bladders are not. The
-  player sees live jellies penned over the fresh catch and new bladders drying on hoops.
-- **What the player does**: swims in from the lake by the old drain, a short dive, and comes up in the cistern under the smoking floor.
-- **What the player takes**: the Good Luck Tentacle, a plum jelly's feeler worn as an amulet, which makes its wearer better at picking locks.
-- **Under it**: small. The stone cistern of a Dunmer farm that is gone, where the catch is put alive: a dry walk round deep water.
-- **Outline**: one narrow tent with a bent tip, in round panes, on a flat scrap of island.
-- **Now**: the grating of the drain has rusted through. Giant mudcrabs come in from the lake and take the catch, and the walk is not safe to stand on.
+- **Form**: one found, a poison-maker's smoke-tower. Met from afar: one tall narrow tower of black daub, bent at the tip, on a bare white islet
+  where nothing grows and the bones of herons lie about.
+- **Rule 2**: The lore has trodh, tiny fish "eaten *alive*", since "cooked they are deadly poison"; here, because hunters will pay for the poison,
+  a family cooks them on purpose. `story/lore/topics/material-culture.md:134`. The change: the use.
+- **Who and why here**: a family of the lake, who are Argonian and so come to no harm by it. The islet is alone and downwind of every village, and the
+  shallows round it are thick with trodh. The tower is mud on a log frame, as Shadowfen builds, tall because the smoke has to be drawn off over
+  the heads of boatmen. The player sees the racks of tiny fish going up inside it, the dead birds, and a skull on the landing post.
+- **What the player does**: goes down through the ash-hole of the hearth and fights waist-deep in fish bones.
+- **What the player takes**: three bottles of trodh oil, a poison for a blade, stronger than any sold this early in the province.
+- **Under it**: small. The old stone cistern of a Dunmer farm that is gone. Three generations of cooked fish have been tipped into it, and it is
+  a white pit of small bones.
+- **Outline**: one black bent tower, narrow as a finger, with a low hut well away from it.
+- **Now**: giant mudcrabs have bred in the bones, where it is warm. They have undermined the hearth, so the fire is out and the season's catch is raw.
+- **Owed by ties**: Gysilla buys fish here. The family smokes perch for eating, on open racks at the far end of the islet.
 - **Name**: on the map.
-- **Candidates**: (a) this one. (b) The skin of a butcher eel, as the page has it: Lujei's houses are eel skins and its prize is the gizzard
-  stone. (c) Cast snake skins: The Warm Seed has the cast skin. (a) is nobody else's, and it is lit from inside in four colours.
+- **Candidates**: (a) this one. (b) The skin of a butcher eel, as the page has it: Lujei has it, and the gizzard stone. (c) Cast snake skins: The Warm
+  Seed's. (d) Swamp-jelly bladders lit from inside: Xi-Inou is the lantern. (e) Crocodile hides: Hide Masts. The page's skin tent has no skin left
+  that is free, so the cone stays and is daub. (a) is a trade that only this people can follow.
 - The fuel is wet reed and willow chips, never gas or burning peat, as the ruling says.
 
 ### Marzai (`marzai`), D4, new idea
@@ -139,7 +142,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Who and why here**: the water killed the tree and rot hollowed it. Root-Folk of Helstrom live in it and cut their rooms out of the
   dead wood. The player sees the tide-line of the old lake on the bark and the adze marks on every wall.
 - **What the player does**: climbs the ramp round the inside of the tree, from floor to floor, to the broken top.
-- **What the player takes**: the Heartwood Bow, black drowned cypress, dense and heavy to draw, which hits harder than any other bow of its band. It has no enchantment.
+- **What the player takes**: the Heartwood Bow, black drowned cypress, dense and heavy to draw, which hits harder than a common bow. It has no enchantment.
 - **Under it**: small. The top of the tree lies where it fell, half in the lake: a hollow log to walk into, wet at the far end, with
   giant leeches in the flooded part and the last black heartwood beyond them.
 - **Outline**: one thick bare trunk, flat broken top, no branches.
@@ -182,7 +185,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Outline**: three fat drums, each leaning a different way. The builders' crane goes.
 - **Now**: the old floors round the shaft are drowned in marsh water and the drowned watch are still in them. Each floor was
   bricked off from the shaft when it was given up. One of the walls gave way last winter, and the drowned watch have come out on to the stair, where
-  the gatherers of Tum-Deek used to go down for water.
+  the gatherers of Tum-Deek used to go down for water. The marsh water behind the wall ran down the shaft and stands at the foot of it with the spring's.
 - **Name**: on the map.
 
 ### Fort Rustmoth (`fort-rustmoth`), D3, mend
@@ -330,7 +333,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 | Aransel | arch on a mound | fights among standing dead | dagger | lost-peoples:102 |
 | Vanua Nen | basin with tilted columns | swims from hall to hall | ring | loading-facts:804 |
 | Tum-Deek | knot of bare roots | goes down inside a root | sap draughts | hist-and-sap:17 |
-| Luntoc | tent of coloured bladders | swims in by a drain | feeler amulet | material-culture:148 |
+| Luntoc | bent black daub tower on a bare islet | fights in a pit of fish bones | blade poison | material-culture:134 |
 | Marzai | humps up a hill | climbs through a kiln | gauntlets | material-culture:71 |
 | Kaj-Uxith | bare broken trunk | climbs a ramp inside a tree | bow | kothringi:59 |
 | Leaning Willow | stacked baskets, green crown | wades into a living trap | shield | material-culture:314 |
@@ -350,7 +353,7 @@ Two of seventeen have magic in them. Names of ours: two Ayleid, two Jel, three E
 ## The first reading, and what it changed
 
 The reader passed eleven and failed six; it also read the set. Cured: Aransel (the dead do not step down, they are up when the player
-arrives); Luntoc (Lujei has the eel skins and the gizzard stone; at the second reading The Warm Seed was found to have the cast snake skin); Kaj-Uxith (leeches, as the ruling says, and Leaning Willow takes the ripper eels
+arrives); Luntoc (Lujei has the eel skins and the gizzard stone; at the later readings The Warm Seed was found to have the cast snake skin, and Xi-Inou the lit skin); Kaj-Uxith (leeches, as the ruling says, and Leaning Willow takes the ripper eels
 that belong in an eel-trap); Agia Nero (a well through the tower, since Yina is the house that goes from dry to drowned); Loriasel (the trouble comes
 up the stair); Fort Gysilla (no slate, no peat, another act). The Ribcage goes up where Yalugo goes down. No two prizes share an effect.
 Prizes were also set against the other regions' decisions as they stood on their branches: no ring or helm for breathing water, no crossbow and no
