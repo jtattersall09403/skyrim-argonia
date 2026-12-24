@@ -102,7 +102,8 @@ Forms are those of the region's share. "Met" says where the wonder is met.
   Hundreds of the tiny fish go to a bottle, so there are twelve rows of racks round one fire. They
   lean outward because the oil drips as the fish cook, and each row has to hang clear of the row under it. The player sees the
   fish in rows, the oil press, and the herons that stole from the racks lying dead below them.
-- **What the player does**: goes down by the ash-hole of the hearth and fights crabs between heaps of fish bones.
+- **What the player does**: walks in by the one gap between the racks, under the rows of fish, and goes down by the ash-hole of the hearth to
+  fight crabs between heaps of fish bones.
 - **What the player takes**: a stoppered horn of old trodh oil, a poison for a blade, stronger than what the family sells.
 - **Under it**: small. The old stone cistern of a Dunmer farm that is gone. Three generations of pressed fish have been tipped into it, and white
   heaps of small bones stand as high as a person.
@@ -365,3 +366,7 @@ Teel-Fen, Highwater and Fort Rustmoth, two of them kept places, ask for the stak
 The region's five delves are the share's own.
 Agia Nero and Fort Rustmoth are both posts of the Legion with a spring, which each map name and each "Stays" row gives them. They are told apart by
 what the spring did: one has a well built up through a tower, the other has ore on its wall.
+
+## The ideas as passed
+
+All seventeen passed the independent reader on 2026-12-24, after six readings; the last ones were of Luntoc and Aransel alone.
