@@ -265,3 +265,6 @@
 {"t": "phase", "at": 1798116722.66, "name": "check", "note": "", "pass": "p1798100653"}
 {"t": "cmd", "place": "nenria", "verb": "promises", "sub": "", "kind": "checking", "start": 1798116960.18, "end": 1798116961.21, "secs": 1.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798100653", "args": "nenria --fill", "counts": {}}
 {"t": "cmd", "place": "nenria", "verb": "promises", "sub": "", "kind": "checking", "start": 1798116961.75, "end": 1798116966.88, "secs": 5.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798100653", "args": "nenria --check", "counts": {}}
+{"t": "cmd", "place": "nenria", "verb": "canonical", "sub": "", "kind": "other", "start": 1798117411.28, "end": 1798117411.37, "secs": 0.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798100653", "args": "nenria", "counts": {}}
+{"t": "cmd", "place": "nenria", "verb": "promises", "sub": "", "kind": "checking", "start": 1798117411.72, "end": 1798117415.45, "secs": 3.7, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798100653", "args": "nenria --check", "counts": {}}
+{"t": "cmd", "place": "nenria", "verb": "draft", "sub": "", "kind": "editing", "start": 1798117416.88, "end": 1798117421.52, "secs": 4.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798100653", "args": "plan nenria", "counts": {}}

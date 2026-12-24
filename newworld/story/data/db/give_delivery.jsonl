@@ -864,7 +864,7 @@
 {"place_id":"nenria","give_seq":0,"seq":0,"by":"record","status":"delivered","why":"two giant snakes in the flooded undercroft at a fixed level (foes.jsonl: crypt-snake-stair, crypt-snake-altar)"}
 {"place_id":"nenria","give_seq":1,"seq":0,"by":"record","status":"delivered","why":"three Ayleid skeletons and a ghost at the arch at fixed levels (foes.jsonl: arch-dead-west, arch-dead-east, arch-dead-guard, arch-ghost)"}
 {"place_id":"nenria","give_seq":2,"seq":0,"by":"record","status":"delivered","why":"the ghost-knight at the chapel's table (foes.jsonl: hall-knight)"}
-{"place_id":"nenria","give_seq":3,"seq":0,"by":"container","ref_id":"nenria.IN_reliquary","status":"delivered","why":"the reliquary in the undercroft's south niche, above the water, behind an Expert lock"}
+{"place_id":"nenria","give_seq":3,"seq":0,"by":"container","ref_id":"Nyhus.esp:08B74B","status":"delivered","why":"the reliquary in the undercroft's south niche, above the water, behind an Expert lock"}
 {"place_id":"noota-nara","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: a raft at the village landing)"}
 {"place_id":"noota-nara","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the spear-smiths, who sell fire-hardened iron and steel weapons and arrows)"}
 {"place_id":"noota-nara","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the spear-smiths' forge)"}
