@@ -64,8 +64,9 @@ against that list first; a thing that is missing goes back to the kit agents, ne
 clean picture from eye height, with no stand-in trees, of every district, outwork, outlying building and room, starts a
 reader subagent of its own with the message `python tools/handover.py reader <city>` prints, records the rows in
 `draft/seen.json`, cures what is broken or basic and goes on to its next item (the kit repository's `docs/handover.md`).
-It waits for no verdict of ours, and we ask for none. `kit_intake data` and `rooms` run `handover.py check` and refuse the
-export while a big piece or room stands in no picture, a picture is unread, or a finding is not cured. A fault the intake
+It waits for no verdict of ours, and we ask for none. `kit_intake data` runs `handover.py check` and refuses an outside
+while a big piece stands in no picture, a picture is unread or broken, or a finding is neither cured nor answered; rooms are
+taken before their reading (section 4, "Rooms before their reading"). A fault the intake
 itself finds goes on the pull request with its cure and the next item, so that nobody is left idle. Where only the
 pictures or the reading are missing, take them yourself in your own kit checkout, the same way, and commit `seen.json` there.
 
@@ -248,6 +249,21 @@ A city built on the light kit (`docs/light-kit.md` in the kit repository) export
 models' own triangles and solids, and writes the room's place files without its street door, which is the exterior's
 model. Those place files stay on the furnishing lane's branch: a `place.json` on main joins the place to every build,
 so it goes there with the city's own intake.
+
+**Rooms before their reading.** Furnishing never waits for a picture. `rooms` takes each room whose files, cost, collision
+and doors pass, and prints what stops one that does not: a piece with no model or over 6,000 triangles, a standing point
+with nothing solid under it, a door the outside has no leaf for. Leave out a room with a fault that would stop a player (a
+stair through a vault) until the kit's session has cured it. A room whose picture is unread, broken or basic and uncured is
+marked by the run in its `space.json`, `kit.provisional` with the kit's commit and the reading. Then:
+
+1. Send whoever furnishes the landed commit; they author and place at once.
+2. Put what the reader found on the kit's pull request, room by room, in the reader's words. A reading is never changed or
+   marked cured by us.
+3. A provisional room is not counted as at 90. `python -m tools.places.kit_provisional <place>` lists those left.
+4. When the session has cured or read a room, take that room again alone (`rooms ... --rooms <Room>`, then `clear-ways`),
+   which renews or clears its mark, and run its placing again, that room's only.
+
+An update of the play machine stops while a room's reading is broken, and says each unread one first.
 
 A room is ready to furnish when it offers what
 [rooms made to be furnished](../../../docs/design/rooms-for-furnishing.md) lists: its free walls and clear floor by use,
@@ -605,4 +621,4 @@ heaviest view of Jal-Veesa, the frame rate every place of ours meets: 38 to 41 f
 `python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py tools/tests/test_kit_lights.py
 tools/tests/test_kit_ground_walked.py tools/tests/test_kit_economy.py tools/tests/test_places_people_mesh.py
 tools/tests/test_kit_stage.py tools/tests/test_places_kit_plants.py
-tools/tests/test_places_joined.py`; then the place's build and `draft check` (`place-check`).
+tools/tests/test_places_joined.py tools/tests/test_kit_provisional.py`; then the place's build and `draft check` (`place-check`).

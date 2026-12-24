@@ -98,6 +98,10 @@ send_world() {
              PLACES_NEXT=1 bash "$1/infra/gpu-box/lod.sh" send' _ "$repo" "$state/seals/$1" "${2:-}" || return $?
   world_key > "$state/play-machine-map.key"
 }
+# rooms of a kit place taken in before their reading (tools/places/kit_provisional.py): one whose picture was read as
+# broken stops the update, an unread one is said loudly. provisional_rooms <commit> [place...]
+provisional_rooms() { local got rc; got=$(cd "$repo" && python3 -m tools.places.kit_provisional --update --at "$@" 2>&1); rc=$?
+  while IFS= read -r l; do [ -z "$l" ] || owed+=("$l"); done <<<"$got"; return $rc; }
 ready_field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$mark" "$1" 2>/dev/null; }
 
 # 1. the owner watching
@@ -132,6 +136,7 @@ if [ $fast = 1 ]; then
     ${fbase:+--base "$state/seals/$fbase"} --machine "$mstate" ${places//,/ }); pfrc=$?
   while IFS= read -r l; do [ -z "$l" ] || say "before anything is built: $l"; done <<<"$pf"
   if [ $pfrc != 0 ]; then say "Nothing changed on the play machine: a step above would stop the update."; finish 1; fi
+  [ -z "$places" ] || provisional_rooms "$tip" ${places//,/ } || { say "Nothing changed on the play machine: a place asked for has a room read as broken (above)."; finish 1; }
   if [ $dry = 0 ]; then "$gpu/run.sh" up >/dev/null 2>&1 & fi
   # the named places, built from this commit with only the checks chosen for them (tooling/fast_places.sh)
   if [ -n "$carry" ]; then
@@ -317,6 +322,7 @@ elif [ $dry = 1 ] && [ -n "$tip" ] && [ "$ready" != "$tip" ]; then
 fi
 # what the checks of the copied version owe, said first
 while IFS= read -r l; do [ -n "$l" ] && owed+=("$l"); done < <(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1])).get("owed", [])))' "$mark" 2>/dev/null)
+[ -z "$ready" ] || provisional_rooms "$ready" || { say "Nothing changed on the play machine: a place has a room read as broken (above); its cured room is taken in again alone (skill place-kit-intake, 4)."; finish 1; }
 if [ -z "$bo" ] && { [ -z "$ready" ] || [ ! -d "$state/seals/$build" ]; }; then
   if [ $dry = 1 ]; then say "No version of main is ready yet: the update would make one first (about 5 to 15 minutes)."; ready=""
   else

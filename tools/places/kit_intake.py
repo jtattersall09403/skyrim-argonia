@@ -117,21 +117,41 @@ def painted(export: Path) -> None:
                          f"{', '.join(gone[:8])}: paint them by the kit's own command first (its draft/handover.md)")
 
 
-def unseen_by_a_stranger(export: Path, rooms: list[str] | None = None) -> list[str]:
-    """Why a light kit's hand-over is not taken in: a district, outwork, outlying building or room of it in no picture, or
-    a picture nobody without a brief has read, one found broken, or one found basic and neither cured nor answered. The kit's own
-    tools/handover.py judges the outside; `rooms` are judged one by one, so a batch waits on no other room."""
-    root = next((p for p in export.resolve().parents if (p / "tools" / "register.py").is_file()), None)
+def checkout(export: Path) -> Path | None:
+    """The kit checkout an export was made in."""
+    return next((p for p in export.resolve().parents if (p / "tools" / "register.py").is_file()), None)
+
+
+def unseen_by_a_stranger(export: Path) -> list[str]:
+    """Why a light kit's outside is not taken in: a district, outwork or outlying building of it in no picture, a picture
+    nobody without a brief has read, one found broken, or one found basic and neither cured nor answered. The kit's own
+    tools/handover.py judges it. Its rooms are taken in before their reading (`provisional`)."""
+    root = checkout(export)
     if root is None or not (root / "tools" / "handover.py").is_file():
         return ["its checkout has no tools/handover.py: merge the kit repository's main into its branch"]
-    if rooms is None:
-        got = subprocess.run([sys.executable, str(root / "tools" / "handover.py"), "check", str(export.resolve())], capture_output=True, text=True)
-        return [] if got.returncode == 0 else (got.stdout or got.stderr).strip().splitlines()
-    rows = {r["room"]: r for f in root.glob("cities/*/draft/seen.json") for r in json.loads(f.read_text(encoding="utf-8")) if r.get("room")}
-    return [f"room {n}: " + ("in no picture" if n not in rows else "no stranger has read its picture" if not rows[n].get("read")
-                             else f"{rows[n]['read']}: {rows[n].get('says', '')}")
-            for n in rooms if n not in rows or not (rows[n].get("read") == "good" or rows[n].get("read") == "basic"
-                                                    and any(rows[n].get(k) for k in ("cured", "was", "meant")))]      # the kit's own rule: broken never passes
+    got = subprocess.run([sys.executable, str(root / "tools" / "handover.py"), "check", str(export.resolve())], capture_output=True, text=True)
+    return [] if got.returncode == 0 else (got.stdout or got.stderr).strip().splitlines()
+
+
+def rooms_unsound(export: Path, draft: Path | None, names: list[str], namespace: str) -> list[str]:
+    """What stops rooms from being taken in, read or unread (`kit_provisional.unsound`)."""
+    from tools.kits import budgets
+    from tools.places.kit_provisional import unsound
+    slots = None if draft is None else {s for d in json.loads((draft / "interactions.json").read_text()) for s in (d["slot"], d.get("partner")) if s}
+    return unsound({n: room_files(export / "rooms" / n) for n in names}, models_folder(export, namespace), slots,
+                   lambda files: {Path(r["k"]).stem: r["tris"] for r in budgets.pooled(budgets._file, [str(f) for f in files])})
+
+
+def provisional(export: Path, place: str, names: list[str]) -> None:
+    """Marks each room just taken in whose picture has not passed its reading, with the kit's commit, and says which."""
+    from tools.places.kit_provisional import mark
+    root = checkout(export)
+    if root is None:
+        raise SystemExit(f"{export} is in no checkout of the kit: the rooms' commit cannot be written")
+    commit = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    rows = {r["room"]: r for f in sorted(root.glob("cities/*/draft/seen.json")) for r in json.loads(f.read_text(encoding="utf-8")) if r.get("room")}
+    said = Counter(mark(place, n, commit, rows.get(n)) for n in names)
+    print(f"kit {commit[:8]}: " + ", ".join(f"{v} {k}" for k, v in said.items()) + "; every one not passed is marked provisional")
 
 
 def clear(folder: Path, namespace: str) -> int:
@@ -1201,19 +1221,23 @@ def _main(argv: list[str]) -> int:
         write_rows(ext_f, ext_rows)
         print(n, "door pairs given their ways through")
         return 0
-    if (a.cmd == "data" and a.namespace != "gideon" or a.cmd == "rooms") and (
-            bad := unseen_by_a_stranger(a.export if a.cmd == "rooms" else a.draft, a.rooms if a.cmd == "rooms" else None)):
+    if a.cmd == "data" and a.namespace != "gideon" and (bad := unseen_by_a_stranger(a.draft)):
         print("\n".join(["not taken in: the hand-over has to show every part of it, read by a stranger (skill place-kit-intake, 1)", *bad]))
+        return 1
+    if a.cmd == "rooms" and (bad := rooms_unsound(a.export, a.draft, a.rooms, a.namespace)):
+        print("\n".join(["not taken in: a room's files, cost, collision and doors pass first (skill place-kit-intake, 4)", *bad]))
         return 1
     if a.cmd == "rooms" and a.draft:
         meta = json.loads((ROOT / "newworld" / "places" / a.place / "place.json").read_text())
         heads = {"*": {"copy_of": a.copy_of}, **((meta["kit"].get("rooms") or {}).get("heads") or {})}
         for name, n in rooms_paired(a.export, a.draft, a.place, a.rooms, heads, a.namespace).items():
             print(name, *(f"{k} {v}" for k, v in n.items() if k != "lacks"))
+        provisional(a.export, a.place, a.rooms)
         return 0
     if a.cmd == "rooms":
         for name, lacks in rooms_only(a.export, a.place, a.rooms, a.copy_of, a.namespace).items():
             print(name, "taken in" + (f"; the exterior's own models, not in this export: {', '.join(lacks)}" if lacks else ""))
+        provisional(a.export, a.place, a.rooms)
         return 0
     if a.cmd == "clear":
         for f in a.folders:

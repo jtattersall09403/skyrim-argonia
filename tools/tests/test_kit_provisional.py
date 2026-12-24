@@ -1,0 +1,40 @@
+"""Rooms of a kit taken in before a stranger read them: what still stops one, its mark, and what an update makes of it."""
+import json
+import subprocess
+
+import numpy as np
+
+from tools.places import kit_provisional as P
+
+FLOOR = np.array([[[-300, -300, 0], [300, -300, 0], [300, 300, 0]], [[-300, -300, 0], [300, 300, 0], [-300, 300, 0]]], "f8")
+
+
+def test_a_room_is_stopped_by_its_files_cost_collision_and_doors_alone(tmp_path, monkeypatch):
+    for m in ("Floor", "Dear"):
+        (tmp_path / f"{m}.nif").write_bytes(m.encode())
+    monkeypatch.setattr("tools.navmesh.nif.collision", lambda raw: type("C", (), {"tris": FLOOR if raw == b"Floor" else np.zeros((0, 3, 3))}))
+    def stat(m):
+        return {"mesh": m, "type": "STAT", "position": [700, 0, 70], "yaw": 1.0, "scale": 1}
+    def room(*ms, at=(10, 0, 1, 0), slot="a"):
+        return [{"doors": [{"slot": slot, "arrival": at}] if slot else [], "checks": {}}, [stat(m) for m in ms]]
+    got = P.unsound({"Whole": room("Floor"), "File": room("Floor", "Gone"), "Cost": room("Floor", "Dear"), "Air": room("Floor", at=(10, 0, 3, 0)),
+                     "Shut": room("Floor", slot=""), "Lost": room("Floor", slot="z")}, tmp_path, {"a"}, lambda fs: {"Floor": 2, "Dear": 6001})
+    assert [g.split(":")[0].split()[1] + g.split(":")[1] for g in got] == ["File files", "Cost cost", "Air collision", "Shut doors", "Lost doors"]
+
+
+def test_the_mark_goes_when_the_reading_passes_and_only_a_broken_reading_stops_an_update(tmp_path, monkeypatch, capsys):
+    f = tmp_path / "newworld/places/x/spaces/Hall/space.json"
+    f.parent.mkdir(parents=True)
+    f.write_text(json.dumps({"name": "Hall", "kit": {"room": "Hall"}}))
+    git = lambda *a: subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)  # noqa: E731
+    git("init", "-q")
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    monkeypatch.setattr(P.marked, "__defaults__", ((), None, tmp_path))
+    for row, read, rc in ((None, "unread", 0), ({"read": "broken", "says": "a hole"}, "broken", 1), ({"read": "basic", "says": "bare"}, "basic", 0),
+                          ({"read": "basic", "was": [1]}, "passed", 0), ({"read": "broken", "cured": "said so"}, "broken", 1), ({"read": "good"}, "passed", 0)):
+        assert P.mark("x", "Hall", "abc", row, tmp_path) == read
+        git("add", "-A")
+        git("commit", "-q", "--allow-empty", "-m", "x")
+        assert P.main(["--update", "--at", "HEAD"]) == P.main(["--update"]) == rc
+        assert ("Hall" in capsys.readouterr().out) == (read != "passed")
+        assert P.main(["--update", "--at", "HEAD", "elsewhere"]) == 0
