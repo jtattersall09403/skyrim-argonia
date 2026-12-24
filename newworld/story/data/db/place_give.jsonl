@@ -1734,7 +1734,7 @@
 {"place_id":"thorn","seq":33,"give_kind_id":"trader-apothecary","detail":"a herb gardener who sells fresh herbs, greens and garden plants in the afternoon, no potions","count":1}
 {"place_id":"thorn","seq":34,"give_kind_id":"trader-jeweller","detail":"a diver turned net mender who sells pearls, shells and mended jewellery from the wrecks in the afternoon","count":1}
 {"place_id":"thorn","seq":35,"give_kind_id":"trader-innkeeper","detail":"the eel smoker, who sells smoked eel, fresh eel and fish soup at her rack and at home","count":1}
-{"place_id":"thorn","seq":36,"give_kind_id":"trader-general","detail":"a mat weaver who sells rush hats, wraps and shoes, and buys reed and rush","count":1}
+{"place_id":"thorn","seq":36,"give_kind_id":"trader-general","detail":"a mat weaver who sells rush hats and shoes, and buys reed and rush","count":1}
 {"place_id":"thorn","seq":37,"give_kind_id":"trader-general","detail":"a buyer of clay, pots and dye who sells dyes, ash salts and glazed ware in the afternoon and buys pottery","count":1}
 {"place_id":"thorn","seq":38,"give_kind_id":"trader-general","detail":"a basket maker who sells straw hats and what the river leaves in her straw, and buys reed and straw","count":1}
 {"place_id":"thorn","seq":39,"give_kind_id":"trader-general","detail":"a lamp-carrier of the watch who sells torches and lanterns from the watch's lamp store in the afternoon","count":1}

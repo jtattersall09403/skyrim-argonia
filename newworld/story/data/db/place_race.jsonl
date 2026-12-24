@@ -66,8 +66,8 @@
 {"place_id":"slough-point","race_id":"ArgonianRace","count":4}
 {"place_id":"slough-point","race_id":"ImperialRace","count":3,"why":"three descendants of the engineers who stayed"}
 {"place_id":"slough-point","race_id":"KhajiitRace","count":1,"why":"the shopkeeper, who came with a caravan and liked the heights"}
-{"place_id":"thorn","race_id":"ArgonianRace","count":62}
-{"place_id":"thorn","race_id":"DarkElfRace","count":23,"why":"families descended from both sides of the old slave trade, the two trading houses, the Temple's priests and buyers for Tear"}
+{"place_id":"thorn","race_id":"ArgonianRace","count":110}
+{"place_id":"thorn","race_id":"DarkElfRace","count":38,"why":"families descended from both sides of the old slave trade, the two trading houses, the Temple's priests and buyers for Tear"}
 {"place_id":"thorn","race_id":"ImperialRace","count":3,"why":"the clerk of papers and her father, whose family stayed when the last governor left, and the last priest of the Nine"}
 {"place_id":"tribal-camp-m2-m68","race_id":"ArgonianRace","count":4}
 {"place_id":"tsonac","race_id":"ArgonianRace","count":55}
