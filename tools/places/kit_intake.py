@@ -37,7 +37,7 @@ KIT_BASE = 0x0E0000          # the kit block of ArgoniaOwn.esp's pseudo keys (pa
 KIT_END = 0x0EFFFF
 # a kit made beside the towns', and each light-kit city, has its own, so two lanes never give one key
 OWN_BLOCK = {"townware": (0x0F0000, 0x0F0FFF), "tsonac": (0x0F1000, 0x0F1FFF), "thorn": (0x0F2000, 0x0F2FFF),
-             "teelfen": (0x0F3400, 0x0F35FF)}
+             "teelfen": (0x0F3400, 0x0F35FF), "bodies": (0x0F3600, 0x0F363F)}
 # a small place that shares a city's namespace: the block of its own pieces, by the prefix of their names. Its lane and
 # the city's give keys at the same time, and one block for both gives one key to two pieces
 PIECE_BLOCK = {"ARGYsa": (0x0F3000, 0x0F31FF)}
@@ -308,7 +308,8 @@ def planes(draft: Path, place_id: str, height, tris=None) -> tuple[list[dict], l
     from tools.places.draft.io import mint
     rows = []
     turned = draft / "occluders.json"          # the light kit's second city hands each plane its own yaw (`turn`)
-    for x in (json.loads(turned.read_text()) if turned.exists() else json.loads((draft / "occlusion.json").read_text())["planes"]):
+    given = json.loads((turned if turned.exists() else draft / "occlusion.json").read_text())
+    for x in given if isinstance(given, list) else given["planes"]:      # a small place writes its list bare, or empty
         yaw = x["turn"] if "turn" in x else math.pi / 2 if x["along"] == "y" else 0
         rows.append({"id": mint(place_id, "kit-plane", json.dumps([x["inside"], x["at"], x.get("along", x.get("turn"))])), "edid": None, "base": occlusion.PLANE,
                      "kind": "marker", "pos": x["at"], "rot": [0, 0, round(yaw, 5)], "scale": 1.0,
