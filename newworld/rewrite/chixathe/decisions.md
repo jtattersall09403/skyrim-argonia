@@ -94,7 +94,7 @@ nobody in a tree. Cypress is one of the marsh's own trees; the old draft's figs 
 - **Welkynd light at Daystone Cut** is a held lamp of the Ayleids and is what the page's own ruling asks for, so it is not counted as a marvel.
 - **Ayiin's vakka stone is gone.** The lore says of vakka stones that they "are known only in Murkmire" (`loading-facts.md:480`).
 - **Oxayo's hurt child.** Kaochalit is kept, and its herbalist asks for a sick child of Oxayo. No Argonian sickens, so at Oxayo the child is hurt,
-  is spoken of and not met, and is not sent.
+  is spoken of and not met. Her mother has sent her to kin at Tsonac, not to the herbalist.
 - **The burning gift at Noota Nara's Hist** is a row of the province's magic table (`magic.json`, communion), so the give stays. The smithy's fire has no power.
 
 
