@@ -81,13 +81,22 @@ def _code_start() -> set:
     return ran
 
 
+def _drop(stack: list, one: set) -> None:
+    """Take `one` itself out of the stack: a nested row's set can equal its outer row's, and `list.remove` would then
+    take the outer one out and leave the inner to be missed."""
+    for i in range(len(stack) - 1, -1, -1):
+        if stack[i] is one:
+            del stack[i]
+            return
+
+
 def _code_stop(ran: set) -> None:
     mon = getattr(sys, "monitoring", None)
     if mon is None or None in ran:
         ran.discard(None)
         ran.update(m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None))
         return
-    _runs.remove(ran)
+    _drop(_runs, ran)
     if not _runs:
         mon.set_events(_TOOL, 0)
         mon.register_callback(_TOOL, mon.events.PY_START, None)
@@ -206,7 +215,7 @@ def cached(name: str, fn, args=None, pickled: bool = False):
     try:
         result = fn()
     finally:
-        _rec.remove(reads)
+        _drop(_rec, reads)
         _code_stop(ran)
     if _timed(result):
         raise ValueError(f"{name}: a kept result holds its timings ({_timed(result)}): they differ every run, so the "

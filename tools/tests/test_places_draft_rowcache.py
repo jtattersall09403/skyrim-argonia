@@ -120,3 +120,12 @@ def test_a_file_is_hashed_once_a_process_until_it_changes(tmp_path, monkeypatch)
     assert rowcache.stamp("f", str(f)) != a and len(reads) == 2
     f.unlink()
     assert rowcache.stamp("f", str(f)) is None
+
+
+def test_a_nested_run_equal_to_its_outer_run_takes_itself_out():
+    outer, inner = {"a"}, {"a"}
+    stack = [outer, inner]
+    rowcache._drop(stack, inner)
+    assert len(stack) == 1 and stack[0] is outer
+    rowcache._drop(stack, outer)
+    assert stack == []
