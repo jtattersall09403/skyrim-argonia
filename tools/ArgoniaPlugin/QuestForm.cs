@@ -1030,6 +1030,7 @@ static class QuestForm
             r.Base = bk == "template_item" ? OwnItem(c, b, r.Id, r.Json) : bk == "item" ? Item(c, b, bid) : Exists<IPlaceableObjectGetter>(c, bid, "base");
             if (j0.TryGetProperty("contents", out var contents)) r.Base = Contents(c, b, r, bk, bid, contents);
             else if (bk == "existing_base" && So(j0, "name") != null && IsContainer(c.Mods, r.Base)) r.Base = Contents(c, b, r, bk, bid, null);
+            else if (r.Kind == "thing" && bk == "existing_base" && So(j0, "name") is { } shown) r.Base = NamedThing(c, r, bid, shown, So(p.GetProperty("base"), "sound"));
             if (r.Kind == "door" && !c.Mods.Any(m => m.Doors.Any(d => d.FormKey == r.Base))) throw c.No("placement", $"{r.Id}: base {bid} is not a door");
             // a door the player opens needs a name: an unnamed base (MetalCageDoor01NoName, a ruin prop on the same mesh as
             // MetalCageDoor01) shows no prompt and cannot be opened
@@ -1109,6 +1110,25 @@ static class QuestForm
         c.Mod.Containers.Add(cont);
         Named(c, "base", bid, k);
         return k;
+    }
+    /// A thing the player uses by a name of its own (a chime, a socket): an activator of ours with the shape of the load
+    /// order's static or activator, the form's name (a base with none shows no prompt and cannot be used) and, where the
+    /// form gives one, the sound it makes when used. The base's own scripts are left out: they look for links that a
+    /// thing of ours has not. A base of another kind is placed as it is.
+    static FormKey NamedThing(Ctx c, Ref r, string bid, string name, string? sound)
+    {
+        var baseKey = r.Base;
+        var mods = Enumerable.Reverse(c.Mods).ToList();
+        IMajorRecordGetter? src = (IMajorRecordGetter?)mods.SelectMany(m => m.Activators).FirstOrDefault(x => x.FormKey == baseKey)
+            ?? mods.SelectMany(m => m.Statics).FirstOrDefault(x => x.FormKey == baseKey);
+        if (src is null) return sound is null ? baseKey : throw c.No("placement", $"{r.Id}: only an activator or a static is given a sound, and {bid} is neither");
+        var k = c.Key($"acti:{r.Id}");
+        var a = new Mutagen.Bethesda.Skyrim.Activator(k, SkyrimRelease.SkyrimSE) { EditorID = $"ARG_R_{Slug(r.Id)}_Acti", Name = name };
+        a.Model = (src is IActivatorGetter s0 ? s0.Model : ((IStaticGetter)src).Model)?.DeepCopy();
+        a.ObjectBounds = (src is IActivatorGetter s1 ? s1.ObjectBounds : ((IStaticGetter)src).ObjectBounds).DeepCopy();
+        if (sound != null) a.ActivationSound.SetTo(FormKey.Factory(sound));
+        c.Mod.Activators.Add(a);
+        return Named(c, "base", bid, k);
     }
     public static string ContainerWord(string? editorId)
     {

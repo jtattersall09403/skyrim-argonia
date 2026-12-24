@@ -1,0 +1,243 @@
+{
+ "topic.mn15-way": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get to Kyrenos?",
+    "lines": [
+     "Ride the rootworm to Korydon for twenty-five gold, then pay the boatman there another twenty-five to take you to Kharaxos.",
+     "Leave Kharaxos by the road north-west. When you reach the signpost, take the arm for Oeneas. You'll cross four bridges between Kharaxos and Oeneas, which is a hamlet built over the water.",
+     "From Oeneas, follow the road west. You cross one more bridge and pass the signpost for The Turtle's Mouth. After that, watch the sky ahead for two long rows of tall columns with nothing on top of them. That's Kyrenos.",
+     "The way down is behind the old stage, where you'll find steps. Try to arrive by day. The dead walk among the columns after dark."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn15-way-orestheia": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get to Orestheia?",
+    "lines": [
+     "You can walk there from Helstrom. Go out by the East Causeway and follow the road south-east. At the signpost, take the arm for Ixu-Maan. That's a warden post, which you'll pass on your right. Stay on the road until you come to Gaxu-Reet, an old egg station on the river.",
+     "Eat before you leave Gaxu-Reet, because there's nowhere to stop after it. The road ends there too. South of the station there's a broken stone causeway through the drowned trees. Follow it until you reach a gate that is carved all over.",
+     "Orestheia is behind that gate. The city climbs a round hill of fallen domes. The knights' dead walk its streets and attack whoever they see, so have your weapon or your spells ready before you go in.",
+     "The royal hall is at the top of the city. Look for one enormous broken dome up there. You can see it from far off."
+    ],
+    "facts": [
+     "fact.mn15.city-dead"
+    ]
+   }
+  ]
+ },
+ "topic.mn15-thalia-opens": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "There, my players have stopped. They heard somebody breathing. They know that it isn't one of them, because all four of them are dead.",
+     "They'll begin again as soon as you've gone. They've been at the same tune for nearly a thousand years. It gets worse.",
+     "I'm Thalia Anthemis. I was the chime-master of this hall, so I taught people to play the chimes. What has a living person come down here for?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn15-thalia-door": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I need the music that opens the knights' door in Orestheia.",
+    "lines": [
+     "I tuned that door. The knights of Orestheia had it made when the Knahaten Flu came. It has no lock. It opens to their hymn, struck on the four chimes in front of it by somebody who has learnt it from me.",
+     "I'll teach you once I'm sure that my four players are quiet. You won't learn anything with that going on.",
+     "Be careful of them. They died down here with me. Now they attack anyone living.",
+     "Lay all four of them to rest, or bring me my chime-hammer. They carried it off to the far end of this crypt. Once I have it, I'll stop them myself."
+    ],
+    "facts": [
+     "fact.mn15.door-sings",
+     "fact.mn15.players"
+    ]
+   }
+  ]
+ },
+ "topic.mn15-thalia-waits": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Well, what have you done about my four players?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn15-at-rest": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Your players are at rest, all four of them.",
+    "lines": [
+     "Then I won't hear them begin again when you go. Thank you. They were good once, all four.",
+     "Now, the hymn. It goes Kynareth, Dibella, Z'en, Mara. Listen a second time. Kynareth, Dibella, Z'en, Mara. Say it back to me. Yes, that's right.",
+     "The chimes in front of the door don't hang in that order, so read the names. If you make a mistake, you'll have to begin the hymn again. Your first mistake will also wake the dead who were laid behind the door.",
+     "For anyone I haven't taught, they're only chimes. The door stays shut and the dead don't stir. You've been taught, so the door will open for you and the dead will hear you. What the knights were guarding is in the kings' vault, at the bottom of the halls behind the door."
+    ],
+    "facts": [
+     "fact.mn15.tune",
+     "fact.mn15.door-sings"
+    ]
+   }
+  ]
+ },
+ "topic.mn15-hammer": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I've brought your chime-hammer.",
+    "lines": [
+     "That's the one. When you're well away from here, I'll call in any of my players who are left. I'll play them down to their rest properly. That will be the end of it.",
+     "You can have your lesson now. Strike Kynareth, Dibella, Z'en, Mara. I'll say that once more, slowly. Kynareth, Dibella, Z'en, Mara. Now you try. Good, you have it.",
+     "Each chime has its name on it. Read them before you strike, because they're hung in a different order at the door. One wrong chime and you must start from the beginning. The first time you go wrong, the dead lying on the other side will wake as well.",
+     "Other people could strike those chimes all day. They'd get a pretty noise, a shut door and no trouble from the dead. You're my pupil now, so the door will move and the dead will listen. Once you're through, go down to the lowest of the halls. The kings' vault is there. That's where you'll find what the knights were guarding."
+    ],
+    "facts": [
+     "fact.mn15.tune",
+     "fact.mn15.door-sings"
+    ]
+   }
+  ]
+ },
+ "topic.mn15-thalia-opened": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "So you got the hymn right, or you wouldn't be here."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn15-thalia-after": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Do you still have it right, all four names in order?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn15-again": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Tell me the hymn again.",
+    "lines": [
+     "Kynareth, Dibella, Z'en, Mara. Don't be ashamed of asking. The knights used to forget it as well."
+    ],
+    "facts": [
+     "fact.mn15.tune"
+    ]
+   }
+  ]
+ },
+ "topic.mn15-thalia-who": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What was this place?",
+    "lines": [
+     "Kyrenos was a music-hall. On a feast night we had four hundred people on the floor, with the wind sounding in the columns above them. I taught here for thirty years.",
+     "When the flu came, we went on playing until the last of our listeners was dead. Then we came down here."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn15-knights": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who were the knights?",
+    "lines": [
+     "They were the Kothringi knights of Orestheia. They served the old kings and guarded their road. They had silver skin and terrible voices. The four names in the hymn are their gods.",
+     "When the flu came, they wanted a door that couldn't be broken or picked. One of them remembered that I was good with doors."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn15-thalia-players": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who were the four players?",
+    "lines": [
+     "I never had a better four. They died within a day of each other. I went last. None of them would leave off practising."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn15-thalia-over": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I have no pupils to expect today."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn15-thalia-end": {
+  "speaker": "npc.mn15.thalia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "It's quiet down here now. I'm in no hurry."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn15-on-foot": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I walk to Kyrenos?",
+    "lines": [
+     "Take the rootworm as far as Korydon and leave by the road west, over the black water.",
+     "You'll come to three signposts. Take the arm for Tydeos at the first, the arm for Kharaxos at the second and the arm for Oeneas at the third. Then follow the road west from Oeneas until you see the columns."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

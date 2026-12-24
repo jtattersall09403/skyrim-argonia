@@ -47,7 +47,7 @@ startWhen:
   - '>='
   - 90
 start: 10
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from main-plot.md §5 quest 15 (option B of the owner''s #128). Kept: the two places in order, the ghost
   who speaks first, her four dead players to be laid to rest or slipped past for her hammer, the four chimes, the dead who
   wake at the first wrong one, the Unbound who camp before a door they cannot open, the wraith, the hoard and the kings''
@@ -205,22 +205,26 @@ things:
 - id: thing.mn15.chime-kynareth
   kind: activator
   name: Chime of Kynareth
-  source: Dawnguard's chime (008483:Dawnguard.esm) under our name, hung in the place's own frame
+  source: King of the Murkmire's hanging chimes (021D06, 021CE5, 021CF0:ArgoniaNewWorld.esm) under our name, with Skyrim's
+    gong for their note (0D4B2F:Skyrim.esm), hung in the place's own frame
   where: the frame before the great door
 - id: thing.mn15.chime-dibella
   kind: activator
   name: Chime of Dibella
-  source: Dawnguard's chime (008483:Dawnguard.esm) under our name, hung in the place's own frame
+  source: King of the Murkmire's hanging chimes (021D06, 021CE5, 021CF0:ArgoniaNewWorld.esm) under our name, with Skyrim's
+    gong for their note (0D4B2F:Skyrim.esm), hung in the place's own frame
   where: the frame before the great door
 - id: thing.mn15.chime-zen
   kind: activator
   name: Chime of Z'en
-  source: Dawnguard's chime (008483:Dawnguard.esm) under our name, hung in the place's own frame
+  source: King of the Murkmire's hanging chimes (021D06, 021CE5, 021CF0:ArgoniaNewWorld.esm) under our name, with Skyrim's
+    gong for their note (0D4B2F:Skyrim.esm), hung in the place's own frame
   where: the frame before the great door
 - id: thing.mn15.chime-mara
   kind: activator
   name: Chime of Mara
-  source: Dawnguard's chime (008483:Dawnguard.esm) under our name, hung in the place's own frame
+  source: King of the Murkmire's hanging chimes (021D06, 021CE5, 021CF0:ArgoniaNewWorld.esm) under our name, with Skyrim's
+    gong for their note (0D4B2F:Skyrim.esm), hung in the place's own frame
   where: the frame before the great door
 - id: thing.mn15.door
   kind: door
@@ -623,8 +627,9 @@ placements:
   enabled: true
   base:
     kind: existing_base
-    id: Dawnguard.esm:008483
-    about: DLC01dunDBChime, an activator
+    id: ArgoniaNewWorld.esm:021D06
+    about: King of the Murkmire's hanging chime, which the builder makes a thing the player can use under its name
+    sound: Skyrim.esm:0D4B2F
   anchor:
     place: orestheia
     room: Royal Hall of Orestheia
@@ -636,8 +641,9 @@ placements:
   enabled: true
   base:
     kind: existing_base
-    id: Dawnguard.esm:008483
-    about: DLC01dunDBChime, an activator
+    id: ArgoniaNewWorld.esm:021CE5
+    about: King of the Murkmire's hanging chime, which the builder makes a thing the player can use under its name
+    sound: Skyrim.esm:0D4B2F
   anchor:
     place: orestheia
     room: Royal Hall of Orestheia
@@ -649,8 +655,9 @@ placements:
   enabled: true
   base:
     kind: existing_base
-    id: Dawnguard.esm:008483
-    about: DLC01dunDBChime, an activator
+    id: ArgoniaNewWorld.esm:021CF0
+    about: King of the Murkmire's hanging chime, which the builder makes a thing the player can use under its name
+    sound: Skyrim.esm:0D4B2F
   anchor:
     place: orestheia
     room: Royal Hall of Orestheia
@@ -662,8 +669,9 @@ placements:
   enabled: true
   base:
     kind: existing_base
-    id: Dawnguard.esm:008483
-    about: DLC01dunDBChime, an activator
+    id: ArgoniaNewWorld.esm:021CE5
+    about: King of the Murkmire's hanging chime, which the builder makes a thing the player can use under its name
+    sound: Skyrim.esm:0D4B2F
   anchor:
     place: orestheia
     room: Royal Hall of Orestheia
@@ -963,6 +971,7 @@ stages:
     to: kothringi-ruin-m12-m93
     lines:
     - mn13:topic.mn13-report
+    - topic.mn15-on-foot
     routes:
     - - by: rootworm
         to: korydon
@@ -1045,10 +1054,10 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn15.12
-  journalText: Never-Writes-Twice told me the way to Kyrenos. The rootworm goes to Korydon for twenty-five gold, and a boat
-    goes from there to Kharaxos for as much again. I leave Kharaxos by the road north-west, take the signpost's arm for Oeneas
-    and cross the bridges to that hamlet. Then I follow the road west over one more bridge and past the signpost for The Turtle's
-    Mouth. Kyrenos is two rows of tall columns against the sky, and steps behind the stage go down to the crypt.
+  journalText: Never-Writes-Twice told me the way to Kyrenos. The rootworm goes to Korydon for 25 gold, and a boat goes from
+    there to Kharaxos for another 25. I leave Kharaxos by the road north-west, take the signpost's arm for Oeneas and cross
+    the bridges to that hamlet. Then I follow the road west over one more bridge and past the signpost for The Turtle's Mouth.
+    Kyrenos is two rows of tall columns against the sky, and steps behind the stage go down to the crypt.
   objectives:
   - id: kyrenos
     text: text.objective.mn15.kyrenos
@@ -1596,6 +1605,17 @@ topics:
     to Oeneas, a hamlet built over the water. From there follow the road west, over one more bridge and past the signpost
     for The Turtle''s Mouth. Kyrenos is two rows of tall columns against the sky, and there are steps down behind the stage.
     The dead walk among the columns after dark. Does: sets stage 12.'
+  new: true
+- id: topic.mn15-on-foot
+  label: How do I walk to Kyrenos?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 10
+  - 12
+  essential: false
+  intent: 'Never-Writes-Twice. Tells: the rootworm to Korydon all the same, then the road west from there over the black water.
+    At the first signpost they take the arm for Tydeos, at the second the arm for Kharaxos, and at the third the arm for Oeneas.
+    From Oeneas it''s the same road west. Does: nothing.'
   new: true
 - id: topic.mn15-way-orestheia
   label: How do I get to Orestheia?

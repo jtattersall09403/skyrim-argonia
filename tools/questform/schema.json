@@ -146,7 +146,8 @@
                     "properties": {
                       "kind": {"enum": ["template_person", "template_item", "item", "existing_base"]},
                       "id": {"$ref": "#/$defs/id"},
-                      "model": {"type": "string"}
+                      "model": {"type": "string"},
+                      "sound": {"$ref": "#/$defs/id"}
                     }
                   },
                   "anchor": {

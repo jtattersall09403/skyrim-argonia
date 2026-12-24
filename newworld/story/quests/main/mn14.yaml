@@ -51,7 +51,7 @@ startWhen:
   - '>='
   - 90
 start: 10
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from main-plot.md §5 quest 14. Kept: the gate-captain with his toll of 300 gold, his Speech 75 and his
   duel; the three states inside (guest, unseen, enemy); the raj-kaal''s key at 1,000 gold; the Expert lock; the Collector
   with his ring and the sapphire he hopes to pay with, which stands in for the plot''s purse of 400 gold and is worth the
@@ -833,6 +833,7 @@ stages:
     to: blackrose-prison
     lines:
     - mn13:topic.mn13-report
+    - topic.mn14-on-foot
     routes:
     - - by: rootworm
         to: korydon
@@ -1803,6 +1804,16 @@ topics:
   uses:
   - fact.mn14.hostile
   new: true
+- id: topic.mn14-on-foot
+  label: How do I walk to Blackrose Prison?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 10
+  - 11
+  essential: false
+  intent: 'Never-Writes-Twice. Tells: the rootworm to Korydon all the same, then south over the blackwater swamps, past the
+    outpost of Orji-Hael, until they come to Blackrose. The prison is east over the marsh from its quay. Does: nothing.'
+  new: true
 - id: topic.mn14-gate
   label: (speaks first)
   person: npc.mn.corvus-ulvius
@@ -1993,8 +2004,8 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'Corvus Ulvius, after the stone has gone. Tells: he hears that the vault is empty. He isn''t going to ask, because
-    then he''d have to do something about it. Does: nothing.'
+  intent: 'Corvus Ulvius, after the stone has gone. Tells: he hears that the old stone is gone from the vault. He isn''t going
+    to ask, because then he''d have to do something about it. Does: nothing.'
   when:
     all:
     - flag:
@@ -2209,8 +2220,8 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'Okaz-Teel, after the stone has gone. Tells: he says that the vault is empty now, that he can guess who emptied
-    it, and that they had better go while he is still in a good temper. Does: nothing.'
+  intent: 'Okaz-Teel, after the stone has gone. Tells: he says that his old stone is gone from the vault, that he can guess
+    who has it, and that they had better go while he is still in a good temper. Does: nothing.'
   when:
     all:
     - flag:

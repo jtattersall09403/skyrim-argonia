@@ -329,6 +329,7 @@ static class QuestFormRead
                 {
                     var item = c.All.Any(m => m.EnumerateMajorRecords<IItemGetter>().Any(x => x.FormKey == baseKey));
                     bas = item ? ItemBase(baseKey) : new JsonObject { ["kind"] = "existing_base", ["id"] = Name("base", baseKey) };
+                    if (c.Mod.Activators.FirstOrDefault(x => x.FormKey == baseKey) is { ActivationSound.IsNull: false } na) bas["sound"] = na.ActivationSound.FormKey.ToString();
                 }
                 j["placement"] = new JsonObject { ["base"] = bas, ["anchor"] = anchor };
             }

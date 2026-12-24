@@ -1,0 +1,644 @@
+{
+ "topic.mn14-way": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get to Blackrose Prison?",
+    "lines": [
+     "Take the rootworm to Korydon. That's twenty-five gold. At Korydon you change to the boat for Blackrose, which costs fifteen.",
+     "From Blackrose's quay you go on foot. Walk east over the marsh and cross one stream. Look for a round grey fortress, low in the marsh, with eight fat towers set close round one that is twice as tall. Fires burn along the tops of them.",
+     "The Empire built it as a prison. The people who live there now are descended from the prisoners. They're the Blackguards' heirs. They attack any stranger who comes in without leave, so don't go up to the walls.",
+     "Find their gate-captain first. You'll meet him on this side of the prison. Hear what he wants from you before you go any closer. When you have the stone, come home by the same boat and the same worm."
+    ],
+    "facts": [
+     "fact.mn14.hostile"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-gate": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "That's far enough. I'm captain of the gate here. Anyone who goes past me without my leave gets shot from the walls. So, what do you want with the Rose?"
+    ],
+    "facts": [
+     "fact.mn14.hostile"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-terms": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I need to get into the prison.",
+    "lines": [
+     "The Rose is Blackrose Prison. We call it that if we were born in it, as I was. There are two ways to get my leave. You can put three hundred gold in my hand, or you can beat me in a fair fight. I haven't lost one in eleven years.",
+     "After that you're my guest. My people won't touch a guest who doesn't steal or draw blood.",
+     "If you've come about the old warden's vault, you're the second this week. An Imperial is up in the hall now, waiting to buy what's in it. The vault is off that hall. Our raj-kaal, which means war-chief, is a big Naga called Okaz-Teel. He wears the key on his belt.",
+     "So, gold or a fight?"
+    ],
+    "facts": [
+     "fact.mn14.hostile",
+     "fact.mn14.gate-ways",
+     "fact.mn14.key-on-chief",
+     "fact.mn14.stone-in-vault",
+     "fact.mn14.collector-here"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-corvus-waits": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Which is it going to be, then? Are you paying me or fighting me?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-corvus-intruder": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I'm Corvus Ulvius, captain of the gate. I hear that someone has been walking about in the hall without my leave. I'm impressed.",
+     "Strangers become guests here in two ways. They pay me three hundred gold, or they beat me in a fair fight. My people don't shoot at guests.",
+     "There's an Imperial up there who paid. He's waiting to buy a stone from our raj-kaal. That's our war-chief."
+    ],
+    "facts": [
+     "fact.mn14.gate-ways"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-toll": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Here's three hundred gold. Let me in.",
+    "lines": [
+     "Let me count it. Two hundred and eighty, two hundred and ninety, three hundred. It's all here.",
+     "That makes you a guest of the Rose. I'll go and tell my people on the walls."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "Here's three hundred gold. Let me in.",
+    "lines": [
+     "That isn't three hundred. I'll wait here while you find the rest."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-persuade": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Your raj-kaal has one buyer. He'd get a better price with two.",
+    "lines": [
+     "Ha! That's true. If I had a tail, Okaz-Teel would have it off me for sending a buyer away.",
+     "Go in as a guest. You don't have to pay me anything."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "Your raj-kaal has one buyer. He'd get a better price with two.",
+    "lines": [
+     "The raj-kaal can count buyers for himself. You still have to pay me or fight me."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-duel": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I'll fight you for it.",
+    "lines": [
+     "Good. I was hoping you'd say that. Any weapon will do, and spells if you must.",
+     "Whoever is too hurt to go on gives in. That's the end of it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-corvus-duel": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "We aren't finished yet, you and I. On your guard!"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-corvus-sold": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Word has come down that you bought the thing in the vault, so my people won't touch you. I'd like to know where people get a thousand gold."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-corvus-guest": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You're a guest, so go in by the gate and straight across the yard to the big door. Don't steal and don't draw blood where anyone can see it. If you do, I can't help you."
+    ],
+    "facts": [
+     "fact.mn14.gate-ways"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-corvus-beaten": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Eleven years. I'll be hearing about this for eleven more.",
+     "Well, you've earned your welcome as a guest. Walk in through the gate. The big door is straight across the yard. If anyone sees you steal or draw blood in there, there's nothing I can do for you."
+    ],
+    "facts": [
+     "fact.mn14.gate-ways"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-corvus-feud": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You've got what you came for. You can't leave with it while I'm alive."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-corvus-war": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You've killed one of my people. We grew up together in there. There's no toll for that."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-corvus-end": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "They tell me the old stone is gone from the vault. I'm not going to ask you about it. If I did, I'd have to do something."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-corvus-end-bought": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "So you paid the whole thousand, I hear. I'd have fought Okaz-Teel for half of that."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-corvus-over": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "The marsh is quiet today. I don't like it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-vault": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is in the warden's vault?",
+    "lines": [
+     "Back when the Empire ran the prison, some thief died in the cells. The warden locked up what was found on him. It's a lump of stone, for all I know.",
+     "I never thought about it until people began to pay to get in and look at it. Okaz-Teel wants to know what it's worth before he'll sell."
+    ],
+    "facts": [
+     "fact.mn14.stone-in-vault"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-heirs": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are the people in there?",
+    "lines": [
+     "The Empire filled the place with prisoners and then left them in it. That happened more than once. The prisoners had children. I'm the third of my family to be born there.",
+     "People in Blackrose call us the Blackguards' heirs. The Blackguards were a gang who ran the cells once.",
+     "We live on what we take from people on the road. I won't pretend it's anything else."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-corvus-who": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How did you come to be captain of the gate?",
+    "lines": [
+     "My mother gave birth to me in the third cell on the left. As far as I know, I'm the only Imperial who was sent to prison before he'd done anything.",
+     "I asked for the gate, because everyone interesting has to come past it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-raj-kaal": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is a raj-kaal?",
+    "lines": [
+     "It means war-chief. Ours is Okaz-Teel. He's a Naga, which is what they call the big Argonians from the inner swamps.",
+     "Fourteen years ago he walked into the prison with a spear. He's been in charge since that evening. He's fair, but he can't be hurried."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-collector": {
+  "speaker": "npc.mn.corvus-ulvius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The Collector",
+    "lines": [
+     "You must mean the Imperial in the hall. He gave his name as Ennodius Vanin.",
+     "He paid the three hundred without trying to bring it down, so now we're all wondering what he's up to."
+    ],
+    "facts": [
+     "fact.mn14.collector-here"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-okaz-visitor": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I put ten people between the marsh and this chair. They attack any stranger who comes in without leave, but here you are anyway.",
+     "I find that I'm not angry about it. I am Okaz-Teel, the raj-kaal, which makes me the war-chief of this prison.",
+     "My people will be coming up the stairs soon. I'd like to hear what you've come for before they get here."
+    ],
+    "facts": [
+     "fact.mn14.hostile"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-okaz-guest": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Corvus has sent another one up to me. It must be a good week for old stones. What will you pay for mine?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-okaz-stone": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I've heard there is an old stone in your vault.",
+    "lines": [
+     "There's a stone in the old warden's vault, round that corner. I had never given it a thought until the Imperial on the bench offered me six hundred gold for it. I've told him to wait.",
+     "The vault is locked. The old warden had two keys to it. I carry them both.",
+     "A thousand gold buys you one of the keys and the stone in the strongbox. I'll sell to whoever puts the gold in front of me first."
+    ],
+    "facts": [
+     "fact.mn14.stone-in-vault",
+     "fact.mn14.key-on-chief",
+     "fact.mn14.collector-here"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-buy-key": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "A thousand gold for the key.",
+    "lines": [
+     "Sold. Here is a key. What's in the strongbox belongs to you now.",
+     "Everything else in that room is my own. I know how much of it there is.",
+     "I'll send word to the walls that you are not to be touched."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "A thousand gold for the key.",
+    "lines": [
+     "I said a thousand gold. I can see that you don't have it there."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-okaz-bought": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "The key turns to the left."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-okaz-who": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How does a Naga come to rule an Imperial prison?",
+    "lines": [
+     "We Naga live a long way into the swamp. Most of us who come out of it end up on a road, taking gold from the people who travel along it. I did that for some years.",
+     "Then I saw a fortress that had no chief. Now I'm the raj-kaal here. That is what my people call their war-chief."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-okaz-feud": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I have been counting my dead. Was a stone worth all of them?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-okaz-war": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I would have sold you the stone. Now one of my people is dead by your hand. You and I have nothing left to talk about."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-okaz-end": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "My old stone is gone from the vault. I can guess who has it. You had better go while I'm still in a good temper."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-okaz-end-bought": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You paid me a fair price for that stone. I have no more old ones to sell."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-okaz-over": {
+  "speaker": "npc.mn.okaz-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I'm not buying or selling anything today."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-collector-greet": {
+  "speaker": "npc.mn.ennodius-vanin",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Good day to you. I'm Ennodius Vanin, though people call me the Collector. I'd get up, but I was told to sit.",
+     "I'm waiting to buy an old stone from the raj-kaal, the war-chief here. He's the Naga in the chair.",
+     "I think I know whose errand you're on. Somebody has been one step behind me all the way from Gideon. I left a note there."
+    ],
+    "facts": [
+     "fact.mn14.collector-here"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-collector-sold": {
+  "speaker": "npc.mn.ennodius-vanin",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I heard the gold being counted, so I know I've been outbid. I'm Ennodius Vanin, but people call me the Collector. I've lost to other buyers before, and to worse people than you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-collector-stone": {
+  "speaker": "npc.mn.ennodius-vanin",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Do you think he will sell you the stone?",
+    "lines": [
+     "He hasn't agreed to it yet. I offered him six hundred gold for it, but all I have on me is one sapphire that would fetch four hundred. I'm grateful for the delay.",
+     "I've been after the Eye of Argonia for twenty years. I can't open that gate with one stone any more than you can.",
+     "If you get it, good luck to you. I'd rather it went to someone I can find again."
+    ],
+    "facts": [
+     "fact.mn14.collector-here"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-collector-lock": {
+  "speaker": "npc.mn.ennodius-vanin",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you know about the vault?",
+    "lines": [
+     "Lean in a little and I'll tell you. I went to look at the door on my way to the privy. It has the old warden's own lock on it, which only an expert could pick.",
+     "The door is round the corner from the raj-kaal's chair, so he can't see it from where he sits.",
+     "He carries both of the vault's keys himself, though. He never leaves them lying about."
+    ],
+    "facts": [
+     "fact.mn14.lock",
+     "fact.mn14.key-on-chief"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-collector-ring": {
+  "speaker": "npc.mn.ennodius-vanin",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What else have you found in Black Marsh?",
+    "lines": [
+     "I've found twenty years' worth of old things, but I've had to sell nearly all of them.",
+     "I'd never sell this silver ring. I found it in a Kothringi knight's barrow. Whoever wears it finds that locks open more easily. I've worn it ever since."
+    ],
+    "facts": [
+     "fact.mn14.ring"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-collector-orestheia": {
+  "speaker": "npc.mn.ennodius-vanin",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you know about Orestheia?",
+    "lines": [
+     "It's a dead Kothringi city in the middle of Murkwood. One of the three stones went there. It was put behind a door that opens to music.",
+     "A month ago, the Unbound paid me a very good price to tell them which city the stone was in.",
+     "They'd already paid, so I told them about the music for nothing. I could see that they didn't believe a word of it."
+    ],
+    "facts": [
+     "fact.mn14.sold-orestheia"
+    ]
+   }
+  ]
+ },
+ "topic.mn14-collector-end": {
+  "speaker": "npc.mn.ennodius-vanin",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "So that's that. The stone has gone. I'll finish my soup and then I'll think of somewhere else to be."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-collector-over": {
+  "speaker": "npc.mn.ennodius-vanin",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Yes, I'm still waiting. The soup is no better."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn14-on-foot": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I walk to Blackrose Prison?",
+    "lines": [
+     "You'll still want the rootworm as far as Korydon. Walk south from there over the blackwater swamps. You'll pass an outpost called Orji-Hael.",
+     "Go on south until you come to Blackrose. The prison is east of its quay, over the marsh."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

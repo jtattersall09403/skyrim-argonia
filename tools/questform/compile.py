@@ -1060,6 +1060,11 @@ class Compiler:
                             "ours>`")
 
     # -- refs: every row of the record's placements --------------------------------------------------------------
+    def _sound(self, ref: str) -> str | None:
+        """The sound a named thing makes when it is used (the view's `placements[].base.sound`: a chime)."""
+        return next((p["base"].get("sound") for p in (self.rec or {}).get("placements") or []
+                     if p.get("ref") == ref and isinstance(p.get("base"), dict)), None)
+
     def _made_model(self, ref: str) -> str | None:
         """A made model of ours for a new item (the view's `placements[].base.model`, a path under meshes/argonia/ that
         tools.newart.eye and its like build on the machine; quests-on-a-world.md, "Things of ours")."""
@@ -1092,6 +1097,8 @@ class Compiler:
                     if not re.fullmatch(r"argonia/[A-Za-z0-9_/]+\.nif", model):
                         self.refuse("placement", where, f"{ref}: a made model is a path argonia/<path>.nif, not {model!r}")
                     placement["base"]["model"] = model
+                if sound := self._sound(ref):
+                    placement["base"]["sound"] = form_key_of(sound)
                 if r["near"] or r["place"]:
                     placement["anchor"] = ({"near": r["near"]} if r["near"] else {"place": r["place"]}) | \
                         {"rule": r["rule"]}
