@@ -2605,13 +2605,13 @@
    "id": "shipwreck-33-m67",
    "name": "Wreck of the Pale Harvest",
    "disposition_id": "abandoned",
-   "reward_band_id": "D3",
-   "danger_tier": "T3",
+   "reward_band_id": "D2",
+   "danger_tier": "T2",
    "wealth_score": null,
    "band": null,
-   "open_tier": "T2",
-   "ceiling_tier": "T3",
-   "why": "sunken: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
+   "open_tier": "T1",
+   "ceiling_tier": "T2",
+   "why": "sunken: no residents' wealth; the reward band D2 sets it (T2 at the hardest spot, T1 along the way)",
    "owner": null
   },
   {

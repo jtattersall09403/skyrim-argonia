@@ -1019,7 +1019,7 @@
     {
      "kind": "trader-clothier",
      "what": "clothes, robes and door mats Nindu-Sei weaves, sold in the front rooms",
-     "person": "Nindu-Sei"
+     "seq": 24
     }
    ],
    "beds": 2
@@ -1037,7 +1037,7 @@
     {
      "kind": "trainer",
      "what": "Captain Zeem-Kolai teaches Block to a visitor who pays",
-     "person": "Zeem-Kolai"
+     "seq": 25
     }
    ],
    "beds": 2
@@ -1111,7 +1111,7 @@
     {
      "kind": "fence",
      "what": "Rexu buys stolen goods in the evening, by his bunk",
-     "person": "Rexu"
+     "seq": 26
     }
    ],
    "beds": 5
@@ -1132,7 +1132,7 @@
     {
      "kind": "trainer",
      "what": "Ajum-Wei, who leads the hunters, teaches Archery",
-     "person": "Ajum-Wei"
+     "seq": 27
     }
    ],
    "beds": 3
@@ -1261,7 +1261,7 @@
     {
      "kind": "trader-jeweller",
      "what": "amulets Iskeel-Va has polished, sold at the counter",
-     "person": "Iskeel-Va"
+     "seq": 28
     }
    ],
    "beds": 0

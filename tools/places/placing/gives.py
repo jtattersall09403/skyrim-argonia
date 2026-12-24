@@ -18,6 +18,7 @@ import numpy as np
 CLEAR = 0.05          # what is left between the chest and its neighbour
 STEP = 0.9            # the open floor a chest wants before it
 SIDES = ("n", "e", "s", "w")
+ENOUGH = 5
 ALONG = (0.5, 0.2, 0.8, 0.35, 0.65, 0.05, 0.95)
 TOPS = ("desk", "small table", "end table", "night table", "shelf", "table", "cupboard", "dresser")
 
@@ -78,16 +79,22 @@ def _before(t):
 
 
 def wall_places(room, row: dict, near: list) -> list:
-    """Every place the walls of the room offer a piece with room to use it, the nearest to `near` (points) first: [(the relation, the
-    thing as it would stand)]."""
+    """The places the walls of the room offer a piece with room to use it, the nearest to `near` (points) first: [(the relation, the
+    thing as it would stand)]. The part of the room nearest is asked first, and the asking ends with the part that gives ENOUGH."""
     own = room.things.pop(row["id"], None)
     stood = [(i, _shape(t), t.pose[2], t.pose[2] + t.piece["size"][2]) for i, t in room.things.items()
              if t.on is None and t.piece["kind"] not in ("hung", "over") and t.piece["size"][2] > 0.05]
-    parts = [n for n in room.parts if n.startswith("zone:")]
+    def off(n):
+        at, size = np.asarray(room.parts[n].get("at") or (0, 0, 0), float), np.asarray(room.parts[n].get("size") or (0, 0), float)
+        return min(float(np.linalg.norm(np.maximum(np.abs(np.asarray(p[:2]) - at[:2]) - size[:2] / 2, 0))) + 4 * abs(p[2] - at[2]) for p in near)
+    parts = sorted((n for n in room.parts if n.startswith("zone:")), key=off)
     asks = [{"against": q["use"], "along": a} for q in room.record.get("walls") or [] for a in ALONG]
     asks += [{"against": s, "in": z, "along": a} for z in parts for s in SIDES for a in ALONG]
-    tried, good = set(), []
+    tried, good, last = set(), [], None
     for w in asks:
+        if w.get("in") != last and len(good) >= ENOUGH:
+            break
+        last = w.get("in")
         try:
             t = room.put(dict(row, put=w))
         except Exception:  # noqa: BLE001 - the relation gives no place there: the next wall is asked
@@ -127,16 +134,25 @@ def chest(room, rows: list, piece: str, give: dict) -> dict | None:
 MOVES = ("station", "store", "container", "table")      # a piece a room cannot do without, which another wall serves as well
 
 
-def elsewhere(room, rows: list, why: dict) -> list:
-    """The rows, each piece its builder says must be there and that stands free on the floor with every wall place that takes it
-    behind its own, the nearest first; one its own relation has no place for (`why`) stands at the first of them."""
+def may_move(r: dict) -> bool:
+    """Whether another wall serves a piece as well as the one its builder gave it."""
+    return bool(r.get("must")) and r.get("role") in MOVES and not {"on", "over", "at", "hung", "fills"} & set(r.get("put") or {}) and "fire" not in str(r.get("why"))
+
+
+def elsewhere(room, rows: list, why: dict, every: bool = False) -> list:
+    """The rows; a piece its builder says must be there, that stands free on the floor and whose own relation has no place for it
+    (`why`), stands at the wall place nearest that takes it, the others behind it. `every`: the others too are given wall
+    places behind their own, for a room where one of them did not stand."""
     out = []
     for r in rows:
         w = r.get("put") or {}
-        if not r.get("must") or r.get("role") not in MOVES or r.get("piece") not in room.pieces or {"on", "over", "at", "hung", "fills"} & set(w) or "fire" in str(r.get("why")):
+        if not may_move(r) or r.get("piece") not in room.pieces:
             out.append(r)
             continue
         t = room.things.get(r["id"])
+        if t is not None and not every:
+            out.append(r)
+            continue
         part = room.parts.get(w.get("in") or w.get("middle"))
         at = [*t.middle(), t.pose[2]] if t is not None else [*part["at"][:3]] if part else None
         good = wall_places(room, r, [at]) if at is not None else []
@@ -144,7 +160,7 @@ def elsewhere(room, rows: list, why: dict) -> list:
             room.things[r["id"]] = good[0][1]
             why.pop(r["id"], None)
             good = good[1:]
-        out.append(dict(r, places=[_pose(q) for _, q in good]) if good else r)
+        out.append(dict(r, places=[*r.get("places", ()), *(_pose(q) for _, q in good)]) if good else r)
     return out
 
 
@@ -175,6 +191,41 @@ def laid(top, role: str) -> dict:
     """The one copy, lying a little aside on the top, or on the board under a shelf's highest."""
     shelf = top.piece["kind"] == "shelf" and len(top.piece["tops"]) > 1
     return dict(of=[role], how="one", on=-2 if shelf else "top", where=[0.3, 0.45], turn=-12, untidy=0.4, why="the book this room gives whoever reads it")
+
+
+LIES = (0.6, 0.95, 0.75)        # m, its narrow way, its long way and its height: what shows an owner and lies on a table; greater is furniture
+SHOWN = 3
+
+
+def signed(place: str, name: str, room, rows: list, taken=()) -> tuple[dict, list]:
+    """({top: [bases]}, what is owed) of what shows whose room it is (tools/places/whose.py): up to SHOWN of its owner's signature
+    things that lie on a table, each kind on another top, the tops nearest the door first, where somebody coming in sees them."""
+    from tools.places import serves, whose
+
+    from .furnish import _has_shape, size
+    row = next((r for r in serves.rows(place) or [] if r["room"] == name), {})
+    if not row.get("whose") or row["whose"] not in whose.owners():
+        return {}, []
+    kinds = []
+    for t in whose.signature(row["whose"], row.get("side")):
+        fit = [b for b in t["pieces"].values() if not b.startswith("ArgoniaOwn") and _has_shape(b)
+               and all(v <= m for v, m in zip((*sorted(map(float, size(b)[:2])), float(size(b)[2])), LIES))]
+        if fit:
+            kinds.append(fit)
+    at = room.record.get("arrival") or [0, 0, 0]
+    tops = [(i, t) for i, t in room.things.items() if t.piece.get("tops") and not t.piece.get("lid") and i not in taken and t.piece["kind"] in ("table", "shelf")]
+    tops.sort(key=lambda q: (q[1].piece["kind"] != "table", float(np.linalg.norm(np.array(q[1].middle()) - at[:2])) + 4 * abs(q[1].pose[2] - at[2])))
+    if kinds and not tops:
+        return {}, [f"whose: the room has no top for what shows {row['whose']}"]
+    out: dict = {}
+    for n, of in enumerate(kinds[:SHOWN]):
+        out.setdefault(tops[n % len(tops)][0], []).append(of)
+    return out, []
+
+
+def shows(top, role: str, n: int) -> dict:
+    """One of the owner's things, lying where the last one put on this top does not."""
+    return dict(laid(top, role), where=[(0.3, 0.45), (0.72, 0.5), (0.5, 0.3)][n % 3], why="it shows whose room this is")
 
 
 def add(place: str, name: str, room, rows: list, piece: str | None) -> tuple[list, dict, list]:
