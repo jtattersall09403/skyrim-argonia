@@ -225,6 +225,22 @@
    "said": [
     "place_note:arorha/present"
    ]
+  },
+  {
+   "id": "thorn.thorn-relic-seller-ring",
+   "who": "Dunmer relic-seller in Thorn",
+   "home": "thorn",
+   "other": "virtluush",
+   "kind": "wanted",
+   "people": [],
+   "tie": "A Dunmer relic-seller in Thorn will pay for the ring of the lord's house worn by the steward's ghost.",
+   "home_owed": "Give Thorn a relic-seller who pays for the ring.",
+   "other_owed": "Place the steward's ghost wearing the ring.",
+   "open": null,
+   "said": [
+    "place_note:virtluush/present",
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0/trade"
+   ]
   }
  ],
  "drop": [

@@ -1501,7 +1501,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Giant spiders in the courts and pit, an archer on the reed path, and raised dead and a ghost below.",
+     "text": "Giant spiders in the courts and pit and an archer on the reed path. Raised dead and a ghost below.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1642,7 +1642,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A tree leans over the sea at Yuva-Goli with houses hanging in it. They are round and as large as cottages. At Mazzatun the nests hang on cliffs, but this shore is flat. Two of the tree's legs are dead, with the bark cut all round.",
+   "summary": "A tree leans over the sea at Yuva-Goli with houses hanging in it. They are round and as large as cottages. At Mazzatun the nests hung on cliffs, but this shore is flat. Two of the tree's legs are dead, with the bark cut all round.",
    "name_from": {
     "from": "map"
    },
@@ -1670,7 +1670,7 @@
     },
     {
      "aspect": "present",
-     "text": "Outlaws strip the tree's bark at night to tan their sails. It leans further than in spring. The pair sleep in the guest nest. The brothers stand guard, so the elder needs a traveller to fetch fresh sap from Helstrom.",
+     "text": "Outlaws strip the bark at night to tan their sails. The tree leans further than in spring. The pair sleep in the guest nest. The brothers stand guard, so the elder needs a traveller to fetch fresh sap from Helstrom.",
      "tier": "EXTRAPOLATED"
     },
     {
