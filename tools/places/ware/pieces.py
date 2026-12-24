@@ -1265,3 +1265,16 @@ def wall_cloth(f, w=.62, h=.98, ground="madder", mark="ivory", other="smoked"):
 @piece("the same small wall cloth undyed, its lozenges red", kind="wall", wall=True, why="as the wall cloth; two in one street should not be one")
 def wall_cloth_pale(f):
     wall_cloth(f, ground="ivory", mark="madder", other="smoked")
+
+
+@piece("a red scarf wound twice round a neck the size of a child's and knotted at the front (y), its ends hanging", kind="wear",
+       why="no mod or game file we hold has a scarf by itself: tried Rag01, a hanging rag, and the pirate bandanas, which are caps")
+def neck_scarf(f, a=.118, b=.112):
+    n = 14 if not f.lod else 8
+    for k, (z, r, g) in enumerate(((-.012, .030, 1.0), (.026, .026, .95))):
+        at = [(a * g * cos(tau * i / n), b * g * sin(tau * i / n), z + .010 * sin(tau * i / n + 2.1 * k)) for i in range(n + 1)]
+        strap(f, "madder", at, r, 6)
+    strap(f, "madder", [(-.030, b + .012, .006), (0, b + .030, -.004), (.030, b + .012, -.012)], .026, 6)
+    for x, drop, w, lean in ((-.030, .215, .062, -.020), (.034, .165, .058, .026)):
+        cloth(f, "madder", [[(x + lean * t + (i / 3 - .5) * w * (.72 + .28 * t), b + .022 + .010 * sin(4 * t + i) - .012 * t, -.015 - drop * t)
+                             for i in range(4)] for t in (0, .33, .66, 1)])

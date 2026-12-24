@@ -315,6 +315,8 @@ def planes(draft: Path, place_id: str, height, tris=None) -> tuple[list[dict], l
                      "kind": "marker", "pos": x["at"], "rot": [0, 0, round(yaw, 5)], "scale": 1.0,
                      "primitive": occlusion.shape(x["wide"] / 2, x["high"] / 2), "layer": "place", "flags": [], "seat": {"mode": "free"},
                      "why": f"{PLANES}: {x['inside']}"})
+    if not rows:
+        return [], []
     if tris is None:
         import numpy as np
 
