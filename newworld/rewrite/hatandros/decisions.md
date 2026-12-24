@@ -39,8 +39,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **The player:** walks up a street inside the seam, past the forge, then goes down the old mine to the clay wall at its end.
 - **What is under it:** the mine. In the year of the Flu the miners walled a gallery shut with wet clay, and the palm prints of those who
   smoothed it are on the outside. The sick were behind it. The family broke through by mistake this year, and the dead are up.
-- **He takes:** the Clay-Hands, a caster's gloves, which make whatever their wearer tempers better (Fortify Smithing). They lie at the foot of
-  the wall, where somebody took them off to smooth the clay.
+- **He takes:** a lesson. The founder teaches Smithing, to Expert, at the casting floor. Behind the clay wall the miners' chest is still full.
 - **Trouble:** the tin is behind the broken wall, and there is little left on this side of it.
 - **Outline:** a slab of cliff cut by one slanting slot, with a small huddle of crooked masts at the low end.
 - **Name:** the map's.
@@ -54,17 +53,18 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **The sentence:** the lore has Kothringi buried in cairns that are adorned with glass beads; here, because the summit is bare rock and the
   fallen stone lies in the cavern beneath it, the cairns were raised under the ground. One change: where they stand.
 - **Citation:** `topics/lost-peoples.md:37`, "buried in **cairns**, adorned with glass beads".
-- **Seen without its people:** a bald summit with one stout mast on it, held upright by straight ropes to a ring of posts, and the ropes are
-  strung with glass beads. The mast leans over a crack in the rock. Under it is a cavern crowded with tall heaps of stone, and wherever a
+- **Seen without its people:** a bald summit with one stout mast that leans out over a crack in the rock, held by straight ropes to a ring of
+  posts, and the ropes are strung with glass beads. Under it is a cavern crowded with tall heaps of stone, and wherever a
   torch is carried the heaps answer in points of blue, green and red.
 - **Who made it, why here:** the Kothringi of the ridge. The mast is a hoist: the dead were let down through the crack from its head, and its
   hook still hangs there over a groove that the ropes wore in the lip. The ropes are its stays, of twisted metal strands
   (`topics/kothringi.md:35`), so they have lasted. For each of the dead the mourners threaded a bead on a stay and set others in the cairn.
 - **The player:** goes down the crack by the mourners' stair and picks his way between the cairns past snakes that lie coiled about them.
 - **What is under it:** the cavern and, at its far end, a small vault with a bronze gate.
-- **He takes:** the Headman's Arm-Ring, of silver, which makes its wearer strike harder with a weapon in one hand (Fortify One-Handed).
-- **Trouble:** the old mender of Tydeos climbs here at dusk to light a watchfire on the summit, a small offering to the Hist that can be seen
-  from the ridge's hamlets. She went down after a noise in the cavern, met the snakes and shut herself behind the vault's gate.
+- **He takes:** the Headman's Axe, a war axe with a head of moonstone (`topics/lost-peoples.md:34` has Kothringi moonstone work; the game's elven
+  make). There is no spell on it, and the edge has not dulled. It lies on the one bier in the vault.
+- **Trouble:** the old mender of Tydeos climbs here at dusk to light the summit's watchfire, as the ridge's hamlets have done since they were
+  settled. She went down after a noise in the cavern, met the snakes and shut herself behind the vault's gate.
 - **Outline:** a low bald hill with one leaning mast and a wide spread of straight stays.
 - **Name:** ours. The Chime-Keepers call the top of Aunike Ridge its crown.
 - **Other candidates:** (a) cairns in a ring on the open summit: Vesh-Aneel is a mound of the dead under the sky. (b) A bead-makers'
@@ -84,7 +84,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **The player:** climbs the stair over the drop, then goes through the cleft behind the houses.
 - **What is under it:** a long dark rift in the hill, once the hunters' store, behind a barred door at the back of the ledge. Giant centipedes
   came up into it from below, and the families shut it.
-- **He takes:** the Rift Bow, a Kothringi hunting bow strung with sinew, whose arrows slow what they hit (frost damage, as the base game has).
+- **He takes:** the Rift Bow, a Kothringi hunting bow strung with sinew, whose arrows put what they hit to flight (the base game's Fear).
 - **Trouble:** shafts are rusting through, one flight has lost a third of its planks, and the only harpoons left to mend it with are in the
   rift with the centipedes. The elder mender, who would have fetched them, has not come home from Aunike Crown.
 - **Outline:** a tall thin cliff with a zigzag down its face and small domes along a ledge near the top.
@@ -101,12 +101,13 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
   towers, and Temple buildings"; the settlers: `topics/lost-peoples.md:122-124`, "**eastern seaboard between Archon, Arnesia and Thorn**".
 - **Seen without its people:** seven square black towers going out to sea in a file, each a storey taller than the one before, each tied to
   the next by one arch. The last has no roof, and its top courses stop unevenly against the sky.
-- **Who made it, why here:** the lords of the rock. A new tomb was begun from the roof of the one before, by an arch thrown out from it, so
-  each stands a storey higher. The seventh was being built when the Flu came. Its cut stones are still stacked on the sixth roof, and the
-  man who was to lie in it lies on the scaffold floor.
+- **Who made it, why here:** the lords of the rock, an islet with room for one house. Each tomb was founded on the sea bed beside the last and
+  tied back to it by an arch, and since the bed falls away it had to be a tower to stand clear. Its door is off the roof of the one before,
+  so each is a storey higher. The seventh was being built when the Flu came. Its cut stones are still stacked on the sixth roof, and the man
+  who was to lie in it lies on the scaffold floor.
 - **The player:** crosses from roof to roof over the sea, climbing at each, then goes down inside the last towers, hall below hall.
 - **What is under it:** narrow tomb halls stacked in each tower, joined by a stair, and under the sixth a barred hall with the sea on its floor.
-- **He takes:** the Tomb-Mason's Boots, which walk on water (the base game's Waterwalking boots). The masons worked with the sea on every side.
+- **He takes:** the Tomb-Mason's Boots, which walk on water (the Waterwalking boots of the Dragonborn add-on). The masons worked with the sea on every side.
 - **Trouble:** four runaways from an Owing hide in the upper halls, and catchers camp on the causeway (the Chainbreakers' 7).
 - **Kept for the quests:** the lord's ghost with the key, the barred hall with water to the knee, slaughterfish, the chest with the ash urn,
   the causeway's fire and the signal brazier. "Seven arches of black stone" becomes seven tomb-towers joined by arches in three passages.
@@ -129,9 +130,10 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **The player:** climbs down through the broken dome on a slope of sand and works his way from room to room to the tower stair.
 - **What is under it:** the house, and below the court a sea cave. Smugglers dug out the old well-head over it and roofed it with a hatch
   against the sand.
-- **He takes:** the Ancestor Ring, which makes conjured things last and cost less (Fortify Conjuration). The Velothi called on their dead.
+- **He takes:** the Ancestor Ring, which makes conjuring cost less (Fortify Conjuration). The Velothi called on their dead.
 - **Trouble:** the dune is moving off the seaward dome, so the household's dead walk out on to the beach at night.
-- **Kept for the quests:** the fire-stone, a black soul gem in its socket under the cold basket, whose soul once fed the fire and is spent; the
+- **Kept for the quests:** the fire-stone, a black soul gem in its socket under the cold basket, whose soul once fed the fire and is spent, and which
+  can be filled again; the
   watch-captain's ghost on the stair; the household's ghosts; the hole in the court and the cave with its chest. The line "a spell-lit fire
   that has never gone out" becomes a fire that went out when its soul was spent. Nothing is relit.
 - **Outline:** a row of half-sunk domes with one hooked tower over them.
@@ -152,8 +154,8 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **Who made it, why here:** the Argonians who came back to the lost ground in 3E 432. They turned up the war's swords with every post-hole and
   hung them where riders from Thorn would see them. Slave irons are nailed round the foot of each pole. Their descendants live here still.
 - **The player:** walks in under the blades and down into the old war trench, which runs from pole to pole beneath a roof of turf.
-- **What is under it:** the trench, shored with the shields of the beaten army. The families live in the near half. The far half is shut with
-  a hurdle, and the Dres dead who were tipped into it do not lie still.
+- **What is under it:** the trench. The slaves who rose dug it and lost it. Those who came back shored it with shields that they found in the
+  grass, and their families live in the near half. The far half is shut with a hurdle, and the Dres dead who were tipped into it do not lie still.
 - **He takes:** a lesson. The band's war-teacher (a ka-deelith) trains One-Handed, to Expert, in the trench.
 - **Trouble:** the smallest pole came down in the last storm. Its swords lay in the grass, and scavengers have carried a bundle of them off.
 - **Outline:** three hunched, heavy-shouldered figures of three heights, close together. No row of columns with arms, and no nest.
@@ -173,8 +175,8 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
   Nests'" (read 2026-12-24).
 - **Seen without its people:** three square black walls, one inside another, each taller than the one outside it, with grey silk slung
   between them in sheet over sheet, sagging like sails full of rain. One very tall black door frame stands up through the middle of it.
-- **Who made it, why here:** the household built a Nest inside its own courts, out of sight of the Argonians on the river. The feeding
-  cages and the carved spider over the frame say so. The spiders bred on. The dried husks of deer, guar and kagouti hang in the outer court.
+- **Who made it, why here:** the household built a Nest inside its own courts, out of sight of the Argonians on the river. The tall
+  frame held the pulley that let the feeding cages down into the pit, and a spider is carved over it. The spiders bred on. The dried husks of deer, guar and kagouti hang in the outer court.
 - **The player:** goes in under the silk, court by court, and down the ramp of the spiders' pit behind the tall frame.
 - **What is under it:** the pit with its cages, halls below it, and a cistern to be swum to the vault.
 - **He takes:** the Webspinner's Eye, a black glass spider worn at the neck, which makes Illusion cheaper to cast (Fortify Illusion).
@@ -190,24 +192,24 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 ### Yuva-Goli (`yuva-goli`), new idea
 
 - **Form:** canopy. Met from afar.
-- **The sentence:** the lore has growers who rear a seed and pare its roots into shape as it grows; here, because the one great tree on this
-  shore stands in the water, they have pared its living roots and limbs into houses. One change: the size of what is shaped.
-- **Citation:** `topics/material-culture.md:195-197`, xeech'kis "grown from a nurtured seed whose roots are pared into shape". That a house can be
-  trained so is our own page's step from it (`:286-295`), and it is the one step taken.
-- **Seen without its people:** a huge old mangrove on arched legs in the shallows, leaning out over the water, with five round houses woven
-  of its own live branches in it at five heights, leaves growing out of their walls. A walk of living root climbs from the sand.
-- **Who made it, why here:** Root-Folk of Helstrom, sent three lifetimes ago to hold the shore with trees. The rows of mangroves that they
-  planted stand along the point, all still too small to live in. The grafts are tied with flint vine on the newest house and have healed over
-  on the oldest.
-- **The player:** climbs from house to house up the leaning tree, out over the water, to the topmost.
+- **The sentence:** the lore has Argonian nest-houses that hang along cliffs; here, because the shore is flat sand with one great mangrove
+  leaning over it, the nests hang from the tree. One change: what they hang from.
+- **Citation:** `topics/loading-facts.md:255`, "Mazzatun's uxith, or nests, hung along the cliffs at the summit, beneath the roots of its Hist".
+- **Seen without its people:** a huge old mangrove on arched legs in the shallows, leaning far out over the water, and five round nests as
+  large as cottages hung under its boughs at five heights, each shaggy with bark rope, with a lit doorway in its side. Plank bridges go from
+  one to the next, and a stair of root and driftwood climbs from the sand to the lowest.
+- **Who made it, why here:** Root-Folk of Helstrom, sent three lifetimes ago to plant the shore with mangroves and hold it. The rows that they
+  planted stand along the point, all still too thin to bear a house. A round nest of withies sheds the sea wind and hangs clear of the
+  storm water, whose line is on the tree's legs.
+- **The player:** crosses from nest to nest up the leaning tree, out over the water, to the topmost.
 - **What is under it:** nothing but the legs of the tree, with the canoes and fish-pens between them.
-- **He takes:** a home. The elder sells the topmost house, with its bed and its chest: a room of living wood over the sea.
+- **He takes:** a home. The elder sells the topmost nest, with its bed and its chest, over the sea.
 - **Trouble:** outlaws from the next cove strip the bark off the tree's legs by night to tan their sails, and a leg that is barked all round
   dies. Two are dead. The tree has begun to lean further.
-- **Outline:** one leaning crown on spider legs with five globes in it at five heights, hanging clear of the water.
+- **Outline:** one leaning crown on spider legs with five globes hung clear of the water at five heights.
 - **Name:** the map's.
-- **Other candidates:** (a) a hedge of small mangroves woven into one long house: nothing overhead. (b) Houses under the arches of the roots:
-  Oju's seven trees in file have their houses on such roots.
+- **Other candidates:** (a) houses trained from the tree's own living wood, as the reviewer had it: Leaning Willow in Barsaebica and
+  Tailhollow in Tulmek are that. (b) A platform village up the trunk: Ka-Asei's decks. The hung nests keep the five globes and are nobody else's.
 
 ### Four Smokes (`peak-m11-m84`), mend
 
@@ -220,11 +222,12 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **Who made it, why here:** Kothringi watchmen. A chimney on the ridge's skyline is seen from every hamlet, so each hut burned one thing: dry
   wood for the cooking, grey; wet reed, white, for all is well; green bark, brown, for strangers on the road; pitch, black, for help. The
   bins stand by the hearths. A sentry of the Chime-Keepers lives in the stone that he found (another people's stone).
-- **The player:** goes from hut to hut under the hill, each darker than the last, and fights a snake in a cold hearth.
+- **The player:** goes in by a door in the north slope and from hut to hut under the hill, each darker than the last, and fights a snake in a cold hearth.
 - **What is under it:** the four round huts in a row, each coated in its own soot, and a crevice behind the last.
-- **He takes:** the Lost Scout's Boots, soft soles in which a hunter is harder to notice (Fortify Sneak), from the scout's body in the crevice.
+- **He takes:** the lost scout's case of Frenzy poisons (held potions), which turn a band on itself. He was the sentry before this one and had
+  brewed them for the Naga of Salt-Tooth. He lies in the crevice where the snake left him.
 - **Trouble:** a giant snake has nested in the flue of the black hut, so the sentry has no way to call for help.
-- **Outline:** four thin upright chimneys, wide apart, rising in height along a low hill. Black Mouths' four are thick and lean together.
+- **Outline:** four thin upright chimneys, wide apart, rising in height along a low hill.
 - **Name:** ours, plain English for the four smokes of the watch.
 
 ### Arorha (`arorha`), mend
@@ -250,16 +253,16 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 
 | Place | Mass | Act | Prize | Under | Lore line |
 |---|---|---|---|---|---|
-| Nacydes | cliff with a slanting slot | walks up a street inside a seam | gloves for smithing | mine and a clay wall | cave-dwellers; lost-peoples 25-26, chimes |
-| Aunike Crown | leaning mast and its stays | threads between cairns past snakes | arm-ring for one-handed | cairn cavern | lost-peoples 37, cairns |
-| Tydeos | cliff with a folded stair | climbs planks over a drop | bow of frost | store in a rift | lost-peoples 34-35, harpoons |
-| Four Smokes | thin chimneys, wide apart | fights in a cold hearth under a hill | a scout's boots | four sunk huts | kothringi 16-17, huts with chimneys |
+| Nacydes | cliff with a slanting slot | walks up a street inside a seam | Smithing lessons | mine and a clay wall | cave-dwellers; lost-peoples 25-26, chimes |
+| Aunike Crown | leaning mast and its stays | threads between cairns past snakes | moonstone axe | cairn cavern | lost-peoples 37, cairns |
+| Tydeos | cliff with a folded stair | climbs planks over a drop | bow of fear | store in a rift | lost-peoples 34-35, harpoons |
+| Four Smokes | thin chimneys, wide apart | fights in a cold hearth under a hill | poisons that turn a band on itself | four sunk huts | kothringi 16-17, huts with chimneys |
 | Arorha | hollow red hill | dives to a drowned kiln | breathing jar | heap of pots | material-culture 71-72, ceramic |
 | Bala Karag | seven towers rising out to sea | crosses from roof to roof over the sea | boots that walk on water | stacked tombs | Lore:Dunmer, ancestral tombs |
 | Kornakim | sunk domes and a hooked tower | climbs in through a roof | ring for conjuring | house full of sand, sea cave | lost-peoples 134-137, never reoccupied |
 | Field of Many Swords | three hunched steel figures | walks under blades into a war trench | One-Handed lessons | roofed trench | material-culture 30-31, totems |
 | Virtluush | nested walls roofed in silk | goes down a spiders' pit | amulet for illusion | pit, halls, cistern | loading-facts 704, Mephala |
-| Yuva-Goli | leaning tree with five globes | climbs from house to house | a house of his own | tree legs only | material-culture 195-197, pared roots |
+| Yuva-Goli | leaning tree with five globes | crosses hung bridges from nest to nest | a house of his own | tree legs only | loading-facts 255, hung nests |
 
 No place has a marvel. The dead of five of them only fight.
 
