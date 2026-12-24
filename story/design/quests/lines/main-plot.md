@@ -411,7 +411,7 @@ yard.
   (Pickpocket); a player caught at either is a thief to the garrison, which means a fine or a fight. A player with
   no stealth talks Theyne round (Speech 40) or pays him 150 gold, and he hands over the key. In the store, the player
   finds jars of Hist sap stacked by the stair, tagged as Jal-Veesa's, though the fort has no Hist and its
-  people go to Noota-Nara's tree. The journal marks it as strange. The Imperial strongbox in the store is the
+  people go to Noota Nara's tree. The journal marks it as strange. The Imperial strongbox in the store is the
   player's to rob.
 - *The gaoler.* At the foot of the stair, in the guardroom, a gaoler of the Toh-Reel-Ka, Tsleel-Vaku, stands before
   the inner door and speaks first. The cellar is closed to the player, Toh-Wo or not. A player with Speech 50, or
@@ -504,7 +504,7 @@ roofless music-hall of rising rows of columns before a stage, with the crypt bel
 
 **16. The Deepest Hall** (Vorannuhl, a Velothi ruin on the Chixathe Mesa). The third stone lies in a vault that a
 bronze key opens. A band of Sarpa raiders (King of the Murkmire's Argonian raiders, tied in our ecology to the Sarpa) shelters in the outer yard, and one of them, Hesh-Var, carries the key. The player lifts it from him or
-kills him for it; raiders who catch the player at his belt all attack. A hunter at the gate of Noota-Nara, Leaves-Two-Tracks,
+kills him for it; raiders who catch the player at his belt all attack. A hunter at the gate of Noota Nara, Leaves-Two-Tracks,
 knows who has the key, and that the longest of the ruin's fallen towers is hollow and comes out close behind him. The vault's bronze door takes only its key. The
 plague-dead of the old household walk the deep halls, and its lord, a wraith, guards the vault; they attack whoever
 they see. Vorannuhl's deep halls lie behind the yard, half sunk in the slope, with the vault behind one of its
@@ -712,11 +712,11 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 9 | the rootworm to Gideon; Eurydike is about 460 m on foot from Gideon |
 | 10 | boats to Archon and Seafalls; Vicrium is about 520 m by road from Seafalls |
 | 11 | boats to Archon and Arorha, then the boat to Skeith Isle's south-west beach; the Grey Tooth is about 300 m and the Stormwidow about 180 m on foot from the landing |
-| 12 | boats to Archon, Inoja and Noota-Nara; Fort Chalkmoth is about 170 m on foot from Noota-Nara |
+| 12 | boats to Archon, Inoja and Noota Nara; Fort Chalkmoth is about 170 m on foot from Noota Nara |
 | 13 | boats to Lilmoth and Bell Station; the long dive to Teku-Sul, about 890 m from the station (the database's approach is the shorter 770 m dive from Lilmoth's quay), is the plot's own hard journey; boats back to Helstrom for the rank |
 | 14 | boats to Blackrose; the prison is about 280 m on foot |
 | 15 | boats to Kharaxos; Kyrenos is about 950 m on foot by way of Oeneas (510 m over the water to Oeneas, then the track 440 m west); then back to Helstrom and out of its gate on foot into the heart of Murkwood to Orestheia, about 1.2 km south-east of Helstrom in a straight line, past Ixu-Maan to the river junction at Gaxu-Reet and along its broken causeway: the one long walk through lethal country that the plot means |
-| 16 | boats to Noota-Nara; Vorannuhl is about 450 m on foot |
+| 16 | boats to Noota Nara; Vorannuhl is about 450 m on foot |
 | 17 to 19 | to Helstrom with the three stones, then boats to Bell Station and the long dive again |
 
 No stop is added. Every quest's place lies within a short walk or swim of a stop, and every stop needed is joined
@@ -772,7 +772,7 @@ place its rows, and the place is built to them.
 | Blackrose Prison | a gate-captain on the way in from Blackrose, out of sight and bowshot of the walls; ten of the garrison, whom the quest places, at posts that leave an unseen way from the gate to the hall; the chief's hall, its door called Raj-Kaal's Hall; the warden's vault, its door called Warden's Vault, behind an Expert lock round a corner from the chief's chair; and the Collector on a guest's bench in the hall | 14. The Thief's Stone | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
 | Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end  | 15. The Singing Door | The player lays the players to rest or brings the hammer, and she teaches the door's order. | she speaks first; the hammer is a named thing; markers |
 | Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith | 15. The Singing Door | The player strikes the chimes in the order she taught, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
-| Noota-Nara | the hunter Leaves-Two-Tracks by the burned post at the gate | 16. The Deepest Hall | She says who has the key and tells of the hollow tower. | she speaks first; a marker |
+| Noota Nara | the hunter Leaves-Two-Tracks by the burned post at the gate | 16. The Deepest Hall | She says who has the key and tells of the hollow tower. | she speaks first; a marker |
 | Vorannuhl | four Sarpa raiders at a fire in the yard, Hesh-Var with the bronze key at his belt; Mephala's shrine in the yard with an empty hook; the longest of three fallen towers hollow, open on the slope and at the fire; the deep halls behind a door in the slope, with the household's burial book beside the vault's bronze door, eight plague-dead in the halls and their lord in the vault; the third seal-stone in the chest at his feet | 16. The Deepest Hall | The player takes the key and the stone in the hunt's hardest place. | markers; the book, the chest and the stone are named things; the hollow tower has no marker |
 
 

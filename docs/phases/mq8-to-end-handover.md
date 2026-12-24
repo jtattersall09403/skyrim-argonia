@@ -15,7 +15,7 @@ words are the `anchor.need` of its row in the quest's record.
 | The beach below Hollow Tide Camp on Skeith Isle | `outlaw-camp-36-m80` | 11 | 1 |
 | The Grey Tooth and its cave | `peak-39-m79` | 11 | 6 |
 | The Stormwidow | `shipwreck-36-m82` | 11 | 9 |
-| Noota-Nara | `noota-nara` | 12, 16 | 4 |
+| Noota Nara | `noota-nara` | 12, 16 | 4 |
 | Fort Chalkmoth | `fort-chalkmoth` | 12, 19 | 21 |
 | Lilmoth, the quay | `lilmoth` | 13 | 1 |
 | Bell Station | `bell-station` | 13, 17 | 8 |

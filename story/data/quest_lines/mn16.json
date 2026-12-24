@@ -6,8 +6,8 @@
     "variant": "main",
     "prompt": "How do I get to Vorannuhl?",
     "lines": [
-     "Go to Noota-Nara first and ask about the ruin there. The people of that village hunt round it. None of the order has been inside. What I do know is that Velothi built it. They were Dunmer who came down out of Morrowind and brought their old gods with them. The Knahaten Flu killed every one of them.",
-     "You can go most of the way by water. Ride the rootworm to Tsonac and take the raft down to Thorn. Boats go from there by Archon and Inoja to Noota-Nara. You will pay a hundred and thirty gold in all, with the rootworm.",
+     "Go to Noota Nara first and ask about the ruin there. The people of that village hunt round it. None of the order has been inside. What I do know is that Velothi built it. They were Dunmer who came down out of Morrowind and brought their old gods with them. The Knahaten Flu killed every one of them.",
+     "You can go most of the way by water. Ride the rootworm to Tsonac and take the raft down to Thorn. Boats go from there by Archon and Inoja to Noota Nara. You will pay a hundred and thirty gold in all, with the rootworm.",
      "It is cheaper to walk from Tsonac. I can tell you how."
     ],
     "facts": []
@@ -45,11 +45,11 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "How do I walk to Noota-Nara from Tsonac?",
+    "prompt": "How do I walk to Noota Nara from Tsonac?",
     "lines": [
      "You only pay for the rootworm that way, and that's twenty-five gold. Climb from the quay in Tsonac to the market and leave by the Thorn Gate, beside the Low Watch.",
      "Follow the road over the river bridge, then turn south and cross a black swamp. After the swamp there is a ruined Dunmer town on your left, called Kaochalit. It isn't the one you want. The people in it kill visitors, so stay away from them.",
-     "Then climb on to the chalk mesa. Go over the top between the white walls of Fort Chalkmoth and a huge skull with smoke coming out of its eyes. Noota-Nara is on the lake at the bottom of the far side, under a leaning spear that is taller than any tree."
+     "Then climb on to the chalk mesa. Go over the top between the white walls of Fort Chalkmoth and a huge skull with smoke coming out of its eyes. Noota Nara is on the lake at the bottom of the far side, under a leaning spear that is taller than any tree."
     ],
     "facts": []
    }
@@ -139,7 +139,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "They call me Leaves-Two-Tracks. I do the hunting for Noota-Nara. Some Sarpa made a camp in Vorannuhl this season. They have shot at people. I'm telling you in case you were thinking of going there."
+     "They call me Leaves-Two-Tracks. I do the hunting for Noota Nara. Some Sarpa made a camp in Vorannuhl this season. They have shot at people. I'm telling you in case you were thinking of going there."
     ],
     "facts": []
    }

@@ -20,7 +20,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - No stance row for this person: 2.4 composes one before lines are written.
 
 ## Others in the quest (the player may be sent to them)
-- Leaves-Two-Tracks: a hunter of Noota-Nara who sells bronze arrowheads out of Vorannuhl
+- Leaves-Two-Tracks: a hunter of Noota Nara who sells bronze arrowheads out of Vorannuhl
 - Hesh-Var: leader of the four Sarpa raiders in the yard; hostile, never speaks to the player
 - Lord of Vorannuhl: the household's dead lord; hostile, never speaks to the player
 - Never-Writes-Twice: the order's officer

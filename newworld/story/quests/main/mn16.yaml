@@ -47,7 +47,7 @@ start: 10
 recordStatus: reviewed
 foundation: 'Built from main-plot.md §5 quest 16. Kept: the Sarpa band in the outer yard, the bronze key on Hesh-Var, the
   plague-dead in the deep halls, the bronze door that only the key opens, the wraith lord and the third stone; the hunt''s
-  hardest single fight or sneak. Filled: a hunter of Noota-Nara, Leaves-Two-Tracks, tells who has the key and that the longest
+  hardest single fight or sneak. Filled: a hunter of Noota Nara, Leaves-Two-Tracks, tells who has the key and that the longest
   fallen tower is hollow from the slope to the raiders'' fire, which is the quiet way in. If she is dead or never asked, the
   burial book beside the bronze door says where the key used to hang, and that is where the raiders are camped. The key taken
   early moves the quest straight to the vault, and the stone taken ends it. It starts with MN14 and MN15 on MN13''s last stage
@@ -125,7 +125,7 @@ facts:
   claim: The household hung the key at Mephala's shrine in the yard.
   from: t1
 - id: fact.mn16.road
-  claim: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+  claim: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
   from: t4
 - id: fact.mn16.stone-by-lord
   claim: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
@@ -139,7 +139,7 @@ cast:
     invented: true
     race: Argonian
     sex: female
-    role: a hunter of Noota-Nara who sells bronze arrowheads out of Vorannuhl
+    role: a hunter of Noota Nara who sells bronze arrowheads out of Vorannuhl
     personality:
       situation: she lost a season's best trade when raiders camped under her tower
       attitude: friendly to anyone who might shift them; honest about the odds
@@ -283,7 +283,7 @@ placements:
 - ref: marker.mn16.noota-nara
   kind: marker
   enabled: true
-  name: Noota-Nara
+  name: Noota Nara
   base:
     kind: existing_base
     id: Skyrim.esm:000034
@@ -319,7 +319,7 @@ placements:
   name: Leaves-Two-Tracks
   base:
     kind: template_person
-    id: a hunter, a woman with a bow, cast from the people of Noota-Nara once it is drafted
+    id: a hunter, a woman with a bow, cast from the people of Noota Nara once it is drafted
   anchor:
     place: noota-nara
     rule: navmesh
@@ -389,7 +389,7 @@ placements:
   anchor:
     place: velothi-ruin-23-m73
     rule: navmesh
-    need: a raider with a bow standing on top of the shortest fallen tower, watching the way up from Noota-Nara; the open
+    need: a raider with a bow standing on top of the shortest fallen tower, watching the way up from Noota Nara; the open
       mouth of the hollow tower is out of his sight, behind the longest tower's own wall
 - ref: thing.mn16.shrine
   kind: thing
@@ -681,7 +681,7 @@ clues:
   note: the key's own name
 shapeData:
   rumour: Sul-Xeeth, who can feel where the stone lies, and Never-Writes-Twice, who sends the player for it
-  route: the boats by Archon and Inoja, or the rootworm to Tsonac and south over the chalk mesa, to Noota-Nara; then east
+  route: the boats by Archon and Inoja, or the rootworm to Tsonac and south over the chalk mesa, to Noota Nara; then east
     round the foot of the mesa
   gate: the four Sarpa in the yard and the key at their leader's belt; then the bronze door at the bottom of the deep halls
   prize: the third seal-stone, and the household's hoard
@@ -692,14 +692,14 @@ shapeData:
   pointOfNoReturn: none; the halls lead out the way the player came in
   nonLethalFailure: a player who is seen in the yard can run back down the slope; one who has no key learns from the burial
     book where it went
-  return: up through the halls and back to Noota-Nara, with the key's owners dead or none the wiser
+  return: up through the halls and back to Noota Nara, with the key's owners dead or none the wiser
 stages:
 - id: 10
   place: noota-nara
   objectives:
   - id: ask
     text: text.objective.mn16.ask
-    objectiveText: Ask in Noota-Nara about Vorannuhl.
+    objectiveText: Ask in Noota Nara about Vorannuhl.
     target: marker.mn16.noota-nara, npc.mn.noota-nara-hunter, npc.mn.never-writes-twice
     completeWhen:
       questStage:
@@ -769,19 +769,19 @@ stages:
           Fort Chalkmoth, then down to the lake
   journal: text.journal.mn16.10
   journalText: One of the seal-stones is in the deepest hall of Vorannuhl, a Velothi ruin on the south slope of the mesa,
-    east of Noota-Nara. I don't know what I would be walking into. Noota-Nara is the nearest village to it, so I should ask
+    east of Noota Nara. I don't know what I would be walking into. Noota Nara is the nearest village to it, so I should ask
     there before I go in. Never-Writes-Twice may be able to tell me how to get there.
   information:
     going: 'One of the three seal-stones that open the Kings'' Gate is in the deepest hall of Vorannuhl. The hunt''s aim:
       find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet
       under the sea, before the Unbound do.'
-    next: Go to Noota-Nara and ask about Vorannuhl; Never-Writes-Twice can say how to get there.
+    next: Go to Noota Nara and ask about Vorannuhl; Never-Writes-Twice can say how to get there.
     ways: none yet
     carriers:
     - know: the stone and the ruin
       by:
       - journal
-    - know: ask in Noota-Nara
+    - know: ask in Noota Nara
       by:
       - journal
       - objective
@@ -795,7 +795,7 @@ stages:
   objectives:
   - id: ask
     text: text.objective.mn16.ask
-    objectiveText: Ask in Noota-Nara about Vorannuhl.
+    objectiveText: Ask in Noota Nara about Vorannuhl.
     target: marker.mn16.noota-nara, npc.mn.noota-nara-hunter
     completeWhen:
       questStage:
@@ -830,14 +830,14 @@ stages:
         npcAlive: npc.mn.never-writes-twice
   told: 10
   journal: text.journal.mn16.12
-  journalText: Never-Writes-Twice told me to go to Noota-Nara first and ask there about Vorannuhl. I can go by water, on the
+  journalText: Never-Writes-Twice told me to go to Noota Nara first and ask there about Vorannuhl. I can go by water, on the
     rootworm to Tsonac, the raft down to Thorn and then the boats by Archon and Inoja, for 130 gold in all. It is cheaper
     to take the rootworm to Tsonac for 25 gold and walk south from there over the chalk mesa. She can tell me the way on foot.
   information:
     going: 'One of the three seal-stones that open the Kings'' Gate is in the deepest hall of Vorannuhl. The hunt''s aim:
       find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet
       under the sea, before the Unbound do.'
-    next: Go to Noota-Nara, by the boats or by the rootworm and on foot, and ask about Vorannuhl.
+    next: Go to Noota Nara, by the boats or by the rootworm and on foot, and ask about Vorannuhl.
     ways: the boats, or the rootworm to Tsonac and a walk south over the mesa
     carriers:
     - know: the two ways
@@ -845,7 +845,7 @@ stages:
       - journal
       - line:topic.mn16-way
       - ask:topic.mn16-on-foot
-    - know: ask in Noota-Nara
+    - know: ask in Noota Nara
       by:
       - journal
       - objective
@@ -903,8 +903,8 @@ stages:
       use: sneak-past
       target: npc.mn16.sarpa-2
   journal: text.journal.mn16.15
-  journalText: The hunter at the gate of Noota-Nara is dead, so I can't ask her about Vorannuhl. The seal-stone is in its
-    deepest hall. The ruin is on the south slope of the mesa, east of Noota-Nara, so I should go round the foot of the mesa.
+  journalText: The hunter at the gate of Noota Nara is dead, so I can't ask her about Vorannuhl. The seal-stone is in its
+    deepest hall. The ruin is on the south slope of the mesa, east of Noota Nara, so I should go round the foot of the mesa.
   information:
     going: 'The hunter who knew the ruin is dead. One of the three seal-stones that open the Kings'' Gate is in the deepest
       hall of Vorannuhl. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the
@@ -1075,7 +1075,7 @@ stages:
         note: round the south foot of the mesa with the white fort and then a huge white skull with smoke coming out of it up on the left, until the ground
           climbs
   journal: text.journal.mn16.20
-  journalText: Leaves-Two-Tracks, a hunter of Noota-Nara, knows Vorannuhl. The deepest hall is shut by a bronze door that
+  journalText: Leaves-Two-Tracks, a hunter of Noota Nara, knows Vorannuhl. The deepest hall is shut by a bronze door that
     has never been picked. Hesh-Var has the key at his belt. He leads four Sarpa raiders who are camped in the yard and shoot
     at anyone they see. She told me that the longest of the fallen towers is hollow. I leave the village by its gate and go
     east round the foot of the mesa, with the white fort and then a huge white skull with smoke coming out of it up on my left. Where the ground starts to
@@ -1084,7 +1084,7 @@ stages:
     going: 'The stone is behind a bronze door in Vorannuhl, and the key is on Hesh-Var, who leads the four Sarpa raiders in
       the yard. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where
       all the trees'' roots meet under the sea, before the Unbound do.'
-    next: Go east from Noota-Nara to Vorannuhl and get the bronze key from Hesh-Var.
+    next: Go east from Noota Nara to Vorannuhl and get the bronze key from Hesh-Var.
     ways: fight the raiders, shoot them from the slope, or go in through the hollow tower and lift the key from Hesh-Var's
       belt
     carriers:
@@ -1229,9 +1229,9 @@ endings:
 terms:
 - term: Vorannuhl
   meets: MN13
-  told: 'topic.mn13-report: a Velothi ruin on the south slope of the mesa, east of Noota-Nara'
+  told: 'topic.mn13-report: a Velothi ruin on the south slope of the mesa, east of Noota Nara'
   ask: topic.mn16-dead
-- term: Noota-Nara
+- term: Noota Nara
   meets: 10 journal
   told: 'topic.mn13-report; topic.mn16-way: the village on the lake below the mesa'
   ask: topic.mn16-way
@@ -1264,11 +1264,11 @@ topics:
   essential: false
   intent: 'Never-Writes-Twice, asked for the way. Tells: Vorannuhl was built by Velothi, Dunmer who came down out of Morrowind
     and brought their old gods, and the Knahaten Flu killed every one of them. None of the order has been inside it. Go to
-    Noota-Nara first, because the people there hunt round it. The boats go from Thorn by Archon and Inoja, a hundred and thirty
+    Noota Nara first, because the people there hunt round it. The boats go from Thorn by Archon and Inoja, a hundred and thirty
     gold in all with the rootworm to Tsonac. It is cheaper to walk from Tsonac, and she can say how. Does: sets stage 12.'
   new: true
 - id: topic.mn16-on-foot
-  label: How do I walk to Noota-Nara from Tsonac?
+  label: How do I walk to Noota Nara from Tsonac?
   person: npc.mn.never-writes-twice
   stages:
   - 12
@@ -1280,7 +1280,7 @@ topics:
     up from the quay to the market and out by the Thorn Gate, beside the Low Watch, along the road, south once over the river
     bridge, across a black swamp and up on to the chalk mesa. There is a ruined Dunmer town on the left after the swamp, Kaochalit.
     It isn''t the one they want, and the people in it kill visitors. Go over the top between the smoking skull and the white walls
-    of Fort Chalkmoth. Noota-Nara is on the lake at the bottom of the far side, inside a fence of burned spears. Does: nothing.'
+    of Fort Chalkmoth. Noota Nara is on the lake at the bottom of the far side, inside a fence of burned spears. Does: nothing.'
   new: true
 - id: topic.mn16-hunter-meets
   label: (greeting)
@@ -1291,7 +1291,7 @@ topics:
   - 12
   - 17
   essential: false
-  intent: 'Leaves-Two-Tracks, by the burned post at the gate of Noota-Nara, to a stranger. She leads: she says who she is,
+  intent: 'Leaves-Two-Tracks, by the burned post at the gate of Noota Nara, to a stranger. She leads: she says who she is,
     a hunter here; the player has the look of someone going up to the old ruin, and she asks what they want there (its answer
     is topic.mn16-hunter-tells). Does: nothing.'
   new: true
@@ -1350,7 +1350,7 @@ topics:
   stages:
   - 30
   essential: false
-  intent: 'Leaves-Two-Tracks, by the burned post at the gate of Noota-Nara, to a stranger who never asked her about the ruin.
+  intent: 'Leaves-Two-Tracks, by the burned post at the gate of Noota Nara, to a stranger who never asked her about the ruin.
     Tells: she says who she is, and that the Sarpa in the old ruin shoot at people, if the player was thinking of going up
     there. Does: nothing.'
   when:
@@ -1366,7 +1366,7 @@ topics:
   - 90
   - 95
   essential: false
-  intent: 'Leaves-Two-Tracks, by the burned post at the gate of Noota-Nara, to a stranger who never asked her about the ruin.
+  intent: 'Leaves-Two-Tracks, by the burned post at the gate of Noota Nara, to a stranger who never asked her about the ruin.
     Tells: she says who she is, and that the Sarpa in the old ruin shoot at people, if the player was thinking of going up
     there. Does: nothing.'
   when:
@@ -1565,7 +1565,7 @@ review:
     ids:
     - stages.15
     finding: The bearing to Vorannuhl disagreed with itself.
-    answer: 'Cured: on the south slope of the mesa, east of Noota-Nara, everywhere; MN13 asked to say the same.'
+    answer: 'Cured: on the south slope of the mesa, east of Noota Nara, everywhere; MN13 asked to say the same.'
   - id: H7
     severity: high
     ids:
@@ -1608,7 +1608,7 @@ review:
     severity: lore
     ids:
     - cast.npc.mn.noota-nara-hunter
-    finding: A hunter of Noota-Nara who takes bronze arrowheads out of the high tower.
+    finding: A hunter of Noota Nara who takes bronze arrowheads out of the high tower.
     answer: 'sourced: place records noota-nara (people) and velothi-ruin-23-m73 (hooks: the hunters pay for the arrowheads);
       her selling them to the smiths follows from the smiths'' trade (noota-nara, economy)'
 hooks:

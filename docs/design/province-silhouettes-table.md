@@ -93,7 +93,7 @@ designs; never edited by hand. The measure and the pass marks are in [province-s
 | Sedge-Kal Camp | cut sedge | block | a flat green top with square holes cut in it | uncut beds at the edge of a swamp | Shalaia, 0.68 |
 | Ranvos Landing | dead silt strider | frame | a humped shell on six thin legs | standing in the river shallows | The Silt Bride, 0.53 |
 | Gaxu-Reet | dead village | vessel | three giant egg-cups, one of them tipped | a river junction | Fort Chalkmoth, 0.42 |
-| Noota-Nara | dragon village | line | one leaning spear | a straight glass trench up from a lake | The Long Blind, 0.54 |
+| Noota Nara | dragon village | line | one leaning spear | a straight glass trench up from a lake | The Long Blind, 0.54 |
 | Teku-Sul Spire | drowned xanmeer | spike | a broken lip of black stone, awash at every wave, with a green window below it | on the sea floor beside Echo Deep, narrow at the foot | The Silt Bride, 0.66 |
 | The Drowned Tree | drowned xanmeer | canopy | a crown of red coral | the sea floor at the end of a paved road | Cutbank Camp, 0.69 |
 | The Held Breath | drowned xanmeer | bulb | four stone claws round the top of an amber globe | a rise in the sea floor, reaching just to the surface | Marshgate Watch, 0.65 |

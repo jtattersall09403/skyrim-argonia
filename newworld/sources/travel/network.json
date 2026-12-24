@@ -382,7 +382,7 @@
    "mode": "boat",
    "operator": "raft-master",
    "rank": "spoke",
-   "why": "Noota-Nara sits on the river above Inoja. Its villagers trade their pots and fish down the river (map; Noota-Nara record, economy)."
+   "why": "Noota Nara sits on the river above Inoja. Its villagers trade their pots and fish down the river (map; Noota Nara record, economy)."
   },
   {
    "place": "tsonac",
@@ -695,7 +695,7 @@
    "a": "inoja",
    "b": "noota-nara",
    "mode": "boat",
-   "why": "Up the river to Noota-Nara's landing."
+   "why": "Up the river to Noota Nara's landing."
   },
   {
    "a": "kharaxos",

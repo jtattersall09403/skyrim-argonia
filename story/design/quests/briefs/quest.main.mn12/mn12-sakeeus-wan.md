@@ -43,7 +43,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (door.mn12.trapdoor)
   - One-Handed: fight (the three Sarpa raiders)
   - Pickpocket: pickpocket (npc.mn.chalkmoth-quartermaster)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota-Nara.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota Nara.
 - Sakeeus-Wan's knowledge at stage 10:
   - `fact.mn12.price`: knows
   - `fact.mn12.stair-in-store`: knows
@@ -79,7 +79,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (door.mn12.trapdoor)
   - One-Handed: fight (the three Sarpa raiders)
   - Pickpocket: pickpocket (npc.mn.chalkmoth-quartermaster)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota-Nara.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota Nara.
 - Sakeeus-Wan's knowledge at stage 10:
   - `fact.mn12.price`: knows
   - `fact.mn12.stair-in-store`: knows
@@ -134,7 +134,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
 
 ### Who are the Sarpa? (`topic.mn12-sarpa`; stages [15]; not essential)
 - Intent: Sakeeus-Wan. Tells: Argonians of the western mesa who live by robbing the road. These three sit beside a cart that they have already emptied, on the approach west of the walls. One of them has a bow. Does: nothing.
@@ -165,7 +165,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
 
 ### The three raiders on the western approach are dead. (`topic.mn12-captain-paid`; stages [15]; essential: no refusal band)
 - Intent: Sakeeus-Wan, told that the raiders are dead. Tells: he saw it from the wall, and it was well done. He gives the keep's key and a hundred gold. If the player means to poke about, the stair to the old prison, the cellar, goes down from the quartermaster's store, and the order has its own gaoler at the bottom. The captain's leave stops at the store door: anyone caught breaking in there is a thief. Theyne Indarys has that key, and he likes gold. Checks: all three raiders dead. Does: sets stage 20, whose start gives the key and the gold.
@@ -196,7 +196,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
 
 ### (greeting) (`topic.mn12-captain-after`; stages [20, 25, 30]; not essential)
 - Intent: Sakeeus-Wan, to a player he has dealt with. Tells: the carts are rolling again. Does: nothing.
@@ -235,7 +235,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
 
 ### (greeting) (`topic.mn12-captain-end`; stages [90]; not essential)
@@ -266,10 +266,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
   - `fact.mn12.stair-in-store`: The stair down to the cellar starts in the quartermaster's store, behind an Adept lock; the quartermaster carries its key.
-  - `fact.mn12.jal-veesa-sap`: Jars of Hist sap tagged as Jal-Veesa's are stacked by the cellar stair, though the fort has no Hist and its people go to Noota-Nara's tree.
+  - `fact.mn12.jal-veesa-sap`: Jars of Hist sap tagged as Jal-Veesa's are stacked by the cellar stair, though the fort has no Hist and its people go to Noota Nara's tree.
 
 ### What is Fort Chalkmoth? (`topic.mn-fort-chalkmoth`; stages [15, 20, 25, 30]; not essential)
 - Intent: Sakeeus-Wan answering the shared topic in his own words. Tells: the Legion built it and left it, and the Archwardens have manned it since. They guard the chalk carts and watch the Sarpa. The prison under the keep belongs to the order, and he does not go down there. Does: nothing.
@@ -308,7 +308,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
 
 ### Who are you? (`topic.mn12-captain-who`; stages [15, 20, 25, 30]; not essential)
 - Intent: Sakeeus-Wan. Tells: he is wall captain here, as his father was. He trains archers up on the wall and will train the player too, for a fee. Does: nothing.
@@ -347,7 +347,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
 
 
 ## Surroundings

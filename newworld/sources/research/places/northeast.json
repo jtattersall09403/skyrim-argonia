@@ -4120,7 +4120,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Vorannuhl is a Velothi town of the east, half sunk into the mesa's south slope. Its fallen towers stand above; its deep halls run far into the mesa. The hunters of Noota-Nara call it by this name.",
+     "text": "Vorannuhl is a Velothi town of the east, half sunk into the mesa's south slope. Its fallen towers stand above; its deep halls run far into the mesa. The hunters of Noota Nara call it by this name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4280,7 +4280,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Velothi followed Mephala. The hunters of Noota-Nara believe that the Hist-guarded land beyond is worse than the ruin itself.",
+     "text": "The Velothi followed Mephala. The hunters of Noota Nara believe that the Hist-guarded land beyond is worse than the ruin itself.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4350,7 +4350,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The Sarpa raider with the bronze key; the bronze arrowheads still racked in the high tower's armoury, for which the hunters of Noota-Nara pay; and the seal-stone in the deepest hall.",
+     "text": "The Sarpa raider with the bronze key; the bronze arrowheads still racked in the high tower's armoury, for which the hunters of Noota Nara pay; and the seal-stone in the deepest hall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5032,7 +5032,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Raiding on the salt road. They trade their fire salts to no other tribe, and took three loads of them from Noota-Nara's carriers so that the forge would go out.",
+     "text": "Raiding on the salt road. They trade their fire salts to no other tribe, and took three loads of them from Noota Nara's carriers so that the forge would go out.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5110,7 +5110,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Noota-Nara's fire is dying for want of the salts that are here. The chief's two sons died at Vorannuhl, and he wants their wings.",
+     "text": "Noota Nara's fire is dying for want of the salts that are here. The chief's two sons died at Vorannuhl, and he wants their wings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5183,7 +5183,7 @@
    "siting": "hilltop",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Fort Chalkmoth is a stone fort on the mesa top above Noota-Nara. A small garrison of the Archwardens mans it and guards the chalk pit and the road across the mesa.",
+   "summary": "Fort Chalkmoth is a stone fort on the mesa top above Noota Nara. A small garrison of the Archwardens mans it and guards the chalk pit and the road across the mesa.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5211,7 +5211,7 @@
       },
       {
        "kind": "map",
-       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota Nara",
        "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
@@ -5237,7 +5237,7 @@
       },
       {
        "kind": "map",
-       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota Nara",
        "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
@@ -5263,7 +5263,7 @@
       },
       {
        "kind": "map",
-       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota Nara",
        "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
@@ -5289,7 +5289,7 @@
       },
       {
        "kind": "map",
-       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota Nara",
        "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
@@ -5315,7 +5315,7 @@
       },
       {
        "kind": "map",
-       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota Nara",
        "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
@@ -5332,7 +5332,7 @@
     },
     {
      "aspect": "faith",
-     "text": "No Hist; the garrison goes to Noota-Nara's tree for hatching and burial.",
+     "text": "No Hist; the garrison goes to Noota Nara's tree for hatching and burial.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5341,7 +5341,7 @@
       },
       {
        "kind": "map",
-       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota Nara",
        "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
@@ -5367,7 +5367,7 @@
       },
       {
        "kind": "map",
-       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota Nara",
        "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
@@ -5393,7 +5393,7 @@
       },
       {
        "kind": "map",
-       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota Nara",
        "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
@@ -5450,7 +5450,7 @@
   },
   {
    "id": "noota-nara",
-   "name": "Noota-Nara",
+   "name": "Noota Nara",
    "status": "inhabited",
    "held_by": "its elders and tree-minder",
    "population": 8,
@@ -5458,7 +5458,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D4",
    "importance": 4,
-   "summary": "A dragon burned Noota-Nara once. It made one pass up from the lake with its mouth open, and at the end of the pass a village killed it with spears that it had heated in the fire itself. The line that it drew is a trench of black glass as wide as a street, and the village has been built along it ever since. The fire at the top never went out. The smiths have fed it for more than six hundred years, and it has been getting smaller.",
+   "summary": "A dragon burned Noota Nara once. It made one pass up from the lake with its mouth open, and at the end of the pass a village killed it with spears that it had heated in the fire itself. The line that it drew is a trench of black glass as wide as a street, and the village has been built along it ever since. The fire at the top never went out. The smiths have fed it for more than six hundred years, and it has been getting smaller.",
    "lore_page": "Lore:Noota Nara",
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5477,7 +5477,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The last breath of the dragon that Noota-Nara killed is still burning in the smithy, and it is now the size of a candle flame. Large, a long trench of black glass running up from the lake, houses built along both edges, and a spear as tall as a mast at the top.",
+     "text": "The last breath of the dragon that Noota Nara killed is still burning in the smithy, and it is now the size of a candle flame. Large, a long trench of black glass running up from the lake, houses built along both edges, and a spear as tall as a mast at the top.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6550,13 +6550,13 @@
    "id": "mine-20-m70",
    "name": "Skull Kiln",
    "status": "inhabited",
-   "held_by": "Noota-Nara's lime-burners",
+   "held_by": "Noota Nara's lime-burners",
    "population": 4,
    "footprint_radius_m": 35,
    "siting": "hilltop",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "A sea-beast is coming out of the cliff north of Noota-Nara, and it has a fire in its head. The lime-burners found the skull full of chalk, dug it hollow and saw that it drew better than any chimney. Since then they have followed the rest of the skeleton into the hill, one bone at a time, and they have not come to the tail.",
+   "summary": "A sea-beast is coming out of the cliff north of Noota Nara, and it has a fire in its head. The lime-burners found the skull full of chalk, dug it hollow and saw that it drew better than any chimney. Since then they have followed the rest of the skeleton into the hill, one bone at a time, and they have not come to the tail.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6571,7 +6571,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The lime-burners of Noota-Nara have their fire in the skull of a chalk beast, and at night both its eyes are lit. Medium, a white pit on the lake shore with a sea-beast's skull as big as a hall half out of the face, and smoke coming from its eyes.",
+     "text": "The lime-burners of Noota Nara have their fire in the skull of a chalk beast, and at night both its eyes are lit. Medium, a white pit on the lake shore with a sea-beast's skull as big as a hall half out of the face, and smoke coming from its eyes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6601,7 +6601,7 @@
     },
     {
      "aspect": "history",
-     "text": "Noota-Nara was burning lime in the skull before the Legion came. The Legion took over the kiln when it built Fort Chalkmoth, and used the first gallery as a store.",
+     "text": "Noota Nara was burning lime in the skull before the Legion came. The Legion took over the kiln when it built Fort Chalkmoth, and used the first gallery as a store.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6679,7 +6679,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Lime for pots, fields and white walls, sold in Noota-Nara and at the fort.",
+     "text": "Lime for pots, fields and white walls, sold in Noota Nara and at the fort.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6705,7 +6705,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The crew listen to Noota-Nara's Hist. They have asked it what she was. The answer smelled of salt.",
+     "text": "The crew listen to Noota Nara's Hist. They have asked it what she was. The answer smelled of salt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

@@ -6,7 +6,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Argonian, female; Outfit: unknown
 
 ## What the player cannot see
-- Role: a hunter of Noota-Nara who sells bronze arrowheads out of Vorannuhl (npc)
+- Role: a hunter of Noota Nara who sells bronze arrowheads out of Vorannuhl (npc)
 - Factions: none
 - Wants: the Sarpa gone, so that she can go back to the high tower for arrowheads
 - Fears: the halls under the ruin
@@ -41,7 +41,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### (greeting) (`topic.mn16-hunter-meets`; stages [10, 12, 17]; not essential)
-- Intent: Leaves-Two-Tracks, by the burned post at the gate of Noota-Nara, to a stranger. She leads: she says who she is, a hunter here; the player has the look of someone going up to the old ruin, and she asks what they want there (its answer is topic.mn16-hunter-tells). Does: nothing.
+- Intent: Leaves-Two-Tracks, by the burned post at the gate of Noota Nara, to a stranger. She leads: she says who she is, a hunter here; the player has the look of someone going up to the old ruin, and she asks what they want there (its answer is topic.mn16-hunter-tells). Does: nothing.
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Sneak: sneak-past (npc.mn16.sarpa-1)
@@ -128,7 +128,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 ### How do I get to Vorannuhl from here? (`topic.mn16-hunter-way`; stages [20]; not essential)
 - Intent: Leaves-Two-Tracks, asked the way. Tells: go out by this gate and east round the foot of the mesa, with the white fort and then a huge white skull with smoke coming out of it up on the left. Where the ground starts to climb there is one tower standing and three lying down. If they come to a red pit with houses in it, that is Joxhi, and they have gone too far. Does: nothing.
 - May state:
-  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Sneak: sneak-past (npc.mn16.sarpa-1)
   - Pickpocket: lift-a-key (npc.mn16.hesh-var)
@@ -136,7 +136,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Archery: kill-from-range (npc.mn16.hesh-var)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
 - The way, as a walker meets it (the journal of stage 20 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
-  - The usual way: go across country south-east from Noota-Nara: Fort Chalkmoth (fort) about 170 m off, on the north-east side of the way; not drafted yet: if named, promise it; then Skull Kiln (quarry) about 216 m off, on the north-east side of the way; not drafted yet: if named, promise it; then across a pond about 22 m wide; then the ground rises about 20 m; then the ground falls about 16 m; then Vorannuhl (velothi-ruin) about 97 m off, on the north-east side of the way; not drafted yet: if named, promise it; then the ground falls about 15 m; then across a green marsh about 40 m wide, to Joxhi (village, on the water) (686 m).
+  - The usual way: go across country south-east from Noota Nara: Fort Chalkmoth (fort) about 170 m off, on the north-east side of the way; not drafted yet: if named, promise it; then Skull Kiln (quarry) about 216 m off, on the north-east side of the way; not drafted yet: if named, promise it; then across a pond about 22 m wide; then the ground rises about 20 m; then the ground falls about 16 m; then Vorannuhl (velothi-ruin) about 97 m off, on the north-east side of the way; not drafted yet: if named, promise it; then the ground falls about 15 m; then across a green marsh about 40 m wide, to Joxhi (village, on the water) (686 m).
   - From Joxhi, what its people tell: go across country north-west from Joxhi, to Vorannuhl (velothi-ruin) (263 m).
 - Leaves-Two-Tracks's knowledge at stage 20:
   - `fact.mn16.key-on-raider`: knows
@@ -216,7 +216,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
 
 ### (greeting) (`topic.mn16-hunter-meets-late`; stages [30]; not essential)
-- Intent: Leaves-Two-Tracks, by the burned post at the gate of Noota-Nara, to a stranger who never asked her about the ruin. Tells: she says who she is, and that the Sarpa in the old ruin shoot at people, if the player was thinking of going up there. Does: nothing.
+- Intent: Leaves-Two-Tracks, by the burned post at the gate of Noota Nara, to a stranger who never asked her about the ruin. Tells: she says who she is, and that the Sarpa in the old ruin shoot at people, if the player was thinking of going up there. Does: nothing.
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Two-Handed: fight (npc.mn16.wraith-lord)
@@ -258,10 +258,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
   - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
-  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
 ### (greeting) (`topic.mn16-hunter-meets-end`; stages [90, 95]; not essential)
-- Intent: Leaves-Two-Tracks, by the burned post at the gate of Noota-Nara, to a stranger who never asked her about the ruin. Tells: she says who she is, and that the Sarpa in the old ruin shoot at people, if the player was thinking of going up there. Does: nothing.
+- Intent: Leaves-Two-Tracks, by the burned post at the gate of Noota Nara, to a stranger who never asked her about the ruin. Tells: she says who she is, and that the Sarpa in the old ruin shoot at people, if the player was thinking of going up there. Does: nothing.
 - May state:
 - Leaves-Two-Tracks's knowledge at stage 90:
   - `fact.mn16.key-on-raider`: knows
@@ -300,7 +300,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
   - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
-  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
 ### (greeting) (`topic.mn16-hunter-below`; stages [30]; not essential)
 - Intent: Leaves-Two-Tracks, told that the player has the key. Tells: then the player is a better thief, or a better fighter, than she is; she still wouldn't go down there. Does: nothing.
@@ -345,7 +345,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
   - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
-  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
 ### (greeting) (`topic.mn16-hunter-end`; stages [90, 95]; not essential)
 - Intent: Leaves-Two-Tracks, to a player she once told about Vorannuhl. Tells: she asks whether they went down there in the end. Does: nothing.
@@ -387,7 +387,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
   - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
-  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
 ### (greeting) (`topic.mn16-hunter-clear`; stages [90, 95]; not essential)
 - Intent: Leaves-Two-Tracks, to a player she once told about Vorannuhl, with Hesh-Var dead. Tells: she has been back up the high tower for arrowheads, and says so with great satisfaction. Does: nothing.
@@ -429,7 +429,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
   - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
-  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
 ### What do you do here? (`topic.mn16-hunter-who`; stages [20, 30]; not essential)
 - Intent: Leaves-Two-Tracks. Tells: she hunts for the village, and until this season she did better out of Vorannuhl than out of the marsh. The old armoury is at the top of the tower that is still standing, and the smiths pay her for the bronze arrowheads that are racked there. Does: nothing.
@@ -516,7 +516,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
   - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
-  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
 ### Who are the Sarpa? (`topic.mn16-sarpa`; stages [20, 30]; not essential)
 - Intent: Leaves-Two-Tracks. Tells: the Sarpa live out on the west edge of the mesa, and they kill strangers who climb up to them. These four have left their own people and rob whoever comes by. They went down into the halls on their first night and came up again a good deal faster. Does: nothing.

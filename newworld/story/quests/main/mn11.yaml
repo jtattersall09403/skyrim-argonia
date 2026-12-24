@@ -1321,7 +1321,7 @@ topics:
     which stood on dry land in the old kings'' day. One of them is cut deeper than the rest, with its top cut off short. The
     player should go to Bell Station, the divers'' station east of Lilmoth, because the divers there will know which spire
     is marked. She pays a hundred gold. Then, as if it hardly matters, she says that she supposes the scouts talked about
-    Fort Chalkmoth, up on the mesa above Noota-Nara, two boats beyond Archon. The Unbound like to say that something moans
+    Fort Chalkmoth, up on the mesa above Noota Nara, two boats beyond Archon. The Unbound like to say that something moans
     in the cellar. It''s the wind. Fort Chalkmoth is an Archwarden fort like any other. Checks: the player has the stone.
     Does: sets stage 90, whose start takes the stone and gives the gold.'
   when:
@@ -1340,7 +1340,7 @@ topics:
   - 90
   essential: false
   intent: 'Never-Writes-Twice, first speaker of this shared topic. Tells: an old Legion fort on the Chixathe Mesa, just north-west
-    of Noota-Nara, with chalk-white walls. Boats go from Archon to Inoja and from Inoja to Noota-Nara. A walker can take the
+    of Noota Nara, with chalk-white walls. Boats go from Archon to Inoja and from Inoja to Noota Nara. A walker can take the
     rootworm to Tsonac and go south over the marsh instead. The Archwardens, the soldiers who man the marsh''s old forts and
     roads for its rulers, have a garrison there and take a toll on the chalk carts. She served there. There is nothing in
     the cellar but the cold. Does: nothing.'

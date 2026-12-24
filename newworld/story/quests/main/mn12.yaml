@@ -96,7 +96,7 @@ truth:
   where: the quartermaster's store
   what: Jars of Hist sap came up the mesa road tagged as Jal-Veesa's until Jal-Veesa's tree fell sick, and are stacked by
     the stair down to the cellar. The quartermaster stores them and asks nothing; the fort has no Hist and its people go to
-    Noota-Nara's tree.
+    Noota Nara's tree.
 - id: t3
   when: this month
   who:
@@ -145,7 +145,7 @@ facts:
   from: t2
 - id: fact.mn12.jal-veesa-sap
   claim: Jars of Hist sap tagged as Jal-Veesa's are stacked by the cellar stair, though the fort has no Hist and its people
-    go to Noota-Nara's tree.
+    go to Noota Nara's tree.
   from: t2
 - id: fact.mn12.closed
   claim: The gaoler, of the Toh-Reel-Ka, turns away everyone from the inner door, Toh-Wo or not, and carries no key; Never-Writes-Twice
@@ -161,8 +161,8 @@ facts:
   claim: Moaning comes from behind the locked inner door, and no key in the fort opens it.
   from: t1
 - id: fact.mn12.fort-road
-  claim: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja
-    to Noota-Nara.
+  claim: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja
+    to Noota Nara.
   from: t3
 cast:
 - id: npc.mn.never-writes-twice
@@ -256,7 +256,7 @@ things:
 placements:
 - ref: marker.mn12.noota-nara
   kind: marker
-  placeName: Noota-Nara
+  placeName: Noota Nara
   anchor:
     place: noota-nara
     rule: surface
@@ -286,7 +286,7 @@ placements:
   anchor:
     place: fort-chalkmoth
     rule: navmesh
-    need: Sakeeus-Wan, the wall captain, in the gate passage, in plain sight of whoever comes up the road from Noota-Nara;
+    need: Sakeeus-Wan, the wall captain, in the gate passage, in plain sight of whoever comes up the road from Noota Nara;
       he is not of the watch, whom the quest turns on an intruder
   killChoice: true
   waits:
@@ -623,7 +623,7 @@ clues:
   kind: concept
 shapeData:
   rumour: Never-Writes-Twice, who asks if the scouts talked of the cellar, and the wounded scout, who did
-  route: the rootworm to Tsonac, the raft to Thorn and boats by Archon and Inoja to Noota-Nara, then up on to the mesa
+  route: the rootworm to Tsonac, the raft to Thorn and boats by Archon and Inoja to Noota Nara, then up on to the mesa
   gate: the wall captain, who shuts the keep until three raiders are dead, or the trapdoor in the yard; then the locked store,
     and the gaoler
   prize: the sight of the jars, the gaoler's slip and the moaning behind the door
@@ -639,7 +639,7 @@ stages:
   place: fort-chalkmoth
   journal: text.journal.mn12.10
   journalText: I want to know what is in the cellar of Fort Chalkmoth. The Unbound say that something moans down there, and
-    Never-Writes-Twice says that it's the wind. The fort belongs to the Archwardens. It stands on the mesa above Noota-Nara,
+    Never-Writes-Twice says that it's the wind. The fort belongs to the Archwardens. It stands on the mesa above Noota Nara,
     two boats beyond Archon by way of Inoja. This is my own errand. The order wants me at Bell Station. Either can come first.
   onEnter:
   - grantMapMarker: marker.mn12.fort
@@ -673,7 +673,7 @@ stages:
       not:
         npcAlive: npc.mn.chalkmoth-captain
     until: 20
-  directions: 'From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota-Nara.'
+  directions: 'From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota Nara.'
   learns:
   - fact.mn12.fort-road
   approaches:
@@ -708,7 +708,7 @@ stages:
       The order''s hunt, at Bell Station, is open beside this and either may come first. The hunt''s aim: find the Eye of
       Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea,
       before the Unbound do.'
-    next: Go to Fort Chalkmoth, on the mesa above Noota-Nara, and get into its keep.
+    next: Go to Fort Chalkmoth, on the mesa above Noota Nara, and get into its keep.
     ways: Ask the wall captain at the gate for leave (the marked way), or look for a way in unseen; the trapdoor in the yard
       behind the barracks is there to be found, unmarked and not locked.
     carriers:
@@ -1378,7 +1378,7 @@ topics:
   - 30
   essential: false
   intent: 'Theyne Indarys. Tells: they came up the mesa road every season until this one, tagged as Jal-Veesa''s. They go
-    down that stair full and come back empty. The fort has no Hist; its people go to the tree at Noota-Nara. He never asked,
+    down that stair full and come back empty. The fort has no Hist; its people go to the tree at Noota Nara. He never asked,
     and he advises the player not to ask either. Does: nothing.'
   uses:
   - fact.mn12.jal-veesa-sap
@@ -1509,7 +1509,7 @@ review:
     severity: lore
     ids:
     - truth.t2
-    finding: No Hist at the fort; its people go to Noota-Nara's tree.
+    finding: No Hist at the fort; its people go to Noota Nara's tree.
     answer: 'sourced: place record fort-chalkmoth (faith)'
   - id: B1
     severity: blocking
@@ -1530,7 +1530,7 @@ review:
   - id: H1
     severity: high
     ids: []
-    finding: The way to Noota-Nara was only in an optional answer.
+    finding: The way to Noota Nara was only in an optional answer.
     answer: It is in MN11's handing over of the stone and in this quest's first entry.
   - id: H2
     severity: high

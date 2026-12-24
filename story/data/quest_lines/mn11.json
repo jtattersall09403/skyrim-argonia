@@ -68,7 +68,7 @@
     "lines": [
      "I know these seven towers. They are the drowned spires off Lilmoth. In the old kings' day they stood on dry land. One of them is cut deeper than the rest, with its top cut off short.",
      "Go to Bell Station, the divers' station east of Lilmoth. The divers there will know which spire is marked. Here is a hundred gold for the stone.",
-     "I suppose the scouts talked about Fort Chalkmoth. That's up on the mesa above Noota-Nara, two boats beyond Archon. The Unbound like to say that something moans in the cellar. It is the wind. Fort Chalkmoth is an Archwarden fort like any other."
+     "I suppose the scouts talked about Fort Chalkmoth. That's up on the mesa above Noota Nara, two boats beyond Archon. The Unbound like to say that something moans in the cellar. It is the wind. Fort Chalkmoth is an Archwarden fort like any other."
     ],
     "facts": [
      "fact.mn11.lilmoth-spires",
@@ -85,8 +85,8 @@
     "variant": "main",
     "prompt": "What is Fort Chalkmoth?",
     "lines": [
-     "It's an old Legion fort with chalk-white walls. It stands on the Chixathe Mesa, just north-west of Noota-Nara. The garrison there are Archwardens, the soldiers who man the marsh's old forts and roads for its rulers. They guard the chalk carts.",
-     "You can take a boat from Archon to Inoja and another from Inoja to Noota-Nara. If you would sooner walk, ride the rootworm to Tsonac and go south over the marsh.",
+     "It's an old Legion fort with chalk-white walls. It stands on the Chixathe Mesa, just north-west of Noota Nara. The garrison there are Archwardens, the soldiers who man the marsh's old forts and roads for its rulers. They guard the chalk carts.",
+     "You can take a boat from Archon to Inoja and another from Inoja to Noota Nara. If you would sooner walk, ride the rootworm to Tsonac and go south over the marsh.",
      "I served there. There is nothing in the cellar but the cold."
     ],
     "facts": [

@@ -24,7 +24,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - No stance row for this person: 2.4 composes one before lines are written.
 
 ## Others in the quest (the player may be sent to them)
-- Leaves-Two-Tracks: a hunter of Noota-Nara who sells bronze arrowheads out of Vorannuhl
+- Leaves-Two-Tracks: a hunter of Noota Nara who sells bronze arrowheads out of Vorannuhl
 - Hesh-Var: leader of the four Sarpa raiders in the yard; hostile, never speaks to the player
 - Plague-Dead of Vorannuhl: one of the household that the flu killed
 - Lord of Vorannuhl: the household's dead lord; hostile, never speaks to the player
@@ -41,7 +41,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### How do I get to Vorannuhl? (`topic.mn16-way`; stages [10]; not essential)
-- Intent: Never-Writes-Twice, asked for the way. Tells: Vorannuhl was built by Velothi, Dunmer who came down out of Morrowind and brought their old gods, and the Knahaten Flu killed every one of them. None of the order has been inside it. Go to Noota-Nara first, because the people there hunt round it. The boats go from Thorn by Archon and Inoja, a hundred and thirty gold in all with the rootworm to Tsonac. It is cheaper to walk from Tsonac, and she can say how. Does: sets stage 12.
+- Intent: Never-Writes-Twice, asked for the way. Tells: Vorannuhl was built by Velothi, Dunmer who came down out of Morrowind and brought their old gods, and the Knahaten Flu killed every one of them. None of the order has been inside it. Go to Noota Nara first, because the people there hunt round it. The boats go from Thorn by Archon and Inoja, a hundred and thirty gold in all with the rootworm to Tsonac. It is cheaper to walk from Tsonac, and she can say how. Does: sets stage 12.
 - May state:
 - Never-Writes-Twice's knowledge at stage 10:
   - `fact.mn16.road`: knows
@@ -71,8 +71,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
-### How do I walk to Noota-Nara from Tsonac? (`topic.mn16-on-foot`; stages [12, 15, 17, 20]; not essential)
-- Intent: Never-Writes-Twice, asked how to walk it. Tells: the rootworm to Tsonac for twenty-five gold, and then on foot: up from the quay to the market and out by the Thorn Gate, beside the Low Watch, along the road, south once over the river bridge, across a black swamp and up on to the chalk mesa. There is a ruined Dunmer town on the left after the swamp, Kaochalit. It isn't the one they want, and the people in it kill visitors. Go over the top between the smoking skull and the white walls of Fort Chalkmoth. Noota-Nara is on the lake at the bottom of the far side, inside a fence of burned spears. Does: nothing.
+### How do I walk to Noota Nara from Tsonac? (`topic.mn16-on-foot`; stages [12, 15, 17, 20]; not essential)
+- Intent: Never-Writes-Twice, asked how to walk it. Tells: the rootworm to Tsonac for twenty-five gold, and then on foot: up from the quay to the market and out by the Thorn Gate, beside the Low Watch, along the road, south once over the river bridge, across a black swamp and up on to the chalk mesa. There is a ruined Dunmer town on the left after the swamp, Kaochalit. It isn't the one they want, and the people in it kill visitors. Go over the top between the smoking skull and the white walls of Fort Chalkmoth. Noota Nara is on the lake at the bottom of the far side, inside a fence of burned spears. Does: nothing.
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - One-Handed: fight (npc.mn16.sarpa-2)
@@ -197,7 +197,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
   - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
-  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
 
 ## Surroundings (measured from the place's files; the built world is not read back yet)
