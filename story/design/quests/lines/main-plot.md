@@ -816,6 +816,13 @@ same posts, because Skyrim's bandits attack anyone whatever their faction says (
 - *Rewards, changed from the page the owner signed off* (lead, 24 December 2026). The third rank, Reel-Ka, gives the
   order's cuirass and 300 gold and no helm, because the Stormhold Warrior Armor has no helm. The free beds in the
   Archwarden forts come with the second rank, Toh-Wo, since the player's first errand inside a fort, quest 12, follows it.
+- *Form limits in quests 14 and 15, where the quest differs from the page the owner signed off* (24 December 2026).
+  - The kings' tablet stands beside the second stone, and the player reads its words on the knights' copy at its foot,
+    because the quest form's readable thing is a page or a book and a carved stone is neither.
+  - The Collector wears Skyrim's own Ring of Major Lockpicking, and he pays with a sapphire worth 400 gold instead of a
+    purse, because the form gives a person an item that Skyrim has, and neither a counted sum of gold nor a new enchantment.
+  - The prison's garrison turns from fighters to hosts behind a short fade to black, where ten hosts take the places of ten
+    fighters, because the bandits of Skyrim that the fighters are made from have aggression 2 and attack whatever their faction.
 - *Names.* The rulers are the Xeech-Leel and the order is the Toh-Reel-Ka (owner, #74); the ranks and the other
   renamed terms follow `story/design/retired-names.json`. Alten Corimont (the place
   that was Yulca) is not a stop of the hunt. The map of quest 10 already leads to Skeith Isle, and a second sea-chart

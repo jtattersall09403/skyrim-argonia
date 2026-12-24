@@ -149,7 +149,7 @@ boat stop, from Arorha's or Inoja's, or from the rootworm at Aroxhu or Helstrom;
 **1. The Demonstration** (Thorn, the grassland border city; Coldbrine Mine, a rock-salt working south-west of it).
 Ervyn watches the player cast and sends them to Coldbrine, a short walk south-west of Thorn, to the brine-pool hollow
 behind the mine. Neeja waits there by a hole in the rock that the old giant mudcrab dug into the far end of the walled
-gallery (the design has two shafts cut in rock salt, a headframe and a long pan-house; the
+gallery (the hollow opens under the lowest of the mine's salt pans; the
 hole is one door added in the rock of the hollow). She speaks first and tells
 the player what the house is in a few plain words. A digger of the house went in and raised the salt-kept dead of the
 walled gallery and lost them, and they killed him. Neeja teaches Command Lesser Undead (Magic Expanded). The dead are
@@ -163,10 +163,11 @@ journal marks the watch, a short walk south of Thorn.
 
 **2. The Blind Gate** (Marshgate Watch, a road post south of Thorn; Fort Thornmoth, the toll fort west of the city). A
 guard at Fort Thornmoth lets the house's cart through untouched every few days (the record's hook). At Marshgate Watch
-the sergeant has found out a warden of his own taking pay to let boats through, and means to report both men to Fort
+the sergeant has found out a warden of his own taking pay to let boats go under the hedge, and means to report both men to Fort
 Thornmoth. (Bramman's Brethren pay that warden in their 8, The Hollow Tide Run.) Neeja teaches Conjure Flame Atronach.
 The sergeant stands at the bar on the ditch road, where crocodiles and giant snakes hunt the ditch (Curse of
-Cipactli's). His report lies in a chest in the watch's post (a round stone post with a great glass bowl of shining fish on its roof and bunks on the ground floor).
+Cipactli's). His report lies in a chest in the wardens' house (a reed house in the branches of a great mangrove hedge, above the gap where the road goes
+through, with a plank stair up the side).
 The player kills him there with a conjured atronach, or picks the chest (an easy lock)
 and takes the report, or pays him 300 gold of their own to tear it up. If the Brethren's 8 has already killed the
 watch, the report still lies in the chest, and the player takes it. *Leads on:* Ervyn pays the player 150 gold, and
@@ -410,7 +411,7 @@ plays one line or the other.
 | Place | The thing | Quest | What happens there | How the player knows it |
 |---|---|---|---|---|
 | Thorn | the Cardruhns' stall in the market square, with Ervyn (the record's Dunmer general trader) and a strongbox (a Dragonborn strongbox, added) | Find House Cardruhn; quests 1 to 6; the Ervyn ending | Ervyn asks for the conjuration and gives the house's errands. | the stall's sign; a marker |
-| Coldbrine Mine | Neeja in the brine-pool hollow by the crab's hole (one added door) into the far end of the walled gallery (Whistling Mine's interior); the salt dead loose in the gallery; the old giant mudcrab; the dead digger's satchel with the spider token | 1. The Demonstration | The player commands or puts down the dead and takes the token. | Ervyn's directions; Neeja speaks first; a marker on the gallery |
+| Coldbrine Mine | Neeja in the brine-pool hollow by the crab's hole (one added door) into the far end of the walled gallery; the salt dead loose in the gallery; the old giant mudcrab; the dead digger's satchel with the spider token | 1. The Demonstration | The player commands or puts down the dead and takes the token. | Ervyn's directions; Neeja speaks first; a marker on the gallery |
 | Marshgate Watch | the sergeant at the bar on the ditch road, and his report in a chest with an easy lock in the post | 2. The Blind Gate | The player kills him, takes the report or pays him. | Neeja tells them; a marker on the watch |
 | Fort Thornmoth | the guard who lets the house's cart through (the record's hook) | 2. The Blind Gate | Neeja names him as the house's man. | Neeja tells them |
 | Kornakim | the spell-fire brazier on the tower with its fire-stone, the watch-captain's ghost on the stair, the courtyard hole to the sea cave and its cache (the record's brazier, ghost, hole and cache) | 3. The Fire-Stone | The player takes the stone. | Ervyn tells them; the stone is a named thing; a marker on the ruin |

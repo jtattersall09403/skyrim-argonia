@@ -4714,7 +4714,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "Something walks the salt pans on moonless nights and leaves prints with too many toes. She has drawn them on the inside of the gate.",
+     "text": "Something walks the salt pans on moonless nights and leaves rows of deep pointed marks. She has drawn them on the inside of the gate.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/people",
@@ -4726,7 +4726,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "Something walks the salt pans on moonless nights and leaves prints with too many toes. She has drawn them on the inside of the gate.",
+    "situation": "Something walks the salt pans on moonless nights and leaves rows of deep pointed marks. She has drawn them on the inside of the gate.",
     "attitude": "curt",
     "cares": "the prints on the salt",
     "register": "plain",

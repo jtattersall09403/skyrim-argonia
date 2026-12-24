@@ -650,185 +650,221 @@
    "name": "Coldbrine Mine",
    "status": "inhabited",
    "held_by": "the overseer of House Ulvarys",
-   "population": 4,
-   "footprint_radius_m": 35,
+   "population": 9,
+   "footprint_radius_m": 48,
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "A patch of the Thorn road is white in every season. The mine's sheds, its fence and the one dead tree in the yard are coated with salt from the boiling-house steam. The diggers are locked in their shed at night and sent down at dawn. The overseer hears them singing below and takes it for a good sign. They sing to cover the noise.",
+   "summary": "Seven wide pans of shallow water step down a slope outside Thorn. The top one is green, the middle ones are as red as wine, and the lowest is white with salt. Rows of deep pointed marks cross the white, as far apart as the wheels of a cart.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "At the bottom of the mine the captives have carved their overseer's house, life-size, in clear salt, and there they practise killing him. Small, a headframe, a boiling-house and two huts, all crusted white.",
+     "text": "Seven wide pans of still water step down a slope, green at the top, red in the middle and white with salt at the foot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a salt bed on the Thorn road and the house carved in it"
+       "title": "Extrapolation: one of those flooded slopes is worked for salt, because the water in its well is brine. The colours are those of real salt pans, which turn from green to red to white as the water dries"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "House Dres dug the first shaft to salt the plantations' meat. When the An-Xileel drove the Dres out, a steward's family stayed. They called the diggers' work an Owing, a debt that is paid off by labour and never gets smaller. One old digger, the father of a man called Huzei, began the salt house. He died in the older shaft and his bones are there.",
+     "text": "House Dres levelled the slope for saltrice and worked it with slaves. The well was too salt for rice, so they made salt. House Ulvarys took over later.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a salt bed on the Thorn road and the house carved in it"
+       "title": "Extrapolation: one of those flooded slopes is worked for salt, because the water in its well is brine. The colours are those of real salt pans, which turn from green to red to white as the water dries"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "An old giant mudcrab has broken in from the brine pool to the older shaft, and the overseer will pay well to have it out before it finds the walled gallery. Each digger licks the shaft post before going down, for luck. There is a hollow in it.",
+     "text": "Less salt is made each month. An old giant mudcrab has dug from the rock hollow into the older shaft, and the brine drains out there. The diggers want their dead brought out. The overseer refuses to open the wall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a salt bed on the Thorn road and the house carved in it"
+       "title": "Extrapolation: one of those flooded slopes is worked for salt, because the water in its well is brine. The colours are those of real salt pans, which turn from green to red to white as the water dries"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "The overseer and three diggers who work in the yard. Six more come up when the shift changes.",
+     "text": "Six Argonian diggers are working off Owings, the debts of labour that House Ulvarys bought. The Dunmer overseer and his two hired hands lock them in at night. People walk on the walls, because a muddy foot spoils a pan.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a salt bed on the Thorn road and the house carved in it"
+       "title": "Extrapolation: one of those flooded slopes is worked for salt, because the water in its well is brine. The colours are those of real salt pans, which turn from green to red to white as the water dries"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Ground salt goes to Arorha by the sack and clear blocks go to Thorn, where the rich have lamps made of it.",
+     "text": "Salt goes to Thorn and Arorha by cart, to preserve meat and fish. Rice and firewood come back.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a salt bed on the Thorn road and the house carved in it"
+       "title": "Extrapolation: one of those flooded slopes is worked for salt, because the water in its well is brine. The colours are those of real salt pans, which turn from green to red to white as the water dries"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The diggers are too far from a Hist to hear it. They have carved a small one in salt and set it by the shaft, and they touch it on the way down.",
+     "text": "The diggers want their dead staked, as the marsh stakes its dead, and the overseer will not open the wall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a salt bed on the Thorn road and the house carved in it"
+       "title": "Extrapolation: one of those flooded slopes is worked for salt, because the water in its well is brine. The colours are those of real salt pans, which turn from green to red to white as the water dries"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs in the yard, the giant one below, and behind the walled gallery the salt dead, for whose sake it was closed.",
+     "text": "Mudcrabs on the lake shore below the slope, the giant one underground, and the dead behind the wall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a salt bed on the Thorn road and the house carved in it"
+       "title": "Extrapolation: one of those flooded slopes is worked for salt, because the water in its well is brine. The colours are those of real salt pans, which turn from green to red to white as the water dries"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The diggers will offer the player the gold if he sees to the overseer. The overseer will pay to hear why they sing.",
+     "text": "The diggers want their dead brought out from behind the wall, and the overseer refuses. An old giant mudcrab has dug into the gallery from outside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/labour-and-bondage.md",
+       "locator": "story/lore/topics/labour-and-bondage.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a salt bed on the Thorn road and the house carved in it"
+       "title": "Extrapolation: one of those flooded slopes is worked for salt, because the water in its well is brine. The colours are those of real salt pans, which turn from green to red to white as the water dries"
       }
      ]
     }
@@ -837,41 +873,21 @@
     {
      "id": "entrance-in-slope",
      "radius_m": 40,
-     "why": "the mine mouth is cut into a bluff",
+     "why": "the older shaft's mouth and the brine-pool hollow are cut into the bluff",
      "facing_deg": 250
     },
     {
      "id": "flat-pad",
      "radius_m": 25,
-     "why": "the workers' sheds"
+     "why": "the yard at the foot of the pans; the pans are cut level into the slope north of it by the kit's own patch. The hedge of Marshgate Watch runs close by on the south-east, and a clear strip lies between the mine's things and the hedge, and the two places are laid out together"
     }
    ],
    "gives": [
     {
-     "kind": "treasure",
-     "detail": "the overseer's gold in the hatch under the bed in his house",
+     "kind": "boss-chest",
+     "detail": "a sealed chest in the walled gallery at the end of the older shaft",
      "count": 1,
      "sharp": true
-    },
-    {
-     "kind": "harvest-common",
-     "detail": "salt piles at the working face",
-     "count": 1
-    },
-    {
-     "kind": "ore-vein",
-     "detail": "iron veins in the older shaft",
-     "count": 1
-    },
-    {
-     "kind": "combat-creature",
-     "detail": "mudcrabs in the spoil heap and by the brine pool",
-     "count": 1,
-     "reward": "treasure",
-     "setting": "nearby",
-     "spot": "in the spoil heap by the brine pool",
-     "bearing_deg": 300,
-     "distance_m": 120
     },
     {
      "kind": "combat-boss",
@@ -881,22 +897,62 @@
      "reward": "boss-chest"
     },
     {
-     "kind": "boss-chest",
-     "detail": "a sealed chest in the walled gallery at the end of the older shaft",
+     "kind": "harvest-common",
+     "detail": "salt piles along the lowest pan and at the working face",
      "count": 1
+    },
+    {
+     "kind": "ore-vein",
+     "detail": "iron veins in the older shaft",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "mudcrabs on the lake shore below the slope",
+     "count": 1,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "on the lake shore west of the mine",
+     "bearing_deg": 300,
+     "distance_m": 120
+    },
+    {
+     "kind": "treasure",
+     "detail": "the strongbox of a salt cart that went into the lake",
+     "count": 1,
+     "setting": "nearby"
     }
    ],
    "place_kind_id": "mine",
    "demographics": {
     "basis": "planned",
-    "reasoning": "diggers under the Owing with one Dunmer overseer",
+    "reasoning": "everybody here is asked for by a quest or by the work: six diggers under Owings, two hired hands and the overseer",
     "counts": {
-     "ArgonianRace": 3,
+     "ArgonianRace": 8,
      "DarkElfRace": 1
     },
     "why": {
      "DarkElfRace": "the overseer is of House Ulvarys, planters who stayed on after the Dres were driven out"
     }
+   },
+   "name_from": {
+    "from": "built",
+    "by": "the people of Thorn, after House Dres sank the shaft",
+    "language": "english",
+    "means": "for the brine, which is drawn cold out of the shaft and then dried in the sun or boiled in the pan-house",
+    "like": "Deep Swamp Forge (Online:Deep Swamp Forge), a place called after its ground and its work",
+    "words": [
+     {
+      "word": "Coldbrine",
+      "means": "cold brine",
+      "source": "plain English"
+     },
+     {
+      "word": "Mine",
+      "means": "the shafts",
+      "source": "plain English"
+     }
+    ]
    }
   },
   {
@@ -905,28 +961,34 @@
    "status": "garrisoned",
    "held_by": "an honest sergeant of the wardens",
    "population": 4,
-   "footprint_radius_m": 40,
+   "footprint_radius_m": 45,
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "At dusk a green moon comes up over the grass beside the Thorn road, and it has fish in it. Four wardens live under it in a stone post with a fire, a stew pot and not much else. They have no oil for a beacon. They have a bowl, a net and a ditch full of glow-fish.",
+   "summary": "The road south of Thorn meets a wall of mangroves as high as a tower and goes through it by a gap one cart wide. The trees stand on arched roots in black water, with room for a boat under them. A flat boat lies tied there in the dark.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The wardens light the coast road with a glass bowl on their roof as big as a room, full of rain water and shining fish. Small, one round stone post with a great glass bowl on its roof.",
+     "text": "The road goes through a hedge of mangroves as high as a tower, which stands on locked roots over a hidden channel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
@@ -935,19 +997,29 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: small fish that shine in the same way, and a beacon made of them"
+       "title": "Extrapolation: this wall was planted: House Dres set a double row of mangroves in a ditch across the neck of land, as the fence of its fields"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The bowl was blown for a wizard at Thorn who died before he had paid for it. The glass-blower was glad to give it to the wardens, since it filled his whole shop.",
+     "text": "House Dres planted the trees to shut its fields in, and set iron bars between the roots. Overseers waited in boats at both ends for slaves who swam.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
@@ -956,19 +1028,29 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: small fish that shine in the same way, and a beacon made of them"
+       "title": "Extrapolation: this wall was planted: House Dres set a double row of mangroves in a ditch across the neck of land, as the fence of its fields"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The bowl is going dim on one side. The big fish have eaten the small ones, and new ones must come from the ditch, where the crocodiles are. Whoever nets a fish for the bowl gives it a name and paints the name on the rail.",
+     "text": "The sergeant knows that one of his men is paid to let boats go under the hedge. He has written to Fort Thornmoth, and the letter is still locked in a chest upstairs. Covered carts from Coldbrine worry him too.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
@@ -977,19 +1059,29 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: small fish that shine in the same way, and a beacon made of them"
+       "title": "Extrapolation: this wall was planted: House Dres set a double row of mangroves in a ditch across the neck of land, as the fence of its fields"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "A sergeant and three wardens. Fort Thornmoth sends others to take their places in turn.",
+     "text": "A sergeant and three wardens from Fort Thornmoth, all Argonians. They have left the shackles where they hang and will not have them taken down. Whoever climbs up may eat and sleep there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
@@ -998,19 +1090,29 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: small fish that shine in the same way, and a beacon made of them"
+       "title": "Extrapolation: this wall was planted: House Dres set a double row of mangroves in a ditch across the neck of land, as the fence of its fields"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "They buy bread and fish from Arorha, and spare jars of light go to its divers.",
+     "text": "Fort Thornmoth sends rice and lamp oil. The wardens catch crabs among the roots.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
@@ -1019,19 +1121,29 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: small fish that shine in the same way, and a beacon made of them"
+       "title": "Extrapolation: this wall was planted: House Dres set a double row of mangroves in a ditch across the neck of land, as the fence of its fields"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A small shrine to Stendarr stands by the hearth, for the safety of people on the road.",
+     "text": "The wardens go home to their own trees to hatch and to bury.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
@@ -1040,19 +1152,29 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: small fish that shine in the same way, and a beacon made of them"
+       "title": "Extrapolation: this wall was planted: House Dres set a double row of mangroves in a ditch across the neck of land, as the fence of its fields"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles in the ditch and giant snakes in the reeds.",
+     "text": "Crocodiles in the ditch and giant snakes in the grass, some way from the post.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
@@ -1061,19 +1183,29 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: small fish that shine in the same way, and a beacon made of them"
+       "title": "Extrapolation: this wall was planted: House Dres set a double row of mangroves in a ditch across the neck of land, as the fence of its fields"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The wizard's heirs have found out where the bowl is, and want it back.",
+     "text": "A warden lets smugglers' boats go under the hedge for pay. The sergeant wants the man caught before the blame falls on himself.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/loading-facts.md",
+       "locator": "story/lore/topics/loading-facts.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
@@ -1082,7 +1214,7 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: small fish that shine in the same way, and a beacon made of them"
+       "title": "Extrapolation: this wall was planted: House Dres set a double row of mangroves in a ditch across the neck of land, as the fence of its fields"
       }
      ]
     }
@@ -1091,43 +1223,68 @@
     {
      "id": "flat-pad",
      "radius_m": 40,
-     "why": "blockhouse and toll bar"
+     "why": "the road, the gap and the bar. The hedge runs close to the yard of Coldbrine Mine on its north-west, and the two places are laid out together"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 45,
+     "why": "a ditch as wide as the hedge under the trees, dug from the head of the inlet to the lake, deep enough for a flat boat. The bridge in the gap stands clear of the water by more than a player's height, so that a player can go under it"
     }
    ],
    "gives": [
     {
-     "kind": "free-bed",
-     "detail": "a bunk on the ground floor of the post",
-     "count": 1
-    },
-    {
-     "kind": "cooking-pot",
-     "detail": "a stew pot over the hearth on the ground floor",
-     "count": 1
-    },
-    {
-     "kind": "harvest-rare",
-     "detail": "glow-fish netted in the ditch, or given in a jar by the sergeant for three put in the bowl; eaten, they let the player see in the dark",
+     "kind": "treasure",
+     "detail": "the bribed warden's pay, coin and potions in a box sunk in the channel under the hedge, at the foot of his rope",
      "count": 1,
      "sharp": true
     },
     {
+     "kind": "free-bed",
+     "detail": "a hammock in the wardens' house",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the wardens' stew pot, over a clay hearth in the same house",
+     "count": 1
+    },
+    {
      "kind": "combat-creature",
-     "detail": "crocodiles in the ditch and giant snakes in the reeds",
+     "detail": "crocodiles in the ditch and giant snakes in the grass",
      "count": 1,
      "reward": "treasure",
      "setting": "nearby",
-     "spot": "in the reeds along the ditch",
-     "bearing_deg": 130,
-     "distance_m": 120
+     "spot": "in the long grass at the lake end of the hedge",
+     "bearing_deg": 230,
+     "distance_m": 100
     },
     {
      "kind": "treasure",
-     "detail": "a smuggler's dropped pack on the shore below the post",
-     "count": 1
+     "detail": "the pack of a smuggler whom the crocodiles caught",
+     "count": 1,
+     "setting": "nearby"
     }
    ],
-   "place_kind_id": "outpost"
+   "place_kind_id": "outpost",
+   "name_from": {
+    "from": "built",
+    "by": "the people of Thorn, and the wardens after them",
+    "language": "english",
+    "means": "the watch at the gate to the marsh, which is the gap in the hedge",
+    "like": "Borderwatch (Lore:Borderwatch), in Blackwood",
+    "words": [
+     {
+      "word": "Marshgate",
+      "means": "the gate to the marsh",
+      "source": "plain English"
+     },
+     {
+      "word": "Watch",
+      "means": "a guard post",
+      "source": "plain English"
+     }
+    ]
+   }
   },
   {
    "id": "shipwreck-33-m67",

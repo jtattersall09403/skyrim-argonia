@@ -174,9 +174,8 @@ dead staked and the overseer refuses. Coldbrine is a walk north along the bight 
 
 **3. The Walled Gallery** (Coldbrine Mine, a rock-salt working south-west of Thorn). Tzeeh wants her great-uncle and
 the other bonded labourers who died in the old shaft's collapse brought out and staked. The overseer walled the
-gallery up and carries the key to its door (Coldbrine's older shaft takes its interior from Whistling Mine in Skyrim,
-a mine by water whose one interior is timbered galleries, and the walled gallery is that interior's far end behind one
-added locked door). The player is taught Turn Undead before they go. They lift the key from the overseer (Pickpocket,
+gallery up and carries the key to its door (the walled gallery is the far end of
+the older shaft's timbered galleries, behind one locked door). The player is taught Turn Undead before they go. They lift the key from the overseer (Pickpocket,
 an easy pocket), pick the wall door's lock (an easy lock), or go round by the brine pools outside, where the old giant
 mudcrab has dug a hole into the gallery's far end (the hole is one door added
 in the rock of the brine-pool hollow). In the gallery the dead are risen (King
@@ -429,7 +428,7 @@ player plays one line or the other.
 | Arorha | the tree-minder's hut (Keeba Hollow's tree-minder's hut) with three burnt potters on its bed-mats and an alchemy table | 1. The Burnt Kilns | The player gives the worst burnt potter a healing potion. | Deegla-Tsei speaks first at her door; its door shows her name |
 | Arorha | swamp fungal pods and butterflies along the shore road north of the village, among the mudcrabs and giant snakes | 1. The Burnt Kilns | The player gathers what the potion needs past the beasts. | the game names the plants; a marker on the road |
 | Aroxhu | Nadras Velsa in the order's house, the order's alchemist and a table by the Hist, imp stool on the terraces, and a spot below the mounds where his stake stands afterwards | 2. The Painless Cup | The player makes the draught and gives it to him. After the fade he is gone and his stake stands. | the alchemist tells them; markers on the house and the terraces |
-| Coldbrine Mine | the walled gallery at the far end of the older shaft (Whistling Mine's interior) behind a locked door, its key on the overseer, the risen salt dead inside, and the crab's hole from the brine-pool hollow (one added door) | 3. The Walled Gallery | The player gets in, lays the dead and finds the digger's satchel. | Tzeeh tells them; a marker on the gallery |
+| Coldbrine Mine | the walled gallery at the far end of the older shaft behind a locked door, its key on the overseer, the risen salt dead inside, and the crab's hole from the brine-pool hollow (one added door) | 3. The Walled Gallery | The player gets in, lays the dead and finds the digger's satchel. | Tzeeh tells them; a marker on the gallery |
 | Coldbrine Mine | the dead digger's satchel, holding a soul gem and the spider token | 3. The Walled Gallery | The player learns whose work it is. | the token is a named thing |
 | Tselan | the sealed Velothi chamber under the oldest foundation (an added interior of Redeyn's pieces), with its skeletons, the house's hired man and a welkynd stone in its wall | 4. Under the Oldest Foundation | The player takes the stone back. | the elder tells them; a marker on the chamber |
 | Tsonac | Akeeta-Sul by the stone ring round the sleeping Hist, and Gam-Meesh at his forge | 4. Under the Oldest Foundation; 6. Grave-Iron | They teach Stoneflesh and grave-iron. | their trades, as the record has them; markers |
