@@ -686,7 +686,7 @@ CREATE TABLE "relation_kind" (
 CREATE TABLE "household" (
   "id" TEXT NOT NULL PRIMARY KEY,        -- <place_id>.household.<home space>
   "place_id" TEXT NOT NULL REFERENCES "place"("id"),
-  "home_space" TEXT NOT NULL,            -- the place file's space id of the home
+  "home_space" TEXT,                     -- the place file's space id of the home; empty until the draft gives a watch its quarters
   "name" TEXT                            -- what the place calls it, when it has a name
 );
 
