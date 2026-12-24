@@ -35,7 +35,7 @@ def _state() -> Path:
 
 STATE = _state()
 MAINS = "mains-findings.jsonl"
-ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "cast", "blocks", "kits", "stock")
+ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "cast", "blocks", "kits", "links", "stock")
 PROGRAMMES = "newworld/sources/programmes"
 STOCK = "stock.json"           # and here a change to its stock source, or to its people source (who holds and sells it)
 PROGRAMME = "programme.json"   # the name a change to the place's programme goes by here
@@ -47,8 +47,8 @@ REACH = (
     (re.compile(rf"^{PROGRAMME}$"), {"serves", "cast"}),
     (re.compile(rf"^{STOCK}$|^(stock|useful|spread)_owed\.jsonl$"), {"stock"}),
     (re.compile(r"^spaces/[^/]+/space\.json$"), {"doors", "glaze", "serves", "cast"}),
-    (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors", "blocks", "kits", "stock"}),
-    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast", "serves", "kits", "stock"}),
+    (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors", "blocks", "kits", "links", "stock"}),
+    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast", "serves", "kits", "links", "stock"}),
     (re.compile(r"^spaces/"), {"doors", "glaze"}),
     (re.compile(r"^kit_blocks\.json$"), {"blocks"}),
     (re.compile(r"^land\.jsonl$"), {"seat", "signs", "ways"}),
@@ -251,7 +251,7 @@ RULE_SRC = {"seat": ["tools/places/seat.py"], "lights": ["tools/places/draft/han
             "signs": ["tools/places/signhang.py"], "ways": ["tools/places/ways.py"], "doors": ["tools/places/draft/doors.py"],
             "life": ["tools/places/life.py"], "glaze": ["tools/places/rulings.py"],
             "promises": ["tools/places/promises.py"], "serves": ["tools/places/serves.py", "tools/places/whose.py"],
-            "cast": ["tools/places/built_first.py"], "rooms": ["tools/places/rooms_rest.py"],
+            "cast": ["tools/places/built_first.py"], "links": ["tools/places/links.py"], "rooms": ["tools/places/rooms_rest.py"],
             "stock": ["tools/places/stock/rules.py", "newworld/sources/stock/reach.json", "newworld/sources/stock/items.json"]}
 
 
