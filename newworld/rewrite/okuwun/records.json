@@ -223,7 +223,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A long low green back, like a hill with a door in its end. The family's end is the higher. Turf comes down to the grass on both sides. Guar stand about the door by day. Inside are the stalls, with clay grates in the floor between them. Hides with bald rings are nailed up. The smoke smells of peat.",
+     "text": "A steep green back with a door in its end and three clay vents along the ridge. Turf comes down to the grass on both sides. Guar stand about the door by day. Inside are the stalls, with clay grates in the floor between them. Hides with bald rings are nailed up. The smoke smells of peat.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -330,8 +330,8 @@
     "method": "kit",
     "family": "turf",
     "shape": "long-roof",
-    "crown": "the smoking ridge of the barn",
-    "outline": "d-18,13,12;d8,46,4;b-2,2,2.6,3;b8,2,2.6,3.5;b18,2,2.6,3",
+    "crown": "the three smoking vents on the ridge",
+    "outline": "d-3,28,8;b-9,2.4,4,6.6;b-3,2.4,4,7.4;b3,2.4,4,7;d22,12,4",
     "materials": "Turf over bent poles, clay, peat smoke",
     "kits": [
      {
