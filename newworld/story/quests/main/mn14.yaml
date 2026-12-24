@@ -1619,7 +1619,7 @@ stages:
   objectives:
   - id: stone30
     text: text.objective.mn14.stone30
-    objectiveText: Fight or steal a way to the warden's vault and take the seal-stone.
+    objectiveText: Take the seal-stone from the warden's vault, off the raj-kaal's hall.
     target: thing.mn14.hall-door, npc.mn.okaz-teel, thing.mn14.vault-door, thing.mn.seal-stone-thief
     completeWhen:
       questStage:
