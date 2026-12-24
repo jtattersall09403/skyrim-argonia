@@ -20,7 +20,7 @@
     "variant": "main",
     "prompt": "What will you do with the moss?",
     "lines": [
-     "I will lay it in the water among the roots as a poultice. It rots from the inside where it hangs thickest. That makes it warm. For a few days it will stop the cold getting into our pool.",
+     "I will lay it in the water among the roots as a poultice. It is still warm from the stalk that it grew on. For a few days it will stop the cold getting into our pool.",
      "My pool is cooling. I have been turning the eggs twice a day, but the water still loses its warmth.",
      "Give it to me. Then I will show you the tree."
     ],
@@ -141,7 +141,7 @@
      "I need Sithis' beard. It warms the egg-pool by the roots of our Hist. Each day the water there grows colder.",
      "Vosh-Leera asked for it, so the moss goes to her first. She is our root-herald, who speaks to outsiders on the tree's behalf.",
      "Highwater lies back along the road to the west. It is the first place on the road from Ashgate Landing.",
-     "Walk past the signpost outside the town and go on until you see lily leaves standing in the air. The moss hangs from the last of them, at the east end, over the water."
+     "Walk past the signpost outside the town and go on until you see leaves standing in the air. The wardens there live in a big pink flower. Ask them for moss that is still alive."
     ],
     "facts": []
    }
@@ -156,8 +156,8 @@
     "lines": [
      "It was I who had your name struck from Dralin's roll. I am Vosh-Leera, root-herald of Jal-Veesa. Outsiders who have business with our elders hear their answer from me.",
      "Weeltul is our tree-minder. The Hist is hers to look after. It is the holy tree in the middle of the town. You will hear of work once you have helped her.",
-     "She needs Sithis' beard, a moss that hangs from the great leaves at Highwater, a short way back west along the road. It is warm this year. The wardens there will not go near it until the next flood takes the crocodiles away.",
-     "There are two of them, young ones, under the leaf where it hangs. Go carefully. Bring some of the moss back here. Then we will talk about work."
+     "She needs Sithis' beard, a moss that grows at Highwater, a short way back west along the road. She lays it in the water where our eggs are, because it is warm. The moss on the last leaf there is dead. It must be living moss.",
+     "Ask the wardens at Highwater. They live in the flower that you passed. Bring some of the moss back here. Then we will talk about work."
     ],
     "facts": []
    }
@@ -442,6 +442,197 @@
     "lines": [
      "East of the Hist, a short walk from its mound, there is a stilt hut joined to the fishers' deck. It is the elders' hut.",
      "Vosh-Leera lives in it. She is root-herald of Jal-Veesa. Any stranger who wants a word with the elders has to go through her."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-moss-where": {
+  "speaker": "npc.mn02.zee-nassa",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Where can I find some Sithis' beard?",
+    "lines": [
+     "You can see some from here, on our last leaf, but it's no use to you. The stalk under that leaf broke, so the moss on it died. Once it's dead it gives no heat.",
+     "It only lives on the stalks down in the cave under us, because the mud there is warm. The way in is a hole where the pool drains. Go down the second leaf, the one that leans to the grass. Then look in the foot of the north bank, under the leaf that touches it.",
+     "The passage winds round like the inside of a snail's shell until it comes out on a stone beach. There are leaves floating on the lake there. Walk across them to the house on the water. That's my mother's. Her name is Sinks-Slowly. She can tell you which stalks have moss on them."
+    ],
+    "facts": [
+     "fact.mn02.moss-cave"
+    ]
+   }
+  ]
+ },
+ "topic.mn02-zee-sent": {
+  "speaker": "npc.mn02.zee-nassa",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "The hole is under the leaf that touches the north bank. My mother will be glad to have somebody to talk to."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-zee-after": {
+  "speaker": "npc.mn02.zee-nassa",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You came back up in one piece. Mind the edge of the leaf. It's slippery in the mornings."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-zee-end": {
+  "speaker": "npc.mn02.zee-nassa",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I remember you. You're welcome up here, as long as you stay away from the fire. A dried flower burns fast."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-moss-cutter": {
+  "speaker": "npc.mn02.sinks-slowly",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Where can I find some Sithis' beard?",
+    "lines": [
+     "You've come three days late. A moss-cutter called Wades-in-Late got here before you. He cut every strand that was long enough to use. It's all in his satchel.",
+     "He sleeps on the leaf behind my house, where the big stalk comes up. Most of the day he sits there with his back to the stalk, watching the water. The satchel stands on the other side of it.",
+     "I told him that the tree at Jal-Veesa needs that moss. He said that it was sold. I haven't told my daughter. She'd come down here with a spear, and he carries a blade.",
+     "I'll be glad to see him go. I don't much mind how."
+    ],
+    "facts": [
+     "fact.mn02.cutter"
+    ]
+   }
+  ]
+ },
+ "topic.mn02-cutter-greets": {
+  "speaker": "npc.mn02.moss-cutter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Come round to the front, where I can see you. I don't like people standing behind me."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-cutter-who": {
+  "speaker": "npc.mn02.moss-cutter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "Wades-in-Late. I cut moss in caves like this one and sell it in Stormhold. It's wet work. You'd be surprised how far people will go to avoid doing it themselves."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-cutter-moss": {
+  "speaker": "npc.mn02.moss-cutter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I need some Sithis' beard.",
+    "lines": [
+     "So does everybody, since that leaf broke. I've cut all of it that was worth cutting. What's still on the stalks is too short to be warm.",
+     "Mine is sold already. There's a merchant in Stormhold whose wife feels the cold, so he wants it sewn into her bedding. He has paid me half. I get the other half when I bring it to him."
+    ],
+    "facts": [
+     "fact.mn02.cutter"
+    ]
+   }
+  ]
+ },
+ "topic.mn02-cutter-persuade": {
+  "speaker": "npc.mn02.moss-cutter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Jal-Veesa's egg-pool is going cold. The eggs need it more than she does.",
+    "lines": [
+     "Eggs? The old woman in the house only told me about a tree. I was hatched in a pool like that one.",
+     "Take it, then. It's in my satchel, behind the stalk. I'll give the merchant his money back. His wife can buy a blanket."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "Jal-Veesa's egg-pool is going cold. The eggs need it more than she does.",
+    "lines": [
+     "I've heard a lot of sad stories from people who wanted something for nothing. For all I know, you mean to sell it to him yourself.",
+     "It stays in my satchel. You'd have to be a good deal more convincing than that."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-cutter-fight": {
+  "speaker": "npc.mn02.moss-cutter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I am taking that moss, whatever you say.",
+    "lines": [
+     "I've slept three nights on a wet leaf for it. You'll have to kill me first."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-cutter-gave": {
+  "speaker": "npc.mn02.moss-cutter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I hope that the eggs come through it. When my back stops aching I'll go up to Stormhold and find another job."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-cutter-robbed": {
+  "speaker": "npc.mn02.moss-cutter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Somebody has emptied my satchel. That was three days' cutting. If I find out who did it, they'll lose a hand."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-cutter-end": {
+  "speaker": "npc.mn02.moss-cutter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "There's nothing left to cut here. I'm going back to Stormhold as soon as I've slept."
     ],
     "facts": []
    }
