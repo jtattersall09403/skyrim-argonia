@@ -1379,3 +1379,4 @@
 {"item": "ask:chat-1224-record-form:landed", "state": "done", "evidence": "f785237f4, 5391b7318 on main: one record form, checker, Atlas reads it", "at": "2026-12-24T22:43:21Z"}
 {"item": "ask:chat-1224-pale-harvest-source:landed", "state": "done", "evidence": "e2c3073e4, 503a83abb on main", "at": "2026-12-24T22:43:39Z"}
 {"item": "ask:chat-1224-wonder-rules", "state": "start", "by": "minor places agent ac6dadfc24a52cb6e (lane minor-discovery, branch minor-discovery)", "evidence": "minor places agent ac6dadfc24a52cb6e (lane minor-discovery, branch minor-discovery)", "at": "2026-12-24T22:43:54Z"}
+{"item": "ask:chat-1224-place-names", "state": "start", "by": "minor places agent ac6dadfc24a52cb6e (lane minor-discovery, branch minor-discovery)", "evidence": "minor places agent ac6dadfc24a52cb6e (lane minor-discovery, branch minor-discovery)", "at": "2026-12-24T22:44:31Z"}
