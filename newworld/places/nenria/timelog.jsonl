@@ -307,3 +307,4 @@
 {"t": "cmd", "place": "nenria", "verb": "reach", "sub": "", "kind": "other", "start": 1798126710.15, "end": 1798126903.72, "secs": 193.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798100653", "args": "nenria --from=-58581,143424,790 --to=-55153,141108,918", "counts": {"dotnet_s": 137}}
 {"t": "cmd", "place": "nenria", "verb": "promises", "sub": "", "kind": "checking", "start": 1798127233.52, "end": 1798127237.41, "secs": 3.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798100653", "args": "nenria --fill", "counts": {}}
 {"t": "cmd", "place": "nenria", "verb": "promises", "sub": "", "kind": "checking", "start": 1798127240.02, "end": 1798127255.21, "secs": 15.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798100653", "args": "nenria --check", "counts": {}}
+{"t": "pass", "at": 1798127531.66, "edge": "end", "what": "Nenria from record to 90% (i131-43)", "pass": "p1798100653"}
