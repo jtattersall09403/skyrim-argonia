@@ -30,7 +30,7 @@ building's seat on the ground leaves part of the door's foot underground, as its
    elsewhere, exactly so (one of the maker's placements, named in the row's `why`); where the maker never hangs one on
    it, the building is swapped for one with a door, or left out. No building made for a door stands closed.
 3. **An opening no source building owns** (a kit room's way in, a back door) follows its kit's or source's own pairing:
-   the kit's door at the kit's offsets. A hatch lies in a floor as its maker lays it (Black Marsh North's pair,
+   the kit's door at the kit's offsets. A hatch or a lid lies in a floor as its maker lays it (Black Marsh North's pair,
    `place-rooms`, A room inside another, a back door). In a kit-built place every door, hatch and gate leaf the kit
    built stands exactly as the kit set it and is never placed, moved, swapped or fitted by us; only its pair is ours.
    The door rule never judges a kit leaf whose row still carries its intake pose stamp (`kit.pose`) for fit or

@@ -279,6 +279,8 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
 2. The region: the vertices where `Delta/terrain-applied.npz` (the kit's `tools/terrain_delta.py`: the required
    footprint and its skirt) changes the ground by at least one 8-unit step. LAND.npz's weight is 1 far past it (6,357
    more vertices in South Watch's cells alone), so LAND is never laid wherever its weight is 1.
+   A light kit's LAND.npz is a fine grid with no weight, and `heights.json` beside it is the ground it was drawn on:
+   the region is where the two differ (`fine_change`), never where LAND differs from our live ground.
 3. The feet (`tools.places.kit_ground.grounded_feet`): the corners of every 128-unit square holding a cell of a kit
    piece's underside (the footing check's per-model field, `shape.posed`) that stands within 200 units of LAND's height
    there, so a terrace's or a house's whole footprint and not a deck, a wall top or a pile in water; all the kit

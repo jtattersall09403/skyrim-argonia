@@ -129,5 +129,32 @@
    "hostiles": []
   }
  },
- "agent_saves_applied": []
+ "agent_saves_applied": [
+  "agent-20261224T133111",
+  "agent-20261224T133340"
+ ],
+ "lights": {
+  "added": [
+   {
+    "id": "ysan.Z9T89R9MFRTM1X1MK758DHYDMP",
+    "base": "Skyrim.esm:075C32",
+    "on": "ysan.LAMPBURNERPLACE"
+   },
+   {
+    "id": "ysan.CH96ER5PJAGSSFTYFKCK942NEB",
+    "base": "Skyrim.esm:075C32",
+    "on": "ysan.LAMPBUYERPLACE"
+   },
+   {
+    "id": "ysan.BPZ7YEXTQC6HWG24Z8AYZWNGMJ",
+    "base": "Skyrim.esm:075C32",
+    "on": "ysan.LAMPMASONPLACE"
+   },
+   {
+    "id": "ysan.JQ7JRGCPJFG5DW0EYWQ43HQYYM",
+    "base": "Skyrim.esm:075C32",
+    "on": "ysan.LAMPTRADERPLACE"
+   }
+  ]
+ }
 }

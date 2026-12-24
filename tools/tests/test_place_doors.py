@@ -355,9 +355,9 @@ def test_a_room_entered_from_inside_another_is_locked_on_the_door_back_to_it():
 def test_a_hatch_is_known_by_its_name_camel_case_and_all():
     from tools.places.draft import doors as ddoors
     for name in ("ArgoniaKitGideon_ARGGidHatch", "Argonia/Gideon/ARGGidHatch.nif", "CellarHatch01", "hatch", "TrapDoor",
-                 "trap door", "Hatch_Wood"):
+                 "trap door", "Hatch_Wood", "ArgoniaKitTsonac_ARGYsaSeatLid"):
         assert ddoors.HATCH_RE.search(name), name
-    for name in ("ThatchHut01", "THATCHROOF", "thatched", "Hatchet01", "WoodenDoor"):
+    for name in ("ThatchHut01", "THATCHROOF", "thatched", "Hatchet01", "WoodenDoor", "Lidded01"):
         assert not ddoors.HATCH_RE.search(name), name
 
 

@@ -2243,6 +2243,22 @@
      "DarkElfRace": "the buyer from Thorn, sent by the broker Jeer-Moza to buy stone and to find out what became of the lintels"
     }
    },
+   "the_state": {
+    "xeech-leel": {
+     "text": "None of the party's people live here. Ysan is Tsonac's own landing, and its people do what Tsonac's elders ask of them. Its stone goes to Thorn by sea, so it never passes the toll post at Thornway Watch, where the wardens of Fort Thornmoth collect the Archwardens' toll on every cart. The people of Ysan think of the party as a toll that they have found a way round, and they are polite about it to strangers. The buyer from Thorn is glad of the cheaper way, and says so more loudly than the boatmen would like.",
+     "people": [],
+     "hooks": "The wardens at Thornway Watch have heard how much stone leaves Ysan by sea, and the boatmen want to know who told them.",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1 (the party, its offices, the Archwardens), §10.2 (Arnesian Jungle); the place records of Tsonac and Thornway Watch"
+    },
+    "toh-reel-ka": {
+     "text": "None of the order live here, because seven people who all know each other's business would notice a visitor with no cargo. A player of the order comes here on the order's errand to the Pale Harvest, and the diver who helps knows only that strangers who are not after stone have come for the wreck.",
+     "people": [],
+     "hooks": "",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5; newworld/story/quests/main/mn07.yaml (stage 40, topic.mn07-diver-meets)"
+    }
+   },
    "terrain_needs": [
     {
      "id": "flat-pad",

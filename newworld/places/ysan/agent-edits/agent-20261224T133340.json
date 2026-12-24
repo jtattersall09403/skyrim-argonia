@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261224T133340",
+ "place_id": "ysan",
+ "name": "the shaft's lid raised onto the sand: the kit set it under the ground there",
+ "at": "2026-12-24T13:33:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "ysan.1C2DAATYEYPF8TBNV9D0ZGQCDY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     220610.1,
+     136231.4,
+     144.2
+    ],
+    "rot": [
+     0,
+     0,
+     3.001966
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     220610.1,
+     136231.4,
+     161.2
+    ],
+    "rot": [
+     0,
+     0,
+     3.001966
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T13:33:40Z"
+  }
+ ]
+}

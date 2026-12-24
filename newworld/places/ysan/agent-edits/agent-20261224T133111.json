@@ -1,0 +1,330 @@
+{
+ "save_id": "agent-20261224T133111",
+ "place_id": "ysan",
+ "name": "the four woven tents, their lanterns and the hanging pot, from the kit's own list of held pieces",
+ "at": "2026-12-24T13:31:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.TENTTRADERPLACE",
+    "base": "ArgonianLakeHouse.esl:00001F",
+    "kind": "static",
+    "pos": [
+     221695.8,
+     135245.9,
+     169.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.00197
+    ],
+    "scale": 1.25,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a woven reed tent, open at the front: the stone-seller's tent and shop in the palm of the giant's hand: her goods stand on the open side, she sleeps behind them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T13:31:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LAMPTRADERPLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     221694.9,
+     135252.9,
+     351.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14356
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern hung from the ridge pole",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T13:31:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.HERBSPLACE",
+    "base": "Skyrim.esm:034D2D",
+    "kind": "plant",
+    "pos": [
+     221706.6,
+     135169.7,
+     355.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14356
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "elves ear drying, for the pot and for sale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T13:31:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.TENTMASONPLACE",
+    "base": "ArgonianLakeHouse.esl:00001F",
+    "kind": "static",
+    "pos": [
+     220392.0,
+     135344.0,
+     471.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.00197
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a woven reed tent, open at the front: the mason's tent in the giant's lap, out of the wind, with the whole shore below it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T13:31:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LAMPMASONPLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     220391.1,
+     135350.1,
+     625.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14356
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern hung from the ridge pole",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T13:31:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.TENTBUYERPLACE",
+    "base": "ArgonianLakeHouse.esl:00001F",
+    "kind": "static",
+    "pos": [
+     219716.9,
+     132897.4,
+     139.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.25,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a woven reed tent, open at the front: the lodging of a buyer from Thorn who wants the giant's head and has been refused it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T13:31:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LAMPBUYERPLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     219716.9,
+     132890.4,
+     321.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern hung from the ridge pole",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T13:31:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.TENTBURNERPLACE",
+    "base": "ArgonianLakeHouse.esl:00001F",
+    "kind": "static",
+    "pos": [
+     220962.9,
+     136705.4,
+     154.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.25,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a woven reed tent, open at the front: the lime-burner's tent, with a second bed made up for any traveller who needs it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T13:31:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LAMPBURNERPLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     220962.9,
+     136712.4,
+     336.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern hung from the ridge pole",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T13:31:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.POTPLACE",
+    "base": "Skyrim.esm:1010B3",
+    "kind": "furniture",
+    "pos": [
+     222418.9,
+     134941.4,
+     163.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the landing's one pot, hung by its ears from the bar over its own fire",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T13:31:11Z"
+  }
+ ]
+}

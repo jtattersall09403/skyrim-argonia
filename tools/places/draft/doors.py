@@ -1138,7 +1138,7 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
 
 # a hatch by name: a word "hatch" or "trap door", or "Hatch" ending a CamelCase name ("ARGGidHatch", the city kit's);
 # never the "hatch" of a "ThatchHut"
-HATCH_RE = re.compile(r"(?i:trap ?door)|(?<![A-Za-z])(?i:hatch)(?![a-z])|(?<=[a-z0-9_])Hatch(?![a-z])")
+HATCH_RE = re.compile(r"(?i:trap ?door)|(?<![A-Za-z])(?i:hatch)(?![a-z])|(?<=[a-z0-9_])(?:Hatch|Lid)(?![a-z])")
 LADDER_RE = re.compile(r"ladder", re.I)
 HATCH_PROUD = 12.0     # a hatch's top over the floor round it (Skyrim's stand 3 to 8 over theirs)
 LADDER_HEAD = 40.0     # the gap from a ladder's hatch to the ceiling over it
