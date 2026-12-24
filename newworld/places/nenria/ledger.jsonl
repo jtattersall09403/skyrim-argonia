@@ -1,4 +1,3 @@
-{"src":"*","space":"NyhusAyleidRuin","status":"dropped","why":"its only door nenria.M3GP6X53XWA3VSFX544P3AQR6Q stands on a walkable island with no way to the town (the source gives no way aboard) and nobody lives or works in it"}
 {"src":"*","space":"NyhusAyleidRuin2","status":"placed","as":["NyhusAyleidRuin2","NyhusAyleidRuin2.2"],"count":483}
 {"src":"Nyhus.esp:08B90E","space":"NyhusAyleidRuin2","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
 {"src":"Nyhus.esp:08B90F","space":"NyhusAyleidRuin2","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
@@ -227,3 +226,27 @@
 {"src":"Nyhus.esp:FDA469","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 2700 of the pivot)"}
 {"src":"Nyhus.esp:FDA48C","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 2700 of the pivot)"}
 {"src":"Nyhus.esp:FF797F","space":"exterior","status":"dropped","why":"a cliff of the source's dry crag: our mound is its own ground"}
+{"src":"*","space":"NyhusAyleidRuin","status":"placed","as":["NyhusAyleidRuin"],"count":600}
+{"src":"Nyhus.esp:0C091A","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0C091B","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0C091C","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0C091D","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0C091E","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0C091F","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0C0920","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0C0921","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0C0922","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0D521E","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0D521F","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0D5220","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0D5221","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0DB196","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0DB197","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0DB198","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0DB199","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0DB19A","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0DB19B","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0DB19C","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0DB19D","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0DB19E","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}
+{"src":"Nyhus.esp:0DB1AC","space":"NyhusAyleidRuin","status":"dropped","why":"the source's own creatures and mercenaries: Nenria's foes are its record's dead and its snakes (foes.jsonl)"}

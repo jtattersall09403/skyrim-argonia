@@ -139,7 +139,71 @@
      "reasoning": "the record's drowned cellar; the looter's note warns of them"
     }
    ]
-  }
+  },
+  "room_names": {
+   "NyhusAyleidRuin": {
+    "name": "Nenria, the Sunken Hall",
+    "why": "what a player finds inside: Nenria's hall and chapel with the flooded crypt under them"
+   }
+  },
+  "accepted_checks": [
+   {
+    "check": "overlap",
+    "ids": [
+     "nenria.LOOK019DMPLACE",
+     "nenria.254BGA490PG3FTDX9916VS1PXZ"
+    ],
+    "why": "A seam stone at the round hall's foot, lying against the outer face of its wall (look probe on the real triangles: no crossings, 24 December). The overlap rule judges the round hall's pieces by their square boxes, whose corners reach past the curve over the ground where the seam is dressed."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "nenria.LOOK039DMPLACE",
+     "nenria.502GYNVBFRTK6Z4V2KS01J6FJ2"
+    ],
+    "why": "A seam stone at the round hall's foot, lying against the outer face of its wall (look probe on the real triangles: no crossings, 24 December). The overlap rule judges the round hall's pieces by their square boxes, whose corners reach past the curve over the ground where the seam is dressed."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "nenria.LOOK039DMPLACE",
+     "nenria.7HQJ12NATM5CB39SQ027EE7EH5"
+    ],
+    "why": "A seam stone at the round hall's foot, lying against the outer face of its wall (look probe on the real triangles: no crossings, 24 December). The overlap rule judges the round hall's pieces by their square boxes, whose corners reach past the curve over the ground where the seam is dressed."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "nenria.LOOK060DMPLACE",
+     "nenria.7HQJ12NATM5CB39SQ027EE7EH5"
+    ],
+    "why": "A seam stone at the round hall's foot, lying against the outer face of its wall (look probe on the real triangles: no crossings, 24 December). The overlap rule judges the round hall's pieces by their square boxes, whose corners reach past the curve over the ground where the seam is dressed."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "nenria.LOOK083DMPLACE",
+     "nenria.5599980NMP83VET0EYPJWPCKN4"
+    ],
+    "why": "A seam stone at the round hall's foot, lying against the outer face of its wall (look probe on the real triangles: no crossings, 24 December). The overlap rule judges the round hall's pieces by their square boxes, whose corners reach past the curve over the ground where the seam is dressed."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "nenria.LOOK083DMPLACE",
+     "nenria.ZA63MWS1QGA50CXF3TC15SGY46"
+    ],
+    "why": "A seam stone at the round hall's foot, lying against the outer face of its wall (look probe on the real triangles: no crossings, 24 December). The overlap rule judges the round hall's pieces by their square boxes, whose corners reach past the curve over the ground where the seam is dressed."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "nenria.CASK",
+     "nenria.0ZJ8W396DX62V3VJ1JGQTZSSWN"
+    ],
+    "why": "The cask stands on bare earth in the arch's open passage, against its inner side (look probe on the real triangles: no crossings; seen standing clear in the still at the cask). The overlap rule judges the arch by its whole box, which covers the opening."
+   }
+  ]
  },
  "fit": {
   "pivot": [
