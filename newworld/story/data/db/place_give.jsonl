@@ -92,7 +92,7 @@
 {"place_id":"ayiin","seq":1,"give_kind_id":"trader-general","detail":"an elder who sells food, picks and bows from a niche behind the water","count":1}
 {"place_id":"ayiin","seq":2,"give_kind_id":"fishing","detail":"a different fish on each terrace","count":1}
 {"place_id":"ayiin","seq":3,"give_kind_id":"combat-foes","detail":"old stone guardians of the waterworks, who wake when a bar is pulled out of order","count":1,"reward_kind_id":"treasure","setting":"interior"}
-{"place_id":"ayiin","seq":4,"give_kind_id":"combat-boss","detail":"the engine-priest, a dried king in the machine-room","count":1,"reward_kind_id":"boss-chest","setting":"interior"}
+{"place_id":"ayiin","seq":4,"give_kind_id":"combat-boss","detail":"the engine-priest, a Xanmeer skeleton in a bronze collar, in the machine-room","count":1,"reward_kind_id":"boss-chest","setting":"interior"}
 {"place_id":"ayiin","seq":5,"give_kind_id":"boss-chest","detail":"the vault beside the lit passage","count":1}
 {"place_id":"ayiin","seq":6,"give_kind_id":"treasure","detail":"an overturned quarry cart in the ford","count":1}
 {"place_id":"ayiin","seq":7,"give_kind_id":"unique-item","detail":"the fourth vakka stone","count":1}
@@ -626,8 +626,8 @@
 {"place_id":"kothringi-ruin-m14-m71","seq":3,"give_kind_id":"boss-chest","detail":"the diggers' haul","count":1}
 {"place_id":"kothringi-ruin-m14-m71","seq":4,"give_kind_id":"treasure","detail":"bead strings and moonstone in the cairns","count":2}
 {"place_id":"kothringi-ruin-m14-m71","seq":5,"give_kind_id":"spell-tome","detail":"an Expert Illusion tome, Reveal Secrets, on the lap of the moonstone statue under the largest cairn","count":1}
-{"place_id":"kothringi-ruin-m17-m86","seq":0,"give_kind_id":"combat-foes","detail":"drowned boatwrights in the boat-house and the rope-walk","count":1,"reward_kind_id":"treasure"}
-{"place_id":"kothringi-ruin-m17-m86","seq":1,"give_kind_id":"combat-boss","detail":"the ship's master at the steering oar, who will not have the drum beaten by a stranger","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"kothringi-ruin-m17-m86","seq":0,"give_kind_id":"combat-foes","detail":"skeletons of Kothringi boatwrights in the boat-house and the rope-walk","count":1,"reward_kind_id":"treasure"}
+{"place_id":"kothringi-ruin-m17-m86","seq":1,"give_kind_id":"combat-boss","detail":"the ship's master, a crowned skeleton at the steering oar, who will not have the drum beaten by a stranger","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"kothringi-ruin-m17-m86","seq":2,"give_kind_id":"boss-chest","detail":"the master's sea-chest in the stern","count":1}
 {"place_id":"kothringi-ruin-m17-m86","seq":3,"give_kind_id":"unique-item","detail":"the crimson sail-cloak, in the sail-loft","count":1}
 {"place_id":"kothringi-ruin-m17-m86","seq":4,"give_kind_id":"combat-creature","detail":"crocodiles below the slip","count":1,"reward_kind_id":"treasure"}
@@ -688,8 +688,8 @@
 {"place_id":"lilmoth","seq":22,"give_kind_id":"treasure","detail":"Salvage from the drowned Imperial villas","count":3}
 {"place_id":"lilmoth","seq":23,"give_kind_id":"communion","detail":"the Hist's communion, Bind the Dying (for 30 seconds a foe up to level 40 that takes a killing blow turns and fights for the player, then falls), which the two minders give once for a deed. The player heals the hurt minder with a spell before the other, then dives past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl","count":1}
 {"place_id":"lilmothiit-ruin-1-m107","seq":0,"give_kind_id":"unique-item","detail":"the Hider's Mask, in the sickroom, on the smallest bed","count":1}
-{"place_id":"lilmothiit-ruin-1-m107","seq":1,"give_kind_id":"combat-foes","detail":"masked shades of the plague-dead in the sickroom and the school","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"lilmothiit-ruin-1-m107","seq":2,"give_kind_id":"combat-boss","detail":"the kite-master, a tall shade who climbs the lines","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"lilmothiit-ruin-1-m107","seq":1,"give_kind_id":"combat-foes","detail":"ghosts of the plague-dead, in fox masks, in the sickroom and the school","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"lilmothiit-ruin-1-m107","seq":2,"give_kind_id":"combat-boss","detail":"the kite-master, a tall ghost in an orange coat","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":3,"give_kind_id":"boss-chest","detail":"the kite-master's chest, under the ramp","count":1}
 {"place_id":"lilmothiit-ruin-1-m107","seq":4,"give_kind_id":"combat-creature","detail":"giant snakes in the flooded holes","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":5,"give_kind_id":"harvest-rare","detail":"orange dye-root in the kitchen wall","count":1}
@@ -805,7 +805,7 @@
 {"place_id":"mine-5-m64","seq":1,"give_kind_id":"ore-vein","detail":"iron in the old drift","count":1}
 {"place_id":"mine-5-m64","seq":2,"give_kind_id":"smelter","detail":"in the yard above the adit","count":1}
 {"place_id":"mine-5-m64","seq":3,"give_kind_id":"combat-creature","detail":"giant spiders behind the wall, their webs hung with chips","count":1,"reward_kind_id":"boss-chest","setting":"interior"}
-{"place_id":"mine-5-m64","seq":4,"give_kind_id":"combat-boss","detail":"the shape in the throne, a priest-shade whose voice comes from the stones","count":1,"reward_kind_id":"boss-chest","setting":"interior"}
+{"place_id":"mine-5-m64","seq":4,"give_kind_id":"combat-boss","detail":"the wraith in the throne, a priestess whose voice comes from the stones","count":1,"reward_kind_id":"boss-chest","setting":"interior"}
 {"place_id":"mine-5-m64","seq":5,"give_kind_id":"boss-chest","detail":"under the crystal throne","count":1}
 {"place_id":"mine-5-m64","seq":6,"give_kind_id":"unique-item","detail":"the Listener, on the throne's arm","count":1}
 {"place_id":"mine-m12-m107","seq":0,"give_kind_id":"combat-foes","detail":"outlaws from the Percar hills in the mine mouth","count":5,"reward_kind_id":"boss-chest"}

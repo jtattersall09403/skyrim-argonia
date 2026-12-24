@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: mangrove (19%), reed (16%), fern (
 
 Majority Lukiul Argonians, Nibenese-descended families, Naka-Desh river-folk and a few Khajiit sailors. Perhaps 130 live in the region. <!-- region_note:kotherra-mangroves/people -->
 
-The places here belong to The Gideon Frontier (4 places, about 74 people), The Warden Marches (1 place, about 8 people) and The Naka-Desh (Riverbacks) (1 place, about 4 people); 3 places carry no culture in the data. <!-- place:region=kotherra-mangroves -->
+The places here belong to The Gideon Frontier (4 places, about 93 people), The Warden Marches (1 place, about 8 people) and The Naka-Desh (Riverbacks) (1 place, about 4 people); 3 places carry no culture in the data. <!-- place:region=kotherra-mangroves -->
 
 ## Its history, faith, trade and the present
 
@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Gideon (also called Twyllbek)
 
-A metropolis, about 600 m across, sited on coast, of The Gideon Frontier. In 4E 201 it is inhabited, held by The Gideon civic council in the old Governor's Mansion, over a Lukiul Argonian majority with Nibenese-descended families; 55 people live there. It is drafted: its place files are in newworld/places/gideon. <!-- place:gideon -->
+A metropolis, about 600 m across, sited on coast, of The Gideon Frontier. In 4E 201 it is inhabited, held by The Gideon civic council in the old Governor's Mansion, over a Lukiul Argonian majority with Nibenese-descended families; 74 people live there. It is drafted: its place files are in newworld/places/gideon. <!-- place:gideon -->
 
 Gideon is a walled city, the first settlement on the Blackwood Road from Leyawiin. Inside its walls stand a governor's mansion, a courthouse, a Temple of Dibella, an arena and mud bathhouses in a maze of cramped streets. Most buildings stand along Blackwood Way because it is the only dry ground through the town. <!-- place_note:gideon/overview --> In 4E 201 the council still sits in the Governor's Mansion. Judges still hear cases at the courthouse. Its clerks still store their records there; the townsfolk never gave up this Imperial habit. The council denies the Xeech-Leel's claim and deals with the Archwardens only at the toll gate of Fort Silvermoth. Carts on the Blackwood Road to Leyawiin leave from the Coach Gate in the east wall. <!-- place_note:gideon/present --> Most people are Lukiul Argonians who speak Cyrodiilic, trade with outsiders and stand apart from Argonian philosophy, beside Nibenese-descended families two centuries settled. Archein families survive as landholders and council servants. Some fifty-five people live in the city, nine of them in the reed lodges across the harbour; a few Khajiit, Redguards and elves have settled here for the road, the bank and the Company's pay. <!-- place_note:gideon/people --> Barsaebic Ayleids founded it as Twyllbek. The Kothringi left behind a devotion to Dibella that lasts in the town today. Imperial settlers built the mansion, the temple and Castle Giovesse beside it. In 4E 48 the An-Xileel's weapon killed Gideon's Lukiul and the undead host of Umbriel overran the town. Yet the damage to Gideon was light and its people stayed. <!-- place_note:gideon/history -->
 

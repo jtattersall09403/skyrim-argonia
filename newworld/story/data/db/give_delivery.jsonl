@@ -92,7 +92,7 @@
 {"place_id":"ayiin","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: an elder who sells food, picks and bows from a niche behind the water)"}
 {"place_id":"ayiin","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: a different fish on each terrace)"}
 {"place_id":"ayiin","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: old stone guardians of the waterworks, who wake when a bar is pulled out of order)"}
-{"place_id":"ayiin","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the engine-priest, a dried king in the machine-room)"}
+{"place_id":"ayiin","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the engine-priest, a Xanmeer skeleton in a bronze collar, in the machine-room)"}
 {"place_id":"ayiin","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the vault beside the lit passage)"}
 {"place_id":"ayiin","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: an overturned quarry cart in the ford)"}
 {"place_id":"ayiin","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the fourth vakka stone)"}
@@ -626,8 +626,8 @@
 {"place_id":"kothringi-ruin-m14-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the diggers' haul)"}
 {"place_id":"kothringi-ruin-m14-m71","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bead strings and moonstone in the cairns)"}
 {"place_id":"kothringi-ruin-m14-m71","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (spell-tome: an Expert Illusion tome, Reveal Secrets, on the lap of the moonstone statue under the largest cairn)"}
-{"place_id":"kothringi-ruin-m17-m86","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: drowned boatwrights in the boat-house and the rope-walk)"}
-{"place_id":"kothringi-ruin-m17-m86","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the ship's master at the steering oar, who will not have the drum beaten by a stranger)"}
+{"place_id":"kothringi-ruin-m17-m86","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: skeletons of Kothringi boatwrights in the boat-house and the rope-walk)"}
+{"place_id":"kothringi-ruin-m17-m86","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the ship's master, a crowned skeleton at the steering oar, who will not have the drum beaten by a stranger)"}
 {"place_id":"kothringi-ruin-m17-m86","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the master's sea-chest in the stern)"}
 {"place_id":"kothringi-ruin-m17-m86","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the crimson sail-cloak, in the sail-loft)"}
 {"place_id":"kothringi-ruin-m17-m86","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles below the slip)"}
@@ -688,8 +688,8 @@
 {"place_id":"lilmoth","give_seq":22,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Salvage from the drowned Imperial villas)"}
 {"place_id":"lilmoth","give_seq":23,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion, Bind the Dying (for 30 seconds a foe up to level 40 that takes a killing blow turns and fights for the player, then falls), which the two minders give once for a deed. The player heals the hurt minder with a spell before the other, then dives past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl)"}
 {"place_id":"lilmothiit-ruin-1-m107","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Hider's Mask, in the sickroom, on the smallest bed)"}
-{"place_id":"lilmothiit-ruin-1-m107","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: masked shades of the plague-dead in the sickroom and the school)"}
-{"place_id":"lilmothiit-ruin-1-m107","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the kite-master, a tall shade who climbs the lines)"}
+{"place_id":"lilmothiit-ruin-1-m107","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: ghosts of the plague-dead, in fox masks, in the sickroom and the school)"}
+{"place_id":"lilmothiit-ruin-1-m107","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the kite-master, a tall ghost in an orange coat)"}
 {"place_id":"lilmothiit-ruin-1-m107","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the kite-master's chest, under the ramp)"}
 {"place_id":"lilmothiit-ruin-1-m107","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant snakes in the flooded holes)"}
 {"place_id":"lilmothiit-ruin-1-m107","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: orange dye-root in the kitchen wall)"}
@@ -805,7 +805,7 @@
 {"place_id":"mine-5-m64","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: iron in the old drift)"}
 {"place_id":"mine-5-m64","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (smelter: in the yard above the adit)"}
 {"place_id":"mine-5-m64","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant spiders behind the wall, their webs hung with chips)"}
-{"place_id":"mine-5-m64","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the shape in the throne, a priest-shade whose voice comes from the stones)"}
+{"place_id":"mine-5-m64","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the wraith in the throne, a priestess whose voice comes from the stones)"}
 {"place_id":"mine-5-m64","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: under the crystal throne)"}
 {"place_id":"mine-5-m64","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Listener, on the throne's arm)"}
 {"place_id":"mine-m12-m107","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: outlaws from the Percar hills in the mine mouth)"}

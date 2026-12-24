@@ -696,11 +696,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D0",
    "danger_tier": "T1",
-   "wealth_score": 112,
+   "wealth_score": 113,
    "band": "P5",
    "open_tier": "T1",
    "ceiling_tier": "T5",
-   "why": "score 112 = metropolis 40 + importance 5 25 + population 55 17 + trade 24 (3 roads, major, boat stop, 5 traders) + economy +6 (+trade +market) -> P5 Rich; ceiling T5 (friendly: its people's own goods, its wealth's T5; reward band D0 T1)",
+   "why": "score 113 = metropolis 40 + importance 5 25 + population 74 18 + trade 24 (3 roads, major, boat stop, 5 traders) + economy +6 (+trade +market) -> P5 Rich; ceiling T5 (friendly: its people's own goods, its wealth's T5; reward band D0 T1)",
    "owner": null
   },
   {
@@ -3153,11 +3153,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D0",
    "danger_tier": "T1",
-   "wealth_score": 81,
+   "wealth_score": 82,
    "band": "P4",
    "open_tier": "T1",
    "ceiling_tier": "T4",
-   "why": "score 81 = small-city 26 + importance 4 20 + population 49 17 + trade 18 (2 roads, boat stop, 5 traders) + economy +0 (no telling words) -> P4 Prosperous; ceiling T4 (friendly: its people's own goods, its wealth's T4; reward band D0 T1)",
+   "why": "score 82 = small-city 26 + importance 4 20 + population 57 18 + trade 18 (2 roads, boat stop, 5 traders) + economy +0 (no telling words) -> P4 Prosperous; ceiling T4 (friendly: its people's own goods, its wealth's T4; reward band D0 T1)",
    "owner": null
   },
   {
