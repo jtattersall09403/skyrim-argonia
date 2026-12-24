@@ -861,10 +861,15 @@ def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> Non
     # sink window: the edits check judges it, so the seating row here leaves it out
     from tools.newworld.place import edits as E
     seated = {s.lower() for s in E.seat_rows()}
+    # the water plants the edits posed by the surface, as the stage recorded them: never judged by a sink into the bed
+    ed = plugin / "refs/flora/edits.json"
+    water = jload(ed).get("water", {}) if ed.exists() else {}
     for r in rows:
         b = by_key.get(r["key"].lower()) or {}
         if f"{b.get('plugin', '')}:{b.get('edid', '')}".lower() in seated:
             r["seated"] = True
+        if r["db"] in water:
+            r["seated"], r["afloat"] = True, water[r["db"]] == "on"
     work = out / "refs"
     work.mkdir(exist_ok=True)
     shutil.copy(src, work / "bases.json")

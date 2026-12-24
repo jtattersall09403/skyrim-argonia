@@ -487,7 +487,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, PATCHED, "out:newworld/plugin/patch/flora/bases.json", f"src:{EDITS_FILE}", LAID, "db:flora_base", "db:flora_family",
                  "out:newworld/plugin/refs/roads/clear.json",
                  "src:newworld/sources/key.json", "src:tools/newworld/place/edits.py", "src:tools/newworld/place/__main__.py",
-                 "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/seat.py", "src:tools/newworld/place/audit.py", IDSPACE_EDITS),
+                 "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/seat.py", "src:tools/newworld/place/surface.py", "src:tools/newworld/place/audit.py", IDSPACE_EDITS),
           check_reads=("src:tools/newworld/world/roadclear.py", "src:tools/newworld/world/roadpatch.py",
                        "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/world/texture.py",
                        "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py", LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "db:water_kind", "db:road", "db:road_class",

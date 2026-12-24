@@ -172,6 +172,15 @@ bounded area:
   with their nearest piece, and on any verge plant the seat audit faults (`patch.verge_seat_faults`).
   Before a turn rule is written, the piece's long axis is read from its bounds and the turn from the convention
   (Skyrim turns z clockwise from above: +x goes to (cos rz, -sin rz); `place.fence_rz`).
+- a plant that grows in water is posed by the water's surface as well as by its bed, one `water` row a flora family in
+  `newworld/sources/placed_edits.jsonl` (`{"op": "water", "family": <flora_family id>, "to": {"pose": "under" | "on"},
+  ...}`), laid by the `edits` stage (`tools/newworld/place/surface.py`): `under`, a weed scaled down until its mesh's
+  highest point lies below the surface at its own depth; `on`, a pad with its pivot on the surface. The placer sets a
+  plant's height and size from the bed alone, so when a flora set gains a water plant, read its mesh's height at the
+  scales its maker placed it (its share out of the water, its pivot against the surface) and compare with ours over the
+  depths our beds give; where its maker keeps it under or on the water, its family gets its row in the same commit.
+  A plant its maker lets break the surface (kelp, reeds) gets none. The stage's check fails on any plant of a named
+  family off its pose, and the read-back judges a pad by the surface, never by the bed.
 
 - the world's creatures change only by a row of `newworld/sources/ecology_patches.jsonl`, laid by the
   `ecology-patch` stage (`tools/newworld/ecology/patch.py`) from the base (`out/newworld/plugin/placed/ecology`) into

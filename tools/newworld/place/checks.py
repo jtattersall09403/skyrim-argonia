@@ -21,6 +21,7 @@ from scipy.spatial import cKDTree
 
 from tools.newworld.place import audit as seat_audit
 from tools.newworld.place import place as P
+from tools.newworld.place.surface import Water
 
 QUANT_M = 4 / P.UPM
 
@@ -152,7 +153,12 @@ def run(folder=None, refs=None) -> int:
         total += 1; within += d <= 45
     res["open_sides_facing_uphill"] = {"within_45deg": within, "of": total, "share": round(within / max(1, total), 4)}
     # the seating audit (audit.py): every fault class zero, judged from the written refs against the ground
-    au = seat_audit.audit(({**r, "model": rec[src[i]]["model"]} for i, r in enumerate(refs)), seat_audit.world_ground(W), prof)
+    # a pad lying on the water (`afloat`: a water row's family posed "on") has no ground to touch: the surface is its seat
+    au = seat_audit.audit(({**r, "model": rec[src[i]]["model"]} for i, r in enumerate(refs) if not r.get("afloat")),
+                          seat_audit.world_ground(W), prof)
+    off = [i for i, r in enumerate(refs) if r.get("afloat") and abs(zs[i]) > Water.ON_M * P.UPM + 0.1]
+    hard("floating_plants_off_the_water", len(off), not off)
+    where("floating_plants_off_the_water", off)
     for fl, v in au["faults"].items():
         hard(f"seat_{fl}", {"total": v["total"], "by_kind": v["by_kind"], "worst": v["worst"][:3]}, v["total"] == 0)
     # spacing

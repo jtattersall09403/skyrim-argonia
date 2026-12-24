@@ -76,6 +76,7 @@ nothing is placed again. An edit of one placed thing (a tree removed, a rock mov
 | A change to | Edit | Runs | Follows | Left alone | Beyond this build |
 |---|---|---|---|---|---|
 | One placed thing | `python3 -m tools.newworld.place edit`, as above | `edits` | `navmesh` (the cells within reach), `map`, `esm`, `readback`, `upload`; `mist` only when a cell's count changes | `place`, and every ground stage: `terrain` to `landings`, `paint` | the deploy; `dyndolod` alone, `texgen` only for a base new to the world, never terrain LOD; a built place whose `clear.jsonl` names an edited thing or whose cells hold one (the skill `place-change`) |
+| How a family of water plants is posed by the surface | a `water` row of `newworld/sources/placed_edits.jsonl` ([SKILL.md](SKILL.md), the fixed base's patches); the rule `tools/newworld/place/surface.py` | `edits` | as one placed thing, over every cell that holds the family | as one placed thing; `flora-patch` | as one placed thing |
 
 After a change to the placement's rules, read the `ORPHANED` lines of the plan and of the `edits` stage: each is an
 edit whose thing the rules no longer place. Answer each with a new edit or with `edit restore`.

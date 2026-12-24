@@ -330,6 +330,42 @@ def test_a_drop_row_takes_away_every_thing_of_its_base_and_nothing_else(world):
     assert sum(json.loads((world["refs"] / "counts.json").read_text()).values()) == len(THINGS) - 2
 
 
+def test_a_water_row_poses_its_family_by_the_surface_and_the_check_catches_what_is_not(world, monkeypatch):
+    """2026-12-24: half the province's giant seaweed stood out of the sea by up to 40 m, and lily pads hung over the
+    water: the placer poses every plant from the bed. OAK plays the weed (10 units down, 40 tall), PALM the pad."""
+    import numpy as np
+    from tools.newworld.place import surface as S
+    placement(world["placed"], [t for t in THINGS])
+    for f in world["placed"].glob("cy*.jsonl"):       # the bed 1,000 units down
+        f.write_text("".join(json.dumps({**json.loads(ln), "z": -1000.0, "pos": [*json.loads(ln)["pos"][:2], -1000.0]},
+                                        separators=(",", ":")) + "\n" for ln in f.read_text().splitlines()))
+    monkeypatch.setattr(S, "mesh_points", lambda m, r=None: np.array([[0.0, 0, 0], [0, 0, 3000.0]]))
+    monkeypatch.setattr(P, "jsonl", lambda t: [{"id": "treeoak", "flora_family_id": "weed"}, {"id": "treepalm", "flora_family_id": "pad"},
+                                                {"id": "rockbig", "flora_family_id": "rock"}])
+    row = {"op": "water", "by": "agent", "at": "2026-12-24T00:00:00Z", "tier": "AGENT_INVENTED"}
+    world["edits"].write_text(json.dumps({**row, "n": 1, "family": "weed", "to": {"pose": "under"}}) + "\n"
+                              + json.dumps({**row, "n": 2, "family": "pad", "to": {"pose": "on"}}) + "\n")
+    rec = apply(world)
+    got = {o["id"]: o for f in world["refs"].glob("cy*.jsonl") for o in map(json.loads, f.read_text().splitlines())}
+    tops = set()
+    for (base, x, y), r in world["by"].items():
+        o = got[r["id"]]
+        assert o["fid"] == r["fid"] and o["pos"][:2] == [x, y] and o["rot"] == r["rot"]
+        if base == OAK:
+            top = o["pos"][2] + 3000 * o["scale"]
+            assert o["pos"][2] == -1000 and -1000 * S.Water.UNDER_SHARE - 1 <= top <= -S.Water.UNDER_M * P.UPM + 1
+            tops.add(round(top))
+        else:
+            assert (o["pos"][2], o["scale"]) == ((0.0, 1.0) if base == PALM else (-1000.0, 1.0))
+    assert len(tops) > 1 and rec["watered"] == {"Trees.esp:TreeOak": 4, "Trees.esp:TreePalm": 2}
+    assert rec["water"] == {"treeoak": "under", "treepalm": "on"}       # what the read-back judges them by
+    poses = E.water_poses(E.water_rows(world["edits"]))
+    assert E.water_faults(world["refs"], poses) == [] and len(E.water_faults(world["placed"], poses)) == 6
+    # water too shallow for the plant at any size it is given: taken away
+    weed = {"id": "a", "model": "m", "pos": [0, 0, -100.0], "rot": [0, 0, 0], "scale": 1.0}
+    assert S.Water().pose(weed, "under") == "drop" and S.Water().pose({**weed, "pos": [0, 0, -3500.0]}, "under") is None
+
+
 def test_an_identity_is_the_same_after_the_origin_moves(monkeypatch):
     """A placed thing's identity (and so every edit's anchor) is in the map's frame: the move renames nothing."""
     before = P.ident("00ABCD:Skyrim.esm", 1000.5, 2000.25, (0, 0))
