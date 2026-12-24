@@ -1345,7 +1345,7 @@
 {"place_id":"outpost-m3-m83","seq":4,"give_kind_id":"treasure","detail":"the packs of the guide and his two travellers, in the reeds beside the clearing","count":1}
 {"place_id":"outpost-m6-m66","seq":0,"give_kind_id":"communion","detail":"the power Wall of Trees, given by the young Hist after the player has spoken with its minder","count":1}
 {"place_id":"outpost-m6-m66","seq":1,"give_kind_id":"trader-apothecary","detail":"Heem-Jasa, beside the tree, sells swamp fungus, cures for poison and rot-lung and dried frog","count":1}
-{"place_id":"outpost-m6-m66","seq":2,"give_kind_id":"trainer","detail":"Heem-Jasa, who teaches Alchemy to Adept","count":1}
+{"place_id":"outpost-m6-m66","seq":2,"give_kind_id":"trainer","detail":"Adept Alchemy, taught by Heem-Jasa","count":1}
 {"place_id":"outpost-m6-m66","seq":3,"give_kind_id":"fishing","detail":"a spear rest at the head of the creek","count":1}
 {"place_id":"outpost-m6-m66","seq":4,"give_kind_id":"cooking-pot","detail":"Paa-shei's pot beside the door of the house","count":1}
 {"place_id":"outpost-m6-m66","seq":5,"give_kind_id":"tanning-rack","detail":"a tanning rack behind the house","count":1}
