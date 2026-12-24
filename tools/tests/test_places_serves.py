@@ -116,3 +116,9 @@ def test_the_builders_page_says_what_each_room_gives():
     page = programme.page(doc)
     assert "| `H` | home |  | a locked chest |" in page
     assert "| `C` | home | House Cardruhn (front) | nothing |" in page and "### House Cardruhn" in page
+
+
+def test_a_tent_furnished_out_of_doors_is_a_room_of_the_place():
+    row = {"room": "Tent", "use": "home", "gives": []}
+    assert any("Tent is no room" in f for f in serves.judge(city([row], []), None))
+    assert not any("Tent is no room" in f for f in serves.judge(city([row], [], refs={"exterior": [{"layout": "Tent"}]}), None))

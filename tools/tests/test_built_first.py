@@ -128,3 +128,12 @@ def test_the_beds_come_from_the_kits_rooms(tmp_path):
     (city / "furnish/Hall.1.json").write_text(json.dumps({"things": [{"role": "bed"}, {"role": "seat"}]}))
     assert BF.level_beds("p", city.parent, places) == 2
     assert {r["room"]: r["beds"] for r in BF.rooms("p", places)} == {"Home": 3, "Hall_1": 1}
+
+
+def test_a_tent_furnished_out_of_doors_has_its_own_built_beds(tmp_path):
+    places = _place(tmp_path, [_who(1, "service", "p.mat")], rooms=[_room("Home", 0), _room("Hall", 0), _room("Tent", 1)])
+    (places / "p/spaces/exterior").mkdir()
+    (places / "p/spaces/exterior/refs.jsonl").write_text(json.dumps({"id": "p.mat", "layout": "Tent"}) + "\n")
+    refs = BF._refs(places / "p")
+    assert refs["p.mat"]["space"] == "Tent"
+    assert BF.added([_who(1, "service", "p.mat")], refs, {"Tent": 1}) == set()

@@ -45,6 +45,12 @@ site's middle and its turn, and writes `draft/refs.jsonl` in the staged pose (Ca
 5. Lay a level pad of ground (`land.jsonl`) under each corner that will be furnished, before it is furnished.
 6. Furnish the corners by relation: `draft/outdoors/<space>/` needs its room, furnish and solids files, and the draft needs
    `spots.json`, `land.npz` (the ground with the pads in it) and the pieces' models under `draft/Data`.
+   A tent, a head with a room in it or any space its people enter and leave by one way says `one_way_in: true` in
+   `draft/spaces.json`, so its counter and chests are judged by who uses them. A room the kit holds open to the outdoors
+   (`rooms/<Room>` with `world` in its room.json) is furnished as an outdoor space: its folder under `draft/outdoors/`, its
+   row in `draft/spaces.json` (outline from its zones, its way in, `one_way_in`). A spot that names a thing to be placed
+   (a mat, a chest) leaves `spots.json` before the run, or its own thing is refused there. Each such home has its row in
+   the programme's `rooms`, its built beds from `built_first beds`.
 7. Commit the place's files before the map, the seams check or the build's checks: each reads the place from the commit.
 
 ## 1. Rebuild the kit

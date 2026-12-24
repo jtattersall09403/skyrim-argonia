@@ -1,0 +1,413 @@
+{
+ "place_id": "ysan",
+ "about": "The people of Ysan, the Stone-Sleepers' landing, cast from its record and from the seven sleeping places its kit built (codex-city-kit-builder, build/ysan). Tsatva-Ru is quest 7's diver; Oleeta is the keeper of the Chainbreakers' safe house under the loading shed. The place has no guards.",
+ "guard_body": "levy",
+ "cast_from": "9fc04c0f07b4",
+ "households": [
+  {
+   "id": "ysan.household.Hand",
+   "home_space": "exterior",
+   "name": null
+  },
+  {
+   "id": "ysan.household.Head",
+   "home_space": "exterior",
+   "name": null
+  },
+  {
+   "id": "ysan.household.Burner",
+   "home_space": "exterior",
+   "name": null
+  },
+  {
+   "id": "ysan.household.Shed",
+   "home_space": "exterior",
+   "name": null
+  },
+  {
+   "id": "ysan.household.Buyer",
+   "home_space": "exterior",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "ysan.SGB0PRQH1R828FKYCKVE2NVMZ6",
+   "name": "Tsatva-Ru",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "ysan.household.Head",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "diver for sunken stone and salvage",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She dives for the giant's stones and brings up salvage between loads. She swam into the wreck in the bight once, heard feet on the planks of the hold and has not been back.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "newworld/story/quests/main/mn07.yaml",
+      "place_note:ysan/people",
+      "place_note:ysan/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "ysan.KXY0N9EQRAZA1BPRZP1FBVQ9K4",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "cast": "npc.mn07.ysan-diver",
+   "personality": {
+    "situation": "she heard feet in the hold of the wreck and swam out again, and now no diver of Ysan will go back in",
+    "attitude": "civil",
+    "cares": "good salvage; the divers she works with; a job done safely",
+    "register": "careful",
+    "why": "she tells a stranger what is down there because she would sooner not see one drown"
+   }
+  },
+  {
+   "id": "ysan.34TR4J22TQA3PAD9WEX8TXG23D",
+   "name": "Mureel-Ta",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "ysan.household.Hand",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "stone-trader at the landing: hide armour and hunting bows, iron tools and picks, Hist-sap and jungle ingredients, and Ysan's own cut stone and lime",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She sells what comes down from Tsonac out of a tent in the giant's hand, and she sets the price of the stone. Her daughter lives with an elder in Tsonac, and she goes home to see her between loads.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:ysan/0",
+      "place_note:ysan/economy",
+      "place_note:ysan/conflict"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Thorn has not paid us for a single block since those lintels went missing.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:ysan/0",
+      "place_note:ysan/economy",
+      "place_note:ysan/conflict"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "She will not lower her price for Gilvas Drelen, because he asked her to sell him the giant's head for a garden.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:ysan/0",
+      "place_note:ysan/economy",
+      "place_note:ysan/conflict"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "ysan.VPSD8BEHAPEXEZT2DE9Z4S3004",
+     "kind": "partner-of"
+    },
+    {
+     "to": "tsonac.YNPEJ526S150ANBRVB55AZ5776",
+     "kind": "parent-of"
+    },
+    {
+     "to": "tsonac.ATNDYX78KSBM78EPBVYCDJD21X",
+     "kind": "kin-of"
+    },
+    {
+     "to": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult with a young daughter",
+   "personality": {
+    "situation": "the buyer from Thorn has asked for the giant's head twice, and she has put her price up each time",
+    "attitude": "civil",
+    "cares": "the price of stone; her daughter in Tsonac; the giant's face",
+    "register": "brisk",
+    "why": "she trades with outsiders all day and gives nothing away"
+   }
+  },
+  {
+   "id": "ysan.VPSD8BEHAPEXEZT2DE9Z4S3004",
+   "name": "Haxu",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "ysan.household.Hand",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "mason who sets the stones of the giant",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He has set the giant's knees, its back and one of its hands, and he is working on the other arm. He sleeps in its lap when the weather is dry so that he can start early.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ysan/overview",
+      "place_note:ysan/present",
+      "place_note:ysan/hooks"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "If anybody has our lintels it is that crew on Skeith. They pass here at night with no lamp lit.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ysan/overview",
+      "place_note:ysan/present",
+      "place_note:ysan/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "ysan.34TR4J22TQA3PAD9WEX8TXG23D",
+     "kind": "partner-of"
+    },
+    {
+     "to": "tsonac.YNPEJ526S150ANBRVB55AZ5776",
+     "kind": "parent-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult with a young daughter",
+   "personality": {
+    "situation": "the other arm needs a block that nobody has found yet, and he is sure that it is lying under the jetty",
+    "attitude": "warm",
+    "cares": "which block goes where; the giant's other eye; the thieves on Skeith",
+    "register": "plain",
+    "why": "he is happiest when somebody asks him about the work"
+   }
+  },
+  {
+   "id": "ysan.GSZ2KPB534V0S8JTZADWDKCGBB",
+   "name": "Weejum",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "ysan.household.Burner",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "lime-burner at the kiln; has a spare bed for travellers",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He took over the kiln when the last burner's chest went bad, and he ties a wet cloth over his snout to work it. He gives his spare bed to anyone who comes in off the road.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ysan/overview",
+      "place_note:ysan/look",
+      "place_give:ysan/2"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he has started to cough at night, and he has not told the others",
+    "attitude": "warm",
+    "cares": "a dry night for the kiln; news from the road; his cough",
+    "register": "plain",
+    "why": "he works alone and likes a guest to talk to"
+   }
+  },
+  {
+   "id": "ysan.KXY0N9EQRAZA1BPRZP1FBVQ9K4",
+   "name": "Paddles-Both-Sides",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "ysan.household.Head",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "boatman who takes stone and lime to Thorn",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He poles the stone boats up the coast to Thorn, and he sleeps in the giant's head because it is the driest roof at Ysan. He was a porter on Tsonac's quay stair until he found that boats do the carrying for him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ysan/people",
+      "place_note:ysan/present",
+      "place_note:ysan/hooks",
+      "newworld/story/quests/main/mn07.yaml"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "ysan.SGB0PRQH1R828FKYCKVE2NVMZ6",
+     "kind": "friend-of"
+    },
+    {
+     "to": "tsonac.9AAAF05JP02BAF8SKNX52H16WJ",
+     "kind": "friend-of"
+    },
+    {
+     "to": "ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "young",
+   "age_band_why": "the backstory gives him one trade before this one",
+   "personality": {
+    "situation": "he put the first ten gold into the share for whoever clears the hold of the wreck",
+    "attitude": "curt",
+    "cares": "his boat; the weather; the cargo still lying in the wreck",
+    "register": "brisk",
+    "why": "he is always about to miss the tide"
+   }
+  },
+  {
+   "id": "ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG",
+   "name": "Oleeta",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "ysan.household.Shed",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "boatwoman who looks after the goods in the loading shed",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She sleeps on a mat beside the goods and takes a boat out when there is more than one load. She is the first at Ysan to walk up to a trader who asks after labour, and she stands there until he has gone.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ysan/dangers",
+      "place_note:ysan/people",
+      "story/design/quests/lines/chainbreakers-newworld.md"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "ysan.KXY0N9EQRAZA1BPRZP1FBVQ9K4",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "she sits up some nights and watches the water, and tells the others that she sleeps badly",
+    "attitude": "curt",
+    "cares": "who comes down the road; boats after dark; people with nowhere to sleep",
+    "register": "careful",
+    "why": "she decides who a stranger is before she says much"
+   }
+  },
+  {
+   "id": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "name": "Gilvas Drelen",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "stone-grey",
+   "household": {
+    "id": "ysan.household.Buyer",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "buyer of stone for the broker Jeer-Moza of Thorn",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He was sent from Thorn to buy stone and to find out what became of three carved lintels. He has offered twice for the giant's head on behalf of a client with a garden, and he sleeps in the tent furthest from it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ysan/conflict",
+      "place_note:ysan/people",
+      "place_note:ysan/economy"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "He thinks that Mureel-Ta sold the lintels twice, and he has told her so in front of everybody.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:ysan/conflict",
+      "place_note:ysan/people",
+      "place_note:ysan/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG",
+     "kind": "works-for"
+    },
+    {
+     "to": "ysan.34TR4J22TQA3PAD9WEX8TXG23D",
+     "kind": "rival-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "his client wants an answer about the head, and he will not pay for another load until the lintels are found",
+    "attitude": "grand",
+    "cares": "his client; the lintels; a proper bed",
+    "register": "salesman",
+    "why": "he is a city man who has been too long in a tent"
+   }
+  }
+ ]
+}

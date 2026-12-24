@@ -170,7 +170,8 @@ def judge(P: dict, kind: str | None) -> list[str]:
     out = [f"serves: {s} has two rows or more" for s, n in named.items() if n > 1]
     out += [f"serves: {s} ({P['spaces'][s].get('name')}) has no row: say what it gives the player "
             f"(place-design, Every building earns its door)" for s in sorted(P["outer"] - set(named))]
-    out += [f"serves: {s} is no room of the place" for s in sorted(set(named) - set(P["spaces"]))]
+    yards = {r.get("layout") for r in P["refs"].get("exterior", [])}      # a tent or an open hall, furnished out of doors
+    out += [f"serves: {s} is no room of the place" for s in sorted(set(named) - set(P["spaces"]) - yards)]
     people, lived = {p["name"] for p in P["folk"]}, {p.get("home") for p in P["folk"]}
     out += [f for r in table if r["room"] in P["spaces"] for f in _row_faults(P, r, people, lived)]
     out += whose.faults(table, P["refs"], P.get("runner") or {})

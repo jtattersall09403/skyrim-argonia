@@ -269,7 +269,9 @@ Skyrim quest stage when read, a letter, a treasure map, a Hearthfire building pi
 value, so it leaves every room, container and body unless a row authors it back; only the scripts listed in
 `scale.json` `split.harmless_scripts` (a sound, a living ingredient's look) stay as dressing. Read the split's list for
 `carries its maker's story script` and record each such loose thing under `taken_out` with its reason. A thing of our
-own made for the room (a named ledger, a household key) is a new row with its reason, named for the place.
+own made for the room (a named ledger, a household key) is a new row with its reason, named for the place. A jewel of the
+place's own (a record's `unique-item`) is a held amulet or ring laid as a ref that carries `name`, with a `loose` row of
+the ref's id: the build makes the copy under that name.
 
 **Traders' lists.** A list is written whole, seller by seller, in this order. Each step says what the list must be when it
 is done; `stock.rules` names the seller and the row that is not.

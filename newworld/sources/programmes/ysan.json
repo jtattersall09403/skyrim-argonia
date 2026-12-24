@@ -1,0 +1,152 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "ysan",
+ "title": "Ysan",
+ "read_at": {
+  "exterior": "5fee771",
+  "interior": "a9a2ed8"
+ },
+ "who": [
+  "Seven people live at Ysan: six Argonians, most of them Stone-Sleepers of Tsonac, and a Dunmer buyer from Thorn. They dive for the blocks of a colossal seated figure and build it again on the beach.",
+  "Nobody runs the landing. Tsonac's elders own it and leave the seven people to their work."
+ ],
+ "rule": [
+  "Ysan has no leader, no guard and no jail. A quarrel goes to Tsonac's elders."
+ ],
+ "soft": [],
+ "day": [
+  [
+   "Morning, 6 to 12",
+   "work at the giant, the kiln, the boats and the shop"
+  ],
+  [
+   "Midday, 12 to 1",
+   "a meal at the cook fire"
+  ],
+  [
+   "Evening, 7 to 10",
+   "the cook fire"
+  ],
+  [
+   "Night, 10 to 6",
+   "asleep, each in a place of their own"
+  ]
+ ],
+ "forbidden": [
+  "A Hist: Ysan has none.",
+  "A sign, a tally, a toll or an office of any kind.",
+  "A word from anyone that the giant is odd, or about who set the lintels in the drowned hall."
+ ],
+ "needs": [],
+ "people": [],
+ "sites": [
+  "ysan"
+ ],
+ "rooms": [
+  {
+   "room": "HeadHall",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "quest",
+     "what": "the home of Tsatva-Ru, the diver of main quest 7",
+     "quest": "mn07"
+    },
+    {
+     "kind": "treasure",
+     "what": "the divers' locked chest of salvage"
+    },
+    {
+     "kind": "way-on",
+     "what": "steps up to the empty eye and out over the brow, a climb with a view of the bight"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "DrownedHall",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "combat-boss",
+     "what": "the dreugh in the flooded hall",
+     "seq": 4
+    },
+    {
+     "kind": "unique-item",
+     "what": "the giant's other eye, on its block in the dry chamber",
+     "seq": 3
+    },
+    {
+     "kind": "treasure",
+     "what": "the log chest on the dry floor of the side cell"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the three vanished lintels, set over the old doorways"
+    }
+   ],
+   "beds": 0
+  },
+  {
+   "room": "Trader",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "seq": 0,
+     "person": "Mureel-Ta",
+     "what": "the stone-seller's shop in the palm of the giant's hand"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Mason",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "way-on",
+     "what": "the climb into the giant's lap and on up the scaffold to the open neck"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Burner",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "seq": 2,
+     "person": "Weejum",
+     "what": "a spare bed for a traveller, free for the night"
+    }
+   ],
+   "beds": 2
+  },
+  {
+   "room": "Buyer",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the locked money offered for the giant's head"
+    }
+   ],
+   "beds": 1
+  },
+  {
+   "room": "Shed",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "person": "Oleeta",
+     "what": "the keeper sees every boat that passes the bight at night"
+    }
+   ],
+   "beds": 1
+  }
+ ]
+}

@@ -57,7 +57,8 @@ def building(space: str) -> str:
 
 
 def _refs(pdir: Path) -> dict[str, dict]:
-    return {r["id"]: {**r, "space": f.parent.name} for f in (pdir / "spaces").glob("*/refs.jsonl") for r in _jsonl(f)}
+    # a thing its builder furnished an outdoor space with (a tent in a yard) stands in that space, the ref's `layout`
+    return {r["id"]: {**r, "space": (f.parent.name == "exterior" and r.get("layout")) or f.parent.name} for f in (pdir / "spaces").glob("*/refs.jsonl") for r in _jsonl(f)}
 
 
 def rooms(place: str, places: Path = PLACES) -> list[dict]:
@@ -180,7 +181,7 @@ def level_beds(place: str, city: Path, places: Path = PLACES) -> int:
     """Each room's `beds` in the programme that holds it: the places to sleep the kit says it built there, or, where it
     does not say, the beds its furnishing stands."""
     got: dict[str, int] = {}
-    for f in [*city.glob("rooms/*.json"), *city.glob("draft/rooms/*/room.json"), *city.glob("interior/rooms/*/room.json")]:
+    for f in [*city.glob("rooms/*.json"), *city.glob("draft/rooms/*/room.json"), *city.glob("draft/outdoors/*/room.json"), *city.glob("interior/rooms/*/room.json")]:
         doc = json.loads(f.read_text())
         key = (f.parent.name if f.name == "room.json" else f.stem).replace(".", "_")
         laid = f.with_name("furnish.json") if f.name == "room.json" else f.parent / "furnish" / f.name
