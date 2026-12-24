@@ -9,6 +9,9 @@ the city's programme under its own `site`:
                 "seq": <the record's give it is>, "person": "<who gives it>", "quest": "<quest id>"}],
      "errand": "<what somebody here wants done, where the records already tell of it>"}
 
+A `skill-book` give says which held book it is (`item`), one copy of a title across all places. A `treasure` lies behind a
+lock unless its give says `"open": true` (things in plain sight, taking them theft).
+
 A kind is one of newworld/sources/research/give_kinds.json (`kinds`, and the few `room_kinds` only a room gives). When a
 room is open and who lives there are never written here: both are read from the place's own files.
 
@@ -198,10 +201,14 @@ def owed(P: dict) -> list[str]:
         s = r["room"]
         for g in r.get("gives") or []:
             k = g["kind"]
-            if k == "treasure" and not any(c.get("lock") for c in held.get(s, [])):
+            if k == "treasure" and g.get("open"):
+                if not any(sp == s for sp, _ in lie):
+                    out.append(f"{s}: stock: something loose worth taking ({g['what']})")
+            elif k == "treasure" and not any(c.get("lock") for c in held.get(s, [])):
                 out.append(f"{s}: stock: a locked container ({g['what']})")
-            if k == "skill-book" and not any(sp == s and i in books for sp, i in lie) \
-                    and not any(i["item"] in books for c in held.get(s, []) for i in c.get("items") or []):
+            book = {g["item"]} if g.get("item") else books
+            if k == "skill-book" and not any(sp == s and i in book for sp, i in lie) \
+                    and not any(i["item"] in book for c in held.get(s, []) for i in c.get("items") or []):
                 out.append(f"{s}: stock: a skill book ({g['what']})")
             if g.get("person") and k.startswith(BY_A_PERSON) and (g["person"], k) not in does:
                 out.append(f"{s}: people: {g['person']} as {k} ({g['what']})")

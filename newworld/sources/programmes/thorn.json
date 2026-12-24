@@ -1229,7 +1229,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Speech: in the back room, not for sale"
+     "what": "a skill book, Speech: in the back room, not for sale",
+     "item": "Skyrim.esm:01B00E"
     }
    ],
    "errand": "he is looking for the family of a runaway the Dravels never caught"
@@ -1297,7 +1298,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Two-Handed: about the day the Dres fell"
+     "what": "a skill book, Two-Handed: about the day the Dres fell",
+     "item": "Skyrim.esm:01AFD8"
     },
     {
      "kind": "treasure",
@@ -1359,7 +1361,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Lockpicking: with her notes in the margins"
+     "what": "a skill book, Lockpicking: with her notes in the margins",
+     "item": "Skyrim.esm:01B019"
     },
     {
      "kind": "treasure",
@@ -1387,7 +1390,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Alteration: taken from the old guild hall"
+     "what": "a skill book, Alteration: taken from the old guild hall",
+     "item": "Skyrim.esm:01AFC9"
     }
    ]
   },
@@ -1464,7 +1468,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Conjuration: among the ancestor things"
+     "what": "a skill book, Conjuration: among the ancestor things",
+     "item": "Skyrim.esm:01AFE8"
     }
    ],
    "errand": "she is looking for the family of a runaway"
@@ -1497,7 +1502,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Speech: a book of field law"
+     "what": "a skill book, Speech: a book of field law",
+     "item": "Skyrim.esm:01B025"
     },
     {
      "kind": "treasure",
@@ -1527,7 +1533,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Sneak: beside the scales"
+     "what": "a skill book, Sneak: beside the scales",
+     "item": "Skyrim.esm:01B01F"
     }
    ],
    "errand": "the tally names the night the gate of Fort Thornmoth is left open"
@@ -1558,7 +1565,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Archery: on taking fish with a bow"
+     "what": "a skill book, Archery: on taking fish with a bow",
+     "item": "Skyrim.esm:01B005"
     },
     {
      "kind": "treasure",
@@ -1607,7 +1615,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Block: propping a shutter"
+     "what": "a skill book, Block: propping a shutter",
+     "item": "Skyrim.esm:01AFDD"
     }
    ]
   },
@@ -1644,7 +1653,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, One-Handed: about Heita-Meen"
+     "what": "a skill book, One-Handed: about Heita-Meen",
+     "item": "Skyrim.esm:01AFE3"
     },
     {
      "kind": "treasure",
@@ -1701,7 +1711,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Restoration: a Temple prayer book"
+     "what": "a skill book, Restoration: a Temple prayer book",
+     "item": "Skyrim.esm:01B015"
     }
    ],
    "errand": "she wants her family's ancestor mask from the shrine under Kharraluhl"
@@ -1753,7 +1764,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Pickpocket: under the bed"
+     "what": "a skill book, Pickpocket: under the bed",
+     "item": "Skyrim.esm:01B022"
     }
    ]
   },
@@ -1839,7 +1851,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Enchanting: with the buyer's notes in it"
+     "what": "a skill book, Enchanting: with the buyer's notes in it",
+     "item": "Skyrim.esm:02F837"
     }
    ],
    "errand": "the notes ask for a welkynd stone cut from the foundations at Tsonac"
@@ -1861,7 +1874,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Light Armor: patterns for a quilted coat"
+     "what": "a skill book, Light Armor: patterns for a quilted coat",
+     "item": "Skyrim.esm:01B000"
     }
    ]
   },
@@ -1918,7 +1932,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Conjuration: under the ancestor shelf"
+     "what": "a skill book, Conjuration: under the ancestor shelf",
+     "item": "Skyrim.esm:01AFE9"
     },
     {
      "kind": "treasure",
@@ -2068,7 +2083,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Lockpicking: taken from a prisoner"
+     "what": "a skill book, Lockpicking: taken from a prisoner",
+     "item": "Skyrim.esm:01B01A"
     }
    ]
   },
@@ -2175,7 +2191,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Block: beside the duty list"
+     "what": "a skill book, Block: beside the duty list",
+     "item": "Skyrim.esm:01AFDE"
     },
     {
      "kind": "treasure",
@@ -2205,7 +2222,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Alchemy: left open on the sorting table"
+     "what": "a skill book, Alchemy: left open on the sorting table",
+     "item": "Skyrim.esm:01AFC5"
     },
     {
      "kind": "harvest-rare",
@@ -2219,7 +2237,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Alteration: on the shelf the keeper lends from"
+     "what": "a skill book, Alteration: on the shelf the keeper lends from",
+     "item": "Skyrim.esm:01B236"
     }
    ],
    "errand": "the survey of the old Dres fields is gone from the shelf"
@@ -2255,7 +2274,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Restoration: on the vestry shelf"
+     "what": "a skill book, Restoration: on the vestry shelf",
+     "item": "Skyrim.esm:01B016"
     }
    ]
   },
@@ -2344,7 +2364,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Pickpocket: impounded from a cutpurse and filed under P"
+     "what": "a skill book, Pickpocket: impounded from a cutpurse and filed under P",
+     "item": "Skyrim.esm:01AFBF"
     },
     {
      "kind": "treasure",
@@ -2378,7 +2399,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Sneak: read to the people who wait here"
+     "what": "a skill book, Sneak: read to the people who wait here",
+     "item": "Skyrim.esm:01B020"
     }
    ]
   },
@@ -2410,7 +2432,8 @@
    "gives": [
     {
      "kind": "skill-book",
-     "what": "a skill book, Speech: a book of pleadings on the clerk's desk"
+     "what": "a skill book, Speech: a book of pleadings on the clerk's desk",
+     "item": "Skyrim.esm:01B00A"
     }
    ],
    "errand": "the Threeth and Vaxeel field case is heard here"
