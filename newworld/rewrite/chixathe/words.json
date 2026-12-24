@@ -178,5 +178,11 @@
   "old": "Reeka-Veesa is a few tents on platforms, reed drying racks and a trunk lookout facing Sahlpesh Cave, a camp of a few families.",
   "new": "Sunken Grove is woven houses on one ledge that winds down the wall of a sinkhole.",
   "why": "The place is new."
+ },
+ {
+  "file": "docs/design/wonders.md",
+  "old": "| Telvanni mushroom towers | a wizards' house that is grown, not built | **The spore-tree halls** | three trees on the skyline of the inner swamp, each wider than a keep and as tall as a mountain's shoulder, their caps lost in mist, with lights in openings far up the trunks; a slow deep creak, like a ship's timbers, when the wind moves them | rooms inside the hollow trunk, its walls the living grain, steps grown out of it as shelf-fungus; the tree lets people live in it and can close a doorway by growing | canon: \"giant sapient spore trees of the innermost swamps, 'more ancient than all the races of man and mer'\" (`topics/hist-and-sap.md`). OURS: that people live inside them by the tree's leave | Orji-Hael, Ultherus Swamp | Spore Tree (kit 12) |",
+  "new": "| Telvanni mushroom towers | a house that is grown, not built | **The great caps** | three pale stems of fungus over a swamp landing, as tall as watch-towers, each under a dark cap many times its width, with small lit windows cut in them | square rooms sawn in the soft stems, a stair of shelf fungus, white gill halls lit by beds of glowing caps; the walls grow back, and one doorway has closed over | canon: marsh giants suppress invasive fungi (`topics/fauna-hazards.md`), and fungi grow for a thousand years (UESP Lore:Telvanni). OURS: that three have been left to grow here, and that people live in them | Three Caps, Ultherus Swamp | Spore Tree (kit 12) |",
+  "why": "The place is three great fungi that no giant has knocked down, and no longer a tree with a will."
  }
 ]
