@@ -1006,7 +1006,7 @@ def _script(kind: str) -> str:
 def _measured_like(raw: dict, kind: str) -> list[str]:
     """The kinds whose runs say what this one takes: itself once measured; a script, every run of a script of its name,
     whatever lane ran it and on what; a place step, every measured run of it (of the verb whole where its second word
-    was never seen: a place not yet drafted, a new sub-command). None: nothing measured says anything of it."""
+    was never seen, a place not yet drafted or a new sub-command, and every run of the verb was brief). None: nothing measured says anything of it."""
     if _core_s(raw, kind):
         return [kind]
     if name := _script(kind):
@@ -1016,7 +1016,10 @@ def _measured_like(raw: dict, kind: str) -> list[str]:
     if not step:
         return []
     runs = [(k, s) for k in raw.get("_cpu") or {} if (s := _step(k, places)) and s[:2] == step[:2] and _core_s(raw, k)]
-    return [k for k, s in runs if s == step] or [k for k, _ in runs]
+    if same := [k for k, s in runs if s == step]:
+        return same
+    every = [k for k, _ in runs]      # a new sub-command: its verb's runs say it is brief when all were, else nothing
+    return every if all(max(_core_s(raw, k)) <= BRIEF_CORE_S for k in every) else []
 
 
 def brief(d: Path, kind: str, raw: dict | None = None) -> bool:

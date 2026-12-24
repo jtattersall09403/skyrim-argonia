@@ -1598,6 +1598,9 @@ def test_a_lane_check_and_a_job_of_no_measure_wait_for_memory_alone(tmp_path, mo
     turn = lambda k: HL.cpu_turn(d, {"kind": k, "pid": 5, "cwd": "/w"}, [], 0, "1")[0]   # noqa: E731
     assert turn("places lanecheck farm-m6-m64") and turn("places lanecheck tsonac")
     assert turn("script b new.py")                                         # no run of it anywhere: charged as it runs
+    HL.record(d, "places kit_intake planes tsonac", HL.GB, cores=1.0, run_s=300.0)
+    assert turn("places kit_intake data tsonac")                           # a sub-command its verb's long runs say nothing of
+    assert not turn("places kit_intake planes gideon")
     assert not turn("script b long.py thorn")                              # its runs elsewhere were long
     monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "1.2")
     assert not HL._fits(d, "places lanecheck tsonac")[0] and not HL._fits(d, "script b new.py")[0]
