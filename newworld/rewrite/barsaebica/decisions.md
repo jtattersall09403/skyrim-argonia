@@ -102,7 +102,8 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **What the player takes**: the Cast-Skin Hood, of the snake's own skin, whose wearer is hard to poison.
 - **Under it**: small. The cistern, dry on one side and deep on the other.
 - **Outline**: one narrow tent with a bent tip, ribbed like a snake's belly, on a flat scrap of island.
-- **Now**: this spring she cast her skin and did not go. She lies in the cistern under the smoking floor. The fires are out and the catch is spoiling.
+- **Now**: this spring she left eggs in the warm dry side of the cistern as well as her skin. They have hatched. The young are in the racks and under
+  the floor, the fires are out and the catch is spoiling. (The held small vipers. A great snake is no fight for a D2 place, so she is gone.)
 - **Name**: on the map.
 - **Candidates**: (a) this one. (b) The skin of a butcher eel, as the page has it: Lujei's houses are eel skins and its prize is the gizzard
   stone, so the proposal is no use here. (c) Crocodile hides: dark, and like any hide tent. (a) has light in it, and the beast, the building and
