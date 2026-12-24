@@ -215,7 +215,7 @@ def tint(look: str, cid: str, band: str, tod: str, kind: str) -> list[int]:
     if tod == "Night":      # the night's sky and light are blue already; a blue grade over them takes the warmth from every lamp
         grey = at([1, 1, 1], 200)
         c = next(q for k in range(21) if min((q := mix(c, grey, k / 20))[0] / q[2], 1.0) >= NIGHT_WARMTH)
-    return c
+    return [round(v) for v in c]     # the image space's colour is whole numbers, and the plugin's writer refuses a fraction
 
 
 # ---- the height fog (Community Shaders' Exponential Height Fog, tools/newworld/atmosphere_cs.py) -------------------

@@ -254,5 +254,6 @@ def test_no_night_grade_is_bluer_than_the_middle_of_skyrims():
         for cid in looks.CLASSES:
             for band in looks.BANDS:
                 for kind in ("fair", "cloudy", "mist", "rain", "storm"):
-                    r, _, b = looks.tint(look, cid, band, "Night", kind)
+                    r, g, b = looks.tint(look, cid, band, "Night", kind)
+                    assert all(isinstance(v, int) for v in (r, g, b)), "the world file's writer refuses a fraction in a colour"
                     assert r / b >= looks.NIGHT_WARMTH - .02, (look, cid, band, kind)
