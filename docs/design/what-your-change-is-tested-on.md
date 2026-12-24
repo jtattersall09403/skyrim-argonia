@@ -24,7 +24,8 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
   gives a lane's new keys ids main has not taken after its rebase; `formids renumber <place> <the later key>` cures one.
 
 - What `make land`'s own steps write from your files (form ids, the time log, place files put in canonical order, the
-  world tables, the block-shape tally) it commits by path itself; it never refuses for its own rewrite. Write place
+  world tables, the story digest, the block-shape tally) it commits by path itself, the blackout trial on or off; it
+  never refuses for its own rewrite. A main-tree commit is told which made files go in with their sources. Write place
   rows through `tools.places.hands.write_rows` so nothing needs reordering.
 
 - Every place's promise list must still agree with what the quests, stations and places say. `make land` runs it on

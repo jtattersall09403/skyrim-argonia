@@ -14,7 +14,8 @@ what actually matters." Kept in case it goes badly wrong.
     python3 tooling/blackout.py build           the kept build step alone (the lane check's)
     python3 tooling/blackout.py readback <set> <commit> [--list]   the kept read-back of a set built under the switch
 
-While the switch is on, only these are kept: the no-assets and secrets guard wherever it runs, the game files build
+While the switch is on, only these are kept: the no-assets and secrets guard wherever it runs, every step that makes
+files from changed sources and judges nothing (the lane check's: tooling/land_gate.py makers), the game files build
 (the records plugin built from its Spriggit YAML and read back, `build`), and a copy of the world file and its stamps
 before a world rebuild writes it (tools/newworld/rebuild.py). Every other step is skipped and logged, one line each,
 to ~/.argonia/state/blackout-skipped.jsonl (time, tool, step, commit or stage, the command, its usual seconds).
@@ -35,7 +36,7 @@ REPO = Path(__file__).resolve().parents[1]
 WORDS = ("why don't we try literally just skipping all of it, apart from maybe one or two very fast, very important "
          "things. See what happens... a blackout type approach to determining which tests you actually need or what "
          "actually matters.")
-KEPT = "assets guard, build"
+KEPT = "assets guard, makers, build"
 
 
 def state() -> Path:

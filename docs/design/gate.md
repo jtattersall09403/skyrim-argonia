@@ -6,8 +6,8 @@ their name. Main itself is checked after landing, never before. Landing rebuilds
 on nobody (owner, #117, 2026-12-05: "do absolutely whatever is necessary ... to clear this bottleneck").
 
 The blackout trial is on by the owner's word (chat, 2026-12-15: skip "all of the automated, regular test runs") while
-`~/.argonia/state/blackout` exists: the lane check keeps only the no-assets guard, data parsing and the records plugin
-built and read back, the shared test does not start, a full update builds every game file from main's newest commit with the checks skipped (`tooling/update_play_machine.sh --build-only` for the build alone), and every skipped step is logged for `python3 tooling/blackout.py
+`~/.argonia/state/blackout` exists: the lane check keeps only the no-assets guard, data parsing, every maker (below) and
+the records plugin built and read back, the shared test does not start, a full update builds every game file from main's newest commit with the checks skipped (`tooling/update_play_machine.sh --build-only` for the build alone), and every skipped step is logged for `python3 tooling/blackout.py
 audit`; `python3 tooling/blackout.py off` turns it off and every check here runs again (ruling F-blackout-trial).
 
 ## The lane check: `make land GATE_BASE=origin/main` (and `make check`)
@@ -26,8 +26,17 @@ folder).
 | A changed place's files in canonical order | A place whose files the draft check's round trip refuses. The tool reorders them, and the lane commits them. | under 1 s |
 | Each changed place's changed rows (`python -m tools.places.lanecheck <place>`) | A place row this branch changed that breaks a rule. It takes the rows changed since the merge base, runs only the draft check's rules those rows reach (seat, lights, signs, ways, doors of the changed spaces, life, glaze, promises), and runs any rule that found something once more on the merge base's own files (from git). A finding the merge base already has is main's: printed apart with the last commit that touched the place, written to `~/.argonia/state/mains-findings.jsonl` for the owner of that change, never blocking. | seconds to about a minute and a half for Helstrom (measured below) |
 | The world tables (`newworld/story/data/db`), when the lane changed one of their sources | A reader (a quest brief, a talk brief, the promises check, the explorer) reading tables older than their sources. The tool remakes them and the lane commits them. | 1 s for people or stock sources alone; 104 s for any other source |
+| The story digest (`story/design/world`), when the lane changed the database, its schema or the generator, or the tables were just remade | A digest behind the tables. The tool remakes it and the lane commits it. | 2 to 6 s |
 | The block-shape tally, when the lane changed a main-quest record, `planned.json` or the tally | A stale `tally.json`. The tool remakes it and the lane commits it. | 2 s |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
+
+Each step is a check or a maker. A **check** judges and writes nothing that is committed; the blackout trial skips and
+logs it. A **maker** writes committed files that other things are built from, and judges nothing: the place files in
+canonical order, the world tables, the story digest, the block-shape tally. The makers stand in one function (`makers` in
+`tooling/land_gate.py`), run the same whether checks are on or skipped, and each runs only when the branch changed or
+deleted one of its sources. In a lane they commit what they made; in a main-tree commit they say once which files go in
+with the sources. After `land.sh`'s rebase under the trial, a maker runs again only for a source main changed too. A new
+step that writes committed files goes into `makers`, never among the checks; one that would judge as well is split.
 
 The place step, measured (processor seconds and peak memory, through the admission):
 

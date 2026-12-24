@@ -396,8 +396,11 @@ here are what a place's people say to a passer-by.
 6. `python -m tools.places.services_match <place_id>` shows 0 problems. It fails a service that differs from the
    record's promise and a travel operator with no line for a player short of the fare: `place-npcs` (A service-giver,
    step 5) writes that line now, and it is committed with the people.
-7. Commit the people source, the tables the load rewrote (`newworld/story/data/db/`) and `people.jsonl` by path (`tooling/lane_commit.sh`), with the place's
-   counts in the message. The place is ready for the skill `place-stock`.
+7. Commit the people source, `people.jsonl` and everything step 1 rewrote (`newworld/story/data/db/`,
+   `newworld/sources/stock/place_wealth.json`, `story/design/world/`) together by path, with the place's counts in the
+   message, and land as `place-system` says. The lane check makes the tables and the digest again from the sources you
+   changed and commits what differs, so sources and tables reach main in one landing. The place is ready for the skill
+   `place-stock`.
 
 ## Change a person narrowly
 

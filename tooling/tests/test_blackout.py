@@ -54,12 +54,81 @@ def test_with_the_switch_the_lane_check_runs_only_the_kept_steps_and_logs_the_re
     assert G.main(["--base", "base"]) == 0
     out = capsys.readouterr().out
     assert ran == ["no-assets guard"]
-    assert "BLACKOUT: skipped" in out and "LAND GATE GREEN" in out
+    assert B.KEPT == "assets guard, makers, build" and "BLACKOUT: skipped" in out and "LAND GATE GREEN" in out
     rows = [json.loads(ln) for ln in (state / "blackout-skipped.jsonl").read_text().splitlines()]
     assert {r["tool"] for r in rows} == {"land_gate"} and any("tests" in r["step"] for r in rows)
     st = json.loads(G.stamp_path().read_text())
     assert st["tree"] == git(repo, "rev-parse", "HEAD^{tree}").strip() and st["blackout"]
     assert G.main(["--holds", "base"]) == 0           # land.sh's step after the rebase reruns nothing
+
+
+def maker_lane(tmp_path, monkeypatch):
+    """A lane that changed a people source, in a repo whose maker copies the source into its table."""
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
+    monkeypatch.delenv("ARGONIA_BLACKOUT_AUDIT", raising=False)
+    for k in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{k}_NAME", "t"); monkeypatch.setenv(f"GIT_{k}_EMAIL", "t@t")
+    r = tmp_path / "r"
+    files = {"tools/__init__.py": "", "tools/newworld/__init__.py": "",
+             "tools/newworld/refresh.py": "from pathlib import Path\n"
+             "def refresh_tables(root, dry, changed):\n"
+             "    s, t = root / 'newworld/sources/people/a.json', root / 'newworld/story/data/db/person.jsonl'\n"
+             "    (root / 'ran').open('a').write(' '.join(changed) + '\\n')\n"
+             "    old = t.read_text(); t.write_text(s.read_text())\n"
+             "    return True, ([] if old == s.read_text() else ['newworld/story/data/db/person.jsonl'])\n",
+             "newworld/sources/people/a.json": "1\n", "newworld/story/data/db/person.jsonl": "1\n",
+             "docs/other.md": "x\n", ".gitignore": "ran\n__pycache__\n"}
+    for f, text in files.items():
+        (r / f).parent.mkdir(parents=True, exist_ok=True); (r / f).write_text(text)
+    git(r, "init", "-q", "-b", "main"); git(r, "add", "-A"); git(r, "commit", "-qm", "b")
+    git(r, "checkout", "-qb", "lane")
+    monkeypatch.setattr(G, "REPO", r)
+    monkeypatch.setattr(G, "step", lambda *a, **k: True)
+    monkeypatch.setattr(G, "tables_sources_changed", lambda ps: any(p.startswith("newworld/sources/people/") for p in ps))
+    monkeypatch.setattr(B, "build", lambda repo=None: (True, "built"))
+    B.main(["on"])
+    return r
+
+
+def test_a_changed_source_lands_with_its_tables_under_the_trial(tmp_path, monkeypatch):
+    """2026-12-24: a people source landed without its tables, and new guards stood in their base's clothes."""
+    r = maker_lane(tmp_path, monkeypatch)
+    src = r / "newworld/sources/people/a.json"
+    src.write_text("2\n"); git(r, "commit", "-qam", "lane")
+    assert G.main(["--base", "main"]) == 0
+    assert git(r, "show", "HEAD:newworld/story/data/db/person.jsonl") == "2\n"        # made and committed by the check
+    assert git(r, "status", "--porcelain") == ""
+    assert (r / "ran").read_text() == "newworld/sources/people/a.json\n"             # for the changed source alone
+    st = json.loads(G.stamp_path().read_text())
+    assert st["tree"] == git(r, "rev-parse", "HEAD^{tree}").strip()                  # land.sh lands this very tree
+    # after the rebase: nothing when main changed no source of the lane's; the maker when it did, or never ran
+    git(r, "branch", "moved", "main"); wt = tmp_path / "m"; git(r, "worktree", "add", "-q", str(wt), "moved")
+    (wt / "docs/other.md").write_text("y\n"); git(wt, "commit", "-qam", "elsewhere"); (r / "ran").unlink()
+    assert G.main(["--holds", "moved"]) == 0 and not (r / "ran").exists()
+    G.stamp_path().write_text(json.dumps({**st, "main": git(r, "rev-parse", "main").strip()}))
+    (wt / "newworld/sources/people/a.json").write_text("3\n"); git(wt, "commit", "-qam", "same source")
+    assert G.main(["--holds", "moved"]) == 0 and (r / "ran").exists()
+    (r / "ran").unlink()
+    G.stamp_path().write_text(json.dumps({"tree": "", "main": git(r, "rev-parse", "moved").strip(), "inputs": [], "blackout": True}))
+    assert G.main(["--holds", "main"]) == 0 and (r / "ran").exists()                 # an older branch's stamp
+
+
+def test_a_deleted_source_remakes_what_was_made_from_it(tmp_path, monkeypatch):
+    r = maker_lane(tmp_path, monkeypatch)
+    (r / "newworld/sources/people/b.json").write_text("5\n"); git(r, "add", "-A"); git(r, "commit", "-qm", "b")
+    git(r, "branch", "-f", "main"); git(r, "rm", "-q", "newworld/sources/people/b.json"); git(r, "commit", "-qm", "gone")
+    assert G.main(["--base", "main"]) == 0 and (r / "ran").read_text() == "newworld/sources/people/b.json\n"
+
+
+def test_a_change_of_no_source_runs_no_maker_and_a_main_tree_commit_is_told(tmp_path, monkeypatch, capsys):
+    r = maker_lane(tmp_path, monkeypatch)
+    (r / "docs/other.md").write_text("y\n"); git(r, "commit", "-qam", "lane")
+    assert G.main(["--base", "main"]) == 0 and not (r / "ran").exists()
+    src = "newworld/sources/people/a.json"
+    (r / src).write_text("2\n")
+    assert G.main([src]) == 1                                # lane_commit: the tables go in the same commit
+    assert "commit them by path with the sources: newworld/story/data/db/person.jsonl" in capsys.readouterr().out
+    assert G.main([src]) == 0
 
 
 def test_a_red_build_is_red(tmp_path, monkeypatch):
@@ -115,6 +184,7 @@ def test_the_rebuild_keeps_disk_memory_and_one_run(tmp_path, monkeypatch):
 def test_the_world_copy_is_one_copy_and_restores(tmp_path, monkeypatch):
     from tools.newworld import rebuild as R
     monkeypatch.setenv("ARGONIA_WORLD_COPY", str(tmp_path / "copy"))
+    monkeypatch.setattr(R, "main_world", lambda tree: True)
 
     class T:
         out = tmp_path / "out"

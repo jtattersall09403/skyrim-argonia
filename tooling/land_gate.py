@@ -690,6 +690,79 @@ def tooling_behind(base: str, repo: Path = REPO) -> list[str]:
     return r.stdout.split()
 
 
+def gone(base: str | None) -> list[str]:
+    """The files the lane deleted: no check reads them, but what was made from them is made again."""
+    return _git("diff", "--name-only", "--diff-filter=D", f"{base}...HEAD").split() if base else []
+
+
+def makers(paths: list[str], own: bool) -> bool:
+    """The steps that make committed files from the changed sources, and judge nothing: the place files in canonical
+    order, the world tables, the story digest, the block-shape tally. Each runs only when one of its sources is in
+    `paths`, with every check on or skipped (the blackout trial skips checks, never a maker). `own`: a lane, whose
+    made files are committed here; else every maker runs, the caller is told once to commit what they made, and the
+    answer is False."""
+    ok, owe = True, []
+    if places_of(paths):   # the place files in canonical order (the draft check's round trip demands it)
+        sys.path.insert(0, str(REPO / "tooling"))
+        import place_stamp
+        before = {p: (place_stamp.files_hash(p, REPO), place_stamp.stamped(p, REPO)) for p in places_of(paths)}
+        r = subprocess.run([_py(), "-m", "tools.places.canonical", *places_of(paths)], cwd=REPO, capture_output=True, text=True)
+        if r.returncode:
+            print(f"land gate: canonical order RED\n{r.stdout}{r.stderr}")
+            ok = False
+        elif r.stdout.strip() and own:
+            commit_own(r.stdout.split(), "the place files in canonical order")
+            # a reorder moves no row: the place's own check stands for the same rows (its stamp is carried)
+            place_stamp.write([p for p, (h, s) in before.items() if s and place_stamp.files_hash(p, REPO) == h], REPO)
+        elif r.stdout.strip():
+            owe += r.stdout.split()
+    if ok and (REPO / "tools/newworld/refresh.py").exists() and tables_sources_changed(paths):
+        # the world tables made from the lane's changed sources, by the tool (people or stock alone: stockdb load, a
+        # second; anything else: build_db under admission), so no reader ever reads tables older than their sources
+        t = time.time()
+        src = [p for p in paths if tables_sources_changed([p])]
+        r = subprocess.run([_py(), "-c", "import sys; from pathlib import Path; from tools.newworld import refresh as R; "
+                            "print(*R.refresh_tables(Path('.').resolve(), False, sys.argv[1:])[1])", *src],
+                           cwd=REPO, capture_output=True, text=True)
+        made = tables_made(r.stdout)
+        paths = [*paths, *made]   # the digest is made from the tables: remade for these too
+        print(f"land gate: world tables {'RED' if r.returncode else 'remade' if made else 'ok'} ({time.time() - t:.0f}s)", flush=True)
+        if r.returncode:
+            print(r.stderr[-1500:])
+            ok = False
+        elif made and own:
+            commit_own(made, "the world tables remade from the lane's sources")
+        else:
+            owe += made
+    if ok and (REPO / "tools/newworld/story_digest.py").exists() and digest_sources_changed(paths):
+        # the story digest is generated from the database: a lane that changes a table or the generator remakes it
+        r = subprocess.run([_py(), "-c", "from pathlib import Path; from tools.newworld import refresh as R; "
+                            "print(*R.refresh_digest(Path('.').resolve(), False))"],
+                           cwd=REPO, capture_output=True, text=True)
+        made = r.stdout.split()
+        print(f"land gate: story digest {'RED' if r.returncode else 'remade' if made else 'ok'}", flush=True)
+        if r.returncode:
+            print(r.stderr[-1500:])
+            ok = False
+        elif made and own:
+            commit_own(made, "the story digest remade from the lane's database")
+        else:
+            owe += made
+    if ok and any(p.startswith(TALLY_SOURCES) for p in paths):
+        # the block-shape tally is made from the main-quest records: a lane that changes one remakes it here
+        r = subprocess.run([_py(), "-m", "tools.questform.provingground.tally"], cwd=REPO, capture_output=True, text=True)
+        if r.returncode:
+            print(f"land gate: tally RED\n{r.stdout[-1500:]}{r.stderr[-1500:]}")
+            ok = False
+        elif _git("status", "--porcelain", "--", TALLY) and own:
+            commit_own([TALLY], "the block-shape tally remade from the lane's records")
+        elif _git("status", "--porcelain", "--", TALLY):
+            owe.append(TALLY)
+    if owe:
+        print(f"land gate: remade from the changed sources: commit them by path with the sources: {' '.join(owe)}")
+    return ok and not owe
+
+
 def blackout_on() -> bool:
     sys.path.insert(0, str(REPO / "tooling"))
     try:
@@ -700,8 +773,9 @@ def blackout_on() -> bool:
 
 
 def blackout_gate(a, paths: list[str]) -> int:
-    """The lane check under the blackout trial (tooling/blackout.py): the no-assets guard, the changed data parses and
-    the records plugin built and read back; every other step logged to the skipped log with the command that runs it."""
+    """The lane check under the blackout trial (tooling/blackout.py): the no-assets guard, the changed data parses, the
+    makers run for the changed sources and the records plugin is built and read back; every check else is logged to the
+    skipped log with the command that runs it."""
     import blackout
     ok = step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
               "remove the game or mod file it names from the commit (git rm --cached <file>)")
@@ -709,6 +783,7 @@ def blackout_gate(a, paths: list[str]) -> int:
     if bad:
         print("land gate: data files do not parse:\n  " + "\n  ".join(bad[:20]))
         ok = False
+    ok = ok and makers(paths + (gone(a.base) if not a.paths else []), bool(a.base and not a.paths))
     if ok:
         good, why = blackout.build(REPO)
         print(f"land gate: build {'ok' if good else 'RED'}: {why}", flush=True)
@@ -727,9 +802,24 @@ def blackout_gate(a, paths: list[str]) -> int:
             print(f"land gate: committed what its own runs wrote: {' '.join(wrote)}")
     if ok and a.base and not a.paths and not _git("status", "--porcelain", "--untracked-files=no"):
         stamp_path().write_text(json.dumps({"tree": _git("rev-parse", "HEAD^{tree}"), "patch": patch_id(a.base),
-                                            "main": _git("rev-parse", a.base), "inputs": [], "blackout": True,
+                                            "main": _git("rev-parse", a.base), "inputs": sorted(paths + gone(a.base)), "makers": True, "blackout": True,
                                             "at": time.strftime("%H:%M:%S")}))
     return 0 if ok else 1
+
+
+def blackout_holds(base: str) -> int:
+    """land.sh's step after the rebase under the blackout trial: no check runs again; a maker does only for a source
+    of the lane's that main changed too, whose made files now stand on both changes, or for every source of the lane's
+    when its lane check ran no maker (a branch from before they ran under the trial)."""
+    st = json.loads(stamp_path().read_text())
+    moved = set(_git("diff", "--name-only", f"{st['main']}..{base}").split("\n"))
+    both = [p for p in st["inputs"] if p in moved] if st.get("makers") else changed(base) + gone(base)
+    if both and not makers(both, True):
+        return 1
+    restamp(st, base)
+    print(f"re-ran the makers of {len(both)} file(s): blackout" if both
+          else "re-ran nothing: blackout (tooling/blackout.py)")
+    return 0
 
 
 def main(argv=None) -> int:
@@ -763,9 +853,7 @@ def main(argv=None) -> int:
                   f"`git rebase {a.tooling_behind}`, then run the check")
         return 1 if behind else 0
     if a.holds and blackout_on():
-        restamp(json.loads(stamp_path().read_text()), a.holds)
-        print("re-ran nothing: blackout (tooling/blackout.py)")
-        return 0
+        return blackout_holds(a.holds)
     if a.holds:
         return after_rebase(a.holds)
     if a.base and not a.paths and (why := holds(a.base)):
@@ -880,40 +968,7 @@ def main(argv=None) -> int:
                       "infra/gpu-box/records_jobs.sh papyrus (it starts the play machine when off and stops it after; "
                       "refused while the owner streams or a walk is live), then make land again")
     own = bool(a.base and not a.paths)   # a lane's check commits what its own steps write; a main-tree commit is told
-    if ok and places_of(paths):   # the place files in canonical order (the draft check's round trip demands it)
-        sys.path.insert(0, str(REPO / "tooling"))
-        import place_stamp
-        before = {p: (place_stamp.files_hash(p, REPO), place_stamp.stamped(p, REPO)) for p in places_of(paths)}
-        r = subprocess.run([_py(), "-m", "tools.places.canonical", *places_of(paths)], cwd=REPO, capture_output=True, text=True)
-        if r.returncode:
-            print(f"land gate: canonical order RED\n{r.stdout}{r.stderr}")
-            ok = False
-        elif r.stdout.strip() and own:
-            commit_own(r.stdout.split(), "the place files in canonical order")
-            # a reorder moves no row: the place's own check stands for the same rows (its stamp is carried)
-            place_stamp.write([p for p, (h, s) in before.items() if s and place_stamp.files_hash(p, REPO) == h], REPO)
-        elif r.stdout.strip():
-            print(f"land gate: place files put in canonical order: commit them by path, then commit again\n{r.stdout}")
-            ok = False
-    if ok and (REPO / "tools/newworld/refresh.py").exists() and tables_sources_changed(paths):
-        # the world tables made from the lane's changed sources, by the tool (people or stock alone: stockdb load, a
-        # second; anything else: build_db under admission), so no reader ever reads tables older than their sources
-        t = time.time()
-        src = [p for p in paths if tables_sources_changed([p])]
-        r = subprocess.run([_py(), "-c", "import sys; from pathlib import Path; from tools.newworld import refresh as R; "
-                            "print(*R.refresh_tables(Path('.').resolve(), False, sys.argv[1:])[1])", *src],
-                           cwd=REPO, capture_output=True, text=True)
-        made = tables_made(r.stdout)
-        print(f"land gate: world tables {'RED' if r.returncode or made else 'ok'} ({time.time() - t:.0f}s)", flush=True)
-        if r.returncode:
-            print(r.stderr[-1500:])
-            ok = False
-        elif made and own:
-            commit_own(made, "the world tables remade from the lane's sources")
-        elif made:
-            print(f"land gate: the world tables were remade from the lane's sources: commit them by path, then commit "
-                  f"again: {' '.join(made)}")
-            ok = False
+    ok = ok and makers(paths + (gone(a.base) if own else []), own)
     texts = [p for p in paths if (REPO / p).is_file()]
     if ok and texts and (REPO / "story/design/retired-names.json").exists():
         # a retired faction or office name in a changed file (the deploy check's names family, cut to the change)
@@ -925,33 +980,6 @@ def main(argv=None) -> int:
         if bad:
             print(f"{r.stdout}{r.stderr[-1500:]}land gate: cure: write the current name (story/design/retired-names.json "
                   "gives it, with each name's allowed senses)")
-            ok = False
-    if ok and (REPO / "tools/newworld/story_digest.py").exists() and digest_sources_changed(paths):
-        # the story digest is generated from the database: a lane that changes a table or the generator remakes it
-        r = subprocess.run([_py(), "-c", "from pathlib import Path; from tools.newworld import refresh as R; "
-                            "print(*R.refresh_digest(Path('.').resolve(), False))"],
-                           cwd=REPO, capture_output=True, text=True)
-        made = r.stdout.split()
-        print(f"land gate: story digest {'RED' if r.returncode or made else 'ok'}", flush=True)
-        if r.returncode:
-            print(r.stderr[-1500:])
-            ok = False
-        elif made and own:
-            commit_own(made, "the story digest remade from the lane's database")
-        elif made:
-            print(f"land gate: the story digest was behind the database and is remade: commit by path, then commit "
-                  f"again: {' '.join(made)}")
-            ok = False
-    if ok and any(p.startswith(TALLY_SOURCES) for p in paths):
-        # the block-shape tally is made from the main-quest records: a lane that changes one remakes it here
-        r = subprocess.run([_py(), "-m", "tools.questform.provingground.tally"], cwd=REPO, capture_output=True, text=True)
-        if r.returncode:
-            print(f"land gate: tally RED\n{r.stdout[-1500:]}{r.stderr[-1500:]}")
-            ok = False
-        elif _git("status", "--porcelain", "--", TALLY) and own:
-            commit_own([TALLY], "the block-shape tally remade from the lane's records")
-        elif _git("status", "--porcelain", "--", TALLY):
-            print(f"land gate: the block-shape tally was remade from the lane's records: commit {TALLY} by path, then commit again")
             ok = False
     recs = directions_records(paths) if ok else []
     if recs:

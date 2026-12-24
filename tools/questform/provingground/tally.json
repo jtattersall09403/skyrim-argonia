@@ -87,6 +87,7 @@
    "used_by": [
     "MN01",
     "MN04",
+    "MN07",
     "MN14"
    ],
    "planned_by": [
@@ -129,6 +130,7 @@
    "used_by": [
     "MN01",
     "MN04",
+    "MN07",
     "MN14",
     "MN15",
     "MN17",
@@ -493,6 +495,7 @@
    "used_by": [
     "MN01",
     "MN04",
+    "MN07",
     "MN09",
     "MN10",
     "MN13",
@@ -1033,20 +1036,9 @@
     "newworld/story/scenes/*.yaml: a hearing heard the first time the player comes in (scenes.py, start: first_entry)"
    ]
   },
-  "trigger.arrive:marker@outside > trigger.arrive:marker@outside": {
-   "used_by": [
-    "MN07"
-   ]
-  },
-  "trigger.arrive:marker@outside > trigger.death:person@outside": {
-   "used_by": [
-    "MN07"
-   ]
-  },
   "trigger.arrive:marker@outside > trigger.line:topic:person@outside": {
    "used_by": [
-    "MN04",
-    "MN07"
+    "MN04"
    ]
   },
   "trigger.arrive:marker@outside > trigger.open:door@outside": {

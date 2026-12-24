@@ -388,8 +388,8 @@ place's goods reach, `reach.json`) lives in a file the build never reads, so cha
 4. `python3 -m tools.places stock report <place>` prints the place in numbers and its ten most valuable things. Read
    them against vanilla's yields: a house's gold, a strongbox's, a trader's list value. If a number is far from them,
    either the facts explain it or the row is wrong.
-5. Commit the sources and the tables the load rewrote (`newworld/story/data/db/`) by path
-   (`tooling/lane_commit.sh`), with the place's counts in the message.
+5. Commit the sources and what step 1's refresh rewrote (`newworld/story/data/db/`, `story/design/world/`) together by
+   path, with the place's counts in the message; the lane check makes both again from the sources you changed.
 
 ## 9. Change a stocked place narrowly
 
