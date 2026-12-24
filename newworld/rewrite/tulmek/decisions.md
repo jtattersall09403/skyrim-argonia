@@ -432,3 +432,10 @@ lane of the minor places removes them. The brief's `git restore` is refused by t
 - *Shadowscales 7* at Khariton, *Lampbearers 7* at Lujei and Lujei Ferry, *9* at Mudmoth and *11* at Tarak Shan, and *Thieves 2, 3, 4* and
   *6* use what the places still have. Only the descriptions of the places in those pages change.
 - Blackrose's communion needs the egg-stone on the leaning platform, with the crocodiles between it and the lake. Both stay.
+
+## The rules, checked again
+
+Read against the finished records. 1, 10 and 13: the 18 places alone are written, no kept place is changed, and `id`, siting, danger, ground and status stand.
+2 to 7: no office work, no magic but the dead in tombs and one bog blight, which the lore gives; no child, slaver or living fox-folk is met. 8: the readers found no two that
+share a mass, an act or a prize. 9: each prize has one effect. The effects have not been read from the game's records, which are not on this machine;
+the builder takes each from a held item of its kind. 11 and 12: `place_names` and `prose_lint` read 0 faults.

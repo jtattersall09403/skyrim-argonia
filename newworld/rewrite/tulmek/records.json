@@ -246,12 +246,12 @@
     },
     {
      "aspect": "present",
-     "text": "Every plank within reach of the ground is gone. Farmhands have slung a rope up to the second hut, but giant snakes nest in it. A family at Tei-Kur wants the bride-box from the top hut.",
+     "text": "Every plank within reach of the ground is gone. Farmers have cleared the way up as far as the second hut, where giant snakes nest. A family at Tei-Kur wants the bride-box from the top hut.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Still water had scooped out the foot of the rise beneath a crust of roots. One night the dyke broke, the edge dropped in and the street tipped up.",
+     "text": "Standing water had scooped out the foot of the rise beneath a crust of roots. One night the dyke broke, the edge dropped in and the street tipped up.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1053,7 +1053,7 @@
     },
     {
      "aspect": "present",
-     "text": "A stave has sprung at the store's seaward end and let the water in. The next Khajiit boat is due. The coopers' new stave is as long as a house. The Imperial would see them carry it.",
+     "text": "A stave has sprung at the store's seaward end and let the water in. The next Khajiit boat is due. The coopers' new stave is as long as a house, so they cannot carry it in without the Imperial seeing.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1329,12 +1329,12 @@
     },
     {
      "aspect": "under",
-     "text": "Three rings of sharp poles point inwards along the trap, each wide enough for a boat. A swimmer can pass between the poles. The deep pool beyond has a dry ledge and a stair up to the cook-house.",
+     "text": "Along the trap are three rings of poles with their points turned inwards, each wide enough for a boat. A swimmer can pass between the poles. The deep pool beyond has a dry ledge and a stair up to the cook-house.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A cook, a weaver and her two sons, a rice trader's widow, a drake-feeder, the tree-minder and a fisherman whose best net was never returned. The first fish of every catch goes to the drake. Guests eat after the drake.",
+     "text": "A drake-feeder, a cook, a rice trader's widow, a weaver and her two sons, the tree-minder and a fisherman whose best net was never returned. The first fish of every catch goes to the drake. Guests eat after the drake.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1349,7 +1349,7 @@
     },
     {
      "aspect": "history",
-     "text": "Families from Blackrose settled the empty point four generations ago. Drakes turned their boats over, so they wove a trap to catch one and moved into its wall.",
+     "text": "Families from Blackrose settled this point four generations ago. Drakes turned their boats over, so they wove a trap for one and moved into the wall of the trap.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2010,7 +2010,7 @@
     },
     {
      "aspect": "present",
-     "text": "At night the boatwright hears the dreugh inside the hollow trunk, so he has nailed up its door. The net that the fisherman borrowed at Amalaja is in the den. He has told his daughter alone.",
+     "text": "At night the boatwright hears the dreugh inside the hollow trunk, so he has nailed up its door. The net that the fisherman borrowed at Amalaja is in the den. The fisherman has told his daughter alone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2185,7 +2185,7 @@
     },
     {
      "aspect": "people",
-     "text": "None. A herb-woman of Natai hangs new kites each spring, for a fox child who was once kind to her family. A Blackrose scholar camps on the lee side in dry weather. Neither wants the lines touched.",
+     "text": "None. A herb-woman of Natai hangs new kites each spring, for a fox child who was once kind to her family. A Blackrose scholar camps on the lee side of the hill in dry weather. Neither wants the lines touched.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2200,7 +2200,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Lilmothiit, or fox-folk, dug it to hide their children from the Barsaebic elves for months on end. They used it in later wars and at last in the plague.",
+     "text": "The Lilmothiit, or fox-folk, dug it to hide their children from the Barsaebic elves for months on end. They used it again in later wars.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2366,12 +2366,12 @@
     },
     {
      "aspect": "history",
-     "text": "Argonian growers from the interior trained the willows over three generations. The bank had room for one ring of trees. The family left after two elders died in the root-room.",
+     "text": "Argonian growers from the interior trained the willows over three generations. The bank had room for one ring. The growers' family left when two elders died in the root-room.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The voriplasm, which strips flesh off bone. The top room has no rail.",
+     "text": "The voriplasm, which strips flesh off bone. The window of the top room has no rail above the drop.",
      "tier": "EXTRAPOLATED"
     }
    ],
