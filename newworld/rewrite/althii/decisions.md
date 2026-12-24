@@ -32,7 +32,7 @@ Met: A from afar, R at the rim, I inside.
 | Place (old name) | Form | Met | Lore line, used once | Mass | The body's act | What he takes | Under it |
 |---|---|---|---|---|---|---|---|
 | Daubed Hall (Dunhallow) | shaped earth | A | material-culture.md:18, wattle and daub over a log skeleton | mansion half red clay, half bare timber frame | walks the open joists above the drop | a silver sword from the wall | the mansion's brick cellar |
-| Palmwine House | canopy | A | material-culture.md:26-27, platforms high in the air | white house among palm crowns over the surf | crosses from crown to crown to the planter's lookout | the planter's amulet | a jar vault under the old steps |
+| Palmwine House | canopy | A | material-culture.md:26-27, platforms high in the air | white house among palm crowns over the surf | crosses from crown to crown to the old lookout | a lost father's amulet | a jar vault under the old steps |
 | Wasp Comb (Honeytree) | a hollow nest | A | fauna-hazards.md:45, wasps the size of ponies | lopsided grey ball on a dead trunk | climbs up through the six-sided cells | a wasp's sting as a short sword | a dry root hollow of capped cells |
 | Fort Blackdoor (The Black Ribs) | tower | A | argonia-4e201-state.md:809, the Empire driven out | one scorched windowless block with an iron door | swims the drain and lifts the bar from inside | a breastplate against fire | the flooded drain and cellar |
 | Karketa | open work | A | material-culture.md:71, guarded weaving | one whale-jaw arch with dyed cloth spread from it | dives to a cave trailing red thread | a woven coat | the dreugh's reef cave |
@@ -94,9 +94,9 @@ candidates come first.
 - Levels: the first house's kitchen on the sand; the white house on its trunks; above it the tappers' platforms in the taller crowns;
   plank bridges between them, fixed and wide enough for a person, as real toddy tappers string ropes from palm to palm.
 - Act: cross the bridges, each higher than the last, to the outermost crown, which stands over the surf.
-- Takes: the planter's amulet, which adds to its wearer's health (an effect vanilla has). That crown was his lookout, where he sat to see his
-  rice lighters come in, and his chair, his chest and the amulet on its hook are as he left them.
-- Now: the sea has undercut the outermost palms and the last bridge slopes. The tappers gave up that crown years ago.
+- Takes: an amulet that adds to its wearer's health (an effect vanilla has). It was the present householder's father's. He watched for the
+  rice lighters from that crown, and hung it on a hook there while he worked. He died two years ago, on the night of the storm below.
+- Now: that storm undercut the outermost palm, and the last bridge slopes to one side. The family has not crossed it since.
 - Under: the vault of the first house, under the steps, waist-deep, where the jars stand cool.
 - Owed: the hidden kinsman upstairs, the lighter that never arrived, the oarsmen for the fort, crocodiles in the dyke.
 - Outline: a square white house with a porch, high among bent trunks, and beyond it three smaller platforms in crowns that climb seaward.
@@ -250,7 +250,8 @@ candidates come first.
 - Act: swim under a wall and stand up on the ledge of a room lined with shell, lit from the water below.
 - Takes: a collar of river pearl that adds to magicka (an effect vanilla has).
 - Now: the bandits of Fort Blackdoor used to come for rice, and have begun to take young men. The young of all seven houses now sleep in
-  the middle house, whose small door has a new bar. The planks are out by day as before, for a stranger comes in by them.
+  the middle house. Stakes have been driven close together under its rim, so that it alone cannot be entered from below. Every house still
+  has its plank and its door.
 - Under: the sunk store, a cave in the lagoon wall with a dry ledge, where finished work lies in shell trays.
 - Owed: fish racks, a seller of fish and rice, the moot ground ashore, families who go to Lilmoth to hatch, and the missing young men.
 - Outline: seven steep white domes standing straight out of flat water, one of them twice as high.
@@ -386,7 +387,8 @@ cypress), Fort Halfwall (the carters, the dates), Southwatch Keep (no rowing). C
 so that one place alone, Fort Halfwall, is climbed on the outside. Fort Blackdoor and Fort Halfwall alone rest on the Empire's fall.
 
 The second reading passed 14 and failed 4: Palmwine House (no nest and no ring), Fort Blackdoor (the grating is leaded in), Sal-Axan (the planks
-stay out) and Toppled Tower (the hulls were wormed). All four are changed.
+stay out) and Toppled Tower (the hulls were wormed). All four were changed. The third passed Fort Blackdoor and Toppled Tower and failed two:
+Palmwine House (the keepsake is now two years old) and Sal-Axan (stakes under the middle house in place of a bar).
 
 ## Knock-ons seen so far
 
