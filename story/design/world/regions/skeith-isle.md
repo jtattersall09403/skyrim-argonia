@@ -30,7 +30,7 @@ Ships' figureheads and sea-luck; the Imperial shrine in the keep is stacked with
 
 Piracy, smuggling and salvage; the island has little soil and imports food from the mainland. <!-- region_note:skeith-isle/economy -->
 
-Two rival outlaw crews live on the island: Bramman's Brethren run Marque Landing as an outpost, and the smugglers have their base at Hollow Tide Camp. Arorha's boatmen cross to the beach below the camp for the fare. <!-- region_note:skeith-isle/present -->
+Two rival outlaw crews live on the island: Bramman's Brethren run Marque Landing as an outpost, and the smugglers have their base at Hollow Tide. Arorha's boatmen cross to the beach below the camp for the fare. <!-- region_note:skeith-isle/present -->
 
 Law here, place by place: 5 under no law. <!-- place_law:region=skeith-isle -->
 
@@ -38,89 +38,89 @@ Law here, place by place: 5 under no law. <!-- place_law:region=skeith-isle -->
 
 Each place below says what its record promises the player, how it is reached, and what it is to be built from: its allocated source place, quoted as the source mining describes it, and the next most similar sources. The mining counts a source's buildings, interiors and people and names its piece families; how many of each kind of building it holds the data does not say.
 
+### Wreck of the Stormwidow
+
+A shipwreck, about 90 m across, sited on coast, whose culture the data does not say. In 4E 201 it is seasonal, held by the widows who come to sew; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-36-m82 -->
+
+Widows of the men that she sank have covered the whole ship in their black veils, thousands of them, sewn edge to edge. Medium, a beached ship covered from masthead to sand in black cloth. <!-- place_note:shipwreck-36-m82/overview --> Four men from Hollow Tide's crew have broken into the stern cabin and are stripping it. The women will not go near them, but they have hidden the men's boat under a pile of veils. A widow sews with white thread in her first year and with black after that. Black thread is cut freely when a seam needs mending. White thread is never cut. <!-- place_note:shipwreck-36-m82/present --> Three widows, from Archon, Seafalls and Thorn, camped beside the bow. Others take their places through the year. <!-- place_note:shipwreck-36-m82/people --> She sailed under a letter of marque from Archon and then under none. Her captain took a carved stone from the cave in the Grey Tooth and had it stowed in the hold with the ballast. The Black Kestrel chased her ashore the same week. The stone is still in the hold. <!-- place_note:shipwreck-36-m82/history -->
+
+A great black tent on two leaning poles, with a ship's long bowsprit sticking out of the front. Her bow points up the shingle, with a figure under it that is more thickly wrapped than all the rest. The veils have been cut and tied back in one place, where a door in the hull leads to the hold. The veils have been torn off the stern deck, where a second door leads to the cabin. Widows of the men that she sank have covered the whole ship in their black veils, thousands of them, sewn edge to edge. <!-- place_note:shipwreck-36-m82/look --> The women bring their own bread and cloth. Thieves sell the ship's nails. <!-- place_note:shipwreck-36-m82/economy --> Each widow stitches the hull of her husband's ship in small on her veil, with the port that it sailed from. There are more than a thousand. <!-- place_note:shipwreck-36-m82/faith -->
+
+Built custom from the kits Wreck timber with its whole ship and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:shipwreck-36-m82/source -->
+
+It promises the player: Hostile occupants: four thieves from Hollow Tide's crew at the stern cabin, inside; Dangerous wildlife: mudcrabs in the sand of the hold and in the cabin; Boss chest: the captain's strongbox in the stern cabin; Unique item: the Widow's Veil, a hood that improves buying and selling prices, given by the widows for clearing the stern cabin. <!-- place_give:shipwreck-36-m82/0; place_give:shipwreck-36-m82/1; place_give:shipwreck-36-m82/2; place_give:shipwreck-36-m82/3 -->
+
+Law: no law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. Thieves in the stern cabin and mudcrabs in the hold, and strangers who have made a fire there. <!-- place_note:shipwreck-36-m82/dangers --> <!-- place_law:shipwreck-36-m82; place_danger:shipwreck-36-m82 -->
+
+The nearest stop is the boat stop at Hollow Tide, 180 m away across the marsh on foot. No road reaches it. <!-- travel_approach:shipwreck-36-m82; road_node:place=shipwreck-36-m82 -->
+
+
 ### Rainbreaker Keep
 
-A keep, about 120 m across, sited on coast, whose culture the data does not say. In 4E 201 it is occupied, held by Bramman's Brethren of Marque Landing, the Rainbreaker crew; 12 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:rainbreaker-keep -->
+A keep, about 120 m across, sited on coast, whose culture the data does not say. In 4E 201 it is occupied, held by the quartermaster of the Brethren; 12 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:rainbreaker-keep -->
 
-A stone keep on a sea rock at the shore of Skeith Isle. The Empire built it; pirates occupy it now. <!-- place_note:rainbreaker-keep/overview --> The Brethren took it in 4E 189. They use the upper hall as their moot-room and the old powder room and cistern below the hall as a strong room. The undercroft, once the garrison's cells, stands empty. <!-- place_note:rainbreaker-keep/present --> Twelve of the Marque Landing pirates live here under the quartermaster, with a Seafalls diver who works for pay. <!-- place_note:rainbreaker-keep/people --> The Empire built it to watch the Archon coast and break the pirate trade, and the garrison used it as a signal tower until the secession, when they left. After them the Archwardens' chartered crews manned it, until Bramman's Brethren took it from them in 4E 189. <!-- place_note:rainbreaker-keep/history -->
+The keep has split in half from roof to foundation, and the pirates have laced it up with anchor chains like a boot. Large, one square keep broken in two from top to bottom, with a sea chasm between the halves. <!-- place_note:rainbreaker-keep/overview --> The quarrel is over a key. The strong-room key was a big one with two wards, and it was sawn in half in the quarrel. Each side has one piece. At meal times the two sides throw food across the gap. Bread is thrown to be caught, and fish is thrown to hit. <!-- place_note:rainbreaker-keep/present --> Twelve pirates of the Brethren, six a side, with their quartermaster in the south half, and a diver from Seafalls who is staying as a guest. <!-- place_note:rainbreaker-keep/people --> The Empire built it against the pirates of the Archon coast. The shock that destroyed Vvardenfell in 4E 5 was felt here, and the keep broke. Pirates have lived in it since the garrison left, and the Brethren are the latest. <!-- place_note:rainbreaker-keep/history -->
 
-Rainbreaker is a cube of grey stone on a rock with its sea side worn round like a pebble, and forty coloured ships' lanterns hanging on its tower. The keep has three-pace walls, a sea-wall below them and a stone jetty. Its windows are all on the land side. Each lantern is from a prize, and below the hall the old powder room and cistern are where the prizes went. <!-- place_note:rainbreaker-keep/look --> A strong room for prize cargoes before they go to Alten Corimont. <!-- place_note:rainbreaker-keep/economy --> The Imperial shrine to Akatosh in the chapel was left standing and is now stacked with crates; the pirates swear by their figureheads. <!-- place_note:rainbreaker-keep/faith -->
+Two halves of a square tower leaning apart in a V, with chains crossing the gap from top to bottom. A stair climbs from the jetty to the yard. The south half has the hall, where the quartermaster sits. The north half has the kitchen and the wine. Fishing nets are slung along the chains at three heights and make bridges between them. Guests carry the serious messages across. The keep has split in half from roof to foundation, and the pirates have laced it up with anchor chains like a boot. <!-- place_note:rainbreaker-keep/look --> Prizes are brought here from Marque Landing to be stored. None have come out since the key was cut. <!-- place_note:rainbreaker-keep/economy --> Half of a shrine to the Divines is on each side. Prayers have to be shouted. <!-- place_note:rainbreaker-keep/faith -->
 
-Built custom from the kits Imperial frontier (the Gideon kit) with its fort set and Imperial Workings, to an outline of its own. <!-- place_note:rainbreaker-keep/source -->
+Built custom from the kits Imperial frontier (the Gideon kit) with its fort set cut in two, Imperial Workings with its dock and Wild Deep, to an outline of its own. <!-- place_note:rainbreaker-keep/source -->
 
-It promises the player: Hostile occupants: pirate crew in the hall, stair and jetty (x8); Boss fight: the quartermaster; Boss chest: the strong room in the old powder room, with prize cargo, a named captain's sash and glass arrows. <!-- place_give:rainbreaker-keep/0; place_give:rainbreaker-keep/1; place_give:rainbreaker-keep/2 -->
+It promises the player: Hostile occupants: pirates in both halves of the keep, on the net bridges and on the jetty; Boss fight: the quartermaster at the table in the hall of the south half; Boss chest: the strong room jammed in the crack, opened with both halves of the key: prize gold, gems and a captain's sword; Lesser treasure: the upside-down kitchen's cupboards and the slanted chapel's silver, on the way down the crack. <!-- place_give:rainbreaker-keep/0; place_give:rainbreaker-keep/1; place_give:rainbreaker-keep/2; place_give:rainbreaker-keep/3 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Pirates attack strangers here. There is a locked strong room, and the stairs are trapped. The pirates let a member of Bramman's Brethren in, and once the player joins, the crews are at peace with the player. <!-- place_note:rainbreaker-keep/dangers --> <!-- place_law:rainbreaker-keep; place_danger:rainbreaker-keep -->
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Pirates on both sides, a long fall, and slaughterfish in the dock. <!-- place_note:rainbreaker-keep/dangers --> <!-- place_law:rainbreaker-keep; place_danger:rainbreaker-keep -->
 
-The nearest stop is the boat stop at Hollow Tide Camp, 560 m away across the marsh on foot. No road reaches it. <!-- travel_approach:rainbreaker-keep; road_node:place=rainbreaker-keep -->
-
-
-### Marque Landing
-
-An outlaw camp, about 90 m across, sited on coast, whose culture the data does not say. In 4E 201 it is inhabited, held by Bramman's Brethren under Hasha-Jeen, as their outpost on the Archon coast; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outlaw-camp-38-m77 -->
-
-Marque Landing is a pirate camp of hide tents on five hulks chained out from the keep's jetty, joined by plank walks and a broken Imperial mole, in the shallows on Skeith Isle's western shore. Its pirates also man Rainbreaker Keep above it. <!-- place_note:outlaw-camp-38-m77/overview --> Four ships' crews of the Brethren share the camp under Hasha-Jeen, master of the outpost. They use the keep above as a strong room and raid the Archwardens' chartered ships. <!-- place_note:outlaw-camp-38-m77/present --> Seven pirates, mostly Argonian boat-crews with a few Dunmer and Khajiit seamen. Their master, Hasha-Jeen, an Argonian, sailed with the chartered crews before he came over to the Brethren. <!-- place_note:outlaw-camp-38-m77/people --> Pirates swarmed along the Archon coast, and in the Blackwater War General Falco sent them letters of marque. Their successors still sailed in 4E 201 as a half-chartered fleet, which the state used as its navy. In 4E 189 Bramman's Brethren of Topal Bay took the landing and the keep above it from the chartered crews, and some of those crews came over to them. <!-- place_note:outlaw-camp-38-m77/history -->
-
-Marque Landing is a road of dead ships: five hulks chained in a line from the keep's jetty out over the water, with tents on their decks. Each hulk has its trade, one for sleeping, one for sails, one for prisoners, one for drink and one for the master. Plank walks and the arches of a broken Imperial mole fill the gaps. The chain runs through all five and can be let go from the last. <!-- place_note:outlaw-camp-38-m77/look --> The crews take prize cargoes and sell them at Alten Corimont. The masters of coast boats pay them for protection. For the Chainbreakers, they carry freed people out by sea. <!-- place_note:outlaw-camp-38-m77/economy --> A rough sea-faith. Each crew swears by the carved figurehead of its ship, and the dead are put out on a raft. <!-- place_note:outlaw-camp-38-m77/faith -->
-
-Built custom from the kit Wreck timber, to an outline of its own. <!-- place_note:outlaw-camp-38-m77/source -->
-
-It promises the player: Hostile occupants: pirate crews on the hulks and jetty (x8); Dangerous wildlife: slaughterfish under the jetty (x3); Boss fight: Hasha-Jeen, master of the outpost; Boss chest: the captain's sea chest on the master's hulk, with ransom silver and the pin that lets go the chain; Cooking pot: crew cook fire on the jetty. <!-- place_give:outlaw-camp-38-m77/0; place_give:outlaw-camp-38-m77/1; place_give:outlaw-camp-38-m77/2; place_give:outlaw-camp-38-m77/3; place_give:outlaw-camp-38-m77/4 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Lookouts with bows and crossbows, and crews who fight strangers together. The keep above is a stronghold. Slaughterfish crowd the water below the jetty. The crews let a member of Bramman's Brethren in; once the player joins, they are at peace with the player. <!-- place_note:outlaw-camp-38-m77/dangers --> <!-- place_law:outlaw-camp-38-m77; place_danger:outlaw-camp-38-m77 -->
-
-The nearest stop is the boat stop at Hollow Tide Camp, 400 m away over water. <!-- travel_approach:outlaw-camp-38-m77 -->
+The nearest stop is the boat stop at Hollow Tide, 560 m away across the marsh on foot. No road reaches it. <!-- travel_approach:rainbreaker-keep; road_node:place=rainbreaker-keep -->
 
 
-### Hollow Tide Camp
+### Hollow Tide
 
-An outlaw camp, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is inhabited, held by Skeith smugglers, a hardened crew; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outlaw-camp-36-m80 -->
+An outlaw camp, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is occupied, held by Rajeel-Kosh, a Khajiit smuggler; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outlaw-camp-36-m80 -->
 
-Hollow Tide Camp is a smugglers' camp in the lee of Skeith Isle's low south-western bluffs, hidden from the sea lanes between Thorn and Archon. <!-- place_note:outlaw-camp-36-m80/overview --> Seven men and women live under hung boats and canvas above the shingle, with two hidden coves and a cache in the caves under the bluff. Their boats are hauled up in the coves. <!-- place_note:outlaw-camp-36-m80/present --> Mixed crews: Argonian boatmen of the Okuwun coast, a few Dunmer from Tear, runaway Archein families and Khajiit moon-sugar dealers. The leader is a former Archon harbour hand who knows every customs man on the quay by name. <!-- place_note:outlaw-camp-36-m80/people --> Customs stand only at the recognised ports, so smugglers use any unwatched beach near one. Skeith lies between Thorn, Seafalls and Archon, which makes it the obvious cache for goods that dodge both customs houses. <!-- place_note:outlaw-camp-36-m80/history -->
+The smugglers' cave is ringed by waterfalls so loud that a thief can run through it and never be heard. Small, two rock stacks with a longboat laid across them for a roof. <!-- place_note:outlaw-camp-36-m80/overview --> One of the crew has gone deaf. He has stopped being afraid of the cave and has begun to look behind the falls. The crew swear at one another with their hands. Rajeel-Kosh has forbidden it at meals, because too much soup was spilt. <!-- place_note:outlaw-camp-36-m80/present --> Rajeel-Kosh, four Argonian boatmen, a Bosmer trapper and a Dunmer from Tear who cooks. <!-- place_note:outlaw-camp-36-m80/people --> Skeith has had two outlaw crews since the garrison left the keep. The larger takes ships. This one lands moon sugar and brandy by night and is seldom seen. <!-- place_note:outlaw-camp-36-m80/history -->
 
-Hollow Tide is three boats hung upside down between the boulders of a grey beach, with fires under them. The camp is only boats, canvas and barrels, with a hull for a roof and a sail for a wall, and all of it could be at sea in ten minutes. The cache is in the bluff cave, behind the drying-rack that smokes whether there is fish on it or not. <!-- place_note:outlaw-camp-36-m80/look --> They move moon sugar, salt, ash-glass, Dunmer wine and untaxed saltrice, and they take a cut from every cargo. Unlike the chartered pirates of Marque Landing, they are outlaws in full. The two crews are rivals. <!-- place_note:outlaw-camp-36-m80/economy --> Mostly none; some Dunmer keep a Tribunal-era charm, some Argonians a village-tree token. Everyone shows the sea respect. <!-- place_note:outlaw-camp-36-m80/faith -->
+A longboat laid keel-up across two leaning stacks, like a gate. The boat shelters hammocks and a cook fire. Cut steps go down the south side to the beach where Arorha's boat puts in. The cave mouth is at the end of the shingle, with a stair going down behind it. The smugglers' cave is ringed by waterfalls so loud that a thief can run through it and never be heard. <!-- place_note:outlaw-camp-36-m80/look --> Moon sugar and brandy, brought in at night and sold in Archon. <!-- place_note:outlaw-camp-36-m80/economy --> Rajeel-Kosh leaves a sweet for Khenarthi, goddess of winds, at the cave mouth before each crossing. <!-- place_note:outlaw-camp-36-m80/faith -->
 
-Built custom from the kits Wreck timber and Wild Deep, to an outline of its own. <!-- place_note:outlaw-camp-36-m80/source -->
+Built custom from the kits Wild Deep with its sea cave and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:outlaw-camp-36-m80/source -->
 
-It promises the player: Hostile occupants: smuggler lookouts and boat crew (x8); Dangerous wildlife: mudcrabs in the bluff caves (x3); Boss fight: the camp leader; Boss chest: smugglers' cache in the bluff cave; Cooking pot: camp cook fire and drying-rack; Boat stop: Arorha's boat at the south-west beach below the camp, crewed by Arorha's own boatmen, who are not of the camp. <!-- place_give:outlaw-camp-36-m80/0; place_give:outlaw-camp-36-m80/1; place_give:outlaw-camp-36-m80/2; place_give:outlaw-camp-36-m80/3; place_give:outlaw-camp-36-m80/4; place_give:outlaw-camp-36-m80/5 -->
+It promises the player: Hostile occupants: smuggler lookouts and boatmen on the bluff; Dangerous wildlife: mudcrabs in the pool at the foot of the falls; Boss fight: Rajeel-Kosh, a Khajiit smuggler, with two men on the dry rock in the middle of the cave; Boss chest: his cache in the room behind the widest fall, with gold and a heavy shield; Lesser treasure: moon sugar, brandy, silver plate and gems in the stores behind the other falls; Cooking pot: a cooking pot over the camp fire under the boat; Boat stop: Arorha's boat on the south-west beach below the camp, crewed by Arorha's own people. <!-- place_give:outlaw-camp-36-m80/0; place_give:outlaw-camp-36-m80/1; place_give:outlaw-camp-36-m80/2; place_give:outlaw-camp-36-m80/3; place_give:outlaw-camp-36-m80/4; place_give:outlaw-camp-36-m80/5; place_give:outlaw-camp-36-m80/6 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Armed lookouts attack strangers quickly. The smugglers have strung snares and tripwires across the coves. Mudcrabs live in the bluff caves, where there is also a trapped store room. <!-- place_note:outlaw-camp-36-m80/dangers --> <!-- place_law:outlaw-camp-36-m80; place_danger:outlaw-camp-36-m80 -->
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Snares and seven armed outlaws who shoot at landings. In the cave the player cannot hear them coming either. <!-- place_note:outlaw-camp-36-m80/dangers --> <!-- place_law:outlaw-camp-36-m80; place_danger:outlaw-camp-36-m80 -->
 
 It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Arorha (490 m, 15 gold, 1 hour). No road reaches it. <!-- travel_stop:outlaw-camp-36-m80/boat; travel_route:arorha/outlaw-camp-36-m80/boat; road_node:place=outlaw-camp-36-m80 -->
 
 
+### Marque Landing
+
+An outlaw camp, about 90 m across, sited on coast, whose culture the data does not say. In 4E 201 it is occupied, held by Hasha-Jeen, master of the landing; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outlaw-camp-38-m77 -->
+
+The pirates pray to portraits of the five captains whose ships they took, and get better luck from them than from any god. Large, five hulks chained rail to rail across a cove and joined by a street. <!-- place_note:outlaw-camp-38-m77/overview --> The Black Kestrel is at anchor off the north shore, and her crew are ashore with money. They have asked the painter to come at once, and will not say whose ship they are after. Rum is poured for all five portraits before a raid. A pirate who drinks before the portraits have been served pays for the evening. <!-- place_note:outlaw-camp-38-m77/present --> Hasha-Jeen, a quartermaster, a boatman, four of a crew that is larger when a ship is in, and a cook with a past. <!-- place_note:outlaw-camp-38-m77/people --> The first hulks were beached here when the Imperial garrison left the keep. Bramman's Brethren took the landing in 4E 189 from a crew that had no portraits. <!-- place_note:outlaw-camp-38-m77/history -->
+
+Five ships of five sizes jammed side by side, masts at all angles, with a flat bright line running through the middle of them. Visitors come up the jetty, past Hasha-Jeen's chair. The street runs from hulk to hulk by way of the gaps cut in their sides. The fifth and tallest is the master's. The quartermaster's counter is in the third, behind a screen that came out of the chapel. The pirates pray to portraits of the five captains whose ships they took, and get better luck from them than from any god. <!-- place_note:outlaw-camp-38-m77/look --> Prizes are sold at Alten Corimont. What cannot be sold is nailed to the street. <!-- place_note:outlaw-camp-38-m77/economy --> The pirates call the five the Laugher, the Miser, the Brave, the Cook and the Drowned Lady. Each is asked for a different kind of luck. <!-- place_note:outlaw-camp-38-m77/faith -->
+
+Built custom from the kits Wreck timber with its whole ships and Room furnishing, to an outline of its own. <!-- place_note:outlaw-camp-38-m77/source -->
+
+It promises the player: Shrine blessing: five portraits with candles and rum in the chapel ship; a cup drunk to one of them gives that captain's blessing; Hostile occupants: pirate crews on the hulks and the jetty; Dangerous wildlife: slaughterfish under the jetty; Boss fight: Hasha-Jeen on the master's hulk; Boss chest: Hasha-Jeen's sea chest in the master's cabin, with ransom silver, a good sword and a ring; Cooking pot: a cooking pot over the crew's fire on the jetty. <!-- place_give:outlaw-camp-38-m77/0; place_give:outlaw-camp-38-m77/1; place_give:outlaw-camp-38-m77/2; place_give:outlaw-camp-38-m77/3; place_give:outlaw-camp-38-m77/4; place_give:outlaw-camp-38-m77/5 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Pirates by the dozen when a ship is in, slaughterfish and the drink. <!-- place_note:outlaw-camp-38-m77/dangers --> <!-- place_law:outlaw-camp-38-m77; place_danger:outlaw-camp-38-m77 -->
+
+The nearest stop is the boat stop at Hollow Tide, 400 m away over water. <!-- travel_approach:outlaw-camp-38-m77 -->
+
+
 ### The Grey Tooth
 
-A peak, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is abandoned, held by Untenanted; sea-birds; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:peak-39-m79 -->
+A peak, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is abandoned, held by a hackwing matriarch; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:peak-39-m79 -->
 
-A bare grey-green peak of dark, sea-worn rock at the island's centre, called the Grey Tooth for its look. Its stone is dark green-grey like the rest of the island. <!-- place_note:peak-39-m79/overview --> It serves as a seamark. A rough cairn stands at the top. A goat-path climbs the south face. The pirates watch the sea from a lookout post on it. <!-- place_note:peak-39-m79/present --> No residents. A lookout from Marque Landing climbs it in the day. <!-- place_note:peak-39-m79/people --> Seamen of every age have steered by it as a landmark. The Empire built the keep on the shore in sight of it. An Imperial garrison manned the keep until the secession. <!-- place_note:peak-39-m79/history -->
+The Grey Tooth is a tooth, and the cave in its north face is where it has gone bad. Medium, one leaning crag, smooth as a plate on three sides. <!-- place_note:peak-39-m79/overview --> A lookout from Marque Landing watches the sea from the top. The matriarch has a clutch in the nest and has begun to object. Pirates touch the Tooth before a voyage, for luck. <!-- place_note:peak-39-m79/present --> None but birds, goats and whoever drew the short straw at Marque Landing. <!-- place_note:peak-39-m79/people --> The old kings of the coast cut the niche in the north cave and stood a carved stone in it. They left offerings in the root. A pirate captain took the stone in 4E 181 and ran his ship aground the same week. <!-- place_note:peak-39-m79/history -->
 
-The Grey Tooth is one curved fang of grey-green rock, bare to the point, that a sailor can see before he sees the isle. There is nothing built but the summit cairn and a bare ledge below it where the lookout sits. A goat-path climbs the south face from a campfire at its foot, and a small cave opens high in the north face. At the summit a cairn covers a cache, and at the back of the cave there is a niche with nothing in it. <!-- place_note:peak-39-m79/look --> Nothing is made here. Both camps use it as their lookout, and boats on the Okuwun coast steer by it as a mark. <!-- place_note:peak-39-m79/economy --> Sailors leave a pebble on the cairn for luck. The Argonians say that the stone is an old bone of a Hist. <!-- place_note:peak-39-m79/faith -->
+A single blunt fang leaning inland, with one side worn flat. A path worn by goats climbs the south face from a camping place at its foot to the cairn on the biting edge. The small cave is on the north face and has brown, crumbling sides and a niche cut in the back. The matriarch's nest is in a chip under the top. The root cave is in the gully on the east side. The Grey Tooth is a tooth, and the cave in its north face is where it has gone bad. <!-- place_note:peak-39-m79/look --> Chips of enamel are sold in Archon as a cure for toothache, and they do cure it. <!-- place_note:peak-39-m79/economy --> The Tooth is from a beast that fought in the first war of the gods, which sank most of the land that the Hist had. The beast fell here, and the island has grown over it. <!-- place_note:peak-39-m79/faith -->
 
-Built custom from the kit Wild Deep, to an outline of its own. <!-- place_note:peak-39-m79/source -->
+Built custom from the kit Wild Deep with its root cave, to an outline of its own. <!-- place_note:peak-39-m79/source -->
 
-It promises the player: Hostile occupants: pirate lookouts on the south path and summit (x3); Dangerous wildlife: nesting hackwings on the crags (x4); Boss chest: buried cache under the cairn; Common harvestables: sea-bird eggs and feathers from the nesting ledges (x3). <!-- place_give:peak-39-m79/0; place_give:peak-39-m79/1; place_give:peak-39-m79/2; place_give:peak-39-m79/3 -->
+It promises the player: Hostile occupants: a pirate lookout and his relief on the south path and the top; Dangerous wildlife: nesting hackwings on the ledges; Boss fight: the hackwing matriarch, in the chip under the crown; Boss chest: a stone chest among the old kings' offerings, at the tip of the hollow root; Lesser treasure: a pirate's small iron box under the cairn at the top; Common harvestables: sea-bird eggs and feathers from the ledges; Rare harvestable: chips of enamel from the walls of the root, for the strongest potions of armour. <!-- place_give:peak-39-m79/0; place_give:peak-39-m79/1; place_give:peak-39-m79/2; place_give:peak-39-m79/3; place_give:peak-39-m79/4; place_give:peak-39-m79/5; place_give:peak-39-m79/6 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. Steep cliffs, loose rock and nesting hackwings, plus a pirate lookout who shoots at strangers. <!-- place_note:peak-39-m79/dangers --> <!-- place_law:peak-39-m79; place_danger:peak-39-m79 -->
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Hackwings that strike and come back, a bad path on the south face and a long way down inside the root. <!-- place_note:peak-39-m79/dangers --> <!-- place_law:peak-39-m79; place_danger:peak-39-m79 -->
 
-The nearest stop is the boat stop at Hollow Tide Camp, 340 m away across the marsh on foot. No road reaches it. <!-- travel_approach:peak-39-m79; road_node:place=peak-39-m79 -->
-
-
-### Wreck of the Stormwidow
-
-A shipwreck, about 90 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed; scavengers from both camps strip it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-36-m82 -->
-
-The Stormwidow lies beached on the south-west shore of Skeith Isle, where both island camps can reach her. <!-- place_note:shipwreck-36-m82/overview --> Her upper hull is picked clean; the lower hold is full of sand and rarely entered. <!-- place_note:shipwreck-36-m82/present --> The wreck has no living residents. Scavengers from both camps sneak in at night. <!-- place_note:shipwreck-36-m82/people --> A ship of Bramman's Brethren that sailed under a letter of marque. In 4E 181 Gaius Cassena of the Topal Bay Company told the Archwardens where she would sail, and their chartered privateers under Captain Dravos Indrelo of the Black Kestrel ran her onto this beach and killed her crew. Before he died, her captain hid her letter of marque in the cache under the cairn on the Grey Tooth. <!-- place_note:shipwreck-36-m82/history -->
-
-The Stormwidow lies on her side on the beach with her deck to the sea, so from the land there is only a long wooden wall. At her bow is a veiled woman whom the pirates have turned to face the water. A galleon with her ribs open to the sky amidships. A door in her hull leads into the sand-filled hold, and her stern cabin has its own. The sand under the bow has been dug in a dozen places and none of them is the right one. <!-- place_note:shipwreck-36-m82/look --> Scavengers strip the timber, copper sheathing and cordage for use in the camps. The captain's strongbox is the real prize. <!-- place_note:shipwreck-36-m82/economy --> None; the pirates say the figurehead is bad luck and have turned it to face the sea. <!-- place_note:shipwreck-36-m82/faith -->
-
-Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-36-m82/source -->
-
-It promises the player: Hostile occupants: scavengers from both camps (x4); Dangerous wildlife: mudcrabs in the sand-filled hold (x3); Boss chest: captain's sealed strongbox. <!-- place_give:shipwreck-36-m82/0; place_give:shipwreck-36-m82/1; place_give:shipwreck-36-m82/2 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Rotten decks, mudcrabs below decks and scavengers who attack strangers at the wreck. <!-- place_note:shipwreck-36-m82/dangers --> <!-- place_law:shipwreck-36-m82; place_danger:shipwreck-36-m82 -->
-
-The nearest stop is the boat stop at Hollow Tide Camp, 180 m away across the marsh on foot. No road reaches it. <!-- travel_approach:shipwreck-36-m82; road_node:place=shipwreck-36-m82 -->
+The nearest stop is the boat stop at Hollow Tide, 340 m away across the marsh on foot. No road reaches it. <!-- travel_approach:peak-39-m79; road_node:place=peak-39-m79 -->
 
 
 ## What ranges it
@@ -129,7 +129,7 @@ Outlaws, trapped coves, cliffs and nesting hackwings; the surf off the shingle i
 
 Away from roads and towns its baseline is dangerous (band 3 of 5, foes about level 20). Its ground, cell by cell: 100% wild. <!-- region:skeith-isle; cell:region=skeith-isle -->
 
-Places that fight a visitor: Rainbreaker Keep (hostile, dangerous: occupied: Bramman's Brethren of Marque Landing, the Rainbreaker crew); Marque Landing (hostile, dangerous: an outlaw camp: Bramman's Brethren under Hasha-Jeen, as their outpost on the Archon coast); Hollow Tide Camp (hostile, dangerous: an outlaw camp: Skeith smugglers, a hardened crew); The Grey Tooth (hostile, wild: abandoned, held by pirate lookouts on the south path and summit); Wreck of the Stormwidow (hostile, dangerous: ruined, held by scavengers from both camps). <!-- place_danger:rainbreaker-keep; place_danger:outlaw-camp-38-m77; place_danger:outlaw-camp-36-m80; place_danger:peak-39-m79; place_danger:shipwreck-36-m82 -->
+Places that fight a visitor: Rainbreaker Keep (hostile, dangerous: occupied: the quartermaster of the Brethren); Hollow Tide (hostile, dangerous: occupied: Rajeel-Kosh, a Khajiit smuggler); Marque Landing (hostile, dangerous: occupied: Hasha-Jeen, master of the landing); The Grey Tooth (hostile, dangerous: abandoned, held by a pirate lookout and his relief on the south path and the top). <!-- place_danger:rainbreaker-keep; place_danger:outlaw-camp-36-m80; place_danger:outlaw-camp-38-m77; place_danger:peak-39-m79 -->
 
 ## Hooks the data already holds
 
@@ -137,40 +137,34 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **The region as a whole.**
 
-- Two rival outlaw crews live on the island: Bramman's Brethren run Marque Landing as an outpost, and the smugglers have their base at Hollow Tide Camp. <!-- region_note:skeith-isle/present -->
+- Two rival outlaw crews live on the island: Bramman's Brethren run Marque Landing as an outpost, and the smugglers have their base at Hollow Tide. <!-- region_note:skeith-isle/present -->
 - Piracy, smuggling and salvage; the island has little soil and imports food from the mainland. <!-- region_note:skeith-isle/economy -->
-
-**Rainbreaker Keep.**
-
-- A Seafalls diver who dives for the keep knows the way into the Resolute Crest. <!-- place_note:rainbreaker-keep/hooks -->
-- The quartermaster knows which wardens took the pirates' money. <!-- place_note:rainbreaker-keep/hooks -->
-
-**Marque Landing.**
-
-- The master wants the Stormwidow's strongbox raised from her stern cabin. <!-- place_note:outlaw-camp-38-m77/hooks -->
-- He also wants the chartered privateer that watches the landing captured. <!-- place_note:outlaw-camp-38-m77/hooks -->
-- They use the keep above as a strong room and raid the Archwardens' chartered ships. <!-- place_note:outlaw-camp-38-m77/present -->
-- Their successors still sailed in 4E 201 as a half-chartered fleet, which the state used as its navy. <!-- place_note:outlaw-camp-38-m77/history -->
-
-**Hollow Tide Camp.**
-
-- The leader will hire a stranger to carry a cargo past Marshgate Watch. <!-- place_note:outlaw-camp-36-m80/hooks -->
-- A rival pirate crew has burned one of his boats, and war between the two camps is close. <!-- place_note:outlaw-camp-36-m80/hooks -->
-- Hollow Tide Camp is a smugglers' camp in the lee of Skeith Isle's low south-western bluffs, hidden from the sea lanes between Thorn and Archon. <!-- place_note:outlaw-camp-36-m80/overview -->
-- Customs stand only at the recognised ports, so smugglers use any unwatched beach near one. <!-- place_note:outlaw-camp-36-m80/history -->
-- The two crews are rivals. <!-- place_note:outlaw-camp-36-m80/economy -->
-
-**The Grey Tooth.**
-
-- Both camps believe the captain of the Stormwidow buried his share under the cairn, and both have dug around it and found only stones. <!-- place_note:peak-39-m79/hooks -->
-- Pirates tell of a shaman's bones in a cave on the north face. <!-- place_note:peak-39-m79/hooks -->
-- An Imperial relic-hunter's hired men camp at the foot of the goat-path and dig in the cave on the north face. <!-- place_note:peak-39-m79/hooks -->
 
 **Wreck of the Stormwidow.**
 
-- The captain's strongbox is still sealed in the stern. <!-- place_note:shipwreck-36-m82/hooks -->
-- The pirates believe its brass key opens the cache under the cairn on the Grey Tooth. <!-- place_note:shipwreck-36-m82/hooks -->
-- Scavengers from both camps search for it, but neither camp has found it. <!-- place_note:shipwreck-36-m82/hooks -->
-- Unbound scouts camp in the sand-filled hold and search the ballast crates. <!-- place_note:shipwreck-36-m82/hooks -->
-- One of the scouts lies wounded on the beach below the bow. <!-- place_note:shipwreck-36-m82/hooks -->
-- In 4E 181 Gaius Cassena of the Topal Bay Company told the Archwardens where she would sail, and their chartered privateers under Captain Dravos Indrelo of the Black Kestrel ran her onto this beach and killed her crew. <!-- place_note:shipwreck-36-m82/history -->
+- The youngest widow is looking for one ship among the veils, and has been told that it was not sunk by the Stormwidow at all. <!-- place_note:shipwreck-36-m82/hooks -->
+- The women will not go near them, but they have hidden the men's boat under a pile of veils. <!-- place_note:shipwreck-36-m82/present -->
+
+**Rainbreaker Keep.**
+
+- Each side will pay the player to steal the other half of the key. <!-- place_note:rainbreaker-keep/hooks -->
+- The quartermaster wants the quarrel ended before the Black Kestrel comes back. <!-- place_note:rainbreaker-keep/hooks -->
+- The quarrel is over a key. <!-- place_note:rainbreaker-keep/present -->
+- The strong-room key was a big one with two wards, and it was sawn in half in the quarrel. <!-- place_note:rainbreaker-keep/present -->
+
+**Hollow Tide.**
+
+- The deaf man wants to leave the crew and knows which fall the cell is behind. <!-- place_note:outlaw-camp-36-m80/hooks -->
+- The smugglers' cave is ringed by waterfalls so loud that a thief can run through it and never be heard. <!-- place_note:outlaw-camp-36-m80/overview -->
+- Rajeel-Kosh has forbidden it at meals, because too much soup was spilt. <!-- place_note:outlaw-camp-36-m80/present -->
+
+**Marque Landing.**
+
+- The Cook would go home to Cyrodiil if a ship would take him. <!-- place_note:outlaw-camp-38-m77/hooks -->
+- They have asked the painter to come at once, and will not say whose ship they are after. <!-- place_note:outlaw-camp-38-m77/present -->
+- Rum is poured for all five portraits before a raid. <!-- place_note:outlaw-camp-38-m77/present -->
+- The pirates call the five the Laugher, the Miser, the Brave, the Cook and the Drowned Lady. <!-- place_note:outlaw-camp-38-m77/faith -->
+
+**The Grey Tooth.**
+
+- A healer in Archon will buy a basket of chips, and does not want to know where they come from. <!-- place_note:peak-39-m79/hooks -->

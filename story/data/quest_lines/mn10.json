@@ -231,7 +231,7 @@
     "lines": [
      "The knights had a strongbox in that mine. I want whatever is in it. Ask Ah-Zish where it is. He is the gallery-boss there, so the miners work under him.",
      "You know the first part of the way. Ride the rootworm to Tsonac and go down to Thorn on the raft. Then take a boat from Thorn's quay to Seafalls. That one costs thirty-five gold.",
-     "From Seafalls, follow the road inland until you come to a signpost. Take the way to Redclay Watch. You'll go past some salt pans that are known as the White Pans, then past the watch itself.",
+     "From Seafalls, follow the road inland until you come to a signpost. Take the way to Redclay Watch. You'll go past some salt pans that are known as the Weather Pans, then past the watch itself.",
      "After the watch, look for a hillside cut open in bands of rust and yellow. There is a timber headframe standing over it. That is Vicrium."
     ],
     "facts": [
@@ -416,7 +416,7 @@
     "prompt": "How do I walk to Vicrium?",
     "lines": [
      "Take the rootworm to Aroxhu instead. Go south from there, over three small green marshes, to the town of Alten Corimont. Then go east across a wider marsh to Gaweja.",
-     "A road begins at Gaweja. Follow it east, past Xibcan and the White Pans, to Redclay Watch. The mine is a short way south-east of the watch."
+     "A road begins at Gaweja. Follow it east, past Xibcan and the Weather Pans, to Redclay Watch. The mine is a short way south-east of the watch."
     ],
     "facts": []
    }

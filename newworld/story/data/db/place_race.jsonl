@@ -1,5 +1,18 @@
+{"place_id":"abandoned-village-m10-m100","race_id":"KhajiitRace","count":7,"why":"Smugglers who bring moon sugar up from the coast by night and use the dry halls."}
+{"place_id":"blackrose-prison","race_id":"ArgonianRace","count":8}
+{"place_id":"blackrose-prison","race_id":"DarkElfRace","count":1,"why":"an archer of the garrison, great-granddaughter of a smuggler from Tear"}
+{"place_id":"blackrose-prison","race_id":"ImperialRace","count":2,"why":"Corvus Ulvius, the gate-captain, and his sister, descended from a political prisoner of the Third Empire"}
+{"place_id":"blackrose-prison","race_id":"OrcRace","count":1,"why":"the smith, whose grandfather was sent here for a killing in Cyrodiil"}
+{"place_id":"farm-m1-m64","race_id":"ArgonianRace","count":2}
+{"place_id":"farm-m1-m64","race_id":"DarkElfRace","count":2,"why":"the farmer and his mother, of a family that crossed the border with its herd"}
+{"place_id":"fort-chalkmoth","race_id":"ArgonianRace","count":8}
+{"place_id":"fort-chalkmoth","race_id":"DarkElfRace","count":2,"why":"The smith Theyne Indarys and one soldier from Thorn."}
+{"place_id":"fort-rustmoth","race_id":"ArgonianRace","count":9}
+{"place_id":"fort-rustmoth","race_id":"ImperialRace","count":3,"why":"a cook and her two grown children, whose family stayed on when the Legion left"}
 {"place_id":"fort-thornmoth","race_id":"ArgonianRace","count":9}
 {"place_id":"fort-thornmoth","race_id":"DarkElfRace","count":1,"why":"the quartermaster, as the record says"}
+{"place_id":"fort-willowmoth","race_id":"ArgonianRace","count":7}
+{"place_id":"fort-willowmoth","race_id":"ImperialRace","count":3,"why":"sons of Legion families who stayed after the secession"}
 {"place_id":"gideon","race_id":"ArgonianRace","count":46}
 {"place_id":"gideon","race_id":"BretonRace","count":1,"why":"A singer from Leyawiin who sings at the Temple of Dibella."}
 {"place_id":"gideon","race_id":"HighElfRace","count":1,"why":"The Topal Bay Company's mage, hired out of Leyawiin."}
@@ -14,10 +27,45 @@
 {"place_id":"imperial-ruin-m25-m85","race_id":"DarkElfRace","count":1,"why":"the Smuggler Boss, a Dunmer who brings moon sugar up the delta from the coast (main quest 6's cast)"}
 {"place_id":"imperial-ruin-m25-m85","race_id":"ImperialRace","count":1,"why":"Marus Venatus, of Gideon's Nibenese-descended families, who knows the town's buyers"}
 {"place_id":"jal-veesa","race_id":"ArgonianRace","count":13}
+{"place_id":"julo","race_id":"ArgonianRace","count":12}
+{"place_id":"julo","race_id":"DarkElfRace","count":8,"why":"House Ulvarys' own people, who hold the estate and its paddies"}
+{"place_id":"kaochalit","race_id":"DarkElfRace","count":5,"why":"House Cardruhn is a Dunmer house, and only its own people know of the garden."}
+{"place_id":"logging-camp-25-m63","race_id":"ArgonianRace","count":4}
+{"place_id":"logging-camp-25-m63","race_id":"DarkElfRace","count":2,"why":"Sawyers from Thorn's Dunmer minority, hired by the shift."}
+{"place_id":"logging-camp-m19-m101","race_id":"ArgonianRace","count":3}
+{"place_id":"logging-camp-m19-m101","race_id":"KhajiitRace","count":1,"why":"The foreman came up from the port of Soulrest with the first saw and stayed for the betting."}
+{"place_id":"mine-28-m65","race_id":"ArgonianRace","count":3}
+{"place_id":"mine-28-m65","race_id":"DarkElfRace","count":1,"why":"the overseer is of House Ulvarys, planters who stayed on after the Dres were driven out"}
+{"place_id":"olvani","race_id":"ArgonianRace","count":8}
+{"place_id":"olvani","race_id":"ImperialRace","count":1,"why":"The Company's boatman, posted from Gideon to the jetty."}
+{"place_id":"olvani","race_id":"KhajiitRace","count":1,"why":"A net-mender who came with a trading boat from the bay and stayed."}
+{"place_id":"outlaw-camp-36-m80","race_id":"ArgonianRace","count":4}
+{"place_id":"outlaw-camp-36-m80","race_id":"DarkElfRace","count":1,"why":"the cook, who left Tear in a hurry"}
+{"place_id":"outlaw-camp-36-m80","race_id":"KhajiitRace","count":1,"why":"Rajeel-Kosh leads the crew and deals in moon sugar"}
+{"place_id":"outlaw-camp-36-m80","race_id":"WoodElfRace","count":1,"why":"a trapper who sets the snares"}
+{"place_id":"outlaw-camp-38-m77","race_id":"ArgonianRace","count":4}
+{"place_id":"outlaw-camp-38-m77","race_id":"DarkElfRace","count":1,"why":"a gunner from Tear"}
+{"place_id":"outlaw-camp-38-m77","race_id":"ImperialRace","count":1,"why":"the cook, who was the fourth captain"}
+{"place_id":"outlaw-camp-38-m77","race_id":"RedguardRace","count":1,"why":"the quartermaster, once of a merchant ship"}
+{"place_id":"outpost-2-m68","race_id":"ArgonianRace","count":2}
+{"place_id":"outpost-2-m68","race_id":"DarkElfRace","count":1,"why":"the driver's great-grandson, who was born in the shell"}
+{"place_id":"outpost-23-m64","race_id":"ArgonianRace","count":3}
+{"place_id":"outpost-23-m64","race_id":"DarkElfRace","count":1,"why":"The runner, a Dunmer of Thorn who carries word to the fort and sells dye."}
+{"place_id":"outpost-m11-m102","race_id":"ArgonianRace","count":5}
+{"place_id":"outpost-m11-m102","race_id":"BretonRace","count":2,"why":"Two of the first shift were Breton shot-firers, and their line has stayed fair."}
+{"place_id":"outpost-m11-m102","race_id":"ImperialRace","count":8,"why":"Descendants of the shift that was shut in when the mine burned in 3E 427."}
 {"place_id":"outpost-m11-m63","race_id":"ArgonianRace","count":3}
 {"place_id":"outpost-m13-m65","race_id":"ArgonianRace","count":3}
-{"place_id":"outpost-m13-m65","race_id":"DarkElfRace","count":1,"why":"Dralin Uveran, the gang-master who runs the reed gang's days and keeps the strongbox key: a Dunmer of the Stormhold frontier, the region's oldest outsider people."}
+{"place_id":"outpost-m13-m65","race_id":"DarkElfRace","count":1,"why":"Dralin Uveran, gang-master of the landing"}
 {"place_id":"outpost-m6-m66","race_id":"ArgonianRace","count":3}
+{"place_id":"rainbreaker-keep","race_id":"ArgonianRace","count":7}
+{"place_id":"rainbreaker-keep","race_id":"DarkElfRace","count":2,"why":"deckhands who left Tear"}
+{"place_id":"rainbreaker-keep","race_id":"ImperialRace","count":1,"why":"a deserter's grandson who knows the dock"}
+{"place_id":"rainbreaker-keep","race_id":"KhajiitRace","count":1,"why":"a lookout with good eyes"}
+{"place_id":"rainbreaker-keep","race_id":"RedguardRace","count":1,"why":"a sailmaker"}
+{"place_id":"slough-point","race_id":"ArgonianRace","count":4}
+{"place_id":"slough-point","race_id":"ImperialRace","count":3,"why":"three descendants of the engineers who stayed"}
+{"place_id":"slough-point","race_id":"KhajiitRace","count":1,"why":"the shopkeeper, who came with a caravan and liked the heights"}
 {"place_id":"thorn","race_id":"ArgonianRace","count":62}
 {"place_id":"thorn","race_id":"DarkElfRace","count":23,"why":"families descended from both sides of the old slave trade, the two trading houses, the Temple's priests and buyers for Tear"}
 {"place_id":"thorn","race_id":"ImperialRace","count":3,"why":"the clerk of papers and her father, whose family stayed when the last governor left, and the last priest of the Nine"}

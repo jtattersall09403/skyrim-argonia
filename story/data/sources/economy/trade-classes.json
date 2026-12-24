@@ -166,7 +166,7 @@
     },
     {
       "id": "trade-class.rich-salvage",
-      "why": "A rich buyer on the wrecking coast, off the cities on the Ashlander model: the stage office at Chasepoint keeps the salvage families' common chest and buys what the hulls give up whole. Trades at base value: it pays the families' rate, not a shop's.",
+      "why": "A rich buyer on the wrecking coast, off the cities on the Ashlander model: the salvage store at Chasepoint buys what the hulls give up whole. Trades at base value: it pays the salvagers' rate, not a shop's.",
       "settles": "coin",
       "purse": 4688,
       "purseFrom": "Creeper (5,000) is 12.5 times Morrowind's Trader median (400); 12.5 x the general trader's purse at the slice's village tier (750 x 0.5 = 375) = 4,687.5, rounded up. Fixed, not scaled by tier, like Morrowind's.",

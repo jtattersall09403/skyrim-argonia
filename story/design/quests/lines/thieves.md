@@ -126,30 +126,28 @@ toll-taker at the landing of the island core carries the day's tolls in a purse.
 toll-taker's purse at the landing of the island core." The marker leads to the landing. The player lifts the purse
 (Pickpocket, an easy pocket) or picks the toll-box in his shelter (a Novice lock) while he is out at the canoes. A
 new character with a lockpick can do it. *Leads on:* Corso pays 75 gold, makes the player a Slick and sends them to
-Fantail, which the journal marks, a short walk east along the channel.
+The Open Hands, which the journal marks, a short walk east along the channel.
 
-**2. The Rice Shed** (Fantail, a rice farm on the channel east of Blackrose). The family keeps the season's
-rice money in a strongbox in the rice shed (the design has a stilted farmhouse and a rice shed under one great
-sloping drying roof; the paddies and reed beds are added). Marsh beasts come up the channel bank at night, so one of
+**2. The Rice Shed** (the Open Hands, a rice farm on the channel east of Blackrose). The family keeps the season's
+rice money in a strongbox in the rice shed (the family grows rice in the palms of forty giant stone hands, and the shed is inside the one hand that is closed). Marsh beasts come up the channel bank at night, so one of
 the family is always awake on watch (the record's dangers). The journal says the player may sneak in or take the
 key, and the marker leads to the shed. The player waits for the watcher to walk to the landing and slips into the
 shed (Sneak), then picks the strongbox (a Novice lock). Or the player lifts the key from the eldest son, who sleeps
-in the stilted house (Pickpocket). *Leads on:* Corso pays the player's share. He has an Adept pocket for them at
+in the farmhouse (Pickpocket). *Leads on:* Corso pays the player's share. He has an Adept pocket for them at
 Natai, and the journal marks the salvagers' longhouse.
 
 **3. Light Fingers** (Natai, a salvagers' village at the southern edge of the washes). Corso teaches the player to
 enchant. He gives them an old Eelskin ring of Fortify Pickpocket and a petty soul gem. At the outpost's enchanter the
 player breaks the ring to learn its enchantment and puts it on a pair of gloves. At Natai, the salvager who strips
-the wreck off the beach carries a gold pearl in his pocket (the design has houses framed with ships' ribs and walled
-with sailcloth, the longhouse with the most ribs, and the wreck off the beach is added). The journal says: "Find the
+the wreck off the beach carries a gold pearl in his pocket (the households live in the trunks of giant trees thrown up on the beach, and the wreck of the Sugar Cat lies off it). The journal says: "Find the
 salvager in the longhouse." The pocket is Adept. The gloves bring a new thief's Pickpocket to it. The player can
 instead pick his sea-chest in the longhouse at night (an Apprentice lock), or dive to the wreck for the other pearls
 past the sea-drake that hunts off the shore (the record's sea-drakes). *Leads on:* Corso has heard a Lampbearer
 asking about the hulk. The journal marks Ka-Asei.
 
-**4. The Lampbearer's Man** (Blackrose; Ka-Asei, a stilt village a day from Blackrose). A man called Bolus Matius
+**4. The Lampbearer's Man** (Blackrose; Ka-Asei, a village of boats left high in drowned trees a day from Blackrose). A man called Bolus Matius
 lodges in Ka-Asei's longhouse and has been asking canoe-men about the hulk. Corso wants the sketch of it from his
-strongbox (an Apprentice lock). Bandits moor their boats under the stilts at night (the design has the longhouse
+strongbox (an Apprentice lock). Bandits moor their boats under the houses at night (the design has the longhouse
 platform at half the height of the houses, with the boats moored below), so
 the walk from the landing to the longhouse passes them. The journal says: "Take Matius's sketch from his lodging in
 the longhouse." When the player has the sketch, Matius speaks first. He says he is a Lampbearer, and offers 300 gold
@@ -163,10 +161,9 @@ marks it.
 
 ### Act II: the hall under Pusbottom
 
-**5. Eel-Slime** (The Toppled Tower, a ruined customs shed east of Lilmoth; Lilmoth, the rebuilt stilt city).
+**5. Eel-Slime** (The Toppled Tower, a fallen lighthouse and its brick shed east of Lilmoth; Lilmoth, the rebuilt stilt city).
 Smugglers guard their cache in the sea-cave under the shed, entered by a hatch in the shed floor, and they keep
-ripper eels in its deep pool to render slime (the design has a fallen signal tower lying across the shore and a low
-brick shed; the hatch in the shed floor, the sea-cave below it and its deep pool are added, with Skyrim's
+ripper eels in its deep pool to render slime (the design has a fallen lighthouse lying down the beach with its lamp in the water and a brick shed at its foot; the hatch in the shed floor, the sea-cave below it and its deep pool are added, with Skyrim's
 slaughterfish placed in the pool). The journal says the player may
 fight the smugglers or go quietly. The player fights them, sneaks past them to the pool (Sneak, with Muffle from
 Lilmoth's dock mage), or buys a jar from their cache-master (Speech and 150 gold). With the slime on, the player
@@ -177,8 +174,7 @@ stranger, let a member pass. Its watchers take the player to Swims-Without-Rippl
 to work. Her first job is at the delta ferry.
 
 **6. The Marked Sack** (Delta Ferry, the crossing east of Blackrose). A Lilmoth council merchant ships pearls across
-the delta, hidden in a marked rice sack (the design has a ferry-house on a raft moored at a plank landing; the lamp
-post and the rice sacks are added). The sack lies overnight on the raft moored at the
+the delta, hidden in a marked rice sack (two matching houses stand on the two banks, with a plank landing; the lamp post and the rice sacks are added). The sack lies overnight on the raft moored at the
 landing, with the pearl box tied on top of the load, and the merchant's two guards stand on the plank landing between
 the shore and the raft. The journal says: "Take the pearl box from the merchant's raft." The marker leads to the
 landing. Swims teaches the player Telekinesis, and from the reeds on the far bank the player lifts the box off the
@@ -346,9 +342,9 @@ enchantment made for this line (no Chameleon spell exists).
 |---|---|---|---|---|
 | Blackrose | a hulk moored at the boardwalks with a locked deck hatch, and in it Corso, a fence, a bed and an arcane enchanter | joining; 1 to 4 | The player joins and proves themselves. | Sees-Nothing names it in his talk; a marker; the hatch is named |
 | Blackrose | the canoe-men's toll-taker with a purse at the landing of the island core; his toll-box in a shelter (a Novice lock) | 1. The Hulk at the Boardwalk | The first theft for the guild. | Corso tells them; a marker on the landing |
-| Fantail | a strongbox with a Novice lock in the rice shed, its key on the eldest son in the stilted house, and one watcher on the channel bank | 2. The Rice Shed | The player takes the rice money. | Corso tells them; a marker on the shed |
+| the Open Hands | a strongbox with a Novice lock in the rice shed, its key on the eldest son in the farmhouse, and one watcher on the channel bank | 2. The Rice Shed | The player takes the rice money. | Corso tells them; a marker on the shed |
 | Natai | the salvager with a gold pearl in his pocket, his sea-chest in the longhouse (an Apprentice lock) | 3. Light Fingers | The player lifts the pearl. | a marker on the longhouse; the pearl is a named thing |
-| Ka-Asei | Bolus Matius's lodging in the longhouse with his strongbox (an Apprentice lock), and bandits' boats under the stilts | 4. The Lampbearer's Man | The player takes the sketch and is tested. | Corso tells them; Matius speaks first; a marker on the longhouse |
+| Ka-Asei | Bolus Matius's lodging in the longhouse with his strongbox (an Apprentice lock), and bandits' boats under the houses | 4. The Lampbearer's Man | The player takes the sketch and is tested. | Corso tells them; Matius speaks first; a marker on the longhouse |
 | The Toppled Tower | the sea-cave's deep pool under the shed's hatch, with ripper eels, the smugglers and their cache-master | 5. Eel-Slime | The player gets the slime. | a marker on the shed; the slime is a named thing |
 | Lilmoth | the hatch on Pusbottom's walkways, the cistern behind it with ripper eels, and the Eelskins' hall in the sewer hideout with Swims-Without-Ripples, a fence, a bed, an enchanter and trainers (the place's record holds the cellars and the hatch; their smugglers become the Eelskins, hostile to strangers and not to members) | 5 to 12 | The guild's hall. | the hatch is named; Swims speaks first on arrival |
 | Delta Ferry | the raft at the landing with a marked rice sack and its pearl box, two guards on the plank landing, reeds on the far bank | 6. The Marked Sack | The player lifts the box. | Swims tells them; a marker on the landing |

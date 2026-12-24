@@ -5,262 +5,262 @@ designs; never edited by hand. The measure and the pass marks are in [province-s
 
 | Place | Family | Shape | Its crown | It stands on | Most like (1.00 is the same) |
 | --- | --- | --- | --- | --- | --- |
-| Anutasil | Ayleid ruin | bridge | a run of three white arches with a tree on top | black water | Sarth-Hul Station, 0.51 |
-| Gandranen | Ayleid ruin | dome | a cracked white dome like half an eggshell | reed island | Marzai, 0.74 |
-| Gemin | Ayleid ruin | cleft | a stone lintel cracked in the middle | reed slope | Echo Deep, 0.75 |
-| Loriasel | Ayleid ruin | crescent | the enchanter's keystone standing upright on the stage | steep hill | The Child's Midden, 0.69 |
-| Mirasel | Ayleid ruin | fallen | a column lying across a pool like a bridge | sedge island | Eight Vents, 0.51 |
-| Nenria | Ayleid ruin | colonnade | a stair of columns with no floor between them | reed-ringed mound | Oju, 0.58 |
-| Orimel | Ayleid ruin | arch | one white arch far taller than the rest | high ground in reeds | Vel-Sapha Stand, 0.36 |
-| Agia Nero | Imperial ruin | fallen | a stump of tower with a tree in it | sunken yard | Fort Willowmoth, 0.67 |
-| Calvian Waystation | Imperial ruin | arch | one arch left standing | roadside | Fort Reedmoth, 0.57 |
-| Fort Halfwall | Imperial ruin | fang | one corner of wall five storeys high with nothing behind it | road rise | Oeneas, 0.72 |
-| Gideon South Watch | Imperial ruin | tower | a lantern room at the top of a leaning tower | harbour bank | Oxayo, 0.59 |
-| Mudmoth | Imperial ruin | fang | a slab of wall with the Empire's crest on it | mud rise | Rainbreaker Keep, 0.77 |
-| Nine Reeds Waystation | Imperial ruin | tower | a hearth burning on an open tower top | reed ring | Fort Willowmoth, 0.69 |
-| The Black Ribs | Imperial ruin | ribs | black roof-timbers like an upturned ship's frame | road bank | The Knotted Reeds, 0.58 |
-| The Half-Tower | Imperial ruin | fang | half a round tower, open like a cut pipe | border hill | Xi-Inou, 0.65 |
-| The Loose Stair | Imperial ruin | tower | a stair wound round the outside like a rope | bare rock crest | Seafalls Lighthouse, 0.74 |
-| The Toppled Tower | Imperial ruin | fallen | the lamp-room at the high end of a fallen tower | shore | Kalaxo Cut, 0.51 |
-| Two-Lamp Tower | Imperial ruin | tower | a second, smaller tower of driftwood on its broken top | shore rise | The Silt Bride, 0.65 |
-| Wrackmoth | Imperial ruin | arch | a gatehouse with a creeper for a portcullis | flooded yard | Meris-Keth, 0.75 |
-| Aithros | Kothringi ruin | dome-group | four painted cairns, red, white, blue and yellow | stream bank | Arorha, 0.77 |
-| Calyphe | Kothringi ruin | root-arch | chimes hung through the mangrove roots | black mud | Bramman's Watch, 0.56 |
-| Dorianth | Kothringi ruin | long-roof | a leviathan's horn carved over the door | flat reed ground | The Lightning Mast, 0.74 |
-| Eurydike | Kothringi ruin | colonnade | a stone shield above the end wall | swamp bank | Reed-Sill Weir, 0.70 |
-| Kyrenos | Kothringi ruin | colonnade | iron arms on every column, a few chimes still turning | open basin floor | Nundi, 0.50 |
-| Meliton | Kothringi ruin | ring | one thorn tree hung with chimes | round hill | Mir-Xal, 0.72 |
-| Mnemosa | Kothringi ruin | stair | a ring of chime-posts along the top terrace | low hill | Tselan, 0.79 |
-| Orestheia | Kothringi ruin | pyramid | the royal hall's broken dome over all | drowned forest | The Purse Beam, 0.72 |
-| Pelaxis | Kothringi ruin | hull | the ribs of an unfinished ship on its slip | river quay | Eight Vents, 0.61 |
-| Anvadas | Velothi ruin | sail | a leaning tower tied to its own shadow in the water | mud-ridge | Bala Karag, 0.66 |
-| Bala Karag | Velothi ruin | line | a broken tower at the end of a causeway | rock island | Anvadas, 0.66 |
-| Balormaak | Velothi ruin | block | a watch-tower stump wearing a tree like a hat | mesa jungle | Cutbank Camp, 0.69 |
-| Kaochalit | Velothi ruin | ring | a well-house in the middle with lamplight in it | mesa edge | Echo Deep, 0.63 |
-| Kharraluhl | Velothi ruin | ribs | curved stone roof-ribs with no roof on them | high ground | The Long Blind, 0.22 |
-| Kornakim | Velothi ruin | dome-group | a watch-tower like a broken tusk | sand headland | The Grey Heron, 0.65 |
-| Mazurath | Velothi ruin | stair | a green spell-fire on the top tier | cliff edge | Fantail, 0.77 |
-| Nyrath-Ven | Velothi ruin | dome | a second dome showing through a crack in the first | dry mound | The Fox Crown, 0.78 |
-| Ovezza | Velothi ruin | arch | a stone gateway whose far side is under water | bay shore | Ayiin, 0.46 |
-| Sethiral | Velothi ruin | block | a jagged keep twice as high as it is wide | river bank | Xuvagol, 0.70 |
-| Virtluush | Velothi ruin | tower | a second tower's shadow burnt into the wall beside it | inland rise | Xuvagol, 0.59 |
-| Vorannuhl | Velothi ruin | tower-group | one whole tower with feathers tied to its broken top | mesa south slope | The Grey Heron, 0.66 |
-| Shalaia | bone and shell | heap | white shell hills with doors in them | grey mudflat | Acra-Tiin, 0.75 |
-| The Ribcage | bone and shell | ribs | a leviathan's skull with lamps in its eyes | lake shore | The Broken Trestle, 0.31 |
-| Brushmound | burrow | bulb | a bramble crown wider than the mound | dry swamp rise | Fort Rustmoth, 0.74 |
-| Eight Vents | burrow | line | eight clay vents like chimney pots along a dune | dune ridge | Korydon, 0.72 |
-| Kit Mounds | burrow | line | rotting fox-kite poles in a row pointing north-east | swamp | Hixinoag, 0.44 |
-| Ra'tal Den | burrow | dome | orange paper charms fluttering in the mouth | flat grass | Gandranen, 0.73 |
-| Tailfall Mound | burrow | spiral | a carved post at the coil's centre | shore knoll | Lilmoth, 0.75 |
-| The Child's Midden | burrow | dome-group | a white heap of shells higher than the domes | beach slope | Gaweja, 0.71 |
-| The Fox Crown | burrow | mound | a fallen roof of giant leaves, like a crushed hat | island centre | Fantail, 0.80 |
-| The Gold-Ringed Bull | burrow | cleft | the torn mouth of a mound, wide as a cart | rise in the road's bend | Cutbank Camp, 0.61 |
-| Guxal | canopy and spore tree | canopy | three round nests high in one tree | river mud | The Coral Temple, 0.66 |
-| Honeytree | canopy and spore tree | canopy | one broad fruit tree growing up through the roof | spring pool | Marshgate Watch, 0.77 |
-| Neexa-Lul | canopy and spore tree | crown-deck | a lamp in a cage of roots | silt islet | Sethiral, 0.39 |
-| Nuxhal | canopy and spore tree | trunk | a ladder of pegs up a leaning giant | wooded mesa | Guxal, 0.44 |
-| Olaxa Station | canopy and spore tree | bulb | egg-baskets hung in a row under the eaves | reeds | The Horned Barn, 0.69 |
-| Orji-Hael | canopy and spore tree | trunk | caps like dark clouds with lit windows beneath | firm ground by the great water | Rootsling, 0.44 |
-| Xuvagol | canopy and spore tree | trunk | a split at the top with a lookout's seat in it | forested rise | The Silt Bride, 0.72 |
-| Yuva-Goli | canopy and spore tree | nest | a tree-minder's seat in a wind-bent tree | outer beach | The Net House, 0.24 |
-| Yuvexa | canopy and spore tree | crown-deck | three flat trees with decks for crowns | mesa lip | Olaxa Station, 0.19 |
-| Bucalos | dead village | pyramid | a broken face of black onyx that shines wet | swamp edge | Fantail, 0.72 |
-| Gaxu-Reet | dead village | crown-deck | a cut horn swinging from its rope | river junction | Fort Thornmoth, 0.54 |
-| Khariton | dead village | hump | hall roofs lying on the ground like upturned boats | silted channel | Coldbrine Mine, 0.71 |
-| Meris-Keth | dead village | heap | the leafless grey Hist | black water | Blackrose Prison, 0.76 |
-| Oru-Neel | dead village | crescent | sluice gates hanging open like broken shutters | dead paddy | The Wet Ring, 0.59 |
-| Sheh-Ara | dead village | ring | a dead sapling tree on a spit of mud | lake mud | Yalugo, 0.32 |
-| Tarak Shan | dead village | heap | a stair to a top storey that has gone | open water | Vesh-Aneel, 0.72 |
-| Zeh-Orun | dead village | hump | creepers grown solid over every roof | soft wooded ground | Dorianth, 0.55 |
-| Teku-Sul Spire | drowned xanmeer | spike | a green light behind a round window | sea floor | The Silt Bride, 0.69 |
-| The Chained Spire | drowned xanmeer | frame | iron anchor chains running up out of sight | reef slope | The Grey Tooth, 0.71 |
-| The Coral Temple | drowned xanmeer | dome | a crown of red coral wider than the tower | silt plain | Brushmound, 0.71 |
-| The Leaning Nest | drowned xanmeer | sail | nests of wrack spilling from the top gallery | sea floor | Fort Halfwall, 0.54 |
-| The Salvagers' Breath | drowned xanmeer | mast-group | four curling stone arms reaching upward | sea floor | Palmwine House, 0.52 |
-| The Unbroken Spire | drowned xanmeer | pyramid | a small shrine on its summit | bare sand plain | Vesh-Aneel, 0.78 |
-| Thul-Kesh Spire | drowned xanmeer | tower | a pale beam falling on it from above | edge of the deep | Xuvagol, 0.49 |
-| Delta Ferry | floating | gabled | a lamp-post at the end of a floating street | delta channel | Palmwine House, 0.65 |
-| Hirecan | floating | sail | tall painted book-screens like sails | river bank | Lujei, 0.52 |
-| Hixinoag | floating | ring | crows on a circle of tall mooring stakes | ring of channels | The White Pans, 0.48 |
-| Icalca | floating | screen | one tall screen shaped and painted like a fish's tail | open lake | Fantail, 0.76 |
-| Inoio | floating | bridge | a rope hung with hundreds of travellers' tokens | bayou channel | Coldbrine Mine, 0.37 |
-| Lujei Ferry | floating | bridge | a great wooden wheel on its side | channel bank | The Coral Temple, 0.59 |
-| Nemeon | floating | line | a lantern-pole on the leading boat | green waterway | Marque Landing, 0.53 |
-| Tapauo | floating | raft-field | a round rice-house on the largest raft | bayou channels | The White Pans, 0.51 |
-| Uluo | floating | ring | five leaf-shaped wind vanes, one on each hall | open bay | Ranvos Landing, 0.70 |
-| Xi-Inou | floating | tower | three storeys of lanterns on one raft | estuary bank | The Half-Tower, 0.65 |
-| Xibcan | floating | dome-group | book pages drying on lines like washing | marsh pond | Soulrest, 0.69 |
-| Yina | floating | line | painted screens leaning on a black wall | river under a cliff of stone | Mazurath, 0.76 |
-| Archon | foreign city | crescent | the Company's square brick clock tower | estuary mouth | Tenmal, 0.45 |
-| Blackrose | foreign city | mound | the domes of an older city under and between the streets | lake island | Percar Scar, 0.77 |
+| Gandranen | Ayleid ruin | heap | the broken lip of the dome | a reed island in black water | Hirecan, 0.80 |
+| Gemin | Ayleid ruin | cleft | the crossed tips of two slabs | a wet slope with a slit in it | Bell Station, 0.62 |
+| Loriasel | Ayleid ruin | crescent | the singer's stone | a bare hill over the Venomous Fens | The Sleeping Fox, 0.77 |
+| Mirasel | Ayleid ruin | crown-deck | the tilted ends of floating columns | a sedge island in the marsh | Loriasel, 0.58 |
+| Nenria | Ayleid ruin | colonnade | a stair of columns with no floor between them | reed-ringed mound | Ushaan Camp, 0.64 |
+| Orimel | Ayleid ruin | arch | the keystone of the arch | a marsh mound ringed with stakes | The Naga's Throat, 0.43 |
+| Fort Rustmoth | Imperial fort | block | a tower grown over with iron | a red hill above the river road | Hirecan, 0.71 |
+| Agia Nero | Imperial ruin | tower | a builders' crane on the topmost drum | soft high ground among reeds | The Grey Tooth, 0.66 |
+| Calvian Waystation | Imperial ruin | arch | one arch left standing | roadside | Inoja, 0.55 |
+| Gideon South Watch | Imperial ruin | tower | a lantern room at the top of a leaning tower | harbour bank | Teku-Sul Spire, 0.59 |
+| Mudmoth | Imperial ruin | stub | the one splinter of wall that still stands tall | sunk to its battlements in a hump of mud | Loriasel, 0.64 |
+| Nine Reeds Waystation | Imperial ruin | canopy | a tiled stable in a high meadow | a slope beside the Gideon road | Thornway Watch, 0.43 |
+| Fort Reedmoth | Imperial stone | drum | the plume of steam | a plug of black rock at the water's edge | Fort Gysilla, 0.67 |
+| Fort Willowmoth | Imperial stone | canopy | a flag coming out of the top of a willow | a riverbank with its own jetty | The Breath Houses, 0.78 |
+| Rainbreaker Keep | Imperial stone | cleft | two half towers leaning apart, laced with chain | a sea rock on the east shore, split through | Giovesse, 0.59 |
+| Southwatch Keep | Imperial stone | stair | the spread arms of the great bow | a bluff at the island's south-west tip | Gandranen, 0.73 |
+| The Toppled Tower | Imperial stone | fallen | the broken root of the tower | a low bank, a beach and the sea | Bucalos, 0.46 |
+| Fort Shellmoth | Imperial stone and living shell | arch | a square lookout tower at the landward end | a harbour mouth, across it | The Broken Trestle, 0.60 |
+| Wrackmoth | Imperial stone and spawn | cluster | clear eggs heaped higher than the wall | a low rise by the north coast of the cape | Tenmal, 0.66 |
+| The Loose Stair | Imperial stone in shell | tower | a burnt lamp-room, and a grey claw as long as a barn beside the foot | a ridged green hill that is a beast's back | Pelaxis, 0.55 |
+| Aithros | Kothringi ruin | cone | four hills of broken pots, red, blue, green and white | open ground above a wooded slope | The Kite Hollow, 0.69 |
+| Aunike Crown | Kothringi ruin | sail | one mast with bead-ropes stretched from its head like a tent | the ridge's highest summit | Pelaxis, 0.78 |
+| Dorianth | Kothringi ruin | vessel | the figurehead under a carved lintel | the side of a dry valley | Kaochalit, 0.72 |
+| Kyrenos | Kothringi ruin | colonnade | eight stone columns, each taller than the last, with iron arms | a bank of dry ground with the stage cut into it | Korydon, 0.48 |
+| Meliton | Kothringi ruin | ring | one black thorn tree in the middle of seven rings of roofs | a round hill | Aroxhu, 0.71 |
+| Mnemosa | Kothringi ruin | notch | a row of whole stone heads | a quarry bowl in a hillside | Bucalos, 0.75 |
+| Orestheia | Kothringi ruin | tower-group | thirty iron-armed chime-towers and one cracked dome | a rise of firm ground in drowned forest | Fort Willowmoth, 0.66 |
+| Pelaxis | Kothringi ruin | mound | a dead tree hung with chimes | a round grass hill by an old river bed | Aroxhu, 0.80 |
+| Nacydes | Kothringi, lived in | ring | tall bronze poles bent into a loop and a crook | a shoulder of the ridge | Tenmal, 0.56 |
+| Tydeos | Kothringi, lived in | face | round huts on a ledge, reached by a zigzag of great arrows | a cliff at the ridge's foot | Oxayo, 0.72 |
+| Eight Vents | Lilmothiit burrow | line | eight curled clay horns | a long white dune at the island's tip | Thorn, 0.53 |
+| Tailfall Mound | Lilmothiit burrow | spiral | the tight last turn of the coil | a knoll above the shore | Kaochalit, 0.74 |
+| The Gold-Ringed Bull | Lilmothiit burrow | cleft | the ridge of black scutes | a burst hill in wet ground | Arorha, 0.75 |
+| The Sleeping Fox | Lilmothiit burrow | saddle | the two pointed ears | a rise among bracken at the island's middle | Loriasel, 0.77 |
+| The Weapon Mat | Sarpa roost | nest | three woven nests on bare trunks | open grass where the wind is steady | The Naga's Throat, 0.40 |
+| Bala Karag | Velothi black stone | bridge | a broken end of road high above the sea | seven black spans going out to sea from a rock | The Thirsty Jugs, 0.40 |
+| Kornakim | Velothi black stone | fang | a hooked tower pouring white fire | a headland above a beach, half buried in sand | Guar Ring, 0.61 |
+| Virtluush | Velothi black stone | screen | a doorway standing alone above three walls | a river bend in yellow grass | Jarecai, 0.47 |
+| Anvadas | Velothi resin and shell | saddle | the high corner of the roof | black marsh, one side sunk | Mnemosa, 0.74 |
+| Mazurath | Velothi resin and shell | vessel | the widest bowl, with green fire in it | a sea headland | Seafalls Lighthouse, 0.53 |
+| Balormaak | Velothi ruin | tower-group | stone lips under high open doors | a flooded inland street | The Thirsty Jugs, 0.45 |
+| Kaochalit | Velothi ruin | ring | a split round tomb over a blind ring | a red mesa rise in fern | Gandranen, 0.75 |
+| Kharraluhl | Velothi ruin | ribs | the bent knees of eight stone legs | a black rise in jungle | Little Ashiit, 0.34 |
+| Vorannuhl | Velothi ruin | tower-group | seven tower heads locked together | a slid hillside on the mesa's south face | Ayiin, 0.66 |
+| Guxal | amber | vessel | a great gum tree with one arm held out | a mud bank on the bay | Honeytree, 0.59 |
+| Fort Swiftmoth | beast | sail | two pairs of wings, half raised over the battlements | a low rise in a wet ditch beside the Archon road | Kelp-Mouth Cave, 0.66 |
+| Inoio | beast | bridge | the reared head of the serpent, jaws wide, on the east bank | both banks of a brown channel, with two humps of the body standing clear of the water | Reeka-Veesa, 0.52 |
+| Sethiral | bell-metal | fang | the two prongs | a river bank | The Grey Tooth, 0.56 |
+| Weaverbird | bird-woven reed | canopy | a lumpy thatch full of small round doors | on posts across a river | The Sallow Anne, 0.55 |
+| Hixinoag | bits of everywhere | face | a town-house gable beside a Kothringi column beside a fort's gate | grounded on the mud at the swamp's edge, beside the ruin of Eurydike | The Crooked Causeway, 0.63 |
+| The Breath Houses | blown foam | cluster | a heap of clear domes, no two the same size | a river bank at the north edge of the basin | Fort Willowmoth, 0.78 |
+| Hutan-Ketu | bone and shell | cleft | the split point of the black totem | a mud bank in black wood | The Resolute Crest, 0.58 |
+| Julo | bone and shell | spiral | the wood on the back of the sixth shell | a river bank among paddies | Hirecan, 0.73 |
+| Sal-Axan | bone and shell | fan | the tall pair of shells | shingle round a lagoon | Yalugo, 0.58 |
+| Sheh-Ara | bone and shell | hull | the minder's tilted platform, showing over the rim | aground on its back in the shallows beside the channel | Yalugo, 0.68 |
+| Skull Kiln | bone and shell | figure | two smoking eye sockets | a white pit on the lake shore | Loriasel, 0.75 |
+| The Basin Horn | bone and shell | fang | the tip of a horn as long as a ship, banded with silver | a mound of crocodile-trodden mud at a bend of the channel | Mnemosa, 0.58 |
+| The Fetching Pool | bone and shell | beast | the upper jaw of a giant gar, set with teeth as long as an arm | half on the bank and half in the Banujha | Lilmoth, 0.65 |
+| The Lightning Mast | bone and shell | spike | a black jointed tail curled over at the tip | a palisaded river bank | Yalugo, 0.58 |
+| The Red Hum | bone and shell | frame | four leaning racks of leviathan rib, hung with meat | a hummock on the northern edge of Korydon's water, in front of the dragon's-tongue beds | Little Ashiit, 0.50 |
+| The Ribcage | bone and shell | ribs | the highest pair of ribs | black swamp | Fort Willowmoth, 0.70 |
+| The Spine | bone and shell | crescent | a crest of tall thorns with a skeleton laced to each | a root arched over a river bank | Vel-Sapha Stand, 0.38 |
+| Tzel-Haar | bone and shell | fan | five black claw-bones that glow after rain | a fenced river bank | Fort Silvermoth, 0.51 |
+| Yalugo | bone and shell | bulb | the top of the egg | a clay lake shore | Naxan, 0.72 |
+| Eurydike | bone and stone | beast | the skeleton of a wading bird taller than the walls, still tethered | a shelf in the hillside above the swamp | Mudmoth, 0.52 |
+| Mistfall Light | bone and stone | beast | a lamp on the tip of a horn | a headland that is a horned skull, up to its cheeks in the sea | Wrackmoth, 0.43 |
+| Seafalls Lighthouse | bone on stone | tower | the lamp on its curved rod | a reef-rock off the cliff | Teku-Sul Spire, 0.64 |
+| Bell Station | bronze | arch | the arch, higher than the lantern mast, that is the loop the bell once hung by | a round bare islet in the open sea | Loriasel, 0.63 |
+| The Smallest Gate | buried xanmeer | stair | a stone turtle with its face worn off | flat grass in open country | Vicrium, 0.65 |
+| Ashfall Cut | burning ground | pit | a rusted vent pipe with a colourless flame at its lip | a wide dead bowl behind one ring of ash | Renhu, 0.59 |
+| The Black Ribs | burnt timber over ice | ribs | the strongroom's white-fringed roof | an ash floor on a low rise | Ovezza, 0.51 |
+| Ra'tal Den | burrow | dome | grass, and one bent smoke-hole like a fox's ear | a dry rise among crocodile pools | Lilmoth, 0.70 |
+| The Kite Hollow | burrow | hump | a ring of thin line-poles on the turf | a turf rise in the wash | Naxan, 0.75 |
+| Yuvexa | canopy | ledge | a long table with high slotted chairs | the lip of the mesa | Tydeos, 0.52 |
+| Oju | canopy and spore tree | crown-deck | the hostel on the sixth tree | jointed mangrove legs in the sea | Naxan, 0.69 |
+| The Empty Pyramid | carved stone | notch | the square base of a pyramid, uppermost | the lip of a stepped pit in a green hill | Helstrom, 0.56 |
+| Sahlpesh Cave | cave on two levels | cleft | a square cliff head full of round holes | the mesa's inner wall | Tenmal Pits, 0.66 |
+| The Black Mouths | charred timber | cluster | four crooked clay chimneys that lean in and nearly touch | smoking ground on the bank of the Soulrest channel | The Breath Houses, 0.68 |
+| Arorha | clay hill | ring | seven kiln mouths smoking on a red rim | a red clay hill standing in the surf | Blackrose, 0.75 |
+| The Red Chimney | cliff house | cleft | a red stone house standing across the top of the crack | a crack through a green ridge | Yalugo, 0.68 |
+| The Kelp Lantern | colossus | figure | a fist of green stone, awash, with an oak ship across it | standing on the rim of Echo Deep, up to its knuckles in the sea | Tseli-Oon, 0.49 |
+| Echo Deep | coral | cleft | two rows of white coral teeth, leaning together over the dark | a crack in the sea floor beside Teku-Sul | Ashfall Cut, 0.46 |
+| Daystone Cut | crystal | pit | a ringed lip with one stone horn | a round cut in a mesa slope | Shalaia, 0.53 |
+| Salt-Tooth Mound | crystal | cone-group | white salt spires among black trees | a mound in black swamp | The Black Mouths, 0.64 |
+| Tenmal Pits | crystal | heap | a broken blade of violet crystal | a scree slope above the river | Kaochalit, 0.73 |
+| Sedge-Kal Camp | cut sedge | block | a flat green top with square holes cut in it | uncut beds at the edge of a swamp | Shalaia, 0.68 |
+| Ranvos Landing | dead silt strider | frame | a humped shell on six thin legs | standing in the river shallows | The Silt Bride, 0.53 |
+| Gaxu-Reet | dead village | vessel | three giant egg-cups, one of them tipped | a river junction | Fort Chalkmoth, 0.42 |
+| Noota-Nara | dragon village | line | one leaning spear | a straight glass trench up from a lake | The Long Blind, 0.54 |
+| Teku-Sul Spire | drowned xanmeer | spike | a broken lip of black stone, awash at every wave, with a green window below it | on the sea floor beside Echo Deep, narrow at the foot | The Silt Bride, 0.66 |
+| The Drowned Tree | drowned xanmeer | canopy | a crown of red coral | the sea floor at the end of a paved road | Cutbank Camp, 0.69 |
+| The Held Breath | drowned xanmeer | bulb | four stone claws round the top of an amber globe | a rise in the sea floor, reaching just to the surface | Marshgate Watch, 0.65 |
+| The Leaning Nest | drowned xanmeer | stub | a square tower top, tilted over the trench | the lip of Echo Deep, half slipped over it | Oru-Neel, 0.51 |
+| The Noonday Spire | drowned xanmeer | pyramid | a square shrine of four posts on the topmost step, half out of the sea | alone on the sea floor, far out, with bare sand round it | Oxayo, 0.72 |
+| Thul-Kesh Spire | drowned xanmeer | spiral | a long-jawed stone head, up to its chin in the sea | at the outer edge of the shelf, where the bottom falls away | Teku-Sul Spire, 0.63 |
+| Hirecan | false city | fishbone | a line of white gables stepping down to nothing | square on to a river bend | Gandranen, 0.80 |
+| The Thirsty Jugs | flesh-eating plant | cluster | the tipped lid of the tallest jug | salt meadow | Natai, 0.57 |
+| Icalca | floating | ring | the tallest quill tower | seven moored rafts on a still lake | Khariton, 0.40 |
+| Nemeon | floating | sail | the doubled sail of the leading boat | a still black channel under trees | Truowa, 0.52 |
+| The Hatch | floating | fang | a crooked chimney | in the shallows off a river bank | Bramman's Watch, 0.64 |
+| Uluo | floating | ring | five leaf-shaped wind vanes, one on each hall | open bay | Gideon, 0.66 |
+| Xibcan | floating | face | the reed hair of the five heads | rafts on a black swamp | Truowa, 0.72 |
+| Yina | floating | mast-group | the tallest chimney, with a stair in it | rafts on a river bend | Ushaan Camp, 0.59 |
+| Archon | foreign city | crescent | the Company's square brick clock tower | estuary mouth | Siluo, 0.48 |
+| Blackrose | foreign city | mound | the domes of an older city under and between the streets | lake island | Fort Willowmoth, 0.76 |
 | Gideon | foreign city | long-roof | a round tower standing on a square hall | walled rise | Thorn, 0.78 |
-| Giovesse | foreign city | block | a leaning upper storey on a square keep | mound by the road | Fort Rustmoth, 0.72 |
-| Soulrest | foreign city | tower-group | burnt xanmeers with wraxu on their faces behind the port | peninsula neck | Echo Deep, 0.71 |
+| Giovesse | foreign city | block | a leaning upper storey on a square keep | mound by the road | Fort Rustmoth, 0.69 |
+| Slough Point | foreign city | bridge | a white road that tips into the river | over a black river from the west bank | Weaverbird, 0.53 |
+| Soulrest | foreign city | tower-group | burnt xanmeers with wraxu on their faces behind the port | peninsula neck | Skull Kiln, 0.68 |
 | Stormhold | foreign city | cleft | long timber bridges high over a white fall | gorge in a hill | Urvyn Farm, 0.67 |
 | Thorn | foreign city | dome | a dome over a gate-hall between two square towers | walled hill and harbour | Gideon, 0.78 |
-| Truowa | foreign city | gabled | a striped harbour crane-house | lake quay | Naxan, 0.80 |
-| Blackrose Prison | foreign fort | bulb | one great drum as high again as its eight round bastions | lake marsh | Sahlpesh Cave, 0.78 |
-| Fort Chalkmoth | foreign fort | block | a white watch tower with a black roof | mesa shoulder | Tselan, 0.69 |
-| Fort Gysilla | foreign fort | drum | a reed cone roof on a stone keep | lake islet | Redclay Watch, 0.74 |
-| Fort Reedmoth | foreign fort | drum | a chain-beam that swings out over the channel | shingle point | Fantail, 0.71 |
-| Fort Rustmoth | foreign fort | block | four corner towers, the north one roofed with reed | reed pond | Brushmound, 0.74 |
-| Fort Shellmoth | foreign fort | bridge | a sea-gate with teeth like a comb | harbour mouth | The Brindle Gull, 0.54 |
-| Fort Silvermoth | foreign fort | long-roof | a chimney at each end like bookends | bend in the road | Naxan, 0.79 |
-| Fort Swiftmoth | foreign fort | tower | a stair-tower broken open like a shell | low rise in the reeds | Nul-Sakeesh Camp, 0.64 |
-| Fort Thornmoth | foreign fort | arch | a roofed bar-house over the road | shore road | Tydeos, 0.61 |
-| Fort Willowmoth | foreign fort | tower | a willow growing out of the watch-tower's top | river bank | Nine Reeds Waystation, 0.69 |
-| Marshgate Watch | foreign fort | drum | a barrel-shaped water tank on the roof | coast road | Honeytree, 0.77 |
-| Mistfall Light | foreign fort | tower | a rock with the light on one horn and the house on the other | sea rock | Ushaan Camp, 0.54 |
-| Rainbreaker Keep | foreign fort | block | a signal tower hung with ships' lanterns | sea rock | Mudmoth, 0.77 |
-| Seafalls Lighthouse | foreign fort | tower | a great brass lamp in an open gallery | sea point | The Loose Stair, 0.74 |
-| Southwatch Keep | foreign fort | stair | an iron fire-basket on a stone post | sea bluff | Mazurath, 0.69 |
-| The Smallest Gate | foreign fort | arch | a stone lion's worn body over the bar | causeway end | Delta Ferry, 0.46 |
-| Thornway Watch | foreign fort | frame | a counterweighted bar standing upright | jungle track | Vesh-Aneel, 0.75 |
-| Lilmoth | half-drowned | heap | organ pipes standing in the harbour | drowned villas | Tselan, 0.77 |
-| Lujei | half-drowned | line | a row of boats hung under the houses like bats | muddy shore | Kharaxos, 0.53 |
-| Tailhollow | half-drowned | pit | burnt stumps in a ring round black water | waterlogged ground | Joxhi, 0.25 |
-| Zul-Etha | half-drowned | gabled | three roof peaks standing out of the water | green water | Yalugo, 0.54 |
-| Bramman's Watch | lived-in shell | tower | a white house balanced on top like a hat | island summit | Calyphe, 0.56 |
-| Dunhallow | lived-in shell | gabled | two brick chimneys, one of them leaning | paddy dykes | Kelp-Mouth Cave, 0.69 |
-| Mir-Xal | lived-in shell | tower | a toll-tower with a road through its foot | dry ridge | Meliton, 0.72 |
-| Palmwine House | lived-in shell | block | four palms growing out through the roof | sand bank behind the beach | Oeneas, 0.77 |
-| Silt-Orrel Boathouse | lived-in shell | arch | a rank of oars standing upright on the ridge | low bank between channels | Sedge-Kal Camp, 0.59 |
-| Slough Point | lived-in shell | bridge | a crane at the broken end of the span | both banks of a black river | Truowa, 0.46 |
-| Umpholo | lived-in shell | gabled | a stone bell-gable with a stork-like nest of reed on it | river bank | Fort Silvermoth, 0.70 |
-| Helstrom | living root | canopy | the crown of the great Hist | pools of the inner swamp | Hokal-Ush, 0.66 |
-| Rootsling | living root | root-arch | a single bent root as high as three men | basin edge | Orji-Hael, 0.44 |
-| Sarth-Hul Station | living root | nest | a Hist sapling growing up through the roof | reed-beds | Thornway Watch, 0.70 |
-| Tazhul | living root | hump | egg-racks along a root's back | mud-bank | The Broken Trestle, 0.71 |
-| Tseli-Oon | living root | spike | grey dead roots stripped and pointed at the sky | river bank | Vorannuhl, 0.51 |
-| Uzu-Tegh | living root | hump | an eel trap as big as a house | shallow islet | Salt-Tooth Mound, 0.58 |
-| Vel-Sapha Stand | living root | root-arch | a tent of roots with a sapling growing out of the top | lake edge | Bramman's Watch, 0.55 |
-| Guar Ring | palisade | ring | a gate made of one guar skull and two tusks | firm grass | Mnemosa, 0.74 |
-| Hutan-Ketu | palisade | fang | a totem split from top to bottom | river bank | The Child's Midden, 0.67 |
-| Ixu-Maan | palisade | mound | one great lamp on a tall timber frame at the crest | staked rise | Echo Deep, 0.71 |
-| Jarecai | palisade | frame | a mine headframe of burnt timber with a fire in it | river water | Xanuc Diggings, 0.68 |
-| Kharaxos | palisade | tower-group | four black timber towers with no two the same height | shore channel | Lujei, 0.53 |
-| The False Front | palisade | palisade | a gate-post carved as a serpent with its mouth open | wooded landing | The Lightning Mast, 0.76 |
-| The Lightning Mast | palisade | mast-group | a black bone mast with a scorched tip | river bank | The False Front, 0.76 |
-| Tzel-Haar | palisade | mast-group | five black bone masts that glow when the storm strikes | fenced bank | Vorannuhl, 0.47 |
-| Armanias | sculpted earth | cone-group | smoke from ten clay cones in two rows | dry rise by the road | The False Front, 0.62 |
-| Arorha | sculpted earth | ring | seven kilns smoking in a row on the quay | red shore | Aithros, 0.77 |
-| Aroxhu | sculpted earth | pyramid | a great gnarled Hist on the summit | red hill | Vesh-Aneel, 0.75 |
-| Badal | sculpted earth | crescent | dyed cloth on poles above every roof | lake inlet | Echo Deep, 0.54 |
-| Gaweja | sculpted earth | stair | a stone cairn at the point with a fisher's box beside it | lake edge | Vicrium, 0.76 |
+| Truowa | foreign city | gabled | a striped harbour crane-house | lake quay | Naxan, 0.79 |
+| Blackrose Prison | foreign fort | drum | the broken rim of the drum | on a mound of rubble above the marsh | Nul-Sakeesh Camp, 0.75 |
+| Fort Chalkmoth | foreign fort | hull | a broad white head on a narrow waist | a bare chalk hilltop | Guar Ring, 0.66 |
+| Fort Thornmoth | foreign fort | arch | a roofed bar-house over the road | shore road | Hollow Tide, 0.57 |
+| Orji-Hael | fungal | tower-group | three dark caps as wide as village greens | a swamp island south of Korydon with deep water at its landing | Blackdrift, 0.43 |
+| Blackdrift | fungus and charred timber | cluster | black mushroom caps, dripping | a green hillside with a black tongue down it | Two-Lamp Tower, 0.53 |
+| Myroleon | giant flower | canopy | red-gold tongues as long as boats, curling down from one stem | a firm hummock at the southern end of the swamp, on the first channels toward Blackrose | Tseli-Oon, 0.52 |
+| Cutbank Camp | giant tree | notch | one flat crown as broad as a hill | a raw red bank over an inlet | The Drowned Tree, 0.69 |
+| The Singing Farm | gourd and pipe | fan | the tallest frog-pipe | a garden bank above the shallows | The Sleeping Fox, 0.59 |
+| The Giant's Chair | great timber | frame | the chair's high back of nine whole trunks | a valley clearing at the edge of dead forest | Fort Halfwall, 0.40 |
+| Deshaa | grown glass | trunk | the open tops of the glass trunks, steaming | a hump of baked clay in black bog | The Black Mouths, 0.52 |
+| Yuva-Goli | grown homes | bulb | round houses hanging like fruit | a leaning sea-mangrove on a sandy point | Anvadas, 0.56 |
+| Lilmoth | half-drowned | heap | organ pipes standing in the harbour | drowned villas | Gandranen, 0.76 |
+| Ovezza | half-drowned | arch | nine arches stepping down | a shore that has slid into the bay | Naxan, 0.51 |
+| Fort Halfwall | heaped furniture | fang | the brick point of the old corner | brick footings on a rise by the road | The Grey Tooth, 0.73 |
+| Lujei | hide and pole | tower-group | the upturned jaws of the tallest eel | standing in the lake on their tails | Deshaa, 0.45 |
+| The Standing Skins | hide and pole | figure | the widest and last of a person's skins, arms out on a crossbar | both sides of the path along the bank where the Banujha meets the northern rivers | Fort Silvermoth, 0.60 |
+| Luntoc | hide and skin | stub | the bent tip of the cone, smoking | a silt islet at the end of a causeway | Vicrium, 0.65 |
+| Honeytree | hollow tree | bulb | the great grey comb | firm ground in a ring of fruit trees | The Held Breath, 0.61 |
+| Olaxa | hollow tree | bulb | the narrow smoking neck of a swollen cypress | a cypress standing in reed swamp, with a landing among its knees | Oxayo, 0.73 |
+| Palmwine House | inhabited ruin | crown-deck | the pillared porch, with sky under it | thirty palm trunks on a beach | Honeytree, 0.55 |
+| The House of Doors | inhabited ruin | lattice | front doors hung out from a broken tower at every angle | a dry knoll in thicket | Tydeos, 0.71 |
+| Umpholo | inhabited ruin | gabled | a chapel gable with a stork's nest on it | a river bank, stilts in the nave | Kaochalit, 0.63 |
+| Thornway Watch | iron cage | lattice | an iron dome with a hook at the top | a stone drum beside a jungle track | Fort Gysilla, 0.54 |
+| Xi-Inou | lantern | dome | the lantern's brass cap and carrying-ring | a raft at the mouth of Archon's estuary, against a low bank | Olaxa, 0.60 |
+| Mir-Xal | lived-in shell | tower | a toll-tower with a road through its foot | dry ridge | Thorn, 0.62 |
+| Zeh-Orun | living creeper | dome-group | the smallest house, at the top of the heap | a wooded hollow above the Broken Trestle | Vicrium, 0.68 |
+| Ashgate Landing | living root | trunk | two masts in full leaf | a river pool below a cutters' camp | Mnemosa, 0.49 |
+| Brushmound | living root | heap | the black trunk's bare tip | squatting on a low bank inside a warm ditch | Tenmal Pits, 0.72 |
+| Calyphe | living root | dome | an open dome of woven roots, white with flowers | a bank in the mangroves, with the temple floor cut into it | Fort Silvermoth, 0.51 |
+| Helstrom | living root | canopy | the crown of the great Hist | pools of the inner swamp | The Drowned Tree, 0.68 |
+| Ixu-Maan | living root | root-arch | a lamp as large as a hut, full of torchbugs | a swamp rise inside three rings of stakes | Fort Willowmoth, 0.67 |
+| Khariton | living root | line | the topmost square leaves of the tallest tree | sunk to the rail in firm turf | Weaverbird, 0.41 |
+| Meris-Keth | living root | heap | the bare crown of the Hist, over roofs that all lean in to it | a mud island in deep swamp, with walkways on posts | Brushmound, 0.66 |
+| Neexa-Lul | living root | fan | the bare roots, with huts among them | a silt islet in the lake | Uzu-Tegh, 0.55 |
+| Nuxhal | living root | line | a leafy top at the end of a long diagonal | a jungle gully | The Basin Horn, 0.39 |
+| Oru-Neel | living root | ledge | the topmost hut, standing out level from the edge of the slab | reared out of a dry hollow in the salt paddies | Marshgate Watch, 0.63 |
+| Rootsling | living root | root-arch | the top of one arch of root as high as a bell-tower | deep water at the swamp's edge, with the arch standing in it | The Weapon Mat, 0.35 |
+| Tailhollow | living root | trunk | the arch of the plait, with its open kite-room | on a turf bank, bending over to the water | Luntoc, 0.46 |
+| Tazhul | living root | hump | the highest hump of the root, with herons on it | black swamp | Naxan, 0.47 |
+| The False Front | living root | figure | seven willow giants with leaves for hair | a river bank on the border | The Standing Skins, 0.58 |
+| The Swallowing Trees | living root | trunk | a red trunk with half a house sticking out of it, chimney and all | a red mangrove stand on dry ground at the basin's edge | Tydeos, 0.67 |
+| Tseli-Oon | living root | bulb | a blunt grey root-end bristling with taps | a river bank it has burst out of | Anutasil, 0.58 |
+| Vel-Sapha Stand | living root | root-arch | a sapling on the old roots' back | the edge of a black lake | Xanuc Diggings, 0.46 |
+| Uzu-Tegh | living wood | canopy | the drooping crown over the ninth cradle | a sandbar in the lake shallows | The Silt Bride, 0.66 |
+| Ninth Shaft | lost country | frame | an iron wheel in a crossbeam painted with a nine | a ferny hill on the south side of the cape | Jarecai, 0.45 |
+| Olvani | mast and net | mast-group | a tent of nets hung from six leaning masts | on posts over the shallows of the north coast | Guar Ring, 0.57 |
+| Oeneas | metal tree | canopy | a round copper-green crown with long tubes hanging from it on every side | an islet in the basin's eastern water, joined to both shores by plank bridges | Meris-Keth, 0.63 |
+| Xanuc Diggings | mine and quarry | lattice | a flat slab of forest | cut steps in a mesa hillside | The Smiling Stones, 0.61 |
+| The Broken Trestle | mine timber | bridge | the winch house on the hill end | a hillside above a deep green lake | Naxan, 0.77 |
+| Surkina | mounds and causeways | cone-group | one tall cone with a stair wound round it | six mounds in flooded rice | Yalugo, 0.66 |
+| Four Smokes | old stone | tower-group | four stone chimneys on bare turf, each with its own colour of smoke | a bare hilltop over Murkwood | Giovesse, 0.59 |
+| Bramman's Watch | painted stone | bell | a white dome gone soft as candle wax | the island's highest rock, above its own tower in the sea | Tailfall Mound, 0.70 |
+| Jarecai | palisade | frame | a mine headframe of burnt timber with a fire in it | river water | Soulrest, 0.66 |
+| Kharaxos | palisade | tower-group | four black timber towers with no two the same height | shore channel | The Loose Stair, 0.42 |
+| Tei-Kur | paper | frame | the folded crane's head on the common house | in one zigzag up a dry clay bank | Marzai, 0.76 |
+| Mud-Croak Mere | red clay | face | two round eyes on a mud dome as wide as a square | the shore of a black mere | Thorn, 0.62 |
+| Highwater | root and sap | crown-deck | a paper flower lit pink from inside | on the bed of a lake that has gone | Gul-Tej, 0.19 |
+| Teel-Fen | root and sap | colonnade | the young Hist's round head | at the head of a creek, with its crowd going away westward over open mud | Ashfall Cut, 0.39 |
+| Teth-Kasa | rope | nest | three tall poles lashed at the top, with a rope going down between them | on the water at a turn of the Kotherra channel | The Kite Hollow, 0.67 |
+| Coldbrine Mine | salt | frame | a headframe hung with salt like icicles | a white yard in green grassland | Tei-Kur, 0.53 |
+| The Weather Pans | salt | stair | the leaning stack of the salt house | salt flats behind the shore | Renhu, 0.66 |
+| Armanias | sculpted earth | cone-group | a smoking neck on each house | an open rise of red clay | Surkina, 0.46 |
+| Aroxhu | sculpted earth | pyramid | a great gnarled Hist on the summit | red hill | Pelaxis, 0.80 |
+| Badal | sculpted earth | tower-group | three drying towers hung with wet cloth from top to foot | clay mounds round an inlet | Aithros, 0.61 |
+| Gaweja | sculpted earth | screen | the clay fins along the top of the wall | lakeshore mud | The Broken Trestle, 0.76 |
 | Inoja | sculpted earth | arch | a clay gate with pots built into it | river crossing | Calvian Waystation, 0.55 |
-| Joxhi | sculpted earth | pit | a domed kiln on the lip | river bend | The Broken Trestle, 0.34 |
-| Khiar | sculpted earth | sail | a breakwater of clay shaped like a wave about to fall | sand cape | Kelp-Mouth Cave, 0.60 |
-| Marzai | sculpted earth | hump | painted jars as tall as men for chimneys | clay shore | Tselan, 0.78 |
-| Noota Nara | sculpted earth | palisade | a giant spear standing upright beside a Hist | lakeshore | Oju, 0.76 |
-| Redclay Watch | sculpted earth | pyramid | a rack of spears on the top like a crown | roadside | The Unbroken Spire, 0.76 |
-| Renhu | sculpted earth | mound | a signal light on the bluff behind | muddy inlet | Arorha, 0.59 |
-| Urvyn Farm | sculpted earth | long-roof | the silo's round cap behind the barn | field mound | Wreck of the Stormwidow, 0.74 |
-| Fantail | stilt and reed | fan | a ladder of rice sheaves up the whole gable | channel bank | The Fox Crown, 0.80 |
-| Gul-Tej | stilt and reed | sail | forty awnings at every angle over the water | river fork | Guar Ring, 0.44 |
-| Jal-Veesa | stilt and reed | line | the Hist's crown over the market | river mound | Meris-Keth, 0.58 |
-| Ka-Asei | stilt and reed | tower-group | a rope bridge at the height of the gulls | lake channel | Calyphe, 0.17 |
-| Karketa | stilt and reed | fishbone | a lamp-frame at the end of the long jetty | grey pilings in the sea | Reed-Sill Weir, 0.63 |
-| Naxan | stilt and reed | long-roof | thirty peeled logs standing on end along the front | bay shore | Truowa, 0.80 |
-| Nundi | stilt and reed | line | sluice-gates standing up like shut doors between the huts | paddy dyke | Eight Vents, 0.71 |
-| Oju | stilt and reed | crown-deck | a lantern on a mast above the long deck | open strait | Percar Scar, 0.79 |
-| Olvani | stilt and reed | frame | tall lift-nets like folded wings along the mudflat | long mudflat | Gul-Tej, 0.29 |
-| Reed-Sill Weir | stilt and reed | line | two reed hoods over the weir | creek | Eight Vents, 0.71 |
-| Salaxul | stilt and reed | screen | walls of drying fish like silver curtains | beach | Vicrium, 0.73 |
-| Seafalls | stilt and reed | ledge | a white fall dropping between the houses | sea cliff | Tenmal Pits, 0.76 |
-| Teel-Fen Weir | stilt and reed | saddle | a tree between two huts | creek | Calvian Waystation, 0.47 |
-| Tei-Kur | stilt and reed | stair | a round granary on one leg at the top | channel terraces | Vicrium, 0.66 |
-| The Basin Horn | stilt and reed | tower | a horn as long as a boat, pointing down the channel | channel bend | Vel-Sapha Stand, 0.45 |
-| The Crossed Trunks | stilt and reed | frame | a giant pair of crossed poles with a chain between | channel mouth | Yuva-Goli, 0.00 |
-| The Gate of Hands | stilt and reed | frame | a gate of two leaning mine props with a hide sail | basin edge | Vel-Sapha Stand, 0.43 |
-| The Horned Barn | stilt and reed | saddle | two crossed horns at each gable | paddy edge | The Grey Tooth, 0.76 |
-| The Purse Beam | stilt and reed | bridge | a wagon standing on the roof as a lookout's box | road causeway | Luntoc, 0.73 |
-| Xal-Tarek | stilt and reed | tower | a hide windbreak set like a raised hood | sea shallows | Gaxu-Reet, 0.30 |
-| Ashgate Landing | stone and mud | hull | a moored barge as large as the houses | river landing | Marque Landing, 0.59 |
-| Julo | stone and mud | line | an oven-shaped ferry hut at the water end | river-braid causeway | Reed-Sill Weir, 0.65 |
-| Myroleon | stone and mud | mast-group | one tall chime-post among many herb poles | marsh hummock | Eight Vents, 0.63 |
-| Ranvos Landing | stone and mud | long-roof | a chimney like a ship's funnel at the middle | river landing | Oju, 0.74 |
-| Surkina | stone and mud | cone-group | six conical roofs on stone drums, joined by causeways | field mounds | Aithros, 0.71 |
-| Tenmal | stone and mud | bridge | the wayhouse's stone chimney rising from mid-river | river road | Gemin, 0.74 |
-| The Crooked Causeway | stone and mud | block | a stone barn with a stair up its end wall | ringed mound | Fantail, 0.71 |
-| Yalugo | stone and mud | saddle | grain-boats hauled up into the roof | low shore | The Long Blind, 0.56 |
-| Ayiin | terraced stone | bridge | a stone water-channel running over the roofs | river bank | Naxan, 0.72 |
-| Korydon | terraced stone | ring | a crown of chime-towers round the whole island | ring of ground in water | Eight Vents, 0.72 |
-| Nacydes | terraced stone | drum | one iron wheel of chimes on a pole, wide as a house | ridge shoulder | Oju, 0.67 |
-| Oeneas | terraced stone | drum | a copper roof gone green, with a ring of chimes | islet | Palmwine House, 0.77 |
-| Oxayo | terraced stone | tower | a stone horn lying along the top | rise over a river | The Grey Tooth, 0.76 |
-| Toklea | terraced stone | crescent | a greathouse with a copper horn at each end of its roof | river fork | Naxan, 0.75 |
-| Tselan | terraced stone | stair | a stone barge-crane leaning over the quay | river terrace | Mnemosa, 0.79 |
-| Tsonac | terraced stone | pyramid | a square temple on the seventh step | jungle hill | Tydeos, 0.73 |
-| Tydeos | terraced stone | ledge | a stone stair zigzagging up the cliff behind | rock face | Fantail, 0.74 |
-| Ysan | terraced stone | heap | sorted stone blocks stacked higher than the tents | lake-like shore of the bight | Vicrium, 0.65 |
-| Hanaxi Roost | tribal camp | mast-group | bodies hung on feather-poles | cliff shelf | Kalaxo Cut, 0.76 |
-| Karsh-Naal Camp | tribal camp | tower-group | tents on two stilt watch towers | marsh knoll | Wreck of the Pale Harvest, 0.71 |
-| Mud-Croak Mere | tribal camp | dome-group | strings of knuckle-bones from every roof | brown mere | Salaxul, 0.69 |
-| Nul-Sakeesh Camp | tribal camp | fang | chimes ringing from a lintel with no door under it | ruin's edge | Fantail, 0.72 |
-| Salt-Tooth Mound | tribal camp | mound | bone-and-feather bundles on poles | salt crust | The Red Stack, 0.69 |
-| The Great Nest | tribal camp | nest | a wing-chief's perch like a chair in the sky | mud-bank | Olaxa Station, 0.46 |
-| The Knotted Reeds | tribal camp | cone-group | a smoke-fire seen through the reeds like a lit jar | cattail hummock | Soulrest, 0.63 |
-| The Long Blind | tribal camp | crescent | one shelter bigger than the rest, open to the river | reed bank | Renhu, 0.57 |
-| The Paymaster's Door | tribal camp | arch | strings of bones filling a gate that has no wall | dry mound | Sahlpesh Cave, 0.57 |
-| The Spine | tribal camp | root-arch | a row of fish spines along the root like a mane | river bank | Ushaan Camp, 0.35 |
-| The Weapon Mat | tribal camp | mast-group | feather streamers from poles of three heights | marsh rise | The Basin Horn, 0.25 |
-| The Wet Ring | tribal camp | ring | bones standing upright on a boundary stone | dry ground | Marque Landing, 0.67 |
-| Ushaan Camp | tribal camp | mast-group | a pole of trophies above a thicket of spears | mire hummock | Salt-Tooth Mound, 0.68 |
-| Aunike Crown | wild place | spike | an iron fire-basket on a tripod of whole trunks | ridge summit | Percar Scar, 0.77 |
-| Echo Deep | wild place | cleft | a rim of white coral like teeth | sea floor | Gemin, 0.75 |
-| Four Smokes | wild place | spike | a stone seat cut in the tip | ridge summit | Seafalls Lighthouse, 0.73 |
-| Hokal-Ush | wild place | ring | stone hunters standing among the tents | hummock under great roots | Helstrom, 0.66 |
-| Kelp-Mouth Cave | wild place | cleft | a curtain of kelp across the mouth | sea cliff | Tenmal Pits, 0.77 |
-| Percar Scar | wild place | notch | black snags like nails against the glow | glassed hillside | Oju, 0.79 |
-| Sahlpesh Cave | wild place | cleft | two horns of rock with the sky between them | mesa wall | Blackrose Prison, 0.78 |
-| The Grey Tooth | wild place | spike | a white streak of droppings like snow on one side | isle's middle | Oxayo, 0.76 |
-| Vesh-Aneel | wild place | mound | a small fire with nobody beside it | reeds | The Unbroken Spire, 0.78 |
-| Ashfall Cut | work place | pit | gas shimmering over it like a lid | ash slope | Reed-Sill Weir, 0.65 |
-| Blackdrift | work place | fallen | the overseer's shed leaning at the edge of the hole | hill shoulder | Orestheia, 0.57 |
-| Chalkmoth Pit | work place | tower | a lime kiln with fire at its mouth | white pit | Luntoc, 0.65 |
-| Coldbrine Mine | work place | gabled | a salt-white pan-house steaming at its ridge | low bluff | Khariton, 0.71 |
-| Cutbank Camp | work place | frame | a tall timber slide running down to the water | raw cut bank | Wreck of the Pale Harvest, 0.76 |
-| Kalaxo Cut | work place | ledge | a crane beam out over the drop | mesa flank | Hanaxi Roost, 0.76 |
-| Ninth Shaft | work place | frame | a headframe with its wheel still turning in the wind | wooded slope | Thornway Watch, 0.22 |
-| Tenmal Pits | work place | nest | ropes of coloured crystal waste hung over the adit | steep hillside | Kelp-Mouth Cave, 0.77 |
-| The Broken Trestle | work place | bridge | a broken trestle ending in the air | hillside | Tazhul, 0.71 |
-| The Governor's Face | work place | stair | a stone left half cut on the skyline | hillside | Icalca, 0.72 |
-| The Red Chimney | work place | notch | a red dust plume over the cut | shore hillside | Aunike Crown, 0.76 |
-| The Red Stack | work place | gabled | stacked red logs higher than the roof | channel bank | Tenmal Pits, 0.71 |
-| The Treadwheel | work place | drum | a saw-wheel as high as a house | forest clearing | Oru-Neel, 0.52 |
-| Vicrium | work place | ledge | a headframe on the highest band | striped hillside | Mnemosa, 0.78 |
-| Xanuc Diggings | work place | mound | a cone of grey spoil higher than the cliff beside it | mesa wall | Soulrest, 0.70 |
-| Amalaja | woven reed | sail | a dozen tilted boat-sails used as walls | sand headland | Hirecan, 0.41 |
-| Gourdhouse | woven reed | bulb | a curved clay flue like a gourd's stalk | garden rise | Fort Reedmoth, 0.70 |
-| Grassback | woven reed | long-roof | grass growing along the ridge with guar grazing on it | meadow | Percar Scar, 0.73 |
-| Luntoc | woven reed | cone | an eel-smoke plume from its peak | silt hump | Oeneas, 0.74 |
-| Reek-Anu | woven reed | hump | fish-shaped banners flying from the ends of the weir poles | river bank | Vicrium, 0.64 |
-| Reeka-Veesa | woven reed | screen | one leaf of the screen half as high again as the rest | mesa top | Blackrose Prison, 0.73 |
-| Sal-Axan | woven reed | cone-group | a smokehouse cone twice as tall as the rest | low rise by the road | Ranvos Landing, 0.52 |
-| Sedge-Kal Camp | woven reed | heap | reed bundles stacked like hills, moving with the season | mud bank | Thorn, 0.69 |
-| Sedgeweir | woven reed | dome | the woven dome's open eye | river mud | Blackrose, 0.66 |
-| Siluo | woven reed | cone-group | stacks of cut reed that look the same as the houses | hummock | Kyrenos, 0.47 |
-| Teth-Kasa Station | woven reed | screen | coils of rope as high as a hut | mangrove channel | Arorha, 0.70 |
-| The Hatch | woven reed | bridge | a signal lamp at the middle of the span | river channel | The Gold-Ringed Bull, 0.55 |
-| The Hide Masts | woven reed | sail | hides drying on a mast like patched canvas | channel edge | The Horned Barn, 0.37 |
-| The Turtle's Mouth | woven reed | hump | a gar's skull as long as a man over the door | river bank | Aunike Crown, 0.64 |
-| The White Pans | woven reed | block | a boiling shed's stack with white streaks down it | salt flats | Tapauo, 0.51 |
-| The Brindle Gull | wreck | hull | a painted gull on the bow | shoal | Naxan, 0.61 |
-| The Grey Heron | wreck | hull | a tall stern post like a bird's neck | bay floor | Vorannuhl, 0.66 |
-| The Grown Ship | wreck | hull | weed trailing from her open ribs like hair | blue sea floor | Fort Reedmoth, 0.56 |
-| The Kelp Lantern | wreck | hull | a brass stern lantern as big as a man, still hanging | sea floor | Reeka-Veesa, 0.72 |
-| The Resolute Crest | wreck | hull | gilded wings on the stern catching the last light | deep water | Yina, 0.65 |
-| The Sallow Anne | wreck | hull | a snapped mast jammed across the gap above | rock cleft | Wreck of the Pale Harvest, 0.73 |
-| The Silt Bride | wreck | hull | a black stern standing straight up | shelf edge | Xuvagol, 0.72 |
-| The Sugar Cat | wreck | ribs | an empty mast with a hammock still on it | sand bar | Ranvos Landing, 0.45 |
-| The Tidewarden | wreck | hull | gulls along a rail as white as the sand | open beach | The Crooked Causeway, 0.56 |
-| Wreck of the Pale Harvest | wreck | hull | her masts leaning together under water | silt slope | Cutbank Camp, 0.76 |
-| Wreck of the Stormwidow | wreck | hull | a veiled woman on the bow, turned toward the sea | grey beach | Urvyn Farm, 0.74 |
-| Acra-Tiin | wreck timber | hump | a white-painted keel along each ridge | open shore | Shalaia, 0.75 |
-| Alten Corimont | wreck timber | hull | the beached ship's three masts with lamps in the tops | lake shallows | Blackrose, 0.63 |
-| Bell Station | wreck timber | bell | the bronze bell itself, as tall as a hut | bare rock islet | Meliton, 0.54 |
-| Chasepoint | wreck timber | gabled | a galleon's carved stern as the front of the inn | river fork | Fantail, 0.61 |
-| Hollow Tide Camp | wreck timber | saddle | a longboat hung as a roof between two rocks | grey shingle | The Gold-Ringed Bull, 0.58 |
-| Marque Landing | wreck timber | bridge | hulks chained bow to stern as a walk | grey shallows | The Wet Ring, 0.67 |
-| Natai | wreck timber | ribs | a whale's jawbone over the path | open beach | Aithros, 0.67 |
-| The Net House | wreck timber | mast-group | nets hung on a mast to dry | shingle beach | Nyrath-Ven, 0.67 |
+| Joxhi | sculpted earth | spike | the cottage on its pillar | a clay pit in a river bend | Gideon South Watch, 0.48 |
+| Khiar | sculpted earth | hull | the clay ship's prow | a sandy cape | Fort Willowmoth, 0.60 |
+| Marzai | sculpted earth | wave | the small Hist above the top chamber | a hillside above the lake | Gandranen, 0.78 |
+| Redclay Watch | sculpted earth | block | the tent at the edge of the wide hide lip | a rise in clay country | Fort Rustmoth, 0.63 |
+| Renhu | sculpted earth | bridge | the great mound of the guesthouse | three islets in an inlet | Shalaia, 0.66 |
+| Urvyn Farm | sculpted earth | long-roof | the silo's round cap behind the barn | field mound | Tenmal, 0.74 |
+| Vicrium | sculpted earth | notch | the headframe on the higher side | a hillside above a creek | Dorianth, 0.70 |
+| Hollow Tide | sea cave | arch | a ship's boat slung between two rocks | a bluff over a shingle beach | Fort Thornmoth, 0.57 |
+| Kelp-Mouth Cave | sea cave | wave | a brow of rock hanging far out over the beach | the foot of a pale sea cliff | Fort Swiftmoth, 0.66 |
+| The Warm Seed | seed and pod | cleft | the curved lip of a split pod | a bare ring on a forested rise | Percar Scar, 0.61 |
+| Guar Ring | semi-submerged | ring | the thatched top of the well | a stake ring round a deep spring | Fort Chalkmoth, 0.66 |
+| Reek-Anu | semi-submerged | bridge | a fringe of long riddle-poles with painted heads | astride a clear river, both feet in it | Arorha, 0.61 |
+| The Silt-Orrel Ballroom | semi-submerged | hump | the glass lantern-house on the ridge | brick arches in a lit pond | Lilmoth, 0.64 |
+| Little Ashiit | shell and burrow | heap | the crust of toy domes on the heap | a beach of broken shell | Tsonac, 0.76 |
+| Shalaia | shell midden | heap | the great midden, worn to a sharp white ridge | a shore of grey mud and shell sand | Sedge-Kal Camp, 0.68 |
+| Fort Silvermoth | silk | tower-group | five fat white spindles, pointed at the top, standing on a low brick ring | a rise beside the Gideon road | The Black Egg, 0.63 |
+| Zul-Etha | slate and oak | gabled | the ridge of the highest gable | up to the lofts in clear water | Reeka-Veesa, 0.74 |
+| The Horned Barn | slug-shaped wood | beast | the two horns | raised earth between a paddy and the marsh | The Broken Trestle, 0.71 |
+| Marshgate Watch | small post | bulb | a round glass tank full of lit fish | beside the coast road at a ditch | The Grey Tooth, 0.69 |
+| Delta Ferry | stilt and reed | gabled | the two bent chimneys | one on each bank, face to face | The Long Blind, 0.37 |
+| Gul-Tej | stilt and reed | sail | forty awnings at every angle over the water | river fork | Renhu, 0.45 |
+| Jal-Veesa | stilt and reed | line | the Hist's crown over the market | river mound | Nul-Sakeesh Camp, 0.59 |
+| Ka-Asei | stilt and reed | cluster | the mast of the highest boat | over deep water on drowned trees | Orji-Hael, 0.25 |
+| Karketa | stilt and reed | long-roof | the jaw frame at the jetty's end | posts in clear shallows over a reef | Truowa, 0.69 |
+| Lujei Ferry | stilt and reed | palisade | the blade of the first oar | on a shingle bank, with its oars standing out in the lake | Renhu, 0.35 |
+| Naxan | stilt and reed | long-roof | a raised smoke-ridge halfway along the thatch | stilts along a shelving shore | Truowa, 0.79 |
+| Nundi | stilt and reed | cluster | the bare stakes standing over the oldest roof | grave-stakes in shallow water along a drowned dyke | The Black Egg, 0.51 |
+| The Hide Masts | stilt and reed | sail | mast-heads over a patched sail | ships' masts in a river shallows | The Black Egg, 0.70 |
+| The Crooked Causeway | stock farm | dome-group | three blown-up hides glowing amber | a bent causeway over wet fields | Truowa, 0.65 |
+| The Bed Nest | stolen goods | nest | the bedposts over the rim | the broken tops of three dead trees | Tydeos, 0.59 |
+| The Chained Spire | stone chain | ring | a broken link, open to the sky like a pair of horns | straight up from the sea bed, a stone's throw from Bell Station | Fort Gysilla, 0.55 |
+| Ysan | stone giant | tower-group | a bare stone neck with sky above it | sand spit on the shore of the bight | Guar Ring, 0.57 |
+| Percar Scar | stopped fire | spike | three tongues of solid flame | a black glass plain across a green hill country | The Warm Seed, 0.61 |
+| Tapauo | straw giant | figure | the giant's head under a hat as wide as a house | forty moored beds of saltrice in still water | Xi-Inou, 0.51 |
+| Dunhallow | termite mud | gabled | the slumped chimney of the red house | a bare red pad among rice paddies | Vicrium, 0.56 |
+| Ayiin | terraced stone | pyramid | the spring at the pyramid top | a mesa ledge above the ford | Gandranen, 0.74 |
+| Bucalos | terraced stone | pyramid | the split cap, half a step wide | on a low bank beside a backwater | Mnemosa, 0.75 |
+| Korydon | terraced stone | ring | a crown of chime-towers round the whole island | ring of ground in water | Renhu, 0.61 |
+| Oxayo | terraced stone | drum | one long stone horn | a gravel bank by the mesa river | Olaxa, 0.73 |
+| Tarak Shan | terraced stone | pyramid | the broken roof-door at the head of the ramp | on a hard island with a square ditch | Fort Willowmoth, 0.75 |
+| The Open Hands | terraced stone | figure | the longest finger of the tallest hand | wrist-deep in river silt | Slough Point, 0.42 |
+| Toklea | terraced stone | crescent | a greathouse with a copper horn at each end of its roof | river fork | Naxan, 0.74 |
+| Tselan | terraced stone | stair | a leaning stone crane | a stepped river terrace | Gandranen, 0.70 |
+| Tsonac | terraced stone | pyramid | a square temple on the seventh step | jungle hill | Little Ashiit, 0.76 |
+| Hanaxi Roost | tribal camp | fan | two half-raised wings | a rock stack off the mesa's edge | Helstrom, 0.54 |
+| Karsh-Naal Camp | tribal camp | frame | hide tents on two stilt towers, sprouting leaves | a knoll in open marsh | Brushmound, 0.69 |
+| Nul-Sakeesh Camp | tribal camp | block | a lintel hung with chimes | a hill foot, before a bricked gate | Blackrose Prison, 0.75 |
+| Ushaan Camp | tribal camp | spike | the tallest spear | a ring in open swamp | Naxan, 0.70 |
+| The Naga's Throat | upended stone | arch | two curved fangs of stone on a lintel | a swamp mound with no walls on it | Tseli-Oon, 0.49 |
+| Nyrath-Ven | velothi stone | dome | a black cap of stone, split from the top to the grass | a round green mound near the estuary | Kaochalit, 0.72 |
+| Two-Lamp Tower | venom works | mast-group | two glowing bladders hung from one beam | a bare rise above the cape's south shore | Blackdrift, 0.53 |
+| Tenmal | wall village | line | a row of small roofs along a wall top | a black wall between river and hill | The Sleeping Fox, 0.76 |
+| Anutasil | white stone | canopy | a white marble tree with blue crystal leaves | a swamp mound among pools | The Drowned Tree, 0.65 |
+| The Grey Tooth | wild ground | fang | a leaning point worn on one side | the middle of a rocky island | Oxayo, 0.73 |
+| The Long Blind | wild place | hump | willows on one bank, bushes on the other | along a river bend | The Weather Pans, 0.61 |
+| The Smiling Stones | wild place | canopy | one flat black tree on a ring of trunks | a hummock in the reeds by a river bend | Xanuc Diggings, 0.61 |
+| Vesh-Aneel | wild place | spike | hundreds of leaning stakes with one light in the middle | a round swamp mound | Uluo, 0.53 |
+| Siluo | woven beast | beast | two long feelers of bent willow over the first house | a green hummock in the reed beds | Naxan, 0.66 |
+| Amalaja | woven reed | vessel | the uppermost hoop of the mouth | on a dune, with its mouth in the sea | Lilmoth, 0.63 |
+| Fort Gysilla | woven reed | cone | the lantern in the point of the thatch | a lake islet | The Grey Tooth, 0.73 |
+| Reeka-Veesa | woven reed | canopy | three soft green peaks | an open mesa skyline | Thorn, 0.75 |
+| Sarth-Hul Station | woven reed | bulb | leaves out of the top of an egg | open black water | Little Ashiit, 0.72 |
+| The Brindle Gull | wreck | canopy | a leaning topmast with a rag of brown sail | a kelp forest on deep sand | Guxal, 0.35 |
+| The Grey Heron | wreck | hull | a sternpost carved as a heron's neck and head | white sand on the bay floor | Oju, 0.61 |
+| The Resolute Crest | wreck | hull | two gilded wings rising out of ice | deep water east of Skeith, with the top of its ice above the waves | Tenmal Pits, 0.65 |
+| The Silt Bride | wreck | spike | a ship's stern windows staring at the sky | upright on her bows in deep silt | Teku-Sul Spire, 0.66 |
+| The Sugar Cat | wreck | ribs | the tilted mast with a glazed crow's nest | on her side on a sandbank, bows up | The Sleeping Fox, 0.54 |
+| The Tidewarden | wreck | hull | the cog's stern castle, high on the crab's back | the top of a dune, facing the city | Fort Rustmoth, 0.53 |
+| Wreck of the Pale Harvest | wreck | mast-group | one long mast leaning out of the water | a silt bank off a low island | The Grey Heron, 0.55 |
+| Wreck of the Stormwidow | wreck | sail | black cloth over leaning masts | driven up a shingle beach | Gandranen, 0.71 |
+| The Sallow Anne | wreck in silk | nest | a sloop's stern above folds of yellow silk | two rock stacks standing in the sea | Weaverbird, 0.55 |
+| Acra-Tiin | wreck timber | hull | a rudder standing up at each roof end | a white beach under low dunes | Blackrose, 0.66 |
+| Alten Corimont | wreck timber | hull | the beached ship's three masts with lamps in the tops | lake shallows | Acra-Tiin, 0.65 |
+| Chasepoint | wreck timber | hull | a gilded stern gallery with three rows of lit windows | a clearing in pine woods beside the coast road | Marque Landing, 0.60 |
+| Marque Landing | wreck timber | raft-field | five odd hulls side by side with lanterns between | chained across a cove | Skull Kiln, 0.67 |
+| Natai | wreck timber | line | the spread fingers of the largest root-disc | lying along a beach between dune and pans | Skull Kiln, 0.73 |
+| Salaxul | wreck timber | drum | the lid of the standing cask | strewn along a flat beach | Yalugo, 0.68 |
+| Seafalls | wreck timber | cleft | the ragged tops of the two stacks | a sea cliff on both sides of a waterfall | Fort Halfwall, 0.60 |
+| The House on the Line | wreck timber | notch | the two bent rods | a shingle beach | Little Ashiit, 0.64 |
+| Xal-Tarek | wreck timber | bulb | a hooded lookout like a hawk's cap | a mast standing out of open sea | Thul-Kesh Spire, 0.40 |
+| The Black Egg | wreck, sealed | vessel | a tarred hatch with no handle | on its side in pale sand on the sea floor | Kaochalit, 0.73 |

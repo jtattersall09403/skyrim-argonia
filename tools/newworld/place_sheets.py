@@ -237,7 +237,7 @@ def page(f, out):
 
 
 def cite(s):
-    out = [{"kind": "reasoning", "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"}]
+    out = []
     for l in s["lore"]:
         if m := re.match(r"((?:story|newworld|docs)/[\w./-]+)", l):
             c = {"kind": "dossier", "title": m.group(1), "locator": m.group(1)}
@@ -253,7 +253,7 @@ def cite(s):
 def apply(files):
     recs = load()
     mine = {s["id"]: s for f in files for s in json.load(open(f))["places"]}
-    des = [json.loads(l) for l in open(PD.DESIGNS)]
+    des = PD.joined([json.loads(l) for l in open(PD.DESIGNS)], p.read_text() if (p := PD.DESIGNS.with_name(PD.CHECKS)).exists() else "")
     at, touched = {d["place_id"]: n for n, d in enumerate(des)}, set()
     for i, s in mine.items():
         f, r = recs[i]
@@ -270,7 +270,8 @@ def apply(files):
         said = (("overview", s["odd"] + " " + over[0].upper() + over[1:]), ("history", s["history"]), ("present", s["now"] + " " + s["custom"]),
                 ("people", s["residents"]), ("economy", s["economy"]), ("faith", s["faith"]), ("dangers", s["dangers"]),
                 ("hooks", " ".join(s.get("hooks") or [s["now"]])))
-        r["notes"] = [{"aspect": a, "text": t, "tier": T, "sources": c} for a, t in said]
+        made = {"kind": "reasoning", "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"}   # once a place
+        r["notes"] = [{"aspect": a, "text": t, "tier": T, "sources": [made, *c] if a == "overview" else c} for a, t in said]
         r["gives"] = [{"kind": g["kind"], "detail": g["detail"], "count": g.get("count", 1),
                        **{k: v for k, v in g.items() if k not in ("kind", "detail", "count")}} for g in s["gives"]]
         r.pop("discovery", None)
@@ -303,7 +304,7 @@ def apply(files):
         doc["records"] = [recs[r["id"]][1] for r in doc["records"]]
         m = re.match(r"\{\n( +)", raw)
         open(f, "w").write(json.dumps(doc, ensure_ascii=False, indent=len(m.group(1)) if m else None) + ("\n" if raw.endswith("\n") else ""))
-    open(PD.DESIGNS, "w").write("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in des))
+    PD.write(des)
     print(len(mine), "written")
 
 

@@ -31,7 +31,7 @@
   {"id": "mine", "label": "Mine", "family": "work", "interior": "cave", "about": "A mine: an entrance in the ground or a hillside and a worked interior."},
   {"id": "lighthouse", "label": "Lighthouse", "family": "work", "interior": "buildings", "about": "A lighthouse and its keeper's house."},
   {"id": "ferry", "label": "Ferry", "family": "work", "interior": "none", "about": "A ferry landing across a river or channel."},
-  {"id": "station", "label": "Station", "family": "work", "interior": "buildings", "about": "A working platform at sea (Bell Station: a diving-bell station)."},
+  {"id": "station", "label": "Station", "family": "work", "interior": "buildings", "about": "A working platform at sea (Bell Station: divers' huts on a sunken bell)."},
   {"id": "belvedere", "label": "Belvedere", "family": "settlement", "interior": "buildings", "about": "A lookout house or retreat built for its view."},
   {"id": "fort", "label": "Fort", "family": "military", "interior": "buildings", "about": "A garrisoned fort."},
   {"id": "prison", "label": "Prison", "family": "military", "interior": "buildings", "about": "A prison (Blackrose Prison)."},

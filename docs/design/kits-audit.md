@@ -247,7 +247,7 @@ and cisterns (14); cells and gates (10); ore chutes, winches and carts (10); bro
 seals, walls of new brick across old tunnels (4); fungus on props, rust bloom (8). About **78 pieces**. **Set
 pieces**: a sealed wall, broken open from the other side; a cistern with a stair down into it; the drowned cells of
 Blackrose Prison. **Unlike any other kit**: the Empire's work, losing to the marsh as you watch. **Serves**: 10 mines,
-the forts' and keeps' cellars, Blackrose Prison, the Paymaster's Door, Gideon South Watch.
+the forts' and keeps' cellars, Blackrose Prison, the Naga's Throat, Gideon South Watch.
 
 ### Kit 11. Wild Deep
 
@@ -259,7 +259,7 @@ chimneys and shelves (10); root curtains and hanging root cliffs (8); glow-cap s
 pools (14); coral and sea-cave rock (10); fire-vein channels with burning gas (8). About **108 pieces**. **Set pieces**:
 a sinkhole lake with a waterfall coming out of a cliff of roots; a fire-vein lighting a cavern blue; a wamasu nest
 flickering with lightning. **Unlike any other kit**: a cave set that is a jungle under the ground, not grey rock.
-**Serves**: the Chixathe Underways, Echo Deep, Hokal-Ush, Hutan-Ketu, Salt-Tooth Mound, Mud-Croak Mere, Kelp-Mouth
+**Serves**: the Chixathe Underways, Echo Deep, the Smiling Stones, Hutan-Ketu, Salt-Tooth Mound, Mud-Croak Mere, Kelp-Mouth
 Cave, Sahlpesh Cave and the lower layers of Kharraluhl and the Cape Percar mines.
 
 ### Kit 12. Spore Tree
@@ -280,7 +280,7 @@ Each is held to the bar of section 2 when its maker writes its brief; the counts
 - **13. Woven reed.** **Zones**: the great house, the bridge and weir, the field of reed stooks, the screens. A frame of
   bent poles with a skin of thatch in four curves (dome, hump, cone, tunnel), open screens and leaves, turf skins, and
   the **Shell set** (white shell heaped over a timber room) for Shalaia. About 70 pieces and one inside for each curve.
-  **Set pieces**: Luntoc's great house; Sakeepa's bridge; Fort Gysilla's thatched keep. **Unlike any other kit**: buildings as
+  **Set pieces**: Luntoc's smokehouse of eel skins; Sakeepa's bridge; Fort Gysilla's thatched keep. **Unlike any other kit**: buildings as
   large as a hall and as light as a basket.
 - **14. Canopy and hung rooms.** **Zones**: the deck in a crown, the hung rooms, the trunk house, the perches. Trunks and
   boughs to stand things on, round and ring decks, ball and basket rooms with a door and a floor inside, rope bridges
@@ -343,7 +343,7 @@ So, by name and why:
   Willowmoth and Gysilla, Southwatch Keep, Rainbreaker Keep, Marshgate Watch, Thornway Watch, the Weapon Mat,
   Bell Station, Mistfall Light, Coldbrine Mine, Echo Deep, Cutbank Camp): square stone forts with towers and curtain
   walls are what the wall, tower, gate, keep and jail pieces make.
-- **The Imperial ruins** (Calvian Waystation, the Half-Tower, Agia Nero, the Toppled Tower, Nine Reeds
+- **The Imperial ruins** (Calvian Waystation, the House of Doors, Agia Nero, the Toppled Tower, Nine Reeds
   Waystation, the Loose Stair, Two-Lamp Tower, Mudmoth, Wrackmoth, the Black Ribs and Fort Halfwall): the ruined castle,
   wall remains and leaning tower pieces, weathered.
 - **Blackrose and Blackrose Prison**: a walled stone core on an island and a prison; the wall, gaol and quay pieces,
@@ -356,7 +356,7 @@ So, by name and why:
 - **Thorn's Imperial quarter**, "a walled keep town" in its style row: the walls and keep pieces beside the rest of
   its kit-built city.
 - **The stone parts of the coast's farms, estates, quarries and mines** (Dunhallow, Palmwine House,
-  Silt-Orrel Boathouse, the Red Chimney and the Governor's Face, the Broken Trestle, Ninth Shaft).
+  the Silt-Orrel Ballroom, the Red Chimney and the Empty Pyramid, the Broken Trestle, Ninth Shaft).
 
 ## 5. How agents are steered to the kits
 

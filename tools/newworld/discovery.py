@@ -21,10 +21,13 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from tools.newworld import place_designs
+
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = "newworld/sources/research/places"
 DB = "newworld/story/data/db"
 DESIGNS = "newworld/sources/styles/place_designs.jsonl"
+CHECKS = "newworld/sources/styles/place_checks.jsonl"
 MAJOR = {"city", "town"}
 NOT_PLACES = {"proving-ground"}
 
@@ -140,12 +143,17 @@ def _lines(path: str, base: str | None) -> list[dict]:
     return [json.loads(ln) for ln in _text(path, base).splitlines() if ln]
 
 
+def _designs(base: str | None) -> dict[str, dict]:
+    """The designs, joined with what they are checked by (place_designs.CHECKS)."""
+    return {d["place_id"]: d for d in place_designs.joined(_lines(DESIGNS, base), _text(CHECKS, base))}
+
+
 def load(base: str | None = None) -> tuple[dict[str, dict], dict[str, dict], list[str]]:
     """(minor places' records, their rows of `place`, every name in the province) at a revision."""
     recs = records(base)
     place = {p["id"]: p for p in _lines(f"{DB}/place.jsonl", base)}
     minor = {i: r for i, r in recs.items() if i in place and i not in NOT_PLACES and kind(r, place[i]) not in MAJOR}
-    design = {d["place_id"]: d for d in _lines(DESIGNS, base)}
+    design = _designs(base)
     minor = {i: r | {"discovery": own_of(r, design.get(i))} for i, r in minor.items()}
     names = [r.get("name") or place[i]["name"] for i, r in recs.items() if i in place]
     names += [r["name"] for r in _lines(f"{DB}/region.jsonl", base)] + [r["name"] for r in _lines(f"{DB}/culture.jsonl", base)]
@@ -301,7 +309,7 @@ def measure(base: str | None = None) -> dict[str, int]:
 
 def changed(base: str, minor: dict[str, dict]) -> set[str]:
     old = records(base)
-    was, now = ({d["place_id"]: d for d in _lines(DESIGNS, b)} for b in (base, None))
+    was, now = _designs(base), _designs(None)
     keys = ("name", "summary", "gives", "notes")
     return {i for i, r in minor.items() if now.get(i) != was.get(i) or any(r.get(k) != old.get(i, {}).get(k) for k in keys)}
 

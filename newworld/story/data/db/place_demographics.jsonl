@@ -1,12 +1,31 @@
+{"place_id":"abandoned-village-m10-m100","basis":"planned","reasoning":"A crew of moon-sugar smugglers up from the coast; the village's own people are dead or gone to Jarecai."}
+{"place_id":"blackrose-prison","basis":"planned","reasoning":"The heirs descend from the Empire's prisoners, mostly Naga and marsh Argonians, and their forebears took in inmates of every people."}
+{"place_id":"farm-m1-m64","basis":"planned","reasoning":"one household of Dunmer and Argonian by marriage"}
+{"place_id":"fort-chalkmoth","basis":"planned","reasoning":"An Archwarden garrison, mostly Argonian, with Dunmer who came with the Thorn trade."}
+{"place_id":"fort-rustmoth","basis":"planned","reasoning":"An Archwarden garrison is Argonian; the kitchen has been in one Nibenese family since the Legion's time."}
 {"place_id":"fort-thornmoth","basis":"as-built","reasoning":"The record says that Argonian families of old Archein lines man the fort and that a Dunmer quartermaster runs the store."}
+{"place_id":"fort-willowmoth","basis":"planned","reasoning":"an Archwarden garrison in an old Legion fort"}
 {"place_id":"gideon","basis":"as-built","reasoning":"Gideon is the city Imperials built and Lukiul Argonians kept, so three in five of its people are Argonian where the region round it is about three in four, and a quarter are Nibenese. The Nibenese hold the posts that Cyrodiil set up here: the court, the records, the bank, the watch, the temple and the Company's chair. The road, the bank and the Company brought the few others."}
 {"place_id":"giovesse","basis":"as-built","reasoning":"The built hamlet holds three sleepers: the keykeeper's shelter has the keeper's pallet and a guest's, the yam-growers' hut one sleeping platform, and the guest hut's bedroll is kept for visitors. Two are Lukiul Argonians and one is an Imperial from the Nibenay, who has come for the castle's ghosts. The record's Argonian-and-Nibenese mix is kept as a rough share."}
 {"place_id":"helstrom","basis":"as-built","reasoning":"Helstrom as drafted is wholly Argonian. The reasoning for its region allows a licensed handful of outsiders in the city (about three of 105: a Dunmer, an Imperial and a Khajiit trader or envoy). None of them is cast. The owner has ruled that the places drafted before this plan are fine as they are."}
 {"place_id":"imperial-ruin-m25-m85","basis":"as-built","reasoning":"Nobody lives at Gideon South Watch. A band of four delta smugglers works it as a drop-point: two Argonians from the delta channels, an Imperial of Gideon's Nibenese families who knows the town's buyers, and the Dunmer who brings the moon sugar up from the coast and leads them."}
 {"place_id":"jal-veesa","basis":"as-built","reasoning":"Jal-Veesa as drafted is wholly Argonian, all Veesa-Teeleel, courteous to Dunmer without trusting them; the Stormhold buyers who lodge on market days are visitors, not residents. The owner ruled the places drafted before this plan fine as they stand."}
-{"place_id":"outpost-m11-m63","basis":"as-built","reasoning":"Reed-Sill Weir's three wardens are Veesa-Teeleel Argonians, as a weir of the reed-wardens is. The owner ruled the places drafted before this plan fine as they stand."}
-{"place_id":"outpost-m13-m65","basis":"as-built","reasoning":"Ashgate Landing is a work camp of the Owing: three Argonians serve their days under a Dunmer gang-master, as its record says. The owner ruled the places drafted before this plan fine as they stand."}
-{"place_id":"outpost-m6-m66","basis":"as-built","reasoning":"Teel-Fen Weir's three wardens are Veesa-Teeleel Argonians, as a weir of the reed-wardens is. The owner ruled the places drafted before this plan fine as they stand."}
+{"place_id":"julo","basis":"planned","reasoning":"A Dunmer house's working estate. Its master, steward, overseers and fighters are Dunmer, and the twelve held workers are Argonians of the lake."}
+{"place_id":"kaochalit","basis":"planned","reasoning":"Household members of a Dunmer house of Thorn."}
+{"place_id":"logging-camp-25-m63","basis":"planned","reasoning":"Its crew comes from Thorn's riverside villages, which are part Dunmer."}
+{"place_id":"logging-camp-m19-m101","basis":"planned","reasoning":"A crew hired on the quays of Soulrest, which is mostly Argonian with a few Khajiit from the bay."}
+{"place_id":"mine-28-m65","basis":"planned","reasoning":"diggers under the Owing with one Dunmer overseer"}
+{"place_id":"olvani","basis":"planned","reasoning":"A Lukiul fishing village on the coast road from Gideon, with a few who came by sea."}
+{"place_id":"outlaw-camp-36-m80","basis":"planned","reasoning":"a smuggling crew of the Archon coast, mixed like all of Skeith"}
+{"place_id":"outlaw-camp-38-m77","basis":"planned","reasoning":"a Brethren crew drawn from the whole coast"}
+{"place_id":"outpost-2-m68","basis":"planned","reasoning":"an Argonian ferry family with one Dunmer by descent from the driver"}
+{"place_id":"outpost-23-m64","basis":"planned","reasoning":"A detachment of the fort's garrison with one runner from Thorn."}
+{"place_id":"outpost-m11-m102","basis":"planned","reasoning":"A Mine-Burner family of five above, and ten descendants of an Imperial mine's last shift below."}
+{"place_id":"outpost-m11-m63","basis":"as-built","reasoning":"Highwater's three people are Veesa-Teeleel Argonians, of the reed-wardens. The owner ruled the places drafted before this plan fine as they stand."}
+{"place_id":"outpost-m13-m65","basis":"planned","reasoning":"The cutters are Argonians working off debts; the gang-master is a Dunmer."}
+{"place_id":"outpost-m6-m66","basis":"as-built","reasoning":"Teel-Fen's three people are Veesa-Teeleel Argonians, of the reed-wardens. The owner ruled the places drafted before this plan fine as they stand."}
+{"place_id":"rainbreaker-keep","basis":"planned","reasoning":"pirates of the Brethren from every port of the coast"}
+{"place_id":"slough-point","basis":"planned","reasoning":"Descendants of an Imperial building gang and the Lukiul who fed them, with one Khajiit trader."}
 {"place_id":"thorn","basis":"as-built","reasoning":"The record says that about three in four are Argonian with a large Dunmer minority and a few Imperial-descended traders. The kit gave the Dunmer the shrine court, the blue arcade, the trading houses and several shops, so they are cast there; the fields, the gangs and most of the homes are Argonian."}
 {"place_id":"tribal-camp-m2-m68","basis":"as-built","reasoning":"Karsh-Naal Camp is a tribe's own camp. All four of its people are Argonian. The owner ruled that the places drafted before this plan are fine as they are."}
 {"place_id":"tsonac","basis":"as-built","reasoning":"The Stone-Sleepers' own city, far from any road but Thorn's track: nearly everyone is Argonian. Two Dunmer buyers from Thorn lodge by the quay, as the record says."}

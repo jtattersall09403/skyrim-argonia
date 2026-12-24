@@ -2199,7 +2199,7 @@
    "role": "copyist and scholar of old inscriptions",
    "race": "Imperial, a man",
    "wealth": "comfortable",
-   "about": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its hall.",
+   "about": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its tomb door.",
    "sleeps": [
     "Home31"
    ],
@@ -2559,7 +2559,7 @@
    "role": "channel pilot and the Soulrest coaster's pilot",
    "race": "Argonian, a man",
    "wealth": "poor",
-   "about": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold. He buys fish and rope from the Naka-Desh of Teth-Kasa Station for the coasters he pilots.",
+   "about": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold. He buys fish and rope from the Naka-Desh of Teth-Kasa for the coasters he pilots.",
    "sleeps": [
     "Lodge4"
    ],
@@ -2599,7 +2599,7 @@
    "role": "quay eel dealer",
    "race": "Argonian, a man",
    "wealth": "poor",
-   "about": "He buys the Olvani fishers' eel and salt-fish and sells it at the fish court, and pays the council's landing toll with bad grace.",
+   "about": "He buys the Olvani fishers' eel and salt-fish and sells it at the fish court.",
    "sleeps": [
     "Home38"
    ],
@@ -2639,7 +2639,7 @@
    "role": "keeper of Blackwood Way Provisions",
    "race": "Imperial, a man",
    "wealth": "comfortable",
-   "about": "His family has kept the store for four generations, the last two for the Topal Bay Company, and still orders its lockpicks from the same Leyawiin smith. His brother, a trader who would not pay the Xeech-Leel's toll, is held at Slough Point, and Titus sends him food by the carters.",
+   "about": "His family has kept the store for four generations, the last two for the Topal Bay Company, and still orders its lockpicks from the same Leyawiin smith. His brother, a trader, has been locked up in a pier of the bridge at Slough Point since a fight at the inn there, and Titus sends him food by the carters.",
    "sleeps": [
     "Shopfloor"
    ],
@@ -3136,7 +3136,7 @@
    "gives": [
     {
      "kind": "way-on",
-     "what": "a dead courier's last letter tells where his strongbox stands, at the Half-Tower"
+     "what": "a dead courier's last letter tells where his strongbox stands, at the House of Doors"
     }
    ],
    "beds": 1
@@ -3247,7 +3247,7 @@
    "gives": [
     {
      "kind": "way-on",
-     "what": "his plan of Dorianth marks the family's strongroom, where the chest is"
+     "what": "his plan of Dorianth marks the ship's hold, where the chieftain's sea-chest is"
     }
    ],
    "beds": 1

@@ -411,7 +411,7 @@ yard.
   (Pickpocket); a player caught at either is a thief to the garrison, which means a fine or a fight. A player with
   no stealth talks Theyne round (Speech 40) or pays him 150 gold, and he hands over the key. In the store, the player
   finds jars of Hist sap stacked by the stair, tagged as Jal-Veesa's, though the fort has no Hist and its
-  people go to Noota Nara's tree. The journal marks it as strange. The Imperial strongbox in the store is the
+  people go to Noota-Nara's tree. The journal marks it as strange. The Imperial strongbox in the store is the
   player's to rob.
 - *The gaoler.* At the foot of the stair, in the guardroom, a gaoler of the Toh-Reel-Ka, Tsleel-Vaku, stands before
   the inner door and speaks first. The cellar is closed to the player, Toh-Wo or not. A player with Speech 50, or
@@ -702,11 +702,11 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 9 | the rootworm to Gideon; Eurydike is about 460 m on foot from Gideon |
 | 10 | boats to Archon and Seafalls; Vicrium is about 520 m by road from Seafalls |
 | 11 | boats to Archon and Arorha, then the boat to Skeith Isle's south-west beach; the Grey Tooth is about 300 m and the Stormwidow about 180 m on foot from the landing |
-| 12 | boats to Archon, Inoja and Noota Nara; Fort Chalkmoth is about 170 m on foot from Noota Nara |
+| 12 | boats to Archon, Inoja and Noota-Nara; Fort Chalkmoth is about 170 m on foot from Noota-Nara |
 | 13 | boats to Lilmoth and Bell Station; the long dive to Teku-Sul, about 890 m from the station (the database's approach is the shorter 770 m dive from Lilmoth's quay), is the plot's own hard journey; boats back to Helstrom for the rank |
 | 14 | boats to Blackrose; the prison is about 280 m on foot |
 | 15 | boats to Kharaxos; Kyrenos is about 950 m on foot by way of Oeneas (510 m over the water to Oeneas, then the track 440 m west); then back to Helstrom and out of its gate on foot into the heart of Murkwood to Orestheia, about 1.2 km south-east of Helstrom in a straight line, past Ixu-Maan to the river junction at Gaxu-Reet and along its broken causeway: the one long walk through lethal country that the plot means |
-| 16 | boats to Noota Nara; Vorannuhl is about 450 m on foot |
+| 16 | boats to Noota-Nara; Vorannuhl is about 450 m on foot |
 | 17 to 19 | to Helstrom with the three stones, then boats to Bell Station and the long dive again |
 
 No stop is added. Every quest's place lies within a short walk or swim of a stop, and every stop needed is joined

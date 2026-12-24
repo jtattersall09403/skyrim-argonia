@@ -32,6 +32,9 @@ from tools.newworld import frame as f
 from tools.newworld import outlines
 
 DESIGNS = f.ROOT / "sources" / "styles" / "place_designs.jsonl"
+# What a design is checked by, a row a place in a file of its own beside the designs: the trick no other place shares,
+# what the quests and stories need of it, and the building blocks it waits for. `rows` gives them joined.
+CHECKS, CHECKED = "place_checks.jsonl", ("trick", "quest_needs", "story_needs", "blocks_owed")
 KITS = f.ROOT / "places" / "kits.jsonl"
 KIT_REPO = Path.home() / "codex-city-kit-builder"
 PLACES = f.ROOT / "story" / "data" / "db" / "place.jsonl"
@@ -74,10 +77,25 @@ NEAR = 8              # each place's nearest neighbours that count as seen on on
 
 def rows(path: Path = DESIGNS) -> list[dict]:
     out = [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()] if path.exists() else []
+    more = path.with_name(CHECKS)
+    out = joined(out, more.read_text(encoding="utf-8") if more.exists() else "")
     for d in out:
         if authored(d):                                        # its setting is said thing by thing
             d.setdefault("environment", " ".join(d.get(k, "") for k in ("water", "plants", "ground")).strip())
     return out
+
+
+def joined(designs: list[dict], checks: str) -> list[dict]:
+    own = {c["place_id"]: c for c in (json.loads(ln) for ln in checks.splitlines() if ln.strip())}
+    return [d | own.get(d.get("place_id"), {}) for d in designs]
+
+
+def write(designs: list[dict], path: Path = DESIGNS) -> None:
+    """The designs and what they are checked by, each into its file."""
+    def text(rs):
+        return "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rs)
+    path.write_text(text({k: v for k, v in d.items() if k not in CHECKED} for d in designs), encoding="utf-8")
+    path.with_name(CHECKS).write_text(text(r for d in designs if len(r := {k: d[k] for k in ("place_id", *CHECKED) if d.get(k)}) > 1), encoding="utf-8")
 
 
 def authored(d: dict) -> bool:
@@ -95,7 +113,7 @@ def look(d: dict) -> str:
 
 
 def _kits(d: dict) -> list[str]:
-    return [k.strip() for k in d.get("kit", "").split(",") if k.strip()]
+    return [k.strip() for k in re.split(r",(?![^(]*\))", d.get("kit", "")) if k.strip()]      # a comma in brackets is no break
 
 
 def kit_names(path: Path = KITS) -> dict[str, str]:

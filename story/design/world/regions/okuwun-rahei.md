@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (14%), boulder (12%), lily (1
 
 Oxhu-Teeleel clay-mound people (the bulk), Agaceph raft-folk at Icalca, Xibcan and Yina, the mixed crews of the free port at Alten Corimont, Spray-Folk at Seafalls, Sarpa camps, a Root-Folk outpost. <!-- region_note:okuwun-rahei/people -->
 
-The places here belong to The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (8 places, about 111 people), The Spray-Folk of Seafalls (5 places, about 20 people), The Agaceph (3 places, about 20 people) and The Root-Folk of Helstrom (1 place, about 4 people); 5 places carry no culture in the data. <!-- place:region=okuwun-rahei -->
+The places here belong to The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (8 places, about 119 people), The Spray-Folk of Seafalls (5 places, about 28 people), The Agaceph (3 places, about 26 people) and The Root-Folk of Helstrom (1 place, about 5 people); 5 places carry no culture in the data. <!-- place:region=okuwun-rahei -->
 
 ## Its history, faith, trade and the present
 
@@ -28,7 +28,7 @@ It was tribal country long before the Empire. The East Empire Company's crews wo
 
 The Aroxhu Hist at the centre; the Spray-Folk's sea-memory; the Agaceph's detachment; Velothi ancestor tablets in the ruins; Sarpa wind-omens. <!-- region_note:okuwun-rahei/faith -->
 
-Clay, pottery, dye and ochre; fish and rice; books and illusion-work from the Agaceph; piloting and portage at Seafalls. Clay is the chief cargo of the river trade to Archon and Thorn. <!-- region_note:okuwun-rahei/economy -->
+Clay, pottery, dye and ochre; fish and rice; books and illusion-work from the Agaceph; piloting and pearls at Seafalls. Clay is the chief cargo of the river trade to Archon and Thorn. <!-- region_note:okuwun-rahei/economy -->
 
 The confederacy at Aroxhu is the largest tribal polity of the east; the free port of Alten Corimont and the Spray-Folk at Seafalls are its neighbours; Skeith's outlaws harass the coast. <!-- region_note:okuwun-rahei/present -->
 
@@ -52,7 +52,7 @@ It promises the player: Rootworm stop: the root pool of sap under the great Hist
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. The town is safe. Spear-bearers chosen by the elders watch over it quietly. The road to Inoja is mostly safe, but Sarpa and Paatru bands raid the outlying mounds. <!-- place_note:aroxhu/dangers --> <!-- place_law:aroxhu; place_danger:aroxhu -->
 
-It is a rootworm spoke, kept by root-tenders (a rootworm called to the root pool), with passage to Helstrom (2.3 km, 25 gold, 1 hour). Roads run from it to Hirecan (track, 760 m north), Icalca (track, 1.3 km west), Noota Nara (track, 1.4 km north-east), Tazhul (track, 1.7 km east), Hokal-Ush (track, 1.8 km west) and Joxhi (track, 2.0 km east). <!-- travel_stop:aroxhu/rootworm; travel_route:aroxhu/helstrom/rootworm; road_node:place=aroxhu -->
+It is a rootworm spoke, kept by root-tenders (a rootworm called to the root pool), with passage to Helstrom (2.3 km, 25 gold, 1 hour). Roads run from it to Hirecan (track, 760 m north), Icalca (track, 1.3 km west), Noota-Nara (track, 1.4 km north-east), Tazhul (track, 1.7 km east), The Smiling Stones (track, 1.8 km west) and Joxhi (track, 2.0 km east). <!-- travel_stop:aroxhu/rootworm; travel_route:aroxhu/helstrom/rootworm; road_node:place=aroxhu -->
 
 
 ### Alten Corimont (also called Corimont and Yulca)
@@ -72,6 +72,23 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Truowa (400 m, 15 gold, 1 hour). No road reaches it. <!-- travel_stop:yulca/boat; travel_route:truowa/yulca/boat; road_node:place=yulca -->
 
 
+### Seafalls
+
+A village, about 120 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by the pilot-elder of Seafalls; 14 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:seafalls -->
+
+Behind the loudest waterfall on the coast is a cave with no sound in it at all, and the few things that matter are said aloud there. Houses of wreck and shell pinned up both sides of a high white fall. <!-- place_note:seafalls/overview --> The pilot-elder is old and has named a girl to follow her. Tonight the girl must bring up the reading from the chart cave and say it aloud behind the fall. She cannot swim. She has told a stranger so in quick small signs and has asked him what to do. Strangers shout, and are forgiven. What is said aloud behind the fall is binding, so weddings, quarrels and the choice of a leader are settled there. All other talk is by hand. <!-- place_note:seafalls/present --> Divers, pilots and their families, a store-keeper who married in and still shouts, the pilot-elder and the girl she has chosen. <!-- place_note:seafalls/people --> They came along the coast after they had lost their Hist, and stopped where they could not hear them weep. The first pilots learnt the reefs by diving on the wrecks of boats that had not. <!-- place_note:seafalls/history -->
+
+Two tall ragged stacks of houses with a gap between them from top to bottom, white water in the gap, and thin walks laid across it. Houses climb the cliff on each side, a ship's quarter or half a clam to each, with wet stairs between them. Four plank walks cross the gap in front of the fall, so that every errand goes through the spray. The landing and the store are at the foot. A tree hung with chimes stands in a glade at the top, far enough back for them to be heard. Behind the loudest waterfall on the coast is a cave with no sound in it at all, and the few things that matter are said aloud there. <!-- place_note:seafalls/look --> Pearls, salvage, pilotage and fish. Salt from the pans, nets from the shingle and hides from Grassback are bought here and go out by boat. The burnt shell of the barge-store stands on the shore, where goods for the north used to wait. <!-- place_note:seafalls/economy --> No Hist stands at Seafalls. Prayers go to the sea on a chime in the glade above. The dead are danced out to it, and an ear-shell is hung for each behind the water. <!-- place_note:seafalls/faith -->
+
+Built custom from the kits Wreck timber and Argonian stilt and reed with its Cliff set, to an outline of its own. <!-- place_note:seafalls/source -->
+
+It promises the player: Unique item: the Hush, a collar that makes its wearer's spells silent, given by the pilot-elder after the player brings the reading up from the chart cave and speaks for the girl or against her; Boat stop: the pilots' boat to Archon (15 gold) and Thorn (35 gold); Spell vendor: the pilot-elder, who sells potions of Waterbreathing, scrolls of Swift Swim and a tome of Waterbreathing; General goods trader: the store at the landing, with nets, salt, rope, hide armour, bows, iron arrows and salvage; Innkeeper or food seller: the lodging-house keeper, who sells fish stew, clams, kelp beer and salvaged spirits; Rented room: a cabin in half a ship's stern, high beside the water; Rare harvestable: pearl oysters on the bed of the pool below the fall (x4); Fish and clams: fishing off the landing; Cooking pot: a cooking pot on the hearth of the lodging house; Dangerous wildlife: slaughterfish over the pearl beds (x3), 130 m east at over the pearl beds; Lesser treasure: a locked sea-chest in the salvage racks of the store. <!-- place_give:seafalls/0; place_give:seafalls/1; place_give:seafalls/2; place_give:seafalls/3; place_give:seafalls/4; place_give:seafalls/5; place_give:seafalls/6; place_give:seafalls/7; place_give:seafalls/8; place_give:seafalls/9; place_give:seafalls/10 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Slaughterfish in the pool and wet stairs without rails. <!-- place_note:seafalls/dangers --> <!-- place_law:seafalls; place_danger:seafalls -->
+
+It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (690 m, 15 gold, 1 hour) and Thorn (3.2 km, 35 gold, 2 hours). Roads run from it to The House on the Line (track, 280 m north-west). <!-- travel_stop:seafalls/boat; travel_route:archon/seafalls/boat; travel_route:seafalls/thorn/boat; road_node:place=seafalls -->
+
+
 ### Inoja
 
 A town, about 220 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Inoja elders, under the Aroxhu council; 13 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:inoja -->
@@ -86,160 +103,194 @@ It promises the player: Boat stop: the river barge at the market ground; General
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. Safe in the town. Pickpockets, and a few Naga road-robbers working alone on the river road. <!-- place_note:inoja/dangers --> <!-- place_law:inoja; place_danger:inoja -->
 
-It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Archon (2.3 km, 30 gold, 2 hours), Arorha (1.9 km, 25 gold, 2 hours) and Noota Nara (860 m, 15 gold, 1 hour). Roads run from it to Arorha (track, 740 m east), Joxhi (track, 900 m north-west), Yuvexa (track, 940 m north), The Weapon Mat (track, 1.0 km north-east), Yina (track, 1.0 km south-east) and Gaweja (track, 1.1 km south-west). <!-- travel_stop:inoja/boat; travel_route:archon/inoja/boat; travel_route:arorha/inoja/boat; travel_route:inoja/noota-nara/boat; road_node:place=inoja -->
-
-
-### Seafalls
-
-A village, about 120 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by The Spray-Folk of Seafalls and their pilot-elder; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:seafalls -->
-
-A coastal village at the falls where a river reaches the Padomaic, the reason cargo changes boats here. It lies north-north-east of Archon and is a falls-and-portage settlement. <!-- place_note:seafalls/overview --> A small, self-contained village. Its pilots take ships into Archon and off the Thorn road. The Archwardens charge the village nothing because no other crew will do the job. <!-- place_note:seafalls/present --> About fourteen Argonians of the Spray-Folk live here. They are pilots, portage-men and net-menders. The pilot-elder, an old woman who has taken a hundred ships through the surf, speaks for the village. <!-- place_note:seafalls/people --> The Spray-Folk came here from the Archon shore, beyond any Hist tree. Under the East Empire Company they ran the portage for Company boats. Since the secession the portage is theirs alone. <!-- place_note:seafalls/history -->
-
-Seafalls is a cliff with a waterfall down the middle of it and houses hung on both sides in the spray, one above another like nests on a bird rock. Stilt houses and nest-platforms are pinned to ledges on the cliff and to the shoals below, with rope-bridges crossing in front of the fall. The portage road goes up behind the water. At the top is a glade where every branch has a chime on it and one tree stands in the middle. It is no Hist, and the Spray-Folk go there with a question for the sea and tie a knotted cord to a branch. <!-- place_note:seafalls/look --> The portage, which charges cargo-carriers by weight; piloting; pearl-shell and sea-salt; and driftwood and wreck-salvage. Seafalls is the transfer point on the north-east link between Thorn, Branchmont and Archon. <!-- place_note:seafalls/economy --> They believe that the Hist let fall both the sea and certain memories, and that those memories now rest in the sea. They leave painted shells and knotted cords at the falls. Death-dancers dance at their burials, and they nest on the shoals. For a hatching or a naming, they make a long journey inland. <!-- place_note:seafalls/faith -->
-
-Built custom from the kit Argonian stilt and reed with its Cliff set, to an outline of its own. <!-- place_note:seafalls/source -->
-
-It promises the player: Boat stop: a pilot's boat at the landing; General goods trader: the portage store: wreck-salvage (iron tools, ingots, odd weapons and armour off the wrecks), pearl-shell and sea-salt for the alchemist, rope; Innkeeper or food seller: grilled fish and shellfish at the falls; Rented room: a room on the cliff platforms; Fish and clams: sea-pool fish and clams; Rare harvestable: pearls from the shoals (x2); Cooking pot: the portage-men's pot at the falls; Dangerous wildlife: slaughterfish in the sea-pool (x3); Lesser treasure: a wreck-salvage store on the shoals; Spell vendor: the potion seller: Waterbreathing and Swift Swim scrolls. <!-- place_give:seafalls/0; place_give:seafalls/1; place_give:seafalls/2; place_give:seafalls/3; place_give:seafalls/4; place_give:seafalls/5; place_give:seafalls/6; place_give:seafalls/7; place_give:seafalls/8; place_give:seafalls/9 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Falls from the wet rocks and rope-bridges, slaughterfish in the sea-pool and Skeith pirates who raid the landing. <!-- place_note:seafalls/dangers --> <!-- place_law:seafalls; place_danger:seafalls -->
-
-It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (690 m, 15 gold, 1 hour) and Thorn (3.2 km, 35 gold, 2 hours). Roads run from it to The Net House (track, 280 m north-west). <!-- travel_stop:seafalls/boat; travel_route:archon/seafalls/boat; travel_route:seafalls/thorn/boat; road_node:place=seafalls -->
-
-
-### Gaweja
-
-A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Gaweja elders, under the Aroxhu council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:gaweja -->
-
-A village on the lake edge on the western side of the mound country, where the Oxhu-Teeleel meet the Agaceph. <!-- place_note:gaweja/overview --> A quiet village. Its elders are on good terms with the free port at Alten Corimont, which is rare. Agaceph rafters trade at its landing. <!-- place_note:gaweja/present --> About eight Argonians of the Oxhu-Teeleel, fishers and rice-growers, with a few Agaceph visitors on the landing. <!-- place_note:gaweja/people --> The clay-mound people's furthest settlement toward Alten Corimont. It began as a fishing post and became the place where Oxhu and Agaceph rafters trade. <!-- place_note:gaweja/history -->
-
-Gaweja is a green staircase into a lake, each step a rice bed with a red wall, and thatched huts standing on the steps up to their floors in water-lilies. The village has cut its one long mound into flooded terraces. The clay houses are at the top, with the elders' mound among them, and thatched huts on plank platforms stand on the lower steps. In the mud of the lowest terrace a line of older footings can be seen under the shallow water. <!-- place_note:gaweja/look --> Dried fish, eel-paste and rice go to Alten Corimont and Aroxhu. From the Agaceph the villagers buy reed rafts and small illusion charms. <!-- place_note:gaweja/economy --> The people of Gaweja send their eggs to the Hist at Aroxhu. On the point stands a fishers' post of woven reeds, with a knotted cord for every boat lost. <!-- place_note:gaweja/faith -->
-
-Built custom from the kit Red-clay mound, to an outline of its own. <!-- place_note:gaweja/source -->
-
-It promises the player: Innkeeper or food seller: eel-paste, rice and dried fish; Fish and clams: lake fish and clams along the landing; Common harvestables: water-lilies and rice on the terraces (x5); Free bed: a bed in the elders' mound; Dangerous wildlife: lake crocodiles and slaughterfish (x3); Lesser treasure: a fisher's lockbox on the point. <!-- place_give:gaweja/0; place_give:gaweja/1; place_give:gaweja/2; place_give:gaweja/3; place_give:gaweja/4; place_give:gaweja/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Lake crocodiles, slaughterfish in the shallows and crews out of Alten Corimont who come ashore drunk. <!-- place_note:gaweja/dangers --> <!-- place_law:gaweja; place_danger:gaweja -->
-
-The nearest stop is the boat stop at Alten Corimont, 520 m away across the marsh on foot. Roads run from it to Badal (track, 590 m south), Xibcan (track, 1.1 km south-east), Redclay Watch (track, 1.1 km east), Inoja (track, 1.1 km north-east), Tazhul (track, 1.8 km north) and Noota Nara (track, 2.0 km north). <!-- travel_approach:gaweja; road_node:place=gaweja -->
-
-
-### Joxhi
-
-A village, about 120 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Joxhi elders, under the Aroxhu council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:joxhi -->
-
-A village beside a river bend in the northern mounds, known for its red clay pits. <!-- place_note:joxhi/overview --> A working village, wary of the Sarpa camp to the west and of Thorn's buyers who offer too much. <!-- place_note:joxhi/present --> About ten Argonians of the Oxhu-Teeleel, mostly diggers and carriers. The elder is a former potter who still thumps every cartload to hear if it is sound. <!-- place_note:joxhi/people --> A hatchling of the first Inoja families found the red seam. Diggers have worked it for generations, and their spoil has built up the ground along the river beside the village. <!-- place_note:joxhi/history -->
-
-Joxhi is a red hole with a village going down into it: from the road only a kiln shows, and from the edge there are houses three deep below. The diggers live in the pit that they dig. Round doors open off its ledges, bridges of plank cross it, and a few stilted houses stand on the spoil along the river. The buried hall's door was found on the second ledge. Every digger knows of it and none will go through it, and the elder is looking for an outsider who will. <!-- place_note:joxhi/look --> Red clay is dug in blocks, fired in the village kiln and floated down the river to Inoja and Aroxhu. Joxhi clay fires a deep brick red and sells for double. <!-- place_note:joxhi/economy --> The villagers send their eggs to the Hist at Aroxhu. Diggers press a clay figure into the pit wall for each person who died in a fall. The grave-singer speaks their names at the kiln fire. <!-- place_note:joxhi/faith -->
-
-Built custom from the kit Red-clay mound, to an outline of its own. <!-- place_note:joxhi/source -->
-
-It promises the player: General goods trader: the diggers' stall: picks and shovels, iron tools, clay potion jars and the village's red clay, which fires a deep brick red; Oven: a clay bread oven beside the village kiln; Common harvestables: river reeds and marsh herbs along the bend (x4); Free bed: the guest mound, shared with the diggers; Dangerous wildlife: crocodiles at the river mouth (x2); Lesser treasure: behind the buried hall's door on the second ledge, with a digger's cache of old jade and a clay mask with gold teeth. <!-- place_give:joxhi/0; place_give:joxhi/1; place_give:joxhi/2; place_give:joxhi/3; place_give:joxhi/4; place_give:joxhi/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Steep pit walls to fall from, crocodiles at the river mouth and Sarpa raiders from the west who come for tools. <!-- place_note:joxhi/dangers --> <!-- place_law:joxhi; place_danger:joxhi -->
-
-The nearest stop is the boat stop at Inoja, 400 m away over water. Roads run from it to Tazhul (track, 660 m south-west), Yuvexa (track, 740 m north), Inoja (track, 900 m south-east), Chalkmoth Pit (track, 1.0 km north-west), Noota Nara (track, 1.2 km north-west) and Fort Chalkmoth (track, 1.2 km north-west). <!-- travel_approach:joxhi; road_node:place=joxhi -->
-
-
-### Khiar
-
-A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Khiar elders, under the Aroxhu council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:khiar -->
-
-A cape village south of Seafalls, the confederacy's southern coastal outlier. <!-- place_note:khiar/overview --> A steady fishing village. Its boats lie moored at the breakwater and its fish sell at Seafalls. Its people dislike the Skeith smugglers' habit of landing at the cape. <!-- place_note:khiar/present --> About eight Argonians of the Oxhu-Teeleel: fishers, net-makers and an old boat-wright. <!-- place_note:khiar/people --> Founded as a fishing station to feed the mound country, then grew into a village. The Mazurath ruin on the next headland is older than the village and has stood empty since the Flu. <!-- place_note:khiar/history -->
-
-Khiar is behind a wall of red clay as high as a house that curls over at the top, like a wave stopped just before it breaks. The breakwater is a quarter-circle, and the reed houses stand on stilts in the lee of it with nets on every pole. A walk runs along the inside of the curl. A smugglers' bundle is in the hollow at the wave's far end, where the sea has begun to eat it. <!-- place_note:khiar/look --> Dried and salted fish, shellfish and boat-timber, traded for clay goods and for Seafalls pearls. <!-- place_note:khiar/economy --> The people of Khiar take their eggs inland to the Hist at Aroxhu. Fishers leave a clay fish on the cape stones for a good catch. <!-- place_note:khiar/faith -->
-
-Built custom from the kits Red-clay mound and Argonian stilt and reed, to an outline of its own. <!-- place_note:khiar/source -->
-
-It promises the player: General goods trader: the boat-wright's store: fishing spears and gaffs, hide armour for the boats, salted fish and shellfish, and Seafalls pearls traded for clay; Fish and clams: cape fish and shellfish; Common harvestables: kelp and shore shellfish (x4); Free bed: a mat in the boat-wright's loft; Dangerous wildlife: crocodiles at the inlet (x2); Lesser treasure: a smugglers' bundle behind the breakwater. <!-- place_give:khiar/0; place_give:khiar/1; place_give:khiar/2; place_give:khiar/3; place_give:khiar/4; place_give:khiar/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles at the inlet, smugglers camped on the cape and the ghosts of Mazurath on the headland. <!-- place_note:khiar/dangers --> <!-- place_law:khiar; place_danger:khiar -->
-
-The nearest stop is the boat stop at Seafalls, 570 m away over water. Roads run from it to Mazurath (track, 470 m east) and Grassback (track, 660 m north-east). <!-- travel_approach:khiar; road_node:place=khiar -->
-
-
-### Renhu
-
-A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Renhu elders, under the Aroxhu council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:renhu -->
-
-A village between the inlet and the road to Seafalls, with a view of Skeith Isle on clear days. <!-- place_note:renhu/overview --> A tidy village with a small guesthouse and good fish. The elders watch for Skeith smugglers who sometimes buy their boats. <!-- place_note:renhu/present --> About twelve Argonians of the Oxhu-Teeleel, farmers and netters. A few Seafalls pilots lodge here. <!-- place_note:renhu/people --> People of Inoja settled it as a late daughter-village when the mounds filled. Seafalls-bound carts stop there because it lies on the road. <!-- place_note:renhu/history -->
-
-Renhu is three round red islands in a brown inlet, each with a skirt of nets round it and thatch on its head. The three mounds stand apart in the water with a line of stepping stones from each to the next. Reed-thatched houses stand on short stilts on their tops, and the biggest has the guesthouse. The bluff's signal light was the smugglers', and the cache is under it. <!-- place_note:renhu/look --> Estuary fish, eels and rice. The people who run the guesthouse earn from travellers on the Seafalls road. <!-- place_note:renhu/economy --> Renhu's families send their eggs inland to the Hist at Aroxhu. Grave-stakes of drowned netters stand along the mound edge. The elder's family carved them, and they also carve a clay fish for each good catch. <!-- place_note:renhu/faith -->
-
-Built custom from the kit Red-clay mound, to an outline of its own. <!-- place_note:renhu/source -->
-
-It promises the player: Innkeeper or food seller: grilled fish, eel and rice at the guesthouse; Rented room: a room in the guesthouse, on the biggest of the three; Fish and clams: estuary fish, eels and clams; Common harvestables: shore reeds and inlet shellfish (x4); Dangerous wildlife: coastal crocodiles and mudcrabs (x3); Lesser treasure: a smugglers' cache on the bluff under the signal light. <!-- place_give:renhu/0; place_give:renhu/1; place_give:renhu/2; place_give:renhu/3; place_give:renhu/4; place_give:renhu/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Coastal crocodiles, mudcrabs on the inlet shore and smugglers camped on the inlet in the dark. <!-- place_note:renhu/dangers --> <!-- place_law:renhu; place_danger:renhu -->
-
-The nearest stop is the boat stop at Seafalls, 510 m away over water. Roads run from it to Redclay Watch (track, 200 m south-west). <!-- travel_approach:renhu; road_node:place=renhu -->
+It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Archon (2.3 km, 30 gold, 2 hours), Arorha (1.9 km, 25 gold, 2 hours) and Noota-Nara (860 m, 15 gold, 1 hour). Roads run from it to Arorha (track, 740 m east), Joxhi (track, 900 m north-west), Yuvexa (track, 940 m north), The Weapon Mat (track, 1.0 km north-east), Yina (track, 1.0 km south-east) and Gaweja (track, 1.1 km south-west). <!-- travel_stop:inoja/boat; travel_route:archon/inoja/boat; travel_route:arorha/inoja/boat; travel_route:inoja/noota-nara/boat; road_node:place=inoja -->
 
 
 ### Vicrium
 
-A mine, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by Seafalls families and Aroxhu clay-miners, jointly; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:vicrium -->
+A mine, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by the gallery-boss Ah-Zish, for the diggers; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:vicrium -->
 
-A mine on the road between Renhu and Seafalls whose Imperial-sounding name marks an old East Empire Company working. <!-- place_note:vicrium/overview --> The upper galleries are worked. The lower ones are plugged with clay behind a locked timber door after a roof fall killed two men. <!-- place_note:vicrium/present --> About six miners, Oxhu clay-diggers and Seafalls families. A gallery-boss leads them and has the key. <!-- place_note:vicrium/people --> The Company worked this ochre and alum mine in the last years of the Third Era and left at the secession. Aroxhu's clay-diggers and Seafalls families reopened the upper galleries in the generations after. <!-- place_note:vicrium/history -->
+Each gang of miners is dyed for life by its own stripe of the hill, and there is no blue gang, because the blue grows on whatever it touches. A hill in coloured stripes with a slice cut out like cake. <!-- place_note:vicrium/overview --> The roof came down in the lower galleries and killed two men, and the timber door to them has been locked since. At night there are footsteps and voices behind it. They are smugglers, who have found the old wet adit and moved in. The miners do not know that. They think that the knights have got loose, and the gallery-boss has hung the key on his own belt. A stranger is asked what colour he is. The polite answer is to hold out clean hands and say that he has not begun yet. <!-- place_note:vicrium/present --> Four gangs, rust, yellow, white and violet, with their families. They are Oxhu clay-diggers and people of Seafalls. The gallery-boss, Ah-Zish, is rust to the elbow. <!-- place_note:vicrium/people --> Kothringi knights opened the hill for the blue. Their mark, a pick crossed with a tower, is on the oldest props. The crystal took the ones who stayed too long. An Imperial company worked the hill again late in the Third Era and went home when the Empire did. <!-- place_note:vicrium/history -->
 
-Vicrium is a hill cut open in four broad terraces, rust, yellow, white and rust again, with a tall headframe on the highest of them. Each colour of ochre has its own bench with a two- or three-pace rise. The miners' cabins stand along the yellow one and ore carts run on the white. On the creek bank below, the Old Lower Adit's timber frame stands half in still water, its door long rotted away. In the upper galleries a locked timber door leads to the lower ones. <!-- place_note:vicrium/look --> Ochre for dye and alum for fixing it. Both go to Aroxhu's dyers, and any surplus is sold to Archon. <!-- place_note:vicrium/economy --> The miners leave a pot of ochre at the mouth. Their dead are carried to Aroxhu and staked there. <!-- place_note:vicrium/faith -->
+A tall rounded hill with one clean wedge cut out of it to the ground, and a gaunt timber headframe on the higher side. The road ends in the cut, with coloured walls on both sides and galleries let into each stripe. The headframe on the hilltop stands over an old shaft and is joined to the works by a plank stair. The upper galleries go in through the rust. Below the frame, on the creek bank, an old lower adit lies half under water and is not used. Each gang of miners is dyed for life by its own stripe of the hill, and there is no blue gang, because the blue grows on whatever it touches. <!-- place_note:vicrium/look --> Ochre, alum and iron go out by the creek road. Aroxhu's reds are Vicrium's. <!-- place_note:vicrium/economy --> The dead are carried to Aroxhu, where the grave-singers can tell which gallery by looking. <!-- place_note:vicrium/faith -->
 
-Built custom from the kits Imperial Workings and Red-clay mound, to an outline of its own. <!-- place_note:vicrium/source -->
+Built custom from the kits Imperial Workings and Kothringi Deep, to an outline of its own. <!-- place_note:vicrium/source -->
 
-It promises the player: Ore or mineral vein: iron ore seams in the upper galleries (x4); Ore or mineral vein: ochre (clay-type) seams in the adit (x3); Smelter: the Company-era smelter by the headframe; Dangerous wildlife: crocodiles in the flooded drift (x3); Hostile occupants: smuggler guards in the lower galleries (x4); Boss fight: the smuggler captain who has taken over the lower galleries; Boss chest: the smuggler captain's chest in the lower galleries; Lesser treasure: the knights' old strongbox in the lower galleries and an ore-cart cache. <!-- place_give:vicrium/0; place_give:vicrium/1; place_give:vicrium/2; place_give:vicrium/3; place_give:vicrium/4; place_give:vicrium/5; place_give:vicrium/6; place_give:vicrium/7 -->
+It promises the player: Unique item: the Tower Pick, a Kothringi war-pick that ignores much of a foe's armour, cut out of the crystal in the blue gallery; Ore or mineral vein: iron veins in the rust gallery of the Vicrium mine (x4); Ore or mineral vein: ochre in the yellow gallery of the Vicrium mine (x4); Smelter: a smelter in the cut, beside the miners' rooms; Hostile occupants: smugglers in the lower galleries (x4), inside; Boss fight: the smugglers' captain in the violet hall, inside; Boss chest: the captain's chest in the violet hall, with steel and orcish arms and gold; Dangerous wildlife: crocodiles in the old lower adit, asleep by day (x3), inside; Lesser treasure: the Knights' Strongbox past the captain's hall, with silver pieces, garnets and an old parchment map of the marsh as the Kothringi knew it. <!-- place_give:vicrium/0; place_give:vicrium/1; place_give:vicrium/2; place_give:vicrium/3; place_give:vicrium/4; place_give:vicrium/5; place_give:vicrium/6; place_give:vicrium/7; place_give:vicrium/8 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Rock-fall traps in the old galleries, a crocodile nest in the flooded drift and smugglers who use the sealed lower galleries as a store. <!-- place_note:vicrium/dangers --> <!-- place_law:vicrium; place_danger:vicrium -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles in the wet adit, four guards and a captain below them, and the blue, which should not be leant on. <!-- place_note:vicrium/dangers --> <!-- place_law:vicrium; place_danger:vicrium -->
 
-The nearest stop is the boat stop at Seafalls, 520 m away by road. Roads run from it to The White Pans (track, 90 m south-west) and Redclay Watch (track, 140 m north-west). <!-- travel_approach:vicrium; road_node:place=vicrium -->
+The nearest stop is the boat stop at Seafalls, 520 m away by road. Roads run from it to The Weather Pans (track, 90 m south-west) and Redclay Watch (track, 140 m north-west). <!-- travel_approach:vicrium; road_node:place=vicrium -->
+
+
+### Renhu
+
+A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the elders of Renhu, under the Aroxhu council; 12 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:renhu -->
+
+One supper table runs across all three islands of the village and down into the sea, and each evening two dreugh come up and sit at the wet end. Three clay islets joined by one long table. <!-- place_note:renhu/overview --> The dreugh have brought something in return for the first time. It is a shell plate with a pattern scratched on it, and it has been going up and down the table for three days. The cook thinks that it is an invitation. It is certainly not food. A new guest sits between the people and the dreugh and passes the dishes on. He should not stare, and should not offer the crab. <!-- place_note:renhu/present --> Ten or twelve sit down on a full night. They are an elder, the cook and her husband, two netting families with their children, and a pair of Seafalls pilots who lodge here. <!-- place_note:renhu/people --> People of Inoja settled the inlet when their own hill was full. The coast road came later and made the first island a guesthouse. <!-- place_note:renhu/history -->
+
+Three round clay mounds, large, middling and small, strung on one long level line that slopes at the end into the water. The guesthouse is the great mound, with one end of the table on its doorstep. Houses stand on the second mound, and boats and smoke-racks on the third. The table is the bridge between them, with benches along both sides, and a person who wants to cross walks behind the diners and says excuse me. One supper table runs across all three islands of the village and down into the sea, and each evening two dreugh come up and sit at the wet end. <!-- place_note:renhu/look --> Travellers on the Seafalls road pay for supper and a bed. Yina's rafts bring lamp oil and scrolls and take home pots. <!-- place_note:renhu/economy --> Eggs go to the Hist at Aroxhu. Netters who drown are staked on the third island, and the dreugh have more than once brought one home. <!-- place_note:renhu/faith -->
+
+Built custom from the kits Red-clay mound and Wreck timber, to an outline of its own. <!-- place_note:renhu/source -->
+
+It promises the player: Unique item: the Carver, a dagger of dreugh shell whose cut may paralyse, given to the first guest who sits down at the dreugh's end of the table; Rented room: a round guest room in the great mound; Innkeeper or food seller: the cook, who sells grilled fish, eel, samphire, rice and palm wine; Fish and clams: fishing from the benches between the islands; Common harvestables: samphire and shellfish round the islets (x4); Dangerous wildlife: slaughterfish and a coastal crocodile in the channel beside the sunken table (x3), inside; Lesser treasure: a netter's lost sea-chest, lying beside the sunken part of the table. <!-- place_give:renhu/0; place_give:renhu/1; place_give:renhu/2; place_give:renhu/3; place_give:renhu/4; place_give:renhu/5; place_give:renhu/6 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Slaughterfish and a crocodile in the channel. The dreugh are peaceful at table and will fight if they are struck. <!-- place_note:renhu/dangers --> <!-- place_law:renhu; place_danger:renhu -->
+
+The nearest stop is the boat stop at Seafalls, 510 m away over water. Roads run from it to Redclay Watch (track, 200 m south-west). <!-- travel_approach:renhu; road_node:place=renhu -->
+
+
+### Yina
+
+A hamlet, about 80 m across, sited on riverbank, of The Agaceph. In 4E 201 it is inhabited, held by the eldest of Yina; 11 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:yina -->
+
+The young of the village live on rafts and the old live in a house on the river bed, and a chimney with a bucket in it joins the two. Six painted raft-houses moored round a stone chimney that stands out of a river. <!-- place_note:yina/overview --> The bucket has come up empty for two days. The old people have shut the stair door over a quarrel. The oldest of them all, who lives on the lowest floor, has asked for something and they do not agree about giving it. Whatever comes up in the bucket must be thanked for by shouting down the flue. A guest who has been fed is expected to send something down. <!-- place_note:yina/present --> On the rafts are the eldest who leads them, two traders, a screen-painter and two children. In the house below are five old people. The eldest is fifty-nine. <!-- place_note:yina/people --> The house was put up on the bank by a slate merchant and the river moved over it. The Agaceph found it with its roof still sound. <!-- place_note:yina/history -->
+
+Low folded screens on rafts, set among a crowd of thin black chimneys of all heights with pots on them. Each raft has a chimney for a mooring and iron rings in Sethiral's river wall for the bank side. Folding screens stand round the decks, painted as rooms. The largest flue comes up through the middle raft and has a dry stair in it. A bucket hangs beside it on a cord. The young of the village live on rafts and the old live in a house on the river bed, and a chimney with a bucket in it joins the two. <!-- place_note:yina/look --> Scrolls, screens and ash-glass gathered at Sethiral. Renhu buys lamp oil and scrolls. <!-- place_note:yina/economy --> Those who swim away are said to come back as eels, and eels are not eaten here. <!-- place_note:yina/faith -->
+
+Built custom from the kit Floating villages with its screen set, to an outline of its own. <!-- place_note:yina/source -->
+
+It promises the player: Unique item: Grandmother's Spectacles, which make the wearer's potions stronger, given by the oldest woman for opening the garden door for her; Spell vendor: an Agaceph on the second raft, who sells scrolls and Illusion tomes; General goods trader: the trader on the first raft, with ash-glass, lamp oil, potions, eelskin armour and arrows; Fish and clams: fishing from the rafts; Free bed: a hammock on the middle raft, behind a screen painted as a bedroom; Dangerous wildlife: slaughterfish in the drowned garden (x4), inside; Lesser treasure: a box of rings and silver in the drowned garden, left by those who swam away. <!-- place_give:yina/0; place_give:yina/1; place_give:yina/2; place_give:yina/3; place_give:yina/4; place_give:yina/5; place_give:yina/6 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Slaughterfish in the garden and a crocodile outside its door. The lowest floor has no air in it. <!-- place_note:yina/dangers --> <!-- place_law:yina; place_danger:yina -->
+
+The nearest stop is the boat stop at Inoja, 540 m away across the marsh on foot. Roads run from it to Inoja (track, 1.0 km north-west), Arorha (track, 1.0 km north-east), The Weapon Mat (track, 1.3 km north), Yuva-Goli (track, 1.7 km north-east), Balormaak (track, 2.5 km north) and Ayiin (track, 2.7 km north). <!-- travel_approach:yina; road_node:place=yina -->
+
+
+### Joxhi
+
+A village, about 120 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the elders of Joxhi, under the Aroxhu council; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:joxhi -->
+
+The village dug the clay out from under one old house for two hundred years and left it on a pillar, lived in. A red pit village round one tall pillar with a cottage on top. <!-- place_note:joxhi/overview --> A strange cart has been coming at night, and there are men in the gap on the second ledge. The old woman has told the elder that people are walking about downstairs in her house. The elder did not know that she had a downstairs. A visitor sends his first cup of tea up to the pillar in a basket and waits. If it comes down empty the old woman thinks well of him. <!-- place_note:joxhi/present --> Ten people live here. They are the elder, who was once a potter, eight diggers and carriers, and the old woman on the pillar. <!-- place_note:joxhi/people --> A hatchling of the first Inoja families found the red seam two hundred years ago. The tower was built by the Barsaebic Ayleids and was buried by the river long before that. <!-- place_note:joxhi/history -->
+
+One thin red pillar standing up out of a wide low rim, with a small thatched house on top that overhangs it. Four ledges go down into the pit, with houses dug into the back of each and plank bridges between them. The pillar stands in the middle with a steep stair cut round it. From the second ledge a bridge leads to its side. There the clay was once cut too deep, and there is white stone behind it and a gap that a person can walk through. The village dug the clay out from under one old house for two hundred years and left it on a pillar, lived in. <!-- place_note:joxhi/look --> Clay is dug in blocks, fired in the kiln and sent down to Inoja and Aroxhu, where it fetches double. Buyers from Thorn have begun to offer more, and that worries the elder. <!-- place_note:joxhi/economy --> Eggs go to the Hist at Aroxhu. Each digger who died in a fall has a small clay figure pressed into the pit wall on the ledge where he fell. <!-- place_note:joxhi/faith -->
+
+Built custom from the kits Red-clay mound and Ayleid white stone, to an outline of its own. <!-- place_note:joxhi/source -->
+
+It promises the player: Unique item: the Housekeeper's Ring, which makes any lock easier to pick, given by the old woman on the pillar when she is told that she is free; Dangerous wildlife: giant centipedes in the dark kitchens at the foot of the tower (x4), inside; Lesser treasure: the masters' silver and a glass bow, packed in clean straw in the tower's kitchens; General goods trader: the diggers' stall on the first ledge, with picks, iron tools and clay potion jars, and with hides and feathers brought from Yuvexa; Oven: a bread oven beside the village kiln; Common harvestables: river reeds and marsh herbs along the bend (x4); Free bed: a guest bed in a dug room on the first ledge; Dangerous wildlife: crocodiles at the river mouth (x2), 130 m south-east at at the river mouth; Lesser treasure: a digger's jar of old jade walled up in the second ledge, with a clay mask that has gold teeth. <!-- place_give:joxhi/0; place_give:joxhi/1; place_give:joxhi/2; place_give:joxhi/3; place_give:joxhi/4; place_give:joxhi/5; place_give:joxhi/6; place_give:joxhi/7; place_give:joxhi/8 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Steep ledges, crocodiles at the river and Sarpa from the west who steal tools. The men in the gap are armed. <!-- place_note:joxhi/dangers --> <!-- place_law:joxhi; place_danger:joxhi -->
+
+The nearest stop is the boat stop at Inoja, 400 m away over water. Roads run from it to Tazhul (track, 660 m south-west), Yuvexa (track, 740 m north), Inoja (track, 900 m south-east), Skull Kiln (track, 1.0 km north-west), Noota-Nara (track, 1.2 km north-west) and Fort Chalkmoth (track, 1.2 km north-west). <!-- travel_approach:joxhi; road_node:place=joxhi -->
+
+
+### Gaweja
+
+A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the elders of Gaweja, under the Aroxhu council; 9 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:gaweja -->
+
+Live fish sleep in the clay of every wall, each as long as a man, and last week an old woman walked out of one. One long thick curving wall of clay with a village inside it. <!-- place_note:gaweja/overview --> The old woman says that there are thirty more people behind the wall. They went to sleep in a drought to wait for rain. The elders are glad for her, and very worried, because the houses that Gaweja lives in are theirs. Voices are lowered indoors. When a drink is spilt on a wall, people leave the room at once, because the fish behind it will be awake within the hour and it bites. <!-- place_note:gaweja/present --> Nine people live here. They are two elders, a cook, a plasterer, a pair of netters with a daughter, an Agaceph rafter who is staying the month, and the old woman from the wall, in a borrowed coat. <!-- place_note:gaweja/people --> Gaweja is the Oxhu-Teeleel's furthest village toward Alten Corimont. Its first families found the wall standing empty on the shore and moved in. <!-- place_note:gaweja/history -->
+
+One high thick curved wall standing on the shore, with a row of tall clay fins along its top. The wall is as thick as a house, and eight rooms are hollowed in it in a curving row with round doors toward the lake. Clay fins along the top shade it, since a warm wall wakes. A broad stair goes up the back to the racks where eels are dried. At the far end a hole has been broken in the oldest plaster from the inside, with a mat hung over it. Live fish sleep in the clay of every wall, each as long as a man, and last week an old woman walked out of one. <!-- place_note:gaweja/look --> Dried fish, eel-paste and rice go to Alten Corimont and Aroxhu. A sleeping lungfish in its brick is the usual wedding present. <!-- place_note:gaweja/economy --> Eggs go to the Hist at Aroxhu. Before a wall is patched the oldest villager begs the pardon of the fish that will be plastered in. <!-- place_note:gaweja/faith -->
+
+Built custom from the kit Red-clay mound, to an outline of its own. <!-- place_note:gaweja/source -->
+
+It promises the player: Power or ability altar: the Dry Sleep, a night in the empty case in the hall of sleepers, which raises the player's health for good; Dangerous wildlife: giant centipedes that have dug into the seed rooms (x4), inside; Boss chest: the drought town's strong chest in the seed rooms, with dwarven and elven arms and carved jade; Innkeeper or food seller: the cook, who sells eel-paste, rice, dried fish and palm ale; Free bed: a guest bed in the coolest room of the wall; Fish and clams: fishing for perch and eel off the landing; Common harvestables: lilies and rice along the shore (x4); Dangerous wildlife: lake crocodiles and slaughterfish beyond the landing (x3), 130 m south at beyond the landing; Lesser treasure: a netter's bronze-bound box, sunk by the landing. <!-- place_give:gaweja/0; place_give:gaweja/1; place_give:gaweja/2; place_give:gaweja/3; place_give:gaweja/4; place_give:gaweja/5; place_give:gaweja/6; place_give:gaweja/7; place_give:gaweja/8 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles off the landing, and centipedes in the seed rooms. A woken lungfish can take a finger. <!-- place_note:gaweja/dangers --> <!-- place_law:gaweja; place_danger:gaweja -->
+
+The nearest stop is the boat stop at Alten Corimont, 520 m away across the marsh on foot. Roads run from it to Badal (track, 590 m south), Xibcan (track, 1.1 km south-east), Redclay Watch (track, 1.1 km east), Inoja (track, 1.1 km north-east), Tazhul (track, 1.8 km north) and Noota-Nara (track, 2.0 km north). <!-- travel_approach:gaweja; road_node:place=gaweja -->
+
+
+### Khiar
+
+A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the elders of Khiar, under the Aroxhu council; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:khiar -->
+
+The village has made a seagoing ship out of fired clay, in one piece, and she rings when she is struck. A full-sized clay ship in a broken kiln, with a village round its keel. <!-- place_note:khiar/overview --> The ship is finished, but one place in her hull gives a dull note and the boat-wright cannot find what is wrong. The stranger who ordered her comes to the cape stones only at night and will not come nearer. He has asked again when she will be ready. Nothing is set down hard at Khiar. People close doors with two hands, and a visitor in armour is asked to walk on the matting. <!-- place_note:khiar/present --> Eight people live here. They are the old boat-wright, three potters, two fishers, a woman whose husband went up to Mazurath and has not come back, and her mother. The couple's two children died in the spring after eating moon sugar that they had found on the beach. <!-- place_note:khiar/people --> The cape was a fishing station of the mound country. The house on the next headland was already a ruin. <!-- place_note:khiar/history -->
+
+A high-prowed ship standing inside half a dome, her bow and one thick mast clear of the broken shell. The kiln was as large as a hall. One side has been taken down to let the ship out, and the village lives in the thickness of the other, in eight round rooms that are still faintly warm. The ship sits on a bed of sand with a clay ramp up to her side. Smaller clay boats lie bottom up along the beach, and the oldest of them are plainly jars. The village has made a seagoing ship out of fired clay, in one piece, and she rings when she is struck. <!-- place_note:khiar/look --> Salted and dried fish go to Seafalls and pearls come back. The bronze from the stranger is worth more than the village has earned in ten years. <!-- place_note:khiar/economy --> Eggs go inland to the Hist at Aroxhu. After a good catch a fisher leaves a clay fish on the cape stones. <!-- place_note:khiar/faith -->
+
+Built custom from the kit Red-clay mound, to an outline of its own. <!-- place_note:khiar/source -->
+
+It promises the player: Unique item: Sounder, a mallet that does extra harm to the walking dead, given by the boat-wright when the player strikes along the hull and finds the lump of bronze fired into it; General goods trader: the boat-wright's store, with fishing spears, hide armour, iron arrows, salted fish, clay flasks and Seafalls pearls; Free bed: a sleeping niche in the warm wall of the kiln; Fish and clams: fishing from the clay boats in the bay; Common harvestables: kelp and shellfish along the shore (x4); Dangerous wildlife: crocodiles at the inlet (x2), 130 m west at at the inlet; Lesser treasure: a sealed jar in the row of old boats, with pearls and a silver necklace in it. <!-- place_give:khiar/0; place_give:khiar/1; place_give:khiar/2; place_give:khiar/3; place_give:khiar/4; place_give:khiar/5; place_give:khiar/6 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles at the inlet. The headland glows green after dark, and the people of Khiar will not go up there. <!-- place_note:khiar/dangers --> <!-- place_law:khiar; place_danger:khiar -->
+
+The nearest stop is the boat stop at Seafalls, 570 m away over water. Roads run from it to Mazurath (track, 470 m east) and The Thirsty Jugs (track, 660 m north-east). <!-- travel_approach:khiar; road_node:place=khiar -->
+
+
+### Xibcan
+
+A hamlet, about 80 m across, sited on swamp, of The Agaceph. In 4E 201 it is inhabited, held by the eldest of Xibcan, whichever that is; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:xibcan -->
+
+The whole village wears the same painted face, and tomorrow it will be a different one. Five hooped tents on rafts, each painted as one enormous face. <!-- place_note:xibcan/overview --> Seven people live here and eight faces came to breakfast. The eighth is a killer, paid to find the eldest. She is wearing the face perfectly, and after nine days she still does not know which of them the eldest is. The others do not know which of them the killer is. It is rude to ask which one a person is. A stranger is offered the day's face at the landing. With it on he pays the villagers' price. Without it each of them quotes him a different one. <!-- place_note:xibcan/present --> Seven villagers, one of them a boy who thinks that all villages do this, and the killer. <!-- place_note:xibcan/people --> They came down from the northern rivers with their books, two hundred years ago. <!-- place_note:xibcan/history -->
+
+Five great round heads in a row at the waterline, with tufts of reed for hair. The rafts are lashed side by side with a walk along the chins. The mouths are doors and the nostrils let out the smoke. Behind the faces the tents are plain, and in the last the books hang open over lines like washing, with a hundred old faces pegged up between them. The whole village wears the same painted face, and tomorrow it will be a different one. <!-- place_note:xibcan/look --> Books are bought with lamp-glass from the drowned mission, which goes to a trader at Seafalls. <!-- place_note:xibcan/economy --> They bury their dead without a face on, so that Death can find them when he is meant to. <!-- place_note:xibcan/faith -->
+
+Built custom from the kit Floating villages with its screen set, to an outline of its own. <!-- place_note:xibcan/source -->
+
+It promises the player: Unique item: the Blank, a mask that makes persuasion and lies succeed more often, given by the eldest when the player names the killer; Skill book: an old lesson in Illusion, bound in painted reed, among the books in the last tent; Spell vendor: a villager who sells Illusion tomes and scrolls; Bookseller: another villager, in the last tent, who sells books; Hostile occupants: the killer, if she is named or struck, only if its own people are provoked; Dangerous wildlife: slaughterfish and a crocodile in the water before the rafts (x3), 120 m north at in the water before the rafts; Fish and clams: fishing from the raft in front of the tents; Common harvestables: reeds, swamp-root and fungal pod behind the tents (x4); Lesser treasure: a coffer under the eldest's raft, with jewels and gold. <!-- place_give:xibcan/0; place_give:xibcan/1; place_give:xibcan/2; place_give:xibcan/3; place_give:xibcan/4; place_give:xibcan/5; place_give:xibcan/6; place_give:xibcan/7; place_give:xibcan/8 -->
+
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Slaughterfish and a crocodile in the front water, and a killer who has begun to lose patience. <!-- place_note:xibcan/dangers --> <!-- place_law:xibcan; place_danger:xibcan -->
+
+The nearest stop is the boat stop at Seafalls, 790 m away across the marsh on foot. Roads run from it to Redclay Watch (track, 600 m east), Gaweja (track, 1.1 km north-west), Inoja (track, 1.8 km north), Tazhul (track, 2.6 km north), Noota-Nara (track, 2.8 km north) and Joxhi (track, 2.8 km north). <!-- travel_approach:xibcan; road_node:place=xibcan -->
 
 
 ### Anvadas
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed; ancestor ghosts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-24-m84 -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by its dead family; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-24-m84 -->
 
-Anvadas sits on a mud-ridge in the marsh south of Gaweja, with a leaning tower and a courtyard that is a black pool at its low end. Its name is in Velothi style. <!-- place_note:velothi-ruin-24-m84/overview --> The ruin is half sunk in the marsh. The Oxhu and Agaceph alike avoid it. <!-- place_note:velothi-ruin-24-m84/present --> Anvadas has no residents. The Oxhu and Agaceph avoid the mud-ridge. The household's ghosts stay in the pool end of the courtyard and the tower. <!-- place_note:velothi-ruin-24-m84/people --> Cantemiric Velothi settled the eastern seaboard; the Knahaten Flu of 2E 560 ended them, and Anvadas was empty within a generation. <!-- place_note:velothi-ruin-24-m84/history -->
+The great house tipped over one night at dinner, and its ghosts have propped every table and bed in it level again. A black Velothi manor heeled over like a sinking ship. <!-- place_note:velothi-ruin-24-m84/overview --> Something has been rolling about in the house since the night that it fell. The ghosts hear it at every meal. They have looked for it in all the rooms that they can reach, and the grandmother has begun to ask visitors whether they would be so kind. The dead ask a visitor to sit down. A guest who sits is left alone, and may walk about the house. One who knocks over a glass is attacked by the whole table. <!-- place_note:velothi-ruin-24-m84/present --> None living. There are fifteen ghosts, a family of eleven with three guests and a cook. <!-- place_note:velothi-ruin-24-m84/people --> A branch of the Velothi who followed Mephala south-east raised it. The fall was close to a thousand years ago. <!-- place_note:velothi-ruin-24-m84/history -->
 
-Anvadas has gone down by one corner like a ship, its long black front slanting into the marsh and its tower leaning out over the water. The holding is a single great house on a stone raft, and the raft has tipped. The courtyard is a pool at one end and dry at the other. Inside, everything that could slide has slid to the low end, and the family tomb is under the heap. <!-- place_note:velothi-ruin-24-m84/look --> Once a river-fort. Now a draw for scavengers after Velothi bronze, ash-glass and carved tablets. <!-- place_note:velothi-ruin-24-m84/economy --> The Cantemiric household set altar niches in each room and carved a tablet for each family dead. In the lower hall, now under water, the household served a Daedric power. The Oxhu say that the dead still answer through the tablets when the right voice speaks. <!-- place_note:velothi-ruin-24-m84/faith -->
+One massive black house leaning far out over the marsh, all its small terraces built back up to the level like steps on a cliff. The low corner is under the marsh and the high corner is in the air. A door halfway up the lower side is reached by a causeway of tilted flagstones. From it a stair that was once a wall goes up through the dining floor, the bedchambers and the baths. The courts on the low side are drowned, and crocodiles lie along the banister. The great house tipped over one night at dinner, and its ghosts have propped every table and bed in it level again. <!-- place_note:velothi-ruin-24-m84/look --> Rice once. Now a hedge-mage at Alten Corimont pays for carved tablets, and thieves come for them. <!-- place_note:velothi-ruin-24-m84/economy --> The family used to set a place for their ancestors at each meal. They now take those places themselves. <!-- place_note:velothi-ruin-24-m84/faith -->
 
 Built custom from the kit Velothi stone, to an outline of its own. <!-- place_note:velothi-ruin-24-m84/source -->
 
-It promises the player: Hostile occupants: skeletal guards and ancestor ghosts, 6; Dangerous wildlife: crocodiles in the drowned courtyard; Boss fight: the household's warden ghost in the tower; Boss chest: the family tomb under the heap at the low end, with everything of value that slid; Rare harvestable: swamp fungal pod in the drowned halls. <!-- place_give:velothi-ruin-24-m84/0; place_give:velothi-ruin-24-m84/1; place_give:velothi-ruin-24-m84/2; place_give:velothi-ruin-24-m84/3; place_give:velothi-ruin-24-m84/4 -->
+It promises the player: Unique item: Grandmother's Cane, a staff that makes foes flee, given by the grandmother at the head of the table for the marble; Boss fight: the ghost of the family's steward, in chitin mail, who guards the vault; Boss chest: the family coffer in the round vault, with elven arms, jewels and silver; Hostile occupants: ghosts of the household, who attack a guest that behaves badly (x6); Dangerous wildlife: crocodiles in the drowned court (x3); Lesser treasure: burial urns and small coffers along the low wall of the cellar (x5); Rare harvestable: carved Velothi tablets in the upper rooms (x4). <!-- place_give:velothi-ruin-24-m84/0; place_give:velothi-ruin-24-m84/1; place_give:velothi-ruin-24-m84/2; place_give:velothi-ruin-24-m84/3; place_give:velothi-ruin-24-m84/4; place_give:velothi-ruin-24-m84/5; place_give:velothi-ruin-24-m84/6 -->
 
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Ancestor ghosts, skeletal guards and crocodiles in the drowned halls. <!-- place_note:velothi-ruin-24-m84/dangers --> <!-- place_law:velothi-ruin-24-m84; place_danger:velothi-ruin-24-m84 -->
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Sloping floors, crocodiles on the drowned side, and a table of fifteen who can be offended. <!-- place_note:velothi-ruin-24-m84/dangers --> <!-- place_law:velothi-ruin-24-m84; place_danger:velothi-ruin-24-m84 -->
 
 The nearest stop is the boat stop at Inoja, 760 m away across the marsh on foot. No road reaches it. <!-- travel_approach:velothi-ruin-24-m84; road_node:place=velothi-ruin-24-m84 -->
 
 
 ### Mazurath
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed, apart from the ancestor ghosts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-28-m92 -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is occupied, held by a smuggling band, below its dead household; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-28-m92 -->
 
-The ruin of Mazurath goes down a sea-cliff in four terraces above the surf, with a green spell-fire on the top one that glows after dark. Its name is in Velothi style. <!-- place_note:velothi-ruin-28-m92/overview --> A ruin on a sea-cliff that glows faintly after dark. The villagers of Khiar blame the glow on its ghosts. <!-- place_note:velothi-ruin-28-m92/present --> Mazurath's headland has no residents. Khiar's villagers will not go up after dark. The household's ghosts are blamed for the glow on the sea-cliff, and a smuggling crew uses the lower cave. <!-- place_note:velothi-ruin-28-m92/people --> Cantemiric Velothi built this coastal hold. The Knahaten Flu of 2E 560 ended them, and the headland has been unoccupied since. <!-- place_note:velothi-ruin-28-m92/history -->
+Green fire burns on the headland, and ashes put into it come out as the thing that was burnt. A black fire-stand as big as a hill, four bowls on one stem. <!-- place_note:velothi-ruin-28-m92/overview --> Smugglers have taken the sea-cave. They burn their goods at sea when a patrol comes near and bring the ashes here. A fisherman of Khiar came up with a jar of ash from his dead children's blankets. They have locked him in the top court, with the jar, a few steps from the fire. The people of Khiar do not say its name. They say that a visitor may bring one thing in his life, and that it must not be a person. <!-- place_note:velothi-ruin-28-m92/present --> None by choice. A fisherman of Khiar is locked in the top court and says that the ghosts have been polite to him. <!-- place_note:velothi-ruin-28-m92/people --> Every other house of the Velothi on this coast has been dark since the Flu. This one never was. <!-- place_note:velothi-ruin-28-m92/history -->
 
-Mazurath goes down a sea cliff in four black tiers like a frozen waterfall, with green fire burning on the highest and surf over the lowest. The estate was built from the cliff's top downward, a terrace for each generation. The oldest terrace is at the top and still has its cell with the spell-fire, though its outer floors are rotten over a drop. At the foot of the lowest terrace a sea-cave opens to the surf and is reached by swimming. The spell-fire is in the captive's cell, and the smugglers did not light it. <!-- place_note:velothi-ruin-28-m92/look --> Once a coastal watch-hold. Now a draw for scavengers and for a smuggling crew's cache. <!-- place_note:velothi-ruin-28-m92/economy --> Its Velothi families followed the Velothi ancestor rites, with a niche and tablet for each of their dead. The shrine in the lower hall was dedicated to a Daedric power. The spell-fire on the upper tier still burns. <!-- place_note:velothi-ruin-28-m92/faith -->
+Four wide shallow bowls on one stem, small at the foot and widest at the top, like a stand of dishes against the sea. The stem is a tower with a stair inside, and each bowl is a round court open to the sky. The lowest was the kitchen, the next two were gardens, and the widest, at the top, is the hearth with the fire in it. A door in the foot of the slope leads into the stem. At sea level there is a cave that is reached by swimming. Green fire burns on the headland, and ashes put into it come out as the thing that was burnt. <!-- place_note:velothi-ruin-28-m92/look --> Bronze has been dug out of the niches lately and spent at Khiar. <!-- place_note:velothi-ruin-28-m92/economy --> The ash of the household is in the walls. Each has a face over it so that he can be asked for advice. <!-- place_note:velothi-ruin-28-m92/faith -->
 
 Built custom from the kit Velothi stone, to an outline of its own. <!-- place_note:velothi-ruin-28-m92/source -->
 
-It promises the player: Hostile occupants: ancestor ghosts and the smuggling crew, 6; Boss fight: the smuggling crew's captain on the upper tier, beside the captive; Boss chest: the sea-cave under the lowest terrace, reached by swimming, with contraband Dunmer jewels and a fire-warded robe; Common harvestables: sea-bird eggs from the roof. <!-- place_give:velothi-ruin-28-m92/0; place_give:velothi-ruin-28-m92/1; place_give:velothi-ruin-28-m92/2; place_give:velothi-ruin-28-m92/3 -->
+It promises the player: Unique item: the Unburnt, a robe in which magicka returns more than twice as fast, made whole by laying its ashes in the green fire; Boss fight: the ghost of the last priest, burning, in the topmost court; Hostile occupants: ghosts of the Velothi household in the halls of the stem, with smugglers in the sea-cave (x7); Boss chest: the household's jewel chest beside the hearth in the topmost court; Lesser treasure: the smugglers' strongbox and bales in the sea-cave; Common harvestables: sea-fennel and fire-black mushrooms in the lower courts (x5). <!-- place_give:velothi-ruin-28-m92/0; place_give:velothi-ruin-28-m92/1; place_give:velothi-ruin-28-m92/2; place_give:velothi-ruin-28-m92/3; place_give:velothi-ruin-28-m92/4; place_give:velothi-ruin-28-m92/5 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Ghosts haunt the ruin. In the upper tier rotten floors lie over a drop. The smugglers have their den in a sea-cave, and the only way in is by swimming. <!-- place_note:velothi-ruin-28-m92/dangers --> <!-- place_law:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m92 -->
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Ghosts who were hauled back, armed smugglers in the cave, and the priest. <!-- place_note:velothi-ruin-28-m92/dangers --> <!-- place_law:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m92 -->
 
-The nearest stop is the boat stop at Seafalls, 440 m away across the marsh on foot. Roads run from it to Khiar (track, 470 m west) and Grassback (track, 510 m north). <!-- travel_approach:velothi-ruin-28-m92; road_node:place=velothi-ruin-28-m92 -->
+The nearest stop is the boat stop at Seafalls, 440 m away across the marsh on foot. Roads run from it to Khiar (track, 470 m west) and The Thirsty Jugs (track, 510 m north). <!-- travel_approach:velothi-ruin-28-m92; road_node:place=velothi-ruin-28-m92 -->
 
 
 ### Sethiral
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Unowned; ancestor ghosts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-28-m82 -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by its dead household; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-28-m82 -->
 
-Sethiral is a black stone keep with a broken tower and reed rafts moored under its wall. Yina's Agaceph use the upper halls and the lower halls are shut. Its name is in Velothi style. <!-- place_note:velothi-ruin-28-m82/overview --> The upper halls are used by Yina's Agaceph as a sitting and reading place; the lower halls are shut behind a humming door. <!-- place_note:velothi-ruin-28-m82/present --> Sethiral's halls have no residents. Yina's Agaceph sit in the upper rooms and leave at dusk. The household's ghosts stay in the lower halls, behind the humming door. <!-- place_note:velothi-ruin-28-m82/people --> The Cantemiric Velothi built it and the Knahaten Flu of 2E 560 killed them; the Agaceph moved in at its foot soon after. <!-- place_note:velothi-ruin-28-m82/history -->
+The keep is a tuning fork, still humming after a thousand years, and its dead will last as long as the note does. Two black towers rising from one stem, like a tuning fork stood on end. <!-- place_note:velothi-ruin-28-m82/overview --> One of the seven notes has gone sour. The readers at Yina hear it at night as a grinding under the others. It comes from the lowest hall, behind the door that hums, and the ghosts of the other six halls have begun to walk about as if they were looking for a way out. Readers from Yina go barefoot in the upper galleries and never sing there. A tune at the wrong pitch brings one of the household upstairs to see who called. <!-- place_note:velothi-ruin-28-m82/present --> None living. Six ghosts walk their own halls and a seventh is shut in the lowest. By day a few of Yina's elders read in the upper galleries. <!-- place_note:velothi-ruin-28-m82/people --> It was cast on the river close to a thousand years ago. The household grew old and died in it one at a time, in the usual way, and each was struck as he went. <!-- place_note:velothi-ruin-28-m82/history -->
 
-Sethiral is a black cliff of a building straight up from the river, with no window for its first four floors and a broken tooth of a tower on top. One keep with one outer door, on the landward side. The upper halls are cracked and glitter with ash-glass but still bear a visitor's weight, and the lower halls are shut. The door that hums is a second, inner door at the bottom of the keep, below the river's level, and Yina's children time their games by it. <!-- place_note:velothi-ruin-28-m82/look --> Once a river-fort. The Agaceph take ash-glass shards from its upper halls and trade them. <!-- place_note:velothi-ruin-28-m82/economy --> The household's ancestor tablets and altar niches survive in the upper halls, where Yina's Agaceph leave them untouched. The lower hall's Daedric shrine is shut, and the Agaceph say that it should stay shut. <!-- place_note:velothi-ruin-28-m82/faith -->
+Two tall straight black prongs on one squat stem, with open sky between them. The stem is the keep, eight-sided and thick, set into the river bank with an outer door on its landward side. A stair goes up inside each prong to a reading gallery with slits of ash-glass. The lower halls go down through the bank toward the river bed, one below another. The river wall has iron rings in it for boats. The keep is a tuning fork, still humming after a thousand years, and its dead will last as long as the note does. <!-- place_note:velothi-ruin-28-m82/look --> The household lived by teaching music and spells. Broken panes of ash-glass from the galleries are gathered and sold now. <!-- place_note:velothi-ruin-28-m82/economy --> They held that the gods hear a person who can hold a note. <!-- place_note:velothi-ruin-28-m82/faith -->
 
 Built custom from the kit Velothi stone, to an outline of its own. <!-- place_note:velothi-ruin-28-m82/source -->
 
-It promises the player: Hostile occupants: ancestor ghosts and skeletal guards, 6; Dangerous wildlife: river crocodiles at the landing; Boss fight: the household's ghost behind the humming door; Boss chest: the household's burial chest behind the humming door; Spell tome found: one Illusion tome (Adept) left in an upper niche. <!-- place_give:velothi-ruin-28-m82/0; place_give:velothi-ruin-28-m82/1; place_give:velothi-ruin-28-m82/2; place_give:velothi-ruin-28-m82/3; place_give:velothi-ruin-28-m82/4 -->
+It promises the player: Unique item: the Second Prong, a sword that drains a foe's magicka, on the wall of the lowest hall; Spell tome found: an Adept tome of Illusion, Pacify, on the reading stand of the fifth hall, floating a little above it; Boss fight: the household's bound ghost, behind the humming door; Boss chest: the household's strongbox behind the humming door, with elven arms, jewels and ash-glass; Hostile occupants: ghosts of the household, each in his own hall, who can be fought or silenced (x6); Dangerous wildlife: river crocodiles at the landing (x2); Lesser treasure: scrolls and gold in the reading galleries (x3). <!-- place_give:velothi-ruin-28-m82/0; place_give:velothi-ruin-28-m82/1; place_give:velothi-ruin-28-m82/2; place_give:velothi-ruin-28-m82/3; place_give:velothi-ruin-28-m82/4; place_give:velothi-ruin-28-m82/5; place_give:velothi-ruin-28-m82/6 -->
 
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Ancestor ghosts in the lower halls, a humming sealed door and river crocodiles at the landing. <!-- place_note:velothi-ruin-28-m82/dangers --> <!-- place_law:velothi-ruin-28-m82; place_danger:velothi-ruin-28-m82 -->
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Crocodiles at the landing, ghosts in every hall that still hums, and a dizziness that grows with the depth. <!-- place_note:velothi-ruin-28-m82/dangers --> <!-- place_law:velothi-ruin-28-m82; place_danger:velothi-ruin-28-m82 -->
 
 The nearest stop is the boat stop at Inoja, 570 m away across the marsh on foot. No road reaches it. <!-- travel_approach:velothi-ruin-28-m82; road_node:place=velothi-ruin-28-m82 -->
+
+
+### The Bed Nest
+
+A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by the Sarpa wing-chief; 11 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-19-m79 -->
+
+A winged tribe lines its nest with stolen beds, and whoever goes to sleep in the empty bed beside the marsh road wakes up in the nest. A nest as wide as a barn, high on three dead trees. <!-- place_note:tribal-camp-19-m79/overview --> The wing-chief's perch-pole has been stolen by a raider from Aroxhu, and he will not sit in front of his people until he has it back. He has told the guards to bring him the next traveller awake enough to run an errand. A stranger who walks in by the trunk is an enemy and is attacked. A stranger who wakes up in one of the beds is a guest until he gets out of it. <!-- place_note:tribal-camp-19-m79/present --> Seven Sarpa, and a small Saxhleel girl who was asleep in a cradle that they stole. In the hill of beds below are three people who like it there. <!-- place_note:tribal-camp-19-m79/people --> They were turned out of High-Flower's shade for some offence about a roost and came down here. The first bed was for an old one with a broken wing. <!-- place_note:tribal-camp-19-m79/history -->
+
+An enormous shaggy bowl of sticks balanced on the broken tops of three trees, with bedposts and a sail or two poking over the rim. A fallen trunk leans up from the marsh to the rim, for those who have no wings. Inside, the beds make one floor from wall to wall, with a fire-bowl on a millstone in the middle. The wing-chief's is a four-poster with its curtains on, up on a stage of doors. Perches run round the rim for those on guard. A winged tribe lines its nest with stolen beds, and whoever goes to sleep in the empty bed beside the marsh road wakes up in the nest. <!-- place_note:tribal-camp-19-m79/look --> Raids, on Inoja's outlying houses, on boats and once on an inn. <!-- place_note:tribal-camp-19-m79/economy --> High-Flower is their tree, and they are forbidden it. A pressed red petal is sewn inside the wing-chief's pillow. <!-- place_note:tribal-camp-19-m79/faith -->
+
+Built custom from the kit Canopy and hung rooms with its Roost set, to an outline of its own. <!-- place_note:tribal-camp-19-m79/source -->
+
+It promises the player: Boss chest: the chest at the foot of the wing-chief's bed, with pilgrims' gold, amber and Quickquills, a pair of archer's gloves; Boss fight: the wing-chief, who has a scarred crest and a glass spear; Hostile occupants: Sarpa guards on the perches of the rim (x5); Lesser treasure: rings, coins and lockets left under the pillows of thirty beds; Common harvestables: Sarpa and hackwing feathers in the nest (x6). <!-- place_give:tribal-camp-19-m79/0; place_give:tribal-camp-19-m79/1; place_give:tribal-camp-19-m79/2; place_give:tribal-camp-19-m79/3; place_give:tribal-camp-19-m79/4 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. The Sarpa attack a stranger who comes up the trunk. The rim is high and has no rail. <!-- place_note:tribal-camp-19-m79/dangers --> <!-- place_law:tribal-camp-19-m79; place_danger:tribal-camp-19-m79 -->
+
+The nearest stop is the rootworm stop at Aroxhu, 510 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-19-m79; road_node:place=tribal-camp-19-m79 -->
 
 
 ### Icalca
@@ -256,160 +307,109 @@ It promises the player: Bookseller: mission books and tracts that they have fini
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Lake crocodiles nose the bells. The guards of the lowest bell are made of light and their blades cut. <!-- place_note:icalca/dangers --> <!-- place_law:icalca; place_danger:icalca -->
 
-The nearest stop is the rootworm stop at Aroxhu, 450 m away across the marsh on foot. Roads run from it to Hokal-Ush (track, 1.3 km west) and Aroxhu (track, 1.3 km east). <!-- travel_approach:icalca; road_node:place=icalca -->
-
-
-### The Great Nest
-
-A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Great Nest roost; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-19-m79 -->
-
-A permanent Sarpa camp on a high mud-bank west of Aroxhu. The winged hunters roost together in one great nest of sticks and hide on the bank's crown, where they can watch the clay-mound country around them. <!-- place_note:tribal-camp-19-m79/overview --> A camp that is one great nest; Aroxhu's spears and the Sarpa have traded blows here. Fish and clay beads have changed hands between fights. <!-- place_note:tribal-camp-19-m79/present --> About seven Sarpa live on the roost, led by a wing-chief with a scarred crest. <!-- place_note:tribal-camp-19-m79/people --> The Sarpa are winged and hostile to outsiders and live only in Middle Argonia; this camp stands on the edge of Oxhu country, where the confederacy clashes with them often. <!-- place_note:tribal-camp-19-m79/history -->
-
-The Great Nest is one enormous nest of sticks and hide on four crossed trunks, as wide as a house, with a high-backed perch at its rim. The whole band roosts in the one nest. Lines of feathers run down from it to the mud on all sides, and each is tied to a bone that rattles when it is touched. From below the archers cannot see a player who has come in under the nest itself. <!-- place_note:tribal-camp-19-m79/look --> Feathers, eggs and raided goods; they trade fish for clay beads. <!-- place_note:tribal-camp-19-m79/economy --> They look for omens in the wind. They say that the Hist are the roots of the sky. <!-- place_note:tribal-camp-19-m79/faith -->
-
-Built custom from the kit Canopy and hung rooms with its Roost set, to an outline of its own. <!-- place_note:tribal-camp-19-m79/source -->
-
-It promises the player: Hostile occupants: Sarpa archers and spearmen, 6; Boss fight: the wing-chief with the scarred crest; Boss chest: the wing-chief's bed at the bottom of the nest, with a pilgrim's gold, amber and gloves of swift drawing; Common harvestables: hawk and swamp-bird feathers on the bank. <!-- place_give:tribal-camp-19-m79/0; place_give:tribal-camp-19-m79/1; place_give:tribal-camp-19-m79/2; place_give:tribal-camp-19-m79/3 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Sarpa archers in the high nest shoot at every stranger on the bank, and the wing-chief's guard rushes down from it. <!-- place_note:tribal-camp-19-m79/dangers --> <!-- place_law:tribal-camp-19-m79; place_danger:tribal-camp-19-m79 -->
-
-The nearest stop is the rootworm stop at Aroxhu, 510 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-19-m79; road_node:place=tribal-camp-19-m79 -->
-
-
-### Xibcan
-
-A hamlet, about 80 m across, sited on swamp, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph of Xibcan; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:xibcan -->
-
-A raft-and-hide-tent hamlet in the marsh between Gaweja and Renhu. <!-- place_note:xibcan/overview --> A hamlet whose Agaceph guard their library tent and sell a few books to buyers who bargain well. <!-- place_note:xibcan/present --> About seven Agaceph, led by a literate eldest who knows every book in the library by its cover. <!-- place_note:xibcan/people --> The hamlet grew round a chest of books that its people carried off from a dead Maran outstation in the Third Era. <!-- place_note:xibcan/history -->
-
-Xibcan is six round tents of oiled hide on a pond, each lit from inside so that the shadows of the shelves can be seen on its walls. The tents are stretched over hoops on rafts and drawn up onto reed beds. The biggest is the library, and its shelves are the frame that holds the hide up. The eldest sleeps on the raft with the coffer under it, and wakes when it dips. <!-- place_note:xibcan/look --> Books, copied pages, illusion-work and eels. Prices are steep but fair. <!-- place_note:xibcan/economy --> They honour the Hist from a distance and read the missionary's tracts as comedy. <!-- place_note:xibcan/faith -->
-
-Built custom from the kit Floating villages with its screen set, to an outline of its own. <!-- place_note:xibcan/source -->
-
-It promises the player: Bookseller: the library tent's Maran books and tomes; Spell vendor: Illusion tomes to Novice, scrolls; Skill book: one Illusion skill book on the shelf; Fish and clams: eels and marsh fish; Common harvestables: marsh reed and bog beacon; Dangerous wildlife: marsh crocodiles and giant snakes; Hostile occupants: illusion-casting guards for any intruder, 2, only if its own people are provoked; Lesser treasure: a locked coffer under the eldest's raft. <!-- place_give:xibcan/0; place_give:xibcan/1; place_give:xibcan/2; place_give:xibcan/3; place_give:xibcan/4; place_give:xibcan/5; place_give:xibcan/6; place_give:xibcan/7 -->
-
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Illusion-casting guards on the approach, marsh crocodiles and giant snakes. <!-- place_note:xibcan/dangers --> <!-- place_law:xibcan; place_danger:xibcan -->
-
-The nearest stop is the boat stop at Seafalls, 790 m away across the marsh on foot. Roads run from it to Redclay Watch (track, 600 m east), Gaweja (track, 1.1 km north-west), Inoja (track, 1.8 km north), Tazhul (track, 2.6 km north), Noota Nara (track, 2.8 km north) and Joxhi (track, 2.8 km north). <!-- travel_approach:xibcan; road_node:place=xibcan -->
-
-
-### Yina
-
-A hamlet, about 80 m across, sited on riverbank, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph of Yina; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:yina -->
-
-A hamlet on the river bank where a Cantemiric Velothi ruin stands, the two sharing the same stretch of country. <!-- place_note:yina/overview --> A hamlet of raft-houses moored along the ruin's wall. They defend it against Skeith raiders and tribal bands alike. <!-- place_note:yina/present --> About six Agaceph, among them an eldest who knows every stair of the upper halls. <!-- place_note:yina/people --> The Agaceph moved in at the foot of a Velothi stronghold soon after the Flu emptied it. They use its upper halls and are not afraid of ghosts. <!-- place_note:yina/history -->
-
-Yina is a line of small coloured sails tied along the foot of an enormous black ruin, like flags along a ship. Six raft-houses are moored to iron rings in Sethiral's river wall. Each family's painted screen leans on the black stone, and a rope stair goes up from the rafts and round to the keep's landward door, through which the hamlet reaches the upper halls that are its store cupboards. One window has a light in it that is not the hamlet's. <!-- place_note:yina/look --> Illusion-work, tomes and ash-glass shards from the upper halls; they trade a little with Renhu. <!-- place_note:yina/economy --> The Agaceph stay at a respectful distance from the ruin's lower halls, where the Velothi dead lie. <!-- place_note:yina/faith -->
-
-Built custom from the kit Floating villages with its screen set, to an outline of its own. <!-- place_note:yina/source -->
-
-It promises the player: Spell vendor: Illusion tomes to Novice, scrolls; General goods trader: the eldest's trade: ash-glass shards from the upper halls, sharp enough to work into blades, scrolls the Agaceph copy, lake fish; Fish and clams: river fish; Free bed: a pallet in a raft-house, offered to a guest; Dangerous wildlife: river crocodiles at the landings; Lesser treasure: a raiders' dropped satchel. <!-- place_give:yina/0; place_give:yina/1; place_give:yina/2; place_give:yina/3; place_give:yina/4; place_give:yina/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Ancestor ghosts in the lower halls, illusions on the approach and river crocodiles. Skeith raiders try the river landings below the hamlet. <!-- place_note:yina/dangers --> <!-- place_law:yina; place_danger:yina -->
-
-The nearest stop is the boat stop at Inoja, 540 m away across the marsh on foot. Roads run from it to Inoja (track, 1.0 km north-west), Arorha (track, 1.0 km north-east), The Weapon Mat (track, 1.3 km north), Yuva-Goli (track, 1.7 km north-east), Balormaak (track, 2.5 km north) and Ayiin (track, 2.7 km north). <!-- travel_approach:yina; road_node:place=yina -->
+The nearest stop is the rootworm stop at Aroxhu, 450 m away across the marsh on foot. Roads run from it to The Smiling Stones (track, 1.3 km west) and Aroxhu (track, 1.3 km east). <!-- travel_approach:icalca; road_node:place=icalca -->
 
 
 ### Redclay Watch
 
-An outpost, about 70 m across, sited on inland, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is garrisoned, held by Aroxhu confederacy spear-watch; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-28-m86 -->
+An outpost, about 70 m across, sited on inland, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is garrisoned, held by the spear-watch of Renhu and Khiar; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-28-m86 -->
 
-A watchpost of the Oxhu-Teeleel on a clay mound above the Renhu-Seafalls road. <!-- place_note:outpost-28-m86/overview --> Five spear-bearers stand watch at a bar across the road. They let Seafalls folk and Aroxhu carts through free and take a toll from outsiders. <!-- place_note:outpost-28-m86/present --> Five Argonians who rotate in from Renhu and Khiar, led by a woman of Khiar who knows the road. <!-- place_note:outpost-28-m86/people --> Built after Arorha's boatmen lost goods to coast robbers, and manned by volunteers from Renhu and Khiar. <!-- place_note:outpost-28-m86/history -->
+Five spear-bearers dance on a drum as wide as a barn, and to the raiders in the hills it sounds like an army on the march. A square red mound with a drum stretched over the whole top of it. <!-- place_note:outpost-28-m86/overview --> Thunder has started to answer the drum at night. A pair of young wamasu have come down out of the swamp and lie beside the road below the mound, listening. The hide has a split in it, and the watch cannot stop dancing to mend it. Soft shoes are worn on the hide. A visitor in boots is asked to cross it in time with the watch, so that the army does not seem to have a limp. <!-- place_note:outpost-28-m86/present --> Four spear-bearers lent by Renhu and Khiar, and their leader, a woman of Khiar with sore feet. The runaway Tumma-Ra is sometimes by the tent. <!-- place_note:outpost-28-m86/people --> The mound was raised in the time of the leader's grandmother. It has never been attacked. <!-- place_note:outpost-28-m86/history -->
 
-Redclay Watch is a small sharp-edged red pyramid beside the road with a crown of spears. The mound has four flat faces and one stair, with a hide tent on its top inside a fence of stretched hides. The road's bar is tied to its foot. Each face has the handprints of those who have stood watch pressed in the clay, and the road-side face is full. <!-- place_note:outpost-28-m86/look --> The tolls are spent on spear-shafts, food and mats for the post. The elders of Renhu and Khiar are paid in fish and clay. <!-- place_note:outpost-28-m86/economy --> None official. The spears carry hatching-stones from their home villages. <!-- place_note:outpost-28-m86/faith -->
+A square block of a mound with a wide flat lip of hide all round its top, and one tall tent standing at the edge. The mound has straight sides and one ramp. The drumhead covers the top from edge to edge and is pegged down with posts as thick as a leg. A scale-hide tent stands on the solid corner by the ramp, with a spear rack and a grindstone. Below the lip on each side is a square mouth in the clay that lets the sound out over the road. Five spear-bearers dance on a drum as wide as a barn, and to the raiders in the hills it sounds like an army on the march. <!-- place_note:outpost-28-m86/look --> Renhu and Khiar send rice, mats and spear-shafts. Clay and dried fish go home with whoever is relieved. <!-- place_note:outpost-28-m86/economy --> Each of the five has a home beat, taught by an elder of his own village, and dances it on the days when that village buries its dead. <!-- place_note:outpost-28-m86/faith -->
 
 Built custom from the kit Red-clay mound, to an outline of its own. <!-- place_note:outpost-28-m86/source -->
 
-It promises the player: Grindstone: a grindstone beside the spear rack; Free bed: spear-watch mats in the tent; Skill trainer: Journeyman Block, the watch-leader of Khiar, who teaches it on top of the mound with a spear coming at the shield; Hostile occupants: smuggler bands on the road (x4), 120 m north-east at the Renhu-Seafalls road beyond the bar; Lesser treasure: the smugglers' cache by the road. <!-- place_give:outpost-28-m86/0; place_give:outpost-28-m86/1; place_give:outpost-28-m86/2; place_give:outpost-28-m86/3; place_give:outpost-28-m86/4 -->
+It promises the player: Skill trainer: the watch-leader, a Journeyman trainer in Block, who hits a pupil on the drumhead until he can take a blow without his feet making a sound; Unique item: Broadhide, a shield that staggers foes who strike it, in the pit under the drum with the beast's bones; Dangerous wildlife: giant centipedes in the bone pit under the drum (x4), inside; Dangerous wildlife: two young wamasu lying by the road below the mound (x2), 120 m north-east at the Renhu-Seafalls road beyond the bar; Lesser treasure: a scorched pack in the ditch where the wamasu lie, with a merchant's gold and amber; Grindstone: a grindstone beside the spear rack; Free bed: a mat in the scale-hide tent, where a guest sleeps through the noise or does not sleep. <!-- place_give:outpost-28-m86/0; place_give:outpost-28-m86/1; place_give:outpost-28-m86/2; place_give:outpost-28-m86/3; place_give:outpost-28-m86/4; place_give:outpost-28-m86/5; place_give:outpost-28-m86/6 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Smuggler bands from the coast and Sarpa raiders from the west. <!-- place_note:outpost-28-m86/dangers --> <!-- place_law:outpost-28-m86; place_danger:outpost-28-m86 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Two wamasu by the road, centipedes under the drum, and raiders from the coast if the dancing ever stops. <!-- place_note:outpost-28-m86/dangers --> <!-- place_law:outpost-28-m86; place_danger:outpost-28-m86 -->
 
 The nearest stop is the boat stop at Seafalls, 650 m away by road. Roads run from it to Vicrium (track, 140 m south-east), Renhu (track, 200 m north-east), Xibcan (track, 600 m west), Gaweja (track, 1.1 km west), Inoja (track, 1.9 km north) and Tazhul (track, 2.6 km north-west). <!-- travel_approach:outpost-28-m86; road_node:place=outpost-28-m86 -->
 
 
 ### Tazhul
 
-An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom, an egg-tending station; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-22-m77 -->
+An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-22-m77 -->
 
-Tazhul is a Root-Folk station on the edge of Okuwun-Rahei, a small outpost of Helstrom's people. <!-- place_note:outpost-22-m77/overview --> A small station with a rack of eggs and a hunters' lodge. The Root-Folk live apart from the mound villages and the Agaceph. <!-- place_note:outpost-22-m77/present --> About four Saxhleel, hunters and an egg-minder, wary of strangers. <!-- place_note:outpost-22-m77/people --> Helstrom's Root-Folk man stations through the inner swamp. At Tazhul they tend eggs on a warm mud-bank and hunt the marsh around it. <!-- place_note:outpost-22-m77/history -->
+Elsewhere an egg that will not hatch sinks into the roots and fades. At Tazhul those eggs come up again. Four lodges along the back of one humped root. <!-- place_note:outpost-22-m77/overview --> Two eggs came up last month cold and grey, which has not happened before. The egg-minder has them in her own bed. She wants them carried down to whoever does the tapping, and she is too stiff to go. The late-hatched belong to no tribe, so each is given to the first person who makes it laugh. A visitor may be handed one to see what happens. <!-- place_note:outpost-22-m77/present --> Four people live in the lodges, and one below. In the lodges are the egg-minder, two hunters and a late-hatched girl of nine who knows songs that are three hundred years old. The old man in the root has not come up for forty years. <!-- place_note:outpost-22-m77/people --> Helstrom's hunters followed a wounded boar here and found a child a week old sitting on a root. He was the first. <!-- place_note:outpost-22-m77/history -->
 
-Tazhul is three thick roots lying side by side on a mud-bank like sleeping crocodiles, with doors in their sides. The lodges are the hollows under the roots, walled in front with mud and reed. A cypress platform on posts stands over the water for the hides. The trap-line path runs north from the lodges lined with the grave-stakes of the station's dead, with the hunters' watch-hide beside it. The hunters' stash is behind the racks, in the hollow where the roots cross. <!-- place_note:outpost-22-m77/look --> Hunting, eggs and sap-gathering; they sell hides and skins to Aroxhu. <!-- place_note:outpost-22-m77/economy --> They have no Hist here. They warm the eggs to a rhythm that, they say, the Hist sets from afar. <!-- place_note:outpost-22-m77/faith -->
+A great root that humps out of the swamp four times, each hump swollen like a snake that has eaten. The root rises out of the swamp in four humps. Each is hollow underneath and walled with mud and moss to make a lodge. The bark along the top is studded with eggs, some only a bulge and some half out and shining, each with a collar of moss and a lamp. A shaft with a stair goes down through the wood in the last lodge. Elsewhere an egg that will not hatch sinks into the roots and fades. At Tazhul those eggs come up again. <!-- place_note:outpost-22-m77/look --> Hides and skins are carried to Aroxhu. The people of Helstrom send lamp oil and ask no questions. <!-- place_note:outpost-22-m77/economy --> The root is Helstrom's own, a long way from its tree. The dead of the station are staked along the north path, facing it. <!-- place_note:outpost-22-m77/faith -->
 
 Built custom from the kit Root and Sap (the Root-Roads), to an outline of its own. <!-- place_note:outpost-22-m77/source -->
 
-It promises the player: Hunter buyer: hides, skins and raw meat from the lodge; Tanning rack: the lodge rack; Cooking pot: the lodge fire; Rare harvestable: swamp fungal pod and bog beacon off the mud-bank; Free bed: a bedroll in the lodge; Dangerous wildlife: crocodiles and giant snakes on the paths; Hostile occupants: Root-Folk hunters who attack strangers on the trap line, 2, only if its own people are provoked; Lesser treasure: a hunter's stash behind the egg-racks. <!-- place_give:outpost-22-m77/0; place_give:outpost-22-m77/1; place_give:outpost-22-m77/2; place_give:outpost-22-m77/3; place_give:outpost-22-m77/4; place_give:outpost-22-m77/5; place_give:outpost-22-m77/6; place_give:outpost-22-m77/7 -->
+It promises the player: Unique item: the Minder's Gloves, which make healing spells cost less, given by the old man in the root for bringing down the two cold eggs; Rare harvestable: fungal pod and bog beacon on the warm bark (x3); Hunter buyer: a hunter in the first lodge, who sells hides, meat, bone arrows and a hunting bow; Tanning rack: a tanning rack behind the hunters' lodge; Cooking pot: a cooking pot over the lodge fire; Free bed: a bedroll in the second lodge, under a ceiling with eggs in it; Hostile occupants: two Root-Folk hunters on the trap line, who shoot at a stranger who touches a stake (x2), only if its own people are provoked; Dangerous wildlife: giant snakes that come for the eggs (x2), inside; Lesser treasure: a hunter's bundle behind the hide racks, with steel arrows and a pouch of gold. <!-- place_give:outpost-22-m77/0; place_give:outpost-22-m77/1; place_give:outpost-22-m77/2; place_give:outpost-22-m77/3; place_give:outpost-22-m77/4; place_give:outpost-22-m77/5; place_give:outpost-22-m77/6; place_give:outpost-22-m77/7; place_give:outpost-22-m77/8 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles, giant snakes and the Root-Folk's own traps on every path. <!-- place_note:outpost-22-m77/dangers --> <!-- place_law:outpost-22-m77; place_danger:outpost-22-m77 -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Snakes in the trees, crocodiles in the deeper water and traps beside the path. The hunters will shoot a stranger who touches a grave-stake. <!-- place_note:outpost-22-m77/dangers --> <!-- place_law:outpost-22-m77; place_danger:outpost-22-m77 -->
 
-The nearest stop is the boat stop at Inoja, 420 m away across the marsh on foot. Roads run from it to Joxhi (track, 660 m north-east), Noota Nara (track, 980 m north-west), Yuvexa (track, 1.2 km north-east), Hirecan (track, 1.3 km west), Inoja (track, 1.4 km east) and Chalkmoth Pit (track, 1.5 km north). <!-- travel_approach:outpost-22-m77; road_node:place=outpost-22-m77 -->
+The nearest stop is the boat stop at Inoja, 420 m away across the marsh on foot. Roads run from it to Joxhi (track, 660 m north-east), Noota-Nara (track, 980 m north-west), Yuvexa (track, 1.2 km north-east), Hirecan (track, 1.3 km west), Inoja (track, 1.4 km east) and Skull Kiln (track, 1.5 km north). <!-- travel_approach:outpost-22-m77; road_node:place=outpost-22-m77 -->
 
 
 ### Seafalls Lighthouse
 
-A lighthouse, about 50 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by The Spray-Folk of Seafalls, the lamp-tender's family; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:seafalls-lighthouse -->
+A lighthouse, about 50 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a lamp-tender, for the pilots of Seafalls; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:seafalls-lighthouse -->
 
-A tall beacon house on the point south-east of the falls, to warn ships off the shoals. <!-- place_note:seafalls-lighthouse/overview --> The lamp-tender lights it every night. He burns fish-oil bought from Archon and sells directions to travellers who have lost their way. <!-- place_note:seafalls-lighthouse/present --> Three Argonians live here, the lamp-tender and his two hatchlings. One hatchling is a trained watcher with a long glass. <!-- place_note:seafalls-lighthouse/people --> The East Empire Company built it for its Archon-Thorn run. The Spray-Folk have tended the light since the secession. <!-- place_note:seafalls-lighthouse/history -->
+The lamp of the lighthouse is the glowing lure of a giant dead angler fish, and every crab on the reef has climbed the stairs to get at it. A stone tower on a reef with a fish's head as big as a house for its lantern room. <!-- place_note:seafalls-lighthouse/overview --> The lamp drew the crabs. They came up the outside, then up the stair, and now the gallery is full of them to the top of the teeth and they are eating the glow off the bulb. The tender and his two hatchlings have shut themselves in the kitchen. No boat has come in after dark for five days. The tender's mother was drowned by this fish. He wishes it good evening each night when he goes up, and visitors are expected to do the same. <!-- place_note:seafalls-lighthouse/present --> An old lamp-tender and two hatchlings of Seafalls who are learning the work. <!-- place_note:seafalls-lighthouse/people --> The Empire began the tower and left it without a lantern. The pilots finished it with what the sea sent. <!-- place_note:seafalls-lighthouse/history -->
 
-Seafalls Lighthouse is a white tower shaped like a chess piece, wide at the foot and narrow at the neck, with a brass head that flashes in the sun. The tower is lime-washed stone with the gallery open on all sides. The tender's hut leans on its landward side and the boat-slip is below. The gallery floor is a grating, so the pirates who have seized it can be seen from the stair beneath their feet. <!-- place_note:seafalls-lighthouse/look --> The pilots of Seafalls give the lamp-tender a share of the salvage from every wreck on the shoals. <!-- place_note:seafalls-lighthouse/economy --> The lamp-tender has a clay lamp for the lost dead and lights it with the beacon. <!-- place_note:seafalls-lighthouse/faith -->
+A plain round tower with a huge toothed head on top of it, jaws open to the sea, and one long rod curving over with a bulb on the end. A rock landing leads up to the tower door. A stair winds up past the tender's kitchen, a store and a sleeping room to a hatch, and through the hatch is the gallery, inside the mouth. The lower teeth make its rail. The rod goes up from the skull above, and is as thick as a mast. The lamp of the lighthouse is the glowing lure of a giant dead angler fish, and every crab on the reef has climbed the stairs to get at it. <!-- place_note:seafalls-lighthouse/look --> The pilots of Seafalls give the tender a share of what they salvage. A merchant in Archon still sends him lamp oil, and he fries with it. <!-- place_note:seafalls-lighthouse/economy --> A chime for the drowned hangs in the gallery between two teeth. <!-- place_note:seafalls-lighthouse/faith -->
 
-Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:seafalls-lighthouse/source -->
+Built custom from the kit Imperial frontier (the Gideon kit) with its ruin set, to an outline of its own. <!-- place_note:seafalls-lighthouse/source -->
 
-It promises the player: Free bed: the lamp-tender's hut; Common harvestables: shoal shellfish and driftwood on the point (x3); Hostile occupants: Skeith pirates who have seized the gallery (x3); Lesser treasure: the lamp-tender's salvage chest, with ships' brass, pearls and a set of storm-boots. <!-- place_give:seafalls-lighthouse/0; place_give:seafalls-lighthouse/1; place_give:seafalls-lighthouse/2; place_give:seafalls-lighthouse/3 -->
+It promises the player: Unique item: the Little Lure, a staff whose light calms a foe, growing on the bones in the cave under the tower; Dangerous wildlife: mudcrabs, one after another, up the stair and all over the gallery (x9), inside; Lesser treasure: the tender's strong box in the store, with salvaged brass, pearls and a pair of storm-boots; Free bed: a spare berth in the sleeping room, once the crabs are out; Cooking pot: a cooking pot on the kitchen stove, big enough for a crab; Common harvestables: mussels and sea-pink on the rocks (x4). <!-- place_give:seafalls-lighthouse/0; place_give:seafalls-lighthouse/1; place_give:seafalls-lighthouse/2; place_give:seafalls-lighthouse/3; place_give:seafalls-lighthouse/4; place_give:seafalls-lighthouse/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. Falls from the gallery, slippery rocks and Skeith pirates who have seized the tower. <!-- place_note:seafalls-lighthouse/dangers --> <!-- place_law:seafalls-lighthouse; place_danger:seafalls-lighthouse -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. Crabs on every step. The rail of the gallery is open where a tooth is missing. <!-- place_note:seafalls-lighthouse/dangers --> <!-- place_law:seafalls-lighthouse; place_danger:seafalls-lighthouse -->
 
 The nearest stop is the boat stop at Seafalls, 140 m away across the marsh on foot. No road reaches it. <!-- travel_approach:seafalls-lighthouse; road_node:place=seafalls-lighthouse -->
 
 
-### Grassback
+### The Thirsty Jugs
 
-A farm, about 50 m across, sited on inland, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a Seafalls family; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-28-m89 -->
+A farm, about 50 m across, sited on inland, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a guar-herding family of Seafalls; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-28-m89 -->
 
-A guar farm on the meadow between Seafalls and the Khiar road. <!-- place_note:farm-28-m89/overview --> A small guar herd and a rice paddy, with a path to Seafalls. <!-- place_note:farm-28-m89/present --> Four Argonians of Seafalls work the meadow, two adults and two hatchlings. <!-- place_note:farm-28-m89/people --> Founded by a Seafalls family who fell out with the pilot-elder and wanted their own ground. <!-- place_note:farm-28-m89/history -->
+Eight pitcher plants as tall as towers swallow anything that comes near them, and a farm family goes down on ropes to fetch it back. Eight pitcher plants as tall as towers beside a low turf house. <!-- place_note:farm-28-m89/overview --> The south jug has shut its lid on the family's best guar. She is alive in there. Her bell can be heard from the house. A jug will open again for something sweeter than a guar, and the children are too light to carry the honeycomb up. Nothing sweet is carried past the shed. Visitors are asked to wash their hands before they cross the meadow, and they had better do it. <!-- place_note:farm-28-m89/present --> A man, his wife, their grown son and two hatchlings, and the hatchlings are kept on ropes outdoors. Jeen-Wei, the old herder, works for them against a debt and may not leave until it is paid. <!-- place_note:farm-28-m89/people --> The family left Seafalls after the pilot-elder accused them of losing her boat. It has since come up out of the west jug in good order. She has not said sorry. <!-- place_note:farm-28-m89/history -->
 
-Grassback's house is a long green ridge in a green field, and it takes the guar standing on the roof to show that it is a house. The reed house is turfed over from the ground up on both sides. The byre is at one end and the family at the other, with a clay fence round the yard. The thieves' bundle is in the paddy ditch, and the stolen guar can be heard from the ridge. <!-- place_note:farm-28-m89/look --> Guar hide, milk and rice, sold at Seafalls. A few of the herd go to Archon on the pilots' boats. <!-- place_note:farm-28-m89/economy --> They keep a clay guar at the door and leave the sea's old stories to the village. <!-- place_note:farm-28-m89/faith -->
+A crowd of tall fat-bellied jugs at every height with their lids tipped back, and one long low grassy roof beside them. The longhouse stands at the edge of the meadow under its grass. A plank walk on posts leads from its gable to the lip of the nearest jug and on across the others, and from each lip a knotted rope goes down inside. The guar shed is a fallen lid propped on posts. Eight pitcher plants as tall as towers swallow anything that comes near them, and a farm family goes down on ropes to fetch it back. <!-- place_note:farm-28-m89/look --> Hide, milk and rice are sold at Seafalls, and a few guar go to Archon on the pilots' boats. People who have lost something along the coast come here to ask for it. <!-- place_note:farm-28-m89/economy --> The first cup of milk each morning is poured into the oldest jug. <!-- place_note:farm-28-m89/faith -->
 
 Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:farm-28-m89/source -->
 
-It promises the player: Common harvestables: marsh herbs and rice on the meadow, and mushrooms from the north side of the roof (x4); Cooking pot: the farmhouse pot; Free bed: a mat in the reed house; Dangerous wildlife: crocodiles in the paddy (x2); Hostile occupants: smuggler thieves with the stolen guar (x3); Lesser treasure: the thieves' hidden bundle. <!-- place_give:farm-28-m89/0; place_give:farm-28-m89/1; place_give:farm-28-m89/2; place_give:farm-28-m89/3; place_give:farm-28-m89/4; place_give:farm-28-m89/5 -->
+It promises the player: Unique item: Thinblade, a sword eaten so thin that it swings faster than a dagger, in the root cellar under the south jug; Free bed: a spare bed at the warm end of the longhouse; Cooking pot: a cooking pot over the longhouse hearth; General goods trader: the family's shelf in the longhouse, with hide, milk, rice and things out of the jugs, among them iron tools, arrows, a hide shield and a silver ring worn thin; Common harvestables: young pitcher plants, marsh herbs and rice in the meadow (x5); Dangerous wildlife: giant leeches in the root cellar (x3), inside; Lesser treasure: a satchel hooked by its strap on the lip of the tallest jug. <!-- place_give:farm-28-m89/0; place_give:farm-28-m89/1; place_give:farm-28-m89/2; place_give:farm-28-m89/3; place_give:farm-28-m89/4; place_give:farm-28-m89/5; place_give:farm-28-m89/6 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles in the paddy, marsh predators for the herd and smuggler thieves. <!-- place_note:farm-28-m89/dangers --> <!-- place_law:farm-28-m89; place_danger:farm-28-m89 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. The sour water stings and eats leather. There is a crocodile in the paddy, and leeches in the roots. <!-- place_note:farm-28-m89/dangers --> <!-- place_law:farm-28-m89; place_danger:farm-28-m89 -->
 
-The nearest stop is the boat stop at Seafalls, 190 m away across the marsh on foot. Roads run from it to The White Pans (track, 210 m north), Mazurath (track, 510 m south) and Khiar (track, 660 m south-west). <!-- travel_approach:farm-28-m89; road_node:place=farm-28-m89 -->
-
-
-### The White Pans
-
-A farm, about 50 m across, sited on inland, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a Seafalls family; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-28-m87 -->
-
-A farm on the salt flats inland of Seafalls, where the household raises salt-tolerant rice and fowl for the harbour. <!-- place_note:farm-28-m87/overview --> A working holding that sells its salt and sedge to Seafalls. <!-- place_note:farm-28-m87/present --> Three Argonians of Seafalls live here, a mother and her two grown children. <!-- place_note:farm-28-m87/people --> A Seafalls family cleared it for growing the food they cannot fish. <!-- place_note:farm-28-m87/history -->
-
-The White Pans is a field of square mirrors with a tall thin chimney standing in it. The salt-pans are edged with sedge and laid out like a board, and the boiling shed with its stack stands in the middle. The one reed house is on a mound beside it with a mat for a guest. One pan is never raked, and the smugglers' cache is under its crust. <!-- place_note:farm-28-m87/look --> Sea-salt boiled in clay pans, sedge for roofing and hardy marsh vegetables. The family sells to Seafalls. <!-- place_note:farm-28-m87/economy --> They go to Seafalls for the death-dances and keep a painted shell at the door. <!-- place_note:farm-28-m87/faith -->
-
-Built custom from the kits Woven reed and Red-clay mound, to an outline of its own. <!-- place_note:farm-28-m87/source -->
-
-It promises the player: Common harvestables: salt piles from the pans (x6); Cooking pot: the boiling shed's salt pot; Free bed: a mat in the reed house; Dangerous wildlife: mudcrabs on the pans (x2); Hostile occupants: smugglers who return for the cache (x2); Lesser treasure: the smugglers' cache under the crust of the pan that is never raked, with Dunmer jewels and an untaxed glass dagger. <!-- place_give:farm-28-m87/0; place_give:farm-28-m87/1; place_give:farm-28-m87/2; place_give:farm-28-m87/3; place_give:farm-28-m87/4; place_give:farm-28-m87/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Mudcrabs on the pans and smugglers passing on the road. <!-- place_note:farm-28-m87/dangers --> <!-- place_law:farm-28-m87; place_danger:farm-28-m87 -->
-
-The nearest stop is the boat stop at Seafalls, 430 m away by road. Roads run from it to Vicrium (track, 90 m north-east), The Net House (track, 150 m east) and Grassback (track, 210 m south). <!-- travel_approach:farm-28-m87; road_node:place=farm-28-m87 -->
+The nearest stop is the boat stop at Seafalls, 190 m away across the marsh on foot. Roads run from it to The Weather Pans (track, 210 m north), Mazurath (track, 510 m south) and Khiar (track, 660 m south-west). <!-- travel_approach:farm-28-m89; road_node:place=farm-28-m89 -->
 
 
-### The Net House
+### The Weather Pans
 
-A homestead, about 50 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a lone Spray-Folk household; 2 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:homestead-29-m88 -->
+A farm, about 50 m across, sited on inland, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a salt-raking family of Seafalls; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-28-m87 -->
 
-A single house above the shingle between the farms and the sea, a day's walk from Seafalls. <!-- place_note:homestead-29-m88/overview --> The household sells nets and rope to Seafalls and to coast boats, and sells the walker a meal, a floor to sleep on, fishing spears and the tools the niece salvages off the beach. <!-- place_note:homestead-29-m88/present --> Two Argonians live at the Net House, an old net-maker and her niece. They take turns watching the beach. <!-- place_note:homestead-29-m88/people --> A net-maker of Seafalls built the house here because she wanted the quiet of the shore, and her niece came to live with her. <!-- place_note:homestead-29-m88/history -->
+The salt here takes in the weather that it dries under, and a jar of it opened indoors lets that weather out. A small house of salt above rows of shallow mirror pans. <!-- place_note:farm-28-m87/overview --> The oldest block in the cellar has cracked. It is black, and thunder comes out of it on clear days. The mother wants the storm out of her house, and she wants it done by a stranger who has no children. A guest is asked what weather he would like for the evening, and one jar is opened. Most ask for a sunset. The mother will open anything except the last of the snow, which was raked on her wedding day. <!-- place_note:farm-28-m87/present --> A mother and her two grown children, all of Seafalls and all better on stilts than off them. <!-- place_note:farm-28-m87/people --> A family of Seafalls cut the first pan four generations ago to have something to sell in the months when boats stay in. <!-- place_note:farm-28-m87/history -->
 
-The Net House is a plank shack tied to a ship's mast that has been set in the shingle, with nets falling from the top on every side like a tent's skirts. The shack is one room on a platform. The nets hang round it all day, and the light inside comes through them in squares. From the mast-step the net-makers can see the smugglers' fire along the beach, and they have never lit a lamp on that side. <!-- place_note:homestead-29-m88/look --> The household twists nets, rope and cord from coast-grass and sells them to Seafalls. They dig clams on the shingle and dry fish on racks. <!-- place_note:homestead-29-m88/economy --> They hang a knotted cord on the fence for every wreck on this coast, in the way of the Spray-Folk. <!-- place_note:homestead-29-m88/faith -->
+A white house slumped like a burnt candle, with a tall leaning stack, above water laid out in wide low steps. The pans go down toward the sea in rows, with sedge banks between them to walk on. The salt house stands above the highest row. It has two rooms and a boiling floor under the stack, and its windows are places where the salt was sawn thin. The shelves are lined with jars that glow, smoke, sweat or spark. The salt here takes in the weather that it dries under, and a jar of it opened indoors lets that weather out. <!-- place_note:farm-28-m87/look --> Plain salt, sedge and pickled glasswort go to Seafalls. Mages buy the storm jars and pilots buy a calm for luck. <!-- place_note:farm-28-m87/economy --> For a death-dance at Seafalls the family are asked for a jar that dried on one of the dead person's happy days. They bring it without charge. <!-- place_note:farm-28-m87/faith -->
+
+Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:farm-28-m87/source -->
+
+It promises the player: Power or ability altar: Old Weather, a power that brings a thunderstorm down on foes in the open once a day, learnt by throwing a piece of the black block into the lowest pan; General goods trader: the mother's shelf in the salt house, with coarse salt, fire salts, frost salts, sedge rope, iron knives, lamp oil and lockpicks; Common harvestables: heaps of salt beside the pans (x6); Cooking pot: a cooking pot over the fire on the boiling floor; Free bed: a sleeping mat in the salt house, under the thin window; Dangerous wildlife: mudcrabs crusted white with salt, in the farthest pans (x3), 120 m south at in the farthest pans; Lesser treasure: a peddler's oilcloth bundle under the crust of the middle row, with Dunmer jewels and a glass dagger. <!-- place_give:farm-28-m87/0; place_give:farm-28-m87/1; place_give:farm-28-m87/2; place_give:farm-28-m87/3; place_give:farm-28-m87/4; place_give:farm-28-m87/5; place_give:farm-28-m87/6 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Mudcrabs lie under the crust of the middle row. The jars on the top shelf are bad years and should be left shut. <!-- place_note:farm-28-m87/dangers --> <!-- place_law:farm-28-m87; place_danger:farm-28-m87 -->
+
+The nearest stop is the boat stop at Seafalls, 430 m away by road. Roads run from it to Vicrium (track, 90 m north-east), The House on the Line (track, 150 m east) and The Thirsty Jugs (track, 210 m south). <!-- travel_approach:farm-28-m87; road_node:place=farm-28-m87 -->
+
+
+### The House on the Line
+
+A homestead, about 50 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a net-maker of Seafalls and her niece; 2 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:homestead-29-m88 -->
+
+An old woman has had the same fish on her line for thirty years, and it has pulled her house halfway down the beach. One small leaning house on runners, moored with ships' anchors. <!-- place_note:homestead-29-m88/overview --> The line has begun to jerk in the evenings, three short pulls and a rest. The old woman thinks that the fish is tiring. Her niece has been listening, and thinks that it is counting to three before it heaves. Whoever visits is asked to take a turn on the capstan before he sits down. He pushes with all his strength and gets nothing. Then he is given supper. <!-- place_note:homestead-29-m88/present --> An old net-maker of Seafalls and her niece, who does the selling. The old man in the cave has not been up for some years. <!-- place_note:homestead-29-m88/people --> Thirty years ago there was a dance at Seafalls. She and a young diver both left early to see to a line, and they have both wondered what became of the other. <!-- place_note:homestead-29-m88/history -->
+
+A small house tipped forward on runners, two rods as tall as masts bent over in front of it, and a heap of anchors behind. The house is one room on ship's runners. Five anchors are dug in behind it with chains to the back wall. In front two bent rods carry the line, and inside it is wound on a capstan that takes up half the floor. Nets hang from every beam, and the niece sleeps in the largest. An old woman has had the same fish on her line for thirty years, and it has pulled her house halfway down the beach. <!-- place_note:homestead-29-m88/look --> Nets, rope and spears go to Seafalls. Boats that pass call for supper and a try at the capstan. <!-- place_note:homestead-29-m88/economy --> She says a prayer for the fish's health each night. She would be sorry to win. <!-- place_note:homestead-29-m88/faith -->
 
 Built custom from the kit Wreck timber, to an outline of its own. <!-- place_note:homestead-29-m88/source -->
 
-It promises the player: General goods trader: the net-maker's door, with coast-grass nets, rope and fishing spears and the salvaged tools that the niece finds on the beach; Fish and clams: clams on the shingle, fish from the shallows; Cooking pot: the household hearth pot; Free bed: a pallet by the hearth, offered to a walker; Dangerous wildlife: mudcrabs on the shingle; Hostile occupants: smugglers camped on the shingle, 2 to 3; Lesser treasure: a smugglers' dropped satchel. <!-- place_give:homestead-29-m88/0; place_give:homestead-29-m88/1; place_give:homestead-29-m88/2; place_give:homestead-29-m88/3; place_give:homestead-29-m88/4; place_give:homestead-29-m88/5; place_give:homestead-29-m88/6 -->
+It promises the player: Unique item: the Barb, a double-ended hook used as a war axe, which slows a foe whom it strikes; it is given by either fisher once he or she has been told the truth; General goods trader: the niece's stall by the capstan, with nets, rope, fishing spears, hide boots, iron tools, arrows and a boat's lantern; Free bed: a spare net to sleep in, slung from the beams; Cooking pot: a cooking pot on the stove behind the capstan; Fish and clams: clams on the shingle and fishing off the rocks; Dangerous wildlife: mudcrabs along the sunken rope, and a slaughterfish at the cleft (x4), inside; Lesser treasure: a chest that the old man has filled with things that sank past his door. <!-- place_give:homestead-29-m88/0; place_give:homestead-29-m88/1; place_give:homestead-29-m88/2; place_give:homestead-29-m88/3; place_give:homestead-29-m88/4; place_give:homestead-29-m88/5; place_give:homestead-29-m88/6 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Mudcrabs on the shingle, and smugglers who sometimes land at night and take the nets, rope and dried fish they find. <!-- place_note:homestead-29-m88/dangers --> <!-- place_law:homestead-29-m88; place_danger:homestead-29-m88 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Mudcrabs all along the rope, and a slaughterfish that lives at the cleft. <!-- place_note:homestead-29-m88/dangers --> <!-- place_law:homestead-29-m88; place_danger:homestead-29-m88 -->
 
-The nearest stop is the boat stop at Seafalls, 280 m away by road. Roads run from it to The White Pans (track, 150 m west) and Seafalls (track, 280 m south-east). <!-- travel_approach:homestead-29-m88; road_node:place=homestead-29-m88 -->
+The nearest stop is the boat stop at Seafalls, 280 m away by road. Roads run from it to The Weather Pans (track, 150 m west) and Seafalls (track, 280 m south-east). <!-- travel_approach:homestead-29-m88; road_node:place=homestead-29-m88 -->
 
 
 ## What ranges it
@@ -418,7 +418,7 @@ Crocodiles, giant snakes, Sarpa raiders, smuggler landings and ghosts in the Vel
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 1% safe, 5% settled, 43% wild, 41% dangerous and 10% deadly. <!-- region:okuwun-rahei; cell:region=okuwun-rahei -->
 
-Places that fight a visitor: Anvadas (abandoned, deadly: ruined; what moved in: skeletal guards and ancestor ghosts, 6; crocodiles in the drowned courtyard; the household's warden ghost in the tower); Mazurath (hostile, dangerous: ruined, held by the smuggling crew's captain on the upper tier, beside the captive); Sethiral (abandoned, deadly: ruined; what moved in: ancestor ghosts and skeletal guards, 6; river crocodiles at the landing; the household's ghost behind the humming door); The Great Nest (hostile, deadly: a camp whose own people attack: Sarpa archers and spearmen, 6). <!-- place_danger:velothi-ruin-24-m84; place_danger:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m82; place_danger:tribal-camp-19-m79 -->
+Places that fight a visitor: Anvadas (abandoned, deadly: ruined; what moved in: the ghost of the family's steward, in chitin mail, who guards the vault; ghosts of the household, who attack a guest that behaves badly; crocodiles in the drowned court); Mazurath (hostile, dangerous: occupied: a smuggling band, below its dead household); Sethiral (abandoned, deadly: ruined; what moved in: the household's bound ghost, behind the humming door; ghosts of the household, each in his own hall, who can be fought or silenced; river crocodiles at the landing); The Bed Nest (hostile, deadly: a camp whose own people attack: the wing-chief, who has a scarred crest and a glass spear). <!-- place_danger:velothi-ruin-24-m84; place_danger:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m82; place_danger:tribal-camp-19-m79 -->
 
 ## Hooks the data already holds
 
@@ -439,122 +439,144 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - An old crewman will pay to learn whether that is true. <!-- place_note:yulca/hooks -->
 - By the old accounts, it is a small port town of smugglers and freebooters on the bank of a waterway that reaches the sea. <!-- place_note:yulca/overview -->
 
+**Seafalls.**
+
+- Should the girl say that she made the dive? <!-- place_note:seafalls/hooks -->
+- In the cave what is said is binding, and the stranger is the witness. <!-- place_note:seafalls/hooks -->
+- A ship at the landing does not carry what her master says she carries. <!-- place_note:seafalls/hooks -->
+- The diver Ixil-Ma went to look for the Septim wreck and has not come home. <!-- place_note:seafalls/hooks -->
+- What is said aloud behind the fall is binding, so weddings, quarrels and the choice of a leader are settled there. <!-- place_note:seafalls/present -->
+- They came along the coast after they had lost their Hist, and stopped where they could not hear them weep. <!-- place_note:seafalls/history -->
+- The burnt shell of the barge-store stands on the shore, where goods for the north used to wait. <!-- place_note:seafalls/economy -->
+
 **Inoja.**
 
 - A Thorn buyer has paid for a barge of pots that never arrived. <!-- place_note:inoja/hooks -->
 - The ferryman saw something on the river that night but will only tell a friend. <!-- place_note:inoja/hooks -->
 - The elders rule disputes between buyers and sellers. <!-- place_note:inoja/present -->
 
-**Seafalls.**
+**Vicrium.**
 
-- The pilot-elder needs a successor but has chosen a hatchling who cannot swim. <!-- place_note:seafalls/hooks -->
-- A ship lies at the landing whose cargo does not match its master's story. <!-- place_note:seafalls/hooks -->
-- Archon's chartered privateer wants the pilots to stop the ship from sailing and to say nothing about it. <!-- place_note:seafalls/hooks -->
-
-**Gaweja.**
-
-- An Agaceph rafter has gone missing. <!-- place_note:gaweja/hooks -->
-- The fishers found his raft empty in the reeds. <!-- place_note:gaweja/hooks -->
-- They pull up worked stones in their nets, and a stranger digs in the shallows by night. <!-- place_note:gaweja/hooks -->
-- On the point stands a fishers' post of woven reeds, with a knotted cord for every boat lost. <!-- place_note:gaweja/faith -->
-
-**Joxhi.**
-
-- The diggers have broken through into a buried stone hall of old Ayleid make and will not go back down. <!-- place_note:joxhi/hooks -->
-- The elder is looking for an outsider willing to go and look. <!-- place_note:joxhi/hooks -->
-- The Sarpa have heard of the hall. <!-- place_note:joxhi/hooks -->
-
-**Khiar.**
-
-- The boat-wright is building a ship for a stranger who paid in old bronze pieces from the headland ruin. <!-- place_note:khiar/hooks -->
-- The ruin glows after dark. <!-- place_note:khiar/hooks -->
-- Its people dislike the Skeith smugglers' habit of landing at the cape. <!-- place_note:khiar/present -->
+- Who is walking about behind the roof fall? <!-- place_note:vicrium/hooks -->
+- The miners will not go and see. <!-- place_note:vicrium/hooks -->
+- A yellow girl and a rust boy want to start a new blue gang, and have asked a stranger to find out how long a person has down there. <!-- place_note:vicrium/hooks -->
+- The roof came down in the lower galleries and killed two men, and the timber door to them has been locked since. <!-- place_note:vicrium/present -->
+- They are smugglers, who have found the old wet adit and moved in. <!-- place_note:vicrium/present -->
 
 **Renhu.**
 
-- A stranger bought a boat in Renhu. <!-- place_note:renhu/hooks -->
-- It has now turned up in Skeith's camp with the elder's mark burned into the keel. <!-- place_note:renhu/hooks -->
-- At night the villagers see a signal light on the bluff. <!-- place_note:renhu/hooks -->
-- The elders watch for Skeith smugglers who sometimes buy their boats. <!-- place_note:renhu/present -->
-- Grave-stakes of drowned netters stand along the mound edge. <!-- place_note:renhu/faith -->
+- What does the shell plate say? <!-- place_note:renhu/hooks -->
+- A guest who can hold his breath could go and ask. <!-- place_note:renhu/hooks -->
+- A boat bought here by a stranger has turned up at Skeith with the elder's mark burnt into the keel. <!-- place_note:renhu/hooks -->
 
-**Vicrium.**
+**Yina.**
 
-- An old strongbox of the Kothringi knights of Gideon lies in the sealed lower galleries. <!-- place_note:vicrium/hooks -->
-- The gallery-boss has the key to the timber door. <!-- place_note:vicrium/hooks -->
-- There is also a way round the door through the flooded drift, past the crocodiles. <!-- place_note:vicrium/hooks -->
-- The lower ones are plugged with clay behind a locked timber door after a roof fall killed two men. <!-- place_note:vicrium/present -->
+- The oldest woman wants the garden door opened. <!-- place_note:yina/hooks -->
+- Her sons say that she is not ready, and she is ninety-one. <!-- place_note:yina/hooks -->
+- The eldest will be sixty in the spring and has asked a stranger what it is like down there. <!-- place_note:yina/hooks -->
+- The old people have shut the stair door over a quarrel. <!-- place_note:yina/present -->
+
+**Joxhi.**
+
+- The diggers broke through on the second ledge and will not go back. <!-- place_note:joxhi/hooks -->
+- They will tell a stranger what they saw. <!-- place_note:joxhi/hooks -->
+- Who can tell the old woman that the masters are not coming? <!-- place_note:joxhi/hooks -->
+
+**Gaweja.**
+
+- Should the sleepers be woken? <!-- place_note:gaweja/hooks -->
+- The elders ask a stranger, because each of them has something to lose by the answer. <!-- place_note:gaweja/hooks -->
+- The old woman wants news of a husband who said that he would sit up and wait for the rain. <!-- place_note:gaweja/hooks -->
+
+**Khiar.**
+
+- A fisherman of Khiar took a jar up to the green fire on Mazurath. <!-- place_note:khiar/hooks -->
+- It had the ashes of his children's blankets in it. <!-- place_note:khiar/hooks -->
+- He has not come down. <!-- place_note:khiar/hooks -->
+- Who is the ship for? <!-- place_note:khiar/hooks -->
+- The boat-wright would like to know before he hands her over. <!-- place_note:khiar/hooks -->
+- The stranger who ordered her comes to the cape stones only at night and will not come nearer. <!-- place_note:khiar/present -->
+
+**Xibcan.**
+
+- Which of the eight is the killer? <!-- place_note:xibcan/hooks -->
+- The faces are alike and the hands are not. <!-- place_note:xibcan/hooks -->
+- The eldest wants lamp-glass from the drowned mission and pays in books. <!-- place_note:xibcan/hooks -->
+- Books are bought with lamp-glass from the drowned mission, which goes to a trader at Seafalls. <!-- place_note:xibcan/economy -->
 
 **Anvadas.**
 
-- A sealed vault door opens only to the right family tablet, and the Oxhu tell of a tablet carried off into the marsh. <!-- place_note:velothi-ruin-24-m84/hooks -->
-- A hedge-mage of Alten Corimont will pay for any carved Velothi tablet that survives. <!-- place_note:velothi-ruin-24-m84/hooks -->
+- The grandmother wants the rolling stopped. <!-- place_note:velothi-ruin-24-m84/hooks -->
+- The smallest ghost at the table knows what it is and is afraid to say, because he was told not to play with it at dinner. <!-- place_note:velothi-ruin-24-m84/hooks -->
 
 **Mazurath.**
 
-- A Khiar fisherman is held captive on the upper tier by the smugglers. <!-- place_note:velothi-ruin-28-m92/hooks -->
-- Their cache lies in the sea-cave below. <!-- place_note:velothi-ruin-28-m92/hooks -->
-- Khiar's villagers will not go up after dark. <!-- place_note:velothi-ruin-28-m92/people -->
-- The household's ghosts are blamed for the glow on the sea-cliff, and a smuggling crew uses the lower cave. <!-- place_note:velothi-ruin-28-m92/people -->
-- Now a draw for scavengers and for a smuggling crew's cache. <!-- place_note:velothi-ruin-28-m92/economy -->
+- The fisherman wants to put the blankets in the fire before he leaves. <!-- place_note:velothi-ruin-28-m92/hooks -->
+- It is only a few steps. <!-- place_note:velothi-ruin-28-m92/hooks -->
+- The priest has ordered a ship at Khiar with forty berths, to take his household home. <!-- place_note:velothi-ruin-28-m92/hooks -->
+- A burnt letter lies in the ruined barge-store at Seafalls. <!-- place_note:velothi-ruin-28-m92/hooks -->
+- Here it can be made whole and read. <!-- place_note:velothi-ruin-28-m92/hooks -->
+- Green fire burns on the headland, and ashes put into it come out as the thing that was burnt. <!-- place_note:velothi-ruin-28-m92/overview -->
+- Smugglers have taken the sea-cave. <!-- place_note:velothi-ruin-28-m92/present -->
 
 **Sethiral.**
 
-- The sealed door hums at night. <!-- place_note:velothi-ruin-28-m82/hooks -->
-- Yina's eldest will pay a reward for opening it without waking the ghosts behind it. <!-- place_note:velothi-ruin-28-m82/hooks -->
-- The Cantemiric Velothi built it and the Knahaten Flu of 2E 560 killed them; the Agaceph moved in at its foot soon after. <!-- place_note:velothi-ruin-28-m82/history -->
+- The ghost of the second hall was a teacher, and asks a visitor to leave her note until last. <!-- place_note:velothi-ruin-28-m82/hooks -->
+- Yina's children would lose the beat that they skip to. <!-- place_note:velothi-ruin-28-m82/hooks -->
+- Their eldest would sleep better. <!-- place_note:velothi-ruin-28-m82/hooks -->
+- One of the seven notes has gone sour. <!-- place_note:velothi-ruin-28-m82/present -->
+
+**The Bed Nest.**
+
+- The wing-chief wants his pole back from Aroxhu and will talk to a guest who asks before he gets out of bed. <!-- place_note:tribal-camp-19-m79/hooks -->
+- The Saxhleel girl is six and has no wings. <!-- place_note:tribal-camp-19-m79/hooks -->
+- The Sarpa want to know what to tell her. <!-- place_note:tribal-camp-19-m79/hooks -->
+- A winged tribe lines its nest with stolen beds, and whoever goes to sleep in the empty bed beside the marsh road wakes up in the nest. <!-- place_note:tribal-camp-19-m79/overview -->
+- The wing-chief's perch-pole has been stolen by a raider from Aroxhu, and he will not sit in front of his people until he has it back. <!-- place_note:tribal-camp-19-m79/present -->
+- Raids, on Inoja's outlying houses, on boats and once on an inn. <!-- place_note:tribal-camp-19-m79/economy -->
+- High-Flower is their tree, and they are forbidden it. <!-- place_note:tribal-camp-19-m79/faith -->
 
 **Icalca.**
 
 - The eldest will pay in tomes for whatever is in the lowest bell, unread. <!-- place_note:icalca/hooks -->
 - A Gaweja fisher has a raft-pole belonging to the eldest and believes that it is an eel. <!-- place_note:icalca/hooks -->
 
-**The Great Nest.**
-
-- The wing-chief wants a stolen perch-pole returned from Aroxhu. <!-- place_note:tribal-camp-19-m79/hooks -->
-- An Aroxhu spear-captain wants peace and needs an envoy. <!-- place_note:tribal-camp-19-m79/hooks -->
-- Feathers, eggs and raided goods; they trade fish for clay beads. <!-- place_note:tribal-camp-19-m79/economy -->
-
-**Xibcan.**
-
-- A mission lamp-glass from the old outstation has been sold to a trader at Seafalls, and the eldest will pay in books to have it back. <!-- place_note:xibcan/hooks -->
-
-**Yina.**
-
-- A sealed door in the ruin hums by night, and the eldest needs help opening it without waking the dead behind it. <!-- place_note:yina/hooks -->
-- They defend it against Skeith raiders and tribal bands alike. <!-- place_note:yina/present -->
-- The Agaceph moved in at the foot of a Velothi stronghold soon after the Flu emptied it. <!-- place_note:yina/history -->
-
 **Redclay Watch.**
 
-- The watch has taken a smuggler alive, a Skeith man with Archon coin in his pack. <!-- place_note:outpost-28-m86/hooks -->
-- The leader wants a neutral escort to take him to Aroxhu before his crew comes for him. <!-- place_note:outpost-28-m86/hooks -->
-- Built after Arorha's boatmen lost goods to coast robbers, and manned by volunteers from Renhu and Khiar. <!-- place_note:outpost-28-m86/history -->
+- The leader wants the wamasu led off without the drum falling silent. <!-- place_note:outpost-28-m86/hooks -->
+- The watch has a raider from Skeith tied to a tent post. <!-- place_note:outpost-28-m86/hooks -->
+- He has seen how many of them there are. <!-- place_note:outpost-28-m86/hooks -->
+- Five spear-bearers dance on a drum as wide as a barn, and to the raiders in the hills it sounds like an army on the march. <!-- place_note:outpost-28-m86/overview -->
 
 **Tazhul.**
 
-- Two eggs have failed to hatch. <!-- place_note:outpost-22-m77/hooks -->
-- The egg-minder believes they have been cursed. <!-- place_note:outpost-22-m77/hooks -->
-- A hunter has found a Sarpa feather in a trap. <!-- place_note:outpost-22-m77/hooks -->
+- Why did two eggs come up cold? <!-- place_note:outpost-22-m77/hooks -->
+- The old man in the root will say that something has been pulling stakes out of the ground above him. <!-- place_note:outpost-22-m77/hooks -->
+- The late-hatched girl wants to know whose songs she is singing. <!-- place_note:outpost-22-m77/hooks -->
+- Elsewhere an egg that will not hatch sinks into the roots and fades. <!-- place_note:outpost-22-m77/overview -->
 
 **Seafalls Lighthouse.**
 
-- The lamp is dark. <!-- place_note:seafalls-lighthouse/hooks -->
-- A boat crew from Skeith Isle has seized the gallery. <!-- place_note:seafalls-lighthouse/hooks -->
-- The lamp-tender's hatchling saw them land and is hiding in the hut. <!-- place_note:seafalls-lighthouse/hooks -->
-- He burns fish-oil bought from Archon and sells directions to travellers who have lost their way. <!-- place_note:seafalls-lighthouse/present -->
-- The lamp-tender has a clay lamp for the lost dead and lights it with the beacon. <!-- place_note:seafalls-lighthouse/faith -->
+- The gallery has to be cleared before dark, because a boat from Archon is due. <!-- place_note:seafalls-lighthouse/hooks -->
+- Afterwards the tender wants to know what drove so many crabs out of the sea at once. <!-- place_note:seafalls-lighthouse/hooks -->
+- The tender's mother was drowned by this fish. <!-- place_note:seafalls-lighthouse/present -->
+- A chime for the drowned hangs in the gallery between two teeth. <!-- place_note:seafalls-lighthouse/faith -->
 
-**Grassback.**
+**The Thirsty Jugs.**
 
-- A guar has been taken and tracks lead toward the Vicrium mine. <!-- place_note:farm-28-m89/hooks -->
-- The family carries an old grudge against the pilot-elder. <!-- place_note:farm-28-m89/hooks -->
+- Jeen-Wei's debt is written on a roll in the chest beside the householder's bed. <!-- place_note:farm-28-m89/hooks -->
+- The Chainbreakers want it out of there. <!-- place_note:farm-28-m89/hooks -->
+- The family has found the pilot-elder's best hat in a jug and, because of the quarrel, has not told her. <!-- place_note:farm-28-m89/hooks -->
+- Jeen-Wei, the old herder, works for them against a debt and may not leave until it is paid. <!-- place_note:farm-28-m89/people -->
+- People who have lost something along the coast come here to ask for it. <!-- place_note:farm-28-m89/economy -->
 
-**The White Pans.**
+**The Weather Pans.**
 
-- The youngest child has found a smuggler's cache in the pans and is afraid to say a word about it. <!-- place_note:farm-28-m87/hooks -->
+- The mother asks a stranger to take the storm out of her cellar. <!-- place_note:farm-28-m87/hooks -->
+- The younger child wants to know whether her great-great-grandfather's boat would come out with it. <!-- place_note:farm-28-m87/hooks -->
 
-**The Net House.**
+**The House on the Line.**
 
-- The old net-maker once wove a net for a smuggler and knows his boat. <!-- place_note:homestead-29-m88/hooks -->
-- She tells her friends where he beaches it. <!-- place_note:homestead-29-m88/hooks -->
+- What is on the end of the line? <!-- place_note:homestead-29-m88/hooks -->
+- The old woman does not want it cut and does want to know. <!-- place_note:homestead-29-m88/hooks -->
+- Once he has met them both, the player can tell them, or cut the rope, or leave them happy as they are. <!-- place_note:homestead-29-m88/hooks -->

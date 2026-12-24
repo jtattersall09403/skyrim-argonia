@@ -94,7 +94,7 @@ streets carry its signs. The rule, the pieces and the check are in [signposts](s
 ## Crossings between worldspaces
 
 A route whose two ends lie in different worldspaces is a crossing (docs/design/worldspaces.md): Olvani to Bramman's
-Watch for Aphon Isle, and Arorha's quay to the beach below Hollow Tide Camp for Skeith Isle. The player takes it by
+Watch for Aphon Isle, and Arorha's quay to the beach below Hollow Tide for Skeith Isle. The player takes it by
 boat, with a loading screen. Fast travel never crosses it, and no place's approach is from a stop in another
 worldspace (`travel.py`). At each end the moored boat is itself usable and offers the same crossing for the same
 fare, always, so that a player is never stranded by a dead or angry crew. It is the operator's move to the far end's

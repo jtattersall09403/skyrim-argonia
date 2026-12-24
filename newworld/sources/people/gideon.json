@@ -367,7 +367,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its hall.",
+     "text": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its tomb door.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -377,7 +377,7 @@
    ],
    "relations": [],
    "personality": {
-    "situation": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its hall",
+    "situation": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its tomb door",
     "attitude": "civil",
     "cares": "the copyist and scholar of old inscriptions, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",
@@ -1222,7 +1222,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "His family has kept the store for four generations, the last two for the Topal Bay Company, and still orders its lockpicks from the same Leyawiin smith. His brother, a trader who would not pay the Xeech-Leel's toll, is held at Slough Point, and Titus sends him food by the carters.",
+     "text": "His family has kept the store for four generations, the last two for the Topal Bay Company, and still orders its lockpicks from the same Leyawiin smith. His brother, a trader, has been locked up in a pier of the bridge at Slough Point since a fight at the inn there, and Titus sends him food by the carters.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1342,7 +1342,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold. He buys fish and rope from the Naka-Desh of Teth-Kasa Station for the coasters he pilots.",
+     "text": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold. He buys fish and rope from the Naka-Desh of Teth-Kasa for the coasters he pilots.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1760,7 +1760,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He buys the Olvani fishers' eel and salt-fish and sells it at the fish court, and pays the council's landing toll with bad grace.",
+     "text": "He buys the Olvani fishers' eel and salt-fish and sells it at the fish court.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1770,7 +1770,7 @@
    ],
    "relations": [],
    "personality": {
-    "situation": "He buys the Olvani fishers' eel and salt-fish and sells it at the fish court, and pays the council's landing toll with bad grace",
+    "situation": "He buys the Olvani fishers' eel and salt-fish and sells it at the fish court",
     "attitude": "curt",
     "cares": "the quay eel dealer, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",

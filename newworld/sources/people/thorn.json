@@ -1189,7 +1189,7 @@
     },
     {
      "aspect": "news",
-     "text": "There is a chest of old Velothi bronze lying in the fallen tower at Balormaak. Bring it to me and I will pay you better than any of the relic sellers.",
+     "text": "There is a chest of old Velothi bronze hanging in one of the cabins under Balormaak. Bring it to me and I will pay you better than any of the relic sellers.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:balormaak/hooks"
@@ -1205,7 +1205,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "he has heard of a chest of Velothi bronze in the fallen tower at Balormaak and wants somebody to carry it out",
+    "situation": "he has heard of a chest of Velothi bronze under Balormaak and wants somebody to carry it out",
     "attitude": "warm",
     "cares": "metal of any kind; Velothi bronze; customers who oil their blades",
     "register": "plain",
@@ -1231,7 +1231,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He sells sap resin bought from Guxal and mixes most of what he sells himself. His sister left the city to live among the tombs at Kaochalit and sends him herbs with no letter.",
+     "text": "He sells sap resin bought from Guxal and mixes most of what he sells himself. His brother left the city to garden among the tombs at Kaochalit and sends him herbs with no letter.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_give:thorn/9",
@@ -1249,9 +1249,9 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "his sister's last parcel was packed in grave linen, and he does not like what that suggests",
+    "situation": "his brother's last parcel was packed in grave linen, and he does not like what that suggests",
     "attitude": "civil",
-    "cares": "his sister; pure resin; people who take a whole bottle at once",
+    "cares": "his brother; pure resin; people who take a whole bottle at once",
     "register": "careful",
     "why": "he worries over things and speaks slowly"
    }
@@ -1521,7 +1521,7 @@
     },
     {
      "aspect": "news",
-     "text": "A crew went down at Kharraluhl a fortnight ago with my lamps and my rope. None of them has come up, and nobody else will go in after them.",
+     "text": "Two diggers went down at Kharraluhl with my lamps and my rope. A door has shut behind them, and nobody else will go in after them.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:kharraluhl/hooks"

@@ -7,8 +7,8 @@ directions in landmark prose with a word for how far, never a count; failure ent
 with a full stop and no "I" or "you", naming its target.
 
 ## Stage 10 (`text.journal.mn12.10`)
-- Draft: I want to know what is in the cellar of Fort Chalkmoth. The Unbound say that something moans down there, and Never-Writes-Twice says that it's the wind. The fort belongs to the Archwardens. It stands on the mesa above Noota Nara, two boats beyond Archon by way of Inoja. This is my own errand. The order wants me at Bell Station. Either can come first.
-- Directions: From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota Nara.
+- Draft: I want to know what is in the cellar of Fort Chalkmoth. The Unbound say that something moans down there, and Never-Writes-Twice says that it's the wind. The fort belongs to the Archwardens. It stands on the mesa above Noota-Nara, two boats beyond Archon by way of Inoja. This is my own errand. The order wants me at Bell Station. Either can come first.
+- Directions: From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota-Nara.
 - The player knows: the Hist, the Toh-Reel-Ka, the Xeech-Leel, the Unbound, the Eye of Argonia, the Root, Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer, the rootworm and Cheeval-Xu, Jal-Veesa's sick Hist and its scar, the grey paste in the scars, the Kothringi keystone from the Pale Harvest, Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there, the knight-captain's bronze disc with the mark of Vicrium, the grey paste is a paralysis poison, Never-Writes-Twice, to whom the player reports, Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it, the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle, Ennodius Vanin, the Collector, the marker stone's drowned spires off Lilmoth and the divers of Bell Station, Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind, fact.mn12.fort-road
 
 ## Stage 15 (`text.journal.mn12.15`)

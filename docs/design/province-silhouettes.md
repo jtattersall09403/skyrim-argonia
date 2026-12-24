@@ -31,7 +31,8 @@ Each design gives, in this order:
    ground, why these people built it so, their custom, what has gone wrong now, the surprise, the sense, what is
    carried away, and the trick that no other place shares.
 6. **Story needs**, where a quest uses something the form does not already say: the rooms, cellars and landings that have to be
-   there when the place is built. What the main quest and the lines need of a minor place is `quest_needs`.
+   there when the place is built. What the main quest and the lines need of a minor place is `quest_needs`. The trick and the needs are in
+   `place_checks.jsonl` beside the designs.
 7. **Grounding**: the lore page or place record that the design rests on, or the word "extrapolation" with the fact it extends.
 8. **Kit**: the kits it is built from, each a row of [kits.jsonl](../../newworld/places/kits.jsonl).
 
@@ -56,10 +57,8 @@ the kinds the database has, and what is under a place may be of any size.
 | at most 0.80 | every pair in the province | In the first draft of these outlines 81 pairs were above it, and read side by side they were the same place twice. Below it the mass or the roof line differs plainly. |
 | at most 0.70 | each place and its eight nearest | These are seen on one journey, one after the other, so they are held to more. |
 
-**Result on 2026-12-23**: 259 places, 33,411 pairs. None is above 0.80 (81 were in the first draft of the outlines), 49 are above 0.75 and 215 above
-0.70. Of the 1,228 pairs of near neighbours none is above 0.70 and 29 are above 0.65. The villages of small huts on a
-deck, compared with each other with their posts and rails removed: Oju and Truowa 0.75, Oju and Toklea 0.71, Toklea and
-Truowa 0.69, Karketa and Nundi 0.54, every other pair below 0.50. The whole table is
+**Result on 2026-12-24**: 259 places, 33,411 pairs. None is above 0.80, 21 are above 0.75 and 161 above 0.70. Of the 1,228
+pairs of near neighbours none is above 0.70 and 20 are above 0.65. The whole table is
 [province-silhouettes-table](province-silhouettes-table.md).
 
 **The second check, when a place is built.** The design's outline is a promise, and the finished place is compared with
@@ -100,12 +99,10 @@ The materials rest on the lore's own pages (`story/lore/topics/material-culture.
 [state of Argonia in 4E 201](../../story/lore/extrapolation/argonia-4e201-state.md)). The step from a people's material
 to one place's mass is our extrapolation, and each design's grounding says so.
 
-**The families** (the last column of the table page's rows) are structure systems that a kit can build once and
-recombine: living root 7, canopy and spore tree 9, woven reed 15, floating 12, stilt and reed 20, sculpted earth 13,
-stone and mud 8, terraced stone 10, palisade 8, tribal camp 13, wreck timber 8, bone and shell 2, lived-in shell 7,
-half-drowned 4, foreign city 8, foreign fort 17, work place 15, Kothringi ruin 9, Velothi ruin 12, Ayleid ruin 7, Imperial
-ruin 12, dead village 8, burrow 8, drowned xanmeer 7, wild place 9, wreck 11. The plain stilt village is one
-family of 26 and the baseline that the others are different from.
+**The families** (the last column of the table page's rows) are what a place is made of and how it stands up. Since the
+minor places were rewritten most of them have a family of their own (a giant's tooth, a hill of books, a bell on the sea
+bed), and the shared ones are small: living root, bone and shell, sculpted earth, terraced stone and wreck timber are the
+largest. The plain stilt village is the baseline that the others are different from.
 
 ## 4. Places in the water
 
@@ -140,16 +137,15 @@ Measured from the records of the base game and the mods we have, 2026-12-23 (for
 What may be promised of levers, sounds, lights, climbs, gaps, worn things and people behind doors is measured in
 [minor-place-promises](../research/skyrim/minor-place-promises.md), with the words to use.
 
-**Who builds with the water, by this rule**: Lilmoth and Truowa (streets over drowned houses), Lujei, Zul-Etha,
-Tailhollow and Ovezza (half under), the twelve floating villages, Archon's harbour, which its people swim across to
-work, and Blackrose over its drowned domes. In each the dry part is where a stranger is received, and the wet part is
-where the people of the place put what they do not want a stranger to reach. That is the difference between an
-Argonian town and a town that happens to be wet.
+**Who builds with the water, by this rule**: Lilmoth and Truowa (streets over drowned houses), Archon's harbour, which its
+people swim across to work, Blackrose over its drowned domes, Ayiin, whose houses are behind a waterfall, and the villages
+of rafts. In each the dry part is where a stranger is received, and the wet part is where the people of the place put
+what they do not want a stranger to reach. That is the difference between an Argonian town and a town that happens to
+be wet.
 
-**Tried before it is built**: the wrecks and spires on the sea floor (the seven spires, the Silt Bride, the Brindle Gull,
-the Resolute Crest, the Kelp Lantern, the Grey Heron, the Pale Harvest) want a door that a player opens while swimming in
-the sea. The first of them to be built tries that door in the game before the others follow. If it fails, the way in is
-a hole into a hull or a tower open to the sea, with the chest and the fight in the open part.
+**Tried before it is built**: the wrecks and spires on the sea floor want a door that a player opens while swimming in the
+sea. The first of them to be built tries that door in the game before the others follow. If it fails, the way in is a hole
+into a hull or a tower open to the sea, with the chest and the fight in the open part.
 
 ## 5. The kits this needs
 
@@ -159,20 +155,20 @@ kits`.
 
 | Structure system | Kit | Places | What it has to make that the present plan does not |
 |---|---|---|---|
-| Stone towns, forts and their ruins | Imperial frontier | 48 | the fort set as parts that make fifteen different plans (drums, long curtains, stepped blocks), the ruin set, the drowned set |
-| Stilts, reed and stakes | Argonian stilt and reed | 69 | a very high deck, houses on one post, fish-rack walls, stake walls that lean; the Mine-Burner, Storm Mast, Lamp-Line, Leviathan, Chime-Keepers', cliff and tribal sets; a rotted and a drowned range |
-| Woven reed | Woven reed (new) | 28 | reed over bent poles in four curves (dome, hump, cone, tunnel), screens, turf skins, the shell set |
-| Rooms in trees | Canopy and hung rooms (new) | 13 | round and ring decks, ball and basket rooms, trunk houses, the roost set |
-| Rafts | Floating villages (new) | 12 | raft bases in five sizes that lie still, floating beds, moorings, the painted screen set |
-| Ships as houses | Wreck timber (new) | 26 | upturned hulls in three sizes with doors, a stern front, rib frames; whole ships are cut from the ship models we have |
-| Earth | Red-clay mound | 19 | rings, a stair, a pit, a wave; earth walls to stand on the real ground |
-| Xanmeer stone | Xanmeer stone (the Tsonac kit) | 19 | the quarry, silted and broken sets |
-| Kothringi fieldstone | Kothringi stone | 19 | ring, ship hall, tomb and column; the chime set |
-| Fox-folk dens | Lilmothiit den | 10 | turf mounds, spirals, leaf roofs |
-| Living root | Root and Sap | 13 | root arches and buttresses out of doors, beside its tunnels |
-| Black Velothi stone | Velothi stone (new) | 12 | twelve ruins of twelve plans, each with halls of its own |
-| White Ayleid stone | Ayleid white stone (new) | 9 | an amphitheatre, a sunken court, broken colonnades, joined to the pieces we have |
-| Under the ground and the sea | Drowned Xanmeer 8, Kothringi Deep 8, Imperial Workings 20, Wild Deep 25, Spore Tree 1 | 62 | as planned; the Fire-Vein set for Percar Scar and Ashfall Cut |
+| Stone towns, forts and their ruins | Imperial frontier | 45 | the fort set as parts that make fifteen different plans (drums, long curtains, stepped blocks), the ruin set, the drowned set |
+| Stilts, reed and stakes | Argonian stilt and reed | 74 | a very high deck, houses on one post, fish-rack walls, stake walls that lean; the Mine-Burner, Storm Mast, Lamp-Line, Leviathan, Chime-Keepers', cliff and tribal sets; a rotted and a drowned range |
+| Woven reed | Woven reed (new) | 27 | reed over bent poles in four curves (dome, hump, cone, tunnel), screens, turf skins, the shell set |
+| Rooms in trees | Canopy and hung rooms (new) | 10 | round and ring decks, ball and basket rooms, trunk houses, the roost set |
+| Rafts | Floating villages (new) | 13 | raft bases in five sizes that lie still, floating beds, moorings, the painted screen set |
+| Ships as houses | Wreck timber (new) | 35 | upturned hulls in three sizes with doors, a stern front, rib frames; whole ships are cut from the ship models we have |
+| Earth | Red-clay mound | 22 | rings, a stair, a pit, a wave; earth walls to stand on the real ground |
+| Xanmeer stone | Xanmeer stone (the Tsonac kit) | 23 | the quarry, silted and broken sets |
+| Kothringi fieldstone | Kothringi stone | 21 | ring, ship hall, tomb and column; the chime set |
+| Fox-folk dens | Lilmothiit den | 13 | turf mounds, spirals, leaf roofs |
+| Living root | Root and Sap | 37 | root arches and buttresses out of doors, beside its tunnels |
+| Black Velothi stone | Velothi stone (new) | 15 | twelve ruins of twelve plans, each with halls of its own |
+| White Ayleid stone | Ayleid white stone (new) | 11 | an amphitheatre, a sunken court, broken colonnades, joined to the pieces we have |
+| Under the ground and the sea | Drowned Xanmeer 18, Kothringi Deep 17, Imperial Workings 26, Wild Deep 69, Spore Tree 4 | 134 | as planned; the Fire-Vein set for Percar Scar and Ashfall Cut |
 
 Nenria and Urvyn Farm are custom built or made from a source place, decided when each is reached. A place counts once for each kit it uses.
 
@@ -187,9 +183,7 @@ These were not redrafted. Each passes both pass marks as it stands; this is what
 |---|---|---|
 | Helstrom | one enormous tree with a city in its roots | Nothing. Its mass is its own and no design comes near it. |
 | Jal-Veesa | a broad tree on a low mound with reed cones on both sides | The cones on one side made one long communal hall, so that the village is heavy on one side of its tree. |
-| Reed-Sill Weir | two small reed cones and a low fence | The weir's fence raised into the tallest thing there, as at Sedgeweir, but straight. |
 | Ashgate Landing | square and round roofs beside a barge | The barge given a mast with a brazier, so that it is found at night in the fire country. |
-| Teel-Fen Weir | two huts with a tree between them | One hut moved up into the tree. |
 | Karsh-Naal Camp | two tall watch platforms and a longhouse | The two platforms joined by a hide bridge. |
 | Calvian Waystation | one arch between broken walls | Nothing. |
 

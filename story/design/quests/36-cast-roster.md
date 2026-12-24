@@ -95,7 +95,7 @@ cook of the Owing gang at Ashgate Landing, and Dralin Uveran, its gang-master.
 | **Selvo Arenim** | A Dunmer, quartermaster of Bramman's Watch (also in the Topal Bay Company) | the Watch's store full |
 | **Bar-Neeus** | Bosun of Bramman's Watch (also in the Topal Bay Company) | a newcomer who can fight |
 | **Hasha-Jeen** | Master of Marque Landing and Rainbreaker Keep | the Archon coast's grudge paid |
-| **Rajeel-Kosh** | Leader of the smugglers of Hollow Tide Camp on Skeith Isle (also in the Topal Bay Company) | his camp left out of the Brethren's war, and his sloop's strongbox back |
+| **Rajeel-Kosh** | Leader of the smugglers of Hollow Tide on Skeith Isle (also in the Topal Bay Company) | his camp left out of the Brethren's war, and his sloop's strongbox back |
 | **Dravos Indrelo** | A Dunmer, captain of the chartered privateer *Black Kestrel* | the Archwardens' bounty on Brethren hulls |
 | **Kesh-Ulee** | A bosun of the bay crew | out of the stockade at Fort Silvermoth before Gideon hangs him |
 | **Ixil-Ma** | A diver of Seafalls who dives for pay out of Rainbreaker Keep | 300 gold to take home |
@@ -109,7 +109,7 @@ cook of the Owing gang at Ashgate Landing, and Dralin Uveran, its gang-master.
 | **Opilia Cassena** | Master of the Topal Bay Company, in the Company house in Gideon (also in Bramman's Brethren) | the bay's trade for the Company and the pirates gone |
 | **Nuxal-Tei** | A Lukiul factor of the Company, the player's handler in the Company house | the Company's trade and her own share of it |
 | **Gallus Ostorius** | An Imperial, master of the Company ship *Leyawiin Pride* (also in Bramman's Brethren) | his ship and his name kept |
-| **Captain Hareel Tullan** | The Archwarden captain of Fort Silvermoth | his toll, and his family's old land under Gideon's south gardens |
+| **Captain Hareel Tullan** | The Archwarden captain of Fort Silvermoth | his toll, and his family's old fields near the fort |
 | **Drusus Faleria** | A fixer of the Ruction Ring under Gideon | to buy cheap and sell dear |
 
 ### The Chainbreakers

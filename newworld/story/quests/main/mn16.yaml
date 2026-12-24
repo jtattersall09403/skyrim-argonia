@@ -101,7 +101,7 @@ cast:
 - id: npc.mn.never-writes-twice
   name: Never-Writes-Twice
 - id: npc.mn.noota-nara-hunter
-  name: Noota Nara Hunter
+  name: Noota-Nara Hunter
 things:
 - id: thing.mn.seal-stone-thief
   kind: item
@@ -283,7 +283,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.never-writes-twice
-  directions: Take the boat to Noota Nara. Vorannuhl lies east of the village, a short walk along the mesa's south slope,
+  directions: Take the boat to Noota-Nara. Vorannuhl lies east of the village, a short walk along the mesa's south slope,
     dark Dunmer stonework half sunk into the hill with fallen towers. The raiders' fire is in the outer yard before the
     ruin's door.
   information:
@@ -455,7 +455,7 @@ terms:
   ask: topic.mn16-sarpa
 - term: Vorannuhl
   meets: 10, journal
-  told: an old Velothi ruin east of Noota Nara, emptied by a plague
+  told: an old Velothi ruin east of Noota-Nara, emptied by a plague
   ask: topic.mn16-sarpa
 topics:
 - id: topic.mn16-sarpa
@@ -464,7 +464,7 @@ topics:
   stages:
   - 10
   - 20
-  intent: 'A hunter of Noota Nara (the village''s own talker; the place''s build names her). Tells: Vorannuhl is the Dunmer
+  intent: 'A hunter of Noota-Nara (the village''s own talker; the place''s build names her). Tells: Vorannuhl is the Dunmer
     town east along the south slope that the old plague emptied; nobody has robbed it because its dead still walk; Sarpa
     raiders camp in its yard this season and shoot anyone who comes near.'
   new: true

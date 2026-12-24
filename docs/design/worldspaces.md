@@ -133,7 +133,7 @@ in one frame.
   map markers and its own `.lod`.
 - **Travel.** The crossings are rows of `newworld/sources/travel/network.json`. A route whose ends lie in different
   worldspaces is a crossing (`worldspaces.crossings`): Olvani to Bramman's Watch, and Arorha's quay to the beach below
-  Hollow Tide Camp. `travel.py` never gives a place an approach from a stop in another worldspace. Fast travel works
+  Hollow Tide. `travel.py` never gives a place an approach from a stop in another worldspace. Fast travel works
   only inside a worldspace, so an isle is reached only by its crossing, as the owner asked.
 
   The travel power's first page has a button for each isle, and that button opens the isle's places. A place's

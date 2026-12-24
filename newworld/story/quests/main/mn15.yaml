@@ -867,7 +867,7 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   directions: Ride the rootworm from Helstrom to Korydon and take the boat to Kharaxos. From there the road runs north-west
-    over the bridges to Oeneas, the chime-makers' hamlet, and on west past the signpost to Kyrenos, a row of tall stone columns
+    over the bridges to Oeneas, the hamlet under the copper willow, and on west past the signpost to Kyrenos, a row of tall stone columns
     against the sky. Steps behind the stage go down to the crypt.
   learns:
   - fact.mn15.door-sings

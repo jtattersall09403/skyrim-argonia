@@ -102,7 +102,7 @@ living and want nothing of the dead.
 
 | Place | What the family has there | Chainbreakers' quest |
 |---|---|---|
-| Grassback | a guar herder's Owing, sold on to the farm | Who Breaks Chains |
+| the Thirsty Jugs | a guar herder's Owing, sold on to the farm | Who Breaks Chains |
 | Coldbrine Mine | six diggers locked in the bunk shed, and an overseer | 1. The Salt Shed |
 | Stormhold | catchers hunting a runaway in the Silyanorn tunnels, and the family's factor | 2. The Catchers Below |
 | Tenmal Pits | three delvers behind the old wall, bought by the pit-boss | 3. Behind the Old Wall |

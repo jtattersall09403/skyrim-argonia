@@ -48,7 +48,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Pickpocket: pickpocket (npc.mn.chalkmoth-quartermaster)
   - Speech: persuade (npc.mn.tsleel-vaku)
   - Illusion: calm (npc.mn.tsleel-vaku)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota Nara.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota-Nara.
 - Theyne Indarys's knowledge at stage 10:
   - `fact.mn12.stair-in-store`: knows
   - `fact.mn12.jal-veesa-sap`: knows
@@ -101,7 +101,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
   - `fact.mn12.stair-in-store`: The stair down to the cellar starts in the quartermaster's store, behind an Adept lock; the quartermaster carries its key.
 
@@ -132,10 +132,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
   - `fact.mn12.stair-in-store`: The stair down to the cellar starts in the quartermaster's store, behind an Adept lock; the quartermaster carries its key.
-  - `fact.mn12.jal-veesa-sap`: Jars of Hist sap tagged as Jal-Veesa's are stacked by the cellar stair, though the fort has no Hist and its people go to Noota Nara's tree.
+  - `fact.mn12.jal-veesa-sap`: Jars of Hist sap tagged as Jal-Veesa's are stacked by the cellar stair, though the fort has no Hist and its people go to Noota-Nara's tree.
 
 ### Who are you? (`topic.mn12-quartermaster-who`; stages [10, 15, 20, 25, 30]; not essential)
 - Intent: Theyne Indarys. Tells: he is the fort's quartermaster and its smith, a Dunmer who came here with a caravan and found that the pay was regular. Does: nothing.
@@ -153,7 +153,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (the garrison)
   - Speech: persuade (npc.mn.tsleel-vaku)
   - Illusion: calm (npc.mn.tsleel-vaku)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota Nara.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota-Nara.
 - Theyne Indarys's knowledge at stage 10:
   - `fact.mn12.stair-in-store`: knows
   - `fact.mn12.jal-veesa-sap`: knows
@@ -212,7 +212,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
 
 ### (Persuade) The order's business is down that stair, and so is mine. (`topic.mn12-qm-persuade`; stages [20]; not essential)
@@ -249,7 +249,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
 
 ### Here is a hundred and fifty gold for your key. (150 gold) (`topic.mn12-qm-pay`; stages [20]; not essential)
@@ -286,13 +286,13 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
 
 ### Why are there jars of Hist sap in your store? (`topic.mn12-jars`; stages [30]; not essential)
-- Intent: Theyne Indarys. Tells: they came up the mesa road every season until this one, tagged as Jal-Veesa's. They go down that stair full and come back empty. The fort has no Hist; its people go to the tree at Noota Nara. He never asked, and he advises the player not to ask either. Does: nothing.
+- Intent: Theyne Indarys. Tells: they came up the mesa road every season until this one, tagged as Jal-Veesa's. They go down that stair full and come back empty. The fort has no Hist; its people go to the tree at Noota-Nara. He never asked, and he advises the player not to ask either. Does: nothing.
 - May state:
-  - `fact.mn12.jal-veesa-sap`: Jars of Hist sap tagged as Jal-Veesa's are stacked by the cellar stair, though the fort has no Hist and its people go to Noota Nara's tree.
+  - `fact.mn12.jal-veesa-sap`: Jars of Hist sap tagged as Jal-Veesa's are stacked by the cellar stair, though the fort has no Hist and its people go to Noota-Nara's tree.
 - Theyne Indarys's knowledge at stage 30:
   - `fact.mn12.stair-in-store`: knows
   - `fact.mn12.jal-veesa-sap`: knows
@@ -317,7 +317,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
   - `fact.mn12.stair-in-store`: The stair down to the cellar starts in the quartermaster's store, behind an Adept lock; the quartermaster carries its key.
 
@@ -352,7 +352,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
+  - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota-Nara. Boats run from Archon to Inoja and from Inoja to Noota-Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
   - `fact.mn12.stair-in-store`: The stair down to the cellar starts in the quartermaster's store, behind an Adept lock; the quartermaster carries its key.
 

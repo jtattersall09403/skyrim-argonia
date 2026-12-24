@@ -129,6 +129,9 @@ marks one of its gives `sharp`, the one to go there for. Beside the fields of ev
 | `quest_needs` | `[{"quest", "needs"}]`: the people, things, rooms and ways that a quest uses there, which the place has to have |
 | `new_pieces` | what a kit has to make for it |
 
+`trick`, `quest_needs`, `story_needs` and `blocks_owed` stand in `newworld/sources/styles/place_checks.jsonl`, a row a place; the
+tools read the two files joined (`place_designs.rows`).
+
 No field speaks of tolls, tallies, records, clerks, weighing or dues, and none promises that a thing of the place moves.
 The build derives its role (early help, waypost, early warning or later goal) with the reason, and the Atlas shows it all.
 Ten places written in full are the models: docs/design/minor-places-models.md.

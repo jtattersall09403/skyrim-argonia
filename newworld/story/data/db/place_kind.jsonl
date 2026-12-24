@@ -23,7 +23,7 @@
 {"id":"prison","label":"Prison","family":"military","interior":"buildings","about":"A prison (Blackrose Prison)."}
 {"id":"quarry","label":"Quarry","family":"work","interior":"none","about":"A stone quarry."}
 {"id":"shipwreck","label":"Shipwreck","family":"wreck","interior":"underwater","about":"A wreck, on a shore or under the water."}
-{"id":"station","label":"Station","family":"work","interior":"buildings","about":"A working platform at sea (Bell Station: a diving-bell station)."}
+{"id":"station","label":"Station","family":"work","interior":"buildings","about":"A working platform at sea (Bell Station: divers' huts on a sunken bell)."}
 {"id":"sunken-ruin","label":"Sunken ruin","family":"sunken","interior":"underwater","about":"A drowned spire on the sea floor."}
 {"id":"town","label":"Town","family":"settlement","interior":"buildings","about":"A town."}
 {"id":"tribal-camp","label":"Tribal camp","family":"camp","interior":"none","about":"A seasonal or permanent camp of a named Argonian tribe."}

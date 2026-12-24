@@ -15,7 +15,7 @@ writer from the brief; no reader reviews them and nothing rewrites them but thei
 section 6). Quest lines are the quest's
 (quest-write, "Hand on", step 3).
 
-`P` is a drafted place of the new world (`outpost-m6-m66`, Teel-Fen Weir). Its inputs are records alone: the
+`P` is a drafted place of the new world (`outpost-m6-m66`, Teel-Fen). Its inputs are records alone: the
 people source `newworld/sources/people/P.json` (place-people), the placement `newworld/places/P/people.jsonl`,
 the exterior refs `newworld/places/P/spaces/exterior/refs.jsonl`, the quest spots `newworld/places/P/quests.jsonl`,
 the quest records `newworld/story/quests/`, and the new world's database (`newworld/story/data`: place, place

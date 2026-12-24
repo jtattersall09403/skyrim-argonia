@@ -168,9 +168,8 @@ the trial and must pay the officer's fine before trying again. *Leads on:* Hulee
 a Hatchling and gives the first true contract: a toll sergeant who eats each night at the Horned Barn.
 
 **3. The Supper at the Horned Barn** (The Horned Barn, a rice farm on the island road near Fort Reedmoth). The contract is
-the toll sergeant of Fort Reedmoth. He drowned a Shadow-born child of the farm's tenants rather than let the order
-have her, and he eats each night at the farm (the record says the family sells rice to the fort's cooks and soldiers
-trade there on credit) (the design has a tall saddle-roofed rice barn on capped posts with a low house beneath; the
+the toll sergeant of Fort Reedmoth. He drowned a Shadow-born child of a village family who buy the farm's bowls rather than let the order
+have her, and he eats each night at the farm (the record says the family sells rice and eggs to the fort's cook-house and a sergeant of the fort eats there every evening without paying) (the design has a barn carved by acid slugs from one fallen tree, its roof rising into two horns, with a farmhouse and a yard; the
 paddy and the marsh edge are added). Hulee-Tah teaches the player a poison. He shows them the recipe, and the player
 learns the effects of deathbell and nightshade. The player gathers the deathbell at the marsh edge past the snakes
 and buys nightshade at Black-Tongue Brews in Lilmoth. They make the poison at the alchemy table in Beem-Xal's house.
@@ -183,11 +182,10 @@ Tailfall Mound.
 
 **4. The Hatchling Seller** (Tailfall Mound, a Lilmothiit ruin near Fort Reedmoth, where smugglers hide). The
 smugglers' headman buys Shadow-born hatchlings from desperate families and sells them on. Two hatchlings sit caged
-in the lower hall (the design has the smugglers' lower hall as the
-outer coil of the den and the tomb-rooms behind the
-wall of the inner coil). The smugglers stand at the hall's mouth and on its stair. The journal says: "Kill the
+in the lower hall (the design has the smugglers' hall in the outer turn of the spiral, with the painted gallery and the clan rooms behind a
+blank post). The smugglers stand at the hall's mouth and on its stair. The journal says: "Kill the
 headman in the lower hall." The player sneaks past the smugglers or fights them. The headman sits at his table under
-a cracked roof (the record's cracked domes; Skyrim's rockfall trap, placed above his table, with its pull-chain on
+a cracked roof (the record's cracked roof on props; Skyrim's rockfall trap, placed above his table, with its pull-chain on
 the wall). The chain brings the roof down on him. The player can also shoot him (Archery) or knife him. The cage's
 lock is Apprentice. Freed, the hatchlings go to Black-Tongue Brews, and the screen fades as they leave. *Leads on:*
 the headman's sale-notes name his buyer only as "the rice buyer of Lilmoth". Hulee-Tah gives the player the brass,
@@ -212,18 +210,16 @@ nothing. The Reedmoth garrison has a price on his head and will not go into the 
 the road from the burnt shell, where his bandits hang a lamp over oil burned for light (Skyrim's hanging oil
 lamp and oil pool, placed). A shot that brings the lamp down sets the oil alight under him. The journal says: "Kill
 the bandit leader in the burnt shell of the Black Ribs." The player gets close enough to shoot unseen past the lookout,
-fights the bandits in the shell, or knifes him at the strongroom's iron door (the design has a burnt barracks hall
-with charred roof-ribs on stone footings, a lookout post of black timber at the road end and the iron strongroom
-door in the one full wall). His chest holds a list of names, and he sold each of those men. *Leads on:* Hulee-Tah
+fights the bandits in the shell, or knifes him at the strongroom's iron door (the design has a row of charred roof-ribs running from a tall stone strongroom hung with icicles, a lookout post of black timber at the road end and the strongroom's iron door). His chest holds a list of names, and he sold each of those men. *Leads on:* Hulee-Tah
 pays 500 gold and sends the player into the washes, to Khariton.
 
-**7. The Watch Captain** (Khariton, an abandoned Kothringi town in the washes). The Blackguards have a watch post of
-tents at Khariton (the design has two rows of silted roofs; the tents of the post are added),
+**7. The Watch Captain** (Khariton, a grove of trees grown from a stranded fleet in the washes). The Blackguards have a watch post of
+tents at Khariton (tall red-leaved trees rise out of a dozen ships' decks, and the tents stand on two of them),
 and their watch captain killed a ku-vastei of Lilmoth last winter.
-Hulee-Tah teaches Night-Eye, since the dead town is dark under its rotted stilt houses. The journal says: "Kill the
+Hulee-Tah teaches Night-Eye, since the grove is dark under its red leaves. The journal says: "Kill the
 watch captain at the Blackguards' post in Khariton." The bonus way is to take the post's horn from its peg first, so
-that no one can raise the watch, and then kill the captain. Blackguards walk the town in pairs, with gaps a quiet
-player can use. The player can also fight them, or shoot the captain from the footings. *Leads on:* Hulee-Tah pays
+that no one can raise the watch, and then kill the captain. Blackguards walk the decks in pairs, with gaps a quiet
+player can use. The player can also fight them, or shoot the captain from a ship's rail. *Leads on:* Hulee-Tah pays
 700 gold. The next contract is on the Gideon road.
 
 **8. The Signal Tower** (Nine Reeds Waystation, a ruined Imperial tower on the road north of Gideon). The bandit
@@ -241,10 +237,10 @@ who buys the hatchlings.
 
 ### Act III: the Brotherhood's agent and the Lampbearers
 
-**9. The Caged Hatchlings** (Sheh-Ara, a half-sunk village of burnt posts east of Lujei; Lilmoth). Ukka-Teel tells
+**9. The Caged Hatchlings** (Sheh-Ara, a village sunk in an upturned turtle shell east of Lujei; Lilmoth). Ukka-Teel tells
 the player that the "rice buyer of Lilmoth" is Lucan Vetrix, who buys for the Brotherhood. He keeps hatchlings at
 Sheh-Ara before they are shipped. The journal says: "Free the hatchlings at Sheh-Ara." The marker leads to the drowned
-village; the raft of Lujei Ferry crosses from the Blackrose side, and Sheh-Ara is a short walk east of Lujei. Four of Vetrix's hired men guard a cage on
+village; the boat of Lujei Ferry crosses from the Blackrose side, and Sheh-Ara is a short walk east of Lujei. Four of Vetrix's hired men guard a cage on
 the minder's platform, and crocodiles lie in the flooded yard below (the design has the ring of burnt posts and the
 minder's platform, with a crocodile under it). The player frees the hatchlings (the cage's Expert lock, or its key
 on the men's leader), and the screen fades as they go. Then the journal says: "Search Vetrix's room at the
@@ -305,7 +301,7 @@ choice, written as the player meets it.
 
 **13. The Trial at Ra'tal Den** (Ra'tal Den, a Lilmothiit ruin of the Banujha Basin). The order's last trial for the
 player. The journal says: "Reach the Eldest in the hearth chamber of Ra'tal Den." The marker leads to the den, a walk
-west from Blackrose's landing (the design has one turf dome over the hearth chamber, with the warren behind it).
+west from Blackrose's landing (the design has one turf dome with a round passage and its sleeping-rooms winding in to the hearth chamber).
 Three novices wait in the dark passages, set against the player for the trial alone. The player
 must pass them unseen, or fight past them without killing one (a Shadowscale may not kill a Shadowscale,
 `topics/sithis-nisswo-shadowscales.md:69-70`); a dead novice fails the trial, and Hulee-Tah sets it again after three

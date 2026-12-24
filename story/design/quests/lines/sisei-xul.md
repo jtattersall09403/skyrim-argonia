@@ -143,10 +143,9 @@ fixed gold (50, 75 and 100) for boat and rootworm fares. Every place is reached 
 
 ### Act I: the healers
 
-**1. The Burnt Kilns** (Arorha, a clay-mound village on Hatandros Bight). A kiln fire at the water's edge has burnt
-three potters, who lie on the bed-mats of the tree-minder's hut (the design has mud houses sunk in the rims of the
-mounds; the three bedrolls and the alchemy table in the tree-minder's hut are
-added, and the kilns smoke at the water's edge). (Arorha's quay is where the Brethren's and the Topal Bay Company's
+**1. The Burnt Kilns** (Arorha, a potters' harbour inside a red clay hill on Hatandros Bight). A kiln fire at the water's edge has burnt
+three potters, who lie on the bed-mats of the tree-minder's hut (the houses stand one above another on the walls of the flooded clay pit; the three bedrolls and the alchemy table in the tree-minder's hut are
+added, and the kilns smoke on the quay). (Arorha's quay is where the Brethren's and the Topal Bay Company's
 lines set out for Skeith Isle.) Deegla-Tsei, Arorha's tree-minder, speaks first at her door. She teaches the player
 what two plants do (the stage makes them know every effect of swamp fungal pod and butterfly wing, both Skyrim's own
 and added along the road; together they make a potion of Restore Health and nothing else) and asks for three of
@@ -282,7 +281,7 @@ lied about the poisoner. Whatever the player chose, she sends them to the order'
 
 **9. The Humming Door** (Helstrom; Sethiral, a ruined Velothi holding at Yina). The order's enchanter gives the player
 a blade enchanted with Turn Undead and asks them to break it at the arcane enchanter in the hall. That teaches them
-the enchantment (Enchanting). Sethiral's sealed door hums at night (the design has one keep with an outer door on
+the enchantment (Enchanting). Sethiral's sealed door hums at night (the design has two towers on one foot with an outer door on
 the landward side; the upper halls are sound and the lower halls are shut). The house has bound the household's
 ghost behind it to guard its second stake store, and Yina's eldest will pay 300 gold to anyone who opens it quietly.
 Yina is a walk south of Arorha's boat stop. The player enchants their own weapon with Turn Undead and goes down past
@@ -334,7 +333,7 @@ waiting on the quay and speaks first (section 6).
 
 **13. Under the Well** (Kaochalit, a ruined Velothi settlement on the mesa south of Tsonac). The order teaches Sun
 Fire (Restoration, Dawnguard's). Kaochalit is a walk from Tsonac's boat stop. A Dunmer herbalist tends a bench in the
-outer tomb, and she is the house's watch (the design has the outer tomb as the one house that keeps its roof, with
+outer tomb, and he is the house's watch (the design has the outer tomb as the one house that keeps its roof, with
 the herbalist in it). The lower halls are full of the flu-dead,
 and Morvayn has raised a priestess of Mephala to guard the hall under the well (the design has the stair under the
 well-house going down to Velothi tomb halls, with the hall
@@ -438,7 +437,7 @@ player plays one line or the other.
 | Joxhi | the buried Ayleid hall, with three of the house's men and the bundle of Tazhul's stakes | 5. Drag-Marks to Joxhi | The player takes the stakes by force or stealth. | the diggers tell them of the hall; a marker on the hall |
 | Helstrom | the tree-minders' hall (an added interior built from King of the Murkmire's Hist-root pieces) with its arcane enchanter, Okan-Zeel, the order's enchanter and an urn niche | 5 to 10, and the ending | The order's mother hall: ranks, teaching and the urn. | its door shows its name; markers |
 | Balormaak | the raised Velothi captain in the tower crypt, with the house's cache and its letter (the record's crypt and boss) | 6. Grave-Iron | The player kills the captain with grave-iron and finds the letter. | Ayiin's children speak of torches; a marker on the cellars |
-| The Silt Bride | the drowned captain's strongbox at the stern-cabin end of the ship's one interior (Icerunner's), its key on him, holding the log | 7. The Slaver's Log | The player takes the log. | a marker on the wreck; the log is a named thing |
+| The Silt Bride | the drowned captain's strongbox in the topmost cabin, its key on him, holding the log | 7. The Slaver's Log | The player takes the log. | a marker on the wreck; the log is a named thing |
 | Thorn | the Vicecanon's factor in the Vicecanons' hall, and the Cardruhns' stall in the market square, which closes after quest 7 | 7. The Slaver's Log | The player hands over the log, and the stall shuts. | markers; the stall's trader and goods switched off |
 | The Spine | the hired Naga, a chest with an expert lock in the seer's den holding the urn, and Neeja apart at the landing | 8. The Empty Niche | The player takes the urn and hears Neeja. | a marker on the camp, then on Neeja; she speaks first |
 | Sethiral | the humming door with the bound ghost behind it, the house's stakes and the store-keeper with the spider key (the record's door and ghost) | 9. The Humming Door | The player opens the door and takes the key. | Yina's eldest tells them; a marker on the ruin |

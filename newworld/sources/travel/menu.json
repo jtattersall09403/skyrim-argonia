@@ -759,7 +759,7 @@
      "cell": "ANWOrimel"
     },
     {
-     "label": "Reed-Sill Weir",
+     "label": "Highwater",
      "cell": "ANWReedSillWeir"
     },
     {
@@ -780,7 +780,7 @@
    "title": "Barsaebica (3 of 3)",
    "buttons": [
     {
-     "label": "Teel-Fen Weir",
+     "label": "Teel-Fen",
      "cell": "ANWTeelFenWeir"
     },
     {

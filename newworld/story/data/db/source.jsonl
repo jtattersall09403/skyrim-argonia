@@ -335,17 +335,16 @@
 {"id":"cite-story-lore-topics-material-culture-md-77","kind":"dossier","title":"story/lore/topics/material-culture.md:77","locator":"story/lore/topics/material-culture.md:77"}
 {"id":"cite-story-lore-topics-sky-moons-calendar-md","kind":"dossier","title":"story/lore/topics/sky-moons-calendar.md","locator":"story/lore/topics/sky-moons-calendar.md"}
 {"id":"dossier-10-the-spine","kind":"dossier","title":"story/lore/extrapolation/argonia-4e201-state.md","locator":"§10 the spine"}
-{"id":"dossier-an-xileel-md","kind":"dossier","title":"story/lore/an-xileel.md","locator":"an-xileel.md"}
 {"id":"dossier-archon-md","kind":"dossier","title":"story/lore/archon.md","locator":"archon.md"}
 {"id":"dossier-black-marsh-province-md","kind":"dossier","title":"story/lore/black-marsh-province.md","locator":"black-marsh-province.md"}
+{"id":"dossier-docs-design-province-silhouettes-md","kind":"dossier","title":"docs/design/province-silhouettes.md","locator":"docs/design/province-silhouettes.md"}
+{"id":"dossier-docs-design-underground-md","kind":"dossier","title":"docs/design/underground.md","locator":"docs/design/underground.md"}
 {"id":"dossier-docs-design-wonders-md","kind":"dossier","title":"docs/design/wonders.md","locator":"docs/design/wonders.md"}
 {"id":"dossier-lilmoth-md","kind":"dossier","title":"story/lore/lilmoth.md","locator":"lilmoth.md"}
-{"id":"dossier-naka-desh","kind":"dossier","title":"story/lore/tribes.md","locator":"Naka-Desh"}
-{"id":"dossier-newworld-sources-research-cultures-json","kind":"dossier","title":"Culture record: sky-blue","locator":"newworld/sources/research/cultures.json"}
-{"id":"dossier-paatru","kind":"dossier","title":"story/lore/tribes.md","locator":"Paatru"}
+{"id":"dossier-newworld-sources-ecology-regions-aunike-ridge-json","kind":"dossier","title":"newworld/sources/ecology/regions/aunike-ridge.json","locator":"newworld/sources/ecology/regions/aunike-ridge.json"}
+{"id":"dossier-newworld-sources-research-cultures-json","kind":"dossier","title":"newworld/sources/research/cultures.json","locator":"newworld/sources/research/cultures.json"}
 {"id":"dossier-regions-murkmire-md","kind":"dossier","title":"story/lore/regions/murkmire.md","locator":"regions/murkmire.md"}
 {"id":"dossier-regions-waters-md","kind":"dossier","title":"story/lore/regions/waters.md","locator":"regions/waters.md"}
-{"id":"dossier-root-folk","kind":"dossier","title":"story/lore/helstrom.md","locator":"Root-Folk"}
 {"id":"dossier-story-lore-alten-corimont-md","kind":"dossier","title":"Alten Corimont","locator":"story/lore/alten-corimont.md"}
 {"id":"dossier-story-lore-archon-md","kind":"dossier","title":"Archon","locator":"story/lore/archon.md"}
 {"id":"dossier-story-lore-blackrose-md","kind":"dossier","title":"Blackrose dossier","locator":"story/lore/blackrose.md"}
@@ -353,6 +352,8 @@
 {"id":"dossier-story-lore-extrapolation-settlement-register-md","kind":"dossier","title":"Settlement register","locator":"story/lore/extrapolation/settlement-register.md"}
 {"id":"dossier-story-lore-gideon-md","kind":"dossier","title":"story/lore/gideon.md","locator":"story/lore/gideon.md"}
 {"id":"dossier-story-lore-helstrom-md","kind":"dossier","title":"story/lore/helstrom.md","locator":"story/lore/helstrom.md"}
+{"id":"dossier-story-lore-lilmoth-md","kind":"dossier","title":"story/lore/lilmoth.md","locator":"story/lore/lilmoth.md"}
+{"id":"dossier-story-lore-loading-facts-json","kind":"dossier","title":"story/lore/loading-facts.json","locator":"story/lore/loading-facts.json"}
 {"id":"dossier-story-lore-regions-blackwood-and-gloommire-md","kind":"dossier","title":"blackwood-and-gloommire.md","locator":"story/lore/regions/blackwood-and-gloommire.md"}
 {"id":"dossier-story-lore-regions-middle-argonia-md","kind":"dossier","title":"Middle Argonia","locator":"story/lore/regions/middle-argonia.md"}
 {"id":"dossier-story-lore-regions-murkmire-md","kind":"dossier","title":"Murkmire region","locator":"story/lore/regions/murkmire.md"}
@@ -362,128 +363,277 @@
 {"id":"dossier-story-lore-regions-waters-md","kind":"dossier","title":"story/lore/regions/waters.md","locator":"story/lore/regions/waters.md"}
 {"id":"dossier-story-lore-soulrest-md","kind":"dossier","title":"story/lore/soulrest.md","locator":"story/lore/soulrest.md"}
 {"id":"dossier-story-lore-stormhold-md","kind":"dossier","title":"stormhold.md","locator":"story/lore/stormhold.md"}
-{"id":"dossier-story-lore-thorn-md","kind":"dossier","title":"Thorn dossier","locator":"story/lore/thorn.md"}
+{"id":"dossier-story-lore-thorn-md","kind":"dossier","title":"story/lore/thorn.md","locator":"story/lore/thorn.md"}
+{"id":"dossier-story-lore-topics-ecology-encounters-loot-md","kind":"dossier","title":"story/lore/topics/ecology-encounters-loot.md","locator":"story/lore/topics/ecology-encounters-loot.md"}
 {"id":"dossier-story-lore-topics-fauna-hazards-md","kind":"dossier","title":"Fauna, flora and hazards","locator":"story/lore/topics/fauna-hazards.md"}
-{"id":"dossier-story-lore-topics-foreign-powers-md","kind":"dossier","title":"foreign-powers.md","locator":"story/lore/topics/foreign-powers.md"}
-{"id":"dossier-story-lore-topics-guilds-and-orders-md","kind":"dossier","title":"guilds-and-orders.md","locator":"story/lore/topics/guilds-and-orders.md"}
+{"id":"dossier-story-lore-topics-fire-arrows-incendiary-md","kind":"dossier","title":"story/lore/topics/fire-arrows-incendiary.md","locator":"story/lore/topics/fire-arrows-incendiary.md"}
+{"id":"dossier-story-lore-topics-foreign-powers-md","kind":"dossier","title":"story/lore/topics/foreign-powers.md","locator":"story/lore/topics/foreign-powers.md"}
+{"id":"dossier-story-lore-topics-guilds-and-orders-md","kind":"dossier","title":"story/lore/topics/guilds-and-orders.md","locator":"story/lore/topics/guilds-and-orders.md"}
 {"id":"dossier-story-lore-topics-hist-and-sap-md","kind":"dossier","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md"}
 {"id":"dossier-story-lore-topics-hist-placement-md","kind":"dossier","title":"Hist placement","locator":"story/lore/topics/hist-placement.md"}
 {"id":"dossier-story-lore-topics-history-timeline-md","kind":"dossier","title":"history-timeline.md","locator":"story/lore/topics/history-timeline.md"}
+{"id":"dossier-story-lore-topics-ingredients-alchemy-md","kind":"dossier","title":"story/lore/topics/ingredients-alchemy.md","locator":"story/lore/topics/ingredients-alchemy.md"}
 {"id":"dossier-story-lore-topics-kothringi-md","kind":"dossier","title":"story/lore/topics/kothringi.md","locator":"story/lore/topics/kothringi.md"}
+{"id":"dossier-story-lore-topics-labour-and-bondage-md","kind":"dossier","title":"story/lore/topics/labour-and-bondage.md","locator":"story/lore/topics/labour-and-bondage.md"}
 {"id":"dossier-story-lore-topics-loading-facts-md","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md"}
 {"id":"dossier-story-lore-topics-lost-peoples-md","kind":"dossier","title":"lost-peoples.md","locator":"story/lore/topics/lost-peoples.md"}
 {"id":"dossier-story-lore-topics-material-culture-md","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md"}
-{"id":"dossier-story-lore-topics-prisons-md","kind":"dossier","title":"The prison province","locator":"story/lore/topics/prisons.md"}
+{"id":"dossier-story-lore-topics-prisons-md","kind":"dossier","title":"story/lore/topics/prisons.md","locator":"story/lore/topics/prisons.md"}
+{"id":"dossier-story-lore-topics-sithis-nisswo-shadowscales-md","kind":"dossier","title":"story/lore/topics/sithis-nisswo-shadowscales.md","locator":"story/lore/topics/sithis-nisswo-shadowscales.md"}
+{"id":"dossier-story-lore-topics-umbriel-md","kind":"dossier","title":"story/lore/topics/umbriel.md","locator":"story/lore/topics/umbriel.md"}
 {"id":"dossier-story-lore-tribes-md","kind":"dossier","title":"Tribes","locator":"story/lore/tribes.md"}
 {"id":"dossier-topics-ecology-encounters-loot-md","kind":"dossier","title":"story/lore/topics/ecology-encounters-loot.md","locator":"topics/ecology-encounters-loot.md"}
-{"id":"dossier-topics-hist-placement-md","kind":"dossier","title":"story/lore/topics/hist-placement.md","locator":"topics/hist-placement.md"}
-{"id":"dossier-topics-history-timeline-md","kind":"dossier","title":"story/lore/topics/history-timeline.md","locator":"topics/history-timeline.md"}
-{"id":"dossier-topics-lost-peoples-md","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"topics/lost-peoples.md"}
 {"id":"dossier-tribes-md","kind":"dossier","title":"story/lore/tribes.md","locator":"tribes.md"}
 {"id":"extrapolation-argonia-4e201-state-md","kind":"extrapolation","title":"story/lore/extrapolation/argonia-4e201-state.md","locator":"argonia-4e201-state.md"}
 {"id":"extrapolation-docs-design-block-test-md","kind":"extrapolation","title":"The block test: the proving ground","locator":"docs/design/block-test.md"}
 {"id":"extrapolation-docs-design-province-silhouettes-md","kind":"extrapolation","title":"How every place of the province is told apart","locator":"docs/design/province-silhouettes.md"}
 {"id":"extrapolation-docs-design-town-character-md","kind":"extrapolation","title":"the place's character, from its record and the living-towns study","locator":"docs/design/town-character.md"}
+{"id":"extrapolation-extrapolation-a-bargain-between-a-giant-and-a-camp-and-the-chairs","kind":"extrapolation","title":"Extrapolation: a bargain between a giant and a camp, and the chairs"}
+{"id":"extrapolation-extrapolation-a-barn-dressed-in-a-village-s-clothes-and-one-skin-s","kind":"extrapolation","title":"Extrapolation: a barn dressed in a village's clothes, and one skin-stealer that lived on"}
+{"id":"extrapolation-extrapolation-a-beast-of-that-war-under-skeith","kind":"extrapolation","title":"Extrapolation: a beast of that war under Skeith"}
+{"id":"extrapolation-extrapolation-a-bow-harp-built-at-the-size-of-a-hall","kind":"extrapolation","title":"Extrapolation: a bow-harp built at the size of a hall"}
+{"id":"extrapolation-extrapolation-a-bramble-bred-to-draw-iron-and-grow-it-into-blades","kind":"extrapolation","title":"Extrapolation: a bramble bred to draw iron and grow it into blades"}
+{"id":"extrapolation-extrapolation-a-bridge-that-lost-half-its-length-on-the-day-that-i","kind":"extrapolation","title":"Extrapolation: a bridge that lost half its length on the day that it was opened"}
+{"id":"extrapolation-extrapolation-a-bubble-of-sap-with-the-first-country-s-air-in-it","kind":"extrapolation","title":"Extrapolation: a bubble of sap with the first country's air in it"}
+{"id":"extrapolation-extrapolation-a-buried-street-with-its-lamplighter-s-beast-still-o","kind":"extrapolation","title":"Extrapolation: a buried street with its lamplighter's beast still on its round"}
+{"id":"extrapolation-extrapolation-a-calling-spell-that-has-filled-the-library-until-it","kind":"extrapolation","title":"Extrapolation: a calling spell that has filled the library until it split"}
+{"id":"extrapolation-extrapolation-a-camp-cut-out-of-a-standing-sedge-bed","kind":"extrapolation","title":"Extrapolation: a camp cut out of a standing sedge bed"}
+{"id":"extrapolation-extrapolation-a-camp-of-the-struck-and-the-chair","kind":"extrapolation","title":"Extrapolation: a camp of the struck, and the chair"}
+{"id":"extrapolation-extrapolation-a-captured-blade-with-that-winter-in-it","kind":"extrapolation","title":"Extrapolation: a captured blade with that winter in it"}
+{"id":"extrapolation-extrapolation-a-cave-below-the-sea-with-the-sea-falling-into-it","kind":"extrapolation","title":"Extrapolation: a cave below the sea with the sea falling into it"}
+{"id":"extrapolation-extrapolation-a-cavern-under-the-bog-and-a-herd-that-outlived-its-","kind":"extrapolation","title":"Extrapolation: a cavern under the bog, and a herd that outlived its riders in it"}
+{"id":"extrapolation-extrapolation-a-clam-that-size-and-the-pearling-of-helmets","kind":"extrapolation","title":"Extrapolation: a clam that size, and the pearling of helmets"}
+{"id":"extrapolation-extrapolation-a-clay-pit-dug-below-the-sea-and-used-as-a-harbour","kind":"extrapolation","title":"Extrapolation: a clay pit dug below the sea and used as a harbour"}
+{"id":"extrapolation-extrapolation-a-common-bed-of-such-stone-that-keeps-one-day-s-ligh","kind":"extrapolation","title":"Extrapolation: a common bed of such stone that keeps one day's light"}
+{"id":"extrapolation-extrapolation-a-common-gum-tree-whose-resin-set-in-one-drop-large-","kind":"extrapolation","title":"Extrapolation: a common gum tree whose resin set in one drop large enough to live in"}
+{"id":"extrapolation-extrapolation-a-death-hopper-of-that-size-and-her-spawn","kind":"extrapolation","title":"Extrapolation: a death hopper of that size, and her spawn"}
+{"id":"extrapolation-extrapolation-a-den-built-in-the-likeness-of-its-people-and-panes-","kind":"extrapolation","title":"Extrapolation: a den built in the likeness of its people, and panes that point to the others"}
+{"id":"extrapolation-extrapolation-a-den-built-to-listen-with","kind":"extrapolation","title":"Extrapolation: a den built to listen with"}
+{"id":"extrapolation-extrapolation-a-dreugh-as-large-as-a-hill-and-a-tower-driven-throu","kind":"extrapolation","title":"Extrapolation: a dreugh as large as a hill and a tower driven through it"}
+{"id":"extrapolation-extrapolation-a-dreugh-mother-who-steals-boats-for-cradles","kind":"extrapolation","title":"Extrapolation: a dreugh mother who steals boats for cradles"}
+{"id":"extrapolation-extrapolation-a-drowned-crew-who-will-not-lie-inland-and-have-rowe","kind":"extrapolation","title":"Extrapolation: a drowned crew who will not lie inland and have rowed their tomb toward the sea"}
+{"id":"extrapolation-extrapolation-a-drowned-volcano-in-the-strait-and-a-fort-built-to-","kind":"extrapolation","title":"Extrapolation: a drowned volcano in the strait, and a fort built to stop it"}
+{"id":"extrapolation-extrapolation-a-family-that-feeds-them","kind":"extrapolation","title":"Extrapolation: a family that feeds them"}
 {"id":"extrapolation-extrapolation-a-family-that-grew-one-as-large-as-a-farm","kind":"extrapolation","title":"Extrapolation: a family that grew one as large as a farm"}
+{"id":"extrapolation-extrapolation-a-family-that-has-quarried-itself-a-house","kind":"extrapolation","title":"Extrapolation: a family that has quarried itself a house"}
+{"id":"extrapolation-extrapolation-a-fire-stone-that-overflows-and-a-cold-fire-used-for","kind":"extrapolation","title":"Extrapolation: a fire-stone that overflows, and a cold fire used for washing"}
+{"id":"extrapolation-extrapolation-a-fish-trap-grown-into-a-village","kind":"extrapolation","title":"Extrapolation: a fish trap grown into a village"}
+{"id":"extrapolation-extrapolation-a-flock-that-shares-the-wardens-knot","kind":"extrapolation","title":"Extrapolation: a flock that shares the wardens' knot"}
+{"id":"extrapolation-extrapolation-a-floor-of-glass-over-the-shines-shines-that-brighte","kind":"extrapolation","title":"Extrapolation: a floor of glass over the shines, shines that brighten to music, and the tenders' carvings"}
+{"id":"extrapolation-extrapolation-a-flower-of-that-size-and-the-row-of-cups","kind":"extrapolation","title":"Extrapolation: a flower of that size, and the row of cups"}
+{"id":"extrapolation-extrapolation-a-garrison-that-means-to-be-ready-the-next-time","kind":"extrapolation","title":"Extrapolation: a garrison that means to be ready the next time"}
+{"id":"extrapolation-extrapolation-a-garrison-that-would-not-leave-its-sweet-spring-and","kind":"extrapolation","title":"Extrapolation: a garrison that would not leave its sweet spring and built a storey for each one that went down"}
+{"id":"extrapolation-extrapolation-a-haj-mota-of-that-size-and-that-it-can-leave-its-sh","kind":"extrapolation","title":"Extrapolation: a haj mota of that size, and that it can leave its shell and grow another"}
+{"id":"extrapolation-extrapolation-a-haj-mota-that-let-turf-grow-on-its-shell-beside-a-","kind":"extrapolation","title":"Extrapolation: a haj mota that let turf grow on its shell beside a hunters' false bank"}
+{"id":"extrapolation-extrapolation-a-hall-built-as-the-lost-valley-with-a-snowfall-that","kind":"extrapolation","title":"Extrapolation: a hall built as the lost valley, with a snowfall that has never been ended"}
+{"id":"extrapolation-extrapolation-a-hall-large-enough-to-rain-in","kind":"extrapolation","title":"Extrapolation: a hall large enough to rain in"}
+{"id":"extrapolation-extrapolation-a-herd-south-of-the-border","kind":"extrapolation","title":"Extrapolation: a herd south of the border"}
+{"id":"extrapolation-extrapolation-a-hermit-crab-large-enough-to-wear-a-cog","kind":"extrapolation","title":"Extrapolation: a hermit crab large enough to wear a cog"}
+{"id":"extrapolation-extrapolation-a-hidden-choir-s-shaft-and-lamias-who-have-learnt-th","kind":"extrapolation","title":"Extrapolation: a hidden choir's shaft, and lamias who have learnt the song"}
+{"id":"extrapolation-extrapolation-a-hill-quarried-out-from-beneath-twice","kind":"extrapolation","title":"Extrapolation: a hill quarried out from beneath, twice"}
+{"id":"extrapolation-extrapolation-a-hist-whose-heart-beats-on-after-its-trunk-has-rott","kind":"extrapolation","title":"Extrapolation: a Hist whose heart beats on after its trunk has rotted, and a healer who sewed its sickness in"}
+{"id":"extrapolation-extrapolation-a-hold-that-has-not-lost-its-wine-and-eels-cured-in-","kind":"extrapolation","title":"Extrapolation: a hold that has not lost its wine, and eels cured in it"}
+{"id":"extrapolation-extrapolation-a-house-hidden-from-the-plague-by-magic","kind":"extrapolation","title":"Extrapolation: a house hidden from the plague by magic"}
+{"id":"extrapolation-extrapolation-a-house-in-a-well-with-a-herd-at-its-windows-and-gua","kind":"extrapolation","title":"Extrapolation: a house in a well with a herd at its windows, and guar that go dark when frightened"}
+{"id":"extrapolation-extrapolation-a-house-lifted-by-the-trees-that-it-was-built-on-and","kind":"extrapolation","title":"Extrapolation: a house lifted by the trees that it was built on, and wine that knows what its roots have hold of"}
+{"id":"extrapolation-extrapolation-a-house-plaited-from-living-trees","kind":"extrapolation","title":"Extrapolation: a house plaited from living trees"}
+{"id":"extrapolation-extrapolation-a-keep-broken-by-that-shock","kind":"extrapolation","title":"Extrapolation: a keep broken by that shock"}
+{"id":"extrapolation-extrapolation-a-keep-that-holds-its-dead-as-notes","kind":"extrapolation","title":"Extrapolation: a keep that holds its dead as notes"}
+{"id":"extrapolation-extrapolation-a-kelp-forest-tall-enough-to-catch-a-ship","kind":"extrapolation","title":"Extrapolation: a kelp forest tall enough to catch a ship"}
+{"id":"extrapolation-extrapolation-a-kothringi-town-that-walled-itself-off-and-has-gone","kind":"extrapolation","title":"Extrapolation: a Kothringi town that walled itself off and has gone on being courteous"}
+{"id":"extrapolation-extrapolation-a-lantern-of-oiled-skins-lived-in-as-an-inn-with-sha","kind":"extrapolation","title":"Extrapolation: a lantern of oiled skins lived in as an inn, with shadow plays acted on its walls"}
+{"id":"extrapolation-extrapolation-a-legion-cage-for-arena-beasts-and-a-garrison-that-m","kind":"extrapolation","title":"Extrapolation: a Legion cage for arena beasts, and a garrison that moved into it"}
 {"id":"extrapolation-extrapolation-a-library-hung-in-air-under-water","kind":"extrapolation","title":"Extrapolation: a library hung in air under water"}
 {"id":"extrapolation-extrapolation-a-lily-with-leaves-as-wide-as-a-barn-and-a-lake-that","kind":"extrapolation","title":"Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"}
+{"id":"extrapolation-extrapolation-a-lord-s-towers-that-fell-together-and-were-caught","kind":"extrapolation","title":"Extrapolation: a lord's towers that fell together and were caught"}
+{"id":"extrapolation-extrapolation-a-mage-s-lamp-that-a-tower-fell-with-and-ships-that-","kind":"extrapolation","title":"Extrapolation: a mage's lamp that a tower fell with, and ships that steered by it"}
+{"id":"extrapolation-extrapolation-a-mangrove-whose-gum-closes-on-what-is-left-against-","kind":"extrapolation","title":"Extrapolation: a mangrove whose gum closes on what is left against it"}
+{"id":"extrapolation-extrapolation-a-meadow-woven-while-it-grew-and-lifted-for-a-roof","kind":"extrapolation","title":"Extrapolation: a meadow woven while it grew and lifted for a roof"}
+{"id":"extrapolation-extrapolation-a-medusa-who-sets-a-table-and-her-garden","kind":"extrapolation","title":"Extrapolation: a medusa who sets a table, and her garden"}
+{"id":"extrapolation-extrapolation-a-moonstone-figure-of-that-size-and-that-it-glows-as","kind":"extrapolation","title":"Extrapolation: a moonstone figure of that size, and that it glows as moonstone lamps do in the crypts"}
+{"id":"extrapolation-extrapolation-a-necromancer-who-knits-old-bones-in-a-mushroom-bed","kind":"extrapolation","title":"Extrapolation: a necromancer who knits old bones in a mushroom bed"}
+{"id":"extrapolation-extrapolation-a-piece-of-morrowind-made-indoors-by-homesick-settle","kind":"extrapolation","title":"Extrapolation: a piece of Morrowind made indoors by homesick settlers, and the marsh growing into it"}
+{"id":"extrapolation-extrapolation-a-pod-of-an-unknown-tree-which-is-no-hist-and-speaks","kind":"extrapolation","title":"Extrapolation: a pod of an unknown tree, which is no Hist and speaks to none of them"}
+{"id":"extrapolation-extrapolation-a-reed-lord-a-farmer-s-daughter-and-a-letter-as-larg","kind":"extrapolation","title":"Extrapolation: a reed-lord, a farmer's daughter and a letter as large as a field"}
+{"id":"extrapolation-extrapolation-a-road-built-home-from-the-exile-s-side-and-the-ghos","kind":"extrapolation","title":"Extrapolation: a road built home from the exile's side, and the ghost of its missing spans"}
+{"id":"extrapolation-extrapolation-a-root-killed-by-tapping-and-the-reared-root-end","kind":"extrapolation","title":"Extrapolation: a root killed by tapping, and the reared root-end"}
+{"id":"extrapolation-extrapolation-a-salt-bed-on-the-thorn-road-and-the-house-carved-in","kind":"extrapolation","title":"Extrapolation: a salt bed on the Thorn road and the house carved in it"}
 {"id":"extrapolation-extrapolation-a-sapling-hist-that-practises-the-making-of-people-i","kind":"extrapolation","title":"Extrapolation: a sapling Hist that practises the making of people in root"}
+{"id":"extrapolation-extrapolation-a-sapling-that-called-builders-by-a-dream-and-a-levi","kind":"extrapolation","title":"Extrapolation: a sapling that called builders by a dream, and a leviathan that guards what they built"}
+{"id":"extrapolation-extrapolation-a-sea-beast-of-that-size-and-a-lighthouse-on-it","kind":"extrapolation","title":"Extrapolation: a sea beast of that size and a lighthouse on it"}
+{"id":"extrapolation-extrapolation-a-sea-beast-turned-to-chalk-and-lime-burnt-in-its-he","kind":"extrapolation","title":"Extrapolation: a sea-beast turned to chalk, and lime burnt in its head"}
+{"id":"extrapolation-extrapolation-a-sea-priest-who-led-his-people-down-and-the-drowned","kind":"extrapolation","title":"Extrapolation: a sea-priest who led his people down, and the drowned of later ages who joined them"}
 {"id":"extrapolation-extrapolation-a-second-ship","kind":"extrapolation","title":"Extrapolation: a second ship"}
+{"id":"extrapolation-extrapolation-a-seep-of-quicksilver-and-lords-who-bathed-in-it-to-","kind":"extrapolation","title":"Extrapolation: a seep of quicksilver, and lords who bathed in it to stop their skin from ageing"}
+{"id":"extrapolation-extrapolation-a-serpent-that-choked-on-a-barge-and-was-cured-as-a-","kind":"extrapolation","title":"Extrapolation: a serpent that choked on a barge and was cured as a bridge"}
+{"id":"extrapolation-extrapolation-a-shift-that-lived-and-the-tribe-that-feeds-it","kind":"extrapolation","title":"Extrapolation: a shift that lived, and the tribe that feeds it"}
+{"id":"extrapolation-extrapolation-a-ship-of-eggs-that-hatched-on-the-sea-floor-and-the","kind":"extrapolation","title":"Extrapolation: a ship of eggs that hatched on the sea floor, and the village that came of them"}
+{"id":"extrapolation-extrapolation-a-sleepers-drawing-that-spreads-to-those-who-sleep-a","kind":"extrapolation","title":"Extrapolation: a sleepers' drawing that spreads to those who sleep above them"}
+{"id":"extrapolation-extrapolation-a-snail-of-this-size","kind":"extrapolation","title":"Extrapolation: a snail of this size"}
+{"id":"extrapolation-extrapolation-a-speech-of-hands-and-throat-colour-and-the-silent-c","kind":"extrapolation","title":"Extrapolation: a speech of hands and throat-colour, and the silent cave"}
+{"id":"extrapolation-extrapolation-a-spring-that-turns-a-fort-s-walls-to-ore","kind":"extrapolation","title":"Extrapolation: a spring that turns a fort's walls to ore"}
+{"id":"extrapolation-extrapolation-a-stone-floor-cut-through-in-the-shapes-of-beasts","kind":"extrapolation","title":"Extrapolation: a stone floor cut through in the shapes of beasts"}
+{"id":"extrapolation-extrapolation-a-stone-giant-that-was-the-old-country-s-harbour-wor","kind":"extrapolation","title":"Extrapolation: a stone giant that was the old country's harbour, worked by a vakka stone"}
+{"id":"extrapolation-extrapolation-a-street-that-is-one-loom-and-a-cloth-given-to-the-s","kind":"extrapolation","title":"Extrapolation: a street that is one loom, and a cloth given to the sea"}
+{"id":"extrapolation-extrapolation-a-sun-stone-that-still-burns-and-a-desert-at-the-bot","kind":"extrapolation","title":"Extrapolation: a sun-stone that still burns, and a desert at the bottom of the sea"}
+{"id":"extrapolation-extrapolation-a-swift-moth-grown-huge-on-hist-root-dead-on-the-for","kind":"extrapolation","title":"Extrapolation: a swift moth grown huge on Hist root, dead on the fort that was called after its kind"}
+{"id":"extrapolation-extrapolation-a-tower-spiked-against-winged-raiders","kind":"extrapolation","title":"Extrapolation: a tower spiked against winged raiders"}
+{"id":"extrapolation-extrapolation-a-town-laid-out-as-a-web-and-strung-with-silver-thre","kind":"extrapolation","title":"Extrapolation: a town laid out as a web and strung with silver thread"}
+{"id":"extrapolation-extrapolation-a-town-that-carved-each-of-its-dead-above-a-pool","kind":"extrapolation","title":"Extrapolation: a town that carved each of its dead above a pool"}
+{"id":"extrapolation-extrapolation-a-tree-bred-to-bear-houses","kind":"extrapolation","title":"Extrapolation: a tree bred to bear houses"}
+{"id":"extrapolation-extrapolation-a-tree-kept-from-falling-by-one-pole-for-each-birth","kind":"extrapolation","title":"Extrapolation: a tree kept from falling by one pole for each birth"}
+{"id":"extrapolation-extrapolation-a-tree-that-grows-downward","kind":"extrapolation","title":"Extrapolation: a tree that grows downward"}
+{"id":"extrapolation-extrapolation-a-vaulted-harbour-that-sank-whole-with-its-air-in-it","kind":"extrapolation","title":"Extrapolation: a vaulted harbour that sank whole with its air in it"}
+{"id":"extrapolation-extrapolation-a-very-old-giant-spider-that-has-learned-to-read-and","kind":"extrapolation","title":"Extrapolation: a very old giant spider that has learned to read and tie knots"}
+{"id":"extrapolation-extrapolation-a-village-of-coopers-who-hide-things-for-pleasure","kind":"extrapolation","title":"Extrapolation: a village of coopers who hide things for pleasure"}
+{"id":"extrapolation-extrapolation-a-village-rewoven-each-spring-as-the-thing-its-peopl","kind":"extrapolation","title":"Extrapolation: a village rewoven each spring as the thing its people fear, as the fox-folk did before them"}
+{"id":"extrapolation-extrapolation-a-village-set-edge-on-to-a-mission-s-landing","kind":"extrapolation","title":"Extrapolation: a village set edge-on to a mission's landing"}
+{"id":"extrapolation-extrapolation-a-village-that-uses-the-stakes-as-house-posts","kind":"extrapolation","title":"Extrapolation: a village that uses the stakes as house posts"}
+{"id":"extrapolation-extrapolation-a-vine-trained-into-a-house-that-buds-as-a-houseleek","kind":"extrapolation","title":"Extrapolation: a vine trained into a house that buds as a houseleek does, and the diggers' tunnel"}
+{"id":"extrapolation-extrapolation-a-wamasu-of-that-size-and-lightning-that-stays-where","kind":"extrapolation","title":"Extrapolation: a wamasu of that size, and lightning that stays where it has struck"}
+{"id":"extrapolation-extrapolation-a-whole-barn-shaped-that-way-and-slugs-set-to-eat-lo","kind":"extrapolation","title":"Extrapolation: a whole barn shaped that way, and slugs set to eat locks"}
+{"id":"extrapolation-extrapolation-a-willow-that-takes-up-copper-from-the-founders-wast","kind":"extrapolation","title":"Extrapolation: a willow that takes up copper from the founders' waste and grows it as tubes. It is a common willow and no Hist"}
+{"id":"extrapolation-extrapolation-a-wind-that-was-prayed-for-and-has-not-stopped","kind":"extrapolation","title":"Extrapolation: a wind that was prayed for and has not stopped"}
 {"id":"extrapolation-extrapolation-a-xanmeer-built-as-a-waterworks","kind":"extrapolation","title":"Extrapolation: a xanmeer built as a waterworks"}
+{"id":"extrapolation-extrapolation-a-xanmeer-built-downward-and-what-the-band-believes-","kind":"extrapolation","title":"Extrapolation: a xanmeer built downward, and what the band believes about it"}
+{"id":"extrapolation-extrapolation-a-xanmeer-dug-downward-and-the-burial-of-the-old-ido","kind":"extrapolation","title":"Extrapolation: a xanmeer dug downward, and the burial of the old idols"}
+{"id":"extrapolation-extrapolation-an-anchor-chain-for-a-whole-country","kind":"extrapolation","title":"Extrapolation: an anchor chain for a whole country"}
+{"id":"extrapolation-extrapolation-an-army-grown-from-willow","kind":"extrapolation","title":"Extrapolation: an army grown from willow"}
+{"id":"extrapolation-extrapolation-an-icicle-taken-from-that-tree-and-its-people-living","kind":"extrapolation","title":"Extrapolation: an icicle taken from that tree, and its people living where it was taken"}
+{"id":"extrapolation-extrapolation-boats-left-in-the-treetops-by-high-water-and-a-dreug","kind":"extrapolation","title":"Extrapolation: boats left in the treetops by high water, and a dreugh who sets up house"}
+{"id":"extrapolation-extrapolation-boats-of-fired-clay","kind":"extrapolation","title":"Extrapolation: boats of fired clay"}
+{"id":"extrapolation-extrapolation-bog-willow-sawn-green-for-a-hull-that-goes-on-growin","kind":"extrapolation","title":"Extrapolation: bog willow sawn green for a hull that goes on growing"}
+{"id":"extrapolation-extrapolation-captives-who-scuttled-their-ship-because-some-of-the","kind":"extrapolation","title":"Extrapolation: captives who scuttled their ship because some of them could breathe"}
+{"id":"extrapolation-extrapolation-coral-on-the-cut-roots-through-which-the-marsh-can-b","kind":"extrapolation","title":"Extrapolation: coral on the cut roots, through which the marsh can be overheard"}
+{"id":"extrapolation-extrapolation-crocodiles-that-take-their-markings-from-the-mosaic-","kind":"extrapolation","title":"Extrapolation: crocodiles that take their markings from the mosaic on which their eggs are laid"}
+{"id":"extrapolation-extrapolation-dreugh-who-trade-and-a-beach-where-they-shed-their-s","kind":"extrapolation","title":"Extrapolation: dreugh who trade, and a beach where they shed their shells and learn to walk"}
+{"id":"extrapolation-extrapolation-fires-that-live-in-the-hill-which-are-flame-atronach","kind":"extrapolation","title":"Extrapolation: fires that live in the hill, which are flame atronachs that came by themselves"}
+{"id":"extrapolation-extrapolation-gars-that-bring-what-they-find-and-a-gar-of-that-siz","kind":"extrapolation","title":"Extrapolation: gars that bring what they find, and a gar of that size"}
+{"id":"extrapolation-extrapolation-giant-clams-for-houses-and-oysters-that-pearl-whatev","kind":"extrapolation","title":"Extrapolation: giant clams for houses, and oysters that pearl whatever they are given"}
+{"id":"extrapolation-extrapolation-houses-blown-of-foam-after-the-foam-nests-of-frogs","kind":"extrapolation","title":"Extrapolation: houses blown of foam, after the foam nests of frogs"}
+{"id":"extrapolation-extrapolation-houses-fired-whole-and-the-end-of-a-family-marked-by","kind":"extrapolation","title":"Extrapolation: houses fired whole, and the end of a family marked by a second firing"}
+{"id":"extrapolation-extrapolation-houses-made-of-upturned-boats-and-founders-hatched-i","kind":"extrapolation","title":"Extrapolation: houses made of upturned boats, and founders hatched in a wreck"}
+{"id":"extrapolation-extrapolation-how-far-one-of-them-walked","kind":"extrapolation","title":"Extrapolation: how far one of them walked"}
+{"id":"extrapolation-extrapolation-how-the-sarpa-raise-and-test-their-young","kind":"extrapolation","title":"Extrapolation: how the Sarpa raise and test their young"}
+{"id":"extrapolation-extrapolation-ink-caps-that-feed-on-charcoal-and-mushrooms-that-co","kind":"extrapolation","title":"Extrapolation: ink-caps that feed on charcoal, and mushrooms that come up in footprints"}
+{"id":"extrapolation-extrapolation-leaves-on-those-who-drink-too-much-of-it","kind":"extrapolation","title":"Extrapolation: leaves on those who drink too much of it"}
+{"id":"extrapolation-extrapolation-lungfish-that-sleep-out-dry-years-in-mud-and-a-peopl","kind":"extrapolation","title":"Extrapolation: lungfish that sleep out dry years in mud, and a people who learnt it from them"}
+{"id":"extrapolation-extrapolation-masks-from-a-court-of-the-old-stone-builders","kind":"extrapolation","title":"Extrapolation: masks from a court of the old stone-builders"}
+{"id":"extrapolation-extrapolation-masts-that-rooted-and-bore-ships","kind":"extrapolation","title":"Extrapolation: masts that rooted and bore ships"}
+{"id":"extrapolation-extrapolation-one-buried-whole-by-river-silt","kind":"extrapolation","title":"Extrapolation: one buried whole by river silt"}
+{"id":"extrapolation-extrapolation-one-such-tree-felled-for-sixty-years-with-a-house-of","kind":"extrapolation","title":"Extrapolation: one such tree, felled for sixty years, with a house of an unknown people grown into it"}
+{"id":"extrapolation-extrapolation-painted-posts-that-run-beside-a-runner","kind":"extrapolation","title":"Extrapolation: painted posts that run beside a runner"}
+{"id":"extrapolation-extrapolation-pictures-in-rice","kind":"extrapolation","title":"Extrapolation: pictures in rice"}
+{"id":"extrapolation-extrapolation-pitcher-plants-of-this-size-grown-on-poor-soil-by-ea","kind":"extrapolation","title":"Extrapolation: pitcher plants of this size, grown on poor soil by eating"}
+{"id":"extrapolation-extrapolation-reeds-of-the-marsh-that-grow-as-tall-as-a-tower-and-","kind":"extrapolation","title":"Extrapolation: reeds of the marsh that grow as tall as a tower, and horses that have bred small on top of them"}
+{"id":"extrapolation-extrapolation-salt-that-takes-in-weather-grown-from-that-belief-an","kind":"extrapolation","title":"Extrapolation: salt that takes in weather, grown from that belief and from the fire and frost salts that alchemists use"}
+{"id":"extrapolation-extrapolation-scent-that-recalls-one-person-and-the-dead-who-know-","kind":"extrapolation","title":"Extrapolation: scent that recalls one person, and the dead who know it"}
+{"id":"extrapolation-extrapolation-seed-rice-that-sprouts-in-a-hull","kind":"extrapolation","title":"Extrapolation: seed rice that sprouts in a hull"}
+{"id":"extrapolation-extrapolation-small-fish-that-shine-in-the-same-way-and-a-beacon-m","kind":"extrapolation","title":"Extrapolation: small fish that shine in the same way, and a beacon made of them"}
+{"id":"extrapolation-extrapolation-storm-eels-and-their-use","kind":"extrapolation","title":"Extrapolation: storm-eels and their use"}
+{"id":"extrapolation-extrapolation-termites-that-copy-in-mud-what-they-have-eaten-and-w","kind":"extrapolation","title":"Extrapolation: termites that copy in mud what they have eaten, and what stays still beside them"}
+{"id":"extrapolation-extrapolation-that-a-dying-hist-would-wind-its-dead-as-eggs-the-tr","kind":"extrapolation","title":"Extrapolation: that a dying Hist would wind its dead as eggs. The tree is the village's own and long recorded; none is added"}
+{"id":"extrapolation-extrapolation-that-a-hold-of-it-could-boil-with-pitch-and-set-proo","kind":"extrapolation","title":"Extrapolation: that a hold of it could boil with pitch and set proof against the sea, and that a sea-drake would like it"}
+{"id":"extrapolation-extrapolation-that-a-leviathan-may-weep-salt-and-lie-under-a-hill-","kind":"extrapolation","title":"Extrapolation: that a leviathan may weep salt, and lie under a hill of it"}
+{"id":"extrapolation-extrapolation-that-a-paatru-may-go-on-growing-all-his-life","kind":"extrapolation","title":"Extrapolation: that a Paatru may go on growing all his life"}
+{"id":"extrapolation-extrapolation-that-a-swarm-can-be-fixed-in-place-by-meat-and-a-not","kind":"extrapolation","title":"Extrapolation: that a swarm can be fixed in place by meat and a note"}
+{"id":"extrapolation-extrapolation-that-a-worm-can-be-slept-in-as-lodging-and-that-the-","kind":"extrapolation","title":"Extrapolation: that a worm can be slept in as lodging, and that the sleep cures"}
+{"id":"extrapolation-extrapolation-that-carters-drove-them-in-teams-and-that-the-last-t","kind":"extrapolation","title":"Extrapolation: that carters drove them in teams, and that the last teams outlived the trade"}
 {"id":"extrapolation-extrapolation-that-clay-round-burning-trees-fused-to-glass-and-tha","kind":"extrapolation","title":"Extrapolation: that clay round burning trees fused to glass, and that people live in them"}
+{"id":"extrapolation-extrapolation-that-each-tower-was-tuned-to-a-family-and-that-the-d","kind":"extrapolation","title":"Extrapolation: that each tower was tuned to a family, and that the dead still march in step"}
+{"id":"extrapolation-extrapolation-that-fermenting-adder-venom-glows-and-bladders-of-th","kind":"extrapolation","title":"Extrapolation: that fermenting adder venom glows, and bladders of that size"}
+{"id":"extrapolation-extrapolation-that-ferrymen-are-stood-in-the-lake-to-mark-the-cros","kind":"extrapolation","title":"Extrapolation: that ferrymen are stood in the lake to mark the crossing, and the names"}
 {"id":"extrapolation-extrapolation-that-hollow-stones-give-back-what-they-hold-as-speec","kind":"extrapolation","title":"Extrapolation: that hollow stones give back what they hold as speech"}
+{"id":"extrapolation-extrapolation-that-its-trees-come-ashore-one-of-them-with-a-house-","kind":"extrapolation","title":"Extrapolation: that its trees come ashore, one of them with a house in it"}
+{"id":"extrapolation-extrapolation-that-leviathans-lay-eggs-and-come-back-for-them","kind":"extrapolation","title":"Extrapolation: that leviathans lay eggs and come back for them"}
+{"id":"extrapolation-extrapolation-that-one-could-lie-still-for-long-enough-to-be-farme","kind":"extrapolation","title":"Extrapolation: that one could lie still for long enough to be farmed"}
 {"id":"extrapolation-extrapolation-that-one-was-missed","kind":"extrapolation","title":"Extrapolation: that one was missed"}
+{"id":"extrapolation-extrapolation-that-one-was-never-taken-off","kind":"extrapolation","title":"Extrapolation: that one was never taken off"}
+{"id":"extrapolation-extrapolation-that-sap-stopped-the-fire-and-set-it","kind":"extrapolation","title":"Extrapolation: that sap stopped the fire and set it"}
+{"id":"extrapolation-extrapolation-that-shed-skins-are-saved-and-hung","kind":"extrapolation","title":"Extrapolation: that shed skins are saved and hung"}
+{"id":"extrapolation-extrapolation-that-sleepers-against-a-root-exchange-what-they-know","kind":"extrapolation","title":"Extrapolation: that sleepers against a root exchange what they know. The root belongs to a Hist already standing; none is added"}
+{"id":"extrapolation-extrapolation-that-some-went-underground-and-are-there-yet","kind":"extrapolation","title":"Extrapolation: that some went underground and are there yet"}
+{"id":"extrapolation-extrapolation-that-the-break-is-a-clean-section","kind":"extrapolation","title":"Extrapolation: that the break is a clean section"}
+{"id":"extrapolation-extrapolation-that-the-drowned-land-had-a-bell-and-that-it-is-an-i","kind":"extrapolation","title":"Extrapolation: that the drowned land had a bell, and that it is an islet now"}
+{"id":"extrapolation-extrapolation-that-the-eel-is-real-and-that-its-skin-makes-a-house","kind":"extrapolation","title":"Extrapolation: that the eel is real, and that its skin makes a house"}
+{"id":"extrapolation-extrapolation-that-the-fox-folk-had-one-and-that-it-is-alive","kind":"extrapolation","title":"Extrapolation: that the fox-folk had one, and that it is alive"}
+{"id":"extrapolation-extrapolation-that-the-gas-takes-the-colour-of-the-ore-it-burns-th","kind":"extrapolation","title":"Extrapolation: that the gas takes the colour of the ore it burns through"}
+{"id":"extrapolation-extrapolation-that-the-houses-were-used-whole-and-that-families-ha","kind":"extrapolation","title":"Extrapolation: that the houses were used whole, and that families have gone to live in the walls"}
+{"id":"extrapolation-extrapolation-that-the-kothringi-worked-metal-by-singing-to-it","kind":"extrapolation","title":"Extrapolation: that the Kothringi worked metal by singing to it"}
+{"id":"extrapolation-extrapolation-that-the-note-of-a-very-large-one-puts-crocodiles-to","kind":"extrapolation","title":"Extrapolation: that the note of a very large one puts crocodiles to sleep"}
+{"id":"extrapolation-extrapolation-that-the-risen-dead-feel-cold-and-the-wispmother-s-f","kind":"extrapolation","title":"Extrapolation: that the risen dead feel cold, and the wispmother's fire"}
+{"id":"extrapolation-extrapolation-that-the-vaults-were-an-orma-temple-first","kind":"extrapolation","title":"Extrapolation: that the vaults were an Orma temple first"}
+{"id":"extrapolation-extrapolation-that-these-three-are-lesser-spore-trees-and-no-hist-","kind":"extrapolation","title":"Extrapolation: that these three are lesser spore trees and no Hist, and that they open a door when asked"}
+{"id":"extrapolation-extrapolation-that-they-come-out-again-and-where","kind":"extrapolation","title":"Extrapolation: that they come out again, and where"}
+{"id":"extrapolation-extrapolation-that-they-hum-to-find-one-another-and-the-hatchery-x","kind":"extrapolation","title":"Extrapolation: that they hum to find one another, and the hatchery xanmeer"}
+{"id":"extrapolation-extrapolation-that-they-rode-giant-waders-no-other-cavalry-could-u","kind":"extrapolation","title":"Extrapolation: that they rode giant waders. No other cavalry could use this ground"}
+{"id":"extrapolation-extrapolation-that-what-is-shut-in-there-breathes-and-that-the-tow","kind":"extrapolation","title":"Extrapolation: that what is shut in there breathes, and that the tower was built to carry the breath off"}
+{"id":"extrapolation-extrapolation-the-angler-and-its-lamp","kind":"extrapolation","title":"Extrapolation: the angler and its lamp"}
+{"id":"extrapolation-extrapolation-the-arms-the-weddings-and-the-faithful-dreugh","kind":"extrapolation","title":"Extrapolation: the arms, the weddings and the faithful dreugh"}
+{"id":"extrapolation-extrapolation-the-bands-the-dyed-gangs-and-the-blue-crystal-which-","kind":"extrapolation","title":"Extrapolation: the bands, the dyed gangs and the blue crystal, which is the blue ore that grows on buried bone in wet clay"}
+{"id":"extrapolation-extrapolation-the-beds","kind":"extrapolation","title":"Extrapolation: the beds"}
+{"id":"extrapolation-extrapolation-the-breaking-of-bowls-and-the-glaze","kind":"extrapolation","title":"Extrapolation: the breaking of bowls, and the glaze"}
+{"id":"extrapolation-extrapolation-the-cold-fire","kind":"extrapolation","title":"Extrapolation: the cold fire"}
+{"id":"extrapolation-extrapolation-the-coloured-earths-and-the-signal-hearths","kind":"extrapolation","title":"Extrapolation: the coloured earths and the signal hearths"}
 {"id":"extrapolation-extrapolation-the-coral-tree-it-is-dead-and-speaks-to-no-one-so-no","kind":"extrapolation","title":"Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"}
+{"id":"extrapolation-extrapolation-the-country-in-glass-and-the-map-in-light","kind":"extrapolation","title":"Extrapolation: the country in glass, and the map in light"}
+{"id":"extrapolation-extrapolation-the-cradle-house-and-what-it-did-for-the-sixth","kind":"extrapolation","title":"Extrapolation: the cradle-house, and what it did for the sixth"}
+{"id":"extrapolation-extrapolation-the-cult-of-the-five-beaten-captains","kind":"extrapolation","title":"Extrapolation: the cult of the five beaten captains"}
+{"id":"extrapolation-extrapolation-the-day-s-face","kind":"extrapolation","title":"Extrapolation: the day's face"}
+{"id":"extrapolation-extrapolation-the-debt-and-the-making-of-new-parts","kind":"extrapolation","title":"Extrapolation: the debt, and the making of new parts"}
+{"id":"extrapolation-extrapolation-the-drum","kind":"extrapolation","title":"Extrapolation: the drum"}
+{"id":"extrapolation-extrapolation-the-exiles-journey-painted-inside-the-wall","kind":"extrapolation","title":"Extrapolation: the exiles' journey painted inside the wall"}
+{"id":"extrapolation-extrapolation-the-fall-of-the-house-and-its-upright-vault","kind":"extrapolation","title":"Extrapolation: the fall of the house and its upright vault"}
+{"id":"extrapolation-extrapolation-the-false-den-and-its-straw-children","kind":"extrapolation","title":"Extrapolation: the false den and its straw children"}
+{"id":"extrapolation-extrapolation-the-flagship-her-hollow-mast-and-the-admiral-s-table","kind":"extrapolation","title":"Extrapolation: the flagship, her hollow mast and the admiral's table"}
+{"id":"extrapolation-extrapolation-the-forts-of-these-roads-are-called-after-moths-and-","kind":"extrapolation","title":"Extrapolation: the forts of these roads are called after moths, and this one after a giant silk moth whose worms spin towers"}
+{"id":"extrapolation-extrapolation-the-great-wings-sewn-from-the-warband-s-dead","kind":"extrapolation","title":"Extrapolation: the great wings sewn from the warband's dead"}
 {"id":"extrapolation-extrapolation-the-hall-and-the-kites-flown-indoors","kind":"extrapolation","title":"Extrapolation: the hall and the kites flown indoors"}
+{"id":"extrapolation-extrapolation-the-hands-and-their-giants","kind":"extrapolation","title":"Extrapolation: the hands and their giants"}
+{"id":"extrapolation-extrapolation-the-hanging-train-the-bricked-in-diggers-and-their-w","kind":"extrapolation","title":"Extrapolation: the hanging train, the bricked-in diggers and their way out"}
+{"id":"extrapolation-extrapolation-the-house-below-and-going-down-a-floor-with-age","kind":"extrapolation","title":"Extrapolation: the house below, and going down a floor with age"}
+{"id":"extrapolation-extrapolation-the-marble-copy-that-the-cut-root-has-grown-into-it-","kind":"extrapolation","title":"Extrapolation: the marble copy, that the cut root has grown into it, and that it holds its gardeners' ghosts"}
+{"id":"extrapolation-extrapolation-the-moths-and-sleep-that-comes-standing-up","kind":"extrapolation","title":"Extrapolation: the moths, and sleep that comes standing up"}
+{"id":"extrapolation-extrapolation-the-one-lamp-and-the-shadows-on-the-wall","kind":"extrapolation","title":"Extrapolation: the one lamp and the shadows on the wall"}
+{"id":"extrapolation-extrapolation-the-painted-house-and-the-street-beneath-it","kind":"extrapolation","title":"Extrapolation: the painted house and the street beneath it"}
+{"id":"extrapolation-extrapolation-the-peace-of-the-mat","kind":"extrapolation","title":"Extrapolation: the peace of the mat"}
+{"id":"extrapolation-extrapolation-the-peoples-one-below-another-in-the-middens-and-the","kind":"extrapolation","title":"Extrapolation: the peoples one below another in the middens, and the sea-beast at the bottom"}
+{"id":"extrapolation-extrapolation-the-pillar-and-the-family-that-was-never-told-to-sto","kind":"extrapolation","title":"Extrapolation: the pillar, and the family that was never told to stop"}
+{"id":"extrapolation-extrapolation-the-ramp-and-what-it-is-made-of-and-the-two-mines","kind":"extrapolation","title":"Extrapolation: the ramp and what it is made of, and the two mines"}
+{"id":"extrapolation-extrapolation-the-refugees-and-their-doors-that-bog-oak-takes-root","kind":"extrapolation","title":"Extrapolation: the refugees and their doors, that bog-oak takes root again in the Blackwood, and the old woman's ghost"}
+{"id":"extrapolation-extrapolation-the-root-folk-of-helstrom-are-a-people-of-ours","kind":"extrapolation","title":"Extrapolation: the Root-Folk of Helstrom are a people of ours"}
+{"id":"extrapolation-extrapolation-the-scar-of-the-dragon-s-fire-and-its-last-flame-in-","kind":"extrapolation","title":"Extrapolation: the scar of the dragon's fire, and its last flame in a forge"}
+{"id":"extrapolation-extrapolation-the-seer-s-craft","kind":"extrapolation","title":"Extrapolation: the seer's craft"}
+{"id":"extrapolation-extrapolation-the-shared-table","kind":"extrapolation","title":"Extrapolation: the shared table"}
+{"id":"extrapolation-extrapolation-the-silk-and-the-hanging-ship","kind":"extrapolation","title":"Extrapolation: the silk and the hanging ship"}
+{"id":"extrapolation-extrapolation-the-sliced-ship-and-the-salvagers-fear-of-the-sea-s-","kind":"extrapolation","title":"Extrapolation: the sliced ship, and the salvagers' fear of the sea's claim"}
+{"id":"extrapolation-extrapolation-the-stair-of-arrows-and-that-spiders-avoid-what-hums","kind":"extrapolation","title":"Extrapolation: the stair of arrows, and that spiders avoid what hums"}
+{"id":"extrapolation-extrapolation-the-stone-court-and-its-rites-are-older-than-the-tri","kind":"extrapolation","title":"Extrapolation: the stone court and its rites are older than the tribes that live round it"}
+{"id":"extrapolation-extrapolation-the-toy-town-and-that-the-jar-was-one-of-this-villag","kind":"extrapolation","title":"Extrapolation: the toy town, and that the jar was one of this village's"}
+{"id":"extrapolation-extrapolation-the-two-fishers-and-their-line","kind":"extrapolation","title":"Extrapolation: the two fishers and their line"}
+{"id":"extrapolation-extrapolation-the-unanswered-riddle-and-its-stones","kind":"extrapolation","title":"Extrapolation: the unanswered riddle and its stones"}
 {"id":"extrapolation-extrapolation-the-veesa-teeleel-sedge-wardens-of-the-west-are-a-tr","kind":"extrapolation","title":"Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"}
+{"id":"extrapolation-extrapolation-the-well-as-a-thing-to-be-confessed-to","kind":"extrapolation","title":"Extrapolation: the well as a thing to be confessed to"}
+{"id":"extrapolation-extrapolation-the-widows-sewing","kind":"extrapolation","title":"Extrapolation: the widows' sewing"}
+{"id":"extrapolation-extrapolation-two-sisters-who-will-not-have-the-worse-bank","kind":"extrapolation","title":"Extrapolation: two sisters who will not have the worse bank"}
+{"id":"extrapolation-extrapolation-velothi-houses-built-to-a-silt-strider-s-height-as-t","kind":"extrapolation","title":"Extrapolation: Velothi houses built to a silt strider's height, as the ports of Vvardenfell were"}
+{"id":"extrapolation-extrapolation-wasps-that-store-honey-and-a-family-that-lives-among","kind":"extrapolation","title":"Extrapolation: wasps that store honey, and a family that lives among them by humming"}
+{"id":"extrapolation-extrapolation-wells-that-come-up-coloured-and-a-leech-that-feeds-o","kind":"extrapolation","title":"Extrapolation: wells that come up coloured, and a leech that feeds on colour"}
+{"id":"extrapolation-extrapolation-what-became-of-the-loot-and-a-drawer-made-by-some-go","kind":"extrapolation","title":"Extrapolation: what became of the loot, and a drawer made by some governor's conjurer"}
+{"id":"extrapolation-extrapolation-what-it-picked-up-on-the-way-and-that-it-is-stuck-in","kind":"extrapolation","title":"Extrapolation: what it picked up on the way, and that it is stuck in 4E 201"}
 {"id":"extrapolation-newworld-places-giovesse","kind":"extrapolation","title":"the place's character, from its record, the built huts (codex-city-kit-builder 94ea501, cities/gideon/reedrooms.json) and main quest 6","locator":"newworld/places/giovesse"}
 {"id":"extrapolation-newworld-places-imperial-ruin-m7-m61-design-md","kind":"extrapolation","title":"the place's character, from its record and what is built there","locator":"newworld/places/imperial-ruin-m7-m61/design.md"}
 {"id":"extrapolation-newworld-sources-research-cultures-json","kind":"extrapolation","title":"research/cultures.json: culture rust","locator":"newworld/sources/research/cultures.json"}
-{"id":"extrapolation-newworld-story-quests-main-mn13-yaml","kind":"extrapolation","title":"newworld/story/quests/main/mn13.yaml","locator":"newworld/story/quests/main/mn13.yaml"}
-{"id":"extrapolation-newworld-story-quests-main-mn16-yaml","kind":"extrapolation","title":"newworld/story/quests/main/mn16.yaml","locator":"newworld/story/quests/main/mn16.yaml"}
-{"id":"extrapolation-story-design-quests-lines-house-cardruhn-md","kind":"extrapolation","title":"story/design/quests/lines/house-cardruhn.md","locator":"story/design/quests/lines/house-cardruhn.md"}
-{"id":"extrapolation-story-design-quests-lines-lamps-md","kind":"extrapolation","title":"story/design/quests/lines/lamps.md","locator":"story/design/quests/lines/lamps.md"}
-{"id":"extrapolation-story-design-quests-lines-shadowscales-md","kind":"extrapolation","title":"story/design/quests/lines/shadowscales.md","locator":"story/design/quests/lines/shadowscales.md"}
-{"id":"extrapolation-story-design-quests-lines-sisei-xul-md","kind":"extrapolation","title":"story/design/quests/lines/sisei-xul.md","locator":"story/design/quests/lines/sisei-xul.md"}
-{"id":"extrapolation-story-design-world-74-ecology-md","kind":"extrapolation","title":"story/design/world/74-ecology.md","locator":"story/design/world/74-ecology.md"}
-{"id":"extrapolation-story-design-world-province-md","kind":"extrapolation","title":"story/design/world/province.md","locator":"story/design/world/province.md"}
-{"id":"extrapolation-story-design-world-regions-chixathe-mesa-md","kind":"extrapolation","title":"story/design/world/regions/chixathe-mesa.md","locator":"story/design/world/regions/chixathe-mesa.md"}
 {"id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","kind":"extrapolation","title":"argonia-4e201-state.md","locator":"story/lore/extrapolation/argonia-4e201-state.md"}
 {"id":"extrapolation-story-lore-extrapolation-settlement-register-md","kind":"extrapolation","title":"Settlement register","locator":"story/lore/extrapolation/settlement-register.md"}
-{"id":"extrapolation-story-lore-regions-middle-argonia-md","kind":"extrapolation","title":"story/lore/regions/middle-argonia.md","locator":"story/lore/regions/middle-argonia.md"}
-{"id":"extrapolation-story-lore-topics-hist-and-sap-md","kind":"extrapolation","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md"}
-{"id":"extrapolation-story-lore-topics-kothringi-md","kind":"extrapolation","title":"story/lore/topics/kothringi.md","locator":"story/lore/topics/kothringi.md"}
-{"id":"extrapolation-story-lore-topics-lost-peoples-md","kind":"extrapolation","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md"}
-{"id":"extrapolation-story-lore-tribes-md","kind":"extrapolation","title":"story/lore/tribes.md","locator":"story/lore/tribes.md"}
 {"id":"map-cell-1-93","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 1,-93"}
-{"id":"map-cell-10-14","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -10,-14"}
-{"id":"map-cell-10-90","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 10,-90"}
-{"id":"map-cell-11-102","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,-102"}
-{"id":"map-cell-11-3","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,3"}
-{"id":"map-cell-11-84","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,-84"}
-{"id":"map-cell-12-74","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -12,-74"}
-{"id":"map-cell-12-83","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 12,-83"}
-{"id":"map-cell-13-79","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -13,-79"}
 {"id":"map-cell-13-89","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 13,-89"}
-{"id":"map-cell-13-96","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -13,-96"}
-{"id":"map-cell-14-17","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -14,-17"}
-{"id":"map-cell-14-85","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 14,-85"}
-{"id":"map-cell-14-89","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -14,-89"}
-{"id":"map-cell-16-10","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -16,-10"}
-{"id":"map-cell-16-15","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 16,15"}
-{"id":"map-cell-16-82","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -16,-82"}
-{"id":"map-cell-16-87","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -16,-87"}
-{"id":"map-cell-17-6","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,6"}
 {"id":"map-cell-17-77","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,-77"}
-{"id":"map-cell-17-97","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,-97"}
-{"id":"map-cell-18-84","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -18,-84"}
-{"id":"map-cell-18-91","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -18,-91"}
-{"id":"map-cell-19-10","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 19,10"}
-{"id":"map-cell-19-101","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-101"}
-{"id":"map-cell-19-79","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-79"}
-{"id":"map-cell-19-82","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-82"}
 {"id":"map-cell-19-95","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-95"}
-{"id":"map-cell-2-6","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 2,6"}
-{"id":"map-cell-2-87","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 2,-87"}
-{"id":"map-cell-2-96","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 2,-96"}
-{"id":"map-cell-20-77","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -20,-77"}
-{"id":"map-cell-21-84","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -21,-84"}
-{"id":"map-cell-22-83","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -22,-83"}
-{"id":"map-cell-22-90","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -22,-90"}
-{"id":"map-cell-23-80","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -23,-80"}
-{"id":"map-cell-23-87","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -23,-87"}
-{"id":"map-cell-24-79","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -24,-79"}
-{"id":"map-cell-24-89","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -24,-89"}
-{"id":"map-cell-25-80","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -25,-80"}
 {"id":"map-cell-25-83","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -25,-83"}
 {"id":"map-cell-25-85","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -25,-85"}
-{"id":"map-cell-25-90","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -25,-90"}
-{"id":"map-cell-26-108","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -26,-108"}
 {"id":"map-cell-26-84","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -26,-84"}
-{"id":"map-cell-27-87","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -27,-87"}
-{"id":"map-cell-3-2","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -3,2"}
-{"id":"map-cell-3-8","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -3,8"}
-{"id":"map-cell-3-91","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -3,-91"}
-{"id":"map-cell-34-96","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -34,-96"}
-{"id":"map-cell-35-92","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -35,-92"}
-{"id":"map-cell-4-1-not-marked-on-the-map-ours","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -4,-1 (not marked on the map: ours)"}
-{"id":"map-cell-4-90","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -4,-90"}
-{"id":"map-cell-4-91","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 4,-91"}
-{"id":"map-cell-5-83","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 5,-83"}
-{"id":"map-cell-5-95","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 5,-95"}
-{"id":"map-cell-6-12","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -6,12"}
-{"id":"map-cell-6-4","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -6,4"}
 {"id":"map-cell-6-95","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -6,-95"}
-{"id":"map-cell-7-0","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -7,0"}
-{"id":"map-cell-7-12","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 7,12"}
-{"id":"map-cell-7-87","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 7,-87"}
-{"id":"map-cell-8-12","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 8,12"}
-{"id":"map-cell-8-85","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -8,-85"}
-{"id":"map-cell-8-92","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 8,-92"}
-{"id":"map-cell-9-83","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 9,-83"}
-{"id":"map-cell-9-85","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 9,-85"}
-{"id":"map-cell-9-92","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -9,-92"}
-{"id":"map-cell-9-99","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -9,-99"}
 {"id":"map-cell-region","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell region"}
 {"id":"map-downed-bathysphere","kind":"map","title":"PT3 Black Marsh map label","locator":"[Downed Bathysphere]"}
 {"id":"map-newworld-sources-maps-pt3-map-black-marsh-png","kind":"map","title":"Project Tamriel: Black Marsh map","locator":"newworld/sources/maps/PT3-map-Black_Marsh.png","url":"https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"}
@@ -491,299 +641,93 @@
 {"id":"map-regions-lake-ulaish","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"regions lake-ulaish"}
 {"id":"map-regions-murkwood","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"regions murkwood"}
 {"id":"map-regions-ultherus-swamp","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"regions ultherus-swamp"}
-{"id":"reasoning-a-farm-marked-on-the-map-in-the-delta-farm-country-between-the-blackro","kind":"reasoning","title":"a farm marked on the map in the delta farm country between the Blackrose lake and the Lilmoth coast (state section 6: rice and reed from the delta)"}
-{"id":"reasoning-a-logging-camp-on-the-bay-shore-west-of-thorn","kind":"reasoning","title":"A logging camp on the bay shore west of Thorn"}
-{"id":"reasoning-a-mine-glyph-on-the-map-in-the-mesa-wall-the-stone-sleepers-quarry-the","kind":"reasoning","title":"A mine glyph on the map in the mesa wall; the Stone-Sleepers quarry the uplands and sell stone to Thorn (culture record sky-blue); Thorn's building and the -moth forts need stone and lime; the Legion's fort at Chalkmoth guarded a mesa working (Fort Chalkmoth record)"}
-{"id":"reasoning-a-peak-landmark-on-the-map-a-high-point-of-the-aunike-ridge","kind":"reasoning","title":"a [Peak] landmark on the map, a high point of the Aunike Ridge","locator":"a [Peak] landmark on the map, a high point of the Aunike Ridge"}
-{"id":"reasoning-a-roadside-post-between-tsonac-and-thorn","kind":"reasoning","title":"A roadside post between Tsonac and Thorn"}
-{"id":"reasoning-a-wreck-on-the-map-off-natai-most-southern-sea-seafarers-are-khajiit-a","kind":"reasoning","title":"a wreck on the map off Natai; most Southern Sea seafarers are Khajiit and Senchal trades through Topal Bay, moon sugar among it (Lore:Black Marsh; spine 10.3)"}
-{"id":"reasoning-a-wreck-on-the-map-off-the-cape-s-south-west-bosmer-coasters-sail-the-","kind":"reasoning","title":"a wreck on the map off the cape's south-west; Bosmer coasters sail the Southern Sea to Soulrest with silk and timber the Green Pact forbids Bosmer to fell (spine 10.3)"}
-{"id":"reasoning-abandoned-village-in-the-tulmek-washes","kind":"reasoning","title":"abandoned village in the Tulmek Washes"}
 {"id":"reasoning-agent-invented-local-name-by-the-resident-faction","kind":"reasoning","title":"AGENT_INVENTED local name by the resident faction"}
-{"id":"reasoning-an-abandoned-village-on-the-map-beside-the-broken-trestle-mine-the-tri","kind":"reasoning","title":"an abandoned village on the map beside the Broken Trestle mine; the tribes burned the Soulrest gold concessions in 3E 427 (Lore:Soulrest), so the crews' village emptied with the mine"}
-{"id":"reasoning-an-abandoned-village-on-the-map-in-the-delta-farm-country-on-the-lilmo","kind":"reasoning","title":"an abandoned village on the map in the delta farm country on the Lilmoth road; Umbriel destroyed Lilmoth in 4E 48 (Lore:Umbriel), and the spine allows a 4E 48 loss in Lilmoth country"}
-{"id":"reasoning-an-abandoned-village-on-the-map-on-the-ferry-channel-east-of-lujei-the","kind":"reasoning","title":"an abandoned village on the map on the ferry channel east of Lujei; the Rose's Blackguard heirs raid the roads round Blackrose (spine 10.2); Lujei sits under the island core's protection"}
-{"id":"reasoning-an-abandoned-village-on-the-map-on-the-old-road-between-mir-xal-and-na","kind":"reasoning","title":"an abandoned village on the map on the old road between Mir-Xal and Natai; the gold and timber trade it carted died when the tribes burned the concessions in 3E 427 (Lore:Soulrest)"}
-{"id":"reasoning-an-imperial-fort-on-the-map-on-the-cape-s-north-coast-on-the-topal-bay","kind":"reasoning","title":"an Imperial fort on the map on the cape's north coast, on the Topal Bay road; the Archwardens re-held some -moth forts and left the rest (spine 10.4), and keep only a customs watch on Aphon in this corner (spine 10.2)"}
-{"id":"reasoning-an-imperial-ruin-on-the-map-on-a-rise-of-the-south-shore-the-imperial-","kind":"reasoning","title":"an Imperial ruin on the map on a rise of the south shore; the Imperial coast watch served Soulrest, the Third Era capital (Lore:Soulrest); posts and lights were left at the secession (spine 10.4)"}
-{"id":"reasoning-an-imperial-ruin-on-the-map-on-the-soulrest-blackrose-road-in-the-wash","kind":"reasoning","title":"an Imperial ruin on the map on the Soulrest-Blackrose road in the washes; the Imperial posts were left at the secession (spine 10.4); Mir-Xal now takes the road toll for Soulrest, so the Archwardens never re-held it"}
-{"id":"reasoning-archwarden-and-vicecanon-revenue-is-tolls-at-crossings-spine-10-2-road","kind":"reasoning","title":"Archwarden and Vicecanon revenue is tolls at crossings (spine §10.2); road leaves the causeway NW of Fort Willowmoth (map)"}
-{"id":"reasoning-argonia-4e201-state-md-10","kind":"reasoning","title":"No UESP page for the name (a Project Tamriel place); identity reasoned from: Aroxhu's clay-mound confederacy holds Okuwun-Rahei (§10.2 table) and the Clay-Mound culture hatches and buries at its Hist (tribes.md); the Three Waters carry trade through the bayou","locator":"argonia-4e201-state.md §10"}
-{"id":"reasoning-argonia-4e201-state-md-10-1-10-2","kind":"reasoning","title":"A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)","locator":"argonia-4e201-state.md §10.1, §10.2"}
-{"id":"reasoning-argonia-4e201-state-md-10-1-10-2-10-4","kind":"reasoning","title":"Spine 10.4: Imperial forts were left at the secession (4E 5-10), most re-held by the Archwardens and the rest empty; 10.2: the Archwardens garrison only the trunk-route and coast forts they can keep; Archon's inland holders are the harbour folk and the Aroxhu clay-mound people","locator":"argonia-4e201-state.md §10.1, §10.2, §10.4"}
-{"id":"reasoning-argonia-4e201-state-md-10-1-10-3","kind":"reasoning","title":"A Khajiit-crewed cog out of Senchal is a Southern Sea seafarer (spine 10.3, Elsweyr row, any date); in 4E 171-172 Leyawiin's seizure shut the Blackwood Road, so Cyrodiil and Elsweyr goods went by sea to Archon, the principal legal port (10.1, 10.3 Cyrodiil row; the consequence is EXTRAPOLATED)","locator":"argonia-4e201-state.md §10.1, §10.3"}
 {"id":"reasoning-argonia-4e201-state-md-10-1-10-4","kind":"reasoning","title":"Reasoned from the spine: 10.2 (Althii Archipelago, Benthic Yobesh, Nushara Bayou: the Three Waters Tribe, Lilmoth's merchant council, Warden coast forts Lilmoth refuses); 10.1 (2E 560-603 Flu, 4E 5-10 secession); 10.4","locator":"argonia-4e201-state.md §10.1-10.4"}
-{"id":"reasoning-argonia-4e201-state-md-10-1-10-4-10-3-lore-lilmothiit-lore-knahaten-fl","kind":"reasoning","title":"Kitsa is a small Lilmothiit den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; the smugglers are Khajiit and other Southern Sea crews moving moon sugar in transit (spine 10.3, Elsweyr row, any date)","locator":"argonia-4e201-state.md §10.1, §10.4, §10.3 (Lore:Lilmothiit, Lore:Knahaten Flu)"}
-{"id":"reasoning-argonia-4e201-state-md-10-1-10-4-lore-lilmothiit-lore-knahaten-flu","kind":"reasoning","title":"Tailfall is a Lilmothiit fishers' den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; Fort Reedmoth is an Imperial fort left at the secession (4E 5-10) and re-held by the Archwardens, which fits the garrison (spine 10.2, 10.4)","locator":"argonia-4e201-state.md §10.1, §10.4 (Lore:Lilmothiit, Lore:Knahaten Flu)"}
 {"id":"reasoning-argonia-4e201-state-md-10-2","kind":"reasoning","title":"Archon as the legal port: Archwardens' working offices and customs at the recognised ports, merchant council (10.2); Company and Legion gone at the secession (10.1, 10.4); Shadowscale school closed 4E 187 (10.1); sea trade from Tear, Elsweyr and Valenwood (10.3)","locator":"argonia-4e201-state.md §10.2"}
-{"id":"reasoning-argonia-4e201-state-md-10-3","kind":"reasoning","title":"A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)","locator":"argonia-4e201-state.md §10.3"}
-{"id":"reasoning-argonia-state-story-128b-md-for-the-places-lane-story-design-quests-li","kind":"reasoning","title":"the story lane's needs for the capital and Kyrenos","locator":"~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"}
-{"id":"reasoning-argonian-keepers-worship-sithis-lore-sithis-a-coast-light-on-shoals-is","kind":"reasoning","title":"Argonian keepers worship Sithis (Lore:Sithis); a coast light on shoals is a drowning-place"}
-{"id":"reasoning-argonians-give-the-drowned-to-sithis-divers-working-a-foreign-wreck-ap","kind":"reasoning","title":"Argonians give the drowned to Sithis; divers working a foreign wreck appease its dead"}
-{"id":"reasoning-argonians-worship-sithis-lore-sithis-a-crocodilian-haunted-delta-chann","kind":"reasoning","title":"Argonians worship Sithis (Lore:Sithis); a crocodilian-haunted delta channel is the danger a ferry crew would ward against"}
-{"id":"reasoning-argonians-worship-sithis-lore-sithis-a-ferry-crew-on-a-predator-filled","kind":"reasoning","title":"Argonians worship Sithis (Lore:Sithis); a ferry crew on a predator-filled channel asks for a safe crossing"}
-{"id":"reasoning-argonians-worship-sithis-lore-sithis-falling-timber-is-the-camp-s-kill","kind":"reasoning","title":"Argonians worship Sithis (Lore:Sithis); falling timber is the camp's killer, so its crew asks for luck at the felling-post"}
 {"id":"reasoning-arnesian-jungle-uesp-s-lore-arnesia-and-the-4e-201-state-document","kind":"reasoning","title":"Arnesian Jungle: UESP's Lore:Arnesia and the 4E 201 state document"}
 {"id":"reasoning-authored-in-the-overhaul-of-the-minor-places-owner-2026-12-24","kind":"reasoning","title":"authored in the overhaul of the minor places (owner, 2026-12-24)"}
-{"id":"reasoning-balormaak-no-uesp-page-the-cantemiric-velothi-s-eastern-seaboard-settl","kind":"reasoning","title":"Balormaak: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"}
-{"id":"reasoning-barge-measured-2026-11-17-tools-argonia-world-esm-py-obnd-of-imperials","kind":"reasoning","title":"barge measured 2026-11-17: tools/argonia_world/esm.py OBND of ImperialShip01Base; out/newworld/water_classified.png and terrain/heightmap.npy"}
-{"id":"reasoning-black-marsh-was-an-imperial-province-until-the-argonians-drove-the-emp","kind":"reasoning","title":"Black Marsh was an Imperial province until the Argonians drove the Empire out (story/lore/topics/history-timeline.md)"}
-{"id":"reasoning-bosmer-dead-are-foreign-to-argonian-rites-a-fishing-village-gives-a-fo","kind":"reasoning","title":"Bosmer dead are foreign to Argonian rites; a fishing village gives a foreign wreck a wide berth"}
 {"id":"reasoning-canon-neutrality-with-a-price-list-2e-582-carried-into-the-post-imperi","kind":"reasoning","title":"canon neutrality with a price list (2E 582) carried into the post-Imperial province"}
 {"id":"reasoning-canon-places-it-in-eastern-shadowfen-our-world-has-no-shadowfen-of-tha","kind":"reasoning","title":"canon places it in eastern Shadowfen; our world has no Shadowfen of that name, and this is the nearest town-sized place on navigable water south-east of Stormhold (owner, 2026-11-17)"}
 {"id":"reasoning-canon-smugglers-port-the-clay-mound-people-round-the-lake-cultures-jso","kind":"reasoning","title":"canon smugglers' port; the clay-mound people round the lake (cultures.json rust)"}
 {"id":"reasoning-canon-the-port-kills-those-who-make-it-pick-a-side","kind":"reasoning","title":"canon: the port kills those who make it pick a side"}
-{"id":"reasoning-cantemiric-velothi-settled-the-east-coast-and-died-in-the-knahaten-flu","kind":"reasoning","title":"Cantemiric Velothi settled the east coast and died in the Knahaten Flu, 2E 560-603 (Lore:Cantemiric Velothi, Lore:Knahaten Flu, spine 10.1); Thorn's scavenger trade; the Hist hold Flu ground sick"}
-{"id":"reasoning-cape-percar-hinterland-of-soulrest-umber-culture","kind":"reasoning","title":"Cape Percar hinterland of Soulrest, umber culture"}
 {"id":"reasoning-cape-percar-region-its-places-on-the-map-and-the-soulrest-dossier","kind":"reasoning","title":"Cape Percar region, its places on the map and the Soulrest dossier"}
 {"id":"reasoning-castle-giovesse-is-haunted-ruin-an-arm-s-reach-from-gideon-s-north-gat","kind":"reasoning","title":"Castle Giovesse is haunted ruin an arm's reach from Gideon's north gate; hamlet on the map beside Gideon"}
-{"id":"reasoning-chalkmoth-pit-no-uesp-page-mesa-stone-and-chalk-workings","kind":"reasoning","title":"Chalkmoth Pit: no UESP page; mesa stone and chalk workings"}
 {"id":"reasoning-chixathe-mesa-no-uesp-page-velothi-sarpa-and-stone-sleeper-facts","kind":"reasoning","title":"Chixathe Mesa: no UESP page; Velothi, Sarpa and Stone-Sleeper facts"}
-{"id":"reasoning-cultures-json-magenta","kind":"reasoning","title":"cultures.json magenta"}
-{"id":"reasoning-docs-design-d5-places-md","kind":"reasoning","title":"the cast of lethal places, owner #128 item 62","locator":"docs/design/d5-places.md"}
 {"id":"reasoning-docs-owner-rulings-md","kind":"reasoning","title":"Tsonac placed by hand round a Xanmeer-and-Hist square, Mesoamerican stone, never thatch (owner, chat, 2026-12-14)","locator":"docs/owner-rulings.md"}
-{"id":"reasoning-docs-research-world-late-game-dangerous-places-md","kind":"reasoning","title":"the rules lethal places are authored by","locator":"docs/research/world/late-game-dangerous-places.md"}
 {"id":"reasoning-dres-slave-raids-on-the-stormhold-border-stormhold-md-hist-pool-siting","kind":"reasoning","title":"Dres slave-raids on the Stormhold border (stormhold.md); Hist pool siting (hist-placement.md)"}
-{"id":"reasoning-east-empire-company-wharves-and-stores-outlast-the-company-argonia-4e2","kind":"reasoning","title":"East Empire Company wharves and stores outlast the Company (argonia-4e201-state.md)"}
-{"id":"reasoning-farm-in-the-tulmek-washes-rose-culture","kind":"reasoning","title":"farm in the Tulmek Washes, rose culture"}
-{"id":"reasoning-farm-raised-stone-habit","kind":"reasoning","title":"farm raised stone habit"}
-{"id":"reasoning-ferry-in-the-tulmek-washes-olive-culture-blackrose-approach","kind":"reasoning","title":"ferry in the Tulmek Washes, olive culture, Blackrose approach"}
-{"id":"reasoning-ferry-in-the-tulmek-washes-rose-culture-lilmoth-road","kind":"reasoning","title":"ferry in the Tulmek Washes, rose culture, Lilmoth road"}
-{"id":"reasoning-fort-chalkmoth-no-uesp-page-the-legion-s-moth-fort-style","kind":"reasoning","title":"Fort Chalkmoth: no UESP page; the Legion's '-moth' fort style"}
-{"id":"reasoning-fort-swampmoth-placement-settlement-register-md","kind":"reasoning","title":"Fort Swampmoth placement (settlement-register.md)"}
 {"id":"reasoning-fort-thornmoth-no-uesp-page-searched-2026-11-08-the-moth-naming-of-imp","kind":"reasoning","title":"Fort Thornmoth: no UESP page (searched 2026-11-08), the '-moth' naming of Imperial forts and its place beside Thorn"}
-{"id":"reasoning-guxal-no-uesp-page-root-folk-outposts-in-the-arnesian-jungle","kind":"reasoning","title":"Guxal: no UESP page; Root-Folk outposts in the Arnesian jungle"}
 {"id":"reasoning-helstrom-s-canon-traits-alleys-guard-river-fork-never-besieged-as-stor","kind":"reasoning","title":"Helstrom's canon traits (alleys, guard, river fork, never besieged) as story seeds","locator":"Helstrom's canon traits (alleys, guard, river fork, never besieged) as story seeds"}
-{"id":"reasoning-hereguard-plantation-is-the-canon-precedent-one-of-the-few-breton-rice","kind":"reasoning","title":"Hereguard Plantation is the canon precedent: one of the few Breton rice estates beside Lilmoth (story/lore/regions/murkmire.md)"}
-{"id":"reasoning-hirecan-no-uesp-page-agaceph-in-middle-argonia","kind":"reasoning","title":"Hirecan: no UESP page; Agaceph in Middle Argonia"}
-{"id":"reasoning-hutan-tzel-of-blackwood-spine-10-2-cyrodiilic-traders-on-the-blackwood","kind":"reasoning","title":"Hutan-Tzel of Blackwood (spine §10.2); Cyrodiilic traders on the Blackwood Road (spine §10.3); outpost at the far-west border (map)"}
-{"id":"reasoning-hutan-tzel-river-folk-of-blackwood-spine-10-2-outpost-on-a-river-branc","kind":"reasoning","title":"Hutan-Tzel river-folk of Blackwood (spine §10.2); outpost on a river branch in the far west (map)"}
-{"id":"reasoning-imperial-ruin-in-the-southern-washes","kind":"reasoning","title":"Imperial ruin in the southern washes"}
-{"id":"reasoning-jade-culture-veesa-teeleel-of-valley-of-storms-and-barsaebica","kind":"reasoning","title":"jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"}
 {"id":"reasoning-jade-culture-veesa-teeleel-reed-wardens-of-the-valley-of-storms-and-ba","kind":"reasoning","title":"jade culture: Veesa-Teeleel reed-wardens of the Valley of Storms and Barsaebica"}
-{"id":"reasoning-jal-veesa-s-reed-trade-with-stormhold-reed-beds-on-the-plain-north-of-","kind":"reasoning","title":"Jal-Veesa's reed trade with Stormhold; reed beds on the plain north of Jal-Veesa (map)"}
-{"id":"reasoning-kalaxo-cut-no-uesp-page-mesa-stone-and-chalk-workings","kind":"reasoning","title":"Kalaxo Cut: no UESP page; mesa stone and chalk workings"}
-{"id":"reasoning-kharraluhl-no-uesp-page-the-cantemiric-velothi-coast-between-archon-ar","kind":"reasoning","title":"Kharraluhl: no UESP page; the Cantemiric Velothi coast between Archon, Arnesia and Thorn"}
-{"id":"reasoning-landmark-on-cape-percar-great-burn","kind":"reasoning","title":"landmark on Cape Percar, Great Burn"}
 {"id":"reasoning-large-city-in-the-tulmek-washes-olive-culture-blackrose-4e-201-state","kind":"reasoning","title":"large city in the Tulmek Washes, olive culture, Blackrose 4E 201 state"}
-{"id":"reasoning-lighthouse-on-the-sea-of-mists-warden-marches-culture","kind":"reasoning","title":"lighthouse on the Sea of Mists, Warden Marches culture"}
-{"id":"reasoning-lilmothiit-ruin-in-the-tulmek-washes","kind":"reasoning","title":"Lilmothiit ruin in the Tulmek Washes"}
-{"id":"reasoning-logging-camp-on-the-map-west-of-fort-thornmoth-thorn-s-timber-comes-fr","kind":"reasoning","title":"Logging camp on the map west of Fort Thornmoth; Thorn's timber comes from the Arnesian jungle (Thorn economy, CANON_DERIVED); the saltrice field-holders hold land round Thorn (spine 10.2); hired crews from Thorn's riverside villages"}
-{"id":"reasoning-lore-cantemiric-velothi-places-them-near-archon-the-map-puts-the-ruin-","kind":"reasoning","title":"Lore:Cantemiric Velothi places them near Archon; the map puts the ruin at cell (23,-97) beside it"}
 {"id":"reasoning-metropolis-on-cape-percar-umber-culture-soulrest-4e-201-state","kind":"reasoning","title":"metropolis on Cape Percar, umber culture, Soulrest 4E 201 state"}
-{"id":"reasoning-moth-legion-fort-names-and-the-xeech-leel-s-frontier-screen-cultures-j","kind":"reasoning","title":"'-moth' Legion fort names and the Xeech-Leel's frontier screen (cultures.json crimson-red)"}
-{"id":"reasoning-naga-camp-on-the-map-at-cell-12-74","kind":"reasoning","title":"[Naga Camp] on the map at cell -12,-74","locator":"[Naga Camp] on the map at cell -12,-74"}
-{"id":"reasoning-naga-highwaymen-lore-naga-blackwood-road-trade-via-slough-point-spine-","kind":"reasoning","title":"Naga highwaymen (Lore:Naga); Blackwood Road trade via Slough Point (spine §10.3)"}
-{"id":"reasoning-naga-highwaymen-lore-naga-tribal-camp-icon-s-of-stormhold-near-the-hel","kind":"reasoning","title":"Naga highwaymen (Lore:Naga); tribal-camp icon S of Stormhold near the Helstrom road (map)"}
-{"id":"reasoning-name-echo-of-ten-maur-wolk","kind":"reasoning","title":"name echo of Ten-Maur-Wolk"}
-{"id":"reasoning-newworld-sources-research-cultures-json","kind":"reasoning","title":"Aroxhu mound-country culture (cultures.json rust) + red clay and pottery as canon marsh trades + §10.2 tribes rule the interior","locator":"newworld/sources/research/cultures.json"}
 {"id":"reasoning-newworld-sources-styles-place-designs-jsonl","kind":"reasoning","title":"the place's design","locator":"newworld/sources/styles/place_designs.jsonl"}
 {"id":"reasoning-newworld-story-quests-main-mn06-yaml","kind":"reasoning","title":"main quest 6, which sends the player here","locator":"newworld/story/quests/main/mn06.yaml"}
-{"id":"reasoning-noota-nara-uesp-lore-noota-nara-and-the-settlement-register","kind":"reasoning","title":"Noota Nara: UESP Lore:Noota Nara and the settlement register"}
-{"id":"reasoning-nuxhal-no-uesp-page-argonian-outposts-of-the-mesa","kind":"reasoning","title":"Nuxhal: no UESP page; Argonian outposts of the mesa"}
-{"id":"reasoning-outpost-on-cape-percar-indigo-culture","kind":"reasoning","title":"outpost on Cape Percar, indigo culture"}
-{"id":"reasoning-outpost-on-cape-percar-steel-blue-culture","kind":"reasoning","title":"outpost on Cape Percar, steel-blue culture"}
-{"id":"reasoning-ovezza-no-uesp-page-the-cantemiric-velothi-coast","kind":"reasoning","title":"Ovezza: no UESP page; the Cantemiric Velothi coast"}
-{"id":"reasoning-oxayo-no-uesp-page-the-stone-sleepers-hamlets","kind":"reasoning","title":"Oxayo: no UESP page; the Stone-Sleepers' hamlets"}
-{"id":"reasoning-prison-in-the-tulmek-washes-warden-marches-culture-owner-ruling-q3","kind":"reasoning","title":"prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"}
 {"id":"reasoning-reasoning","kind":"reasoning","title":"inland Blackwood swamp","locator":"reasoning"}
-{"id":"reasoning-red-clay-pottery-and-dye-are-canon-trades-of-the-marsh-cultures-json-r","kind":"reasoning","title":"Red clay, pottery and dye are canon trades of the marsh (cultures.json rust)","locator":"Red clay, pottery and dye are canon trades of the marsh (cultures.json rust)"}
-{"id":"reasoning-reeka-veesa-no-uesp-page-argonian-outposts-of-the-mesa","kind":"reasoning","title":"Reeka-Veesa: no UESP page; Argonian outposts of the mesa"}
-{"id":"reasoning-road-from-stormhold-toward-helstrom-crosses-the-eastern-branch-map-sto","kind":"reasoning","title":"road from Stormhold toward Helstrom crosses the eastern branch (map); Stormhold's Dunmer families farm and keep the crossings round the city (stormhold.md)"}
-{"id":"reasoning-root-folk-of-helstrom-keep-small-hunting-and-sap-stations-spread-throu","kind":"reasoning","title":"Root-Folk of Helstrom keep small hunting and sap stations spread through the jungle (culture record forest-green); the map's unlabelled green triangle on a forested rise north-west of Tselan"}
-{"id":"reasoning-ruin-on-cape-percar","kind":"reasoning","title":"ruin on Cape Percar"}
-{"id":"reasoning-saltrice-is-the-east-empire-company-export-at-thorn-argonia-4e201-stat","kind":"reasoning","title":"Saltrice is the East Empire Company export at Thorn (argonia-4e201-state.md)"}
 {"id":"reasoning-sea-of-mists-region-the-water-south-of-cape-percar-and-the-tulmek-wash","kind":"reasoning","title":"Sea of Mists region, the water south of Cape Percar and the Tulmek Washes"}
-{"id":"reasoning-seven-spires-stand-in-the-open-sea-off-the-south-east-bell-station-and","kind":"reasoning","title":"Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"}
-{"id":"reasoning-shipwreck-off-natai","kind":"reasoning","title":"shipwreck off Natai"}
-{"id":"reasoning-shipwreck-on-the-sea-of-mists","kind":"reasoning","title":"shipwreck on the Sea of Mists"}
-{"id":"reasoning-stone-grey-culture-farmsteads-and-villages-in-the-stormhold-manner","kind":"reasoning","title":"stone-grey culture: farmsteads and villages in the Stormhold manner"}
 {"id":"reasoning-stormhold-s-dunmer-minority-farms-the-country-round-the-city-farm-icon","kind":"reasoning","title":"Stormhold's Dunmer minority farms the country round the city; farm icon W of Jal-Veesa (map)"}
-{"id":"reasoning-stormhold-s-dunmer-minority-stormhold-md-spine-10-2-causeway-farm-siti","kind":"reasoning","title":"Stormhold's Dunmer minority (stormhold.md, spine §10.2); causeway farm siting SW of Fort Willowmoth on the map; Dunmer house names (Vandrel)"}
-{"id":"reasoning-story-design-quests-lines-pirates-md","kind":"reasoning","title":"owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md","locator":"story/design/quests/lines/pirates.md"}
-{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","kind":"reasoning","title":"Naga camp: Lore:Naga (tribeless road-robbers of the old plantation roads); Naga and Paatru camps round Murkwood (state §10.2; story/lore/helstrom.md)","locator":"story/lore/extrapolation/argonia-4e201-state.md"}
+{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","kind":"reasoning","title":"The Archwardens' formal seat at Helstrom is EXTRAPOLATED (state §1, §10.2); only 'capital' in the Simulacrum is canon (Lore:Kingdom of Black Marsh)","locator":"story/lore/extrapolation/argonia-4e201-state.md"}
 {"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md-10-1-10-2","kind":"reasoning","title":"Black Marsh was not party to the Great War; settled period after 4E 48; Tsonac stone-builders and Thorn's buyers (state 10.1, 10.2)","locator":"story/lore/extrapolation/argonia-4e201-state.md 10.1-10.2"}
-{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md-10-1-10-3","kind":"reasoning","title":"East Empire Company labour left at the secession; Warden Marches families keep the Thornmoth country; Thorn exports saltrice and cured fish (state 10.1, 10.2, 10.3)","locator":"story/lore/extrapolation/argonia-4e201-state.md 10.1-10.3"}
-{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md-10-2","kind":"reasoning","title":"Archwardens hold the Imperial '-moth' forts and run customs at the road; Skeith smugglers (state 10.2)","locator":"story/lore/extrapolation/argonia-4e201-state.md 10.2"}
-{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md-10-2-and-story-lore-tr","kind":"reasoning","title":"Sarpa are a winged Argonian breed of the interior; a roost needs high stone, and Virtluush offers it; Okuwun-Rahei tribes hold the bight's back country (state 10.2)","locator":"story/lore/extrapolation/argonia-4e201-state.md 10.2 and story/lore/tribes.md"}
-{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md-section-10","kind":"reasoning","title":"Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)","locator":"story/lore/extrapolation/argonia-4e201-state.md section 10"}
-{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md-section-2-3","kind":"reasoning","title":"Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of the White Pans is open shingle on the map","locator":"story/lore/extrapolation/argonia-4e201-state.md section 2-3"}
-{"id":"reasoning-story-lore-extrapolation-settlement-register-md","kind":"reasoning","title":"Spray-Folk of Seafalls (state §10.2) + salt as a sea-coast trade good (settlement-register)","locator":"story/lore/extrapolation/settlement-register.md"}
-{"id":"reasoning-story-lore-topics-lost-peoples-md-story-lore-tribes-md-story-lore-extr","kind":"reasoning","title":"Cantemiric Velothi died in the Knahaten Flu 2E 560-603; Yina's Agaceph moved in after (spine section 10, tribes.md); Sethiral stands on the river bank above Yina on the map","locator":"story/lore/topics/lost-peoples.md; story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"}
-{"id":"reasoning-story-lore-tribes-md-story-lore-extrapolation-argonia-4e201-state-md-s","kind":"reasoning","title":"Helstrom's Root-Folk send eggs and hunters out to stations (spine section 10, culture forest-green); Saxhleel are the Hist-folk; the Sarpa live in Middle Argonia (tribes.md); eggs are tended under the Hist","locator":"story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"}
-{"id":"reasoning-story-lore-tribes-md-story-lore-topics-lost-peoples-md-story-lore-extr","kind":"reasoning","title":"Agaceph hamlets reuse ruins and are illusionists (tribes.md); Cantemiric Velothi died in the Knahaten Flu 2E 560-603 so the ruin is empty (spine section 10); Sethiral stands on the river bank at Yina on the map","locator":"story/lore/tribes.md; story/lore/topics/lost-peoples.md; story/lore/extrapolation/argonia-4e201-state.md section 10"}
+{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md-section-10","kind":"reasoning","title":"The interior tribes were never emptied and rule everything outside the cities through tree-minders and a Hist (state §10.2); the Aroxhu clay-mound confederacy holds Okuwun-Rahei (state §10.2 holdings); the Archwardens hold only tolls and customs, so they must bargain (state §10.2)","locator":"story/lore/extrapolation/argonia-4e201-state.md section 10"}
 {"id":"reasoning-the-interior-rivers-all-drain-to-middle-argonia-so-a-lake-is-where-the","kind":"reasoning","title":"The interior rivers all drain to Middle Argonia, so a lake is where they pool (Lore:Middle Argonia)","locator":"The interior rivers all drain to Middle Argonia, so a lake is where they pool (Lore:Middle Argonia)"}
-{"id":"reasoning-the-main-quest-s-plot-quests-1-to-4-story-design-quests-lines-main-plo","kind":"reasoning","title":"the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"}
-{"id":"reasoning-the-map-labels-it-downed-bathysphere-the-diving-bell-trade-at-bell-sta","kind":"reasoning","title":"The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"}
-{"id":"reasoning-the-map-s-logging-camp-label-name-agent-invented","kind":"reasoning","title":"the map's [Logging Camp] label; name AGENT_INVENTED"}
 {"id":"reasoning-the-place-s-design-newworld-places-tsonac-design-md-and-the-measured-p","kind":"reasoning","title":"the place's design (newworld/places/tsonac/design.md) and the measured pieces (.claude/skills/place-kit-structures/reference.md)"}
 {"id":"reasoning-the-place-s-source-places-and-what-they-hold-python3-m-tools-newworld-","kind":"reasoning","title":"the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"}
 {"id":"reasoning-the-red-bramman-founding-is-the-town-s-own-telling-canon-names-bramman","kind":"reasoning","title":"the Red Bramman founding is the town's own telling: canon names Bramman a pirate-king of Topal Bay, not this town's founder"}
-{"id":"reasoning-the-river-at-the-post-is-joined-to-the-sea-water-raster-2026-11-17","kind":"reasoning","title":"the river at the post is joined to the sea (water raster, 2026-11-17)"}
-{"id":"reasoning-the-sedge-wardens-of-jal-veesa-cut-reed-and-keep-watch-posts-along-the","kind":"reasoning","title":"The Sedge-Wardens of Jal-Veesa cut reed and keep watch posts along the valleys and guard sick ground (culture record jade); the map's unlabelled jade-green triangle at the mesa's far west on the Tenmal - Ranvos Landing road"}
-{"id":"reasoning-the-stone-sleepers-of-tsonac-build-in-stone-over-velothi-and-ayleid-fo","kind":"reasoning","title":"The Stone-Sleepers of Tsonac build in stone over Velothi and Ayleid foundations and quarry the jungle uplands (culture record sky-blue); the Xit-Xaht, a tribe that never stopped building in stone (Lore:Xit-Xaht, tribes.md); the map's pale-blue triangle on this river"}
+{"id":"reasoning-the-stone-sleepers-of-tsonac-build-in-stone-over-velothi-and-ayleid-fo","kind":"reasoning","title":"The Stone-Sleepers of Tsonac build in stone over Velothi and Ayleid foundations and quarry the jungle uplands (culture record sky-blue); the Xit-Xaht, a tribe that never stopped building in stone (Lore:Xit-Xaht, tribes.md); the map's pale-blue triangle on this river; Tsonac is the blue hexagon at the head of the inlet, the region's one city"}
 {"id":"reasoning-thorn-uesp-lore-thorn-the-4e-201-state-document-and-its-position-on-th","kind":"reasoning","title":"Thorn: UESP Lore:Thorn, the 4E 201 state document and its position on the map"}
 {"id":"reasoning-town-in-the-tulmek-washes-on-the-soulrest-road-umber-culture","kind":"reasoning","title":"town in the Tulmek Washes on the Soulrest road, umber culture"}
 {"id":"reasoning-town-in-the-tulmek-washes-oxblood-chime-keepers-culture","kind":"reasoning","title":"town in the Tulmek Washes, oxblood Chime-Keepers culture"}
-{"id":"reasoning-tselan-no-uesp-page-tsonac-s-stone-sleepers-and-their-stone-building","kind":"reasoning","title":"Tselan: no UESP page; Tsonac's Stone-Sleepers and their stone-building"}
 {"id":"reasoning-tsonac-no-uesp-page-searched-2026-11-08-the-xit-xaht-of-canon-as-the-m","kind":"reasoning","title":"Tsonac: no UESP page (searched 2026-11-08); the Xit-Xaht of canon as the model"}
 {"id":"reasoning-tulmek-washes-region-the-places-between-soulrest-and-the-blackrose-lak","kind":"reasoning","title":"Tulmek Washes region, the places between Soulrest and the Blackrose lakes"}
-{"id":"reasoning-tumnatu-camp-on-the-map-at-cell-4-91","kind":"reasoning","title":"[Tumnatu Camp] on the map at cell 4,-91","locator":"[Tumnatu Camp] on the map at cell 4,-91"}
-{"id":"reasoning-tumnatu-camp-on-the-map-at-cell-9-83","kind":"reasoning","title":"[Tumnatu Camp] on the map at cell 9,-83","locator":"[Tumnatu Camp] on the map at cell 9,-83"}
-{"id":"reasoning-uesp-has-no-page-for-this-post-searched-2026-11-08-name-agent-invented","kind":"reasoning","title":"UESP has no page for this post (searched 2026-11-08); name AGENT_INVENTED"}
 {"id":"reasoning-uesp-has-no-page-for-this-ruin-project-tamriel-name-searched-2026-11-0","kind":"reasoning","title":"UESP has no page for this ruin (Project Tamriel name, searched 2026-11-08); name AGENT_INVENTED"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-althii-","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Althii Archipelago: a Project Tamriel region name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-benthic","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Benthic Yobesh: a Project Tamriel region name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-downed-","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Downed Bathysphere: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-dunhall","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-echo-de","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Echo Deep: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-eight-v","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Eight Vents: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-fort-ha","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Fort Halfwall: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-fort-re","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Fort Reedmoth: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-fort-sw","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Fort Swiftmoth: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-guar-ri","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Guar Ring: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-honeytr","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Honeytree: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-inoio-a","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Inoio: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-nushara","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Nushara Bayou: a Project Tamriel region name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-palmwin","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Palmwine House: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-shalaia","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Shalaia: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-silt-or","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Boathouse: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-siluo-a","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Siluo: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-southwa","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Southwatch Keep: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-tailfal","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Tailfall Mound: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-tapauo-","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Tapauo: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-teku-su","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Teku-Sul Spire: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-bla","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Black Ribs: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-cha","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Chained Spire: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-chi","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Child's Midden: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-fox","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Fox Crown: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-gol","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Gold-Ringed Bull: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-hor","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Horned Barn: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-lea","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Leaning Nest: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-sal","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Salvagers' Breath: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-top","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Toppled Tower: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-unb","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Unbroken Spire: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-thul-ke","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Thul-Kesh Spire: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-uluo-a-","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Uluo: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-for-aphon-belvedere-found-no-page-20","kind":"reasoning","title":"UESP search of the Lore namespace for 'Aphon Belvedere' found no page (2026-11-08): a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-for-aphon-isle-found-no-page-2026-11","kind":"reasoning","title":"UESP search of the Lore namespace for 'Aphon Isle' found no page (2026-11-08): a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-for-armanias-found-no-page-2026-11-0","kind":"reasoning","title":"UESP search of the Lore namespace for 'Armanias' found no page (2026-11-08): a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-for-banujha-basin-found-no-page-2026","kind":"reasoning","title":"UESP search of the Lore namespace for 'Banujha Basin' found no page (2026-11-08): a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-for-fort-shellmoth-found-no-page-202","kind":"reasoning","title":"UESP search of the Lore namespace for 'Fort Shellmoth' found no page (2026-11-08): a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-for-fort-silvermoth-found-no-page-20","kind":"reasoning","title":"UESP search of the Lore namespace for 'Fort Silvermoth' found no page (2026-11-08): a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-for-gul-tej-found-no-page-2026-11-08","kind":"reasoning","title":"UESP search of the Lore namespace for 'Gul-Tej' found no page (2026-11-08): a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-for-hixinoag-found-no-page-2026-11-0","kind":"reasoning","title":"UESP search of the Lore namespace for 'Hixinoag' found no page (2026-11-08): a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-for-jarecai-found-no-page-2026-11-08","kind":"reasoning","title":"UESP search of the Lore namespace for 'Jarecai' found no page (2026-11-08): a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-for-kharaxos-found-no-page-2026-11-0","kind":"reasoning","title":"UESP search of the Lore namespace for 'Kharaxos' found no page (2026-11-08): a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-for-kotherra-mangroves-found-no-page","kind":"reasoning","title":"UESP search of the Lore namespace for 'Kotherra Mangroves' found no page (2026-11-08): a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-for-nha-enasa-found-no-page-2026-11-","kind":"reasoning","title":"UESP search of the Lore namespace for 'Nha Enasa' found no page (2026-11-08): a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-for-oeneas-found-no-page-2026-11-08-","kind":"reasoning","title":"UESP search of the Lore namespace for 'Oeneas' found no page (2026-11-08): a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-for-olvani-found-no-page-2026-11-08-","kind":"reasoning","title":"UESP search of the Lore namespace for 'Olvani' found no page (2026-11-08): a Project Tamriel name"}
-{"id":"reasoning-unlabelled-outpost-on-the-map-on-the-tsonac-thorn-track-a-day-from-for","kind":"reasoning","title":"Unlabelled outpost on the map on the Tsonac-Thorn track a day from Fort Thornmoth; the Archwardens' '-moth' forts keep the trunk routes and live on tolls at crossings (spine 10.2); the Stone-Sleepers sell stone to Thorn along this track (culture record)"}
-{"id":"reasoning-unnamed-root-folk-outposts-of-the-jungle","kind":"reasoning","title":"Unnamed Root-Folk outposts of the jungle"}
-{"id":"reasoning-veesa-teeleel-hold-the-weirs-of-the-valley-of-storms-spine-10-2-outpos","kind":"reasoning","title":"Veesa-Teeleel hold the weirs of the Valley of Storms (spine §10.2); outpost on a creek south-east of Stormhold (map)"}
-{"id":"reasoning-village-in-the-tulmek-washes-around-blackrose-olive-culture","kind":"reasoning","title":"village in the Tulmek Washes around Blackrose, olive culture"}
-{"id":"reasoning-village-in-the-tulmek-washes-on-the-south-coast-umber-culture","kind":"reasoning","title":"village in the Tulmek Washes on the south coast, umber culture"}
-{"id":"reasoning-village-in-the-tulmek-washes-toward-lilmoth-rose-culture","kind":"reasoning","title":"village in the Tulmek Washes toward Lilmoth, rose culture"}
-{"id":"reasoning-xanuc-diggings-no-uesp-page-mesa-stone-and-chalk-workings","kind":"reasoning","title":"Xanuc Diggings: no UESP page; mesa stone and chalk workings"}
-{"id":"reasoning-yuvexa-no-uesp-page-argonian-outposts-of-the-mesa","kind":"reasoning","title":"Yuvexa: no UESP page; Argonian outposts of the mesa"}
-{"id":"uesp-lore-acra-tiin","kind":"uesp","title":"Lore:Acra-Tiin: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Acra-Tiin"}
 {"id":"uesp-lore-alten-corimont","kind":"uesp","title":"Lore:Alten Corimont","locator":"Lore:Alten Corimont","url":"https://en.uesp.net/wiki/Lore:Alten_Corimont"}
-{"id":"uesp-lore-amalaja","kind":"uesp","title":"Lore:Amalaja: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Amalaja"}
-{"id":"uesp-lore-archein","kind":"uesp","title":"Lore:Archein","locator":"Lore:Archein","url":"https://en.uesp.net/wiki/Lore:Archein"}
 {"id":"uesp-lore-archon","kind":"uesp","title":"Lore:Archon","locator":"Lore:Archon","url":"https://en.uesp.net/wiki/Lore:Archon"}
 {"id":"uesp-lore-arnesia","kind":"uesp","title":"Lore:Arnesia","locator":"Lore:Arnesia","url":"https://en.uesp.net/wiki/Lore:Arnesia"}
-{"id":"uesp-lore-ashfall-cut","kind":"uesp","title":"Lore:Ashfall Cut: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Ashfall Cut"}
-{"id":"uesp-lore-attrebus-soldier","kind":"uesp","title":"Lore:Attrebus (soldier)","locator":"Lore:Attrebus (soldier)","url":"https://en.uesp.net/wiki/Lore:Attrebus_(soldier)"}
 {"id":"uesp-lore-black-marsh","kind":"uesp","title":"Lore:Black Marsh","locator":"Lore:Black Marsh","url":"https://en.uesp.net/wiki/Lore:Black_Marsh"}
-{"id":"uesp-lore-blackdrift","kind":"uesp","title":"Lore:Blackdrift: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Blackdrift"}
 {"id":"uesp-lore-blackrose","kind":"uesp","title":"Lore:Blackrose","locator":"Lore:Blackrose","url":"https://en.uesp.net/wiki/Lore:Blackrose"}
 {"id":"uesp-lore-blackrose-prison","kind":"uesp","title":"Lore:Blackrose Prison","locator":"Lore:Blackrose Prison","url":"https://en.uesp.net/wiki/Lore:Blackrose_Prison"}
-{"id":"uesp-lore-blackwood","kind":"uesp","title":"Lore:Blackwood","locator":"Lore:Blackwood","url":"https://en.uesp.net/wiki/Lore:Blackwood"}
-{"id":"uesp-lore-bosmer","kind":"uesp","title":"Lore:Bosmer","locator":"Lore:Bosmer","url":"https://en.uesp.net/wiki/Lore:Bosmer"}
-{"id":"uesp-lore-bucalos","kind":"uesp","title":"Lore:Bucalos: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Bucalos"}
 {"id":"uesp-lore-cantemiric-velothi","kind":"uesp","title":"Lore:Cantemiric Velothi","locator":"Lore:Cantemiric Velothi","url":"https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"}
-{"id":"uesp-lore-chasepoint","kind":"uesp","title":"Lore:Chasepoint: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Chasepoint"}
-{"id":"uesp-lore-delta-ferry","kind":"uesp","title":"Lore:Delta Ferry: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Delta Ferry"}
-{"id":"uesp-lore-elsweyr","kind":"uesp","title":"Lore:Elsweyr","locator":"Lore:Elsweyr","url":"https://en.uesp.net/wiki/Lore:Elsweyr"}
+{"id":"uesp-lore-disaster-at-ionith","kind":"uesp","title":"Lore:Disaster at Ionith","locator":"Lore:Disaster at Ionith","url":"https://en.uesp.net/wiki/Lore:Disaster_at_Ionith"}
 {"id":"uesp-lore-fourth-era","kind":"uesp","title":"Lore:Fourth Era","locator":"Lore:Fourth Era","url":"https://en.uesp.net/wiki/Lore:Fourth_Era"}
-{"id":"uesp-lore-gandranen-ruins","kind":"uesp","title":"Lore:Gandranen Ruins","locator":"Lore:Gandranen Ruins","url":"https://en.uesp.net/wiki/Lore:Gandranen_Ruins"}
 {"id":"uesp-lore-gideon","kind":"uesp","title":"Lore:Gideon","locator":"Lore:Gideon","url":"https://en.uesp.net/wiki/Lore:Gideon"}
 {"id":"uesp-lore-helstrom","kind":"uesp","title":"Lore:Helstrom","locator":"Lore:Helstrom","url":"https://en.uesp.net/wiki/Lore:Helstrom"}
 {"id":"uesp-lore-hist","kind":"uesp","title":"Lore:Hist","locator":"Lore:Hist","url":"https://en.uesp.net/wiki/Lore:Hist"}
-{"id":"uesp-lore-hixinoag","kind":"uesp","title":"Lore:Hixinoag","locator":"Lore:Hixinoag","url":"https://en.uesp.net/wiki/Lore:Hixinoag"}
-{"id":"uesp-lore-ka-asei","kind":"uesp","title":"Lore:Ka-Asei: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Ka-Asei"}
-{"id":"uesp-lore-keystones-of-loriasel","kind":"uesp","title":"Lore:Keystones of Loriasel","locator":"Lore:Keystones of Loriasel","url":"https://en.uesp.net/wiki/Lore:Keystones_of_Loriasel"}
-{"id":"uesp-lore-khajiit","kind":"uesp","title":"Lore:Khajiit","locator":"Lore:Khajiit","url":"https://en.uesp.net/wiki/Lore:Khajiit"}
-{"id":"uesp-lore-khariton","kind":"uesp","title":"Lore:Khariton: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Khariton"}
 {"id":"uesp-lore-knahaten-flu","kind":"uesp","title":"Lore:Knahaten Flu","locator":"Lore:Knahaten Flu","url":"https://en.uesp.net/wiki/Lore:Knahaten_Flu"}
 {"id":"uesp-lore-kothringi","kind":"uesp","title":"Lore:Kothringi","locator":"Lore:Kothringi","url":"https://en.uesp.net/wiki/Lore:Kothringi"}
-{"id":"uesp-lore-leyawiin","kind":"uesp","title":"Lore:Leyawiin","locator":"Lore:Leyawiin","url":"https://en.uesp.net/wiki/Lore:Leyawiin"}
 {"id":"uesp-lore-lilmoth","kind":"uesp","title":"Lore:Lilmoth","locator":"Lore:Lilmoth","url":"https://en.uesp.net/wiki/Lore:Lilmoth"}
 {"id":"uesp-lore-lilmothiit","kind":"uesp","title":"Lore:Lilmothiit","locator":"Lore:Lilmothiit","url":"https://en.uesp.net/wiki/Lore:Lilmothiit"}
 {"id":"uesp-lore-loriasel","kind":"uesp","title":"Lore:Loriasel","locator":"Lore:Loriasel","url":"https://en.uesp.net/wiki/Lore:Loriasel"}
-{"id":"uesp-lore-lujei","kind":"uesp","title":"Lore:Lujei: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Lujei"}
-{"id":"uesp-lore-lujei-ferry","kind":"uesp","title":"Lore:Lujei Ferry: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Lujei Ferry"}
 {"id":"uesp-lore-lukiul","kind":"uesp","title":"Lore:Lukiul","locator":"Lore:Lukiul","url":"https://en.uesp.net/wiki/Lore:Lukiul"}
 {"id":"uesp-lore-mir-xal","kind":"uesp","title":"Lore:Mir-Xal: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Mir-Xal"}
-{"id":"uesp-lore-mistfall-light","kind":"uesp","title":"Lore:Mistfall Light: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Mistfall Light"}
 {"id":"uesp-lore-murkwood","kind":"uesp","title":"Lore:Murkwood","locator":"Lore:Murkwood","url":"https://en.uesp.net/wiki/Lore:Murkwood"}
-{"id":"uesp-lore-naga","kind":"uesp","title":"Lore:Naga","locator":"Lore:Naga","url":"https://en.uesp.net/wiki/Lore:Naga"}
-{"id":"uesp-lore-natai","kind":"uesp","title":"Lore:Natai: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Natai"}
-{"id":"uesp-lore-naxan","kind":"uesp","title":"Lore:Naxan: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Naxan"}
-{"id":"uesp-lore-ninth-shaft","kind":"uesp","title":"Lore:Ninth Shaft: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Ninth Shaft"}
-{"id":"uesp-lore-noota-nara","kind":"uesp","title":"Lore:Noota Nara","locator":"Lore:Noota Nara","url":"https://en.uesp.net/wiki/Lore:Noota_Nara"}
-{"id":"uesp-lore-oliis-bay","kind":"uesp","title":"Lore:Oliis Bay","locator":"Lore:Oliis Bay","url":"https://en.uesp.net/wiki/Lore:Oliis_Bay"}
+{"id":"uesp-lore-netch","kind":"uesp","title":"Lore:Netch","locator":"Lore:Netch","url":"https://en.uesp.net/wiki/Lore:Netch"}
 {"id":"uesp-lore-padomaic-ocean","kind":"uesp","title":"Lore:Padomaic Ocean","locator":"Lore:Padomaic Ocean","url":"https://en.uesp.net/wiki/Lore:Padomaic_Ocean"}
 {"id":"uesp-lore-panther-river","kind":"uesp","title":"Lore:Panther River","locator":"Lore:Panther River","url":"https://en.uesp.net/wiki/Lore:Panther_River"}
-{"id":"uesp-lore-percar-scar","kind":"uesp","title":"Lore:Percar Scar: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Percar Scar"}
 {"id":"uesp-lore-places-t","kind":"uesp","title":"Lore:Places T","locator":"Lore:Places T","url":"https://en.uesp.net/wiki/Lore:Places_T"}
-{"id":"uesp-lore-reek-anu","kind":"uesp","title":"Lore:Reek-Anu: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Reek-Anu"}
-{"id":"uesp-lore-salaxul","kind":"uesp","title":"Lore:Salaxul: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Salaxul"}
-{"id":"uesp-lore-sithis","kind":"uesp","title":"Lore:Sithis","locator":"Lore:Sithis","url":"https://en.uesp.net/wiki/Lore:Sithis"}
+{"id":"uesp-lore-silt-strider","kind":"uesp","title":"Lore:Silt Strider","locator":"Lore:Silt Strider","url":"https://en.uesp.net/wiki/Lore:Silt_Strider"}
 {"id":"uesp-lore-soulrest","kind":"uesp","title":"Lore:Soulrest","locator":"Lore:Soulrest","url":"https://en.uesp.net/wiki/Lore:Soulrest"}
 {"id":"uesp-lore-southern-sea","kind":"uesp","title":"Lore:Southern Sea","locator":"Lore:Southern Sea","url":"https://en.uesp.net/wiki/Lore:Southern_Sea"}
 {"id":"uesp-lore-stormhold","kind":"uesp","title":"Lore:Stormhold","locator":"Lore:Stormhold","url":"https://en.uesp.net/wiki/Lore:Stormhold"}
 {"id":"uesp-lore-stormhold-crystal","kind":"uesp","title":"Lore:Stormhold Crystal","locator":"Lore:Stormhold Crystal","url":"https://en.uesp.net/wiki/Lore:Stormhold_Crystal"}
-{"id":"uesp-lore-tarak-shan","kind":"uesp","title":"Lore:Tarak Shan: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Tarak Shan"}
+{"id":"uesp-lore-tarak-shan","kind":"uesp","title":"Lore:Tarak Shan","locator":"Lore:Tarak Shan","url":"https://en.uesp.net/wiki/Lore:Tarak_Shan"}
 {"id":"uesp-lore-tavia","kind":"uesp","title":"Lore:Tavia","locator":"Lore:Tavia","url":"https://en.uesp.net/wiki/Lore:Tavia"}
-{"id":"uesp-lore-tei-kur","kind":"uesp","title":"Lore:Tei-Kur: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Tei-Kur"}
-{"id":"uesp-lore-the-argonian-account","kind":"uesp","title":"Lore:The Argonian Account","locator":"Lore:The Argonian Account","url":"https://en.uesp.net/wiki/Lore:The_Argonian_Account"}
-{"id":"uesp-lore-the-argonian-account-book-4","kind":"uesp","title":"Lore:The Argonian Account, Book 4","locator":"Lore:The Argonian Account, Book 4","url":"https://en.uesp.net/wiki/Lore:The_Argonian_Account,_Book_4"}
-{"id":"uesp-lore-the-broken-trestle","kind":"uesp","title":"Lore:The Broken Trestle: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:The Broken Trestle"}
-{"id":"uesp-lore-the-governor-s-face","kind":"uesp","title":"Lore:The Governor's Face: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:The Governor's Face"}
-{"id":"uesp-lore-the-red-chimney","kind":"uesp","title":"Lore:The Red Chimney: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:The Red Chimney"}
-{"id":"uesp-lore-the-treadwheel","kind":"uesp","title":"Lore:The Treadwheel: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:The Treadwheel"}
 {"id":"uesp-lore-thorn","kind":"uesp","title":"Lore:Thorn","locator":"Lore:Thorn","url":"https://en.uesp.net/wiki/Lore:Thorn"}
 {"id":"uesp-lore-toklea","kind":"uesp","title":"Lore:Toklea: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Toklea"}
 {"id":"uesp-lore-topal-bay","kind":"uesp","title":"Lore:Topal Bay","locator":"Lore:Topal Bay","url":"https://en.uesp.net/wiki/Lore:Topal_Bay"}
 {"id":"uesp-lore-ultherus-swamp","kind":"uesp","title":"Lore:Ultherus Swamp","locator":"Lore:Ultherus Swamp","url":"https://en.uesp.net/wiki/Lore:Ultherus_Swamp"}
-{"id":"uesp-lore-umbriel","kind":"uesp","title":"Lore:Umbriel","locator":"Lore:Umbriel","url":"https://en.uesp.net/wiki/Lore:Umbriel"}
-{"id":"uesp-lore-valenwood","kind":"uesp","title":"Lore:Valenwood","locator":"Lore:Valenwood","url":"https://en.uesp.net/wiki/Lore:Valenwood"}
 {"id":"uesp-lore-vaults-of-gemin","kind":"uesp","title":"Lore:Vaults of Gemin","locator":"Lore:Vaults of Gemin","url":"https://en.uesp.net/wiki/Lore:Vaults_of_Gemin"}
-{"id":"uesp-lore-xal-tarek","kind":"uesp","title":"Lore:Xal-Tarek: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Xal-Tarek"}
 {"id":"uesp-no-page","kind":"uesp","title":"Lore:Hatandros Bight (searched 2026-11-08: no page)","locator":"no page"}
-{"id":"uesp-online-loriasel","kind":"uesp","title":"Online:Loriasel","locator":"Online:Loriasel","url":"https://en.uesp.net/wiki/Online:Loriasel"}
-{"id":"uesp-story-lore-regions-middle-argonia-md","kind":"uesp","title":"Lore:Black Marsh (Murkwood medusas, fellrunner armband)","locator":"story/lore/regions/middle-argonia.md"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-aunike-crown","kind":"uesp","title":"Lore:Aunike Crown (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Aunike Crown","url":"https://en.uesp.net/w/index.php?search=Aunike+Crown"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-aunike-ridge","kind":"uesp","title":"Lore:Aunike Ridge (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Aunike Ridge","url":"https://en.uesp.net/w/index.php?search=Aunike+Ridge"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-fort-gysilla","kind":"uesp","title":"Lore:Fort Gysilla (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Fort Gysilla","url":"https://en.uesp.net/w/index.php?search=Fort+Gysilla"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-four-smokes","kind":"uesp","title":"Lore:Four Smokes (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Four Smokes","url":"https://en.uesp.net/w/index.php?search=Nacydes+Watch"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-julo","kind":"uesp","title":"Lore:Julo (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Julo","url":"https://en.uesp.net/w/index.php?search=Julo"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-korydon","kind":"uesp","title":"Lore:Korydon (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Korydon","url":"https://en.uesp.net/w/index.php?search=Korydon"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-lake-ulaish","kind":"uesp","title":"Lore:Lake Ulaish (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Lake Ulaish","url":"https://en.uesp.net/w/index.php?search=Lake+Ulaish"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-luntoc","kind":"uesp","title":"Lore:Luntoc (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Luntoc","url":"https://en.uesp.net/w/index.php?search=Luntoc"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-marzai","kind":"uesp","title":"Lore:Marzai (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Marzai","url":"https://en.uesp.net/w/index.php?search=Marzai"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-myroleon","kind":"uesp","title":"Lore:Myroleon (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Myroleon","url":"https://en.uesp.net/w/index.php?search=Myroleon"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-nacydes","kind":"uesp","title":"Lore:Nacydes (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Nacydes","url":"https://en.uesp.net/w/index.php?search=Nacydes"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-neexa-lul","kind":"uesp","title":"Lore:Neexa-Lul (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Neexa-Lul","url":"https://en.uesp.net/w/index.php?search=Neexa-Lul"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-nemeon","kind":"uesp","title":"Lore:Nemeon (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Nemeon","url":"https://en.uesp.net/w/index.php?search=Nemeon"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-orji-hael","kind":"uesp","title":"Lore:Orji-Hael (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Orji-Hael","url":"https://en.uesp.net/w/index.php?search=Orji-Hael"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-the-knotted-reeds","kind":"uesp","title":"Lore:The Knotted Reeds (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for the Knotted Reeds","url":"https://en.uesp.net/w/index.php?search=Tumnatu+Cattail+Camp"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-the-ribcage","kind":"uesp","title":"Lore:The Ribcage (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for the Ribcage","url":"https://en.uesp.net/w/index.php?search=Tumnatu+Reed+Camp"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-the-spine","kind":"uesp","title":"Lore:The Spine (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for the Spine","url":"https://en.uesp.net/w/index.php?search=Hiss-Bank+Camp"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-truowa","kind":"uesp","title":"Lore:Truowa (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Truowa","url":"https://en.uesp.net/w/index.php?search=Truowa"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-tydeos","kind":"uesp","title":"Lore:Tydeos (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Tydeos","url":"https://en.uesp.net/w/index.php?search=Tydeos"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-tzel-haar","kind":"uesp","title":"Lore:Tzel-Haar (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Tzel-Haar","url":"https://en.uesp.net/w/index.php?search=Tzel-Haar"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-uzu-tegh","kind":"uesp","title":"Lore:Uzu-Tegh (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Uzu-Tegh","url":"https://en.uesp.net/w/index.php?search=Uzu-Tegh"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-yalugo","kind":"uesp","title":"Lore:Yalugo (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Yalugo","url":"https://en.uesp.net/w/index.php?search=Yalugo"}

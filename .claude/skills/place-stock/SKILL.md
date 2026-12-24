@@ -89,7 +89,7 @@ Everything of gear is made of a material of ours, and the material decides where
 
 Worked examples:
 
-- **An Argonian fisher in a village** (an eel-trapper at Teel-Fen Weir, W2). Kit `fisher`. She carries a T1 flint
+- **An Argonian fisher in a village** (an eel-trapper at Jal-Veesa, W2). Kit `fisher`. She carries a T1 flint
   fishing knife (Saxhleel Fishing Knife) and a bone harpoon (New Armory Argonian Fishing Harpoon) and wears hide
   wraps. The hut's store holds dried fish, twine and traps (river-fish, reed-weaving), with saltrice and eggs as food.
   She owns no metal two-handed weapon, no heavy armour and nothing rare.

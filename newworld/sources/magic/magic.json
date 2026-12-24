@@ -368,7 +368,7 @@
   "who": "any player of any race; a hand on the scar, not sap drunk",
   "no_communion": [
    "umpholo (lukiul river folk: blessing, no speaking tree)",
-   "the Hist-shoot shrines of Sedgeweir, Sedge-Kal, Surkina, Tenmal and Loriasel (cuttings that do not speak)",
+   "the Hist-shoot shrine of Loriasel (a cutting that does not speak)",
    "seafalls (beyond any Hist's reach)"
   ],
   "learning": "the learn_power block: the minder sends the player to the scar (marker); a trigger round the tree plays QSTWordWallWhisper2DLPSD, the scar loops QSTWordWallGlowLPSD; activating the scar (an activator of ours placed by the place's story step) plays the Greybeards' word-giving look, LearnWordImod, UIShoutLearnSingle, then teach_spell",
@@ -433,7 +433,7 @@
    "people": "Blackrose's Argonians",
    "minder": "the drowned Hist's minder",
    "kind": "found and carry",
-   "deed": "picking up Sheh-Ara's egg-stone on the leaning minder's platform starts it; carry it past the crocodiles to the drowned tree's roots",
+   "deed": "picking up Sheh-Ara's egg-stone on the minder's platform starts it; carry it past the crocodiles to the drowned tree's roots",
    "blocks": "found at its site, use, learn_power",
    "power": "Drowned Sight",
    "effect": "see the living through water, mud and walls for 60 seconds",
@@ -482,7 +482,7 @@
   {
    "place_id": "noota-nara",
    "region_id": "chixathe-mesa",
-   "people": "Noota Nara's dragon-killers",
+   "people": "Noota-Nara's dragon-killers",
    "minder": "the spear-smith",
    "kind": "forge",
    "deed": "take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge",

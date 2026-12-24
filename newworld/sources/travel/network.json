@@ -204,7 +204,7 @@
    "mode": "coach",
    "operator": "carter",
    "rank": "spoke",
-   "why": "The western road ends here at the broken bridge. The villagers earn their living from the road trade to Gideon (map, major roads; Slough-Point record, economy)."
+   "why": "The western road ends here at the broken bridge. Brandy and cloth from Cyrodiil and fish, pots and reed from Umpholo pass through the village (map, major roads; Slough-Point record, economy)."
   },
   {
    "place": "helstrom",
@@ -282,14 +282,14 @@
    "mode": "boat",
    "operator": "sea-coaster",
    "rank": "spoke",
-   "why": "Seafalls' pilots know the shoals. The village is the transfer point between Thorn and Archon (Seafalls record, economy)."
+   "why": "Seafalls' pilots know the shoals. The village's pilots take boats to Archon and Thorn (Seafalls record, gives)."
   },
   {
    "place": "olvani",
    "mode": "boat",
    "operator": "sea-coaster",
    "rank": "spoke",
-   "why": "Olvani's ferrymen take the Aphon watch's supplies across the strait (Olvani record, economy)."
+   "why": "Olvani's ferry crosses to Aphon Isle from the jetty (Olvani record)."
   },
   {
    "place": "aphon-belvedere",
@@ -303,7 +303,7 @@
    "mode": "boat",
    "operator": "sea-coaster",
    "rank": "spoke",
-   "why": "Skeith Isle is its own worldspace, reached only by boat (owner, #111). Arorha's boatmen land at the south-west beach below Hollow Tide Camp, where the smugglers' own boats come in (merchants line, quest 7). The boat and its crew at the beach are Arorha's, not the camp's. Nobody is protected: if the crew die, the boat on the beach still takes the player across, so a cleared camp never strands the player."
+   "why": "Skeith Isle is its own worldspace, reached only by boat (owner, #111). Arorha's boatmen land at the south-west beach below Hollow Tide, where the smugglers' own boats come in (merchants line, quest 7). The boat and its crew at the beach are Arorha's, not the camp's. Nobody is protected: if the crew die, the boat on the beach still takes the player across, so a cleared camp never strands the player."
   },
   {
    "place": "korydon",
@@ -719,7 +719,7 @@
    "a": "arorha",
    "b": "outlaw-camp-36-m80",
    "mode": "boat",
-   "why": "The crossing to Skeith Isle from Arorha's quay to the south-west beach below Hollow Tide Camp, open from the start for the fare: the one way onto the isle and off it (owner, #111; merchants 6 and 7, pirates 7, the main quest's eleventh)."
+   "why": "The crossing to Skeith Isle from Arorha's quay to the south-west beach below Hollow Tide, open from the start for the fare: the one way onto the isle and off it (owner, #111; merchants 6 and 7, pirates 7, the main quest's eleventh)."
   }
  ],
  "remote": [
