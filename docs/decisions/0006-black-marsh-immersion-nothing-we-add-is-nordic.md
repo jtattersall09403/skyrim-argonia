@@ -32,6 +32,12 @@ its maker put it! The 'no Nordic rule' I ALREADY relaxed ages ago to allow for t
    making and when the held one is used). Music is made with Fal (owner,
    2026-11-17). The designs he orders (map markers, the main menu, the interface's styling) stay sheets and mock-ups
    until he approves them. The font is Pelagiad.
+7. Black Marsh's walking dead are never draugr (the lead for the owner, 2026-12-24, on his "Sort out the question about
+   undead and draugr and whether they're too Nordic or not"). The draugr's body has Nordic harness, belt and kilt modelled
+   into it (`draugrmale.nif` and `draugrmale02.nif`: shapes ArmorWaist01, ArmorChest00, texture `draugr\Armor.dds`), 287
+   of Skyrim.esm's 309 armed draugr carry Ancient Nord or draugr arms, and no lore source of ours has draugr here. Skyrim's
+   bare skeleton (`draugrskeleton.nif`: bones and nothing else) is not Nordic; its template's arms are, so it is
+   given its own. Who the dead are decides the body, in [ecology](../design/ecology.md) "The walking dead".
 
 ## Consequences
 

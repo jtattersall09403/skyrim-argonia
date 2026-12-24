@@ -668,8 +668,9 @@ places, which a later piece of work names and marks (section 9).
   The side quests' rewards answer the venom and the roaming heads. It gets a boss track of its own, which we make
   with Fal in the style of our existing music (owner, 2026-11-17).
 - **Creatures and people from what we hold:** crocodiles, mudcrabs and slaughterfish from our ecology's bindings;
-  the drowned crew of the Pale Harvest (bare bones, Skyrim's skeletons) and the restless dead of Eurydike, Kyrenos, Orestheia and Vorannuhl from Skyrim's draugr,
-  skeletons and wraiths; the Sarpa raiders of Fort Chalkmoth and Vorannuhl from King of the Murkmire's Argonian
+  the drowned crew of the Pale Harvest (bare bones, Skyrim's skeletons) and the restless dead of Eurydike, Kyrenos, Orestheia and Vorannuhl from Skyrim's bare skeletons with
+  their own people's arms and its ghosts, and Teku-Sul's attendants from Curse of Cipactli's tailed Xanmeer skeletons, never
+  a draugr ([ecology](../../../../docs/design/ecology.md), "The walking dead"); the Sarpa raiders of Fort Chalkmoth and Vorannuhl from King of the Murkmire's Argonian
   raiders (`newworld/sources/ecology/bindings.json`, "Sarpa raiders"), which have no wings; the Naga of Karsh-Naal
   and Blackrose as Argonians of the Naga breed's look in our ecology.
 - **Named things from meshes we hold:** the keystone (Here There Be Monsters' Kothringi keystone amulet, made a key

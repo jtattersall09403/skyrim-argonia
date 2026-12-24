@@ -363,7 +363,7 @@ it for 300 gold. The player pays him and he tells the way; or the player keeps t
 deck. Hasha-Jeen gives the player two scrolls of Swift Swim and one of Waterbreathing for the long dive from the
 keep's jetty. Air has stayed inside the hull (the design has a four-decked man-of-war upright on the sea floor; the
 stern ports are a second added door into the same interior). By the main deck,
-six drowned marines (Skyrim's draugr, under our name) and their captain stand between the player and the chest. By
+six drowned marines (bare skeletons with cutlasses, under our name) and their captain stand between the player and the chest. By
 the stern ports, only the captain does. The player fights them with blade and shield or shoots them down the length
 of the gun deck. The chest holds 600 gold in Akaviri coin and an Akaviri blade, *the Resolute* (Skyrim's Blades
 sword under our name), enchanted with frost. *Leads on:* Hasha-Jeen sends the coin to One-Eye and gives the player
@@ -376,7 +376,7 @@ the *Brindle Gull* was his, and her strongbox of Skeith coin is owed to him. Has
 her and the strongbox is a prize. The water is shallow, but weed crowds the hull. The deckhouse hatch is barred with
 a timber from outside (the design has a small clinker sloop broken over a rock, with the deckhouse slid onto the
 stern half; the bar is a locked door with no key, which opens from the hatch's own side). The player lifts the bar
-and goes in. Inside, the drowned crew and their captain (Skyrim's draugr, under our name) fight. The player fights
+and goes in. Inside, the drowned crew and their captain (bare skeletons with cutlasses, under our name) fight. The player fights
 them in the deckhouse. The strongbox key is on the drowned captain. The player now knows, and Rajeel-Kosh does not, that
 the crew were shut in before she sank, and only the Brethren knew where she lay. The journal says so. The player then
 chooses whom to give the strongbox to, at Marque Landing or at Hollow Tide Camp, back on the isle by the boat from

@@ -242,6 +242,18 @@ def test_the_base_index_finds_a_missing_key_a_wrong_kind_and_a_wrong_name():
     assert any("the game names it 'Salt Pile'" in b for b in bad)
 
 
+def test_a_quest_places_no_draugr_and_no_skeleton_with_nordic_arms():
+    from tools.questform import baseindex
+    idx = {"01": {}, "02D1DE:Skyrim.esm": {"sig": "NPC_", "edid": "EncSkeleton01Melee1H", "name": "Skeleton"},
+           "03B4AB:Skyrim.esm": {"sig": "NPC_", "edid": "EncDraugr01Melee1H", "name": "Draugr"}}
+
+    def ref(key, **kw):
+        return {"id": "npc.x", "placement": {"base": {"kind": "template_person", "id": key}}, **kw}
+    faults = [baseindex.form_faults({"refs": [r]}, idx) for r in (
+        ref("03B4AB:Skyrim.esm"), ref("02D1DE:Skyrim.esm"), ref("02D1DE:Skyrim.esm", outfit="none"))]
+    assert "is a draugr" in faults[0][0] and "outfit: none" in faults[1][0] and faults[2] == []
+
+
 def test_a_station_door_must_be_the_place_s_door_as_it_stands(tmp_path, monkeypatch):
     """A form naming a door the place stands agrees with the place's row for it: its spot and its lock."""
     form = _form("pg07")

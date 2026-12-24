@@ -1134,7 +1134,8 @@ class Compiler:
                     self.refuse("placement", where, f"{ref}: contents are a new container's, a thing of ours")
                 o["contents"] = [{"item": form_key_of(c["item"]), "count": int(c.get("count") or 1)} for c in r["contents"]]
             if r.get("outfit"):
-                o["outfit"] = place_key(r["outfit"]) or form_key_of(r["outfit"])
+                # "none": no outfit and none of the template's inventory, only the weapons given (bare bones)
+                o["outfit"] = "none" if r["outfit"] == "none" else place_key(r["outfit"]) or form_key_of(r["outfit"])
             if r.get("outfit") or r.get("weapons"):
                 # with an outfit, the person's own kit; alone, carried beside the template's kit
                 o["weapons"] = [place_key(w.strip()) or form_key_of(w.strip()) for w in (r.get("weapons") or "").split(",") if w.strip()]

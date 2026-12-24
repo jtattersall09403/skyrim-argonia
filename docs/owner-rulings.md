@@ -2380,3 +2380,14 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - Ysan is a small stone and timber place, delivered, built custom and not from a source place, by a cloud session when one is free; what can be reused directly from existing kits is reasoned from the kit and reuse strategy and the building and material cultures. It is reauthored with the other minor places if wanted, and enables what the main quest needs of it.
 - The Wreck of the Pale Harvest is delivered from a source shipwreck: its mast slants up out of the water, and the seabed is patched to raise it where needed.
 - The whole of the main quest is delivered, not only up to the departure from Thorn. The minor places it touches, Ysan among them, take its requirements into their reauthoring: they may still be reauthored, and must enable what the quest needs there. Whether undead and draugr are too Nordic is to be settled: the lead's call, recorded by the main-quest agent when made.
+
+## 2026-12-24: the walking dead of Black Marsh are never draugr (decided by the lead for him)
+
+- He asked: "Sort out the question about undead and draugr and whether they're too Nordic or not." The answer is that a
+  draugr is too Nordic and never stands in our world. Its body has a Nord's harness, belt and kilt modelled into it, 287 of
+  the 309 armed draugr of Skyrim.esm carry Ancient Nord arms, and nothing in our lore puts draugr here.
+- A plain skeleton is not Nordic. It is bones and nothing else, so it stands for the Kothringi, sailors and Dunmer, with
+  the arms of its own people in place of the Ancient Nord ones Skyrim gives it.
+- The Argonian dead use the bodies that Curse of Cipactli and King of the Murkmire made for them: the Bog Blight for
+  the drowned, and tailed Xanmeer, Naga and Argonian skeletons. Ghosts and wraiths are Skyrim's ghosts, dressed as the people they were.
+- The table of who uses what is in `docs/design/ecology.md`, "The walking dead"; the reason is point 7 of decision 0006.

@@ -270,7 +270,7 @@ and sells potions of Waterbreathing (the design has houses and nest-platforms on
 Two of Skeith's divers have died in her. She tells the player the wreck lies off Skeith Isle's east shore. The
 player takes the boat from Arorha to the isle, walks across it and dives from the east shore. Air has stayed inside
 the hull (the design has a four-decked man-of-war upright on the
-sea floor). Six drowned marines (Skyrim's draugr, under our name) guard the main deck and their captain stands on
+sea floor). Six drowned marines (bare skeletons with cutlasses, under our name) guard the main deck and their captain stands on
 the quarterdeck. The player fights them in heavy armour down the gun deck or blocks the hatch with a shield. The
 Akaviri chest holds 600 gold in Akaviri coin and a blade, *the Resolute* (Skyrim's Blades sword under our name),
 enchanted with frost. *Leads on:* Opilia takes the

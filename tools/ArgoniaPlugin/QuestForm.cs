@@ -1805,11 +1805,12 @@ static class QuestForm
         n.Configuration.Level = new NpcLevel { Level = lv ?? (t.Configuration.Level is INpcLevelGetter l ? l.Level : Math.Max((short)1, t.Configuration.CalcMinLevel)) };
         n.Configuration.Flags = NpcConfiguration.Flag.AutoCalcStats | (t.Configuration.Flags & NpcConfiguration.Flag.Female);
         // the person's own kit, as Skyrim dresses any NPC: an outfit the load order holds, worn in place of the
-        // template's, and the weapons it carries then (the template's inventory, outfit with it, is no longer taken)
+        // template's, and the weapons it carries then (the template's inventory, outfit with it, is no longer taken).
+        // `outfit: none` is no outfit at all: bare bones, whose template carries Ancient Nord arms and draugr loot
         var arms = A(r.Json, "weapons").Select(w => Arm(c, w.GetString()!)).ToList();
         if (So(r.Json, "outfit") is { } outfit)
         {
-            n.DefaultOutfit.SetTo(Exists<IOutfitGetter>(c, outfit, "outfit"));
+            if (outfit != "none") n.DefaultOutfit.SetTo(Exists<IOutfitGetter>(c, outfit, "outfit"));
             n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Inventory;
             n.Items = [.. arms];
         }

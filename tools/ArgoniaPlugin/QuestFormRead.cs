@@ -290,9 +290,9 @@ static class QuestFormRead
                         if (kit is { } k0 && (b.DefaultOutfit.IsNull ? k0.outfit == null : k0.outfit == b.DefaultOutfit.FormKey)
                             && k0.items.Count <= own.Count && k0.items.Select(x => x.item).SequenceEqual(own.Take(k0.items.Count)))
                             j["weapons"] = new JsonArray([.. own.Skip(k0.items.Count).Select(x => (JsonNode)x.ToString())]);
-                        else if (!b.DefaultOutfit.IsNull)
+                        else
                         {
-                            j["outfit"] = b.DefaultOutfit.FormKey.ToString();
+                            j["outfit"] = b.DefaultOutfit.IsNull ? "none" : b.DefaultOutfit.FormKey.ToString();
                             j["weapons"] = new JsonArray([.. own.Select(x => (JsonNode)x.ToString())]);
                         }
                     }

@@ -27,6 +27,30 @@ The recipe for what lives in the new world between its places, and how the rebui
 - `tools/newworld/ecology/census.py` lists every creature, race, LVLN and harvestable per plugin
   (out/newworld/ecology/census.json); bindings are checked against it.
 
+## The walking dead
+
+Who the dead were decides the body; a draugr is never one of them (0006, point 7). They walk only where the lore gives
+a cause: a grave-stake worked loose, a Barsaebic Fenlord's raising, the old kings' priests, the Knahaten Flu's dead and
+the drowned. Argonians believe that raising and binding the dead is their own enslavement over again, so no
+Argonian settlement has them. Between places a traveller meets animals, not the dead (owner, 2026-12-19).
+
+| The dead | Creature, by its base in the load order | Arms |
+|---|---|---|
+| a drowned or badly buried Argonian | Bog Blight, `ANW_HTBMCoC_CIPHTBMBogBlight` (0201E2) and `...BogBlightF` (02021F): a withered body with a tail | its own |
+| Argonians of the old temples and the Eye's kings, their priests' attendants | Xanmeer Skeleton, `ANW_HTBMCoC_CIPHTBMSkeletonXan1` (02041A), `Xan2` (020CC7), `Xan3` (020428), `Xan7` (020CBF); plain Argonian bones, `ANW_KotM_EncArgonianSkeletonMelee1H` (02055B), `Melee2H` (020576) | their own |
+| Naga, and the Fenlords' slaves | Naga Skeleton, `ANW_HTBMCoC_CIPHTBMSkeletonNaga1` to `Naga4` | their own |
+| Kothringi | Skyrim's bare skeleton, `EncSkeleton01Melee1H` (02D1DE:Skyrim.esm), with `outfit: none` | Kothringi Scimitar 0203BD, Shortspear 0203B7, War Axe 0203BF, Skull Club 0203B5 (ArgoniaNewWorld.esm) |
+| sailors | the same skeleton, `outfit: none` | Cutlass 021314, Saxhleel Fishing Knife 02056A |
+| Dunmer of a Velothi house | the same skeleton, `outfit: none` | Bonemold or Chitin arms (020EEB, 020F76) |
+| Ayleids and Imperials | the same skeleton, `outfit: none` | Barsaebic Ceremonial Blade 021CC6; Legion Xiphos 021024, Doru 021026 |
+| a wraith of a Dunmer house | Skyrim's Dunmer ghost, `TGCrownGhostBase` (084D15:Skyrim.esm), a fixed level and the ghost ability of its own | its own elven arms, or the record's |
+| any other ghost that fights | `dunWaywardPassGhost` (0F6768:Skyrim.esm) with an `outfit` of the ghost's own people | the record's |
+
+`outfit: none` takes away the template's whole inventory, which for Skyrim's skeletons is Ancient Nord arms and the
+draugrs' loot list; the form check refuses one without it, and any draugr. Curse of Cipactli's Kothringi Skeleton
+(`CIPHTBMSkeletonKoth`: the same bones in a rag kilt and wrappings) is the better body for the Kothringi dead, and takes
+their place in the quests once the world file carries it.
+
 ## The roster test
 
 `tools/newworld/ecology/roster_check.py` holds every region's roster to the owner's "full range, as wide as

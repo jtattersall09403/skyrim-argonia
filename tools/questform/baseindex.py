@@ -101,6 +101,13 @@ def form_faults(form: dict, idx: dict[str, dict]) -> list[str]:
         if b:
             need(b.get("id"), KIND_SIGS.get(b.get("kind"), set()), f"ref {r['id']}")
             row = idx.get(b.get("id") or "")
+            if row and b.get("kind") == "template_person":
+                # no draugr, and bare bones without their template's Ancient Nord arms (0006, point 7; ecology.md)
+                if "draugr" in (row["edid"] or "").lower():
+                    out.append(f"ref {r['id']}: {row['edid']} is a draugr, a Nordic body (docs/design/ecology.md, The walking dead)")
+                elif (row["edid"] or "").startswith("EncSkeleton") and not r.get("outfit"):
+                    out.append(f"ref {r['id']}: {row['edid']} carries Ancient Nord arms; give it `outfit: none` and "
+                               "weapons of its people (docs/design/ecology.md, The walking dead)")
             if row and b.get("kind") == "item" and r.get("name") and "text" not in r and r["name"] != row["name"]:
                 out.append(f"ref {r['id']}: named {r['name']!r}, but the game names {b['id']} {row['name']!r}")
     for k, v in names.items():
