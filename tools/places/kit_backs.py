@@ -5,7 +5,7 @@
 A one-sided face is drawn from its front alone. A wall, a road's side or a roof turned about shows as a hole, with what lies
 behind it in plain sight, and the kit's own pictures, which draw both sides, never show it. Eyes stand 1.7 m over the city's
 paving and over the land round it, and look every way. What they meet from behind is charged to its model, but for leaves,
-shapes the game draws from both sides and faces with a twin turned the other way. Our land
+shapes the game draws from both sides and sheets laid twice, once for each side. Our land
 stands in the scene, so a wall's buried back is not met through a hill. Eyes under a one-sided floor or shut within a solid or
 a house are left out. A model fails where a stretch of over LEAST square metres shows its
 back to OFTEN glances or more. With --rooms it looks at the
@@ -32,8 +32,10 @@ def backs(T: np.ndarray, E: np.ndarray, rays: int = 200, seed: int = 1, inside: 
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene
     mid, s, g = T.reshape(-1, 3).mean(0), EmbreeScene(), np.random.default_rng(seed)
-    TriangleMesh(s, np.ascontiguousarray(T - mid, "f4"))
     n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    # each face a fifth of a millimetre out on its own front: of a sheet laid twice, however cut, the side that faces the eye is met first
+    out = n / np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None] * .0002
+    TriangleMesh(s, np.ascontiguousarray(T - mid + out[:, None], "f4"))
     up = s.run((E - mid).astype("f4"), np.tile(np.array([0, 0, 1], "f4"), (len(E), 1)))
     use = (up < 0) | (n[np.maximum(up, 0), 2] <= 0)
     E, most = E[use], np.where(up < 0, OPEN, INSIDE if inside is None else inside)[use]          # under a floor drawn from above alone: in a terrace, where nobody comes
@@ -59,14 +61,6 @@ def land(at, lo: np.ndarray, hi: np.ndarray) -> np.ndarray:
     V = np.stack([i * L.STEP, j * L.STEP, z], 2) / UNITS
     a, b, c, d = V[:-1, :-1], V[1:, :-1], V[1:, 1:], V[:-1, 1:]
     return np.concatenate([np.stack([a, b, c], 2).reshape(-1, 3, 3), np.stack([a, c, d], 2).reshape(-1, 3, 3)])
-
-
-def twinned(T: np.ndarray) -> np.ndarray:
-    """Which triangles lie on another with the same corners: a face made to show both sides."""
-    q = np.round(T * 200).astype(np.int64)
-    k = np.unique(q.reshape(-1, 3), axis=0, return_inverse=True)[1].reshape(-1, 3)
-    _, at, n = np.unique(np.sort(k, axis=1), axis=0, return_inverse=True, return_counts=True)
-    return n[at.ravel()] > 1
 
 
 def double(f: Path) -> set[str]:
@@ -147,7 +141,7 @@ def city(places: list[str], rows: list[dict] | None = None):
 def charge(T, own, names, behind, met, least: float) -> tuple[dict, int]:
     """({(model, sheet): [square metres, faces, times met, id, spot]} of what fails, backs met that count)"""
     behind = behind.copy()
-    behind[np.array([two or t in K.LEAFY or t in K.CLOTH for _, t, _, two in names])[own] | twinned(T)] = 0
+    behind[np.array([two or t in K.LEAFY or t in K.CLOTH for _, t, _, two in names])[own]] = 0
     size = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2
     by: dict = defaultdict(lambda: [0., 0, 0, "", None])
     for i in np.flatnonzero(behind > .5 * met):

@@ -21,7 +21,6 @@ def test_a_wall_turned_about_is_met_from_behind():
 def test_an_eye_under_a_street_is_not_asked():
     top = np.array([[[-9., -9, 4], [9., -9, 4], [9., 9, 4]], [[-9., -9, 4], [9., 9, 4], [-9., 9, 4]]])
     assert B.backs(top, np.array([[0., 0, 1.7]]))[1].sum() == 0
-    assert B.twinned(np.concatenate([top, top[:, ::-1]])).all() and not B.twinned(top).any()
 
 
 def test_the_land_hides_a_buried_back():
@@ -45,3 +44,12 @@ def test_a_room_is_looked_at_from_its_floor():
     T[4:6] = T[4:6, ::-1]
     behind = B.backs(T, E, inside=B.OPEN)[0]
     assert behind[4:6].all() and behind.sum() == behind[4:6].sum()
+
+
+def test_a_sheet_laid_twice_is_right_however_its_sides_are_cut():
+    """Tsonac's doubled sheets: the two sides cut along other diagonals."""
+    a, b, c, d = np.array([5., -9, 0]), np.array([5., 9, 0]), np.array([5., 9, 6]), np.array([5., -9, 6])
+    away, towards = np.array([[a, b, c], [a, c, d]]), np.array([[a, d, b], [b, d, c]])
+    E = np.array([[0., 0, 1.7]])
+    assert B.backs(np.concatenate([away, wall(-5., 1)]), E)[0][:2].sum() > 0
+    assert B.backs(np.concatenate([away, towards, wall(-5., 1)]), E)[0].sum() == 0
