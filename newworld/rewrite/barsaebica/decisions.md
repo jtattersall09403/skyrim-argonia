@@ -387,3 +387,16 @@ All seventeen passed the independent reader on 2026-12-24, after six readings; t
   many settlements have and which this work does not own. They are not counted as marvels: neither place is about them.
 - After the first reading of the finished records: the raised slaves went from Vanua Nen (Aransel has them), the crabs from Agia Nero (Luntoc has them) and
   two prizes are found and no longer handed over (Luntoc, Leaning Willow). A new tie joins Tum-Deek to the well at Agia Nero.
+
+Where an entry above and its record differ in a detail, the record is right: it was cured after the entry was written.
+
+## The binding rules, checked again at the end
+
+Rules 1 to 13 at the top were read again beside the finished records on 2026-12-24.
+
+- 2: "toll" stands only in a quest's need (the Eelskins' Toll Chest) and in a terrain need that was already there. No idea, custom or trouble is of an office.
+- 4: each record has exactly one extrapolation. 5: no Argonian drowns, sickens or grows. No living hand cuts stone at any of the seventeen.
+- 6: Gandranen and Loriasel alone. 7: every beast is one of the held kinds and none is resized. The items' effects were not looked up in the game's
+  records, which are not here: the exact held record of each is chosen when its place is stocked.
+- 10: the needs of quests stand in `quest_needs`. 11: compared by a script, the kept fields are as they were. 13: the branch changes this folder only.
+- Not run here, as the brief says: `make land`, the plugin, the database and the Atlas.

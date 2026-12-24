@@ -669,7 +669,7 @@
     },
     {
      "aspect": "present",
-     "text": "A voriplasm, a crawling green slime, killed a stoker in the diggings. The red glaze needs the split chamber. At night a barge shows a lantern below the kiln. A wisp farther out draws egg-carriers into deep water.",
+     "text": "A voriplasm, a crawling green slime, killed a stoker in the diggings. The split chamber fired the red glaze. At night a barge shows a lantern below the kiln. A wisp farther out draws egg-carriers into deep water.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1049,7 +1049,7 @@
     },
     {
      "aspect": "present",
-     "text": "Ripper eels came into the trap two years ago, so the roots have not been cut back since. They have choked one another and no longer feed the third room. The father will pay whoever clears the trap.",
+     "text": "Ripper eels came into the trap two years ago, so the roots have not been cut back since. They have choked one another and no longer feed the third room. The father wants the trap cleared.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1688,7 +1688,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Collectors in Stormhold buy fragments of the tablet.",
+     "text": "Collectors in Stormhold buy fragments of old tablets.",
      "tier": "EXTRAPOLATED"
     },
     {
