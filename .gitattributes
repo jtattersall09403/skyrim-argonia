@@ -14,6 +14,7 @@ docs/work-status.jsonl merge=jsonl-id
 docs/owner-items.jsonl merge=jsonl-id
 newworld/places/*/timelog.jsonl merge=jsonl-id
 docs/owner-rulings.md merge=union
+docs/design/process-history.md merge=union
 docs/rulings-index.jsonl merge=jsonl-id
 newworld/places/*/walk-faults.jsonl merge=jsonl-id
 docs/red-lessons.jsonl merge=jsonl-id
