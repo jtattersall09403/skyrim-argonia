@@ -31,5 +31,7 @@ words are the `anchor.need` of its row in the quest's record.
 
 1. The place's agent sets each spot and binds each door to the place's own (`<place>:door:<key>`), row by row, in the place's `quests.jsonl`.
 2. `python3 -m tools.questform compile quest.main.mnNN`: no `not-placed` or `door-new` line left for that place.
-3. The directions that end at the place are read again beside what stands there; where they differ, the cheaper of the two gives way.
+3. The directions that end at the place are read again beside what stands there; where they differ,
+   the place is made as its signed-off record has it (the owner, 24 December 2026: the main quest's destinations are not reauthored).
+   Only for a place that a quest merely passes through do the directions follow the place.
 4. Once every place of a quest is set, quest-build from its section 2: the walk, the build, the read-back and the paper run of the built quest.
