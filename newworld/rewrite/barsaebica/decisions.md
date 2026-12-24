@@ -36,13 +36,14 @@ Forms are those of the region's share. "Met" says where the wonder is met.
   `story/lore/topics/lost-peoples.md:102`: "enslaved Argonians as labourers and "flesh sculptures"". The change: how much is left of them.
 - **Who and why here**: a Barsaebic lord, after 1E 198. The mound was dry ground for a house sunk against the heat. The player
   learns it from the figures themselves: slave irons on the ankles, silver rods through the bones, a mason's plinth under each.
-- **What the player does**: walks down between ranks of posed dead, some of which step off their plinths, and takes one down from its rods.
-- **What the player takes**: the Flaying Knife, a silver Ayleid dagger that takes health from whatever it cuts.
+- **What the player does**: fights in a crowd of standing dead: the raised servants wait among the posed ones, and are up as soon as a visitor is on the court floor.
+- **What the player takes**: the Sculptor's Knife, a silver Ayleid dagger that traps the soul of whatever it kills.
 - **Under it**: large. A white stair, a sunk court open to the sky through a round shaft, a gallery on each side, the lord's tomb.
 - **Outline**: one tall thin arch alone on a mound, short stakes leaning toward it.
 - **Now**: the Veesa-Teeleel set a ward-stake for each of the dead below. Soldiers from Rustmoth pull stakes up when they come for
-  white stone, and a warden sets them back at night. She wants bones brought out, since a dead Argonian can go back to the Hist once
-  the bones are in the dirt (`story/lore/topics/hist-placement.md:165`).
+  white stone, and a warden sets them back at night. She wants bones brought out, since an Argonian who dies away from the Hist can go back once
+  the bones are brought to the dirt (`story/lore/extrapolation/settlement-register.md`, section 6, White Rose Prison). Collars lie loose at the
+  plinths, and she takes one as proof of whose bones they are.
 - **Name**: Ayleid, the lord's own: *aran* king, *sel* hall. "Hall of the King". Like Loriasel, "Darkness Hall".
 - **Candidates**: (a) this one. (b) A Fenlord's household, raised and still laying the table: the lore line is the tomb at
   Gandranen's, and a set table of skeletons is near a joke. (c) A garden court grown wild under a light shaft: pretty, with nothing in it
@@ -58,10 +59,11 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Who and why here**: Barsaebic exiles, who built the bath below the level of the marsh so that it would fill by itself. The player
   learns it at the sluice: a stone gate that opens inward only, wedged with the silt of the whole age since.
 - **What the player does**: swims from hall to hall, each dive short, from one dry ledge or stair-head to the next.
-- **What the player takes**: the Bather's Ring, which lets its wearer breathe under water.
+- **What the player takes**: the Bather's Ring, whose wearer's wounds close faster (held Regenerate Health).
 - **Under it**: large. A robing hall with a dry gallery, a warm hall and a cold hall drowned to the lintels, the sluice chamber.
 - **Outline**: a wide low wall with tilted columns standing out of it.
-- **Now**: relic-diggers pulled up the west ward-stake and one of them is dead on the rim, bitten through by what swims in the basin.
+- **Now**: relic-diggers pulled up the west ward-stake and one of them is dead on the rim, bitten
+  through by the crocodiles that live in the basin. The water of the basin stands level with the marsh outside, and the rim a little above it.
 - **Name**: Ayleid: *vanua* deep, *nen* water. "Deep Water". Like Relleis Lor, "Dark River".
 - **Candidates**: (a) this one. (b) A well-house that made clean water for exiles whom the marsh water sickened: the sweet spring is
   Agia Nero's. (c) A hall built round falling water, from Silyanorn: that line is Stormhold's own. (a) gives the region its one true swim.
@@ -73,14 +75,16 @@ Forms are those of the region's share. "Met" says where the wonder is met.
   down inside the roots to fetch it. `story/lore/topics/hist-and-sap.md:17`: "Sap from deep roots is **deep sap**." The change: how
   much of the tree is left.
 - **Who and why here**: a tribe's old Hist died and rotted from the middle. A sapling has rooted on its crown. The first eggs of the
-  tribe's return lie in a pool under the sapling, which gives too little sap to fill it, so four gatherers top the pool up from the
+  Root-Folk who came back lie in a pool under the sapling, which gives too little sap to fill it, so four gatherers top the pool up from the
   dead roots. (Eggs lie in pools of Hist sap: `loading-facts.md:39`.) The player sees the taps, the bowls and the pool.
 - **What the player does**: goes down inside a hollow root, under the lake, past the empty taps to the full ones.
 - **What the player takes**: three bottles of deep sap, each a strong draught that heals over a long time.
 - **Under it**: large. Two hollow roots as high as a hall, running out beneath the lake, with taps along the walls.
 - **Outline**: bare roots arching from a wide stance to one knot, open underneath, a small round tree on the knot.
 - **Now**: a rootworm came up the dead root, as rootworms travel in Hist roots, and could get no farther where the root has fallen in.
-  It fills the passage and the last full taps are behind it.
+  It lies across the passage and the last full taps are behind it, so it has to be killed. The gatherers live in four rooms of
+  matting between the roots. When the taps run again they can spare three bottles. The dead roots are the root-and-sap kit's, and the sapling is
+  the held Hist.
 - **Name**: Jel, by the gatherers: *tum* house, *deek* sapling. "Sapling House". Like Tum-Taleel, "Root-House People".
 - **Candidates**: (a) this one. (b) A house in the roots where the tribe's grave-stakes hang: Vesh-Aneel and Ixu-Maan have the stakes.
   (c) Amber cutters mining the hardened sap of a dead tree: nobody in the lore mines a Hist, and it is a mine again. In (a) the danger,
@@ -88,36 +92,37 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 
 ### Luntoc (`luntoc`), D2, new idea
 
-- **Form**: one found, hide and skin. Met from afar: a whole eel skin hung by the jaw from a mast, spread at the foot into a tent, with
-  smoke coming out between the teeth.
-- **Rule 2**: The lore has the butcher eel, "a massive river eel that swallowed haj mota whole"; here, because the islet has no timber,
-  a family that caught one uses its skin as the smokehouse. `loading-facts.md:663`. The change: its use.
-- **Who and why here**: the family's grandparents, who found the eel stranded in the shallows after a flood. The mast is a wrecked
-  boat's. The stone cistern under it was a Dunmer farm's. The player sees the tooth-holes, the belly seam and the hoops.
-- **What the player does**: climbs the rings of racks inside the skin, up through the smoke, to the jaws.
-- **What the player takes**: the Gizzard Stone, an amulet of bog-blue jasper that gives its wearer more stamina.
-- **Under it**: small. The cistern, where the catch is put alive, and the broken drain at the back by which giant mudcrabs come in.
-- **Outline**: a narrow leaning tent with a long hooked head at the top.
-- **Now**: the crabs take the catch out of the cistern each night, and Gysilla's boat goes home half empty.
+- **Form**: one found, hide and skin. Met from afar: a tall tent of cast snake skins on an islet, thin enough for the fire inside to shine
+  through every scale after dark.
+- **Rule 2**: The lore has giant snakes as long as "a dozen cattle laid end to end"; here, because one comes every spring to the same islet to
+  cast her skin, a family sews the casts into its smokehouse. `story/lore/topics/fauna-hazards.md:19`. The change: a use for what she leaves.
+- **Who and why here**: a fishing family, on the islet for its old stone cistern, a Dunmer farm's. The snake comes for the same stone, which is
+  rough enough to rub against. A cast skin costs nothing on a lake with no timber. The player sees the seams, and the newest skin at the foot.
+- **What the player does**: climbs the ramp between the racks, round the inside of the lit tent, to the smoke-hole.
+- **What the player takes**: the Cast-Skin Hood, of the snake's own skin, whose wearer is hard to poison.
+- **Under it**: small. The cistern, dry on one side and deep on the other.
+- **Outline**: one narrow tent with a bent tip, ribbed like a snake's belly, on a flat scrap of island.
+- **Now**: this spring she cast her skin and did not go. She lies in the cistern under the smoking floor. The fires are out and the catch is spoiling.
 - **Name**: on the map.
-- **Candidates**: (a) this one. (b) The cone of many overlapping skins: a cone again, 500 metres from Gysilla's peak. (c) The skin laid
-  flat over hoops as a tunnel: a long low hump, which Siluo and others have. (a) stays tall and has a head.
+- **Candidates**: (a) this one. (b) The skin of a butcher eel, as the page has it: Lujei's houses are eel skins and its prize is the gizzard
+  stone, so the proposal is no use here. (c) Crocodile hides: dark, and like any hide tent. (a) has light in it, and the beast, the building and
+  the trouble are one thing.
 - The fuel is wet reed and willow chips, never gas or burning peat, as the ruling says.
 
 ### Marzai (`marzai`), D4, new idea
 
 - **Form**: shaped earth. Met from afar: twelve red humps climbing a hill from the lake, smoke along the top, houses on both flanks.
-- **Rule 2**: The lore has the red clay whose pottery is "distinctive"; here, because the shore has hardly any firewood, the village has
+- **Rule 2**: The lore has the red clay whose pottery is "distinctive"; here, because the lake floods its shore each year and no wood grows there but reed and willow, the village has
   one kiln for everybody, built up the whole hill so that one fire at the foot heats twelve chambers.
   `story/lore/topics/material-culture.md:72`: "the **red clay of the Onkobra delta** makes distinctive pottery". The change: how large
   the potters' kiln is. Climbing kilns of this kind are real, in China and Japan.
-- **Who and why here**: Clay-Mound potters. The hill is the clay, and its slope is the draught. The player walks up it from the inside.
+- **Who and why here**: Clay-Mound potters. The hill is red clay, like the mounds of their kin at Aroxhu, and its slope is the draught. The player walks up it from the inside.
 - **What the player does**: climbs the hill inside the kiln, chamber by chamber, from the fire to the cold top.
-- **What the player takes**: the Stoker's Gauntlets, which guard their wearer from fire.
+- **What the player takes**: the Kilnman's Gauntlets, which make their wearer better at smithing.
 - **Under it**: large. The diggings that the clay came out of, galleries under the kiln, bricked up two years ago.
 - **Outline**: a stair of humps climbing a slope, one small tree at the summit.
-- **Now**: a voriplasm came into the diggings and took the best stoker. With no new clay coming out from under the hill the potters cut
-  it from the banks between the houses, and the seventh chamber has cracked.
+- **Now**: a voriplasm came into the diggings and took the best stoker. The diggings run right under
+  the kiln. With the props untended one gallery has settled, the seventh chamber above it has cracked, and that is the chamber for the red glaze.
 - **Owed**: the living Hist on the summit with its pool and people, on the shared parent marker of the Take and Give endings; the barge of
   House Ulvarys moored below the kiln, its master on the landing, the ferryman; the wisp on the lake and the power Blinding Light.
 - **Name**: on the map.
@@ -133,9 +138,9 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Who and why here**: the water killed the tree and rot hollowed it. Root-Folk of Helstrom live in it and cut their rooms out of the
   dead wood. The player sees the tide-line of the old lake on the bark and the adze marks on every wall.
 - **What the player does**: climbs the ramp round the inside of the tree, from floor to floor, to the broken top.
-- **What the player takes**: the Heartwood Bow, black drowned cypress, whose arrows drain the stamina of whatever they hit.
+- **What the player takes**: the Heartwood Bow, black drowned cypress, whose arrows chill and slow whatever they hit.
 - **Under it**: small. The top of the tree lies where it fell, half in the lake: a hollow log to walk into, wet at the far end, with
-  ripper eels in the flooded part and the last black heartwood beyond them.
+  giant leeches in the flooded part and the last black heartwood beyond them.
 - **Outline**: one thick bare trunk, flat broken top, no branches.
 - **Now**: the people live by selling what they cut: paddles, bows, and offcuts for Marzai's fire. The wall is a hand thick on the lake
   side. In the last storm it split from the third floor to the fifth, and there is no more to cut but the fallen top.
@@ -149,14 +154,14 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Form**: one found, trained living wood. Met from afar: four round woven storeys, leaning, under one drooping green crown.
 - **Rule 2**: The lore has root and living wood trained into shape by Argonian hands; here, because a sandbar will not bear a post, a family
   has trained one willow into its whole house. `material-culture.md:314`: "root-training is an attested Argonian craft". The change: its use.
-- **Who and why here**: four generations of eel-catchers, a storey each. The sandbar is where the eels run. The player sees the ties, new
+- **Who and why here**: four generations of eel-catchers, a storey each. The sandbar is where the eels run. Kitchen and smoke-room are lowest, a room is let above them, and the family sleeps at the top. The player sees the ties, new
   on the top storey and grown over on the lowest.
 - **What the player does**: wades in at the mouth of the root basket, a living eel-trap as large as a room, and clears it.
 - **What the player takes**: the Green Shield, a round light shield grown in one piece on the tree, which makes its bearer better at blocking.
 - **Under it**: small. The willow's roots, trained as a basket trap, waist deep, with a dry shelf of root round the wall.
 - **Outline**: a leaning stack of round baskets under a wide hanging crown.
-- **Now**: the roots have to be cut back under water every spring. Giant leeches came into the trap two years ago and it has not been
-  done. The roots have choked one another, and the third storey, which they feed, is dying back.
+- **Now**: the roots have to be cut back under water every spring. Two years ago ripper eels came in after the catch, and nobody can put a hand
+  in the water. The roots have choked one another, and the third storey, which they feed, is dying back.
 - **Name**: English, as travellers put it, for what is seen. Like Broken Tusk.
 - **Candidates**: (a) this one. (b) A ring of willows with rooms between them: Oxayo's and Calyphe's shapes. (c) A willow bridge: Inoio and
   Slough Point are the bridges. (a) has the stays the page lists, and one craft makes the house and the trap.
@@ -168,11 +173,13 @@ Forms are those of the region's share. "Met" says where the wonder is met.
   new storey on each one that went down. `material-culture.md:28`: "Imperial houses built on the same soil sank." The change: what was
   built on top.
 - **Who and why here**: Legion garrisons of the Third Era, for the water. The player reads it from the drowned rooms, each older.
-- **What the player does**: goes in at a top window and down through the tower's floors, dry, then wet, then drowned.
+- **What the player does**: goes in at the top storey, which leans low enough to walk up to by the spill of stone, and down the inside of a well: each
+  garrison built the well shaft up along with the tower, so that one shaft with a stair round it runs through every floor to the spring.
 - **What the player takes**: the Spring Captain's Cuirass, bright Legion steel that gives its wearer more health.
-- **Under it**: large. Four older floors, and at the bottom a cave that the spring has washed round the first yard.
+- **Under it**: large. Four older floors opening off the shaft, and at the foot of it a cave that the spring has washed round the first yard.
 - **Outline**: three fat drums, each leaning a different way. The builders' crane goes.
-- **Now**: the floor of the lowest dry room cracked in the winter and a crocodile has come up into it.
+- **Now**: the old floors round the shaft are drowned in marsh water and the drowned watch are still in them. Last winter the shaft cracked, so the
+  marsh water has begun to foul the last sweet spring in this country.
 - **Name**: on the map.
 
 ### Fort Rustmoth (`fort-rustmoth`), D3, mend
@@ -180,10 +187,10 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Form**: one found, a fort crusted with ore. Met from afar: a square grey keep with one tower swollen black.
 - **Rule 2**: The lore has bog iron; here, because a red spring rises under the wall of an Imperial fort, it has grown on the stone.
   `material-culture.md:57`: "**bog iron**". The change: where it grows.
-- **Who and why here**: the water did it. The Legion built on the one hard hill by the road, and it was hard with iron.
+- **Who and why here**: the water did it. The Legion built on the one hard hill by the road, and it was hard with iron. Archwardens garrison it now.
 - **What the player does**: mines ore out of a tower wall with a pick.
 - **What the player takes**: Eastgate, a mace that drains the stamina of whatever it hits.
-- **Under it**: small. The spring cave, where a king spider crab and its brood have blocked the drain.
+- **Under it**: small. The spring cave, as high as a hall, where a king spider crab of the held size and its brood have blocked the drain.
 - **Outline**: a square keep, three neat towers and one swollen to twice their girth.
 - **Now**: the spring cannot drain, so it has come up under the armoury and the racks are crusting to the wall.
 - **Name**: on the map.
@@ -198,7 +205,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **What the player takes**: books that teach Alteration, Enchanting and Illusion.
 - **Under it**: sprawling. Tunnels through pressed books, then the white halls of the tomb.
 - **Outline**: a cracked half dome with a long slope beside it.
-- **Magic**: the calling of books, documented. Its cost: the ruin is falling in on whoever goes for the books. The book about the player goes.
+- **Magic**: the calling of books, documented. Its cost: three scholars have gone into the tunnels for the books and lie there. The Fenlord sits below with the slaves whom he raised as guards. The book about the player goes.
 - **Name**: in the lore and on the map.
 
 ### Gemin (`gemin`), D4, mend
@@ -212,7 +219,8 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **What the player takes**: the Orma Shoes, soft shoes in which a step makes no noise.
 - **Under it**: sprawling. Five levels, the fourth flooded, with short dives between dry landings.
 - **Outline**: two tall slabs propped against each other.
-- **Now**: a scholar of Stormhold went in for tablet fragments and has not come back. The drowned scholars below come for a light.
+- **Now**: a scholar of Stormhold went in for tablet fragments, which lie in the lowest vault, and has not come back. The drowned scholars below
+  come sooner for a light. A warning is carved at the head of each stair and can be read by touch.
 - **Name**: in the lore and on the map.
 
 ### Loriasel (`loriasel`), D4, mend, one of the marvels
@@ -223,11 +231,12 @@ Forms are those of the region's share. "Met" says where the wonder is met.
   on a hill over the Venomous Fens ... lamia-infested caves beneath". The change: that the two are joined.
 - **Who and why here**: Barsaebic Ayleids, for the Ten Ancestors. The player finds the stair behind the one open niche.
 - **What the player does**: goes in behind the stage wall and down the singers' stair to what is making the noise.
-- **What the player takes**: a keystone, whose power gives back all magicka once a day.
+- **What the player takes**: a keystone, which teaches a power: once a day it gives back all magicka.
 - **Under it**: sprawling. The lamias' caverns on one side, the citadel's halls on the other.
 - **Outline**: a broad hill with a white bite in it and one tall stone inside the bite.
 - **Magic**: the keystones, documented. Their cost is the captives they were made from. The lamias are hunters and not a choir.
-- **Now**: a band of looters is somewhere in the caverns. One was caught, and the two ruin-wardens disagree about him.
+- **Now**: looters broke the bronze door at the head of the singers' stair to get at the keystones. Since then the lamias come up on the stage after
+  dark. The knights' ghosts were freed long ago, but the bound arms still move their bones in the citadel's guard hall.
 - **Name**: in the lore and on the map.
 
 ### Slough Point (`slough-point`), D3, mend
@@ -237,7 +246,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
   piers, half of it has stayed under. `story/lore/regions/secondary-settlements.md:48`. The change: how much still stands.
 - **Who and why here**: the Commission built it for the Gideon road. The masons' families live under the dry half, out of the rain.
 - **What the player does**: swims down the drowned road, along the bed of the river, and opens the coach that stands on it.
-- **What the player takes**: the Governor's Sword.
+- **What the player takes**: the Governor's Sword, elven steel that takes magicka from whomever it cuts. The dry arches have their own trade: an inn, two shops, a coach.
 - **Under it**: large. The road on the river bed, eight metres down, with a column's carts and dead on it, and the gatehouse beyond.
 - **Outline**: four tall arches crowded underneath, and one span tilted into the water.
 - **Now**: a dreugh has denned in the drowned gatehouse and the fishing lines come up cut.
@@ -252,8 +261,8 @@ Forms are those of the region's share. "Met" says where the wonder is met.
   native brigands and highwaymen are tribeless Naga".
 - **Who and why here**: band after band of Naga robbers, in a court that the marsh tribes will not use. The spears are older toward the middle.
 - **What the player does**: goes down on to the sand and fights the champion in the pit.
-- **What the player takes**: the Champion's Claws, a pair of jade claws whose wounds bleed.
-- **Under it**: small. A painted hall behind the north steps, with the old players' death masks on its pegs.
+- **What the player takes**: the Champion's Claws, a pair of jade claws steeped in Naga venom, which now and then leave a foe unable to move (held Paralyze).
+- **Under it**: small. A painted hall behind the north steps, with the jadeflint death masks of the ball-players for whom the court was built. The band wear them for rank.
 - **Outline**: a ring of spears, tallest at the far side, leaning out.
 - **Now**: the champion has killed two of his own band in a month, and two of the rest would be glad to see him beaten.
 - **Name**: English, as traders on the Gideon road call it, for the snapped spears at its gap. Like Broken Tusk.
@@ -261,32 +270,35 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 ### Fort Gysilla (`fort-gysilla`), D3, mend
 
 - **Form**: one found, woven reed at the size of a hill. Met from afar: a straw peak over a low round fort.
-- **Rule 2**: The lore has Argonians who "build to be replaced", and reed is made to be stripped and laid again; here, because the garrison was
-  promised slate and only ever put on one more coat until it came, no coat has been taken off and the roof is three times as tall as the
-  fort. `material-culture.md:15`. The change: that the old one is still there.
-- **Who and why here**: Legion engineers left it roofless; Archein soldiers thatched it, and their children's children live in the roof. The
+- **Rule 2**: The lore has Argonians who "build to be replaced", and a village strips its old reed and lays new; here, because a garrison
+  alone on an islet never had the hands to strip a roof between two rains, each coat went on over the last, and the roof is three times as tall
+  as the fort. `material-culture.md:15`. The change: that the old one is still there.
+- **Who and why here**: Archein soldiers of the Legion thatched it, and their descendants live in the roof. The
   player sees the coats in every wall, like the leaves of a book.
-- **What the player does**: goes down through the roofs of older forts and shuts three iron lids on a smouldering seam.
-- **What the player takes**: the Heron's Bill, a garrison crossbow whose bolts go through half of a foe's armour.
-- **Under it**: large. The vault and its barred lock-room, and past it older roofs, crushed and charred, with their beams still in them.
+- **What the player does**: walks between the coats of a roof, down to where the oldest lie crushed, and shuts three iron lids on a fire in the straw.
+- **What the player takes**: the Thatcher's Boots, in which stamina comes back faster: the thing for whoever climbs.
+- **Under it**: large. The vault and its barred lock-room, and past it the first coats, thrown down there when the keep was widened, crushed
+  and charred, with their beams still in them.
 - **Outline**: a tall straw peak like a hill on a squat round wall.
-- **Now**: smoke has been in the lowest rooms for three days. A guard opened the flue-lids to warm the prisoners' floor.
+- **Now**: smoke has been in the lowest rooms for three days. Reed that is packed wet heats by itself, and the oldest
+  coats have caught. A guard had opened the flue-lids to warm the prisoners' floor. Each lid is a thing to use, and the smoke out of sight is switched off.
 - **Owed**: the captain at the gate, the lock-room (Adept) with three runaways, the unwalked stretch of wall, the chest in the barracks
   (Expert) and its key, two guards by it, the landing and its chain, the supply boat, the boat-shed with Truowa's egg-boat and its key.
 - **Name**: on the map.
 
 ### The Ribcage (`tribal-camp-9-m83`), D4, mend
 
-- **Form**: bone. Met from afar: two rows of ribs taller than towers, with lit hides between them.
+- **Form**: bone. Met from afar: two rows of ribs twice as high as a house, with lit hides between them.
 - **Rule 2**: The lore has hunters who kill a swamp leviathan as a rite of passage; here, because this kill fell in open swamp with no dry
   ground near, its hunters roofed the ribs and stayed. `loading-facts.md:469`: "Nagas of the Dead-Water Tribe sometimes slew swamp
   leviathans as a rite of passage." The change: what was done with the kill.
 - **Who and why here**: Tumnatu hunters, two generations ago. The player sees the spear-cuts in the bones.
-- **What the player does**: goes in between the teeth, along the street under the spine, and down a hatch into the beast's wallow.
-- **What the player takes**: Gravetusk, the two-handed spear of the kill, which drains stamina.
-- **Under it**: large. The leviathan's wallow, a long smooth burrow half full of water, with the hunters' lost weapons in its mud.
+- **What the player does**: goes in between the teeth and climbs the stair pegged up a rib to the walk along the backbone.
+- **What the player takes**: Gravetusk, the two-handed spear of the kill, which wounds beasts more deeply than people (held Huntsman's Prowess).
+- **Under it**: small. The leviathan's wallow, a smooth burrow where the camp stores fish, with swamp rats at the back of it.
 - **Outline**: two rows of curved ribs along a humped spine, ending in a long low skull.
-- **Now**: a pair of haj mota has nested in the wallow. One of the two is always on the nest.
+- **Now**: hackwings have taken to the backbone, where the camp dries its catch and its hides, and a netter has been killed on the walk.
+  Hackwings go for whoever stops moving (`fauna-hazards.md:48`). The headwoman will give the spear to whoever clears them off.
 - **Owed by ties**: a net-line has been cut, the camp blames Marzai, and the headwoman wants a go-between.
 - **Name**: English, for what stands there.
 
@@ -298,32 +310,45 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Who and why here**: the beast laid it, and broken shells of older clutches were already lying on the bank when the families came. They put
   hens in one and hay in another. The player sees both, and the fresh tunnel.
 - **What the player does**: goes down into her tunnel under the yard and fights her at the end of it.
-- **What the player takes**: the Egg-Tooth, an axe whose wounds bleed.
+- **What the player takes**: the Egg-Tooth, an axe that takes health from whatever it cuts and gives it to its bearer.
 - **Under it**: large. The nest chamber under the yard and the tunnel to the lake.
 - **Outline**: one tall egg over two low roofs.
-- **Now**: the egg came up in the yard this spring. One family wants to break it. The other thinks that she will come up if they do.
+- **Now**: she laid it in the bank last autumn, and in the spring rains the earth slid off it. It is due. Her tunnel has come nearer the yard with
+  every week, and one family wants the egg broken before she arrives. The other is packing.
 - **Name**: on the map.
 
 ## The set read down its columns
 
 | Place | Mass | Act | Prize | Lore line |
 |---|---|---|---|---|
-| Aransel | arch on a mound | takes a posed body down | dagger | lost-peoples:102 |
+| Aransel | arch on a mound | fights among standing dead | dagger | lost-peoples:102 |
 | Vanua Nen | basin with tilted columns | swims from hall to hall | ring | loading-facts:804 |
 | Tum-Deek | knot of bare roots | goes down inside a root | sap draughts | hist-and-sap:17 |
-| Luntoc | hung eel skin | climbs smoke racks | amulet | loading-facts:663 |
+| Luntoc | tent of cast snake skin | climbs round smoke racks | hood | fauna-hazards:19 |
 | Marzai | humps up a hill | climbs through a kiln | gauntlets | material-culture:72 |
 | Kaj-Uxith | bare broken trunk | climbs a ramp inside a tree | bow | kothringi:59 |
 | Leaning Willow | stacked baskets, green crown | wades into a living trap | shield | material-culture:314 |
-| Agia Nero | three leaning drums | goes down through old floors | cuirass | material-culture:28 |
+| Agia Nero | three leaning drums | goes down a well through a tower | cuirass | material-culture:28 |
 | Fort Rustmoth | keep with a swollen tower | mines a wall | mace | material-culture:57 |
 | Gandranen | half dome and slope | climbs a slide of books | skill books | shadowfen:73 |
 | Gemin | two slabs | follows sound in the dark | shoes | loading-facts:193 |
 | Loriasel | hill with a white bite | goes down behind a stage | a power | shadowfen:71 |
 | Slough Point | arches and a tilted span | swims a road, opens a coach | sword | secondary-settlements:48 |
 | Broken Spear Camp | ring of spears | fights in a pit | claws | loading-facts:364 |
-| Fort Gysilla | straw peak | shuts lids on a smoulder | crossbow | material-culture:15 |
-| The Ribcage | ribs and skull | goes down a wallow by the jaws | spear | loading-facts:469 |
+| Fort Gysilla | straw peak | walks between coats of roof, shuts lids | boots | material-culture:15 |
+| The Ribcage | ribs and skull | climbs a rib to the backbone | spear | loading-facts:469 |
 | Yalugo | egg between houses | fights in a beast's tunnel | axe | fauna-hazards:15 |
 
 Two of seventeen have magic in them. Names of ours: two Ayleid, two Jel, three English, one of them with "The".
+
+## The first reading, and what it changed
+
+The reader passed eleven and failed six; it also read the set. Cured: Aransel (the dead do not step down, they are up when the player
+arrives); Luntoc (Lujei has the eel skins and the gizzard stone); Kaj-Uxith (leeches, as the ruling says, and Leaning Willow takes the ripper eels
+that belong in an eel-trap); Agia Nero (a well through the tower, since Yina is the house that goes from dry to drowned); Loriasel (the trouble comes
+up the stair); Fort Gysilla (no slate, no peat, another act). The Ribcage goes up where Yalugo goes down. No two prizes share an effect.
+Prizes were also set against the other regions' decisions as they stood on their branches: no ring or helm for breathing water, no crossbow and no
+guard against fire is offered here, since others have them.
+Aransel and Vanua Nen both have ward-stakes because the ties of Jal-Veesa,
+Teel-Fen, Highwater and Fort Rustmoth, two of them kept places, ask for the stakes at each.
+The region's five delves are the share's own.
