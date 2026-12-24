@@ -148,15 +148,17 @@ static class VanillaTalk
                 var tl = new List<Leak>(); var tb = new List<Leak>();
                 done[t.FormKey] = (tl, tb);
                 if (!running.TryGetValue(t.Quest.FormKey, out var quest)) continue;
+                var ofQuest = quest.DialogConditions.ToList();
                 foreach (var info in t.Responses)
                 {
                     var text = Str(() => string.Join(" ", info.Responses.Select(r => r.Text?.String ?? "")).Trim());
                     var prompt = Str(() => info.Prompt?.String ?? "");
-                    var conds = quest.DialogConditions.Concat(info.Conditions).ToList();
+                    // two lists, each judged whole: an OR flag on a list's last condition joins nothing of the other list
+                    var own = info.Conditions.ToList();
                     foreach (var p in people)
                     {
                         var why = new List<string>();
-                        if (Eval(conds, p, cache, Ed, why, quest) == Tri.F) continue;
+                        if (Eval(ofQuest, p, cache, Ed, why, quest) == Tri.F || Eval(own, p, cache, Ed, why, quest) == Tri.F) continue;
                         var row = new Leak(quest.EditorID ?? quest.FormKey.ToString(), t.EditorID ?? (t.Name?.String ?? t.FormKey.ToString()), info.FormKey.ToString(),
                             (prompt.Length > 0 ? $"[{prompt}] " : "") + text, p.Name, string.Join("; ", why));
                         if (why.Count > 0) tl.Add(row); else if (keepBarks) tb.Add(row);

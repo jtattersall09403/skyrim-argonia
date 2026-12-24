@@ -96,6 +96,35 @@ TRADE = {  # give -> (Job faction, vendor list FLST, merchant chest CONT copied)
 # Pieces, the caravans, the guild's fences), all of which carry the flag; without it such a vendor trades only keys
 # and shows an empty trade window. The other trades' lists name what they do trade.
 SELLS_ALL_BUT_LIST = {"06CB48"}
+# What each other vendor list names (its FLST's keywords, VendorItem<word>, read from Skyrim.esm). "A vendor will not sell
+# items in this container unless they also match the vendor's buy/sell list" (the Creation Kit's own wiki, Faction): a
+# ware outside the list lies in the chest and is never offered (stock/useful.hidden). A trader who deals in more than
+# their trade's list (a fishmonger with scales for the alchemist) says whose list they use: the service's `deals`.
+VENDOR_WORDS = {
+    "066333": {"AnimalHide", "Arrow", "Weapon", "OreIngot", "Tool", "Armor"},
+    "09379F": {"Recipe", "FoodRaw", "Potion", "Poison", "Ingredient", "Food", "AnimalPart"},
+    "0937A1": {"Jewelry", "Clothing", "Scroll", "DaedricArtifact", "Staff", "SpellTome", "SoulGem", "Book"},
+    "0914F0": {"FoodRaw", "Food"},
+    "0937A8": {"Armor", "Weapon", "Tool", "Arrow"},
+    "0937A7": {"Tool", "Gem", "Jewelry", "OreIngot"},
+    "0937A0": {"Jewelry", "Clothing"},
+    "10D9D4": {"AnimalPart", "AnimalHide", "FoodRaw"},
+    "10C42E": {"SpellTome", "Book"},
+}
+
+
+def vendor_list(service: dict) -> str:
+    """The vendor list a trader's service uses: its trade's, or the trade it says it deals as."""
+    return TRADE[service.get("deals") or service["kind"]][1]
+
+
+def offered(flst: str, keywords) -> bool:
+    """Whether a vendor of this list offers a ware of these keywords."""
+    if flst in SELLS_ALL_BUT_LIST:
+        return not {"VendorNoSale", "VendorItemKey"} & set(keywords or [])
+    return bool({f"VendorItem{w}" for w in VENDOR_WORDS[flst]} & set(keywords or []))
+
+
 JOB_INNKEEPER = "Skyrim.esm:05091B"
 BARTER_TALK = "ArgoniaNWPlaces.esp:000F00"  # our traders' own barter line's faction (ServiceTalk.cs)
 SERVICE_TALK = Path(__file__).resolve().parent / "service_talk.json"   # our sale line's words (ServiceTalk.cs)
@@ -470,7 +499,8 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
             g = give_kind.get(sv.get("seq"), sv.get("give_kind_id") or sv["kind"])
             gate = service_gates.opened_by(pid, sv.get("seq"))   # a quest number opens it: no talk faction here, the quest seed adds the line
             if g in TRADE:
-                job, flst, chest = TRADE[g]
+                job, _, chest = TRADE[g]
+                flst = vendor_list(sv)
                 chest_base = ids(f"cont:{who}:{g}")
                 out["containers"].append({"fk": chest_base, "edid": f"ANP_{pid}_{_edid(who)}_Chest", "from": sk(chest),
                                           "who": who, "give": g})

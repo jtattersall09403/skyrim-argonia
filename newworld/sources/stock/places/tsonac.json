@@ -3124,11 +3124,6 @@
      "why": "masu scales"
     },
     {
-     "item": "Skyrim.esm:06F993",
-     "count": 6,
-     "why": "hardwood"
-    },
-    {
      "item": "Skyrim.esm:0800E4",
      "count": 8,
      "why": "leather strips, every recipe's binding"
@@ -3694,11 +3689,6 @@
      "item": "Skyrim.esm:0A449E",
      "count": 1,
      "why": "a scroll of ebonyflesh, copied by the tree-minder herself"
-    },
-    {
-     "item": "Skyrim.esm:03EAE0",
-     "count": 3,
-     "why": "a small draught of magicka, from the sap-seller"
     },
     {
      "item": "Skyrim.esm:02E4E4",

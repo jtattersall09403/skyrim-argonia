@@ -3161,16 +3161,6 @@
      "why": "netch leather"
     },
     {
-     "item": "Skyrim.esm:06BC00",
-     "count": 6,
-     "why": "crab chitin, for boiling down"
-    },
-    {
-     "item": "Skyrim.esm:06F993",
-     "count": 6,
-     "why": "firewood for the forge"
-    },
-    {
      "item": "Skyrim.esm:0800E4",
      "count": 8,
      "why": "leather strips, every recipe's binding"
@@ -3276,11 +3266,6 @@
      "item": "Skyrim.esm:06BC00",
      "count": 5,
      "why": "mudcrab chitin from the ditches"
-    },
-    {
-     "item": "King of the Murkmire.esp:000B3B",
-     "count": 1,
-     "why": "a giant centipede's mandible"
     }
    ],
    "why": "an apothecary selling saltrice, Hist-sap resin and swamp ingredients: vanilla's trader-apothecary gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
@@ -3849,11 +3834,6 @@
      "item": "Skyrim.esm:096598",
      "count": 2,
      "why": "a scroll of firebolt"
-    },
-    {
-     "item": "Skyrim.esm:03EAE1",
-     "count": 3,
-     "why": "a draught of magicka"
     }
    ],
    "why": "a Dunmer enchanter in the Conclave of the One selling Illusion and Alteration tomes up to Adept, soul gems and scrolls; magic sheet: Illusion and Alteration to Adept; classic Destruction to Adept; Mark, Recall and their scrolls; Bone Spirit: vanilla's trader-spells gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",

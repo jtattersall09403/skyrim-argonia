@@ -252,6 +252,12 @@ own made for the room (a named ledger, a household key) is a new row with its re
   cast, filled, or wanted by a quest or a recipe (the row's `use` says which, where its record type does not show
   it). Plain goods of no use are a small remainder. `python3 -m tools.places.stock.useful <place>` gives each
   seller's share; the stock check fails a seller under it.
+- **Offered at all.** A seller offers only the wares whose keywords stand on their trade's vendor list
+  (`tools/places/people.py`, VENDOR_WORDS): an innkeeper's list is food alone, a smith's never a potion or an
+  ingredient. Write the list, then give a seller who deals in more than their trade the service field `deals`, the
+  trade whose list covers all they sell (a fishmonger with scales: `trader-apothecary`; an inn with torches and
+  potions: `trader-general`); a ware that fits no such trade goes to another seller. The stock check names each ware
+  nobody would see.
 - **Fits who the seller is.** The list follows the seller's people, faction, origin and trade: an Argonian mage of
   the order of magic sells its spells, scrolls and reagents; an Imperial merchant in Gideon, Cyrodiilic goods and
   Imperial gear; a Dunmer trader in Archon, Morrowind's trade goods; a Khajiit caravan, Elsweyr's. Where a person's

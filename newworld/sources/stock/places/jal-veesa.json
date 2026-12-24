@@ -883,11 +883,6 @@
      "item": "Skyrim.esm:0A271D",
      "count": 1,
      "why": "Restoration, Apprentice: Fast Healing, the most his sheet sells"
-    },
-    {
-     "item": "Skyrim.esm:03EAE0",
-     "count": 2,
-     "why": "magicka draughts (T1), as every spell seller keeps a few"
     }
    ],
    "why": "the weir-warden's sheet, Water and Cure spells to Apprentice (place record trader-spells; magic.json sellers: jal-veesa, the weir-warden): the Cure half from Skyrim's Restoration tomes to Apprentice; the Water half (Magic Expanded's water spells, and its Cure Disease and Cure Poison retiered to Apprentice) joins the sheet when the magic patch's tomes are in the catalogue (docs/phases/nw-magic.md); vanilla's spell vendor gold, 500",

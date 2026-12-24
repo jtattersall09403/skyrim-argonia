@@ -75,6 +75,22 @@ def under(s: dict) -> str | None:
     return None
 
 
+def hidden(stock: dict, folk: list[dict], bases: dict) -> list[str]:
+    """Each ware its seller's vendor list never offers (people.offered): it lies in the chest and no player sees it."""
+    from tools.places.people import TRADE, offered, vendor_list
+    serves = {(p["id"], s.get("seq")): s for p in folk for s in p.get("services") or []}
+    out = []
+    for t in stock.get("traders") or []:
+        s = serves.get((t.get("person"), t.get("give_seq")))
+        if not s or s.get("kind") not in TRADE:
+            continue
+        out += [f"seller {t['person']}: {b.get('name') or r['item']} is never offered: a {s.get('deals') or s['kind']}'s list "
+                f"names none of its keywords; swap the ware, or give the service `deals` with the trade whose list "
+                f"covers all they sell (place-stock, Traders' lists)"
+                for r in t.get("items") or [] if (b := bases.get(r["item"])) and not offered(vendor_list(s), b.get("keywords"))]
+    return out
+
+
 def _load(place_id: str):
     from tools.places.draft import io
     p = STOCK / f"{place_id}.json"
@@ -96,8 +112,10 @@ def faults(place_id: str, places: Path = PLACES) -> list[str]:
     if st is None:
         return []
     o = owed(place_id, places)
+    f = places / place_id / "people.jsonl"
+    folk = [json.loads(line) for line in f.read_text().splitlines() if line.strip()] if f.exists() else []
     return [f"seller {s['person']}: {under(s)}; give the list goods of use that fit who the seller is (place-stock, "
-            f"Traders' lists)" for s in shares(st, bases) if under(s) and s["person"] not in o]
+            f"Traders' lists)" for s in shares(st, bases) if under(s) and s["person"] not in o] + hidden(st, folk, bases)
 
 
 def baseline(place_id: str, places: Path = PLACES) -> int:

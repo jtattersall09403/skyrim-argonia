@@ -4845,11 +4845,6 @@
      "why": "the smith's finest piece, a Saxhleel copper-steel dagger of his own forge (replaces a glass dagger: glass is a ruin find, not a city smith's)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:0F5791",
-     "count": 3,
-     "why": "a smithing ingredient of the region (bone-and-horn)"
-    },
-    {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:81A1F3",
      "count": 5,
      "why": "a smithing ingredient made here (ironwork)"
@@ -4858,11 +4853,6 @@
      "item": "King of the Murkmire.esp:000964",
      "count": 5,
      "why": "a smithing ingredient made here (hide-and-leather)"
-    },
-    {
-     "item": "Skyrim.esm:034CDD",
-     "count": 3,
-     "why": "a smithing ingredient of the region (bone-and-horn)"
     },
     {
      "item": "Skyrim.esm:05AD93",
@@ -5096,16 +5086,6 @@
      "why": "Alteration, Adept: for a city of pools and rivers"
     },
     {
-     "item": "Skyrim.esm:03EAE0",
-     "count": 3,
-     "why": "magicka draughts (T1)"
-    },
-    {
-     "item": "Skyrim.esm:03EAE1",
-     "count": 1,
-     "why": "a magicka draught (T1)"
-    },
-    {
      "item": "Skyrim.esm:02E4E2",
      "count": 2,
      "why": "petty soul gems carried in"
@@ -5331,11 +5311,6 @@
      "item": "Bamboo Bows.esp:002DB8",
      "count": 1,
      "why": "a bamboo bow of osage wood, strung here (made here)"
-    },
-    {
-     "item": "Skyrim.esm:0E7ED0",
-     "count": 10,
-     "why": "Murkwood feathers sorted for fletching (made here)"
     }
    ],
    "why": "the fletcher of the Feather Exchange: bamboo arrows and bows made here with Murkwood feathers, iron arrows carried in by the rafts; vanilla's fletcher gold 750 times P4's 1.25"
