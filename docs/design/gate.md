@@ -38,6 +38,10 @@ deleted one of its sources. In a lane they commit what they made; in a main-tree
 with the sources. After `land.sh`'s rebase under the trial, a maker runs again only for a source main changed too. A new
 step that writes committed files goes into `makers`, never among the checks; one that would judge as well is split.
 
+A file made whole from others (the story digest, the block-shape tally) is `merge=remade` in `.gitattributes`: the
+rebase keeps one side's copy without a conflict, and after it the maker writes it again from the merged sources when
+both the lane and main had changed it. A new made file with a stamp, a count or a tally in it gets the same line.
+
 The place step, measured (processor seconds and peak memory, through the admission):
 
 | Branch | Rules run | Time | Peak | What a further cut would take |

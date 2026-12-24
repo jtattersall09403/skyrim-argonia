@@ -104,6 +104,61 @@ def test_a_push_race_rebases_and_pushes_again(tmp_path):
     assert r.returncode == 0 and "pushed" in r.stdout, r.stderr
 
 
+# a stand-in digest made from the tables, with the revision and counts lines the real one carries
+STUB_DIGEST = '''import hashlib
+from pathlib import Path
+
+
+def refresh_digest(root, dry):
+    rows = (root / "newworld/story/data/db/place.jsonl").read_text()
+    out = root / "story/design/world/index.md"
+    new = f"# digest\\n\\nrevision `{hashlib.sha256(rows.encode()).hexdigest()[:16]}`\\n\\nCounts: {rows.count('+')} hooks\\n"
+    if out.exists() and out.read_text() == new:
+        return []
+    out.write_text(new)
+    return ["story/design/world/index.md"]
+'''
+
+
+def test_two_lanes_that_remade_the_digest_both_land(tmp_path):
+    """2026-12-24: the digest's revision line conflicted at each rebase of any lane that changed the tables."""
+    main, lane = setup(tmp_path)
+
+    def rows(a, b):   # two places' rows, apart: each lane changes its own
+        return "".join(f'{{"id": "{i}", "hooks": "{"+" * n}"}}\n' for i, n in (("a", a), ("x", 0), ("y", 0), ("z", 0), ("b", b)))
+
+    for f, text in (("tools/__init__.py", ""), ("tools/newworld/__init__.py", ""), ("tools/newworld/story_digest.py", ""),
+                    ("tools/newworld/rebuild.py", "DB_SOURCES = []\n"), ("tools/newworld/refresh.py", STUB_DIGEST),
+                    (".gitignore", "__pycache__/\n"), ("newworld/story/data/db/place.jsonl", rows(0, 0))):
+        (main / f).parent.mkdir(parents=True, exist_ok=True)
+        (main / f).write_text(text)
+    (main / "story/design/world").mkdir(parents=True)
+
+    def remake(repo):
+        subprocess.run(["python3", "-c", "from pathlib import Path; from tools.newworld import refresh as R; "
+                        "R.refresh_digest(Path('.').resolve(), False)"], cwd=repo, check=True,
+                       env={**ENV, "PYTHONDONTWRITEBYTECODE": "1"})
+        git(repo, "add", "-A"); git(repo, "commit", "-qm", "tables")
+
+    remake(main); git(main, "push", "-q", "origin", "main")
+    git(lane, "reset", "-q", "--hard", "main")
+    lane2 = tmp_path / "lane2"
+    git(main, "worktree", "add", "-q", "-b", "lane2", str(lane2))
+    for repo, text in ((lane, rows(1, 0)), (lane2, rows(0, 2))):
+        (repo / "newworld/story/data/db/place.jsonl").write_text(text)
+        remake(repo); stamp(repo)
+    for repo in (lane, lane2):
+        r = land(main, repo)
+        assert r.returncode == 0, r.stdout + r.stderr
+    git(main, "pull", "-q", "origin", "main")
+    merged = (main / "story/design/world/index.md").read_text()
+    assert "Counts: 3 hooks" in merged                       # made from both lanes' rows, neither lane's copy
+    remake_nothing = subprocess.run(["python3", "-c", "from pathlib import Path; from tools.newworld import refresh as R; "
+                                     "print(R.refresh_digest(Path('.').resolve(), False))"], cwd=main,
+                                    capture_output=True, text=True, env={**ENV, "PYTHONDONTWRITEBYTECODE": "1"})
+    assert remake_nothing.stdout.strip() == "[]"
+
+
 def lane_check(lane):
     r = subprocess.run([str(Path.home() / ".argonia/venv/bin/python"), "tooling/land_gate.py", "--base", "origin/main"],
                        cwd=lane, capture_output=True, text=True, env={**ENV, "PAGES_DEFERRED": "1", "CPU_TURN_OFF": "1"})

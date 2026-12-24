@@ -326,13 +326,30 @@ def commit_own(files: list[str], what: str) -> bool:
 
 
 def ledgers() -> list[str]:
-    """The ledgers git merges by line, row or key (.gitattributes merge=union, jsonl-id or json-keys: form ids)."""
+    """The files whose diff a rebase changes with nothing the lane did (.gitattributes): the ledgers git merges by line,
+    row or key (merge=union, jsonl-id or json-keys: form ids) and the made files (merge=remade)."""
+    return attributed("union", "jsonl-id", "json-keys", "remade")
+
+
+def attributed(*drivers: str) -> list[str]:
+    """The .gitattributes globs merged by one of `drivers`."""
     try:
         lines = (REPO / ".gitattributes").read_text().splitlines()
     except OSError:
         return []
     return [ln.split()[0] for ln in lines if len(ln.split()) > 1
-            and ln.split()[1] in ("merge=union", "merge=jsonl-id", "merge=json-keys")]
+            and ln.split()[1] in {f"merge={d}" for d in drivers}]
+
+
+def remade_both(st: dict, base: str) -> list[str]:
+    """The made files (merge=remade) both the lane and main changed: the rebase kept one side's, so their maker runs.
+    Read from the tree the lane check passed, as a lane's copy that came out equal to main's is gone from its commits."""
+    if not st.get("tree"):
+        return []
+    import fnmatch
+    moved = set(_git("diff", "--name-only", f"{st['main']}..{base}").split("\n"))
+    own = _git("diff", "--name-only", st["main"], st["tree"]).split("\n")
+    return [f for f in own if f in moved and any(fnmatch.fnmatch(f, g) for g in attributed("remade"))]
 
 
 def patch_id(base: str) -> str:
@@ -399,7 +416,7 @@ def restamp(st: dict, base: str) -> None:
 
 BANNER_SOURCES = ("newworld/sources/art/faction-banners.json", "tools/newart/banners.py", "tools/newart/emblem.py")
 TALLY = "tools/questform/provingground/tally.json"
-TALLY_SOURCES = ("newworld/story/quests/main/", "tools/questform/provingground/planned.json", "tools/questform/provingground/tally.py")
+TALLY_SOURCES = (TALLY, "newworld/story/quests/main/", "tools/questform/provingground/planned.json", "tools/questform/provingground/tally.py")
 
 
 def directions_records(paths: list[str]) -> list[str]:
@@ -433,7 +450,9 @@ def tables_sources_changed(paths: list[str]) -> bool:
     return any(fnmatch.fnmatch(p, pat.replace("**/", "*")) or fnmatch.fnmatch(p, pat) for p in paths for pat in pats)
 
 
-DIGEST_SOURCES = ("newworld/story/data/db/", "newworld/story/data/schema.sql", "tools/newworld/story_digest.py")
+DIGEST_SOURCES = ("newworld/story/data/db/", "newworld/story/data/schema.sql", "tools/newworld/story_digest.py",
+                  "story/design/world/index.md", "story/design/world/province.md", "story/design/world/people.md",
+                  "story/design/world/regions/")
 
 
 def digest_sources_changed(paths: list[str]) -> bool:
@@ -651,6 +670,14 @@ def after_rebase(base: str) -> int:
     (the whole lane check only when the lane's own change moved). Prints what re-ran and why."""
     t0 = time.time()
     files, why = carry(base)
+    try:
+        remade = remade_both(json.loads(stamp_path().read_text()), base)
+    except (OSError, ValueError):
+        remade = []
+    if remade and not makers(remade, True):
+        return 1
+    if remade:
+        print(f"re-ran the makers of {len(remade)} made file(s) both changed")
     if files == []:
         st = json.loads(stamp_path().read_text())
         restamp(st, base)
@@ -814,6 +841,7 @@ def blackout_holds(base: str) -> int:
     st = json.loads(stamp_path().read_text())
     moved = set(_git("diff", "--name-only", f"{st['main']}..{base}").split("\n"))
     both = [p for p in st["inputs"] if p in moved] if st.get("makers") else changed(base) + gone(base)
+    both = sorted({*both, *remade_both(st, base)})
     if both and not makers(both, True):
         return 1
     restamp(st, base)

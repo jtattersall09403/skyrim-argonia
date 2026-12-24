@@ -1,4 +1,11 @@
 tools/newworld/atlas.json merge=atlas-record
+# made whole from other committed files (revision, counts, tallies): no lane's version is worth merging. Either side
+# stands through the rebase and the maker writes it again from the merged sources (tooling/land_gate.py makers)
+story/design/world/index.md merge=remade
+story/design/world/province.md merge=remade
+story/design/world/people.md merge=remade
+story/design/world/regions/*.md merge=remade
+tools/questform/provingground/tally.json merge=remade
 newworld/places/walks.jsonl merge=jsonl-id
 newworld/places/rulings.jsonl merge=jsonl-id
 docs/projection-history.jsonl merge=jsonl-id

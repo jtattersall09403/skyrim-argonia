@@ -14,6 +14,8 @@ want=(
   "merge.jsonl-id.driver|python3 tooling/jsonl_id_merge.py %O %A %B %P"
   "merge.json-keys.name|form ids by key"
   "merge.json-keys.driver|python3 tooling/jsonl_id_merge.py %O %A %B %P"
+  "merge.remade.name|made files, remade after the rebase"
+  "merge.remade.driver|true"
   "merge.atlas-record.name|the Atlas record by place"
   "merge.atlas-record.driver|python3 tooling/atlas_merge.py %O %A %B"
 )
