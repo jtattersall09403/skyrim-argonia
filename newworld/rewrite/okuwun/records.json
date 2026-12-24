@@ -235,7 +235,7 @@
     },
     {
      "aspect": "people",
-     "text": "A householder, his wife and grown son, two hands, and Jeen-Wei, who herds for them to work off a debt in days of labour. They live at the warm end and open the door to no visitor after dusk.",
+     "text": "A householder and his wife, their grown son, two hands and Jeen-Wei. He herds for them to work off a debt in days of labour. They live at the warm end and open the door to no visitor after dusk.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -326,7 +326,7 @@
     "family": "turf and smoke",
     "shape": "long hump",
     "crown": "smoke along the ridge",
-    "outline": "g0,46,8;q-14,3,5,7;q0,3,5,7.4;q14,3,5,7;m-30,14,3",
+    "outline": "m4,50,7;b-14,3,5.4,5;b-4,3,5.4,6;b6,3,5.4,6;b16,3,5.4,5.4;G-24,9,8.6;m40,13,3.4",
     "materials": "Turf over bent poles, clay grates and a clay flue.",
     "kits": [
      {
@@ -502,7 +502,7 @@
     "family": "sculpted earth",
     "shape": "curved screen",
     "crown": "the row of clay fins",
-    "outline": "b-20,14,9;b-8,14,14;b5,13,18;b16,10,15.5;q-8,3.4,4.4,14;q2,3.4,5,18;q9,3.4,5,18;q17,3.4,4.4,15.5",
+    "outline": "b-20,8,8;b2,36,16;q-13,4.6,9,16;q-5,4.6,10,16;q3,4.6,10,16;q11,4.6,9,16;q18,4,7,16",
     "materials": "Lake clay over a timber frame, plastered each year.",
     "kits": [
      {
@@ -1608,7 +1608,7 @@
     "family": "stacked rafts",
     "shape": "cone",
     "crown": "the ragged open tip",
-    "outline": "b0,38,1.4;c0,30,23,1.4;-c0,5,5,21;q-13,4,9,1.4,2;q13,4,8,1.4,-2",
+    "outline": "b0,44,1.6;c0,24,21,1.6;-b0,3.4,4,19;L-12,2.2,13,1.6,3;L12,2.2,11,1.6,-3;L-6,2,20,1.6,2;L6,2,21,1.6,-2",
     "materials": "Painted raft-wood, poles, cord.",
     "kits": [
      {
@@ -1859,7 +1859,7 @@
     },
     {
      "aspect": "history",
-     "text": "Ayleids, elves exiled from Cyrodiil, built the tower, and the river buried it. For two hundred years the diggers took it for solid clay.",
+     "text": "Ayleids built the tower when they were exiled from Cyrodiil. The river buried it. For two hundred years the diggers took it for solid clay.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2215,7 +2215,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Five spear-bearers are posted on the road between Renhu and Seafalls, and they drum when they need help. The mound they stand on is the drum. It is hollow, with wamasu hides sewn together and stretched across the top. The sound goes out through four mouths in its sides.",
+   "summary": "Five spear-bearers are posted on the road between Renhu and Seafalls, and they drum when they need help. Their mound is a hollow drum, with wamasu hides sewn together and stretched across the top. The sound goes out through four mouths in its sides.",
    "name_from": {
     "from": "built",
     "by": "Renhu and Khiar, when they built the mound",
@@ -2455,7 +2455,7 @@
     },
     {
      "aspect": "present",
-     "text": "The dreugh stopped eating nine days ago. Then they tore open a net-boat. A dead shark, wedged behind the feeding stone, is fouling the water. The elders want a basket taken the whole way in.",
+     "text": "The dreugh stopped eating nine days ago. Then they tore open a net-boat. A dead shark is wedged behind the feeding stone and fouls the water. The elders want a basket taken the whole way in.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2661,7 +2661,7 @@
      "rests": "their tongue is bound up with body language, so signs come easily; the player is told them in talk and text"
     },
     {
-     "rests": "what the water brings to be used: ships and giant clams, off a reef"
+     "rests": "what there is to be used: ships and giant clams, off a reef"
     }
    ],
    "gives": [
@@ -2910,7 +2910,7 @@
     "family": "round tower",
     "shape": "stump",
     "crown": "the hunched hide hood",
-    "outline": "b0,21,4;q0,18,14,4;Q1,16,10,16",
+    "outline": "b0,24,3;b0,13,13,3;Q1,24,12,15",
     "materials": "Grey Company stone, ship's spars, wamasu hide.",
     "kits": [
      {
