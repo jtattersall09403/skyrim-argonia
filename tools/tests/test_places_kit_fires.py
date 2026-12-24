@@ -92,3 +92,10 @@ def test_a_flame_taller_than_its_oven_is_refused(monkeypatch, kind, width, bad):
     live = [{"id": "p.o", "base": "oven", "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0]}, *kit_fires.rows([fire], "p", "Inn")]
     got = fires.faults(live, bases, None, room="Inn")
     assert (len(got) == 1 and "comes out through" in got[0]) if bad else not got
+
+
+def test_a_pit_too_small_for_logs_takes_the_cook_fires_flame():
+    from tools.places import kit_fires as F
+    pit = {"id": "p", "kind": "hearth", "at": [0, 0, 0], "width": 0.74, "light": True, "fixture": "x"}
+    small, wide = (F.rows([{**pit, "width": w}], "town", "R") for w in (0.74, 1.2))
+    assert small[0]["base"] == F.KINDS["cook"]["flame"] and wide[0]["base"] == F.KINDS["hearth"]["flame"]

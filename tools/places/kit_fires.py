@@ -11,7 +11,7 @@ KINDS, measured in Skyrim.esm on 2026-12-23 (693,333 placed things): the flame l
 Skyrim lays it at in nineteen of twenty; the lights bound to that fire most often, plain, casting shadows and out of
 doors; `up`, the light's height over the flame;
 `high`, the flame's height at scale 1, which the draft check needs clear above it. The flame's record carries its own sound and no hazard, so neither is
-placed. A lantern and a shut oven have no flame, a torch is Skyrim's whole one. A kind or a size this table lacks stops the
+placed. A pit too small for the hearth's logs takes the cook fire's flame. A lantern and a shut oven have no flame, a torch is Skyrim's whole one. A kind or a size this table lacks stops the
 intake."""
 from __future__ import annotations
 
@@ -64,6 +64,8 @@ def rows(fires: list[dict], place: str, space: str) -> list[dict]:
         if f["kind"] == "cook" and "oven" in str(f.get("fixture") or "").lower():    # under a dome the flame would stand through it
             k = {**k, "flame": KINDS["coals"]["flame"]}
         size = 1.0
+        if f["kind"] == "hearth" and 0 < float(f.get("width") or 0) * UNITS / k["bed"] < k["scale"][0] - .01:   # too small a pit for logs
+            k = KINDS["cook"]
         if "bed" in k:
             size = float(f.get("width") or 0) * UNITS / k["bed"]
             lo, hi = k["scale"]
