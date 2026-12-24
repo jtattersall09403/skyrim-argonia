@@ -52,7 +52,7 @@ It promises the player: Boat stop: canoe-men at the landing of the island core; 
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. The city is guarded and watchful inside. Gar and crocodilians live along the lake margins. The feuds on the boardwalks are real. In the marsh around the city lie rebel earthworks and Lilmothiit dens. Outlaws bred at the Rose are on the roads. <!-- place_note:blackrose/dangers --> <!-- place_law:blackrose; place_danger:blackrose -->
 
-It is a boat hub, kept by raft-masters (a poled raft or a paddled canoe), with passage to Kharaxos (1.2 km, 20 gold, 1 hour), Korydon (680 m, 15 gold, 1 hour), Lujei Ferry (630 m, 15 gold, 1 hour), Mir-Xal (1.9 km, 25 gold, 2 hours), Soulrest (4.7 km, 45 gold, 3 hours) and Truowa (1.4 km, 20 gold, 2 hours). Roads run from it to Lujei (cart road, 650 m south-west), Ka-Asei (track, 880 m south-east), Kit Mounds (track, 1.0 km south-west), Amalaja (track, 1.1 km south-east) and Khariton (track, 1.4 km south-east). <!-- travel_stop:blackrose/boat; travel_route:blackrose/kharaxos/boat; travel_route:blackrose/korydon/boat; travel_route:blackrose/lujei-ferry/boat; travel_route:blackrose/mir-xal/boat; travel_route:blackrose/soulrest/boat; travel_route:blackrose/truowa/boat; road_node:place=blackrose -->
+It is a boat hub, kept by raft-masters (a poled raft or a paddled canoe), with passage to Kharaxos (1.2 km, 20 gold, 1 hour), Korydon (680 m, 15 gold, 1 hour), Lujei Ferry (630 m, 15 gold, 1 hour), Mir-Xal (1.9 km, 25 gold, 2 hours), Soulrest (4.7 km, 45 gold, 3 hours) and Truowa (1.4 km, 20 gold, 2 hours). Roads run from it to Lujei (cart road, 650 m south-west), Ka-Asei (track, 880 m south-east), The Kite Hollow (track, 1.0 km south-west), Amalaja (track, 1.1 km south-east) and Khariton (track, 1.4 km south-east). <!-- travel_stop:blackrose/boat; travel_route:blackrose/kharaxos/boat; travel_route:blackrose/korydon/boat; travel_route:blackrose/lujei-ferry/boat; travel_route:blackrose/mir-xal/boat; travel_route:blackrose/soulrest/boat; travel_route:blackrose/truowa/boat; road_node:place=blackrose -->
 
 
 ### Blackrose Prison (also called Blackguards' Hold and The Rose)
@@ -137,7 +137,7 @@ It promises the player: Innkeeper or food seller: fish-and-rice seller on the du
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Sea-drakes offshore, unlit coast at night, raiders from the delta channels. <!-- place_note:amalaja/dangers --> <!-- place_law:amalaja; place_danger:amalaja -->
 
-The nearest stop is the boat stop at Delta Ferry, 840 m away across the marsh on foot. Roads run from it to Khariton (track, 560 m north-east), Blackrose (track, 1.1 km north-west), Ka-Asei (track, 1.4 km west), Lujei (track, 1.5 km west) and Kit Mounds (track, 1.5 km west). <!-- travel_approach:amalaja; road_node:place=amalaja -->
+The nearest stop is the boat stop at Delta Ferry, 840 m away across the marsh on foot. Roads run from it to Khariton (track, 560 m north-east), Blackrose (track, 1.1 km north-west), Ka-Asei (track, 1.4 km west), Lujei (track, 1.5 km west) and The Kite Hollow (track, 1.5 km west). <!-- travel_approach:amalaja; road_node:place=amalaja -->
 
 
 ### Ka-Asei
@@ -154,7 +154,7 @@ It promises the player: General goods trader: the boatwright's family sells rope
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Gar in the channel, bandit boats at night and drowning under the stilts. <!-- place_note:ka-asei/dangers --> <!-- place_law:ka-asei; place_danger:ka-asei -->
 
-The nearest stop is the boat stop at Blackrose, 580 m away across the marsh on foot. Roads run from it to Kit Mounds (track, 750 m west), Blackrose (track, 880 m north-west), Lujei (track, 1.3 km west), Amalaja (track, 1.4 km east) and Khariton (track, 1.7 km east). <!-- travel_approach:ka-asei; road_node:place=ka-asei -->
+The nearest stop is the boat stop at Blackrose, 580 m away across the marsh on foot. Roads run from it to The Kite Hollow (track, 750 m west), Blackrose (track, 880 m north-west), Lujei (track, 1.3 km west), Amalaja (track, 1.4 km east) and Khariton (track, 1.7 km east). <!-- travel_approach:ka-asei; road_node:place=ka-asei -->
 
 
 ### Lujei
@@ -171,7 +171,7 @@ It promises the player: Innkeeper or food seller: ferry families' cookhouse sell
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. Gar and crocodilians in the channel; bandits on the track; the washes beyond are wild. <!-- place_note:lujei/dangers --> <!-- place_law:lujei; place_danger:lujei -->
 
-The nearest stop is the boat stop at Lujei Ferry, 170 m away across the marsh on foot. Roads run from it to Blackrose (cart road, 650 m north-east), Ka-Asei (track, 1.3 km east), Kit Mounds (track, 1.4 km south), Amalaja (track, 1.5 km east) and Khariton (track, 1.8 km east). <!-- travel_approach:lujei; road_node:place=lujei -->
+The nearest stop is the boat stop at Lujei Ferry, 170 m away across the marsh on foot. Roads run from it to Blackrose (cart road, 650 m north-east), Ka-Asei (track, 1.3 km east), The Kite Hollow (track, 1.4 km south), Amalaja (track, 1.5 km east) and Khariton (track, 1.8 km east). <!-- travel_approach:lujei; road_node:place=lujei -->
 
 
 ### Natai
@@ -307,24 +307,7 @@ It promises the player: Dangerous wildlife: crocodiles and gar in the drowned la
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Marsh predators and a Blackguard watch post that has been seen at night. <!-- place_note:khariton/dangers --> <!-- place_law:khariton; place_danger:khariton -->
 
-The nearest stop is the boat stop at Delta Ferry, 520 m away across the marsh on foot. Roads run from it to Amalaja (track, 560 m south-west), Blackrose (track, 1.4 km north-west), Ka-Asei (track, 1.7 km west), Lujei (track, 1.8 km west) and Kit Mounds (track, 1.8 km west). <!-- travel_approach:khariton; road_node:place=khariton -->
-
-
-### Kit Mounds
-
-A Lilmothiit ruin, about 80 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Ruined and empty; wildlife and the occasional scholar; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-1-m107 -->
-
-Kit Mounds is a Lilmothiit ruin, a cluster of turf domes standing near the south of the washes. <!-- place_note:lilmothiit-ruin-1-m107/overview --> The domes are overgrown with sedge and standing water fills the lower burrows. Scholars from Blackrose have dug here twice and left pegs in the turf. <!-- place_note:lilmothiit-ruin-1-m107/present --> There are no Lilmothiit left to live here. The nearest living people are Lujei hunters and Natai fishermen, who avoid the mounds and a Blackrose scholar who camps here when the rain eases. <!-- place_note:lilmothiit-ruin-1-m107/people --> Kit Mounds was one of the fox-folk dens near the inland edge of the washes. Its families went inland toward Blackrose over generations in the Lilmothiit's long withdrawal, and the Knahaten Flu of 2E 560 finished the last of them. <!-- place_note:lilmothiit-ruin-1-m107/history -->
-
-Kit Mounds is three small domes in a row like a mother and two young, with a line of tall thin poles walking away from them over the marsh. The doorways are no taller than a seated Argonian. The domes are leaf-lined and flooded to the knee, and each has one room for sleeping and one for toys. The poles point to Mudmoth, where another line of them once ran on; in the third dome the eldest shade guards a mask. <!-- place_note:lilmothiit-ruin-1-m107/look --> About one family lived in the den and made a living from dye roots, fox-fur work and bead-dyeing. Antiquaries and burrow-robbers from Natai now come to it. <!-- place_note:lilmothiit-ruin-1-m107/economy --> Fox-kite tokens hang along the row of three domes, spirit tokens for the fox-folk dead. Some are fresh, left by people who do not say who they are. <!-- place_note:lilmothiit-ruin-1-m107/faith -->
-
-Built custom from the kit Lilmothiit den, to an outline of its own. <!-- place_note:lilmothiit-ruin-1-m107/source -->
-
-It promises the player: Dangerous wildlife: giant snakes in the burrow roofs (x3); Hostile occupants: plague-dead shades at the third dome (x4); Boss fight: the eldest shade in the third dome; Boss chest: the third dome's grave goods, with a child's fox mask that lets its wearer see in the dark, and clay toys; Rare harvestable: dye roots in the burrow walls (x3). <!-- place_give:lilmothiit-ruin-1-m107/0; place_give:lilmothiit-ruin-1-m107/1; place_give:lilmothiit-ruin-1-m107/2; place_give:lilmothiit-ruin-1-m107/3; place_give:lilmothiit-ruin-1-m107/4 -->
-
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Flooded burrows under the turf, snakes in the burrow roofs and the shades of the plague dead at the third dome. A stranger is likelier to be lost than attacked. <!-- place_note:lilmothiit-ruin-1-m107/dangers --> <!-- place_law:lilmothiit-ruin-1-m107; place_danger:lilmothiit-ruin-1-m107 -->
-
-The nearest stop is the boat stop at Lujei Ferry, 460 m away across the marsh on foot. Roads run from it to Ka-Asei (track, 750 m east), Blackrose (track, 1.0 km north-east), Lujei (track, 1.4 km north), Amalaja (track, 1.5 km east) and Khariton (track, 1.8 km east). <!-- travel_approach:lilmothiit-ruin-1-m107; road_node:place=lilmothiit-ruin-1-m107 -->
+The nearest stop is the boat stop at Delta Ferry, 520 m away across the marsh on foot. Roads run from it to Amalaja (track, 560 m south-west), Blackrose (track, 1.4 km north-west), Ka-Asei (track, 1.7 km west), Lujei (track, 1.8 km west) and The Kite Hollow (track, 1.8 km west). <!-- travel_approach:khariton; road_node:place=khariton -->
 
 
 ### Mudmoth
@@ -359,6 +342,23 @@ It promises the player: Dangerous wildlife: snakes in the fallen roof (x3); Host
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. All the lower tunnels but one lie wholly under water, snakes nest in the fallen roof and plague-dead wait in the lower burrow. A swimmer who goes too far into the tunnels drowns. <!-- place_note:lilmothiit-ruin-m6-m104/dangers --> <!-- place_law:lilmothiit-ruin-m6-m104; place_danger:lilmothiit-ruin-m6-m104 -->
 
 The nearest stop is the boat stop at Mir-Xal, 360 m away across the marsh on foot. No road reaches it. <!-- travel_approach:lilmothiit-ruin-m6-m104; road_node:place=lilmothiit-ruin-m6-m104 -->
+
+
+### The Kite Hollow
+
+A Lilmothiit ruin, about 80 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is abandoned, held by the plague-dead of the fox-folk; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-1-m107 -->
+
+Three hundred orange kites hang in the air of an underground hall, one for each child who was hidden there. Tiny, a grass mound with poles on it. <!-- place_note:lilmothiit-ruin-1-m107/overview --> Something in the hall is cutting the lines one by one from above. The kites that have come down are laid in a row in order of size. Unknown hands still leave a new kite at the door each spring. The line is always the right length. <!-- place_note:lilmothiit-ruin-1-m107/present --> None. A Blackrose scholar camps on the lee side in dry weather and will not go in twice. <!-- place_note:lilmothiit-ruin-1-m107/people --> It was dug against the Barsaebic elves in the First Era, used in every war afterwards, and filled for the last time in the year of the Knahaten Flu. <!-- place_note:lilmothiit-ruin-1-m107/history -->
+
+A smooth round hill bristling with long thin poles that lean every way, with one orange scrap at the top of the tallest. Above, the hill and its poles. Below, a short round passage, painted with foxes at the height of a child's eyes, opens in the wall of the great hall, halfway up. A ramp winds down round the wall past eighty sleeping-holes in three rows. The kites hang at every height across the middle, so close that their tails brush the face of whoever walks down. Three hundred orange kites hang in the air of an underground hall, one for each child who was hidden there. <!-- place_note:lilmothiit-ruin-1-m107/look --> The fox-folk lived on eels, orange dye-root and what their kits could catch. Antiquaries of Blackrose will buy a kite-pole. <!-- place_note:lilmothiit-ruin-1-m107/economy --> The fox-folk's own rites are lost. Each sleeping-hole has a pawprint in the clay at its back, pressed small and then again larger, once a year. <!-- place_note:lilmothiit-ruin-1-m107/faith -->
+
+Built custom from the kit Lilmothiit den, to an outline of its own. <!-- place_note:lilmothiit-ruin-1-m107/source -->
+
+It promises the player: Unique item: the Hider's Mask, in the sickroom, on the smallest bed; Hostile occupants: masked shades of the plague-dead in the sickroom and the school; Boss fight: the kite-master, a tall shade who climbs the lines; Boss chest: the kite-master's chest, under the ramp; Dangerous wildlife: giant snakes in the flooded holes; Rare harvestable: orange dye-root in the kitchen wall. <!-- place_give:lilmothiit-ruin-1-m107/0; place_give:lilmothiit-ruin-1-m107/1; place_give:lilmothiit-ruin-1-m107/2; place_give:lilmothiit-ruin-1-m107/3; place_give:lilmothiit-ruin-1-m107/4; place_give:lilmothiit-ruin-1-m107/5 -->
+
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Masked shades walk the sickroom and the school, and snakes lie in the flooded holes. <!-- place_note:lilmothiit-ruin-1-m107/dangers --> <!-- place_law:lilmothiit-ruin-1-m107; place_danger:lilmothiit-ruin-1-m107 -->
+
+The nearest stop is the boat stop at Lujei Ferry, 460 m away across the marsh on foot. Roads run from it to Ka-Asei (track, 750 m east), Blackrose (track, 1.0 km north-east), Lujei (track, 1.4 km north), Amalaja (track, 1.5 km east) and Khariton (track, 1.8 km east). <!-- travel_approach:lilmothiit-ruin-1-m107; road_node:place=lilmothiit-ruin-1-m107 -->
 
 
 ### Fantail
@@ -452,7 +452,7 @@ Crocodilians, gar, deep channels, bandits and the Rose; the deep washes are dang
 
 Away from roads and towns its baseline is dangerous (band 3 of 5, foes about level 20). Its ground, cell by cell: 3% safe, 8% settled, 52% wild, 35% dangerous and 2% deadly. <!-- region:tulmek-washes; cell:region=tulmek-washes -->
 
-Places that fight a visitor: Blackrose Prison (hostile, deadly: occupied: The Blackguards' heirs under a Naga raj-kaal; the risen inmates in the lower levels); Tarak Shan (abandoned, deadly: abandoned; what moved in: feather-serpents (winged serpents) in the halls; undead of the 2E assault, Legion and tribal; the feather-serpent in its den in the great hall); Brushmound (abandoned, deadly: ruined; what moved in: venomous snakes in the burrow roofs; plague-dead in the hollow under the bramble; a plague-dead chieftain in the central burrow); Bucalos (hostile, deadly: abandoned, held by rival scavengers raiding the footings); Khariton (hostile, deadly: abandoned, held by a Blackguard watch post of three outlaws); Kit Mounds (abandoned, dangerous: ruined; what moved in: giant snakes in the burrow roofs; plague-dead shades at the third dome; the eldest shade in the third dome); Mudmoth (hostile, dangerous: ruined, held by outlaws sleeping in the cellars); Tailhollow (abandoned, deadly: ruined; what moved in: snakes in the fallen roof; plague-dead in the lower burrow; a plague-dead elder in the drowned lower burrow, reached by swimming); Oru-Neel (abandoned, deadly: abandoned; what moved in: giant snakes nesting under the fallen hall roof; a wamasu in the salt paddy); Sheh-Ara (abandoned, deadly: abandoned; what moved in: crocodiles in the flooded yard; a large crocodile under the minder's platform); The Sugar Cat (abandoned, dangerous: sunken; what moved in: slaughterfish and a sea-drake over the wreck; a sea-drake that lairs in the whole lower hull); Zul-Etha (abandoned, dangerous: abandoned; what moved in: crocodiles among the roof peaks; an old bull crocodile on the highest roof). <!-- place_danger:blackrose-prison; place_danger:tarak-shan; place_danger:lilmothiit-ruin-10-m103; place_danger:bucalos; place_danger:khariton; place_danger:lilmothiit-ruin-1-m107; place_danger:imperial-ruin-2-m109; place_danger:lilmothiit-ruin-m6-m104; place_danger:abandoned-village-9-m97; place_danger:abandoned-village-2-m104; place_danger:shipwreck-0-m111; place_danger:abandoned-village-m4-m109 -->
+Places that fight a visitor: Blackrose Prison (hostile, deadly: occupied: The Blackguards' heirs under a Naga raj-kaal; the risen inmates in the lower levels); Tarak Shan (abandoned, deadly: abandoned; what moved in: feather-serpents (winged serpents) in the halls; undead of the 2E assault, Legion and tribal; the feather-serpent in its den in the great hall); Brushmound (abandoned, deadly: ruined; what moved in: venomous snakes in the burrow roofs; plague-dead in the hollow under the bramble; a plague-dead chieftain in the central burrow); Bucalos (hostile, deadly: abandoned, held by rival scavengers raiding the footings); Khariton (hostile, deadly: abandoned, held by a Blackguard watch post of three outlaws); Mudmoth (hostile, dangerous: ruined, held by outlaws sleeping in the cellars); Tailhollow (abandoned, deadly: ruined; what moved in: snakes in the fallen roof; plague-dead in the lower burrow; a plague-dead elder in the drowned lower burrow, reached by swimming); The Kite Hollow (abandoned, dangerous: abandoned; what moved in: masked shades of the plague-dead in the sickroom and the school; the kite-master, a tall shade who climbs the lines; giant snakes in the flooded holes); Oru-Neel (abandoned, deadly: abandoned; what moved in: giant snakes nesting under the fallen hall roof; a wamasu in the salt paddy); Sheh-Ara (abandoned, deadly: abandoned; what moved in: crocodiles in the flooded yard; a large crocodile under the minder's platform); The Sugar Cat (abandoned, dangerous: sunken; what moved in: slaughterfish and a sea-drake over the wreck; a sea-drake that lairs in the whole lower hull); Zul-Etha (abandoned, dangerous: abandoned; what moved in: crocodiles among the roof peaks; an old bull crocodile on the highest roof). <!-- place_danger:blackrose-prison; place_danger:tarak-shan; place_danger:lilmothiit-ruin-10-m103; place_danger:bucalos; place_danger:khariton; place_danger:imperial-ruin-2-m109; place_danger:lilmothiit-ruin-m6-m104; place_danger:lilmothiit-ruin-1-m107; place_danger:abandoned-village-9-m97; place_danger:abandoned-village-2-m104; place_danger:shipwreck-0-m111; place_danger:abandoned-village-m4-m109 -->
 
 ## Hooks the data already holds
 
@@ -543,10 +543,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Chimes that ring with no wind; a chime-maker's stash among the footings. <!-- place_note:khariton/hooks -->
 - It has not been visited since the town emptied. <!-- place_note:khariton/faith -->
 
-**Kit Mounds.**
-
-- A Blackrose antiquary wants the carved fox-kite pole from the south dome brought to her whole, and a Natai herb-woman says a fox-folk mask lies in the third dome with the last of its dead. <!-- place_note:lilmothiit-ruin-1-m107/hooks -->
-
 **Mudmoth.**
 
 - The station's paymaster sank his iron strongbox in the flooded cellar when the Legion left, and it has never been raised. <!-- place_note:imperial-ruin-2-m109/hooks -->
@@ -557,6 +553,13 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A Mir-Xal reed-cutter has found a sealed clay jar in the hollow but will not open it. <!-- place_note:lilmothiit-ruin-m6-m104/hooks -->
 - The Mir-Xal hunter does not want his blind disturbed. <!-- place_note:lilmothiit-ruin-m6-m104/hooks -->
 - Its families moved inland toward Blackrose over generations, as the Lilmothiit withdrew from the coasts and the Knahaten Flu in the 2E 560s killed those still here. <!-- place_note:lilmothiit-ruin-m6-m104/history -->
+
+**The Kite Hollow.**
+
+- A Natai herb-woman says that her grandmother heard children in the hill. <!-- place_note:lilmothiit-ruin-1-m107/hooks -->
+- One of the eighty sleeping-holes has been slept in this week. <!-- place_note:lilmothiit-ruin-1-m107/hooks -->
+- A Blackrose scholar camps on the lee side in dry weather and will not go in twice. <!-- place_note:lilmothiit-ruin-1-m107/people -->
+- The fox-folk's own rites are lost. <!-- place_note:lilmothiit-ruin-1-m107/faith -->
 
 **Fantail.**
 

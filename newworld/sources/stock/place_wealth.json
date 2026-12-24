@@ -176,11 +176,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 29,
-   "band": "P1",
+   "wealth_score": 34,
+   "band": "P2",
    "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "score 29 = outpost 6 + importance 2 10 + population 7 9 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D3 T3)",
+   "ceiling_tier": "T2",
+   "why": "score 34 = outpost 6 + importance 3 15 + population 7 9 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
    "owner": null
   },
   {
@@ -419,15 +419,15 @@
   },
   {
    "id": "farm-14-m112",
-   "name": "Gourdhouse",
+   "name": "The Singing Farm",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
-   "wealth_score": 23,
+   "wealth_score": 25,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T1",
-   "why": "score 23 = farm 6 + importance 1 5 + population 3 6 + trade 6 (2 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D2 T2)",
+   "why": "score 25 = farm 6 + importance 1 5 + population 5 8 + trade 6 (2 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D2 T2)",
    "owner": null
   },
   {
@@ -797,14 +797,14 @@
   {
    "id": "icalca",
    "name": "Icalca",
-   "disposition_id": "wary",
+   "disposition_id": "friendly",
    "reward_band_id": "D4",
    "danger_tier": "T4",
-   "wealth_score": 31,
+   "wealth_score": 34,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T2",
-   "why": "score 31 = outpost 6 + importance 2 10 + population 7 9 + trade 6 (1 roads, 2 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (wary: its people's own goods, its wealth's T2; reward band D4 T4)",
+   "why": "score 34 = outpost 6 + importance 2 10 + population 7 9 + trade 6 (1 roads, 2 traders) + economy +3 (+trade) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D4 T4)",
    "owner": null
   },
   {
@@ -1277,7 +1277,7 @@
   },
   {
    "id": "lilmothiit-ruin-1-m107",
-   "name": "Kit Mounds",
+   "name": "The Kite Hollow",
    "disposition_id": "abandoned",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -1285,7 +1285,7 @@
    "band": null,
    "open_tier": "T2",
    "ceiling_tier": "T3",
-   "why": "ruined: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
+   "why": "abandoned: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
    "owner": null
   },
   {
@@ -1749,11 +1749,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 42,
+   "wealth_score": 37,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T2",
-   "why": "score 42 = village 10 + importance 2 10 + population 8 10 + trade 6 (1 roads, 2 traders) + economy +6 (+trade +toll) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
+   "why": "score 37 = village 10 + importance 2 10 + population 11 11 + trade 6 (1 roads, 2 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
    "owner": null
   },
   {
@@ -2187,15 +2187,15 @@
   },
   {
    "id": "outpost-m19-m103",
-   "name": "The Purse Beam",
+   "name": "Deshaa",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 23,
+   "wealth_score": 28,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T1",
-   "why": "score 23 = outpost 6 + importance 1 5 + population 4 7 + trade 2 (1 roads, 0 traders) + economy +3 (+toll) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D3 T3)",
+   "why": "score 28 = outpost 6 + importance 2 10 + population 5 8 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D3 T3)",
    "owner": null
   },
   {
@@ -2798,7 +2798,7 @@
   },
   {
    "id": "sunken-ruin-28-m103",
-   "name": "The Coral Temple",
+   "name": "The Drowned Tree",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",

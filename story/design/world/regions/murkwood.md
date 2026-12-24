@@ -90,6 +90,23 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Helstrom, 620 m away over water. Roads run from it to Helstrom (track, 780 m north-west) and Gaxu-Reet (track, 1.0 km south-east). <!-- travel_approach:outpost-m2-m79; road_node:place=outpost-m2-m79 -->
 
 
+### Hutan-Ketu
+
+A cave, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is abandoned, held by a storm-wamasu and her young; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m7-m77 -->
+
+A flooded cave lit by the flicker of wamasu eggs, where the one that goes dark is about to hatch. Small, a burnt stockade on a river bank under a split black totem. <!-- place_note:outpost-m7-m77/overview --> The totem has been split, and she no longer knows that she was a guest. Of forty eggs in the outer cave nine are dark. The six who lived here were struck once each as children, on purpose, by a hatchling. The branching scar was their mark. <!-- place_note:outpost-m7-m77/present --> None. Six Hutan-Tzel lie where they fell, and none of them was killed by lightning. <!-- place_note:outpost-m7-m77/people --> The tribe has fed this nest for nine generations. Their naheesh in the west has had no word since the thaw. <!-- place_note:outpost-m7-m77/history -->
+
+A great fang of black bone split from top to foot, the halves leaning apart, over a ring of charred stakes. The stockade is a horseshoe on the bank with six huts, their doorposts of wamasu bone. The totem stands at the back where the bank has fallen in. The hole behind it goes down over roots to a ledge, and the ledge looks out over the water of the nest. A flooded cave lit by the flicker of wamasu eggs, where the one that goes dark is about to hatch. <!-- place_note:outpost-m7-m77/look --> The Hutan-Tzel brought fish and hides to the nest and took shed scale and spent shell away. <!-- place_note:outpost-m7-m77/economy --> Their message-stick lies in the canoe with half a sentence on it. <!-- place_note:outpost-m7-m77/faith -->
+
+Built custom from the kits Argonian stilt and reed with its Storm Mast set and Wild Deep with its wamasu nest set, to an outline of its own. <!-- place_note:outpost-m7-m77/source -->
+
+It promises the player: Dangerous wildlife: hatchlings from the dark eggs, and half-grown young in the second cavern; Boss fight: the storm-wamasu, who is fought from the high shelf; Boss chest: the tribe's offerings on the shelf; Unique item: the Thunder-Totem; Rare harvestable: a wamasu egg that is still alight, which an alchemist will ask about; Lesser treasure: the canoe shed's paint-box and bone fetishes. <!-- place_give:outpost-m7-m77/0; place_give:outpost-m7-m77/1; place_give:outpost-m7-m77/2; place_give:outpost-m7-m77/3; place_give:outpost-m7-m77/4; place_give:outpost-m7-m77/5 -->
+
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses deadly ground; its loot is of the lethal band. Young wamasu in the water, the mother beyond them, and any egg that goes dark. <!-- place_note:outpost-m7-m77/dangers --> <!-- place_law:outpost-m7-m77; place_danger:outpost-m7-m77 -->
+
+The nearest stop is the boat stop at Helstrom, 440 m away across the marsh on foot. Roads run from it to Helstrom (track, 1.3 km north-east), Urvyn Farm (track, 2.7 km north) and Nenria (track, 2.8 km north). <!-- travel_approach:outpost-m7-m77; road_node:place=outpost-m7-m77 -->
+
+
 ### Gaxu-Reet
 
 An outpost, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by Veeskhleel, the Ghost People, who steal eggs to raise as their own; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-1-m81 -->
@@ -209,23 +226,6 @@ Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever
 The nearest stop is the boat stop at Julo, 690 m away across the marsh on foot. Roads run from it to Icalca (track, 1.3 km east) and Aroxhu (track, 1.8 km east). <!-- travel_approach:outpost-6-m77; road_node:place=outpost-6-m77 -->
 
 
-### Hutan-Ketu
-
-A cave, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is abandoned, held by a storm-wamasu and its young; the Hutan-Tzel post is dead; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m7-m77 -->
-
-Hutan-Ketu is a dead outpost of the Hutan-Tzel on the river west of Helstrom. Under its bank is a flooded cave, the pen where the Hutan-Tzel kept a storm-wamasu, the great lightning-charged beast of the swamp. <!-- place_note:outpost-m7-m77/overview --> The post is empty of the living. The storm-wamasu stays in its pen and has bred; its young lie in the shallows of the bank. Boats on the river pass the landing without stopping. <!-- place_note:outpost-m7-m77/present --> The post is dead. Six Hutan-Tzel died at the post. Their naheesh, in the west, wants to know who split the totem. <!-- place_note:outpost-m7-m77/people --> The Hutan-Tzel carried word between Helstrom and the Gideon country, and they penned the storm-wamasu under their post because their naheesh believed a captive beast turned the wood's other beasts away. A rune-totem at the pen's mouth was said to bind it. This spring the totem was found split, and the post was found dead. <!-- place_note:outpost-m7-m77/history -->
-
-Hutan-Ketu is a burnt palisade with one tall totem split in two down its whole length, its halves leaning apart, and blue light flickering low between them. The reed-and-stake wall is burnt in long black streaks and the canoe shed has half collapsed. The totem stands at the bank's foot over a cave mouth. Inside, the pen is a long flooded cave with dry ledges along one side and the water running deep in the middle. <!-- place_note:outpost-m7-m77/look --> It was a go-between post that took a toll on river boats and guided travellers between Helstrom and the west. <!-- place_note:outpost-m7-m77/economy --> The Hutan-Tzel believed the rune-totem bound the beast by a rule only their tribe could read. The split totem still stands at the pen's mouth, its runes scorched black. <!-- place_note:outpost-m7-m77/faith -->
-
-Built custom from the kits Argonian stilt and reed with its Storm Mast set and Wild Deep, to an outline of its own. <!-- place_note:outpost-m7-m77/source -->
-
-It promises the player: Dangerous wildlife: wamasu young in the shallows of the bank (x3); Lesser treasure: the go-betweens' toll chest in the canoe shed; Dangerous wildlife: half-grown wamasu on the pen's lower ledges (x2); Boss fight: the storm-wamasu in its flooded pen; Boss chest: the Hutan-Tzel's offerings on the pen's highest ledge; Unique item: the Thunder-Totem, the rune-stone of the split totem worn as an amulet, which turns lightning aside. <!-- place_give:outpost-m7-m77/0; place_give:outpost-m7-m77/1; place_give:outpost-m7-m77/2; place_give:outpost-m7-m77/3; place_give:outpost-m7-m77/4; place_give:outpost-m7-m77/5 -->
-
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses deadly ground; its loot is of the lethal band. The wamasu young lie in the shallows and ambush from the water. In the pen, the storm-wamasu charges the water with lightning. A player who fights it from the water is struck through it, so the ledges are the place to fight from. <!-- place_note:outpost-m7-m77/dangers --> <!-- place_law:outpost-m7-m77; place_danger:outpost-m7-m77 -->
-
-The nearest stop is the boat stop at Helstrom, 440 m away across the marsh on foot. Roads run from it to Helstrom (track, 1.3 km north-east), Urvyn Farm (track, 2.7 km north) and Nenria (track, 2.8 km north). <!-- travel_approach:outpost-m7-m77; road_node:place=outpost-m7-m77 -->
-
-
 ### Vesh-Aneel
 
 A cave, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is abandoned, held by Wisps and the dead of an old burial mound; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m3-m83 -->
@@ -283,7 +283,7 @@ Medusas in the deep wood, Naga ambushes on the river arms, Paatru who kill on si
 
 Away from roads and towns its baseline is deadly (band 4 of 5, foes about level 35). Its ground, cell by cell: 2% safe, 1% wild, 16% dangerous, 40% deadly and 41% lethal. <!-- region:murkwood; cell:region=murkwood -->
 
-Places that fight a visitor: Orestheia (abandoned, lethal: ruined; what moved in: the knights' restless dead in the lower town's streets; the knights' dead in the barracks; the Unbound rearguard in the royal hall; the knights' dead in the chime galleries and the side hall; slaughterfish in the undercroft's deep water; the knight-captain's wraith in the kings' vault); Gaxu-Reet (hostile, lethal: occupied: Veeskhleel, the Ghost People, who steal eggs to raise as their own); Mud-Croak Mere (hostile, lethal: occupied: A band of Paatru); Salt-Tooth Mound (hostile, lethal: occupied: A tribeless Naga band and their captives); The Paymaster's Door (hostile, lethal: occupied: A tribeless Naga band); Tseli-Oon (hostile, lethal: occupied: Hist-root zealots who kill every outsider who comes near the dead root); Hokal-Ush (abandoned, lethal: abandoned; what moved in: medusas in the reeds round the hummock; a medusa pair in the grotto's side-pools; the gorgon in the grotto's deepest pool); Hutan-Ketu (abandoned, lethal: abandoned; what moved in: wamasu young in the shallows of the bank; half-grown wamasu on the pen's lower ledges; the storm-wamasu in its flooded pen); Vesh-Aneel (abandoned, lethal: abandoned; what moved in: wisps over the deep pools round the hummock at night; the old dead in the burial niches; the wispmother in the burial chamber); The Spine (hostile, deadly: a camp whose own people attack: Naga raiders). <!-- place_danger:orestheia; place_danger:outpost-1-m81; place_danger:tribal-camp-m13-m77; place_danger:tribal-camp-m7-m80; place_danger:tribal-camp-m2-m71; place_danger:outpost-1-m75; place_danger:outpost-6-m77; place_danger:outpost-m7-m77; place_danger:outpost-m3-m83; place_danger:tribal-camp-m12-m74 -->
+Places that fight a visitor: Orestheia (abandoned, lethal: ruined; what moved in: the knights' restless dead in the lower town's streets; the knights' dead in the barracks; the Unbound rearguard in the royal hall; the knights' dead in the chime galleries and the side hall; slaughterfish in the undercroft's deep water; the knight-captain's wraith in the kings' vault); Hutan-Ketu (abandoned, lethal: abandoned; what moved in: hatchlings from the dark eggs, and half-grown young in the second cavern; the storm-wamasu, who is fought from the high shelf); Gaxu-Reet (hostile, lethal: occupied: Veeskhleel, the Ghost People, who steal eggs to raise as their own); Mud-Croak Mere (hostile, lethal: occupied: A band of Paatru); Salt-Tooth Mound (hostile, lethal: occupied: A tribeless Naga band and their captives); The Paymaster's Door (hostile, lethal: occupied: A tribeless Naga band); Tseli-Oon (hostile, lethal: occupied: Hist-root zealots who kill every outsider who comes near the dead root); Hokal-Ush (abandoned, lethal: abandoned; what moved in: medusas in the reeds round the hummock; a medusa pair in the grotto's side-pools; the gorgon in the grotto's deepest pool); Vesh-Aneel (abandoned, lethal: abandoned; what moved in: wisps over the deep pools round the hummock at night; the old dead in the burial niches; the wispmother in the burial chamber); The Spine (hostile, deadly: a camp whose own people attack: Naga raiders). <!-- place_danger:orestheia; place_danger:outpost-m7-m77; place_danger:outpost-1-m81; place_danger:tribal-camp-m13-m77; place_danger:tribal-camp-m7-m80; place_danger:tribal-camp-m2-m71; place_danger:outpost-1-m75; place_danger:outpost-6-m77; place_danger:outpost-m3-m83; place_danger:tribal-camp-m12-m74 -->
 
 ## Hooks the data already holds
 
@@ -312,6 +312,13 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The grave-singer asks travellers to bring back the grave-stakes of any dead whom they find out there. <!-- place_note:outpost-m2-m79/hooks -->
 - A warden's brother walked east to Hokal-Ush and has not come back. <!-- place_note:outpost-m2-m79/hooks -->
 - The wardens say the lamp must never go out, because a hunter lost in the marsh walks toward it. <!-- place_note:outpost-m2-m79/faith -->
+
+**Hutan-Ketu.**
+
+- Whose axe is in the totem, and whose boots are in the dried mud. <!-- place_note:outpost-m7-m77/hooks -->
+- The naheesh would want one egg brought home. <!-- place_note:outpost-m7-m77/hooks -->
+- Small, a burnt stockade on a river bank under a split black totem. <!-- place_note:outpost-m7-m77/overview -->
+- Six Hutan-Tzel lie where they fell, and none of them was killed by lightning. <!-- place_note:outpost-m7-m77/people -->
 
 **Gaxu-Reet.**
 
@@ -364,11 +371,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The fifth hunter's body lies in the gorgon's pool with the feather armband still on his arm. <!-- place_note:outpost-6-m77/hooks -->
 - The hunters' kin at Ixu-Maan would want to know where their dead stand. <!-- place_note:outpost-6-m77/hooks -->
 - A feather-trader's ledger of debts lies in the largest tent, the one document on the hummock. <!-- place_note:outpost-6-m77/hooks -->
-
-**Hutan-Ketu.**
-
-- An axe of Imperial make is buried in the split totem, and a set of Imperial boot-prints is still pressed in the dried mud by it. <!-- place_note:outpost-m7-m77/hooks -->
-- The Hutan-Tzel's message-stick lies in the canoe shed, carved with the last words that their naheesh sent to the post. <!-- place_note:outpost-m7-m77/hooks -->
 
 **Vesh-Aneel.**
 

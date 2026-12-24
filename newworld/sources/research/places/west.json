@@ -2717,186 +2717,214 @@
    "id": "kothringi-ruin-m17-m86",
    "name": "Pelaxis",
    "status": "ruined",
-   "held_by": "Left to the dead, with diggers and Naka-Desh chime-hangers visiting",
+   "held_by": "the drowned crew of the ship",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A hull has stood half built on this Kothringi slip for more than six hundred years. The drowned boatwrights come up from the lower shed at night and fix another plank to it. By morning it has gone again. Timber-scavengers who took wood from the quay found some of theirs missing too.",
+   "summary": "One dead tree on a round hill by the river is hung with so many tin and copper chimes that it looks to be in leaf. At the bottom of the hill a stone slip goes in under the turf. The Kothringi built a ship in there to escape the plague. She is finished and painted red, and the crew are aboard.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Kothringi boatwrights worked here until the Knahaten Flu emptied the Blackwood of their people. It is a river quay and a boat-house for shallow-draft Kothringi sail-and-paddle boats.",
-     "tier": "CANON_DERIVED",
+     "text": "A red ship stands finished under a hill, with her rowers in their seats, waiting for a drum. Small, a round hill with one tree on it and a boat-slip at its foot.",
+     "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
-      },
-      {
        "kind": "reasoning",
-       "title": "UESP has no page for this ruin (Project Tamriel name, searched 2026-11-08); name AGENT_INVENTED"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -17,-86"
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a second ship"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Pelaxis was the Kothringi river quay and boat-house on the channel east of Gideon, where shallow-draft sail-and-paddle boats were built and repaired. When the Flu emptied it in 2E 560, the last boat was left half-planked on the slip.",
+     "text": "The quay built shallow boats with paddles and a sail for the whole river. In 2E 560 its people closed the great doors behind them with the ship ready and the sick already aboard. The river was too low that year.",
      "tier": "EXTRAPOLATED",
      "sources": [
+      {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
       {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -17,-86"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a second ship"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The quay has no owner. A few Naka-Desh river-folk beach their boats against the old mooring stones. Diggers from Gideon come to see the abandoned slip.",
+     "text": "Boatwrights from Gideon have been in the boat-house, drawing the half-built hull. They have not found the doors behind it. One of them has started to whistle a tune that he does not know. Naka-Desh friends of the dead come at midsummer to hang one more chime. They walk backwards off the hill.",
      "tier": "EXTRAPOLATED",
      "sources": [
+      {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
       {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -17,-86"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a second ship"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "The quay is uninhabited. Naka-Desh fishers sleep under the boat-house roof in bad weather. Boatwrights from Gideon visit now and then to look at the Kothringi hull design.",
+     "text": "None alive.",
      "tier": "EXTRAPOLATED",
      "sources": [
+      {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
       {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -17,-86"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a second ship"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "A boatyard on the river trade between Gideon and the interior. Now it is a source of ship-timber and iron fittings, and a place where the old Kothringi boat design can still be seen.",
+     "text": "Timber, pitch and red sailcloth came here in secret for a year. Gideon boatwrights still come to study the half-planked hull on the slip.",
      "tier": "EXTRAPOLATED",
      "sources": [
+      {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
       {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -17,-86"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a second ship"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The Kothringi hung a Kynareth wind-chime from the quay's end to ask for fair wind. The Naka-Desh still cut a small notch on the mooring stone for a safe journey. There is no grander shrine or rite.",
+     "text": "Kyne's chimes ask for wind. The seven stones stand open to the sky, one for each day that they thought the voyage would take.",
      "tier": "EXTRAPOLATED",
      "sources": [
+      {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
       {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -17,-86"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a second ship"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The planking is rotten and the slip ends over deep water where slaughterfish feed. Crocodiles lie below the quay in the shade of the boat-house.",
+     "text": "Boatwrights who died at their benches still work, crocodiles lie below the slip, and the master stands at his oar.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "a ruined river quay and slip",
-       "locator": "reasoning"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "A boat-builder's tools, a sunken boat with something aboard or smugglers using the quay.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
       {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Kothringi",
-       "locator": "Lore:Kothringi",
-       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -17,-86"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a second ship"
+      }
+     ]
+    },
+    {
+     "aspect": "hooks",
+     "text": "The whistling boatwright, and the rest of the tune. The ship's sheer is cut with a list of places to land, and the last is an island on no chart.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a second ship"
       }
      ]
     }
@@ -2911,39 +2939,40 @@
    ],
    "gives": [
     {
-     "kind": "combat-creature",
-     "detail": "crocodiles under the quay and slaughterfish off the slip",
-     "count": 1,
-     "reward": "treasure"
-    },
-    {
      "kind": "combat-foes",
-     "detail": "drowned Kothringi boatwrights in the boat-house",
+     "detail": "drowned boatwrights in the boat-house and the rope-walk",
      "count": 1,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the boat-house master's dead, in the sunken lower shed",
+     "detail": "the ship's master at the steering oar, who will not have the drum beaten by a stranger",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the iron-bound boat chest in the sunken lower shed, with a master boatwright's gold, tools and a ring of water-walking",
+     "detail": "the master's sea-chest in the stern",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the crimson sail-cloak, in the sail-loft",
      "count": 1,
      "sharp": true
     },
     {
+     "kind": "combat-creature",
+     "detail": "crocodiles below the slip",
+     "count": 1,
+     "reward": "treasure"
+    },
+    {
      "kind": "treasure",
-     "detail": "iron fittings and a sailor's purse in the boat-house",
-     "count": 2
+     "detail": "glass beads left on the stone beds",
+     "count": 1
     }
-   ],
-   "discovery": {
-    "what": "boat-yard with a ship half built",
-    "only": "A half-built ship that drowned boatwrights add a plank to every night."
-   }
+   ]
   },
   {
    "id": "kothringi-ruin-m19-m79",
@@ -7211,192 +7240,216 @@
   },
   {
    "id": "outpost-m19-m103",
-   "name": "The Purse Beam",
+   "name": "Deshaa",
    "status": "inhabited",
-   "held_by": "Mine-Burner tribes of the Banujha",
-   "population": 4,
+   "held_by": "a Mine-Burner family and their neighbours",
+   "population": 5,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D2",
-   "importance": 1,
-   "summary": "The road to Chasepoint passes under a watch room on trestles, and the lookout sits above that in the first wagon ever taken here in toll. A row of purses is nailed along the beam that a tall rider has to duck under. Each belonged to a bandit who tried the post at night.",
+   "importance": 2,
+   "summary": "The trees at Deshaa are black glass, hollow to the top, and their feet glow. A peat fire lit by Imperial sappers in the First Era still burns under the bog, and the Mine-Burners live in the trunks above it. They cook on the floor. In rain every tree in the wood ticks and steams.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The Purse Beam is a trestle watch room bridging the road, with an Imperial wagon on its roof as a lookout and the toll gate beneath, beside a raised causeway. Six Mine-Burners man it.",
+     "text": "Hollow trees of black glass, lit red from underneath by a fire that has burned since the First Era. Small, five lived-in trunks and a dozen empty ones beside the Chasepoint road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "UESP has no page for this post (searched 2026-11-08); name AGENT_INVENTED"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-103"
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that clay round burning trees fused to glass, and that people live in them"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Purse Beam is a Mine-Burner watch post at the basin's south-west edge, beside the road toward Soulrest and Chasepoint. The tribes set it there to decide who uses the road out of their basin.",
+     "text": "Imperial sappers fired a peat bog outside Stormhold in 1E 2828, and the fire went underground as far as Soulrest and Gideon. It burned for three years above ground. Under Deshaa it has not gone out.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "§10 the spine"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Soulrest",
-       "locator": "Lore:Soulrest",
-       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that clay round burning trees fused to glass, and that people live in them"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "A few Mine-Burner tribesmen man the post. They watch the road and take toll from carts. Carters on the road know them for fair, hard bargaining.",
+     "text": "One trunk has gone dark at the foot. The family in it have moved out, and something has been heard climbing in the wall. No flame is ever lit at Deshaa. The fire below is the first fire and another would insult it, so a visitor's torch is put out at the edge of the wood by a child with a wet hide.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-103"
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that clay round burning trees fused to glass, and that people live in them"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Six Mine-Burner Argonians: one who takes the toll, three watchers, a smith who mends axles and a boy with a horn. They know the carters of the road by name.",
+     "text": "A glass-knapper and her mother, two brothers who tend the ground, and the child with the wet hide.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-103"
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that clay round burning trees fused to glass, and that people live in them"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "The Mine-Burners watch the road toward Soulrest and take a small toll on the carts that use it.",
+     "text": "They knap black glass into points and razors and sell them on the road, and they bake eels and roots on the warm ground.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-103"
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that clay round burning trees fused to glass, and that people live in them"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "These watchers belong to Jarecai's Hist, so when one of them dies at the post, the others must carry the body a long way inland. A fang-charm is nailed over the toll gate.",
+     "text": "Their dead go to the Hist at Jarecai. Before the body leaves, its shadow is drawn in soot on the inside of the trunk where the person was born.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-103"
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that clay round burning trees fused to glass, and that people live in them"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Watchers with bows cover the road. Bandits sometimes test the post at night, and giant snakes cross the causeway.",
+     "text": "The dark trunk opens on the galleries, where voriplasm lies in the flooded part. The ground outside the ring of ember-moss burns bare feet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-103"
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that clay round burning trees fused to glass, and that people live in them"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A road-warden needs a witness, a smuggler's crate or a Soulrest agent.",
+     "text": "The dark trunk. A Legion officer in the galleries has a letter in his glass hand that can be read by holding a light behind it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
       },
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -19,-103"
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that clay round burning trees fused to glass, and that people live in them"
       }
      ]
     }
@@ -7410,43 +7463,40 @@
    ],
    "gives": [
     {
-     "kind": "trainer",
-     "detail": "Journeyman One-handed, the watch-leader, who teaches the cut for a rider's belt",
+     "kind": "free-bed",
+     "detail": "a warm floor in the lowest room of the smith's trunk",
+     "count": 1
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the glass-knapper, who sells arrowheads, knives and razors of black glass",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "Emberglass, a knife that burns, made from a shard of the galleries",
      "count": 1,
      "sharp": true
     },
     {
-     "kind": "cooking-pot",
-     "detail": "the watch fire",
+     "kind": "combat-boss",
+     "detail": "the voriplasm under the dark trunk",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "interior"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "a Legion sappers' chest beyond the voriplasm",
      "count": 1
     },
     {
-     "kind": "combat-creature",
-     "detail": "giant snakes on the causeway",
-     "count": 1,
-     "reward": "treasure"
-    },
-    {
-     "kind": "treasure",
-     "detail": "bandits' purses",
-     "count": 1,
-     "setting": "nearby"
-    },
-    {
-     "kind": "combat-foes",
-     "detail": "road bandits who test the post at night",
-     "count": 1,
-     "reward": "treasure",
-     "setting": "nearby",
-     "spot": "the road beyond the Purse Beam",
-     "bearing_deg": 309,
-     "distance_m": 120
+     "kind": "harvest-rare",
+     "detail": "ember-moss at the foot of each trunk",
+     "count": 1
     }
    ],
-   "discovery": {
-    "what": "toll bridge with a wagon on top",
-    "only": "A row of dead bandits' purses nailed over the road, under a wagon taken in toll."
-   }
+   "place_kind_id": "hamlet"
   },
   {
    "id": "jarecai",

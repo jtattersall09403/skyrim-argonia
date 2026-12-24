@@ -221,7 +221,7 @@ Lilmoth. The journal marks Guar Ring, a walk west from Lilmoth's harbour.
 from the farm's stockade, the second this season (the design has a ring stockade with a curved lean-to house built
 into it and a thatched barn across from the house). Marcella teaches the player Calm before they
 go. A stranger who rents the barn keeps a guard dog, and a Lampbearer calms a dog in place of killing it. The
-suspects are the stranger in the barn, the farm's neighbour from Gourdhouse, who quarrels over the boundary, and
+suspects are the stranger in the barn, the farm's neighbour from the Singing Farm, who quarrels over the boundary, and
 the farm's hired hand, who has drink debts. The journal says: "Look over the farm and its barn. Ask in Lilmoth's
 market who has sold guar." Markers lead to the farm and to Lilmoth's market walkways.
 

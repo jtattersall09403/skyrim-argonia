@@ -6,7 +6,8 @@ completely including their type, as long as you obey all my rulings and work tow
 all the records and data correctly." On what may be written: "we need to only promise things that are deliverable with
 our new kit-based approach".
 
-This page says what makes a place recognisable, what each people builds, what a settlement in the water can be, how the
+What makes a minor place worth finding is [minor-places](minor-places.md), and its measure is the ten in
+[minor-places-models](minor-places-models.md). This page says what makes a place recognisable, what each people builds, what a settlement in the water can be, how the
 difference between places is measured, and which kits the designs need. The design of each place is one row of
 [place_designs.jsonl](../../newworld/sources/styles/place_designs.jsonl), and nothing about how a place is built is
 written anywhere else: the database takes its building style, its "look" and its "built from" from that row. The row's
@@ -25,15 +26,17 @@ Each design gives, in this order:
 2. **Crown**: the one thing highest against the sky.
 3. **Stance**: what the place stands on.
 4. **Outline**: the masses drawn to scale in metres, in the short notation of `tools/newworld/outlines.py`.
-5. **Silhouette, form, landmark, environment, reason, offers, role**: what a player sees, how it is built, what is
-   found there, the ground and water, why these people built it so, what only this place has, and when and for what a
-   player will use it.
+5. **What a player finds**, field by field in [FORMAT](../../newworld/sources/research/FORMAT.md): the headline, the one odd
+   thing, how large it is above ground and how large under it, how it is come upon, how it is built, its water, plants and
+   ground, why these people built it so, their custom, what has gone wrong now, the surprise, the sense, what is
+   carried away, and the trick that no other place shares.
 6. **Story needs**, where a quest uses something the form does not already say: the rooms, cellars and landings that have to be
-   there when the place is built.
+   there when the place is built. What the main quest and the lines need of a minor place is `quest_needs`.
 7. **Grounding**: the lore page or place record that the design rests on, or the word "extrapolation" with the fact it extends.
 8. **Kit**: the kits it is built from, each a row of [kits.jsonl](../../newworld/places/kits.jsonl).
 
-No place of this pass changed its kind, so every map marker, service and quest rule that reads the kind stands.
+A minor place's kind is only a rough word for how large it is above ground. It is changed where the design wants another, among
+the kinds the database has, and what is under a place may be of any size.
 
 ## 2. How the difference is measured
 
@@ -116,7 +119,8 @@ Measured from the records of the base game and the mods we have, 2026-12-23 (for
 | Load doors stand in water up to the waist, and a player arrives in water up to the waist. | `RiftenJail02`, `FortSnowhawk02`; one door on a deep flooded floor, `FortNeugrad02` 025094 |
 | No outdoor door of the base game is below the sea. | 2,204 load doors read |
 | Argonians have water breathing from their race, the player's Argonian among them. Potions last 15 to 60 seconds and the spell 60. | RACE 013740, SPEL 0AA01B, ALCH 03AC2E to 03AC31, SPEL 05D175 |
-| No humanoid race fights in the water. | race flag "No Combat In Water" |
+| The base game's people cannot fight in water. In our load order the player and people of the playable races may, because an underwater mod we depend on clears the flag that stops them. Ancient Argonians, Naga and wamasu still cannot. | race flag "No Combat In Water", cleared by `SinkOrSwim.esp` |
+| Without water breathing a swimmer has 10 seconds of breath and swims at least 1.1 metres in each. | `fActorSwimBreathBase`, `NPC_Swimming_MT` |
 | No resident, bed, chair or shop of the base game is in water deeper than the waist. | placed actors and furniture read against the water sheets |
 | Chests, pearls and egg nests under water are common: 96 containers. | `PurewaterRun01` 0C9AA1 |
 
@@ -129,8 +133,12 @@ Measured from the records of the base game and the mods we have, 2026-12-23 (for
    beyond the door, inside, where the water is a placed sheet.
 4. A pocket of air is a dry room or ledge inside. There is none in the open sea.
 5. There is always a dry way for a player who cannot breathe water to whatever a main quest needs, or the quest gives a potion.
-6. Fish and dreugh are the danger in the water; people are not.
-7. The sea is at one height always, and no raft, bell, winch or bridge moves.
+6. Fish, crocodiles, leeches and dreugh are the danger in the water. A fight there is never the only way on, and there is a dry
+   ledge or a way past. A dive that everyone has to make is at most 10 metres from air to air.
+7. The sea is at one height always, no water rises or drains, and no raft, bell, winch or bridge moves.
+
+What may be promised of levers, sounds, lights, climbs, gaps, worn things and people behind doors is measured in
+[minor-place-promises](../research/skyrim/minor-place-promises.md), with the words to use.
 
 **Who builds with the water, by this rule**: Lilmoth and Truowa (streets over drowned houses), Lujei, Zul-Etha,
 Tailhollow and Ovezza (half under), the twelve floating villages, Archon's harbour, which its people swim across to

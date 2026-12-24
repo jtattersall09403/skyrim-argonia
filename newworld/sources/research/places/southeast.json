@@ -2934,236 +2934,214 @@
    "id": "oju",
    "name": "Oju",
    "status": "inhabited",
-   "held_by": "A village moot of Lilmoth-coast Argonian families, who answer to no outside ruler but pay Lilmoth's council a landing toll",
-   "population": 8,
+   "held_by": "its fishing families",
+   "population": 11,
    "footprint_radius_m": 60,
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Storm waves in the strait between Archon and the Althii islands rise as high as a house, so this village lives on a single deck a little higher than that. The hostel stands at one end. Ferrymen far below take their orders by drum. A sea-drake has been rubbing its back on the posts.",
+   "summary": "Seven giant mangroves stand in a line across the strait on bent and jointed roots, and Oju is built along their backs. The people of Oju say that these were spiders and that the Hist stopped them here. Sailors sleep well in the hostel at the sixth tree. The village will not build on the seventh.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A village built over the water of the strait, at the narrowest crossing between the Nushara shore and the islands.",
+     "text": "A village rides on seven mangroves that look like kneeling spiders, and one of the seven is not a tree. Medium, ten houses along one row of giant mangroves in open water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (22,-95)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "reasoning",
-       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: Lilmoth's merchant council holds the delta villages (§10.2 Althii/Nushara row) and its second Hist grew in 4E 8 (§10.1), so a coast village sends its hatchlings there; Archon, Lilmoth, Soulrest and Tear boat traffic (§10.3) makes a half-way landing",
-       "locator": "argonia-4e201-state.md §10"
+       "kind": "extrapolation",
+       "title": "Extrapolation: that one was missed"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Grew as a half-way stop on the Archon, Lilmoth, Soulrest and Tear line, where small boats rest and hand cargo across.",
+     "text": "Ferry families from Lilmoth settled the first tree as a place to sit out storms and went on along the row, one tree to a generation.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (22,-95)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Archon",
-       "locator": "Lore:Archon",
-       "url": "https://en.uesp.net/wiki/Lore:Archon"
-      },
-      {
-       "kind": "reasoning",
-       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: Lilmoth's merchant council holds the delta villages (§10.2 Althii/Nushara row) and its second Hist grew in 4E 8 (§10.1), so a coast village sends its hatchlings there; Archon, Lilmoth, Soulrest and Tear boat traffic (§10.3) makes a half-way landing",
-       "locator": "argonia-4e201-state.md §10"
+       "kind": "extrapolation",
+       "title": "Extrapolation: that one was missed"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "About ten households look after the landing and a lantern and run a hostel. Most of the custom comes from Lilmoth, so the village's boat-owners pay Lilmoth's council a toll to land there.",
+     "text": "The seventh tree has eight legs. It has always had eight. Last month its nearest foot was found on the village side of a rock that it used to stand behind. At Oju it is ill luck to sleep face down or to say the word for a spider. A guest who does is moved to a hammock and watched kindly until morning.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (22,-95)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "reasoning",
-       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: Lilmoth's merchant council holds the delta villages (§10.2 Althii/Nushara row) and its second Hist grew in 4E 8 (§10.1), so a coast village sends its hatchlings there; Archon, Lilmoth, Soulrest and Tear boat traffic (§10.3) makes a half-way landing",
-       "locator": "argonia-4e201-state.md §10"
+       "kind": "extrapolation",
+       "title": "Extrapolation: that one was missed"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Argonians of the Lilmoth coast, with Archon and Lilmoth boatmen resting overnight.",
+     "text": "Eight: the hostel's cook and her brother, a net-maker, a drummer who calls the ferries, a pair of divers, and two elders who take turns to sit up at night on the sixth tree, facing the seventh.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (22,-95)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "reasoning",
-       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: Lilmoth's merchant council holds the delta villages (§10.2 Althii/Nushara row) and its second Hist grew in 4E 8 (§10.1), so a coast village sends its hatchlings there; Archon, Lilmoth, Soulrest and Tear boat traffic (§10.3) makes a half-way landing",
-       "locator": "argonia-4e201-state.md §10"
+       "kind": "extrapolation",
+       "title": "Extrapolation: that one was missed"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Toll for the landing, lodging, boat repair, fish and a small trade in lantern oil, rope, boat-mending tools and fishing spears.",
+     "text": "Fish, rope and palm ale go to the boats of Archon and Lilmoth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (22,-95)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "reasoning",
-       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: Lilmoth's merchant council holds the delta villages (§10.2 Althii/Nushara row) and its second Hist grew in 4E 8 (§10.1), so a coast village sends its hatchlings there; Archon, Lilmoth, Soulrest and Tear boat traffic (§10.3) makes a half-way landing",
-       "locator": "argonia-4e201-state.md §10"
+       "kind": "extrapolation",
+       "title": "Extrapolation: that one was missed"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A post in the channel carved for the drowned; hatching families walk the long way to Lilmoth's tree, the third Hist.",
+     "text": "Lilmoth's Hist is thanked at every meal for stopping the walk. The eldest sets a bowl of sap on the bridge to the seventh tree and brings it back empty.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (22,-95)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "reasoning",
-       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: Lilmoth's merchant council holds the delta villages (§10.2 Althii/Nushara row) and its second Hist grew in 4E 8 (§10.1), so a coast village sends its hatchlings there; Archon, Lilmoth, Soulrest and Tear boat traffic (§10.3) makes a half-way landing",
-       "locator": "argonia-4e201-state.md §10"
+       "kind": "extrapolation",
+       "title": "Extrapolation: that one was missed"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Safe in the village; a sea-drake lies off the channel posts, and slaughterfish crowd the shallows.",
+     "text": "Slaughterfish wait beyond the legs. In the seventh tree the silk is not old.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (22,-95)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "reasoning",
-       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: Lilmoth's merchant council holds the delta villages (§10.2 Althii/Nushara row) and its second Hist grew in 4E 8 (§10.1), so a coast village sends its hatchlings there; Archon, Lilmoth, Soulrest and Tear boat traffic (§10.3) makes a half-way landing",
-       "locator": "argonia-4e201-state.md §10"
+       "kind": "extrapolation",
+       "title": "Extrapolation: that one was missed"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A boat found empty at the platforms' edge with its crew gone; a boatman whose family owes both Archon and Lilmoth kin; goods that were not meant to be on the ferry.",
+     "text": "A boat was found under the seventh tree with the table laid. A diver wants to know what is in the ninth bundle, which was not there at the last dark moon.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (22,-95)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "reasoning",
-       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: Lilmoth's merchant council holds the delta villages (§10.2 Althii/Nushara row) and its second Hist grew in 4E 8 (§10.1), so a coast village sends its hatchlings there; Archon, Lilmoth, Soulrest and Tear boat traffic (§10.3) makes a half-way landing",
-       "locator": "argonia-4e201-state.md §10"
+       "kind": "extrapolation",
+       "title": "Extrapolation: that one was missed"
       }
      ]
     }
@@ -3177,42 +3155,51 @@
    ],
    "gives": [
     {
-     "kind": "trader-innkeeper",
-     "detail": "hostel kitchen: fish, rice, ale",
+     "kind": "inn-room",
+     "detail": "a bunk in the round hostel on the sixth tree",
      "count": 1
     },
     {
-     "kind": "inn-room",
-     "detail": "a hostel bed on the long deck",
-     "count": 1,
-     "sharp": true
+     "kind": "trader-innkeeper",
+     "detail": "fish, rice and palm ale",
+     "count": 1
     },
     {
      "kind": "trader-general",
-     "detail": "rope, lantern oil, boat-mending tools and fishing spears",
+     "detail": "rope, fishing spears, lantern oil",
      "count": 1
     },
     {
      "kind": "fishing",
-     "detail": "strait fishing from the platforms",
+     "detail": "from the knee jetties",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish in the shallows and a sea-drake off the channel posts",
-     "count": 2,
-     "reward": "treasure"
+     "detail": "slaughterfish outside the line of legs, and the seventh tree's small pale brood within it",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "interior"
     },
     {
-     "kind": "treasure",
-     "detail": "an abandoned boat's cargo box",
+     "kind": "combat-boss",
+     "detail": "the brood's eldest, in the silk hall",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "interior"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "in the oldest boat in the silk",
      "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the silk sash",
+     "count": 1,
+     "sharp": true
     }
-   ],
-   "discovery": {
-    "what": "village on one high deck",
-    "only": "A village on one deck above the storm waves, with drums to call the ferries below."
-   }
+   ]
   },
   {
    "id": "badal",
@@ -6768,265 +6755,177 @@
   },
   {
    "id": "farm-14-m112",
-   "name": "Gourdhouse",
+   "name": "The Singing Farm",
    "place_kind_id": "farm",
    "status": "inhabited",
-   "held_by": "A single farm family who look to the Lilmoth coast",
-   "population": 3,
+   "held_by": "a farming family of Lilmoth stock",
+   "population": 5,
    "footprint_radius_m": 25,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A tunnel of trellis hung with gourds leads to a round clay house with one door and one window, near Southwatch Keep. The hens live in clay copies of it a fifth of the size. The family furnished the place from a wreck that broke up in the shallows below the garden.",
+   "summary": "Forty gourds as tall as ships' masts stand in a row over this farm on the southern tip of the island, and there is a live frog in each of them. A family of three lives in the bellows room underneath. At dusk the frogs sing by themselves. Before that they have to be asked.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A family of three lives at Gourdhouse, a round reed-and-clay house shaped like a gourd, with a gourd garden on a rise and chicken coops of the same shape. The family welcome patrols from Southwatch Keep at the door.",
+     "text": "A farmhouse with a frog living in every one of its forty pipes, which sings when the player plays it. Small, one farmhouse, one rank of pipes, a garden and a pond.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (14,-112)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Spine 10.1: Lilmoth's delta and island villages were cleared and resettled in the generations after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast; 10.4: Imperial forts left at the secession, most re-held by the Archwardens",
-       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a family that grew one as large as a farm"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Gourdhouse was cleared in the generations after 4E 48, when families spread back to the southern tip of the island. Southwatch Keep stands close by. Its garrison has watched the shore since before the farm existed.",
+     "text": "Families spread back to the south of the island in the generations after Umbriel, and the first pipe was planted then. There was nothing left alive on the coast to hear it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (14,-112)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Spine 10.1: Lilmoth's delta and island villages were cleared and resettled in the generations after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast; 10.4: Imperial forts left at the secession, most re-held by the Archwardens",
-       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a family that grew one as large as a farm"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The family sells roots and eggs at Karketa and mends its own thatch. Patrols from the keep are welcomed at the door; others are watched from the garden rise.",
+     "text": "The deepest pipe has gone quiet. The frog is in good health and has begun to look at the sea. The family whispers after noon. The frogs copy what they hear, and pipe eleven once swore for a month.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (14,-112)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Spine 10.1: Lilmoth's delta and island villages were cleared and resettled in the generations after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast; 10.4: Imperial forts left at the secession, most re-held by the Archwardens",
-       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a family that grew one as large as a farm"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Gourdhouse is home to a family of three. The farm stands alone at the island's southern tip.",
+     "text": "A pipe-grower, his wife who picks frogs by ear, and a daughter who can answer any of them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (14,-112)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Spine 10.1: Lilmoth's delta and island villages were cleared and resettled in the generations after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast; 10.4: Imperial forts left at the secession, most re-held by the Archwardens",
-       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a family that grew one as large as a farm"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "The family grows roots and gourds and raises fowl. They send the roots and eggs to Karketa.",
+     "text": "Giant gourds, roots and eggs go to Karketa by hand barrow, and gourd soup is sold at the door.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (14,-112)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Spine 10.1: Lilmoth's delta and island villages were cleared and resettled in the generations after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast; 10.4: Imperial forts left at the secession, most re-held by the Archwardens",
-       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a family that grew one as large as a farm"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The family carries its eggs and its dead to Lilmoth's tree, a long boat journey north. They see the Hist rarely. By the door, shells hang on a post in memory of sailors drowned on the southern shoals.",
+     "text": "Eggs and the dead go by boat to Lilmoth's tree. The boat carries one frog from the farm, which sings the dead across.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (14,-112)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Spine 10.1: Lilmoth's delta and island villages were cleared and resettled in the generations after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast; 10.4: Imperial forts left at the secession, most re-held by the Archwardens",
-       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a family that grew one as large as a farm"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish hunt the shallows along the shore, and the low shore is open to anything that lands from a boat.",
+     "text": "Fleshflies come to the frogs at dusk. Nothing worse comes near while the pipes are sounding.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (14,-112)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Spine 10.1: Lilmoth's delta and island villages were cleared and resettled in the generations after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast; 10.4: Imperial forts left at the secession, most re-held by the Archwardens",
-       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a family that grew one as large as a farm"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A hawker offers odd things from wrecks on the southern shoals. A lost fowl has wandered into a hollow among the wreck timbers.",
+     "text": "One pipe is quiet. The note that its frog is waiting for comes from under the sea, at dusk.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "extrapolation",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "argonia-4e201-state.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/lilmoth.md",
-       "locator": "lilmoth.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (14,-112)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Spine 10.1: Lilmoth's delta and island villages were cleared and resettled in the generations after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast; 10.4: Imperial forts left at the secession, most re-held by the Archwardens",
-       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a family that grew one as large as a farm"
       }
      ]
     }
@@ -7040,32 +6939,32 @@
    ],
    "gives": [
     {
-     "kind": "trader-innkeeper",
-     "detail": "roots, gourds and eggs sold from the garden",
+     "kind": "free-bed",
+     "detail": "a hammock in the bellows room",
      "count": 1
     },
     {
-     "kind": "harvest-common",
-     "detail": "giant gourds and roots in the garden and eggs from the round coops, free to a walker who asks",
-     "count": 4,
+     "kind": "trader-innkeeper",
+     "detail": "gourd soup, eggs and frog-musk sold from the kitchen",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "a jaw-harp frog-pipe, and with it the tune that calms beasts, given for playing the farm's own tune back to it on the shells",
+     "count": 1,
      "sharp": true
     },
     {
-     "kind": "combat-creature",
-     "detail": "slaughterfish in the shallows off the shore",
-     "count": 2,
-     "reward": "treasure"
+     "kind": "harvest-common",
+     "detail": "giant gourds and roots in the garden",
+     "count": 1
     },
     {
-     "kind": "treasure",
-     "detail": "salvage from a wreck in the shallows",
+     "kind": "fishing",
+     "detail": "the shallows below the garden",
      "count": 1
     }
-   ],
-   "discovery": {
-    "what": "round clay house in a gourd garden",
-    "only": "A house shaped like a gourd, with hen-houses that are small copies of it."
-   }
+   ]
   },
   {
    "id": "farm-15-m111",
@@ -12553,16 +12452,16 @@
   },
   {
    "id": "sunken-ruin-28-m103",
-   "name": "The Coral Temple",
+   "name": "The Drowned Tree",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
-   "held_by": "Dreugh scouts",
+   "held_by": "dreugh",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Coral has roofed over the last tier of a buried xanmeer north of Bell Station, and the way in is from beneath, up through the reef. Dreugh scouts live in the rooms. Their leader has hung a carved idol in the crown room, where one ray of sun reaches it at midday.",
+   "summary": "Before the oldest war Black Marsh went on for many miles to the east, and most of it is under the sea. One Hist of that country is still standing on the bottom. It died there. Coral has covered every root and twig and opens red at night, so that the tree is in flower as it was on the last day. Dreugh live in its temple.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [
@@ -12573,266 +12472,201 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A drowned xanmeer tower half buried in silt, north of Bell Station, reached by diving.",
+     "text": "A Hist went down with the old country, and red coral has grown over it until the dead tree stands there in flower. None above the water; on the sea floor, one tree as tall as a castle.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "topics/ecology-encounters-loot.md",
-       "section": "5. Underwater ecology"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (28,-103)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
-       "locator": "argonia-4e201-state.md §10.1, §10.2"
+       "kind": "extrapolation",
+       "title": "Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "It was a temple-tower of the Stone-Nest age. Long after the sea came, dreugh took it over. Their scouts now watch the water from it.",
+     "text": "Most of the land of the Hist went into the Padomaic in the war of the Ehlnofey. The divers of Bell Station have seen the crown of the tree and have not gone lower.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "topics/ecology-encounters-loot.md",
-       "section": "5. Underwater ecology"
-      },
-      {
-       "kind": "map",
-       "title": "PT3 map, cell (28,-103)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "regions/waters.md"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Black Marsh",
-       "locator": "Lore:Black Marsh",
-       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "reasoning",
-       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
-       "locator": "argonia-4e201-state.md §10.1, §10.2"
+       "kind": "extrapolation",
+       "title": "Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Coral caps it, silt half buries it and dreugh scouts guard it. Bell Station's divers give it a wide berth.",
+     "text": "Buds have formed on one branch. Coral does not bud. Bell Station's divers cover their eyes when they pass the crown and say the name of a living relative.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "topics/ecology-encounters-loot.md",
-       "section": "5. Underwater ecology"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (28,-103)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
-       "locator": "argonia-4e201-state.md §10.1, §10.2"
+       "kind": "extrapolation",
+       "title": "Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Dreugh scouts live in the upper rooms, watch the water and keep carved prizes taken from divers. Bell Station's divers tell of an anchor chain cut from below.",
+     "text": "None. The dreugh are hostile.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "topics/ecology-encounters-loot.md",
-       "section": "5. Underwater ecology"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (28,-103)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
-       "locator": "argonia-4e201-state.md §10.1, §10.2"
+       "kind": "extrapolation",
+       "title": "Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "It is a salvage ground of bronze, vakka stones and bone. Divers who go there have to fight the dreugh for what they raise. The station's steward sends divers out only in numbers, but few of them come back with a full haul.",
+     "text": "Bell Station divers sell red coral from the lowest branches and go no nearer.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "topics/ecology-encounters-loot.md",
-       "section": "5. Underwater ecology"
-      },
-      {
-       "kind": "map",
-       "title": "PT3 map, cell (28,-103)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "topics/ecology-encounters-loot.md",
-       "section": "S3 - The ruin layers"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       },
       {
-       "kind": "reasoning",
-       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
-       "locator": "argonia-4e201-state.md §10.1, §10.2"
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Argonian divers pray before going down, since they say it belonged to Sithis and the water-spirits. Now the dreugh have wrapped it in coral to mark it as theirs.",
+     "text": "The people in amber face the trunk. Their tree-minder faces the people.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "topics/ecology-encounters-loot.md",
-       "section": "5. Underwater ecology"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (28,-103)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
-       "locator": "argonia-4e201-state.md §10.1, §10.2"
+       "kind": "extrapolation",
+       "title": "Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Dreugh scouts strike from the dark. One dreugh grips a carved prize to lure divers in.",
+     "text": "Dreugh in the flooded rooms, and the matriarch in the hall above the water line inside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "topics/ecology-encounters-loot.md",
-       "section": "5. Underwater ecology"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (28,-103)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
-       "locator": "argonia-4e201-state.md §10.1, §10.2"
+       "kind": "extrapolation",
+       "title": "Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A dreugh guards a carved prize in the spire's crown, with a cut anchor chain hanging beside it. Below lies the sunken salvage boat, with the remains of the crew that the scouts left still aboard.",
+     "text": "A diver at Bell Station took a red twig home and it is growing in a bucket of sea water. The paved road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "topics/ecology-encounters-loot.md",
-       "section": "5. Underwater ecology"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       },
       {
-       "kind": "map",
-       "title": "PT3 map, cell (28,-103)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
       },
       {
-       "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
-       "locator": "argonia-4e201-state.md §10.1, §10.2"
+       "kind": "extrapolation",
+       "title": "Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"
       }
      ]
     }
@@ -12847,32 +12681,38 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "Dreugh scouts in the upper rooms",
-     "count": 4,
+     "detail": "dreugh in the flooded rooms",
+     "count": 1,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "The dreugh scout-leader who holds the carved prize",
+     "detail": "the dreugh matriarch, who has planted the bud and guards it",
      "count": 1,
      "reward": "boss-chest"
     },
     {
-     "kind": "treasure",
-     "detail": "Bronze and bone in the rooms where the dreugh live",
-     "count": 3
+     "kind": "boss-chest",
+     "detail": "in the sealed hall, at the feet of the first row",
+     "count": 1
     },
     {
-     "kind": "boss-chest",
-     "detail": "the crown room, where the dreugh scout-leader has hung a carved vakka idol in the light",
+     "kind": "unique-item",
+     "detail": "the Memory of the First Shore",
      "count": 1,
      "sharp": true
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "red anemone blossom from the lower branches",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "votive bronzes along the sunken road",
+     "count": 1
     }
-   ],
-   "discovery": {
-    "what": "spire buried under a reef",
-    "only": "A temple under a coral reef, where one ray of sun reaches the idol at midday."
-   }
+   ]
   },
   {
    "id": "sunken-ruin-30-m101",

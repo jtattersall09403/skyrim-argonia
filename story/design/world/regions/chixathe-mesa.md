@@ -72,6 +72,23 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Inoja (860 m, 15 gold, 1 hour). Roads run from it to Hirecan (track, 930 m west), Tazhul (track, 980 m south-east), Joxhi (track, 1.2 km south-east), Aroxhu (track, 1.4 km south-west), Yuvexa (track, 1.8 km east) and Inoja (track, 2.0 km south-east). <!-- travel_stop:noota-nara/boat; travel_route:inoja/noota-nara/boat; road_node:place=noota-nara -->
 
 
+### Ayiin
+
+A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by its elder, for the families behind the falls; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:ayiin -->
+
+Water comes out of the top of a pyramid and falls down every side of it, and the village lives behind the water. Medium, one stepped pyramid against the mesa cliff, with seven homes inside its falls. <!-- place_note:ayiin/overview --> The water has begun to come up warm. Last week it brought up a sandal with a carved strap, and it was new. Nothing true is said in front of the falls. A person with something serious to say takes the listener through the water, where neither can be overheard and both are wet. <!-- place_note:ayiin/present --> Seven: an elder, two quarry couples, a carver and a boy who knows the bars by feel and has been told not to. <!-- place_note:ayiin/people --> The builders raised it before the Duskfall to water the whole mesa. The Stone-Sleepers came to the mesa quarries after the Archeins' time and the water was already running. <!-- place_note:ayiin/history -->
+
+A stepped pyramid with white running down every step, a plume of spray standing off its top, and gardens hanging green at each corner. The pyramid is a stepped hill of black stone. The four stairs are dry, each roofed by the water leaping over it. Behind the falls on the third, fourth and fifth steps run galleries with the houses in them, their front walls made of water and their back walls of carved stone. The top is a basin with a round black hole in it. Water comes out of the top of a pyramid and falls down every side of it, and the village lives behind the water. <!-- place_note:ayiin/look --> Terrace fish and cut stone go down to Thorn. The families mend the channels and are fed by them. <!-- place_note:ayiin/economy --> No tree grows here. The elder dreams with her head against the wet wall and carries what she dreams to Tsonac. <!-- place_note:ayiin/faith -->
+
+Built custom from the kits Xanmeer stone and Drowned Xanmeer, to an outline of its own. <!-- place_note:ayiin/source -->
+
+It promises the player: Free bed: a stone shelf behind the third fall, with dry reeds; General goods trader: an elder who sells food, picks and bows from a niche behind the water; Fish and clams: a different fish on each terrace; Hostile occupants: old stone guardians of the waterworks, who wake when a bar is pulled out of order, inside; Boss fight: the engine-priest, a dried king in the machine-room, inside; Boss chest: the vault beside the lit passage; Lesser treasure: an overturned quarry cart in the ford; Unique item: the fourth vakka stone. <!-- place_give:ayiin/0; place_give:ayiin/1; place_give:ayiin/2; place_give:ayiin/3; place_give:ayiin/4; place_give:ayiin/5; place_give:ayiin/6; place_give:ayiin/7 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Stone guardians wake in the waterworks when a bar is pulled out of order. <!-- place_note:ayiin/dangers --> <!-- place_law:ayiin; place_danger:ayiin -->
+
+The nearest stop is the boat stop at Noota Nara, 870 m away across the marsh on foot. Roads run from it to Marshgate Watch (track, 610 m north-east), Balormaak (track, 730 m south-east), Ysan (track, 790 m east), Yuva-Goli (track, 1.2 km south-east), The Weapon Mat (track, 2.0 km south) and Arorha (track, 2.0 km south-east). <!-- travel_approach:ayiin; road_node:place=ayiin -->
+
+
 ### Kaochalit
 
 A Cantemiric Velothi ruin, about 140 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by House Cardruhn, a Dunmer house of necromancers, and its bound dead; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kaochalit -->
@@ -104,23 +121,6 @@ It promises the player: Hostile occupants: a Sarpa warband sheltering in the out
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. The Sarpa shoot at travellers they take for robbers. The flu-dead, skeletons and ghosts of the household, fill the deep halls. The household's lord, a Velothi wraith, guards the vault. <!-- place_note:velothi-ruin-23-m73/dangers --> <!-- place_law:velothi-ruin-23-m73; place_danger:velothi-ruin-23-m73 -->
 
 The nearest stop is the boat stop at Noota Nara, 450 m away across the marsh on foot. No road reaches it. <!-- travel_approach:velothi-ruin-23-m73; road_node:place=velothi-ruin-23-m73 -->
-
-
-### Ayiin
-
-A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:ayiin -->
-
-The Stone-Sleepers' eastern hamlet stands on a river below the mesa where the Kalaxo Cut quarry works. The road from it runs a day north to Thorn. <!-- place_note:ayiin/overview --> Eight live there, working the Kalaxo Cut quarry upstream and fishing the river. <!-- place_note:ayiin/present --> Stone-Sleeper families, a gang of quarrymen and an elder who knows every carter on the Thorn road by name and by debt. <!-- place_note:ayiin/people --> Founded as the Stone-Sleepers took the quarries of the east mesa after the Archeins' time. <!-- place_note:ayiin/history -->
-
-Ayiin is crossed by a stone aqueduct on square piers, and its houses are built between the piers, one to each bay. The channel brings water from the mesa cliff to the saw-pits at the river. Seven flat-roofed houses fill the bays beneath, and the channel's drip feeds a garden on every roof. A cart lies under the ford where it slid off the smooth stones, with its chest still locked. <!-- place_note:ayiin/look --> Ayiin's people sell quarried stone and fish to Thorn's builders and buy grain and metal tools. <!-- place_note:ayiin/economy --> A cairn takes the place of a tree; the elder reports dreams to Tsonac. <!-- place_note:ayiin/faith -->
-
-Built custom from the kit Xanmeer stone, to an outline of its own. <!-- place_note:ayiin/source -->
-
-It promises the player: General goods trader: the elder sells food, quarry picks and tools, and hunting bows and arrows for the Balormaak road; Fish and clams: from the stone jetty; Free bed: a bed in the elder's house; Dangerous wildlife: a crocodile on the riverbank path; Lesser treasure: the cart under the ford, its chest still locked, with a stone-buyer's gold and a carved jade cup. <!-- place_give:ayiin/0; place_give:ayiin/1; place_give:ayiin/2; place_give:ayiin/3; place_give:ayiin/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles prowl the river bank at Ayiin. The odd thief works the road toward Thorn. <!-- place_note:ayiin/dangers --> <!-- place_law:ayiin; place_danger:ayiin -->
-
-The nearest stop is the boat stop at Noota Nara, 870 m away across the marsh on foot. Roads run from it to Marshgate Watch (track, 610 m north-east), Balormaak (track, 730 m south-east), Ysan (track, 790 m east), Yuva-Goli (track, 1.2 km south-east), The Weapon Mat (track, 2.0 km south) and Arorha (track, 2.0 km south-east). <!-- travel_approach:ayiin; road_node:place=ayiin -->
 
 
 ### Hanaxi Roost
@@ -342,6 +342,11 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - They wish it home. <!-- place_note:noota-nara/hooks -->
 - Long ago, according to the villagers' legend, a dragon burned the village's walls to the ground. <!-- place_note:noota-nara/history -->
 
+**Ayiin.**
+
+- Whose sandal. <!-- place_note:ayiin/hooks -->
+- The elder asks who has been leaving shells at Balormaak's gate. <!-- place_note:ayiin/hooks -->
+
 **Kaochalit.**
 
 - A back way into the hall, a door at the foot of the old well, opens to a key which the herbalist carries. <!-- place_note:kaochalit/hooks -->
@@ -354,11 +359,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The Sarpa raider with the bronze key; the bronze arrowheads still racked in the high tower's armoury, for which the hunters of Noota Nara pay; and the seal-stone in the deepest hall. <!-- place_note:velothi-ruin-23-m73/hooks -->
 - The ruin is empty of the living but for four Sarpa raiders who shelter in the outer yard. <!-- place_note:velothi-ruin-23-m73/people -->
 - The Knahaten Flu emptied the town in 2E 560. <!-- place_note:velothi-ruin-23-m73/history -->
-
-**Ayiin.**
-
-- A quarry cart overturned in the ford with a locked chest under it, and an elder who wants to know who has been leaving shells at Balormaak's gate, since every family in Ayiin denies it. <!-- place_note:ayiin/hooks -->
-- Stone-Sleeper families, a gang of quarrymen and an elder who knows every carter on the Thorn road by name and by debt. <!-- place_note:ayiin/people -->
 
 **Hanaxi Roost.**
 

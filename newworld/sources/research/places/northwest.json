@@ -2585,202 +2585,214 @@
    "id": "mine-5-m64",
    "name": "Tenmal Pits",
    "status": "inhabited",
-   "held_by": "A pit-boss and a handful of delvers, by the Vicecanons' leave",
+   "held_by": "a pit-boss and the crew who live on the slope",
    "population": 6,
    "footprint_radius_m": 40,
    "siting": "hilltop",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "The chips of amethyst and garnet too small to sell are thrown out at the door of this mine above Tenmal, and the whole slope shines violet and red. The miners' huts stand on stilts out of it. An old wall closes off the deepest gallery. It was built in a hurry, from the miners' side.",
+   "summary": "The hill above Tenmal is covered from top to bottom in broken crystal and shines violet through the rain. The miners who threw it there wear wax in their ears and take it out only for strangers. The clear stones are safe. The hollow ones have had something put in them, and they will repeat it to whoever stands near enough.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Tenmal Pits is a crystal pit above Tenmal village. According to the lore, the Stormhold Crystals lie in the tunnels under the city, which were dug in the late 3E. Once the prison diggings stopped, the people of the nearest village would work a seam running into the hills east of the city.",
+     "text": "Hollow crystals that whisper whatever was put in them, and a miners' camp that has stopped its ears with wax. Small, three huts at the top of a glittering slope.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Stormhold",
-       "locator": "Lore:Stormhold",
-       "url": "https://en.uesp.net/wiki/Lore:Stormhold"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Stormhold Crystals dug under the city (Lore:Stormhold); mine icon in the hills above Tenmal (map)"
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
       },
       {
-       "kind": "map",
-       "title": "mine icon above Tenmal",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "extrapolation",
+       "title": "Extrapolation: that hollow stones give back what they hold as speech"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The crystals under Stormhold were dug by Warden Varus's prisoners in the 3E; the market remained and private diggers moved in.",
+     "text": "Warden Varus's prisoners dug the crystals under Stormhold in the late Third Era. When the prison diggings closed, private miners followed the seam out into these hills and broke through into halls that had been swept.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "mine icon (5,-64)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Stormhold Crystal",
-       "locator": "Lore:Stormhold Crystal",
-       "url": "https://en.uesp.net/wiki/Lore:Stormhold_Crystal"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that hollow stones give back what they hold as speech"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "An adit and a tipping-yard where delvers bring up raw crystal for a Stormhold buyer.",
+     "text": "The miners walled off the deepest gallery last spring from their own side. The wall has been whispering in their voices. A miner who has heard his own name from a stone goes down to the village for a year and may not be asked what else it said.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "mine icon (5,-64)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Stormhold Crystal",
-       "locator": "Lore:Stormhold Crystal",
-       "url": "https://en.uesp.net/wiki/Lore:Stormhold_Crystal"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that hollow stones give back what they hold as speech"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Argonian and Dunmer delvers; a pit-boss who knows how to read a vein.",
+     "text": "A pit-boss, two Argonian sisters and three Dunmer, who have worked together so long in silence that they have a finger-language of their own.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "mine icon (5,-64)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Stormhold Crystal",
-       "locator": "Lore:Stormhold Crystal",
-       "url": "https://en.uesp.net/wiki/Lore:Stormhold_Crystal"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that hollow stones give back what they hold as speech"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Raw crystal sold to Stormhold's crystal-cutters; a share of every load goes to the Vicecanons for the right to dig.",
+     "text": "The crew sell clear amethyst to the cutters of Stormhold, who send a boat for it. They take lamp oil, wax and salt from the Reeka-Veesa hunters, and owe Nuxhal for the hides of last year.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "mine icon (5,-64)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Stormhold Crystal",
-       "locator": "Lore:Stormhold Crystal",
-       "url": "https://en.uesp.net/wiki/Lore:Stormhold_Crystal"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that hollow stones give back what they hold as speech"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A small ancestor shrine stands at the mouth of the adit, where the delvers pause before going down.",
+     "text": "The sisters set a drop of sap from Stormhold's tree in each miner's wax.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "mine icon (5,-64)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Stormhold Crystal",
-       "locator": "Lore:Stormhold Crystal",
-       "url": "https://en.uesp.net/wiki/Lore:Stormhold_Crystal"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that hollow stones give back what they hold as speech"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Rockfall traps in the timber-propped galleries. Giant spiders nest in the old walled-off galleries deeper in.",
+     "text": "Giant spiders in the old workings, and below them the voice that uses the crystals.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "mine icon (5,-64)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Stormhold Crystal",
-       "locator": "Lore:Stormhold Crystal",
-       "url": "https://en.uesp.net/wiki/Lore:Stormhold_Crystal"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that hollow stones give back what they hold as speech"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A vein that hums. The pit-boss wants a volunteer to go through the old delvers' wall across a gallery.",
+     "text": "The pit-boss wants a stranger to go behind the wall, since the stones do not know a stranger's name yet. A hollow stone sold by mistake to Stormhold has begun to give its buyer advice.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "mine icon (5,-64)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Stormhold Crystal",
-       "locator": "Lore:Stormhold Crystal",
-       "url": "https://en.uesp.net/wiki/Lore:Stormhold_Crystal"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "stormhold.md",
-       "locator": "story/lore/stormhold.md"
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/shadowfen.md",
+       "locator": "story/lore/regions/shadowfen.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: that hollow stones give back what they hold as speech"
       }
      ]
     }
@@ -2796,42 +2808,46 @@
    "gives": [
     {
      "kind": "ore-vein",
-     "detail": "geode veins of amethyst and garnet, the Stormhold Crystal",
-     "count": 4,
-     "sharp": true
+     "detail": "amethyst and garnet in the first level",
+     "count": 1
     },
     {
      "kind": "ore-vein",
-     "detail": "iron ore",
-     "count": 2
+     "detail": "iron in the old drift",
+     "count": 1
     },
     {
      "kind": "smelter",
-     "detail": "in the tipping-yard",
+     "detail": "in the yard above the adit",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "giant spiders in the walled-off galleries",
-     "count": 5,
-     "reward": "boss-chest"
+     "detail": "giant spiders behind the wall, their webs hung with chips",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "interior"
     },
     {
      "kind": "combat-boss",
-     "detail": "a giant spider brood-mother in the deepest gallery",
+     "detail": "the shape in the throne, a priest-shade whose voice comes from the stones",
      "count": 1,
-     "reward": "boss-chest"
+     "reward": "boss-chest",
+     "setting": "interior"
     },
     {
      "kind": "boss-chest",
-     "detail": "behind the old wall",
+     "detail": "under the crystal throne",
      "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the Listener, on the throne's arm",
+     "count": 1,
+     "sharp": true
     }
    ],
-   "discovery": {
-    "what": "crystal mine with a glittering tip",
-    "only": "A slope of waste amethyst and garnet that shines violet and red."
-   }
+   "place_kind_id": "mine"
   },
   {
    "id": "nenria",

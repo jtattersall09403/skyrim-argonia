@@ -239,7 +239,7 @@ It promises the player: Hostile occupants: fire-scarred undead on the floor of t
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Gas collects in the pit, vents in the burned floor burn with open flame and fire-scarred undead wander the floor of the cut. <!-- place_note:mine-m22-m103/dangers --> <!-- place_law:mine-m22-m103; place_danger:mine-m22-m103 -->
 
-The nearest stop is the boat stop at Soulrest, 670 m away by road. Roads run from it to The Purse Beam (track, 440 m east), The Red Stack (track, 530 m north-east), Soulrest (track, 670 m south-west), Naxan (track, 770 m north-west), Armanias (track, 2.1 km north) and Teth-Kasa Station (track, 2.2 km north). <!-- travel_approach:mine-m22-m103; road_node:place=mine-m22-m103 -->
+The nearest stop is the boat stop at Soulrest, 670 m away by road. Roads run from it to Deshaa (track, 440 m east), The Red Stack (track, 530 m north-east), Soulrest (track, 670 m south-west), Naxan (track, 770 m north-west), Armanias (track, 2.1 km north) and Teth-Kasa Station (track, 2.2 km north). <!-- travel_approach:mine-m22-m103; road_node:place=mine-m22-m103 -->
 
 
 ### Blackdrift

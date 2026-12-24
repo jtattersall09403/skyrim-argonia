@@ -5847,276 +5847,222 @@
    "id": "outpost-m7-m77",
    "name": "Hutan-Ketu",
    "status": "abandoned",
-   "held_by": "A storm-wamasu and its young; the Hutan-Tzel post is dead",
+   "held_by": "a storm-wamasu and her young",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D5",
-   "importance": 2,
-   "summary": "The Hutan-Tzel penned a storm-wamasu in a flooded cave under this river bank and ruled it with a rune-carved totem. Then the totem was split. The stockade is burnt in long black streaks and the canoe shed has half fallen in, and at night the water under the bank lights up from below.",
+   "importance": 3,
+   "summary": "Blue light comes and goes under the river bank at night at Hutan-Ketu. The eggs of a storm-wamasu lie in the water of a cave there, and each one flickers with its own lightning until it is ready to hatch. Then it goes dark. The tribe that watched over them is dead in the stockade above, and there is an axe in the totem.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Hutan-Ketu is a dead outpost of the Hutan-Tzel on the river west of Helstrom. Under its bank is a flooded cave, the pen where the Hutan-Tzel kept a storm-wamasu, the great lightning-charged beast of the swamp.",
+     "text": "A flooded cave lit by the flicker of wamasu eggs, where the one that goes dark is about to hatch. Small, a burnt stockade on a river bank under a split black totem.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -11,6"
-      },
-      {
        "kind": "reasoning",
-       "title": "the cast of lethal places, owner #128 item 62",
-       "locator": "docs/design/d5-places.md"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
+       "kind": "dossier",
        "title": "story/lore/topics/fauna-hazards.md",
        "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/design/world/74-ecology.md",
-       "locator": "story/design/world/74-ecology.md"
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "docs/design/wonders.md",
+       "locator": "docs/design/wonders.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Hutan-Tzel carried word between Helstrom and the Gideon country, and they penned the storm-wamasu under their post because their naheesh believed a captive beast turned the wood's other beasts away. A rune-totem at the pen's mouth was said to bind it. This spring the totem was found split, and the post was found dead.",
+     "text": "The tribe has fed this nest for nine generations. Their naheesh in the west has had no word since the thaw.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -11,6"
-      },
-      {
        "kind": "reasoning",
-       "title": "the cast of lethal places, owner #128 item 62",
-       "locator": "docs/design/d5-places.md"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
+       "kind": "dossier",
        "title": "story/lore/topics/fauna-hazards.md",
        "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/design/world/74-ecology.md",
-       "locator": "story/design/world/74-ecology.md"
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "docs/design/wonders.md",
+       "locator": "docs/design/wonders.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The post is empty of the living. The storm-wamasu stays in its pen and has bred; its young lie in the shallows of the bank. Boats on the river pass the landing without stopping.",
+     "text": "The totem has been split, and she no longer knows that she was a guest. Of forty eggs in the outer cave nine are dark. The six who lived here were struck once each as children, on purpose, by a hatchling. The branching scar was their mark.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -11,6"
-      },
-      {
        "kind": "reasoning",
-       "title": "the cast of lethal places, owner #128 item 62",
-       "locator": "docs/design/d5-places.md"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
+       "kind": "dossier",
        "title": "story/lore/topics/fauna-hazards.md",
        "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/design/world/74-ecology.md",
-       "locator": "story/design/world/74-ecology.md"
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "docs/design/wonders.md",
+       "locator": "docs/design/wonders.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "The post is dead. Six Hutan-Tzel died at the post. Their naheesh, in the west, wants to know who split the totem.",
+     "text": "None. Six Hutan-Tzel lie where they fell, and none of them was killed by lightning.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -11,6"
-      },
-      {
        "kind": "reasoning",
-       "title": "the cast of lethal places, owner #128 item 62",
-       "locator": "docs/design/d5-places.md"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
+       "kind": "dossier",
        "title": "story/lore/topics/fauna-hazards.md",
        "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/design/world/74-ecology.md",
-       "locator": "story/design/world/74-ecology.md"
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "docs/design/wonders.md",
+       "locator": "docs/design/wonders.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "It was a go-between post that took a toll on river boats and guided travellers between Helstrom and the west.",
+     "text": "The Hutan-Tzel brought fish and hides to the nest and took shed scale and spent shell away.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -11,6"
-      },
-      {
        "kind": "reasoning",
-       "title": "the cast of lethal places, owner #128 item 62",
-       "locator": "docs/design/d5-places.md"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
+       "kind": "dossier",
        "title": "story/lore/topics/fauna-hazards.md",
        "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/design/world/74-ecology.md",
-       "locator": "story/design/world/74-ecology.md"
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "docs/design/wonders.md",
+       "locator": "docs/design/wonders.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The Hutan-Tzel believed the rune-totem bound the beast by a rule only their tribe could read. The split totem still stands at the pen's mouth, its runes scorched black.",
+     "text": "Their message-stick lies in the canoe with half a sentence on it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -11,6"
-      },
-      {
        "kind": "reasoning",
-       "title": "the cast of lethal places, owner #128 item 62",
-       "locator": "docs/design/d5-places.md"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
+       "kind": "dossier",
        "title": "story/lore/topics/fauna-hazards.md",
        "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/design/world/74-ecology.md",
-       "locator": "story/design/world/74-ecology.md"
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "docs/design/wonders.md",
+       "locator": "docs/design/wonders.md"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The wamasu young lie in the shallows and ambush from the water. In the pen, the storm-wamasu charges the water with lightning. A player who fights it from the water is struck through it, so the ledges are the place to fight from.",
+     "text": "Young wamasu in the water, the mother beyond them, and any egg that goes dark.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -11,6"
-      },
-      {
        "kind": "reasoning",
-       "title": "the cast of lethal places, owner #128 item 62",
-       "locator": "docs/design/d5-places.md"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
+       "kind": "dossier",
        "title": "story/lore/topics/fauna-hazards.md",
        "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/design/world/74-ecology.md",
-       "locator": "story/design/world/74-ecology.md"
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "reasoning",
-       "title": "the rules lethal places are authored by",
-       "locator": "docs/research/world/late-game-dangerous-places.md",
-       "section": "9"
+       "kind": "dossier",
+       "title": "docs/design/wonders.md",
+       "locator": "docs/design/wonders.md"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "An axe of Imperial make is buried in the split totem, and a set of Imperial boot-prints is still pressed in the dried mud by it. The Hutan-Tzel's message-stick lies in the canoe shed, carved with the last words that their naheesh sent to the post.",
+     "text": "Whose axe is in the totem, and whose boots are in the dried mud. The naheesh would want one egg brought home.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -11,6"
-      },
-      {
        "kind": "reasoning",
-       "title": "the cast of lethal places, owner #128 item 62",
-       "locator": "docs/design/d5-places.md"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
+       "kind": "dossier",
        "title": "story/lore/topics/fauna-hazards.md",
        "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "story/design/world/74-ecology.md",
-       "locator": "story/design/world/74-ecology.md"
+       "kind": "dossier",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "docs/design/wonders.md",
+       "locator": "docs/design/wonders.md"
       }
      ]
     }
@@ -6142,45 +6088,40 @@
    "gives": [
     {
      "kind": "combat-creature",
-     "detail": "wamasu young in the shallows of the bank",
-     "count": 3,
+     "detail": "hatchlings from the dark eggs, and half-grown young in the second cavern",
+     "count": 1,
      "reward": "treasure"
     },
     {
-     "kind": "treasure",
-     "detail": "the go-betweens' toll chest in the canoe shed",
-     "count": 1
-    },
-    {
-     "kind": "combat-creature",
-     "detail": "half-grown wamasu on the pen's lower ledges",
-     "count": 2,
+     "kind": "combat-boss",
+     "detail": "the storm-wamasu, who is fought from the high shelf",
+     "count": 1,
      "reward": "boss-chest"
     },
     {
-     "kind": "combat-boss",
-     "detail": "the storm-wamasu in its flooded pen",
-     "count": 1,
-     "reward": "unique-item"
-    },
-    {
      "kind": "boss-chest",
-     "detail": "the Hutan-Tzel's offerings on the pen's highest ledge",
+     "detail": "the tribe's offerings on the shelf",
      "count": 1
     },
     {
      "kind": "unique-item",
-     "detail": "the Thunder-Totem, the rune-stone of the split totem worn as an amulet, which turns lightning aside",
+     "detail": "the Thunder-Totem",
      "count": 1,
      "sharp": true
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "a wamasu egg that is still alight, which an alchemist will ask about",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "the canoe shed's paint-box and bone fetishes",
+     "count": 1
     }
    ],
    "place_kind_id": "cave",
-   "symbol_id": "icon.cave",
-   "discovery": {
-    "what": "broken pen of a storm-beast",
-    "only": "A flooded cave where a storm-beast was penned until its totem was split."
-   }
+   "symbol_id": "icon.cave"
   },
   {
    "id": "tribal-camp-m2-m71",

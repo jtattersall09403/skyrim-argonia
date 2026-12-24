@@ -4116,13 +4116,13 @@
    "id": "ayiin",
    "name": "Ayiin",
    "status": "inhabited",
-   "held_by": "The Stone-Sleepers of Tsonac",
+   "held_by": "its elder, for the families behind the falls",
    "population": 7,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D3",
-   "importance": 2,
-   "summary": "An aqueduct brings water from the mesa cliff to the saw-pits on the river, and seven stone houses fill the bays beneath it. It drips, so there is a garden on every roof. A quarry cart has overturned on the smooth bed of the ford and lies there with its wheels up.",
+   "importance": 3,
+   "summary": "A river comes out of the top of this xanmeer and goes down it on all four sides. The Stone-Sleepers have looked for its spring and never found one. Their seven houses are the old terrace rooms behind the falls, and a visitor calls from the ford and waits for a hand to come through the water and beckon.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4141,246 +4141,292 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The Stone-Sleepers' eastern hamlet stands on a river below the mesa where the Kalaxo Cut quarry works. The road from it runs a day north to Thorn.",
+     "text": "Water comes out of the top of a pyramid and falls down every side of it, and the village lives behind the water. Medium, one stepped pyramid against the mesa cliff, with seven homes inside its falls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "The Stone-Sleepers of Tsonac build in stone over Velothi and Ayleid foundations and quarry the jungle uplands (culture record sky-blue); the Xit-Xaht, a tribe that never stopped building in stone (Lore:Xit-Xaht, tribes.md); the map's pale-blue triangle on this river; on a river arm below the Kalaxo Cut quarry on the mesa's east side"
-      },
-      {
-       "kind": "map",
-       "title": "Ayiin is the pale-blue triangle on a river arm on the mesa's east side, south of Kalaxo Cut",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonia in 4E 201 (state document)",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "Culture records",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a xanmeer built as a waterworks"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Founded as the Stone-Sleepers took the quarries of the east mesa after the Archeins' time.",
+     "text": "The builders raised it before the Duskfall to water the whole mesa. The Stone-Sleepers came to the mesa quarries after the Archeins' time and the water was already running.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "Ayiin: no UESP page; the Stone-Sleepers' hamlets"
-      },
-      {
-       "kind": "map",
-       "title": "Ayiin is the pale-blue triangle on a river arm on the mesa's east side, south of Kalaxo Cut",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonia in 4E 201 (state document)",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "Culture records",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a xanmeer built as a waterworks"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Eight live there, working the Kalaxo Cut quarry upstream and fishing the river.",
+     "text": "The water has begun to come up warm. Last week it brought up a sandal with a carved strap, and it was new. Nothing true is said in front of the falls. A person with something serious to say takes the listener through the water, where neither can be overheard and both are wet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "Ayiin: no UESP page; the Stone-Sleepers' hamlets"
-      },
-      {
-       "kind": "map",
-       "title": "Ayiin is the pale-blue triangle on a river arm on the mesa's east side, south of Kalaxo Cut",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonia in 4E 201 (state document)",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "Culture records",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a xanmeer built as a waterworks"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Stone-Sleeper families, a gang of quarrymen and an elder who knows every carter on the Thorn road by name and by debt.",
+     "text": "Seven: an elder, two quarry couples, a carver and a boy who knows the bars by feel and has been told not to.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "The Stone-Sleepers of Tsonac build in stone over Velothi and Ayleid foundations and quarry the jungle uplands (culture record sky-blue); the Xit-Xaht, a tribe that never stopped building in stone (Lore:Xit-Xaht, tribes.md); the map's pale-blue triangle on this river; on a river arm below the Kalaxo Cut quarry on the mesa's east side"
-      },
-      {
-       "kind": "map",
-       "title": "Ayiin is the pale-blue triangle on a river arm on the mesa's east side, south of Kalaxo Cut",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonia in 4E 201 (state document)",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "Culture records",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a xanmeer built as a waterworks"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Ayiin's people sell quarried stone and fish to Thorn's builders and buy grain and metal tools.",
+     "text": "Terrace fish and cut stone go down to Thorn. The families mend the channels and are fed by them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "Ayiin: no UESP page; the Stone-Sleepers' hamlets"
-      },
-      {
-       "kind": "map",
-       "title": "Ayiin is the pale-blue triangle on a river arm on the mesa's east side, south of Kalaxo Cut",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonia in 4E 201 (state document)",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "Culture records",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a xanmeer built as a waterworks"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A cairn takes the place of a tree; the elder reports dreams to Tsonac.",
+     "text": "No tree grows here. The elder dreams with her head against the wet wall and carries what she dreams to Tsonac.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "Ayiin: no UESP page; the Stone-Sleepers' hamlets"
-      },
-      {
-       "kind": "map",
-       "title": "Ayiin is the pale-blue triangle on a river arm on the mesa's east side, south of Kalaxo Cut",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonia in 4E 201 (state document)",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "Culture records",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a xanmeer built as a waterworks"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles prowl the river bank at Ayiin. The odd thief works the road toward Thorn.",
+     "text": "Stone guardians wake in the waterworks when a bar is pulled out of order.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "Ayiin: no UESP page; the Stone-Sleepers' hamlets"
-      },
-      {
-       "kind": "map",
-       "title": "Ayiin is the pale-blue triangle on a river arm on the mesa's east side, south of Kalaxo Cut",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonia in 4E 201 (state document)",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "Culture records",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a xanmeer built as a waterworks"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A quarry cart overturned in the ford with a locked chest under it, and an elder who wants to know who has been leaving shells at Balormaak's gate, since every family in Ayiin denies it.",
+     "text": "Whose sandal. The elder asks who has been leaving shells at Balormaak's gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "The Stone-Sleepers of Tsonac build in stone over Velothi and Ayleid foundations and quarry the jungle uplands (culture record sky-blue); the Xit-Xaht, a tribe that never stopped building in stone (Lore:Xit-Xaht, tribes.md); the map's pale-blue triangle on this river; on a river arm below the Kalaxo Cut quarry on the mesa's east side"
-      },
-      {
-       "kind": "map",
-       "title": "Ayiin is the pale-blue triangle on a river arm on the mesa's east side, south of Kalaxo Cut",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonia in 4E 201 (state document)",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/murkmire.md",
+       "locator": "story/lore/regions/murkmire.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "Culture records",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a xanmeer built as a waterworks"
       }
      ]
     }
    ],
    "gives": [
     {
+     "kind": "free-bed",
+     "detail": "a stone shelf behind the third fall, with dry reeds",
+     "count": 1
+    },
+    {
      "kind": "trader-general",
-     "detail": "the elder sells food, quarry picks and tools, and hunting bows and arrows for the Balormaak road",
+     "detail": "an elder who sells food, picks and bows from a niche behind the water",
      "count": 1
     },
     {
      "kind": "fishing",
-     "detail": "from the stone jetty",
+     "detail": "a different fish on each terrace",
      "count": 1
     },
     {
-     "kind": "free-bed",
-     "detail": "a bed in the elder's house",
-     "count": 1
-    },
-    {
-     "kind": "combat-creature",
-     "detail": "a crocodile on the riverbank path",
+     "kind": "combat-foes",
+     "detail": "old stone guardians of the waterworks, who wake when a bar is pulled out of order",
      "count": 1,
-     "reward": "treasure"
+     "reward": "treasure",
+     "setting": "interior"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the engine-priest, a dried king in the machine-room",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "interior"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the vault beside the lit passage",
+     "count": 1
     },
     {
      "kind": "treasure",
-     "detail": "the cart under the ford, its chest still locked, with a stone-buyer's gold and a carved jade cup",
+     "detail": "an overturned quarry cart in the ford",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the fourth vakka stone",
      "count": 1,
      "sharp": true
     }
-   ],
-   "discovery": {
-    "what": "houses between the piers of an aqueduct",
-    "only": "Seven houses under the arches of a working aqueduct, with a garden on every roof where it drips."
-   }
+   ]
   },
   {
    "id": "cave-11-m71",

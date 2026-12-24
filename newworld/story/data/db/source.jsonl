@@ -344,6 +344,7 @@
 {"id":"dossier-an-xileel-md","kind":"dossier","title":"story/lore/an-xileel.md","locator":"an-xileel.md"}
 {"id":"dossier-archon-md","kind":"dossier","title":"story/lore/archon.md","locator":"archon.md"}
 {"id":"dossier-black-marsh-province-md","kind":"dossier","title":"story/lore/black-marsh-province.md","locator":"black-marsh-province.md"}
+{"id":"dossier-docs-design-wonders-md","kind":"dossier","title":"docs/design/wonders.md","locator":"docs/design/wonders.md"}
 {"id":"dossier-lilmoth-md","kind":"dossier","title":"story/lore/lilmoth.md","locator":"lilmoth.md"}
 {"id":"dossier-naka-desh","kind":"dossier","title":"story/lore/tribes.md","locator":"Naka-Desh"}
 {"id":"dossier-newworld-sources-research-cultures-json","kind":"dossier","title":"Culture record: sky-blue","locator":"newworld/sources/research/cultures.json"}
@@ -374,8 +375,10 @@
 {"id":"dossier-story-lore-topics-hist-and-sap-md","kind":"dossier","title":"hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md"}
 {"id":"dossier-story-lore-topics-hist-placement-md","kind":"dossier","title":"Hist placement","locator":"story/lore/topics/hist-placement.md"}
 {"id":"dossier-story-lore-topics-history-timeline-md","kind":"dossier","title":"history-timeline.md","locator":"story/lore/topics/history-timeline.md"}
+{"id":"dossier-story-lore-topics-kothringi-md","kind":"dossier","title":"story/lore/topics/kothringi.md","locator":"story/lore/topics/kothringi.md"}
 {"id":"dossier-story-lore-topics-loading-facts-md","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md"}
 {"id":"dossier-story-lore-topics-lost-peoples-md","kind":"dossier","title":"lost-peoples.md","locator":"story/lore/topics/lost-peoples.md"}
+{"id":"dossier-story-lore-topics-material-culture-md","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md"}
 {"id":"dossier-story-lore-topics-prisons-md","kind":"dossier","title":"The prison province","locator":"story/lore/topics/prisons.md"}
 {"id":"dossier-story-lore-tribes-md","kind":"dossier","title":"Tribes","locator":"story/lore/tribes.md"}
 {"id":"dossier-topics-ecology-encounters-loot-md","kind":"dossier","title":"story/lore/topics/ecology-encounters-loot.md","locator":"topics/ecology-encounters-loot.md"}
@@ -387,6 +390,15 @@
 {"id":"extrapolation-docs-design-block-test-md","kind":"extrapolation","title":"The block test: the proving ground","locator":"docs/design/block-test.md"}
 {"id":"extrapolation-docs-design-province-silhouettes-md","kind":"extrapolation","title":"How every place of the province is told apart","locator":"docs/design/province-silhouettes.md"}
 {"id":"extrapolation-docs-design-town-character-md","kind":"extrapolation","title":"the place's character, from its record and the living-towns study","locator":"docs/design/town-character.md"}
+{"id":"extrapolation-extrapolation-a-family-that-grew-one-as-large-as-a-farm","kind":"extrapolation","title":"Extrapolation: a family that grew one as large as a farm"}
+{"id":"extrapolation-extrapolation-a-library-hung-in-air-under-water","kind":"extrapolation","title":"Extrapolation: a library hung in air under water"}
+{"id":"extrapolation-extrapolation-a-second-ship","kind":"extrapolation","title":"Extrapolation: a second ship"}
+{"id":"extrapolation-extrapolation-a-xanmeer-built-as-a-waterworks","kind":"extrapolation","title":"Extrapolation: a xanmeer built as a waterworks"}
+{"id":"extrapolation-extrapolation-that-clay-round-burning-trees-fused-to-glass-and-tha","kind":"extrapolation","title":"Extrapolation: that clay round burning trees fused to glass, and that people live in them"}
+{"id":"extrapolation-extrapolation-that-hollow-stones-give-back-what-they-hold-as-speec","kind":"extrapolation","title":"Extrapolation: that hollow stones give back what they hold as speech"}
+{"id":"extrapolation-extrapolation-that-one-was-missed","kind":"extrapolation","title":"Extrapolation: that one was missed"}
+{"id":"extrapolation-extrapolation-the-coral-tree-it-is-dead-and-speaks-to-no-one-so-no","kind":"extrapolation","title":"Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"}
+{"id":"extrapolation-extrapolation-the-hall-and-the-kites-flown-indoors","kind":"extrapolation","title":"Extrapolation: the hall and the kites flown indoors"}
 {"id":"extrapolation-newworld-places-giovesse","kind":"extrapolation","title":"the place's character, from its record, the built huts (codex-city-kit-builder 94ea501, cities/gideon/reedrooms.json) and main quest 6","locator":"newworld/places/giovesse"}
 {"id":"extrapolation-newworld-places-imperial-ruin-m7-m61-design-md","kind":"extrapolation","title":"the place's character, from its record and what is built there","locator":"newworld/places/imperial-ruin-m7-m61/design.md"}
 {"id":"extrapolation-newworld-sources-research-cultures-json","kind":"extrapolation","title":"research/cultures.json: culture rust","locator":"newworld/sources/research/cultures.json"}
@@ -402,7 +414,6 @@
 {"id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","kind":"extrapolation","title":"argonia-4e201-state.md","locator":"story/lore/extrapolation/argonia-4e201-state.md"}
 {"id":"extrapolation-story-lore-extrapolation-settlement-register-md","kind":"extrapolation","title":"Settlement register","locator":"story/lore/extrapolation/settlement-register.md"}
 {"id":"extrapolation-story-lore-regions-middle-argonia-md","kind":"extrapolation","title":"story/lore/regions/middle-argonia.md","locator":"story/lore/regions/middle-argonia.md"}
-{"id":"extrapolation-story-lore-topics-fauna-hazards-md","kind":"extrapolation","title":"story/lore/topics/fauna-hazards.md","locator":"story/lore/topics/fauna-hazards.md"}
 {"id":"extrapolation-story-lore-topics-hist-and-sap-md","kind":"extrapolation","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md"}
 {"id":"extrapolation-story-lore-topics-kothringi-md","kind":"extrapolation","title":"story/lore/topics/kothringi.md","locator":"story/lore/topics/kothringi.md"}
 {"id":"extrapolation-story-lore-topics-lost-peoples-md","kind":"extrapolation","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md"}
@@ -412,7 +423,6 @@
 {"id":"map-cell-10-90","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 10,-90"}
 {"id":"map-cell-11-102","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,-102"}
 {"id":"map-cell-11-3","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,3"}
-{"id":"map-cell-11-6","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,6"}
 {"id":"map-cell-11-84","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,-84"}
 {"id":"map-cell-12-74","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -12,-74"}
 {"id":"map-cell-12-83","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 12,-83"}
@@ -428,13 +438,11 @@
 {"id":"map-cell-16-87","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -16,-87"}
 {"id":"map-cell-17-6","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,6"}
 {"id":"map-cell-17-77","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,-77"}
-{"id":"map-cell-17-86","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,-86"}
 {"id":"map-cell-17-97","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,-97"}
 {"id":"map-cell-18-84","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -18,-84"}
 {"id":"map-cell-18-91","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -18,-91"}
 {"id":"map-cell-19-10","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 19,10"}
 {"id":"map-cell-19-101","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-101"}
-{"id":"map-cell-19-103","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-103"}
 {"id":"map-cell-19-79","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-79"}
 {"id":"map-cell-19-82","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-82"}
 {"id":"map-cell-19-95","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-95"}
@@ -519,7 +527,7 @@
 {"id":"reasoning-argonians-worship-sithis-lore-sithis-a-ferry-crew-on-a-predator-filled","kind":"reasoning","title":"Argonians worship Sithis (Lore:Sithis); a ferry crew on a predator-filled channel asks for a safe crossing"}
 {"id":"reasoning-argonians-worship-sithis-lore-sithis-falling-timber-is-the-camp-s-kill","kind":"reasoning","title":"Argonians worship Sithis (Lore:Sithis); falling timber is the camp's killer, so its crew asks for luck at the felling-post"}
 {"id":"reasoning-arnesian-jungle-uesp-s-lore-arnesia-and-the-4e-201-state-document","kind":"reasoning","title":"Arnesian Jungle: UESP's Lore:Arnesia and the 4E 201 state document"}
-{"id":"reasoning-ayiin-no-uesp-page-the-stone-sleepers-hamlets","kind":"reasoning","title":"Ayiin: no UESP page; the Stone-Sleepers' hamlets"}
+{"id":"reasoning-authored-in-the-overhaul-of-the-minor-places-owner-2026-12-24","kind":"reasoning","title":"authored in the overhaul of the minor places (owner, 2026-12-24)"}
 {"id":"reasoning-balormaak-no-uesp-page-the-cantemiric-velothi-s-eastern-seaboard-settl","kind":"reasoning","title":"Balormaak: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"}
 {"id":"reasoning-barge-measured-2026-11-17-tools-argonia-world-esm-py-obnd-of-imperials","kind":"reasoning","title":"barge measured 2026-11-17: tools/argonia_world/esm.py OBND of ImperialShip01Base; out/newworld/water_classified.png and terrain/heightmap.npy"}
 {"id":"reasoning-black-marsh-was-an-imperial-province-until-the-argonians-drove-the-emp","kind":"reasoning","title":"Black Marsh was an Imperial province until the Argonians drove the Empire out (story/lore/topics/history-timeline.md)"}
@@ -593,7 +601,6 @@
 {"id":"reasoning-shipwreck-off-natai","kind":"reasoning","title":"shipwreck off Natai"}
 {"id":"reasoning-shipwreck-on-the-sea-of-mists","kind":"reasoning","title":"shipwreck on the Sea of Mists"}
 {"id":"reasoning-stone-grey-culture-farmsteads-and-villages-in-the-stormhold-manner","kind":"reasoning","title":"stone-grey culture: farmsteads and villages in the Stormhold manner"}
-{"id":"reasoning-stormhold-crystals-dug-under-the-city-lore-stormhold-mine-icon-in-the-","kind":"reasoning","title":"Stormhold Crystals dug under the city (Lore:Stormhold); mine icon in the hills above Tenmal (map)"}
 {"id":"reasoning-stormhold-s-dunmer-minority-farms-the-country-round-the-city-farm-icon","kind":"reasoning","title":"Stormhold's Dunmer minority farms the country round the city; farm icon W of Jal-Veesa (map)"}
 {"id":"reasoning-stormhold-s-dunmer-minority-stormhold-md-spine-10-2-causeway-farm-siti","kind":"reasoning","title":"Stormhold's Dunmer minority (stormhold.md, spine §10.2); causeway farm siting SW of Fort Willowmoth on the map; Dunmer house names (Vandrel)"}
 {"id":"reasoning-story-design-quests-lines-pirates-md","kind":"reasoning","title":"owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md","locator":"story/design/quests/lines/pirates.md"}
@@ -606,7 +613,7 @@
 {"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md-section-2-3","kind":"reasoning","title":"Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of the White Pans is open shingle on the map","locator":"story/lore/extrapolation/argonia-4e201-state.md section 2-3"}
 {"id":"reasoning-story-lore-extrapolation-settlement-register-md","kind":"reasoning","title":"Spray-Folk of Seafalls (state §10.2) + salt as a sea-coast trade good (settlement-register)","locator":"story/lore/extrapolation/settlement-register.md"}
 {"id":"reasoning-story-lore-topics-lost-peoples-md-story-lore-tribes-md-story-lore-extr","kind":"reasoning","title":"Cantemiric Velothi died in the Knahaten Flu 2E 560-603; Yina's Agaceph moved in after (spine section 10, tribes.md); Sethiral stands on the river bank above Yina on the map","locator":"story/lore/topics/lost-peoples.md; story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"}
-{"id":"reasoning-story-lore-tribes-md-story-lore-extrapolation-argonia-4e201-state-md-s","kind":"reasoning","title":"Agaceph looted the Maran mission at Umpholo (tribes.md, Lore:Argonian); the mission died 3E 378-399 (spine section 10); Agaceph are exclusive to Middle Argonia and are illusionists","locator":"story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"}
+{"id":"reasoning-story-lore-tribes-md-story-lore-extrapolation-argonia-4e201-state-md-s","kind":"reasoning","title":"Helstrom's Root-Folk send eggs and hunters out to stations (spine section 10, culture forest-green); Saxhleel are the Hist-folk; the Sarpa live in Middle Argonia (tribes.md); eggs are tended under the Hist","locator":"story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"}
 {"id":"reasoning-story-lore-tribes-md-story-lore-topics-lost-peoples-md-story-lore-extr","kind":"reasoning","title":"Agaceph hamlets reuse ruins and are illusionists (tribes.md); Cantemiric Velothi died in the Knahaten Flu 2E 560-603 so the ruin is empty (spine section 10); Sethiral stands on the river bank at Yina on the map","locator":"story/lore/tribes.md; story/lore/topics/lost-peoples.md; story/lore/extrapolation/argonia-4e201-state.md section 10"}
 {"id":"reasoning-the-interior-rivers-all-drain-to-middle-argonia-so-a-lake-is-where-the","kind":"reasoning","title":"The interior rivers all drain to Middle Argonia, so a lake is where they pool (Lore:Middle Argonia)","locator":"The interior rivers all drain to Middle Argonia, so a lake is where they pool (Lore:Middle Argonia)"}
 {"id":"reasoning-the-main-quest-s-plot-quests-1-to-4-story-design-quests-lines-main-plo","kind":"reasoning","title":"the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"}
@@ -637,7 +644,6 @@
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-fort-ha","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Fort Halfwall: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-fort-re","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Fort Reedmoth: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-fort-sw","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Fort Swiftmoth: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-gourdho","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-guar-ri","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Guar Ring: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-honeytr","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Honeytree: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-inoio-a","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for Inoio: a Project Tamriel name"}
@@ -653,7 +659,6 @@
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-bla","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Black Ribs: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-cha","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Chained Spire: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-chi","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Child's Midden: a Project Tamriel name"}
-{"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-cor","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-fox","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Fox Crown: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-gol","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Gold-Ringed Bull: a Project Tamriel name"}
 {"id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-the-hor","kind":"reasoning","title":"UESP search of the Lore namespace (2026-11-08) finds no page for the Horned Barn: a Project Tamriel name"}

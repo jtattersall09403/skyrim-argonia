@@ -11,7 +11,7 @@ grouped by cause. Edits nothing.
 Check families, each a function of one context dict so the tests feed it a small broken fixture:
   internal   a place record against itself. Its number of people and its footprint radius are
              early estimates that bind nobody (owner, 2026-12-23): no rule holds either to a range. A friendly
-             lived place gives no fight inside it; a hostile or abandoned place no service; a second loot store
+             lived place gives no fight inside it but in what its design has under it; a hostile or abandoned place no service; a second loot store
              stands only as the reward of a fight the record gives; a trade needs people; an ore vein a mine;
              held_by, the people note's number and the words agree with the population and disposition.
   ground     a record's water words, siting and on_water against the raster (the source note, which is about the
@@ -127,6 +127,7 @@ def load(root: Path = REPO, out: Path | None = None) -> dict:
         ps[r["place_id"]].append(dict(r, _ev=ev))
     ctx["place_source"] = ps
     designs = place_designs.rows()
+    ctx["under"] = {d["place_id"] for d in designs if (d.get("under") or {}).get("scale", "none") != "none"}
     ctx["kit_built"] = {d["place_id"] for d in designs if d["method"] == "kit"}
     ctx["designs"] = {d["place_id"]: " ".join(d.get(k) or "" for k in ("environment", "reason", "offers", "role")) for d in designs}
     ctx["source_place"] = {r["id"]: r for r, _ in T["source_place"]}
@@ -312,7 +313,8 @@ def check_internal(ctx, R: Report, only=None):
         if pop == 0 and p.get("status") == "inhabited":
             R.add("internal", "an inhabited place with nobody", pid, "status inhabited, population 0", ev)
         if disp == "friendly" and p.get("place_kind_id") in LIVED_IN:
-            bad = [g for g in G if g["give_kind_id"] in ("combat-boss", "combat-foes")]
+            bad = [g for g in G if g["give_kind_id"] in ("combat-boss", "combat-foes")
+                   and not (g.get("setting") == "interior" and pid in ctx.get("under", ()))]   # its dungeon below
             for g in bad:
                 R.add("internal", "a friendly place gives a fight inside it", pid,
                       f"friendly {p['place_kind_id']} gives {g['give_kind_id']}: {(g.get('detail') or '')[:80]}", g["_ev"])

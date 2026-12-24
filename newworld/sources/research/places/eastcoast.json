@@ -8052,235 +8052,214 @@
    "id": "icalca",
    "name": "Icalca",
    "status": "inhabited",
-   "held_by": "The Agaceph of Icalca, a raft-folk",
+   "held_by": "seven Agaceph scholars",
    "population": 7,
    "footprint_radius_m": 40,
    "siting": "lakeshore",
    "danger_band_id": "D4",
    "importance": 2,
-   "summary": "Painted screens stand along the edge of this raft hamlet on the western lake, each taller than the last. One of them is an illusion and is the way in. The Agaceph freeze intruders where they stand and then sit down to discuss them. A hook-pole has been left sticking out through the false one.",
+   "summary": "Seven painted towers float in a ring on the western lake, and the reflection has lights in it that the towers have not. The needle-faced Agaceph hung their library upside down in the water, where swamp rot cannot reach the paper. The books are the ones that a dead mission left behind. A visitor will be shown the door if he can say which tower is not there.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "An Agaceph hamlet on a lake in the west of Okuwun-Rahei. The Agaceph are a people of Middle Argonia and live nowhere else.",
+     "text": "A monastery of rafts whose library hangs underneath it, in seven lit bells, at the bottom of a lake. Medium, a ring of seven painted rafts on still water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Icalca (searched 2026-11-08: no page)",
-       "locator": "no page"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "research/cultures.json: culture lime",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonian tribes",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "map",
-       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Agaceph looted the Maran mission at Umpholo (tribes.md, Lore:Argonian); the mission died 3E 378-399 (spine section 10); Agaceph are exclusive to Middle Argonia and are illusionists",
-       "locator": "story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"
+       "kind": "extrapolation",
+       "title": "Extrapolation: a library hung in air under water"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Agaceph looted the dead Maran mission at Umpholo for its books and shared the books out among their hamlets. A shelf of them stands in Icalca.",
+     "text": "A temple of Mara was founded at Umpholo about 3E 378 and its people died in a month. By 3E 399 the last book had gone. The Agaceph divided them by smell.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "research/cultures.json: culture lime",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonian tribes",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Agaceph looted the Maran mission at Umpholo (tribes.md, Lore:Argonian); the mission died 3E 378-399 (spine section 10); Agaceph are exclusive to Middle Argonia and are illusionists",
-       "locator": "story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a library hung in air under water"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "A hamlet of raft-houses lashed in a coil, bounded by painted reed screens. The Agaceph stay on their lake and sell tomes and illusion-work to buyers who ask politely.",
+     "text": "The lowest bell has been closed from inside for a month. A lamp moves in it. All seven scholars are accounted for. A question must be paid for with an answer to a different question. They find the exchange of thanks embarrassing and will paralyse a guest who insists on it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "research/cultures.json: culture lime",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonian tribes",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Agaceph looted the Maran mission at Umpholo (tribes.md, Lore:Argonian); the mission died 3E 378-399 (spine section 10); Agaceph are exclusive to Middle Argonia and are illusionists",
-       "locator": "story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a library hung in air under water"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "About eight Agaceph with rainbow scales and needle faces, who work razor-thin rafts; the eldest reads three languages.",
+     "text": "Seven scholars, scaled ruby, lemon, green, violet, blue, orange and one who says that he is white by choice.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "research/cultures.json: culture lime",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonian tribes",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Agaceph looted the Maran mission at Umpholo (tribes.md, Lore:Argonian); the mission died 3E 378-399 (spine section 10); Agaceph are exclusive to Middle Argonia and are illusionists",
-       "locator": "story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a library hung in air under water"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "The Agaceph sell or swap Maran books, scrolls and illusion-work. They live on fish and lake-grain.",
+     "text": "They copy and teach, and trade tracts for rice with the raft-folk of Hirecan.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "research/cultures.json: culture lime",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonian tribes",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Agaceph looted the Maran mission at Umpholo (tribes.md, Lore:Argonian); the mission died 3E 378-399 (spine section 10); Agaceph are exclusive to Middle Argonia and are illusionists",
-       "locator": "story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a library hung in air under water"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Their respect for the Hist is weak. They read the Maran books for amusement.",
+     "text": "They are respectful to the Hist and slightly bored by it. They read Mara's hymns aloud for the jokes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "research/cultures.json: culture lime",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonian tribes",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Agaceph looted the Maran mission at Umpholo (tribes.md, Lore:Argonian); the mission died 3E 378-399 (spine section 10); Agaceph are exclusive to Middle Argonia and are illusionists",
-       "locator": "story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a library hung in air under water"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Illusions that freeze, calm or turn strangers on each other; lake crocodiles in the shallows; and the bandits whom the Agaceph drive away from the hamlet.",
+     "text": "Lake crocodiles nose the bells. The guards of the lowest bell are made of light and their blades cut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "research/cultures.json: culture lime",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonian tribes",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Agaceph looted the Maran mission at Umpholo (tribes.md, Lore:Argonian); the mission died 3E 378-399 (spine section 10); Agaceph are exclusive to Middle Argonia and are illusionists",
-       "locator": "story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a library hung in air under water"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A Gaweja fisher has taken a raft-pole, valued by the eldest, and the eldest wants it back. The eldest also speaks of a ruin in the reeds that no raft has found, and will pay in Illusion tomes to learn where it lies.",
+     "text": "The eldest will pay in tomes for whatever is in the lowest bell, unread. A Gaweja fisher has a raft-pole belonging to the eldest and believes that it is an eel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "research/cultures.json: culture lime",
-       "locator": "newworld/sources/research/cultures.json"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonian tribes",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Agaceph looted the Maran mission at Umpholo (tribes.md, Lore:Argonian); the mission died 3E 378-399 (spine section 10); Agaceph are exclusive to Middle Argonia and are illusionists",
-       "locator": "story/lore/tribes.md; story/lore/extrapolation/argonia-4e201-state.md section 10"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a library hung in air under water"
       }
      ]
     }
@@ -8300,52 +8279,52 @@
    "gives": [
     {
      "kind": "trader-bookseller",
-     "detail": "Maran lore books and tracts, a shelf of them",
+     "detail": "mission books and tracts that they have finished with",
      "count": 1
     },
     {
      "kind": "trader-spells",
-     "detail": "Illusion tomes to Apprentice, and scrolls of the calm and the fear that the hamlet uses on intruders",
+     "detail": "illusion tomes and scrolls of calm and of fear",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Illusion",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the Unfinished Book, in the lowest bell",
      "count": 1,
      "sharp": true
     },
     {
-     "kind": "trainer",
-     "detail": "Illusion, Journeyman",
-     "count": 1
+     "kind": "combat-foes",
+     "detail": "the reader's guards, seven illusions of the seven scholars that wound as well as the real ones would",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
     },
     {
-     "kind": "fishing",
-     "detail": "lake fish and eels",
-     "count": 1
+     "kind": "combat-boss",
+     "detail": "the reader",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
     },
     {
      "kind": "combat-creature",
-     "detail": "lake crocodiles in the shallows",
+     "detail": "lake crocodiles about the bells",
      "count": 1,
-     "reward": "treasure"
+     "reward": "unique-item",
+     "setting": "interior"
     },
     {
-     "kind": "treasure",
-     "detail": "a bandit's cache by the reed screens",
-     "count": 1,
-     "setting": "nearby"
-    },
-    {
-     "kind": "combat-foes",
-     "detail": "bandits trying the landings, 3 to 4",
-     "count": 1,
-     "reward": "treasure",
-     "setting": "nearby",
-     "spot": "the lake landings beyond the reed screens",
-     "bearing_deg": 101,
-     "distance_m": 120
+     "kind": "fishing",
+     "detail": "eels off the planks",
+     "count": 1
     }
-   ],
-   "discovery": {
-    "what": "raft-folk behind a false screen",
-    "only": "A row of painted screens in which one is an illusion and the way in."
-   }
+   ]
   },
   {
    "id": "xibcan",

@@ -4807,165 +4807,216 @@
   },
   {
    "id": "lilmothiit-ruin-1-m107",
-   "name": "Kit Mounds",
-   "status": "ruined",
-   "held_by": "Ruined and empty; wildlife and the occasional scholar",
+   "name": "The Kite Hollow",
+   "status": "abandoned",
+   "held_by": "the plague-dead of the fox-folk",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "The doors of these turf domes are the height of a seated Argonian. Each has one room for sleeping and one for toys, and small clay foxes are still lined up along the walls. The Knahaten Flu came here late. A row of tall poles leads away from the third dome over the marsh and stops at nothing.",
+   "summary": "A grassy mound in the washes has thin poles standing out of it at all angles, like pins. A line runs down each pole into the ground. Under the mound is a hall as wide as a market square, and at the end of every line there is an orange paper kite with a real fox's tail.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Kit Mounds is a Lilmothiit ruin, a cluster of turf domes standing near the south of the washes.",
+     "text": "Three hundred orange kites hang in the air of an underground hall, one for each child who was hidden there. Tiny, a grass mound with poles on it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "Lost peoples",
+       "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Lilmothiit ruin in the Tulmek Washes"
+       "kind": "extrapolation",
+       "title": "Extrapolation: the hall and the kites flown indoors"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Kit Mounds was one of the fox-folk dens near the inland edge of the washes. Its families went inland toward Blackrose over generations in the Lilmothiit's long withdrawal, and the Knahaten Flu of 2E 560 finished the last of them.",
+     "text": "It was dug against the Barsaebic elves in the First Era, used in every war afterwards, and filled for the last time in the year of the Knahaten Flu.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Lilmothiit",
-       "locator": "Lore:Lilmothiit",
-       "url": "https://en.uesp.net/wiki/Lore:Lilmothiit"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Knahaten Flu",
-       "locator": "Lore:Knahaten Flu",
-       "url": "https://en.uesp.net/wiki/Lore:Knahaten_Flu"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "Argonia in 4E 201, section 10 (the spine)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the hall and the kites flown indoors"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The domes are overgrown with sedge and standing water fills the lower burrows. Scholars from Blackrose have dug here twice and left pegs in the turf.",
+     "text": "Something in the hall is cutting the lines one by one from above. The kites that have come down are laid in a row in order of size. Unknown hands still leave a new kite at the door each spring. The line is always the right length.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "Lilmothiit ruin in the Tulmek Washes"
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the hall and the kites flown indoors"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "There are no Lilmothiit left to live here. The nearest living people are Lujei hunters and Natai fishermen, who avoid the mounds and a Blackrose scholar who camps here when the rain eases.",
+     "text": "None. A Blackrose scholar camps on the lee side in dry weather and will not go in twice.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "Lost peoples",
+       "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Lilmothiit ruin in the Tulmek Washes"
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the hall and the kites flown indoors"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "About one family lived in the den and made a living from dye roots, fox-fur work and bead-dyeing. Antiquaries and burrow-robbers from Natai now come to it.",
+     "text": "The fox-folk lived on eels, orange dye-root and what their kits could catch. Antiquaries of Blackrose will buy a kite-pole.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "Lost peoples",
+       "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Lilmothiit ruin in the Tulmek Washes"
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the hall and the kites flown indoors"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Fox-kite tokens hang along the row of three domes, spirit tokens for the fox-folk dead. Some are fresh, left by people who do not say who they are.",
+     "text": "The fox-folk's own rites are lost. Each sleeping-hole has a pawprint in the clay at its back, pressed small and then again larger, once a year.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "Lost peoples",
+       "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Lilmothiit ruin in the Tulmek Washes"
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the hall and the kites flown indoors"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Flooded burrows under the turf, snakes in the burrow roofs and the shades of the plague dead at the third dome. A stranger is likelier to be lost than attacked.",
+     "text": "Masked shades walk the sickroom and the school, and snakes lie in the flooded holes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Project Tamriel: Black Marsh map",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
-       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "Lilmothiit ruin in the Tulmek Washes"
+       "kind": "dossier",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the hall and the kites flown indoors"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A Blackrose antiquary wants the carved fox-kite pole from the south dome brought to her whole, and a Natai herb-woman says a fox-folk mask lies in the third dome with the last of its dead.",
+     "text": "A Natai herb-woman says that her grandmother heard children in the hill. One of the eighty sleeping-holes has been slept in this week.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
        "kind": "dossier",
-       "title": "Lost peoples",
+       "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
        "kind": "dossier",
-       "title": "Blackrose dossier",
-       "locator": "story/lore/blackrose.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
-       "kind": "reasoning",
-       "title": "Lilmothiit ruin in the Tulmek Washes"
+       "kind": "extrapolation",
+       "title": "Extrapolation: the hall and the kites flown indoors"
       }
      ]
     }
@@ -4980,39 +5031,40 @@
    ],
    "gives": [
     {
-     "kind": "combat-creature",
-     "detail": "giant snakes in the burrow roofs",
-     "count": 3,
-     "reward": "boss-chest"
+     "kind": "unique-item",
+     "detail": "the Hider's Mask, in the sickroom, on the smallest bed",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-foes",
-     "detail": "plague-dead shades at the third dome",
-     "count": 4,
+     "detail": "masked shades of the plague-dead in the sickroom and the school",
+     "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the eldest shade in the third dome",
+     "detail": "the kite-master, a tall shade who climbs the lines",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the third dome's grave goods, with a child's fox mask that lets its wearer see in the dark, and clay toys",
+     "detail": "the kite-master's chest, under the ramp",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant snakes in the flooded holes",
      "count": 1,
-     "sharp": true
+     "reward": "boss-chest"
     },
     {
      "kind": "harvest-rare",
-     "detail": "dye roots in the burrow walls",
-     "count": 3
+     "detail": "orange dye-root in the kitchen wall",
+     "count": 1
     }
-   ],
-   "discovery": {
-    "what": "fox-folk nursery with toy rooms",
-    "only": "Rooms for fox-folk children, with clay toys still lined up along the walls."
-   }
+   ]
   },
   {
    "id": "lilmothiit-ruin-10-m103",

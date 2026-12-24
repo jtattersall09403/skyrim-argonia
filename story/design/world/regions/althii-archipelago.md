@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (12%), boulder (11%), undergr
 
 Lilmoth-coast Argonians, tenants and labourers on the estates, garrison families of the Warden forts and the Three Waters Tribe. <!-- region_note:althii-archipelago/people -->
 
-The places here belong to Lilmoth and the Murkmire Coast (11 places, about 119 people), The Warden Marches (2 places, about 18 people) and The Three Waters Tribe (1 place, about 13 people); 8 places carry no culture in the data. <!-- place:region=althii-archipelago -->
+The places here belong to Lilmoth and the Murkmire Coast (11 places, about 121 people), The Warden Marches (2 places, about 18 people) and The Three Waters Tribe (1 place, about 13 people); 8 places carry no culture in the data. <!-- place:region=althii-archipelago -->
 
 ## Its history, faith, trade and the present
 
@@ -52,7 +52,7 @@ It promises the player: Boat stop: lighter-men at the harbour; General goods tra
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are safe (band 0 of 5), as its record sets them; the calmest way in crosses safe ground; its loot is of the safe band. The council's men guard the streets and walkways, which are safe, though slaughterfish swim the canals. Smugglers occupy the drowned Imperial cellars under Pusbottom. The drowned Imperial quarter and the Hist's roots are dangerous. Beyond them, sea-drakes swim in the deep water. <!-- place_note:lilmoth/dangers --> <!-- place_law:lilmoth; place_danger:lilmoth -->
 
-It is a boat hub, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (1.8 km, 25 gold, 2 hours), Bell Station (1.3 km, 20 gold, 2 hours), Delta Ferry (1.7 km, 25 gold, 2 hours), Nundi (660 m, 15 gold, 1 hour), Salaxul (2.6 km, 30 gold, 2 hours), Soulrest (5.1 km, 50 gold, 3 hours) and Uluo (1.3 km, 20 gold, 2 hours). Roads run from it to Guar Ring (track, 250 m north-west), Eight Vents (track, 290 m south-west), Dunhallow (cart road, 330 m north-west), Gourdhouse (track, 370 m west), Honeytree (track, 480 m north-east) and Silt-Orrel Boathouse (cart road, 520 m north). <!-- travel_stop:lilmoth/boat; travel_route:archon/lilmoth/boat; travel_route:bell-station/lilmoth/boat; travel_route:delta-ferry/lilmoth/boat; travel_route:lilmoth/nundi/boat; travel_route:lilmoth/salaxul/boat; travel_route:lilmoth/soulrest/boat; travel_route:lilmoth/uluo/boat; road_node:place=lilmoth -->
+It is a boat hub, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (1.8 km, 25 gold, 2 hours), Bell Station (1.3 km, 20 gold, 2 hours), Delta Ferry (1.7 km, 25 gold, 2 hours), Nundi (660 m, 15 gold, 1 hour), Salaxul (2.6 km, 30 gold, 2 hours), Soulrest (5.1 km, 50 gold, 3 hours) and Uluo (1.3 km, 20 gold, 2 hours). Roads run from it to Guar Ring (track, 250 m north-west), Eight Vents (track, 290 m south-west), Dunhallow (cart road, 330 m north-west), The Singing Farm (track, 370 m west), Honeytree (track, 480 m north-east) and Silt-Orrel Boathouse (cart road, 520 m north). <!-- travel_stop:lilmoth/boat; travel_route:archon/lilmoth/boat; travel_route:bell-station/lilmoth/boat; travel_route:delta-ferry/lilmoth/boat; travel_route:lilmoth/nundi/boat; travel_route:lilmoth/salaxul/boat; travel_route:lilmoth/soulrest/boat; travel_route:lilmoth/uluo/boat; road_node:place=lilmoth -->
 
 
 ### Uluo
@@ -103,7 +103,7 @@ It promises the player: General goods trader: the gate stores: fish, rope, torch
 
 Law: foreign law, with cells at Southwatch Keep. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Slaughterfish in the shallows below the landing and wreckers in a sea-cave on the shore. <!-- place_note:southwatch-keep/dangers --> <!-- place_law:southwatch-keep; place_danger:southwatch-keep -->
 
-The nearest stop is the boat stop at Lilmoth, 580 m away by road. Roads run from it to Gourdhouse (track, 310 m north-east), Karketa (cart road, 450 m north-west), Eight Vents (track, 520 m east) and Lilmoth (cart road, 580 m east). <!-- travel_approach:southwatch-keep; road_node:place=southwatch-keep -->
+The nearest stop is the boat stop at Lilmoth, 580 m away by road. Roads run from it to The Singing Farm (track, 310 m north-east), Karketa (cart road, 450 m north-west), Eight Vents (track, 520 m east) and Lilmoth (cart road, 580 m east). <!-- travel_approach:southwatch-keep; road_node:place=southwatch-keep -->
 
 
 ### Eight Vents (also called Kitsa)
@@ -120,7 +120,7 @@ It promises the player: Hostile occupants: smugglers (Khajiit and Dunmer sloop c
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Old bone-chime tripwires hang in the tunnels, and the smugglers' door is guarded by armed crews. The wind makes sounds like footsteps among the dunes. <!-- place_note:lilmothiit-ruin-14-m113/dangers --> <!-- place_law:lilmothiit-ruin-14-m113; place_danger:lilmothiit-ruin-14-m113 -->
 
-The nearest stop is the boat stop at Lilmoth, 290 m away by road. Roads run from it to Lilmoth (track, 290 m north-east), Gourdhouse (track, 310 m north), Southwatch Keep (track, 520 m west) and Karketa (track, 660 m north-west). <!-- travel_approach:lilmothiit-ruin-14-m113; road_node:place=lilmothiit-ruin-14-m113 -->
+The nearest stop is the boat stop at Lilmoth, 290 m away by road. Roads run from it to Lilmoth (track, 290 m north-east), The Singing Farm (track, 310 m north), Southwatch Keep (track, 520 m west) and Karketa (track, 660 m north-west). <!-- travel_approach:lilmothiit-ruin-14-m113; road_node:place=lilmothiit-ruin-14-m113 -->
 
 
 ### Tailfall Mound
@@ -205,7 +205,7 @@ It promises the player: General goods trader: fish, sea salt, fishing spears and
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Sea-drakes lie beyond the reef, and cutpurses work the Lilmoth road. <!-- place_note:karketa/dangers --> <!-- place_law:karketa; place_danger:karketa -->
 
-The nearest stop is the boat stop at Lilmoth, 720 m away by road. Roads run from it to Gourdhouse (track, 450 m east), Southwatch Keep (cart road, 450 m south-east), Eight Vents (track, 660 m south-east) and Lilmoth (cart road, 720 m east). <!-- travel_approach:karketa; road_node:place=karketa -->
+The nearest stop is the boat stop at Lilmoth, 720 m away by road. Roads run from it to The Singing Farm (track, 450 m east), Southwatch Keep (cart road, 450 m south-east), Eight Vents (track, 660 m south-east) and Lilmoth (cart road, 720 m east). <!-- travel_approach:karketa; road_node:place=karketa -->
 
 
 ### Nundi
@@ -293,6 +293,23 @@ Law: no law. It meets a visitor as hostile (held by people who attack on sight: 
 The nearest stop is the boat stop at Lilmoth, 200 m away across the marsh on foot. No road reaches it. <!-- travel_approach:imperial-ruin-18-m112; road_node:place=imperial-ruin-18-m112 -->
 
 
+### The Singing Farm
+
+A farm, about 50 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a farming family of Lilmoth stock; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-14-m112 -->
+
+A farmhouse with a frog living in every one of its forty pipes, which sings when the player plays it. Small, one farmhouse, one rank of pipes, a garden and a pond. <!-- place_note:farm-14-m112/overview --> The deepest pipe has gone quiet. The frog is in good health and has begun to look at the sea. The family whispers after noon. The frogs copy what they hear, and pipe eleven once swore for a month. <!-- place_note:farm-14-m112/present --> A pipe-grower, his wife who picks frogs by ear, and a daughter who can answer any of them. <!-- place_note:farm-14-m112/people --> Families spread back to the south of the island in the generations after Umbriel, and the first pipe was planted then. There was nothing left alive on the coast to hear it. <!-- place_note:farm-14-m112/history -->
+
+A rank of tall fluted pipes rising from left to right like a stair with the wall left out, standing on one fat round gourd that is the house. The house is a single gourd as wide as a barn, laid on its side, with a door cut in its blossom end. A round stair inside goes up behind the pipes, past a mouth-hole in each where the frog sits in a wet clay cup. At the top is a bench and a row of polished clam-shell keys. A farmhouse with a frog living in every one of its forty pipes, which sings when the player plays it. <!-- place_note:farm-14-m112/look --> Giant gourds, roots and eggs go to Karketa by hand barrow, and gourd soup is sold at the door. <!-- place_note:farm-14-m112/economy --> Eggs and the dead go by boat to Lilmoth's tree. The boat carries one frog from the farm, which sings the dead across. <!-- place_note:farm-14-m112/faith -->
+
+Built custom from the kit Woven reed with its gourd set, to an outline of its own. <!-- place_note:farm-14-m112/source -->
+
+It promises the player: Free bed: a hammock in the bellows room; Innkeeper or food seller: gourd soup, eggs and frog-musk sold from the kitchen; Unique item: a jaw-harp frog-pipe, and with it the tune that calms beasts, given for playing the farm's own tune back to it on the shells; Common harvestables: giant gourds and roots in the garden; Fish and clams: the shallows below the garden. <!-- place_give:farm-14-m112/0; place_give:farm-14-m112/1; place_give:farm-14-m112/2; place_give:farm-14-m112/3; place_give:farm-14-m112/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Fleshflies come to the frogs at dusk. Nothing worse comes near while the pipes are sounding. <!-- place_note:farm-14-m112/dangers --> <!-- place_law:farm-14-m112; place_danger:farm-14-m112 -->
+
+The nearest stop is the boat stop at Lilmoth, 370 m away by road. Roads run from it to Guar Ring (track, 190 m north-east), Southwatch Keep (track, 310 m south-west), Eight Vents (track, 310 m south), Lilmoth (track, 370 m east) and Karketa (track, 450 m west). <!-- travel_approach:farm-14-m112; road_node:place=farm-14-m112 -->
+
+
 ### Dunhallow
 
 An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a Lilmoth family that took over the empty planter house, worked by tenant kin; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:estate-15-m110 -->
@@ -324,7 +341,7 @@ It promises the player: Hunter buyer: buys hides and raw meat at the pen gate an
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses safe ground; its loot is of the wild band. Crocodiles and giant snakes lurk at the marsh edge near the paddock, which is why it is stockaded. <!-- place_note:farm-15-m111/dangers --> <!-- place_law:farm-15-m111; place_danger:farm-15-m111 -->
 
-The nearest stop is the boat stop at Lilmoth, 250 m away by road. Roads run from it to Gourdhouse (track, 190 m south-west), Lilmoth (track, 250 m south-east), Dunhallow (track, 320 m north), Honeytree (track, 480 m east), Silt-Orrel Boathouse (track, 520 m north-east) and Fort Halfwall (track, 660 m north-west). <!-- travel_approach:farm-15-m111; road_node:place=farm-15-m111 -->
+The nearest stop is the boat stop at Lilmoth, 250 m away by road. Roads run from it to The Singing Farm (track, 190 m south-west), Lilmoth (track, 250 m south-east), Dunhallow (track, 320 m north), Honeytree (track, 480 m east), Silt-Orrel Boathouse (track, 520 m north-east) and Fort Halfwall (track, 660 m north-west). <!-- travel_approach:farm-15-m111; road_node:place=farm-15-m111 -->
 
 
 ### Palmwine House
@@ -359,23 +376,6 @@ It promises the player: Common harvestables: rice and reed at the paddies and ch
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Hired guards and dogs watch the barn, and the reed channels hide mudcrabs and slaughterfish. Thieves at night are the usual trouble, since the north road is busy. <!-- place_note:estate-16-m108/dangers --> <!-- place_law:estate-16-m108; place_danger:estate-16-m108 -->
 
 The nearest stop is the boat stop at Nundi, 430 m away across the marsh on foot. Roads run from it to Dunhallow (cart road, 340 m south-west), Fort Halfwall (track, 380 m west), Guar Ring (track, 520 m south-west), Lilmoth (cart road, 520 m south) and Honeytree (track, 660 m south-east). <!-- travel_approach:estate-16-m108; road_node:place=estate-16-m108 -->
-
-
-### Gourdhouse
-
-A farm, about 50 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a single farm family who look to the Lilmoth coast; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-14-m112 -->
-
-A family of three lives at Gourdhouse, a round reed-and-clay house shaped like a gourd, with a gourd garden on a rise and chicken coops of the same shape. The family welcome patrols from Southwatch Keep at the door. <!-- place_note:farm-14-m112/overview --> The family sells roots and eggs at Karketa and mends its own thatch. Patrols from the keep are welcomed at the door; others are watched from the garden rise. <!-- place_note:farm-14-m112/present --> Gourdhouse is home to a family of three. The farm stands alone at the island's southern tip. <!-- place_note:farm-14-m112/people --> Gourdhouse was cleared in the generations after 4E 48, when families spread back to the southern tip of the island. Southwatch Keep stands close by. Its garrison has watched the shore since before the farm existed. <!-- place_note:farm-14-m112/history -->
-
-The house at Gourdhouse has the shape of a gourd. It has a fat round body of woven reed and clay with a narrow neck, and a bent clay flue on top for a stalk. One round house stands on a rise in the garden, woven on hoops and daubed with clay, with one door and one round window. A tunnel of trellis hung with gourds runs from the path to the door, and chicken coops of the same shape stand round it, a fifth of the size. From the round window a player looks straight at the wreck in the shallows where the family found its salvage. <!-- place_note:farm-14-m112/look --> The family grows roots and gourds and raises fowl. They send the roots and eggs to Karketa. <!-- place_note:farm-14-m112/economy --> The family carries its eggs and its dead to Lilmoth's tree, a long boat journey north. They see the Hist rarely. By the door, shells hang on a post in memory of sailors drowned on the southern shoals. <!-- place_note:farm-14-m112/faith -->
-
-Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:farm-14-m112/source -->
-
-It promises the player: Innkeeper or food seller: roots, gourds and eggs sold from the garden; Common harvestables: giant gourds and roots in the garden and eggs from the round coops, free to a walker who asks (x4); Dangerous wildlife: slaughterfish in the shallows off the shore (x2); Lesser treasure: salvage from a wreck in the shallows. <!-- place_give:farm-14-m112/0; place_give:farm-14-m112/1; place_give:farm-14-m112/2; place_give:farm-14-m112/3 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Slaughterfish hunt the shallows along the shore, and the low shore is open to anything that lands from a boat. <!-- place_note:farm-14-m112/dangers --> <!-- place_law:farm-14-m112; place_danger:farm-14-m112 -->
-
-The nearest stop is the boat stop at Lilmoth, 370 m away by road. Roads run from it to Guar Ring (track, 190 m north-east), Southwatch Keep (track, 310 m south-west), Eight Vents (track, 310 m south), Lilmoth (track, 370 m east) and Karketa (track, 450 m west). <!-- travel_approach:farm-14-m112; road_node:place=farm-14-m112 -->
 
 
 ### Honeytree
@@ -533,6 +533,11 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The Toppled Tower has no residents, but smugglers use the sea-cave and fishers from Nundi shelter in the shed during squalls. <!-- place_note:imperial-ruin-18-m112/people -->
 - Smugglers hide their cache in the cave below. <!-- place_note:imperial-ruin-18-m112/economy -->
 
+**The Singing Farm.**
+
+- One pipe is quiet. <!-- place_note:farm-14-m112/hooks -->
+- The note that its frog is waiting for comes from under the sea, at dusk. <!-- place_note:farm-14-m112/hooks -->
+
 **Dunhallow.**
 
 - The family has walled up the old cellar, where the planters' strongbox lies and the unstaked Breton dead are not at rest. <!-- place_note:estate-15-m110/hooks -->
@@ -555,12 +560,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A salvage chest from the drowned quarter lies hidden in the cellar, and the family will not say whose it was. <!-- place_note:estate-16-m108/hooks -->
 - A cousin who left for the Warden fort has come back wanting a share of the boats. <!-- place_note:estate-16-m108/hooks -->
 - In the first generation after 4E 48 the family moved in, salvaging beams and fittings from the drowned Imperial quarter of Lilmoth to make it sound. <!-- place_note:estate-16-m108/history -->
-
-**Gourdhouse.**
-
-- A hawker offers odd things from wrecks on the southern shoals. <!-- place_note:farm-14-m112/hooks -->
-- A lost fowl has wandered into a hollow among the wreck timbers. <!-- place_note:farm-14-m112/hooks -->
-- By the door, shells hang on a post in memory of sailors drowned on the southern shoals. <!-- place_note:farm-14-m112/faith -->
 
 **Honeytree.**
 

@@ -103,7 +103,7 @@ Gaxu-Reet and Hokal-Ush are not listed again: their belows are ways into the Roo
 | Echo Deep | Benthic Yobesh | big | Wild Deep (a sea trench) | air pockets down a sea trench; the source of the divers' voices, a dreugh hive in a cave of coral |
 | Meris-Keth | Banujha Basin | big | Root-Road, dying | the root-hollow under the grey Hist, as the record has it |
 | Kaochalit | Chixathe Mesa | big | Velothi | the hall under the well (Sisei-Xul 13) |
-| The Unbroken Spire, the Coral Temple, the Chained Spire and the Leaning Nest | Benthic Yobesh | middle each | Drowned xanmeer | each spire goes one tier deeper than the last; a star-table in each |
+| The Unbroken Spire, the Drowned Tree, the Chained Spire and the Leaning Nest | Benthic Yobesh | middle each | Drowned xanmeer | each spire goes one tier deeper than the last; a star-table in each |
 | Eurydike | Kotherra Mangroves | middle | Kothringi Deep | the knight-captain's tomb (MN09) |
 | Kyrenos | Banujha Basin | middle | Kothringi Deep | the crypt below the stage, as the record has it |
 | Dorianth, Calyphe | Nha Enasa, Kotherra Mangroves | middle each | Kothringi Deep | a cairn hall at Dorianth; a shrine of Dibella below ground at Calyphe |
@@ -122,7 +122,7 @@ Gaxu-Reet and Hokal-Ush are not listed again: their belows are ways into the Roo
 | Gideon South Watch | Kotherra Mangroves | small | Imperial workings (the Gideon kit's cellar) | the smugglers' strongroom (MN06) |
 | Wrackmoth, the Black Ribs | Cape Percar, Althii Archipelago | small each | Imperial workings | a drowned cellar |
 | Anvadas, Mazurath | Okuwun-Rahei | small each | Velothi | a family tomb |
-| Kit Mounds | Tulmek Washes | small | Lilmothiit warren | a den of kits' toys |
+| the Kite Hollow | Tulmek Washes | small | Lilmothiit warren | a den of kits' toys |
 
 The counts: 4 sprawling, 8 big, 20 middle, 8 small; forty in all, across 16 of the 24 regions. Murkwood holds the
 most because it is the deep marsh of the lethal band (#128). Every other region with ruins has at least one.

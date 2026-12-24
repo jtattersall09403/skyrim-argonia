@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (20%), lily (12%), marsh herb
 
 Mine-Burner Argonians, Chime-Keepers, Root-Folk outposts and Paatru hunters; about 100 people. <!-- region_note:banujha-basin/people -->
 
-The places here belong to The Mine-Burners of the Banujha (Banu-Jaleel) (9 places, about 49 people), The Root-Folk of Helstrom (2 places, about 8 people), The Chime-Keepers (Kothringi-named towns) (1 place, about 7 people), The Naka-Desh (Riverbacks) (1 place, about 4 people) and Soulrest and the Topal Coast (1 place, about 3 people); 1 place carries no culture in the data. <!-- place:region=banujha-basin -->
+The places here belong to The Mine-Burners of the Banujha (Banu-Jaleel) (9 places, about 50 people), The Root-Folk of Helstrom (2 places, about 8 people), The Chime-Keepers (Kothringi-named towns) (1 place, about 7 people), The Naka-Desh (Riverbacks) (1 place, about 4 people) and Soulrest and the Topal Coast (1 place, about 3 people); 1 place carries no culture in the data. <!-- place:region=banujha-basin -->
 
 ## Its history, faith, trade and the present
 
@@ -104,6 +104,23 @@ It promises the player: Jeweller: the chime-smith: tin and copper chimes, ingots
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses dangerous ground; its loot is of the deadly band. The hamlet is safe, but the reeds of the basin around it are wild. <!-- place_note:oeneas/dangers --> <!-- place_law:oeneas; place_danger:oeneas -->
 
 The nearest stop is the boat stop at Kharaxos, 510 m away over water. Roads run from it to Kyrenos (track, 440 m west), Kharaxos (track, 780 m south-east), The Turtle's Mouth (track, 790 m north-west), Tydeos (track, 1.0 km east), Orji-Hael (track, 1.7 km east) and Korydon (track, 1.9 km east). <!-- travel_approach:oeneas; road_node:place=oeneas -->
+
+
+### Deshaa
+
+A hamlet, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by a Mine-Burner family and their neighbours; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m19-m103 -->
+
+Hollow trees of black glass, lit red from underneath by a fire that has burned since the First Era. Small, five lived-in trunks and a dozen empty ones beside the Chasepoint road. <!-- place_note:outpost-m19-m103/overview --> One trunk has gone dark at the foot. The family in it have moved out, and something has been heard climbing in the wall. No flame is ever lit at Deshaa. The fire below is the first fire and another would insult it, so a visitor's torch is put out at the edge of the wood by a child with a wet hide. <!-- place_note:outpost-m19-m103/present --> A glass-knapper and her mother, two brothers who tend the ground, and the child with the wet hide. <!-- place_note:outpost-m19-m103/people --> Imperial sappers fired a peat bog outside Stormhold in 1E 2828, and the fire went underground as far as Soulrest and Gideon. It burned for three years above ground. Under Deshaa it has not gone out. <!-- place_note:outpost-m19-m103/history -->
+
+Seventeen black trunks without a leaf or a branch, wide at the foot and open at the top, each leaning a little, with red light round their feet and steam at their mouths. Five trunks are lived in, each a round tower of three small rooms, one over another, with a stair of bone treads melted into the wall. Bridges of scorched plank join them at the second room. The other trunks are empty shafts. The oldest has split, and a stair goes down through the split. Hollow trees of black glass, lit red from underneath by a fire that has burned since the First Era. <!-- place_note:outpost-m19-m103/look --> They knap black glass into points and razors and sell them on the road, and they bake eels and roots on the warm ground. <!-- place_note:outpost-m19-m103/economy --> Their dead go to the Hist at Jarecai. Before the body leaves, its shadow is drawn in soot on the inside of the trunk where the person was born. <!-- place_note:outpost-m19-m103/faith -->
+
+Built custom from the kits Argonian stilt and reed with its Mine-Burner set and Wild Deep with its Fire-Vein set, to an outline of its own. <!-- place_note:outpost-m19-m103/source -->
+
+It promises the player: Free bed: a warm floor in the lowest room of the smith's trunk; Blacksmith trader: the glass-knapper, who sells arrowheads, knives and razors of black glass; Unique item: Emberglass, a knife that burns, made from a shard of the galleries; Boss fight: the voriplasm under the dark trunk, inside; Boss chest: a Legion sappers' chest beyond the voriplasm; Rare harvestable: ember-moss at the foot of each trunk. <!-- place_give:outpost-m19-m103/0; place_give:outpost-m19-m103/1; place_give:outpost-m19-m103/2; place_give:outpost-m19-m103/3; place_give:outpost-m19-m103/4; place_give:outpost-m19-m103/5 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. The dark trunk opens on the galleries, where voriplasm lies in the flooded part. The ground outside the ring of ember-moss burns bare feet. <!-- place_note:outpost-m19-m103/dangers --> <!-- place_law:outpost-m19-m103; place_danger:outpost-m19-m103 -->
+
+The nearest stop is the boat stop at Soulrest, 770 m away over water. Roads run from it to The Red Stack (track, 410 m north) and Ashfall Cut (track, 440 m west). <!-- travel_approach:outpost-m19-m103; road_node:place=outpost-m19-m103 -->
 
 
 ### Kyrenos
@@ -242,23 +259,6 @@ Law: native law. It meets a visitor as wary (its people live there and fight onl
 The nearest stop is the boat stop at Jarecai, 910 m away across the marsh on foot. Roads run from it to The Hatch (track, 600 m north-west), Nine Reeds Waystation (track, 840 m north-west), The Turtle's Mouth (track, 2.0 km south-east) and Nacydes (track, 2.4 km east). <!-- travel_approach:outpost-m16-m87; road_node:place=outpost-m16-m87 -->
 
 
-### The Purse Beam
-
-An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m19-m103 -->
-
-The Purse Beam is a trestle watch room bridging the road, with an Imperial wagon on its roof as a lookout and the toll gate beneath, beside a raised causeway. Six Mine-Burners man it. <!-- place_note:outpost-m19-m103/overview --> A few Mine-Burner tribesmen man the post. They watch the road and take toll from carts. Carters on the road know them for fair, hard bargaining. <!-- place_note:outpost-m19-m103/present --> Six Mine-Burner Argonians: one who takes the toll, three watchers, a smith who mends axles and a boy with a horn. They know the carters of the road by name. <!-- place_note:outpost-m19-m103/people --> The Purse Beam is a Mine-Burner watch post at the basin's south-west edge, beside the road toward Soulrest and Chasepoint. The tribes set it there to decide who uses the road out of their basin. <!-- place_note:outpost-m19-m103/history -->
-
-Deshaa is a timber bridge over the road with a whole Imperial wagon parked on top of it. The road runs through under the watch room, which stands on four trestles. The first toll collected here was a wagon, and the lookout sits in it. The dead bandits' purses are nailed along the beam that a tall rider has to duck under. <!-- place_note:outpost-m19-m103/look --> The Mine-Burners watch the road toward Soulrest and take a small toll on the carts that use it. <!-- place_note:outpost-m19-m103/economy --> These watchers belong to Jarecai's Hist, so when one of them dies at the post, the others must carry the body a long way inland. A fang-charm is nailed over the toll gate. <!-- place_note:outpost-m19-m103/faith -->
-
-Built custom from the kit Argonian stilt and reed with its Mine-Burner set, to an outline of its own. <!-- place_note:outpost-m19-m103/source -->
-
-It promises the player: Skill trainer: Journeyman One-handed, the watch-leader, who teaches the cut for a rider's belt; Cooking pot: the watch fire; Dangerous wildlife: giant snakes on the causeway; Lesser treasure: bandits' purses; Hostile occupants: road bandits who test the post at night, 120 m north-west at the road beyond the Purse Beam. <!-- place_give:outpost-m19-m103/0; place_give:outpost-m19-m103/1; place_give:outpost-m19-m103/2; place_give:outpost-m19-m103/3; place_give:outpost-m19-m103/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Watchers with bows cover the road. Bandits sometimes test the post at night, and giant snakes cross the causeway. <!-- place_note:outpost-m19-m103/dangers --> <!-- place_law:outpost-m19-m103; place_danger:outpost-m19-m103 -->
-
-The nearest stop is the boat stop at Soulrest, 770 m away over water. Roads run from it to The Red Stack (track, 410 m north) and Ashfall Cut (track, 440 m west). <!-- travel_approach:outpost-m19-m103; road_node:place=outpost-m19-m103 -->
-
-
 ### The Turtle's Mouth
 
 An outpost, about 80 m across, sited on swamp, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m14-m89 -->
@@ -290,7 +290,7 @@ It promises the player: General goods trader: the foreman, who sells firewood, f
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles and giant snakes prowl the stand, and the Mine-Burners come with bows when the camp's fee is late. <!-- place_note:logging-camp-m19-m101/dangers --> <!-- place_law:logging-camp-m19-m101; place_danger:logging-camp-m19-m101 -->
 
-The nearest stop is the boat stop at Jarecai, 790 m away across the marsh on foot. Roads run from it to The Purse Beam (track, 410 m south), Ashfall Cut (track, 530 m south-west) and Olaxa Station (track, 650 m north-east). <!-- travel_approach:logging-camp-m19-m101; road_node:place=logging-camp-m19-m101 -->
+The nearest stop is the boat stop at Jarecai, 790 m away across the marsh on foot. Roads run from it to Deshaa (track, 410 m south), Ashfall Cut (track, 530 m south-west) and Olaxa Station (track, 650 m north-east). <!-- travel_approach:logging-camp-m19-m101; road_node:place=logging-camp-m19-m101 -->
 
 
 ## What ranges it
@@ -341,6 +341,13 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A chime-maker's commission, a stolen tuning-fork or a boat-builder's debt. <!-- place_note:oeneas/hooks -->
 
+**Deshaa.**
+
+- The dark trunk. <!-- place_note:outpost-m19-m103/hooks -->
+- A Legion officer in the galleries has a letter in his glass hand that can be read by holding a light behind it. <!-- place_note:outpost-m19-m103/hooks -->
+- Hollow trees of black glass, lit red from underneath by a fire that has burned since the First Era. <!-- place_note:outpost-m19-m103/overview -->
+- It burned for three years above ground. <!-- place_note:outpost-m19-m103/history -->
+
 **Kyrenos.**
 
 - Thalia asks the living to lay her four players to rest or to bring her chime-hammer from the crypt's far end; a quiet player can take it unseen. <!-- place_note:kothringi-ruin-m12-m93/hooks -->
@@ -384,10 +391,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A message for Jarecai's elders, a toll quarrel with Gul-Tej's traders or a watch party that went out and has not come back. <!-- place_note:outpost-m16-m87/hooks -->
 - They burned marks into the gate in honour of the burned mine-mouths. <!-- place_note:outpost-m16-m87/faith -->
-
-**The Purse Beam.**
-
-- A road-warden needs a witness, a smuggler's crate or a Soulrest agent. <!-- place_note:outpost-m19-m103/hooks -->
 
 **The Turtle's Mouth.**
 

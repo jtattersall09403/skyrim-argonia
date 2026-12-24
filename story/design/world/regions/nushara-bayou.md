@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (17%), marsh herb (14%), lily
 
 The people are the Three Waters Argonians. Clay-Mound families live at Badal and Lilmoth-coast families at Oju. Archon's boatmen also work the channels. <!-- region_note:nushara-bayou/people -->
 
-The places here belong to The Three Waters Tribe (5 places, about 34 people), The Archon Harbour Folk (1 place, about 100 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people) and Lilmoth and the Murkmire Coast (1 place, about 8 people); 3 places carry no culture in the data. <!-- place:region=nushara-bayou -->
+The places here belong to The Three Waters Tribe (5 places, about 34 people), The Archon Harbour Folk (1 place, about 100 people), Lilmoth and the Murkmire Coast (1 place, about 11 people) and The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people); 3 places carry no culture in the data. <!-- place:region=nushara-bayou -->
 
 ## Its history, faith, trade and the present
 
@@ -89,6 +89,23 @@ Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever
 The nearest stop is the boat stop at Archon, 480 m away across the marsh on foot. Roads run from it to Tapauo (track, 840 m south-west) and Oju (track, 1.5 km north-west). <!-- travel_approach:velothi-ruin-23-m97; road_node:place=velothi-ruin-23-m97 -->
 
 
+### Oju
+
+A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by its fishing families; 11 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:oju -->
+
+A village rides on seven mangroves that look like kneeling spiders, and one of the seven is not a tree. Medium, ten houses along one row of giant mangroves in open water. <!-- place_note:oju/overview --> The seventh tree has eight legs. It has always had eight. Last month its nearest foot was found on the village side of a rock that it used to stand behind. At Oju it is ill luck to sleep face down or to say the word for a spider. A guest who does is moved to a hammock and watched kindly until morning. <!-- place_note:oju/present --> Eight: the hostel's cook and her brother, a net-maker, a drummer who calls the ferries, a pair of divers, and two elders who take turns to sit up at night on the sixth tree, facing the seventh. <!-- place_note:oju/people --> Ferry families from Lilmoth settled the first tree as a place to sit out storms and went on along the row, one tree to a generation. <!-- place_note:oju/history -->
+
+Seven high-kneed shapes walking in file across open water, with lit houses on the backs of six and the last one bare. Round woven houses straddle each trunk like saddles, with the front door on one side and the kitchen on the other. Rope bridges cross from back to back. Stairs of split trunk wind round the legs down to jetties at the knee. The hostel wraps all the way round the sixth trunk. A village rides on seven mangroves that look like kneeling spiders, and one of the seven is not a tree. <!-- place_note:oju/look --> Fish, rope and palm ale go to the boats of Archon and Lilmoth. <!-- place_note:oju/economy --> Lilmoth's Hist is thanked at every meal for stopping the walk. The eldest sets a bowl of sap on the bridge to the seventh tree and brings it back empty. <!-- place_note:oju/faith -->
+
+Built custom from the kits Canopy and hung rooms and Argonian stilt and reed, to an outline of its own. <!-- place_note:oju/source -->
+
+It promises the player: Rented room: a bunk in the round hostel on the sixth tree; Innkeeper or food seller: fish, rice and palm ale; General goods trader: rope, fishing spears, lantern oil; Fish and clams: from the knee jetties; Dangerous wildlife: slaughterfish outside the line of legs, and the seventh tree's small pale brood within it, inside; Boss fight: the brood's eldest, in the silk hall, inside; Boss chest: in the oldest boat in the silk; Unique item: the silk sash. <!-- place_give:oju/0; place_give:oju/1; place_give:oju/2; place_give:oju/3; place_give:oju/4; place_give:oju/5; place_give:oju/6; place_give:oju/7 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Slaughterfish wait beyond the legs. In the seventh tree the silk is not old. <!-- place_note:oju/dangers --> <!-- place_law:oju; place_danger:oju -->
+
+The nearest stop is the boat stop at Archon, 660 m away across the marsh on foot. Roads run from it to Tapauo (track, 1.2 km south-west) and Nyrath-Ven (track, 1.5 km south-east). <!-- travel_approach:oju; road_node:place=oju -->
+
+
 ### Badal
 
 A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by a council of village elders answering to the mound confederacy of Aroxhu; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:badal -->
@@ -104,23 +121,6 @@ It promises the player: General goods trader: pots and potion jars, saltrice, ma
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Slaughterfish swim in the inlet by the landing. A crocodile lies at the water's edge there. <!-- place_note:badal/dangers --> <!-- place_law:badal; place_danger:badal -->
 
 The nearest stop is the boat stop at Alten Corimont, 610 m away across the marsh on foot. Roads run from it to Gaweja (track, 590 m north), Inoio (track, 690 m south), Siluo (track, 870 m south), Fort Swiftmoth (track, 1.1 km south), Truowa (track, 1.2 km west) and Shalaia (track, 1.7 km south-west). <!-- travel_approach:badal; road_node:place=badal -->
-
-
-### Oju
-
-A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast Argonian families, who answer to no outside ruler but pay Lilmoth's council a landing toll; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:oju -->
-
-A village built over the water of the strait, at the narrowest crossing between the Nushara shore and the islands. <!-- place_note:oju/overview --> About ten households look after the landing and a lantern and run a hostel. Most of the custom comes from Lilmoth, so the village's boat-owners pay Lilmoth's council a toll to land there. <!-- place_note:oju/present --> Argonians of the Lilmoth coast, with Archon and Lilmoth boatmen resting overnight. <!-- place_note:oju/people --> Grew as a half-way stop on the Archon, Lilmoth, Soulrest and Tear line, where small boats rest and hand cargo across. <!-- place_note:oju/history -->
-
-Oju is one long flat deck standing high over the strait on a hundred thin legs, with a few huts at its middle, like a centipede asleep. The deck is an eight-metre climb above the water, because the strait's storm waves rise to seven. The hostel and eight thatched huts share it and are linked by gangways. Long stairs go down to boats tied three deep. At slack water the boats lie so far beneath that the ferrymen call their orders with a drum. <!-- place_note:oju/look --> Toll for the landing, lodging, boat repair, fish and a small trade in lantern oil, rope, boat-mending tools and fishing spears. <!-- place_note:oju/economy --> A post in the channel carved for the drowned; hatching families walk the long way to Lilmoth's tree, the third Hist. <!-- place_note:oju/faith -->
-
-Built custom from the kit Argonian stilt and reed, to an outline of its own. <!-- place_note:oju/source -->
-
-It promises the player: Innkeeper or food seller: hostel kitchen: fish, rice, ale; Rented room: a hostel bed on the long deck; General goods trader: rope, lantern oil, boat-mending tools and fishing spears; Fish and clams: strait fishing from the platforms; Dangerous wildlife: slaughterfish in the shallows and a sea-drake off the channel posts (x2); Lesser treasure: an abandoned boat's cargo box. <!-- place_give:oju/0; place_give:oju/1; place_give:oju/2; place_give:oju/3; place_give:oju/4; place_give:oju/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Safe in the village; a sea-drake lies off the channel posts, and slaughterfish crowd the shallows. <!-- place_note:oju/dangers --> <!-- place_law:oju; place_danger:oju -->
-
-The nearest stop is the boat stop at Archon, 660 m away across the marsh on foot. Roads run from it to Tapauo (track, 1.2 km south-west) and Nyrath-Ven (track, 1.5 km south-east). <!-- travel_approach:oju; road_node:place=oju -->
 
 
 ### Inoio
@@ -262,14 +262,14 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The Argonians call it sick ground. <!-- place_note:velothi-ruin-23-m97/present -->
 - The Knahaten Flu, 2E 560-603, killed all of them and left their shrines and graves. <!-- place_note:velothi-ruin-23-m97/history -->
 
+**Oju.**
+
+- A boat was found under the seventh tree with the table laid. <!-- place_note:oju/hooks -->
+- A diver wants to know what is in the ninth bundle, which was not there at the last dark moon. <!-- place_note:oju/hooks -->
+
 **Badal.**
 
 - A potter's master-glaze pot gone missing from the kiln; a dye vat spoiled by something in the water; a quarrel with Aroxhu over who digs the best clay bank. <!-- place_note:badal/hooks -->
-
-**Oju.**
-
-- A boat found empty at the platforms' edge with its crew gone; a boatman whose family owes both Archon and Lilmoth kin; goods that were not meant to be on the ferry. <!-- place_note:oju/hooks -->
-- A post in the channel carved for the drowned; hatching families walk the long way to Lilmoth's tree, the third Hist. <!-- place_note:oju/faith -->
 
 **Inoio.**
 

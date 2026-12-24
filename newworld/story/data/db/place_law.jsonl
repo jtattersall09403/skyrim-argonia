@@ -11,7 +11,7 @@
 {"place_id":"armanias","law_id":"native","why":"Argonian law, no cell: A Lukiul village of potters and rice-growers under Gideon's council"}
 {"place_id":"arorha","law_id":"native","why":"Argonian law, no cell: Arorha village elders, answering to the Aroxhu council"}
 {"place_id":"aroxhu","law_id":"native","why":"Argonian law, no cell: The council of village elders of the Oxhu-Teeleel, meeting under the Aroxhu Hist"}
-{"place_id":"ayiin","law_id":"native","why":"Argonian law, no cell: The Stone-Sleepers of Tsonac"}
+{"place_id":"ayiin","law_id":"native","why":"Argonian law, no cell: its elder, for the families behind the falls"}
 {"place_id":"ayleid-ruin-m15-m69","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"ayleid-ruin-m18-m71","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"ayleid-ruin-m8-m65","law_id":"none","why":"no one keeps law: abandoned, ruined"}
@@ -30,7 +30,7 @@
 {"place_id":"estate-15-m110","law_id":"native","why":"Argonian law, no cell: A Lilmoth family that took over the empty planter house, worked by tenant kin"}
 {"place_id":"estate-16-m108","law_id":"native","why":"Argonian law, no cell: An Argonian family of Lilmoth that settled the empty planter house, worked by tenant kin"}
 {"place_id":"estate-23-m106","law_id":"native","why":"Argonian law, no cell: An Argonian family that settled the empty planter house, with tenant kin"}
-{"place_id":"farm-14-m112","law_id":"native","why":"Argonian law, no cell: A single farm family who look to the Lilmoth coast"}
+{"place_id":"farm-14-m112","law_id":"native","why":"Argonian law, no cell: a farming family of Lilmoth stock"}
 {"place_id":"farm-15-m111","law_id":"native","why":"Argonian law, no cell: A single farm family of the Lilmoth coast, under Lilmoth's influence"}
 {"place_id":"farm-18-m110","law_id":"native","why":"Argonian law, no cell: A single farm family within Lilmoth's sphere on the coast"}
 {"place_id":"farm-22-m104","law_id":"native","why":"Argonian law, no cell: A single farm family who fall under Lilmoth's sway on the coast"}
@@ -59,7 +59,7 @@
 {"place_id":"hirecan","law_id":"native","why":"Argonian law, no cell: The Agaceph"}
 {"place_id":"hixinoag","law_id":"native","why":"Argonian law, no cell: A drifting community of Lukiul and Naka-Desh families under a headwoman"}
 {"place_id":"homestead-29-m88","law_id":"native","why":"Argonian law, no cell: A lone Spray-Folk household"}
-{"place_id":"icalca","law_id":"native","why":"Argonian law, no cell: The Agaceph of Icalca, a raft-folk"}
+{"place_id":"icalca","law_id":"native","why":"Argonian law, no cell: seven Agaceph scholars"}
 {"place_id":"imperial-ruin-14-m109","law_id":"none","why":"no one keeps law: hostile, ruined"}
 {"place_id":"imperial-ruin-18-m112","law_id":"none","why":"no one keeps law: hostile, ruined"}
 {"place_id":"imperial-ruin-2-m109","law_id":"none","why":"no one keeps law: hostile, ruined"}
@@ -96,7 +96,7 @@
 {"place_id":"kothringi-ruin-m25-m80","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"lighthouse-9-m114","law_id":"foreign","jail_place_id":"southwatch-keep","why":"kept by an office inherited from the Empire ('Archwarden'): An Archwarden family who tend the light; the cell at Southwatch Keep, the same keeper's nearest fort"}
 {"place_id":"lilmoth","law_id":"native","why":"Argonian law, no cell: A reconstituted merchant council, as Lilmoth has no ruler"}
-{"place_id":"lilmothiit-ruin-1-m107","law_id":"none","why":"no one keeps law: abandoned, ruined"}
+{"place_id":"lilmothiit-ruin-1-m107","law_id":"none","why":"no one keeps law: abandoned, abandoned"}
 {"place_id":"lilmothiit-ruin-10-m103","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"lilmothiit-ruin-12-m110","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"lilmothiit-ruin-14-m113","law_id":"none","why":"no one keeps law: hostile, ruined"}
@@ -117,7 +117,7 @@
 {"place_id":"mine-20-m70","law_id":"native","why":"Argonian law, no cell: The families of Noota Nara, who pay Fort Chalkmoth's toll"}
 {"place_id":"mine-25-m68","law_id":"native","why":"Argonian law, no cell: The Stone-Sleepers of Ayiin"}
 {"place_id":"mine-28-m65","law_id":"native","why":"Argonian law, no cell: Thorn's field-owners, with a toll to Fort Thornmoth"}
-{"place_id":"mine-5-m64","law_id":"native","why":"Argonian law, no cell: A pit-boss and a handful of delvers, by the Vicecanons' leave"}
+{"place_id":"mine-5-m64","law_id":"native","why":"Argonian law, no cell: a pit-boss and the crew who live on the slope"}
 {"place_id":"mine-m12-m107","law_id":"none","why":"no one keeps law: hostile, abandoned"}
 {"place_id":"mine-m17-m106","law_id":"none","why":"no one keeps law: hostile, abandoned"}
 {"place_id":"mine-m17-m112","law_id":"none","why":"no one keeps law: hostile, ruined"}
@@ -132,7 +132,7 @@
 {"place_id":"noota-nara","law_id":"native","why":"Argonian law, no cell: A council of village elders; the Clay-Mound families"}
 {"place_id":"nundi","law_id":"native","why":"Argonian law, no cell: A village moot of Lilmoth-coast families"}
 {"place_id":"oeneas","law_id":"native","why":"Argonian law, no cell: Chime-Keepers, Argonian resettlers of the Kothringi towns"}
-{"place_id":"oju","law_id":"native","why":"Argonian law, no cell: A village moot of Lilmoth-coast Argonian families, who answer to no outside ruler but pay Lilmoth's council a landing toll"}
+{"place_id":"oju","law_id":"native","why":"Argonian law, no cell: its fishing families"}
 {"place_id":"olvani","law_id":"native","why":"Argonian law, no cell: A fishing community of Lukiul families, answering to Gideon's harbour officer"}
 {"place_id":"orestheia","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"outlaw-camp-36-m80","law_id":"none","why":"no one keeps law: hostile, inhabited"}
@@ -166,7 +166,7 @@
 {"place_id":"outpost-m16-m87","law_id":"native","why":"Argonian law, no cell: Mine-Burner tribes of the Banujha"}
 {"place_id":"outpost-m17-m97","law_id":"native","why":"Argonian law, no cell: Root-Folk of Helstrom"}
 {"place_id":"outpost-m18-m84","law_id":"native","why":"Argonian law, no cell: Naka-Desh river-folk"}
-{"place_id":"outpost-m19-m103","law_id":"native","why":"Argonian law, no cell: Mine-Burner tribes of the Banujha"}
+{"place_id":"outpost-m19-m103","law_id":"native","why":"Argonian law, no cell: a Mine-Burner family and their neighbours"}
 {"place_id":"outpost-m2-m79","law_id":"native","why":"Argonian law, no cell: Root-Folk wardens of Helstrom, with grave-singers of the Sisei-Xul"}
 {"place_id":"outpost-m20-m77","law_id":"native","why":"Argonian law, no cell: Naka-Desh river-folk"}
 {"place_id":"outpost-m21-m74","law_id":"native","why":"Argonian law, no cell: The Hutan-Tzel under an elder styled naheesh"}

@@ -431,5 +431,5 @@ Names in the places' researched notes that are not a place, a region or a people
 | Vicecanon Nevena Xal-Tuun | Thorn | Her fellow Vicecanon Nevena Xal-Tuun dines with the field-owners and will not hear a word against the sale of Owings, while the foreman Stands-To-Noon wants it forbidden. | <!-- place_note:thorn/conflict -->
 | Vosh-Leera | Jal-Veesa | The elders' hut is Vosh-Leera's, and she heads the elders' household. | <!-- place_note:jal-veesa/hooks -->
 | Warden Quintus Varus | Stormhold | In the late 3E it had a prison under Warden Quintus Varus. | <!-- place_note:stormhold/history -->
-| Warden Varus | Tenmal Pits | The crystals under Stormhold were dug by Warden Varus's prisoners in the 3E; the market remained and private diggers moved in. | <!-- place_note:mine-5-m64/history -->
+| Warden Varus | Tenmal Pits | Warden Varus's prisoners dug the crystals under Stormhold in the late Third Era. | <!-- place_note:mine-5-m64/history -->
 | Xit-Xaht | Tsonac | The name Tsonac sounds like Tsono-Xuhil, the mad Hist of the Xit-Xaht, which the Xit-Xaht's neighbours put to sleep. | <!-- place_note:tsonac/history -->
