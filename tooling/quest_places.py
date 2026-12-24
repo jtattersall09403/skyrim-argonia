@@ -1,11 +1,21 @@
 #!/usr/bin/env python3
 """The places a quest change itself touches, from a list of changed paths on stdin: a place counts only where a file
-a quest reads or places into was changed (its quest spots, promises, people, a room's references, its stock), or where
+a quest reads or places into was changed (its quest spots, people, a room's references, its stock), or where
 a changed quest record's placements point (an anchor's place, a place ref's form key). A
 place changed in other ways (its walks, its plan, its ground) is another lane's place work, judged by
 check_my_place.sh, and the quest check takes it from the shared test's plans.
 
     git diff --name-only ... | python3 tooling/quest_places.py      prints the place ids, one line, space separated
+    ... | python3 tooling/quest_places.py --quests                  the ids of the quests whose record or lines changed
+    ... | python3 tooling/quest_places.py --left <compile output>   the changed paths the game files read, once the
+                                                                    quests that wait on a place not made are taken out
+    python3 tooling/quest_places.py --used                          the drafted places the quests in the game files are
+                                                                    placed in: the set's reach check reads each one's plan
+    python3 tooling/quest_places.py --rows <compile output>         one verdict row for each quest the compiler left
+                                                                    out of the game files; exit 1 on a red one
+
+A quest whose spots or doors wait on a place not made yet is left out of the game files by the compiler, so no place's
+plan and no plugin can judge it: its form is its whole check until the place is made.
 """
 from __future__ import annotations
 
@@ -16,7 +26,7 @@ from pathlib import Path
 PLACES = Path("newworld/places")
 
 QUEST_FILES = re.compile(
-    r"^newworld/places/(?P<place>[^/]+)/(quests\.jsonl|promises\.jsonl|people\.jsonl|states\.jsonl"
+    r"^newworld/places/(?P<place>[^/]+)/(quests\.jsonl|people\.jsonl|states\.jsonl"
     r"|spaces/[^/]+/refs\.jsonl|stock[^/]*)$")
 
 
@@ -53,5 +63,95 @@ def quest_places(paths, places: Path = PLACES) -> list[str]:
     return sorted(found)
 
 
+LINES = re.compile(r"^story/data/quest_lines/(?P<stem>[^/]+)\.json$")
+RECORDS = Path("newworld/story/quests")
+# what no step of the quest game files reads: prose, briefs, paper plays, the tests, the agents' own commands, and a
+# place's promise list (read by the place's promises check alone)
+NOT_READ = re.compile(r"^(docs/|\.claude/|story/(design|playtests|lore)/|tooling/|tools/(tests|playtest)/"
+                      r"|newworld/places/[^/]+/promises\.jsonl$)|\.md$")
+WAITS = {"check:not-placed", "check:door-new"}      # tools/questform/rules.py WAITS_ON_PLACE
+UNFIT = re.compile(r"^(quest\.\S+): does not fit \((.*)\)$")
+AT = re.compile(r"(?:set its spot at|drafted at|until) ([a-z0-9]+(?:-[a-z0-9]+)*)")
+
+
+def quest_of(path: str) -> str | None:
+    """The quest a changed record or lines file is of."""
+    import yaml
+    if m := LINES.match(path):
+        path = str(next(iter(sorted(RECORDS.glob(f"*/{m['stem']}.yaml"))), ""))
+    if not QUEST_RECORD.match(path):
+        return None
+    try:
+        return (yaml.safe_load(open(path, encoding="utf-8")) or {}).get("id")
+    except (OSError, yaml.YAMLError):
+        return None
+
+
+def had_ids(q: str, built: str) -> bool:
+    """Whether the quest has form ids, so was in the game files before."""
+    return bool(re.search(re.escape(q) + r"(?![\w.])", built))
+
+
+def used(built: str, places: Path = PLACES) -> list[str]:
+    return quest_places((str(r) for r in RECORDS.glob("*/*.yaml") if had_ids(quest_of(str(r)) or "-", built)), places)
+
+
+def unfit(log: str) -> dict[str, tuple[set[str], list[str]]]:
+    """{quest: (its owed terms, one line per fault)} of every quest the compiler left out, from its output."""
+    out, cur = {}, None
+    for ln in log.splitlines():
+        if m := UNFIT.match(ln):
+            cur = out[m[1]] = (set(m[2].split(", ")), [])
+        elif cur and ln.startswith("  "):
+            cur[1].append(ln.strip())
+        else:
+            cur = None
+    return out
+
+
+def waiting(log: str, built: str = "") -> set[str]:
+    """The quests left out for a place not made and for nothing else. One that already has form ids was in the game
+    files before, so losing a spot is a fault of the change and never a wait."""
+    return {q for q, (terms, _) in unfit(log).items() if terms <= WAITS and not had_ids(q, built)}
+
+
+def left(paths, log: str, built: str = "") -> list[str]:
+    off = waiting(log, built)
+    return [p for p in (p.strip() for p in paths) if p and not NOT_READ.search(p) and quest_of(p) not in off]
+
+
+def rows(log: str, built: str = "") -> tuple[bool, list[str]]:
+    ok, out, off = True, [], waiting(log, built)
+    for q, (terms, faults) in sorted(unfit(log).items()):
+        waits = [f for f in faults if f.split(": ")[0] in WAITS]
+        if q in off:
+            at = sorted({m[1] for f in waits if (m := AT.search(f))})
+            out.append(f"  ok  quest {q:<16} form: no fault; not in the game files yet: {len(waits)} spots and doors "
+                       f"wait on {', '.join(at) or 'its places'}")
+        else:
+            ok, lost = False, had_ids(q, built)
+            out.append(f"  NO  quest {q:<16} form: " + ("was in the game files and no longer fits: " if lost else "")
+                       + "; ".join(f for f in faults if lost or f not in waits))
+    return ok, out
+
+
+def main(argv: list[str]) -> int:
+    ids = RECORDS / "formids.json"
+    built = ids.read_text(encoding="utf-8") if ids.exists() else ""
+    if argv[:1] == ["--quests"]:
+        print(" ".join(sorted({q for p in sys.stdin if (q := quest_of(p.strip()))})))
+    elif argv[:1] == ["--left"]:
+        print("\n".join(left(sys.stdin, Path(argv[1]).read_text(encoding="utf-8"), built)))
+    elif argv[:1] == ["--used"]:
+        print(" ".join(used(built)))
+    elif argv[:1] == ["--rows"]:
+        ok, out = rows(Path(argv[1]).read_text(encoding="utf-8"), built)
+        print("\n".join(out))
+        return 0 if ok else 1
+    else:
+        print(" ".join(quest_places(sys.stdin)))
+    return 0
+
+
 if __name__ == "__main__":
-    print(" ".join(quest_places(sys.stdin)))
+    sys.exit(main(sys.argv[1:]))
