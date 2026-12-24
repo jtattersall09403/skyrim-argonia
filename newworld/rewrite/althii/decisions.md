@@ -32,7 +32,7 @@ Met: A from afar, R at the rim, I inside.
 | Place (old name) | Form | Met | Lore line, used once | Mass | The body's act | What he takes | Under it |
 |---|---|---|---|---|---|---|---|
 | Daubed Hall (Dunhallow) | shaped earth | A | material-culture.md:18, wattle and daub over a log skeleton | mansion half red clay, half bare timber frame | walks the open joists above the drop | a silver sword from the wall | the mansion's brick cellar |
-| Palmwine House | canopy | A | material-culture.md:26-27, platforms high in the air | white house among palm crowns over the surf | crosses from crown to crown to a robbers' nest | the planter's signet | a jar vault under the old steps |
+| Palmwine House | canopy | A | material-culture.md:26-27, platforms high in the air | white house among palm crowns over the surf | crosses from crown to crown to the planter's lookout | the planter's amulet | a jar vault under the old steps |
 | Wasp Comb (Honeytree) | a hollow nest | A | fauna-hazards.md:45, wasps the size of ponies | lopsided grey ball on a dead trunk | climbs up through the six-sided cells | a wasp's sting as a short sword | a dry root hollow of capped cells |
 | Fort Blackdoor (The Black Ribs) | tower | A | argonia-4e201-state.md:809, the Empire driven out | one scorched windowless block with an iron door | swims the drain and lifts the bar from inside | a breastplate against fire | the flooded drain and cellar |
 | Karketa | open work | A | material-culture.md:71, guarded weaving | one whale-jaw arch with dyed cloth spread from it | dives to a cave trailing red thread | a woven coat | the dreugh's reef cave |
@@ -73,7 +73,8 @@ candidates come first.
   Her descendants own it. The clay is what the paddies yield at each digging. Found out from: the planter's carved door heads, standing
   in the clay on one side and in the air on the other.
 - Act: walk the open joists of the bare half, two storeys up, to where they run into the clay.
-- Takes: a silver sword. The daub is packed with old iron and broken furniture to bind it, and the rain has bared a hilt at the raw edge.
+- Takes: a silver sword, the planter's. The daub is packed with whatever metal and broken furniture lay in the ruin, to bind it, and the rain
+  has bared a hilt at the raw edge.
   It is good against the risen dead in the cellar.
 - Now: the last rains cut into the raw edge where the clay stops. It has to be closed before the next.
 - Under: the mansion's brick cellar, walled up, with two risen Breton dead, the planters' own (owed to *The Walled Cellar*).
@@ -93,9 +94,9 @@ candidates come first.
 - Levels: the first house's kitchen on the sand; the white house on its trunks; above it the tappers' platforms in the taller crowns;
   plank bridges between them, fixed and wide enough for a person, as real toddy tappers string ropes from palm to palm.
 - Act: cross the bridges, each higher than the last, to the outermost crown, which stands over the surf.
-- Takes: the planter's signet, a gold ring that adds to its wearer's health (an effect vanilla has). It is in an old hackwing's nest
-  in that crown, with spoons and buckles of the house. Hackwings steal from baskets what they do not eat (`loading-facts.md:347`).
-- Now: the sea has undercut the outermost palms and the last bridge slopes.
+- Takes: the planter's amulet, which adds to its wearer's health (an effect vanilla has). That crown was his lookout, where he sat to see his
+  rice lighters come in, and his chair, his chest and the amulet on its hook are as he left them.
+- Now: the sea has undercut the outermost palms and the last bridge slopes. The tappers gave up that crown years ago.
 - Under: the vault of the first house, under the steps, waist-deep, where the jars stand cool.
 - Owed: the hidden kinsman upstairs, the lighter that never arrived, the oarsmen for the fort, crocodiles in the dyke.
 - Outline: a square white house with a porch, high among bent trunks, and beyond it three smaller platforms in crowns that climb seaward.
@@ -130,7 +131,7 @@ candidates come first.
 - Citation: `story/lore/extrapolation/argonia-4e201-state.md:809`: "the An-Xileel drive out the Imperial forces".
 - Made by: the Legion, as the arms and pay store of an outpost of Fort Reedmoth. Found out from: the scorch line, the broken ram before
   the door, the dead inside and their bar.
-- Why it was never entered: the drain in its floor was closed by an iron grating bolted from below, so the garrison could not get out by it
+- Why it was never entered: the drain in its floor was closed by an iron grating leaded into the stone, so the garrison could not get out by it
   and the An-Xileel could not get in. The grating has rusted through in the last year, and the bandits do not know.
 - Act: go down into the flooded cellar, swim the drain (under ten metres from air to air), come up through the broken grating inside the
   strongroom and lift the bar. The iron door then opens on the bandits' backs.
@@ -248,8 +249,8 @@ candidates come first.
   beds are worked from the dry ledge inside, with long rakes and baskets, and what a player sees below is rows of clams, baskets and stakes. A stranger can also swim under a wall, three metres; and each house has a plank and a small door.
 - Act: swim under a wall and stand up on the ledge of a room lined with shell, lit from the water below.
 - Takes: a collar of river pearl that adds to magicka (an effect vanilla has).
-- Now: the bandits of Fort Blackdoor used to come for rice, and have begun to take young men. Half the houses have pulled in their planks and
-  can be entered only from below.
+- Now: the bandits of Fort Blackdoor used to come for rice, and have begun to take young men. The young of all seven houses now sleep in
+  the middle house, whose small door has a new bar. The planks are out by day as before, for a stranger comes in by them.
 - Under: the sunk store, a cave in the lagoon wall with a dry ledge, where finished work lies in shell trays.
 - Owed: fish racks, a seller of fish and rice, the moot ground ashore, families who go to Lilmoth to hatch, and the missing young men.
 - Outline: seven steep white domes standing straight out of flat water, one of them twice as high.
@@ -264,6 +265,7 @@ candidates come first.
 - Made by: a family of frog-keepers of the resettlement, who breed and pick frogs by tone. Played at festivals.
 - Act: turn a croak-wheel at the mud pit until the sun-blessed toad comes out (`loading-facts.md:514`, how the makers catch it), carry it in
   between the two leaves and set it in the one empty chamber.
+  Built as one thing at the mud pit that gives the player the toad, and one empty chamber that takes it.
 - Takes: a jaw-harp frog pipe on a cord, which makes its wearer more persuasive (an effect vanilla has).
 - Now: the deepest chamber is empty before a festival.
 - Cut: gourds, whim, talking frogs, calming tune.
@@ -325,7 +327,7 @@ candidates come first.
 ### Fort Halfwall (`imperial-ruin-14-m109`). Mended
 
 - Sentence: the lore has the An-Xileel looting Lilmoth's Old Imperial Quarter; here, because squatters needed walls, the furniture that was
-  carted out and dumped is built into three sides of a broken fort.
+  carted out and stored there is built into three sides of a broken fort.
 - Citation: `story/lore/lilmoth.md:79-80`: "defeating the Imperial forces and looting the Old Imperial Quarter". The change is its use.
 - Who brought it: An-Xileel carters, who used the empty fort on the Lilmoth road as their store. Umbriel killed the owners with their city in
   4E 48 and the store was never fetched. Squatters came about forty years ago. The lacquered hardwood of rich houses has lasted under
@@ -348,7 +350,8 @@ candidates come first.
   `material-culture.md:28-29`: "Imperial houses built on the same soil sank."
 - Made by: an Imperial trading company, which bought the stone out of an Ayleid ruin for its lamp. Cost to the people beside it: eels
   come to the light, and Nundi's fishers no longer net this shore.
-- The ships: the company's captains scuttled seven small ones in a line when it gave up the station, to be rid of them.
+- The ships: the company's captains scuttled seven small ones in a line when it gave up the station.
+  Shipworm had been in their hulls and they were not fit for the voyage home.
 - Act: swim down the beam to the ships and in at a hull.
 - Takes: the signal lens, a disc of ground crystal that teaches nothing and sells for the price of a good sword.
 - Owed to *Eel-Slime*: the shed, its hatch, the sea-cave, the pool of ripper eels, the cache-master and a quiet way round.
@@ -381,6 +384,9 @@ maker), Palmwine House (levels; the nest and the signet), Wasp Comb (no Umbriel)
 Bamboo Den (a new idea), Rormasu-Tzel (the ring), Sal-Axan (rakes from the ledge), Singing Farm (one purpose; the toad), Horned Barn (the
 cypress), Fort Halfwall (the carters, the dates), Southwatch Keep (no rowing). Coiled Mound and Guar Ring took its notes. Acts were changed
 so that one place alone, Fort Halfwall, is climbed on the outside. Fort Blackdoor and Fort Halfwall alone rest on the Empire's fall.
+
+The second reading passed 14 and failed 4: Palmwine House (no nest and no ring), Fort Blackdoor (the grating is leaded in), Sal-Axan (the planks
+stay out) and Toppled Tower (the hulls were wormed). All four are changed.
 
 ## Knock-ons seen so far
 

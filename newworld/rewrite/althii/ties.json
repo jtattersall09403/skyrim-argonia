@@ -1,0 +1,98 @@
+{
+ "rows": [
+  {
+   "id": "farm-18-m110.wattle-pool-lights",
+   "who": "the couple at Wasp Comb",
+   "home": "farm-18-m110",
+   "other": "lilmothiit-ruin-19-m110",
+   "kind": "hook",
+   "people": [],
+   "tie": "Giant snakes from Bamboo Den take fowls from Wasp Comb at night. The couple will pay a hunter who kills the largest.",
+   "home_owed": "The couple, who talk of the snakes and offer payment.",
+   "other_owed": "Giant snakes in the wet halls, the largest of them in the last hall.",
+   "open": "",
+   "said": [
+    "place_note:farm-18-m110/hooks",
+    "place_note:lilmothiit-ruin-19-m110/dangers"
+   ]
+  },
+  {
+   "id": "farm-14-m112.eggs-dead-to-tree",
+   "who": "the family of Singing Farm",
+   "home": "farm-14-m112",
+   "other": "lilmoth",
+   "kind": "travels",
+   "people": [],
+   "tie": "The family takes its eggs and its dead by boat to Lilmoth's tree.",
+   "home_owed": "Nothing beyond talk of the journey.",
+   "other_owed": "Lilmoth's tree, with its minder saying who comes.",
+   "open": null,
+   "said": [
+    "place_note:farm-14-m112/faith"
+   ]
+  },
+  {
+   "id": "farm-14-m112.roots-eggs",
+   "who": "the family of Singing Farm",
+   "home": "farm-14-m112",
+   "other": "karketa",
+   "kind": "trades",
+   "people": [],
+   "tie": "The family sells roots and eggs at Karketa and takes them there by hand barrow.",
+   "home_owed": "Roots and eggs for the barrow.",
+   "other_owed": "A buyer at Karketa.",
+   "open": null,
+   "said": [
+    "place_note:farm-14-m112/economy"
+   ]
+  },
+  {
+   "id": "farm-15-m111.guar-hide",
+   "who": "Guar Ring family",
+   "home": "farm-15-m111",
+   "other": "lilmoth",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Guar Ring family sells guar meat, hides and jars of glowing guar blood in Lilmoth, where tattooers make yellow ink of the blood.",
+   "home_owed": "A seller of guar meat, hides and glowing blood.",
+   "other_owed": "Tattooers who buy guar blood.",
+   "open": null,
+   "said": [
+    "place_note:farm-15-m111/economy"
+   ]
+  },
+  {
+   "id": "imperial-ruin-22-m105.bandit-warrant",
+   "who": "the bandit leader of Fort Blackdoor",
+   "home": "imperial-ruin-22-m105",
+   "other": "fort-reedmoth",
+   "kind": "wanted",
+   "people": [],
+   "tie": "The Reedmoth garrison wants the bandit leader of Fort Blackdoor and has put a price on his head. The last patrol sent for him came back two soldiers short.",
+   "home_owed": "The bandit leader.",
+   "other_owed": "The price on his head and soldiers who talk of the patrol.",
+   "open": null,
+   "said": [
+    "place_note:fort-reedmoth/hooks",
+    "place_note:imperial-ruin-22-m105/people"
+   ]
+  },
+  {
+   "id": "sal-axan.rice-to-bandits",
+   "who": "villagers of Sal-Axan and the family of Horned Barn",
+   "home": "sal-axan",
+   "other": "imperial-ruin-22-m105",
+   "kind": "owes",
+   "people": [],
+   "tie": "Villagers of Sal-Axan and the family of Horned Barn give rice to the bandits of Fort Blackdoor. The bandits have now taken two young men of Sal-Axan as well.",
+   "home_owed": "Villagers who give rice, and the families of the two young men.",
+   "other_owed": "Bandits who take rice, and the leader who sold the young men.",
+   "open": null,
+   "said": [
+    "place_note:imperial-ruin-22-m105/people",
+    "place_note:sal-axan/present"
+   ]
+  }
+ ],
+ "drop": []
+}

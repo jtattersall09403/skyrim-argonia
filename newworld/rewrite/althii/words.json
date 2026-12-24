@@ -1,0 +1,50 @@
+[
+ {
+  "file": "story/design/quests/lines/lamps.md",
+  "old": "(the design has one long roof on posts running out to sea, with the salt pans on the shore)",
+  "new": "(the design has a whale-jaw arch hung with dyed cloth and a low weaving shed, with the salt pans on the shore)",
+  "why": "Karketa no longer has one long roof"
+ },
+ {
+  "file": "story/design/quests/lines/lamps.md",
+  "old": "(the design has a stake ring round a clear pond with the house down a clay chimney in the middle, a plank bridge and a barn)",
+  "new": "(the design has a stake ring round a clear pond, a clay house standing in the middle of the water, a plank bridge and a barn outside)",
+  "why": "the house of Guar Ring stands in the pond and is dry; it is not down a well"
+ },
+ {
+  "file": "story/design/quests/lines/lamps.md",
+  "old": "(the design has a ruined timber house beside its copy in red mud; the old house's brick cellar is walled up",
+  "new": "(the design has the planter's mansion, half of it clad in red clay and half a bare timber frame; its brick cellar is walled up",
+  "why": "the termites' copy is gone: the family daubed the planter's own frame"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "from one fallen tree, its roof rising into two horns,",
+  "new": "from one fallen tree, with two of its roots left standing as horns,",
+  "why": "the horns are the tree's own roots"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "with the painted gallery and the clan rooms behind a\nblank post)",
+  "new": "with a straight gallery behind\na worn post)",
+  "why": "no painted gallery; the hidden way is behind a post worn smooth"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "The next contract is a bandit leader at Fort\n",
+  "new": "The next contract is a bandit leader at\n",
+  "why": "the word Fort stood twice"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "(the design has a row of charred roof-ribs running from a tall stone strongroom hung with icicles, a lookout post of black timber at the road end and the strongroom's iron door)",
+  "new": "(the design has one tall scorched strongroom among the stumps of the burnt fort, its iron door barred from the inside, and a lookout post of black timber at the road end)",
+  "why": "no icicles and no row of ribs: the strongroom stands alone"
+ },
+ {
+  "file": "story/design/quests/lines/thieves.md",
+  "old": "(the design has\n  three den mounds dug into one by crocodiles, with passages ending in the nest chamber; the golden ring is an added\n  item)",
+  "new": "(the design has\n  a den dug under the backbone of a huge dead crocodile, which ends in the nest chamber; the ring sits loose on the\n  bull's forefoot)",
+  "why": "the den is dug along the skeleton of a Helstrom crocodile"
+ }
+]
