@@ -4,9 +4,9 @@
   {
    "seq": 0,
    "from": [
-    "d3bc404121"
+    "c4a9ee3e4f"
    ],
-   "thing": "the young Hist with a grey paste in its closed scar",
+   "thing": "the young Hist among its wooden people, with a grey paste in its closed scar",
    "line": "main",
    "rests": {
     "space": "exterior",
@@ -29,9 +29,9 @@
   {
    "seq": 1,
    "from": [
-    "96e7839e61"
+    "f1cae76780"
    ],
-   "thing": "a great hollow wooden beast with five legs and no head, west of the tree, with three Unbound, jars of sap and a note inside it",
+   "thing": "the hollow wooden beast with five legs and no head, over the rise west of the tree, with three Unbound inside it, jars of sap and a note",
    "line": "main",
    "rests": {
     "space": "exterior",
@@ -54,9 +54,9 @@
   {
    "seq": 2,
    "from": [
-    "1f2a9cc76a"
+    "4a65f370c6"
    ],
-   "thing": "the same Hist dead and blackened, its house empty and the wooden figures still standing",
+   "thing": "the same Hist dead and blackened and the egg house empty, with the wooden figures still standing",
    "line": "main",
    "rests": {
     "space": "exterior",
@@ -70,6 +70,27 @@
    ],
    "met": false,
    "why": "Not met until the place is built again to its new record of 24 December 2026: the draft that stands is the old weir. The dead twin is to stand in the living tree's place, shown by an ending, which also takes away the three people.",
+   "tier": "AGENT_INVENTED"
+  },
+  {
+   "seq": 3,
+   "from": [
+    "098e67c823"
+   ],
+   "thing": "the healed Hist, and the last wooden figure by the pool, smooth-faced until then, with Heem-Jasa's face",
+   "line": "main",
+   "rests": {
+    "space": "exterior",
+    "ref": "outpost-m6-m66.TF70YOUNGHIST"
+   },
+   "signs": [
+    {
+     "sign": "look",
+     "detail": "the young Hist green again with its sap pool amber, and by the pool the newest wooden figure, which now has Heem-Jasa's face"
+    }
+   ],
+   "met": false,
+   "why": "Not met until the place is built again to its new record of 24 December 2026. The healed tree stands under the place's state hist-healed; the last figure by the pool is to have a smooth face in every other state, and a twin with Heem-Jasa's face under hist-healed.",
    "tier": "AGENT_INVENTED"
   }
  ]
