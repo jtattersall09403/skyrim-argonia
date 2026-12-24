@@ -41,6 +41,9 @@ from .space import Kept
 MARGIN = 4.0             # how far past the space its surroundings are read
 UP, DOWN = 4.6, 4.0      # how far over and under its ground
 BACK = 2.9            # behind a stall, to the middle of its seller's working ground (skyrim_markets.json, "behind")
+BODY = 0.3            # from the middle of a person to what stands beside them
+RING = 48             # units a seller moves about their spot: Skyrim's stall sellers sit at a marker or keep within 100 of it
+BUYER = 2.0           # the least open ground before a stall, so its buyers stand there
 YARD = 10.0           # how far behind a zone its own yard may reach
 EDGE = 2.5            # and at its other sides
 READ = "1"               # raised when `gather` takes its fabric another way: every space is then read again
@@ -278,38 +281,49 @@ def yard(zone, roads: list):
 
 def posts_of(sp, placed: dict, things: list, origin) -> list:
     """Where each holder of a stall stands to sell, from the stall as it was placed: behind its counter on the ground
-    there. [{who, stall, pos (the world's), heading}]: a person's work and meals at the stall are kept there."""
+    there, facing across it. [{who, stall, pos (the world's), heading}]: a person's work and meals at the stall are kept
+    there. A stall the kit or a hand built may be sold from either side: its seller has the shut side at their back."""
     out = []
+    built = {r["role"] for r in sp.scene.programme["reserves"] if r.get("built")}
     for t in things:
         p = placed.get(t["id"])
-        if p is None or not t.get("holder") or not t.get("fills"):
+        if p is None or not t.get("holder") or t.get("role") != "market stall":
             continue
-        hi = p.body.hi[1]
+        lo, hi, turn = float(p.body.lo[1]), float(p.body.hi[1]), 0.0
+        if t.get("fills") in built:
+            before, behind = open_before(sp.fab_rays, [p.at], p.yaw, (p.body.size[0], hi - lo))[0]
+            if before < behind:
+                hi, turn = -lo, 180.0
+        way = -1.0 if turn else 1.0
         for back in np.arange(hi * 0.65, hi + 1.0, 0.05):          # the first ground behind the counter a body's width clear
-            q = p.world([0.0, float(back), 0.0])
+            q = np.asarray(p.world([0.0, way * float(back), 0.0]))
+            edge = np.asarray(p.world([0.0, way * (float(back) - 1.0), 0.0])) - q      # and off the counter itself, so that the walk reaches it
+            if p.rays().cast(np.array([[*q[:2], q[2] + h] for h in (0.5, 0.75, 1.0)]), edge / np.linalg.norm(edge), 1.0)[0].min() < BODY:
+                continue
             ring = [[0.0, 0.0], *([0.25 * math.cos(k * math.pi / 4), 0.25 * math.sin(k * math.pi / 4)] for k in range(8))]
             o = np.array([[q[0] + x, q[1] + y, q[2] + 0.35] for x, y in ring])
             if not np.isfinite(p.rays().cast(o, (0.0, 0.0, 1.0), 1.5)[0]).any():
                 break
-        out.append(dict(who=t["holder"], stall=t["id"], heading=round(-(p.yaw + 180.0) % 360, 1),
+        out.append(dict(who=t["holder"], stall=t["id"], heading=round(-(p.yaw + turn + 180.0) % 360, 1),
                         pos=[round(float(q[0]) * UNITS + float(origin[0]), 1), round(float(q[1]) * UNITS + float(origin[1]), 1),
                              round(sp.ground.level(np.asarray(q)[None, :2]) * UNITS + float(origin[2]), 1)]))
     return out
 
 
 def stand(place: str, posts: list) -> list:
-    """Those people's work spot, and every stop of their day that was at it, moved to where their stall now is."""
+    """Those people's work spot, and every stop of their day that was at it, moved to where their stall now is: behind
+    its counter, facing who buys, and kept there (a wide ring lets the game stand them in the street before it)."""
     f = Path(__file__).parents[3] / "newworld" / "places" / place / "people.jsonl"
-    want = {p["who"]: p["pos"] for p in posts}
+    want = {p["who"]: dict(pos=p["pos"], radius=RING, facing=p["heading"]) for p in posts}
     lines, moved = f.read_text().splitlines(keepends=True), []
     for n, line in enumerate(lines):
         row = json.loads(line) if line.strip() else {}
         work = row.get("work") or {}
-        if row.get("id") in want and work.get("space") == "exterior" and work.get("pos") != want[row["id"]]:
+        if row.get("id") in want and work.get("space") == "exterior" and any(work.get(k) != v for k, v in want[row["id"]].items()):
             old = work["pos"]
             for at in [work, *(r["at"] for r in row.get("routine") or [])]:
                 if at.get("pos") == old:
-                    at["pos"] = want[row["id"]]
+                    at.update(want[row["id"]])
             lines[n] = json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
             moved.append(row["name"])
     if moved:
@@ -620,6 +634,7 @@ def read(sc: Scene):
         sv.rays = Rays(sc.fabric)
     if sc.row.get("looks_to") == "street":
         _face_street(sc)
+    _face_buyers(sc, sv.rays)
     sp = Space(sc, sv)
     for q in sp.reserves:
         q["open"] = True
@@ -708,6 +723,33 @@ def _face_street(sc):
         x, y, z, a = r["position"]
         ahead, behind = (min(s.distance(Point(x + k * math.sin(a), y - k * math.cos(a))) for s in roads) for k in (2.0, -2.0))
         if behind < ahead:
+            r["position"] = [x, y, z, a + math.pi]
+            if r.get("access"):
+                r["access"] = [2 * x - r["access"][0], 2 * y - r["access"][1], *r["access"][2:]]
+
+
+def open_before(rays, at, yaw: float, size, most: float = 4.0) -> np.ndarray:
+    """How far a buyer's ground runs before a stall and a seller's behind it, for each spot of `at` [(x, y, z)]: from
+    its front and its back edge, the nearest wall or piece at a body's height across its breadth. [[before, behind]]."""
+    at, a = np.asarray(at, float).reshape(-1, 3), math.radians(yaw)
+    front, side = np.array([math.sin(a), -math.cos(a), 0.0]), np.array([math.cos(a), math.sin(a), 0.0])
+    out = []
+    for d in (front, -front):
+        got = [rays.cast(at + d * size[1] / 2 + side * k * size[0] + [0.0, 0.0, h], d, most)[0] for k in (-0.35, 0.0, 0.35) for h in (0.5, 1.2)]
+        out.append(np.minimum(np.min(got, axis=0), most))
+    return np.stack(out, axis=1)
+
+
+def _face_buyers(sc, rays):
+    """A pitch whose front looks into a wall is turned where it stands: nobody can buy across it, and whoever comes
+    meets its seller's back (Gideon F023). Every stall of Skyrim's five cities has open ground on its buyers' side
+    (skyrim_markets.json, `clear`)."""
+    for r in sc.programme["reserves"]:
+        if r.get("built"):
+            continue
+        x, y, z, a = r["position"]
+        before, behind = open_before(rays, [[x, y, z]], math.degrees(a), r["extent"])[0]
+        if before < BUYER and behind > before:
             r["position"] = [x, y, z, a + math.pi]
             if r.get("access"):
                 r["access"] = [2 * x - r["access"][0], 2 * y - r["access"][1], *r["access"][2:]]

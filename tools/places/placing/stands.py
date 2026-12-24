@@ -284,6 +284,7 @@ def candidates(placer, t, ctx, dice: float) -> list:
                     for q, (x, y) in zip(_pull(wants, c, z) + 0.4 * _dice(dice, c), c)]
     else:
         from scipy.ndimage import distance_transform_edt
+        clear_ground = bool(getattr(space, "clear_of", None))       # outdoors
         for i, v in enumerate(zs):
             held = _held(space, ctx, v)
             solid = np.array([np.r_[lo[:2], hi[:2]] for lo, hi in [*boxes, *(q.box() for q in space.standing.values())]
@@ -344,7 +345,12 @@ def candidates(placer, t, ctx, dice: float) -> list:
                     else:
                         gap = np.full(len(c), 9.0)
                     half = d / 2 if along else max(w, d) / 2
-                    q = pull[n] + 0.25 * np.clip(room[n] - half, 0, 1) + 0.15 * along + 0.03 * _dice(dice, c, yaw)
+                    sold = 0.0
+                    if "back" in t.users and clear_ground:      # sold across: its buyers' ground open before it, its seller's back to a wall
+                        from .outdoors import open_before
+                        o = open_before(space.fab_rays, np.column_stack((c, Z[n])), yaw, (w, d))
+                        sold = 1.2 * np.clip((o[:, 0] - o[:, 1]) / 4, -1, 1) - 2.0 * (o[:, 0] < 2.0)
+                    q = sold + pull[n] + 0.25 * np.clip(room[n] - half, 0, 1) + 0.15 * along + 0.03 * _dice(dice, c, yaw)
                     if not t.body.flat:
                         q -= 0.6 * np.clip((ROUND - gap) / ROUND, 0, 1)
                     if unclothed is not None and len(unclothed):

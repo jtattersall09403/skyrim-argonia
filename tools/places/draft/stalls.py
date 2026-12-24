@@ -8,7 +8,7 @@ service-givers (a person with a service: a trader, an innkeeper) whose work stop
 stall in the same space; a stall with none fails ("no one keeps it"), and a kept stall with no item (a food, a potion,
 an ingredient, a weapon, armour, a book, a misc item) within its footprint fails ("bare"), and so does a kept stall
 of ours in the open with no trade sign (a row named SIGN) within SIGN; and a keeper whose day takes them from the
-stall inside its trading hours (`away`).
+stall inside its trading hours (`away`). `post_faults`: the seller behind the counter, the buyers' side open.
 """
 from __future__ import annotations
 
@@ -103,6 +103,71 @@ def faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) -> list
                                                              and math.dist(r["pos"][:2], st["pos"][:2]) <= SIGN for r in rows):
                 out.append(f"stall {st['id']}: kept by {', '.join(who)} with no trade sign within {SIGN:.0f}: hang the "
                            f"trade's mark from the palette by it (place-signs)")
+    return out
+
+
+RING = 100.0      # a stall seller's ring: Skyrim's sit at their stall's marker (0) or keep within 100 of it
+OURS = re.compile(r"marketstall|rimstall", re.I)    # our own stalls: the front is -y, the seller's side +y; a RimStall is sold across either way
+FRONT = 140.0     # the least open ground before a stall (2 m), read at CHEST so that the wares set out before it do not count
+CHEST = 100.0
+
+
+def post_faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) -> list[str]:
+    """A stall's seller stands behind its counter and its buyers before it: every work stop of a seller at one of our
+    stalls outdoors is on the seller's side, within the stall's breadth and an arm of its back; its ring is no wider
+    than RING; and the stall's front has open ground, not a wall (Gideon F023: a ring of 256 set the fish seller in the
+    street, at a stall whose front looked into a house)."""
+    from tools.places.signhang import _mesh, _ray_mesh
+    out = []
+    rows = [r for r in spaces.get("exterior") or [] if r.get("pos") and not r.get("removed")]
+    def model(r): return str((bases.get(r.get("base")) or {}).get("model") or "")
+    pitched = [r for r in rows if "ArgoniaOwn.esp" in str(r.get("base")) and OURS.search(model(r).replace("\\", "/").rsplit("/", 1)[-1])]
+    kept: dict = {}
+    for p in folk if pitched else ():
+        for s in p.get("routine") or [] if p.get("services") else ():
+            at = s.get("at") or {}
+            if s.get("kind") != "work" or at.get("space", "exterior") != "exterior" or not at.get("pos"):
+                continue
+            st = min(pitched, key=lambda r: math.dist(r["pos"][:2], at["pos"][:2]))
+            if math.dist(st["pos"][:2], at["pos"][:2]) <= KEEP and (p["id"], tuple(at["pos"])) not in kept:
+                kept[p["id"], tuple(at["pos"])] = (p, at, st)
+    for p, at, st in kept.values():
+        who, h, b = p.get("name") or p["id"], (st.get("rot") or [0, 0, 0])[2], (bases.get(st["base"]) or {}).get("bounds")
+        back, side = (math.sin(h), math.cos(h)), (math.cos(h), -math.sin(h))
+        d = [at["pos"][k] - st["pos"][k] for k in (0, 1)]
+        x, y = d[0] * side[0] + d[1] * side[1], d[0] * back[0] + d[1] * back[1]
+        half, deep = (max(abs(b[0][0]), abs(b[1][0])), max(abs(b[0][1]), abs(b[1][1]))) if b else (100.0, 70.0)
+        either = "rimstall" in model(st).lower()
+        fix = "set it by `python -m tools.places.placing streets <place> <space> --people`, or by hand on the seller's side"
+        if float(at.get("radius") or 0) > RING:
+            out.append(f"seller {who}: their work stop at stall {st['id']} has a ring of {at['radius']}: over {RING:.0f} the "
+                       f"game stands them in the street before it; 48")
+        if abs(x) > half or abs(y) > deep + 60 or (y <= 0 and not either):
+            out.append(f"seller {who}: stands {abs(y):.0f} {'behind' if y > 0 else 'before'} and {abs(x):.0f} along stall "
+                       f"{st['id']}, not behind its counter: {fix}")
+            continue
+        if either and abs(y) < deep:
+            out.append(f"seller {who}: stands in the counter of stall {st['id']}: {fix}")
+        way = -1.0 if y > 0 else 1.0        # the buyers' side
+        f = (back[0] * way, back[1] * way, 0.0)
+        near = [r for r in rows if r is not st and not r.get("layout") and math.dist(r["pos"][:2], st["pos"][:2]) < 4000]
+        open_ = {1.0: [math.inf] * 3, -1.0: [math.inf] * 3}
+        import numpy as np
+        for r in near:
+            if (bases.get(r.get("base")) or {}).get("type") in ITEM or (W := _mesh(r, bases)) is None:
+                continue
+            for sgn in open_:
+                n = np.array([f[0] * sgn, f[1] * sgn, 0.0])
+                for i, k in enumerate((-0.6, 0.0, 0.6)):
+                    o = np.array([st["pos"][0] + n[0] * deep + side[0] * half * k, st["pos"][1] + n[1] * deep + side[1] * half * k, st["pos"][2] + CHEST])
+                    if (W[..., :2].max((0, 1)) < np.minimum(o, o + n * FRONT * 3)[:2]).any() or (W[..., :2].min((0, 1)) > np.maximum(o, o + n * FRONT * 3)[:2]).any():
+                        continue
+                    t = _ray_mesh(o, n, W)
+                    open_[sgn][i] = min(open_[sgn][i], t if t is not None else math.inf)
+        before, behind = (sorted(open_[k])[1] for k in (1.0, -1.0))      # over most of its breadth
+        if before < FRONT < behind:
+            out.append(f"stall {st['id']} of {who} looks into a wall {before:.0f} units before it, its open side at the "
+                       f"seller's back: turn it (`python -m tools.places.placing streets <place> <space>` turns it)")
     return out
 
 

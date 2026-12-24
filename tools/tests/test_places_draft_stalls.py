@@ -55,3 +55,22 @@ def test_a_keepers_marker_facing_a_wall_fails(monkeypatch):
     counter = {"id": "p.COUNTER", "base": "wall", "kind": "static", "pos": [-55.0, 0.0, -230.0], "rot": [0, 0, 0],
                "scale": 1.0}                                         # the wall's top 70 high, 25 in front of the marker
     assert stalls.facing_faults({"R": [out, wallrow, counter]}, bases, [seller]) == []
+
+
+def test_a_seller_stands_behind_a_stall_that_looks_at_its_buyers(monkeypatch):
+    """Gideon F023: the fish seller stood in the street, her stall's front to a house wall."""
+    import numpy as np
+    wall = np.array([[[-500, 0, 0], [500, 0, 0], [500, 0, 400]], [[-500, 0, 0], [500, 0, 400], [-500, 0, 400]]], float)
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: wall if m == "wall.nif" else None)
+    bases = {"ArgoniaOwn.esp:1": {"model": "Argonia/Townware/MarketStallRed.nif", "bounds": [[-92, -68, -1], [92, 70, 195]], "type": "STAT"},
+             "wall": {"model": "wall.nif", "type": "STAT"}}
+    stall = {"id": "p.STALL", "base": "ArgoniaOwn.esp:1", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0]}
+    def faults(pos, radius=48, wall_y=5000.0):
+        folk = [dict(SELLER, routine=[{"start": 8, "hours": 10, "kind": "work", "at": {"space": "exterior", "pos": pos, "radius": radius}}])]
+        house = {"id": "p.HOUSE", "base": "wall", "pos": [0.0, wall_y, 0.0], "rot": [0, 0, 0], "scale": 1.0}
+        return stalls.post_faults({"exterior": [stall, house]}, bases, folk)
+    assert faults([0.0, 45.0, 0.0]) == []
+    assert "ring of 256" in faults([0.0, 45.0, 0.0], 256)[0]
+    assert "before" in faults([0.0, -100.0, 0.0])[0]
+    assert "not behind its counter" in faults([370.0, 45.0, 0.0])[0]
+    assert "looks into a wall 60" in faults([0.0, 45.0, 0.0], wall_y=-130.0)[0]

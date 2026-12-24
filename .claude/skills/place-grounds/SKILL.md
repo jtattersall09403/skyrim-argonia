@@ -62,8 +62,10 @@ thing is set (its setting-things reference). What differs outside:
      nowhere gets a smaller piece or another way to stand, a kind of ground read wrongly is the tool's, and only what
      is true of this one space is its row's.
   5. **Apply and look.** `look <place> op out/places/outdoors/<place>/ops.json`, one still of each space from where
-     its people come in, each read cold, then `look <place> commit`. `streets <place> --people` stands each seller
-     behind the stall as it was placed.
+     its people come in, each read cold, then `look <place> commit`. `streets <place> <space> --people` stands each
+     seller behind the stall as it was placed, facing whoever buys, in a ring of 48: run with it whenever a stall is in
+     the space, and read in the still that the stall's front looks at the open ground its buyers come over (the run
+     turns a pitch whose front looks into a wall).
 - **What a place asks of its builder** so that this works is [spaces for dressing](../../../docs/design/spaces-for-dressing.md).
 - **One thing alone outdoors** (a story thing, a sign, a plant at a seam) goes in by the hand's verbs (`place-look`,
   Placing a thing).

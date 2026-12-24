@@ -33,6 +33,11 @@ def court(fall=0.0):
     return sp
 
 
+def geom_rays(tri):
+    from tools.places.placing.geom import Rays
+    return Rays(np.asarray(tri, "f"))
+
+
 def stood(w, d, h, at, yaw=0.0, name="it"):
     from tools.places.placing.body import Body, Posed
     return Posed(Body.measure(name, box((-w / 2, -d / 2, 0.0), (w / 2, d / 2, h))), (*at, 0.0), yaw, name)
@@ -94,6 +99,40 @@ class Ways(unittest.TestCase):
     def test_a_mat_shuts_nothing(self):
         from tools.places.placing import outdoors
         self.assertEqual(outdoors.walk_proof(court(), {"mat": stood(1.5, 7.9, 0.01, (0.0, 0.0))})["status"], "every way stays open")
+
+
+@unittest.skipUnless(HAVE, "run in the kit's interpreter")
+class Sellers(unittest.TestCase):
+    """A stall is sold across: its buyers' side open, its seller behind the counter facing them (Gideon F023)."""
+    def scene(self, wall_y):
+        sp = court()
+        sp.fab_rays = geom_rays(np.concatenate((sp.scene.fabric, box((-6.0, wall_y, 0.0), (6.0, wall_y + 0.2, 4.0)))))
+        return sp
+
+    def test_a_pitch_that_looks_into_a_wall_is_turned(self):
+        from types import SimpleNamespace
+        from tools.places.placing import outdoors
+        def turn(wall_y, built=False):
+            r = dict(role="pitch", position=[0.0, 0.0, 0.0, 0.0], extent=[2.6, 1.9, 2.0], access=[0.0, 1.5, 0.0, 0.0], built=built)
+            outdoors._face_buyers(SimpleNamespace(programme=dict(reserves=[r])), self.scene(wall_y).fab_rays)
+            return r["position"][3], r["access"][1]
+        self.assertEqual(turn(-2.0), (math.pi, -1.5))           # its front is -y, a metre from the wall
+        self.assertEqual(turn(3.0), (0.0, 1.5))
+        self.assertEqual(turn(-2.0, built=True), (0.0, 1.5))    # what the kit built stands as it built it
+
+    def test_the_seller_stands_behind_the_counter_and_a_built_one_from_the_shut_side(self):
+        from tools.places.placing import outdoors
+        sp = self.scene(-2.0)
+        sp.scene.programme = dict(reserves=[dict(role="counter", built=True)])
+        stall = stood(2.4, 0.6, 1.0, (0.0, 0.0))
+        def post(**t):
+            got, = outdoors.posts_of(sp, {"s": stall}, [dict(id="s", holder="p", role="market stall", **t)], [0.0, 0.0, 0.0])
+            return got["pos"][1] / 70, got["heading"]
+        y, h = post()                           # one with no pitch of the kit's has its seller too
+        self.assertTrue(0.3 + outdoors.BODY <= y < 1.0 and h == 180.0, (y, h))
+        y, h = post(fills="counter")
+        self.assertTrue(-1.0 < y <= -0.3 - outdoors.BODY and h == 0.0, (y, h))
+        self.assertEqual(outdoors.posts_of(sp, {"s": stall}, [dict(id="s", holder="p", role="small table")], [0.0, 0.0, 0.0]), [])
 
 
 @unittest.skipUnless(HAVE, "run in the kit's interpreter")

@@ -252,13 +252,20 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
    hours, never between shifts. The keeper may sleep in the shop (Belethor) or come in from home (Arcadia, Angeline).
 4. **The spot they stand on.** On the post's floor where a buyer walks up to them:
    - on the walking mesh the arrival reaches, in a room or outdoors, a body clear of any wall, never in a bench, a table
-     or a stall and never at the piece's own origin; behind a counter only where the keeper can walk in there, else in
-     front of it at its end, their back to it (`people_mesh`, above, judges it): the game stands a person whose mark is off the
-     mesh on the nearest mesh instead, wherever that is;
+     or a stall and never at the piece's own origin (`people_mesh`, above, judges it): the game stands a person whose mark
+     is off the mesh on the nearest mesh instead, wherever that is, a shut shell's inside among them;
+   - behind the counter, on the side its shape gives the seller (our market stall's open back), `facing` across it, so the
+     counter is between them and whoever comes, and the ground before it is open for 2 m. Outdoors this is not worked out
+     by hand: `python -m tools.places.placing streets <place> <space> --people` turns a stall whose front looks into a
+     wall and stands its holder behind it from the stall's real triangles (`place-grounds`, Placing), whatever pitch it
+     has; run it again whenever a stall is laid, moved or changes hands. Only a stall the kit built with its back shut
+     (no body can walk in) is sold from in front, at its end, the seller's back to it;
    - reached a body wide from the door's arrival: `python -m tools.places reach <place> --from <the arrival> --to
      <spot> --space <room>` says yes with no strip under a body (a carried cave's rock is read by reach, never by eye);
-   - with a small ring (48 or 64) holding no chair, bench or bed: the sandbox sits them in it instead (flag a piece
-     Ignored By Sandbox where it must stay);
+   - with a ring of 48 (64 at the most) on every stop at the post, its meals too, holding no chair, bench or bed: inside
+     its ring the game stands a person anywhere, so 256 puts a seller in the street before the stall, and a seat in it
+     is sat on (flag a piece Ignored By Sandbox where it must stay). Skyrim's stall sellers sit at their stall's marker
+     or keep within 100 of it;
    - where the shop has a counter, a counter lean marker of their own behind it, with nothing in their face: the draft
      check fails a keeper's marker with a solid within a body's length in front of it at chest height; which way
      they otherwise face is no fault, since people turn to whoever speaks to them. The counter stands within a body's
@@ -325,7 +332,8 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
    ours; a work package with no Unlock On Arrival; a shop's way-in door with no lock or owner; a keeper's stop off the
    mesh by more than a body's width, not reached a body wide from the door's arrival, or with furniture in its ring; a trader whose own Services line states other hours or another room
    than their record. `python -m tools.places.life check <place>` fails a late or broken day; `draft check` fails a
-   stall with no service-giver's work stop at it and a kept stall with nothing on it (`tools/places/draft/stalls.py`).
+   stall with no service-giver's work stop at it, a kept stall with nothing on it, a seller who is not behind their
+   stall or whose ring is over 100, and a stall that looks into a wall (`tools/places/draft/stalls.py`).
    In the game the walk speaks to each at their hours, from the door, and opens the menu five times: the sale or
    service topic shows every time (`place-walk`).
 
