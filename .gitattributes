@@ -23,3 +23,5 @@ docs/work-dropped.jsonl merge=jsonl-id
 newworld/places/*/rulings.jsonl merge=jsonl-id
 newworld/places/*/*_owed.jsonl merge=jsonl-id
 newworld/places/*/formids*.json merge=json-keys
+# rows are only ever added at its end, by every lane that changes the process: both sides stand
+docs/design/process-history.md merge=union
