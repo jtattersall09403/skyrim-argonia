@@ -64,6 +64,7 @@ def test_a_view_counts_what_meets_the_picture_and_says_what_is_over():
     got = [("kit pieces", "wall", C[i], 10., 7, [m]) for i in range(3)]
     c = V.count(got, np.array([True, False, True]), 40, 1)
     assert (c["draws"], c["triangles"], c["materials"]) == (2, 14, 1)
+    assert round(V.frame({"draws": 1514})) == 29                            # Jal-Veesa's heaviest view, read as 26.9
     assert V.over(c) == ["40 lamps, budget 35", "1 shadow lamps, budget 0"]
 
 

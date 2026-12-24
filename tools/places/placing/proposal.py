@@ -322,9 +322,10 @@ class Placer:
         o = self._parent(r["on"], ctx) if r.get("on") else None
         why, none = None, True
         slides = (0.0, *(k * SLIDE for k in (1, -1, 2, -2, 3, -3))) if r.get("along") else (0.0,)
-        if r.get("along") and not o and not r.get("or"):      # none of those: the nearest clear place along the same wall
-            slides += tuple(s for k in range(1, 8) for s in (k * STRIDE, -k * STRIDE))
-        for n, ((x, y, z, yaw), s) in enumerate((q, s) for q in (r["pose"], *(r.get("or") or ())) for s in slides):      # `or`: the other spots that would do as well
+        tries = [(q, s) for q in (r["pose"], *(r.get("or") or ())) for s in slides]      # `or`: the other spots that would do as well
+        if r.get("along") and not o:      # none of those: the nearest clear place along the same wall
+            tries += [(r["pose"], s) for k in range(1, 8) for s in (k * STRIDE, -k * STRIDE)]
+        for n, ((x, y, z, yaw), s) in enumerate(tries):
             dx, dy = (v * s for v in r.get("along") or (0, 0))
             p = self._posed(t, [x + dx, y + dy, z], yaw)
             if abs(s) >= STRIDE and not self._same_wall(p, r["along"], s):
