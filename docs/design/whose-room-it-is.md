@@ -32,6 +32,10 @@ shows nothing of its owner, and a front that shows what its owner hides. `python
 each owned room and what shows its owner. A new owner is a new entry in `newworld/sources/art/whose-rooms.json`, with
 its sources, and then `python -m tools.places.whose --write`.
 
+Black Marsh is not a bureaucratic place ([the owner's bar](../../story/design/owner-bar.md)), so papers are a signature thing only
+for the few outsiders and houses that live by them. An Argonian owner is shown by what its people make, grow, carve,
+wear and remember.
+
 ## House Cardruhn, room by room
 
 The first use of the rule, because the house has a respectable front and two places where it does its work.
@@ -90,7 +94,7 @@ hall becomes the player's, the line of dead is gone and the table, the enchanter
 |---|---|---|
 | a Conjuration book lying where a prayer book should | front | `SkillConjuration1`, `SkillConjuration2`, `SkillConjuration3`, `SkillConjuration4`, `SkillConjuration5`, `Book2ReligiousAncestorsandtheDunmer` |
 | a small shrine of Mephala set among the ancestors' things | front | `MephalaShrineSmall`, `DLC2ShrineMephala02` |
-| soul gems offered as Morrowind curios, in a bowl by the ledger | front | `MorrClutterSoulgemBowl`, `MorrClutterSoulgemBasket01`, `MorrClutterSoulgemPile01` |
+| soul gems offered as Morrowind curios, in a bowl by the scales | front | `MorrClutterSoulgemBowl`, `MorrClutterSoulgemBasket01`, `MorrClutterSoulgemPile01` |
 | Dunmer ash urns: one too many at home, whole ranks of them in the halls, some lidless and empty | front and inner | `DLC2DarkElfUrn`, `DLC2DarkElfUrnLidless`, `DLC2DarkElfUrn01AshSalts`, `DLC2DarkElfUrn01Loot`, `AshlanderUrn01`, `AshlanderUrn02` |
 | black soul gems, empty and filled, on stands at the binding table | inner rooms only | `SoulGemBlack`, `SoulGemBlackFilled`, `SoulGemHolder`, `SoulGemHolderWithStand`, `MorrClutterSoulgemPile02`, `MorrClutterSoulgemPile03`, `MorrClutterSoulgemChest` |
 | pulled grave-stakes, stacked like timber and tagged, one lying by each body | inner rooms only | `CIPHTBMRuinsXanGraveStake1`, `CIPHTBMRuinsXanGraveStake2`, `CIPHTBMRuinsXanGraveStake3`, `CIPHTBMRuinsXanGraveStake4`, `CIPHTBMRuinsXanGraveStake5` |
@@ -99,7 +103,7 @@ hall becomes the player's, the line of dead is gone and the table, the enchanter
 | Argonian skulls and bones, sorted, never scattered | inner rooms only | `BoneArgSkull`, `BoneArgSkullFull`, `BoneArgSkullFullStatic`, `BoneArgSkullStatic`, `BoneArgTail`, `BoneArgTailStatic`, `CIPHTBMRuinsXanBonePile1`, `CIPHTBMRuinsXanBonePile2`, `CIPHTBMRuinsXanBonePile3` |
 | ash pits with the old dead of the house in them | inner rooms only | `RedoranAshPit01`, `RedoranAshPit02`, `RedoranAshPit03`, `RedoranAshPit01Light`, `RedoranAshPit02Light` |
 | Mephala's altar, webs left on it on purpose | inner rooms only | `DLC2ShrineMephala` |
-| the purple banner | front and inner | `ArgoniaBannerHouseCardruhn` |
+| the purple banner | inner rooms only | `ArgoniaBannerHouseCardruhn` |
 | an arcane enchanter that is used every night | inner rooms only | `CraftingEnchantingWorkbench` |
 
 Sources: story/design/quests/lines/house-cardruhn.md sections 1, 2, 5 (quests 8 and 13), 8; newworld/story/data/db/place_note.jsonl (ovezza, kaochalit); story/lore/topics/sithis-nisswo-shadowscales.md, Other Argonian religion; docs/decisions/0006 point 7 and docs/design/ecology.md, The walking dead.
@@ -154,10 +158,10 @@ Sources: story/design/quests/lines/owing-house.md; story/lore/topics/labour-and-
 | Signature thing | Where it is seen | Held pieces |
 |---|---|---|
 | the two lanterns, always a pair | front and inner | `CandleLanternwithCandle01` |
-| cut shackles, saved | front and inner | `ImperialWallShackle01`, `dunRiftenJailLooseBrickActivator` |
-| stolen work rolls, some half burnt | front and inner | `ALPAClutterPapers01`, `ALPAClutterPapers02`, `ALPAClutterPapers03`, `RuinedBook`, `RuinedBook02`, `PaperRoll` |
-| spare beds and bundles | front and inner | `ALPAClutterBasket01`, `ALPAClutterBasket02`, `00GV_ArgonianBasketContainer`, `SOMRHammock`, `SOMRHammockLeft`, `SOMRHammockLegs`, `SOMRHammockRight` |
-| lockpicks and a practice lock | front and inner | `Lockpick`, `SkillLockpicking3` |
+| cut shackles, saved | inner rooms only | `ImperialWallShackle01` |
+| stolen work rolls, some half burnt | inner rooms only | `ALPAClutterPapers01`, `ALPAClutterPapers02`, `ALPAClutterPapers03`, `RuinedBook`, `RuinedBook02`, `PaperRoll` |
+| spare beds and packed bundles | front and inner | `ALPAClutterBasket01`, `ALPAClutterBasket02`, `00GV_ArgonianBasketContainer`, `SOMRHammock`, `SOMRHammockLeft`, `SOMRHammockRight` |
+| lockpicks for the coffle chains | inner rooms only | `Lockpick`, `SkillLockpicking3` |
 | their banner | inner rooms only | `ArgoniaBannerChainbreakers` |
 
 Sources: story/design/quests/lines/chainbreakers-newworld.md sections 1, 2 and 7; story/lore/topics/loading-facts.md:724.
@@ -186,7 +190,6 @@ Sources: story/design/quests/lines/chainbreakers-newworld.md sections 1, 2 and 7
 | coin purses, cut | front and inner | `CoinPurseSmall`, `CoinPurseMedium`, `CoinPurseLarge`, `TGCoinPurseLargeNEW`, `TGCoinPurseMediumNEW`, `TGCoinPurseSmallNEW` |
 | lockpicks and books on locks | front and inner | `Lockpick`, `SkillLockpicking1`, `SkillLockpicking2`, `SkillLockpicking3`, `SkillLockpicking4`, `SkillLockpicking5` |
 | eels: skins, scales and jars of slime | front and inner | `CIPHTBMRipperEelScales`, `ALPAClutterPottery01`, `ALPAClutterPottery02`, `ALPAClutterPottery03`, `ALPAClutterPottery04`, `ALPAClutterPottery05`, `ALPAClutterPottery06` |
-| the counted ledger | front and inner | `TGDummyLedger`, `TGRFOBusinessLedger` |
 | hooks and rope for wet entries | front and inner | `SOMRHangingRope1`, `SOMRHangingRope2`, `CTQGrapplingHook` |
 | their banner | inner rooms only | `ArgoniaBannerEelskins` |
 
@@ -391,7 +394,7 @@ Sources: story/lore/extrapolation/argonia-4e201-state.md sections 1 and 2.5; sto
 | a sun drum | any room | `00GV_Drum` |
 | Argonian lanterns in number | any room | `00GV_ArgonianLantern01`, `00GV_ArgonianLantern02`, `00GV_ArgonianLantern03`, `00GV_ArgonianLantern04`, `ALPAClutterLantern01` |
 | Xanmeer rugs and long banners, their own again | any room | `CIPHTBMXanRug1`, `CIPHTBMXanRug2`, `ALPAClutterRugs` |
-| council papers | any room | `ALPAClutterPapers01`, `ALPAClutterPapers02`, `ALPAClutterPapers03`, `ALPAClutterScrolls01`, `ALPAClutterScrolls02`, `ALPAClutterScrolls03`, `ALPAClutterScrolls04`, `ALPAClutterScrolls05`, `ALPAClutterScrolls06`, `ALPAClutterScrolls07`, `ALPAClutterScrolls08` |
+| woven seats in a ring | any room | `00GV_WovenChair01LR`, `CIPHTBMNativeChair`, `CIPHTBMNativeSofa` |
 
 Sources: story/lore/extrapolation/argonia-4e201-state.md section 1; story/design/quests/lines/consistency.md section 1.
 

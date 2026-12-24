@@ -44,7 +44,7 @@
      "side": "front"
     },
     {
-     "what": "soul gems offered as Morrowind curios, in a bowl by the ledger",
+     "what": "soul gems offered as Morrowind curios, in a bowl by the scales",
      "pieces": {
       "MorrClutterSoulgemBowl": "Journey to Baan Malur.esp:2E4CE3",
       "MorrClutterSoulgemBasket01": "Journey to Baan Malur.esp:2E4CE2",
@@ -147,7 +147,8 @@
      "what": "the purple banner",
      "pieces": {
       "ArgoniaBannerHouseCardruhn": "ArgoniaOwn.esp:00D016"
-     }
+     },
+     "side": "inner"
     },
     {
      "what": "an arcane enchanter that is used every night",
@@ -268,9 +269,9 @@
     {
      "what": "cut shackles, saved",
      "pieces": {
-      "ImperialWallShackle01": "Skyrim.esm:06F791",
-      "dunRiftenJailLooseBrickActivator": "Skyrim.esm:0A8F3E"
-     }
+      "ImperialWallShackle01": "Skyrim.esm:06F791"
+     },
+     "side": "inner"
     },
     {
      "what": "stolen work rolls, some half burnt",
@@ -281,26 +282,27 @@
       "RuinedBook": "Skyrim.esm:0CE70B",
       "RuinedBook02": "Skyrim.esm:0E4897",
       "PaperRoll": "Skyrim.esm:033761"
-     }
+     },
+     "side": "inner"
     },
     {
-     "what": "spare beds and bundles",
+     "what": "spare beds and packed bundles",
      "pieces": {
       "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
       "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
       "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
       "SOMRHammock": "Journey to Baan Malur.esp:0FA921",
       "SOMRHammockLeft": "Journey to Baan Malur.esp:0FFA2B",
-      "SOMRHammockLegs": "Journey to Baan Malur.esp:29BD45",
       "SOMRHammockRight": "Journey to Baan Malur.esp:0FFA2C"
      }
     },
     {
-     "what": "lockpicks and a practice lock",
+     "what": "lockpicks for the coffle chains",
      "pieces": {
       "Lockpick": "Skyrim.esm:00000A",
       "SkillLockpicking3": "Skyrim.esm:01B01B"
-     }
+     },
+     "side": "inner"
     },
     {
      "what": "their banner",
@@ -374,13 +376,6 @@
       "ALPAClutterPottery04": "King of the Murkmire.esp:0A3264",
       "ALPAClutterPottery05": "King of the Murkmire.esp:0A3265",
       "ALPAClutterPottery06": "King of the Murkmire.esp:0A3266"
-     }
-    },
-    {
-     "what": "the counted ledger",
-     "pieces": {
-      "TGDummyLedger": "Skyrim.esm:106A68",
-      "TGRFOBusinessLedger": "Skyrim.esm:05BDB2"
      }
     },
     {
@@ -888,19 +883,11 @@
      }
     },
     {
-     "what": "council papers",
+     "what": "woven seats in a ring",
      "pieces": {
-      "ALPAClutterPapers01": "King of the Murkmire.esp:03611A",
-      "ALPAClutterPapers02": "King of the Murkmire.esp:03611B",
-      "ALPAClutterPapers03": "King of the Murkmire.esp:03611C",
-      "ALPAClutterScrolls01": "King of the Murkmire.esp:0F26BF",
-      "ALPAClutterScrolls02": "King of the Murkmire.esp:0F26C0",
-      "ALPAClutterScrolls03": "King of the Murkmire.esp:0F26C1",
-      "ALPAClutterScrolls04": "King of the Murkmire.esp:0F26C2",
-      "ALPAClutterScrolls05": "King of the Murkmire.esp:0F26C3",
-      "ALPAClutterScrolls06": "King of the Murkmire.esp:0F26C4",
-      "ALPAClutterScrolls07": "King of the Murkmire.esp:0F26C5",
-      "ALPAClutterScrolls08": "King of the Murkmire.esp:0F26C6"
+      "00GV_WovenChair01LR": "ArgonianLakeHouse.esl:000045",
+      "CIPHTBMNativeChair": "Here There Be Monsters - Curse of Cipactli.esp:468B23",
+      "CIPHTBMNativeSofa": "Here There Be Monsters - Curse of Cipactli.esp:468B24"
      }
     }
    ]
