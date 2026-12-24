@@ -208,7 +208,8 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **What the player takes**: books that teach Alteration, Enchanting and Illusion.
 - **Under it**: sprawling. Tunnels through pressed books, then the white halls of the tomb.
 - **Outline**: a cracked half dome with a long slope beside it.
-- **Magic**: the calling of books, documented. Its cost: three scholars have gone into the tunnels for the books and lie there. The Fenlord sits below with the slaves whom he raised as guards. The book about the player goes.
+- **Magic**: the calling of books, documented. Its cost: three scholars have gone into the tunnels for the books and lie there. The Fenlord sits below, and the slaves whom he raised still
+  cut stone for his tomb, as `docs/design/wonders.md` and `docs/design/underground.md` have it. The book about the player goes.
 - **Name**: in the lore and on the map.
 
 ### Gemin (`gemin`), D4, mend

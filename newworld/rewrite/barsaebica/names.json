@@ -1,0 +1,32 @@
+[
+ {
+  "id": "ayleid-ruin-m15-m69",
+  "old": "Orimel",
+  "new": "Aransel"
+ },
+ {
+  "id": "ayleid-ruin-m8-m65",
+  "old": "Mirasel",
+  "new": "Vanua Nen"
+ },
+ {
+  "id": "outpost-m16-m68",
+  "old": "Vel-Sapha Stand",
+  "new": "Tum-Deek"
+ },
+ {
+  "id": "outpost-14-m85",
+  "old": "Neexa-Lul",
+  "new": "Kaj-Uxith"
+ },
+ {
+  "id": "outpost-9-m85",
+  "old": "Uzu-Tegh",
+  "new": "Leaning Willow"
+ },
+ {
+  "id": "tribal-camp-m9-m70",
+  "old": "Ushaan Camp",
+  "new": "Broken Spear Camp"
+ }
+]

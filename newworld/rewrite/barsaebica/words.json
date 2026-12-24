@@ -1,0 +1,14 @@
+[
+ {
+  "file": "docs/design/kits-audit.md",
+  "old": "Luntoc's smokehouse of eel skins",
+  "new": "Luntoc's smokehouse of swamp-jelly bladders",
+  "why": "Lujei has the eel skins"
+ },
+ {
+  "file": "docs/design/underground.md",
+  "old": "| Gemin | five levels, each found by a different sense |",
+  "new": "| Gemin | five levels with no light in them, found by sound |",
+  "why": "touch and moving air cannot be delivered"
+ }
+]

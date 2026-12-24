@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "id": "outpost-14-m85.cask-with-truowa-mark",
+   "who": "the people of Kaj-Uxith",
+   "home": "outpost-14-m85",
+   "other": "truowa",
+   "kind": "hook",
+   "people": [],
+   "tie": "A cask on the landing at Kaj-Uxith carries the Truowa quay-mark, and its owner has not come for it.",
+   "home_owed": "Place the cask on the landing, and give one of the people of the tree talk of who left it.",
+   "other_owed": "Give Truowa the owner of the quay-mark, who can say whose the cask is.",
+   "open": null,
+   "said": [
+    "place_note:outpost-14-m85/hooks"
+   ]
+  },
+  {
+   "id": "outpost-m16-m68.carved-stone",
+   "who": "The hunter of Tum-Deek",
+   "home": "outpost-m16-m68",
+   "other": "ayleid-ruin-m15-m69",
+   "kind": "hook",
+   "people": [],
+   "tie": "The hunter of Tum-Deek took a white carved stone from the mound at Aransel. The ruin-warden who sets the ward-stakes there has told him what the hall below was for, and he wants to be rid of it.",
+   "home_owed": "The hunter with the stone, who asks for it to be taken back.",
+   "other_owed": "The white arch and the mound that the stone came from.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m16-m68/hooks",
+    "place_note:ayleid-ruin-m15-m69/hooks",
+    "place_note:ayleid-ruin-m15-m69/people"
+   ]
+  },
+  {
+   "id": "outpost-m16-m68.word-for-helstrom-vel-sapha",
+   "who": "the sap-gatherers of Tum-Deek",
+   "home": "outpost-m16-m68",
+   "other": "helstrom",
+   "kind": "hook",
+   "people": [
+    "helstrom.V7CK5843EKQS34ZEHS9HJ39CHN"
+   ],
+   "tie": "The sap-gatherers of Tum-Deek want word carried to the Helstrom Root-Folk that the first eggs have been laid under the sapling.",
+   "home_owed": "Give the camp sap-gatherers who ask for the carrying.",
+   "other_owed": "Give Helstrom Root-Folk who receive the word; Taleeka-Ma is the tree-minder.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m16-m68/hooks"
+   ]
+  },
+  {
+   "id": "outpost-14-m85.offcuts-to-marzai",
+   "who": "the people of Kaj-Uxith",
+   "home": "outpost-14-m85",
+   "other": "marzai",
+   "kind": "trades",
+   "people": [],
+   "tie": "The people of Kaj-Uxith sell Marzai the offcuts of dead cypress that they carve out of their tree, for the fire at the foot of the kiln.",
+   "home_owed": "Stacked offcuts at the landing, and a seller who talks of the next load.",
+   "other_owed": "Cypress offcuts stacked by the fire-mouth of the kiln, and a potter who buys them.",
+   "open": null,
+   "said": [
+    "place_note:outpost-14-m85/economy"
+   ]
+  }
+ ],
+ "drop": []
+}
