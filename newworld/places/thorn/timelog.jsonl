@@ -195,3 +195,6 @@
 {"t": "phase", "at": 1798129925.21, "name": "landing", "note": "", "pass": "p1798083767"}
 {"t": "phase", "at": 1798130670.23, "name": "build", "note": "", "pass": "p1798083767"}
 {"t": "cmd", "place": "thorn", "verb": "reach", "sub": "", "kind": "other", "start": 1798130807.73, "end": 1798130851.2, "secs": 43.5, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798083767", "args": "thorn --from 201650,166570 --to 208976,163412", "counts": {}}
+{"t": "cmd", "place": "thorn", "verb": "build", "sub": "", "kind": "building", "start": 1798132377.21, "end": 1798134388.65, "secs": 2011.4, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798083767", "args": "thorn fort-thornmoth --keep-going", "counts": {"dotnet_s": 17, "refs": 5237}}
+{"t": "cmd", "place": "thorn", "verb": "look", "sub": "at", "kind": "looking", "start": 1798135277.03, "end": 1798135673.74, "secs": 396.7, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798083767", "args": "thorn at 202536,166562 --stand 200926,166982 --clear --size 1280x800", "counts": {}}
+{"t": "cmd", "place": "thorn", "verb": "build", "sub": "", "kind": "building", "start": 1798134901.25, "end": 1798136346.05, "secs": 1444.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798083767", "args": "thorn fort-thornmoth --keep-going", "counts": {"refs": 5110, "dotnet_s": 284}}
