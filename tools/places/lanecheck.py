@@ -35,7 +35,7 @@ def _state() -> Path:
 
 STATE = _state()
 MAINS = "mains-findings.jsonl"
-ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "cast", "blocks")
+ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "cast", "blocks", "kits")
 PROGRAMMES = "newworld/sources/programmes"
 PROGRAMME = "programme.json"   # the name a change to the place's programme goes by here
 # the place files no rule reads (logs, notes, owed lists the built checks read, form ids): they reach nothing
@@ -45,8 +45,8 @@ QUIET = re.compile(r"(^|/)(edits|agent-edits)/|timelog.*\.jsonl$|walk-faults\.js
 REACH = (
     (re.compile(rf"^{PROGRAMME}$"), {"serves", "cast"}),
     (re.compile(r"^spaces/[^/]+/space\.json$"), {"doors", "glaze", "serves", "cast"}),
-    (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors", "blocks"}),
-    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast", "serves"}),
+    (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors", "blocks", "kits"}),
+    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast", "serves", "kits"}),
     (re.compile(r"^spaces/"), {"doors", "glaze"}),
     (re.compile(r"^kit_blocks\.json$"), {"blocks"}),
     (re.compile(r"^land\.jsonl$"), {"seat", "signs", "ways"}),

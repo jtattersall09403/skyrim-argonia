@@ -76,3 +76,19 @@ def test_a_kit_place_says_what_its_interiors_are():
     d = design("a", "d0,20,9", method="kit", kit="k")
     assert any("interiors is empty" in e for e in pd.check([d], at("a"), {"k"}))
     assert not any("interiors" in e for e in pd.check([d | {"interiors": "Three interiors, a hall and two homes. A boat hangs in each."}], at("a"), {"k"}))
+
+
+def test_a_place_on_a_kit_the_register_lacks_is_caught(tmp_path, monkeypatch):
+    """Rocks among them: the longest `models` owns a piece, and a piece no row owns fails its place."""
+    statics = tmp_path / "statics.json"
+    statics.write_text(json.dumps({f"ArgoniaOwn.esp:{i}": {"namespace": ns, "kit": k, "bounds": [[0, 0, 0], [70, 70, 70]]} for i, ns, k in
+                                   (("A", "town", "ARGHouse"), ("B", "town", "ARGRockCrag"), ("C", "new", "ARGNew"))}))
+    monkeypatch.setattr(pd, "STATICS", statics)
+    refs = tmp_path / "places" / "here" / "spaces" / "exterior" / "refs.jsonl"
+    refs.parent.mkdir(parents=True)
+    refs.write_text("".join(json.dumps({"id": i, "base": f"ArgoniaOwn.esp:{i}"}) + "\n" for i in "AB"))
+    kits = [{"id": "town", "models": ["town:"]}, {"id": "rocks", "models": ["town:ARGRock"]}]
+    assert {k: sum(v.values()) for k, v in pd.used(kits, "here", tmp_path / "places").items()} == {"town": 1, "rocks": 1}
+    assert pd.unregistered("here", kits, tmp_path / "places") == []
+    refs.write_text(refs.read_text() + json.dumps({"id": "c", "base": "ArgoniaOwn.esp:C"}) + "\n")
+    assert "ARGNew" in pd.unregistered("here", kits, tmp_path / "places")[0]

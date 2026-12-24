@@ -257,8 +257,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24
   - holds the agent to: building, furnishing and kits only (authoring of place records must be perfect): one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule).
 
-## 2. Kit exteriors (82)
+## 2. Kit exteriors (83)
 
+- **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: look in the register's rocks first, reuse what looks right, else make one by Skyrim's methods and give it its row the same push.
 - **P-every-place-unique-by-silhouette** "Every place (city, town, fort, ruin etc) must look and feel unique inside and out so we can reuse code across kits but do things flexibly enough to achieve this uniqueness. And everywhere should be designed such that it will be distinguishable from other places by silhouette alone"
   - 2026-12-23; docs/rulings-index.jsonl:473; owner, #131, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: each city told apart by silhouette alone, inside and out.
@@ -1483,8 +1486,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - owner, chat, 2026-12-24; docs/rulings-index.jsonl; newworld/places/rulings.jsonl too-many-weirs
   - holds the agent to: no dull repeats, weirs above all; both places overhauled, need not be weirs, main quest still served; moderate story and quest changes at them allowed.
 
-## 7. Taking a kit city into the world (88)
+## 7. Taking a kit city into the world (89)
 
+- **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: look in the register's rocks first, reuse what looks right, else make one by Skyrim's methods and give it its row the same push.
 - **F-ground-fixed** recorded as: "The province's ground is a fixed base, never regenerated unless the owner asks, and every ground change is a local patch; a world rebuild runs only when the owner asks."
   - 2026-11-22; docs/rulings-index.jsonl:3; CLAUDE.md (How we build: world-build); owner 2026-11-11, 2026-11-22
   - holds the agent to: province ground never regenerated; local patches.
@@ -1750,8 +1756,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-19; issue comments:1384; owner, #131
   - holds the agent to: Imperial roads and bridges from the Gideon road kit, aged and mossy; Dunmer ones from the Dunmer kits; no jarring change between pieces.
 
-## 8. Minor places (91)
+## 8. Minor places (92)
 
+- **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: look in the register's rocks first, reuse what looks right, else make one by Skyrim's methods and give it its row the same push.
 - **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
   - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.

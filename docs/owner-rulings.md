@@ -2406,3 +2406,9 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - No kind of minor place repeats dully, weirs above all. Teel-Fen Weir and Reed-Sill Weir are overhauled completely, by every rule of the minor places' reauthoring, need not stay weirs, are each made unique and still deliver what the main quest needs of them; every knock-on for quests, story and the rest is sorted, and the lead may make moderate changes to the bits of story and quests that affect those two places (never the main plot's structure or the lore).
 - An owner's order passed to an agent goes with his full comment verbatim, beside the lead's brief and whatever else the agent needs.
 - "Get cloud agents to do them" (said a minute later, of those two places). Cloud agents do the two places, Teel-Fen Weir and Reed-Sill Weir. The lead's reading: cloud kit sessions build them, as with Ysan.
+
+## 2026-12-24: a place's builder may make rock and cliff kits, and they are in the register of kits (chat)
+
+- "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
+- An agent building a place may build kits of rocks and cliffs as the place needs them, and reuses one that exists where it looks right. Every such kit has its row in the one register of kits, beside the city kits (kits/register.json in the kit repository, our copy newworld/places/kits.jsonl): what it is for, who made it and where, its pieces, cost and picture, who uses it and how to take it.
+- `python3 -m tools.newworld.place_designs register` prints the register; a place that stands on a kit it lacks fails its check. The recipe is place-source, section 0, step 3.

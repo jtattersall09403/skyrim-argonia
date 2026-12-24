@@ -533,6 +533,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         bad += kit_plants.footing(rrefs, bases, "" if room == "exterior" else f" ({room})")
     from tools.places import kit_blocks
     bad += kit_blocks.unseen(refs)
+    from tools.newworld import place_designs
+    bad += place_designs.unregistered(place_id, places=places)   # every kit it stands on is in the register of kits
     bad += kit_blocks.stale(pdir, refs)          # its street blocks, drawn from the pieces and models as they are now
     # 15d. every stall someone's: a service-giver at it by day and goods on it (tools/places/draft/stalls.py)
     from tools.places.draft import stalls
@@ -1029,7 +1031,7 @@ def _read_only(fn):
         io._LOADED.clear()
 
 
-SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks")   # `--only a,b`: seconds
+SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks", "kits")   # `--only a,b`: seconds
 
 
 NEAR = 2100.0   # units (30 m): the pieces and world trees that can hold up a changed piece, for `floating` over rows
@@ -1042,7 +1044,8 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     glaze (the rooms' plain walls), serves (what each building gives the player), floating (nothing floating, buried or a stand-in), lights (each light with its
     fixture, a hanging lantern on its limb), signs (each sign and post fixed by its triangles, clear of a head),
     ways (every walk clear of solid pieces by their real shapes, tools/places/ways.py), promises (the promise list),
-    blocks (a kit city's street blocks as its pieces stand and are modelled, tools/places/kit_blocks.py). `spaces`:
+    blocks (a kit city's street blocks as its pieces stand and are modelled, tools/places/kit_blocks.py), kits (every
+    kit it stands on has its row in the register, tools/newworld/place_designs.py). `spaces`:
     the doors of those spaces alone; `rows`: floating judged for those exterior rows alone, over the pieces within
     NEAR of them. The lane
     check (tools/places/lanecheck.py) runs those a change's rows reach; the full check runs after landing."""
@@ -1108,6 +1111,9 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     if "blocks" in names:          # a kit city's streets drawn as they stand (tools/places/kit_blocks.py)
         from tools.places import kit_blocks
         out += kit_blocks.unseen(refs) + kit_blocks.stale(pdir, refs)
+    if "kits" in names:
+        from tools.newworld import place_designs
+        out += place_designs.unregistered(place_id, places=places)
     if "promises" in names:
         from tools.places import promises as promise_list
         out += promise_list.faults(place_id, pdir)

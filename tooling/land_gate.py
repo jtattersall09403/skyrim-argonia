@@ -1080,6 +1080,7 @@ def main(argv=None) -> int:
                   "python -m tools.newworld.discovery check --base <base> lists each repeat: write the one thing found only "
                   "there (place-research, A minor place is a discovery)")
     if ok and any(p in ("newworld/sources/styles/place_designs.jsonl", "newworld/sources/styles/place_checks.jsonl", "tools/newworld/place_designs.py", "tools/newworld/outlines.py",
+                        "newworld/places/kits.jsonl", "newworld/sources/own/kit_statics.json",
                         "newworld/story/data/db/place.jsonl") for p in paths):
         ok = step("every place designed, no two outlines alike", [_py(), "-m", "tools.newworld.place_designs", "check"],
                   "python -m tools.newworld.place_designs check lists each pair: change the mass, height or roof line of "

@@ -15,6 +15,9 @@ building style (stylesdb), its look and source notes (build_db) and the kits' li
                                                                newworld/places/kits.jsonl again: our copy of the register
                                                                of kits (kits/register.json on the kit repository's main),
                                                                each family of kits with the places whose designs use it
+    python3 -m tools.newworld.place_designs register [kit|rocks|city|...]   every kit we have (or one, or a kind): what it
+                                                               is for, where it is, cost, picture, how to take it, the
+                                                               places that stand on it today and, for one kit, its pieces
     python3 -m tools.newworld.place_designs sheets --out DIR    the outlines drawn, a sheet for each family, at one scale
 """
 from __future__ import annotations
@@ -36,6 +39,7 @@ DESIGNS = f.ROOT / "sources" / "styles" / "place_designs.jsonl"
 # what the quests and stories need of it, and the building blocks it waits for. `rows` gives them joined.
 CHECKS, CHECKED = "place_checks.jsonl", ("trick", "quest_needs", "story_needs", "blocks_owed")
 KITS = f.ROOT / "places" / "kits.jsonl"
+STATICS = f.ROOT / "sources" / "own" / "kit_statics.json"
 KIT_REPO = Path.home() / "codex-city-kit-builder"
 PLACES = f.ROOT / "story" / "data" / "db" / "place.jsonl"
 METHODS = ("kit", "source", "drafted", "owner")
@@ -152,9 +156,59 @@ def sync_kits(designs: list[dict], kits: list[dict], path: Path = KITS) -> int:
     """Write our copy of the register. The count of rows that changed."""
     was = {k["id"]: k for k in rows(path)}
     want = kit_places(designs, kits)
-    new = [{f: v for f, v in k.items() if f not in ("owed", "borrows", "picture")} | {"places": want[k["id"]]} for k in kits]
+    new = [{f: v for f, v in k.items() if f not in ("owed", "borrows")} | {"places": want[k["id"]]} for k in kits]
     path.write_text("".join(json.dumps(k, ensure_ascii=False) + "\n" for k in new), encoding="utf-8")
     return sum(was.get(k["id"]) != k for k in new) + len(was.keys() - {k["id"] for k in new})
+
+
+def owner(row: dict, kits: list[dict]) -> str | None:
+    """The kit a static of ours belongs to: the row whose `models` start its namespace and name, the longest first."""
+    name = f"{row['namespace']}:{row['kit']}"
+    got = [(len(m), k["id"]) for k in kits for m in k.get("models") or [] if name.startswith(m)]
+    return max(got)[1] if got else None
+
+
+def used(kits: list[dict], place: str | None = None, places: Path = f.ROOT / "places") -> dict[str | None, Counter]:
+    """{kit: {(place, static id): pieces placed}} from the places' own rows; None holds what no row owns."""
+    own = {i: owner(r, kits) for i, r in json.loads(STATICS.read_text(encoding="utf-8")).items()}
+    out: dict[str | None, Counter] = defaultdict(Counter)
+    for file in sorted(places.glob(f"{place or '*'}/spaces/*/refs.jsonl")):
+        for base in re.findall(r'"base": ?"(ArgoniaOwn\.esp:[^"]+)"', file.read_text(encoding="utf-8")):
+            if base in own:
+                out[own[base]][file.parts[-4], base] += 1
+    return out
+
+
+def unregistered(place: str | None = None, kits: list[dict] | None = None, places: Path = f.ROOT / "places") -> list[str]:
+    """A place may stand only on kits the register has (skill place-source, rule 7)."""
+    names = {i: r["kit"] for i, r in json.loads(STATICS.read_text(encoding="utf-8")).items()}
+    lost = defaultdict(Counter)
+    for (p, base), n in used(rows(KITS) if kits is None else kits, place, places).get(None, {}).items():
+        lost[p][names[base]] += n
+    return [f"{p}: {sum(c.values())} pieces of a kit the register of kits lacks ({', '.join(sorted(c)[:3])}): give the kit its row in "
+            "kits/register.json of the kit repository, then `python3 -m tools.newworld.place_designs kits`" for p, c in sorted(lost.items())]
+
+
+def reading(kits: list[dict], what: str | None) -> list[str]:
+    """The register as a person reads it: every kit, one kind of them, or one kit whole with its pieces."""
+    picked = [k for k in kits if what in (None, k["id"], k["kind"])]
+    if not picked:
+        return [f"no kit or kind {what!r}: {', '.join(k['id'] for k in kits)}"]
+    use, table, out = used(kits), json.loads(STATICS.read_text(encoding="utf-8")), []
+    for k in picked:
+        by = Counter()
+        for (p, _), n in use.get(k["id"], {}).items():
+            by[p] += n
+        out += [f"{k['id']} ({k['kind']}, {k['state']}): {k['look']}",
+                f"  made for {k.get('first_place') or ', '.join(k['places'][:3]) or 'no place yet'}; {k.get('repo')} {k.get('branch') or 'main'}"
+                f"{' at ' + k['commit'] if k.get('commit') else ''}: {', '.join(k.get('folders') or []) or 'no folder yet'}",
+                f"  cost: {k.get('cost') or 'not made yet'}; picture: {'docs/' + k['picture'] + ' in the kit repository' if k.get('picture') else 'none'}",
+                f"  stands today in: {', '.join(f'{p} ({n})' for p, n in by.most_common()) or 'no place'}" if k.get("models") else "  stands today in: its pieces are counted with the kit whose models it uses"]
+        out += [f"  {n}: {k[n]}" for n in ("pieces", "take") if k.get(n)]
+        if what == k["id"]:
+            out += [f"    {i}  {r['kit']}  {' x '.join(str(round((b - a) / 70, 1)) for a, b in zip(*r['bounds'], strict=True))} m"
+                    for i, r in sorted(table.items(), key=lambda q: q[1]["kit"]) if owner(r, kits) == k["id"]]
+    return out
 
 
 def style_row(d: dict) -> dict:
@@ -268,7 +322,7 @@ def sheets(designs: list[dict], where: dict[str, dict], out: Path) -> list[Path]
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("do", choices=("check", "closest", "table", "sheets", "kits", "built"))
+    ap.add_argument("do", choices=("check", "closest", "table", "sheets", "kits", "built", "register"))
     ap.add_argument("place", nargs="?")
     ap.add_argument("--mesh", type=Path)
     ap.add_argument("--from", dest="register", type=Path, help="kits: the register to copy, when not the kit repository's main")
@@ -279,7 +333,7 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     designs, where = rows(), places()
     if a.do == "check":
-        errs = check(designs, where)
+        errs = check(designs, where) + unregistered()
         print("\n".join(errs) or f"place designs: {len(designs)} places, every outline its own")
         return 1 if errs else 0
     if a.do == "closest":
@@ -294,6 +348,9 @@ def main(argv: list[str]) -> int:
         said, errs = built(designs, where, a.place, a.mesh, a.up, a.metre)
         print("\n".join(said + errs))
         return 1 if errs else 0
+    if a.do == "register":
+        print("\n".join(reading(rows(KITS), a.place)))
+        return 0
     if a.do == "kits":
         print(f"{sync_kits(designs, register(a.register))} kit rows changed")
         return 0

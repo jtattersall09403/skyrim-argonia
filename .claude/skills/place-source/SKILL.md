@@ -27,8 +27,9 @@ to 8 run far enough to grade one).
 2. Not allowed: the place is custom from kits. Write sections 1 and 2 (what the place is, the test list), which are
    the kit build's brief; sections 3 to 8 are not run.
 3. Start its kit from the register of kits, which lists every kit and what each may take from the others
-   (`docs/kits.md` in the kit repository; our copy is `newworld/places/kits.jsonl`). Code is reused, never another
-   place's look:
+   (`docs/kits.md` in the kit repository; our copy is `newworld/places/kits.jsonl`, printed by
+   `python3 -m tools.newworld.place_designs register [<kit>|<kind>]` with where each stands today). Code is reused,
+   never another place's look:
    - **Find the row**: `python tools/register.py show <kit>` in the kit repository. The place's design says which
      families it is built from. A place with a kit of its own gets a row before any work starts: its look in one line, its
      family, branch, folders and places.
@@ -44,6 +45,15 @@ to 8 run far enough to grade one).
    - **What is held is used**: every Hist tree, every loose thing, and any piece that already looks right. What no kit
      gives and nobody has is made, as `docs/design/skyrim-asset-methods.md` (when a piece is worth making) decides,
      nothing Nordic in it.
+   - **Rocks and cliffs are everyone's**: `register rocks` lists the rock and cliff kits, each with its picture, its
+     pieces and their ids, its cost and how to take it. One that already looks right for this country is placed as it is
+     (its pieces are statics of ours, set by hand like any other). Where none fits, make one: sculpt it with
+     `kits/core/lite/rock.py` in the kit repository by `docs/design/skyrim-asset-methods.md`, for this country's stone,
+     and in the same push give it a row of its own (kind `rocks`: picture, pieces, measured cost, how to take it, and the
+     start of its models' names in `models`), so that the next place finds it.
+   - A row's `models` tells which game models are the kit's. After a row is added or changed on the kit repository's main,
+     `python3 -m tools.newworld.place_designs kits` brings our copy level; a place that stands on a model no row owns
+     fails its check.
    - `python tools/register.py check <kit>` passes before each push of the kit. A builder who solves something another
      place will meet writes it in the city's `lessons.md`, from where it joins the shared page.
 4. Write the place's programme first ([place-programme](../../../docs/design/place-programme.md)): what its people,
