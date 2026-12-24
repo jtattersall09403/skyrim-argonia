@@ -72,7 +72,8 @@
    "tall jar": "ArgonianLakeHouse.esl:000004",
    "store jar": [
     "ware:ClayJar",
-    "ware:ClayJug"
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119"
    ],
    "eel tub": "ccBGSSSE001-Fish.esm:000D6E",
    "fish tub": "ccBGSSSE001-Fish.esm:000D6E",
