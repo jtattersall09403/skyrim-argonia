@@ -1,0 +1,10 @@
+{
+ "copy_of": "kingofthemurkmire.wajeemkronalocation/WajeemKronaInterior",
+ "cut": {
+  "empty": true
+ },
+ "name": "The Drowned Hall",
+ "kit": {
+  "room": "DrownedHall"
+ }
+}

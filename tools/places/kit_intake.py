@@ -671,14 +671,23 @@ def hung(door: dict, leaf: list, two: bool = False) -> list[tuple[list[float], f
             for s, t in (((-1, 0.0), (1, math.pi)) if two else ((-1, 0.0),))]
 
 
-def street_leaves(listed: list[dict], by_kit: dict) -> dict[str, list]:
-    """{slot: the exterior's leaf or pair of leaves}, of this place alone: a draft of a city and its fort lists both's."""
-    out = {}
+def street_leaves(listed: list[dict], by_kit: dict, ours: list[dict] = (), own: dict | None = None) -> tuple[dict, dict]:
+    """({slot: the exterior's leaf or pair of leaves}, {slot inside: the door's record}), of this place alone: a draft of
+    a city and its fort lists both's. A small place says the room's own slot as a door's partner, and its leaf is matched
+    by model (`own`: {kit piece: base}) and place."""
+    out, step = {}, {}
     for d in listed:
         pair = [i for i in (d["id"], d.get("partner")) if i]
         if all(i in by_kit for i in pair):
             out[d["slot"]] = [by_kit[i] for i in pair]
-    return out
+            continue
+        leaf = [by_kit[d["id"]]] if d["id"] in by_kit else [
+            r for r in ours if d.get("key") and r["base"] == (own or {}).get(d["key"]) and math.dist(r["pos"], d["pos"]) < 1.0]
+        if leaf:
+            out[d["slot"]] = leaf
+            if d.get("partner"):
+                out[d["partner"]], step[d["partner"]] = leaf, d
+    return out, step
 
 
 def room_files(folder: Path) -> list:
@@ -709,16 +718,8 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
     ext_f = pdir / "spaces" / "exterior" / "refs.jsonl"
     ext = [json.loads(line) for line in ext_f.read_text().splitlines() if line.strip()]
     by_kit = {(r.get("kit") or {}).get("id"): r for r in ext}
-    listed = json.loads((draft / "interactions.json").read_text())
-    leaves, step, own = street_leaves(listed, by_kit), {}, {v["kit"]: k for k, v in load().items() if v["namespace"] == namespace}
-    for d in listed:                       # an opening with no leaf has no kit id of its own among the pieces: known by where it stands
-        leaf = leaves.get(d["slot"]) or [r for i in (d["id"],) if i in by_kit for r in [by_kit[i]]] or [
-            r for r in ext if d.get("key") and d.get("pos") and r["base"] == own.get(d["key"]) and math.dist(r["pos"], d["pos"]) < 1.0]
-        if not leaf:
-            continue
-        leaves[d["slot"]] = leaf
-        if d.get("partner") and d["partner"] not in by_kit:            # a small place says the room's own slot as the partner
-            leaves[d["partner"]], step[d["partner"]] = leaf, d
+    leaves, step = street_leaves(json.loads((draft / "interactions.json").read_text()), by_kit, ext,
+                                 {v["kit"]: k for k, v in load().items() if v["namespace"] == namespace})
     recs = {n: room_files(export / "rooms" / n) for n in names}
     table = room_statics(export, namespace, placed=[p for _, ps in recs.values() for p in ps if (meshes / f"{p['mesh']}.nif").exists()])
     keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}

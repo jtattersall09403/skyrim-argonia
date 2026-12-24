@@ -39,8 +39,8 @@ def test_each_piece_goes_to_the_place_it_stands_in(tmp_path):
 def test_a_draft_of_two_places_gives_each_its_own_leaves():
     from tools.places.kit_intake import street_leaves
     listed = [{"slot": "Inn.0", "id": "a", "partner": "b"}, {"slot": "Fort.0", "id": "c"}]
-    assert street_leaves(listed, {"a": 1, "b": 2}) == {"Inn.0": [1, 2]}
-    assert street_leaves(listed, {"c": 3}) == {"Fort.0": [3]}
+    assert street_leaves(listed, {"a": 1, "b": 2})[0] == {"Inn.0": [1, 2]}
+    assert street_leaves(listed, {"c": 3})[0] == {"Fort.0": [3]}
 
 
 def test_the_kit_pieces_file_holds_one_piece_a_line():
