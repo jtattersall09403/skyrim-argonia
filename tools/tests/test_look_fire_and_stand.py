@@ -78,3 +78,16 @@ def test_a_stand_over_deep_water_looks_from_its_surface_never_from_the_bed():
     assert deep["pos"][2] == framing.SWIM_EYE and deep["stood"]["on"] == "the water"
     wade = framing.stand_camera([], River(), [200, 0], [500, 0, 0], [600, 100, 100], 400, 300)
     assert wade["pos"][2] == -60 + framing.STAND_EYE and wade["stood"]["on"] == "ground"
+
+
+def test_a_look_from_a_side_over_deep_water_also_stands_at_its_surface():
+    """Thorn's wharf, 2026-12-24: `at <thing> --eye` stood 5 under the river, so its piles and boat stood on dry sand."""
+    class River:
+        def water(self, x, y):
+            return 0.0
+
+    def eye(bed):
+        return framing.stand([0, 0, 0], [1, 0], 500.0, lambda x, y: bed, lambda e: None, ground=River())["pos"][2]
+    assert eye(-117.0) == framing.SWIM_EYE
+    assert eye(-40.0) == round(-40.0 + framing.geom.EYE, 2)   # he wades: his own eye
+    assert framing.stand([0, 0, 0], [1, 0], 500.0, lambda x, y: -117.0, lambda e: None)["pos"][2] < 0   # a room: no water asked

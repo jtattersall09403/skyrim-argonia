@@ -58,11 +58,24 @@ def base_box(lo, hi) -> tuple[list, list]:
     return lo.tolist(), [float(hi[0]), float(hi[1]), float(lo[2] + max(wide, 1.5 * geom.PERSON))]
 
 
+SWIM_EYE = 24.0     # over water deeper than he is tall: the eye this far over the surface, a swimmer's head
+
+
+def over_water(ground, eye: list) -> bool:
+    """Lift an eye that stands over the bed of deep water to a swimmer's, SWIM_EYE over the surface (True when lifted):
+    from under it the scene draws no surface and the bed reads as dry sand. Every eye set over a floor goes through here."""
+    level = ground.water(eye[0], eye[1]) if hasattr(ground, "water") else None
+    if level is None or eye[2] >= float(level) + SWIM_EYE:
+        return False
+    eye[2] = float(level) + SWIM_EYE
+    return True
+
+
 def stand(target, away, want: float, floor, blocked, scales=(1.0, 0.8, 1.25, 0.6, 1.6, 0.45, 2.0),
-          turns=(0, 20, -20, 40, -40, 65, -65)) -> dict | None:
+          turns=(0, 20, -20, 40, -40, 65, -65), ground=None) -> dict | None:
     """A person's eye for looking at target from the direction `away` (xy) about `want` units off: the first spot,
     nearest the asked distance and side, where floor(x, y) gives a surface a person stands on and blocked(eye) is
-    None. Returns {pos, scale, turn} or None."""
+    None; over deep water of `ground`, at its surface (over_water). Returns {pos, scale, turn} or None."""
     t = np.asarray(target[:2], float)
     u = np.asarray(away[:2], float)
     u = u / max(float(np.linalg.norm(u)), 1e-9)
@@ -75,6 +88,7 @@ def stand(target, away, want: float, floor, blocked, scales=(1.0, 0.8, 1.25, 0.6
             if z is None:
                 continue
             eye = [float(x), float(y), float(z) + geom.EYE]
+            over_water(ground, eye)
             if blocked(eye) or blocked([eye[0], eye[1], float(z) + 40.0]):
                 continue
             return {"pos": [round(v_, 2) for v_ in eye], "scale": s, "turn": a, "floor": round(float(z), 1)}
@@ -112,7 +126,6 @@ def blocker(pieces: list[dict], ground) -> callable:
 
 
 STAND_EYE = 120.0   # `at --stand x,y`: the eye this far over the surface under the point
-SWIM_EYE = 24.0     # and over water deeper than he is tall: this far over the surface, a swimmer's head
 HEADROOM = 1.4 * geom.PERSON   # `--stand`: room over a surface for it to be stood on (a deck 1.2 m over a rock is not)
 
 
@@ -229,9 +242,8 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
         if z is None:
             raise ValueError(f"--stand {x:.0f},{y:.0f}: no ground or deck under the point")
         eye, on = [x, y, float(z) + STAND_EYE], on or "ground"
-        level = ground.water(x, y) if hasattr(ground, "water") else None
-        if level is not None and eye[2] < float(level) + SWIM_EYE:   # over his depth he swims: never an eye on the bed
-            eye, on = [x, y, float(level) + SWIM_EYE], "the water"
+        if over_water(ground, eye):   # over his depth he swims: never an eye on the bed
+            on = "the water"
     hit = inside_mesh(pieces, eye)
     if hit:
         raise ValueError(f"--stand {','.join(f'{v:.0f}' for v in eye)} is inside the mesh of {hit}: stand elsewhere")

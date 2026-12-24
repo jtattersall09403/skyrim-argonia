@@ -54,10 +54,10 @@ const WATER = ['#3d6f78', '#4a6a5a', '#385f70', '#506b55', '#2f5f73'];
 function waterColour(type) { let h = 0; for (const ch of String(type)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return WATER[h % WATER.length]; }
 
 export class TerrainMesh {
-  constructor(terrain, origin, { paths = () => [], paint = () => [], pathStyles = {}, landTex } = {}) {
+  constructor(terrain, origin, { paths = () => [], paint = () => [], pathStyles = {}, landTex, showChanged = true } = {}) {
     this.t = terrain; this.origin = origin; this.group = new THREE.Group(); this.paths = paths; this.paint = paint; this.pathStyles = pathStyles;
     this.lt = landTex; this.cells = new Map(); this.water = new THREE.Group(); this.group.add(this.water);
-    this.showChanged = true; this.baked = new Set(); this.queue = []; this.onChange = () => {};
+    this.showChanged = showChanged; this.baked = new Set(); this.queue = []; this.onChange = () => {};
     const g = terrain.grid, fine = [], coarse = [];
     for (let r = 0; r < g - 1; r++) for (let c = 0; c < g - 1; c++) { const i = r * g + c; fine.push(i, i + 1, i + g, i + 1, i + g + 1, i + g); }
     for (let r = 0; r < g - 1; r += 2) for (let c = 0; c < g - 1; c += 2) { const i = r * g + c; coarse.push(i, i + 2, i + 2 * g, i + 2, i + 2 * g + 2, i + 2 * g); }

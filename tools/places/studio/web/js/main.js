@@ -205,7 +205,7 @@ class Studio {
     this.ours.grass.view = this.ours.view;
     this.loading('Drawing the land');
     const focus = focusOf([...(this.model.spaces.exterior?.refs.values() || [])], origin, this.ground.meta.place);
-    this.ours.terrainMesh = this.terrain ? await new TerrainMesh(this.terrain, origin, { paths: () => [...this.model.paths.values()], paint: () => this.paintTool.rows(), landTex: this.landTex })
+    this.ours.terrainMesh = this.terrain ? await new TerrainMesh(this.terrain, origin, { paths: () => [...this.model.paths.values()], paint: () => this.paintTool.rows(), showChanged: !AGENT /* a still shows the ground's own colour, never the studio's amber over patched land */, landTex: this.landTex })
       .build({ focus, onProgress: (n, of) => this.progress('Drawing the land', n, of) }) : null;
     if (this.ours.terrainMesh) this.ours.terrainMesh.onChange = () => this.ours.view.redraw();
     // sources: the allocated one first, then the similar places

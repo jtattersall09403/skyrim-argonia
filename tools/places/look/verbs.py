@@ -652,8 +652,10 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         for i, (p, dv) in enumerate(sts):
             # a person's eye on the walkable ground or a deck at the station, stepped aside out of any piece
             st = framing.stand(p, [-dv[0], -dv[1]], 60.0, floor_fn(sc, place, inside), framing.blocker(sc.everything(), None if inside else sc.ground),
-                               scales=(1.0, 0.0, 2.0, 3.0), turns=(0, 90, -90, 180))
+                               scales=(1.0, 0.0, 2.0, 3.0), turns=(0, 90, -90, 180), ground=sc.ground)
             eye = st["pos"] if st else [p[0], p[1], _floor_at(sc, p[0], p[1]) + geom.EYE]
+            if not st:
+                framing.over_water(sc.ground, eye)
             c = {"pos": eye, "target": [p[0] + dv[0] * 800, p[1] + dv[1] * 800, eye[2] - geom.EYE * 0.3],
                  "up": [0, 0, 1], "fov": 70, "w": tw, "h": thh, "near": 8, "far": 7000}
             img, r = shot(c)
@@ -990,7 +992,7 @@ def make_cam(sc, place, th, side, height, w, h, o, inside, scale, gz) -> dict | 
     t = np.asarray(c["target"], float)
     away = np.asarray(c["pos"], float)[:2] - t[:2]
     want = float(np.linalg.norm(away))
-    st = framing.stand(t, away, want, floor_fn(sc, place, inside), _blocker(sc, inside, bool(o.get("no-plants"))))
+    st = framing.stand(t, away, want, floor_fn(sc, place, inside), _blocker(sc, inside, bool(o.get("no-plants"))), ground=sc.ground)
     if st is None:
         return None
     c["pos"] = st["pos"]
