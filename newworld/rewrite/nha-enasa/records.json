@@ -58,7 +58,7 @@
     },
     {
      "aspect": "present",
-     "text": "The snake has laid and no longer leaves the den, so the hunters cannot reach this year's skin. One went down for it and did not come back. The trapper has seen torches at night in the ruin at Kaochalit.",
+     "text": "The snake has laid and never leaves the den, so the hunters cannot reach this year's skin. A fifth went down for it and did not come back. The trapper has seen torches at night in the ruin at Kaochalit.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -68,7 +68,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The snake strikes at whoever enters the den. Giant centipedes hunt the jungle path below the gully.",
+     "text": "The snake strikes at whoever enters the den. A giant centipede hunts the jungle path below the gully.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -98,7 +98,7 @@
      "rests": "the danger of the breeding season"
     },
     {
-     "rests": "One snake has used the same tree for so long that it is worn hollow, wide enough to live in."
+     "rests": "One snake has used the same tree for so long that the trunk is worn into a hollow as wide as a house."
     }
    ],
    "gives": [
@@ -137,7 +137,7 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "giant centipedes on the jungle path",
+     "detail": "a giant centipede on the jungle path",
      "count": 1,
      "reward": "treasure",
      "setting": "nearby",
@@ -207,7 +207,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A plume of bamboo stands over the Gideon road with a broken Imperial tower leaning in it. The tower has sunk by a whole storey. Bandits go in and out by a door that was once high above the ground.",
+   "summary": "Bamboo grew up through an Imperial tower on the Gideon road and stopped it sinking any further. The tower leans in the green plume with its lowest storey under the ground. Bandits go in and out by a door that was once high above the ground.",
    "name_from": {
     "from": "built",
     "by": "the Empire's road-builders, under the Third Empire",
@@ -231,7 +231,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The plume is broad at the top and hides all but one side of the tower. Stems as thick as a leg stand in the stair and have opened one wall. An old portcullis hangs over the door. The granary beside it has sunk to its eaves, so that its flat roof is a yard. Hollow stems knock together overhead.",
+     "text": "The plume hides all but one side of the tower. Stems as thick as a leg stand in the stair and have opened one wall. An old portcullis hangs over the door, with its lever on the stair. The granary beside it has sunk to its eaves, so that its flat roof is a yard. Hollow stems knock together overhead.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -261,7 +261,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "There are archers on the tower top. A lever on the stair drops the portcullis on whoever stands beneath it.",
+     "text": "There are archers on the tower top, and the yard at its foot is in plain sight of them.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -272,7 +272,7 @@
       "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md:28"
      },
-     "rests": "Imperial houses sank in the marsh's soil"
+     "rests": "Imperial houses sank in the soil of Murkmire"
     },
     {
      "source": {
@@ -345,6 +345,12 @@
      "tower set a storey down in the ground",
      "vaulted stable with roots through the roof, and the warden's room off it",
      "broken shrine of Zenithar with a step"
+    ],
+    "blocks": [
+     {
+      "what": "a portcullis that comes down on the man under it when its lever is pulled, for Shadowscales 8",
+      "example": "Skyrim's portcullis and lever, which the quest line asks for"
+     }
     ]
    },
    "terrain_needs": [
@@ -370,7 +376,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The prow of a stone ship stands out of a hillside, over raw earth where the slope has fallen away. The Kothringi buried a drowned crew here and built their grave in the shape of the ship. Robbers have got into it ahead of the scholars.",
+   "summary": "The Kothringi buried a drowned crew in this hillside and built their grave in the shape of the ship. Its stone prow stands out over raw earth where the slope has fallen away. Robbers have got into it ahead of the scholars.",
    "name_from": {
     "from": "built",
     "by": "the Naka-Desh of the river, friends of the Kothringi, who knew what lay in the hill",
@@ -399,7 +405,7 @@
     },
     {
      "aspect": "under",
-     "text": "Three low stone decks lie one below another, each as long as the ship. The crew's cairns stand on them in two rows. The captain's is in the stern of the lowest. Behind it a passage runs back to a domed hall where the mourners ate.",
+     "text": "Three low stone decks lie one below another, each as long as the ship. The crew's cairns stand on them in two rows. From the lowest, a long passage runs back under the hill to a domed hall with a stone table, where the mourners ate.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -414,12 +420,12 @@
     },
     {
      "aspect": "present",
-     "text": "The robbers break open one cairn a night and have not yet reached the captain. Lucan Severinus, a scholar of Gideon, sits below the prow on fine days and copies the lintel. He does not know that they are inside.",
+     "text": "The robbers opened the captain's cairn first and break open another each night. Their leader sleeps in the mourners' hall. Lucan Severinus, a scholar of Gideon, copies the lintel below the prow on fine days.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The crew drowned off the Topal coast in the First Era. Their own town carried them home and laid the ship again in the valley's fieldstone.",
+     "text": "The crew drowned off the Topal coast in the First Era. The people of their own town carried them home and laid the ship again in the valley's fieldstone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -452,7 +458,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Stroke Oar's Ring, silver, which gives its wearer more stamina, in the captain's cairn in the stern",
+     "detail": "the Stroke Oar's Ring, silver, which gives its wearer more stamina, out of the captain's cairn, on the leader of the robbers",
      "count": 1,
      "sharp": true
     },
@@ -464,7 +470,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the leader of the robbers, beside the captain's cairn",
+     "detail": "the leader of the robbers, in the mourners' hall",
      "count": 1,
      "reward": "unique-item"
     },
@@ -569,7 +575,7 @@
     },
     {
      "aspect": "present",
-     "text": "Land dreugh have nested in the cave. The family cannot fetch shell from its beach. What soaks on the racks is the last of it. A net for Gul-Tej is waiting for the ferry.",
+     "text": "Land dreugh have nested in the cave. The family cannot fetch shell from its beach. What soaks on the racks is the last of it. A net for Gul-Tej lies ready for the ferry.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -647,6 +653,16 @@
      "distance_m": 110
     },
     {
+     "kind": "combat-creature",
+     "detail": "slaughterfish in the channel outside the cave",
+     "count": 2,
+     "reward": "treasure",
+     "setting": "nearby",
+     "spot": "the river channel outside the cave",
+     "bearing_deg": 180,
+     "distance_m": 95
+    },
+    {
      "kind": "treasure",
      "detail": "dreugh wax, pearls and a drowned fisher's silver among the shells on the cave's beach",
      "count": 1,
@@ -718,10 +734,10 @@
      "alias": "Nahk-Zeel"
     }
    ],
-   "summary": "A great brown sail stands over the river and can be seen from two bends away. It is made of crocodile hides, laced edge to edge and hung to dry on the masts of a wrecked fleet. The tanners have painted a picture of this river bend across it.",
+   "summary": "From two bends away the tannery looks like one great brown sail. It is made of crocodile hides, laced edge to edge and hung to dry on the masts of a wrecked fleet. The tanners have painted a picture of this river bend across it.",
    "name_from": {
     "from": "built",
-    "by": "the boatmen of Gul-Tej, for what they steer by",
+    "by": "the boatmen of Gul-Tej, who steer by it",
     "language": "english",
     "words": [
      {
@@ -762,7 +778,7 @@
     },
     {
      "aspect": "present",
-     "text": "Crocodiles have nested in the cave. The first tanner of the family died there while she was copying its floor. The relic-buyer pays well for unbroken Kothringi bowls. A message for Gul-Tej is waiting for a boat.",
+     "text": "Crocodiles have nested in the cave. The first tanner of the family died there while she was copying its floor. The relic-buyer pays well for unbroken Kothringi bowls. The family has a message to send to Gul-Tej.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -963,7 +979,7 @@
     },
     {
      "aspect": "history",
-     "text": "A root of Helstrom's Hist sent up a shoot here in open water, where crocodiles and sap-thieves could reach it. Helstrom sent weavers, who add a band each year.",
+     "text": "A root of Helstrom's Hist sent up a shoot here in open water, where crocodiles and sap-thieves could reach it. Helstrom's tree-minder sent weavers, who add a band each year.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1105,7 +1121,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A drop of gum as tall as a house hangs over the bay at Guxal, with torchbugs shining in jars inside it. Seven Root-Folk live in its four round rooms. A dead hunter is in the wall of the top one, with his bow on his back.",
+   "summary": "A drop of gum as tall as a house hangs over the bay at Guxal, with torchbugs shining in jars inside it. Seven Root-Folk live in its four rooms. A hunter who died on the bough is in the wall of the top one, where the gum ran over him.",
    "name_from": {
     "from": "map"
    },
@@ -1160,9 +1176,9 @@
      "source": {
       "kind": "dossier",
       "title": "story/lore/topics/hist-and-sap.md",
-      "locator": "story/lore/topics/hist-and-sap.md:14"
+      "locator": "story/lore/topics/hist-and-sap.md:15"
      },
-     "rests": "the Hist are joined at the root, and the roots stretch far"
+     "rests": "the Hist are joined by roots that stretch far"
     },
     {
      "source": {
@@ -1173,13 +1189,13 @@
      "rests": "eggs die if the Hist's link to them is broken"
     },
     {
-     "rests": "One broken bough has run for generations, so that the gum is a lump large enough to live in."
+     "rests": "One broken bough has run for generations, so that the gum is a lump as large as a house."
     }
    ],
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Gum-Black Bow, loose in the cracked wall of the top room, whose arrows burn whatever they hit",
+     "detail": "the Gum-Black Bow, on the dead hunter's back, where the wall of the top room has cracked open, whose arrows burn whatever they hit",
      "count": 1,
      "sharp": true
     },
@@ -1364,12 +1380,12 @@
     },
     {
      "aspect": "present",
-     "text": "One sawyer climbed after the spiders with the best axe in the camp and did not come back. The rest will not saw. The gang boss also wants her raft, which broke loose and lodged at Ovezza's quay.",
+     "text": "A fifth sawyer climbed after the spiders with the best axe in the camp and did not come back. The rest will not saw. The gang boss also wants her raft, which broke loose and lodged at Ovezza's quay.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "An Archein family of Thorn began the cut to roof its houses. The field-owners took over the saws when the Archeins fell.",
+     "text": "The cypress grew so old because Argonians staked their dead among its roots and left it alone. An Archein family began the cut, and Thorn's field-owners took it over.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1396,7 +1412,7 @@
      "rests": "the Archein families outside Thorn"
     },
     {
-     "rests": "One tree is so wide that it has to be cut from inside, and its sawyers live in the cut."
+     "rests": "One tree is so wide that it has to be cut from inside, by sawyers who live in the cut."
     }
    ],
    "gives": [
@@ -1531,7 +1547,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The cage is an iron dome as tall as a tower, on a stone drum beside the track. Its lamp can be seen through the trees at night. Five bunks and a hearth stand inside it, round a grate in the plank floor. A scaffold above has a tent and a small barred pen. A chain closes the track below.",
+     "text": "The cage is an iron dome as tall as a tower, on a stone drum beside the track. Its lamp can be seen through the trees at night. Six bunks and a hearth stand inside it, round a grate in the plank floor. A scaffold above has a tent and a small barred pen. A chain closes the track below.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1546,7 +1562,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fort Thornmoth sends flour. Soup, bets and cast snakeskins bring in the rest.",
+     "text": "The fort's garrison sends flour. Soup, bets and cast snakeskins bring in the rest.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1556,7 +1572,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Legion's beast-catchers built it while the arenas paid. The garrison moved in after the Empire left, because the bars stop a snake.",
+     "text": "The Legion's beast-catchers built it while arena-masters paid for beasts. The garrison moved in after the Empire left, because the bars stop a snake.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1595,7 +1611,7 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "a crocodile, giant centipedes and a jaguar in the pit, each behind its own gate",
+     "detail": "a crocodile, a giant centipede and a jaguar in the pit, each behind its own gate",
      "count": 3,
      "reward": "treasure",
      "setting": "interior"
@@ -1720,7 +1736,7 @@
     },
     {
      "aspect": "people",
-     "text": "Only the plague-dead are here by day. People of House Cardruhn come and go by night. The Velothi here followed Mephala, whose mark is the spider.",
+     "text": "Only the plague-dead are left. Guxal's hunters pass through by day. People of House Cardruhn come and go by night. The Velothi here followed Mephala, whose mark is the spider.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1885,7 +1901,7 @@
     },
     {
      "aspect": "under",
-     "text": "A stair by the elder's house goes down from pale stone into black. The hamlet stores roots and cheeses in the old shopfronts. A dry fountain stands halfway. At the far end is a broken wall, with a sealed tomb behind it.",
+     "text": "A stair by the elder's house goes down from pale stone into black. The people store roots and cheeses in the old shopfronts. A dry fountain stands halfway. At the far end is a broken wall, with a sealed tomb behind it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1910,7 +1926,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Skeletons walk in the broken tomb. A crocodile lies below the quarry in wet weather.",
+     "text": "Skeletons walk in the broken tomb. The hamlet and the old street are safe.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1929,10 +1945,10 @@
       "title": "story/lore/duskfall.md",
       "locator": "story/lore/duskfall.md:35"
      },
-     "rests": "the Stone-Nest of Solstice still live in stone xanmeers and look after them, and the Stone-Sleepers are such a tribe, who build and mend in stone"
+     "rests": "the Stone-Nest of Solstice still live in stone xanmeers and look after them. The Stone-Sleepers are such a tribe, who build and mend in stone"
     },
     {
-     "rests": "One whole street of the older people is left, and it runs under a living street."
+     "rests": "One whole street of the older people is left under a living street."
     }
    ],
    "gives": [
@@ -2194,7 +2210,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A round grass hill stands by the river with one dead tree on top and a black mouth at the water. Behind a fall of stone inside it floats a red ship. The Kothringi built her to get away from the Flu. She never left.",
+   "summary": "A round grass hill stands by the river with one dead tree on top and a black mouth at the water. Behind a fall of stone inside it floats a red ship. The Kothringi built her to get away from the Flu, but the river fell and left her there.",
    "name_from": {
     "from": "built",
     "by": "the boatwrights and diggers of Gideon, for the part that they have found",
@@ -2243,7 +2259,7 @@
     },
     {
      "aspect": "history",
-     "text": "The people of this quay built their boats under the hill, out of the rain. In 2E 560 the river fell too low to float the last of them.",
+     "text": "The people of this quay built boats under the hill, out of the rain. When the last was ready, in 2E 560, the slip was too shallow to launch her.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2257,7 +2273,7 @@
      "source": {
       "kind": "dossier",
       "title": "story/lore/topics/lost-peoples.md",
-      "locator": "story/lore/topics/lost-peoples.md:46"
+      "locator": "story/lore/topics/lost-peoples.md:47"
      },
      "rests": "the Crimson Ship carried Kothringi away from the Flu"
     },
@@ -2403,12 +2419,12 @@
     },
     {
      "aspect": "present",
-     "text": "Diggers levered the head on the second ledge round last winter and went in behind it. Their ropes and lamps are still outside. One of the men has not been seen since.",
+     "text": "Diggers levered the head on the second ledge round last year and went in behind it. Their ropes and lamps are still outside. One of the men has not been seen since.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The first rows are of the First Era. The town cut its building stone here and buried its people in the holes. The top rows are all of 2E 560.",
+     "text": "The first rows are of the First Era. The Kothringi cut their building stone here and buried their dead in the holes. The top rows are all of 2E 560.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2435,7 +2451,7 @@
      "rests": "they buried their dead in cairns"
     },
     {
-     "rests": "One town carved a likeness of each of its dead."
+     "rests": "The Kothringi of one town carved a likeness of each of their dead."
     }
    ],
    "gives": [
@@ -2520,7 +2536,7 @@
      "alias": "Ixha-Neeth"
     }
    ],
-   "summary": "One bank of this river bend is false. Six Paatru wove it out of wattle, turfed it and live behind it, where they shoot the deer that come down to drink. Across the beach something else has begun to hunt the same deer.",
+   "summary": "One bank of this river bend is false. Six Paatru wove it out of wattle, turfed it and live behind it, where they shoot the deer that come down to drink. Across the beach a haj mota has begun to hunt the same deer.",
    "name_from": {
     "from": "built",
     "by": "the hunters who wove it",
@@ -2564,7 +2580,7 @@
     },
     {
      "aspect": "present",
-     "text": "The haj mota took a trader's mule last week with the packs on. The hunters' arrows do not pierce its shell. The trader is staying until he has his packs back, for the sake of one letter.",
+     "text": "The haj mota took a trader's mule last week with the packs on. The hunters' arrows do not pierce its shell. The trader is staying until he has his packs back, because there is a letter in them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2703,7 +2719,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A tall round-headed gate stands in a hillside, bricked up from top to bottom. The people of the country did that in the year of the Flu, when the Kothringi town behind it was still alive. There is a knocking on the other side.",
+   "summary": "There is a knocking behind the bricks of the old gate. The people of the country walled it up from top to bottom in the year of the Flu, when the Kothringi in the town behind it were still alive.",
    "name_from": {
     "from": "built",
     "by": "the Paatru who camp before it",
@@ -2727,7 +2743,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The top of the gate stands higher than the slope that it is set in. Its bricks are of every kind that was near on the day. Hide tents stand before it on a paved road, too wide for a camp. A small wicket at its foot is barred from within. A stream runs out of a drain beside it.",
+     "text": "The gate is tall and round-headed, and its top stands above the hillside. Its bricks are of every kind that was near on the day. Hide tents stand before it on a paved road, too wide for a camp. A small wicket at its foot is barred from within. A stream runs out of a drain beside it.",
      "tier": "EXTRAPOLATED"
     },
     {

@@ -137,9 +137,10 @@ Candidates:
   the wave, the ship and the carrying home. The rains of last winter took the turf and stones off the bow.
 - **Does**: walks up the fallen stones to the breach behind the prow and goes down through a hatch to a deck of closed graves.
   Climbing the prow itself is a second way up.
-- **Takes**: an arm-ring out of the captain's cairn, which gives its wearer more stamina (the held Fortify Stamina ring).
+- **Takes**: a ring out of the captain's cairn, now on the leader of the robbers, which gives its wearer more stamina (the held Fortify Stamina ring).
 - **Under it**: large. Three low decks of dry stone, one below another. Closed cairns stand on them in two rows where a crew would sleep.
-  The captain's cairn is in the stern, and behind it the builders' passage goes back to a round mourners' hall with a stone table.
+  From the lowest the builders' passage goes back under the hill to a round mourners' hall with a stone table, where the leader of the
+  robbers sleeps. So the end of it is a hall, and the end of Boatbuilders' Slip is a ship's deck.
 - **Outline**: a high stone prow thrusting out of a steep green slope, with the raw brown scar of the slip under it.
 - **Trouble**: Robbers from the river road found the breach before the scholars did. They camp on the lowest deck and break open a cairn a
   night. The fight is with living people. No dead rise here.
@@ -463,6 +464,10 @@ One place of the sixteen needs magic to be true.
 
 ## For the lead
 
+- Shadowscales 8 drops a portcullis on the bandit leader. No block in `docs/design/blocks.md` does that. Canebrake Waystation has the
+  portcullis and its lever, and its record lists the drop as a block owed (`made.blocks`). The quest's other ways need no block. Whether
+  the block is built or the bonus way is changed is the quest line's to settle.
+- MN19 and `main-plot.md` say "Sarth-Hul Station" in plain mentions, which `names.json` covers.
 - Ovezza's nine arches and Bala Karag's arches (Hatandros Bight) are both Velothi arches that go out into water, and the review tells each
   region that they stay. They differ here by going down: Ovezza's are a roofed quay that sinks arch by arch, with one hall at the end.
   Bala Karag's climb and break off. If the two still read alike when both are written, one of them has to give way.
