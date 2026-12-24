@@ -39,3 +39,15 @@ def test_open_ground_behind_a_wall_is_never_sunk():
 
 def test_a_slope_that_meets_no_wall_is_no_spike():
     assert not S.spikes(ground(), 0, 0, solid(((5000, 5000, 0), (5010, 5010, 10))))
+
+
+def test_land_inside_a_tall_wall_is_brought_down_and_under_a_high_roof_it_is_not():
+    """Thorn's palace wall is a hollow shell 1,630 units tall: the land in it stood as a heap in its blind arch."""
+    Z = ground()
+    Z[:, 8:] = 0.
+    thick = ((5.6 * 128, -2000, -100), (8.4 * 128, 4000, 1600))
+    change, left, n = S.lowered(Z, 0, 0, solid(thick))
+    assert n and not left and {v[0] for v in change} <= {6, 7}
+    roof = ((5.6 * 128, -2000, 1500), (3000, 4000, 1600))
+    change, left, n = S.lowered(Z, 0, 0, solid(WALL, roof))
+    assert n and left and not change

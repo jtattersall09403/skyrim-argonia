@@ -42,7 +42,13 @@ class Solid:
         from embreex.rtcore_scene import EmbreeScene
         self.mid, self.scene, self.box = T.reshape(-1, 3).mean(0), EmbreeScene(), (T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0))
         TriangleMesh(self.scene, np.ascontiguousarray(T - self.mid, "f4"))
+        self.up = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])[:, 2] > 0
         return self
+
+    def within(self, o: np.ndarray) -> np.ndarray:
+        """Whether each point is inside a piece, however tall: the first face over it shows it its back."""
+        hit = self.scene.run(np.ascontiguousarray(o - self.mid, "f4"), np.tile(np.array([0, 0, 1], "f4"), (len(o), 1)))
+        return (hit >= 0) & self.up[np.maximum(hit, 0)]
 
     def far(self, o: np.ndarray, d: np.ndarray) -> np.ndarray:
         """How far along each ray the first piece stands; infinite where none does."""
@@ -84,7 +90,7 @@ def hidden(v: tuple[int, int], new: float, height, solid) -> bool:
         if not len(q):
             continue
         P = a + np.outer(q, [d[0] * STEP, d[1] * STEP, h - z])
-        open_ = solid.far(P, np.tile([0., 0., 1.], (len(P), 1))) > OVER
+        open_ = (solid.far(P, np.tile([0., 0., 1.], (len(P), 1))) > OVER) & ~solid.within(P)
         if not open_.any():
             continue
         if h > new:                                                         # no climb to bring down: this ground would sink in view
