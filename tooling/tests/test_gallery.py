@@ -53,3 +53,38 @@ def test_newest_first_across_lanes_whatever_the_time_format(tmp_path):
     _drop(root, "rooms", "b.jpg", "2026-12-23 11:00")
     _drop(root, "places", "c.jpg", "2026-12-23T12:30+02:00")
     assert [r["file"] for r in gallery.collect(str(root))] == ["b.jpg", "c.jpg", "a.jpg"]
+
+
+def _png(path, look=None):
+    from PIL import Image
+    from PIL.PngImagePlugin import PngInfo
+    info = PngInfo()
+    if look:
+        info.add_text("argonia-look", look)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (8, 8)).save(path, pnginfo=info)
+    return str(path)
+
+
+def test_add_refuses_a_stamped_look_still_with_the_clean_command(tmp_path, capsys):
+    root = tmp_path / "g"
+    for still in (_png(tmp_path / "a.png", "stamped"), _png(tmp_path / "out/places/look/main/old.png")):
+        assert gallery.main(["add", "kits", still, "--title", "t", "--note", "n", "--root", str(root)]) == 1
+        assert "--clean" in capsys.readouterr().err
+    assert not root.exists()
+
+
+def test_add_takes_a_clean_look_still_and_a_still_from_elsewhere(tmp_path):
+    root = str(tmp_path / "g")
+    for still in (_png(tmp_path / "out/places/look/main/c.png", "clean"), _png(tmp_path / "render.png")):
+        assert gallery.add("kits", still, "t", "n", root).endswith(".jpg")
+    assert sorted(r["file"] for r in gallery.collect(root)) == ["c.jpg", "render.jpg"]
+
+
+def test_build_leaves_out_a_stamped_still_dropped_by_hand(tmp_path):
+    root = tmp_path / "g"
+    _drop(root, "kits", "a.jpg", "2026-12-23T10:00Z")
+    _png(root / "kits" / "a.jpg".replace("jpg", "png"), "stamped")
+    with open(root / "kits" / "captions.jsonl", "a") as fh:
+        fh.write(json.dumps({"file": "a.png"}) + "\n")
+    assert [r["file"] for r in gallery.collect(str(root))] == ["a.jpg"]

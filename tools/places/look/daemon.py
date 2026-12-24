@@ -440,7 +440,10 @@ class Daemon:
         out["ms"] = round((time.time() - t0) * 1000)
         out["drew"] = drew_of(self, place)
         out["drew_from"] = drew_from(out["drew"], uncommitted(place))
-        caption(out.get("png"), out["drew_from"])
+        if getattr(self, "clean", False):
+            mark(out.get("png"), CLEAN)
+        else:
+            caption(out.get("png"), out["drew_from"])
         LOG.parent.mkdir(parents=True, exist_ok=True)
         with LOG.open("a") as f:
             f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "place": place, "verb": verb, "args": args,
@@ -498,6 +501,9 @@ def files_stamp(place: str, places=None) -> str:
     return "|".join(parts) + "|" + (t.stdout.strip() if t.returncode == 0 else "")
 
 
+LOOK_KEY, STAMPED, CLEAN = "argonia-look", "stamped", "clean"   # as tooling/gallery.py reads them
+
+
 def drew_from(drew: dict, dirty: bool) -> str:
     """The still's caption of what it drew: the place's working files (the look's studio draws the working tree,
     PLACES_DRAFT_FROM=worktree, as its numbers read it), named by the commit they sit on and whether they differ."""
@@ -516,7 +522,25 @@ def caption(png, text: str) -> None:
             continue
         d = ImageDraw.Draw(img)
         draw.tag(d, (0, img.size[1]), text, size=11)   # clamped into the bottom left corner
-        img.convert("RGB").save(f, optimize=False, compress_level=3)
+        img.convert("RGB").save(f, optimize=False, compress_level=3, pnginfo=_info(STAMPED))
+
+
+def _info(value: str):
+    from PIL.PngImagePlugin import PngInfo
+    info = PngInfo()
+    info.add_text(LOOK_KEY, value)
+    return info
+
+
+def mark(png, value: str) -> None:
+    """Say in each still's PNG text whether it is stamped or clean; `tooling/gallery.py add` takes only a clean one."""
+    from PIL import Image
+    for f in [png] if isinstance(png, str) else [x for x in (png or []) if isinstance(x, str)]:
+        try:
+            img = Image.open(f).convert("RGB")
+        except OSError:
+            continue
+        img.save(f, optimize=False, compress_level=3, pnginfo=_info(value))
 
 
 def uncommitted(place: str, places=None) -> bool:

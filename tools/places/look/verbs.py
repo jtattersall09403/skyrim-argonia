@@ -87,6 +87,19 @@ def _save(img, path: str, cam: dict | None = None, extra: dict | None = None) ->
     return path
 
 
+CLEAN_VERBS = ("at", "view", "arrival")   # the single stills; a sheet's tiles are told apart only by their captions
+CLEAN_DRAWS = ("--sheet", "--mesh", "--grid", "--helpers")
+
+
+def check_clean(verb: str, args: list[str]) -> None:
+    """`--clean` only where the still is one picture with nothing asked to be drawn on it."""
+    inner = args[1] if verb == "in" and len(args) > 1 else verb
+    drawn_ = [a for a in args if a in CLEAN_DRAWS]
+    if inner not in CLEAN_VERBS or drawn_:
+        raise ValueError(f"--clean is for one still with nothing drawn on it: at, or in <room> at|view|arrival"
+                         f"{', without ' + ' '.join(drawn_) if drawn_ else ''} (not {inner})")
+
+
 def take_state(args: list[str]) -> tuple[list[str], str | None]:
     """`--state <name>` out of a call's words: the quest state (the place's states.jsonl) the call sees the place in."""
     if "--state" not in args:
@@ -140,6 +153,10 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
     args = [x for x in args if x != "--noon"]
     d.clear = "--clear" in args   # the same midday under a clear sky: stills shown to people (never the game's light)
     args = [x for x in args if x != "--clear"]
+    d.clean = "--clean" in args   # a still for the owner or anyone else: nothing drawn on it, marked so (gallery add)
+    args = [x for x in args if x != "--clean"]
+    if d.clean:
+        check_clean(verb, args)
     args, d.stage = take_stage(args)   # --stage R: a clean stage, every piece farther than R from the subject's middle left out
     if d.qstate:
         from tools.places import states
@@ -399,7 +416,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
-    plain = bool(o.get("plain"))
+    clean = bool(getattr(d, "clean", False))
+    plain = clean or bool(o.get("plain"))
     height = "eye" if o.get("eye") else "high" if o.get("high") else "top" if o.get("top") else "oblique"
     side = o.get("from", "se")
     timing = {"scene_s": round(time.time() - t0, 2), "open_s": round(t_open - t0, 2),
@@ -446,7 +464,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             counted.update(r_["census"])
         if "ids" in r_:
             r_["score"], ids_ = judge(sc, c, r_, th_, inside)
-            if img_ is not None:   # an ids-only try has no picture
+            if img_ is not None and not clean:   # an ids-only try has no picture; a clean one is left as drawn
                 img_ = capture.hatch(img_, ids_, r_["table"], r_["id0"], helper_label(sc))
             r_["ids_arr"] = ids_
         spent["page_s"] = round(spent.get("page_s", 0) + t2 - t1, 2)

@@ -155,7 +155,7 @@ Take a still after each course from one fixed three-quarter camera (`look <place
 --clear`). Stills shown to people are lit `--clear` (a clear midday: blue sky, high sun), never stretched; it is the
 studio's presentation light, and the game's light is judged in the game. The studio draws no shadows (its lighting,
 "No shadows"), so a doorway recess shows as lit stone, not dark: say so beside the still, never darken it by hand.
-Crop the studio's commit stamp (the bottom 48 pixels) before a still goes to anyone.
+A still that goes to anyone is shot `--clean` (`place-look`, Stills for the owner).
 
 1. Overviews: far (15 to 25 m out and 10 m up, the whole structure and its framing), three-quarter (8 to 12 m), eye
    height on the path a person walks up (`--stand x,y` with no z puts the eye over the ground there), and the stair

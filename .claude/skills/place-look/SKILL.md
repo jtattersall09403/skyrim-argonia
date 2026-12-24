@@ -25,7 +25,7 @@ tool is `python -m tools.places look <place> <verb> [args]`; its contract is `do
 
 Every view answers, per image, what it shows: `subject_seen` (the share of the subject's own pixels visible and in
 the frame), `subject_fills` (its share of the frame), `occluders` (the three biggest things over the rest). `at` frames by those numbers by itself (other sides,
-further, higher, the canopy cut) and the still comes back clean, nothing drawn over it: look at the picture and decide
+further, higher, the canopy cut); no failed stand is struck through or boxed on it: look at the picture and decide
 by eye whether it shows its subject well enough to judge, say so in a line, and take another angle only when by your
 own eye it does not. A camera fault is never a fault of the place. A room is drawn in its cell's own
 ambient and lights as the game mixes them (no shadows, no flicker), its walls with their relief, lit fires with a
@@ -394,8 +394,16 @@ Before a place goes to the owner (the bar in `place-system`):
 6. Then the walk in the game (`place-walk`): what the studio cannot show (fade-in, physics, light, music, door
    text) is judged there, before the owner sees the place.
 7. The owner captures: each side at eye level, each structure the record names, each room a story needs, saved in
-   one folder the hand-over names. A view you compose yourself is `at <thing> --stand x,y,z --plain`: the eye where
+   one folder the hand-over names. A view you compose yourself is `at <thing> --stand x,y,z --clean`: the eye where
    you put it, nothing drawn over the image; its verdict stays in the JSON, and you judge the picture.
+
+## Stills for the owner
+
+A still anyone else sees (the owner's gallery, a hand-over, a post) is shot `--clean`: `look <place> at <thing>
+[--stand x,y,z] --clean --clear`, or `look <place> in <room> at|view <name> --clean --clear`. It carries no commit
+stamp, caption, label, marker or box. Add the png the answer names to your lane's gallery, saying in the words what
+the picture shows: `python3 tooling/gallery.py add <lane> <png> --title "<thing>" --note "<one sentence>"`. Your own
+working stills are shot without `--clean`: the stamp says which files they drew.
 
 ## The machine
 

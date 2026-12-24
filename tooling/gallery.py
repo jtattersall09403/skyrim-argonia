@@ -4,7 +4,9 @@
 first, a lane filter, click to enlarge, no external requests) and copies the images to DIR/img/<lane>/, then
 prints the files as JSON rows {"as", "path"} for the lead's publish_files call: only images new since the last
 build (and index.html) unless --all. A caption line that fails to parse or names a missing file is skipped and
-said on stderr, so stdout stays the JSON list. The owner asked to see the work unfolding (chat, 2026-12-23)."""
+said on stderr, so stdout stays the JSON list. `gallery.py add <lane> <still> --title T --note N` drops one still in
+the lane (a PNG saved as JPEG) and writes its caption line; a still of the look's is taken only when it was shot
+`--clean` (nothing drawn on it), and `build` leaves out a stamped one. The owner asked to see the work unfolding (chat, 2026-12-23)."""
 import argparse
 import datetime
 import html
@@ -19,6 +21,53 @@ SEEN = ".published.json"
 SEARCH = ("A gallery of work-in-progress images from a game world build: studies, renders and stills of its places, rooms "
           "and building kits. The newest images come first, each with a title, the time it was made and a sentence on "
           "what it shows. A menu at the top filters the images by the lane of work that made them.")
+
+
+CLEAN_HINT = "python -m tools.places look <place> at <thing> [--stand x,y[,z]] --clean --clear"
+
+
+def look_refusal(path):
+    """Why a still may not be shown, or None. The look marks its PNGs (tools/places/look/daemon.py: argonia-look);
+    a file in its output folder without the clean mark is stamped too. Stills from anywhere else pass."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    if b"tEXtargonia-look\x00clean" in data:
+        return None
+    in_look = "/out/places/look/" in os.path.realpath(path).replace(os.sep, "/")
+    if b"tEXtargonia-look\x00stamped" not in data and not in_look:
+        return None
+    return (f"refused: {path} is a look still with its commit stamp or labels on it; the owner sees clean stills only. "
+            f"Shoot it again with --clean and add that file: {CLEAN_HINT}")
+
+
+def add(lane, still, title, note, root=ROOT):
+    """Copy a still into the lane's folder (a PNG as JPEG, where PIL is at hand) and write its caption line."""
+    why = look_refusal(still)
+    if why:
+        raise ValueError(why)
+    d = os.path.join(root, lane)
+    os.makedirs(d, exist_ok=True)
+    stem, ext = os.path.splitext(os.path.basename(still))
+    image = None
+    if ext.lower() == ".png":
+        try:
+            from PIL import Image
+            image, ext = Image.open(still).convert("RGB"), ".jpg"
+        except (ImportError, OSError):
+            image = None
+    name, n = stem + ext, 1
+    while os.path.exists(os.path.join(d, name)):
+        n += 1
+        name = f"{stem}-{n}{ext}"
+    dst = os.path.join(d, name)
+    if image is None:
+        shutil.copy2(still, dst)
+    else:
+        image.save(dst, quality=90)
+    at = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(os.path.join(d, "captions.jsonl"), "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"file": name, "at": at, "title": title, "note": note}) + "\n")
+    return dst
 
 
 def when(at):
@@ -57,7 +106,9 @@ def collect(root):
                 skip(cap, n, "not a JSON object")
                 continue
             src = os.path.join(root, lane, os.path.basename(str(row.get("file", ""))))
-            if os.path.isfile(src):
+            if os.path.isfile(src) and look_refusal(src):
+                skip(cap, n, look_refusal(src))
+            elif os.path.isfile(src):
                 items.append({"lane": lane, "file": os.path.basename(src), "src": src, "at": str(row.get("at", "")),
                               "title": str(row.get("title", "")), "note": str(row.get("note", ""))})
             else:
@@ -126,7 +177,20 @@ def main(argv=None):
     b.add_argument("--out", required=True)
     b.add_argument("--root", default=ROOT)
     b.add_argument("--all", action="store_true")
+    c = sub.add_parser("add")
+    c.add_argument("lane")
+    c.add_argument("still")
+    c.add_argument("--title", required=True)
+    c.add_argument("--note", required=True)
+    c.add_argument("--root", default=ROOT)
     a = ap.parse_args(argv)
+    if a.cmd == "add":
+        try:
+            print(add(a.lane, a.still, a.title, a.note, a.root))
+        except (ValueError, OSError) as err:
+            print(err, file=sys.stderr)
+            return 1
+        return 0
     print(json.dumps(build(a.out, a.root, a.all)))
     return 0
 
