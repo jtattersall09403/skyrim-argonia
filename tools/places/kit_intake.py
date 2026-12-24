@@ -37,7 +37,8 @@ KIT_BASE = 0x0E0000          # the kit block of ArgoniaOwn.esp's pseudo keys (pa
 KIT_END = 0x0EFFFF
 # a kit made beside the towns', and each light-kit city, has its own, so two lanes never give one key
 OWN_BLOCK = {"townware": (0x0F0000, 0x0F0FFF), "tsonac": (0x0F1000, 0x0F1FFF), "thorn": (0x0F2000, 0x0F2FFF),
-             "teelfen": (0x0F3400, 0x0F35FF), "bodies": (0x0F3600, 0x0F363F)}
+             "teelfen": (0x0F3400, 0x0F35FF), "bodies": (0x0F3600, 0x0F363F),
+             "thornmoth": (0x0F6000, 0x0F6FFF)}
 # a small place that shares a city's namespace: the block of its own pieces, by the prefix of their names. Its lane and
 # the city's give keys at the same time, and one block for both gives one key to two pieces
 PIECE_BLOCK = {"ARGYsa": (0x0F3000, 0x0F31FF)}
