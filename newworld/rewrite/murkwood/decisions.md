@@ -41,10 +41,10 @@ Checked again before the end; the result is at the foot of the page.
 
 ## Knock-ons, settled on 24 December 2026
 
-- `names.json`: fourteen new names. `ties.json`: four rows written again and three new. The two ties between Clay-Face Mere and Nacydes are
+- `names.json`: fourteen new names. `ties.json`: fourteen rows written again and three new. The two ties between Clay-Face Mere and Nacydes are
   written by the session of Hatandros, whose place is the other end, and are right as they stand there: an old shaman wants a chime cast, and
   the band leaves tin, spawn and mudpots by night for the chimes hung out for it. They are not repeated here.
-- `words.json`: fifteen passages in three design pages. No quest text is untrue. MN13 and MN15 speak of the place by name and of
+- `words.json`: eighteen passages in four design pages and one line's page. No quest text is untrue. MN13 and MN15 speak of the place by name and of
   "three huge cups of woven root on stalks where two rivers meet", which stands; House Cardruhn and Sisei-Xul have the den, the
   expert-locked chest, the seer's key, the landing, the boat and the spot for Neeja as before.
 - Left alone: `docs/design/d5-places-sources.md` (source places, which a kit-built place no longer has).
@@ -66,6 +66,37 @@ Checked again before the end; the result is at the foot of the page.
   (b) Old flooded halls that the band only occupies: nothing joins them to the face. (c) A burrow village with no face: a player would pass it.
 - **White-Tooth Mound.** (a) An elven hall silted to its capitals, chosen: he walks at the height of the ceiling and then finds the drop.
   (b) Limestone pinnacles with caves: rock and no hand in it. (c) A leviathan dig: refused by the review.
+
+## Settled while the records were written, 24 December 2026
+
+The records keep the ideas below. Where a rule or a check asked for something else, this is what changed and why.
+
+- **Forty Doors** gives no bed: an abandoned place offers no service. The scouts' bedding is there to be seen. The courier's strongbox needed
+  a fight of its own, so hackwings nest on the broken top above it.
+- **Nemeon** has a further row of `terrain_needs`: the channel under the boats has to be deep enough for the drowned street, eight metres at
+  most, which is under the ten that a required dive may have.
+- **The Spine** has a further row for the landing that two factions' quests use. Its second name, Hiss-Bank, goes, and the one quest line
+  that still used it now says the Spine (`words.json`).
+- **Aliases** were all earlier names of ours that no source has. None is carried on.
+- **Wamasu-Uxith**: the coat lies on the high shelf with the mother of the oldest nest. The tribe's chest is in the second cavern, as the
+  prize of the males there, so that each fight has its own.
+- **Medusa Fig** has no chest. The dead have what they wore, and that is enough.
+- **`said` in the ties**: rows that pointed to the old `hooks` and `faith` notes of these places now point to the note that says the thing.
+- **Outlines** were drawn again for the new masses and compared with every place of the province, and with the new outlines of the six
+  regions whose records are written: none is above 0.77, and none above 0.68 with a near neighbour (the limits are 0.80 and 0.70).
+- **Shard Hills has relic-hunters from Cyrodiil now.** The first reader of the records found that it told Moonstone Hill's story again: Sul-Xan in
+  a trench over Kothringi dead. The Sul-Xan and their trench stay at Moonstone Hill, where a tie and the review want them, and the dead there
+  give way to giant centipedes. At Shard Hills two relic-hunters are cut off beyond the bridge by the dead. The buyer at the Hide Masts still
+  gets the bowls (tie). The idea of Shard Hills below is mended by this in its trouble and its people, and Moonstone Hill's in its beasts.
+- **Lightning Mast and Black-Bone Ferry** both stand on wamasu bone, because the review gave each of them that form. They are told apart by
+  the thing that is theirs: one mast that a player climbs, whose lore is the charged bone, and five huts in the air on collars of rubber, whose
+  lore is the rubber alone. The ferry sells rubber clothes and no longer trades in hides, Spear Willows sells bows, and only Lightning Mast has a hunter.
+- **Umpholo**: no lore says who laid the missionaries out, so the last of them alive cut the names. The Agaceph took the books and no more.
+- **Reveal Secrets** is an Adept spell (docs/research/magic/candidates-item-by-item.md:234), not an Expert one.
+- **Leaning Stakes**: the lives on the stakes no longer end in one year, because ten chiefs do not die together. The rotting house posts in the
+  water tell that the village went.
+- **Thtithil-Gah**: the Ghost People live inside the middle cup as well as under it, as MN15 says.
+- **The checks** were run in a throwaway worktree of this branch, so that the shared files here were never changed.
 
 ## The ideas
 

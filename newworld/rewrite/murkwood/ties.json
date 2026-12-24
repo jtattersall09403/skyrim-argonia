@@ -84,9 +84,9 @@
    "other": "kothringi-ruin-m23-m76",
    "kind": "trades",
    "people": [],
-   "tie": "A relic-buyer from Cyrodiil at the Hide Masts pays well for unbroken Kothringi bowls, and the raiders at Shard Hills sell them to that buyer.",
+   "tie": "A relic-buyer from Cyrodiil at the Hide Masts pays well for unbroken Kothringi bowls, and the relic-hunters at Shard Hills sell them to that buyer.",
    "home_owed": "Give the Hide Masts a relic-buyer who asks for the bowls and pays for them.",
-   "other_owed": "Place unbroken Kothringi bowls to take, the raiders who sell them and their trench.",
+   "other_owed": "Place unbroken Kothringi bowls to take and the relic-hunters who sell them.",
    "open": null,
    "said": [
     "place_note:kothringi-ruin-m23-m76/economy"
