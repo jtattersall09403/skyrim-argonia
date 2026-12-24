@@ -18,13 +18,22 @@ PLACES = Path("newworld/places")
 
 
 def place_ids(d: Path) -> dict[str, int]:
-    """As Talk.PlaceFormIds reads them: formids.json and its numbered parts."""
+    """As Talk.PlaceFormIds reads them: formids.json and its numbered parts, less each faction nobody of the place is
+    in (its id is kept for life, its record is not made)."""
     ids: dict[str, int] = {}
     files = [d / "formids.json"] + sorted((f for f in d.glob("formids.*.json") if f.name[8:-5].isdigit()),
                                           key=lambda f: int(f.name[8:-5]))
     for f in files:
         if f.exists():
             ids.update(json.loads(f.read_text()))
+    if (d / "people.jsonl").exists():
+        made = {"fact:town", "fact:crime"}
+        for p in (json.loads(ln) for ln in (d / "people.jsonl").read_text().splitlines() if ln.strip()):
+            made |= {"fact:" + r["faction"][len(d.name) + 1:] for r in p.get("faction_ranks") or []
+                     if r["faction"].startswith(d.name + ".")}
+            made.add("fact:household:" + str((p.get("household") or {}).get("id")))
+        ids = {k: v for k, v in ids.items() if k in made or not (
+            k.startswith("fact:") and (k.count(":") == 1 or k.startswith("fact:household:")))}
     return ids
 
 

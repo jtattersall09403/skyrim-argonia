@@ -32,3 +32,12 @@ def test_no_kept_list_keys_every_id(tmp_path):
     base = ids_used.of(tmp_path / "none", root)
     assert base.startswith("whole ")
     assert ids_used.of(tmp_path / "none", _place(root, {"ref:x": 3})) != base
+
+
+def test_a_faction_nobody_is_in_has_no_id(tmp_path):
+    """outpost-m13-m65's guards went and the talk still named their faction (ARG_Talk_Directions, 0180CF)."""
+    root = _place(tmp_path / "places", {"fact:town": 1, "fact:guard": 2, "fact:vendor:p.a:3": 4, "actor:p.a": 5})
+    (root / "p" / "people.jsonl").write_text(json.dumps({"id": "p.a", "faction_ranks": [{"faction": "p.town", "rank": 0}]}) + "\n")
+    assert ids_used.place_ids(root / "p") == {"fact:town": 1, "fact:vendor:p.a:3": 4, "actor:p.a": 5}
+    (root / "p" / "people.jsonl").write_text(json.dumps({"id": "p.a", "faction_ranks": [{"faction": "p.guard", "rank": 0}]}) + "\n")
+    assert "fact:guard" in ids_used.place_ids(root / "p")

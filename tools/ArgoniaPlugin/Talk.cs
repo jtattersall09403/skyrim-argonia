@@ -25,7 +25,9 @@ static class Talk
     static ConditionFloat Cond(ConditionData d, CompareOperator op) => new() { CompareOperator = op, ComparisonValue = 1, Data = d };
 
     /// A place's form ids, read as tools/places/formids.py writes them: formids.json and its parts formids.N.json,
-    /// one map; a key in two parts is an error.
+    /// one map; a key in two parts is an error. An id is kept for life, so a faction the place's people no longer give
+    /// it (its guards gone, a household moved out) still has one and no record: such a key is left out, and the talk
+    /// never names a faction the places plugin does not hold.
     public static PlaceIds PlaceFormIds(string placeDir)
     {
         var files = new List<string> { Path.Combine(placeDir, "formids.json") };
@@ -36,7 +38,28 @@ static class Talk
         foreach (var f in files.Where(File.Exists))
             foreach (var p in JsonDocument.Parse(File.ReadAllText(f)).RootElement.EnumerateObject())
                 if (!ids.TryAdd(p.Name, p.Value.GetUInt32())) throw new InvalidOperationException($"{f}: form id key {p.Name} is in two parts");
+        if (Factions(placeDir) is { } made)
+            foreach (var k in ids.Keys.Where(k => k.StartsWith("fact:") && (k.Count(c => c == ':') == 1 || k.StartsWith("fact:household:")) && !made.Contains(k)).ToList()) ids.Remove(k);
         return new PlaceIds(Path.GetFileName(Path.GetFullPath(placeDir).TrimEnd('/')), ids);
+    }
+
+    /// The factions a place's people give it, by their form id keys (tools/places/people.py makes one per name of a
+    /// person's faction_ranks and one per household, beside the town's and the crime faction); null with no people file.
+    static HashSet<string>? Factions(string placeDir)
+    {
+        var f = Path.Combine(placeDir, "people.jsonl");
+        if (!File.Exists(f)) return null;
+        var place = Path.GetFileName(Path.GetFullPath(placeDir).TrimEnd('/')) + ".";
+        var made = new HashSet<string>(StringComparer.Ordinal) { "fact:town", "fact:crime" };
+        foreach (var ln in File.ReadLines(f).Where(l => l.Trim().Length > 0))
+        {
+            var p = JsonDocument.Parse(ln).RootElement;
+            if (p.TryGetProperty("faction_ranks", out var ranks) && ranks.ValueKind == JsonValueKind.Array)
+                foreach (var r in ranks.EnumerateArray())
+                    if (r.GetProperty("faction").GetString()!.StartsWith(place)) made.Add("fact:" + r.GetProperty("faction").GetString()![place.Length..]);
+            if (p.TryGetProperty("household", out var h) && h.ValueKind == JsonValueKind.Object && h.TryGetProperty("id", out var hid)) made.Add("fact:household:" + hid.GetString());
+        }
+        return made;
     }
 
     /// A place's form ids, each key looked up written to ARGONIA_IDS_LOG (`<place>\t<key>`) when it is set: the scenes'
@@ -394,6 +417,18 @@ static class Talk
                 Check(err == null, $"a gate and the opposite of what it implies are accepted: {err}");
             }
             finally { Directory.Delete(bad, true); }
+            // a faction's id outlives the faction: with no guard among the people, the shared answer names no guard faction
+            var lone = Directory.CreateTempSubdirectory("talk-selftest-lone").FullName;
+            try
+            {
+                var lp = Path.Combine(lone, "fxplace"); Directory.CreateDirectory(lp);
+                File.Copy(Path.Combine(fx, "places", "fxplace", "formids.json"), Path.Combine(lp, "formids.json"));
+                File.WriteAllText(Path.Combine(lp, "people.jsonl"), "{\"id\":\"fxplace.ana\",\"faction_ranks\":[{\"faction\":\"fxplace.town\",\"rank\":0}]}\n");
+                Check(!PlaceFormIds(lp).TryGetValue("fact:guard", out _) && PlaceFormIds(lp).TryGetValue("fact:town", out _), "a faction nobody of the place is in has no form to name");
+                File.AppendAllText(Path.Combine(lp, "people.jsonl"), "{\"id\":\"fxplace.bo\",\"faction_ranks\":[{\"faction\":\"fxplace.guard\",\"rank\":0}]}\n");
+                Check(PlaceFormIds(lp).TryGetValue("fact:guard", out _), "a faction somebody is in is named");
+            }
+            finally { Directory.Delete(lone, true); }
             var rum = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses).ToList();
             Check(rum.Count == 1 && rum[0].Responses[0].Text.String == "They say the weir is robbed." && rum[0].Conditions.Any(c => c.Data is IGetStageConditionDataGetter && c.CompareOperator == CompareOperator.LessThanOrEqualTo),
                   "the rumour is gated to its person and to the quest's start window");
