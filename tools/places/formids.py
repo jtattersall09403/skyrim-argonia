@@ -104,6 +104,29 @@ def clashes(pdir: Path, ids: dict[str, int] | None = None) -> dict[int, list[str
     return {v: sorted(ks) for v, ks in by.items() if len(ks) > 1}
 
 
+def settle_copies(places: Path, base: dict) -> dict[str, tuple[str, str]]:
+    """This tree's NEW copied records (not in `base`, main's copyids.json) that share an id with one main holds get the
+    next ids above both registers' highest of their kind: main's never move."""
+    p = places / "copyids.json"
+    doc = json.loads(p.read_text()) if p.exists() else {}
+    moved: dict[str, tuple[str, str]] = {}
+    for kind, m in (doc.get("ids") or {}).items():
+        theirs = (base.get("ids") or {}).get(kind) or {}
+        held = set(theirs.values())
+        new = [k for k in sorted(m) if k not in theirs and m[k] in held]
+        first, last = (int(x, 16) for x in doc["blocks"][kind].split("-"))
+        top = max((int(v, 16) for v in {*m.values(), *held} if first <= int(v, 16) <= last), default=first - 1)
+        for k in new:
+            top += 1
+            if top > last:
+                raise SystemExit(f"copyids.json: the block of {kind!r} is full")
+            moved[k] = (m[k], f"0x{top:06X}")
+            m[k] = moved[k][1]
+    if moved:
+        p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    return moved
+
+
 def on_other_places(pdir: Path) -> dict[str, int]:
     """{another place: how many ids of this one it holds too}. Each place's ids lie in its own block
     (formid_blocks.json); two lanes that each took the next free block for a new place hold the same ids until the
@@ -125,8 +148,8 @@ def copy_clashes(places: Path) -> list[str]:
     for m in ((json.loads(p.read_text()) if p.exists() else {}).get("ids") or {}).values():
         for name, v in m.items():
             if v in by:
-                out.append(f"newworld/places/copyids.json: {v} held by {by[v]} and {name}: take main's file as it stands "
-                           "(git show origin/main:newworld/places/copyids.json) and build the place again")
+                out.append(f"newworld/places/copyids.json: {v} held by {by[v]} and {name}: `python -m tools.places.formids "
+                           "settle origin/main` gives the lane's own the next free id")
             by.setdefault(v, name)
     return out
 
@@ -211,6 +234,12 @@ def main(argv: list[str] | None = None) -> int:
         names = argv[2:] if argv[0] == "settle" else argv[1:]
         pids = names or sorted(p.name for p in places.iterdir() if (p / FIRST).exists())
         bad = 0
+        if argv[0] == "settle":
+            import subprocess
+            base = subprocess.run(["git", "-C", str(root), "show", f"{argv[1]}:newworld/places/copyids.json"],
+                                  capture_output=True, text=True).stdout
+            for k, (o, n) in settle_copies(places, json.loads(base) if base.strip() else {}).items():
+                print(f"newworld/places/copyids.json: {k} {o} -> {n} (main holds {o})")
         if argv[0] == "clashes":
             for line in copy_clashes(places):
                 print(line)

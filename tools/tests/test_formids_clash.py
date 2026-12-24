@@ -65,3 +65,11 @@ def test_two_copied_records_on_one_id_are_found_before_the_build(tmp_path):
     assert F.copy_clashes(tmp_path) == []
     (tmp_path / "copyids.json").write_text(json.dumps({"ids": {"copy": {"A": "0x001839", "B": "0x001839"}}}))
     assert len(F.copy_clashes(tmp_path)) == 1
+
+
+def test_a_lanes_new_copied_records_move_off_the_ids_main_took(tmp_path):
+    base = {"blocks": {"copy": "0x001000-0x00BFFF"}, "ids": {"copy": {"A": "0x001000", "M": "0x001001"}}}
+    mine = {**base, "ids": {"copy": {"A": "0x001000", "L": "0x001001", "M": "0x001001", "N": "0x001002"}}}
+    (tmp_path / "copyids.json").write_text(json.dumps(mine))
+    assert F.settle_copies(tmp_path, base) == {"L": ("0x001001", "0x001003")}
+    assert F.copy_clashes(tmp_path) == [] and F.settle_copies(tmp_path, base) == {}

@@ -304,7 +304,8 @@ with builds and checks run beside his editing:
   removed). A conflict is the only refusal; it names the files. Main is judged after, by the shared test's table (`tooling/ready_build.sh`).
 - **Two lanes may work one place side by side.** Each takes the next free form id from the map it started from, so
   their new pieces meet on the same ids; the landing settles it: after its rebase, `land.sh` gives the lane's new keys
-  ids main has not taken (`python -m tools.places.formids settle origin/main <place>`) and refuses a place where two
+  ids main has not taken, and its new copied records (`copyids.json`) too (`python -m tools.places.formids settle
+  origin/main <place>`) and refuses a place where two
   keys hold one id, or where another place holds its ids. A form id is never written by hand: `python -m
   tools.places.formids clashes [<place>]` lists both, `formids renumber <place> <the later key>` gives a key a fresh
   id, and a new place whose block another new place landed with first takes the next free number in
