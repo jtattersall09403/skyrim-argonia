@@ -35,11 +35,11 @@
   "store": {"": ["open shelf", "crate", "store barrel", "long shelf", "sack", "tied sack", "deep basket", "work table", "tall jar", "small low shelf", "firewood", "rope coil", "wide jar"]},
   "office": {"": ["low shelf", "chest of drawers", "small chest", "mid shelf", "candle stand", "back bench", "crate", "scroll chest", "tall jar", "deep basket"]},
   "temple": {"": ["candle stand", "tall jar", "small low shelf", "wide jar", "lidded basket", "small chest"], "saxhleel": ["painted urn", "woven urn", "wicker basket", "murk jar", "lidded basket"]},
-  "hall": {"": ["candle stand", "low shelf", "back bench", "fine chest", "tall jar", "chest of drawers", "bookcase", "store barrel"], "saxhleel": ["woven urn", "painted urn", "back bench", "saxhleel mid shelf", "wicker basket"],
+  "hall": {"": ["candle stand", "low shelf", "back bench", "fine chest", "bookcase", "scroll chest", "chest of drawers", "tall jar"], "saxhleel": ["woven urn", "painted urn", "back bench", "saxhleel mid shelf", "wicker basket"],
    "dunmer": ["dunmer urn", "dunmer fine low shelf", "back bench", "dunmer long box", "tall jar"]},
   "guard": {"": ["weapon rack", "store barrel", "crate", "small low shelf", "armour stand", "shield stand", "tied sack", "small chest", "short firewood"]},
   "books": {"": ["bookcase", "mid shelf", "low shelf", "scroll chest", "candle stand", "open shelf", "small low shelf", "crate"], "dunmer": ["dunmer bookcase", "dunmer mid shelf", "dunmer low shelf", "scroll chest", "dunmer short shelf", "dunmer box"]}
  },
  "hang": {"saxhleel": ["wall shelf", "saxhleel wall rack", "woven panel", "feather hanging", "flat basket", "woven star"], "dunmer": ["wall shelf", "tapestry", "flat basket", "mirror"], "rich": ["tapestry", "wall shelf", "painting", "mirror", "wall candle"], "": ["wall shelf", "small hanging", "flat basket", "wall candle"]},
- "goods": {"home": "household", "rich": "household", "shop": "for sale", "inn": "kitchen", "works": "tools", "store": "stores", "office": "papers", "temple": "offerings", "hall": "household", "guard": "tools", "books": "papers"}
+ "goods": {"home": "household", "rich": "household", "shop": "for sale", "inn": "kitchen", "works": "tools", "store": "stores", "office": "papers", "temple": "offerings", "hall": "papers", "guard": "tools", "books": "papers"}
 }

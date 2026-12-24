@@ -94,6 +94,7 @@
   "chest of drawers": {"base": "Skyrim.esm:0C4D4E", "kind": "container", "front": "-y", "culture": "imperial", "wealth": [3, 4], "for": "linen, papers; the narrower one, 1.27 m"},
   "night table": {"base": "Skyrim.esm:0C2A06", "kind": "container", "front": "-y", "culture": "imperial", "wealth": [3, 4], "for": "beside a bed of a well-off house"},
   "fine chest": {"base": "Skyrim.esm:0D8831", "kind": "container", "front": "-y", "culture": "imperial", "wealth": [3, 4], "for": "the main store of a well-off house"},
+  "goddess shrine": {"base": "Skyrim.esm:1091DA", "kind": "small", "front": "-y", "wealth": [1, 4], "for": "Dibella's shrine without its blessing: a private altar, on a table or a low shelf"},
   "strongbox": {"base": "Skyrim.esm:09424C", "kind": "small", "front": "-y", "culture": "imperial", "wealth": [2, 4], "for": "a trader's or an officer's coin; on a desk, under a counter"},
   "bookcase": {"base": "Skyrim.esm:02E6CD", "kind": "shelf", "front": "-y", "culture": "imperial", "wealth": [1, 3], "for": "books, papers, goods for sale"},
   "mid shelf": {"base": "Skyrim.esm:0CE784", "kind": "shelf", "front": "-y", "culture": "imperial", "wealth": [1, 3], "for": "goods, tools; chest high"},
