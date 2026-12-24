@@ -2792,12 +2792,15 @@ CULLERS = re.compile(r"roommarker|portalmarker|multibound", re.I)   # what hides
 
 def _parity_reverse(ctx, rows: dict, place: dict, every: dict) -> list[str]:
     """The other way: every reference the plugin puts in the place's cells and rooms is a row the studio draws, at the
-    same world pose; no room marker, portal or multibound stands in the open world (an occlusion plane
+    same world pose, but for the models the build draws a kit's things by, a square or a block each (their things are the
+    studio's rows); no room marker, portal or multibound stands in the open world (an occlusion plane
     may, inside closed solid mass: `_parity_occlusion`)."""
     plan = ctx["plan"]
     cells = {(c["x"], c["y"]) for c in plan.get("cells") or []}
     rooms = {I.get("fk") for I in plan.get("interiors") or []} | {I.get("edid") for I in plan.get("interiors") or []}
+    from tools.places import kit_blocks
     known = set(rows) | {m["fk"] for m in (plan.get("people") or {}).get("markers", [])} \
+        | {r["fk"] for r in plan.get("refs") or [] if kit_blocks.drawing(r)} \
         | {a["fk"] for k in ("people", "foes") for a in (plan.get(k) or {}).get("actors", [])}
     own = B.PLUGIN + ":"
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", "-"))

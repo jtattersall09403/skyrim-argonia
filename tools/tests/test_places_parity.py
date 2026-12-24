@@ -116,6 +116,16 @@ def test_parity_both_ways(tmp_path):
     assert "t.portal: a PortalMarkerBox in the open world" in text
 
 
+def test_a_model_the_build_joins_a_square_into_is_owed_no_studio_row(tmp_path):
+    dump = [dref(1, pos=[100.0, 100.0, 0.0]), dref(2, base_edid="ArgoniaJoined_t_0_0", pos=[90.0, 90.0, 0.0])]
+    plan = [{"fk": k(1), "id": "t.rack"}, {"fk": k(2), "id": "t.block.joined.0_0"}]
+    c = ctx(tmp_path, dump, plan, [{"id": "t.rack", "pos": [100.0, 100.0, 0.0]}])
+    c["plan"]["cells"] = [{"x": 0, "y": 0}]
+    assert not [b for b in C.check_parity(c) if "no row of the studio" in b]
+    c["plan"]["refs"] = plan[:1]                             # one that the plan never made is still said
+    assert [b for b in C.check_parity(c) if "ArgoniaJoined_t_0_0" in b]
+
+
 def test_a_texture_the_bases_alternate_textures_replace_is_never_owed(tmp_path):
     """A board whose model names a texture no mod lays, swapped by its base's alternate textures (MODS) as the assets
     audit reads them, shows its swap: the game never loads the named one (Helstrom's direction arms)."""
