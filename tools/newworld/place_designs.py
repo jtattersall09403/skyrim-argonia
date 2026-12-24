@@ -33,13 +33,14 @@ from pathlib import Path
 
 from tools.newworld import frame as f
 from tools.newworld import outlines
+from tools.places import kit_table
 
 DESIGNS = f.ROOT / "sources" / "styles" / "place_designs.jsonl"
 # What a design is checked by, a row a place in a file of its own beside the designs: the trick no other place shares,
 # what the quests and stories need of it, and the building blocks it waits for. `rows` gives them joined.
 CHECKS, CHECKED = "place_checks.jsonl", ("trick", "quest_needs", "story_needs", "blocks_owed")
 KITS = f.ROOT / "places" / "kits.jsonl"
-STATICS = f.ROOT / "sources" / "own" / "kit_statics.json"
+STATICS = f.ROOT / "sources" / "own" / "kit_statics"
 KIT_REPO = Path.home() / "codex-city-kit-builder"
 PLACES = f.ROOT / "story" / "data" / "db" / "place.jsonl"
 METHODS = ("kit", "source", "drafted", "owner")
@@ -170,7 +171,7 @@ def owner(row: dict, kits: list[dict]) -> str | None:
 
 def used(kits: list[dict], place: str | None = None, places: Path = f.ROOT / "places") -> dict[str | None, Counter]:
     """{kit: {(place, static id): pieces placed}} from the places' own rows; None holds what no row owns."""
-    own = {i: owner(r, kits) for i, r in json.loads(STATICS.read_text(encoding="utf-8")).items()}
+    own = {i: owner(r, kits) for i, r in kit_table.read(STATICS).items()}
     out: dict[str | None, Counter] = defaultdict(Counter)
     for file in sorted(places.glob(f"{place or '*'}/spaces/*/refs.jsonl")):
         for base in re.findall(r'"base": ?"(ArgoniaOwn\.esp:[^"]+)"', file.read_text(encoding="utf-8")):
@@ -181,7 +182,7 @@ def used(kits: list[dict], place: str | None = None, places: Path = f.ROOT / "pl
 
 def unregistered(place: str | None = None, kits: list[dict] | None = None, places: Path = f.ROOT / "places") -> list[str]:
     """A place may stand only on kits the register has (skill place-source, rule 7)."""
-    names = {i: r["kit"] for i, r in json.loads(STATICS.read_text(encoding="utf-8")).items()}
+    names = {i: r["kit"] for i, r in kit_table.read(STATICS).items()}
     lost = defaultdict(Counter)
     for (p, base), n in used(rows(KITS) if kits is None else kits, place, places).get(None, {}).items():
         lost[p][names[base]] += n
@@ -194,7 +195,7 @@ def reading(kits: list[dict], what: str | None) -> list[str]:
     picked = [k for k in kits if what in (None, k["id"], k["kind"])]
     if not picked:
         return [f"no kit or kind {what!r}: {', '.join(k['id'] for k in kits)}"]
-    use, table, out = used(kits), json.loads(STATICS.read_text(encoding="utf-8")), []
+    use, table, out = used(kits), kit_table.read(STATICS), []
     for k in picked:
         by = Counter()
         for (p, _), n in use.get(k["id"], {}).items():

@@ -77,7 +77,7 @@ builders file, the patched land, the water and wetness, the places' footprints a
 - **Imperial**: the Gideon kit's own roadway (its `lanes`/`roadway` generator and export), run in a local copy of the
   kit's clone apart from the gideon lane's, with a road site made by our script from `builders.jsonl` and the road
   vertices on the patched land, one route at a time, resumable; the made statics enter by the gideon lane's route
-  (`python -m tools.places.kit_intake statics <ProjectDraft> --namespace roads`, `newworld/sources/own/kit_statics.json`).
+  (`python -m tools.places.kit_intake statics <ProjectDraft> --namespace roads`, `newworld/sources/own/kit_statics/<namespace>.json`).
   Wear (loss of edges and setts) is the kit's own `Loss` stamps, made per piece from a seed and graded by the distance
   to the nearest living Imperial place, smoothed over neighbouring pieces; moss and mud are the kit's oldstone, worn
   and silt materials, graded the same way. Bridges are the kit's Causeway, Viaduct and Abutment. The roads the Gideon

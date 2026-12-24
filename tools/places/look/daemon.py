@@ -662,7 +662,7 @@ def code_stamp(root: Path = ROOT) -> str:
             st = f.stat()
             parts.append(f"{f.name}:{st.st_size}:{st.st_mtime_ns}")
     own = root / "newworld" / "sources" / "own"          # read once at its start: a kit taken in since has other models at its keys
-    parts += [f"{f.name}:{f.stat().st_size}:{f.stat().st_mtime_ns}" for f in sorted(own.glob("*.json"))]
+    parts += [f"{f.name}:{f.stat().st_size}:{f.stat().st_mtime_ns}" for f in sorted(own.rglob("*.json"))]
     return "|".join(parts)
 
 

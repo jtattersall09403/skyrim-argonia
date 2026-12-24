@@ -23,7 +23,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.places import neighbour_land
+from tools.places import kit_table, neighbour_land
 
 ROOT = Path(__file__).resolve().parents[2]
 PLACES = Path(os.environ.get("PLACES_DIR") or ROOT / "newworld" / "places")   # the look audit points it at its golden scene
@@ -210,13 +210,13 @@ def key(place_id: str, places: Path = PLACES, bundles: Path = BUNDLES) -> str:
     return h.hexdigest()
 
 
-def kit_models(place: Path, statics: Path = ROOT / "newworld" / "sources" / "own" / "kit_statics.json") -> str:
+def kit_models(place: Path, statics: Path = kit_table.FOLDER) -> str:
     """The models that stand now at the kit statics a place's own rows use: a kit taken in again may give a key another
     model, and a bundle drawn before that shows the old one."""
     if not statics.exists():
         return ""
     used = {k for f in (place / "spaces").rglob("refs.jsonl") for k in re.findall(rb"ArgoniaOwn\.esp:0[EF][0-9A-F]{4}", f.read_bytes())}
-    rows = json.loads(statics.read_text()) if used else {}
+    rows = kit_table.read(statics) if used else {}
     return json.dumps({k: rows[k]["model"] for k in sorted(u.decode() for u in used) if k in rows}) if used else ""
 
 

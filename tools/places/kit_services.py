@@ -27,9 +27,11 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from tools.places import kit_table
+
 ROOT = Path(__file__).resolve().parents[2]
 PLACES = ROOT / "newworld" / "places"
-KIT_FILE = ROOT / "newworld" / "sources" / "own" / "kit_statics.json"
+KIT_FILE = kit_table.FOLDER
 TABLE = "kit_services.json"
 SIGN = re.compile(r"Sign|GuildBoard|DoorFlags", re.I)
 BANNER = re.compile(r"Banner", re.I)
@@ -43,8 +45,7 @@ def _jsonl(p: Path) -> list[dict]:
 
 
 def _models(kit_file: Path = KIT_FILE) -> dict[str, str]:
-    d = json.loads(kit_file.read_text()) if kit_file.exists() else {}
-    return {k: v.get("kit") or "" for k, v in d.items()}
+    return {k: v.get("kit") or "" for k, v in kit_table.read(kit_file).items()}
 
 
 def is_kit(pdir: Path) -> bool:

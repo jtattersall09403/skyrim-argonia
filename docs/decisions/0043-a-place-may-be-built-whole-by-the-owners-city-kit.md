@@ -29,7 +29,7 @@ should be designed such that it will be distinguishable from other places by sil
    again. Any kit may be changed by the Opus 5.6 kit agents, who lead (owner, chat, 2026-12-23: "You absolutely can
    change things in any kit"): the bar is how it ends up looking, its cost is brought to Skyrim's own by every method
    Skyrim uses, and the kit loop has no long bake or batch run. Its models are files made on the machine (decision 0014), never committed;
-   each model is a static or door of ours (`newworld/sources/own/kit_statics.json`, keys stable for life); its
+   each model is a static or door of ours (`newworld/sources/own/kit_statics/<namespace>.json`, keys stable for life); its
    placements are our refs at the kit's own poses; its interiors are rooms of ours in empty copies of a header cell;
    its door pairs are kept exactly as the kit pairs them; its terrain patch, measured by the kit's own tool on our
    live ground, is the place's own ground patch, never the province's base.

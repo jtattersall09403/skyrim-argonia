@@ -25,6 +25,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from tools.places import kit_table
+
 PLUGIN = "ArgoniaOwn.esp"
 SAP_POOL = f"{PLUGIN}:000A01"
 SAP_WATER = f"{PLUGIN}:000A02"
@@ -436,8 +438,7 @@ PACK_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own"
 PACK_STATICS = json.loads(PACK_FILE.read_text()) if PACK_FILE.exists() else {}
 # The statics of a place built whole by the owner's city kit (tools/places/kit_intake.py): one model of ours each, in
 # the kit block of keys, written by the build as the pack statics are (a `modelstatic` under the place's form ids)
-KIT_FILE = PACK_FILE.with_name("kit_statics.json")
-KIT_STATICS = json.loads(KIT_FILE.read_text()) if KIT_FILE.exists() else {}
+KIT_STATICS = kit_table.read()
 # the record a kit door copies (its sounds, flags and the name the crosshair shows): Skyrim.esm's Imperial "Wooden
 # Door" (ImpDoorExtSingleSmallLoad01), as the load order's winner has it; a kit row's own `copy` overrides it
 KIT_DOOR_COPY = "Skyrim.esm:04E33D"

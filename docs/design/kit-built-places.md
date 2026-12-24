@@ -10,7 +10,7 @@ This note is the plan; the kit-built skills are written from it step by step as 
 | Kit output (`work/Gideon/ProjectDraft`) | Enters as |
 |---|---|
 | `Data/meshes/Argonia/Gideon/*.nif`, `Data/textures/Argonia/Gideon/*.dds` | Made files under `~/.argonia/derived/argonia-gideon/` (decision 0014: generated on the machine, never committed). `tools/places/assets/resolve.py` already reads every derived folder, so the studio and the build find them; `places_deploy.sh` sends the folder as it sends the banners. |
-| `bases.json` | One STAT base of ours a model: rows of `newworld/sources/own/kit_statics.json` (`ArgoniaOwn.esp:<key>` -> model, bounds), read by `own_bases.py` as the pack statics are; the build writes each as a `modelstatic` record under the place's own form ids. |
+| `bases.json` | One STAT base of ours a model: rows of `newworld/sources/own/kit_statics/<namespace>.json` (`ArgoniaOwn.esp:<key>` -> model, bounds), read by `own_bases.py` as the pack statics are; the build writes each as a `modelstatic` record under the place's own form ids. |
 | `refs/cy*.jsonl`, `placements.json` | Place refs in `newworld/places/<place>/place.json`, our minted ids (`<place>.<ulid>`), split by which of the three places' footprint holds them. |
 | `interactions.json` | DOOR refs: load doors paired to the kit's interiors by place-doors' pair rows; the four `swing` rows as same-cell door refs, default open. |
 | `reservations.json` | Reserved spots in the place files (no object made); Part C's agents fill them. |

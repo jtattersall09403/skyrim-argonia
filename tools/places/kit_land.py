@@ -33,7 +33,7 @@ LEVEL = "a walled yard's ground raised to the kit's own between its pieces' feet
 
 
 def is_paving(row: dict) -> bool:
-    """Whether a kit static (a row of kit_statics.json) is a piece people walk on."""
+    """Whether a kit static (a row of the kit table) is a piece people walk on."""
     return bool(OF_KIT.get(row.get("namespace"), GROUND).search(row.get("kit") or ""))
 
 

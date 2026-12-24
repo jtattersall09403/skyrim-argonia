@@ -6,7 +6,7 @@ its models under `Data/`, one STAT or DOOR base a model (`bases.json`), the plac
 (`refs/cy*.jsonl`, or one `refs.jsonl` from a light kit), door slots (`interactions.json`) and reserved spots (`reservations.json`). This tool moves them
 into our pipeline:
 
-    python -m tools.places.kit_intake statics <ProjectDraft> --namespace gideon   # bases -> newworld/sources/own/kit_statics.json
+    python -m tools.places.kit_intake statics <ProjectDraft> --namespace gideon   # bases -> newworld/sources/own/kit_statics/gideon.json
     python -m tools.places.kit_intake data <ProjectDraft> --namespace gideon      # Data -> ~/.argonia/derived/argonia-<ns>/
     python -m tools.places.kit_intake sections <ProjectDraft>                     # the sections and their counts
     python -m tools.places.kit_intake refs <ProjectDraft> <place_id> --sections Watch   # refs -> spaces/exterior/refs.jsonl
@@ -28,10 +28,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from tools.places import kit_table
 from tools.places.assets.resolve import remade
 
 ROOT = Path(__file__).resolve().parents[2]
-KIT_FILE = ROOT / "newworld" / "sources" / "own" / "kit_statics.json"
+KIT_FILE = kit_table.FOLDER
 KIT_BASE = 0x0E0000          # the kit block of ArgoniaOwn.esp's pseudo keys (pack statics 00C000, banners 00D000)
 KIT_END = 0x0EFFFF
 # a kit made beside the towns', and each light-kit city, has its own, so two lanes never give one key
@@ -45,16 +46,11 @@ DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "der
 
 
 def load(path: Path = KIT_FILE) -> dict:
-    return json.loads(path.read_text()) if path.exists() else {}
-
-
-def dumped(have: dict) -> str:
-    """The file's text: one kit piece a line, so two lanes' new pieces merge as lines and the file stays under 1 MB."""
-    return "{\n" + ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in sorted(have.items())) + "\n}\n"
+    return kit_table.read(path)
 
 
 def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path | None = None) -> dict:
-    """Every kit base as a row of kit_statics.json: keys kept from the file, a new model given the next free key."""
+    """Every kit base as a row of the kit table (kit_table): keys kept from the file, a new model given the next free key."""
     bases = json.loads((bases_file or draft / "bases.json").read_text())
     have = load(path)
     by_kit = {(v["namespace"], v["kit"]): k for k, v in have.items()}
@@ -78,7 +74,7 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
             k = f"{PLUGIN}:{n:06X}"
             nxt[block] = n + 1
         have[k] = row
-    path.write_text(dumped(have))
+    kit_table.write(have, path)
     return have
 
 
@@ -222,7 +218,7 @@ def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[st
             continue
         base = keys.get(kit)
         if base is None:
-            raise SystemExit(f"{kit}: not in kit_statics.json (run statics first)")
+            raise SystemExit(f"{kit}: not in the kit table (run statics first)")
         rows.append({"id": mint(place_id, "kit", r["id"]), "edid": None, "base": base,
                      "kind": "door" if table[base]["sig"] == "DOOR" else "static",
                      "pos": [round(v, 3) for v in r["pos"]], "rot": [r["rx"], r["ry"], r["rz"]], "scale": r["scale"],
@@ -360,7 +356,7 @@ def measured(namespace: str, models: set[str], path: Path = KIT_FILE) -> int:
             n += b != v["bounds"]
             v["bounds"] = b
     if n:
-        path.write_text(dumped(table))
+        kit_table.write(table, path)
     return n
 
 
@@ -993,7 +989,7 @@ def ensure_bundle(bundle_id: str, root: Path) -> bool:
             return False
     bdir = root / bundle_id
     table = load()
-    stamp = {"kit_statics": __import__("hashlib").sha256(KIT_FILE.read_bytes()).hexdigest()[:16] if KIT_FILE.exists() else None,
+    stamp = {"kit_statics": kit_table.digest(),
              "ground": json.loads((ground / "bundle.json").read_text()).get("stamp")}
     bj = bdir / "bundle.json"
     if bj.exists() and json.loads(bj.read_text()).get("stamp") == stamp:

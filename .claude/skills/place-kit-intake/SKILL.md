@@ -40,7 +40,7 @@ site's middle and its turn, and writes `draft/refs.jsonl` in the staged pose (Ca
    piece standing deep. Set the level by the gate: measure the clear height under its arch.
 2. Leave the site square to the world: the outdoor placing refuses a turned space.
 3. Make a piece only for what no held piece does; its maker script stands beside the composition, its base is one row of
-   `kit_statics.json`, and its docstring says what was tried.
+   the place's file under `newworld/sources/own/kit_statics/`, and its docstring says what was tried.
 4. Take the pieces in with section 3's command, with `--sections` as the composition's own name.
 5. Lay a level pad of ground (`land.jsonl`) under each corner that will be furnished, before it is furnished.
 6. Furnish the corners by relation: `draft/outdoors/<space>/` needs its room, furnish and solids files, and the draft needs
@@ -126,8 +126,11 @@ touches and rerun only the steps of sections 2 to 7 that read them; a kit change
    from its `solids` folder, whose files are collision with nothing to see: the intake refuses those, and `draft check`
    lists every piece of the place that would stand unseen. A kit folder made again after a build is built with again before it is
    sent: the copy stops when the two differ.
-2. `python -m tools.places.kit_intake statics <ProjectDraft> --namespace <ns>` writes one row a model to
-   `newworld/sources/own/kit_statics.json`: key `ArgoniaOwn.esp:0E....`, model, bounds, signature. A key once given is
+2. Give a new place its own block of keys first (`OWN_BLOCK` in `tools/places/kit_intake.py`, 0x1000 keys after the
+   last), so two places taken in side by side never draw the same key; every tool reads the places' files as one table
+   (`tools/places/kit_table.py`), which refuses a key held twice.
+   `python -m tools.places.kit_intake statics <ProjectDraft> --namespace <ns>` writes one row a model to
+   `newworld/sources/own/kit_statics/<namespace>.json`: key `ArgoniaOwn.esp:0E....`, model, bounds, signature. A key once given is
    never given to another model, so a rerun after a kit rebuild keeps every id. The build writes a STAT row as a
    static of ours and a DOOR row as a door of ours over the kit's leaf, with the sounds and name of Skyrim's Imperial
    "Wooden Door" (`own_bases.KIT_DOOR_COPY`, as the load order's winner has it).

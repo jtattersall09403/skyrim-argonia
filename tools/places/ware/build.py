@@ -156,7 +156,7 @@ def seated(data: bytes, markers: list) -> bytes:
 
 
 def install(out: Path) -> int:
-    """The models set among our derived files, and each a static of ours (kit_statics.json, its key kept for life)."""
+    """The models set among our derived files, and each a static of ours (the kit table, its key kept for life)."""
     from tools.navmesh.nif_bounds import bounds
     from tools.places import kit_intake
     from tools.places.assets.resolve import remade
