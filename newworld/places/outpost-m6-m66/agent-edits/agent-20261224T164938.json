@@ -1,0 +1,603 @@
+{
+ "save_id": "agent-20261224T164938",
+ "place_id": "outpost-m6-m66",
+ "name": "the furniture that Teel-Fen's builder set out as it was built",
+ "at": "2026-12-24T16:49:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBFB38110E7PLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -77276.5,
+     142581.71,
+     152.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38589
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "by the doorway, so that she sees the tree when she wakes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY18588F4298PLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -77076.14,
+     142531.87,
+     152.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.24429
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "nearest to the pot outside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY641582BECFPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -77153.08,
+     142650.18,
+     152.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "furthest from the light: this one sleeps by day",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEA9264B9B6PLACE",
+    "base": "ArgoniaOwn.esp:0F0055",
+    "kind": "container",
+    "pos": [
+     -77278.1,
+     142473.98,
+     152.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95669
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the three of them have, and nobody has ever tried the lid",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8F3391048BPLACE",
+    "base": "King of the Murkmire.esp:0259F7",
+    "kind": "static",
+    "pos": [
+     -77125.29,
+     142437.29,
+     151.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.81509
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "low, so that one can eat sitting on a bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8791C3F337PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -77246.94,
+     142666.72,
+     152.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.74209
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cloak for the fog, shared",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2B18EC665FPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -77062.29,
+     142620.7,
+     170.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.02979
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "roots for the pot, out of the damp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFB1543FA8CPLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -77341.0,
+     142672.94,
+     152.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14223
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6270D2812APLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -77061.84,
+     142714.68,
+     152.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7474
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY019878B34EPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -77127.84,
+     142444.43,
+     187.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.48727
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDF7CECE0CEPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -77114.92,
+     142431.89,
+     187.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03774
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCE43B0E885PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     -77132.22,
+     142426.88,
+     187.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.81241
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCE43B0E885PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -77132.22,
+     142426.88,
+     197.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Egg",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBA6FCC84F5PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -77245.51,
+     142668.14,
+     156.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.74457
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clothes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBB044B6FE6PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -77243.93,
+     142667.52,
+     161.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.16905
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clothes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1CDEC65FB3PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -77244.57,
+     142673.89,
+     163.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.9699
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clothes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCE775FAE4EPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -77246.53,
+     142664.29,
+     163.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.84152
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clothes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY89D0518761PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -77250.35,
+     142670.48,
+     166.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.08271
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Egg",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clothes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T16:49:38Z"
+  }
+ ]
+}

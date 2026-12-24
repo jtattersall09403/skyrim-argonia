@@ -113,7 +113,10 @@ def fill(place: str, taken: Path, again: bool = False, root: Path = ROOT) -> tup
     bands = {b["id"]: b for b in scale["person_wealth_bands"]}
     doc = json.loads((root / "newworld/sources/stock/places" / f"{place}.json").read_text())
     ran = [json.loads(f.read_text()) for f in sorted(Path(taken).glob("*/taken.json"))]
-    stand = {t["room"]: {c["ref"] for c in (t.get("containers") or {}).values()} for t in ran}
+    stand: dict = {}
+    for t in ran:
+        t.setdefault("room", "exterior")         # a space outdoors says its own name as `space`; its things stand in the exterior
+        stand.setdefault(t["room"], set()).update(c["ref"] for c in (t.get("containers") or {}).values() if "ref" in c)
     kept = [c for c in doc.get("containers") or []
             if MARK not in (c.get("cites") or []) or not again and c["ref"] in stand.get(c["space"], {c["ref"]})]
     have, n = {(c["space"], c["ref"]) for c in kept}, {"written": 0, "kept": len(kept), "empty": 0}

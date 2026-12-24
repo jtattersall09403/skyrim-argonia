@@ -157,6 +157,8 @@ class Site:
     def _points(self, draft, area, m) -> None:
         import shapely as sh
         for p in draft._rows("points.json", "spots.json"):
+            if p.get("kind") == "bed":       # where the bed itself goes, so nothing is kept clear of it
+                continue
             q = m(p["at"])
             if area.contains(sh.Point(q[:2])):
                 self.kept.append((f"spot/{p['id']}", sh.Point(q[:2]), SPOT))
