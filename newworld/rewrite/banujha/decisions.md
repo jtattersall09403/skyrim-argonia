@@ -269,6 +269,10 @@ The records are the last word. Where a row above differs, this list says how and
 - **Fort Silvermoth**: the captain teaches Block, as Merchants 3 says that he does.
 - **Outlines**: each was drawn and compared with the 259 designs on `main` and with every finished record of the other regions' branches.
 
+## Two sets of records
+
+The earlier session woke and pushed its own sixteen records to this branch at 20:16 UTC on 2026-12-24 (commit `a9cfad8`), while its successor was writing these. Both pass the machine checks. These stand, because most of the other set's sections are longer than the limits of `place-record.md`, and five of its prizes are too close to ones in other regions (the list above). The other set is in the branch's history.
+
 ## The readers
 
 - First read, 2026-12-24: 4 passed, 12 failed (twins with other regions above all). All twelve were redesigned and the notes on the four were taken.
