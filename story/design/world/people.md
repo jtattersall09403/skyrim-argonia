@@ -1,6 +1,6 @@
 # Who the new world already names
 
-The person table holds 436 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
+The person table holds 440 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
 
 ## Ashgate Landing (Barsaebica)
 
@@ -502,6 +502,15 @@ The person table holds 436 people. They are the people of the drafted places, gi
 | Kaltul-Ja | male Argonian, guard | Bexul-Teht's (levy) | guard of the elders' watch, on the raft quay | Poor | He fell in love with a raft pilot who comes up the river twice a year. He asked for the quay and got it. | <!-- person:tsonac.JBHBVMP3KABSKZVSN2YBZ5Z5QH -->
 | Meesh-Nakal | female Argonian, guard | Bexul-Teht's (levy) | guard of the elders' watch, on the round of the quay and the market | Poor | She lost two fingers to a slaughterfish and feeds the same fish every night from the end of the quay. She says they have an understanding. | <!-- person:tsonac.K0A6NNHENSGKZEMYYG6TP9DA3A -->
 | Shuvu-Lei | female Argonian, guard | Bexul-Teht's (levy) | guard of the elders' watch, at the Xanmeer's door | Poor | She once followed a light down a stair behind the Xanmeer that is not there by day. She has looked for the stair every night since. | <!-- person:tsonac.K1WFVTPY5ZJ4B19D7G69PWEGEZ -->
+
+## Urvyn Farm (Barsaebica)
+
+| Name | Who | Household | Trade | Means | What the data says of them |
+|---|---|---|---|---|---|
+| Galmis Urvyn | male Dark Elf, resident | Galmis Urvyn's (head) | farmer; grows saltrice in the flooded fields and marshmerrow and hackle-lo in the beds by the house | Modest | His grandfather came out of Stormhold and raised the mound the farm stands on, and Galmis Urvyn has never lived anywhere else. He speaks to the ancestor stones by the door every evening, and he has started to stop at the Hist shoot beside them too. | <!-- person:farm-m6-m64.GALM1SVRVYNFARMER0000000001 -->
+| Meesu Urvyn | male Argonian, resident | Galmis Urvyn's (grown child) | carter for the farm; takes the saltrice, the eels and Teel-Fen's gar to Stormhold | Poor | He drives the farm's cart to Stormhold and back, and he knows every inn yard on the way. He mends baskets upstairs in the evenings because his parents argue about the Hist shoot at the table. | <!-- person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK -->
+| Weelasha | female Argonian, merchant | Galmis Urvyn's (partner) | cook at the farmhouse; sells cooked eel, saltrice dishes and drink for the road, and buys fresh fish | Modest | She is kin to the wardens who mind the young tree at Teel-Fen, and she brought the Hist shoot with her as a cutting when she married. She cooks for travellers because the road brings her news of the tree. The tips of the Hist shoot by the door have been drying since Jal-Veesa's tree sickened. | <!-- person:farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z -->
+| Talzeel-Dal | male Argonian, resident | Talzeel-Dal's (head) | hired hand; traps the ditch eels, smokes them on the racks and looks after the barn | Poor | He came to the farm for one harvest and stayed for four years. He lets travellers sleep on the mat in his loft and fills the chest beside it with whatever the last ones left. Strangers carrying jars go south along the road at dusk. They leave it just before Teel-Fen and go over the rise to the great wooden beast. | <!-- person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2 -->
 
 ## Names the place notes give
 
