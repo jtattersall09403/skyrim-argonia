@@ -222,7 +222,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
   bins stand by the hearths. A sentry of the Chime-Keepers lives in the stone that he found (another people's stone).
 - **The player:** goes from hut to hut under the hill, each darker than the last, and fights a snake in a cold hearth.
 - **What is under it:** the four round huts in a row, each coated in its own soot, and a crevice behind the last.
-- **He takes:** the lost scout's quiver of fire arrows, tipped with the watch's own pitch, from the crevice.
+- **He takes:** the Lost Scout's Boots, soft soles in which a hunter is harder to notice (Fortify Sneak), from the scout's body in the crevice.
 - **Trouble:** a giant snake has nested in the flue of the black hut, so the sentry has no way to call for help.
 - **Outline:** four thin upright chimneys, wide apart, rising in height along a low hill. Black Mouths' four are thick and lean together.
 - **Name:** ours, plain English for the four smokes of the watch.
@@ -253,7 +253,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 | Nacydes | cliff with a slanting slot | walks up a street inside a seam | gloves for smithing | mine and a clay wall | cave-dwellers; lost-peoples 25-26, chimes |
 | Aunike Crown | leaning mast and its stays | threads between cairns past snakes | arm-ring for one-handed | cairn cavern | lost-peoples 37, cairns |
 | Tydeos | cliff with a folded stair | climbs planks over a drop | bow of frost | store in a rift | lost-peoples 34-35, harpoons |
-| Four Smokes | thin chimneys, wide apart | fights in a cold hearth under a hill | fire arrows | four sunk huts | kothringi 16-17, huts with chimneys |
+| Four Smokes | thin chimneys, wide apart | fights in a cold hearth under a hill | a scout's boots | four sunk huts | kothringi 16-17, huts with chimneys |
 | Arorha | hollow red hill | dives to a drowned kiln | breathing jar | heap of pots | material-culture 71-72, ceramic |
 | Bala Karag | seven towers rising out to sea | crosses from roof to roof over the sea | boots that walk on water | stacked tombs | Lore:Dunmer, ancestral tombs |
 | Kornakim | sunk domes and a hooked tower | climbs in through a roof | ring for conjuring | house full of sand, sea cave | lost-peoples 134-137, never reoccupied |
@@ -262,3 +262,9 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 | Yuva-Goli | leaning tree with five globes | climbs from house to house | a house of his own | tree legs only | material-culture 195-197, pared roots |
 
 No place has a marvel. The dead of five of them only fight.
+
+## What the lane of the minor places has to know
+
+- The creature list of the bight (`newworld/sources/ecology/regions/hatandros-bight.json`) still has "Sarpa raiders on the inland margin". No Sarpa
+  is met there now. The group is bound in shared tables, so it is left for the lane to drop.
+- Chimes are cast at Nacydes by the README's ruling, and the Banujha set casts them at Oeneas as well.

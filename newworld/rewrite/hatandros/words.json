@@ -1,0 +1,104 @@
+[
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "at the top of Kornakim's tower holds a spell-lit fire that has never gone out, because a soul is bound in its\nfire-stone (a Skyrim black soul gem mesh under our name). Ervyn wants the stone (four round domes sunk in the dunes and a hooked black tower that pours white fire, with the inner hall and the ancestors' tablets beside the court; the brazier is added).",
+  "new": "at the top of Kornakim's tower once held a spell-lit fire, fed by a soul bound in its\nfire-stone (a Skyrim black soul gem mesh under our name). The soul is spent and the brazier is cold, but the stone is still in its socket and Ervyn wants it (four round domes sunk in the dunes and a hooked black tower; the inner hall is entered through the broken crown of a dome and is half full of sand).",
+  "why": "no fire burns for ever at Kornakim now; the errand, the captain, the hole and the cache stand"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "(Bala Karag, a ruined Velothi road of stone arches that climbs out over the sea south of Thorn)",
+  "new": "(Bala Karag, seven Velothi tomb-towers that stand in the sea south of Thorn, joined by arches)",
+  "why": "the ruin's new form"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "(seven arches of black stone walk out from the shore, each taller than the one before)",
+  "new": "(seven black towers go out to sea in a file, each a storey taller than the one before)",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "(the halls are stacked inside the piers, and sea water covers the floor of the barred lowest hall to the knee)",
+  "new": "(the halls are stacked inside the towers, and sea water covers the floor of the barred lowest hall to the knee)",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "(three square courts lie one inside another, the tower is gone and a stair goes down into its shadow as far as a flooded cistern; the steward's ghost is the record's boss)",
+  "new": "(three square courts lie one inside another under sheets of spider silk, and behind a tall door frame in the inmost a ramp goes down a spiders' pit to the halls and a flooded cistern; the steward's ghost is the record's boss)",
+  "why": "the shadow of a tower is gone; courts, cistern and ghost stand"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "A Sarpa lookout (King of\nthe Murkmire's raider, as the ecology binds the Sarpa) shoots at anyone on the reed-path.",
+  "new": "A hired archer of Dalvela's (King of\nthe Murkmire's raider) shoots at anyone on the reed-path.",
+  "why": "no Sarpa is met"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "Dalvela's apprentice and her dead, the Sarpa lookout on the reed-path",
+  "new": "Dalvela's apprentice and the dead he has raised, the hired archer on the reed-path",
+  "why": "no Sarpa is met"
+ },
+ {
+  "file": "story/design/quests/lines/chainbreakers-newworld.md",
+  "old": "(Ysan, a Stone-Sleeper landing; Bala Karag, a ruined Velothi road of arches over the sea)",
+  "new": "(Ysan, a Stone-Sleeper landing; Bala Karag, seven Velothi tomb-towers standing in the sea)",
+  "why": "the ruin's new form"
+ },
+ {
+  "file": "story/design/quests/lines/chainbreakers-newworld.md",
+  "old": "(seven arches of black stone walk out from the shore, and the signal brazier is added at the far end of the causeway). In the piers the four runaways",
+  "new": "(seven black towers joined by arches go out from the rock, and the signal brazier is added at the far end of the causeway). In the towers the four runaways",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/chainbreakers-newworld.md",
+  "old": "(the halls are tall narrow houses for the dead inside the piers, joined by one stair)",
+  "new": "(the halls are tall narrow houses for the dead inside the towers, joined by one stair)",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/sources/research/regions/eastcoast.json",
+  "old": "Warden Marches families at the posts and a Sarpa camp inland.",
+  "new": "Warden Marches families at the posts and, inland, the descendants of those who took the ground back after the Arnesian War.",
+  "why": "the inland camp's new people"
+ },
+ {
+  "file": "newworld/sources/research/regions/eastcoast.json",
+  "old": "Velothi ancestor tablets mark the ruins; the Sarpa read the wind.",
+  "new": "Velothi ancestor tablets mark the ruins.",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/sources/research/regions/eastcoast.json",
+  "old": "ghosts in the three ruins; the inland margin has Sarpa raiders.",
+  "new": "ghosts in the three ruins, with giant spiders in one of them.",
+  "why": "as above, and Virtluush"
+ },
+ {
+  "file": "newworld/sources/research/regions/heartland.json",
+  "old": "The Paatru of the camp to the west leave spawn and mudpots at the edge of a chime-maker's field as thanks for the singing.",
+  "new": "The Paatru of the camp to the west leave tin, spawn and mudpots at the edge of a chime-caster's field and take a chime in return.",
+  "why": "nobody sings at Nacydes now"
+ },
+ {
+  "file": "newworld/sources/demographics/regions.json",
+  "old": "the Root-Folk of Yuva-Goli and Sarpa: an old Dunmer trader",
+  "new": "the Root-Folk of Yuva-Goli and the Argonians of Field of Many Swords: an old Dunmer trader",
+  "why": "no Sarpa camp stands here now"
+ },
+ {
+  "file": "newworld/sources/demographics/regions.json",
+  "old": "The clay-mound people, Stone-Sleepers, Root-Folk and Sarpa.",
+  "new": "The clay-mound people, Stone-Sleepers, Root-Folk and the descendants of the slaves who rose in the Arnesian War.",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "The Weapon Mat is nine Sarpa in reed tents, feathered poles and high perches on a rise, a tribal camp with no streets.",
+  "new": "Field of Many Swords is three totems over one roofed trench, a camp with no streets.",
+  "why": "the camp's new form"
+ }
+]

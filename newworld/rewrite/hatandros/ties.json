@@ -1,0 +1,185 @@
+{
+ "rows": [
+  {
+   "id": "nacydes.chime-gifts-to-helstrom",
+   "who": "the chime-casters of Nacydes",
+   "home": "nacydes",
+   "other": "helstrom",
+   "kind": "carries",
+   "people": [],
+   "tie": "The family at Nacydes carries newly cast chimes down to Helstrom for the Root Talk.",
+   "home_owed": "Chime-casters who carry chimes away for the gathering.",
+   "other_owed": "At Helstrom, someone who receives the chimes for Root Talk.",
+   "open": "",
+   "said": [
+    "place_note:nacydes/economy"
+   ]
+  },
+  {
+   "id": "nacydes.nacydes-summit-sentry",
+   "who": "the sentry of Four Smokes",
+   "home": "nacydes",
+   "other": "peak-m11-m84",
+   "kind": "works",
+   "people": [],
+   "tie": "One sentry from Nacydes lives at Four Smokes. White smoke over the hill tells Nacydes that all is well. Black smoke is the call for help, and the black hearth is cold because a snake has nested in its flue.",
+   "home_owed": "People at Nacydes who watch the hill for smoke and speak of the sentry.",
+   "other_owed": "The sentry, his lit hearths and the cold one with the snake.",
+   "open": null,
+   "said": [
+    "place_note:peak-m11-m84/people",
+    "place_note:peak-m11-m84/dangers"
+   ]
+  },
+  {
+   "id": "tydeos.tydeos-watchfire-tender",
+   "who": "the elder mender of Tydeos",
+   "home": "tydeos",
+   "other": "peak-m4-m90",
+   "kind": "works",
+   "people": [],
+   "tie": "The elder mender of Tydeos climbs Aunike Crown at dusk to light the watchfire, and she has not been home for two mornings.",
+   "home_owed": "Give Tydeos the elder mender's hut and people who miss her.",
+   "other_owed": "The mender behind the bronze gate of the vault in the cairn hall, and the watchfire unlit.",
+   "open": null,
+   "said": [
+    "place_note:tydeos/people",
+    "place_note:tydeos/hooks",
+    "place_note:peak-m4-m90/present"
+   ]
+  },
+  {
+   "id": "tribal-camp-m13-m77.mud-croak-chime-tuning",
+   "who": "the old shaman of Mud-Croak Mere",
+   "home": "tribal-camp-m13-m77",
+   "other": "nacydes",
+   "kind": "hook",
+   "people": [],
+   "tie": "The old shaman of Mud-Croak Mere wants a chime cast at Nacydes to a low note that he hums, and a visitor who brings it is let in by the mouth.",
+   "home_owed": "Give the camp the old shaman who asks for the chime.",
+   "other_owed": "Give Nacydes a caster who can make it.",
+   "open": "",
+   "said": [
+    "place_note:tribal-camp-m13-m77/present",
+    "place_note:tribal-camp-m13-m77/hooks"
+   ]
+  },
+  {
+   "id": "tribal-camp-m13-m77.mud-croak-nacydes-chimes",
+   "who": "Paatru of Mud-Croak Mere",
+   "home": "tribal-camp-m13-m77",
+   "other": "nacydes",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Paatru of Mud-Croak Mere come by night to the edge of the turf below Nacydes, leave river tin, spawn and mudpots there and take away the chime that has been hung out for them. Neither side has spoken to the other.",
+   "home_owed": "Give the camp frogspawn and mudpot herbs for trade.",
+   "other_owed": "A chime on a post at the edge of the turf, and tin left under it.",
+   "open": null,
+   "said": [
+    "place_note:tribal-camp-m13-m77/economy",
+    "place_note:nacydes/economy"
+   ]
+  },
+  {
+   "id": "arorha.velothi-tablet",
+   "who": "An old Dunmer trader",
+   "home": "arorha",
+   "other": "virtluush",
+   "kind": "knows",
+   "people": [],
+   "tie": "A broken tablet from the household wall at Virtluush has turned up in the clay at Arorha, and the old Dunmer trader there will not say that the sign on it is Mephala's spider.",
+   "home_owed": "The tablet in the clay and the trader who will not read it out.",
+   "other_owed": "The household's wall of tablets with one missing.",
+   "open": null,
+   "said": [
+    "place_note:arorha/hooks",
+    "place_note:virtluush/faith"
+   ]
+  },
+  {
+   "id": "yuva-goli.yuva-goli-cloudy-jar",
+   "who": "Yuva-Goli elder",
+   "home": "yuva-goli",
+   "other": "helstrom",
+   "kind": "hook",
+   "people": [],
+   "tie": "The elder of Yuva-Goli has a jar of sap from Helstrom's Hist, which she tastes when she needs counsel. It has gone cloudy, and she wants somebody to carry word of it to Helstrom and bring back fresh.",
+   "home_owed": "Give Yuva-Goli an elder and the clouded jar.",
+   "other_owed": "Give Helstrom the tree that the jar's sap came from.",
+   "open": null,
+   "said": [
+    "place_note:yuva-goli/faith",
+    "place_note:yuva-goli/hooks"
+   ]
+  },
+  {
+   "id": "yuva-goli.yuva-goli-station-for-helstrom",
+   "who": "Yuva-Goli's folk",
+   "home": "yuva-goli",
+   "other": "helstrom",
+   "kind": "works",
+   "people": [],
+   "tie": "The people of Yuva-Goli were sent from Helstrom three lifetimes ago to plant the shore with mangroves and hold it, and word goes home twice a year. Their eggs are carried to Helstrom's Hist.",
+   "home_owed": "Give Yuva-Goli an elder, the sap jar, the rows of planted mangroves and talk of the word sent home.",
+   "other_owed": "Give Helstrom a tree-minder who receives the word.",
+   "open": null,
+   "said": [
+    "place_note:yuva-goli/history",
+    "place_note:yuva-goli/faith"
+   ]
+  },
+  {
+   "id": "thorn.ash-urn-buyer",
+   "who": "A Dunmer relic-seller at Thorn",
+   "home": "thorn",
+   "other": "bala-karag",
+   "kind": "trades",
+   "people": [
+    "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0"
+   ],
+   "tie": "A relic-seller at Thorn has a buyer waiting for the ash urn of the last lord of Bala Karag, which lies in the barred lowest hall.",
+   "home_owed": "A Dunmer relic-seller who pays for the urn.",
+   "other_owed": "The urn in the chest in the lowest hall.",
+   "open": null,
+   "said": [
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0/trade"
+   ]
+  },
+  {
+   "id": "tribal-camp-28-m76.stolen-swords-arorha",
+   "who": "The people of Field of Many Swords",
+   "home": "tribal-camp-28-m76",
+   "other": "arorha",
+   "kind": "hook",
+   "people": [],
+   "tie": "A potter at Arorha bought a Dunmer sword from a scavenger. It came from the totem that fell at Field of Many Swords, and the people there want it hung again.",
+   "home_owed": "Give the camp somebody who asks after the stolen swords.",
+   "other_owed": "Give Arorha a potter who has the sword.",
+   "open": null,
+   "said": [
+    "place_note:tribal-camp-28-m76/hooks",
+    "place_note:arorha/hooks"
+   ]
+  },
+  {
+   "id": "tribal-camp-28-m76.silk-from-virtluush",
+   "who": "The people of Field of Many Swords",
+   "home": "tribal-camp-28-m76",
+   "other": "virtluush",
+   "kind": "works",
+   "people": [],
+   "tie": "The people of Field of Many Swords pull old silk off the outer wall of Virtluush, where the spiders seldom come, and twist it into the cords that their swords hang by. They go no further in.",
+   "home_owed": "Silk cords on the totems, and a hunter who warns of the spiders.",
+   "other_owed": "Torn silk along the outer wall.",
+   "open": null,
+   "said": [
+    "place_note:tribal-camp-28-m76/economy",
+    "place_note:virtluush/economy"
+   ]
+  }
+ ],
+ "drop": [
+  "tribal-camp-28-m76.bone-flute-arorha",
+  "tribal-camp-28-m76.zeeraxun-roost-virtluush"
+ ]
+}
