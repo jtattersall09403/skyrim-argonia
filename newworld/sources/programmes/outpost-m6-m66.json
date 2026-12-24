@@ -1,0 +1,269 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "outpost-m6-m66",
+ "title": "Teel-Fen",
+ "read_at": {
+  "exterior": "7bb7e35",
+  "interior": "7bb7e35"
+ },
+ "who": [
+  "Three wardens of the Veesa-Teeleel live beside a young Hist that is teaching itself to make people. Their house is a hollow egg of root that the tree grew for them.",
+  "All three are Argonians. Three Unbound, who cut the tree and drained its sap, hide in the great wooden beast over the rise to the west."
+ ],
+ "rule": [
+  "Nobody rules here. The three wardens look after the tree for Jal-Veesa's elders.",
+  "The law is the Argonian one: no jail and no cell."
+ ],
+ "soft": [
+  "The number of people.",
+  "The radius."
+ ],
+ "day": [
+  [
+   "Morning, 8 to 12",
+   "Heem-Jasa kneels by the tree and sells her remedies; Paa-shei cooks and spears fish at the creek; Hulzeeth sleeps from nine"
+  ],
+  [
+   "Midday, 12 to 1",
+   "Paa-shei carries Heem-Jasa her food"
+  ],
+  [
+   "Afternoon, 1 to 8",
+   "the same work"
+  ],
+  [
+   "Night, 9 to 9",
+   "Hulzeeth walks the line of figures with a lantern; the two women sleep in the egg"
+  ]
+ ],
+ "forbidden": [
+  "A weir.",
+  "A toll, a tally, a record or an office.",
+  "A banner or a sign.",
+  "Anything that attacks within 60 metres of the tree, the egg or the line of figures.",
+  "Anything Nordic."
+ ],
+ "needs": [
+  {
+   "id": "tree",
+   "kind": "quest",
+   "what": "Main quest 3: the young Hist with a grey paste in its closed scar",
+   "must": [
+    "the scar in reach and in plain sight on the trunk's east side",
+    "Heem-Jasa beside the tree at any hour of the quest"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/story/quests/main/mn03.yaml placements",
+   "gives": []
+  },
+  {
+   "id": "beast",
+   "kind": "quest",
+   "what": "Main quest 3: the three Unbound, the jar of sap and the note in the hollow beast",
+   "must": [
+    "out of the tree's sight",
+    "60 metres or more from the last figure",
+    "the jars and the note by the hole of the neck"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/story/quests/main/mn03.yaml placements",
+   "gives": [
+    "outpost-m6-m66/6",
+    "outpost-m6-m66/7"
+   ]
+  },
+  {
+   "id": "power",
+   "kind": "quest",
+   "what": "Main quest 3: the young Hist gives the power Wall of Trees",
+   "must": [
+    "given beside the tree when the player has spoken with Heem-Jasa"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/story/quests/main/mn03.yaml, stages 90 and 91",
+   "gives": [
+    "outpost-m6-m66/0"
+   ]
+  },
+  {
+   "id": "states",
+   "kind": "quest",
+   "what": "Main quest 19: the tree sick, healed or dead, and the last figure with a face when it is healed",
+   "must": [
+    "one tree in one spot, three states",
+    "the figures and the beast in all three"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/story/quests/main/mn19.yaml placements",
+   "gives": []
+  },
+  {
+   "id": "trade",
+   "kind": "service",
+   "what": "Heem-Jasa sells remedies and teaches Alchemy to Adept",
+   "must": [
+    "beside the tree, on its west side, by day"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "place_give:outpost-m6-m66/1",
+   "gives": [
+    "outpost-m6-m66/1",
+    "outpost-m6-m66/2"
+   ]
+  },
+  {
+   "id": "camp",
+   "kind": "service",
+   "what": "a spear rest, a cooking pot and a tanning rack",
+   "must": [
+    "the pot by the door of the house",
+    "the spears at the head of the creek"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "place_give:outpost-m6-m66/3",
+   "gives": [
+    "outpost-m6-m66/3",
+    "outpost-m6-m66/4",
+    "outpost-m6-m66/5"
+   ]
+  },
+  {
+   "id": "hands",
+   "kind": "reward",
+   "what": "small finds in the closed hands of the room under the twentieth figure, and a dead man at the far end",
+   "must": [
+    "each find in a closed hand, in reach",
+    "the boots seen before the man"
+   ],
+   "firm": "firm",
+   "where": [
+    "RoomOfHands"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "place_give:outpost-m6-m66/8",
+   "gives": [
+    "outpost-m6-m66/8"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "heem-jasa",
+   "name": "Heem-Jasa",
+   "role": "minds the tree, sells remedies and teaches Alchemy",
+   "race": "Argonian",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "on her knees at the west side of the tree from 8 to 20",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-m6-m66.json",
+   "count": 1
+  },
+  {
+   "id": "hulzeeth",
+   "name": "Hulzeeth",
+   "role": "warden of the levy",
+   "race": "Argonian",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "walks the line of figures from 21 to 9, sleeps by day",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-m6-m66.json",
+   "count": 1
+  },
+  {
+   "id": "paa-shei",
+   "name": "Paa-shei",
+   "role": "cook",
+   "race": "Argonian",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "the pot by the door of the house; the spears at the creek",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-m6-m66.json",
+   "count": 1
+  }
+ ],
+ "sites": [
+  "outpost-m6-m66"
+ ],
+ "rooms": [
+  {
+   "room": "RoomOfHands",
+   "use": "ruin",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "rings, coin, lockpicks, a flute and a spoon in the closed hands",
+     "seq": 8
+    },
+    {
+     "kind": "treasure",
+     "what": "the purse and the belt of the dead Unbound man at the far end"
+    },
+    {
+     "kind": "knowledge",
+     "what": "what the tree practises, and whose scar is on the hand of the last figure by the pool"
+    }
+   ],
+   "errand": "",
+   "beds": 0
+  }
+ ]
+}
