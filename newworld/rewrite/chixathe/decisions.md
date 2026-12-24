@@ -120,7 +120,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Act**: goes down four terraces of house doors, then in at the lowest door, down a stair into black water, along a flooded passage and up into a dry room full of books.
 - **Prize**: the amulet of the mission's last priest, which makes Restoration spells cost less, in the deepest room.
 - **Under**: behind the lowest door, a stair into water, a flooded passage of under ten metres and three dry rooms beyond it (small). Out of doors two more old terraces are seen going down in the pool, given up when the water took them.
-- **Outline**: at the river's bend a low rim with a fence of thin bright rafts stood on end, ruby, lemon, green and violet, and two tall white gabled houses at the head of the first stair.
+- **Outline**: at the river's bend a low rim with a fence of thin bright rafts stood on end, ruby, lemon, green and violet, and two tall gabled houses of white-limed reed and pole at the head of the first stair.
 - **Now**: the soft roof of the deepest room has begun to come down. The teacher wants what is in it brought up to the terraces before the rest falls. Ripper eels live in the passage, as they always have, and the people know when to go by them; a stranger does not.
 - **Water**: a swimmer goes from the lowest dry terrace to the book rooms; the teacher, the bookseller, the beds and everything that a stranger needs are on the dry terraces. The door stands above the water and the swim is wholly inside.
 - **Delivered by**: Wild Deep kit (ring wall, steps); a placed sheet of water in one inside cell; held ripper eels; a teacher and a bookseller on dry floors. New pieces: the cut house front in soft rock, the painted one-person raft stood on end, the tall white gabled house.
@@ -139,7 +139,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Name**: English, the crew's word for the stones that shine without fire: day, stone, cut.
 
 ### 4. Cypress Edge (`outpost-25-m71`, was Yuvexa), D2
-- **Form**: canopy, met from afar: three huge old cypresses at the very lip of the mesa, combed flat by the wind into one green table, with decks in them at three heights.
+- **Form**: canopy, met from afar: three huge old cypresses at the very lip of the mesa, combed flat by the wind into one green table, with decks in them at three heights, joined by grown stairs round the trunks.
 - **Sentence**: The lore of the interior is that its people do not build a house but train one, grafting and bending living limbs over years into walls and floors (`story/lore/topics/material-culture.md:286`); here, because hides rot in the wet low country and dry in the wind of the cliff, the trees that they trained stand on the edge, and the last floor hangs out beyond it. The one change is where the house stands.
 - **Made by**: four generations of one Root-Folk family of hunters. The oldest grafts are at the bottom and have healed over the withies; the newest are still tied. The hides on every deck say why.
 - **Act**: goes down inside the thickest trunk, through the lip of the cliff, and out on to a woven floor of roots with nothing under it.
@@ -159,7 +159,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Under**: the ritual chamber behind the pool, a round stone room (small). The Argonians of before the Duskfall cut it to keep their rites at the water, as in the lore's own grove: their square-cut reptile heads look down from its lintel, and the floor is a carved plan of the mesa with a basin at each spring, worn smooth by hands.
 - **Outline**: a low dome of leaves sitting on the grass like a bush as wide as a village green, with smoke coming through it.
 - **Now**: a voriplasm, the lore's crawling green slime that slips back into its pool, lies in the chamber and comes out to the water's edge. Small clean bones lie along it, and the village carries its water from the river. A weaver's grown son went up Sawbeak Cliff for feathers to trade and has not come back.
-- **Delivered by**: Wild Deep kit (ring wall, ledge ramp), woven-reed kit (houses), trees; held voriplasm, met on dry stone; the ground is 10 metres above the water at the low lip and over twice that on the uphill side.
+- **Delivered by**: Wild Deep kit (ring wall, ledge ramp), woven-reed kit (houses), trees; held voriplasm, met on dry stone; new pieces: the ritual chamber with its reptile-headed lintel and its carved plan floor; the ground is 10 metres above the water at the low lip and over twice that on the uphill side.
 - **Name**: English, given by the carters of the mesa for what is seen there, like the lore's Swallowed Grove: sunken, grove.
 
 ### 6. Ayiin (`ayiin`), D3
@@ -176,7 +176,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 
 ### 7. Balormaak (`balormaak`), D3
 - **Form**: a ruined town, form of its own, met from afar: two rows of tall black houses whose only doors are four storeys up.
-- **Sentence**: The lore has the silt strider, twenty feet tall and more, with "a compartment carved out from the creature's shell" for riders (UESP Lore:Silt Strider; `docs/research/places-of-wonder.md:343`); here, because the Velothi who came south rode them into a land whose ground they feared, a whole town was built at the height of the saddle. The one change is what was built for it.
+- **Sentence**: The lore has the silt strider, twenty feet tall and more, with "a compartment carved out from the creature's shell" for riders (UESP Lore:Silt Strider; `docs/research/places-of-wonder.md:343`); here, because the Velothi who came south rode them into a land whose ground they feared, a whole town was built at the height of the rider's hollow. The one change is what was built for it.
 - **Made by**: Cantemiric Velothi, dead of the Knahaten Flu since 2E 560. The mounting block in the street, the landing lips under the doors and the cut shells and drivers' hooks in the hall below explain each other.
 - **Act**: climbs the mounting block and goes from door to door over planks, high above the street.
 - **Prize**: a strider-driver's boots, which let the wearer carry more, inside the highest door.
@@ -244,7 +244,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Under**: one round bedroom cut in the river rock, with a niche for each sleeper (small).
 - **Outline**: a squat round-shouldered stone drum, its sides toothed with short stone points in rings, with one long horn of stone leaning out from the top.
 - **Now**: a clutch of eggs was on its way to Tsonac's Hist when a hackwing took the basket off the carrier's back. It is in a nest at Sawbeak Cliff. The family will give what it has to get it home.
-- **Delivered by**: xanmeer-stone quarry set; held hackwings on the river path; a held basket; a shop and a grindstone.
+- **Delivered by**: xanmeer-stone quarry set; new pieces: the round tower in stacked storeys with its long pointed tie-stones, and the stone horn; held hackwings on the river path; a held basket; a shop and a grindstone.
 - **Name**: on Project Tamriel's map.
 
 ### 13. Winged Rock (`tribal-camp-12-m71`, was Hanaxi Roost), D5
@@ -256,7 +256,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Under**: nothing. A gorge.
 - **Outline**: a thin red pillar with two enormous wings half raised.
 - **Now**: tribeless Naga robbers hold it. They killed the warband in the spring and work the Tsonac road from its camp, and Tsonac still blames the Sarpa. The newest wings at the tips are fixed on with nails, and they are the warband's own.
-- **Delivered by**: Wild Deep kit (stack), still bridge; held Naga; three dead caravan guards on poles as still bodies. New pieces: the great wing on its timber frame, left and right, with a walk inside it.
+- **Delivered by**: Wild Deep kit (stack), still bridge; held Naga; three dead caravan guards on poles as still bodies. New pieces: the great wing on its timber frame, left and right, with a walk inside it, and the feather mantle.
 - **Name**: English, given by Tsonac's carters for what they see from the road: winged, rock.
 
 ### 14. Myroleon (`myroleon`), D2
@@ -279,7 +279,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Prize**: a hood made of cured fungus skin that helps its wearer pick locks, in the shut room.
 - **Under**: white halls in the foot of the fungus, once lodgings, hung with gills and lit by the beds of glowing caps that the boatmen planted for their lamps (large).
 - **Outline**: three pale stems of different heights, each under a dark cap many times its width.
-- **Now**: a Dunmer trader died of swamp fever in the lowest room at the start of the winter. The boatmen left the door shut for fear of the fever, and the wall has grown over it. His brother has written to ask for his things.
+- **Now**: a Dunmer trader died of swamp fever in the lowest room at the start of the winter. The boatmen shut the door on him and sent word to his kin at Blackrose. By the time an answer came the wall had grown over the doorway. His brother wants him and his goods brought out.
 - **Delivered by**: spore-tree kit; a locked door whose key is a pruning-saw; held shroom beetles in the halls; a still body.
 - **Name**: English, given by crews on the water for what they steer by: three, caps.
 
