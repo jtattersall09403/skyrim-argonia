@@ -54,9 +54,9 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Outline.** One thick white house slumped at the corners, with a tall stack on it leaning seaward. The pans lie flat and out of sight.
 - **Under.** The melt cellar: what the rain washes off the house runs down into a hollow and sets there again, white pillars and a
   floor of brine to the waist.
-- **The player** wades the melt cellar and breaks a cured raider out of the salt (a posed body, an activator). **He takes** the raider's
-  sword, elven, which drains a foe's stamina.
-- **Now.** One wall of the cellar has slumped, and the raider's boots stick out of it. His crew left him there. A crocodile has come up the creek into the
+- **The player** wades the melt cellar and breaks a robber out of the salt (a posed body, an activator). **He takes** the robber's
+  soft boots, which muffle steps.
+- **Now.** One wall of the cellar has slumped off a robber who hid there from a storm. A crocodile has come up the creek into the
   farthest pan.
 - **Not chosen.** (a) A salt grotto dug as a mine: Coldbrine Mine is that. (b) Seaweed ricks as tall as houses, burnt for salt: good
   smoke, but Smoking Byre has the smoke. The chosen one is the better find because the house itself is the salt.
@@ -122,7 +122,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Inside.** The middle trunk has rotted out, and a hole in the nest's floor drops into it. What the birds let fall lies at the bottom.
 - **The player** fights up a fallen trunk into the nest. **He takes** a cuirass of hackwing hide that adds to stamina, from the band's
   chest under the rim.
-- **Now.** The Naga have hung a net under the nest to take the young birds, and the old birds have killed two of them for it.
+- **Now.** The Naga have robbed the nest of its eggs, and the birds have killed two of them for it.
 - **Not chosen.** (a) A perch-tower for tamed hackwings: Weaverbird and Hanaxi Roost are near it. (b) Nests on a crag: this ground is flat.
 
 ### 7. Ald Sethan (`velothi-ruin-28-m82`), found form, met from afar. NEW IDEA
@@ -161,12 +161,12 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 
 ### 9. Xibcan, afloat, met from afar. NEW IDEA
 - **Sentence.** The lore has Agaceph who travel on "razor-thin one-person rafts" (`regions/middle-argonia.md`); here, because the black
-  swamp has no firm bank to draw them up on, **they stand the rafts on end**, leaned together into houses.
-- **Made by, and why here.** The eight Agaceph of the hamlet and their dead, whose rafts stay in the stack. Each is painted in its owner's own
+  swamp has no firm bank to draw them up on, **the rafts of dead riders are stood on end** and make the house.
+- **Made by, and why here.** The Agaceph of the hamlet, out of the rafts of their dead; the living lean theirs at the door. Each is painted in its owner's own
   colours.
-- **Outline.** Five tall sheaves of upright painted blades, two and three rafts high, on moored decks.
-- **Under.** Small: baskets of eels and a sunk load of mission glass on the swamp floor, under the largest deck.
-- **The player** climbs the ramp that winds up inside the tallest sheaf, between the rafts, to the painters' loft. **He takes** a painted
+- **Outline.** One broad ragged cone of upright painted blades, three rafts high, on a moored deck.
+- **Under.** Small: baskets of eels under the deck.
+- **The player** climbs the ramp that winds up inside the cone to the painters' loft. **He takes** a painted
   hood that makes Illusion spells cost less.
 - **Now.** The swamp channel to the south has silted. Three rafts went out by it and only two came back.
 - **Not chosen.** (a) Tents of painted hides on rafts: any raft village. (b) A book raft: Icalca is the library.
@@ -209,7 +209,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 
 ### 13. Redclay Watch (`outpost-28-m86`), shaped earth, met from afar. MEND
 - **Sentence.** The lore has Kothringi who made "hollow logs as wamasu-sized drums" (`topics/lost-peoples.md`); here, because there is no
-  such log in clay country, **the hollow is a pit in the mound**, with a wamasu's hide across it.
+  such log in clay country, **the hollow is a pit in the mound**, with wamasu hides sewn together across it.
 - **Made by, and why here.** The spears of Renhu and Khiar. Five cannot guard the road, so they built what would call fifty.
 - **Outline.** A square block of red earth with a flat overhanging lip and one tall hide tent at the edge.
 - **Under.** The drum room, a round clay chamber under the skin, with sound-mouths out through the sides of the mound, and a bone pit.
@@ -261,7 +261,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Outline.** One massive black house leaning far over, its high corner against the sky and its low corner under the marsh.
 - **Under.** The low rooms are flooded, and everything that slid is there; below them is the vault.
 - **The player** climbs floors that slope like a roof and drops into the heap of three hundred years' furniture. **He takes** a staff
-  that makes foes flee.
+  that turns foes on one another.
 - **Now.** The house slipped again last season. A crack has opened in the high wall, wide enough to walk through, and the hostile dead
   come out by it. Crocodiles came in at the low corner.
 - **Gone.** The levelled tables, the manners, the marble.
@@ -276,7 +276,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **The player** walks down through a house until he is swimming. **He takes** a silver ring that makes potions stronger.
 - **What a water-breather does here.** The drowned floor is the larder and eel pen, and the way in and out for whoever lives there. Trade,
   beds and the eldest are on the rafts and in the dry attic.
-- **Now.** Something large broke the garden door off its frame, so the doorway stands open, and slaughterfish are among the eel pens.
+- **Now.** Something large broke the garden door off its frame, so the doorway stands open, and ripper eels are among the eel pens.
 - **Carries.** The eldest who pays for the humming door (Sisei-Xul 9); the mooring at Ald Sethan's wall.
 
 ## Read down the columns
@@ -284,7 +284,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Lore lines**: eighteen, none used twice in the region.
 - **Marvels**: none. The dead of Ald Sethan, Maren Tomb and Andalas Manor only fight. The hum is the river.
 - **Masses**: slumped house and stack; smoking turf hill; finned curved wall; house on runners; four-humped root; nest on trunks; two
-  towers apart; pierced cliff; painted sheaves; ring of quills; pillar in a pit; ship in a kiln; square drum mound; three mounds on a
+  towers apart; pierced cliff; painted cone; ring of quills; pillar in a pit; ship in a kiln; square drum mound; three mounds on a
   line; two stacks and a fall; hooded stump; tipped house; chimneys and rafts.
 - **Nearest neighbours**: Saltstack, Capstan House and Smoking Byre are three farmsteads within 200 metres, and are a salt house, a house
   on runners and a barn; Yina and Ald Sethan are a house walked down into the water and a road walked under it.

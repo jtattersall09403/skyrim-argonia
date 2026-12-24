@@ -66,6 +66,90 @@
   "why": "the cache's own words, copied"
  },
  {
+  "file": "newworld/story/quests/main/mn10.yaml",
+  "old": "past the Weather Pans and Redclay\n    Watch, to a hillside",
+  "new": "past Saltstack and Redclay\n    Watch, to a hillside",
+  "why": "the farm's new name takes no article"
+ },
+ {
+  "file": "newworld/story/quests/main/mn10.yaml",
+  "old": "past the Weather Pans and the watch, until",
+  "new": "past Saltstack and the watch, until",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/story/quests/main/mn10.yaml",
+  "old": "signpost, past the Weather Pans and Redclay Watch\n",
+  "new": "signpost, past Saltstack and Redclay Watch\n",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/story/quests/main/mn10.yaml",
+  "old": "past the salt pans they call the Weather Pans and past the watch itself",
+  "new": "past the white salt house with the leaning stack, which they call Saltstack, and past the watch itself",
+  "why": "the salt house is what is seen from the road; the pans lie flat"
+ },
+ {
+  "file": "newworld/story/quests/main/mn10.yaml",
+  "old": "past Xibcan and the Weather Pans,",
+  "new": "past Xibcan and Saltstack,",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/chainbreakers-newworld.md",
+  "old": "by the Thirsty Jugs says they freed his cousin",
+  "new": "at Smoking Byre says they freed his cousin",
+  "why": "the farm is the byre"
+ },
+ {
+  "file": "story/design/quests/lines/chainbreakers-newworld.md",
+  "old": "by the Thirsty Jugs, a Spray-Folk grazing",
+  "new": "at Smoking Byre, a Spray-Folk grazing",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/chainbreakers-newworld.md",
+  "old": "At the Thirsty Jugs a washed-out",
+  "new": "At Smoking Byre a washed-out",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/chainbreakers-newworld.md",
+  "old": "| the Thirsty Jugs | Jeen-Wei herding",
+  "new": "| Smoking Byre | Jeen-Wei herding",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/owing-house.md",
+  "old": "| the Thirsty Jugs |",
+  "new": "| Smoking Byre |",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/province-plan.md",
+  "old": "roll at the Thirsty Jugs",
+  "new": "roll at Smoking Byre",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/merchants.md",
+  "old": "(the design has houses and nest-platforms on the cliff ledges and the shoals)",
+  "new": "(her house is a ship's stern in one of the two stacks beside the fall)",
+  "why": "the village is two stacks of ships and shells"
+ },
+ {
+  "file": "newworld/sources/magic/magic.json",
+  "old": "\"sheet\": \"Waterbreathing and Swift Swim scrolls\"",
+  "new": "\"sheet\": \"a tome and potions of Waterbreathing, Swift Swim scrolls\"",
+  "why": "what the record's pilot-elder sells"
+ },
+ {
+  "file": "newworld/sources/magic/sellers.json",
+  "old": "\"spells\": [],\n  \"why\": \"the potion seller: Waterbreathing and Swift Swim scrolls\"",
+  "new": "\"spells\": [\n   \"Waterbreathing\"\n  ],\n  \"why\": \"the potion seller: a tome and potions of Waterbreathing, Swift Swim scrolls\"",
+  "why": "as above"
+ },
+ {
   "file": "docs/design/underground.md",
   "old": "| Sethiral | seven halls that hum, and what floats in them |",
   "new": "| Ald Sethan | one vaulted hall under a river, from a tower on the bank to a tower in the stream |",
@@ -74,7 +158,7 @@
  {
   "file": "newworld/sources/wfc/wfc_suitability.jsonl",
   "old": "Xibcan is seven Agaceph in raft-houses and tents on a marsh pond island with book-drying lines, a hamlet built to move.",
-  "new": "Xibcan is five stacks of upended rafts on moored decks, each its own shape, so the generator gains nothing.",
+  "new": "Xibcan is one cone of upended rafts on a moored deck, so the generator gains nothing.",
   "why": "the hamlet's new form"
  },
  {

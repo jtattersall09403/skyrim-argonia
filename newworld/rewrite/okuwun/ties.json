@@ -153,13 +153,28 @@
    "other": "archon",
    "kind": "trades",
    "people": [],
-   "tie": "A merchant in Archon still sends the tender of the Seafalls light his lamp oil. The light is cut from a wamasu and burns none, so the tender fries with the oil and lights the stair with it.",
+   "tie": "A merchant in Archon still sends the tender of the Seafalls light his lamp oil. The light is cut from a wamasu and burns none, so the tender burns the oil on the stair.",
    "home_owed": "Place the oil in the tender's kitchen, and give the tender talk of the merchant who sends it.",
    "other_owed": "Give Archon a merchant who sends lamp oil.",
    "open": null,
    "said": [
     "place_note:seafalls-lighthouse/economy",
     "place_note:seafalls-lighthouse/history"
+   ]
+  },
+  {
+   "id": "xibcan.xibcan-lamp-glass",
+   "who": "Xibcan's eldest",
+   "home": "xibcan",
+   "other": "seafalls",
+   "kind": "hook",
+   "people": [],
+   "tie": "A carved raft-prow that belonged to the eldest's mother was sold to a trader at Seafalls. The eldest of Xibcan will pay in scrolls to have it back for the cone of rafts.",
+   "home_owed": "Give Xibcan an eldest who gives the errand and pays in scrolls.",
+   "other_owed": "Give Seafalls a trader who has the prow.",
+   "open": null,
+   "said": [
+    "place_note:xibcan/hooks"
    ]
   },
   {
