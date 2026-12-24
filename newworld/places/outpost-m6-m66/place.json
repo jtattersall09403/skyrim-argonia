@@ -149,7 +149,17 @@
     155.0
    ],
    "work_at": "beside Paa-shei's pot, where the wardens put a debtor to gutting gar and scraping hides for the rack"
-  }
+  },
+  "accepted_checks": [
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m6-m66.LOOK022PLACE",
+     "LAY0B408C1367PLACE"
+    ],
+    "why": "the spot where Heem-Jasa kneels lies on her own kneeling mat, as it is meant to"
+   }
+  ]
  },
  "factions": [
   {
@@ -191,12 +201,5 @@
  ],
  "ground": {
   "sha": "8f94e7ee5be11964cb7e5bf959900ab3b894a51697960082a89e6af66cc0d581"
- },
- "accepted_checks": [
-  {
-   "check": "overlap",
-   "finding": "outpost-m6-m66.LOOK022PLACE stands inside LAY0B408C1367PLACE",
-   "why": "the spot where Heem-Jasa kneels lies on her own kneeling mat, as it is meant to"
-  }
- ]
+ }
 }
