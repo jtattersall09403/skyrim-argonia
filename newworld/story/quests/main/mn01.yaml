@@ -456,8 +456,8 @@ stages:
       - objective
       - marker:npc.mn.okeeh
       - ask:topic.mn01-trade
-      - line:topic.mn01-consider-warrior
-      - line:topic.mn01-consider-own
+      - ask:topic.mn01-consider-warrior
+      - ask:topic.mn01-consider-own
     - know: a school of magic among my five also gives me its first spell
       by:
       - ask:topic.mn01-trade

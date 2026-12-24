@@ -453,6 +453,13 @@ def test_a_chest_placed_as_a_thing_is_opened_never_carried_off():
     assert r.kind("thing.a.chest") == "container" and r.kind("thing.a.stake") == "thing"
 
 
+def test_a_thing_that_holds_another_is_opened_and_never_carried():
+    r = R.Record({"id": "quest.example.bag", "stages": [], "things": [{"id": "thing.a.bag", "kind": "thing"}],
+                  "placements": [{"ref": "thing.a.bag", "kind": "thing", "name": "Bag"},
+                                 {"ref": "thing.a.moss", "kind": "thing", "name": "Moss", "container": "thing.a.bag"}]})
+    assert r.kind("thing.a.bag") == "container" and r.kind("thing.a.moss") == "thing"
+
+
 def test_a_line_gives_and_takes_what_its_grants_say():
     q = copy.deepcopy(rec())
     t = next(t for t in q["topics"] if t.get("kind") != "greeting")

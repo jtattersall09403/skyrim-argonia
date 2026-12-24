@@ -147,7 +147,8 @@ class Record:
     def kind(self, ref) -> str | None:
         if ref in self.rows:        # a chest is a chest, though its placement row can only say `thing`
             k = self.rows[ref].get("kind")
-            box = (self.things.get(ref) or {}).get("kind") == "container" or self.rows[ref].get("contents")
+            box = (self.things.get(ref) or {}).get("kind") == "container" or self.rows[ref].get("contents") \
+                or any(r.get("container") == ref for r in self.rows.values())      # what holds another row is opened
             return "container" if k == "thing" and box else k
         if ref in self.cast:
             return "person"

@@ -606,7 +606,7 @@ stages:
   place: outpost-m11-m63
   journal: text.journal.mn02.10
   sends: {"from": "outpost-m13-m65", "to": "outpost-m11-m63", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m13-m65:road", "sign:signs0001"]}]]}
-  journalText: "Vosh-Leera, the root-herald of Jal-Veesa, will have work for me when I bring her Sithis' beard. I take the road north-east out of the landing and go on past the first signpost. I should look for a pink flower over the trees, and then for a row of giant leaves standing in the air on their stalks. That is Highwater. Dralin Uveran says that the moss on the last leaf looked dead from the road, so I should ask the wardens, who live in the flower, where I can find some that is alive."
+  journalText: "Vosh-Leera, the root-herald of Jal-Veesa, will have work for me when I bring her Sithis' beard. The pool where the town's eggs lie is going cold, and the moss gives off heat. I take the road north-east out of the landing and go on past the first signpost. I should look for a pink flower over the trees, and then for a row of giant leaves standing in the air on their stalks. That is Highwater. Dralin Uveran says that the moss on the last leaf looked dead from the road, so I should ask the wardens, who live in the flower, where I can find some that is alive."
   objectives:
   - id: moss
     text: text.objective.mn02.moss
@@ -664,7 +664,6 @@ stages:
     - know: "find living moss at Highwater, and whom to ask"
       by:
       - journal
-      - line:mn01:topic.mn01-dralin-free
       - objective
       - marker:npc.mn02.zee-nassa
       - name:npc.mn02.zee-nassa
@@ -838,7 +837,7 @@ stages:
     - know: that he will not give it for nothing
       by:
       - journal
-      - line:topic.mn02-cutter-moss
+      - ask:topic.mn02-cutter-moss
   approaches:
   - id: talk
     actions:
@@ -1118,7 +1117,7 @@ stages:
     - know: who she answers to and what the order is
       by:
       - journal
-      - line:topic.mn02-vosh-work
+      - ask:topic.mn02-vosh-work
       - ask:topic.mn-toh-reel-ka
     - know: the offer stays open
       by:
@@ -1150,12 +1149,12 @@ stages:
     - know: who I work for and why I was chosen
       by:
       - journal
-      - line:topic.mn02-vosh-work
+      - ask:topic.mn02-vosh-work
       - line:topic.mn02-join
     - know: who rules and what Umbriel was
       by:
       - journal
-      - line:topic.mn02-vosh-work
+      - ask:topic.mn02-vosh-work
       - ask:topic.mn-umbriel
     - know: a second task waits with her
       by:
