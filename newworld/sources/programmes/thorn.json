@@ -1551,6 +1551,8 @@
   {
    "room": "Canal13_1",
    "use": "hideout",
+   "whose": "smugglers",
+   "side": "inner",
    "gives": [
     {
      "kind": "treasure",
@@ -1568,6 +1570,7 @@
   {
    "room": "Canal14",
    "use": "office",
+   "whose": "saltrice-gangs",
    "gives": [
     {
      "kind": "trader-innkeeper",
@@ -1873,6 +1876,7 @@
   {
    "room": "Canal25Return2",
    "use": "watch",
+   "whose": "vicecanons",
    "gives": [
     {
      "kind": "trainer",
@@ -1981,6 +1985,8 @@
   {
    "room": "Cardruhn",
    "use": "home",
+   "whose": "house-cardruhn",
+   "side": "front",
    "gives": [
     {
      "kind": "skill-book",
@@ -1998,6 +2004,8 @@
   {
    "room": "Cardruhn_1",
    "use": "shop",
+   "whose": "house-cardruhn",
+   "side": "front",
    "gives": [
     {
      "kind": "trader-general",
@@ -2011,6 +2019,7 @@
   {
    "room": "ConclaveOne",
    "use": "shop",
+   "whose": "conclave-of-the-one",
    "gives": [
     {
      "kind": "trader-spells",
@@ -2071,6 +2080,8 @@
   {
    "room": "HideStore",
    "use": "shop",
+   "whose": "smugglers",
+   "side": "front",
    "gives": [
     {
      "kind": "fence",
@@ -2105,6 +2116,7 @@
    "room": "MothArms",
    "site": "fort-thornmoth",
    "use": "shop",
+   "whose": "archwardens",
    "gives": [
     {
      "kind": "trader-blacksmith",
@@ -2123,6 +2135,7 @@
    "room": "MothBarracks",
    "site": "fort-thornmoth",
    "use": "watch",
+   "whose": "archwardens",
    "gives": [
     {
      "kind": "free-bed",
@@ -2136,6 +2149,7 @@
    "room": "MothBond",
    "site": "fort-thornmoth",
    "use": "watch",
+   "whose": "archwardens",
    "gives": [
     {
      "kind": "treasure",
@@ -2154,6 +2168,7 @@
    "room": "MothCaptain",
    "site": "fort-thornmoth",
    "use": "watch",
+   "whose": "archwardens",
    "gives": [
     {
      "kind": "gold-hoard",
@@ -2171,6 +2186,7 @@
   {
    "room": "Nine",
    "use": "temple",
+   "whose": "nine-divines",
    "gives": [
     {
      "kind": "shrine-blessing",
@@ -2182,6 +2198,7 @@
   {
    "room": "Nine_1",
    "use": "temple",
+   "whose": "nine-divines",
    "gives": [
     {
      "kind": "treasure",
@@ -2225,6 +2242,7 @@
   {
    "room": "OldKeep",
    "use": "watch",
+   "whose": "vicecanons",
    "gives": [
     {
      "kind": "trainer",
@@ -2242,6 +2260,7 @@
   {
    "room": "OldKeepReturn1",
    "use": "watch",
+   "whose": "vicecanons",
    "gives": [
     {
      "kind": "grindstone",
@@ -2257,6 +2276,7 @@
   {
    "room": "OldKeepReturn1_1",
    "use": "watch",
+   "whose": "vicecanons",
    "gives": [
     {
      "kind": "skill-book",
@@ -2330,6 +2350,7 @@
   {
    "room": "SaintRoris",
    "use": "temple",
+   "whose": "saint-roris",
    "gives": [
     {
      "kind": "shrine-blessing",
@@ -2342,6 +2363,7 @@
   {
    "room": "SaintRorisReturn1",
    "use": "temple",
+   "whose": "saint-roris",
    "gives": [
     {
      "kind": "free-bed",
@@ -2358,6 +2380,7 @@
   {
    "room": "SaltriceQueen",
    "use": "ship",
+   "whose": "house-cardruhn",
    "gives": [
     {
      "kind": "treasure",
@@ -2415,6 +2438,7 @@
   {
    "room": "ThornPalace",
    "use": "hall",
+   "whose": "vicecanons",
    "gives": [
     {
      "kind": "way-on",
@@ -2459,6 +2483,8 @@
   {
    "room": "TwoLanterns",
    "use": "hideout",
+   "whose": "chainbreakers",
+   "side": "front",
    "gives": [
     {
      "kind": "free-bed",
@@ -2476,6 +2502,8 @@
   {
    "room": "TwoLanternsReturn1",
    "use": "home",
+   "whose": "chainbreakers",
+   "side": "inner",
    "gives": [
     {
      "kind": "free-bed",
@@ -2492,6 +2520,7 @@
   {
    "room": "Ulvarys",
    "use": "store",
+   "whose": "house-ulvarys",
    "gives": [
     {
      "kind": "gold-hoard",
@@ -2504,6 +2533,7 @@
   {
    "room": "Vicecanons",
    "use": "hall",
+   "whose": "vicecanons",
    "gives": [
     {
      "kind": "treasure",
@@ -2516,6 +2546,7 @@
   {
    "room": "Vicecanons_1",
    "use": "hall",
+   "whose": "vicecanons",
    "gives": [
     {
      "kind": "skill-book",

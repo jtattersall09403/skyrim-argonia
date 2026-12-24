@@ -112,5 +112,7 @@ def test_a_fort_reads_its_rows_from_the_city_it_was_built_with(tmp_path):
 
 def test_the_builders_page_says_what_each_room_gives():
     doc = {"title": "T", "read_at": {}, "needs": [], "people": [], "who": [], "rule": [], "day": [], "forbidden": [], "soft": [],
-           "rooms": [home("H", give("treasure", what="a locked chest"))]}
-    assert "| `H` | home | a locked chest |" in programme.page(doc)
+           "rooms": [home("H", give("treasure", what="a locked chest")), {**home("C"), "whose": "house-cardruhn", "side": "front"}]}
+    page = programme.page(doc)
+    assert "| `H` | home |  | a locked chest |" in page
+    assert "| `C` | home | House Cardruhn (front) | nothing |" in page and "### House Cardruhn" in page

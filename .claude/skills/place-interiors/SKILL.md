@@ -67,7 +67,8 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
 
 1. **The whole place.** `python -m tools.places programme room <place> <room>` prints everything the records say of a
    room: who lives, works and visits there and when, its services and stock, its quest spots, law and promises, and
-   what it gives the player (`for_the_player`, `place-design`'s row for it). What it gives is planned first, where a
+   what it gives the player (`for_the_player`, `place-design`'s row for it), and the look of the people or faction it
+   belongs to (`whose`). What it gives is planned first, where a
    player who walks in finds it: the counter with room in front of it, the teacher's floor, the bed apart from the
    keeper's, the locked chest in its corner, the book on its shelf. A room with no row is not furnished: it goes back
    to `place-design`
@@ -89,8 +90,12 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    dead or the last users left; a space nobody tends gets decay, growth and wreckage, never fresh things.
 3. **The held pieces for the room**, read from the catalogue by `tally` children as
    [what goes in a room](../../../docs/design/room-programme.md), The plan, says; the list is saved as `held.md`.
-   Each room or outdoor space is read from its own profile (its kind, its users' culture, their wealth), never a
-   neighbour's: a castle stair is not dressed from the hamlet's list.
+   Each room or outdoor space is read from its own profile, never a neighbour's: its kind, whose it is, its users'
+   culture, their wealth. "Whose" is the owner in the room's row (`whose`), and
+   [its look](../../../docs/design/whose-room-it-is.md) gives the profile its first pieces: two or three signature
+   things this room's use calls for, set where the eye goes first, then the ware of the owner's culture. In a `front`
+   room only the look's front things appear; in an `inner` room the owner's work is in plain sight. A room with no
+   `whose` is its household's and takes the look of its people.
    Held or made is settled piece by piece by [when a piece is worth making](../../../docs/design/skyrim-asset-methods.md):
    loose things are always held ones, the mods' Argonian pieces come first for Argonian people, and a held piece that
    looks right in the room is used. A piece to be made is written in the plan with the held pieces tried and what the

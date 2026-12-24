@@ -1,0 +1,2888 @@
+{
+ "_about": "Whose room it is: what the rooms of each faction and people look like (docs/design/whose-room-it-is.md is written from this by `python -m tools.places.whose --write`). A thing's `side` is `front` where it is one of the small signs of a respectable front, `inner` where it is only ever seen in the hidden rooms; without one it is seen in both. `pieces` are held bases, editor id to form key; a room shows its owner when one of them stands in it.",
+ "owners": [
+  {
+   "id": "house-cardruhn",
+   "kind": "faction",
+   "name": "House Cardruhn",
+   "names": [
+    "House Cardruhn"
+   ],
+   "shows": "In Thorn, a respectable Dunmer trading family: good chests, plain food, an ancestor shelf, bills of lading squared on a desk. At Ovezza and Kaochalit nothing is pretended: this is where the dead are brought in, raised, bound, counted and sold.",
+   "hides": "That its goods are corpses. The front shows two or three small wrong things and never a bone, a body, a black gem in plain sight or a stake.",
+   "colours": "Front: lime plaster, dark timber, muted purple and ash-white cloth. Halls: black Velothi stone, ash-grey, bone, tarnished silver, the purple banner and the violet of soul gems. No red gore: bodies are stock here, handled cleanly.",
+   "light": "Front: daylight, one lantern at the desk, one candle always lit at the ancestor shelf. Halls: Dunmer lanterns only where somebody works, ash pits glowing low, candles at the binding table and the shrine, soul gems giving their own faint light, the rows of the dead left at the edge of the dark.",
+   "sound": "Front: the canal and the street. Halls: dripping water, a low hum by the gems, the small shifting sounds of the bound dead, and no talk.",
+   "mark": "The banner (a hand with a ring in a spiked shield, ash-white on purple) hangs on the market stall and, once, at the head of each hall. The spider in a circle is the inner mark: on Ovezza's cellar door, the key's bow and the silver token. It is never shown in Thorn.",
+   "secret": "The front could be any careful merchant's house until a player reads the bills, the bookshelf and the shrine together. Behind the spider door every thing in the room has to do with the dead.",
+   "player": "Thorn: Morrowind goods at the desk, a Conjuration book, the family chest. Ovezza: spells and soul gems from Dalvela, an arcane enchanter, robes, a bed for a member, tomes on the shelf and urns to rob. Kaochalit: Morvayn's table and papers, the enchanter, his chest, and at the end the hall itself as a home.",
+   "sources": [
+    "story/design/quests/lines/house-cardruhn.md sections 1, 2, 5 (quests 8 and 13), 8",
+    "newworld/story/data/db/place_note.jsonl (ovezza, kaochalit)",
+    "story/lore/topics/sithis-nisswo-shadowscales.md, Other Argonian religion",
+    "docs/decisions/0006 point 7 and docs/design/ecology.md, The walking dead"
+   ],
+   "signature": [
+    {
+     "what": "a Conjuration book lying where a prayer book should",
+     "pieces": {
+      "SkillConjuration1": "Skyrim.esm:01AFE7",
+      "SkillConjuration2": "Skyrim.esm:01AFE8",
+      "SkillConjuration3": "Skyrim.esm:01AFE9",
+      "SkillConjuration4": "Skyrim.esm:01AFEA",
+      "SkillConjuration5": "Skyrim.esm:01AFEB",
+      "Book2ReligiousAncestorsandtheDunmer": "Skyrim.esm:01B22D"
+     },
+     "side": "front"
+    },
+    {
+     "what": "a small shrine of Mephala set among the ancestors' things",
+     "pieces": {
+      "MephalaShrineSmall": "Journey to Baan Malur.esp:0668DF",
+      "DLC2ShrineMephala02": "Journey to Baan Malur.esp:291AA2"
+     },
+     "side": "front"
+    },
+    {
+     "what": "soul gems offered as Morrowind curios, in a bowl by the ledger",
+     "pieces": {
+      "MorrClutterSoulgemBowl": "Journey to Baan Malur.esp:2E4CE3",
+      "MorrClutterSoulgemBasket01": "Journey to Baan Malur.esp:2E4CE2",
+      "MorrClutterSoulgemPile01": "Journey to Baan Malur.esp:2E4CE5"
+     },
+     "side": "front"
+    },
+    {
+     "what": "Dunmer ash urns: one too many at home, whole ranks of them in the halls, some lidless and empty",
+     "pieces": {
+      "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
+      "DLC2DarkElfUrnLidless": "Journey to Baan Malur.esp:217111",
+      "DLC2DarkElfUrn01AshSalts": "Journey to Baan Malur.esp:0B8633",
+      "DLC2DarkElfUrn01Loot": "Journey to Baan Malur.esp:094B3E",
+      "AshlanderUrn01": "CampNewZainab.esp:000086",
+      "AshlanderUrn02": "CampNewZainab.esp:000087"
+     }
+    },
+    {
+     "what": "black soul gems, empty and filled, on stands at the binding table",
+     "pieces": {
+      "SoulGemBlack": "Skyrim.esm:02E500",
+      "SoulGemBlackFilled": "Skyrim.esm:02E504",
+      "SoulGemHolder": "Skyrim.esm:0481AD",
+      "SoulGemHolderWithStand": "Skyrim.esm:0481B0",
+      "MorrClutterSoulgemPile02": "Journey to Baan Malur.esp:2E4CE6",
+      "MorrClutterSoulgemPile03": "Journey to Baan Malur.esp:2E4CE7",
+      "MorrClutterSoulgemChest": "Journey to Baan Malur.esp:2E4CE4"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "pulled grave-stakes, stacked like timber and tagged, one lying by each body",
+     "pieces": {
+      "CIPHTBMRuinsXanGraveStake1": "Here There Be Monsters - Curse of Cipactli.esp:2EF781",
+      "CIPHTBMRuinsXanGraveStake2": "Here There Be Monsters - Curse of Cipactli.esp:2EF782",
+      "CIPHTBMRuinsXanGraveStake3": "Here There Be Monsters - Curse of Cipactli.esp:2EF783",
+      "CIPHTBMRuinsXanGraveStake4": "Here There Be Monsters - Curse of Cipactli.esp:2EF784",
+      "CIPHTBMRuinsXanGraveStake5": "Here There Be Monsters - Curse of Cipactli.esp:2EF785"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "coffins used as shipping crates, open and waiting",
+     "pieces": {
+      "CommonCoffin01": "Skyrim.esm:0EB093",
+      "CommonCoffinOpen01": "Skyrim.esm:0EB094",
+      "CommonCoffinOpen02": "Skyrim.esm:0EB09A",
+      "SOMRCoffin01": "Journey to Baan Malur.esp:0D0B3A",
+      "SOMRCoffin02": "Journey to Baan Malur.esp:0D0B3B",
+      "SOMRCoffin03": "Journey to Baan Malur.esp:0D0B3C"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "a working table of blades, picks and linen for making a body fit to stand",
+     "pieces": {
+      "RuinsScalpel": "Skyrim.esm:034CCE",
+      "RuinsScrewTool": "Skyrim.esm:034CD0",
+      "RuinsEmbalmingPick": "Skyrim.esm:034CD2",
+      "RuinsScissor": "Skyrim.esm:034CD4",
+      "RuinsLinenPile01": "Skyrim.esm:034CD6"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "Argonian skulls and bones, sorted, never scattered",
+     "pieces": {
+      "BoneArgSkull": "King of the Murkmire.esp:0611C8",
+      "BoneArgSkullFull": "King of the Murkmire.esp:0611C9",
+      "BoneArgSkullFullStatic": "King of the Murkmire.esp:0611C6",
+      "BoneArgSkullStatic": "King of the Murkmire.esp:0611C5",
+      "BoneArgTail": "King of the Murkmire.esp:0611C7",
+      "BoneArgTailStatic": "King of the Murkmire.esp:0611C4",
+      "CIPHTBMRuinsXanBonePile1": "Here There Be Monsters - Curse of Cipactli.esp:3410F7",
+      "CIPHTBMRuinsXanBonePile2": "Here There Be Monsters - Curse of Cipactli.esp:3410F8",
+      "CIPHTBMRuinsXanBonePile3": "Here There Be Monsters - Curse of Cipactli.esp:3410F9"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "ash pits with the old dead of the house in them",
+     "pieces": {
+      "RedoranAshPit01": "Dragonborn.esm:035150",
+      "RedoranAshPit02": "Dragonborn.esm:035D52",
+      "RedoranAshPit03": "Journey to Baan Malur.esp:3B6C6A",
+      "RedoranAshPit01Light": "Journey to Baan Malur.esp:28383A",
+      "RedoranAshPit02Light": "Journey to Baan Malur.esp:28383C"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "Mephala's altar, webs left on it on purpose",
+     "pieces": {
+      "DLC2ShrineMephala": "Dragonborn.esm:03A481"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "the purple banner",
+     "pieces": {
+      "ArgoniaBannerHouseCardruhn": "ArgoniaOwn.esp:00D016"
+     }
+    },
+    {
+     "what": "an arcane enchanter that is used every night",
+     "pieces": {
+      "CraftingEnchantingWorkbench": "Skyrim.esm:0BAD0D"
+     },
+     "side": "inner"
+    }
+   ]
+  },
+  {
+   "id": "house-ulvarys",
+   "kind": "faction",
+   "name": "House Ulvarys",
+   "names": [
+    "House Ulvarys"
+   ],
+   "shows": "A Dunmer counting-house that is proud of being lawful: rolls in racks, a clerk's desk, silver on the scales, a strongbox nobody tries to hide.",
+   "hides": "What the rolls are. Each is a person, with days added in a second ink.",
+   "colours": "Lime plaster, dark polished timber, saltrice gold, brown ledger leather, a little silver.",
+   "light": "A good lantern over the desk, the rest of the room in shade; two watchmen's lights by night.",
+   "sound": "A pen, a lock, someone waiting outside.",
+   "mark": "No banner is made for it (it cannot be joined). Its mark is its own paper.",
+   "secret": "No secret room: what is wrong is on the open shelf for anyone who reads it. The strongroom behind is iron, with shackles on a nail that nobody has a use for any longer.",
+   "player": "The strongbox, the great roll to steal, a debt to read about and act on.",
+   "sources": [
+    "story/design/quests/lines/owing-house.md",
+    "story/lore/topics/labour-and-bondage.md",
+    "newworld/sources/programmes/thorn.json (Ulvarys)"
+   ],
+   "signature": [
+    {
+     "what": "racks and piles of work rolls",
+     "pieces": {
+      "ALPAClutterScrolls01": "King of the Murkmire.esp:0F26BF",
+      "ALPAClutterScrolls02": "King of the Murkmire.esp:0F26C0",
+      "ALPAClutterScrolls03": "King of the Murkmire.esp:0F26C1",
+      "ALPAClutterScrolls04": "King of the Murkmire.esp:0F26C2",
+      "ALPAClutterScrolls05": "King of the Murkmire.esp:0F26C3",
+      "ALPAClutterScrolls06": "King of the Murkmire.esp:0F26C4",
+      "ALPAClutterScrolls07": "King of the Murkmire.esp:0F26C5",
+      "ALPAClutterScrolls08": "King of the Murkmire.esp:0F26C6",
+      "ALPAClutterPapers01": "King of the Murkmire.esp:03611A",
+      "ALPAClutterPapers02": "King of the Murkmire.esp:03611B",
+      "ALPAClutterPapers03": "King of the Murkmire.esp:03611C",
+      "01scrolls": "Black Marsh.esm:2076F6",
+      "PIANOScrollPile": "Dawn of Skyrim.esp:0F1FC0"
+     }
+    },
+    {
+     "what": "the business ledger, open",
+     "pieces": {
+      "TGDummyLedger": "Skyrim.esm:106A68",
+      "TGRFOBusinessLedger": "Skyrim.esm:05BDB2"
+     }
+    },
+    {
+     "what": "the strongbox",
+     "pieces": {
+      "DLC2TreasStrongBox": "Dragonborn.esm:02C464",
+      "DLC2RRF05Strongbox": "Dragonborn.esm:024FA5",
+      "SafewithLock": "Skyrim.esm:0800E0"
+     }
+    },
+    {
+     "what": "Dunmer hangings and rugs of the good kind",
+     "pieces": {
+      "Tapestry01": "Journey to Baan Malur.esp:230F23",
+      "Tapestry02": "Journey to Baan Malur.esp:230F31",
+      "Tapestry03": "Journey to Baan Malur.esp:230F32",
+      "TapestryRug01": "Journey to Baan Malur.esp:230F44",
+      "TapestryRug02": "Journey to Baan Malur.esp:230F46"
+     }
+    },
+    {
+     "what": "Dunmer urns and a family shrine, dusted",
+     "pieces": {
+      "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
+      "DunmerShrineVeloth": "Journey to Baan Malur.esp:2F2568",
+      "DLC2ShrineBoethiah02": "Journey to Baan Malur.esp:291AA1"
+     }
+    },
+    {
+     "what": "old shackles",
+     "pieces": {
+      "ImperialWallShackle01": "Skyrim.esm:06F791"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chainbreakers",
+   "kind": "faction",
+   "name": "The Chainbreakers",
+   "names": [
+    "The Chainbreakers",
+    "Chainbreakers"
+   ],
+   "shows": "A plain house with two lanterns by the door, more beds than family and a pot that is always too big. The Well-Room shows its work openly.",
+   "hides": "The people sleeping behind the wall, the rolls taken, the boats.",
+   "colours": "Undyed ochre and brown cloth, rope, old Ayleid white stone in the Well-Room.",
+   "light": "Two lanterns side by side wherever they live, Skyrim's iron lantern. The room behind the wall has one shaded candle.",
+   "sound": "Low voices, a kettle, someone listening at the door.",
+   "mark": "Two lanterns outside. The banner (a broken chain scratched into ochre cloth) hangs only inside a hidden room.",
+   "secret": "The front is a lampwick maker's, a chandler's, a farm. The hidden room is mats edge to edge, packed bundles, cut shackles and a way out.",
+   "player": "A bed for a friend, a chest that fills as rank rises, rope, lockpicks, a password that works in the next town.",
+   "sources": [
+    "story/design/quests/lines/chainbreakers-newworld.md sections 1, 2 and 7",
+    "story/lore/topics/loading-facts.md:724"
+   ],
+   "signature": [
+    {
+     "what": "the two lanterns, always a pair",
+     "pieces": {
+      "CandleLanternwithCandle01": "Skyrim.esm:02D847"
+     }
+    },
+    {
+     "what": "cut shackles, saved",
+     "pieces": {
+      "ImperialWallShackle01": "Skyrim.esm:06F791",
+      "dunRiftenJailLooseBrickActivator": "Skyrim.esm:0A8F3E"
+     }
+    },
+    {
+     "what": "stolen work rolls, some half burnt",
+     "pieces": {
+      "ALPAClutterPapers01": "King of the Murkmire.esp:03611A",
+      "ALPAClutterPapers02": "King of the Murkmire.esp:03611B",
+      "ALPAClutterPapers03": "King of the Murkmire.esp:03611C",
+      "RuinedBook": "Skyrim.esm:0CE70B",
+      "RuinedBook02": "Skyrim.esm:0E4897",
+      "PaperRoll": "Skyrim.esm:033761"
+     }
+    },
+    {
+     "what": "spare beds and bundles",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "SOMRHammock": "Journey to Baan Malur.esp:0FA921",
+      "SOMRHammockLeft": "Journey to Baan Malur.esp:0FFA2B",
+      "SOMRHammockLegs": "Journey to Baan Malur.esp:29BD45",
+      "SOMRHammockRight": "Journey to Baan Malur.esp:0FFA2C"
+     }
+    },
+    {
+     "what": "lockpicks and a practice lock",
+     "pieces": {
+      "Lockpick": "Skyrim.esm:00000A",
+      "SkillLockpicking3": "Skyrim.esm:01B01B"
+     }
+    },
+    {
+     "what": "their banner",
+     "pieces": {
+      "ArgoniaBannerChainbreakers": "ArgoniaOwn.esp:00D018"
+     },
+     "side": "inner"
+    }
+   ]
+  },
+  {
+   "id": "eelskins",
+   "kind": "faction",
+   "name": "The Eelskins",
+   "names": [
+    "The Eelskins",
+    "Eelskins"
+   ],
+   "shows": "Nothing: a hulk that looks abandoned, a door in a drowned cellar.",
+   "hides": "Everything. Their hall is under Pusbottom and no outsider knows of it.",
+   "colours": "Dark blue, black wet stone, green water-light, stolen gilt that matches nothing.",
+   "light": "Lamps low on the water; light moving on the ceiling; a bright table where goods are counted.",
+   "sound": "Water under the boards, eels turning, dice.",
+   "mark": "An eel biting its tail, scratched small at a cache and hung as cloth only in the hall.",
+   "secret": "The hall is half flooded and rich: other people's treasures stand where ordinary people would put a stool.",
+   "player": "A fence, trainers in theft, a practice chest, lockpicks, a share chest, a bed in the hulk.",
+   "sources": [
+    "story/design/quests/lines/thieves.md section 1",
+    "story/lore/lilmoth.md:46-47",
+    "story/lore/topics/guilds-and-orders.md section 3"
+   ],
+   "signature": [
+    {
+     "what": "stolen fine things that do not belong together",
+     "pieces": {
+      "SilverCandleStick01": "Skyrim.esm:086017",
+      "SilverCandleStick02": "Skyrim.esm:086016",
+      "TGRCandlestick": "Skyrim.esm:044E6A",
+      "TGTQ01Candlestick": "Skyrim.esm:0AA03E"
+     }
+    },
+    {
+     "what": "coin purses, cut",
+     "pieces": {
+      "CoinPurseSmall": "Skyrim.esm:0D790C",
+      "CoinPurseMedium": "Skyrim.esm:0D8E7F",
+      "CoinPurseLarge": "Skyrim.esm:0D8E80",
+      "TGCoinPurseLargeNEW": "Skyrim.esm:0D8E8A",
+      "TGCoinPurseMediumNEW": "Skyrim.esm:0D8E8B",
+      "TGCoinPurseSmallNEW": "Skyrim.esm:0D8E8C"
+     }
+    },
+    {
+     "what": "lockpicks and books on locks",
+     "pieces": {
+      "Lockpick": "Skyrim.esm:00000A",
+      "SkillLockpicking1": "Skyrim.esm:01B019",
+      "SkillLockpicking2": "Skyrim.esm:01B01A",
+      "SkillLockpicking3": "Skyrim.esm:01B01B",
+      "SkillLockpicking4": "Skyrim.esm:01B01C",
+      "SkillLockpicking5": "Skyrim.esm:01B01D"
+     }
+    },
+    {
+     "what": "eels: skins, scales and jars of slime",
+     "pieces": {
+      "CIPHTBMRipperEelScales": "Here There Be Monsters - Curse of Cipactli.esp:440027",
+      "ALPAClutterPottery01": "King of the Murkmire.esp:0A3261",
+      "ALPAClutterPottery02": "King of the Murkmire.esp:0A3262",
+      "ALPAClutterPottery03": "King of the Murkmire.esp:0A3263",
+      "ALPAClutterPottery04": "King of the Murkmire.esp:0A3264",
+      "ALPAClutterPottery05": "King of the Murkmire.esp:0A3265",
+      "ALPAClutterPottery06": "King of the Murkmire.esp:0A3266"
+     }
+    },
+    {
+     "what": "the counted ledger",
+     "pieces": {
+      "TGDummyLedger": "Skyrim.esm:106A68",
+      "TGRFOBusinessLedger": "Skyrim.esm:05BDB2"
+     }
+    },
+    {
+     "what": "hooks and rope for wet entries",
+     "pieces": {
+      "SOMRHangingRope1": "Journey to Baan Malur.esp:02430A",
+      "SOMRHangingRope2": "Journey to Baan Malur.esp:02430B",
+      "CTQGrapplingHook": "Cathnoquey.esm:85FF3B"
+     }
+    },
+    {
+     "what": "their banner",
+     "pieces": {
+      "ArgoniaBannerEelskins": "ArgoniaOwn.esp:00D017"
+     },
+     "side": "inner"
+    }
+   ]
+  },
+  {
+   "id": "shadowscales",
+   "kind": "faction",
+   "name": "The Shadowscales",
+   "names": [
+    "The Shadowscales",
+    "Shadowscales"
+   ],
+   "shows": "An old judge's tidy house in Archon and a brew-house in Lilmoth.",
+   "hides": "That the order lives. Nothing written, no mark on any wall, one brass medallion where a guest would not look.",
+   "colours": "Black, reed-brown, old brass.",
+   "light": "One small flame. The trial rooms at Ra'tal Den are lit only where a novice must not step.",
+   "sound": "Silence kept on purpose; water.",
+   "mark": "It has no banner. A brass medallion with the face of Sithis is worn, never hung.",
+   "secret": "The house has a shrine of Sithis behind a hanging. Ra'tal Den is a school: archery targets, bedrolls in a rank, poisons labelled in Jel.",
+   "player": "Contracts, an Archery trainer, poisons at Black-Tongue Brews, an alchemy table, a bed.",
+   "sources": [
+    "story/design/quests/lines/shadowscales.md section 1",
+    "story/lore/topics/sithis-nisswo-shadowscales.md, The Shadowscales"
+   ],
+   "signature": [
+    {
+     "what": "a shrine of Sithis",
+     "pieces": {
+      "00GV_SithisShrine": "ArgonianLakeHouse.esl:000037"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "archery targets",
+     "pieces": {
+      "ArcheryTarget": "Skyrim.esm:066AF6",
+      "ArcheryTargetTripod": "Skyrim.esm:066AF4"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "an alchemy table and jars of poison",
+     "pieces": {
+      "CraftingAlchemyWorkbench": "Skyrim.esm:0BAD0C",
+      "CraftingAlchemyWorkbenchTabletop": "Skyrim.esm:0D54FF",
+      "DOWJarDeathbells": "Dawn of Skyrim.esp:0F1D21",
+      "PIANOJarDeathBell": "Dawn of Skyrim.esp:0F1FC2"
+     }
+    },
+    {
+     "what": "Argonian lanterns, one lit",
+     "pieces": {
+      "00GV_ArgonianLantern01": "ArgonianLakeHouse.esl:00003B",
+      "00GV_ArgonianLantern02": "ArgonianLakeHouse.esl:00000F",
+      "00GV_ArgonianLantern03": "ArgonianLakeHouse.esl:00000D"
+     }
+    },
+    {
+     "what": "bone chimes hung to betray a clumsy foot",
+     "pieces": {
+      "00GV_ArgonianBoneChimes01": "ArgonianLakeHouse.esl:00002D",
+      "00GV_ArgonianBoneChimes02": "ArgonianLakeHouse.esl:00003C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lampbearers",
+   "kind": "faction",
+   "name": "The Lampbearers",
+   "names": [
+    "The Lampbearers",
+    "Lampbearers"
+   ],
+   "shows": "A shabby Imperial government office at work: evidence laid out on a long table, papers pinned up, a hearing room with three seats.",
+   "hides": "Who pays them, and what their arbiter once was.",
+   "colours": "Pale linen, sooty stone, brown ink, lamp gold.",
+   "light": "The best lit rooms in Soulrest, a lamp to every desk.",
+   "sound": "Pens, questions, rain in a bucket.",
+   "mark": "The lantern banner over the hall and the hearing room, open to all.",
+   "secret": "The evidence store is locked, with the reason written on each shelf.",
+   "player": "Cases for pay, a bed, Illusion teaching, a locked store of evidence worth stealing.",
+   "sources": [
+    "story/design/quests/lines/lamps.md section 1",
+    "story/lore/soulrest.md:41-50"
+   ],
+   "signature": [
+    {
+     "what": "lamps, one to a desk",
+     "pieces": {
+      "CandleLanternwithCandle01": "Skyrim.esm:02D847",
+      "CandleHornTable01": "Skyrim.esm:01F24A"
+     }
+    },
+    {
+     "what": "evidence laid out on a table",
+     "pieces": {
+      "BoneHumanSkullFull": "Skyrim.esm:0AF5FD",
+      "MugsumpNecromancerMask01": "King of the Murkmire.esp:27505B",
+      "Lockpick": "Skyrim.esm:00000A"
+     }
+    },
+    {
+     "what": "papers and case rolls",
+     "pieces": {
+      "ALPAClutterPapers01": "King of the Murkmire.esp:03611A",
+      "ALPAClutterPapers02": "King of the Murkmire.esp:03611B",
+      "ALPAClutterPapers03": "King of the Murkmire.esp:03611C",
+      "PaperRoll": "Skyrim.esm:033761",
+      "PIANOScrollPile": "Dawn of Skyrim.esp:0F1FC0"
+     }
+    },
+    {
+     "what": "old Imperial office desks",
+     "pieces": {
+      "NobleDesk01": "Skyrim.esm:0D70EC",
+      "NobleDesk02": "Skyrim.esm:0D70ED",
+      "DLC2CommonDesk01": "Dragonborn.esm:031F91"
+     }
+    },
+    {
+     "what": "the arbiter's lectern",
+     "pieces": {
+      "NobleLectern01": "Skyrim.esm:0F4B4B"
+     }
+    },
+    {
+     "what": "their banner",
+     "pieces": {
+      "ArgoniaBannerLampbearers": "ArgoniaOwn.esp:00D012"
+     }
+    }
+   ]
+  },
+  {
+   "id": "topal-bay-company",
+   "kind": "faction",
+   "name": "The Topal Bay Company",
+   "names": [
+    "The Topal Bay Company",
+    "Topal Bay Company"
+   ],
+   "shows": "A rich Cyrodilic merchant house that wants to be taken for older than it is: a sign-on hall, polished desks, a sea chart on the wall, samples of cargo.",
+   "hides": "The letter that proves its founder sold the Brethren to the Archwardens.",
+   "colours": "Blue-grey, pale oak, brass, good silver.",
+   "light": "Daylight from the harbour, candelabra at dusk.",
+   "sound": "Gulls, a clerk calling weights.",
+   "mark": "The cog on three waves at its own house, ships and warehouses; never in a town it does not own.",
+   "secret": "The strongroom is the private side: the gold, the letters, the founder's things.",
+   "player": "Joining and pay, a mage's counter, the Company's recipes at its forge, the strongroom for a thief.",
+   "sources": [
+    "story/design/quests/lines/merchants.md sections 1 and 2",
+    "newworld/sources/programmes/gideon.json (HomeCompany)"
+   ],
+   "signature": [
+    {
+     "what": "shipping charts",
+     "pieces": {
+      "TGLT04EastEmpireShippingRoutes": "Skyrim.esm:060CC2",
+      "MapofCyrodiil": "Journey to Baan Malur.esp:06BB9A",
+      "MapofTamriel": "Journey to Baan Malur.esp:06BBA2"
+     }
+    },
+    {
+     "what": "Imperial desks and chairs of the good kind",
+     "pieces": {
+      "NobleDesk01": "Skyrim.esm:0D70EC",
+      "NobleDesk02": "Skyrim.esm:0D70ED",
+      "NobleChair01": "Skyrim.esm:06B691",
+      "NobleChair02Front": "Skyrim.esm:0C2A01",
+      "NobleChair02L": "Skyrim.esm:0C674D"
+     }
+    },
+    {
+     "what": "the strongbox and safe",
+     "pieces": {
+      "SafewithLock": "Skyrim.esm:0800E0",
+      "DLC2RRF05Strongbox": "Dragonborn.esm:024FA5",
+      "DLC2TreasStrongBox": "Dragonborn.esm:02C464"
+     }
+    },
+    {
+     "what": "candelabra and silver",
+     "pieces": {
+      "ImpCandelabraCandle01": "Skyrim.esm:05F222",
+      "ImpCandelabraCandle02": "Skyrim.esm:0CE026",
+      "SilverCandleStick01": "Skyrim.esm:086017"
+     }
+    },
+    {
+     "what": "the cargo ledger",
+     "pieces": {
+      "TGDummyLedger": "Skyrim.esm:106A68",
+      "TGRFOBusinessLedger": "Skyrim.esm:05BDB2"
+     }
+    },
+    {
+     "what": "banner",
+     "pieces": {
+      "ArgoniaBannerTopalBayCompany": "ArgoniaOwn.esp:00D011"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brammans-brethren",
+   "kind": "faction",
+   "name": "Bramman's Brethren",
+   "names": [
+    "Bramman's Brethren",
+    "The Brethren"
+   ],
+   "shows": "A crew ashore: hammocks slung where a customs clerk once sat, prizes stacked still in their crates, a chart with knives in it.",
+   "hides": "Which harbour master is paid.",
+   "colours": "Dark brown, bone-white, tar, faded sail.",
+   "light": "Ship's lanterns, a big fire, open shutters toward the sea.",
+   "sound": "Drink, dice, rope on timber.",
+   "mark": "The long-snouted skull over boathook and cutlass, flown openly on their own ground.",
+   "secret": "The captain's corner has the letter of marque and the Stormwidow's things, locked.",
+   "player": "Scrolls, a share chest, a forge and bed at each fort taken, a fence at Soulrest.",
+   "sources": [
+    "story/design/quests/lines/pirates.md sections 1 and 2",
+    "story/lore/archon.md:43-47"
+   ],
+   "signature": [
+    {
+     "what": "hammocks",
+     "pieces": {
+      "SOMRHammockLeft": "Journey to Baan Malur.esp:0FFA2B",
+      "SOMRHammockRight": "Journey to Baan Malur.esp:0FFA2C",
+      "SOMRHammock": "Journey to Baan Malur.esp:0FA921",
+      "ArgoniaHammockBed": "ArgoniaOwn.esp:000A10"
+     }
+    },
+    {
+     "what": "harpoons, oars and boathooks",
+     "pieces": {
+      "HTBMWeaponsHarpoonIrnLg": "Here There Be Monsters.esp:05352A",
+      "HTBMWeaponsHarpoonIrnSm": "Here There Be Monsters.esp:05351A",
+      "ShipOar01": "Skyrim.esm:050E77",
+      "ShipOar01Murkmire": "King of the Murkmire.esp:26FDEC"
+     }
+    },
+    {
+     "what": "a ship's wheel or anchor wheel taken as a trophy",
+     "pieces": {
+      "SOMRShipWheel": "Journey to Baan Malur.esp:14D2D6",
+      "ShipWheelHangingStatic": "King of the Murkmire.esp:0F2695",
+      "MurkmireAnchorWheel01": "King of the Murkmire.esp:0E80E1"
+     }
+    },
+    {
+     "what": "sea charts",
+     "pieces": {
+      "TGLT04EastEmpireShippingRoutes": "Skyrim.esm:060CC2",
+      "DLC2MapSolstheim01": "Dragonborn.esm:02AAB7"
+     }
+    },
+    {
+     "what": "rope",
+     "pieces": {
+      "SOMRHangingRope1": "Journey to Baan Malur.esp:02430A",
+      "SOMRHangingRope2": "Journey to Baan Malur.esp:02430B",
+      "CTQGrapplingHook": "Cathnoquey.esm:85FF3B"
+     }
+    },
+    {
+     "what": "their banner",
+     "pieces": {
+      "ArgoniaBannerBrammansBrethren": "ArgoniaOwn.esp:00D013"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sisei-xul",
+   "kind": "faction",
+   "name": "The Sisei-Xul",
+   "names": [
+    "The Sisei-Xul",
+    "Sisei-Xul"
+   ],
+   "shows": "A working hall of healers: herbs hung to dry, pots over low heat, a mat for the sick, a carver's bench where stakes are written.",
+   "hides": "The urns. An urn here is a sentence: a soul bound and refused its Hist.",
+   "colours": "Teal, cream, reed, red clay, living green.",
+   "light": "Soft daylight, clay lamps at the benches, Hist sap glowing in its jars.",
+   "sound": "A grave-singer practising under her breath, water, frogs.",
+   "mark": "A leaf and drop over an urn, cream on teal, on either side of the hall's own door.",
+   "secret": "The urn room is locked and very clean, with one urn to a niche and its reason carved below.",
+   "player": "Healing, potions, an alchemy table, Alteration and Restoration teachers, an enchanter, herbs to pick.",
+   "sources": [
+    "story/design/quests/lines/sisei-xul.md section 1",
+    "story/lore/topics/sithis-nisswo-shadowscales.md, Other Argonian religion",
+    "story/lore/topics/material-culture.md, Craft and materials"
+   ],
+   "signature": [
+    {
+     "what": "drying herbs in bunches",
+     "pieces": {
+      "HangingGarlicBraid": "Skyrim.esm:034D30",
+      "HangingFrostMirriam": "Skyrim.esm:034D2C",
+      "HangingElvesEar01": "Skyrim.esm:034D2D"
+     }
+    },
+    {
+     "what": "an alchemy table with clay jars round it",
+     "pieces": {
+      "CraftingAlchemyWorkbench": "Skyrim.esm:0BAD0C",
+      "CraftingAlchemyWorkbenchTabletop": "Skyrim.esm:0D54FF",
+      "DOWJarLavender": "Dawn of Skyrim.esp:0F1D25",
+      "DOWJarTaproot": "Dawn of Skyrim.esp:0F1D2B",
+      "ALPAClutterPottery01": "King of the Murkmire.esp:0A3261",
+      "ALPAClutterPottery02": "King of the Murkmire.esp:0A3262",
+      "ALPAClutterPottery03": "King of the Murkmire.esp:0A3263",
+      "ALPAClutterPottery04": "King of the Murkmire.esp:0A3264",
+      "ALPAClutterPottery05": "King of the Murkmire.esp:0A3265",
+      "ALPAClutterPottery06": "King of the Murkmire.esp:0A3266"
+     }
+    },
+    {
+     "what": "painted Argonian urns",
+     "pieces": {
+      "00GV_PaintedUrn01": "ArgonianLakeHouse.esl:000004",
+      "CIPHTBMTreasXanUrn1": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+      "CIPHTBMTreasXanUrnLg": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+     }
+    },
+    {
+     "what": "half-carved grave-stakes on the bench",
+     "pieces": {
+      "CIPHTBMRuinsXanGraveStake1": "Here There Be Monsters - Curse of Cipactli.esp:2EF781",
+      "CIPHTBMRuinsXanGraveStake2": "Here There Be Monsters - Curse of Cipactli.esp:2EF782",
+      "CIPHTBMRuinsXanGraveStake3": "Here There Be Monsters - Curse of Cipactli.esp:2EF783",
+      "CIPHTBMRuinsXanGraveStake4": "Here There Be Monsters - Curse of Cipactli.esp:2EF784",
+      "CIPHTBMRuinsXanGraveStake5": "Here There Be Monsters - Curse of Cipactli.esp:2EF785"
+     }
+    },
+    {
+     "what": "Hist sap in jars",
+     "pieces": {
+      "HistSap": "King of the Murkmire.esp:394B35",
+      "CIPHTBMJungleHistSap": "Here There Be Monsters - Curse of Cipactli.esp:79B2F3"
+     }
+    },
+    {
+     "what": "bone bowls and carving tools",
+     "pieces": {
+      "ALPAShamanBoneBowl01": "King of the Murkmire.esp:080CAF",
+      "ALPAShamanBoneBowl02": "King of the Murkmire.esp:080CB0",
+      "ALPAShamanBoneBowl03": "King of the Murkmire.esp:080CB3"
+     }
+    },
+    {
+     "what": "incense",
+     "pieces": {
+      "ALPAClutterIncense01Green": "King of the Murkmire.esp:198D16",
+      "ALPAClutterIncense01Yellow": "King of the Murkmire.esp:198D14",
+      "ALPAClutterIncense01Red": "King of the Murkmire.esp:198D15"
+     }
+    },
+    {
+     "what": "their banner",
+     "pieces": {
+      "ArgoniaBannerSiseiXul": "ArgoniaOwn.esp:00D015"
+     }
+    }
+   ]
+  },
+  {
+   "id": "archwardens",
+   "kind": "faction",
+   "name": "The Archwardens",
+   "names": [
+    "The Archwardens",
+    "Archwardens"
+   ],
+   "shows": "An Imperial fort lived in by Argonian soldiers: a toll table, racks of arms in order, mats beside old Imperial bunks.",
+   "hides": "What is let through the gate for money, and in some forts who is in the cellar.",
+   "colours": "Grey stone, marsh green, bone-white, iron.",
+   "light": "Braziers and torches, few and well placed; the toll table is lit all night.",
+   "sound": "Boots, a chain hoist, a card game.",
+   "mark": "The arch and toll chain on green, at the gate, the keep door and the captain's wall.",
+   "secret": "The bond store and the cells are shut to travellers.",
+   "player": "A bed for whoever pays the toll, a smith, a trainer, the pay chest, seized goods.",
+   "sources": [
+    "story/lore/extrapolation/argonia-4e201-state.md sections 1 and 2.5",
+    "story/design/quests/lines/consistency.md section 1",
+    "newworld/sources/research/cultures.json (crimson-red)"
+   ],
+   "signature": [
+    {
+     "what": "weapon racks, full and in order",
+     "pieces": {
+      "WeaponRackMid": "Skyrim.esm:08AF5B",
+      "01weaponrack2": "Black Marsh.esm:2076F7",
+      "WeaponRackPlaque": "Skyrim.esm:084CF2"
+     }
+    },
+    {
+     "what": "the toll table: ledger, coin and strongbox",
+     "pieces": {
+      "TGDummyLedger": "Skyrim.esm:106A68",
+      "CoinPurseMedium": "Skyrim.esm:0D8E7F",
+      "DLC2TreasStrongBox": "Dragonborn.esm:02C464",
+      "SafewithLock": "Skyrim.esm:0800E0"
+     }
+    },
+    {
+     "what": "seized goods in the bond store",
+     "pieces": {
+      "01skooma": "Black Marsh.esm:16B748",
+      "patMoonSugarBarrel01": "ExploreSkyrim-ES.esp:00ECF8",
+      "patMoonSugarBarrel02": "ExploreSkyrim-ES.esp:00ECF9"
+     }
+    },
+    {
+     "what": "Argonian baskets and mats in a stone barrack",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "ALPAClutterRugs": "King of the Murkmire.esp:0F2664"
+     }
+    },
+    {
+     "what": "a practice target",
+     "pieces": {
+      "ArcheryTarget": "Skyrim.esm:066AF6",
+      "ArcheryTargetTripod": "Skyrim.esm:066AF4"
+     }
+    },
+    {
+     "what": "their banner",
+     "pieces": {
+      "ArgoniaBannerArchwardens": "ArgoniaOwn.esp:00D010"
+     }
+    }
+   ]
+  },
+  {
+   "id": "xeech-leel",
+   "kind": "faction",
+   "name": "The Xeech-Leel",
+   "names": [
+    "The Xeech-Leel",
+    "Xeech-Leel"
+   ],
+   "shows": "A ruling council that sits in the open, on mats in a ring, with planted seed-nuts by the door.",
+   "hides": "That its secret arm exists.",
+   "colours": "Deep indigo, pale gold, living wood.",
+   "light": "Hist-light and many clay lamps.",
+   "sound": "Several people speaking in turn; a drum to end a sitting.",
+   "mark": "The split nut with its shoot, gold on indigo, on the ways into Helstrom and its own halls.",
+   "secret": "Closed business is done in the council house, behind an ordinary door.",
+   "player": "Hearings, Speech teaching, the main quest's orders, a strongroom.",
+   "sources": [
+    "story/lore/extrapolation/argonia-4e201-state.md section 1",
+    "story/design/quests/lines/consistency.md section 1"
+   ],
+   "signature": [
+    {
+     "what": "their banner",
+     "pieces": {
+      "ArgoniaBannerXeechLeel": "ArgoniaOwn.esp:00D019",
+      "ArgoniaBannerXeechLeelXanmeer": "ArgoniaOwn.esp:00D01A"
+     }
+    },
+    {
+     "what": "a sun drum",
+     "pieces": {
+      "00GV_Drum": "ArgonianLakeHouse.esl:000008"
+     }
+    },
+    {
+     "what": "Argonian lanterns in number",
+     "pieces": {
+      "00GV_ArgonianLantern01": "ArgonianLakeHouse.esl:00003B",
+      "00GV_ArgonianLantern02": "ArgonianLakeHouse.esl:00000F",
+      "00GV_ArgonianLantern03": "ArgonianLakeHouse.esl:00000D",
+      "00GV_ArgonianLantern04": "ArgonianLakeHouse.esl:000016",
+      "ALPAClutterLantern01": "King of the Murkmire.esp:0CC2AD"
+     }
+    },
+    {
+     "what": "Xanmeer rugs and long banners, their own again",
+     "pieces": {
+      "CIPHTBMXanRug1": "Here There Be Monsters - Curse of Cipactli.esp:4B57E6",
+      "CIPHTBMXanRug2": "Here There Be Monsters - Curse of Cipactli.esp:4B57E9",
+      "ALPAClutterRugs": "King of the Murkmire.esp:0F2664"
+     }
+    },
+    {
+     "what": "council papers",
+     "pieces": {
+      "ALPAClutterPapers01": "King of the Murkmire.esp:03611A",
+      "ALPAClutterPapers02": "King of the Murkmire.esp:03611B",
+      "ALPAClutterPapers03": "King of the Murkmire.esp:03611C",
+      "ALPAClutterScrolls01": "King of the Murkmire.esp:0F26BF",
+      "ALPAClutterScrolls02": "King of the Murkmire.esp:0F26C0",
+      "ALPAClutterScrolls03": "King of the Murkmire.esp:0F26C1",
+      "ALPAClutterScrolls04": "King of the Murkmire.esp:0F26C2",
+      "ALPAClutterScrolls05": "King of the Murkmire.esp:0F26C3",
+      "ALPAClutterScrolls06": "King of the Murkmire.esp:0F26C4",
+      "ALPAClutterScrolls07": "King of the Murkmire.esp:0F26C5",
+      "ALPAClutterScrolls08": "King of the Murkmire.esp:0F26C6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "toh-reel-ka",
+   "kind": "faction",
+   "name": "The Toh-Reel-Ka",
+   "names": [
+    "The Toh-Reel-Ka",
+    "Toh-Reel-Ka"
+   ],
+   "shows": "Somebody else's ordinary room: a runners' office, a quiet house.",
+   "hides": "Everything. Outsiders see no mark, and their papers never say what they know or how.",
+   "colours": "Whatever the cover uses. In the cellar: bare stone, amber sap, clean linen.",
+   "light": "The cover's own. In the cellar one covered lamp and the sap's glow.",
+   "sound": "In the cellar, people murmuring in their sleep.",
+   "mark": "None, ever.",
+   "secret": "The dreamers' cellar at Fort Chalkmoth: beds in a row, sap in measured cups, straps, and a stool with a writing board by each bed.",
+   "player": "Orders, a bed in every fort, rank rewards; in the cellar, the dreamers to free.",
+   "sources": [
+    "story/lore/extrapolation/argonia-4e201-state.md sections 2.5 and 11.2",
+    "story/design/quests/lines/main-plot.md"
+   ],
+   "signature": [
+    {
+     "what": "Hist sap, measured out",
+     "pieces": {
+      "HistSap": "King of the Murkmire.esp:394B35",
+      "CIPHTBMJungleHistSap": "Here There Be Monsters - Curse of Cipactli.esp:79B2F3"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "a writing board by a bed",
+     "pieces": {
+      "ALPAClutterPapers01": "King of the Murkmire.esp:03611A",
+      "ALPAClutterPapers02": "King of the Murkmire.esp:03611B",
+      "ALPAClutterPapers03": "King of the Murkmire.esp:03611C",
+      "PaperRoll": "Skyrim.esm:033761"
+     }
+    },
+    {
+     "what": "restraints",
+     "pieces": {
+      "ImperialWallShackle01": "Skyrim.esm:06F791"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "a map with places marked on it",
+     "pieces": {
+      "MapofTamriel": "Journey to Baan Malur.esp:06BBA2",
+      "DwaSpPAMap01": "Dwarfsphere.esp:10AE84",
+      "DwaSpPAMap02": "Dwarfsphere.esp:10AE85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "unbound",
+   "kind": "faction",
+   "name": "The Unbound",
+   "names": [
+    "The Unbound"
+   ],
+   "shows": "A rough camp of the tribeless.",
+   "hides": "What the sap is for, and the name of their leader.",
+   "colours": "Mud, hide, amber, the grey of the sealing paste.",
+   "light": "One guarded fire; amber light from the sap casks.",
+   "sound": "Dripping, coughing, nobody singing.",
+   "mark": "None. They have cut the tribal marks off what they own.",
+   "secret": "The brewing place is set apart from the beds: casks, grey paste, tapping tools.",
+   "player": "The sap to take or destroy, a prisoner to free, papers that lead on.",
+   "sources": [
+    "story/design/quests/lines/main-plot.md, The truth and quest 4",
+    "story/lore/extrapolation/argonia-4e201-state.md section 1"
+   ],
+   "signature": [
+    {
+     "what": "drawn Hist sap",
+     "pieces": {
+      "HistSap": "King of the Murkmire.esp:394B35",
+      "CIPHTBMJungleHistSap": "Here There Be Monsters - Curse of Cipactli.esp:79B2F3"
+     }
+    },
+    {
+     "what": "grey paste in bone bowls",
+     "pieces": {
+      "ALPAShamanBoneBowl01": "King of the Murkmire.esp:080CAF",
+      "ALPAShamanBoneBowl02": "King of the Murkmire.esp:080CB0",
+      "ALPAShamanBoneBowl03": "King of the Murkmire.esp:080CB3"
+     }
+    },
+    {
+     "what": "a cage",
+     "pieces": {
+      "MetalCageLongSingle01": "Skyrim.esm:0CE0AE",
+      "MetalCage01": "Skyrim.esm:0AA041",
+      "WTSmallCage": "Wyrmstooth.esp:5FA075"
+     }
+    },
+    {
+     "what": "naga chests and hides",
+     "pieces": {
+      "ALPARusticChest01LootNaga": "King of the Murkmire.esp:005DBA",
+      "SwampStalkerHide": "King of the Murkmire.esp:005BCC",
+      "CrocodilePelt": "King of the Murkmire.esp:000A09"
+     }
+    }
+   ]
+  },
+  {
+   "id": "blackguards-heirs",
+   "kind": "faction",
+   "name": "The Blackguards' heirs",
+   "names": [
+    "The Blackguards' heirs",
+    "The Blackguards"
+   ],
+   "shows": "A prison run by the prisoners' grandchildren: cells as bedrooms, doors off their hinges, trophies of wardens.",
+   "hides": "How few of them are left.",
+   "colours": "Black, rust, old stone, bone.",
+   "light": "Big fires in old guardrooms, long dark cell rows.",
+   "sound": "Shouting that carries, iron on stone.",
+   "mark": "The black rose on its broken chain, on the upper wall and in the mess.",
+   "secret": "The old warden's rooms are the leader's, and nothing there is broken.",
+   "player": "Toll or fight, a black market, the warden's chest.",
+   "sources": [
+    "story/design/quests/lines/thieves.md (Blackrose)",
+    "story/lore/topics/prisons.md:35-53",
+    "story/lore/topics/foreign-powers.md:114"
+   ],
+   "signature": [
+    {
+     "what": "shackles hung up as trophies",
+     "pieces": {
+      "ImperialWallShackle01": "Skyrim.esm:06F791"
+     }
+    },
+    {
+     "what": "cages used for stores",
+     "pieces": {
+      "MetalCageLongSingle01": "Skyrim.esm:0CE0AE",
+      "MetalCageLongDouble01": "Skyrim.esm:0CE0AD",
+      "MetalCage01": "Skyrim.esm:0AA041"
+     }
+    },
+    {
+     "what": "the prison registry, defaced",
+     "pieces": {
+      "TGTQ03Ledger": "Skyrim.esm:05BDB1",
+      "RuinedBook": "Skyrim.esm:0CE70B"
+     }
+    },
+    {
+     "what": "racks of taken arms",
+     "pieces": {
+      "WeaponRackMid": "Skyrim.esm:08AF5B",
+      "01weaponrack2": "Black Marsh.esm:2076F7"
+     }
+    },
+    {
+     "what": "hides and skulls",
+     "pieces": {
+      "CrocodilePelt": "King of the Murkmire.esp:000A09",
+      "BoneArgSkull": "King of the Murkmire.esp:0611C8",
+      "BoneArgSkullFull": "King of the Murkmire.esp:0611C9",
+      "BoneArgSkullFullStatic": "King of the Murkmire.esp:0611C6",
+      "BoneArgSkullStatic": "King of the Murkmire.esp:0611C5",
+      "00GV_TrollSkullStatic": "ArgonianLakeHouse.esl:000017"
+     }
+    },
+    {
+     "what": "their banner",
+     "pieces": {
+      "ArgoniaBannerBlackguardsHeirs": "ArgoniaOwn.esp:00D014"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gideon-council",
+   "kind": "faction",
+   "name": "The Gideon civic council",
+   "names": [
+    "The Gideon civic council"
+   ],
+   "shows": "The Imperial order kept up without an Empire: a speaker's chair, records on every wall, a court that writes things down.",
+   "hides": "Its debts, and the council letters about the Company.",
+   "colours": "Red brick, cream plaster, oak, council red.",
+   "light": "Tall windows, chandeliers, a candelabrum at each seat.",
+   "sound": "A gavel, pages, echo.",
+   "mark": "The kit's own signs and flags, left as the owner placed them; no banner of ours is made for the council.",
+   "secret": "The locked letters and sealed orders are in the seat, not in a hidden room.",
+   "player": "Speech teaching, the archive's books, the law, the strongbox.",
+   "sources": [
+    "story/lore/gideon.md:10, 68-70, 106",
+    "newworld/sources/programmes/gideon.json",
+    "story/lore/extrapolation/argonia-4e201-state.md (Gideon)"
+   ],
+   "signature": [
+    {
+     "what": "record shelves and rolls",
+     "pieces": {
+      "PIANOScrollPile": "Dawn of Skyrim.esp:0F1FC0",
+      "01scrolls": "Black Marsh.esm:2076F6",
+      "PaperRoll": "Skyrim.esm:033761",
+      "Book0ArgonianAccountBook1": "Skyrim.esm:01AFD7",
+      "Book0ArgonianAccountBook3": "Skyrim.esm:01AFFC"
+     }
+    },
+    {
+     "what": "Imperial chandeliers and candelabra",
+     "pieces": {
+      "ImpChandellierCandle01": "Skyrim.esm:05F21D",
+      "ImpChandellierCandle02": "Skyrim.esm:0C4BC2",
+      "ImpCandelabraCandle01": "Skyrim.esm:05F222",
+      "ImpCandelabraCandle02": "Skyrim.esm:0CE026"
+     }
+    },
+    {
+     "what": "the speaker's lectern",
+     "pieces": {
+      "NobleLectern01": "Skyrim.esm:0F4B4B"
+     }
+    },
+    {
+     "what": "noble desks and chairs",
+     "pieces": {
+      "NobleDesk01": "Skyrim.esm:0D70EC",
+      "NobleDesk02": "Skyrim.esm:0D70ED",
+      "NobleChair01": "Skyrim.esm:06B691",
+      "NobleChair02Front": "Skyrim.esm:0C2A01",
+      "NobleChair02L": "Skyrim.esm:0C674D"
+     }
+    },
+    {
+     "what": "the city register, open",
+     "pieces": {
+      "TGDummyLedger": "Skyrim.esm:106A68",
+      "TGTQ03Ledger": "Skyrim.esm:05BDB1"
+     }
+    },
+    {
+     "what": "the watch's racked arms",
+     "pieces": {
+      "WeaponRackMid": "Skyrim.esm:08AF5B",
+      "01weaponrack2": "Black Marsh.esm:2076F7",
+      "WeaponRackPlaque": "Skyrim.esm:084CF2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vicecanons",
+   "kind": "faction",
+   "name": "The Vicecanons",
+   "names": [
+    "The Vicecanons"
+   ],
+   "shows": "A magistrate's room in a Dunmer-built house: evidence on a table, benches facing one seat, tea.",
+   "hides": "The gifts that arrived this month.",
+   "colours": "Lime white, dark timber, one good rug.",
+   "light": "Lanterns over the hearing table.",
+   "sound": "People waiting their turn.",
+   "mark": "None made; the room is known by its board and its bench.",
+   "secret": "The locked chest of stolen goods and the log the captives were written in.",
+   "player": "Pay a bounty, hand in evidence, a Speech book, the stolen-goods chest.",
+   "sources": [
+    "story/lore/thorn.md:6-8",
+    "story/lore/extrapolation/argonia-4e201-state.md sections 1, 2.2 and 4",
+    "newworld/sources/programmes/thorn.json (rule)"
+   ],
+   "signature": [
+    {
+     "what": "evidence set out and labelled",
+     "pieces": {
+      "Lockpick": "Skyrim.esm:00000A",
+      "CoinPurseSmall": "Skyrim.esm:0D790C",
+      "01skooma": "Black Marsh.esm:16B748"
+     }
+    },
+    {
+     "what": "case papers",
+     "pieces": {
+      "ALPAClutterPapers01": "King of the Murkmire.esp:03611A",
+      "ALPAClutterPapers02": "King of the Murkmire.esp:03611B",
+      "ALPAClutterPapers03": "King of the Murkmire.esp:03611C",
+      "PaperRoll": "Skyrim.esm:033761",
+      "PIANOScrollPile": "Dawn of Skyrim.esp:0F1FC0"
+     }
+    },
+    {
+     "what": "the clerk's desk and lectern",
+     "pieces": {
+      "DLC2CommonDesk01": "Dragonborn.esm:031F91",
+      "NobleLectern01": "Skyrim.esm:0F4B4B",
+      "NobleDesk01": "Skyrim.esm:0D70EC"
+     }
+    },
+    {
+     "what": "Dunmer lanterns",
+     "pieces": {
+      "DLC2DarkElfLantern01": "Dragonborn.esm:039129",
+      "DLC2DarkElfLantern02": "Dragonborn.esm:03912A",
+      "DLC2DarkElfLanternGlow01": "Dragonborn.esm:039BB4",
+      "DLC2DarkElfLanternGlow04": "Dragonborn.esm:039BBB"
+     }
+    },
+    {
+     "what": "a Dunmer rug or hanging",
+     "pieces": {
+      "TapestryRug01": "Journey to Baan Malur.esp:230F44",
+      "TapestryRug02": "Journey to Baan Malur.esp:230F46",
+      "Tapestry01": "Journey to Baan Malur.esp:230F23"
+     }
+    },
+    {
+     "what": "the watch's racked arms",
+     "pieces": {
+      "WeaponRackMid": "Skyrim.esm:08AF5B",
+      "01weaponrack2": "Black Marsh.esm:2076F7",
+      "WeaponRackPlaque": "Skyrim.esm:084CF2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tsonac-elders",
+   "kind": "faction",
+   "name": "The Tsonac elders",
+   "names": [
+    "The Tsonac elders"
+   ],
+   "shows": "Elders on stone steps before a sleeping Hist, with offerings laid where water runs.",
+   "hides": "That the dreams have changed.",
+   "colours": "Honey stone, green, sky-blue, clay.",
+   "light": "Shafts of daylight, clay lamps on the steps.",
+   "sound": "Water under stone.",
+   "mark": "None: the Stone-Sleepers are a people, not a party.",
+   "secret": "The treasury lies behind the sitting place, under the hardest lock in the city.",
+   "player": "What the council will pay for, the dreams told, the treasury.",
+   "sources": [
+    "newworld/places/tsonac/runner.json",
+    "newworld/sources/research/cultures.json (sky-blue)"
+   ],
+   "signature": [
+    {
+     "what": "Argonian lanterns and candle stands",
+     "pieces": {
+      "00GV_ArgonianLantern01": "ArgonianLakeHouse.esl:00003B",
+      "00GV_ArgonianLantern02": "ArgonianLakeHouse.esl:00000F",
+      "00GV_ArgonianLantern03": "ArgonianLakeHouse.esl:00000D",
+      "00GV_ArgonianLantern04": "ArgonianLakeHouse.esl:000016",
+      "00GV_ArgonianCandle01": "ArgonianLakeHouse.esl:000039",
+      "ALPAClutterLantern01": "King of the Murkmire.esp:0CC2AD"
+     }
+    },
+    {
+     "what": "Xanmeer rugs and banners",
+     "pieces": {
+      "CIPHTBMXanRug1": "Here There Be Monsters - Curse of Cipactli.esp:4B57E6",
+      "CIPHTBMXanRug2": "Here There Be Monsters - Curse of Cipactli.esp:4B57E9",
+      "CIPHTBMXanBannerA1": "Here There Be Monsters - Curse of Cipactli.esp:4B57DE",
+      "CIPHTBMXanLongBannerA1": "Here There Be Monsters - Curse of Cipactli.esp:4B57E7"
+     }
+    },
+    {
+     "what": "a dream-reader's bone bowl",
+     "pieces": {
+      "ALPAShamanBoneBowl01": "King of the Murkmire.esp:080CAF",
+      "ALPAShamanBoneBowl02": "King of the Murkmire.esp:080CB0",
+      "ALPAShamanBoneBowl03": "King of the Murkmire.esp:080CB3"
+     }
+    },
+    {
+     "what": "offerings: painted urns and incense",
+     "pieces": {
+      "00GV_PaintedUrn01": "ArgonianLakeHouse.esl:000004",
+      "CIPHTBMTreasXanUrn1": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+      "ALPAClutterIncense01Green": "King of the Murkmire.esp:198D16",
+      "ALPAClutterIncense01Red": "King of the Murkmire.esp:198D15",
+      "ALPAClutterIncense01Yellow": "King of the Murkmire.esp:198D14"
+     }
+    },
+    {
+     "what": "a totem",
+     "pieces": {
+      "00GV_ArgonianTotem01": "ArgonianLakeHouse.esl:000013"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruction-ring",
+   "kind": "faction",
+   "name": "The Ruction Ring",
+   "names": [
+    "The Ruction Ring"
+   ],
+   "shows": "Nothing above ground but a door the council looks away from.",
+   "hides": "The fights, the bets and whose stolen cargo pays for them.",
+   "colours": "Sand, sweat-dark timber, brass coin.",
+   "light": "A ring of light on the floor and dark benches round it.",
+   "sound": "A crowd, then nothing.",
+   "mark": "None; it is told by word of mouth.",
+   "secret": "The whole hall is the secret room, and the fixer's screened counter is the secret inside it.",
+   "player": "Bets and bouts, a fence, the fixer's two chests.",
+   "sources": [
+    "newworld/sources/programmes/gideon.json:21, 326",
+    "story/design/quests/lines/merchants.md"
+   ],
+   "signature": [
+    {
+     "what": "weapon racks for the fighters",
+     "pieces": {
+      "WeaponRackMid": "Skyrim.esm:08AF5B",
+      "01weaponrack2": "Black Marsh.esm:2076F7"
+     }
+    },
+    {
+     "what": "coin purses and the betting book",
+     "pieces": {
+      "CoinPurseSmall": "Skyrim.esm:0D790C",
+      "CoinPurseMedium": "Skyrim.esm:0D8E7F",
+      "CoinPurseLarge": "Skyrim.esm:0D8E80",
+      "TGDummyLedger": "Skyrim.esm:106A68",
+      "TGRFOBusinessLedger": "Skyrim.esm:05BDB2"
+     }
+    },
+    {
+     "what": "a champion's skull or trophy",
+     "pieces": {
+      "00GV_TrollSkullStatic": "ArgonianLakeHouse.esl:000017",
+      "BoneTrollSkull01": "Skyrim.esm:0319E4"
+     }
+    },
+    {
+     "what": "the fixer's strongbox",
+     "pieces": {
+      "SG1ArenaStrongBox": "CavesofMorrowind.esp:32DEBF",
+      "patStrongBox": "ExploreSkyrim-ES.esp:003476",
+      "SafewithLock": "Skyrim.esm:0800E0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "smugglers",
+   "kind": "faction",
+   "name": "The smuggling rings of Thorn and Gideon South Watch",
+   "names": [
+    "The Thorn smuggling ring",
+    "The South Watch smugglers"
+   ],
+   "shows": "A hide store: skins, salt, a smell that ends most searches.",
+   "hides": "Moon sugar in the hides, a counting room over the shop, the nights the fort gate is left open.",
+   "colours": "Raw hide, salt white, sugar crystal.",
+   "light": "Shuttered. One lamp on the scales.",
+   "sound": "Scraping, a barge knocking.",
+   "mark": "None.",
+   "secret": "The counting room is as neat as the shop is foul.",
+   "player": "A fence, moon sugar and skooma, the tally that says which night.",
+   "sources": [
+    "newworld/sources/research/places/northeast.json:274",
+    "newworld/sources/programmes/thorn.json (HideStore, Canal13_1)"
+   ],
+   "signature": [
+    {
+     "what": "hides over everything",
+     "pieces": {
+      "CrocodilePelt": "King of the Murkmire.esp:000A09",
+      "SwampStalkerHide": "King of the Murkmire.esp:005BCC",
+      "mihailcrocodileleatherSALT": "Journey to Baan Malur.esp:372C8E",
+      "SwampLeviathanHide": "King of the Murkmire.esp:000864"
+     },
+     "side": "front"
+    },
+    {
+     "what": "moon sugar and skooma",
+     "pieces": {
+      "01skooma": "Black Marsh.esm:16B748",
+      "patMoonSugarBarrel01": "ExploreSkyrim-ES.esp:00ECF8",
+      "patMoonSugarBarrel02": "ExploreSkyrim-ES.esp:00ECF9",
+      "DwaSpMoonSugar": "Dwarfsphere.esp:9E9494",
+      "patSkoomaChest": "ExploreSkyrim-ES.esp:00D67C"
+     },
+     "side": "inner"
+    },
+    {
+     "what": "the ring's tally and money",
+     "pieces": {
+      "TGDummyLedger": "Skyrim.esm:106A68",
+      "CoinPurseLarge": "Skyrim.esm:0D8E80",
+      "patStrongBox": "ExploreSkyrim-ES.esp:003476",
+      "SafewithLock": "Skyrim.esm:0800E0"
+     },
+     "side": "inner"
+    }
+   ]
+  },
+  {
+   "id": "saltrice-gangs",
+   "kind": "faction",
+   "name": "The saltrice gangs",
+   "names": [
+    "The saltrice gangs",
+    "Saltrice gangs"
+   ],
+   "shows": "Field labourers' common hall: one great pot, a board of day work, sickles by the door.",
+   "hides": "Who has run from an Owing and is asleep in the loft.",
+   "colours": "Rice gold, mud, washed-out blue.",
+   "light": "The cooking fire and the open door.",
+   "sound": "A work song, bowls.",
+   "mark": "None.",
+   "secret": "No hidden room, only a loft nobody mentions.",
+   "player": "Cheap food, the common pot, rice to sell to the foreman.",
+   "sources": [
+    "newworld/sources/programmes/thorn.json (Canal14)",
+    "story/lore/topics/labour-and-bondage.md"
+   ],
+   "signature": [
+    {
+     "what": "saltrice, sheaved, cooked and baked",
+     "pieces": {
+      "ArgoniaPackHarvCITSSaltrice": "ArgoniaOwn.esp:00C2F8",
+      "ArgoniaPackHarvCITSSaltriceINGR": "ArgoniaOwn.esp:00C2F9",
+      "ArgoniaPackHarvCITSSaltriceLeaf": "ArgoniaOwn.esp:00C2FA",
+      "SaltriceNoodles": "King of the Murkmire.esp:005C40",
+      "SaltriceFlatbread": "King of the Murkmire.esp:005C43",
+      "SOMRSaltricePorridge": "Journey to Baan Malur.esp:1E4816"
+     }
+    },
+    {
+     "what": "baskets, stacked",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "CIPHTBMNativeBasket": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+     }
+    },
+    {
+     "what": "a drum and a bone flute",
+     "pieces": {
+      "InstrumentDrumSTATIC": "King of the Murkmire.esp:01ACD5",
+      "00GV_Drum": "ArgonianLakeHouse.esl:000008",
+      "SaxhleelBoneFlute": "King of the Murkmire.esp:098ECC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "conclave-of-the-one",
+   "kind": "faction",
+   "name": "The Conclave of the One",
+   "names": [
+    "The Conclave of the One"
+   ],
+   "shows": "A shrunken foreign chapel that sells spells to pay for its roof.",
+   "hides": "How few still come to pray.",
+   "colours": "Faded blue, chalk, brass.",
+   "light": "Candles in clusters, more than the congregation needs.",
+   "sound": "One voice where there was a choir.",
+   "mark": "None made.",
+   "secret": "No secret room is recorded.",
+   "player": "Spell tomes, soul gems, scrolls, an enchanter to use.",
+   "sources": [
+    "story/lore/topics/guilds-and-orders.md, The Conclaves and the cult of Seth",
+    "story/lore/thorn.md:16"
+   ],
+   "signature": [
+    {
+     "what": "candles in clusters",
+     "pieces": {
+      "GlazedCandles01": "Skyrim.esm:0B9BE0",
+      "GlazedCandlesStatic": "Skyrim.esm:0C841C",
+      "GlazedCandlesStatic02": "Skyrim.esm:0C842B",
+      "CandlePlateSilver": "Journey to Baan Malur.esp:2E4CB9",
+      "CandleBowlSilver01": "Journey to Baan Malur.esp:2E4CB8"
+     }
+    },
+    {
+     "what": "an arcane enchanter",
+     "pieces": {
+      "CraftingEnchantingWorkbench": "Skyrim.esm:0BAD0D",
+      "CraftingEnchantingWorkbenchTabletop": "Skyrim.esm:0D5501"
+     }
+    },
+    {
+     "what": "scroll racks and tomes",
+     "pieces": {
+      "01scrolls": "Black Marsh.esm:2076F6",
+      "PIANOScrollPile": "Dawn of Skyrim.esp:0F1FC0",
+      "ALPAClutterScrolls01": "King of the Murkmire.esp:0F26BF",
+      "ALPAClutterScrolls02": "King of the Murkmire.esp:0F26C0",
+      "ALPAClutterScrolls03": "King of the Murkmire.esp:0F26C1",
+      "ALPAClutterScrolls04": "King of the Murkmire.esp:0F26C2",
+      "ALPAClutterScrolls05": "King of the Murkmire.esp:0F26C3",
+      "ALPAClutterScrolls06": "King of the Murkmire.esp:0F26C4",
+      "ALPAClutterScrolls07": "King of the Murkmire.esp:0F26C5",
+      "ALPAClutterScrolls08": "King of the Murkmire.esp:0F26C6"
+     }
+    },
+    {
+     "what": "soul gems for sale",
+     "pieces": {
+      "MorrClutterSoulgemBowl": "Journey to Baan Malur.esp:2E4CE3",
+      "MorrClutterSoulgemBasket01": "Journey to Baan Malur.esp:2E4CE2",
+      "SoulGemHolder": "Skyrim.esm:0481AD"
+     }
+    }
+   ]
+  },
+  {
+   "id": "saint-roris",
+   "kind": "faction",
+   "name": "The priests of Saint Roris",
+   "names": [
+    "The priests of Saint Roris",
+    "Temple of Saint Roris"
+   ],
+   "shows": "A Dunmer saint's shrine in a mainly Argonian town: careful, scrubbed and open to all.",
+   "hides": "That Roris died at the hands of an Argonian revolt, and what people here think of that.",
+   "colours": "Ash-white, saffron, dark timber.",
+   "light": "Hanging censers, lanterns, a bank of candles before the saint.",
+   "sound": "Chanting in Dunmeris.",
+   "mark": "None made; the saint himself is the sign.",
+   "secret": "The vestry has the old Dres gifts, put away.",
+   "player": "A blessing, a pilgrim's bed, a Restoration book.",
+   "sources": [
+    "story/lore/topics/history-timeline.md:66",
+    "story/lore/loading-facts.json:5868",
+    "newworld/sources/programmes/thorn.json (SaintRoris)"
+   ],
+   "signature": [
+    {
+     "what": "a Dunmer saint's shrine",
+     "pieces": {
+      "DunmerShrineVeloth": "Journey to Baan Malur.esp:2F2568",
+      "DunmerShrineNerevar": "Journey to Baan Malur.esp:2F2566",
+      "DunmerShrineAralor01": "Journey to Baan Malur.esp:3C120A",
+      "DunmerShrineDelyn": "Journey to Baan Malur.esp:3C120C",
+      "DunmerShrineFelms01": "Journey to Baan Malur.esp:3C120D",
+      "DunmerShrineJiub": "Journey to Baan Malur.esp:3BBE91"
+     }
+    },
+    {
+     "what": "censers",
+     "pieces": {
+      "DDRCenserHanging": "Journey to Baan Malur.esp:0C3445",
+      "DDRCenserFloor": "Journey to Baan Malur.esp:0C3446"
+     }
+    },
+    {
+     "what": "ash urns of the faithful",
+     "pieces": {
+      "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
+      "AshlanderUrn01": "CampNewZainab.esp:000086"
+     }
+    },
+    {
+     "what": "Dunmer lanterns",
+     "pieces": {
+      "DLC2DarkElfLantern01": "Dragonborn.esm:039129",
+      "DLC2DarkElfLantern02": "Dragonborn.esm:03912A",
+      "DLC2DarkElfLantern03": "Dragonborn.esm:039BB6",
+      "DLC2DarkElfLanternGlow01": "Dragonborn.esm:039BB4"
+     }
+    },
+    {
+     "what": "Dunmer temple hangings",
+     "pieces": {
+      "Tapestry04": "Journey to Baan Malur.esp:230F33",
+      "Tapestry05": "Journey to Baan Malur.esp:230F34",
+      "Tapestry06": "Journey to Baan Malur.esp:230F35",
+      "DLC2BannerTemple01": "Dragonborn.esm:03A495"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nine-divines",
+   "kind": "faction",
+   "name": "The temples of the Nine",
+   "names": [
+    "The temples of the Nine",
+    "Temple of Dibella"
+   ],
+   "shows": "Cyrodilic temple rooms: altar, benches, flowers for Dibella in Gideon, five small shrines in Thorn.",
+   "hides": "Nothing but an empty collection box.",
+   "colours": "Cream, rose, gilt.",
+   "light": "Many candles and one tall window.",
+   "sound": "Bells are not used; a lute in Dibella's house.",
+   "mark": "The divine's own statue or shrine.",
+   "secret": "None.",
+   "player": "Blessings, Restoration and Illusion spells, music, teaching.",
+   "sources": [
+    "newworld/sources/programmes/gideon.json (Dibellaseum)",
+    "newworld/sources/programmes/thorn.json (Nine)",
+    "story/lore/topics/foreign-powers.md, The Empire"
+   ],
+   "signature": [
+    {
+     "what": "the divine's shrine or statue",
+     "pieces": {
+      "StatueDibella": "Skyrim.esm:08F965",
+      "StatueDibellaFlower": "Skyrim.esm:092DE5",
+      "StatueDibellaGold": "Skyrim.esm:08F997",
+      "BYOHHouseInteriorPart206ShrineDibella": "HearthFires.esm:000B57",
+      "ShrineOfZenithar": "Skyrim.esm:0D987B",
+      "BYOHHouseInteriorPart191ShrineArkay": "HearthFires.esm:00F3A5",
+      "BYOHHouseInteriorPart193ShrineMara": "HearthFires.esm:00F3A7",
+      "BYOHHouseInteriorPart195ShrineZenithar": "HearthFires.esm:00F3A9"
+     }
+    },
+    {
+     "what": "banks of candles",
+     "pieces": {
+      "GlazedCandles01": "Skyrim.esm:0B9BE0",
+      "GlazedCandlesStatic": "Skyrim.esm:0C841C",
+      "ImpCandelabraCandle01": "Skyrim.esm:05F222",
+      "ImpCandelabraCandle02": "Skyrim.esm:0CE026",
+      "SilverCandleStick01": "Skyrim.esm:086017"
+     }
+    },
+    {
+     "what": "a lute in Dibella's house",
+     "pieces": {
+      "Lute": "Skyrim.esm:0DABAB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nisswo",
+   "kind": "faction",
+   "name": "The Nisswo",
+   "names": [
+    "The Nisswo",
+    "Nisswo"
+   ],
+   "shows": "Hardly anything: a mat, a stone, a bowl. A Nisswo owns nothing that would be missed.",
+   "hides": "They will tell you.",
+   "colours": "Black, undyed cloth, wet stone.",
+   "light": "One lamp, let go out.",
+   "sound": "A question, then quiet.",
+   "mark": "None.",
+   "secret": "No secret room. The old temples have their sacrifice floors, dry now.",
+   "player": "Riddles answered, a blessing of a kind, a coin to give away.",
+   "sources": [
+    "story/lore/topics/sithis-nisswo-shadowscales.md, The two Sithises and Named Sithis sites"
+   ],
+   "signature": [
+    {
+     "what": "a small shrine of Sithis",
+     "pieces": {
+      "00GV_SithisShrine": "ArgonianLakeHouse.esl:000037"
+     }
+    },
+    {
+     "what": "Nisswo coins left for whoever wants them",
+     "pieces": {
+      "XanmeerNisswoCoin": "King of the Murkmire.esp:19DFC8"
+     }
+    },
+    {
+     "what": "a single Argonian candle",
+     "pieces": {
+      "00GV_Candle01": "ArgonianLakeHouse.esl:00000E",
+      "00GV_ArgonianCandle01": "ArgonianLakeHouse.esl:000039"
+     }
+    }
+   ]
+  },
+  {
+   "id": "forest-green",
+   "kind": "people",
+   "name": "The Root-Folk of Helstrom",
+   "names": [
+    "The Root-Folk of Helstrom"
+   ],
+   "shows": "Living root for a wall, wood and bone even in a rich house, Hist sap on the shelf. Nothing in stone.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Bark, moss, amber.",
+   "light": "Sap-glow and clay lamps.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "A totem by the door.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Sap, forage, a story about the tree.",
+   "sources": [
+    "newworld/sources/research/cultures.json (forest-green)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "Hist sap jars",
+     "pieces": {
+      "HistSap": "King of the Murkmire.esp:394B35",
+      "CIPHTBMJungleHistSap": "Here There Be Monsters - Curse of Cipactli.esp:79B2F3"
+     }
+    },
+    {
+     "what": "bone bowls",
+     "pieces": {
+      "ALPAShamanBoneBowl01": "King of the Murkmire.esp:080CAF",
+      "ALPAShamanBoneBowl02": "King of the Murkmire.esp:080CB0",
+      "ALPAShamanBoneBowl03": "King of the Murkmire.esp:080CB3"
+     }
+    },
+    {
+     "what": "a totem",
+     "pieces": {
+      "00GV_ArgonianTotem01": "ArgonianLakeHouse.esl:000013"
+     }
+    },
+    {
+     "what": "reed baskets",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "CIPHTBMNativeBasket": "Here There Be Monsters - Curse of Cipactli.esp:468B26",
+      "00GV_BasketSmall01": "ArgonianLakeHouse.esl:000035"
+     }
+    },
+    {
+     "what": "bone chimes",
+     "pieces": {
+      "00GV_ArgonianBoneChimes01": "ArgonianLakeHouse.esl:00002D",
+      "00GV_ArgonianBoneChimes02": "ArgonianLakeHouse.esl:00003C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "jade",
+   "kind": "people",
+   "name": "The Sedge-Wardens of Jal-Veesa",
+   "names": [
+    "The Sedge-Wardens of Jal-Veesa"
+   ],
+   "shows": "Reed everywhere: mats, baskets, bundles in place of shelves, fish drying over it all.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Straw, black and gold weaving.",
+   "light": "Reed-shaded lamps.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "The black-and-gold tapestry, where the tribe runs the ground.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Mats, dried fish, a boat ride.",
+   "sources": [
+    "newworld/sources/research/cultures.json (jade)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "their weaving",
+     "pieces": {
+      "ALPAClutterTapestry01": "King of the Murkmire.esp:0157EC"
+     }
+    },
+    {
+     "what": "reed baskets",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "CIPHTBMNativeBasket": "Here There Be Monsters - Curse of Cipactli.esp:468B26",
+      "00GV_BasketSmall01": "ArgonianLakeHouse.esl:000035"
+     }
+    },
+    {
+     "what": "a fish drying rack",
+     "pieces": {
+      "00GV_FishRack": "ArgonianLakeHouse.esl:000036"
+     }
+    },
+    {
+     "what": "woven table and chair",
+     "pieces": {
+      "00GV_WovenTable01": "ArgonianLakeHouse.esl:000029",
+      "00GV_WovenChair01LR": "ArgonianLakeHouse.esl:000045"
+     }
+    }
+   ]
+  },
+  {
+   "id": "indigo",
+   "kind": "people",
+   "name": "The Naka-Desh",
+   "names": [
+    "The Naka-Desh"
+   ],
+   "shows": "The barest rooms in the marsh, with fishing gear on every surface and a riddle scratched on a post.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Dark wood, river brown.",
+   "light": "One lamp.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "Tin chimes in memory of the Kothringi.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "A riddle traded for passage; fish.",
+   "sources": [
+    "newworld/sources/research/cultures.json (indigo)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "a fish drying rack",
+     "pieces": {
+      "00GV_FishRack": "ArgonianLakeHouse.esl:000036"
+     }
+    },
+    {
+     "what": "oars and fish spears",
+     "pieces": {
+      "ShipOar01Murkmire": "King of the Murkmire.esp:26FDEC",
+      "HTBMWeaponsHarpoonIrnSm": "Here There Be Monsters.esp:05351A"
+     }
+    },
+    {
+     "what": "chimes",
+     "pieces": {
+      "ALPAClutterWindchime01Red": "King of the Murkmire.esp:08EAE0",
+      "ALPAClutterWindchime01Green": "King of the Murkmire.esp:198D11",
+      "ALPAClutterWindchime01Yellow": "King of the Murkmire.esp:198D13",
+      "00GV_ArgonianBoneChimes01": "ArgonianLakeHouse.esl:00002D"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lime",
+   "kind": "people",
+   "name": "The Agaceph",
+   "names": [
+    "The Agaceph"
+   ],
+   "shows": "A light raft-house with more books than plates, taken from dead missions and dried page by page.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Scale-bright cloth on pale reed.",
+   "light": "A reading lamp.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "None.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Books, Illusion teaching.",
+   "sources": [
+    "newworld/sources/research/cultures.json (lime)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "mission books",
+     "pieces": {
+      "Book0ArgonianAccountBook1": "Skyrim.esm:01AFD7",
+      "Book0ArgonianAccountBook3": "Skyrim.esm:01AFFC",
+      "RuinedBook": "Skyrim.esm:0CE70B",
+      "RuinedBook02": "Skyrim.esm:0E4897",
+      "Book2CommonPensionOfAncestorMoth": "Skyrim.esm:03010A"
+     }
+    },
+    {
+     "what": "Argonian bookshelf",
+     "pieces": {
+      "00GV_ArgonianBookshelf": "ArgonianLakeHouse.esl:00002C"
+     }
+    },
+    {
+     "what": "reed baskets",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "CIPHTBMNativeBasket": "Here There Be Monsters - Curse of Cipactli.esp:468B26",
+      "00GV_BasketSmall01": "ArgonianLakeHouse.esl:000035"
+     }
+    }
+   ]
+  },
+  {
+   "id": "magenta",
+   "kind": "people",
+   "name": "The Hutan-Tzel",
+   "names": [
+    "The Hutan-Tzel"
+   ],
+   "shows": "Carving on every post, in runes only they can read; a guest is told which ones not to touch.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Red ochre, dark timber.",
+   "light": "A fire in the middle.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "Their own totems, at the edge of their ground.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "A bargain, hides, a warning worth heeding.",
+   "sources": [
+    "newworld/sources/research/cultures.json (magenta)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "rune totems",
+     "pieces": {
+      "00GV_ArgonianTotem01": "ArgonianLakeHouse.esl:000013",
+      "CIPHTBMRuinsXanGraveStake1": "Here There Be Monsters - Curse of Cipactli.esp:2EF781"
+     }
+    },
+    {
+     "what": "carved bone",
+     "pieces": {
+      "00GV_ArgonianBone01": "ArgonianLakeHouse.esl:000021",
+      "ALPAShamanBoneBowl01": "King of the Murkmire.esp:080CAF"
+     }
+    },
+    {
+     "what": "hides",
+     "pieces": {
+      "CrocodilePelt": "King of the Murkmire.esp:000A09",
+      "SwampStalkerHide": "King of the Murkmire.esp:005BCC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "plum",
+   "kind": "people",
+   "name": "The Three Waters Tribe",
+   "names": [
+    "The Three Waters Tribe"
+   ],
+   "shows": "Everything can be lifted into a boat by nightfall, and one smuggled luxury never leaves the shelf.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Shell, silver-grey reed.",
+   "light": "A boat lantern brought in.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "None.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "A quiet route past customs, shellfish.",
+   "sources": [
+    "newworld/sources/research/cultures.json (plum)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "clam shells as dishes",
+     "pieces": {
+      "00GV_ClamDish01": "ArgonianLakeHouse.esl:00002A"
+     }
+    },
+    {
+     "what": "reed baskets",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "CIPHTBMNativeBasket": "Here There Be Monsters - Curse of Cipactli.esp:468B26",
+      "00GV_BasketSmall01": "ArgonianLakeHouse.esl:000035"
+     }
+    },
+    {
+     "what": "hammocks",
+     "pieces": {
+      "ArgoniaHammockBed": "ArgoniaOwn.esp:000A10",
+      "SOMRHammockLeft": "Journey to Baan Malur.esp:0FFA2B",
+      "SOMRHammockRight": "Journey to Baan Malur.esp:0FFA2C"
+     }
+    },
+    {
+     "what": "one piece of silver",
+     "pieces": {
+      "SilverCandleStick01": "Skyrim.esm:086017",
+      "CandlePlateSilver": "Journey to Baan Malur.esp:2E4CB9"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pearl",
+   "kind": "people",
+   "name": "The Spray-Folk of Seafalls",
+   "names": [
+    "The Spray-Folk of Seafalls"
+   ],
+   "shows": "Sea things among the plates: votives of shell and drift, because the sea remembers for them.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Salt white, sea grey.",
+   "light": "Shuttered lamps against the spray.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "Votives hung in the falls.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Votives to buy, a dive.",
+   "sources": [
+    "newworld/sources/research/cultures.json (pearl)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "shells",
+     "pieces": {
+      "00GV_ClamDish01": "ArgonianLakeHouse.esl:00002A"
+     }
+    },
+    {
+     "what": "chimes in the wind",
+     "pieces": {
+      "00GV_ArgonianBoneChimes01": "ArgonianLakeHouse.esl:00002D",
+      "00GV_ArgonianBoneChimes02": "ArgonianLakeHouse.esl:00003C",
+      "ALPAClutterWindchime01Green": "King of the Murkmire.esp:198D11"
+     }
+    },
+    {
+     "what": "candles for the drowned",
+     "pieces": {
+      "00GV_Candle01": "ArgonianLakeHouse.esl:00000E",
+      "00GV_ArgonianCandle01": "ArgonianLakeHouse.esl:000039"
+     }
+    }
+   ]
+  },
+  {
+   "id": "crimson-red",
+   "kind": "people",
+   "name": "The Warden Marches",
+   "names": [
+    "The Warden Marches"
+   ],
+   "shows": "Soldiers' families in old stone: tankards, plain plates, an Archein grandfather's sword over the bed.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Grey stone, iron.",
+   "light": "Torches and a hearth.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "The Archwardens' banner on the fort, none at home.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "A bed for a toll, arms.",
+   "sources": [
+    "newworld/sources/research/cultures.json (crimson-red)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "weapon plaques",
+     "pieces": {
+      "WeaponRackPlaque": "Skyrim.esm:084CF2",
+      "WeaponRackMid": "Skyrim.esm:08AF5B",
+      "01weaponrack2": "Black Marsh.esm:2076F7"
+     }
+    },
+    {
+     "what": "reed baskets",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "CIPHTBMNativeBasket": "Here There Be Monsters - Curse of Cipactli.esp:468B26",
+      "00GV_BasketSmall01": "ArgonianLakeHouse.esl:000035"
+     }
+    },
+    {
+     "what": "Argonian lanterns",
+     "pieces": {
+      "00GV_ArgonianLantern01": "ArgonianLakeHouse.esl:00003B",
+      "00GV_ArgonianLantern02": "ArgonianLakeHouse.esl:00000F",
+      "00GV_ArgonianLantern03": "ArgonianLakeHouse.esl:00000D",
+      "00GV_ArgonianLantern04": "ArgonianLakeHouse.esl:000016",
+      "ALPAClutterLantern01": "King of the Murkmire.esp:0CC2AD"
+     }
+    }
+   ]
+  },
+  {
+   "id": "oxblood",
+   "kind": "people",
+   "name": "The Chime-Keepers",
+   "names": [
+    "The Chime-Keepers"
+   ],
+   "shows": "Tin and copper where every other marsh people has clay, and chimes at every eave and beam.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Tin, copper, oxblood red.",
+   "light": "Light thrown off metal.",
+   "sound": "Chimes.",
+   "mark": "A chime for each of the family.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Metalwork, a Kothringi song.",
+   "sources": [
+    "newworld/sources/research/cultures.json (oxblood)",
+    "docs/design/room-goods.md, By culture",
+    "story/lore/topics/kothringi.md, Music and chimes"
+   ],
+   "signature": [
+    {
+     "what": "chimes",
+     "pieces": {
+      "ALPAClutterWindchime01Red": "King of the Murkmire.esp:08EAE0",
+      "ALPAClutterWindchime01Green": "King of the Murkmire.esp:198D11",
+      "ALPAClutterWindchime01Yellow": "King of the Murkmire.esp:198D13",
+      "Windchime": "Skyfall Sleeping Tree Overhaul.esp:00082A"
+     }
+    },
+    {
+     "what": "metal plates",
+     "pieces": {
+      "SOMRShipMetalPlate": "Journey to Baan Malur.esp:14D2DF",
+      "VLTMetalPlate": "Journey to Baan Malur.esp:08D336"
+     }
+    },
+    {
+     "what": "reed baskets",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "CIPHTBMNativeBasket": "Here There Be Monsters - Curse of Cipactli.esp:468B26",
+      "00GV_BasketSmall01": "ArgonianLakeHouse.esl:000035"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rust",
+   "kind": "people",
+   "name": "The Clay-Mound People of Aroxhu",
+   "names": [
+    "The Clay-Mound People of Aroxhu"
+   ],
+   "shows": "Fired clay at every wealth, dye pots by the door, handprints in the wall.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Red clay, indigo and madder dyes.",
+   "light": "Oil lamps of clay.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "The potter's own stamp.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Pots, dyes, clay.",
+   "sources": [
+    "newworld/sources/research/cultures.json (rust)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "painted pots",
+     "pieces": {
+      "ALPAClutterPottery01": "King of the Murkmire.esp:0A3261",
+      "ALPAClutterPottery02": "King of the Murkmire.esp:0A3262",
+      "ALPAClutterPottery03": "King of the Murkmire.esp:0A3263",
+      "ALPAClutterPottery04": "King of the Murkmire.esp:0A3264",
+      "ALPAClutterPottery05": "King of the Murkmire.esp:0A3265",
+      "ALPAClutterPottery06": "King of the Murkmire.esp:0A3266",
+      "00GV_PaintedUrn01": "ArgonianLakeHouse.esl:000004"
+     }
+    },
+    {
+     "what": "paint and dye",
+     "pieces": {
+      "ALPAClutterPaintRed": "King of the Murkmire.esp:1A3202",
+      "ALPAClutterPaintBlue": "King of the Murkmire.esp:1A3203",
+      "ALPAClutterPaintBrown": "King of the Murkmire.esp:1A3201",
+      "ALPAClutterPaintGreen": "King of the Murkmire.esp:1A3205"
+     }
+    },
+    {
+     "what": "clay plates and cups",
+     "pieces": {
+      "00GV_Plate01": "ArgonianLakeHouse.esl:00000C",
+      "00GV_Plate02": "ArgonianLakeHouse.esl:000009",
+      "00GV_Plate03": "ArgonianLakeHouse.esl:00000A",
+      "00GV_Cup": "ArgonianLakeHouse.esl:00000B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sky-blue",
+   "kind": "people",
+   "name": "The Stone-Sleepers of Tsonac",
+   "names": [
+    "The Stone-Sleepers of Tsonac"
+   ],
+   "shows": "Stone benches and niches older than the family, a bowl for reading dreams, a quarryman's tools.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Honey stone, sky-blue cloth.",
+   "light": "A lamp in each niche.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "None; they are a people, not a party.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "A dream read, stone, Alteration.",
+   "sources": [
+    "newworld/sources/research/cultures.json (sky-blue)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "Argonian lanterns",
+     "pieces": {
+      "00GV_ArgonianLantern01": "ArgonianLakeHouse.esl:00003B",
+      "00GV_ArgonianLantern02": "ArgonianLakeHouse.esl:00000F",
+      "00GV_ArgonianLantern03": "ArgonianLakeHouse.esl:00000D",
+      "00GV_ArgonianLantern04": "ArgonianLakeHouse.esl:000016",
+      "ALPAClutterLantern01": "King of the Murkmire.esp:0CC2AD"
+     }
+    },
+    {
+     "what": "bone bowls",
+     "pieces": {
+      "ALPAShamanBoneBowl01": "King of the Murkmire.esp:080CAF",
+      "ALPAShamanBoneBowl02": "King of the Murkmire.esp:080CB0",
+      "ALPAShamanBoneBowl03": "King of the Murkmire.esp:080CB3"
+     }
+    },
+    {
+     "what": "pots and urns",
+     "pieces": {
+      "00GV_PaintedUrn01": "ArgonianLakeHouse.esl:000004",
+      "ALPAClutterPottery01": "King of the Murkmire.esp:0A3261",
+      "ALPAClutterPottery02": "King of the Murkmire.esp:0A3262",
+      "ALPAClutterPottery03": "King of the Murkmire.esp:0A3263",
+      "ALPAClutterPottery04": "King of the Murkmire.esp:0A3264",
+      "ALPAClutterPottery05": "King of the Murkmire.esp:0A3265",
+      "ALPAClutterPottery06": "King of the Murkmire.esp:0A3266"
+     }
+    },
+    {
+     "what": "reed baskets",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "CIPHTBMNativeBasket": "Here There Be Monsters - Curse of Cipactli.esp:468B26",
+      "00GV_BasketSmall01": "ArgonianLakeHouse.esl:000035"
+     }
+    },
+    {
+     "what": "native wicker seats",
+     "pieces": {
+      "CIPHTBMNativeChair": "Here There Be Monsters - Curse of Cipactli.esp:468B23",
+      "CIPHTBMNativeSofa": "Here There Be Monsters - Curse of Cipactli.esp:468B24"
+     }
+    }
+   ]
+  },
+  {
+   "id": "steel-blue",
+   "kind": "people",
+   "name": "The Mine-Burners of the Banujha",
+   "names": [
+    "The Mine-Burners of the Banujha"
+   ],
+   "shows": "Iron plates from burned concessions and one Imperial thing hung up as a trophy, scorched.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Char, iron, steel-blue.",
+   "light": "A banked fire.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "A burnt beam over the door.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Iron, a grudge to serve.",
+   "sources": [
+    "newworld/sources/research/cultures.json (steel-blue)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "metal plates",
+     "pieces": {
+      "SOMRShipMetalPlate": "Journey to Baan Malur.esp:14D2DF",
+      "VLTMetalPlate": "Journey to Baan Malur.esp:08D336"
+     }
+    },
+    {
+     "what": "an Imperial trophy, spoilt",
+     "pieces": {
+      "ImpCandelabraNoCandle": "Skyrim.esm:05F221",
+      "ImpChandellierNoCandle01": "Skyrim.esm:05D6E8",
+      "RuinedBook": "Skyrim.esm:0CE70B"
+     }
+    },
+    {
+     "what": "racked weapons",
+     "pieces": {
+      "WeaponRackMid": "Skyrim.esm:08AF5B",
+      "01weaponrack2": "Black Marsh.esm:2076F7",
+      "WeaponRackPlaque": "Skyrim.esm:084CF2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "kind": "people",
+   "name": "The Archon Harbour Folk",
+   "names": [
+    "The Archon Harbour Folk"
+   ],
+   "shows": "One foreign piece in most houses, and doors that open on the water as often as the street.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Brick, gold, harbour green.",
+   "light": "Lamps that can be read from a boat.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "A pilot's number.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Passage, foreign goods.",
+   "sources": [
+    "newworld/sources/research/cultures.json (gold)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "sea charts",
+     "pieces": {
+      "TGLT04EastEmpireShippingRoutes": "Skyrim.esm:060CC2",
+      "MapofTamriel": "Journey to Baan Malur.esp:06BBA2"
+     }
+    },
+    {
+     "what": "oars and rope",
+     "pieces": {
+      "ShipOar01": "Skyrim.esm:050E77",
+      "ShipOar01Murkmire": "King of the Murkmire.esp:26FDEC",
+      "SOMRHangingRope1": "Journey to Baan Malur.esp:02430A",
+      "SOMRHangingRope2": "Journey to Baan Malur.esp:02430B"
+     }
+    },
+    {
+     "what": "Argonian lanterns",
+     "pieces": {
+      "00GV_ArgonianLantern01": "ArgonianLakeHouse.esl:00003B",
+      "00GV_ArgonianLantern02": "ArgonianLakeHouse.esl:00000F",
+      "00GV_ArgonianLantern03": "ArgonianLakeHouse.esl:00000D",
+      "00GV_ArgonianLantern04": "ArgonianLakeHouse.esl:000016",
+      "ALPAClutterLantern01": "King of the Murkmire.esp:0CC2AD"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pale-green",
+   "kind": "people",
+   "name": "The Gideon Frontier",
+   "names": [
+    "The Gideon Frontier"
+   ],
+   "shows": "An Imperial town house with an Argonian living in it: Cyrodilic furniture, red clay beside silver, no tribal thing without its story.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Brick, cream, pale green.",
+   "light": "Candles and candelabra.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "None in a home.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Town trades, books, Imperial cooking.",
+   "sources": [
+    "newworld/sources/research/cultures.json (pale-green)",
+    "docs/design/room-goods.md, By culture",
+    "story/lore/gideon.md"
+   ],
+   "signature": [
+    {
+     "what": "Imperial candelabra and candles",
+     "pieces": {
+      "ImpCandelabraCandle01": "Skyrim.esm:05F222",
+      "ImpCandelabraCandle02": "Skyrim.esm:0CE026",
+      "ImpCandle01": "Skyrim.esm:0C56C4",
+      "SilverCandleStick01": "Skyrim.esm:086017",
+      "GlazedCandles01": "Skyrim.esm:0B9BE0"
+     }
+    },
+    {
+     "what": "noble or town chairs and desks",
+     "pieces": {
+      "NobleChair01": "Skyrim.esm:06B691",
+      "NobleChair02Front": "Skyrim.esm:0C2A01",
+      "NobleDesk01": "Skyrim.esm:0D70EC",
+      "NobleDesk02": "Skyrim.esm:0D70ED",
+      "DLC2CommonDesk01": "Dragonborn.esm:031F91"
+     }
+    },
+    {
+     "what": "books",
+     "pieces": {
+      "Book0ArgonianAccountBook1": "Skyrim.esm:01AFD7",
+      "Book0ArgonianAccountBook3": "Skyrim.esm:01AFFC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rose",
+   "kind": "people",
+   "name": "Lilmoth and the Murkmire Coast",
+   "names": [
+    "Lilmoth and the Murkmire Coast"
+   ],
+   "shows": "A new stilt house with drowned Old Lilmoth in it: a tide-marked chair, a tile fished up.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Rose wash, driftwood.",
+   "light": "Lanterns over water.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "None.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Dock goods, a dive into the old quarter.",
+   "sources": [
+    "newworld/sources/research/cultures.json (rose)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "Murkmire pottery",
+     "pieces": {
+      "ALPAClutterPottery01": "King of the Murkmire.esp:0A3261",
+      "ALPAClutterPottery02": "King of the Murkmire.esp:0A3262",
+      "ALPAClutterPottery03": "King of the Murkmire.esp:0A3263",
+      "ALPAClutterPottery04": "King of the Murkmire.esp:0A3264",
+      "ALPAClutterPottery05": "King of the Murkmire.esp:0A3265",
+      "ALPAClutterPottery06": "King of the Murkmire.esp:0A3266"
+     }
+    },
+    {
+     "what": "Argonian lanterns",
+     "pieces": {
+      "00GV_ArgonianLantern01": "ArgonianLakeHouse.esl:00003B",
+      "00GV_ArgonianLantern02": "ArgonianLakeHouse.esl:00000F",
+      "00GV_ArgonianLantern03": "ArgonianLakeHouse.esl:00000D",
+      "00GV_ArgonianLantern04": "ArgonianLakeHouse.esl:000016",
+      "ALPAClutterLantern01": "King of the Murkmire.esp:0CC2AD"
+     }
+    },
+    {
+     "what": "Argonian tapestry",
+     "pieces": {
+      "ALPAClutterTapestry02": "King of the Murkmire.esp:0157ED"
+     }
+    },
+    {
+     "what": "rustic Murkmire furniture",
+     "pieces": {
+      "ALPARusticTable01": "King of the Murkmire.esp:08EAC6",
+      "ALPARusticBench01": "King of the Murkmire.esp:08EAC9",
+      "ALPARusticChair01": "King of the Murkmire.esp:08EACB",
+      "ALPARusticShelf01": "King of the Murkmire.esp:08EAC5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "olive",
+   "kind": "people",
+   "name": "The Island of Blackrose",
+   "names": [
+    "The Island of Blackrose"
+   ],
+   "shows": "One piece from every neighbour, and a bolt on the inside of every door.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Olive, old grey stone.",
+   "light": "Low, shuttered.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "None.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Anything, at a price.",
+   "sources": [
+    "newworld/sources/research/cultures.json (olive)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "goods of many rivers",
+     "pieces": {
+      "ALPAClutterTapestry02": "King of the Murkmire.esp:0157ED",
+      "CandlePlateSilver": "Journey to Baan Malur.esp:2E4CB9",
+      "00GV_PaintedUrn01": "ArgonianLakeHouse.esl:000004"
+     }
+    },
+    {
+     "what": "reed baskets",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "CIPHTBMNativeBasket": "Here There Be Monsters - Curse of Cipactli.esp:468B26",
+      "00GV_BasketSmall01": "ArgonianLakeHouse.esl:000035"
+     }
+    },
+    {
+     "what": "prison iron put to use",
+     "pieces": {
+      "ImperialWallShackle01": "Skyrim.esm:06F791",
+      "MetalCage01": "Skyrim.esm:0AA041"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stone-grey",
+   "kind": "people",
+   "name": "The Shadowfen Border",
+   "names": [
+    "The Shadowfen Border"
+   ],
+   "shows": "A Dunmer house or an Argonian one on the same causeway, never the two on one shelf.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Grey stone, ash, reed.",
+   "light": "Dunmer lanterns or clay lamps.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "A Dunmer shop banner on a Dunmer shop.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "Customs papers, both peoples' cooking.",
+   "sources": [
+    "newworld/sources/research/cultures.json (stone-grey)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "Dunmer lanterns",
+     "pieces": {
+      "DLC2DarkElfLantern01": "Dragonborn.esm:039129",
+      "DLC2DarkElfLantern02": "Dragonborn.esm:03912A",
+      "DLC2DarkElfLantern03": "Dragonborn.esm:039BB6",
+      "DLC2DarkElfLanternGlow01": "Dragonborn.esm:039BB4",
+      "DLC2DarkElfLanternGlow04": "Dragonborn.esm:039BBB"
+     }
+    },
+    {
+     "what": "Dunmer urns and shelves",
+     "pieces": {
+      "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
+      "DLC2DarkElfUrn01Food": "Dragonborn.esm:03A609",
+      "DLC2DarkElfShelf01": "Dragonborn.esm:021740",
+      "DLC2DarkElfShelf03": "Dragonborn.esm:021741"
+     }
+    },
+    {
+     "what": "reed baskets",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD",
+      "00GV_ArgonianBasketContainer": "ArgonianLakeHouse.esl:000005",
+      "CIPHTBMNativeBasket": "Here There Be Monsters - Curse of Cipactli.esp:468B26",
+      "00GV_BasketSmall01": "ArgonianLakeHouse.esl:000035"
+     }
+    }
+   ]
+  },
+  {
+   "id": "umber",
+   "kind": "people",
+   "name": "Soulrest and the Topal Coast",
+   "names": [
+    "Soulrest and the Topal Coast"
+   ],
+   "shows": "Imperial pieces gone shabby: chipped, odd, mended with rope.",
+   "hides": "What a guest should not see is taken to the Hist, not locked up.",
+   "colours": "Umber, faded red.",
+   "light": "Half a candelabrum.",
+   "sound": "Water, reeds, talk in Jel.",
+   "mark": "None.",
+   "secret": "Their private corner is the sleeping mat and what lies under it.",
+   "player": "A mixed port's goods and talk.",
+   "sources": [
+    "newworld/sources/research/cultures.json (umber)",
+    "docs/design/room-goods.md, By culture"
+   ],
+   "signature": [
+    {
+     "what": "worn Imperial candelabra",
+     "pieces": {
+      "ImpCandelabraCandleOff01": "Skyrim.esm:05F223",
+      "ImpCandelabraNoCandle": "Skyrim.esm:05F221",
+      "ImpCandelabraCandle01": "Skyrim.esm:05F222"
+     }
+    },
+    {
+     "what": "rope and nets of the coast",
+     "pieces": {
+      "SOMRHangingRope1": "Journey to Baan Malur.esp:02430A",
+      "SOMRHangingRope2": "Journey to Baan Malur.esp:02430B",
+      "ShipOar01": "Skyrim.esm:050E77"
+     }
+    },
+    {
+     "what": "ruined books",
+     "pieces": {
+      "RuinedBook": "Skyrim.esm:0CE70B",
+      "RuinedBook02": "Skyrim.esm:0E4897"
+     }
+    }
+   ]
+  },
+  {
+   "id": "naga",
+   "kind": "people",
+   "name": "The Naga and the Naga-Kur",
+   "names": [
+    "The Naga and the Naga-Kur",
+    "Naga"
+   ],
+   "shows": "Hides, bone and height: racks no other people could reach. Weapons made from their own honoured dead.",
+   "hides": "Whose bones they are, until asked.",
+   "colours": "Mud, bone, red face paint.",
+   "light": "A smoky fire of Starblossom.",
+   "sound": "Low drums.",
+   "mark": "A skull on a post at the edge of their ground.",
+   "secret": "The chief sits apart with the best hide and the oldest blade.",
+   "player": "A fight, a trade in hides, a dream if they let you.",
+   "sources": [
+    "story/lore/tribes.md:5-17",
+    "story/lore/topics/material-culture.md, Craft and materials"
+   ],
+   "signature": [
+    {
+     "what": "hides",
+     "pieces": {
+      "CrocodilePelt": "King of the Murkmire.esp:000A09",
+      "SwampStalkerHide": "King of the Murkmire.esp:005BCC",
+      "SwampLeviathanHide": "King of the Murkmire.esp:000864"
+     }
+    },
+    {
+     "what": "Naga chests",
+     "pieces": {
+      "ALPARusticChest01LootNaga": "King of the Murkmire.esp:005DBA"
+     }
+    },
+    {
+     "what": "skulls and bones",
+     "pieces": {
+      "BoneArgSkull": "King of the Murkmire.esp:0611C8",
+      "BoneArgSkullFull": "King of the Murkmire.esp:0611C9",
+      "BoneArgSkullFullStatic": "King of the Murkmire.esp:0611C6",
+      "BoneArgSkullStatic": "King of the Murkmire.esp:0611C5",
+      "mihailgiantsnakeskull": "King of the Murkmire.esp:000B60",
+      "00GV_TrollSkullStatic": "ArgonianLakeHouse.esl:000017"
+     }
+    },
+    {
+     "what": "drums",
+     "pieces": {
+      "InstrumentDrumSTATIC": "King of the Murkmire.esp:01ACD5",
+      "00GV_Drum": "ArgonianLakeHouse.esl:000008"
+     }
+    },
+    {
+     "what": "bone chimes",
+     "pieces": {
+      "00GV_ArgonianBoneChimes01": "ArgonianLakeHouse.esl:00002D",
+      "00GV_ArgonianBoneChimes02": "ArgonianLakeHouse.esl:00003C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dunmer",
+   "kind": "people",
+   "name": "The Dunmer of the north and east",
+   "names": [
+    "The Dunmer of the north and east",
+    "Dunmer"
+   ],
+   "shows": "An ancestor shelf before anything else, urns, low lanterns, a good rug on a plain floor. Dres houses in Thorn, the old minority in Stormhold.",
+   "hides": "Which side of the coffles the family stood on.",
+   "colours": "Ash, ochre, deep red, dark timber.",
+   "light": "Paper-coloured Dunmer lanterns; a candle that is never let go out at the shelf.",
+   "sound": "Quiet; a prayer to the family's dead.",
+   "mark": "A trade's cloth banner, never a tribe's.",
+   "secret": "The ancestors' niche is the private heart of the house.",
+   "player": "Morrowind goods and food, a skill book, an heirloom chest.",
+   "sources": [
+    "story/lore/thorn.md:9-11",
+    "story/lore/extrapolation/argonia-4e201-state.md section 4, Thorn",
+    "cities/thorn/CULTURAL-IDENTITY.md in the kit repository"
+   ],
+   "signature": [
+    {
+     "what": "ancestor or saint shrine",
+     "pieces": {
+      "DunmerShrineVeloth": "Journey to Baan Malur.esp:2F2568",
+      "DunmerShrineNerevar": "Journey to Baan Malur.esp:2F2566",
+      "DLC2ShrineAzura02": "Journey to Baan Malur.esp:2125E9",
+      "DLC2ShrineBoethiah02": "Journey to Baan Malur.esp:291AA1",
+      "DLC2ShrineMephala02": "Journey to Baan Malur.esp:291AA2",
+      "AzuraShrineDunmeri": "Journey to Baan Malur.esp:2125E7"
+     }
+    },
+    {
+     "what": "Dunmer urns",
+     "pieces": {
+      "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
+      "DLC2DarkElfUrn01Food": "Dragonborn.esm:03A609",
+      "DLC2DarkElfUrn01Drinks": "Journey to Baan Malur.esp:03DD82",
+      "DLC2DarkElfUrn01Grain": "Journey to Baan Malur.esp:03DB60"
+     }
+    },
+    {
+     "what": "Dunmer lanterns",
+     "pieces": {
+      "DLC2DarkElfLantern01": "Dragonborn.esm:039129",
+      "DLC2DarkElfLantern02": "Dragonborn.esm:03912A",
+      "DLC2DarkElfLantern03": "Dragonborn.esm:039BB6",
+      "DLC2DarkElfLanternGlow01": "Dragonborn.esm:039BB4",
+      "DLC2DarkElfLanternGlow04": "Dragonborn.esm:039BBB"
+     }
+    },
+    {
+     "what": "hung rugs and tapestries",
+     "pieces": {
+      "TapestryRug01": "Journey to Baan Malur.esp:230F44",
+      "TapestryRug02": "Journey to Baan Malur.esp:230F46",
+      "TapestryRug03": "Journey to Baan Malur.esp:230F48",
+      "Tapestry01": "Journey to Baan Malur.esp:230F23",
+      "Tapestry02": "Journey to Baan Malur.esp:230F31"
+     }
+    },
+    {
+     "what": "Dunmer shelves",
+     "pieces": {
+      "DLC2DarkElfShelf01": "Dragonborn.esm:021740",
+      "DLC2DarkElfShelf03": "Dragonborn.esm:021741",
+      "DLC2DarkElfShelf04": "Dragonborn.esm:021742",
+      "DLC2DarkElfShelf05": "Dragonborn.esm:021743"
+     }
+    }
+   ]
+  },
+  {
+   "id": "velothi",
+   "kind": "people",
+   "name": "The Cantemiric Velothi (dead)",
+   "names": [
+    "The Cantemiric Velothi (dead)"
+   ],
+   "shows": "Tombs under towns, all doors facing inward, webs carved in black stone.",
+   "hides": "What the Flu left.",
+   "colours": "Black stone, ash.",
+   "light": "None of their own: ash glow, a gap in the roof.",
+   "sound": "Dripping, mist.",
+   "mark": "The web of Mephala.",
+   "secret": "The lowest hall is the oldest.",
+   "player": "Urns, grave-goods, a shrine.",
+   "sources": [
+    "story/lore/topics/lost-peoples.md, Cantemiric Velothi",
+    "newworld/story/data/db/place_note.jsonl (kaochalit)"
+   ],
+   "signature": [
+    {
+     "what": "ash pits",
+     "pieces": {
+      "RedoranAshPit01": "Dragonborn.esm:035150",
+      "RedoranAshPit02": "Dragonborn.esm:035D52",
+      "RedoranAshPit03": "Journey to Baan Malur.esp:3B6C6A"
+     }
+    },
+    {
+     "what": "burial urns",
+     "pieces": {
+      "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
+      "DLC2DarkElfUrnLidless": "Journey to Baan Malur.esp:217111",
+      "AshlanderUrn01": "CampNewZainab.esp:000086",
+      "AshlanderUrn02": "CampNewZainab.esp:000087"
+     }
+    },
+    {
+     "what": "Mephala's shrine",
+     "pieces": {
+      "DLC2ShrineMephala": "Dragonborn.esm:03A481",
+      "MephalaShrineSmall": "Journey to Baan Malur.esp:0668DF",
+      "DLC2ShrineMephala02": "Journey to Baan Malur.esp:291AA2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kothringi",
+   "kind": "people",
+   "name": "The Kothringi (dead)",
+   "names": [
+    "The Kothringi (dead)"
+   ],
+   "shows": "Ordered halls and barracks, silver-bright once, meals left half eaten in the year of the Flu.",
+   "hides": "Sealed doors they shut on their own sick.",
+   "colours": "Tin, silver, sea blue.",
+   "light": "Sky through broken roofs.",
+   "sound": "A chime still hung.",
+   "mark": "Chimes, and the sign of their gods.",
+   "secret": "The tomb is behind the shield wall.",
+   "player": "Arms, chimes, tablets.",
+   "sources": [
+    "story/lore/topics/kothringi.md sections 1 to 7"
+   ],
+   "signature": [
+    {
+     "what": "chimes",
+     "pieces": {
+      "Windchime": "Skyfall Sleeping Tree Overhaul.esp:00082A",
+      "ALPAClutterWindchime01Red": "King of the Murkmire.esp:08EAE0",
+      "ALPAClutterWindchime01Green": "King of the Murkmire.esp:198D11"
+     }
+    },
+    {
+     "what": "human bones where they lay",
+     "pieces": {
+      "BoneHumanSkullFullStatic": "Skyrim.esm:0C49EF",
+      "BoneHumanRibcageFullStatic": "Skyrim.esm:0C49ED",
+      "BoneHumanSpineStatic": "Skyrim.esm:0C49F0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "barsaebic-ayleids",
+   "kind": "people",
+   "name": "The Barsaebic Ayleids (dead)",
+   "names": [
+    "The Barsaebic Ayleids (dead)"
+   ],
+   "shows": "White halls sunk in mud, blue stones still burning, slave quarters below.",
+   "hides": "What was done to the Argonians in the lower rooms.",
+   "colours": "White stone, cold blue.",
+   "light": "Welkynd stones.",
+   "sound": "A ringing silence.",
+   "mark": "None.",
+   "secret": "Behind the treasury, the breeding pits.",
+   "player": "Welkynd stones, chests, Alteration tablets.",
+   "sources": [
+    "story/lore/topics/lost-peoples.md, Barsaebic Ayleids"
+   ],
+   "signature": [
+    {
+     "what": "welkynd stones",
+     "pieces": {
+      "ccBGS_ARWelkyndStoneWhite01": "Update.esm:0031F1",
+      "ccBGS_ARWelkyndStoneWhite02": "Update.esm:0031F2",
+      "ArgoniaPackAyldArStoneWelkynd01": "ArgoniaOwn.esp:00C374",
+      "ArgoniaPackAyldArStoneWelkyndGreat01": "ArgoniaOwn.esp:00C375"
+     }
+    },
+    {
+     "what": "Ayleid chests and jars",
+     "pieces": {
+      "AYLDChest01Loot": "King of the Murkmire.esp:735217",
+      "AYLDChest02Loot": "King of the Murkmire.esp:735219",
+      "AYLDJar01Loot": "King of the Murkmire.esp:73521C",
+      "AYLDJar01Potions": "King of the Murkmire.esp:73521D"
+     }
+    },
+    {
+     "what": "stone beds",
+     "pieces": {
+      "ccBGS_ARFurnitureBedSingle01": "CCAyliedRuinsResources.esp:000805",
+      "ccBGS_ARFurnitureBedSingle02": "CCAyliedRuinsResources.esp:000808"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lilmothiit",
+   "kind": "people",
+   "name": "The Lilmothiit (dead)",
+   "names": [
+    "The Lilmothiit (dead)"
+   ],
+   "shows": "Low round dens of turf, made for people half our height.",
+   "hides": "That some may have hidden instead of dying.",
+   "colours": "Leaf, earth, fox red.",
+   "light": "Holes in the turf.",
+   "sound": "Wind over a burrow.",
+   "mark": "None.",
+   "secret": "A back burrow behind each den.",
+   "player": "Small buried hoards.",
+   "sources": [
+    "story/lore/topics/lost-peoples.md, Lilmothiit",
+    "newworld/story/data/db/building_style.jsonl (kind.lilmothiit-ruin)"
+   ],
+   "signature": [
+    {
+     "what": "small bones",
+     "pieces": {
+      "BoneDeerSkullStatic": "Skyrim.esm:073CD8",
+      "BoneDeerSkull": "Skyrim.esm:073CC1"
+     }
+    },
+    {
+     "what": "rotted baskets",
+     "pieces": {
+      "ALPAClutterBasket01": "King of the Murkmire.esp:08EADC",
+      "ALPAClutterBasket02": "King of the Murkmire.esp:08EADD"
+     }
+    }
+   ]
+  }
+ ]
+}

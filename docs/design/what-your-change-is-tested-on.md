@@ -126,7 +126,10 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   `python -m tools.places serves <place>` (a second), run by the draft check and by the lane check on a change to the
   programme, the people or a room's `space.json`; `--owed` lists each chest, book or service designed and not yet
   there, which is never a fault. A person moved or taken away can break it: a shop with nobody selling, a home nobody
-  lives in, a door shut by day.
+  lives in, a door shut by day. The same check reads whose each room is ([whose room it is](whose-room-it-is.md)): a
+  faction's hall says so in its row (`whose`), a furnished room has at least one of its owner's signature things, and a
+  `front` shows none of the inner ones. `python -m tools.places.whose <place>` lists what shows each owner; a change to
+  the looks themselves is followed by `python -m tools.places.whose --write`.
 
 ## A walk, a street, an outdoor piece or the ground
 

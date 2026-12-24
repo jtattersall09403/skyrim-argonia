@@ -507,8 +507,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-01; issue comments:927; owner, #94
   - holds the agent to: a sign's board fits the building it hangs on; one we hold first.
 
-## 3. Kit interiors and rooms (38)
+## 3. Kit interiors and rooms (39)
 
+- **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
+  - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
 - **NEW-every-interior-serves-the-player** "For all interiors agents: must obey my rulings about every interior serving a purpose for the player ... A city full of people's homes that affect nothing about what the player can *do* in their playthrough is boring."
   - 2026-12-24; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/every-interior-serves-the-player.md; ~/.argonia/state/handover.md:569; not yet in docs/rulings-index.jsonl
   - holds the agent to: every building and room has a stated give to the player before rooms are made or finished; a plain home with nothing for the player is a fault (yardsticks: skill place-design, homes about a fifth of a city, four homes in five hold something, about 60% of doors open by day).
@@ -625,8 +628,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-01; docs/owner-items.jsonl:98
   - holds the agent to: a lodge or inn fits the number of people sent to it.
 
-## 4. Furnishing and dressing (47)
+## 4. Furnishing and dressing (48)
 
+- **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
+  - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
 - **NEW-every-interior-serves-the-player** "For all interiors agents: must obey my rulings about every interior serving a purpose for the player ... A city full of people's homes that affect nothing about what the player can *do* in their playthrough is boring."
   - 2026-12-24; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/every-interior-serves-the-player.md; ~/.argonia/state/handover.md:569; not yet in docs/rulings-index.jsonl
   - holds the agent to: every building and room has a stated give to the player before rooms are made or finished; a plain home with nothing for the player is a fault (yardsticks: skill place-design, homes about a fifth of a city, four homes in five hold something, about 60% of doors open by day).
@@ -1741,8 +1747,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-19; issue comments:1384; owner, #131
   - holds the agent to: Imperial roads and bridges from the Gideon road kit, aged and mossy; Dunmer ones from the Dunmer kits; no jarring change between pieces.
 
-## 8. Minor places (88)
+## 8. Minor places (89)
 
+- **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
+  - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
 - **G-pale-harvest-source-shipwreck** "Overriding something I said earlier: you can actually deliver Ysan (custom build not source place, get one of the cloud sessions to do it when they're free; reason through what can be directly reused if anything from existing kits, per our kit and reuse strategy, building and material cultures etc) and pale harvest (use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed land if needed to raise it up). Sort out the question about undead and draugr and whether they're too Nordic or not. And deliver the whole of that main quest so it doesn't just end at the point of leaving thorn. With Ysan (and all other minor places that the main quest touches), factor quest requirements into the minor places reauthor that's happening, they can still be reauthored if we want but just need to also enable the main quest stuff as required."
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: source shipwreck, mast slanted out of the water, seabed patched up if needed.

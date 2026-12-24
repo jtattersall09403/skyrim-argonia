@@ -2391,3 +2391,10 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - The Argonian dead use the bodies that Curse of Cipactli and King of the Murkmire made for them: the Bog Blight for
   the drowned, and tailed Xanmeer, Naga and Argonian skeletons. Ghosts and wraiths are Skyrim's ghosts, dressed as the people they were.
 - The table of who uses what is in `docs/design/ecology.md`, "The walking dead"; the reason is point 7 of decision 0006.
+
+## 2026-12-24: a room looks as if its owners furnished it (chat; the rule is the lead's reading of his question)
+
+- He asked: "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
+- An interior is furnished to look as if the people or faction it belongs to furnished it. Each faction and people that
+  owns rooms has a look with its signature things in `docs/design/whose-room-it-is.md`; each room's row says whose it
+  is; a respectable front shows two or three small wrong things, and the rooms behind it show the owner plainly.

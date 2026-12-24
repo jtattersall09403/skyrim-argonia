@@ -2861,6 +2861,7 @@
   {
    "room": "Archive",
    "use": "shop",
+   "whose": "gideon-council",
    "gives": [
     {
      "kind": "trader-bookseller",
@@ -2919,6 +2920,7 @@
   {
    "room": "CouncilSeat",
    "use": "hall",
+   "whose": "gideon-council",
    "gives": [
     {
      "kind": "trainer",
@@ -2940,6 +2942,7 @@
   {
    "room": "Custody",
    "use": "watch",
+   "whose": "gideon-council",
    "gives": [
     {
      "kind": "law",
@@ -2955,6 +2958,7 @@
   {
    "room": "Dibellaseum",
    "use": "temple",
+   "whose": "nine-divines",
    "gives": [
     {
      "kind": "shrine-blessing",
@@ -2977,6 +2981,7 @@
   {
    "room": "HearingHall",
    "use": "hall",
+   "whose": "gideon-council",
    "gives": [
     {
      "kind": "treasure",
@@ -3250,6 +3255,7 @@
   {
    "room": "Home32",
    "use": "office",
+   "whose": "gideon-council",
    "gives": [
     {
      "kind": "way-on",
@@ -3356,6 +3362,7 @@
   {
    "room": "Home40",
    "use": "hideout",
+   "whose": "ruction-ring",
    "gives": [
     {
      "kind": "treasure",
@@ -3378,6 +3385,7 @@
   {
    "room": "HomeCastleBankFactors",
    "use": "home",
+   "whose": "topal-bay-company",
    "gives": [
     {
      "kind": "treasure",
@@ -3400,6 +3408,7 @@
   {
    "room": "HomeCastleGateTollHouse",
    "use": "office",
+   "whose": "gideon-council",
    "gives": [
     {
      "kind": "treasure",
@@ -3411,6 +3420,7 @@
   {
    "room": "HomeCompany",
    "use": "office",
+   "whose": "topal-bay-company",
    "gives": [
     {
      "kind": "trader-spells",
@@ -3638,6 +3648,7 @@
   {
    "room": "Retreat",
    "use": "home",
+   "whose": "nine-divines",
    "gives": [
     {
      "kind": "skill-book",
@@ -3669,6 +3680,7 @@
   {
    "room": "RuctionHall",
    "use": "hall",
+   "whose": "ruction-ring",
    "gives": [
     {
      "kind": "fence",
@@ -3741,6 +3753,7 @@
   {
    "room": "Vesting",
    "use": "store",
+   "whose": "nine-divines",
    "gives": [
     {
      "kind": "treasure",
@@ -3804,6 +3817,8 @@
    "room": "WatchCellar",
    "site": "imperial-ruin-m25-m85",
    "use": "hideout",
+   "whose": "smugglers",
+   "side": "inner",
    "gives": [
     {
      "kind": "boss-chest",

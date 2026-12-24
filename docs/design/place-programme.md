@@ -21,7 +21,7 @@ place's own files hold those facts and every description of a room or a street i
 | `who`, `rule` | the peoples, how they live, who rules, the law | the place record's notes, `held_by`, `demographics`, `influences`; the lore; `place_law` |
 | `needs` | each building, room, spot or street the place must have, what must be true of it, `firm` or `soft`, where it is in the kit, whether it is met | the record's gives (`gives`: `<site>/<seq>`), the stories' "What each quest needs of its places" tables (`story`: the keys `needs open` prints), the quest records' placements, `ties.jsonl`, `place-law`, his rulings |
 | `people` | each person or group with a role: where they sleep, where they work, their day, how many beds | the quest records, the gives, the ties, the record's people note |
-| `rooms` | every room behind a door from outside: its `use`, and its `gives`, what the player gets, uses or learns there (`tools/places/serves.py` holds the shape), and its `beds`, the places to sleep the kit built in it (`built_first beds`); a fort built with the city has its rows here under its `site` | `place-design`, What each door gives |
+| `rooms` | every room behind a door from outside: its `use`, and its `gives`, what the player gets, uses or learns there (`tools/places/serves.py` holds the shape), `whose` it is where a faction, an office or a faith runs it, with its `side` (`front` or `inner`) where it hides something ([whose room it is](whose-room-it-is.md)), and its `beds`, the places to sleep the kit built in it (`built_first beds`); a fort built with the city has its rows here under its `site` | `place-design`, What each door gives |
 | `day` | the hours a usual person keeps, so the spots for a meal, a drink, a prayer, a wash and a seat | `place-npcs` |
 | `forbidden` | what must not be there | the law, the lore, his rulings |
 | `soft` | the estimates the build overwrites | the record's population and footprint |
@@ -69,7 +69,7 @@ must hold. `python -m tools.places programme room <place> <space>` prints all of
 | What is sold and kept | goods on show are the seller's own list; the containers and their locks | `newworld/sources/stock/places/<place>.json` (`traders`, `containers`, `loose`, `possessions`) |
 | Quest people and things | the spot stays free and is reached; the thing is not doubled by dressing; each state of the room | `quests.jsonl`, `states.jsonl` |
 | The law | the cell, the stolen goods chest, the labour spot; none where the law is native and it says so | `place_law`, `draft.jail`, `draft.owing_chest` |
-| Who runs it | whose hall and banner, members' bed and chest | `runner.json` |
+| Who runs it | the owner's look: its signature things, what it hides, its banner, members' bed and chest | the programme's `rooms` (`whose`, `side`) with [the looks](whose-room-it-is.md); `runner.json` |
 | Promises | each thing the records say stands there | `promises.jsonl` |
 | Rulings | what he has said of the place or of every place | `python -m tools.places rulings <place>` |
 | Ties | a buyer's goods, a traveller's bed, a stranger's keepsake | `newworld/sources/ties/ties.jsonl` |

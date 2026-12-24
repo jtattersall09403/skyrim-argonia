@@ -9,7 +9,7 @@ the city's programme under its own `site`:
                 "seq": <the record's give it is>, "person": "<who gives it>", "quest": "<quest id>"}],
      "errand": "<what somebody here wants done, where the records already tell of it>"}
 
-A `skill-book` give says which held book it is (`item`), one copy of a title across all places. A `treasure` lies behind a
+A row may also say whose room it is (`whose`, `side`, `whose_owed`: tools/places/whose.py). A `skill-book` give says which held book it is (`item`), one copy of a title across all places. A `treasure` lies behind a
 lock unless its give says `"open": true` (things in plain sight, taking them theft).
 
 A kind is one of newworld/sources/research/give_kinds.json (`kinds`, and the few `room_kinds` only a room gives). When a
@@ -27,6 +27,8 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+
+from tools.places import whose
 
 ROOT = Path(__file__).resolve().parents[2]
 PLACES = ROOT / "newworld/places"
@@ -89,7 +91,7 @@ def load(place: str, places: Path = PLACES) -> dict:
     outer = {r["door"]["to_space"] for r in refs["exterior"] if (r.get("door") or {}).get("to_space") and not r.get("removed")}
     return {"place": place, "rows": rows(place, root), "spaces": spaces, "folk": folk, "refs": refs,
             "outer": outer & set(spaces) or set(spaces), "kinds": kinds(),
-            "locks": doors.kinds(folk, households, persons),
+            "locks": doors.kinds(folk, households, persons), "runner": _json(base / "runner.json"),
             "stock": _json(root / f"newworld/sources/stock/places/{place}.json"),
             "gives": {g["seq"]: g for g in _jsonl(ROOT / "newworld/story/data/db/place_give.jsonl") if g["place_id"] == place}}
 
@@ -171,6 +173,7 @@ def judge(P: dict, kind: str | None) -> list[str]:
     out += [f"serves: {s} is no room of the place" for s in sorted(set(named) - set(P["spaces"]))]
     people, lived = {p["name"] for p in P["folk"]}, {p.get("home") for p in P["folk"]}
     out += [f for r in table if r["room"] in P["spaces"] for f in _row_faults(P, r, people, lived)]
+    out += whose.faults(table, P["refs"], P.get("runner") or {})
     if kind in HOMES and table:
         m = measure(P)
         if m["homes_share"] > HOMES[kind]:

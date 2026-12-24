@@ -46,7 +46,7 @@ REACH = (
     (re.compile(rf"^{PROGRAMME}$"), {"serves", "cast"}),
     (re.compile(r"^spaces/[^/]+/space\.json$"), {"doors", "glaze", "serves", "cast"}),
     (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors", "blocks"}),
-    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast"}),
+    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast", "serves"}),
     (re.compile(r"^spaces/"), {"doors", "glaze"}),
     (re.compile(r"^kit_blocks\.json$"), {"blocks"}),
     (re.compile(r"^land\.jsonl$"), {"seat", "signs", "ways"}),
@@ -241,7 +241,7 @@ def last_main_commit(pid: str, mb: str, repo: Path = ROOT) -> str:
 RULE_SRC = {"seat": ["tools/places/seat.py"], "lights": ["tools/places/draft/hang.py"],
             "signs": ["tools/places/signhang.py"], "ways": ["tools/places/ways.py"], "doors": ["tools/places/draft/doors.py"],
             "life": ["tools/places/life.py"], "glaze": ["tools/places/rulings.py"],
-            "promises": ["tools/places/promises.py"], "serves": ["tools/places/serves.py"],
+            "promises": ["tools/places/promises.py"], "serves": ["tools/places/serves.py", "tools/places/whose.py"],
             "cast": ["tools/places/built_first.py"], "rooms": ["tools/places/rooms_rest.py"]}
 
 

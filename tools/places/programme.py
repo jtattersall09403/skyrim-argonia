@@ -19,6 +19,8 @@ import json
 import sys
 from pathlib import Path
 
+from tools.places import whose
+
 ROOT = Path(__file__).resolve().parents[2]
 PROGRAMMES = ROOT / "newworld/sources/programmes"
 DB = ROOT / "newworld/story/data/db"
@@ -74,10 +76,12 @@ def page(doc: dict) -> str:
     if doc.get("rooms"):
         out += ["## What each room gives the player", "",
                 "Every door earns its opening. The room is furnished for the use in this table, with the thing it gives in "
-                "its place: a shop's counter and goods, a locked chest, the book on its shelf, the spare bed.", "",
-                "| Room | What it is | What it gives the player |", "|---|---|---|"]
-        out += [f"| `{r['room']}` | {r['use']} | {'; '.join(g['what'] for g in r['gives']) or 'nothing'} |" for r in doc["rooms"]]
-        out += [""]
+                "its place: a shop's counter and goods, a locked chest, the book on its shelf, the spare bed. A room with an "
+                "owner is furnished to look as if that owner furnished it, by the looks below the table.", "",
+                "| Room | What it is | Whose | What it gives the player |", "|---|---|---|---|"]
+        out += [f"| `{r['room']}` | {r['use']} | {_whose(r)} | {'; '.join(g['what'] for g in r['gives']) or 'nothing'} |"
+                for r in doc["rooms"]]
+        out += ["", *[whose.look(whose.owners()[o]) for o in sorted({r["whose"] for r in doc["rooms"] if r.get("whose")})]]
     out += ["## The people who need a bed and a place to work", "",
             "| Who | What they do | People | Sleeps in | Works at | Their day | Firm | State |",
             "|---|---|---|---|---|---|---|---|"]
@@ -92,6 +96,10 @@ def page(doc: dict) -> str:
     out += [f"- {t}" for t in doc["forbidden"]]
     out += ["", "## Estimates you may overwrite", ""] + [f"- {t}" for t in doc["soft"]]
     return "\n".join(out) + "\n"
+
+
+def _whose(r: dict) -> str:
+    return whose.owners()[r["whose"]]["name"] + (f" ({r['side']})" if r.get("side") else "") if r.get("whose") else ""
 
 
 def export(place: str, to: Path, folder: Path = PROGRAMMES) -> None:
@@ -148,6 +156,7 @@ def room(place: str, space: str) -> dict:
     refs = {r["id"] for r in _rows(base / "spaces" / space / "refs.jsonl")}
     plan = (_doc(base / "place.json").get("draft") or {})
     programme = load(place) if (PROGRAMMES / f"{place}.json").exists() else {"needs": []}
+    row = next((r for r in serves.rows(place) or [] if r["room"] == space), None)
     return {
         "place": place, "space": space, "name": _doc(base / "spaces" / space / "space.json").get("name"),
         "place_wealth": next((w for w in _db("place_wealth", place)), {}).get("why"),
@@ -162,7 +171,7 @@ def room(place: str, space: str) -> dict:
         "promises": [{k: r.get(k) for k in ("id", "what", "verdict", "why")} for r in _rows(base / "promises.jsonl")
                      if r.get("person") in ids or refs & set(r.get("refs") or [])
                      or space in f"{r.get('what')} {r.get('why')}".split()],
-        "for_the_player": next((r for r in serves.rows(place) or [] if r["room"] == space), None),
+        "for_the_player": row, "whose": whose.owners().get((row or {}).get("whose")),
         "needs": [n for n in programme["needs"] if space in n["where"]]}
 
 

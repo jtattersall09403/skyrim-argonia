@@ -14,7 +14,7 @@ time's; a fort retaken has the present holders' things laid over the makers' (th
 [ruins-and-delves](ruins-and-delves.md)).
 
 **Culture.** The office's, not the town's: an Imperial court is Imperial in an Argonian town; a Hist sanctum is the
-tribe's.
+tribe's; a faction's house has [that faction's look](../../../../docs/design/whose-room-it-is.md).
 
 **Banners and signs** only for the owner they were made for (`place-signs`; `banner-make` for a new one).
 

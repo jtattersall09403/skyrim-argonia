@@ -160,6 +160,8 @@ or minor places. The finished design is read against it row by row before any ro
    design says whether the place names its streets on posts, from what it should feel like (an ordered city may; an
    organic one does not), and checks that every door a player is sent to shows its name on the local map.
 10. **The table.** One row per room, the design's deliverable, is the programme's `rooms` (What each door gives);
+   a room a faction, an office or a faith runs says so in its row (`whose`, `side`:
+   [whose room it is](../../../docs/design/whose-room-it-is.md)), and what it gives the player fits that owner.
    `python -m tools.places serves <place> --table` prints it with each room's name, its people and when it is open.
    The design document says only what the rows cannot: the quarters, the spread, and each building's openings.
 

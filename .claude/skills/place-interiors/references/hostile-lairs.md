@@ -7,7 +7,8 @@ its own pieces and by [ruins-and-delves](ruins-and-delves.md) for the makers' la
 **What the whole-place questions usually turn up.** The band: how many, who leads, what they live by (smuggled
 goods, prisoners, loot, a rite); a watch at the way in; where they rest (crowded, rough), eat, drink and dice; the
 leader's corner, its best things and the key; the store of what they deal in; a cult's altar or a slaver's cages;
-the way out they keep for themselves. The player's way: the watch met first, the band's common part, the leader
+the way out they keep for themselves. A band or cult that is one of our factions has
+[its own look](../../../../docs/design/whose-room-it-is.md), and that page says how its hidden rooms differ from its front. The player's way: the watch met first, the band's common part, the leader
 last.
 
 **Layers.** The band's, over the place they took (a cave, a ruin, a warehouse, a ship).
