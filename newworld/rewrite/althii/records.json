@@ -14,7 +14,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Half of Daubed Hall is fat red clay under thatch. The other half is a cage of posts and beams with the sky in it. A planter's mansion had rotted down to its frame, and a hut-maker began to coat it in clay. Her descendants have not finished.",
+   "summary": "Half of Daubed Hall is fat red clay under thatch. The other half is a cage of posts and beams with the sky in it. A planter's mansion had rotted to its frame when a hut-maker began to coat it in clay. Her descendants are still at work.",
    "name_from": {
     "from": "built",
     "by": "Lilmoth's rice buyers, for the house as they see it from the dyke",
@@ -38,17 +38,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A tall gabled house stands in the rice. One end is rounded and solid. The other is only timber. Where they meet is a raw edge of clay, higher than a person. Carved door heads are sunk in the red wall on one side and stand bare on the other. The yard smells of wet clay and cut straw.",
+     "text": "A tall gabled house stands in the rice. One end is rounded and solid. The other is only timber. Between them the clay stops in a raw edge, higher than a person. Carved door heads are sunk in the red wall on one side and stand bare on the other. The yard smells of wet clay and cut straw.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The bare joists run two storeys up to the raw edge of the clay, and a person can walk out along them. Under the clay end is the mansion's brick cellar. It was walled up long ago with boards and stones, and the planters are inside.",
+     "text": "The bare posts rise two storeys beside the raw edge of the clay. A person can walk out to it along the joists. Under the clay end is the mansion's brick cellar, closed with boards and rubble. Two of the planters were buried in it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The landholder, her two brothers, their steward and an old watchman. A visitor is handed a basket of wet clay at the gate and is expected to carry it up to the edge. Putting it down is rude.",
+     "text": "The landholder, her two brothers, their steward and an old watchman. Whoever comes in at the gate is handed a basket of wet clay to carry up to the edge. Putting it down is rude.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -58,17 +58,17 @@
     },
     {
      "aspect": "present",
-     "text": "The last rains cut into the raw edge. The brothers want it closed soon, but the old joists frighten them. A sword hilt has come out of the clay there. The cellar's boards have been prised loose from outside.",
+     "text": "The last rains cut into the raw edge. The brothers want it closed before the next, but the old joists frighten them. A sword hilt has come out of the clay there. At night footsteps sound in the cellar.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Breton planters built it in the Third Era. After 4E 48 Treads-the-Clay came from Shadowfen for the land. She packed her clay with the planters' broken goods to bind it.",
+     "text": "Breton planters built it in the Third Era. After 4E 48 a hut-maker, Treads-the-Clay, came from Shadowfen for the land. She bound her clay with the planters' broken goods.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Two dead planters have risen in the cellar. The joists are narrow and high above the floor.",
+     "text": "The two dead planters have risen in the cellar. The joists are narrow and high above the floor.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -192,7 +192,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The posts of Palmwine House are alive. A white mansion hangs on thirty palms over the beach, and their fronds shade its roof. Plank bridges climb from the porch to tapping platforms in the taller crowns, out over the surf. The last bridge has not been crossed for two years.",
+   "summary": "The posts of Palmwine House are alive. A white mansion hangs over the beach on thirty palms, whose fronds shade its roof. Plank bridges climb from the porch to tapping platforms in the taller crowns, out over the surf. The last bridge has not been crossed for two years.",
    "name_from": {
     "from": "built",
     "by": "the lightermen of the Lilmoth coast, for what they load there",
@@ -216,37 +216,37 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A square white house with a pillared porch stands high among bent palms. Their trunks go up through its floors. Three small platforms hang in crowns towards the sea, each higher than the last. Under it stone steps climb from the sand and end in the air. Clay cups hang under the cut fronds, sweet and sour.",
+     "text": "A square white house with a pillared porch stands high among bent palms. Their trunks go up through its floors. Three small platforms hang in crowns towards the sea, each higher than the last. Under it stone steps climb from the sand and end in the air. Clay cups catch sap below the cut fronds. The air smells of yeast.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The steps, the kitchen and the wine vault on the sand are the planter's first house. Seawater stands waist-deep in the vault to cool the jars. The upper bedroom of the house above is locked, and the steward says that it is empty.",
+     "text": "The steps, the kitchen and the wine vault on the sand are the planter's first house. Seawater stands waist-deep in the vault and cools the jars. In the house above, one upper bedroom is locked. The steward says that it is empty.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A landholder, his mate, their grown son and daughter and a steward who taps the palms. Palm wine sours by evening. A guest who puts his cup aside for later gives offence.",
+     "text": "A landholder, his mate, their grown son and daughter and a steward who taps the palms. Two oarsmen sleep in the old kitchen. Palm wine sours by evening, so a guest who puts his cup aside for later gives offence.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Palm wine and rice go by lighter to Lilmoth and Archon. The estate's oarsmen also row for Fort Reedmoth.",
+     "text": "Palm wine and rice go by lighter to Lilmoth and Archon. The steward lends the oarsmen to Fort Reedmoth.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Two years ago a storm undercut the outermost palm, and the last bridge slopes. The landholder's father fell from it. His amulet hangs in the far crown, where he watched for the lighters. One bound for Archon is missing.",
+     "text": "Two years ago a storm undercut the outermost palm, so the last bridge slopes. The landholder's father fell from it. His amulet hangs in the far crown, where he watched for the lighters. One bound for Archon is missing.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "An Archein planter's house flooded in the Third Era. Cut posts rot in salt water, so Murkmire builders hung another on living palms. This family came after 4E 48.",
+     "text": "A planter of the Archein, a landowning clan of Argonians, lost a house here to floods. Cut posts rot in salt water, so Murkmire builders hung another on living palms.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles lie in the dyke behind the beach. The last bridge slopes over rocks and surf.",
+     "text": "Crocodiles lie in the dyke behind the beach. The last bridge hangs over rocks and surf.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -344,9 +344,9 @@
    },
    "demographics": {
     "basis": "planned",
-    "reasoning": "One Argonian family of the coast and its steward.",
+    "reasoning": "One Argonian family of the coast, its steward and two oarsmen.",
     "counts": {
-     "ArgonianRace": 5
+     "ArgonianRace": 7
     },
     "why": {}
    },
@@ -359,7 +359,7 @@
     {
      "id": "shore-access",
      "radius_m": 60,
-     "why": "the seaward palms stand at the edge of the surf, and the rice lighter lands on the beach"
+     "why": "the seaward palms stand at the edge of the surf. The rice lighter lands on the beach"
     }
    ]
   },
@@ -377,7 +377,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Wasps as large as ponies built the comb in this dead tree and left it. A family sleeps in the lower cells, which have six walls each and stand above any flood. The steps to the upper cells are boarded over, and there is scratching behind the boards.",
+   "summary": "Wasps as large as ponies built the comb in this dead tree and left it. A family sleeps in the lower cells, which have six walls each and stand above any flood. Something is scratching in the upper cells. The family has boarded over the steps to them.",
    "name_from": {
     "from": "built",
     "by": "the family's own name for it, since the farmer's mother moved in",
@@ -411,7 +411,7 @@
     },
     {
      "aspect": "people",
-     "text": "A farmer, her mate and his brother. They light the comb with jars of glowing fungus, because paper burns. A visitor who climbs up with a lit torch is shouted at. Their eggs go to Lilmoth's Hist.",
+     "text": "A farmer, her mate and his brother. They light the comb with jars of glowing fungus, because paper burns. A visitor who climbs up with a lit torch is shouted at. The farmer has carried two eggs to Lilmoth's tree.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -421,12 +421,12 @@
     },
     {
      "aspect": "present",
-     "text": "Kotu gava, swarming insects that bite, have nested in the upper cells. Giant snakes come from Bamboo Den at night and take the family's fowls. The couple will pay a hunter who kills the largest.",
+     "text": "Kotu gava, swarming insects that bite, have nested in the upper cells. Giant snakes come from Bamboo Den at night and take fowls. The farmer and her mate will pay a hunter to kill the largest snake.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Wasps chewed the comb out of wood in the time of the farmer's mother, then built elsewhere. She moved in and coated it with depassa gum.",
+     "text": "Wasps chewed the comb out of wood in the time of the farmer's mother, then built elsewhere. She moved in and coated it with hard gum from depassa trees.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -443,7 +443,7 @@
       "locator": "story/lore/topics/fauna-hazards.md"
      },
      "section": "Everyday hazards",
-     "rests": "Giant wasps the size of ponies live in the marsh, and so do kotu gava."
+     "rests": "Giant wasps the size of ponies live in the marsh. So do kotu gava."
     },
     {
      "source": {
@@ -456,7 +456,7 @@
      "rests": "Gum from the depassa tree sets very hard."
     },
     {
-     "rests": "The wasps have left one of their nests, and a family lives in it."
+     "rests": "The wasps have left one of their nests to a family of farmers."
     }
    ],
    "gives": [
@@ -511,7 +511,7 @@
       "part": "the root hollow"
      }
     ],
-    "interiors": "The comb, a climb of six-sided cells, and the root hollow.",
+    "interiors": "The comb, a climb of six-sided cells and the root hollow.",
     "pieces": [
      "wasps' comb outside, ridged and gummed",
      "six-sided cell, open, cut through and capped",
@@ -548,7 +548,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "One windowless block of scorched stone is left of a burnt fort. Bandits camp before its iron door. They have tried wedges, fire and forty blows of a ram. Behind the door the bar is still in its brackets, where the garrison put it.",
+   "summary": "One windowless block of scorched stone is left of a burnt fort. Bandits camp before its iron door, which has withstood wedges, fire and forty blows of a ram. It is barred on the inside. The garrison put the bar there, nearly two hundred years ago.",
    "name_from": {
     "from": "built",
     "by": "islanders, after the fire",
@@ -570,44 +570,44 @@
       "source": "plain English"
      }
     ],
-    "means": "the fort with the black door",
+    "means": "the black fort with the door",
     "like": "Fort Black Boot (docs/research/place-names.md, section 2)"
    },
    "under": "small",
    "notes": [
     {
      "aspect": "look",
-     "text": "A square block, black to half its height, stands in a field of burnt stumps. Low broken walls make a shell before its iron door. A lamp hangs on a chain there, over the leader's chair and a pool of spilt oil. A lookout's post of black timber stands at the road end. The stone still smells of soot.",
+     "text": "A square block, black to half its height, stands in a field of burnt stumps. Low broken walls ring the ground before its iron door. A lamp hangs on a chain there, over the bandit leader's chair and a pool of spilt oil. A lookout's post of black timber stands at the road end. The stone still smells of soot.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Steps go down from the shell to a flooded cellar. A drain leads from its far wall to the strongroom, a short swim. The iron grating that closed it has rusted through this year, and the bandits do not know. Legion soldiers lie dead inside, behind their own bar.",
+     "text": "Steps go down inside the broken walls to a flooded cellar. A drain leads from its far wall to the strongroom, a short swim. This year the iron grating across it rusted through. The bandits do not know. Legion soldiers lie dead beyond it, behind their own bar.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Six bandits, who attack on sight. Their leader takes young men from Sal-Axan and sells their labour for debts that they never owed.",
+     "text": "Six bandits, who attack on sight. Their leader seizes young men from Sal-Axan and sells them to whoever will pay, to work off debts that they never owed.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The bandits rob the island road. Villagers of Sal-Axan and the family of Horned Barn give them rice.",
+     "text": "The bandits rob travellers on the island road. Villagers of Sal-Axan and the family of Horned Barn give them rice.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The bandits have cut a ram out of the last roof beam and will try the door again within days. Fort Reedmoth's captain has put a price on the leader's head, but his patrols will not go into the ruin.",
+     "text": "The bandits have cut a heavier ram out of the last roof beam and will use it within days. Fort Reedmoth's captain has put a price on the leader's head, but his patrols will not go into the ruin.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The An-Xileel burnt this post of Fort Reedmoth when they drove out the Empire. Its last soldiers barred themselves in the pay store, and the smoke killed them.",
+     "text": "The An-Xileel burnt this post of Fort Reedmoth when they drove out the Empire. Its last soldiers barred themselves in the strongroom, where the smoke killed them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Bandits in the shell and a lookout at the road. The drain is dark and has no air in it.",
+     "text": "Bandits within the broken walls and a lookout at the road. The drain is dark and airless.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -622,7 +622,7 @@
      "rests": "The An-Xileel drove the Imperial forces out of Black Marsh."
     },
     {
-     "rests": "The last of one garrison shut themselves in their strongroom, and it is all that stands of their fort."
+     "rests": "The last of one garrison shut themselves in their strongroom, which is all that stands of their fort."
     }
    ],
    "gives": [
@@ -634,7 +634,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "road bandits in the shell, and a lookout on the black post",
+     "detail": "road bandits within the broken walls and a lookout on the black post",
      "count": 5,
      "reward": "treasure"
     },
@@ -718,7 +718,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A whale's jaw stands on the shore at Karketa, taller than any house. Wet cloths as long as a street hang from it on both sides, red, blue and yellow. A stranger may walk between them and buy. The loom is in the shed, whose door faces the sea.",
+   "summary": "A whale's jaw stands on the shore at Karketa, taller than any house. Wet cloths as long as a street hang from it on both sides, red, blue and yellow. A stranger may buy a length, but the loom is in a low shed whose door faces the sea.",
    "name_from": {
     "from": "map"
    },
@@ -726,7 +726,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Two jawbones meet in a point at the water's edge. Dyed cloth slopes from them to pegs along the beach. Behind stands one low short shed with its shutters closed. Stilt houses, fish racks and salt pans follow the shore. Colour drips from the hems, and the cloth slaps in the wind.",
+     "text": "Two jawbones meet in a point at the water's edge. Dyed cloth slopes from them to pegs along the beach. Behind stands one short shed with its shutters closed. Stilt houses, fish racks and salt pans follow the shore. Dye drips from the hems. The cloth slaps in the wind.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -736,7 +736,7 @@
     },
     {
      "aspect": "people",
-     "text": "Fishers and weavers, led by a headwoman. They teach the weave to their own kin alone. A stranger who asks how it is done is treated as a thief. Their hatchlings come from Lilmoth's tree.",
+     "text": "Fishers and weavers, led by a headwoman. They teach the weave to their own kin alone. A stranger who asks how it is done is treated as a thief. Hatching families go to Lilmoth and come home with the young.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -746,12 +746,12 @@
     },
     {
      "aspect": "present",
-     "text": "The dye boat sank on the reef with a year's cloth aboard, and a dreugh has denned with the bales. Another boat came home without one of its men. A Lilmoth family's salt pan has been fouled with lamp oil.",
+     "text": "The dye boat sank on the reef. A dreugh has denned with its bales of cloth. Another boat came home without one of its men. A Lilmoth family took a salt pan for a debt. Lamp oil has fouled it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Families settled here after 4E 48 and found a dead whale on the reef. They set up its jaw because sea wind dries long cloth in a day.",
+     "text": "Families settled here after 4E 48. A whale had died on the reef. They raised its jaw to hang their cloth high, where the wind dries it in a day.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -771,7 +771,7 @@
      "rests": "Argonians make a sturdy weave of grass and fibre and guard its secrets closely."
     },
     {
-     "rests": "One village weaves it in lengths as long as a street, and dries them on a whale's jaw."
+     "rests": "One village weaves it in lengths as long as a street and dries them on a whale's jaw."
     }
    ],
    "gives": [
@@ -910,7 +910,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The bank at White Pits is made of shells, thrown there after a thousand meals. The fox-folk sank their stores in it, one round pit beside another, and joined them below. Daylight falls through each mouth. In the last pit one jar is still sealed.",
+   "summary": "The bank at White Pits is made of shells from old meals. The fox-folk sank their stores in it, one round pit beside another. One jar is still sealed after more than six hundred years. Daylight falls on it through the mouth of the last pit.",
    "name_from": {
     "from": "built",
     "by": "the people of Karketa, for the bank as they see it from the sea",
@@ -934,22 +934,22 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A long low bank of white shell lies behind the beach. Round dark mouths open along its crest, each with a raised lip. Two turf domes have sunk in at the low end. The high end is a broken face over the sea, and the surf booms inside the pit that it has opened. Nothing grows on the shell.",
+     "text": "A long low bank of white shell lies behind the beach. Round dark mouths open along its crest, each with a raised lip. Two old turf domes have sunk in at the low end. The sea has broken the high end open. Shell cracks underfoot. The surf booms inside the broken pit.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Twelve pits, each shaped like a bell, are joined by cuts through the layered shell. Clay jars stand in the walls up to their necks, most of them full of dust. In the end pit the dead lie beside open jars of a healing paste. It did not cure them.",
+     "text": "Twelve bell-shaped pits are joined by cuts through the layered shell. Clay jars stand in the walls up to their necks, most of them full of dust. In the end pit lie fox-folk whom their healing paste did not save from the Flu, beside its open jars.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None alive. Karketa's people take no shell from the bank, because the dead are in it. They ask a stranger who has been inside to wash before he comes into the village.",
+     "text": "None alive. Karketa's people take no shell from the bank, because the dead are in it. They believe that the sickness is in the ground too, although it never killed an Argonian.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Old glass, silver and jars draw robbers from Lilmoth. The crabs have killed the last two.",
+     "text": "Robbers come from Lilmoth for old glass, silver and jars. Crabs killed the last two.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -959,12 +959,12 @@
     },
     {
      "aspect": "history",
-     "text": "The fox-folk dug here because shell drains, and it was the one dry ground on a wet shore. The last clan died of the Knahaten Flu in 2E 560.",
+     "text": "The fox-folk dug here because shell drains. It was the one dry ground on a wet shore. The last clan died of the Knahaten Flu in 2E 560.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "A king spider crab among the jars, and smaller ones in every pit on the way.",
+     "text": "A king spider crab among the jars. Smaller crabs in every pit on the way.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -985,7 +985,7 @@
       "locator": "story/lore/topics/lost-peoples.md"
      },
      "section": "Lilmothiit",
-     "rests": "The fox-folk had the whole southern coast, and the Knahaten Flu finished them around 2E 560."
+     "rests": "The fox-folk had the whole southern coast. The Knahaten Flu finished them around 2E 560."
     },
     {
      "rests": "At this camp the whole store of jars is still in the ground."
@@ -994,7 +994,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "a sealed jar of Mother's Mix, several doses that cure disease and heal, in the wall of the end pit",
+     "detail": "a sealed jar of Mother's Mix, several doses of a paste that heals and cures common disease, in the wall of the end pit",
      "count": 1,
      "sharp": true
     },
@@ -1070,7 +1070,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Giant bamboo grows up out of a hole in the paddies. A path goes down between its stems to halls that the fox-folk dug, swept and left. Pale mould covers their walls from floor to roof, and it glows. In a few places the wall has gone dark.",
+   "summary": "Giant bamboo grows up out of a hole in the paddies. A path goes down between its stems to halls that the fox-folk dug, swept and left. No lamp is needed there. Pale glowing mould covers the walls, but in a few places it has gone dark.",
    "name_from": {
     "from": "built",
     "by": "the farmers north of Lilmoth, for what stands on it",
@@ -1094,32 +1094,32 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "One feathery sheaf of bamboo leans outward from a round hollow, three times as high as a house. A low lip of turf rings the hollow. The stems are as thick as a leg, and they knock together in the wind. The air that comes up is warm and smells of wet earth.",
+     "text": "One feathery sheaf of bamboo leans outward from a round hollow, three times as high as a house. A low lip of turf rings the hollow. The stems, wider than a hand can grip, knock together in the wind. The air that comes up is warm and smells of wet earth.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Six round halls stand in water from the ankle to the waist, and it doubles the light. Hearths are clean and pegs are empty. On the clay of the last hall the clans cut the line of the coast and its dens. The mould shines brightest in the cuts.",
+     "text": "Water from ankle to waist deep covers the floors of six round halls. It doubles the light. The pegs on the walls are empty. On the clay of the last hall the clans cut the line of the coast and its dens. The mould shines brightest in the cuts.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None. The fox-folk left with all that they owned and shut the inner door from outside. Farmers here never cut the bamboo, because it marks the hole for people who walk at night.",
+     "text": "None. The fox-folk left nothing of their own behind. Farmers here never cut the bamboo, because it marks the hole for people who walk at night.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Gatherers from Lilmoth come down for the glowing mould, and hunters for snakeskin.",
+     "text": "Gatherers from Lilmoth come for the glowing mould. Hunters come for snakeskin.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Giant snakes have come in from the paddies for warmth. They lie along the walls and rub the mould away. A gatherer pressed a sheet of comb paper on the last wall to print its lines. A snake killed him.",
+     "text": "Giant snakes have come in for warmth. They lie along the walls and rub the mould away. A gatherer pressed a sheet of paper from Wasp Comb on the last wall to print its lines. A snake killed him.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The clans met here until they withdrew inland, before the Knahaten Flu. The first roof fell in after they had gone. Rain, bamboo and mould came in by the hole.",
+     "text": "Fox-folk clans dug it as a meeting place and withdrew inland before the Knahaten Flu. The first roof fell in later. Rain, bamboo and mould came in by the hole.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1136,7 +1136,7 @@
       "locator": "story/lore/topics/loading-facts.md"
      },
      "section": "fact.lilmoth-plants",
-     "rests": "Bamboo and lucan mould thrive in and around Lilmoth, and the mould glows with a pale phosphorescence."
+     "rests": "Bamboo and lucan mould thrive in and around Lilmoth. The mould glows with a pale phosphorescence."
     },
     {
      "source": {
@@ -1154,7 +1154,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the gatherer's sheet of comb paper, on which the glowing lines have printed, and which puts three hidden dens on the reader's map: White Pits, Coiled Mound and Rormasu-Tzel",
+     "detail": "the gatherer's sheet of paper, printed with the glowing lines, which puts three other fox-folk dens on the reader's map: White Pits, Coiled Mound and Rormasu-Tzel",
      "count": 1,
      "sharp": true
     },
@@ -1240,7 +1240,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A row of black plates stands in the split along the top of this hill, each as tall as a door. They are the back of a crocodile of a kind long dead. The fox-folk dug their den beneath the spine. Living crocodiles have it now, and one wears gold.",
+   "summary": "A row of black plates stands in the split along the top of this hill, each as tall as a door. They belong to a crocodile of a kind long dead. Fox-folk dug a den beneath its spine. Crocodiles have it now. One has a gold band on its foot.",
    "name_from": {
     "from": "built",
     "by": "the people of Nundi, for what lies in the hill",
@@ -1264,32 +1264,32 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A long green hill lies in the marsh grass, split open from end to end. Saw-toothed plates stand in the split, tallest in the middle. Turf has crept up between them. The way in is a square-cut hole behind the last plate. Flies hang over it, and the air smells of mud and old fish.",
+     "text": "A long green hill lies in the marsh grass, split open from end to end. Saw-toothed plates stand in the split, tallest in the middle. Turf has crept up between them. The way in is a square-cut hole behind the last plate. Flies hang over it. It smells of mud and old fish.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "One passage runs from tail to skull under a roof of backbone, as long as a trading ship. Round rooms open off both sides. A bull crocodile sleeps in the nest chamber under the jaw. One tooth above him is as long as his foot.",
+     "text": "One passage runs from tail to skull under a roof of backbone, longer than a river barge. Round rooms open off both sides. A bull crocodile sleeps in the nest chamber under the jaw. The teeth above him are as long as his own feet.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None. Nundi's farmers leave their dead goats at the hole, so that the crocodiles eat there and not in the paddies. They are angry with a stranger who moves one.",
+     "text": "None. Nundi's farmers leave their dead goats at the hole, so that the crocodiles eat there and not in the paddies.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Hunters from Nundi and Uluo come for hides and eggs, and stay near the way in.",
+     "text": "Hunters from Nundi and Uluo come for hides and eggs but stay near the way in.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The bull digs his bed in the silt of the nest chamber. This year he turned up a fox-folk arm-ring, and it went over his claws. A hunter saw it and went back for it. He is still inside.",
+     "text": "The bull digs his bed in the silt of the nest chamber. This year he turned up a fox-folk arm-ring, which slid over his claws. A hunter from Nundi saw it and went back alone. His body is still inside.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "A flood brought the dead beast from Helstrom before 1E 2828, when its kind died out. The fox-folk struck bone and followed it, because such a roof does not fall.",
+     "text": "A flood brought the dead beast from Helstrom before 1E 2828, when its kind died out. Fox-folk struck bone here and followed it, because a bone roof does not fall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1327,7 +1327,7 @@
      "rests": "Everything in Tamriel flows down to Black Marsh."
     },
     {
-     "rests": "One of them lies on the coast, where a flood left it."
+     "rests": "One of them lies near the coast, where a flood left it."
     }
    ],
    "gives": [
@@ -1416,7 +1416,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The passage into Coiled Mound winds three times round the hill, narrower at each turn. Fox-folk dug it when elves with long swords were hunting them. In the last turn a sword cannot be swung. Smugglers in the first turn believe that the rest is a dead end.",
+   "summary": "Fox-folk dug this passage when elves with long swords were hunting them. It winds three times round the hill, narrower at each turn, until a sword cannot be swung. The smugglers in the first turn believe that the rest is a dead end.",
    "name_from": {
     "from": "built",
     "by": "the first soldiers of Fort Reedmoth, for the hill as they see it from the wall",
@@ -1440,17 +1440,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A round knoll stands by the shore with a ridge of turf wound up it to a blunt top. The way in is a tall narrow arch between posts carved with a ring of fox tails. Crates lie under a sailcloth beside it. A path along the shore comes from the fort. The air there smells of tar.",
+     "text": "A round knoll stands by the shore with a ridge of turf wound up it to a blunt top. The way in is a tall narrow arch between posts carved with a ring of fox tails. Crates lie under a sailcloth beside it. A path along the shore comes from Fort Reedmoth. The air smells of tar.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The outer turn is a hall with a stair and side rooms. The coil goes on behind it and ends one person wide. One post there is worn smooth at the height of a fox's shoulder. Behind it a straight gallery runs to the back of the smugglers' hall.",
+     "text": "The outer turn is a hall with a stair and side rooms. The coil goes on behind it and ends one person wide. One post at the end is worn smooth, no higher than a fox-woman's shoulder. Behind it a straight gallery runs to the back of the smugglers' hall.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Seven smugglers, who attack intruders. Their headman buys hatchlings from families who cannot feed them. Soldiers from the fort say that they have never heard of the place.",
+     "text": "Seven smugglers, who attack intruders. Their headman also buys hatchlings from families who cannot feed them. Soldiers from Fort Reedmoth say that they have never heard of the place.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1460,17 +1460,17 @@
     },
     {
      "aspect": "present",
-     "text": "The smugglers cut out posts to fit more crates in, and their roof is cracking. One stretch has fallen on a man from the washes. The headman still sits under the worst of it, beside two caged hatchlings.",
+     "text": "The smugglers have cut out posts to fit in more crates. Their roof is cracking. A trader from the Tulmek Washes was found dead under one fallen stretch. The headman still has his table under the worst of it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "A tribe of fox-folk hid here with its kits when Barsaebic elves came raiding. They lived. Generations later they went inland with the other clans of the coast.",
+     "text": "A tribe of fox-folk hid here with its kits when Barsaebic elves came raiding. Generations later it went inland with the other clans of the coast.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Armed smugglers, a cracked roof on props, and giant centipedes in the straight gallery.",
+     "text": "Armed smugglers, a cracked roof on props and giant centipedes in the straight gallery.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1596,7 +1596,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Seven domes of white shell stand straight out of the lagoon at Sal-Axan. The jewellers who live in them dive under the wall and come up indoors, beside their clam beds. Strangers have a plank and a small door. This month stakes have closed the water under the middle house.",
+   "summary": "Seven domes of white shell stand straight out of the lagoon at Sal-Axan. The jewellers who live in them dive under the wall and come up indoors, beside their clam beds. Strangers have a plank and a small door. The middle house alone can no longer be entered from below.",
    "name_from": {
     "from": "map"
    },
@@ -1604,7 +1604,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The domes are steep and scaled with waste shell from the waterline up. The middle one is twice as high as the rest. A narrow plank runs out to each. On the shore are fish racks and a stall, with the moot ground behind. After dark, lamplight comes out through the water under every wall but one.",
+     "text": "The domes are steep and scaled with waste shell from the waterline up. The middle one is twice as high as the rest. A narrow plank runs out to each. On the shore are fish racks, a stall and the burial ground, which Horned Barn's family uses too. After dark, lamplight comes out through the water under the walls.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1614,22 +1614,22 @@
     },
     {
      "aspect": "people",
-     "text": "Seven families. They rake the clams from the ledge and cut shell and pearl there. Mud kills a clam bed, so a visitor washes his feet before he steps off the plank. Their eggs go to Lilmoth's tree.",
+     "text": "Seven families. They rake the clams from the ledge and cut shell and pearl there. Mud kills a clam bed, so a visitor washes his feet before he steps off the plank. Each family hatches its eggs at Lilmoth.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Pearls and shell jewellery go to Lilmoth. The quartermaster of Fort Reedmoth buys fish and rice.",
+     "text": "Pearls and shell jewellery go to Lilmoth. The quartermaster of Fort Reedmoth buys fish and spare rice.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Bandits from Fort Blackdoor used to come for rice, and lately they have taken two young men. The other young people sleep in the middle house. Stakes driven close together stop a swimmer from coming up inside it.",
+     "text": "Bandits from Fort Blackdoor come for rice. Lately they have taken two young men. The families have driven stakes close together under the middle house, where the other young people now sleep.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Jewellers came here in the Legion's time for the river clams. A clam has to stay wet until it is opened, so they set their workshops over the beds.",
+     "text": "Jewellers came in the Legion's time for the river-mouth clams. A clam has to stay wet until it is opened, so the workshops stand over the beds.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1734,7 +1734,7 @@
       "part": "the old store"
      }
     ],
-    "interiors": "Seven round houses with a ledge round open water, and the store cave.",
+    "interiors": "Seven round houses, each with a ledge round open water and the store cave.",
     "pieces": [
      "steep dome scaled with shell, going down below the surface",
      "dry ledge round open water",
@@ -1782,7 +1782,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A wooden clam as large as a barn stands half open over this farm. It is a vossa-satl, an instrument with a live frog in each of its chambers. Most are small enough to carry. This one sounds across the dunes at dusk, and its lowest note is missing.",
+   "summary": "A wooden clam as large as a barn stands half open over this farm. It is a vossa-satl, an instrument with a live frog in each of its chambers. Most such instruments are small enough to carry. This one is heard across the dunes at dusk, without its lowest note.",
    "name_from": {
     "from": "built",
     "by": "travellers on the coast road, for what they hear",
@@ -1811,27 +1811,27 @@
     },
     {
      "aspect": "under",
-     "text": "Nothing is under the farm. Between the leaves a gangway runs past the chambers, wide enough for two. The deepest chamber is the largest, and it is empty.",
+     "text": "Nothing is under the farm. Between the leaves a gangway runs past the chambers, wide enough for two. The deepest chamber, the largest of all, is empty.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A mother, her brother and her two grown sons. Their eggs and their dead go to Lilmoth's tree. A stranger who claps or shouts between the leaves is led out, because a frightened frog is silent for days.",
+     "text": "A mother, her brother and her two grown sons. A stranger who claps or shouts between the leaves is led out, because a frightened frog is silent for days. The family takes its eggs and its dead to Lilmoth's tree.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Frogs, picked by their note, go to other players. Roots and eggs are sold at Karketa.",
+     "text": "Frogs, picked by their note, go to other musicians. Roots and fowls' eggs are sold at Karketa.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The sun-blessed toad of the deepest chamber died before a festival. Another lies in the mud pit and comes only to a croak-wheel, turned slowly. The brother has frightened it twice. He disputes a boundary with Guar Ring.",
+     "text": "A toad sang the lowest note. It died before a festival. Another lies in the mud pit past the guar pen. Only a wheel that croaks like its mate will draw it out. The brother has frightened it twice.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Frog-keepers from Lilmoth built it when the island was resettled after 4E 48. Festival crowds were too large for any hall, so they set it in the open.",
+     "text": "Frog-keepers from Lilmoth built the great pipe when this coast was resettled after 4E 48. The festival crowds were too large for a hall, so it stands in the open.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1887,7 +1887,7 @@
     },
     {
      "kind": "fishing",
-     "detail": "the shallows below the garden",
+     "detail": "fish in the shallows below the garden",
      "count": 1
     }
    ],
@@ -1921,11 +1921,12 @@
      "clam leaf in polished wood, upper and lower",
      "lidded frog chamber, shut, open and empty",
      "croak-wheel",
-     "mud pit"
+     "mud pit",
+     "small guar pen"
     ],
     "blocks": [
      {
-      "what": "a croak-wheel that is used once and gives the player a toad, and a chamber that takes it",
+      "what": "a croak-wheel that is used once and gives the player a toad for the empty chamber",
       "example": "the use and take triggers of docs/design/blocks.md"
      }
     ]
@@ -1960,7 +1961,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The herd at Guar Ring spends the night at the bottom of a spring. The guar are blue, they glow and they breathe water. Crocodiles walk the banks after dark, so the family beds them there inside a ring of stakes. Two have gone this season. The stakes are whole.",
+   "summary": "The herd at Guar Ring spends the night at the bottom of a spring. The guar are blue, glow and breathe water. Crocodiles walk the banks, so the family beds its herd inside a ring of stakes. Two guar have gone this season, but the stakes are whole.",
    "name_from": {
     "from": "built",
     "by": "the farmers west of Lilmoth, for what stands there",
@@ -1994,17 +1995,17 @@
     },
     {
      "aspect": "people",
-     "text": "A farmer, his mate, his mother, their son and a hired hand. Their eggs go to Lilmoth's tree. The grandmother tattoos with guar blood. Scraps draw crocodiles, so a visitor who throws any in is sent ashore.",
+     "text": "A farmer, his mate, his mother, their son and a hired hand. His mother tattoos with guar blood. Food in the pond brings crocodiles, so visitors may not throw any in. Lilmoth's tree has the family's eggs.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Lilmoth buys the meat and hides. Its tattooers buy jars of glowing blood for yellow ink.",
+     "text": "Butchers in Lilmoth buy the meat and hides. Tattooers there buy jars of glowing blood for yellow ink.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "A second guar has gone from the locked stockade. The hired hand carries the key. A stranger in the barn pays in silver, and his dog guards the door. The neighbour from Singing Farm says that he was robbed too.",
+     "text": "The second guar went from inside the locked ring. The hired hand carries the key. A stranger pays silver to lodge in the barn. His dog guards it. The neighbour from Singing Farm says that he lost one too.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2044,7 +2045,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Glowgill Mark, a yellow tattoo that teaches the Candlelight spell, inked by the grandmother for whoever brings her bone needle up from the mouth of the spring",
+     "detail": "the Glowgill Mark, a yellow tattoo that teaches the Candlelight spell, inked by the farmer's mother for whoever brings her bone needle up from the mouth of the spring",
      "count": 1,
      "sharp": true
     },
@@ -2142,7 +2143,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Horned Barn is one fallen tree, too thick for any saw. Its owners hollowed it with slugs, whose spit eats wood. After forty years every post and stair inside runs in one smooth curve. The slugs went too deep in one place, and the loft has begun to sink.",
+   "summary": "Horned Barn is one fallen tree, too thick for any saw. Its owners hollowed it with slugs, whose spit eats wood. In one place the slugs went too deep and the loft is sinking. Everywhere else, after forty years, posts and stairs run in one smooth curve.",
    "name_from": {
     "from": "built",
     "by": "the villages that buy its bowls",
@@ -2166,7 +2167,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A trunk as long as a ship lies across the yard with a doorway in its flank. It tapers one way, and at the thick end two roots curve up like horns. A farmhouse, a paddy and a strip of marsh lie beside it. Flints click under the floor. The air has a sour smell.",
+     "text": "A trunk as long as a ship lies across the yard with a doorway in its flank. It tapers to one end. At the thick end two roots curve up like horns. A farmhouse, a paddy and a strip of marsh lie beside it. The shaper's son can be heard below, clicking flints. The air has a sour smell.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2176,22 +2177,22 @@
     },
     {
      "aspect": "people",
-     "text": "An old shaper, her son and his mate, with a dog. Salt kills the slugs. A visitor turns out his pockets at the barn door or stays outside. Their eggs go to Lilmoth's tree.",
+     "text": "An old shaper, her son and his mate, with a dog. Salt kills the slugs, so a visitor turns out his pockets at the barn door or stays outside. The young of the house were hatched at Lilmoth.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Rice and eggs go to Fort Reedmoth's cook. Villages buy the shaped bowls and handles.",
+     "text": "Rice and eggs go to Fort Reedmoth's cook. Villagers buy the shaped bowls and handles.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The old shaper's hands have stiffened, and she steered the slugs badly. One post is eaten too thin, and the loft sits on props. A sergeant from the fort eats here every evening without paying. Bandits come for rice.",
+     "text": "The old shaper's hands have stiffened. One post is eaten so thin that the loft sits on props. She wants back a flint that was traded to the fort. A sergeant from there eats here every evening without paying.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The cypress grew on the one rise that the floods do not reach, so it outlived the rest. A storm laid it across the family's field forty years ago.",
+     "text": "This cypress grew on the one rise above the floods, so it outlived the other trees. A storm laid it across the family's field forty years ago.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2208,7 +2209,7 @@
       "locator": "story/lore/topics/material-culture.md"
      },
      "section": "Craft and materials",
-     "rests": "In slug shaping, frightened Jassa Red slugs squirt acid and are steered with a flint, and they carve long smooth channels in wood."
+     "rests": "In slug shaping, frightened Jassa Red slugs squirt acid and are steered with a flint. They carve long smooth channels in wood."
     },
     {
      "source": {
@@ -2243,7 +2244,7 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "deathbell at the marsh edge, and rice",
+     "detail": "deathbell at the marsh edge and rice in the paddy",
      "count": 5
     },
     {
@@ -2288,7 +2289,7 @@
       "part": "the farmhouse"
      }
     ],
-    "interiors": "The barn, one tall cell with a cellar, a floor and a loft round an open middle, and the farmhouse.",
+    "interiors": "The farmhouse and the barn as one tall cell with a cellar, a floor and a loft round an open middle.",
     "pieces": [
      "fallen trunk outside, with a doorway and two root-horns",
      "slug-cut post, stair and beam",
@@ -2326,7 +2327,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The yard of Fort Reedmoth is a pit with a hot pool at the bottom. The Legion sank a well there and let out swamp gas, and a lamp lit it. It still burns. A stair winds past the flames. The iron door above it is barred from outside.",
+   "summary": "The yard of Fort Reedmoth is a pit with a hot pool at the bottom. The Legion sank a well there and let out swamp gas, which a lamp lit. It still burns. A stair winds down past the flames, behind an iron door that the garrison has barred.",
    "name_from": {
     "from": "map"
    },
@@ -2334,7 +2335,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A fat drum of stone stands on the shore with white steam pouring out of its open top. A forge chimney rises from its shoulder. Inside, a walk runs round the pit, and steps go down its wall to the pool. The stone is warm underfoot. Smoke and hot iron can be smelt as far as the road.",
+     "text": "A fat drum of stone stands on the shore with white steam pouring out of its open top. A forge chimney rises from its shoulder. Inside, a walk runs round the pit. Steps go down its wall to the pool. The stone is warm underfoot. Smoke and hot iron can be smelt as far as the road.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2344,27 +2345,27 @@
     },
     {
      "aspect": "people",
-     "text": "Ten Archwardens, soldiers of the party that rules in Helstrom. The cook boils rice, eggs and crabs in the pool. A stranger who washes in it goes without supper. The garrison's eggs hatch at Lilmoth's tree.",
+     "text": "Ten Archwardens, soldiers of the Xeech-Leel, the party that rules in Helstrom. The cook boils rice and crabs in the pool and lets no stranger near it with a dirty hand. Soldiers with eggs get leave for Lilmoth.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Sal-Axan sells the fort its fish and Horned Barn its rice. Travellers come for the smith.",
+     "text": "Fishers of Sal-Axan sell the fort fish and rice. Horned Barn's family sends more. Travellers come for the smith.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The lizards came up from the marsh while the fort was empty, and they breed below. Two soldiers who went down this month did not come back. The captain will unbar the door for a stranger who will try.",
+     "text": "Lizards came up from the marsh while the fort was empty. They breed below. Two soldiers who went down this month did not come back. The captain will unbar the door for a stranger who will try.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Legion dug through buried peat, and masons closed the drum round the fire. They left after 4E 5. It stood empty for about fifty years before the Archwardens came.",
+     "text": "The Legion dug into peat, old marsh that the sea had covered. Masons walled the fire in. The Legion left after 4E 5. The Archwardens came some fifty years later.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Megalania below the iron door, and flames in the wall of the stair.",
+     "text": "Megalania below the iron door. Flames in the wall of the stair.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2530,7 +2531,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Three sides of Fort Halfwall are made of furniture. Wardrobes, beds and dressers from Lilmoth's old rich houses are stacked five storeys high against one corner of brick. Squatters live inside the stack and go in and out by cupboard doors. The bottom storey is rotting.",
+   "summary": "Most of Fort Halfwall is furniture. Wardrobes, beds and dressers from Lilmoth's old rich houses are stacked five storeys high against one corner of brick. The bottom storey is rotting. Squatters live inside the stack and go in and out by cupboard doors.",
    "name_from": {
     "from": "built",
     "by": "carters on the Lilmoth road, after the brick was robbed",
@@ -2543,7 +2544,7 @@
      },
      {
       "word": "half",
-      "means": "half",
+      "means": "part, the rest having been robbed",
       "source": "plain English"
      },
      {
@@ -2559,32 +2560,32 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "One sheer corner of brick has a ragged slope of table legs, bed ends and doors against it. The topmost wardrobe is level with the battlements. Lacquer shines wherever the rain does not reach. Smugglers' tents fill the yard. The stack creaks, and it smells of damp wood and old wax.",
+     "text": "One sheer corner of brick has a ragged slope of table legs, bed ends and doors against it. The topmost wardrobe is level with the battlements. Lacquer shines wherever the rain does not reach. Smugglers' tents fill the yard. The stack creaks. It smells of damp wood and old wax.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The fort's cellar is ankle-deep. Marble statues and an organ stand where carters left them. Small clean bones lie on the stairs. Voriplasm, a green slime that strips flesh, creeps over the floor. The governor's strongbox is on the far side of it.",
+     "text": "Water stands ankle-deep in the fort's cellar. Marble statues and an organ are where carters left them. Small clean bones lie on the stairs. Voriplasm, a green slime that strips flesh, creeps over the floor. Beyond it is the strongbox of Lilmoth's last Imperial governor.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Four squatters in the stack and four smugglers in the yard. All of them fight. Each squatter sleeps behind the door of a wardrobe and will stab whoever opens it. Karketa's villagers know their faces and say little.",
+     "text": "Four squatters in the stack and four smugglers in the yard. All eight attack a stranger. Karketa's villagers know the squatters' faces and will not talk about them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "They rob the road between Karketa and Lilmoth. The smugglers pay for the yard in food.",
+     "text": "The squatters rob travellers between Karketa and Lilmoth. The smugglers pay them in food for the yard.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The lowest storey is giving way, and the squatters drive in wedges of broken chairs. They still fetch pieces from the drowned villas of Lilmoth. A boat-builder who strangled his partner is hiding in the upper hall.",
+     "text": "The squatters are driving wedges of broken chairs under the stack. They still fetch furniture from the drowned villas of Lilmoth. A boat-builder who strangled his partner hides in the upper hall.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "After 4E 5 the An-Xileel looted Lilmoth's Imperial quarter and stored the furniture in this empty fort. Umbriel killed them in 4E 48. Squatters built with it forty years ago.",
+     "text": "After 4E 5 the An-Xileel stored loot from Lilmoth's Imperial quarter in this empty fort. Umbriel killed them in 4E 48. Forty years ago squatters made walls of the furniture.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2631,7 +2632,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "squatters who come out of the wardrobes, and smugglers camped in the yard",
+     "detail": "squatters who come out of the wardrobes and smugglers camped in the yard",
      "count": 8,
      "reward": "treasure"
     },
@@ -2670,7 +2671,7 @@
       "part": "the cellar"
      }
     ],
-    "interiors": "Five storeys inside the stack, the brick upper hall with its armoury, and the cellar.",
+    "interiors": "Five storeys inside the stack, the brick upper hall with its armoury and the cellar.",
     "pieces": [
      "stack of furniture as a wall, in four storeys",
      "wardrobe with a way through its back",
@@ -2709,7 +2710,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A whole lighthouse lies down the beach here with its head in the sea. The lamp is still burning. Its light runs along the sea floor to seven small ships, sunk in a line. The shed at its foot is a ruin too, but its floor hatch has oiled hinges.",
+   "summary": "A whole lighthouse lies across the beach with its top in the sea. The lamp is still burning. Its light runs along the sea floor to seven small ships, sunk in a line. The brick shed beside it looks like a ruin too, but its floor hatch has oiled hinges.",
    "name_from": {
     "from": "built",
     "by": "the fishers of Nundi, after it fell",
@@ -2743,22 +2744,22 @@
     },
     {
      "aspect": "people",
-     "text": "Five smugglers, who attack intruders. Their cache-master will sell to a person who speaks to him first. Nundi's fishers shelter in the shed from squalls and say nothing about the hatch.",
+     "text": "Five smugglers. They attack intruders, but their cache-master will sell to a visitor who speaks to him first. Nundi's fishers shelter in the shed from squalls and say nothing about the hatch.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Smuggled goods lie dry in the cave. Jars of eel-slime go to buyers in Lilmoth.",
+     "text": "Smuggled goods lie dry in the cave. Buyers in Lilmoth want eel-slime, which stops eels from biting a swimmer.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Eels gather to the light in such numbers that Nundi's fishers no longer net this shore. The smugglers take the eels for their slime. The tower has slid again this year, and its foot has pulled away from the shed.",
+     "text": "Eels gather to the light in such numbers that Nundi's fishers no longer net this shore. The smugglers take the eels for their slime. This year the tower slid again. Its foot has pulled away from the shed.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "An Imperial trading company set an Ayleid welkynd stone in the tower as a lamp. It sank on one side and fell. The company scuttled seven worm-eaten ships and left.",
+     "text": "An Imperial trading company lit the tower with a glowing Ayleid stone, a welkynd. The tower sank on one side and fell. The company scuttled seven worm-eaten ships and left.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2787,7 +2788,7 @@
      "rests": "Imperial houses built on this soil sank."
     },
     {
-     "rests": "One such stone was the lamp of a lighthouse, and it shines on where the tower fell."
+     "rests": "One such stone was the lamp of a lighthouse and still shines where the tower fell."
     }
    ],
    "gives": [
@@ -2811,12 +2812,12 @@
     },
     {
      "kind": "treasure",
-     "detail": "a crate of uncut gems on the highest ledge of the cave, and sea-chests in the sunk ships",
+     "detail": "a crate of uncut gems on the highest ledge of the cave and sea-chests in the sunk ships",
      "count": 4
     },
     {
      "kind": "harvest-common",
-     "detail": "clams, and kelp from beside the light",
+     "detail": "clams and kelp from beside the light",
      "count": 4
     }
    ],
@@ -2893,7 +2894,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A crossbow wider than the fort stands on the roof of Southwatch Keep. It is drawn, loaded and aimed at an empty piece of sky over the sea. In 4E 48 the flying city of Umbriel first appeared there. It killed Lilmoth's people. The bow has never been fired.",
+   "summary": "A crossbow wider than the fort stands on the roof of Southwatch Keep, drawn and loaded. It has never been fired. It is aimed at an empty piece of sky over the sea, where the flying city of Umbriel first appeared in 4E 48 before it killed Lilmoth's people.",
    "name_from": {
     "from": "map"
    },
@@ -2901,27 +2902,27 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Three square blocks of stone step up a bluff. The arms of the bow spread from the highest, and one reaches out over the water. Its cord is as thick as a leg. Oil has darkened the wood. Under the bluff are a landing and the mouth of a sea-cave, and the surf is loud in it.",
+     "text": "Three square blocks of stone step up a bluff. The arms of the bow spread from the highest. One reaches out over the water. A person could not close both hands round its cord. Oil has darkened the wood. Under the bluff are a landing and a sea-cave, loud with surf.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The sea-cave runs back under the bluff. Pieces of three broken ships are jammed across it, and a dry shelf lies behind them. A kraken has come in from deep water and lies curled among the wrecks.",
+     "text": "The sea-cave runs back under the bluff. Pieces of three broken ships are jammed across it in front of a dry shelf. A kraken has come in from deep water and lies curled among the wrecks.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Eight soldiers and a captain, Archwardens of the party that rules in Helstrom. On the day of Umbriel's coming they stand at the south wall in silence until dark and ignore strangers. Their eggs go to Lilmoth's tree.",
+     "text": "Eight Archwardens and a captain, heirs of Umbriel's survivors. They hatch their young and bury their dead at Lilmoth. On the day of its coming they stand at the south wall until dark and do not speak.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Karketa sells the garrison its food. The quartermaster sells spare arms and arrows. Patrols stop at Singing Farm.",
+     "text": "Karketa's fishers sell the garrison food. The quartermaster sells spare arms. Patrols stop at Singing Farm.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Boats cannot use the landing since the kraken came, and food is carried round by land. A smashed fishing boat washed up last week. The captain has promised the great bow's trial piece to whoever kills the beast.",
+     "text": "A kraken has taken the cave below. The great bow cannot be pointed down at it. No boat has used the landing since. The captain has promised a crossbow, the bow-maker's first trial, to whoever kills the beast.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2931,7 +2932,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A kraken in the sea-cave, and a long drop from the arm of the bow.",
+     "text": "A kraken in the sea-cave. A long drop from the arm of the bow.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2943,7 +2944,7 @@
       "locator": "story/lore/topics/umbriel.md"
      },
      "section": "The summoning, 4E 48",
-     "rests": "Umbriel first appeared far off the coast of Black Marsh, south of Lilmoth, and killed the city's people."
+     "rests": "Umbriel first appeared far off the coast of Black Marsh, south of Lilmoth. It killed the city's people."
     },
     {
      "source": {
@@ -3063,7 +3064,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "At Nundi each house stands on the grave-stakes of its own family. Argonians pin a body down in the mud with a carved stake, so that floods cannot lift it out. A family with many dead has a large house. One house has begun to lean.",
+   "summary": "At Nundi each house stands on the grave-stakes of its own family. Argonians pin a body down in the mud with a carved stake, so that floods cannot lift it out. One house has begun to lean. A family with many dead has a large house.",
    "name_from": {
     "from": "map"
    },
@@ -3071,12 +3072,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Small huts stand in a file on thickets of carved posts, along a drowned dyke. Bare stakes as tall as masts rise over the oldest roof. Plank walks join the houses and end at a ferry landing. Saltrice grows in the water between. Uluo's families claim the smooth stake at the seaward end. The village smells of fish.",
+     "text": "Small huts stand in a file on close-set carved posts, along a drowned dyke. Bare stakes as tall as masts rise over the oldest roof. Plank walks join the houses and end at a ferry landing. Saltrice grows in the water between. Uluo's families say that the smooth stake at the seaward end is their grandmother's.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A swimmer can pass between the posts from one end of the village to the other. Lives are carved round every post from the mud to the floor. Over its own dead each house has a hatch, and one hatch is nailed shut.",
+     "text": "A swimmer can pass between the posts from one end of the village to the other. The life of one dead person is carved round each, from the mud to the floor. Each house has a hatch over its own dead. One hatch is nailed shut.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3091,7 +3092,7 @@
     },
     {
      "aspect": "present",
-     "text": "A neighbour pulled out one stake last month, because the life carved on it shamed him. The house above it leans. The dead man has got up, and he stands in a drowned grove past the end of the rice.",
+     "text": "A neighbour pulled out one stake last month, because the life carved on it shamed him. The dead man under that house has got up. He stands in a drowned grove past the end of the rice.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3113,7 +3114,7 @@
       "locator": "story/lore/topics/loading-facts.md"
      },
      "section": "fact.xul-vaat",
-     "rests": "A grave-stake pins a corpse in the mud so that it does not float up in a flood, and the dead person's story is carved on it."
+     "rests": "A grave-stake pins a corpse in the mud so that it does not float up in a flood. The dead person's story is carved on it."
     },
     {
      "source": {
