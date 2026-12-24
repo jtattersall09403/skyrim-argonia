@@ -427,6 +427,8 @@ placements:
       cargo between them that a quiet player can stay behind
   name: Drowned Captain
   level: 14
+  outfit: none
+  weapons: '021314:ArgoniaNewWorld.esm'
   hostile: true
   enabled: true
 - ref: npc.mn07.crew-1
@@ -442,6 +444,8 @@ placements:
     need: a drowned sailor walking the end of the hold near the door, with stacked cargo a quiet player can go round behind
   name: Drowned Sailor
   level: 9
+  outfit: none
+  weapons: '02056A:ArgoniaNewWorld.esm'
   hostile: true
   enabled: true
 - ref: npc.mn07.crew-2
@@ -457,6 +461,8 @@ placements:
     need: a drowned sailor walking the port side of the hold among rotted saltrice sacks
   name: Drowned Sailor
   level: 9
+  outfit: none
+  weapons: '021314:ArgoniaNewWorld.esm'
   hostile: true
   enabled: true
 - ref: npc.mn07.crew-3
@@ -472,6 +478,8 @@ placements:
     need: the Drowned Mate walking the starboard side of the hold among rotted saltrice sacks
   name: Drowned Mate
   level: 9
+  outfit: none
+  weapons: '021314:ArgoniaNewWorld.esm'
   hostile: true
   enabled: true
 - ref: npc.mn07.crew-4
@@ -487,6 +495,8 @@ placements:
     need: a drowned sailor walking between the cargo and the captain's end of the hold
   name: Drowned Sailor
   level: 9
+  outfit: none
+  weapons: '02056A:ArgoniaNewWorld.esm'
   hostile: true
   enabled: true
 - ref: thing.mn07.strongbox
