@@ -131,7 +131,7 @@ def test_a_trader_row_fills_the_merchant_chest():
 
 def test_a_place_without_a_stock_source_is_built_as_before(monkeypatch):
     P, S, people, _st = place()
-    monkeypatch.setattr(stockplan, "load_stock", lambda pid: None)
+    monkeypatch.setattr(stockplan, "load_stock", lambda pid, declared=False: None)
     assert stockplan.plan(P, S, people, Ids(), print, []) is None
 
 

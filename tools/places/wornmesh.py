@@ -218,18 +218,14 @@ def audit_place(pid: str, gear: Gear | None = None, gears: dict | None = None, r
 
 
 def _cache_key(pid: str, g: dict | None = None) -> str | None:
-    """What every person's verdict shares: the scale, the audit's and this file's code, and the player's plugins and
-    install record (by name, size and time). None without those files."""
-    from tools.newworld import assets_audit as A
-    from tools.places.stock import plan
-    files = [REPO / "newworld/sources/stock/places" / f"{pid}.json", REPO / "newworld/sources/people" / f"{pid}.json",
-             REPO / "newworld/sources/stock/scale.json", Path(A.__file__), Path(__file__), Path(plan.__file__)]
-    h = hashlib.sha256()
-    for f in files:
-        if not f.exists():
-            return None
-        if "sources" not in f.parts or f.name == "scale.json":
-            h.update(f.read_bytes())
+    """What every person's verdict shares: what the stock plan reads of the scale, the audit's declared output version
+    (places-worn, tools/output_versions.json) and the player's plugins and install record (by name, size and time).
+    None without those files."""
+    from tools import output_versions
+    from tools.places.stock import plan, split
+    if not all((REPO / "newworld/sources" / d / f"{pid}.json").exists() for d in ("stock/places", "people")):
+        return None
+    h = hashlib.sha256((output_versions.version("places-worn") + json.dumps(plan.scale_read(split.scale()), sort_keys=True)).encode())
     try:
         g = people_gear(pid) if g is None else g
         from tools.places.extract import find_plugin, search_dirs

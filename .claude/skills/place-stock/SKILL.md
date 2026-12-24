@@ -407,10 +407,14 @@ A person's service refers to the place record's promise by its seq and never car
 
 ## 8. Load, check and iterate
 
-`scale.json`, the stock tables and the stock plan's code are inputs of every place's build: a change to any of them
-makes every place's built check stand for nothing until it is made again (`tooling/check_my_place.sh <place>` for
-each place, before the change lands; `make land` refuses it otherwise). A minimum only a check reads (how far a
-place's goods reach, `reach.json`) lives in a file the build never reads, so changing it makes nothing stale.
+A place is planned again only for what its plan reads: its own rows of the stock tables by the columns `READS` in
+`tools/places/stock/plan.py` lists, the scale's `split` rules and `worn_withdrawn`, and the plan's code by its declared
+version. So a change of `split` or `worn_withdrawn` remakes every stocked place (`tooling/check_my_place.sh <place>` for
+each before it lands); a row's `why`, another place's row, a unique thing or any other part of the scale remakes none,
+and the checks that read those run alone. A change of the plan's code that changes what a place holds bumps
+`places-plan` in `tools/output_versions.json` with its reason; one that changes nothing says `Output: none - <why>` in
+its commit. A column the plan comes to read is added to `READS` first: the plan refuses one that is not there. A
+minimum only a check reads (how far a place's goods reach, `reach.json`) lives in a file the build never reads.
 
 1. `python3 -m tools.newworld.stockdb items` (adds every item you named to the catalogue), then
    `python3 -m tools.newworld.refresh` (the tables, the story digest and the story explorer, in order). A load error reports the row and the

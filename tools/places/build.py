@@ -324,16 +324,16 @@ def read_place(pdir: Path) -> dict:
 
 
 def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None = None,
-              once: dict | None = None) -> str:
+              once: dict | None = None, parts: dict | None = None) -> str:
     """The key of one place's plan: its files, the code, its stock and travel, and the key of the world records it
-    stands on (`world_stamp`), never the world file's own hash. `legacy`: the key as plans made before the checks'
+    stands on (`world_stamp`), never the world file's own hash. `parts`: the stock, people and travel parts as a plan of
+    the key scheme before took them (keycarry.py). `legacy`: the key as plans made before the checks'
     own files (`*_owed.json[l]`) left the build's files were keyed, so such a plan of the same files still stands."""
     from tools.places.stock import plan as stockplan
-    h = hashlib.sha256((world_key + (code or code_key()) + stockplan.key(pdir.name)).encode())
-    h.update(travel_part(pdir.name).encode())  # the network's part in the place
-    people_src = pdir.parent.parent / "sources" / "people" / f"{pdir.name.split('@')[0]}.json"
-    if people_src.exists():   # who each person is and the names the game shows (identities.shown_name)
-        h.update(hashlib.sha256(people_src.read_bytes()).hexdigest().encode())
+    parts = parts or {"stock": stockplan.key(pdir.name), "travel": travel_part(pdir.name), "people": people_part(pdir)}
+    h = hashlib.sha256((world_key + (code or code_key()) + parts["stock"]).encode())
+    h.update(parts["travel"].encode())  # the network's part in the place
+    h.update(parts["people"].encode())  # who each person is and the names the game shows
     if once is not None:   # the files the build no longer reads, as the plan read them (its files.json)
         files = dict(sorted({**built_files(pdir), **once}.items()))
     else:
@@ -355,6 +355,14 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
         from tools import output_versions
         h.update(output_versions.version("places-kit-mesh").encode())
     return h.hexdigest()
+
+
+def people_part(pdir: Path) -> str:
+    """The people source's part in a place's plan (identities.build_part) by its hash; empty without one."""
+    from tools.places import identities
+    if not identities.source(pdir.name, pdir.parent).exists():
+        return ""
+    return hashlib.sha256(identities.build_part(pdir.name, pdir.parent).encode()).hexdigest()
 
 
 def neighbour_ground_key(pdir: Path) -> str:
@@ -389,7 +397,7 @@ def key_parts(pdir: Path, world_key: str) -> dict:
     """The parts of a plan's key, each by its own hash, so a stale plan says which moved (plan_why)."""
     from tools.places.stock import plan as stockplan
     travel = travel_part(pdir.name)
-    return {"world": world_key, "code": code_key(), "stock": stockplan.key(pdir.name),
+    return {"world": world_key, "code": code_key(), "stock": stockplan.key(pdir.name), "people": people_part(pdir),
             "travel": hashlib.sha256(travel.encode()).hexdigest()[:16], "ground beside it": neighbour_ground_key(pdir)}
 
 
@@ -403,6 +411,11 @@ def plan_why(pdir: Path, shard: Path, world_key: str) -> list[str]:
         return why + ["the plan keeps no record of its key's parts (planned before keyparts.json): one of the world "
                       "records, the build code, the stock or the travel moved"]
     now = key_parts(pdir, world_key)
+    from tools.places import keycarry
+    if keycarry.before(was):   # of the key scheme before: its stock and people are judged as its commit had them
+        same = {"stock", "people"} if keycarry.old_parts(pdir, was["stock"]) else set()
+        same |= {"travel"} if was.get("travel") == hashlib.sha256(keycarry.travel(pdir.name).encode()).hexdigest()[:16] else set()
+        now = {k: v for k, v in now.items() if k not in same}
     return why + [f"its {k} moved" for k in now if was.get(k) != now[k]]
 
 
@@ -446,6 +459,12 @@ def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "", s
             for o in ((None, once) if once and not legacy else (None,)):
                 if (code or legacy or o) and held == place_key(pdir, world_key, legacy, code, o) + suffix:
                     return key
+    from tools.places import keycarry
+    was = _read_json((shard or OUT / "shards" / pdir.name) / "keyparts.json") or {}
+    if keycarry.before(was) and (parts := keycarry.old_parts(pdir, was["stock"])):
+        for code in dict.fromkeys((None, *([made] if made else []))):
+            if held == place_key(pdir, world_key, False, code, once or None, parts) + suffix:
+                return key
     return None
 
 
@@ -453,7 +472,12 @@ def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "", s
 # owner's saves and notes (edits/), prose; and its form ids, which the build writes. The quest states are read: an
 # enable parent no state names is dropped (plan_spaces)
 NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "formids.json", "rulings.jsonl", "walk-faults.jsonl", "quests.jsonl",
-             "posts.json"}   # rulings.jsonl: read by the checks, never built; walk-faults.jsonl: the in-game walk's fault rows (tools/ingame/faults.py)
+             "posts.json", "runner.json", "talk-seen.jsonl", "localmap.json", "outdoors.json"}   # rulings.jsonl: read by the checks, never built; walk-faults.jsonl: the in-game walk's fault rows (tools/ingame/faults.py)
+
+
+# folders of a place no build step reads: the owner's and the agents' saves, kept beside the rows they made, and the
+# outdoor spaces' descriptions the placing works from (its rows are in spaces/)
+NOT_BUILT_DIRS = {"edits", "agent-edits", "outdoors"}
 
 
 def formids_part(name: str) -> bool:
@@ -470,7 +494,10 @@ ONCE_BUILT = ("quests.jsonl", "posts.json")
 # draft-check row's is read by the draft check alone, a built check's (check.OWED_LISTS) reruns that check
 CHECK_READS = {"promises.jsonl": ("promises",), "quests.jsonl": ("promises",), "footing_owed.jsonl": ("footing",),
                "owners_owed.jsonl": ("owners",), "takeable_owed.jsonl": ("takeable",), "talk": ("services",),
-               "kitsigns_owed.jsonl": ("kitsigns",), "stock_owed.jsonl": ("stock",), "kit_services.json": ("kitsigns",)}
+               "kitsigns_owed.jsonl": ("kitsigns",), "stock_owed.jsonl": ("stock",), "kit_services.json": ("kitsigns",),
+               # the sources the plan reads only in part (its key holds that part): the checks that open them whole, as
+               # their recorded reads name them (check_reads; measured 2026-12-24 on every built check of the machine)
+               "@people-source": ("faces", "promises", "stock", "streets"), "@stock-source": ("stock", "streets")}
 CHECK_ONLY_SUFFIX = ("_owed.json", "_owed.jsonl")
 
 
@@ -478,8 +505,8 @@ def built_name(rel: str) -> bool:
     """Whether the build reads this file of a place folder (its path inside the folder)."""
     parts = Path(rel).parts
     name = parts[-1]
-    return not (name in NOT_BUILT or name.startswith("timelog") or formids_part(name) or "edits" in parts
-                or name.endswith(".md") or name.endswith(CHECK_ONLY_SUFFIX))
+    return not (name in NOT_BUILT or name.startswith("timelog") or formids_part(name) or NOT_BUILT_DIRS & set(parts[:-1])
+                or name.endswith((".md", ".sh")) or name.endswith(CHECK_ONLY_SUFFIX))
 
 
 def built_files(pdir: Path, legacy: bool = False) -> dict[str, str]:
@@ -523,6 +550,27 @@ def checked_files(pdir: Path) -> dict[str, str]:
         for f in sorted(talk.glob("*.tsv")):
             h.update(f.name.encode() + b"\0" + f.read_bytes())
         out["talk"] = h.hexdigest()
+    if pdir.parent.name == "places":
+        out.update(source_rows(pdir))
+    return out
+
+
+def source_rows(pdir: Path) -> dict[str, str]:
+    """The place's people and stock sources as its checks read them, whole: its people source; its stock source with the
+    scale it is judged on and its own unique things. A row for each source it has (CHECK_READS)."""
+    nw, pid = pdir.parent.parent, pdir.name.split("@")[0]
+    out = {}
+    people, stock = nw / "sources/people" / f"{pid}.json", nw / "sources/stock/places" / f"{pid}.json"
+    if people.is_file():
+        out["@people-source"] = sha256(people)
+    if stock.is_file():
+        h = hashlib.sha256(stock.read_bytes())
+        scale = nw / "sources/stock/scale.json"
+        h.update(scale.read_bytes() if scale.exists() else b"")
+        uniq = nw / "story/data/db/unique_item.jsonl"
+        own = [r for r in (jsonl(uniq) if uniq.exists() else []) if r.get("place_id") == pid]
+        h.update(json.dumps(own, sort_keys=True).encode())
+        out["@stock-source"] = h.hexdigest()
     return out
 
 
@@ -3085,13 +3133,17 @@ def return_operator(dest: str, mode: str, back_to: str, places: Path = PLACES) -
 
 
 def travel_part(pid: str) -> str:
-    """The travel network's part in a place's plan: its stops, its routes, where each route comes up and whether
-    someone there sends the player back."""
+    """The travel network's part in a place's plan, what plan_travel reads and no more: its stops, its routes nearest
+    first with their fares and shown names, where each comes up and whether someone there sends the player back, and its
+    operators' own fare-short lines; never a row's reason."""
     routes = travel_routes(pid)
     ends = {f"{m}:{r['to_place_id']}": [stop_arrival(r["to_place_id"], m), return_operator(r["to_place_id"], m, pid)]
             for m, rs in routes.items() for r in rs}
-    return json.dumps([[s for s in jsonl(DB / "travel_stop.jsonl") if s["place_id"] == pid], routes, ends],
-                      sort_keys=True)
+    stops = [[s["travel_mode_id"], s["give_seq"]] for s in jsonl(DB / "travel_stop.jsonl") if s["place_id"] == pid]
+    names = {r["id"]: r["name"] for r in jsonl(DB / "place.jsonl")} if routes else {}
+    ways = {m: [[r["to_place_id"], r["fare"], names.get(r["to_place_id"])] for r in rs] for m, rs in routes.items()}
+    short = {w: t for w, t in fare_short_lines().items() if w.startswith(pid + ".")} if stops else {}
+    return json.dumps([stops, ways, ends] + ([short] if short else []), sort_keys=True)
 
 
 def travel_routes(pid: str) -> dict[str, list[dict]]:

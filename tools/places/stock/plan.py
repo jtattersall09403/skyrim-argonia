@@ -41,8 +41,22 @@ REPO = Path(__file__).resolve().parents[3]
 STOCK_SRC = REPO / "newworld" / "sources" / "stock"
 PEOPLE_SRC = REPO / "newworld" / "sources" / "people"
 DB_DIR = REPO / "newworld" / "story" / "data" / "db"
-TABLES = ("stock_container", "stock_container_item", "stock_container_key", "stock_loose", "person_item", "trader", "trader_item",
-          "unique_item", "household", "person", "lock_level")
+# every column of the stock tables the plan reads: the place's key holds these and no other (rows_read), and the plan is
+# given rows that refuse any other column (Read), so a column the plan comes to read is declared here first
+READS = {
+    "stock_container": ("space_id", "ref_id", "gold", "lock_level_id", "owner_person_id", "owner_household_id", "owner_faction"),
+    "stock_container_item": ("space_id", "ref_id", "item_id", "count"),
+    "stock_container_key": ("container_space_id", "ref_id", "name", "holder_person_id", "holder_ref_id", "space_id", "x", "y", "z"),
+    "stock_loose": ("id", "space_id", "item_id", "count", "on_ref_id", "x", "y", "z", "owner_person_id", "owner_faction"),
+    "person_item": ("person_id", "item_id", "count", "worn"),
+    "trader": ("person_id", "gold"),
+    "trader_item": ("person_id", "item_id", "count"),
+    "household": ("id", "home_space"),
+    "person": ("id", "household_id", "person_wealth_band_id"),
+    "lock_level": ("id", "level"),          # the scale's five locks, every place's
+}
+BY_PERSON = ("person_item", "trader", "trader_item")    # their rows name the person, never the place
+KEY_SCHEME = "rows-"   # a stock key of the place's own rows; one without it is of the scheme before (keycarry.py)
 MASTER_ORDER = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "Black Marsh.esm")
 OUR_PLUGIN = "ArgoniaNWPlaces.esp"
 NOTE_TEMPLATE = "Skyrim.esm:10F786"   # a vanilla loose sheet with no script (note02.nif): every note of ours copies it
@@ -53,38 +67,55 @@ def stock_source(place_id: str) -> Path:
     return STOCK_SRC / "places" / f"{place_id}.json"
 
 
-SHARED_TABLES = ("lock_level", "unique_item")   # lookups every place reads whole
+class Read:
+    """A stock row as the plan may read it: the columns READS declares; any other is refused, never read unkeyed."""
+
+    def __init__(self, table: str, row):
+        self.__dict__.update({c: getattr(row, c, None) for c in READS[table]}, _table=table)
+
+    def __getattr__(self, name: str):
+        if name.startswith("__"):
+            raise AttributeError(name)
+        raise LookupError(f"the stock plan read {self.__dict__.get('_table')}.{name}, a column its key does not hold: "
+                          "declare it in READS (tools/places/stock/plan.py)")
 
 
-def own_rows(place_id: str, text: str) -> bytes:
-    """A table's rows that belong to one place, in file order: its `place_id`, or a person, household or ref id under
-    its prefix. Another place's rows never reach its key."""
-    pre = place_id + "."
-    keep = []
-    for ln in text.splitlines():
-        if not ln.strip():
-            continue
-        r = json.loads(ln)
-        if r.get("place_id") == place_id or any(str(r.get(k) or "").startswith(pre) for k in ("person_id", "id", "household_id")):
-            keep.append(ln)
-    return "\n".join(keep).encode()
+def table_rows(table: str, db: Path | None = None) -> list[dict]:
+    p = (db or DB_DIR) / f"{table}.jsonl"
+    return [json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()] if p.exists() else []
+
+
+def rows_read(place_id: str, rows_of) -> dict[str, list]:
+    """{table: the place's own rows}, each row its READS columns alone, in an order of their own: another place's row, a
+    reason's words, the order of a file or its spacing never reach it. `rows_of(table)`: the table's rows."""
+    persons = {r["id"] for r in rows_of("person") if r.get("place_id") == place_id}
+    out = {}
+    for t, cols in READS.items():
+        mine = [r for r in rows_of(t) if t == "lock_level"
+                or (r.get("person_id") in persons if t in BY_PERSON else r.get("place_id") == place_id)]
+        out[t] = sorted(json.dumps([r.get(c) for c in cols]) for r in mine)
+    return out
+
+
+def scale_read(scale: dict) -> dict:
+    """What the plan reads of scale.json: the split's rules without their reasons, and the pieces the worn audit withdrew."""
+    return {"split": {k: v for k, v in (scale.get("split") or {}).items() if k != "why" and not k.endswith("_why")},
+            "worn_withdrawn": sorted(scale.get("worn_withdrawn") or {})}
+
+
+def key_of(place_id: str, rows_of, scale: dict) -> str:
+    text = json.dumps([place_id, rows_read(place_id, rows_of), scale_read(scale)], sort_keys=True)
+    return KEY_SCHEME + hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
 def key(place_id: str) -> str:
-    """The stock's part of a shard's key: the place's own rows of the stock tables (the shared lookups whole), its
-    people and stock sources, the scale and this code; one place's stock never changes another place's key."""
-    h = hashlib.sha256(place_id.encode())
-    here = Path(__file__).parent
-    for p in [stock_source(place_id), PEOPLE_SRC / f"{place_id}.json", STOCK_SRC / "scale.json"] + \
-             [here / n for n in ("plan.py", "split.py", "records.py")]:
-        if p.exists():
-            h.update(p.name.encode() + p.read_bytes())
-    for t in TABLES:
-        p = DB_DIR / f"{t}.jsonl"
-        if p.exists():
-            body = p.read_bytes() if t in SHARED_TABLES else own_rows(place_id, p.read_text(encoding="utf-8"))
-            h.update(p.name.encode() + body)
-    return h.hexdigest()[:16]
+    """The stock's part of a shard's key: what the plan reads of the place's stock and nothing else (rows_read,
+    scale_read). Its code is no part: it stands in the plan's key as the declared version places-plan
+    (tools/output_versions.json), which a fast update may set aside (build.ANY_CODE_ENV)."""
+    if not stock_source(place_id).exists():
+        return KEY_SCHEME + "none"
+    p = STOCK_SRC / "scale.json"
+    return key_of(place_id, table_rows, json.loads(p.read_text(encoding="utf-8")) if p.exists() else {})
 
 
 def plugins_of(keys) -> list[str]:
@@ -136,19 +167,31 @@ class Stock:
         self.keys = {(r.container_space_id, r.ref_id): r for r in w.rows("stock_container_key", place_id=pid)}
 
 
-def load_stock(pid: str):
-    """The place's stock from the database, or None when the place has no stock source (not stocked yet)."""
+class Declared:
+    """The world tables as the plan may read them: each row a Read."""
+
+    def __init__(self, w):
+        self.w = w
+
+    def rows(self, table: str, **where) -> list:
+        return [Read(table, r) for r in self.w.rows(table, **where)]
+
+
+def load_stock(pid: str, declared: bool = False):
+    """The place's stock from the database, or None when the place has no stock source (not stocked yet). `declared`:
+    rows of the columns the plan's key holds alone (the plan's own reading)."""
     if not stock_source(pid).exists():
         return None
     from tools.argonia_world import db
     from tools.newworld import frame
-    return Stock(db.open(frame.ROOT), pid)
+    w = db.open(frame.ROOT)
+    return Stock(Declared(w) if declared else w, pid)
 
 
 def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "Stock | None" = None,
          rec: Records | None = None) -> dict | None:
     pid = P["place"]["place_id"]
-    st = st or load_stock(pid)
+    st = st or load_stock(pid, declared=True)
     if st is None:
         return None
     rules = split.rules()

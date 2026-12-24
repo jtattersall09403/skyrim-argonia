@@ -80,6 +80,25 @@ def shown_name(place_id: str, person: dict, places: Path = PLACES) -> str:
     return person["name"]
 
 
+def build_part(place_id: str, places: Path = PLACES) -> str:
+    """What a place's plan takes from its people source, one canonical text for its key: of each person the name the
+    game shows, what their look is drawn from (looks.place_looks) and what their voice is dealt from (voices.deal). A
+    backstory reworded, a personality, a tie or a cite the plan reads nothing from never moves it."""
+    from tools.places import looks, voices
+    out = []
+    for r in sorted(person_source(place_id, places), key=lambda r: r["id"]):
+        out.append({"id": r["id"], "shown": shown_name(place_id, r, places) if r.get("name") else None,
+                    **{k: r.get(k) for k in ("race", "sex", "culture_id", "people", "look", "age_band")},
+                    "house": voices._house(r), "house_id": (r.get("household") or {}).get("id"),
+                    "build": looks.build_bias(r), "voices": voices.allowed(r)})
+    return json.dumps(out, sort_keys=True)
+
+
+def person_source(place_id: str, places: Path = PLACES) -> list[dict]:
+    src = source(place_id, places)
+    return json.loads(src.read_text(encoding="utf-8")).get("people") or [] if src.exists() else []
+
+
 TOWN_KINDS = ("city", "town")   # a hold's guards are its town's ("Whiterun Guard"); a camp's are who they are ("Bandit")
 
 

@@ -490,7 +490,8 @@ def inputs(out: Path = OUT) -> list[str]:
         pl = json.loads((out / "shards" / pid / "plan.json").read_text())
         npcs = json.dumps(with_faces(pl), sort_keys=True).encode()
         f = ROOT / "newworld" / "sources" / "people" / f"{pid}.json"
-        rows = hashlib.sha256(f.read_bytes()).hexdigest()[:16] if f.exists() else "none"
+        own = sorted([r["id"], r.get("race"), r.get("sex")] for r in _rows(pid).values())   # all plan() reads of a row
+        rows = hashlib.sha256(json.dumps(own).encode()).hexdigest()[:16] if f.exists() else "none"
         lines.append(f"{pid} people {hashlib.sha256(npcs).hexdigest()[:16]} rows {rows}")
     return lines
 

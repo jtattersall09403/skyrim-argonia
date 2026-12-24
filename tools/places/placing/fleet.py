@@ -22,6 +22,8 @@ import traceback
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from tools.newworld.codekey import code_digest
+
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
 CODE = ("space", "survey", "solver", "proposal", "relations", "stands", "body", "clash", "lay", "compose", "run", "validate", "scene", "geom")
@@ -48,8 +50,8 @@ def key(place: str, room: str, said: dict, rd: Path) -> str:
         h.update(f.read_bytes())
     f = ROOT / "newworld/places" / place / "spaces" / room / "refs.jsonl"
     h.update(f.read_bytes() if f.exists() else b"")
-    for c in CODE:
-        h.update((HERE / f"{c}.py").read_bytes())
+    for c in CODE:   # by its syntax: a comment, a docstring or a message reworded places no room again
+        h.update(code_digest((HERE / f"{c}.py").read_bytes(), f"{c}.py"))
     return h.hexdigest()[:16]
 
 
