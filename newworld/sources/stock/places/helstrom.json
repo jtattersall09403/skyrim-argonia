@@ -1498,7 +1498,7 @@
    "space": "SGE2Hut",
    "item": "King of the Murkmire.esp:000A09",
    "count": 1,
-   "owner_faction": "helstrom.household.SGE2Hut",
+   "owner_faction": "helstrom.household.01ArgonianHouseinside.16",
    "why": "crocodile hides brought in from the hunters, piled by the wall beside the frame, clear of the way to the bed"
   },
   {
@@ -1506,7 +1506,7 @@
    "space": "SGE2Hut",
    "item": "King of the Murkmire.esp:000A09",
    "count": 1,
-   "owner_faction": "helstrom.household.SGE2Hut",
+   "owner_faction": "helstrom.household.01ArgonianHouseinside.16",
    "why": "another on the pile"
   },
   {
