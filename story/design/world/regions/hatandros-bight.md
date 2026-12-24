@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: boulder (16%), undergrowth (14%), 
 
 A mix of the potters of Arorha, the Stone-Sleepers of Tsonac at Ysan, the Root-Folk of Yuva-Goli, Warden Marches families at the posts and a Sarpa camp inland. <!-- region_note:hatandros-bight/people -->
 
-The places here belong to The Warden Marches (2 places, about 8 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (1 place, about 7 people) and The Root-Folk of Helstrom (1 place, about 5 people); 6 places carry no culture in the data. <!-- place:region=hatandros-bight -->
+The places here belong to The Warden Marches (2 places, about 13 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (1 place, about 7 people) and The Root-Folk of Helstrom (1 place, about 5 people); 6 places carry no culture in the data. <!-- place:region=hatandros-bight -->
 
 ## Its history, faith, trade and the present
 
@@ -72,6 +72,23 @@ Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever
 The nearest stop is the boat stop at Thorn, 650 m away by diving. <!-- travel_approach:shipwreck-33-m67 -->
 
 
+### Coldbrine Mine
+
+A mine, about 100 m across, sited on inland, of The Warden Marches. In 4E 201 it is inhabited, held by the overseer of House Ulvarys; 9 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-28-m65 -->
+
+Seven wide pans of still water step down a slope, green at the top, red in the middle and white with salt at the foot. <!-- place_note:mine-28-m65/overview --> Less salt is made each month. An old giant mudcrab has dug from the rock hollow into the older shaft, and the brine drains out there. The diggers want their dead brought out. The overseer refuses to open the wall. <!-- place_note:mine-28-m65/present --> Six Argonian diggers are working off Owings, the debts of labour that House Ulvarys bought. The Dunmer overseer and his two hired hands lock them in at night. People walk on the walls, because a muddy foot spoils a pan. <!-- place_note:mine-28-m65/people --> House Dres levelled the slope for saltrice and worked it with slaves. The well was too salt for rice, so they made salt. House Ulvarys took over later. <!-- place_note:mine-28-m65/history -->
+
+A low stair going down the grass to a long roof with two smoking chimneys, and a small four-legged frame beside it. The pans go down the slope one below another. The pan-house, the overseer's hut, the bunk shed and the headframe stand in the yard under them. A rock hollow with a brine pool opens under the lowest pan. Seven wide pans of still water step down a slope, green at the top, red in the middle and white with salt at the foot. <!-- place_note:mine-28-m65/look --> Salt goes to Thorn and Arorha by cart, to preserve meat and fish. Rice and firewood come back. <!-- place_note:mine-28-m65/economy --> The diggers want their dead staked, as the marsh stakes its dead, and the overseer will not open the wall. <!-- place_note:mine-28-m65/faith -->
+
+Built custom from the kits Velothi stone with its terrace walls, Imperial Workings with its mine set, Argonian stilt and reed with its the bunk shed and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:mine-28-m65/source -->
+
+It promises the player: Boss chest: a sealed chest in the walled gallery at the end of the older shaft; Boss fight: an old giant mudcrab in its burrow beside the walled gallery, inside; Common harvestables: salt piles along the lowest pan and at the working face; Ore or mineral vein: iron veins in the older shaft; Dangerous wildlife: mudcrabs on the lake shore below the slope, 120 m north-west at on the lake shore west of the mine; Lesser treasure: the strongbox of a salt cart that went into the lake. <!-- place_give:mine-28-m65/0; place_give:mine-28-m65/1; place_give:mine-28-m65/2; place_give:mine-28-m65/3; place_give:mine-28-m65/4; place_give:mine-28-m65/5 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Mudcrabs on the lake shore below the slope, the giant one underground, and the dead behind the wall. <!-- place_note:mine-28-m65/dangers --> <!-- place_law:mine-28-m65; place_danger:mine-28-m65 -->
+
+The nearest stop is the boat stop at Thorn, 380 m away by road. Roads run from it to Marshgate Watch (track, 70 m south-east) and Thorn (track, 380 m north-east). <!-- travel_approach:mine-28-m65; road_node:place=mine-28-m65 -->
+
+
 ### The Weapon Mat
 
 A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by the oldest woman of the roost; 9 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-28-m76 -->
@@ -87,23 +104,6 @@ It promises the player: General goods trader: the guest nest: feathers, hawk egg
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Nine good archers above a player in open grass. <!-- place_note:tribal-camp-28-m76/dangers --> <!-- place_law:tribal-camp-28-m76; place_danger:tribal-camp-28-m76 -->
 
 The nearest stop is the boat stop at Arorha, 380 m away across the marsh on foot. Roads run from it to Virtluush (track, 150 m north), Arorha (track, 660 m south-east), Inoja (track, 1.0 km south-west), Yuva-Goli (track, 1.0 km north-east), Yina (track, 1.3 km south) and Balormaak (track, 1.9 km north). <!-- travel_approach:tribal-camp-28-m76; road_node:place=tribal-camp-28-m76 -->
-
-
-### Coldbrine Mine
-
-A mine, about 70 m across, sited on inland, of The Warden Marches. In 4E 201 it is inhabited, held by the overseer of House Ulvarys; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-28-m65 -->
-
-At the bottom of the mine the captives have carved their overseer's house, life-size, in clear salt, and there they practise killing him. Small, a headframe, a boiling-house and two huts, all crusted white. <!-- place_note:mine-28-m65/overview --> An old giant mudcrab has broken in from the brine pool to the older shaft, and the overseer will pay well to have it out before it finds the walled gallery. Each digger licks the shaft post before going down, for luck. There is a hollow in it. <!-- place_note:mine-28-m65/present --> The overseer and three diggers who work in the yard. Six more come up when the shift changes. <!-- place_note:mine-28-m65/people --> House Dres dug the first shaft to salt the plantations' meat. When the An-Xileel drove the Dres out, a steward's family stayed. They called the diggers' work an Owing, a debt that is paid off by labour and never gets smaller. One old digger, the father of a man called Huzei, began the salt house. He died in the older shaft and his bones are there. <!-- place_note:mine-28-m65/history -->
-
-A tall four-legged frame with ragged white fringes, beside a low roof under a cloud of steam. The headframe stands over the main shaft, with a broad cut stair beside it. The overseer's hut faces the bunk shed across the yard. The boiling-house has six iron pans and a roof that is replaced every year because it breaks under its own crust. At the bottom of the mine the captives have carved their overseer's house, life-size, in clear salt, and there they practise killing him. <!-- place_note:mine-28-m65/look --> Ground salt goes to Arorha by the sack and clear blocks go to Thorn, where the rich have lamps made of it. <!-- place_note:mine-28-m65/economy --> The diggers are too far from a Hist to hear it. They have carved a small one in salt and set it by the shaft, and they touch it on the way down. <!-- place_note:mine-28-m65/faith -->
-
-Built custom from the kits Imperial Workings with its mine set, Wild Deep and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:mine-28-m65/source -->
-
-It promises the player: Lesser treasure: the overseer's gold in the hatch under the bed in his house; Common harvestables: salt piles at the working face; Ore or mineral vein: iron veins in the older shaft; Dangerous wildlife: mudcrabs in the spoil heap and by the brine pool, 120 m north-west at in the spoil heap by the brine pool; Boss fight: an old giant mudcrab in its burrow beside the walled gallery, inside; Boss chest: a sealed chest in the walled gallery at the end of the older shaft. <!-- place_give:mine-28-m65/0; place_give:mine-28-m65/1; place_give:mine-28-m65/2; place_give:mine-28-m65/3; place_give:mine-28-m65/4; place_give:mine-28-m65/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Mudcrabs in the yard, the giant one below, and behind the walled gallery the salt dead, for whose sake it was closed. <!-- place_note:mine-28-m65/dangers --> <!-- place_law:mine-28-m65; place_danger:mine-28-m65 -->
-
-The nearest stop is the boat stop at Thorn, 380 m away by road. Roads run from it to Marshgate Watch (track, 70 m south-east) and Thorn (track, 380 m north-east). <!-- travel_approach:mine-28-m65; road_node:place=mine-28-m65 -->
 
 
 ### Bala Karag
@@ -193,17 +193,17 @@ The nearest stop is the boat stop at Arorha, 570 m away across the marsh on foot
 
 ### Marshgate Watch
 
-An outpost, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by an honest sergeant of the wardens; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-29-m66 -->
+An outpost, about 90 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by an honest sergeant of the wardens; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-29-m66 -->
 
-The wardens light the coast road with a glass bowl on their roof as big as a room, full of rain water and shining fish. Small, one round stone post with a great glass bowl on its roof. <!-- place_note:outpost-29-m66/overview --> The bowl is going dim on one side. The big fish have eaten the small ones, and new ones must come from the ditch, where the crocodiles are. Whoever nets a fish for the bowl gives it a name and paints the name on the rail. <!-- place_note:outpost-29-m66/present --> A sergeant and three wardens. Fort Thornmoth sends others to take their places in turn. <!-- place_note:outpost-29-m66/people --> The bowl was blown for a wizard at Thorn who died before he had paid for it. The glass-blower was glad to give it to the wardens, since it filled his whole shop. <!-- place_note:outpost-29-m66/history -->
+The road goes through a hedge of mangroves as high as a tower, which stands on locked roots over a hidden channel. <!-- place_note:outpost-29-m66/overview --> The sergeant knows that one of his men is paid to let boats go under the hedge. He has written to Fort Thornmoth, and the letter is still locked in a chest upstairs. Covered carts from Coldbrine worry him too. <!-- place_note:outpost-29-m66/present --> A sergeant and three wardens from Fort Thornmoth, all Argonians. They have left the shackles where they hang and will not have them taken down. Whoever climbs up may eat and sleep there. <!-- place_note:outpost-29-m66/people --> House Dres planted the trees to shut its fields in, and set iron bars between the roots. Overseers waited in boats at both ends for slaves who swam. <!-- place_note:outpost-29-m66/history -->
 
-A stubby stone tower with a perfect round ball on top. Bunks and a hearth are on the ground floor, with a table in the room above. An outside stair goes up to a railed walk round the bowl. Beside the road a bar stands open on its post. The wardens light the coast road with a glass bowl on their roof as big as a room, full of rain water and shining fish. <!-- place_note:outpost-29-m66/look --> They buy bread and fish from Arorha, and spare jars of light go to its divers. <!-- place_note:outpost-29-m66/economy --> A small shrine to Stendarr stands by the hearth, for the safety of people on the road. <!-- place_note:outpost-29-m66/faith -->
+One long level bank of leaves on thin legs, with a square notch in it and a small pointed roof over the notch. The trees stand in two rows in a ditch, with their roots locked together. A cart road goes through the gap on a humped bridge. A plank stair goes up beside it to the wardens' house, and the channel under the trees is entered from the inlet or from the lake. The road goes through a hedge of mangroves as high as a tower, which stands on locked roots over a hidden channel. <!-- place_note:outpost-29-m66/look --> Fort Thornmoth sends rice and lamp oil. The wardens catch crabs among the roots. <!-- place_note:outpost-29-m66/economy --> The wardens go home to their own trees to hatch and to bury. <!-- place_note:outpost-29-m66/faith -->
 
-Built custom from the kits Imperial frontier (the Gideon kit) with its post and Room furnishing, to an outline of its own. <!-- place_note:outpost-29-m66/source -->
+Built custom from the kits Root and Sap (the Root-Roads) with its arched roots, Argonian stilt and reed with its the wardens' house, Canopy and hung rooms with its leaf masses, Room furnishing and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:outpost-29-m66/source -->
 
-It promises the player: Free bed: a bunk on the ground floor of the post; Cooking pot: a stew pot over the hearth on the ground floor; Rare harvestable: glow-fish netted in the ditch, or given in a jar by the sergeant for three put in the bowl; eaten, they let the player see in the dark; Dangerous wildlife: crocodiles in the ditch and giant snakes in the reeds, 120 m south-east at in the reeds along the ditch; Lesser treasure: a smuggler's dropped pack on the shore below the post. <!-- place_give:outpost-29-m66/0; place_give:outpost-29-m66/1; place_give:outpost-29-m66/2; place_give:outpost-29-m66/3; place_give:outpost-29-m66/4 -->
+It promises the player: Lesser treasure: the bribed warden's pay, coin and potions in a box sunk in the channel under the hedge, at the foot of his rope; Free bed: a hammock in the wardens' house; Cooking pot: the wardens' stew pot, over a clay hearth in the same house; Dangerous wildlife: crocodiles in the ditch and giant snakes in the grass, 100 m south-west at in the long grass at the lake end of the hedge; Lesser treasure: the pack of a smuggler whom the crocodiles caught. <!-- place_give:outpost-29-m66/0; place_give:outpost-29-m66/1; place_give:outpost-29-m66/2; place_give:outpost-29-m66/3; place_give:outpost-29-m66/4 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles in the ditch and giant snakes in the reeds. <!-- place_note:outpost-29-m66/dangers --> <!-- place_law:outpost-29-m66; place_danger:outpost-29-m66 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles in the ditch and giant snakes in the grass, some way from the post. <!-- place_note:outpost-29-m66/dangers --> <!-- place_law:outpost-29-m66; place_danger:outpost-29-m66 -->
 
 The nearest stop is the boat stop at Thorn, 450 m away by road. Roads run from it to Coldbrine Mine (track, 70 m north-west), Ysan (track, 390 m south-east), Ayiin (track, 610 m south-west), Balormaak (track, 930 m south), Yuva-Goli (track, 1.4 km south-east) and The Weapon Mat (track, 2.2 km south). <!-- travel_approach:outpost-29-m66; road_node:place=outpost-29-m66 -->
 
@@ -257,18 +257,20 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The crew have saved seed for a second sowing. <!-- place_note:shipwreck-33-m67/hooks -->
 - Faldren Othril of Thorn wants to know which of the dead is his forefather. <!-- place_note:shipwreck-33-m67/hooks -->
 
+**Coldbrine Mine.**
+
+- The diggers want their dead brought out from behind the wall, and the overseer refuses. <!-- place_note:mine-28-m65/hooks -->
+- An old giant mudcrab has dug into the gallery from outside. <!-- place_note:mine-28-m65/hooks -->
+- Six Argonian diggers are working off Owings, the debts of labour that House Ulvarys bought. <!-- place_note:mine-28-m65/people -->
+- House Dres levelled the slope for saltrice and worked it with slaves. <!-- place_note:mine-28-m65/history -->
+- The diggers want their dead staked, as the marsh stakes its dead, and the overseer will not open the wall. <!-- place_note:mine-28-m65/faith -->
+
 **The Weapon Mat.**
 
 - The old woman's bone flute is with a potter at Arorha. <!-- place_note:tribal-camp-28-m76/hooks -->
 - A child of the roost has seen a stair of shadow in the ruin and cannot be stopped from going back. <!-- place_note:tribal-camp-28-m76/hooks -->
 - The Sarpa take an offered hilt for a threat, since a hand is still on it. <!-- place_note:tribal-camp-28-m76/present -->
 - In the Second Era a Pact scout lost his way here, laid down his sword and was fed. <!-- place_note:tribal-camp-28-m76/history -->
-
-**Coldbrine Mine.**
-
-- The diggers will offer the player the gold if he sees to the overseer. <!-- place_note:mine-28-m65/hooks -->
-- The overseer will pay to hear why they sing. <!-- place_note:mine-28-m65/hooks -->
-- They called the diggers' work an Owing, a debt that is paid off by labour and never gets smaller. <!-- place_note:mine-28-m65/history -->
 
 **Bala Karag.**
 
@@ -303,7 +305,10 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Marshgate Watch.**
 
-- The wizard's heirs have found out where the bowl is, and want it back. <!-- place_note:outpost-29-m66/hooks -->
+- A warden lets smugglers' boats go under the hedge for pay. <!-- place_note:outpost-29-m66/hooks -->
+- The sergeant wants the man caught before the blame falls on himself. <!-- place_note:outpost-29-m66/hooks -->
+- They have left the shackles where they hang and will not have them taken down. <!-- place_note:outpost-29-m66/people -->
+- Overseers waited in boats at both ends for slaves who swam. <!-- place_note:outpost-29-m66/history -->
 
 **Wreck of the Brindle Gull.**
 
