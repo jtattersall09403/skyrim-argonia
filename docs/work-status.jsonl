@@ -1324,3 +1324,4 @@
 {"item": "fault:gideon:F023", "state": "start", "by": "people-dec24: stall sellers' spots", "evidence": "people-dec24: stall sellers' spots", "at": "2026-12-24T03:19:10Z", "lane": "worktree-agent-ad6072d2f627321f0"}
 {"item": "ask:i131-52:landed", "state": "done", "evidence": "dc96f5009: Kit intake: what a kit's own fault looks like, and which side a fault belongs to", "at": "2026-12-24T03:33:20Z"}
 {"item": "ask:fault:talk-directions-dead-link:landed", "state": "done", "evidence": "c6498fbf7", "at": "2026-12-24T04:36:13Z"}
+{"item": "ask:i131-49:landed", "state": "done", "evidence": "2bfee1246: Tsonac's last rooms furnished; a chest with no place no longer keeps a whole room out of the place files", "at": "2026-12-24T06:35:43Z"}
