@@ -241,7 +241,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Villagers here grew rice for Lilmoth. Only the planks are worth taking now.",
+     "text": "Villagers here grew rice for Lilmoth. People now come for the planks.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -407,7 +407,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles in the channel. Giant leeches in both wet ends of the tunnel. The middle room is safe.",
+     "text": "Crocodiles in the channel. Leeches in the tunnel, though the middle room is safe.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1043,7 +1043,7 @@
     },
     {
      "aspect": "people",
-     "text": "Seven Argonians and an Imperial. They are an elder, a trader, a boatman, two coopers, a salvager, a hunter and, from Soulrest, a merchants' man. To ask about sugar in front of the merchants' man is very bad manners.",
+     "text": "Seven Argonians live here, an elder, a trader, a boatman, two coopers, a salvager and a hunter. An Imperial lodges with them to find out where the sugar goes, for merchants in Soulrest. Speaking of it near him is unforgivable.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1053,7 +1053,7 @@
     },
     {
      "aspect": "present",
-     "text": "A stave has sprung at the seaward end of the store and let the water in. The next Khajiit boat is due. The coopers have a new stave, but it is as long as a house and the merchants' man would ask.",
+     "text": "A stave has sprung at the store's seaward end and let the water in. The next Khajiit boat is due. The coopers' new stave is as long as a house. The Imperial would see them carry it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1344,7 +1344,7 @@
     },
     {
      "aspect": "present",
-     "text": "For nineteen years the smell of the drake has driven others away. Now she has stopped eating. A bull from the deep leans on the weave at night. The villagers fear that they must kill her.",
+     "text": "For nineteen years the smell of this drake has driven other drakes away. Now she has stopped eating. At night a bull drake from the deep leans on the weave. The villagers fear that they must kill her.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1354,7 +1354,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The drake attacks any stranger in her pool. The bull outside has turned over two boats.",
+     "text": "The drake attacks any stranger in her pool. The bull drake outside has turned over two boats.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2010,7 +2010,7 @@
     },
     {
      "aspect": "present",
-     "text": "The dreugh has started to climb inside the hollow trunk at night, so the boatwright has nailed up its door. The net that the fisherman borrowed at Amalaja is in the den. Only his daughter has been told.",
+     "text": "At night the boatwright hears the dreugh inside the hollow trunk, so he has nailed up its door. The net that the fisherman borrowed at Amalaja is in the den. He has told his daughter alone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2151,7 +2151,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Orange kites hang in the air of a round hall under a hill, over eighty sleeping-holes. The fox-folk first hung kites here for children who had to stay hidden. The last of those children died in the plague year of 2E 560, but the paper is new.",
+   "summary": "Orange kites hang in the air of a round hall under a hill, before eighty sleeping-holes. The fox-folk first hung kites here for children who had to stay hidden. The last children to hide here died in the plague year of 2E 560, but the paper is new.",
    "name_from": {
     "from": "built",
     "by": "the people of Natai, for what hangs inside",
@@ -2180,7 +2180,7 @@
     },
     {
      "aspect": "under",
-     "text": "A ramp goes down round the wall of one great hall. Eighty sleeping-holes open off it, and kites with real fox tails hang before most of them. The kitchen, the school and the sickroom are at the bottom. The lowest holes are flooded.",
+     "text": "A ramp goes down round the wall of one great hall. Eighty sleeping-holes open off it. Kites with real fox tails hang before most of them. The kitchen, the school and the sickroom are at the bottom. The lowest holes are flooded.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2235,7 +2235,7 @@
      "rests": "The herb-woman's reason. Argonians tell of a Lilmothiit kit who was kind to them, and her family has its own such tale."
     },
     {
-     "rests": "A Lilmothiit tribe hid with its young when the elves came, and its children flew orange kites. Here the children were shut in for months, so their kites were hung under the roof of the hiding place."
+     "rests": "A Lilmothiit tribe hid with its young when the elves came, and the fox-folk made orange kites. Here the children were shut in for months, so kites were hung for them under the roof of the hiding place."
     }
    ],
    "gives": [
@@ -2317,7 +2317,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Seven willows were planted in a ring and plaited together while they were thin. Together they are now a tower as tall as a lighthouse. The tip curls over to touch the water. Six rooms go up the inside. The family there gave up a seventh room, at the root.",
+   "summary": "Seven willows were planted in a ring and plaited together while they were thin. They are now a tower as tall as a lighthouse. The tip curls over to touch the water. Six rooms go up the inside. The growers gave up the seventh room, at the root.",
    "name_from": {
     "from": "built",
     "by": "Mir-Xal's reed-cutters, who work the beds below it",
@@ -2361,7 +2361,7 @@
     },
     {
      "aspect": "present",
-     "text": "A voriplasm, the slime that lives in the root-room, has begun to climb the stair. Last week a hive was stripped to the frame. Fire would kill it, but fire inside would kill the willows too.",
+     "text": "A voriplasm, the slime that lives in the root-room, has begun to climb the stair. Last week a hive was stripped to the frame. Fire would kill the slime, but fire inside would kill the willows too.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2493,7 +2493,7 @@
     },
     {
      "aspect": "people",
-     "text": "An elder, the cook, a hide buyer, a widow and her son, a young couple and the tree-minder, who has a funeral boat for Blackrose. Swimmers come in from below. Walkers call before stepping on a porch.",
+     "text": "An elder, the cook, a hide buyer, a widow and her son, a young couple and the tree-minder, who takes the dead to Blackrose by boat. Swimmers come in from below. Walkers call before stepping on a porch.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2513,7 +2513,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles in the channel between the houses and the shore. Ripper eels in the flooded hole.",
+     "text": "Crocodiles in the channel between the houses and the shore. Ripper eels in the flooded hall.",
      "tier": "EXTRAPOLATED"
     }
    ],
