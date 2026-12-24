@@ -58,7 +58,7 @@ def _look(place: str, *args: str) -> str:
 def not_real(said: str) -> list:
     """What a still shows that is no real piece: the models the look drew as its striped stand-ins, by its own census."""
     try:
-        census = json.loads(said[said.index("{"):]).get("census") or {}
+        census = json.JSONDecoder().raw_decode(said, said.index("{"))[0].get("census") or {}      # what the look says on starting comes after it
     except ValueError:
         return ["the look gave no account of what it drew"]
     return [f"{f['model'].split('/')[-1]}: {f.get('why')}" for f in census.get("failed") or []] or \

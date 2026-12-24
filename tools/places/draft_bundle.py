@@ -195,8 +195,20 @@ def key(place_id: str, places: Path = PLACES, bundles: Path = BUNDLES) -> str:
     for b in (f"src.{src_id}", variant.ground(place_id)):
         bj = bundles / b / "bundle.json"
         h.update(b.encode() + (bj.read_bytes() if bj.exists() else b"-"))
+    if used := kit_models(root / place_id):
+        h.update(used.encode())
     h.update(neighbour_land.key(_neighbours(place_id, bundles, places)).encode())   # only the rows that reach its cells
     return h.hexdigest()
+
+
+def kit_models(place: Path, statics: Path = ROOT / "newworld" / "sources" / "own" / "kit_statics.json") -> str:
+    """The models that stand now at the kit statics a place's own rows use: a kit taken in again may give a key another
+    model, and a bundle drawn before that shows the old one."""
+    if not statics.exists():
+        return ""
+    used = {k for f in (place / "spaces").rglob("refs.jsonl") for k in re.findall(rb"ArgoniaOwn\.esp:0[EF][0-9A-F]{4}", f.read_bytes())}
+    rows = json.loads(statics.read_text()) if used else {}
+    return json.dumps({k: rows[k]["model"] for k in sorted(u.decode() for u in used) if k in rows}) if used else ""
 
 
 def _neighbours(place_id: str, bundles: Path, places: Path = PLACES) -> list[dict]:

@@ -9,6 +9,8 @@ the machine's admission tool.
         an outdoor space its builder furnished: placed and proved in one run (open_air.py)
     python -m tools.places.placing rooms <place> --from <folder of room folders> [--rooms A,B] [--views N] [--again]
         every room its builder handed over: taken in, drawn with its real pieces, put into the gallery (rooms.py)
+    python -m tools.places.placing cell --source <source id> <cell> | <place> <room> [--ops ops.json] [--out DIR]
+        any furnished interior, the game's own among them, drawn as our rooms are and what is in it counted (measure_room.py)
     python -m tools.places.placing table <out.json>
         the shape table a room's builder furnishes with (words.json, table.py), for the kit's repository
     python -m tools.places.placing plan  <place> <room> [--out DIR]
@@ -42,12 +44,15 @@ def _opt(rest: list, name: str, many: bool = False):
 
 
 def main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "space"):
+    if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "space", "cell", "count"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # it starts each room's own run, and each comes through admission by itself
         from . import rooms
         return rooms.main(argv[1:])
+    if argv[0] == "cell":
+        from . import measure_room
+        return measure_room.main(argv[1:])
     if Path(sys.prefix) != KIT_PY.parent.parent and not os.environ.get("PLACING_IN_KIT"):
         if not KIT_PY.exists():
             print(f"the kit's interpreter is not at {KIT_PY}: the placing tool runs in it (ARGONIA_KIT says where)")
@@ -73,6 +78,10 @@ def main(argv: list[str]) -> int:
         d = table.build(Path(rest[0]))
         print(f"{len(d['pieces'])} pieces, table {d['digest']}, {Path(rest[0]).stat().st_size / 1000:.0f} KB")
         return 0
+    if verb == "count":
+        from . import measure_room
+        ops = _opt(rest, "--ops")
+        return measure_room.read(rest[0], rest[1], Path(ops) if ops else None, Path(_opt(rest, "--out")))
     if verb == "place":
         from . import fleet
         return fleet.main(rest)

@@ -59,7 +59,7 @@ class Drawn:
     """The room's drawn triangles, asked the way put.py asks its boxes."""
 
     def __init__(self, rays, solids):
-        self.rays, self.solids = rays, solids
+        self.rays, self.solids, self.memo = rays, solids, {}      # what the kit's put.py has asked it already
 
     def cast(self, o, d, most=30.0):
         t, _prim, _n = self.rays.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)
@@ -80,6 +80,19 @@ def real(words: list, table: dict) -> tuple[dict, list]:
             if out[w]["digest"] != table[w].get("digest"):
                 stale.append(w)
     return out, stale
+
+
+def standing_as(rows: list, table: dict, back: dict) -> tuple[list, dict, list, dict]:
+    """(the rows whose piece is at hand, their pieces of the table, those measured from another shape, {word: base}).
+    A piece the city's own session made is taken in here; one whose model did not come is told in `back`."""
+    from tools.places.ware import key_of, made
+    pieces, stale = real([r["piece"] for r in rows if r.get("piece")], table)
+    ours = {w: table[w] for r in rows if (w := r.get("piece")) in table and made.of(table[w]["form"])}
+    own, lost = made.take_in(ours) if ours else ({}, {})
+    back.update({r["id"]: lost[r["piece"]] for r in rows if r.get("piece") in lost})
+    pieces.update({w: ours[w] for w in own})
+    key = {w: own.get(w) or (key_of(p["form"][5:]) if p["form"].startswith("ware:") else p["form"]) for w, p in pieces.items()}
+    return [r for r in rows if r["id"] not in back], pieces, stale, key
 
 
 def moved_room(his: dict, ours: dict) -> list:
@@ -111,6 +124,15 @@ def _along(row: dict, t) -> list | None:
         return None
     v = t.way(t.piece["front"])
     return [round(float(-v[1]), 4), round(float(v[0]), 4)]
+
+
+EASE = sorted(((i * 0.03, j * 0.03) for i in range(-3, 4) for j in range(-3, 4) if i or j), key=lambda q: (round(q[0] ** 2 + q[1] ** 2, 6), q))
+
+
+def _eased(row: dict, pose: list) -> list:
+    """The other spots of a thing that fills a berth or a niche, the nearest first and none a hand's breadth away: its place
+    was given for a plain box, and the real wall may lean in or a blanket hang wider than the frame."""
+    return [[pose[0] + dx, pose[1] + dy, *pose[2:]] for dx, dy in EASE] if "fills" in row["put"] else []
 
 
 def tip(base: str) -> tuple:
@@ -150,6 +172,8 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
         on = t.on if t.on in room.things else None
         row = dict(id=r["id"], base=laid_out[r["piece"]], word=r["piece"], role=r.get("role"), front=t.piece["front"], why=r["why"],
                    put_at=dict(pose=[x, y, z, float(np.degrees(a))], on=on, air=k in ("hung", "over"), along=_along(r, t)))
+        if near := _eased(r, row["put_at"]["pose"]):
+            row["put_at"]["or"] = near
         if (lean := shapes.words().get(r["piece"], {}).get("tip")):      # a flat thing hung up: a map, a tapestry
             row["tip"] = lean
         if (room.parts.get(t.on) or {}).get("role") == "light":      # a pot on the fire stands where the fire is
@@ -490,14 +514,13 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True) -> 
     table = put.table()["pieces"]
     back = said_wrong(furnish["things"], table)
     rows = [r for r in furnish["things"] if r["id"] not in back]
-    pieces, stale = real([r["piece"] for r in rows if r.get("piece")], table)
+    rows, pieces, stale, key = standing_as(rows, table, back)
     solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads((folder / "solids.json").read_text())]
     house = household.describe(place, room, json.loads((rd / "room.json").read_text()))
     sp = Space(scene.gather(place, room, layout.session_ops(place), without=set(house["replaces"])))
     laid, why = put.lay(record, rows, Drawn(sp.fab_rays, put.Boxes(solids)), pieces)
     back.update(why)
     back.update(out_of_reach(folder, record, furnish, solids, table))
-    key = {w: (key_of(p["form"][5:]) if p["form"].startswith("ware:") else p["form"]) for w, p in pieces.items()}
     stand = things(record, dict(furnish, things=rows), laid, key)
     roles = {**compose.palette(house["palette"]), **(house.get("cast") or {})}
     roles = {**json.loads((HERE / "goods.json").read_text())["roles"], **roles}

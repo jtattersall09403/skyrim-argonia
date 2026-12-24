@@ -328,7 +328,7 @@ class Placer:
                     continue
                 p = p.moved((x + dx, y + dy, zz))
             none = False
-            notes = [("moved", round(abs(s), 2))] if n else []
+            notes = [("moved", round(math.hypot(x + dx - r["pose"][0], y + dy - r["pose"][1]), 2))] if n else []
             if r.get("cord"):
                 cm, q = r["cord"]
                 notes.append(("cord", (cm, [q[0] + dx, q[1] + dy, q[2]])))

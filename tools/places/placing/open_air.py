@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .furnish import HERE, MOVED, MUST, Drawn, asked_for, goods, kit_put, real, said_wrong, things, varied
+from .furnish import HERE, MOVED, MUST, Drawn, asked_for, goods, kit_put, said_wrong, standing_as, things, varied
 
 UNITS = 70.0
 PACE = 1.0
@@ -80,10 +80,11 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
     record = json.loads((folder / "room.json").read_text())
     if record.get("turn"):
         raise SystemExit(f"space: {space} is written about axes turned {record['turn']} against ours: write it about the world's own")
-    table = {**put.table()["pieces"], **json.loads((folder.parent / "pieces.json").read_text())["pieces"]}
+    own = folder.parent / "pieces.json"          # what the city modelled for its spaces, where it did
+    table = {**put.table()["pieces"], **(json.loads(own.read_text())["pieces"] if own.exists() else {})}
     back = said_wrong(furnish["things"], table)
     rows = [r for r in furnish["things"] if r["id"] not in back]
-    pieces, stale = real([r["piece"] for r in rows if r.get("piece")], table)
+    rows, pieces, stale, key = standing_as(rows, table, back)
     pieces = {**{r["piece"]: table[r["piece"]] for r in rows if r.get("piece")}, **pieces}
     stands = refs_of(place, space, draft, furnish.get("in_refs") or [])
     asked = dict(space=space, name=space, zones=[space], draft=str(draft), standing=stands, ground=ground_of(record, rows), sizes={i: size_of(pieces[r["piece"]]) for r in rows if (i := r["id"]) in stands}, palette=next(p["palette"] for p in json.loads((HERE / "homes.json").read_text())["palettes"]
@@ -96,7 +97,6 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
     solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads((folder / "solids.json").read_text())]
     laid, why = put.lay(record, rows, Drawn(Shifted(sp.fab_rays, by), put.Boxes(solids)), pieces, standing=poses)
     back.update({i: w for i, w in why.items() if i not in stands})
-    key = {w: (key_of(p["form"][5:]) if p["form"].startswith("ware:") else p["form"]) for w, p in pieces.items()}
     new = [r for r in things(record, dict(furnish, things=rows), laid, key) if r["id"] not in stands]
     for r in new:
         r.pop("takes", None)

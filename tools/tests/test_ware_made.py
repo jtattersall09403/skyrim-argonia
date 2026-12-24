@@ -1,0 +1,39 @@
+"""What a city's own session made for its rooms, taken in as things people use (tools/places/ware/made.py)."""
+import json
+
+from tools.navmesh import nif_bounds
+from tools.places import own_bases
+from tools.places.placing import furnish
+from tools.places.ware import build, made
+
+BED = dict(kind="bed", form="made:tsonac:Bed-Pole", model="ARGTsoInBedPole", enter=[dict(side="+x"), dict(side="-x")],
+           lie=dict(z=.52, head="-y", pillow=[0, -.88], size=[.74, 1.84]))
+
+
+def test_a_form_says_whose_it_is():
+    assert made.of("made:tsonac:Bed-Pole") == ("tsonac", "Bed-Pole") and made.of("thorn:FurnitureDresBed") == ("thorn", "FurnitureDresBed")
+    assert made.of("ware:NarrowBed") is None and made.of("Skyrim.esm:030091") is None
+
+
+def test_a_made_bed_is_marked_and_gets_a_base_that_copies_the_games_bed(tmp_path, monkeypatch):
+    f = tmp_path / "argonia-tsonac/meshes/Argonia/Tsonac/ARGTsoInBedPole.nif"
+    f.parent.mkdir(parents=True)
+    f.write_bytes(b"a model")
+    statics = tmp_path / "kit_statics.json"
+    statics.write_text("{}")
+    monkeypatch.setattr(nif_bounds, "bounds", lambda data: dict(lo=[-35, -70, 0], hi=[35, 70, 60]))
+    monkeypatch.setattr(build, "seated", lambda data, marks: data + b" BSFurnitureMarkerNode")
+    monkeypatch.setattr(own_bases, "KIT_STATICS", {})
+    monkeypatch.setattr(own_bases, "PACK_STATICS", {})
+    pieces = {"pole bed": BED, "stone bed": dict(BED, form="made:tsonac:Bed-Stone", model="ARGTsoInBedStone")}
+    key, lost = made.take_in(pieces, tmp_path, statics)
+    row = json.loads(statics.read_text())[key["pole bed"]]
+    assert row["sig"] == "FURN" and row["copy"] == "Skyrim.esm:030091" and "did not come" in lost["stone bed"]
+    was = f.read_bytes()
+    assert was.endswith(b"MarkerNode") and made.take_in(pieces, tmp_path, statics)[0] == key and f.read_bytes() == was      # marked once
+
+
+def test_a_bed_in_a_berth_may_stand_a_few_centimetres_off_its_box():
+    near = furnish._eased(dict(put=dict(fills="berth-1")), [1.0, 2.0, 0.0, 90.0])
+    assert near[0][2:] == [0.0, 90.0] and max(abs(x - 1) for x, *_ in near) < .1 and abs(near[0][0] - 1) + abs(near[0][1] - 2) < .031
+    assert furnish._eased(dict(put=dict(against="n")), [1, 2, 0, 0]) == []

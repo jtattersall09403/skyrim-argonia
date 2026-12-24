@@ -38,5 +38,11 @@ or none was made: run it again. Look at each still cold, then give an `inspector
 **A fault goes to whoever made it.** A row in the wrong place or missing, a thin room, a made piece that looks plain: to
 the builder, on the city's pull request, by room and row id, in words (no picture of a game's piece leaves our machines:
 that repository is public). A thing that lies, faces or fills wrongly wherever it is used: to the code or its table here,
-with a test. The builder stops when a reader with no brief marks the room 90 out of 100 beside a finished room of a
-released game.
+with a test.
+
+**The mark a room stops at.** A reader's mark means something only beside Skyrim's own rooms in the same sitting. Draw
+three of the game's rooms as ours are drawn, `python -m tools.places.placing cell --source skyrim.riverwood
+RiverwoodRiverwoodTrader --out <folder>` (a farmhouse and an inn beside it, any cell of any source), cut every picture to
+one shape and size, shuffle them, and give one `reader` the lot with no word of whose they are. The mean the game's rooms
+get is the 90 line: a room at it or over is done. The same command counts what is in a room, the game's or ours
+(`count.json`): hold a room called thin or crowded against those numbers before asking its builder for more or fewer.

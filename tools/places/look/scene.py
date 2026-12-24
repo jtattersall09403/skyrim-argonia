@@ -144,6 +144,15 @@ def fill_from_catalogue(bases: dict, keys, catalogue=None) -> list[str]:
     return got
 
 
+def _own_now(bases: dict) -> dict:
+    """Our own bases among these as they stand now: a kit taken in again gives a key another model, and the drawn
+    bundle beside it may be from before."""
+    from tools.places import draft_bundle
+    own = [k for k in bases if k.startswith("ArgoniaOwn.esp:")]
+    cat = draft_bundle.catalogue() if own else {}
+    return {k: cat[k] for k in own if k in cat}
+
+
 def _static(place_id: str, source_id: str, out: Path) -> dict:
     """What does not change with an edit, read once per place: bases, the ground as built, the models' extents."""
     stamps = []
@@ -172,6 +181,7 @@ def _static(place_id: str, source_id: str, out: Path) -> dict:
         _STATIC[key] = {"world_refs": world,
                         "bases": bases | io.place_bases(src, grd, {"place_id": place_id, "source_id": source_id} | _place_json(place_id)),
                         "ground": Ground.load(bdir / f"ground.{place_id}"), "footprints": fp}
+        _STATIC[key]["bases"] |= _own_now(_STATIC[key]["bases"])
     return _STATIC[key]
 
 
@@ -205,6 +215,7 @@ def _room_static(place_id: str, source_id: str, out: Path) -> dict:
             fp = {}
         _STATIC[key] = {"bases": bases | io.place_bases(src, grd, {"place_id": place_id, "source_id": source_id}
                                                         | _place_json(place_id)), "footprints": fp}
+        _STATIC[key]["bases"] |= _own_now(_STATIC[key]["bases"])
     return _STATIC[key]
 
 

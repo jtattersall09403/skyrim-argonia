@@ -91,8 +91,10 @@ def test_no_loose_thing_of_ours_is_laid_as_goods():
     assert not bad, f"swap for the game's own items: {sorted(bad)}"
 
 
-def test_a_plugins_name_may_have_blanks_in_it():
+def test_a_plugins_name_may_have_blanks_in_it(monkeypatch):
+    from tools.places.placing import furnish
     from tools.places.placing.furnish import asked_for
+    monkeypatch.setattr(furnish, "size", lambda base: (.1, .1, .1))      # a test reads no game's shape
     rows = [dict(id="g", role="goods", items=["Black", "Marsh", "North.esp:03E3E4", "Skyrim.esm:0B9BCC"])]
     named, odd = asked_for(rows)
     assert (named, odd) == ({"g items": ["Black Marsh North.esp:03E3E4", "Skyrim.esm:0B9BCC"]}, [])

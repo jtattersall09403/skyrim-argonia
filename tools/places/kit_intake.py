@@ -448,8 +448,8 @@ KIT_REPO = Path(os.environ.get("ARGONIA_KIT", Path.home() / "codex-city-kit-buil
 def room_dir(place_id: str, space: str) -> Path | None:
     """The kit's own folder of a kit-built place's room (its room.json: views, reserves), or None (not a kit room, or
     the kit is not staged on this machine)."""
-    meta = json.loads((ROOT / "newworld" / "places" / place_id / "place.json").read_text())
-    kit = meta.get("kit") or {}
+    places = Path(os.environ.get("PLACES_DIR") or ROOT / "newworld" / "places")      # a source place's view stands elsewhere (srcview)
+    kit = json.loads((places / place_id / "place.json").read_text()).get("kit") or {}
     if not kit:
         return None
     d = KIT_REPO / "work" / str(kit.get("namespace") or place_id).capitalize() / "atlas" / "rooms" / space

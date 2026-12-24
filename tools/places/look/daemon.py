@@ -628,7 +628,7 @@ def needs_readmit(place: str, room: str | None = None) -> str | None:
 
 def code_stamp(root: Path = ROOT) -> str:
     """The look's code as it stands on disk (tools/places, its look, the studio's server and the page's scripts; the
-    times and sizes of their files): a daemon started before a change answers with old code (an old warning, an old
+    times and sizes of their files) and our own bases' rows: a daemon started before a change answers with old code (an old warning, an old
     rule, a page drawn by the old script) until it restarts."""
     parts = []
     pl = root / "tools" / "places"
@@ -636,6 +636,8 @@ def code_stamp(root: Path = ROOT) -> str:
         for f in sorted(d.glob(kind)) if d.is_dir() else []:
             st = f.stat()
             parts.append(f"{f.name}:{st.st_size}:{st.st_mtime_ns}")
+    own = root / "newworld" / "sources" / "own"          # read once at its start: a kit taken in since has other models at its keys
+    parts += [f"{f.name}:{f.stat().st_size}:{f.stat().st_mtime_ns}" for f in sorted(own.glob("*.json"))]
     return "|".join(parts)
 
 
