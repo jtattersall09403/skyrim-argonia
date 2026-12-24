@@ -408,6 +408,36 @@
     "place_note:outpost-28-m86/people",
     "place_give:outpost-28-m86/0"
    ]
+  },
+  {
+   "id": "gaweja.dried-fish",
+   "who": "Gaweja fishers",
+   "home": "gaweja",
+   "other": "yulca",
+   "kind": "trades",
+   "people": [],
+   "tie": "The people of Gaweja send dried fish, eel-paste and rice to Alten Corimont.",
+   "home_owed": "A trade stock to take.",
+   "other_owed": "Buyers at Alten Corimont.",
+   "open": null,
+   "said": [
+    "place_note:gaweja/economy"
+   ]
+  },
+  {
+   "id": "gaweja.dried-fish-aroxhu",
+   "who": "Gaweja fishers",
+   "home": "gaweja",
+   "other": "aroxhu",
+   "kind": "trades",
+   "people": [],
+   "tie": "The people of Gaweja send dried fish, eel-paste and rice to Aroxhu.",
+   "home_owed": "A trade stock to take.",
+   "other_owed": "Buyers at Aroxhu.",
+   "open": null,
+   "said": [
+    "place_note:gaweja/economy"
+   ]
   }
  ],
  "drop": [

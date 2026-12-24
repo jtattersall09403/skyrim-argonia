@@ -358,7 +358,7 @@ Its reader's report is `reader-3.md`.
 
 ## The rules checked again
 
-1 to 3, 5 and 6: by two readers, place by place (`review.md`). 4: every failure cured. 7: every give is a held kind of thing with one held effect,
+1 to 3, 5 and 6: by the readers, place by place (`review.md`). 4: every failure cured. 7: every give is a held kind of thing with one held effect,
 and no swim that is needed is longer than ten metres; which armour slots take which held effect is for whoever builds the item. 8: the id,
 siting, band, spot and each need's id are as they were, and no kept place is touched. 9: no companion, no level, nothing Nordic, no child
 met. 10: the linter reads 0 hard hits. 11: `git status` shows this folder alone, and the checks were run on a throwaway clone because the
