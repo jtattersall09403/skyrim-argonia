@@ -1,0 +1,84 @@
+"""The build joins a kit place's fixed dressing by squares of ground, and nothing that lives, moves or stands alone."""
+import json
+
+import numpy as np
+
+from tools.kits import view_cost as V
+from tools.kits.economy import nifs
+from tools.places import joined as J
+
+
+def row(i, x, **k):
+    return {"id": f"p.{i}", "base": k.pop("base", "Jar"), "kind": "clutter", "pos": [x, 0, 0], "rot": [0, 0, 0], "scale": 1, "space": "exterior", "cell": [0, 0], **k}
+
+
+class Models:
+    table: dict = {}
+    rows = {b: {"bounds": [[-9, -9, 0], [9, 9, 20]]} for b in ("Jar", "Box")}
+
+    def __init__(self, kept):
+        self.kept = kept
+
+    def __call__(self, base):
+        return (self.kept / f"{base.lower()}.nif", base.lower()) if base in self.rows else None
+
+
+def run(tmp_path, monkeypatch, refs):
+    made = []
+    monkeypatch.setattr(J, "DERIVED", tmp_path)
+    monkeypatch.setattr(nifs, "write_blocks", lambda q, **k: made.extend(q))
+    monkeypatch.setattr(nifs, "write_solids", lambda q, **k: None)
+    tri = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0]], float)
+    from tools.kits.economy import blocks as E
+    monkeypatch.setattr(E, "as_made", lambda f: [(("clay" if "jar" in f.name else "wood", ""), f"{f.name}|0", tri, tri[:, :2].astype("f4"), tri * 0 + [0, 0, 1.], np.array([[0, 1, 2]]), np.ones((3, 4), "f4"))])
+    ids = lambda n: "fk:" + n
+    return made, *J.apply(refs, "p", ids, {(0, 0): 1}, lambda x, y: (0, 0), Models(tmp_path))
+
+
+def test_fixed_things_of_a_square_become_one_model_and_stay_solid_where_they_stand(tmp_path, monkeypatch):
+    refs = [row(0, 10, kit={"id": "a"}), row(1, 80), row(2, 160, base="Box"), row(3, 200, seat={"on": "p.2"}), row(4, 9000)]
+    before = json.loads(json.dumps(refs))
+    made, own, notes = run(tmp_path, monkeypatch, refs)
+    assert "4 draws made 2 in 1 squares" in notes[0]                       # clay and wood; the one alone in its square is left
+    assert len(refs) == 6 and refs[4] == before[4] and refs[5]["id"] == "p.block.joined.0_0"
+    assert all({**a, "base": 0} == {**b, "base": 0} and a["base"].startswith("fk:stat:bare:") for a, b in zip(refs[:4], before))
+    q = {g[0].name: g[2] for g in made[0]["groups"]}                       # each thing drawn where its row says, about the square's middle
+    assert sorted(np.round(q["jar.nif"][::3, 0] * 70 + refs[5]["pos"][0]).tolist()) == [10, 80, 200]
+
+
+def test_what_lives_moves_or_is_told_apart_stays_its_own(tmp_path, monkeypatch):
+    odd = [dict(kind="container"), dict(kind="tree"), dict(persistent=True), dict(disabled=True), dict(emittance="night"), dict(by="a person"), dict(base="Fern")]
+    refs = [row(i, 10 * i, kit={"id": "a"}, **k) for i, k in enumerate(odd)]
+    assert not run(tmp_path, monkeypatch, refs)[1] and len(refs) == len(odd)
+
+
+def test_a_carried_place_is_left_as_its_maker_joined_it(tmp_path, monkeypatch):
+    refs = [row(0, 10), row(1, 80)]
+    assert run(tmp_path, monkeypatch, refs)[1:] == ([], []) and len(refs) == 2
+
+
+def test_a_view_counts_what_meets_the_picture_and_says_what_is_over():
+    C, R = np.array([[0, 500, 0], [0, -500, 0], [600, 0, 0]], float), np.array([10., 10., 10.])
+    assert V.in_view(np.zeros(3), 0, C, R).tolist() == [True, False, False]
+    m = (("a.dds",), "look")
+    got = [("kit pieces", "wall", C[i], 10., 7, [m]) for i in range(3)]
+    c = V.count(got, np.array([True, False, True]), 40, 1)
+    assert (c["draws"], c["triangles"], c["materials"]) == (2, 14, 1)
+    assert V.over(c) == ["40 lamps, budget 35", "1 shadow lamps, budget 0"]
+
+
+def test_a_joined_model_nothing_names_is_tidied(tmp_path):
+    import os
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tooling"))
+    import tidy
+    home, root = tmp_path / "j", tmp_path / "r"
+    (home / "solids").mkdir(parents=True)
+    (root / "out/places/shards/p").mkdir(parents=True)
+    a, b, c, new = home / "0123456789abcdef.nif", home / "solids/0123456789ab.nif", home / "aaaaaaaaaaaaaaaa.nif", home / "bbbbbbbbbbbbbbbb.nif"
+    for f in (a, b, c, new):
+        f.write_bytes(b"x")
+        os.utime(f, (0, 0) if f != new else None)
+    (root / "out/places/shards/p/plan.json").write_text(json.dumps({"m": [f"Argonia/Joined/{a.name}", f"Argonia/Joined/solids/{b.name}"]}))
+    assert [f for f, _ in tidy.unused_joined([root], new.stat().st_mtime + 60, tmp_path, home)] == [c]

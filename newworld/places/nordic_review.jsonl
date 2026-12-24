@@ -44,3 +44,4 @@
 {"base": "Journey to Baan Malur.esp:06BA60", "edid": "BarrelSaltrice", "model": "clutter/barrel01.nif", "verdict": "neutral", "why": "a plain barrel of saltrice"}
 {"base": "Dragonborn.esm:03C385", "edid": "DLC2Tombstone01VolcanicAsh", "model": "clutter/tombstones/tombstone01.nif", "verdict": "neutral", "why": "a rough upright stone on a plain block under ash; no Nordic carving on it"}
 {"base": "Dragonborn.esm:03C389", "edid": "DLC2Tombstone03VolcanicAsh", "model": "clutter/tombstones/tombstone03.nif", "verdict": "neutral", "why": "a rough upright stone on a plain block under ash; no Nordic carving on it"}
+{"base": "Journey to Baan Malur.esp:01A012", "edid": "SaltricePlant2", "model": "morrowind/pancake/plants/saltrice.nif", "verdict": "neutral", "why": "a saltrice plant: the crop of Morrowind and Thorn, nothing Nordic in it"}

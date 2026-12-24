@@ -77,7 +77,7 @@ included; people do not.
 | Open Tamriel, middle / nine in ten under / most | 897,690 / 1,383,654 / 2,320,455 | 2,238 / 4,031 / 7,374 | 1,007 / 1,630 / 2,586 | 174 / 273 / 408 | 5.5 / 8.3 | 0 / 9 / 31 | 183 / 288 / 413; 379 / 540 / 728 MB |
 | An interior, middle / nine in ten under / most | 266,763 / 1,351,043 / 2,964,582 | 916 / 3,612 / 7,987 | 418 / 1,486 / 3,093 | 136 / 305 / 530 | 3.2 / 5.6 | with rooms and portals: see 2.9 | 151 / 260 / 445; 211 / 316 / 538 MB |
 | **A kit city of ours, the budget** | **aim 1,000,000, never over 1,400,000** | **aim 3,000, never over 4,000** | **aim 1,200, never over 1,650** | **under 350** | **3.5 or more** | **40 or more** | **under 340, 540 MB** |
-| **of that, the kit's own part** (the rest is dressing and plants) | **700,000 / 1,000,000** | **2,000 / 2,800** | | | | | **90 textures, 340 MB** |
+| **of that, the kit's own part** (the rest is dressing and plants) | **1,000,000** | **2,000 before we join them, 1,000 after** | | | | | **90 textures, 340 MB** |
 
 ### A room's empty shell, before furniture
 
@@ -185,6 +185,19 @@ So a kit may author as many small parts as it likes, and the game files join the
 by 40 m; Skyrim's own single pieces of a city span 80 to 160 m). Doors stay their own pieces. A shape is at most 65,535
 corners (the format's limit). Before that, the cheaper way: join the shapes of one material in a building, use 9
 materials at most in it, and put small materials on one shared sheet.
+
+The same is done for the dressing: every plain static of a 20 m square is one model in the game files, a shape a
+material (`tools/places/joined.py`, at the build, for every kit place). Each thing stays in its place as its own
+collision. Tsonac's heaviest view went from 1,955 draws to 1,693 by it. What moves, sways,
+burns or is taken is never joined, so in the count of a place (`python -m tools.kits.view_cost`) that is what remains.
+
+| Heaviest view, all in it, 2026-12-24 | Draws | Triangles | Lamps |
+|---|---|---|---|
+| Skyrim's five walled cities | 2,099 to 2,890 | 0.54 to 0.92 M | 20 to 34 |
+| Gideon with Giovesse and the ruin | 1,869 | 2.19 M | 65 |
+| Tsonac | 1,693 | 1.41 M | 29 |
+| Thorn with its fort | 745 | 0.84 M | 22 |
+| Ysan | 505 | 0.28 M | 11 |
 
 ### 2.9 Not drawing what cannot be seen
 

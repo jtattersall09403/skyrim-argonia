@@ -139,6 +139,16 @@
 {"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.KNAPSACKPLACE","item_id":"Skyrim.esm:03AD5F","count":1,"why":"a soul gem, part of what they were paid"}
 {"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.KNAPSACKPLACE","item_id":"Skyrim.esm:03EADE","count":1,"why":"a healing draught for whoever is cut"}
 {"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.KNAPSACKPLACE","item_id":"Skyrim.esm:065A64","count":1,"why":"a cure for poison: they work with a paste they do not trust"}
+{"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0BBB82","item_id":"Pirates Wield Cutlasses.esp:000D63","count":1,"why":"a sailor's cutlass, put by in the locker on the upper deck"}
+{"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0BBE2F","item_id":"Skyrim.esm:00000A","count":4,"why":"the purser's lockpicks: the captain's cabin has the only strongbox"}
+{"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0BBE56","item_id":"Skyrim.esm:03EADE","count":1,"why":"ship's physic, still corked"}
+{"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0BC136","item_id":"Magic.esp:00081F","count":1,"why":"a tome of walking on water, which a Company officer had bought too late to read"}
+{"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0BC15D","item_id":"Skyrim.esm:03EADD","count":2,"why":"cheap physic from the crew's own store"}
+{"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0BC38A","item_id":"Skyrim.esm:03B97C","count":1,"why":"a silver ring from the dealer's stock, hidden by a sailor who had been into the crates"}
+{"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0BC40A","item_id":"Skyrim.esm:05ACE3","count":1,"why":"silver for melting, part of the Gideon dealer's stock"}
+{"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0C44D0","item_id":"King of the Murkmire.esp:57AA3C","count":1,"why":"a fishing knife, bought on an Argonian quay"}
+{"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0C462D","item_id":"Skyrim.esm:03EADD","count":1,"why":"a sailor kept his own"}
+{"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0C468E","item_id":"Skyrim.esm:09171B","count":1,"why":"a silver necklace from the Gideon dealer's stock"}
 {"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY4BD7C0ED15PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY4BD7C0ED15PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY6C73FB8C95PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
