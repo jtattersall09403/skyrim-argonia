@@ -48,7 +48,7 @@ No form was moved.
 |---|---|---|
 | outpost-12-m63 | The Warm Seed | Snakeskin Hollow |
 | imperial-ruin-m19-m82 | Nine Reeds Waystation | Canebrake Waystation |
-| kothringi-ruin-m19-m79 | Dorianth | Rowers' Cairn |
+| kothringi-ruin-m19-m79 | Dorianth | Ship Cairn |
 | outpost-m18-m84 | The Hatch | Shellcutters' Landing |
 | outpost-m20-m77 | The Hide Masts | Hide Masts |
 | outpost-m23-m80 | Sarth-Hul Station | Xal-Jum |
@@ -82,9 +82,8 @@ Candidates:
   is the width of the hollow, which the forms table allows to a trunk.
 - **Made by**: rot and the snake. The inside wall is rubbed smooth as high as the snake climbs, and rough wood starts above that line.
   The hunters built their floors above it. Here, because this rise is the one dry ground at the jungle's western edge.
-- **Does**: climbs the stair round the inside of the trunk to the broken top, or lifts the bar of the floor hatch and goes down between
-  the roots into the den.
-- **Takes**: boots sewn from the belly skin, which muffle the wearer's steps (the held Muffle effect).
+- **Does**: lifts the bar off the floor hatch and goes down between the taproots into the den.
+- **Takes**: boots sewn from the belly skin, which turn poison (the held Resist Poison effect). Giant snakes spit it.
 - **Under it**: small. The root cave: a round earth chamber between the taproots, the snake in it, old skins trodden into its floor.
 - **Outline**: one thick grey trunk, broken off short above the canopy, with long pale skins hung down its sides from the break.
 - **Trouble**: The snake has laid. Travellers are told to stay away from giant snakes in the breeding season (loading-facts.md:679).
@@ -122,7 +121,7 @@ Candidates:
 - **Name**: English, from the Empire's road-builders. A *canebrake* is a thicket of cane; *waystation* is what they built. Like
   Borderwatch (place-names.md, section 2, Imperial).
 
-### 3. Rowers' Cairn (`kothringi-ruin-m19-m79`), was Dorianth. New idea
+### 3. Ship Cairn (`kothringi-ruin-m19-m79`), was Dorianth. New idea
 
 Candidates:
 - **A. A cairn built as a ship for a ship's crew.** A slope has fallen from its bow. *Chosen*: the shape says who lies there before a word
@@ -136,71 +135,74 @@ Candidates:
   Aunike Crown and are not used.
 - **Made by**: the crew's own town, of the fieldstone of this valley, for sailors who were brought home drowned. The carved lintel shows
   the wave, the ship and the carrying home. The rains of last winter took the turf and stones off the bow.
-- **Does**: climbs in through the breach in the bow and walks the ship from end to end, up over the rowers' benches to the stern.
-- **Takes**: the stroke oar's arm-ring, which gives its wearer more stamina (the held Fortify Stamina ring).
-- **Under it**: large. The dry stone hull with a bench for each pair of oars, the hold below with the grave goods, the captain's stern
-  room, and behind it the builders' passage to a round mourners' hall with its table still laid.
+- **Does**: climbs the stone prow and lets himself down through the breach behind it, on to a deck of closed graves.
+- **Takes**: an arm-ring out of the captain's cairn, which gives its wearer more stamina (the held Fortify Stamina ring).
+- **Under it**: large. Three low decks of dry stone, one below another. Closed cairns stand on them in two rows where a crew would sleep.
+  The captain's cairn is in the stern, and behind it the builders' passage goes back to a round mourners' hall with a stone table.
 - **Outline**: a high stone prow thrusting out of a steep green slope, with the raw brown scar of the slip under it.
-- **Trouble**: The bow is open for the first time since the First Era. The rowers have got up from their benches, and diggers from Gideon
-  who went in have not come out.
-- **Tie**: Lucan Severinus of Gideon copies the carved lintel. It lies across the breach where the slip left it.
-- **Name**: English, from the Naka-Desh of this river, who were friends of the Kothringi and knew who lay in the hill
-  (tribes.md, Naka-Desh). *Rowers* are the dead and a *cairn* is their grave. Like Tomb of Many Spears (place-names.md, 1.5).
+- **Trouble**: Robbers from the river road found the breach before the scholars did. They camp on the lowest deck and break open a cairn a
+  night. The fight is with living people. No dead rise here.
+- **Tie**: Lucan Severinus of Gideon copies the carved lintel. It lies below the prow, where the slip left it.
+- **Name**: English, from the Naka-Desh of this river, who were friends of the Kothringi and knew what lay in the hill
+  (tribes.md, Naka-Desh). It is a *cairn* in the shape of a *ship*. Like Tomb of Many Spears (place-names.md, 1.5).
 
 ### 4. Shellcutters' Landing (`outpost-m18-m84`), was The Hatch. New idea
 
 Candidates:
-- **A. A dreugh-shell workshop whose benches are under water.** *Chosen*: the work itself is the reason that half of the house is drowned,
-  and only a people who breathe water could work there.
+- **A. A dreugh-shell shop with a second front on the river bed.** *Chosen*: cutters and buyers who breathe water have a use for both
+  halves of the house, and the shell comes from a cave a short swim off.
 - B. Pens of bridled osheeja gar in the drowned half. The Naka-Desh do fish so (loading-facts.md:317), but no gar is held, and the
   Fetching Pool's row has that fishery.
-- C. A shop with a drowned front for customers who swim. The water would then be a doorway and nothing more, and Sal-Axan is entered from
-  below.
+- C. A drowned front with no trade of its own, for customers who swim. The water would then be a doorway and nothing more, and Sal-Axan
+  is entered from below.
 
 - **Form**: half in the water, "living above, work below". Met on arriving: a long roof that runs down under the river.
-- **Sentence**: The lore has dreugh shell cut into spoons at Bogmother; here, because wet shell cuts clean and dry shell splits, a family
-  of river people cuts it under water, in the drowned lower half of the house.
-- **X**: `story/lore/topics/loading-facts.md:243`: "spoons of Bogmother dreugh-shell". The one change is where the work is done.
-- **Made by**: the present shellcutter's mother, a Naka-Desh, who built over the deep pool nearest to a nest of land dreugh. "They favor
-  shoreline marshes and rivers close to the open water" (UESP Lore:Dreugh, read 2026-12-24). The shells on the racks and the nest in the
-  bank tell it.
-- **Does**: goes down the stair from the dry counter into the flooded workroom and swims among the racks. Then he wades into the dreugh's
-  cave in the bank.
+- **Sentence**: The lore has dreugh shell worked at Bogmother; here, because its cutters and most of their buyers breathe water, the shop
+  has its workroom and a second front on the river bed.
+- **X**: `story/lore/topics/loading-facts.md:243`: "spoons of Bogmother dreugh-shell". The one change is where the shell is worked and
+  sold.
+- **Made by**: the present shellcutter's mother, a Naka-Desh, who built over the deep pool nearest to a cave where land dreugh nest.
+- **Does**: swims in under the eave at the drowned shopfront, among benches and racks of red shell, and goes on along the river bed to
+  the cave.
 - **Takes**: a helm cut from the head-shell of a dreugh, which lets its wearer breathe under water (the held Waterbreathing effect).
-- **Under it**: small. The workroom: benches, racks of plates and shells soaking in rows, lit by lamps of glowing fungus. In the bank,
-  the cave, with the mud nest and the shells of dreugh that died there.
-- **What a person who breathes water does here that another cannot**: stands at a bench under the river and works all day.
-  Delivered by a placed sheet of water in the room below the shop, the benches, racks and tools left on them. No resident is promised
+- **Under it**: small. The drowned half: an open shopfront with its shutters back, benches, tools, and shells soaking on racks, lit by
+  glowing fungus. In the bank the cave, waist-deep at its mouth, rising to a dry beach where whole empty shells of dreugh stand along
+  the wall. The dreugh that live there are beasts and attack.
+- **What a person who breathes water does here that another cannot**: works at the drowned bench, and buys at the drowned front.
+  Delivered by the shopfront, benches, racks and goods under the surface of the river, in a lower half with no floor that is swum into
+  under its wall. The people of the shop stand at the dry counter above, which has a plank walk to the bank. No resident is promised
   below the surface.
 - **Outline**: one long steep thatch on the river side that runs down into the water, a short dry gable on the bank side, and a rack of
   red shells beside it.
-- **Trouble**: the dreugh have nested again. Land dreugh "kill indiscriminately" near their eggs (same page), and the family has shell
-  left for this season only.
+- **Trouble**: the dreugh have nested in the cave again, and the family cannot fetch shell from its beach.
 - **Name**: English, from the river's boatmen, for the family's trade and the place where boats tie up. Like Egg-Tenders' Quarters
   (place-names.md, 1.5).
 
 ### 5. Hide Masts (`outpost-m20-m77`), was The Hide Masts. New idea
 
 Candidates:
-- **A. A tannery whose drying frames are the masts of sunken ships.** *Chosen*: from two bends away it is a fleet under full brown sail,
-  and at the bank there are no ships.
+- **A. A tannery whose drying frame is the masts of a wrecked fleet.** *Chosen*: from two bends away it is one ship under a sail as big as
+  a hillside, and at the bank there is no ship.
 - B. A tannery on a grounded ship's deck. Ships on land are another region's share.
 - C. A hunters' hall roofed with one great hide. No beast is that large.
 
-- **Form**: ship's masts in a river hung with hides, a form that is found. Met from afar.
-- **Sentence**: The lore has crocodile hide worked into armour and travel bags; here, because the masts of a sunken fleet are the only
-  tall dry timber on the river, the hides are dried up in the wind like sails.
+- **Form**: one patched sail of hides on masts that stand in a river, a form that is found. Met from afar.
+- **Sentence**: The lore has crocodile hide worked into armour and travel bags; here, because the masts of a wrecked fleet are the only
+  tall dry timber on the river, the hides are hung up in the wind on them, edge to edge like a sail.
 - **X**: `story/lore/topics/ecology-encounters-loot.md:125`: "Crocodile | Hide; teeth; tongue | Armour and travel bags". The one change
   is where the hides are dried.
-- **Made by**: the An-Xileel, who sank seven Imperial supply ships at their moorings when they sacked the colonies
-  (`story/lore/topics/history-timeline.md:79`, 4E 1 to 5), and a Naka-Desh family that tars the masts each year. The hulls can be seen
-  from the deck through clear water, with the Empire's eagle on the sterns. The seven ships are our extrapolation from the sacking.
-- **Does**: crosses the river from mast to mast by plank walks under the hides, and dives into the third hull.
-- **Takes**: the first tanner's cuirass of crocodile hide, light armour that gives its wearer more health (held effect), from her bones in
-  the third hull.
-- **Under it**: small. The hulls on the river bed, open at the hatches, and an old crocodile that dens in one. A short dive.
-- **Outline**: seven masts in a row across a river with yards on them, and brown hides hung square from the yards.
-- **Trouble**: the crocodile has taken two hunters off the lowest walk, and the hides over that hull hang uncut.
+- **Made by**: a Naka-Desh family of tanners. River traders' ships were wrecked on the gravel bar in a season's flood
+  (`story/lore/topics/loading-facts.md:25`: the rivers "flood several feet each season"), and the family tars the masts each year. Broken
+  planks and ribs lie in the shallows under the deck.
+- **Does**: dives through a round hole in the river bed below the masts and comes up a flooded stair into a dry cave.
+- **Takes**: the first tanner's cuirass of crocodile hide, light armour that gives its wearer more health (held effect), from her bones
+  in the cave.
+- **Under it**: small. A dry cave with a Kothringi floor of river pebbles, laid as a picture of this bend with the round hole in it.
+  Crocodiles nest on the warm sand that has blown over it. The hole is open and has no door, and the dive is under ten metres.
+- **The picture on the sail**: the tanners have painted the same bend on the finished hides, copied from the floor that the first of them
+  found. It is paint, and a player who reads it finds the hole.
+- **Outline**: tall thin masts with one vast square sail of brown patches hung across them, and a small low camp at its foot.
+- **Trouble**: crocodiles have taken the cave back. The tanner's grandmother went in for the last of the painted floor and is there still.
 - **Ties**: a message for Gul-Tej; meat bought from the False Front; the relic-buyer who wants whole Kothringi bowls lodges here.
 - **Name**: English, from the boatmen of Gul-Tej, for what is seen. The old name without its article, since few of our names may begin
   with one. Like Broken Tusk (Online:Broken Tusk).
@@ -226,8 +228,7 @@ Candidates:
   insulates against it: "Hist-sap-insulated prods" (`story/lore/topics/fauna-hazards.md:14`).
 - **Under it**: small. The hollow under the causeway's knot, where the root comes up and the first four slept before there were walls.
 - **Outline**: one tall round tower in black and white bands, a little wider at the top, with a red-flowering crown standing out of it.
-- **Trouble**: The tree has grown wider than the lowest band, and the weave there has split. Crocodiles are in the reeds, and the hunter
-  who went out for new reed has not come back.
+- **Trouble**: the hunter who went out to cut reed for this year's band has not come back, and there are crocodiles in the reed beds.
 - **Quest**: MN19 has its living Hist (the held model), its sap pool at the foot and its four people. Magic: `communion` as
   `newworld/sources/magic/magic.json` has it for this place, a service of a Hist like that of the other trees in the table. The place is
   not about it, and nothing else here needs magic.
@@ -246,6 +247,7 @@ Candidates:
 - **Takes**: the bow of a hunter who died on the bough and was covered as the gum ran.
 - **Under it**: small. A hollow in the bank behind the tree, where a root of Helstrom's Hist comes up. The hamlet tends its eggs against
   it. All Hist are joined at the root, and the roots stretch far (`story/lore/topics/hist-and-sap.md:14-17`).
+- **Below the drop**: the smoking floor, where fish hang in the smoke. No flame is carried up.
 - **Outline**: a broad dark tree with one arm held out over the mud, and a single great drop hanging from the end of it.
 - **Trouble**: the last storm cracked the drop. Fresh gum has run down the trunk and over the root, and the clutch is late. If a Hist's
   link to its eggs is broken, "the unborn die swiftly" (hist-and-sap.md:79). The headwoman wants Tsonac's tree-minder.
@@ -283,7 +285,7 @@ Candidates:
   still below. Fort Thornmoth's men moved in because the bars stop a snake.
 - **Does**: opens one of the gates of the pit and fights what comes out of it.
 - **Takes**: the beast-handler's goad, a mace that puts an enemy to flight (the held Fear effect).
-- **Under it**: large. The pit with its benches, three stalls with beasts in them, and a taller fourth whose bars are burst outward and
+- **Under it**: large. The pit with its benches, a crocodile, centipedes and a jaguar behind three gates, and a taller fourth stall whose bars are burst outward and
   whose wall is scorched black: a wamasu got out of it.
 - **Outline**: a domed iron cage, higher than the trees, on a stone drum, with a hide tent on its shoulder.
 - **Trouble**: the sergeant has filled the pens and wants fighters. The guards stand at the grate in the floor and call down.
@@ -296,10 +298,11 @@ Candidates:
 ### 10. Ovezza (`ovezza`). Mend
 
 - **Form**: nine arches going down into a bay, a form that is found. Met from afar, and again inside.
-- **Sentence**: The lore has the old land of the eastern shore drowned in the Padomaic; here, because the clay slid in the plague year, a
-  Velothi harbour went to the bottom whole, with its air in it.
-- **X**: `story/lore/regions/waters.md:26`: "Most of the Hist's original domain was sunk into it". The builders are the Cantemiric
-  Velothi (`story/lore/topics/lost-peoples.md:122-123`). The one change is how much of it is left.
+- **Sentence**: The lore has a great stone building that stands whole under a lake; here, because a clay shore slid into the bay, it is a
+  harbour hall of the Velothi.
+- **X**: `story/lore/topics/loading-facts.md:478`: "Lakemire Xanmeer in the Deepmire was a picturesque underwater xanmeer". The one
+  change is which building went under. The builders are the Cantemiric Velothi of this shore (`story/lore/topics/lost-peoples.md:122-123`).
+  That the inner hall has air is what any room behind a door has in the game, and needs no more than a sound roof.
 - **Made by**: the Velothi, who roofed their harbour in stone. The slide's long scar is still in the hill behind the town.
 - **Does**: wades in at a door in the fourth arch, swims a short way down the flooded passage and comes up inside a dark boat-hall.
 - **Takes**: the pilot's spell tome of Lesser Swift Swim.
@@ -347,8 +350,9 @@ Candidates:
 - **Outline**: a loose ring of tall smooth cones, no two of one height, glossy in the sun.
 - **Trouble**: a gallery has fallen in, and the crack runs up into a sealed house. Water has got into the lowest hall, and death hoppers
   with it, which are common in the Gideon country (`story/lore/regions/blackwood-and-gloommire.md`).
-- **The sealed houses**: when the last of a family dies the body is laid in the house and the door is closed with clay and fired. A
-  generation later the potters break the house up and grind it into new clay, as a people who build to be replaced would do.
+- **The sealed houses**: the dead are staked in the mud like any Argonian's. When a family has no one left, its empty house is closed with
+  clay and fired again, to keep the rain out until the clay is wanted. In time the potters break it up and grind it into the clay of a new
+  house, as a people who build to be replaced would do.
 - **Gone**: the atronachs, the heat, the player's reflection, the giant's chair and the toy street.
 - **Name**: on the map.
 
@@ -359,12 +363,12 @@ Candidates:
   her, a second ship never left the vault that she was built in.
 - **X**: `story/lore/topics/lost-peoples.md:46-47`: "The **Crimson Ship** sailed west with refugees and was never seen again". The one
   change is the number: two.
-- **Made by**: the Kothringi of this quay in 2E 560, out of sight, because ships of the sick were being burned. The burned ribs of an
-  earlier hull lie at the mouth of the slip.
+- **Made by**: the Kothringi of this quay in 2E 560. The vault is where they had always built, out of the rain and above the floods. A
+  smaller hull, half planked, was left on the slip when they turned to the large one.
 - **Does**: finds the doors behind a fall of stone in the boat-house, and boards a ship under a hill.
 - **Takes**: a cloak cut from her crimson sail, which turns cold (the held Resist Frost effect).
 - **Under it**: sprawling. The boat-house, rope-walk, sail-loft, a ward of stone beds, and the dock with the red ship afloat in still
-  water. Her crew stand on her deck and lie at the oars.
+  water. Her dead crew stand about her deck.
 - **Outline**: a perfectly round grass hill with one bare dead tree on it, and a square black mouth at the river's edge.
 - **Trouble**: a boatwright from Gideon has shifted the first stones of the fall. What is behind it has heard him.
 - **Gone**: the chimes, the silence, the whistled tune, the drum, the harbours that turned the ship away.
@@ -374,16 +378,18 @@ Candidates:
 ### 14. Quarry of Faces (`kothringi-ruin-m21-m84`), was Mnemosa. Mend
 
 - **Form**: three quarters of a ring of carved rock, a form that is found. Met on arriving.
-- **Sentence**: The lore has Kothringi who carved statues; here, because the Flu killed a whole town, its quarry wall is carved with every
-  one of its dead.
+- **Sentence**: The lore has Kothringi who carved statues; here, because one town cut a likeness of each of its dead, and then the Flu
+  killed all who were left, a quarry wall is carved with the faces of a whole town.
 - **X**: `story/lore/topics/lost-peoples.md:34`: "moonstone statuary". The one change is the number.
-- **Made by**: the carvers of the walled town at Knocking Gate, a hundred metres off. The oldest faces are at the bottom. The top row was
-  cut in the plague year by one carver who had been left outside.
+- **Made by**: the carvers of that town, over many generations. The oldest faces are at the bottom, worn smooth. The top rows are crowded
+  and sharp, cut in the plague year. The last head of all is blank, because the carver died before it was cut.
 - **Does**: walks the galleries behind the faces and looks out at the bowl through their eyes.
 - **Takes**: the carver's chisel, a dagger that now and then stops a man where he stands (the held Paralyze effect).
-- **Under it**: large. Galleries ring over ring, a niche with its dead behind each face, and a round chamber below the pool where the
-  first of the town lie. Behind the top row the niches are empty. Those people are behind the gate.
+- **Under it**: large. Galleries ring over ring, with a small cairn in the niche behind each face, and a round chamber under the pool
+  where the first of the town lie. The pool in the bowl shows the faces, as still water does.
 - **Outline**: a tall wall of rock curved round a bowl, stepped down at one side, with whole stone heads standing along its top.
+- **How it stands to Knocking Gate**: a hundred metres apart, two places of one people. The quarry is their open burial ground, seen by day
+  and walked behind. The Gate is where the living shut themselves in, and it is dark and entered from below.
 - **Trouble**: relic-diggers turned one head round and went in behind it. Their ropes and lamps are on the ledge.
 - **Gone**: reflections that open their eyes, mirrors, silver paint, the crystal ceiling. The pool shows the faces as water does.
 - **Name**: English, from the relic-diggers. Like Glade of Chimes (place-names.md, 1.5).
@@ -414,14 +420,16 @@ Candidates:
   dead still knock at the gate.
 - **X**: `story/lore/topics/lost-peoples.md:39-40`: "Residents claim Kothringi spirits linger in the town". The one change is that they
   are shut in. This is the region's one marvel, given to it by the README.
-- **Made by**: Kothringi, who built a quarter of round stone houses in a cavern behind one tall wall and painted its roof as a sky, since
-  they prayed under the open one (`story/lore/topics/kothringi.md`, section 2). The people of the country bricked the gate up in 2E 560.
-  The bricks are of every kind that was near.
+- **Made by**: Kothringi of the river bank, who moved their round stone houses into a cavern in the hill because the river floods several
+  feet each season (`story/lore/topics/loading-facts.md:25`). Old flood lines are on the rock outside, below the sill of the gate. They
+  painted the cavern's roof as a sky, since they prayed under the open one (`story/lore/topics/kothringi.md`, section 2). The people of the
+  country bricked the gate up in 2E 560, with bricks of every kind that was near.
 - **Does**: wades up the drain beside the gate, goes through the dark town and lifts the bars from the inside.
 - **Takes**: a round bronze shield from the inner side of the gate, better at blocking than it looks (the held Fortify Block effect).
 - **Under it**: large. A ring street of round houses under a painted sky, tables laid, doors marked. The guard who shut the people in
   still stand in the last stretch before the gate, and they fight.
-- **Outline**: a round-headed stone gate in one tall wall at a hill's foot, filled with rough brick, with hide tents in front of it.
+- **Outline**: one round-headed stone gate, standing higher than the foot of the hill that it is set in, filled with rough brick, with hide
+  tents in front of it. The town's one tall wall is inside, behind it.
 - **Trouble**: the stream has washed the grille out of the drain. There is a way in, and now a way out.
 - **The knock**: a held sound at the gate. It has no set rhythm and no answer.
 - **Gone**: the chimes on the lintel, the polite answers, the children who play at knocking.
@@ -431,24 +439,31 @@ Candidates:
 
 | Place | Main mass | Act | Prize | Lore line |
 |---|---|---|---|---|
-| Snakeskin Hollow | broken hollow trunk hung with skins | goes down through a hatch into a snake's den | boots, silent | loading-facts 787 |
+| Snakeskin Hollow | broken hollow trunk hung with skins | goes down through a hatch into a snake's den | boots against poison | loading-facts 787 |
 | Canebrake Waystation | plume of cane with a tower in it | enters a sunken house by its upper door | sword, drains stamina | material-culture 28 |
-| Rowers' Cairn | stone prow out of a hillside | walks a stone ship from bow to stern | arm-ring, stamina | lost-peoples 37 |
-| Shellcutters' Landing | thatch running down into a river | swims through a drowned workshop | helm, breath under water | loading-facts 243 |
-| Hide Masts | seven masts hung with hides | crosses a river from mast to mast | cuirass, health | ecology-encounters 125 |
+| Ship Cairn | stone prow out of a hillside | climbs a prow and drops through its breach | arm-ring, stamina | lost-peoples 37 |
+| Shellcutters' Landing | thatch running down into a river | swims in at a drowned shopfront | helm, breath under water | loading-facts 243 |
+| Hide Masts | one huge patched sail on masts | dives through a hole in the river bed | cuirass, health | ecology-encounters 125 |
 | Xal-Jum | banded woven tower round a tree | climbs between two woven walls | necklace against lightning | material-culture 39 |
 | Guxal | one drop hanging from a bough | climbs through rooms of clear gum | bow | place-names 178 |
 | Cutbank Camp | giant trunk with a square bite | climbs a tree's rotten heart | great axe | fauna-hazards 118 |
 | Thornway Watch | iron cage on a drum | opens a beast's gate | mace, fear | gideon 45 |
-| Ovezza | arches going down into a bay | swims a passage to a drowned hall | spell tome | waters 26 |
+| Ovezza | arches going down into a bay | swims a passage to a drowned hall | spell tome | loading-facts 478 |
 | Tselan | stair of flat roofs | walks a street under a street | staff of light | lost-peoples 130 |
 | Armanias | ring of glazed cones | comes up inside a sealed house | gloves, alchemy | material-culture 71 |
 | Boatbuilders' Slip | round hill with a dead tree | boards a ship under a hill | cloak against cold | lost-peoples 46 |
 | Quarry of Faces | curved wall of heads | looks out through stone eyes | dagger, paralysis | lost-peoples 34 |
 | Long Blind | long low turfed hump | shoots from inside a false bank | a lesson in Sneak | loading-facts 710 |
-| Knocking Gate | bricked round gate in a wall | lifts the bars from within | shield, blocking | lost-peoples 39 |
+| Knocking Gate | round gate, bricked up | lifts the bars from within | shield, blocking | lost-peoples 39 |
 
 One place of the sixteen needs magic to be true.
+
+## For the lead
+
+- Ovezza's nine arches and Bala Karag's arches (Hatandros Bight) are both Velothi arches that go out into water, and the review tells each
+  region that they stay. They differ here by going down: Ovezza's are a roofed quay that sinks arch by arch, with one hall at the end.
+  Bala Karag's climb and break off. If the two still read alike when both are written, one of them has to give way.
+- Ovezza's citation is not the one its review row proposes. The reader found that waters.md:26 does not document a drowned building.
 
 ## Needed outside this folder
 
