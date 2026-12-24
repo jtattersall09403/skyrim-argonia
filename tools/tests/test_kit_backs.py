@@ -53,3 +53,21 @@ def test_a_sheet_laid_twice_is_right_however_its_sides_are_cut():
     E = np.array([[0., 0, 1.7]])
     assert B.backs(np.concatenate([away, wall(-5., 1)]), E)[0][:2].sum() > 0
     assert B.backs(np.concatenate([away, towards, wall(-5., 1)]), E)[0].sum() == 0
+
+
+def test_a_drawn_face_close_behind_a_back_closes_it():
+    """A sheet laid twice is right; a mat 15 mm thick turned inside out is not (Gideon's yard shelter)."""
+    E = np.array([[0., 0, 1.7]])
+    near, far = (B.backs(np.concatenate([wall(5., 1), wall(x, -1), wall(-5., 1)]), E)[0][:2].sum() for x in (5.002, 5.015))
+    assert near < .05 * far
+
+
+def test_the_check_reads_the_model_the_kit_gave_never_our_cut_of_it(monkeypatch):
+    """Our cut opened gaps of its own, and 32 whole Tsonac models were listed as turned about (2026-12-24)."""
+    P, I = np.array([[0., 0, 0], [1, 0, 0], [0, 1, 0]]), np.array([[0, 1, 2]])
+    monkeypatch.setattr(B, "load", dict)
+    monkeypatch.setattr(B, "double", lambda f: set())
+    monkeypatch.setattr(B.K, "model_file", lambda r, t: B.Path("a.nif"))
+    monkeypatch.setattr(B.K, "shapes", lambda f: {"wall.dds": (0, P, None, I)})
+    monkeypatch.setattr(B.K, "once", lambda f: 1 / 0)
+    assert len(B.city([], [{"id": "x", "rot": [0, 0, 0], "pos": [0, 0, 0]}])[0]) == 1

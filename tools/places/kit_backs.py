@@ -24,7 +24,9 @@ from tools.kits.economy import blocks as K
 from tools.places import kit_land as L
 from tools.places.kit_intake import UNITS, load
 
-EYE, BODY, ROUND, LEAST, OWN, OFTEN, OPEN, INSIDE = 1.7, .3, 60., .25, .02, 10, .5, .1     # the last two: the most backs an eye under open sky, or a roof, may meet and count
+EYE, BODY, ROUND, LEAST, OWN, OFTEN, OPEN, INSIDE = 1.7, .3, 60., .25, .02, 10, .5, .1
+DEPTH = .005     # a drawn face this near behind a back, metres, is the sheet's other side; a thin mat turned inside out has more between
+# OPEN and INSIDE: the most backs an eye under open sky, or a roof, may meet and count
 
 
 def backs(T: np.ndarray, E: np.ndarray, rays: int = 200, seed: int = 1, inside: float | None = None) -> tuple[np.ndarray, np.ndarray]:
@@ -47,6 +49,25 @@ def backs(T: np.ndarray, E: np.ndarray, rays: int = 200, seed: int = 1, inside: 
         h = s.run(np.repeat(e, rays, 0).astype("f4"), d.astype("f4"))
         hit = h >= 0
         b = hit & (np.einsum("ij,ij->i", n[np.maximum(h, 0)], d) > 0)
+        k = np.flatnonzero(b)                                  # a back with a drawn face close behind it is the edge of a sheet laid twice
+        if len(k):
+            o = np.repeat(e, rays, 0)[k]
+            far = s.run(o.astype("f4"), d[k].astype("f4"), query="DISTANCE")
+            o = (o + d[k] * (far + .001)[:, None]).astype("f4")
+            j, gap = s.run(o, d[k].astype("f4")), s.run(o, d[k].astype("f4"), query="DISTANCE")
+            m = n[np.maximum(j, 0)]
+            lean = np.einsum("ij,ij->i", m, d[k]) / np.maximum(np.linalg.norm(m, axis=1), 1e-12)
+            b[k[(j >= 0) & (lean < 0) & (gap * -lean < DEPTH)]] = False
+        k = np.flatnonzero(b)                                  # a ray along the joint of two triangles can slip between them: a real opening is open from close by too
+        if len(k):
+            eye, first = np.repeat(e, rays, 0)[k], h[k]
+            spot = eye + d[k] * s.run(eye.astype("f4"), d[k].astype("f4"), query="DISTANCE")[:, None]
+            for _ in range(3):
+                near = eye + g.uniform(-.006, .006, eye.shape)
+                v = spot - near
+                v /= np.linalg.norm(v, axis=1)[:, None]
+                j = s.run(near.astype("f4"), v.astype("f4"))
+                b[k[(j != first) & (np.einsum("ij,ij->i", n[np.maximum(j, 0)], v) <= 0)]] = False
         ok = np.repeat(b.reshape(-1, rays).sum(1) <= most[a:a + 2000] * np.maximum(hit.reshape(-1, rays).sum(1), 1), rays)
         behind += np.bincount(h[b & ok], minlength=len(T))
         met += np.bincount(h[hit & ok], minlength=len(T))
@@ -129,8 +150,8 @@ def city(places: list[str], rows: list[dict] | None = None):
     for r in rows if rows is not None else (r for p in places for r in K.rows_of(p)):
         f = K.model_file(r, table)
         if f not in memo:
-            z, two = np.load(K.once(f)[1]), double(f)
-            memo[f] = [(Path(str(t)).stem, z[f"P{k}"][z[f"J{k}"]], Path(str(t)).stem.lower() in two) for k, t in enumerate(z["tex"]) if not z["flat"][k]]
+            two = double(f)                                    # the model as the kit gave it, never `K.once`'s cut, whose own gaps are `holes`' to find
+            memo[f] = [(Path(t).stem, P[I], Path(t).stem.lower() in two) for t, (_, P, _, I) in K.shapes(f).items()]
         for t, F, two in memo[f]:
             T.append(F @ (K.turn(*r["rot"]) * (r.get("scale") or 1)).T + np.array(r["pos"]) / UNITS)
             own.append(np.full(len(F), len(names)))
