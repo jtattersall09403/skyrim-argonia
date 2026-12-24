@@ -2031,14 +2031,16 @@ def mesh_navm(I: dict, ids: Ids, verts: list, tris: list) -> dict:
     return {"fid": fid, "nv": n, "space": I["space"], "cell_raw": cell_raw}
 
 
-def generate_interior_navmesh(I: dict, S: dict, ids: Ids, work: Path) -> list[dict]:
+def generate_interior_navmesh(I: dict, S: dict, ids: Ids, work: Path, walk=()) -> list[dict]:
     """An interior's navmesh when its source has none: its own collision meshed (recast_refs, with a ground plane),
     and in a room made new from a kit each stair walked as a ramp (stair_ramps; a carried room keeps its mesher as
-    it was: ramps over its stairs left islands in Helstrom's jail)."""
+    it was: ramps over its stairs left islands in Helstrom's jail). walk: the room's walking zones; an island a join
+    of theirs ties in (a stair's flight, the floor over it) is reached by that join, so it is kept."""
     rows = [r for r in S["refs"] if r["space"] == I["space"] and not r.get("disabled")
             and (r.get("kind") not in ("marker", "light", "door") or collision_box(r))]
     arrivals = [d["door"]["to_pos"] for d in S["refs"] if (d.get("door") or {}).get("to_space") == I["space"]
                 and d["door"].get("to_pos")]
+    arrivals += [p for w in walk if w.get("kind") == "join" for p in w["points"]]
 
     def geometry():
         verts, tris = recast_refs(rows, work, I["space"], ground=True, ramps=bool(I.get("made_new")))
@@ -3324,7 +3326,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
                 wst = join_by_zones(I, got, room_walk)
                 got = got if wst is not None else []
             if not got:
-                got = generate_interior_navmesh(I, S, ids, tmp)
+                got = generate_interior_navmesh(I, S, ids, tmp, room_walk)
                 if got:
                     why = (f"the source's navmesh is in {I['src_islands']} pieces that do not join" if I.get("src_islands", 0) > 1
                            else f"the source's navmesh misses {I['src_uncovered']} of the room's arrivals and furniture "
