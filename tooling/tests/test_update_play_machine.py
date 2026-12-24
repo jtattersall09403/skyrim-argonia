@@ -137,7 +137,7 @@ def test_the_preflight_stops_on_a_full_disk_lost_ids_and_the_owner_watching():
     sys.path.insert(0, str(SH.parent))
     import update_preflight as U
     gb = 1 << 30
-    assert not U.mods_line([{"id": "bmv", "size_kb": 9 << 20}], 12 * gb, 10 * gb)[0]
+    assert not U.mods_line([{"id": "bmv", "need": 36 * gb}], 12 * gb, 10 * gb)[0]
     assert U.mods_line([], gb, 10 * gb)[0]
     assert not U.ids_line(["newworld/places/gideon/formids.json"])[0] and U.ids_line([])[0]
     assert not U.machine_line("streaming")[0] and U.machine_line("stopped")[0]

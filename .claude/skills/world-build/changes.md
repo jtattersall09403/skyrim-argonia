@@ -90,6 +90,7 @@ edit whose thing the rules no longer place. Answer each with a new edit or with 
 | Region neighbours | `python -m tools.newworld.identity adjacency` after the regions' borders move | nothing (the identity check reads it) | | every stage | none |
 | Mist | `tools/newworld/world/mist.py` | `mist`, `height-fog` | `navmesh`, `map`, `esm`, `upload` | everything before `mist`, `paint` | the deploy |
 | Community Shaders settings | `tools/newworld/atmosphere_cs.py` | `height-fog` | nothing | `esm` and every stage before it | the stack's deploy only: the world file is unchanged |
+| A shader mod (a Community Shaders feature, or a file its shaders include) | its row in `mods/dependencies.json`, by the recipe below; a row of shader files alone is also listed in `SHADER_ROWS` (`tools/newworld/rebuild.py`) | nothing for a row in `SHADER_ROWS` | the checks of `border` and `readback` | every other stage | the stack's deploy only |
 
 ## The map, and tools
 
@@ -121,3 +122,30 @@ stale and the rest following, and the run's summary shows every following stage 
 runs, the fix changed an output: read the diff before going on. A fix to `place/place.py`, or to a file it reads, is
 the exception: plan it as a rebuild of everything after `place`, and put what is not the rule itself in another
 file. A fix to a base stage's tool changes nothing built: the base stands until the owner asks for a new one.
+
+## A shader mod
+
+Community Shaders compiles each shader from the files in the game's `Data\Shaders`, on the machine that plays. A
+shader whose include is not there fails, and is tried again at every frame on the game's main thread, so one missing
+file costs a quarter of the frame rate with nothing to see. A feature's release archive holds its own files alone:
+what it includes from another feature comes in that feature's archive.
+
+1. **The row.** The feature's asset of the same Community Shaders release as the `community-shaders` row, its sha256,
+   licence and reading of the AI clause, and its credit in `mods/sourcing-register.json`. When Community Shaders moves
+   to another release, every row of its features moves with it.
+2. **The includes, before it lands.** Stage the row alone into a scratch folder and read it over the staged mods:
+
+       python3 infra/gpu-box/stack.py fetch --only <id>
+       python3 infra/gpu-box/stack.py stage --into <scratch> --only <id>
+       python3 infra/gpu-box/stack.py includes --with <scratch>
+
+   It ends at 0 missing. Each line it prints is a shader and the file it asks for whatever the settings. Find the
+   feature that ships that file and give it a row of its own whose `pick` is that file alone, never its
+   `Shaders/Features/*.ini`: that ini is what switches the feature on. `--all` prints too the includes that stand
+   under a condition: read them for a feature being switched on.
+3. **The log, at its first start.** The start check (`stack.py menu`, run by a full update and by every
+   `walk_ready.sh`) reads Community Shaders' own log of that start and fails with each shader that did not compile. A
+   shader is compiled when it is first drawn, so stand where the feature draws (for a fog, outdoors in a weather that
+   switches it on) and read `Documents\My Games\Skyrim Special Edition\SKSE\CommunityShaders.log` there: no line
+   "Shader compilation failed". The row is right when that log is clean and the frame rate at that spot is no lower
+   than before by more than the feature is worth.

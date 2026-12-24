@@ -368,6 +368,10 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   `~/.argonia/venv/bin/python -m pytest -q $(grep -rl stack.ps1 tools/tests tooling/tests)`, about 5 seconds. The lane
   check may stop at its time budget before reaching them (2026-12-11: test_proof_lay's pinned list went red on main).
 
+- A shader mod, or a move of Community Shaders to another release, lands only after `python3 infra/gpu-box/stack.py
+  includes --with <scratch stage of its row>` ends at 0 missing (about a second; world-build, changes.md, A shader mod).
+  The start check then reads Community Shaders' log and fails on a shader that did not compile.
+
 ## Our SKSE plugins
 
 - A change to a plugin under `skse/` lands with its pure core tested (`bash skse/check.sh`, run by `make land`); the
@@ -440,6 +444,7 @@ Each became a sentence above the same day.
 | 2026-12-14 | **test_update_play_machine.py** (1, red-3098b8): the quests step of tools/ArgoniaPlugin/plugin.sh moved its read-only checks beside the read-back and the test read their text order; the change had many paths and the cap cut the test | A script | yes, now: a changed script's tests that read it by its path always run whatever the cap, and the test asserts the fast branch skips the checks, not their text positions; a change to the quests step or places_deploy.sh runs `pytest tooling/tests/test_update_play_machine.py` first |
 | 2026-12-15 | **test_plugin_places.py** (1, red-2f953a): places_deploy.sh's check began to read `refresh.current`, `build.built_files` and `build.checked_files`, and the test's fake tree gave none of them | A script | yes, now: the fake tree gives every reader the check imports; a change to places_deploy.sh or to a module its check imports runs `pytest tools/tests/test_plugin_places.py tooling/tests/test_update_play_machine.py` first |
 | 2026-12-15 | **test_newworld_rebuild.py** (1, red-c1c530): the blackout switch made rebuild.py skip each stage's check, and the unit test read the machine's own switch, so it passed or failed with the trial | The world file's stages | yes, now: `tools/tests/conftest.py` points `ARGONIA_BLACKOUT_SWITCH` at a file that never exists and drops the admission's variables; `pytest tools/tests/test_suite_isolation.py` fails if a test can see the machine's switch |
+| 2026-12-24 | **the height fog's shader failed at every frame** from 11 November (walker; no test was red): it includes a file only the Skylighting add-on ships; the walks' logs held the line from 9 December and nothing judged it | The play machine's load order | yes, now: `stack.py includes` names it before landing, and the start check fails on it |
 
 - A unit test finishes in a second or two on its own: it reaches no machine, never sleeps, and writes no real large file (a file whose size is read is made sparse with `truncate`, in `tmp_path`); before landing, run the change's tests whole and see their pass line, because a lane check that cuts a test run off is red.
 - A unit test reads nothing of what the machine is doing now: the tooling tests run with `ARGONIA_STATE` set to an empty folder of the run's (`tooling/tests/conftest.py`), and a test that needs a state file writes it there itself; the tools tests read a blackout switch that never exists and no admission variable (`tools/tests/conftest.py`), so a new machine-wide switch or variable read by code under test is pointed away there in the same change.

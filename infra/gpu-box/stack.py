@@ -12,8 +12,10 @@ the game machine, with exact undo.
   stack.py push                               send changed mod folders and the profile to C:\\argonia\\MO2 on the machine
   stack.py install [--dev] [--skip-fetch]     fetch, stage, push, then on the machine: stack.ps1 off (bare Data), Pandora,
                                               the animation-data patch (no game launch: agents never run it)
+  stack.py includes [--with DIR]              every file a staged shader includes is staged too (DIR: a scratch stage)
   stack.py animdata                           after Pandora: the root motion its animation data lacks (animdata.py)
-  stack.py menu                               launch through SKSE, wait for the main menu, list each DLL's load
+  stack.py menu                               launch through SKSE, wait for the main menu, list each DLL's load; fails on
+                                              a shader that does not compile
   stack.py verify [--full]                    archives against the manifest; every laid file in Data against installed.json
   stack.py prune | evict                      cut a verified big row to its plugins | delete local archives once cached
 
@@ -26,6 +28,7 @@ import fnmatch
 import hashlib
 import io
 import json
+import ntpath
 import os
 import pathlib
 import re
@@ -156,7 +159,7 @@ def fetch_one(m, key):
         if not (old.exists() and old.stat().st_size > 0) and cached_sha(old.name) == m["sha256"]:
             s3("cp", f"s3://{CACHE_BUCKET}/mods/{old.name}", str(old))
         if old.exists() and old.stat().st_size > 0 and sha256(old) == m["sha256"]:
-            shutil.copyfile(old, dest)
+            os.replace(old, dest)   # taken up, never copied: a pack of 1.2 GB stood on the disk twice
             return dest, "have"
     s = m["source"]
     room(m.get("size_kb", 0) * 1024, f"fetch {m['id']}")
@@ -501,9 +504,23 @@ def stage_nested(m, key, archive, work, data, progress, get_fn=inner_archive, un
     return r
 
 def stage_need(m, size):
-    """Bytes a plain row's stage needs free: the archive unpacked plus the staged copy (x3). A nested row asks `room`
-    itself, one inner rar at a time (stage_nested)."""
-    return size * 3
+    """Bytes a plain row's stage needs free: the archive unpacked plus the staged copy (x3 for a compressed archive; a
+    pack of ours is a plain tar, so exactly two of it). A nested row asks `room` itself, one inner rar at a time
+    (stage_nested)."""
+    return size * (2 if "built" in m["source"] else 3)
+
+
+def staged_held(data):
+    """Bytes a staged row's own old copy gives back: it is deleted before the new one is unpacked."""
+    return sum(f.stat().st_size for f in data.rglob("*") if f.is_file() and f.stat().st_nlink == 1) if data.is_dir() else 0
+
+
+def update_need(m):
+    """Bytes an update needs free for a row it stages: its archive unless it is here, and what its stage writes beyond
+    the old copy it deletes first."""
+    size = m.get("size_kb", 0) * 1024
+    here = archive_path(m).exists() or ("built" in m["source"] and (MODS / f"built-{m['source']['built']}.tar").exists())
+    return (0 if here else size) + max(0, stage_need(m, size) - staged_held(MO2 / "mods" / m["id"]))
 
 
 def ci(base, rel):
@@ -1041,8 +1058,7 @@ def _stage(a):
                     fetch_one(m, secret("NEXUS_API_KEY"))
                 # room is asked before the old copy goes (it is freed first, so it counts): a refused row keeps its
                 # staged copy, never left with none (htbm-cipactli, 2026-11-30)
-                held = sum(f.stat().st_size for f in data.rglob("*") if f.is_file() and f.stat().st_nlink == 1) if data.is_dir() else 0
-                room(max(0, stage_need(m, archive_path(m).stat().st_size) - held), f"unpack {m['id']}")
+                room(max(0, stage_need(m, archive_path(m).stat().st_size) - staged_held(data)), f"unpack {m['id']}")
                 shutil.rmtree(data, ignore_errors=True)
                 resume = None
                 unpack(archive_path(m), src)
@@ -1096,6 +1112,8 @@ def _stage(a):
     if (mods / LODS).exists():
         names.append(LODS)
     # the texture aliases: a file a mod ships at one path, laid again at the path its own mesh names
+    if only:   # chosen rows in a scratch dir: neither the derived folders nor a profile stands on them
+        return restaged - {"pandora-output"}
     if lay_aliases(mods, mods / ALIASES):
         restaged.add(ALIASES)
     if (mods / ALIASES).exists():
@@ -1580,6 +1598,85 @@ def check_start_output(out):
         raise SystemExit(failed[0] + "\n" + out)
 
 
+SHADER_DIRECTIVE = re.compile(r"^\s*#\s*(ifdef|ifndef|if|elif|else|endif|define|include)\b\s*(.*?)\s*$")
+
+
+def shader_includes(text):
+    """A shader source's includes: (line number, the file named, the condition it stands under or ""). The file's own
+    include guard is no condition."""
+    text = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
+    lines = [(n, SHADER_DIRECTIVE.match(re.sub(r"//.*", "", ln))) for n, ln in enumerate(text.splitlines(), 1)]
+    lines = [(n, m.group(1), m.group(2)) for n, m in lines if m]
+    under, out = [], []
+    for i, (n, word, rest) in enumerate(lines):
+        if word in ("if", "ifdef", "ifndef"):
+            nxt = lines[i + 1] if i + 1 < len(lines) else (0, "", "")
+            guard = word == "ifndef" and nxt[1] == "define" and nxt[2].split()[:1] == rest.split()[:1]
+            under.append("" if guard else f"#{word} {rest}")
+        elif word in ("elif", "else") and under:
+            under[-1] = f"#{word} {rest} (of {under[-1]})".replace("  ", " ")
+        elif word == "endif" and under:
+            under.pop()
+        elif word == "include" and re.match(r'["<]([^">]+)[">]', rest):
+            out.append((n, re.match(r'["<]([^">]+)[">]', rest).group(1), " and ".join(u for u in under if u)))
+    return out
+
+
+def shader_gaps(files, read):
+    """The includes no laid file answers. `files`: a profile's record (laid path -> [row, hash]); `read(row, path)`: a
+    laid file's text, or None. Community Shaders compiles from Data\\Shaders: a name is looked for there and beside the
+    file that includes it. Returns (always, maybe): an include under no condition fails its shader at every compile;
+    one under a condition fails only where the condition holds, and is said, never a fault."""
+    laid = {k.replace("/", "\\").lower(): v[0] for k, v in files.items()}
+    always, maybe = [], []
+    for k, row in sorted(laid.items()):
+        if not (k.startswith("shaders\\") and k.endswith((".hlsl", ".hlsli"))):
+            continue
+        for n, name, cond in shader_includes(read(row, k) or ""):
+            rel = name.replace("/", "\\").lower()
+            if any(ntpath.normpath(f"{d}\\{rel}") in laid for d in ("shaders", k.rsplit("\\", 1)[0])):
+                continue
+            line = f"{row}: {k} line {n} includes '{name}', which no laid mod holds"
+            maybe.append(f"{line} (only under {cond})") if cond else always.append(line)
+    return always, maybe
+
+
+def cmd_includes(a):
+    """Every shader include of the staged mods answered by a staged file, before anything reaches the play machine."""
+    bad = []
+    for profile in (PROFILE, NEWWORLD):
+        files, where = {}, {}
+        rec = STACK / installed_name(profile)
+        if not rec.exists():
+            raise SystemExit(f"includes: nothing staged at {rec}")
+        files.update(json.loads(rec.read_text())["files"])
+        where.update((v[0], MO2 / "mods") for v in files.values())
+        # a scratch stage's rows (stage --into DIR --only ID), each in the profiles it is laid in
+        rows = {m["id"] for m in profile_rows(manifest()["mods"], profile)}
+        for mods in (pathlib.Path(x) / "MO2" / "mods" for x in a.with_ or ()):
+            for d in (d for d in mods.iterdir() if d.name in rows):
+                files.update((k, [d.name, h]) for k, h in row_files(d).items())
+                where[d.name] = mods
+
+        def read(row, rel):
+            p = ci(where[row] / row, rel) if row in where and (where[row] / row).is_dir() else None
+            return p.read_text(errors="replace") if p else None
+        always, maybe = shader_gaps(files, read)
+        print(f"{profile}: {len(always)} shader includes missing, {len(maybe)} more under a condition")
+        print("".join(f"  {x}\n" for x in always + (maybe if a.all else [])), end="")
+        bad += always
+    if bad:
+        raise SystemExit("SHADER INCLUDE MISSING: the shader fails to compile at every frame that asks for it. Add the "
+                         "mod that ships the file as a row of its own (world-build, changes.md, A shader mod):\n"
+                         + "\n".join(dict.fromkeys(bad)))
+
+
+def shader_faults(out):
+    """What stack.ps1 menu read in Community Shaders' own log of this start: each different failing line, with how often
+    it stands. A start with Community Shaders laid and no log of it is a fault: nothing was read."""
+    return [ln.strip() for ln in out.splitlines() if ln.startswith(("SHADER FAIL: ", "SHADER LOG: none"))]
+
+
 def cmd_menu(a):
     check_laid_scripts(["stack.ps1"])
     """The start proof: the owner's card command in the desktop session (stack.ps1 menu), standing, never walking (walks
@@ -1611,6 +1708,10 @@ def cmd_menu(a):
     print(f"{len(loaded)} DLLs loaded, {len(failed)} not")
     if failed:
         raise SystemExit("DLLs failed:\n" + "\n".join(failed))
+    shaders = shader_faults(out)
+    if shaders:
+        raise SystemExit("START FAILED: shaders do not compile (Community Shaders tries again every frame, on the main "
+                         "thread; a file it could not open: stack.py includes):\n" + "\n".join(shaders))
     if getattr(a, "coc", None) and os.environ.get("ARGONIA_KEEP"):
         print("PAPYRUS NOT READ: the game is kept running (ARGONIA_KEEP), and its log is written only when it quits")
     elif getattr(a, "coc", None):
@@ -1797,6 +1898,9 @@ def main():
                                      "(ArgoniaHandState; tools/ingame/walk_ready.sh), never for the owner's start")
     sub.choices["menu"].add_argument("--proof", action="store_true", help="with --hand: lay the proving ground's "
                                      "stations plugin and the recorder too (proof_plugin.sh), never for the owner's start")
+    sub.add_parser("includes", help="every file a staged shader includes is staged too").add_argument(
+        "--with", dest="with_", nargs="*", metavar="DIR", help="with these scratch stages (stage --into DIR) laid over")
+    sub.choices["includes"].add_argument("--all", action="store_true", help="print those under a condition too")
     for name in ("prune", "evict", "animdata", "proven-pushed"):
         sub.add_parser(name)
     sub.add_parser("pscheck").add_argument("files", nargs="+", help="scripts laid in C:\\argonia\\infra to parse there")
@@ -1809,7 +1913,7 @@ def main():
     {"fetch": cmd_fetch, "stage": cmd_stage, "plan": cmd_plan, "push": cmd_push, "install": cmd_install, "menu": cmd_menu,
      "verify": cmd_verify, "prune": cmd_prune, "evict": cmd_evict, "animdata": cmd_animdata,
      "proven-pushed": cmd_proven_pushed, "pscheck": cmd_pscheck, "record-built": cmd_record_built, "packs-present": cmd_packs_present,
-     "list-key": cmd_list_key}[a.cmd](a)
+     "list-key": cmd_list_key, "includes": cmd_includes}[a.cmd](a)
 
 
 if __name__ == "__main__":

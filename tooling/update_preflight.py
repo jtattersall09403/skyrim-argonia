@@ -28,8 +28,9 @@ GB = 1 << 30
 
 
 def mods_line(owed: list[dict], free: int, reserve: int) -> tuple[bool, str]:
-    """An archive and its unpacked copy are on the disk together; a small row may go below the reserve (stack.room)."""
-    need = 4 * sum(m.get("size_kb", 0) * 1024 for m in owed)
+    """An archive and its unpacked copy are on the disk together; a small row may go below the reserve (stack.room).
+    `need`: what the row's fetch and stage write beyond what is there (stack.update_need)."""
+    need = sum(m["need"] for m in owed)
     names = " ".join(m["id"] for m in owed) or "none"
     ok = need <= 2 * GB or free - need >= reserve
     return ok, f"mods to unpack: {names}; about {need / GB:.1f} GB needed, {free / GB:.1f} GB free"
@@ -64,7 +65,7 @@ def main(argv: list[str]) -> int:
     lines.append(ids_line(dirty))
     doc = stack.manifest()
     owed = stack.fetch_owed(doc)
-    lines.append(mods_line([m for m in doc["mods"] if m["id"] in owed], shutil.disk_usage(stack.HOME).free, stack.RESERVE))
+    lines.append(mods_line([{"id": m["id"], "need": stack.update_need(m)} for m in doc["mods"] if m["id"] in owed], shutil.disk_usage(stack.HOME).free, stack.RESERVE))
     lines.append(machine_line(a.machine))
     for ok, text in lines:
         print(f"{'ok  ' if ok else 'STOP'} {text}")

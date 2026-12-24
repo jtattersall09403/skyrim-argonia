@@ -210,7 +210,7 @@ def test_no_stage_but_upload_copies_to_the_bucket():
 
 def test_the_height_fog_row_is_the_one_left_out_of_the_laid_stack():
     from tools.newworld import atmosphere_cs
-    assert R.OWN_ROWS == (atmosphere_cs.ROW,)
+    assert R.OWN_ROWS == (atmosphere_cs.ROW, *R.SHADER_ROWS)
 
 
 # ---- stub stages -----------------------------------------------------------------------------------------------------
@@ -708,6 +708,7 @@ def test_the_laid_stack_is_read_but_for_the_rebuilds_own_row(tmp_path):
     d = laid(t)
     assert laid(t, fog="f2") == d                                # the height fog the rebuild stages itself
     assert laid(t, x="h2") != d and laid(t, order="+b\n+a\n") != d
+    assert laid(t, order=f"+{R.SHADER_ROWS[0]}\r\n+a\n") == d      # a row of shader files alone, its line in the order too
 
 
 def test_the_cache_holds_only_while_the_file_is_untouched_and_a_run_never_trusts_it(tree):

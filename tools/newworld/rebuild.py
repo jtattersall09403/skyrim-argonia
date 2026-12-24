@@ -90,8 +90,12 @@ PLACE_SPOT = ("db:place[-summary,-held_by,-status,-population,-danger_band_id,-s
               "-read_sure,-siting,-name,-map_label]")
 # the read-back's groups that judge other machines' work: the LOD's, the deploy's and the built places' recipes run them
 DOWNSTREAM_GROUPS = "lod,deploy,places"
-# the mod rows the rebuild itself stages (height-fog): left out of what the other stages read of the laid stack
-OWN_ROWS = ("cs-height-fog",)
+# rows of Community Shaders' files alone, which no stage of the world reads: such a row moves nothing here, its line
+# in the load order included
+SHADER_ROWS = ("cs-skylighting-include",)
+# the mod rows left out of what the other stages read of the laid stack: the one the rebuild itself stages
+# (height-fog), and the shader rows
+OWN_ROWS = ("cs-height-fog", *SHADER_ROWS)
 
 
 @dataclass(frozen=True)
@@ -1096,7 +1100,11 @@ class Tree:
                 doc = {"plugins": doc.get("plugins"),
                        "files": {k: v[1] for k, v in doc["files"].items() if k.lower().endswith(MODEL_EXT)}}
             self._laid[sha] = hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()[:20]
-        return f"{self._laid[sha]}:{self._file_sha(ml) if ml.exists() else 'absent'}"
+        if not ml.exists():
+            return f"{self._laid[sha]}:absent"
+        text = ml.read_bytes()
+        order = re.sub(rb"(?m)^\+(?:%s)\r?\n" % "|".join(SHADER_ROWS).encode(), b"", text)
+        return f"{self._laid[sha]}:{self._file_sha(ml) if order == text else hashlib.sha256(order).hexdigest()[:20]}"
 
     def save_cache(self) -> None:
         if self._cache is not None and self.state.exists() and not_the_writer(self) is None:

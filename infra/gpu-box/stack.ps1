@@ -434,7 +434,7 @@ switch ($Cmd) {
     # than the game's own open (a plugin's fatal popup, SKSE's Address Library prompt) and no new crash log.
     Get-Process SkyrimSE -EA SilentlyContinue | % { $_.Kill(); $_.WaitForExit(60000) | Out-Null }
     $skse = "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\SKSE"
-    Remove-Item "$skse\skse64.log" -EA SilentlyContinue
+    Remove-Item "$skse\skse64.log", "$skse\CommunityShaders.log" -EA SilentlyContinue   # each is then this start's own
     $crashes = @(Get-ChildItem "$skse\crash-*.log" -EA SilentlyContinue).Count
     Add-Type @'
 using System; using System.Text; using System.Collections.Generic; using System.Runtime.InteropServices;
@@ -599,6 +599,14 @@ public static class Kb {
             % { "PAPYRUS: $($_.Line.Trim())" }
         } else { 'PAPYRUS LOG: none written by this start' }
       }
+      # Community Shaders' own log of this start, read to its end: each different line of a shader that did not compile,
+      # with how often it stands; stack.py menu fails on any (2026-12-24: one missing include, 2,000 lines a minute)
+      $csLog = "$skse\CommunityShaders.log"
+      if (Test-Path $csLog) {
+        $bad = @(Select-String -LiteralPath $csLog -Pattern 'Shader compilation failed|Failed to compile|error X\d+' | % { $_.Line -replace '^\[[\d:.]+\] \[\d+ *\] ', '' })
+        "SHADER LOG: $($bad.Count) lines of a failed compile"
+        $bad | Group-Object | Sort-Object Count -Descending | Select-Object -First 20 | % { "SHADER FAIL: $($_.Count) x $($_.Name.Trim())" }
+      } elseif (Test-Path "$Data\SKSE\Plugins\CommunityShaders.dll") { 'SHADER LOG: none written by this start' }
     }
     if (-not $env:ARGONIA_KEEP) { Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue }
   }
