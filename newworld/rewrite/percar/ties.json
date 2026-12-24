@@ -12,9 +12,39 @@
    "other_owed": "The burned mine where the crews came from, with talk of it.",
    "open": null,
    "said": [
-    "place_note:abandoned-village-m11-m107/economy",
-    "place_note:abandoned-village-m11-m107/people",
+    "place_note:abandoned-village-m11-m107/present",
     "place_note:abandoned-village-m11-m107/history"
+   ]
+  },
+  {
+   "id": "acra-tiin.fish-salt-boats",
+   "who": "Acra-Tiin fishermen",
+   "home": "acra-tiin",
+   "other": "soulrest",
+   "kind": "trades",
+   "people": [],
+   "tie": "Acra-Tiin sends fish and salt across the bay to Soulrest by boat. Soulrest has bought the village's fish since its first years.",
+   "home_owed": "A fish-and-salt seller and a landing for the boat to Soulrest.",
+   "other_owed": "A dock where the boats land and buyers of fish and salt.",
+   "open": "The boat route itself is already in travel_route; only the seller and the buyers are owed.",
+   "said": [
+    "place_note:acra-tiin/economy"
+   ]
+  },
+  {
+   "id": "chasepoint.salvagers-from-chasepoint",
+   "who": "the salvagers and carters of Chasepoint",
+   "home": "chasepoint",
+   "other": "mine-m17-m106",
+   "kind": "works",
+   "people": [],
+   "tie": "Chasepoint salvagers haul iron and charred beams away from Blackdrift, and Chasepoint carters make the Sithis sign as they pass the half-burned plank.",
+   "home_owed": "Salvagers who are away working at Blackdrift, and carters with beams.",
+   "other_owed": "Charred beams and iron for the salvagers to haul, and the half-burned plank with Sithis marks near the portal.",
+   "open": null,
+   "said": [
+    "place_note:mine-m17-m106/economy",
+    "place_note:mine-m17-m106/look"
    ]
   },
   {
@@ -30,6 +60,21 @@
    "open": null,
    "said": [
     "place_note:logging-camp-m20-m107/economy"
+   ]
+  },
+  {
+   "id": "naxan.reeve-of-naxan",
+   "who": "the families of Naxan",
+   "home": "naxan",
+   "other": "soulrest",
+   "kind": "trades",
+   "people": [],
+   "tie": "The eight families of Naxan raft red gum round to Soulrest, whose council governs the village.",
+   "home_owed": "Log-haulers and a landing with red gum to raft.",
+   "other_owed": "A buyer at Soulrest for the red gum, and the council that Naxan answers to.",
+   "open": null,
+   "said": [
+    "place_note:naxan/economy"
    ]
   },
   {
@@ -60,8 +105,10 @@
    "other_owed": "Smugglers in the upper levels, the black feathers that they sell, and a niche at the shaft head where the watchers stop.",
    "open": null,
    "said": [
-    "place_note:outpost-m15-m112/hooks",
-    "place_note:mine-m17-m112/economy"
+    "place_note:outpost-m15-m112/present",
+    "place_note:mine-m17-m112/people",
+    "place_note:mine-m17-m112/economy",
+    "place_note:mine-m17-m112/present"
    ]
   },
   {
@@ -78,7 +125,7 @@
    "other_owed": "Give Gideon a person who receives the message.",
    "open": null,
    "said": [
-    "place_note:outpost-m22-m98/hooks",
+    "place_note:outpost-m22-m98/present",
     "person:gideon.66VS3V4VSRQNTAB4CECYHFH5G7/backstory"
    ]
   },
@@ -94,6 +141,7 @@
    "other_owed": "Give Chasepoint carters who say why they will not load the stone.",
    "open": null,
    "said": [
+    "place_note:quarry-m14-m107/people",
     "place_note:quarry-m14-m107/economy"
    ]
   },
@@ -125,7 +173,7 @@
    "open": null,
    "said": [
     "place_note:quarry-m14-m107/economy",
-    "place_note:quarry-m14-m107/history"
+    "place_note:quarry-m14-m107/present"
    ]
   },
   {
@@ -161,6 +209,22 @@
    ]
   },
   {
+   "id": "soulrest.cart-toll",
+   "who": "Soulrest's merchant council",
+   "home": "soulrest",
+   "other": "chasepoint",
+   "kind": "travels",
+   "people": [],
+   "tie": "The wreck-cutters' families at Chasepoint live under Soulrest's council. Their inn and forge give travellers the first good bed and forge on the road east of the city.",
+   "home_owed": "Talk at Soulrest of the bed and forge on the road.",
+   "other_owed": "An inn and a forge, and families who name the Soulrest council as theirs.",
+   "open": null,
+   "said": [
+    "place_note:chasepoint/people",
+    "place_note:chasepoint/look"
+   ]
+  },
+  {
    "id": "soulrest.soulrest-apothecary-sulphur",
    "who": "Soulrest apothecary",
    "home": "soulrest",
@@ -172,7 +236,23 @@
    "other_owed": "Place sulphur for the player to find at the burn scar.",
    "open": null,
    "said": [
-    "place_give:soulrest/4"
+    "place_give:soulrest/4",
+    "place_note:percar-scar/present"
+   ]
+  },
+  {
+   "id": "soulrest.soulrest-builder-stone-order",
+   "who": "Soulrest builder",
+   "home": "soulrest",
+   "other": "quarry-m14-m107",
+   "kind": "hook",
+   "people": [],
+   "tie": "A Soulrest builder is waiting for a large order of cut stone, which the quarry family has stopped cutting.",
+   "home_owed": "Give Soulrest a builder who gives the order.",
+   "other_owed": "Place the stone to be hauled, and the crew who cut it.",
+   "open": null,
+   "said": [
+    "place_note:quarry-m14-m107/present"
    ]
   }
  ],

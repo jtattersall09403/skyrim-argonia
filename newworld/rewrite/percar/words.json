@@ -88,5 +88,11 @@
   "old": "Reek-Anu is four Naka-Desh in one humped hall arching over a river, a single structure and not a town.",
   "new": "Creel Ford is one family in one tall cane hall over a river, a single structure and not a town.",
   "why": "new people, new hall"
+ },
+ {
+  "file": "newworld/sources/demographics/regions.json",
+  "old": "Chasepoint's inn and yard are run by Imperial-descended families. The burned mines, quarries and coast villages are Argonian.",
+  "new": "Chasepoint's inn and smithy are run by an Imperial-descended family. Another works the quarry at Leaning Idols. The coast villages, the timber camp and the other quarry are Argonian.",
+  "why": "the quarry family of Leaning Idols is Imperial, and the burned mines have no people"
  }
 ]

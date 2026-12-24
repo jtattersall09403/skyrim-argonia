@@ -1,0 +1,2489 @@
+{
+ "records": [
+  {
+   "id": "abandoned-village-m11-m107",
+   "name": "Flintvine Halls",
+   "what": "eight great halls of living vine",
+   "place_kind_id": "abandoned-village",
+   "culture_id": "umber",
+   "status": "abandoned",
+   "held_by": "none. Scavengers sleep in the two driest halls",
+   "population": 0,
+   "footprint_radius_m": 40,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Eight halls of living vine stand in a ring and have grown into one another. All of them rise from one root, which goes down through the ground in the middle. A path winds round it into the dark. At the bottom is a row of boots.",
+   "name_from": {
+    "from": "built",
+    "by": "the pole-cutters of Salaxul, who began to cut vine here in this generation",
+    "language": "english",
+    "words": [
+     {
+      "word": "Flint vine",
+      "means": "a hardy creeper of caves and dark xanmeers",
+      "source": "story/lore/topics/material-culture.md"
+     },
+     {
+      "word": "halls",
+      "means": "great houses",
+      "source": "plain English"
+     }
+    ],
+    "means": "the halls made of flint vine",
+    "like": "The Silent Halls (Blackwood), docs/research/place-names.md"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "From the Salaxul track it is a crown of steep green domes, the tallest as high as a watchtower, with a gap where one has fallen in. The walls are as thick as a man is long. Inside them the old house poles still stand, tied in rows. The light is green. The air smells sharply of cut stems.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The root comes down into a cave as wide as a market square. A wamasu lies on the wet clay under the largest hall. In the far wall is a tunnel dug by hand, with worn-down picks lying in its mouth. Fallen clay chokes it a short way in.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "No household lives here. Hunters from Salaxul lay a ring of bird bones at the head of the great root before a hunt, for luck. They will not hunt beside a stranger who has moved one of the bones.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Salvagers cut the thick vine into poles and rope for sale in Salaxul.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The wamasu came with the last rains. A hunter from Salaxul has seen it go in. The scavengers, who come over from Old Goldseam, take the noise under the floor for thunder. They have not been down to look.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Families of Old Goldseam's diggers trained it for roofs. In 3E 426 an overseer walled the men in and spoke of a rockfall. They dug out to an empty village.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Scavengers fight for their beds. The wamasu's lightning runs through the water on the cave floor.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Building",
+     "rests": "the vine itself: \"a hardy creeper of caves and poorly-lit xanmeers, strong enough to haul heavy objects or be made into a rope-ladder\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "the record of Old Goldseam",
+      "locator": "newworld/sources/research/places/southwest.json"
+     },
+     "section": "mine-m12-m107, present and history",
+     "rests": "the overseer who walled up a cavern with the diggers behind the wall, the same week that they broke into it"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Apex and set-piece creatures",
+     "rests": "the wamasu, whose lightning is carried by the water round it"
+    },
+    {
+     "rests": "The amount of vine is ours. It was left uncut from 3E 426 and has thickened on its poles until eight houses are eight great halls."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the First Man's Boots, soled with plaited flint vine, which muffle the wearer's steps, in the row at the foot of the great root",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "scavengers asleep in the two driest halls",
+     "count": 1,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the scavengers' packs, with lockpicks, a good knife and coin",
+     "count": 1
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the wamasu on the cave floor under the largest hall",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the diggers' gold, in an ore box behind the picks in the tunnel's mouth",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "swamp fungus on the walls of the cave",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "living creeper",
+    "shape": "dome-group",
+    "crown": "the tallest of the vine domes, beside the gap",
+    "outline": "d-36,15,9;d-25,17,13.5;d-12,19,18;d3,16,12;d16,17,15.5;d39,15,10;m28,12,2",
+    "materials": "Living flint vine over old black poles, clay and leaf mould.",
+    "kits": [
+     {
+      "kit": "root-and-sap",
+      "part": "the vine halls and the root with its path"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the cave"
+     },
+     {
+      "kit": "imperial-workings",
+      "part": "the end of the tunnel"
+     }
+    ],
+    "interiors": "Three of the halls can be entered, each one round room with its old poles standing in the walls. The cave is one great room, reached by the path round the root, with the tunnel mouth in its far wall.",
+    "pieces": [
+     "vine-wall dome in three heights, with a doorway",
+     "fallen vine dome",
+     "great root with a walked path round it"
+    ]
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "the village platform"
+    }
+   ]
+  },
+  {
+   "id": "logging-camp-m20-m107",
+   "name": "Giant's Timber",
+   "what": "woodcutters under a hill of fallen trunks",
+   "culture_id": "umber",
+   "status": "inhabited",
+   "held_by": "a foreman and two woodcutters, for themselves",
+   "footprint_radius_m": 25,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Marsh giants push over the dead trees on this hill, and every trunk rolls to the same place. They lie heaped across one another as high as a tower. Three woodcutters live in a house at the bottom of the heap. The trunks above their roof are nearly sawn through.",
+   "name_from": {
+    "from": "built",
+    "by": "the woodcutters who live there",
+    "language": "english",
+    "words": [
+     {
+      "word": "giant",
+      "means": "the marsh giant, which knocks down dead trees",
+      "source": "story/lore/topics/fauna-hazards.md"
+     },
+     {
+      "word": "timber",
+      "means": "felled trees",
+      "source": "plain English"
+     }
+    ],
+    "means": "the timber that the giants have felled",
+    "like": "Broken Tusk (Shadowfen), docs/research/place-names.md"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "A steep jumble of whole red gums, taller than the trees round it, fills the foot of a narrow valley. Butts stick out on both sides. The lowest are brown rot, but those at the top still have bark. One lit window is at the bottom. Claw marks score the bark just above a man's reach. It smells of sawdust.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A walk goes down between the trunks to a long saw pit cut in the clay by the Empire's timber concession. The heap has since rolled over it. Giant spiders have webbed the gaps. At the far end is a bench with the last crew's tools on it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "The foreman, a sawyer and a young logger are Argonians. The Hist urge their people to avoid the giants, so they stay off the hill after dark. They will not burn a log that a stranger has fetched from it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "They saw red gum planks for Soulrest from trees that were already dead. They need rope and saw blades.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The crew saws trunks out of the lower side, because the other faces the hill. That side is nearly gone and the props have cracked. The young logger wants to leave, but he owes money at dice.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The tribes drove the Empire's loggers out in 3E 427. The giants went on felling the gums that die in the hill's thin soil. Woodcutters came back for the heap.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "A marsh giant walks the hill from dusk and fights only if it is struck. The spiders attack on sight.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Apex and set-piece creatures",
+     "rests": "the marsh giants, who \"knock down dead trees\" and \"hinder loggers\", and whom the Hist urge Argonians to avoid"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "section": "Sweep addendum",
+     "rests": "the timber concession, and the tribes who ended it in 3E 427"
+    },
+    {
+     "rests": "The number of trunks is ours. The hill is steep and thin-soiled over a narrow valley, so every tree that the giants push over ends in one heap."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Concession Axe, a great felling axe that takes the stamina of whoever it cuts, on the bench in the saw pit",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant spiders in the gaps round the saw pit",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "a marsh giant on the hill after dark, which fights only if it is struck",
+     "count": 1,
+     "reward": "treasure",
+     "setting": "provoked"
+    },
+    {
+     "kind": "treasure",
+     "detail": "a lost logger's pack among the root-pits on the hill",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the foreman, who sells axes, firewood, rope, torches and red gum planks",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a bunk in the house under the heap",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the kettle outside the house door",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "The Lampbearers 6, The Lost Cart"
+     ],
+     "needs": "The foreman, who can be talked round. A logger who dices. A haul track. A place among the red gums at the camp's edge for the stolen cart and the salvager's two cousins"
+    },
+    {
+     "asked_by": [
+      "Topal Bay Company, the ending"
+     ],
+     "needs": "Twenty logs to be had from the foreman, and a log yard"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "great timber",
+    "shape": "heap",
+    "crown": "crossed trunks with their butts in the air",
+    "outline": "c0,46,15;L-14,3,17,2,11;L10,3,18,2,-12;L-20,2.6,10,1,-9;L19,2.6,9,1,10;L3,2.6,12,8,6;b31,9,2.6",
+    "materials": "Whole red gum trunks, sawn plank, bark rope and clay.",
+    "kits": [
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the Mine-Burner set: the trunks, the house and the saw pit"
+     }
+    ],
+    "interiors": "The house is one room with three bunks. The saw pit is one long low room under the trunks, webbed at the sides.",
+    "pieces": [
+     "whole red gum trunk in three lengths, one of them walked on",
+     "heap of crossed trunks with a way up and a way down",
+     "saw pit with its bench"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "A small crew of the cape, all Argonian. The outsiders of the region live in Soulrest.",
+    "counts": {
+     "ArgonianRace": 3
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 25,
+     "why": "the camp"
+    }
+   ]
+  },
+  {
+   "id": "mine-m17-m106",
+   "name": "Blackdrift",
+   "what": "burnt mine overgrown with glowing fungus",
+   "culture_id": "umber",
+   "status": "occupied",
+   "held_by": "a scavenger crew under a headman",
+   "population": 0,
+   "footprint_radius_m": 40,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Three black fungus caps as wide as house roofs lean together over a burnt mine. The same growth goes down the shaft in pale shelves, which give a little light. It feeds on the charred timber. In the lowest gallery the shelves go on under the water.",
+   "name_from": {
+    "from": "built",
+    "by": "salvagers from Chasepoint, after the fire of 3E 427",
+    "language": "english",
+    "words": [
+     {
+      "word": "black",
+      "means": "burnt",
+      "source": "plain English"
+     },
+     {
+      "word": "drift",
+      "means": "a level gallery in a mine",
+      "source": "plain English"
+     }
+    ],
+    "means": "the mine with the burnt galleries",
+    "like": "Broken Tusk (Shadowfen), docs/research/place-names.md"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "Ragged caps stand above the trees, black with old soot on top and glowing faintly beneath. Each stalk is rooted in a charred beam and none in the clay beside it. A half-burned plank by the portal has the marks of Sithis cut in it. The place smells of wet char and cooking.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Three levels of wet drifts are propped with charred timber, all of it overgrown. A gallery on the third is flooded to the roof for a short dive. Beyond the water and a fall of stone is the overseers' strongroom. Marsh centipedes breed there in the rot.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Scavengers camp in the mine's mouth. Grown people of the cape's tribes come to take a centipede for their maturation rites. Each comes alone. A stranger who offers help gives offence, because the rite would be worth nothing.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Salvagers from Chasepoint haul out iron and charred beams. The scavengers live by robbery.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "Since the spring the scavengers have robbed all who came for the rite. The headman believes that there is gold beyond the flooded gallery, but none of his crew will swim it. He wants a prisoner who can.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Soulrest concession dug here for gold and iron and cut a whole hill's timber for props. The tribes set fire to it in the uprisings.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Armed scavengers are camped at the portal. Marsh centipedes in the strongroom have a venomous bite.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "Flora",
+     "rests": "lucan mold, \"which glows with a pale phosphorescence\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "Province-wide",
+     "rests": "the marsh centipedes, \"used in maturation rites\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "section": "Sweep addendum",
+     "rests": "the mines of Soulrest, which the tribes destroyed in 3E 427"
+    },
+    {
+     "rests": "The size of the fungus is ours. A hill's worth of timber lies rotting in one wet mine, so the mold has grown as large as what it had to feed on."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Centipede Cuirass, light armour of layered black shell that resists poison, on a dead hunter in the overseers' strongroom",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "scavengers and their headman at the portal",
+     "count": 1,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the scavengers' coin, in a pot under their cooking fire",
+     "count": 1
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the largest of the marsh centipedes, in the strongroom",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the overseers' gold, in the strongroom behind the fallen stone",
+     "count": 1
+    },
+    {
+     "kind": "ore-vein",
+     "detail": "iron in the first gallery, close to the portal",
+     "count": 1
+    },
+    {
+     "kind": "ore-vein",
+     "detail": "gold in the third gallery, above the water",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "glowing mushrooms on the props of every level",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Topal Bay Company 12, Armour for the Landing"
+     ],
+     "needs": "Scavengers at the portal under a headman. An iron vein near the portal. Fallen stone that can be cleared across a gallery past a swim. The overseers' gold chest behind it"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "fungus",
+    "shape": "cluster",
+    "crown": "three ragged black fungus caps leaning together",
+    "outline": "m0,40,3;q-10,4,13,1,-3;d-14,18,6,12;q4,5,17,1,3;d8,23,7,14;q18,3,8,1,2;d22,12,4,7.5;L-2,1.6,11,1,8",
+    "materials": "Charred beams, pale stalk, black cap, wet clay and fallen stone.",
+    "kits": [
+     {
+      "kit": "spore-tree",
+      "part": "the caps, the stalks and the shelves"
+     },
+     {
+      "kit": "imperial-workings",
+      "part": "the wet drifts"
+     }
+    ],
+    "interiors": "The mine is one dungeon of three levels, lit by the shelves along its props, with a flooded gallery and a strongroom behind it.",
+    "pieces": [
+     "ragged black cap in three sizes, pale beneath",
+     "pale lit shelf for props and roofs"
+    ]
+   },
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 40,
+     "why": "the shaft or tunnel cut into a hillside",
+     "facing_deg": 0
+    }
+   ]
+  },
+  {
+   "id": "outpost-m22-m98",
+   "name": "Creel Ford",
+   "what": "basket-shaped hall over a fish trap",
+   "culture_id": "umber",
+   "status": "inhabited",
+   "held_by": "an Argonian fishing family",
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A fishing family has built its hall across the river in the shape of a basket turned upside down. A round stone house stands in the water beneath the floor. Fish swim in at its doorway and cannot find the way out. This week a crocodile followed them in.",
+   "name_from": {
+    "from": "built",
+    "by": "travellers on the river road",
+    "language": "english",
+    "words": [
+     {
+      "word": "creel",
+      "means": "a wicker basket for fish",
+      "source": "plain English"
+     },
+     {
+      "word": "ford",
+      "means": "a shallow river crossing",
+      "source": "plain English"
+     }
+    ],
+    "means": "the ford with the fish basket",
+    "like": "Glenbridge (Blackwood), docs/research/place-names.md"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The hall is river cane bent over poles, as tall as a mill, on eight legs in a shallow ford. Two long lines of stakes spread upstream like open arms. Between the legs is a ring of old fieldstone with the three-armed sign of the Kothringi over its doorway. Smoking fish can be smelt from the road.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A stair goes down through the hall's floor into the round house. It is one room, waist-deep in river water, with no roof but the floor above. The stone benches still run round the wall under the surface. The hearth is in the middle.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "A grandmother, her two sons and a daughter-in-law are Argonians. They believe that the stone house still belongs to its dead. The first fish of each day is put back for them. A guest who eats it must leave.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "They smoke river fish for travellers. They buy salt, cloth and iron.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The crocodile is penned with the fish. The family cannot take any out until it is dead. The smoke-racks are nearly bare. They also have a message for Gideon, but none of them can leave the stakes to carry it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Kothringi built the house on the bank, beside their ford. The Flu of 2E 560 emptied it. The river moved over its floor. The family's forebears drove the stakes.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "One crocodile is shut in under the hall. More lie in the deep pool downstream.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "section": "1. How they built",
+     "rests": "the round stone house: \"They lived in round stone huts with chimneys, topped with domed thatched roofs\", with the triskelion etched near by"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "section": "Kothringi",
+     "rests": "the Flu that killed them, and the metal rope of the knife's grip"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Building",
+     "rests": "the hall of woven reed on stilts"
+    },
+    {
+     "rests": "The use of the house is ours. The river has moved over its floor, so it is the trap at the point of a fish weir. The stone was standing there and the family has laid none."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Kothringi Knife, a dagger with a grip of plaited metal rope that takes the magicka of whoever it cuts, on the drowned hearth of the round house",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "the crocodile penned in the round house",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the elder son, who sells smoked fish, fishing spears, bone arrows and river herbs for potions",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Sneak, the grandmother, who spears fish from the stakes",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a reed mattress in the hall",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the kettle beside the smoke-racks",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fishing between the arms of stakes",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "woven reed",
+    "shape": "vessel",
+    "crown": "the narrow neck of an upturned basket",
+    "outline": "k0,24,3.4;B0,24,11,3;b0,7,3;y-26,28,1.8;y26,28,1.8",
+    "materials": "River cane, reed rope, stakes and old fieldstone.",
+    "kits": [
+     {
+      "kit": "woven-reed",
+      "part": "the cane hall and the arms of stakes"
+     },
+     {
+      "kit": "kothringi-stone",
+      "part": "the round house, roofless"
+     }
+    ],
+    "interiors": "The hall is one tall room with sleeping lofts round a stair in its floor. The stair goes down into the round house, one flooded room.",
+    "pieces": [
+     "tall cane hall in the shape of an upturned fish basket",
+     "arm of stakes in two lengths"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "One Argonian family of the coast lives here. Travellers of other peoples pass on the river road and do not stay.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the station"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 40,
+     "why": "river landing"
+    }
+   ]
+  },
+  {
+   "id": "percar-scar",
+   "name": "Percar Scar",
+   "what": "standing sheet of fire on burnt ground",
+   "culture_id": "umber",
+   "status": "ruined",
+   "held_by": "outlaws in the burnt galleries",
+   "population": 0,
+   "footprint_radius_m": 150,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 3,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "On a flat black plain a sheet of fire stands as high as a tower. It burns out of a break in the ground, under a slab of baked earth that leans over it like an open lid. Between the slab and the flames there is room to walk.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The plain is cracked black ground with nothing on it taller than a knee. The slab is as long as a ship and is tipped up on one edge. Its underside is striped brown with peat, above a pit of the same shape. Yellow sulphur crusts the cracks. The fire can be heard from the edge of the plain.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Behind the fire a slope goes down into galleries that were once beds of peat. They are black, dry and baked as hard as brick, with small vents alight along the walls. The outlaws' beds and boiling pans are in the widest of them.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "A band of outlaws sleeps in the galleries and boils sulphur for fire-oil. Families of the cape will not dig a grave near the plain, because the ground under it still burns. They think badly of strangers who camp there.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "The outlaws sell fire-oil to pirates. Gatherers come for sulphur and fire salts.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The outlaws have been here since the rains ended. The gatherer who works for the apothecary in Soulrest cannot reach the sulphur beds past them. She has tried twice. The second time they burned her cart.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Great Burn of 1E 2828 smouldered in this peat for three years and baked the crust above it. Then the gas exploded and lifted the crust in one piece.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Outlaws in the galleries throw fire. The vents scorch whoever steps in them.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Everyday hazards",
+     "rests": "the burning ground: \"vents of burning swamp gas began erupting from the earth below. As the gas below the surface burned, it would eventually explode\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "section": "Sweep addendum",
+     "rests": "the reach of the Great Burn, whose underground fires came as far as Soulrest"
+    },
+    {
+     "rests": "What is left of the blast is ours. The fire had baked the crust hard, so it was thrown up in one slab, and the gas still burns along the break."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "spell-tome",
+     "detail": "a tome of Flame Cloak, in the chest of the outlaws' fire-boiler",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "outlaws in the burnt galleries",
+     "count": 1,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the outlaws' coin, among the jars by their beds",
+     "count": 1
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the fire-boiler, an outlaw mage beside the largest pan",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the fire-boiler's chest, behind the boiling pans",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "fire salts at the vents in the galleries",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "sulphur along the cracks of the plain",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "burning ground",
+    "shape": "wave",
+    "crown": "a sheet of flame against a leaning black slab",
+    "outline": "b0,72,1.3;L6,9,16,1,-13;c-6,7,18,1;c-1,6,14,1;c-11,5,11,1;b14,12,3.4",
+    "materials": "Baked black earth, striped peat, yellow sulphur and fire.",
+    "kits": [
+     {
+      "kit": "wild-deep",
+      "part": "the Fire-Vein set: the slab, the cracked plain and the burnt galleries"
+     }
+    ],
+    "interiors": "The burnt galleries are one dungeon of low black tunnels round one wide chamber, lit by the vents in the walls.",
+    "pieces": [
+     "lifted slab of crust, as long as a ship, with four ledges cut in its face for fires",
+     "cracked black plates of ground",
+     "baked peat gallery"
+    ],
+    "source_note": "The sheet of flame is held fire effects in four tiers, one on each ledge of the slab. Its height is tried when the kit is made."
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 150,
+     "why": "a broad scarred stretch"
+    }
+   ]
+  },
+  {
+   "id": "acra-tiin",
+   "name": "Acra-Tiin",
+   "what": "fishing village under its worn-out boats",
+   "status": "inhabited",
+   "held_by": "its eight boat families, under Soulrest's protection",
+   "footprint_radius_m": 60,
+   "siting": "coast",
+   "danger_band_id": "D1",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Eight families live on this beach under the boats that they have worn out. They turn a hull keel up and cut a door in it. The ship's wheel and lamp hooks stay where the shipwrights fixed them, which is now the ceiling. One boat is two days overdue.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "Long smooth keels lie side by side on white sand, each with its rudder standing up like a fin. The largest is twice the size of any other. Smoke comes from hatches in the planks. A jetty of old masts runs out into clear shallow water. The hulls smell of tar and drum loudly in the rain.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Behind the last hull a sea cave goes back into the rock shelf, with mudcrabs in its pools. On the sand at the end is the founders' own boat, turned over. Her stern is broken open. Inside is one dry room with a long bench.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "The families are Argonians whose forebears crewed for Dunmer and Imperial owners. News of a wreck is brought by a knock on the hull. A stranger who knocks frightens the whole house. He should call out from the sand.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Fish and salt go to Soulrest by boat. The families buy tar, rope and iron.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "On dark nights wreckers light a false lamp on the dunes. A coaster has struck the rocks below it. The overdue boat was coming home that way. Her crew's grandmother sits on the jetty with a lamp of her own.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The great-grandparents of these families hauled the first hull ashore. They owned boats but no timber for houses. Each boat that wore out was set down beside the last.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Wreckers watch the dunes by night. Mudcrabs live in the cave. Sea-drakes hunt beyond the bar.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Boats and waterway travel",
+     "rests": "the boats: \"Argonians rarely build big ships\", but they \"crew and sail other races' ships, commonly Dunmer or Imperial\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Apex and set-piece creatures",
+     "rests": "the black bones of the wamasu, which \"hold a charge for years\""
+    },
+    {
+     "rests": "The use of the hulls is ours. A hull past mending is a dry roof for people who own boats and no timber."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Wamasu Pin, a ship's belaying pin of black wamasu bone that strikes with a shock, used as a mace, on the bench in the founders' boat",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "mudcrabs in the pools of the sea cave",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "boat-stop",
+     "detail": "the ferrywoman, who sails a fishing boat across the bay to Soulrest from the jetty of masts",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "fish soup, salt fish and ale, sold at a hatch in the largest hull",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a hammock slung from the deck beams of the largest hull",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a fish kettle on the beach",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fishing from the jetty and the rocks",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Topal Bay Company 4, Wreckers' Lights"
+     ],
+     "needs": "A false lamp on the dunes with three wreckers at it. A hollow behind it with their cache. An open way over the dune and a way along the shore below it"
+    },
+    {
+     "asked_by": [
+      "Bramman's Brethren, joining"
+     ],
+     "needs": "Fishers who talk of the Brethren"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "wreck timber",
+    "shape": "hull",
+    "crown": "a rudder standing up at each roof end",
+    "outline": "H-34,13,4.6;H-19,15,5.4;H3,27,11;H25,14,5;H39,11,4;q-28.6,1.6,3.2,3.4;q14.6,2,6,8;q31,1.6,3,3.6",
+    "materials": "Tarred planking, white sand, sailcloth and rope.",
+    "kits": [
+     {
+      "kit": "wreck-timber",
+      "part": "upturned hulls in three sizes and the jetty"
+     }
+    ],
+    "interiors": "Five hulls can be entered, each with a ship's fittings fixed to the ceiling. The largest has a second floor slung in its keel. The sea cave is one flooded room with the founders' boat at its dry end.",
+    "pieces": [
+     "ship's fittings hung for a ceiling: wheel, table, lamp hooks and steps",
+     "upturned ship's boat with a broken stern"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "Eight families of Argonian boat people. The region's Khajiit and Bosmer sailors settle in Soulrest, across the bay.",
+    "counts": {
+     "ArgonianRace": 8
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "the village"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 60,
+     "why": "boat slip"
+    }
+   ]
+  },
+  {
+   "id": "mine-m17-m112",
+   "name": "Ninth Shaft",
+   "what": "mine that opens on a hidden valley",
+   "culture_id": "umber",
+   "status": "occupied",
+   "held_by": "smugglers under a quartermaster",
+   "population": 0,
+   "footprint_radius_m": 40,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "The lowest gallery of this mine comes out in daylight, on a ledge above treetops. Below is a sunken valley with a lake in it. Birds as tall as mammoths outlived the Great Burn here. Their skeletons lie round the water with iron crossbow bolts among the ribs.",
+   "name_from": {
+    "from": "built",
+    "by": "the Empire's Soulrest concession, which numbered its shafts",
+    "language": "english",
+    "words": [
+     {
+      "word": "ninth",
+      "means": "the number painted on its crossbeam",
+      "source": "plain English"
+     },
+     {
+      "word": "shaft",
+      "means": "a pit sunk to reach ore",
+      "source": "plain English"
+     }
+    ],
+    "means": "the ninth shaft of the concession",
+    "like": "Deep Swamp Forge (Murkmire), docs/research/place-names.md"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "A black three-legged headframe stands inside a ring of tree ferns as tall as houses. An iron wheel hangs at its head, over a crossbeam painted with a nine. In a niche beside the shaft is a lamp full of rainwater. Warm air comes up the shaft and smells of leaves.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Two dry levels of mine and a flooded side gallery lead to the valley. Holes in its roof let in the sun. It has a lake, a wood of tree ferns and a small stepped xanmeer carved with long-legged birds. On the top step is a nest of broken shell.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Smugglers use the dry levels. Argonians once left wraxu feathers for Sithis in a room of the xanmeer. The watchers of Kaal-Tzel still touch the lamp in the niche as they pass. A smuggler who emptied it was beaten.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Moon sugar and jewels pass through by night. The smugglers sell wraxu bones and feathers in Soulrest.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The smugglers have found the valley. They are breaking up the skeletons and have half emptied the feather room. The war-captain of Kaal-Tzel wants them gone. Their quartermaster would sooner sell his goodwill than fight.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Empire's miners broke through the valley's wall months before the tribes burned the works in 3E 427. The concession's guards shot the last flock for its feathers.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Smugglers watch the dry levels. Slaughterfish live in the flooded gallery. Alits den among the ferns.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "Creatures",
+     "rests": "the wraxu: \"stood as tall as a mammoth\", \"It died out after the Great Burn\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "section": "Sweep addendum",
+     "rests": "the feathers, which \"had a cultural connection to Sithis\", the birds etched on local xanmeers and the mines of the concession"
+    },
+    {
+     "rests": "The date of the last deaths is ours. The fire passed over a sunken valley, so one flock lived on in it until the miners broke in."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Wraxu Gloves, stitched with black quills, which add to the harm of a blow struck unseen, among the offerings in the dry room of the xanmeer",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "alits in the fern wood round the xanmeer",
+     "count": 1,
+     "reward": "unique-item"
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "smugglers in the two dry levels",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the smugglers' quartermaster",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the smugglers' store, sunk in the flooded side gallery, with moon sugar, stolen jewels and potions of waterbreathing",
+     "count": 1
+    },
+    {
+     "kind": "ore-vein",
+     "detail": "iron in the dry upper levels",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Topal Bay Company 6, Iron of the Ninth Shaft"
+     ],
+     "needs": "Smugglers and their quartermaster in the upper levels, who can be fought or bought and left in peace. Iron veins there. Their store in the flooded side gallery"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "lost country",
+    "shape": "frame",
+    "crown": "an iron wheel in a crossbeam painted with a nine",
+    "outline": "F0,15,21;e0,6,6,19;b0,18,1.6,8;T-19,17,13,1.6;T-31,12,9,1.4;T20,19,15,1.6;T33,11,8,1.4;m0,70,1.6",
+    "materials": "Burnt timber, rusted iron, wet limestone and fern.",
+    "kits": [
+     {
+      "kit": "imperial-workings",
+      "part": "the headframe and the levels"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the valley and its lake"
+     },
+     {
+      "kit": "xanmeer-stone",
+      "part": "the small stepped xanmeer"
+     }
+    ],
+    "interiors": "The mine is a dungeon of two dry levels and one flooded gallery. The valley is one very large sunlit cave with a small dry room inside its xanmeer.",
+    "pieces": [
+     "tree fern in three heights",
+     "wraxu skeleton, as tall as a mammoth, whole and broken",
+     "great nest with broken shell"
+    ]
+   },
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 40,
+     "why": "the shaft or tunnel cut into a hillside",
+     "facing_deg": 180
+    }
+   ]
+  },
+  {
+   "id": "mine-m22-m103",
+   "name": "Ashfall Cut",
+   "what": "open pit burning in seven colours",
+   "culture_id": "umber",
+   "status": "abandoned",
+   "held_by": "the burned dead",
+   "population": 0,
+   "footprint_radius_m": 40,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "By night a glow of several colours stands over a ring of ash hills. Inside it, gas burns along all seven benches of an old iron pit, green behind one and yellow behind the next. A ramp winds down past them to the bottom. The last shift is still there.",
+   "name_from": {
+    "from": "built",
+    "by": "the loggers of Naxan, after the fire of 3E 427",
+    "language": "english",
+    "words": [
+     {
+      "word": "ash",
+      "means": "what a fire leaves",
+      "source": "plain English"
+     },
+     {
+      "word": "fall",
+      "means": "the coming down of it over the hills",
+      "source": "plain English"
+     },
+     {
+      "word": "cut",
+      "means": "an open mine",
+      "source": "plain English"
+     }
+    ],
+    "means": "the open mine where the ash came down",
+    "like": "Broken Tusk (Shadowfen), docs/research/place-names.md"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "Grey ash hills make a broad low ring with one notch. A rusted pipe leans out of the middle. In the notch the ground drops away in seven broken, curving steps, each with low flame along its back. The rock behind the green fire is stained with copper, behind the yellow with salt, behind the red with lime.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "At the pit's floor a vent shaft goes down into burnt galleries. The salts have grown back on the walls there as coloured crystal. The floor is hot enough to scorch a boot. The overseer's strongbox is in the last gallery.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "No living person stays here. The dead were pinned with grave-stakes where they lay, as marsh people do to give them rest. The stakes have burned. Kin in Naxan heap grave goods at the shaft and despise whoever takes them.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Healers in the marsh buy the coloured salts. Few gatherers go below the third bench.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "A log-hauler of Naxan lies dead at the foot of the vent shaft. He went for the grave goods. The lamp at its top is not his. A knife has been dropped on the ramp. His kin want answers.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Soulrest concession dug it for iron. The tribes fired the works in 3E 427. The gas behind the benches caught and the night shift died on the ramp.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "The burnt dead walk the benches. Their overseer walks beside the shaft.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "section": "Sweep addendum",
+     "rests": "the ground: \"burn-scar geology, gas vents and a dead-forest history are canon here\", and the mines destroyed in 3E 427"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/magic-practice.md",
+      "locator": "story/lore/topics/magic-practice.md"
+     },
+     "section": "2. Magic is folk literacy, not a profession",
+     "rests": "the grave-stakes, and the bog blight that rises when one is pulled"
+    },
+    {
+     "rests": "The colour of the fire is ours. The pit was cut down through beds of different salts and ores, so the gas on each bench burns in another colour."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Overseer's Rod, a staff that throws fire, beside the strongbox in the last crystal gallery",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "the burnt miners, risen as bog blights, on the benches",
+     "count": 1,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the grave goods heaped at the head of the vent shaft",
+     "count": 1
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the risen overseer, beside the vent shaft",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the overseer's strongbox, in the last crystal gallery",
+     "count": 1
+    },
+    {
+     "kind": "ore-vein",
+     "detail": "iron on the sixth bench",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "fire salts along the burning benches",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "The Lampbearers 8, The Burnt Cut"
+     ],
+     "needs": "A ramp down to the vent shaft. The risen overseer beside it. A body at the shaft's foot. A lamp at its top. A dropped knife on the ramp. Grave goods at the shaft. Heat that would scorch a boot"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "burning ground",
+    "shape": "pit",
+    "crown": "a rusted vent pipe leaning over the ash hills",
+    "outline": "M-34,54,13;M33,48,9;M58,30,6;q-1,3,24,0,5;b2,7,1.4,22;b-9,10,3",
+    "materials": "Slag, ash, scorched iron and coloured salts.",
+    "kits": [
+     {
+      "kit": "imperial-workings",
+      "part": "the benches, the ramp and the pipe"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the Fire-Vein set: the fires and the crystal galleries"
+     }
+    ],
+    "interiors": "The burnt galleries under the shaft are one small dungeon with walls of coloured crystal.",
+    "pieces": [
+     "low flame wall, the held fire effect with its texture tinted in seven colours",
+     "crystal salt crust in four colours"
+    ]
+   },
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 40,
+     "why": "the shaft or tunnel cut into a hillside",
+     "facing_deg": 270
+    }
+   ]
+  },
+  {
+   "id": "naxan",
+   "name": "Naxan",
+   "what": "whole village under one long thatch",
+   "status": "inhabited",
+   "held_by": "its eight families, under Soulrest's council",
+   "footprint_radius_m": 60,
+   "siting": "coast",
+   "danger_band_id": "D1",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "One thatched roof covers the street and all eight houses of Naxan, on stilts along the shore. A stair goes up to the rafters, which can be walked from end to end. The north end is dark. The two houses there have stood empty since something moved in above them.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "none",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "From the bay it is one enormous thatch that bends with the shore, with a raised smoke-ridge halfway along. Under it each house still has its own gable, with the eaves cut back where the next roof was tied on. Red gum logs are stacked on the landing. Rain is loud on the reed and comes through nowhere.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The great space is the roof. Its tie-beams run the length of the village, high over the street, broad enough to walk. Under the floor are only the stilts and the backs of the moored logs.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "The families are Argonian fishers and log-haulers. Each mends the thatch over its neighbour, so that no stretch is let go. A guest is given a needle and an armful of reed. Offering money for the bed offends them.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "They fish and raft red gum to Soulrest. The Topal Bay Company pays its loggers on the landing.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "A hackwing has got in under the ridge and nests at the dark end. The families there have moved out. A log-hauler went to Ashfall Cut and has not come home. Another man has come back with scorched boots.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "It began as a timber landing of the Third Era. The monsoon blows in off the bay for half the year, so each family built toward the next.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "The hackwing attacks climbers in the rafters. Pirates trouble boats along the coast.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Building",
+     "rests": "the reed settlements on stilts, with platforms \"connecting to one another\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "section": "Sweep addendum",
+     "rests": "the timber that Soulrest exported in the Third Era"
+    },
+    {
+     "rests": "How far the houses are joined is ours. The monsoon comes in off the bay, so eight families built toward one another until one roof covered them."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Hauler's Knot, a neck-cord of plaited log-line that lets its wearer carry more, in the hackwing's nest",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "the hackwing in the rafters of the dark north end",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the landing store, which sells woodcutters' axes, rope, torches, lanterns and dried fish",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Two-handed, a log-hauler who teaches it with his own felling axe",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a hammock at the warm south end of the street",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the fish kettle in the street",
+     "count": 1
+    },
+    {
+     "kind": "tanning-rack",
+     "detail": "a hide frame behind the south door",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fishing from the log landing",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Bramman's Brethren 3, The Naxan Landing"
+     ],
+     "needs": "A log landing outside with timber stacks to shoot from. The Company's strongbox on it. Room for three sellswords by night, one with the key"
+    },
+    {
+     "asked_by": [
+      "The Lampbearers 8, The Burnt Cut"
+     ],
+     "needs": "The dead man's kin. The first man's house with his scorched boots in it. The third man"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "stilt and reed",
+    "shape": "long-roof",
+    "crown": "a raised smoke-ridge halfway along the thatch",
+    "outline": "k-2,82,4;g-2,84,10,4;g4,20,5,13;b44,14,2.4",
+    "materials": "Thatch, pole, split plank and bark rope.",
+    "kits": [
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the long thatch, the houses under it and the log landing"
+     }
+    ],
+    "interiors": "The village is one very long room with a street down it. Four of the houses under the roof can be entered. The rafters are walked from a stair at the south end.",
+    "pieces": [
+     "very long bent thatch with a roof frame that can be walked",
+     "house front with its eaves cut back"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "Fishers and log-haulers of the coast, all Argonian, whose families have been at the landing since the Third Era.",
+    "counts": {
+     "ArgonianRace": 8
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "the village"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 60,
+     "why": "log landing"
+    }
+   ]
+  },
+  {
+   "id": "outpost-m15-m112",
+   "name": "Kaal-Tzel",
+   "what": "watch house on a sunken ship's mast",
+   "culture_id": "steel-blue",
+   "status": "garrisoned",
+   "held_by": "Mine-Burner watchers under their war-captain",
+   "footprint_radius_m": 40,
+   "siting": "island",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A warship of the Empire stands upright on the sea floor with her mainmast out of the water. The Mine-Burners who sank her have cased the mast in timber and built a watch house on it. A stair goes down inside to a dry room far below the waves.",
+   "name_from": {
+    "from": "built",
+    "by": "the Mine-Burners, when they first manned it after 3E 427",
+    "language": "jel",
+    "words": [
+     {
+      "word": "Kaal",
+      "means": "war captain",
+      "source": "The Sharper Tongue: A Jel Primer"
+     },
+     {
+      "word": "Tzel",
+      "means": "place",
+      "source": "Tribes of Murkmire"
+     }
+    ],
+    "means": "the war-captain's place",
+    "like": "Hutan-Tzel, Lore:Rockguard"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "A thick shaft of scorched planks leans high out of the open sea, with a round hooded house at its head like a seed on a stalk. Old mine numbers are cut in the timber. Black sap rubber fills the joints. Two canoes lie at the landing. In clear water a ship's deck can be seen beneath them.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The stair winds round the mast to the stern cabin, which is sealed and dry. Racks of the Expeditionary Force's arms stand along the walls. The sea is on the other side of the planks. From the third landing down the casing is wet.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Four Mine-Burners live here. They can swim to the wreck, but meal and bowstrings would spoil in the salt. They expect the Empire back by sea. They fight a visitor who draws a blade on the stair.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "They fish over the drowned deck. Their tribe sends meal and arrows by canoe.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The seams have begun to weep. The rubber to mend them has to come through Soulrest, where Mine-Burners are hated. The war-captain wants the smugglers out of Ninth Shaft and offers her own bow for the feathers that they took.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "After the uprisings of 3E 427 the Expeditionary Force anchored its flagship here. The Mine-Burners holed her by night. She settled upright in shallow water.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "The watchers are good archers. They shoot only when they are attacked.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "section": "Sweep addendum",
+     "rests": "the ship: \"The Expeditionary Force was sent in by the Empire to quell these tribes\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/hist-and-sap.md",
+      "locator": "story/lore/topics/hist-and-sap.md"
+     },
+     "section": "Sap",
+     "rests": "the Hist-sap rubber, \"a mundane Murkmire product\""
+    },
+    {
+     "rests": "What is left of the Force is ours. Its flagship was holed at anchor and went down upright in shallow water, so its mast is now a watch post."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Long Quiet, the war-captain's slow and heavy bow strung with rigging wire, given for the feathers from Ninth Shaft or taken from her chest",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trainer",
+     "detail": "Expert Archery, the war-captain",
+     "count": 1
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "the watchers, if they are attacked",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "provoked"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the war-captain, if she is attacked",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "provoked"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the war-captain's sea-chest, in the stern cabin",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a hammock in the round house",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fishing from the landing at the foot of the mast",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "wreck timber",
+    "shape": "bulb",
+    "crown": "a round hooded house at the head of a leaning mast",
+    "outline": "q0,4.4,22,0,3;v4,10,3,18;e4,13,9,19.5;Q3,8,5,27;b-9,6,1.4",
+    "materials": "Mast oak, scorched mine timber, hide and sap rubber.",
+    "kits": [
+     {
+      "kit": "wreck-timber",
+      "part": "the whole sunken ship and her stern cabin"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the Mine-Burner set: the casing, the stair and the round house"
+     }
+    ],
+    "interiors": "The round house is one room. A stair of five landings goes down inside the casing, round the mast, to one sealed cabin.",
+    "pieces": [
+     "timber casing round a mast, with a winding stair inside it",
+     "round mast-house with a hood",
+     "sealed stern cabin with arms racks"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "A watch post of the Mine-Burners, a tribe of the interior. They admit no outsider to it.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "shore-access",
+     "radius_m": 40,
+     "why": "the stilt post on the water"
+    }
+   ]
+  },
+  {
+   "id": "quarry-m14-m107",
+   "name": "Leaning Idols",
+   "what": "stepped pit for burying old gods",
+   "culture_id": "umber",
+   "status": "inhabited",
+   "held_by": "a quarry family of Soulrest's old Imperial quarter",
+   "footprint_radius_m": 40,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Five stone figures as tall as houses sit at the edge of a square pit, all tilted toward the drop. The pit goes down in nine terraces, a pyramid turned inside out. The quarry family that lives there has lifted the last block of the floor and found a stair.",
+   "name_from": {
+    "from": "built",
+    "by": "the carters of the Percar road",
+    "language": "english",
+    "words": [
+     {
+      "word": "leaning",
+      "means": "tilted",
+      "source": "plain English"
+     },
+     {
+      "word": "idols",
+      "means": "statues of gods",
+      "source": "plain English"
+     }
+    ],
+    "means": "the statues that lean over the pit",
+    "like": "Broken Tusk (Shadowfen), docs/research/place-names.md"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "From the Percar road there is a row of great seated figures on a green hill, each on a rotted sledge. Behind them pale stone steps down to a floor the size of a room. Sledge ruts climb an old ramp to the lip. The necks of the figures are grooved by rope. Cut blocks stand ready in the yard.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The stair goes down to a square hall that is heaped to the roof with stone gods, thrown in from above. The way across is over their backs. The last priests of the old worship lie among them, where they went down to die.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "An old quarryman, his daughter and her husband are Imperials, who live in a cave on the third terrace. The Argonian carters of Chasepoint will not load a xanmeer's stone. They will not carry a stranger who asks them to.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Half of Soulrest's harbour wall is their pale stone, which they cut and cart themselves.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "A builder in Soulrest is waiting for a great order. The last block came up for it. Since then there have been footsteps under the floor. Work has stopped. The daughter wants to go to their kin in the city.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Argonians dug it in the years round the Duskfall to bury the statues of a worship that they had given up. They stopped with five still to go.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Dead priests walk in the hall below. Bandits work the bend of the road.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Building",
+     "rests": "the xanmeers, \"stepped pyramids\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
+      "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+     },
+     "section": "The two Sithises",
+     "rests": "the old worship with its \"statues of Sithis\" and its \"live blood sacrifice\", and the later priests who teach people to let go"
+    },
+    {
+     "rests": "The way that it goes is ours. Its builders wanted a grave for the statues of their old worship, so this xanmeer was dug down and not raised."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Idol's Face, the broad thin face of a broken statue, borne as a shield that blocks more, on the heap of statues in the hall",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "the dead priests in the hall of statues",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "interior"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the last high priest, at the far side of the hall",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "interior"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the offering chest at the feet of the largest statue in the hall",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the quarryman, who sells picks, hammers, torches and cut stone at the cave door",
+     "count": 1
+    },
+    {
+     "kind": "ore-vein",
+     "detail": "iron in the wall of the fourth terrace",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a cot in the family's cave",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "a pot on the third terrace, outside the cave",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "carved stone",
+    "shape": "figure",
+    "crown": "five great seated figures, all tilted one way",
+    "outline": "b-4,66,2.6;L-28,6,7,2.5,1.8;e-25.2,4,4.4,9;L-17,6,8,2.5,2;e-14,4.4,4.6,10;L-5.5,6.4,9,2.5,2.4;e-2,4.6,5,11;L6,6,7.6,2.5,2;e9,4.2,4.4,9.6;L17,6,7,2.5,2.6;e20.6,4,4.4,9",
+    "materials": "Soft pale limestone, moss and sledge timber.",
+    "kits": [
+     {
+      "kit": "xanmeer-stone",
+      "part": "the quarry set: the terraces, the ramp and the figures"
+     },
+     {
+      "kit": "drowned-xanmeer",
+      "part": "the hall under the floor"
+     }
+    ],
+    "interiors": "The family's cave is one long room on the third terrace. The hall under the floor is one great square room, crossed over the heap.",
+    "pieces": [
+     "seated stone figure as tall as a house, on a sledge, in two poses",
+     "heap of thrown-down statues that can be climbed"
+    ],
+    "source_note": "The pit is a ground patch inside the quarry yard, stepped with stone from the kit."
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "One Imperial family. No Argonian will cut or load the stone of a xanmeer.",
+    "counts": {
+     "ImperialRace": 3
+    },
+    "why": {
+     "ImperialRace": "They come of Soulrest's old Imperial administration and took over the quarry that its builders had opened."
+    }
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 25,
+     "why": "the quarry yard"
+    }
+   ]
+  },
+  {
+   "id": "chasepoint",
+   "name": "Chasepoint",
+   "what": "merchant ship sawn into seven houses",
+   "status": "inhabited",
+   "held_by": "the wreck-cutters' families, under Soulrest's council",
+   "footprint_radius_m": 60,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A merchantman stands upright in a wood, out of sight of the sea, sawn across into seven pieces. Each piece is a house. Carts drive through the gaps. Her hold was left whole and runs the length of the street underneath. The well has begun to taste of salt.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "From the side she is a tall ship with daylight through six straight cuts. The gilded stern is the inn and the bow is the smithy. Saw marks run across every deck. Sledge beams stick out under the keel. A look-out sits in the crow's nest. The street smells of tar and hot iron.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A hatch in the inn's cellar opens on the hold, one long trench from stern to bow. The bow is the deepest part of the hull, so the trench was dug lowest there. It broke into a flooded crack in the limestone. Dreugh have come up it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "An Imperial family has the inn and the smithy. The carters, salvagers and look-out are Argonians. Before a night run the carters pour lamp oil on a slab for Sithis. They leave behind a passenger who steps over it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Carters work the Percar road. Salvagers sell brass, iron and timber out of wrecks.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The well was sweet until this month. The innkeeper has barred his cellar. A carter has been found dead at the roadside and his cart is gone. His partner says that he was at the smithy all that day.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "It was a stage on the timber road. Pirates ran the ship ashore. Salvagers who had lost two hulls to storms sawed her up and dragged her inland.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Dreugh lair at the flooded end of the hold. Robbers work the Percar road.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/regions/waters.md",
+      "locator": "story/lore/regions/waters.md"
+     },
+     "section": "Named waters",
+     "rests": "the pirates: \"The bay's coastline to the east with Black Marsh has long been notorious for rampant piracy\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/extrapolation/settlement-register.md",
+      "locator": "story/lore/extrapolation/settlement-register.md"
+     },
+     "section": "4. The Arena-name settlements",
+     "rests": "the trade of the place, wreck salvage on the coast road"
+    },
+    {
+     "rests": "Where the ship stands is ours. Storms had taken two hulls from these salvagers, so they sawed the third across and dragged her into a wood."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Master's Cutlass, a ship captain's blade that turns a struck foe to flight, in the dreugh nest at the flooded end of the hold",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "dreugh along the flooded end of the hold",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the largest dreugh, on its nest in the bow of the hold",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "stew, bread and ale in the stern gallery",
+     "count": 1
+    },
+    {
+     "kind": "inn-room",
+     "detail": "the captain's cabin in the stern",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the salvage store in the second house, which sells rope, tools, lanterns, ingots and weapons out of wrecks",
+     "count": 1
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the smith in the bow, who sells iron and steel weapons, arrows and ingots",
+     "count": 1
+    },
+    {
+     "kind": "forge",
+     "detail": "the smith's forge in the bow",
+     "count": 1
+    },
+    {
+     "kind": "grindstone",
+     "detail": "a sharpening wheel by the smithy's door",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the stove in the inn's galley",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Smithing, the smith in the bow",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "The Lampbearers 6, The Lost Cart"
+     ],
+     "needs": "The dead carter's partner. The smith who vouches for him. The salvager who wanted the brass. An inn and a carters' yard to ask in"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "wreck timber",
+    "shape": "hull",
+    "crown": "a gilded stern gallery with three rows of lit windows",
+    "outline": "P-29,11,19;b-17.5,8,12;b-7,8,11;b3.5,8,10.4;b14,8,11;b24.5,8,13;L35,9,15,0,5;q-7,1.8,14,11;q14,1.8,17,11",
+    "materials": "Oak planking, gilt, sailcloth, old glass and cart iron.",
+    "kits": [
+     {
+      "kit": "wreck-timber",
+      "part": "one whole ship cut into seven, with her hold"
+     }
+    ],
+    "interiors": "Six of the seven houses can be entered, each the full width of the ship. The hold is one long dungeon, dry at the stern and flooded at the bow.",
+    "pieces": [
+     "merchant ship in seven pieces with planked and glazed cut faces",
+     "unbroken hold, dry to flooded"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "Argonian carters and salvagers, with an Imperial family who run the inn and the smithy, as the region has it.",
+    "counts": {
+     "ArgonianRace": 5,
+     "ImperialRace": 3
+    },
+    "why": {
+     "ImperialRace": "The innkeeper, his grown son and the smith are of an old Soulrest family that came out along the timber road."
+    }
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "the village and its yard"
+    }
+   ]
+  },
+  {
+   "id": "quarry-m18-m109",
+   "name": "Red Chimney",
+   "what": "eleven homes down one rock cleft",
+   "culture_id": "umber",
+   "status": "inhabited",
+   "held_by": "the eleventh generation of one quarry family",
+   "footprint_radius_m": 40,
+   "siting": "inland",
+   "danger_band_id": "D3",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "One family has lived in this crack in the hill for eleven generations, each on a floor below the last. The old floors are left furnished and swept. The people at the bottom climb out through the homes of ten dead households. The twelfth floor has not been cut.",
+   "name_from": {
+    "from": "built",
+    "by": "the first crew, under the Third Empire",
+    "language": "english",
+    "words": [
+     {
+      "word": "red",
+      "means": "the colour of the stone",
+      "source": "plain English"
+     },
+     {
+      "word": "chimney",
+      "means": "a climber's word for a crack between two close walls",
+      "source": "plain English"
+     }
+    ],
+    "means": "the red crack in the hill",
+    "like": "Broken Tusk (Shadowfen), docs/research/place-names.md"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "A timber house stands astride a deep red cleft, a cart's width across, between two green hills. A crane arm sticks out over the drop. Below it plank floors go down out of sight, with a stair along one wall. The upper rooms have the oldest furniture. Red dust lies on every ledge.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Eleven floors are wedged between the walls, one home to each. In the rock under the lowest is a hole. A passage goes from it through the limestone and comes out in the fern wood at the bottom of Ninth Shaft.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "A foreman, his daughter and the man whom she is to marry are Argonians. They greet the dead of each floor as they climb through it. A stranger who goes by in silence offends them.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "They cut red facing stone and send it by sled and barge to Soulrest.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The seam ran out this month, under the daughter's chisel, into the hole. Her own floor should have been there. The foreman will not lay planks until a person with a light has been down and come back.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The first of them came under the Third Empire to cut the facing of Soulrest's palace. The red stone is one thin upright sheet, so they followed it down.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Every floor has an open side above the drop. The passage ends among the alits of the fern wood.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Argonian",
+      "locator": "Lore:Argonian",
+      "url": "https://en.uesp.net/wiki/Lore:Argonian"
+     },
+     "section": "quoted in docs/research/places-of-wonder.md",
+     "rests": "the way of life: \"Some strange and reclusive Argonians take on troglophile lifestyles, living in underground caves\""
+    },
+    {
+     "rests": "The maker of the cave is ours. One family of stonecutters has followed a thin upright seam down for eleven generations and lives in the space that they leave. They raise nothing in stone. That their stone faced the palace in Soulrest is ours too."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Grandmother's Pick, a red-iron war-pick, heavier and harder than steel, given by the foreman to whoever goes down the hole and comes back",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the foreman, who sells picks, torches, lanterns, rope and the last red stone",
+     "count": 1
+    },
+    {
+     "kind": "ore-vein",
+     "detail": "corundum in the red wall of the ninth floor",
+     "count": 1
+    },
+    {
+     "kind": "skill-book",
+     "detail": "a worn book on Two-handed fighting, beside the bed on the fourth floor",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a guest cot on the seventh floor",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the hearth on the lowest floor",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "cliff house",
+    "shape": "cleft",
+    "crown": "a timber house standing across the top of a crack",
+    "outline": "M-23,42,17;M22,46,14;b0,18,15;-b0,4.6,30;G0,12,17,15;b11,16,1.8,20",
+    "materials": "Red stone, wedged plank, rope and old household goods.",
+    "kits": [
+     {
+      "kit": "wild-deep",
+      "part": "the red rock walls and the passage"
+     },
+     {
+      "kit": "imperial-workings",
+      "part": "the plank floors, the stair and the crane arm"
+     }
+    ],
+    "interiors": "The cleft is one tall interior of eleven small homes, each furnished in the manner of its own time, with the stair down one wall.",
+    "pieces": [
+     "plank floor wedged between two walls, in eleven dressings",
+     "red rock walls of a crack"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "One Argonian family of stonecutters, the eleventh generation in the same cleft.",
+    "counts": {
+     "ArgonianRace": 3
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 25,
+     "why": "the quarry yard"
+    }
+   ]
+  },
+  {
+   "id": "lighthouse-9-m114",
+   "name": "Mistfall Light",
+   "what": "lighthouse on a sea beast's skull",
+   "status": "garrisoned",
+   "held_by": "the lamp family, in the Archwardens' name",
+   "footprint_radius_m": 25,
+   "siting": "coast",
+   "danger_band_id": "D1",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A skull as large as a headland lies in the sea, sunk to the cheekbones. A lighthouse stands on one of the spines above its brow and a mud house on the other, with a rope bridge between them. For the last week there has been firelight behind the teeth.",
+   "name_from": {
+    "from": "built",
+    "by": "the pilots of the Sea of Mists",
+    "language": "english",
+    "words": [
+     {
+      "word": "mist",
+      "means": "the sea mist that lies here most mornings",
+      "source": "plain English"
+     },
+     {
+      "word": "fall",
+      "means": "its coming down",
+      "source": "plain English"
+     },
+     {
+      "word": "light",
+      "means": "a lighthouse",
+      "source": "plain English"
+     }
+    ],
+    "means": "the lighthouse where the mist comes down",
+    "like": "Stormhold, docs/research/place-names.md"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "A pale dome of bone stands out of the mist with a great spine on each side. The blocks of the tower are laid out of their old order and pinned to the bone with iron. On the other spine there is a squat red house. The sea booms inside the jaw.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Between teeth as tall as doors a strip of sand leads into the hollow of the skull. Wreckers have their fire there and their takings behind it. Above them, reached from the brow, the left eye is a dry chamber with a window on the sea.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "An Argonian couple and their grown children tend the lamp. They touch the bone before they light it, out of respect for the beast. A visitor who has not done so is sent back down the stair.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Passing crews leave oil and meal at the landing. The family fishes and mends nets.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The wreckers caught the son when he went down to put out their fire. They say that he stays tied up until the lamp goes out. His family has lit it every night since, because ships are due.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Empire's tower slid off the bone into the sea. The Archwardens' people raised it again from its own fallen blocks.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Wreckers are camped in the skull. Shoals lie off the jaw. Sea-drakes hunt in the deep water beyond.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Apex and set-piece creatures",
+     "rests": "the swamp leviathan: \"A mountain of spines, lying on nine-foot-long claws\", whose skeletons \"litter Deepmire\""
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/extrapolation/argonia-4e201-state.md",
+      "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+     },
+     "section": "10.4 What is lost, and since when",
+     "rests": "the lighthouses of the Empire, most of which the Archwardens took over after the secession"
+    },
+    {
+     "rests": "The use of the skull is ours. It was the one high thing on a coast of mud, so a lighthouse was built on it."
+    }
+   ],
+   "gives": [
+    {
+     "kind": "player-home",
+     "detail": "the dry chamber in the left eye of the skull, with a bed, a chest and a window on the sea, given by the family for the return of the son",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "wreckers in the hollow of the skull",
+     "count": 1,
+     "reward": "treasure",
+     "setting": "interior"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the wreckers' takings behind their fire, with brandy, a gold ring and coin",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a spare bed in the round house",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the family's kettle in the round house",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "fishing from the landing below the skull's nose",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "bone and stone",
+    "shape": "beast",
+    "crown": "a lamp on the tip of a spine",
+    "outline": "d0,38,17;b0,24,4;-e-8,7.5,6,5;-e8,7.5,6,5;-c0,4,4,2;L-19,6,14,9,-9;L20,6,12,9,8;b-29,5,14,22;e-29,7,4,35;d28.6,10,7,20.6;b28.6,10,1.4,19.6;b0,48,1.3,20.6",
+    "materials": "Old bone, grey stone, red mud and rope.",
+    "kits": [
+     {
+      "kit": "imperial-frontier",
+      "part": "the fort set: the tower"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the bridge, the mud house and the landing"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the sea cave in the skull"
+     }
+    ],
+    "interiors": "The tower and the mud house have one room to a floor. The hollow of the skull is one large cave with a ring of teeth. The left eye is a single dry chamber.",
+    "pieces": [
+     "spined skull as large as a headland, with its eyes, jaw and hollow"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "One Argonian family tends the lamp, as the region has it: father, mother, daughter and son.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 25,
+     "why": "the tower on a rise"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 25,
+     "why": "landing"
+    }
+   ]
+  }
+ ]
+}
