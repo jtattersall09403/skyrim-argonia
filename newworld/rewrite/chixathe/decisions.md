@@ -97,7 +97,49 @@ nobody in a tree. Cypress is one of the marsh's own trees; the old draft's figs 
   is spoken of and not met, and is not sent.
 - **The burning gift at Noota Nara's Hist** is a row of the province's magic table (`magic.json`, communion), so the give stays. The smithy's fire has no power.
 
+
+## After the records
+
+**The form.** `docs/design/place-record.md` was not on `main` when the ideas passed. A first draft was written by FORMAT.md as it then stood; when the
+form arrived all sixteen were written again in it. Belief and custom are in `people`, and what a player can walk into is in `present`.
+
+**What the readers of the records changed** (two readers, neither shown these reasons):
+
+- Hirecan's eggs go to the Agaceph's own Hist, since Alten Corimont has none.
+- Myroleon has no cairn with beads (Aunike Crown's) and no rule about a covered head (no block).
+- Three Caps and Fly Racks no longer sell dragon's-tongue, which is Myroleon's. The herb that goes from Three Caps to Korydon is glowing caps.
+- Undercut Hill's old hall has plain pillars. Carved ones were a second change.
+- Oxayo's hurt child has been sent to kin at Tsonac, so no child is met.
+- Winged Rock says that a few Sarpa who were away still roam the west edge: Fort Chalkmoth, MN12 and MN16 need them.
+- Balormaak's street is silted, not flooded. The mesa is dry.
+- A smashed cart stays at Daystone Cut's track: Jeer-Moza of Thorn, a signed-off person, asks after it.
+
+One finding was not taken: the first reader said that no lore gives a leviathan a pearl. UESP's page Lore:Swamp Leviathan does, "about the size of a
+Saxhleel's head".
+
+**What the lane of the minor places has to do**, since these files are not this session's:
+
+1. Four places need a ground patch, and there is no kind of terrain need for a pit: `hirecan`, `outpost-7-m69` and `mine-25-m68` (a bowl each;
+   the depth is in `made.source_note`), and `outpost-25-m71` (the root floor hangs below a lip that must be real).
+2. `region_rewrite apply` does not carry `made` into `place_designs.jsonl` or `place_checks.jsonl`. With the new outlines put over the old in a scratch copy,
+   `place_designs check` finds every outline of the 259 its own.
+3. `place_record check --base` does not hold a record to its word limits the first time that it is written in the new form (it looks for `lore` in
+   the old record). They were tested here with `place_record.written` on each record.
+4. The brief's `git restore` is refused by this repository's shell guard. The checks were run in a throwaway worktree instead.
+5. `words.json` changes four rows of `promises.jsonl` (Tsonac, Helstrom) that quote ties. Their `key` is a hash of the words and has to be made again.
+6. `culture_id` is left out of `cave-11-m71` and `tribal-camp-12-m71`. It said the Stone-Sleepers, and birds and Naga robbers live there.
+7. `docs/design/landmark-rewards.md`, `newworld/sources/travel/menu.json` and the cells' editor ids still have the old names and are written by tools.
+8. Signed talk in Tsonac still says that Sarpa camp at Winged Rock. That is what Tsonac believes, and it is wrong in the game on purpose.
+9. The held Hist model needs a charred side for Noota Nara; whether it may be retextured is the kit builder's to settle.
+
+**The rules checked again.** 1 to 4 by the readers' eleven questions; 5 by the table of hard facts (no Argonian sickens, no child is met, the
+stone-cutters have their reason in `lore`); 6 and 7: no Sarpa, companion or marvel; 8 and 9: the shared lines and the forms are as the page gives them;
+10: each promise has a piece, a held thing or a block in `made`; 11: `quest_needs` of Noota Nara; 12 by `place_names check`; 13 by comparing each
+record with the old one; 14 by `prose_lint` and the readers; 15: nothing outside this folder is committed.
+
 ## The ideas
+
+As the first reader passed them, with what the records changed put in.
 
 Each place: **form and how it is met** · **sentence** (rule 2) with its citation · **made by, why here, where a player finds that out** · **act** · **prize** (marked give) · **under** · **outline** · **now** · **delivered by** · **name**.
 
@@ -109,7 +151,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Prize**: the Sawbeak, a greatsword that a dead hunter made from a hackwing's beak; its cuts give its owner health.
 - **Under**: behind the pool at the shaft's foot the dry river bed goes on, and joins the caves under the mesa (sprawling).
 - **Outline**: a square white cliff head pierced like a flute, ragged with stick nests, bone and stolen cloth hanging from the lowest holes.
-- **Now**: a feathered serpent has come up the shaft after the eggs and lies on the top ledge, so the flock is out on the sills and swarms at whatever comes near. On the second ledge is the body of a man of Sunken Grove, who climbed up for feathers. In a nest on the third turn is a basket with a clutch of eggs in it, snatched from an egg-carrier of Oxayo.
+- **Now**: a feathered serpent has come up the shaft after the eggs and lies on the top ledge, so the flock is out on the sills and swarms at whatever comes near. On the second ledge is the body of a man of Sunken Grove, who climbed up for feathers. In a high nest is a basket with a clutch of eggs in it, snatched from an egg-carrier of Oxayo.
 - **Delivered by**: Wild Deep kit (rock face, shaft, ledges); held hackwings (`ecology/bindings.json`) and the held feathered serpent; a basket that is picked up; a still body. New pieces: the holed cliff front, stick nests in two sizes, the beak sword (a toothed blade on a held greatsword's record).
 - **Name**: English, given by the quarrymen of the mesa for the birds' beaks: saw, beak, cliff.
 
@@ -192,10 +234,10 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Made by**: the quarrymen of Oxayo, a people that never stopped building in stone (Stone, reason 1), over three hundred years. Wedge marks, ox track and waiting blocks show it. The best stone left in the hill is in the legs.
 - **Act**: walks in under a hill, between its legs, and down into a dark hall of pillars to fight what has webbed it.
 - **Prize**: the crew's own maul, whose blows take an enemy's stamina.
-- **Under**: the first quarry, which the same people cut before they opened the hill to the air: a hall as wide as the hill, its pillars dressed as tree trunks, where they still store their timber. Its back gallery runs into the caves under the mesa (sprawling).
+- **Under**: the first quarry, which the same people cut before they opened the hill to the air: a hall as wide as the hill, its thick round pillars left to bear the roof, where they still store their timber. Its back gallery runs into the caves under the mesa (sprawling).
 - **Outline**: a flat slab of forest on rough stone legs, with daylight between them.
 - **Now**: giant spiders have come up the back gallery and webbed the old hall. The youngest hand went down for props and hangs in the web, alive. The others will not work with the floor under them full of spiders.
-- **Delivered by**: Imperial workings kit and the xanmeer-stone quarry set; held giant spiders; a man in a web, freed by an activator. New pieces: the hill's lid with its underside, the uncut leg in four thicknesses, the pillar dressed as a trunk.
+- **Delivered by**: Imperial workings kit and the xanmeer-stone quarry set; held giant spiders; a man in a web, freed by an activator. New pieces: the hill's lid with its underside, the uncut leg in four thicknesses, the thick round pillar.
 - **Name**: English, the crew's own word for what they did to it: undercut, hill.
 
 ### 9. Jawbone Kiln (`mine-20-m70`, was Skull Kiln), D4
@@ -265,7 +307,7 @@ Each place: **form and how it is met** · **sentence** (rule 2) with its citatio
 - **Made by**: the Chime-Keeper healers, who took over a dead Kothringi village and beat its old copper into gutters from roof to roof. The flood line on the house walls is as high as a man's chest, and the lowest gutter is above it.
 - **Act**: walks in under the dripping plants by the one covered way, to the table where every gutter ends.
 - **Prize**: gatherer's gloves that strengthen alchemy, from the healers.
-- **Under**: a round fieldstone cellar with the sap jars, the Kothringi healers' own cairn-shelves along one wall (small).
+- **Under**: a round fieldstone cellar with the sap jars, the first healers' copper stills on shelves along one wall (small).
 - **Outline**: a wide shallow funnel of red and gold on thin poles over five little domed roofs, its point hanging down in the middle.
 - **Now**: a Dunmer of Blackrose asked to buy the sap for a killing and was refused. He cut his own by night with bare hands and got as far as his boat. The healers do not know who sent him.
 - **Delivered by**: Kothringi stone and the Chime-Keepers' set; many plants of the held kind at their real size; a still body in a moored boat; held crocodiles in the channels. New pieces: the planted gutter in straight and curved lengths, the spout and table at the middle.
