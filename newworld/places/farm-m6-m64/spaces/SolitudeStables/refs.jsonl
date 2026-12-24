@@ -87,9 +87,9 @@
 {"id":"Skyrim.esm:0DD70D","src":"Skyrim.esm:0DD70D","removed":true}
 {"id":"Skyrim.esm:0DD715","src":"Skyrim.esm:0DD715","removed":true}
 {"id":"Skyrim.esm:0DD716","src":"Skyrim.esm:0DD716","removed":true}
-{"id":"Skyrim.esm:0DD71E","edid":null,"base":"ccBGSSSE037-Curios.esl:000806","kind":"clutter","pos":[301.79474,-1652.0753,22.256319],"rot":[2.660903,-0.9632093,3.717804],"scale":1.36,"layer":"place","flags":[],"src":"Skyrim.esm:0DD71E","seat":{"mode":"free"},"why":"apples become comberries","swapped_from":"Skyrim.esm:064B2E"}
+{"id":"Skyrim.esm:0DD71E","src":"Skyrim.esm:0DD71E","removed":true}
 {"id":"Skyrim.esm:0DD71F","edid":null,"base":"ccBGSSSE037-Curios.esl:000806","kind":"clutter","pos":[327.55554,-1655.842,21.720387],"rot":[-1.9634066,-0.0014579599,4.5471725],"scale":1.36,"layer":"place","flags":[],"src":"Skyrim.esm:0DD71F","seat":{"mode":"free"},"why":"apples become comberries","swapped_from":"Skyrim.esm:064B2E"}
-{"id":"Skyrim.esm:0DD720","edid":null,"base":"ccBGSSSE037-Curios.esl:000806","kind":"clutter","pos":[303.4262,-1661.7098,24.896],"rot":[-3.1066506,0.087423205,5.3855042],"scale":1.36,"layer":"place","flags":[],"src":"Skyrim.esm:0DD720","seat":{"mode":"free"},"why":"apples become comberries","swapped_from":"Skyrim.esm:064B2E"}
+{"id":"Skyrim.esm:0DD720","src":"Skyrim.esm:0DD720","removed":true}
 {"id":"Skyrim.esm:0DD721","edid":null,"base":"ccBGSSSE037-Curios.esl:000806","kind":"clutter","pos":[313.62503,-1652.2242,18.374193],"rot":[1.6103194,-1.4055252,3.1990755],"scale":1.36,"layer":"place","flags":[],"src":"Skyrim.esm:0DD721","seat":{"mode":"free"},"why":"apples become comberries","swapped_from":"Skyrim.esm:064B2E"}
 {"id":"Skyrim.esm:0DD722","edid":null,"base":"ccBGSSSE037-Curios.esl:000806","kind":"clutter","pos":[303.57727,-1644.2201,15.123253],"rot":[0.22120582,1.0717379,3.1735063],"scale":1.36,"layer":"place","flags":[],"src":"Skyrim.esm:0DD722","seat":{"mode":"free"},"why":"apples become comberries","swapped_from":"Skyrim.esm:064B2E"}
 {"id":"Skyrim.esm:0DD723","edid":null,"base":"Dragonborn.esm:0206E7","kind":"clutter","pos":[332.18906,-1649.7153,17.422026],"rot":[-1.5748984,0.5726022,0.24143924],"scale":0.9,"layer":"place","flags":[],"src":"Skyrim.esm:0DD723","seat":{"mode":"free"},"why":"potatoes become ash yams","swapped_from":"Skyrim.esm:064B41"}
