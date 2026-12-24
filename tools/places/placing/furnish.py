@@ -27,7 +27,7 @@ SOLD = 7             # kinds on a selling top: the middle of Skyrim's own shop c
 OWN = 3              # a trade with this many kinds of its own sells those and nothing of the household's
 VARIED = 5           # fewer shapes than this on one top read as one thing copied
 OPEN = ("King of the Murkmire.esp:08EADD", "ware:DeepBasket", "ware:OpenCrate")      # what is seen into from above
-MUST = ("bed",)      # what a room is never without, said `must` or not
+MUST = ("bed", "station")      # what a room is not written without; another thing its builder said `must` of is owed, and the rest stands
 
 
 def kit_put(folder: Path):
@@ -204,7 +204,7 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
                 fx, fy = fire["at"][:2]
                 row["put_at"]["or"] = [*row["put_at"].get("or", []), *([fx + (x - fx) * c - (y - fy) * s, fy + (x - fx) * s + (y - fy) * c, z, float(np.degrees(a)) + n]
                                        for n, c, s in ((180.0, -1, 0), (90.0, 0, 1), (270.0, 0, -1)))]
-        if not (r.get("must") or r.get("role") in MUST):
+        if r.get("role") not in MUST:
             row["optional"] = True
         if "use" in t.piece and r["id"] not in sat_at and t.on is None:
             row["users"] = ["reach" if t.piece["kind"] in ("container", "shelf") else "front"]
@@ -653,10 +653,11 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
             d = float(np.linalg.norm(np.array(r["position"][:2]) - was[i]["pose"][:2]))
             if d > MOVED:
                 moved[i] = round(d, 3)
-    need = {r["id"] for r in furnish["things"] if r.get("must") or r.get("role") in MUST}
+    need = {r["id"] for r in furnish["things"] if r.get("role") in MUST}
+    owed = [r["id"] for r in furnish["things"] if r.get("must") and r["id"] in back and r["id"] not in need]
     must = [i for i in back if (by[i]["result"] != "OPTIONAL_OMITTED" if i in by else i in need) and (i in need or not back[i].startswith("nobody "))]
     holds = {r["id"]: {k: r.get(k) for k in ("owner", "contents", "lock")} for r in rows if r.get("role") == "container"}
-    got = dict(place=place, room=room, verdict=full["verdict"] if not must else "to mend", back=back, moved=moved, stale=stale, goods_said=odd + full["stood_up"],
+    got = dict(place=place, room=room, verdict=full["verdict"] if not must else "to mend", back=back, owed=owed, moved=moved, stale=stale, goods_said=odd + full["stood_up"],
                counts=full["counts"], walking=full["walking"].get("own") or [], containers=holds, fullness=full["fullness"]["floors"],
                seconds=round(time.time() - t0, 1), solve=full["seconds"], proof_rounds=full["proof_rounds"], peak_gb=full["peak_gb"], seen=drawn.get("seen"),
                shots=drawn.get("shots") or [], loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith(".cord")))

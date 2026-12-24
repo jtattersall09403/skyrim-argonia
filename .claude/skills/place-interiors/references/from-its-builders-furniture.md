@@ -13,14 +13,18 @@ front, tops, seats and beds). A piece the table lacks is measured and added by u
 
 **The run.**
 
-    python -m tools.places.placing rooms <place> --from <folder of room folders> [--rooms A,B] [--write "<why>"]
-    python -m tools.places.placing rooms <place> --from <outdoors folder> --draft <ProjectDraft> [--rooms A,B]
+    python -m tools.places.placing rooms <place> --from <folder of room folders> --write "<why>"
+    python -m tools.places.placing rooms <place> --from <folder of room folders> --draw A,B
+    python -m tools.places.placing rooms <place> --from <outdoors folder> --draft <ProjectDraft> [the same words]
 
-The rooms' shells are taken in first (`place-kit-intake` section 4). Each room or space is placed, proved, applied to the
-look session, drawn with its real pieces from its best eyes, and hung in the gallery with a caption that counts what the
-picture shows; `--write` then puts the whole run into the place files as one save. Only what changed since the last run is done again. Run one city at a time: the renderer takes a core and more while
-it draws, and the run closes the look it opened when it ends. One room alone is `placing furnish <place> <room>
---from <its folder>`; one space is `placing space <place> <space> --from <its folder> --draft <ProjectDraft>`.
+The rooms' shells are taken in first (`place-kit-intake` section 4). **Place first, then draw.** The first line places and
+proves every room of the city in one process and puts the clear ones into the place files as one save, about half a
+minute a room, so the beds and work spots its people wait on are there at once; a model used in forty rooms is read once.
+The second draws the rooms a reader will look at (`all`, or the ones listed) with their real pieces from their best eyes,
+and hangs them in the gallery with a caption that counts what the picture shows. A room whose files and code are as they
+were is passed over; `--rooms A,B` takes some of them, `--again` takes them whatever has changed. One city at a time.
+One room alone is `placing furnish <place> <room> --from <its folder>`; one space is `placing space <place> <space>
+--from <its folder> --draft <ProjectDraft>`. After a run the people's beds are given again (`place-npcs`).
 
 **What the run settles, so nobody writes it:**
 
@@ -35,7 +39,11 @@ it draws, and the run closes the look it opened when it ends. One room alone is 
   its builder's own views; never with one piece over a third of the picture or a surface nearer than a metre;
 - how a selling top is set out (`goods: for sale` on a counter, a stall or a table): some of every kind all along it, small
   things in a bowl or a heap, jars two or three together, as many to a metre as Skyrim's shop counters and stalls hold
-  (`goods.json`, `amounts`, `metre`; measured by `placing.markets --counters`). A counter with no goods row stays bare;
+  (`goods.json`, `amounts`, `metre`; measured by `placing.markets --counters`). A trade with three kinds of its own or more
+  sells those alone; one with fewer has the household's beside them, so give a trade its kinds in `trades.json`. A counter
+  with no goods row stays bare;
+- where a thing stands when its real shape does not quite fit its place: a bed at the nearest clear spot round its berth,
+  a thing against a wall at the nearest clear spot along that same wall, a pot with its cook on the side clear of the flame;
 - what gives way: a bed or a layout a hand of ours stood there before, and the spots and ways the bare shell was first
   drawn with. The room's reserves, stairs and doors stand;
 - how each thing lies: as Skyrim's own cells lay it (`resting.json`, measured from every placement we hold; `python -m
@@ -45,7 +53,9 @@ it draws, and the run closes the look it opened when it ends. One room alone is 
 - which rows leave out, and why: a bed or a seat nobody could reach, a thing in a doorway or on a street's walk, a
   hanging with no wall behind part of it.
 
-**Reading it.** `clear` is done. `to mend` lists rows by id with the reason. `not drawn` means a still showed a stand-in
+**Reading it.** `clear` is done; `clear, owed <ids>` stands in the place files without those, which its builder said a room
+must have and which found no place: they go back to him like any fault. `to mend` wants a bed or a work place,
+and nothing of that room is written: its rows are listed by id with the reason. `not drawn` means a still showed a stand-in
 or none was made: run it again. Look at each still cold, then give an `inspector` a sample (step 7).
 
 **A fault goes to whoever made it.** A row in the wrong place or missing, a thin room, a made piece that looks plain: to

@@ -197,9 +197,9 @@ def main(argv: list) -> int:
         if got is None:
             row["said"] = said or ((out / "broke.txt").read_text()[-600:] if (out / "broke.txt").exists() else "")
         else:
-            row.update(back=got["back"], walking=got["walking"], goods=got["goods_said"], counts=got["counts"], fullness=got.get("fullness"), loose=len(got["loose"]))
+            row.update(back=got["back"], owed=got["owed"], walking=got["walking"], goods=got["goods_said"], counts=got["counts"], fullness=got.get("fullness"), loose=len(got["loose"]))
         keep(row)
-        print(f"{room}: {row['verdict']}, {row['seconds']} s" + "".join(f"\n  {i}: {w}" for i, w in (row.get("back") or {}).items())
+        print(f"{room}: {row['verdict']}, {row['seconds']} s{', owed ' + ', '.join(row['owed']) if row.get('owed') else ''}" + "".join(f"\n  {i}: {w}" for i, w in (row.get("back") or {}).items())
               + "".join(f"\n  {w}" for w in [*(row.get("walking") or []), *(row.get("goods") or [])]) + (f"\n  {row['said']}" if "said" in row else ""), flush=True)
     clear = [n for n in names if last.get(n, {}).get("verdict") == "clear"]
     owed = [n for n in clear if not last[n].get("written", True) and (base / n / "ops.json").exists()]
