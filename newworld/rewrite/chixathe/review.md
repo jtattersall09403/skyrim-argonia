@@ -7,6 +7,9 @@ This is the end of several rounds. An earlier reader failed all sixteen records,
 length among other faults. After the cures fifteen passed. Fly Racks failed on two pronouns that did not say who was meant. Both were cured with the reader's own
 rewrites, and the reader read the place whole again and passed it.
 
+A second session then audited the knock-ons and had two more fresh readers read all sixteen records, each judging eight. What they changed is in
+`decisions.md`, "What two fresh readers changed after that audit". The table below was made before those changes. The checks were run again after them.
+
 The columns are the eleven questions of `docs/research/places-of-wonder.md` in order, with the reader's own short answers.
 
 | Place | Verdict | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
