@@ -31,7 +31,7 @@ def test_the_generic_list_is_guards_alone():
 def test_a_towns_guard_is_its_places_guard_and_a_camps_is_who_they_are():
     """As Skyrim: "Whiterun Guard" in a hold's town, "Bandit" or "Forsworn" at a camp (owner, 2026-12-07)."""
     assert I.guard_name("helstrom") == "Helstrom Guard" and I.guard_name("jal-veesa") == "Jal-Veesa Guard"
-    assert I.guard_name("tribal-camp-m2-m68") == "Unbound Guard" and I.guard_name("outpost-m6-m66") == "Weir-Watcher"
+    assert I.guard_name("tribal-camp-m2-m68") == "Unbound Guard" and I.guard_name("outpost-m6-m66") == "Warden"
 
 
 def test_every_small_place_with_guards_names_who_they_are():

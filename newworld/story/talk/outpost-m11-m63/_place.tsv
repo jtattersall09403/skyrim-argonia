@@ -1,10 +1,11 @@
-talk.place	This is Highwater, a weir of the Veesa-Teeleel of Jal-Veesa, on the creek north-east of Gandranen. The tents stand on cypress platforms over the mud bank.
-talk.place	Young crocodiles lie in the water below the weir. Mudcrabs crawl about on the bank. The log walk is wet and slippery underfoot.
-talk.directions	The lane from the north road leads to the cooking fire, where Zee-nassa stands watch through the day.
-talk.directions	The landing and the weir lie beyond the fire, down at the creek. The traps hang from the weir.
-talk.name:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T	Dee-kai is one of the wardens on this turn at the weir. He guts the catch.
-talk.name:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T	By day look for him at the gutting table at the landing, down by the creek. After midnight he beds down up in the camp with the others.
-talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	Zee-nassa leads the wardens while her family has its turn at the weir.
-talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	From nine in the morning until nine at night she stands watch by the cooking fire. After that she eats and lies down in the camp until her watch at nine.
-talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	Nur-daro is a warden. At dusk he counts the traps from the landing, so that is the surest time to find him.
-talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	At other hours he moves between the landing and the fire, with no fixed post.
+talk.place	This is Highwater. There was a lake here until twenty years ago. One night it went down a hole. The lilies had grown as tall as the lake was deep, and they are still standing.
+talk.place	Three wardens live up on the leaves. They hold their breath when they climb down, because the ground is the bottom of the lake.
+talk.place	Two young crocodiles lie in the end of the pool, under the last leaf. The mudcrabs are along the bank there.
+talk.directions	The second leaf leans with its rim on the ground, and you can walk up it. You can also climb the north bank and step across to the fourth leaf. Planks go on from there to the eighth.
+talk.directions	The wardens live in the dried flower, on the first leaf. Their smoke rack and their pot are beside it. The boat is on the third.
+talk.name:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T	Dee-kai is the youngest of the wardens. He guts the catch, and he goes down to the ground for the others.
+talk.name:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T	He talks while he is down there. The other two cannot bear to watch.
+talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	Zee-nassa leads the wardens of the lake. Her mother led them before her.
+talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	By day she is on the first leaf, near the cooking pot. In the evening she lets a basket of eel down the hole on a line. She says that it is for the frogs.
+talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	Nur-daro fishes with a long line from the edge of the first leaf. At dusk he is sure to be there.
+talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	He has fallen off twice. He says that he was diving.

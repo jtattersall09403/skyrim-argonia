@@ -1,18 +1,18 @@
-talk.greet-stranger	Another stranger at our weir. Leave the traps alone.
+talk.greet-stranger	You walk about down there and breathe. Good. So do I.
 talk.greet-stranger	I have eels to gut. Say what you want, and quickly.
-talk.greet-stranger	You do not come from downstream, I hope.
+talk.greet-stranger	Did you come up the ramp? Most people stand under us and shout.
 talk.greet-friend	Good. You are back.
-talk.greet-friend	Sit by the fire, if you like. I will finish this eel first.
+talk.greet-friend	Sit down, if you like. I will finish this eel first.
 talk.greet-friend	Zee-nassa will be glad you came. So am I.
-talk.self	My name is Dee-kai. I am one of the wardens of this weir. My share of the work on our turn is to gut the catch at the landing.
-talk.place	The post at the landing is a shoot of the Hist. We wardens give it the first catch, as any of our people would give their first food to the trees to which they pray.
-talk.place	We call the grey moss on the weir fences Sithis' beard. The tree-minders come out to us to gather it. They are the ones who care for the Hist, a town's sacred tree.
-talk.work	The eels and gar come off the traps to the landing. I open and clean every one of them before it can spoil.
-talk.work	The offal goes into the water below the weir. Two young crocodiles wait under the log walk for it.
-talk.news	The thief is a stranger from downstream. No warden would rob the traps on his own weir.
-talk.news	Nur-daro counts the traps from the landing at dusk. He has never seen the thief from there. If I wanted to catch the thief, I would watch the bank downstream at night.
-talk.directions	The weir is right here at the creek, with the traps hanging from it. Walk up the lane to reach the cooking fire. Zee-nassa is on watch beside it all day.
-talk.name:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T	That is me. The catch comes to me for gutting, so most of the day I am at the gutting table by the creek.
-talk.name:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T	From midnight until dawn I lie up in the camp, with the rest of the wardens.
-talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	Nur-daro counts the traps at dusk, from the landing. When his count comes up short, he blames me. He never thinks that he might have counted wrong.
-talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	The rest of the time he wanders round the camp.
+talk.self	My name is Dee-kai. I am a warden of the lake. I hatched the spring after it went, so I have only ever seen the hole.
+talk.place	The others say that the ground is the bottom of the lake. They take a breath before they climb down. They don't speak until they are up again. I talk the whole time. I think it is grass.
+talk.place	The grey moss on the last leaf is Sithis' beard. It has been warm since the night that the lake went. The tree-minders come here for it. They are the ones who care for the Hist, a town's sacred tree.
+talk.work	I gut the eels. Then I take the guts along to the far end of the pool and throw them in, well away from where we sleep.
+talk.work	Two young crocodiles wait for them there, under the last leaf. Zee-nassa could drive them off, but she would have to do it on one breath.
+talk.news	I asked Zee-nassa what is down the hole. She said that it is wet. Nur-daro said the same thing in the same words.
+talk.news	A basket of smoked eel goes down that hole every evening. In the morning it comes up empty. I have seen what our frogs eat. It isn't eel.
+talk.directions	For the moss, go east along the leaves until you come to the last one, which droops. To go down to the ground, take the second leaf. It leans.
+talk.name:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T	That is me. I am down on the grass for most of the day, gutting the catch.
+talk.name:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T	From midnight until dawn I sleep in the flower with the others.
+talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	Nur-daro fishes from the edge of the first leaf. He leans out too far.
+talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	When he falls in, it is I who go down for him. He will not even shout.

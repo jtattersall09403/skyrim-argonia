@@ -153,17 +153,19 @@ def name_rules(place_id: str, places: Path = PLACES) -> tuple[set[str], dict[str
 
 
 def story_people(quests: Path = QUESTS) -> dict[str, dict]:
-    """Every person the quest records place: {ref: {name, places, quest}} (`places` the place ids its rows anchor
-    it at; `quest` the first record naming it)."""
+    """Every person the quest records place: {ref: {name, places, quest, rows}} (`places` the place ids its rows
+    anchor it at; `quest` the first record naming it; `rows` the place people it is bound to by form key)."""
     import yaml
     out: dict[str, dict] = {}
     for p in sorted(quests.rglob("*.yaml")):
         q = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
         for r in q.get("placements") or []:
             if r.get("kind") == "person" and r.get("ref") and r.get("name"):
-                o = out.setdefault(r["ref"], {"name": r["name"], "places": set(), "quest": p.stem})
+                o = out.setdefault(r["ref"], {"name": r["name"], "places": set(), "quest": p.stem, "rows": set()})
                 if (r.get("anchor") or {}).get("place"):
                     o["places"].add(r["anchor"]["place"])
+                if ":actor:" in str(r.get("formKey") or ""):
+                    o["rows"].add(r["formKey"].split(":actor:", 1)[1])
     return out
 
 
@@ -239,7 +241,8 @@ def check(place_id: str, places: Path = PLACES, resolve: Callable[[str], bool] |
         else:
             by_name[name.lower()] = pid
             ref = story_name.get(name.lower())
-            cast_ok = bool(ref) and r.get("cast") == ref
+            cast_ok = bool(ref) and (r.get("cast") == ref or any(
+                pid in v.get("rows", ()) and v["name"].lower() == name.lower() for v in story.values()))
             if ref and not cast_ok:
                 bad.append(f"{pid}: {name!r} is the story's {ref} ({story[ref]['quest']}, placed at "
                            f"{sorted(story[ref]['places'])}): one person, so only the row that names it as its cast "

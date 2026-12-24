@@ -1,14 +1,13 @@
-talk.greet-stranger	Traveller. This weir belongs to the Veesa-Teeleel of Jal-Veesa.
-talk.greet-stranger	Mind your feet, and stay clear of the traps, please.
-talk.greet-stranger	Walk carefully on the bank, traveller. The log walk is slick.
-talk.greet-friend	Welcome back. Sit by the fire.
-talk.greet-friend	Sun on you. I am glad you have come back to the weir.
-talk.self	I am Zee-nassa of the Veesa-Teeleel, the Sedge-Wardens of Jal-Veesa. Our people cut reeds and build the weirs in these valleys.
-talk.self	This is my family's turn at the weir. I lead the wardens until it ends. Dee-kai and Nur-daro work under me.
-talk.place	The weirs were here before the Dunmer came. Families from Jal-Veesa take their turns at this one. We send the catch to the market there.
-talk.place	The camp itself is safe. The creek downstream toward Mirasel is not safe, so do not follow it.
-talk.work	Someone robs the traps at night. Nur-daro hints that fish go missing at Dee-kai's gutting table. Dee-kai says that Nur-daro counts badly from the landing. I see to it that both of them still do their share of the work.
-talk.work	I do not much care which of them is right. I care that the whole catch is brought in before my family's turn at the weir ends.
-talk.directions	Through the day I am at the cooking fire, on watch. If you come in from the north road by the lane, you reach my fire before anything else. Past the fire you go down to the creek. The landing and the weir are there.
-talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	You have found me. I stand watch at the cooking fire from mid-morning until nine at night.
-talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	After that I eat a late meal and rest until my watch begins again.
+talk.greet-stranger	Come up out of the water, traveller. You can breathe here.
+talk.greet-stranger	You are standing on a leaf. It has carried us for twenty years, so it will carry you.
+talk.greet-stranger	Welcome to the lake, traveller. Mind the edge.
+talk.greet-friend	Welcome back. Sit by the pot.
+talk.greet-friend	Sun on you. I am glad that you have come up to us again.
+talk.self	I am Zee-nassa of the Veesa-Teeleel, the Sedge-Wardens. My mother was warden of this lake, and now I am. Dee-kai and Nur-daro are wardens under me.
+talk.self	You are looking for the water. It went down a hole in the north bank one night while we slept. A lake may go where it likes. We are still its wardens.
+talk.place	The boat on the third leaf belonged to somebody who has no use for it now. It has a dry bunk and a chest. If you have nowhere to sleep, you may have it.
+talk.place	Once the lilies were level with the water. The water has gone, but we still walk where we always walked.
+talk.work	I smoke the eels. Dee-kai takes them up the road to Jal-Veesa. In the evening I let a basket of them down the hole on a line. The frogs down there are fond of eel.
+talk.directions	The low place at the second leaf is the way down to the lake bed. Take a breath first. For the moss, go east as far as the last leaf. Walk softly on it.
+talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	You have found me. By day I am here at the pot, on the first leaf.
+talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	After nine I eat, and then I sleep in the flower. Before that I have the basket to see to.

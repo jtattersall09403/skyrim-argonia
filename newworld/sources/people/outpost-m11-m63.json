@@ -2,7 +2,7 @@
  "place_id": "outpost-m11-m63",
  "about": "Highwater's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m11-m63/people.jsonl under the same ids. The three wardens sleep in the dried flower on the first leaf, one household. Sinks-Slowly, Zee-nassa's mother, lives in the floating house in the cavern below and is cast when that house stands. The two young crocodiles of the main quest's second quest are the quest's to place.",
  "guard_body": "levy",
- "guard_name": "Weir-Watcher",
+ "guard_name": "Warden",
  "cast_from": "bfa3f3f987ed",
  "households": [
   {
@@ -23,7 +23,7 @@
     "role": "head"
    },
    "role": "guard",
-   "trade": "lake-warden, who leads the three and stands the day watch from the first leaf",
+   "trade": "lake-warden of the levy, who leads the three and stands the day watch from the first leaf",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -31,7 +31,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She was out on the leaves on the night the lake drained away, and her mother was in the house that went down with it. She has led the wardens since. Every evening she lets a basket of smoked eel down into the hole on a line and draws it up empty.",
+     "text": "She was out on the leaves on the night the lake drained away, and her mother was in the house that went down with it. She has led the wardens since, and every evening she lets a basket of smoked eel down into the hole on a line and draws it up empty.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/people"
@@ -78,7 +78,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He was hatched the spring after the lake went. The ground under the leaves has never been water to him, and he walks about on it talking. He guts the eels there and throws the leavings in at the far end of the pool, where the young crocodiles wait.",
+     "text": "He was hatched the spring after the lake went, so the ground under the leaves has never been water to him and he walks about on it talking. He guts the eels there and throws the leavings in at the far end of the pool, where the young crocodiles wait.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/people"
@@ -142,7 +142,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He fishes as he did when there was a lake, sitting on the rim with his feet over. The line is longer. He has fallen off twice and says both times that he was diving.",
+     "text": "He fishes as he did when there was a lake, sitting on the rim with his feet over, but the line is longer. He has fallen off twice and says both times that he was diving.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/people"

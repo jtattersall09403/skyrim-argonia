@@ -6,7 +6,7 @@
    "from": [
     "d3bc404121"
    ],
-   "thing": "the young Hist on the platform with a grey paste in its closed scar",
+   "thing": "the young Hist with a grey paste in its closed scar",
    "line": "main",
    "rests": {
     "space": "exterior",
@@ -15,27 +15,23 @@
    "signs": [
     {
      "sign": "look",
-     "detail": "a young Hist some 6 m tall on the camp's west side, plank walkways round its foot, its amber sap pool round its roots"
+     "detail": "a young Hist beside an egg-shaped house of root, its sap pool on the east side, and a straggling crowd of wooden figures going away to the west"
     },
     {
      "sign": "person",
-     "detail": "Heem-Jasa, the tree's minder, works at her kneel on the young Hist's west side by day"
+     "detail": "Heem-Jasa, the tree's minder, kneels on the young Hist's west side by day and shows the player the scar"
     }
    ],
-   "met": true,
-   "why": "Met. King of the Murkmire's young Hist stands on the camp's west side in its sap pool; the source's plank walkways run from the north tent platform to its foot; Heem-Jasa works on the walkway beside it; the sealed scar is the quest's own thing low on the trunk's east side, facing her.",
-   "tier": "AGENT_INVENTED",
-   "sight": {
-    "result": "not recognised",
-    "said": "the Hist trees are the only candidate, and the scar and paste are not visible"
-   }
+   "met": false,
+   "why": "Not met until the place is built again to its new record of 24 December 2026: the draft that stands is the old weir. The scar is the quest's own thing, low on the trunk's east side over the sap pool, with room to stand and look at it.",
+   "tier": "AGENT_INVENTED"
   },
   {
    "seq": 1,
    "from": [
     "96e7839e61"
    ],
-   "thing": "a reed hide beside a lone dead tree west of the weir, with three Unbound, jars of sap and a note",
+   "thing": "a great hollow wooden beast with five legs and no head, west of the tree, with three Unbound, jars of sap and a note inside it",
    "line": "main",
    "rests": {
     "space": "exterior",
@@ -44,27 +40,23 @@
    "signs": [
     {
      "sign": "look",
-     "detail": "a scale-hide lean-to at the edge of a pool over the rise west of the weir, beside a tall lone dead swamp tree, with a crate, two clay jars and a knapsack beside it"
+     "detail": "at the end of the line of wooden figures, over the low rise, a hollow beast as big as a barn lying on its side by the water, open between its legs"
     },
     {
-     "sign": "label",
-     "detail": "the game names it a Knapsack, lying with the jars at the hide (a container of ours keeps its base's name)"
+     "sign": "person",
+     "detail": "Heem-Jasa sends the player along the line of figures to it"
     }
    ],
-   "met": true,
-   "why": "Met for the place. The hide stands at the edge of a pool some 180 m west of the camp, beside a lone dead swamp tree. From every tent and work spot of the camp the pool lies beyond the rise, out of sight (the owner, #108). It holds a crate for the note and jars. The quest's own jar of sap and the sap-takers' pack lie beside them. The three Unbound, the note and the jar are the quest's, at their spots by hand.",
-   "tier": "AGENT_INVENTED",
-   "sight": {
-    "result": "not recognised",
-    "said": "nothing I saw says hide, Unbound or note"
-   }
+   "met": false,
+   "why": "Not met until the place is built again to its new record of 24 December 2026: the draft that stands is the old weir. The beast is to lie some 180 m west of the tree with its back to it, out of the tree's sight; the crate, the note and the jars stand inside by the round hole of the neck, and the three Unbound are among the legs, facing the water and the south.",
+   "tier": "AGENT_INVENTED"
   },
   {
    "seq": 2,
    "from": [
     "1f2a9cc76a"
    ],
-   "thing": "the same Hist dead and blackened, its platform empty",
+   "thing": "the same Hist dead and blackened, its house empty and the wooden figures still standing",
    "line": "main",
    "rests": {
     "space": "exterior",
@@ -76,13 +68,9 @@
      "detail": "the same young Hist dead, grey and leafless, in the living tree's place"
     }
    ],
-   "met": true,
-   "why": "Met for the place. The young Hist's dead twin (King of the Murkmire's HistTree04Dead) stands in its place on the source's own enable parent: an ending disables the parent and the dead tree shows; the empty platform is the ending disabling the place's people, the quest's to build.",
-   "tier": "AGENT_INVENTED",
-   "sight": {
-    "result": "not recognised",
-    "said": "I'd see nothing that says dead or burnt"
-   }
+   "met": false,
+   "why": "Not met until the place is built again to its new record of 24 December 2026: the draft that stands is the old weir. The dead twin is to stand in the living tree's place, shown by an ending, which also takes away the three people.",
+   "tier": "AGENT_INVENTED"
   }
  ]
 }

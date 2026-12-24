@@ -2,7 +2,7 @@
  "place_id": "outpost-m6-m66",
  "about": "Teel-Fen's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m6-m66/people.jsonl under the same ids. All three sleep in the egg-shaped house of root. The three Unbound sap-takers of the main quest's third quest are the quest's to place.",
  "guard_body": "levy",
- "guard_name": "Weir-Watcher",
+ "guard_name": "Warden",
  "cast_from": "bfa3f3f987ed",
  "households": [
   {
@@ -37,7 +37,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She has tended the young Hist since the first wooden hand came up through the mud and opened. She praises aloud every figure that it makes, the bad ones too. She turns the eggs in its sap pool each morning and sells remedies made from the fungus on its roots, but never its sap. She has not slept well since its cut closed over the grey paste.",
+     "text": "She has tended the young Hist since the first wooden hand came up through the mud and opened, and she praises aloud every figure that it makes, the bad ones too. She sells remedies made from the fungus on its roots but never its sap, and she has not slept well since its cut closed over the grey paste.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m6-m66/people"
@@ -72,7 +72,7 @@
     "role": "head"
    },
    "role": "guard",
-   "trade": "warden, who walks the line of wooden figures all night with a lantern",
+   "trade": "warden of the levy, who walks the line of wooden figures all night with a lantern",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -80,7 +80,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He walks from the tree to the end of the line and back all night, and says good evening to every figure on the way. There are thirty-four. One night last week he came to the end of them and had said it thirty-five times.",
+     "text": "He walks from the tree to the end of the line and back all night, and says good evening to each of the thirty-four figures on the way. One night last week he came to the end of them and had said it thirty-five times.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m6-m66/people"
@@ -118,7 +118,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She cooks for the three of them and puts a bowl in front of the newest figure. She told the tree about horses in its first summer. She had never seen one herself, and she feels responsible for what came of it.",
+     "text": "She cooks for the three of them and puts a bowl in front of the newest figure. She told the tree about horses in its first summer, though she had never seen one herself, and she feels responsible for what came of it.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m6-m66/people"

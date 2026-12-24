@@ -14,10 +14,7 @@ settlement: jal-veesa
 anchorPlaces:
 - outpost-m11-m63
 - jal-veesa
-premise: On the road to Jal-Veesa the freed stranger picks Sithis' beard from under the crocodiles at Highwater and
-  brings it to Vosh-Leera, who sends them on with it to the tree-minder of the town's sick Hist; the tree-minder sends
-  them back to Vosh-Leera, who tells them whom she answers to, the Toh-Reel-Ka, and offers them work with the order,
-  which they may take now or later.
+premise: "On the road to Jal-Veesa the freed stranger picks Sithis' beard from under the crocodiles at Highwater and brings it to Vosh-Leera, who sends them on with it to the tree-minder of the town's sick Hist; the tree-minder sends them back to Vosh-Leera, who tells them whom she answers to, the Toh-Reel-Ka, and offers them work with the order, which they may take now or later."
 costTier: M
 milestone: 1
 touches:
@@ -69,17 +66,7 @@ startWhen:
   - 90
 start: 10
 recordStatus: design
-foundation: 'Built from main-plot.md §5 quest 2 and §2. Starts as MN01 ends, with the player freed and sent to Vosh-Leera.
-  The player picks Sithis'' beard at Highwater, past or through two young crocodiles (fight, shoot from the log
-  walk, or sneak), and brings it to Vosh-Leera, who greets them and sends them on with it to Weeltul, Jal-Veesa''s
-  tree-minder, at the Hist (owner, 2026-11-18: one place at a time; Vosh-Leera is the early handler). Out of
-  order: a player who meets Weeltul first is told the moss goes to Vosh-Leera first; a player who goes to Vosh-Leera
-  without the moss is greeted and sent back for it; Weeltul takes the moss once Vosh-Leera has sent the player. She shows the sick tree (dry dark
-  bark, a closed scar, a cooling egg-pool), makes a poultice that warms the pool but does not open the scar, says what the
-  town loses if the tree dies, and has the player lay a hand on the bark for the tree''s blessing (the town''s own communion of Cleanse:
-  poison and disease do no harm for a minute, and a spell cast on the player is lifted). Vosh-Leera then tells the player who they now work for, how the An-Xileel
-  used Lilmoth''s mad tree to call Umbriel down, and why a stranger with no kin was chosen; she pays 50 gold and asks the
-  player back to her house for a second task, which starts MN03. The jal-veesa-minder of the line is named Weeltul here.'
+foundation: "Built from main-plot.md §5 quest 2 and §2. Starts as MN01 ends, with the player freed and sent to Vosh-Leera. The player picks Sithis' beard at Highwater, past or through two young crocodiles (fight, shoot from the eighth lily leaf, or creep down the ninth), and brings it to Vosh-Leera, who greets them and sends them on with it to Weeltul, Jal-Veesa's tree-minder, at the Hist (owner, 2026-11-18: one place at a time; Vosh-Leera is the early handler). Out of order: a player who meets Weeltul first is told the moss goes to Vosh-Leera first; a player who goes to Vosh-Leera without the moss is greeted and sent back for it; Weeltul takes the moss once Vosh-Leera has sent the player. She shows the sick tree (dry dark bark, a closed scar, a cooling egg-pool), makes a poultice that warms the pool but does not open the scar, says what the town loses if the tree dies, and has the player lay a hand on the bark for the tree's blessing (the town's own communion of Cleanse: poison and disease do no harm for a minute, and a spell cast on the player is lifted). Vosh-Leera then tells the player who they now work for, how the An-Xileel used Lilmoth's mad tree to call Umbriel down, and why a stranger with no kin was chosen; she pays 50 gold and asks the player back to her house for a second task, which starts MN03. The jal-veesa-minder of the line is named Weeltul here."
 recordSources:
   place: outpost-m11-m63, jal-veesa (place cards --mined, 2026-11-17)
   lore:
@@ -96,16 +83,16 @@ centrepiece: COMBAT
 actionPlan:
 - skill: One-Handed
   use: fight
-  reason: two young crocodiles lie under the weir where the moss hangs
+  reason: "two young crocodiles lie in the pool under the lily leaf where the moss hangs"
 - skill: Archery
   use: snipe
-  reason: the log walk on top of the weir looks down on the crocodiles
+  reason: "the eighth lily leaf looks down on the crocodiles"
 - skill: Destruction
   use: fight
-  reason: a mage burns them from the log walk
+  reason: "a mage burns them from the eighth lily leaf"
 - skill: Sneak
   use: sneak-past
-  reason: the moss can be picked from the weir's bank end out of the crocodiles' sight
+  reason: "the moss can be picked from the sloping ninth leaf, over the crocodiles' backs"
 truth:
 - id: t1
   when: this season
@@ -234,13 +221,12 @@ things:
 - id: thing.mn02.sithis-beard
   kind: item
   name: Sithis' Beard
-  source: 'new: an ingredient of ours on Here There Be Monsters'' hanging moss (main-plot §9), picked from a hank of hanging
-    moss (Skyrim''s hanging moss plant, our copy) hung from the log walk''s edge beside the moss on the weir'
+  source: "new: an ingredient of ours on Here There Be Monsters' hanging moss (main-plot §9), picked from a hank of hanging moss (Skyrim's hanging moss plant, our copy) hung from the low rim of the ninth lily leaf in its curtain of moss"
   states:
-    before-20: hanging from the weir's log walk
+    before-20: "hanging from the ninth lily leaf"
     after-20: carried
     after-30: with Weeltul
-  where: Highwater, on the weir
+  where: "Highwater, on the low rim of the ninth lily leaf"
 - id: door.mn02.vosh-leera-house
   kind: door
   name: Vosh-Leera's House
@@ -263,9 +249,7 @@ placements:
   anchor:
     place: outpost-m11-m63
     rule: surface
-    need: a hank of grey moss hanging from the log walk's edge halfway out along the woven weir, beside the long grey
-      moss draped on the weir's fences, above the shallows where the crocodiles lie; picked by E from the log walk, reached
-      on foot from the bank
+    need: "a hank of warm grey moss on the low eastern rim of the ninth and last lily leaf, in the curtain of the same moss, over the end of the pool where the crocodiles lie; picked by E from the sloping leaf or from the pool's edge below it, open day and night; reached on foot along the leaves"
   enabled: true
 - ref: npc.mn02.crocodile-1
   kind: person
@@ -278,7 +262,7 @@ placements:
   anchor:
     place: outpost-m11-m63
     rule: navmesh
-    need: in the pool below the weir, in water deep enough to hide its body, a few strides from the moss
+    need: "in the end of the pool under the ninth leaf, in water deep enough to hide its body, a few strides from the moss"
   enabled: true
 - ref: npc.mn02.crocodile-2
   kind: person
@@ -291,7 +275,7 @@ placements:
   anchor:
     place: outpost-m11-m63
     rule: navmesh
-    need: in the pool below the weir, facing the offal stones, its back to the weir where the moss hangs
+    need: "in the end of the pool under the ninth leaf, its back to the low rim where the moss hangs"
   enabled: true
 - ref: npc.mn02.mudcrab-1
   kind: person
@@ -304,7 +288,7 @@ placements:
   anchor:
     place: outpost-m11-m63
     rule: navmesh
-    need: on the bank below the weir, at the water's edge (the place record's mudcrabs on the bank)
+    need: "on the north bank by the end of the pool, at the water's edge, 100 m or more from the flower"
   enabled: true
 - ref: npc.mn02.mudcrab-2
   kind: person
@@ -317,7 +301,7 @@ placements:
   anchor:
     place: outpost-m11-m63
     rule: navmesh
-    need: on the bank a little downstream of the first mudcrab, at the water's edge
+    need: "on the north bank a little way along from the first mudcrab, at the water's edge"
   enabled: true
 - ref: npc.mn.jal-veesa-minder
   kind: person
@@ -433,27 +417,25 @@ shapeData:
   carrier: unknown
   cure: none yet; Sithis' beard only warms the pool
   victims: Jal-Veesa's unhatched eggs
-  predator: two young crocodiles below Highwater
-  lair: the shallows under the weir where the offal goes in
-  hunt: fight them, shoot them from the log walk or keep out of sight while picking the moss
-  habit: they lie in the pool below the weir where the wardens throw the offal, and go for anyone
-    who comes down to the water in their sight
-  whyUnsolved: the wardens keep off the slick log walk since the crocodiles took the weir, and nobody has gone down
-    to kill them
-  twist: none; they are young crocodiles fed fat on the offal
-  clueChoices: the rumour and the journal say they lie below the weir and that the bank side is out of their reach
-  nonCombat: walk out along the log walk and pick the moss while they face the offal stones
+  predator: "two young crocodiles in the pool under Highwater's last lily leaf"
+  lair: "the end of the pool under the ninth leaf, where Dee-kai throws the guts"
+  hunt: "fight them on the grass, shoot them from the eighth leaf or pick the moss quietly over their backs"
+  habit: "they lie in the end of the pool where Dee-kai throws the guts, and go for anyone who comes down to the water in their sight"
+  whyUnsolved: "the ground is the bottom of the lake to the two older wardens, who hold their breath on it, and neither can do that for as long as the crocodiles would take"
+  twist: "none; they are young crocodiles fed fat on fish guts"
+  clueChoices: "the rumour and the journal say that they lie under the last leaf and that the leaf slopes down behind them"
+  nonCombat: "walk softly down the ninth leaf and pick the moss over their backs"
   weakSample: none; two young crocodiles of level 3 and two mudcrabs, beatable by a new character
 stages:
 - id: 10
   place: outpost-m11-m63
   journal: text.journal.mn02.10
   sends: {"from": "outpost-m13-m65", "to": "outpost-m11-m63", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m13-m65:road", "sign:signs0001"]}]]}
-  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard. It is a grey moss hanging on the woven weir at Highwater. I take the road north-east out of the landing and go on past the first signpost. Where the road meets the creek, there is a lane to the weir. I can see the weir's lantern posts from the road. Crocodiles lie under the weir. I should stay out of their sight, or they will come for me. First I need to pick the moss."
+  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard. It is a grey moss that grows at Highwater. I take the road north-east out of the landing and go on past the first signpost. I should look for a pink flower over the trees, and then for a row of giant lily leaves standing in the air where a lake used to be. The moss hangs from the last leaf, at the east end. Crocodiles lie in the pool under it. I should stay out of their sight, or they will come for me. First I need to pick the moss."
   objectives:
   - id: moss
     text: text.objective.mn02.moss
-    objectiveText: Pick Sithis' beard at Highwater.
+    objectiveText: "Pick Sithis' beard at Highwater."
     target: thing.mn02.sithis-beard
     completeWhen:
       questStage:
@@ -471,17 +453,16 @@ stages:
     when:
       not:
         npcAlive: npc.mn.vosh-leera
-  directions: Highwater is the first camp east of Ashgate Landing, where the road meets the creek. The moss hangs on
-    the woven weir's fences, over the water.
+  directions: "Highwater is the first place north-east of Ashgate Landing, on the road, where a pink flower shows over the trees. From the north bank, step across on to the leaves and go east to the last one. The moss hangs from its low rim, over the water."
   information:
     going: I am free; Vosh-Leera of Jal-Veesa had me freed, and she will have work for me if I bring her Sithis' beard.
-    next: Pick Sithis' beard at Highwater, then take it to Vosh-Leera in Jal-Veesa.
-    ways: Fight the crocodiles, shoot them from the log walk, or sneak to the moss behind them.
+    next: "Pick Sithis' beard at Highwater, then take it to Vosh-Leera in Jal-Veesa."
+    ways: "Fight the crocodiles, shoot them from the eighth leaf, or creep down the last leaf to the moss behind them."
     carriers:
     - know: who freed me, where she is and what she wants
       by:
       - journal
-    - know: pick the moss on the weir
+    - know: "pick the moss at Highwater"
       by:
       - journal
       - objective
@@ -504,7 +485,7 @@ stages:
     actions:
     - skill: Archery
       use: snipe
-      target: the young crocodiles from the log walk
+      target: "the young crocodiles from the eighth leaf"
   - id: sneak
     actions:
     - skill: Sneak
@@ -516,9 +497,7 @@ stages:
   place: jal-veesa
   journal: text.journal.mn02.20
   sends: {"from": "outpost-m11-m63", "to": "jal-veesa", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m11-m63:road", "sign:signs0002"]}]]}
-  journalText: I picked Sithis' beard at Highwater. I should bring it to Vosh-Leera at her house in Jal-Veesa.
-    I go back along the lane to the road and on to the signpost for Jal-Veesa; the town is a short way past it. I
-    will see the town's Hist above the walks before any house.
+  journalText: "I picked Sithis' beard at Highwater. It is warm in my hand. I should bring it to Vosh-Leera at her house in Jal-Veesa. I go back to the road and on to the signpost for Jal-Veesa; the town is a short way past it. I will see the town's Hist above the walks before any house."
   objectives:
   - id: vosh-moss
     text: text.objective.mn02.vosh-moss
@@ -548,8 +527,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.vosh-leera
-  directions: Back out by the weir's lane to the north road, then east past the signpost for Jal-Veesa; the town's Hist shows above the walks first. Vosh-Leera's House is the elders' hut,
-    a short way east of the town's Hist; its door bears her name.
+  directions: "Back from the lilies to the north road, then east past the signpost for Jal-Veesa; the town's Hist shows above the walks first. Vosh-Leera's House is the elders' hut, a short way east of the town's Hist; its door bears her name."
   information:
     going: I have the moss Vosh-Leera asked for; she will have work for me when I bring it.
     next: Bring the moss to Vosh-Leera's House in Jal-Veesa.
@@ -819,7 +797,7 @@ endings:
 terms:
 - term: Sithis' beard
   meets: 10, topic.mn01-dralin-free (MN01, before this quest starts)
-  told: 'topic.mn01-dralin-free: "a grey moss that grows on Highwater"'
+  told: "topic.mn01-dralin-free: \"a grey moss that grows at Highwater\""
 - term: Weeltul
   meets: 10, topic.mn02-vosh-early ("Weeltul, our tree-minder, who tends the Hist")
   told: 'topic.mn02-weeltul-who: Jal-Veesa''s tree-minder'
@@ -855,10 +833,7 @@ topics:
   person: npc.mn.vosh-leera
   stages: [10]
   essential: false
-  intent: "Vosh-Leera, if the player comes before they have the moss. Tells: she greets them: she is Vosh-Leera,
-    root-herald of Jal-Veesa, and she had their name struck from Dralin's roll. She will give work only to one who
-    helps the town's tree-minder first, and the tree-minder needs Sithis' beard. Go back to Highwater, west down
-    the road, pick the moss that hangs on it, and bring it here. Checks: nothing. Does: nothing."
+  intent: "Vosh-Leera, if the player comes before they have the moss. Tells: she greets them: she is Vosh-Leera, root-herald of Jal-Veesa, and she had their name struck from Dralin's roll. She will give work only to one who helps the town's tree-minder first, and the tree-minder needs Sithis' beard. Go back to Highwater, west down the road, pick the moss that hangs from the last lily leaf, and bring it here. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-vosh-opens
   label: (greeting)
@@ -926,12 +901,10 @@ topics:
   person: npc.mn.jal-veesa-minder
   stages: [10, 20]
   essential: false
-  intent: "Weeltul, before Vosh-Leera has sent the player to her with the moss. Tells: she is waiting on Sithis' beard
-    from Highwater, back west down the road past the signpost, for her cooling pool. Vosh-Leera
-    asked for the moss and will see it before Weeltul does, so a player who comes with the moss (stage 20) is sent to her first. Checks: nothing. Does: nothing."
+  intent: "Weeltul, before Vosh-Leera has sent the player to her with the moss. Tells: she is waiting on Sithis' beard from Highwater, back west down the road past the signpost, for her cooling pool. Vosh-Leera asked for the moss and will see it before Weeltul does, so a player who comes with the moss (stage 20) is sent to her first. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-give-moss
-  label: I brought Sithis' beard from the weir.
+  label: "I brought Sithis' beard from Highwater."
   person: npc.mn.jal-veesa-minder
   replies:
   - topic.mn02-moss-what
@@ -1231,10 +1204,7 @@ review:
 rumours:
 - place: outpost-m11-m63
   person: outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W
-  text: The Hist in Jal-Veesa, our sacred tree there, is sick. If you are going to the town, pick some Sithis' beard here
-    and take it to Vosh-Leera. It is the grey moss on our weir. Take care when you reach for it, because young crocodiles
-    wait below.
+  text: "The Hist in Jal-Veesa, our sacred tree there, is sick. If you are going to the town, pick some Sithis' beard here and take it to Vosh-Leera. It is the grey moss on our last leaf. Take care when you reach for it, because young crocodiles wait below."
 - place: outpost-m11-m63
   person: outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W
-  text: Vosh-Leera in Jal-Veesa wants moss for the town's sick tree. We call it Sithis' beard, and it grows on our fences.
-    Pick it from the bank side, where the crocodiles cannot reach you.
+  text: "Vosh-Leera in Jal-Veesa wants moss for the town's sick tree. We call it Sithis' beard. It hangs from our last leaf, the one that droops. Walk down it softly and the crocodiles will not look round."

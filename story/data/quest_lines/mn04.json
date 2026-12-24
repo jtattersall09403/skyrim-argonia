@@ -122,7 +122,7 @@
     "prompt": "Have you news for me?",
     "lines": [
      "I have no news to give you. According to the note, the jars go to Karsh-Naal Camp. I will say nothing to anyone until I know who takes them there.",
-     "The camp lies in the marsh east of Teel-Fen. It is about as far from the weir as Jal-Veesa is.",
+     "The camp lies in the marsh east of Teel-Fen. It is about as far from there as Jal-Veesa is.",
      "Go and see who they are, and then come back to me."
     ],
     "facts": []
@@ -275,8 +275,8 @@
     "variant": "main",
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
-     "Karsh-Naal Camp lies south-east of the weir, out over the open marsh. There is no road to it.",
-     "Step down from the platform on its south-east side and wade the stream there. From then on, you are in the marsh.",
+     "Karsh-Naal Camp lies south-east of here, out over the open marsh. There is no road to it.",
+     "Leave the tree on its south-east side and wade the creek. From then on, you are in the marsh.",
      "When you are about halfway over, look north-east for the old Ayleid ruin of Nenria. After the ruin you reach a second, wider stream. The camp's longhouse sits on a knoll beyond that stream, and a steep bank of earth rises not far off on your left.",
      "The people out there are Naga without a tribe. They rob any traveller they meet. Anyone with coin can hire them to fight. I cook for the wardens here. Eat with us before you set out."
     ],
@@ -292,9 +292,9 @@
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
      "Look for a timber longhouse up on a knoll, past a broad stream. That is Karsh-Naal Camp, out in the open marsh with no road to it.",
-     "Start at the south-east edge of the platform and wade the stream just below it. Then walk on south-east over the marsh. Once the second stream is behind you, you stand under their knoll, with a high bank off your left shoulder.",
+     "Start from the south-east side of the tree and wade the creek there. Then walk on south-east over the marsh. Once the second stream is behind you, you stand under their knoll, with a high bank off your left shoulder.",
      "The tribeless Naga there rob travellers and sell their blades to whoever has the coin.",
-     "I watch the creek by night for their kind. Nobody sensible goes near that camp."
+     "I look out for their kind when I walk our line at night. Nobody sensible goes near that camp."
     ],
     "facts": []
    }
@@ -322,8 +322,8 @@
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
      "Karsh-Naal? It is past Teel-Fen. Go down the market lane, past the smokers' racks, to the south road.",
-     "The road forks just outside the town. Take the signpost's arm for Teel-Fen, and take it again at the second signpost near the weir.",
-     "There is no road from the weir. Leave its platform on the south-east side and cross the open marsh, through one stream and then a wider one. The camp's longhouse stands on its knoll beyond, and a long bank of earth rises a little way north-east of it.",
+     "The road forks just outside the town. Take the signpost's arm for Teel-Fen, and take it again at the second signpost.",
+     "There is no road from there. Leave the young tree on its south-east side and cross the open marsh, through one stream and then a wider one. The camp's longhouse stands on its knoll beyond, and a long bank of earth rises a little way north-east of it.",
      "The Naga in that camp answer to no tribe. They rob whoever passes them. For pay, they will fight in anyone's quarrel. I sell my smoked fish here, to the Stormhold buyers. I have never taken any of it out that way."
     ],
     "facts": []
@@ -338,8 +338,8 @@
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
      "Karsh-Naal Camp? You start the way you would for Teel-Fen. Walk the lane through the market, past the smokers' racks, until you come out on the road going south.",
-     "Twice the road divides, once outside town and once near the weir. Each time, one arm of the signpost reads Teel-Fen.",
-     "At the weir you leave the platform by its south-east side, and after that you are wading. Two streams lie across your way to the south-east, the second broader. On a knoll beyond it, the Naga have a timber longhouse. If you see a high bank ahead and to your left, you are nearly there.",
+     "Twice the road divides, once outside town and once further on. Each time, one arm of the signpost reads Teel-Fen.",
+     "At Teel-Fen, walk away from the tree to the south-east, and after that you are wading. Two streams lie across your way to the south-east, the second broader. On a knoll beyond it, the Naga have a timber longhouse. If you see a high bank ahead and to your left, you are nearly there.",
      "Those Naga belong to no tribe. They strip travellers bare, and anyone with gold can hire their swords. Nobody who buys from me goes near them."
     ],
     "facts": []

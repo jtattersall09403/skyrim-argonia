@@ -437,8 +437,8 @@
     "lines": [
      "Jal-Veesa is the town of the Veesa-Teeleel, the Sedge-Wardens, who guard the old ruins in the marsh. Stilt houses stand on mud banks round the town's Hist. A lane runs down from them to the jetty on the creek.",
      "Nets hang everywhere in the town, and fish dry on racks. That is where I buy the gang's dried fish.",
-     "Walk north-east from the camp until the road meets the creek. Lantern posts stand down a lane there. That is Highwater, not the town.",
-     "Do not turn down that lane. A little further along the road there is a signpost. Take its arm for Jal-Veesa."
+     "Walk north-east from the camp until you see a pink flower over the trees, as big as a house. That is Highwater, not the town. There was a lake there once. It went down a hole in one night, and the water lilies stayed where they were.",
+     "Go on past it. A little further along the road there is a signpost. Take its arm for Jal-Veesa."
     ],
     "facts": []
    }
@@ -499,7 +499,7 @@
     "variant": "main",
     "prompt": "What is Jal-Veesa?",
     "lines": [
-     "Jal-Veesa lies north-east of this landing, on the same road as Highwater and a little beyond it. Its signpost is the next one after the weir's lane.",
+     "Jal-Veesa lies north-east of this landing, on the same road as Highwater and a little beyond it. Its signpost is the next one after the lilies.",
      "Its houses are up on stilts, with their Hist at the heart of them.",
      "The elders there answer to nobody in Stormhold. When outsiders come, Vosh-Leera does the talking for them. Her house is in the town.",
      "Anyone there will point you to it."
@@ -518,8 +518,8 @@
     "prompt": null,
     "lines": [
      "You, off the barge. I am Dralin Uveran, gang-master. This morning I struck you from my roll, because Vosh-Leera of Jal-Veesa ordered it. She is the town's root-herald, the one who speaks to outsiders for its elders.",
-     "She will have work for you if you bring her Sithis' beard, a grey moss that grows on Highwater. Take the road north-east out of the landing. Nothing branches off at the first signpost, so go on past it. Where the road meets the creek, a lane turns off for the weir. You will see the weir's lantern posts from the road. There are crocodiles in the water under the weir, so watch yourself.",
-     "Her house is in Jal-Veesa. From the weir, go back up to the road and carry on to the next signpost, a short way past the lane. Take its arm marked Jal-Veesa. Before you see a single house, you will see their sacred tree standing over the walkways at the town's heart. They call it the Hist. Her orders come from the town's elders and from that tree, so I could not refuse her.",
+     "She will have work for you if you bring her Sithis' beard, a grey moss that grows at Highwater. Take the road north-east out of the landing. Nothing branches off at the first signpost, so go on past it. You will see a pink flower over the trees, and then a row of lily leaves standing in the air, each as wide as a barn. The lake that they grew in is gone. The moss hangs from the last leaf, at the east end. There are crocodiles in the pool under it, so watch yourself.",
+     "Her house is in Jal-Veesa. From Highwater, go back to the road and carry on to the next signpost. Take its arm marked Jal-Veesa. Before you see a single house, you will see their sacred tree standing over the walkways at the town's heart. They call it the Hist. Her orders come from the town's elders and from that tree, so I could not refuse her.",
      "Cutters of mine who died left their weapons with me. There is a flint warhammer that takes both hands. There is a flint sword for one hand. There is a bow that comes with a knife. The last is a spell tome that teaches Sparks, which throws lightning. Take one of them, or none."
     ],
     "facts": [
@@ -607,7 +607,7 @@
     "prompt": "I will manage without.",
     "lines": [
      "Suit yourself. It all goes back, then.",
-     "Walk the road north-east out of the landing until it meets the creek. Turn down the lane there when you see the weir's lantern posts."
+     "Walk the road north-east out of the landing until you see the flower over the trees. I have yet to meet anyone who walked past Highwater by mistake."
     ],
     "facts": []
    }
@@ -650,9 +650,9 @@
     "variant": "main",
     "prompt": "What is Sithis' beard?",
     "lines": [
-     "It is moss, long and grey. You find it hanging off the woven fences at Highwater. The weir-wardens camp there, where the road from the landing meets the creek.",
+     "It is a long grey moss that feels warm in your hand. It grew in the lake at Highwater, on the undersides of the lilies. The lake went down a hole twenty years ago, all in one night. The lilies stayed up, and the moss stayed on them.",
      "The tree-minders have some use for it. As far as I understand them, they are priests of the Hist, the tree that the people here worship. I never asked them what the use is. I do not know why Vosh-Leera wants it either.",
-     "The wardens throw their offal under the weir. Crocodiles live down there. Kill them if you like, or shoot them from the log walk along the top. Otherwise stay where they cannot see you."
+     "It hangs from the last leaf, the one that droops. Crocodiles live in the pool under it. Kill them if you like, or shoot them from the leaf before it. Otherwise walk softly down the drooping leaf and pick the moss over their backs."
     ],
     "facts": [
      "fact.mn01.moss"

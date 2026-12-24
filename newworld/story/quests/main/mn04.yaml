@@ -141,17 +141,17 @@ facts:
 cast:
 - id: npc.mn04.paa-shei
   persona:
-    status: existing in the Teel-Fen draft (newworld/sources/people/outpost-m6-m66.json)
+    status: "existing in the Teel-Fen draft (newworld/sources/people/outpost-m6-m66.json)"
     race: Argonian
     sex: female
-    role: the cook at the pot by the drying rack at Teel-Fen
+    role: "the cook at the pot by the door of Teel-Fen's house"
   name: Paa-shei
 - id: npc.mn04.hulzeeth
   persona:
-    status: existing in the Teel-Fen draft (newworld/sources/people/outpost-m6-m66.json)
+    status: "existing in the Teel-Fen draft (newworld/sources/people/outpost-m6-m66.json)"
     race: Argonian
     sex: male
-    role: the guard of Teel-Fen
+    role: "the warden of Teel-Fen who walks its line of wooden figures by night"
   name: Hulzeeth
 - id: npc.mn04.mizeera
   persona:
@@ -256,7 +256,7 @@ things:
   name: Note to the Sap-Takers
   source: MN03's note, carried
   where: the player's pack
-  text: "Bring the jars to Karsh-Naal Camp by the next dark moon. Stack them by the longhouse with the others. I will pay you there. Before you move on from a tree, seal the scar you drew its sap from, as she showed you. Leave nothing at the hide. - K."
+  text: "Bring the jars to Karsh-Naal Camp by the next dark moon. Stack them by the longhouse with the others. I will pay you there. Before you move on from a tree, seal the scar you drew its sap from, as she showed you. Leave nothing behind you. - K."
 hooks:
 - thing: thing.mn04.cage
   hook: open
@@ -451,7 +451,7 @@ stages:
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.10
   sends: {"from": "outpost-m6-m66", "to": "tribal-camp-m2-m68", "lines": ["mn03:topic.mn03-heem-karsh"], "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "place:nenria", "water:wb-1571-767"]}]]}
-  journalText: "The note I took from the reed hide orders the crew to bring their jars to Karsh-Naal Camp. It is a Naga camp south-east of Teel-Fen. There is no road to it. I step down from the weir platform's south-east side and wade the stream just outside it. Then I go on south-east over open marsh to a second, wider stream. About halfway I pass the Ayleid ruin of Nenria off to the north-east. The camp's timber longhouse stands on a knoll beyond that stream. A high bank of earth rises beside the camp, and it should be on my left as I come in. I should go there and find out who takes the jars."
+  journalText: "The note I took from the wooden beast orders the crew to bring their jars to Karsh-Naal Camp. It is a Naga camp south-east of Teel-Fen. There is no road to it. I leave the young tree on its south-east side and wade the creek there. Then I go on south-east over open marsh to a second, wider stream. About halfway I pass the Ayleid ruin of Nenria off to the north-east. The camp's timber longhouse stands on a knoll beyond that stream. A high bank of earth rises beside the camp, and it should be on my left as I come in. I should go there and find out who takes the jars."
   onEnter:
   - grantMapMarker: marker.mn04.karsh-naal
   objectives:
@@ -473,8 +473,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.sesk
-  directions: Karsh-Naal Camp lies south-east of Teel-Fen with no road to it; off the weir platform's south-east side, over the stream outside the weir, across open marsh to a second, wider stream, and the longhouse on its knoll beyond, a high bank a little way north-east of it. The cage
-    stands at the camp's west edge on the creek side, past the old stone ruin. The guards stand at the fire by the longhouse.
+  directions: "Karsh-Naal Camp lies south-east of Teel-Fen with no road to it; away from the young tree on its south-east side, over the creek there, across open marsh to a second, wider stream, and the longhouse on its knoll beyond, a high bank a little way north-east of it. The cage stands at the camp's west edge on the creek side, past the old stone ruin. The guards stand at the fire by the longhouse."
   information:
     going: The sap goes to Karsh-Naal Camp, a camp of Naga.
     next: Go to the camp and find out who takes the jars.
@@ -682,7 +681,7 @@ stages:
   - fadeToBlack: true
   - disableRef: npc.mn.sesk
   sends: {"from": "tribal-camp-m2-m68", "to": "jal-veesa", "back": true, "routes": [[{"by": "foot", "way": "marsh", "heading": "north-west", "to": "outpost-m6-m66", "past": ["water:wb-1571-767", "place:nenria"]}, {"by": "foot", "way": "road", "heading": "north", "past": ["sign:36", "sign:16"]}]]}
-  journalText: "Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose leader is Cuts-the-Old-Knot, an Argonian woman. Cuts-the-Old-Knot brews the sap into a draught. The draught has something to do with 'the Eye'. The Unbound call the grey paste in the scars 'the seal'. If they only want the sap, I cannot see why they seal a tree after draining it. Vosh-Leera in Jal-Veesa should hear this. I go back the way I came, over the wide stream below the camp and north-west past the ruin of Nenria to Teel-Fen. From the weir I follow the road north to Jal-Veesa, taking the signposts' arms for the town."
+  journalText: "Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose leader is Cuts-the-Old-Knot, an Argonian woman. Cuts-the-Old-Knot brews the sap into a draught. The draught has something to do with 'the Eye'. The Unbound call the grey paste in the scars 'the seal'. If they only want the sap, I cannot see why they seal a tree after draining it. Vosh-Leera in Jal-Veesa should hear this. I go back the way I came, over the wide stream below the camp and north-west past the ruin of Nenria to Teel-Fen. From there I follow the road north to Jal-Veesa, taking the signposts' arms for the town."
   objectives:
   - id: report
     text: text.objective.mn04.report
@@ -708,8 +707,7 @@ stages:
   - fact.mn04.unbound
   - fact.mn04.draught
   - fact.mn04.seal
-  directions: Jal-Veesa is west of the camp across the marsh, north of Teel-Fen; Vosh-Leera's House is on the ring
-    of banks round the Hist.
+  directions: "Jal-Veesa is west of the camp across the marsh, north of Teel-Fen; Vosh-Leera's House is on the ring of banks round the Hist."
   information:
     going: 'The Unbound, led by Cuts-the-Old-Knot, drain trees for a draught to do with "the Eye", and seal the scars. I carry one question: why seal a tree when all they want from it is sap?'
     next: Go back to Vosh-Leera in Jal-Veesa and tell her.
@@ -880,7 +878,7 @@ endings:
 terms:
 - term: Karsh-Naal Camp
   meets: 10, journal
-  told: 'journal 10: "a Naga camp in the marsh east of Teel-Fen"'
+  told: "journal 10: \"a Naga camp in the marsh east of Teel-Fen\""
   ask: topic.mn04-sesk-who
 - term: Naga
   meets: 10, look
@@ -929,7 +927,7 @@ topics:
   stages:
   - 10
   essential: false
-  intent: "Paa-shei, the cook at the pot by the drying rack at Teel-Fen, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: Karsh-Naal Camp lies south-east of the weir with no road to it: off the weir platform's south-east side, over the stream outside the weir, south-east across open marsh to a second, wider stream, and the camp's longhouse on its knoll beyond; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  intent: "Paa-shei, the cook at the pot by the door of Teel-Fen's house, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: Karsh-Naal Camp lies south-east of Teel-Fen with no road to it: away from the young tree on its south-east side, over the creek there, south-east across open marsh to a second, wider stream, and the camp's longhouse on its knoll beyond; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
   tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "water:wb-1571-767"]}]]}
   new: true
 - id: topic.mn04-ask-karsh
@@ -938,7 +936,7 @@ topics:
   stages:
   - 10
   essential: false
-  intent: "Hulzeeth, the guard of Teel-Fen, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: Karsh-Naal Camp lies south-east of the weir with no road to it: off the weir platform's south-east side, over the stream outside the weir, south-east across open marsh to a second, wider stream, and the camp's longhouse on its knoll beyond; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  intent: "Hulzeeth, the warden of Teel-Fen who walks its line of wooden figures by night, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: Karsh-Naal Camp lies south-east of Teel-Fen with no road to it: away from the young tree on its south-east side, over the creek there, south-east across open marsh to a second, wider stream, and the camp's longhouse on its knoll beyond; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
   tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "water:wb-1571-767"]}]]}
   new: true
 - id: topic.mn04-ask-karsh
@@ -947,7 +945,7 @@ topics:
   stages:
   - 10
   essential: false
-  intent: "Mizeera, a merchant of Jal-Veesa, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: go down the market lane past the smokers' racks to the south road, keeping to the arm for Teel-Fen at both signposts; from the weir go south-east across open marsh, over one stream and then a second, wider one, to the camp's longhouse on its knoll; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  intent: "Mizeera, a merchant of Jal-Veesa, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: go down the market lane past the smokers' racks to the south road, keeping to the arm for Teel-Fen at both signposts; from the young tree go south-east across open marsh, over one stream and then a second, wider one, to the camp's longhouse on its knoll; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
   tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "road", "to": "outpost-m6-m66", "heading": "south", "past": ["way:jal-veesa:south", "sign:16", "sign:36"]}, {"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "water:wb-1571-767"]}]]}
   new: true
 - id: topic.mn04-ask-karsh
@@ -956,7 +954,7 @@ topics:
   stages:
   - 10
   essential: false
-  intent: "Sells-Dry-Fish, a fish merchant of Jal-Veesa, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: go down the market lane past the smokers' racks to the south road, keeping to the arm for Teel-Fen at both signposts; from the weir go south-east across open marsh, over one stream and then a second, wider one, to the camp's longhouse on its knoll; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  intent: "Sells-Dry-Fish, a fish merchant of Jal-Veesa, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: go down the market lane past the smokers' racks to the south road, keeping to the arm for Teel-Fen at both signposts; from the young tree go south-east across open marsh, over one stream and then a second, wider one, to the camp's longhouse on its knoll; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
   tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "road", "to": "outpost-m6-m66", "heading": "south", "past": ["way:jal-veesa:south", "sign:16", "sign:36"]}, {"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "water:wb-1571-767"]}]]}
   new: true
 - id: topic.mn04-sesk-opens
@@ -1140,9 +1138,7 @@ topics:
   person: npc.mn.vosh-leera
   stages: [10, 20]
   essential: false
-  intent: "Vosh-Leera, before the player has been to Karsh-Naal Camp. Tells: no; the note sends the jars to Karsh-Naal
-    Camp, east of Teel-Fen, and she wants to know who takes them there before she says anything to anyone. Go and
-    see. Checks: nothing. Does: nothing."
+  intent: "Vosh-Leera, before the player has been to Karsh-Naal Camp. Tells: no; the note sends the jars to Karsh-Naal Camp, east of Teel-Fen, and she wants to know who takes them there before she says anything to anyone. Go and see. Checks: nothing. Does: nothing."
   uses: []
   new: true
 - id: topic.mn04-weeltul-early

@@ -49,6 +49,20 @@ def _check(tmp_path, story=None):
                             story=story or {})
 
 
+def test_a_person_a_quest_binds_by_form_key_needs_no_cast(tmp_path):
+    """A quest that names the place's own person by its actor's form key has that row, and no other, as its person."""
+    q = tmp_path / "quests"
+    q.mkdir()
+    (q / "mn09.yaml").write_text("placements:\n- {ref: npc.mn09.find-meshu, kind: person, name: Meshu-Ka, "
+                                 "formKey: 'x:actor:x.a'}\n")
+    story = identities.story_people(q)
+    guard = _row("x.g", "Uxal-Dee", "lodger", trade="the city levy")
+    _place(tmp_path, [_row("x.a", "Meshu-Ka", "head"), _row("x.b", "Teeja", "partner"), guard])
+    assert _check(tmp_path, story) == []
+    _write(tmp_path, [_row("x.a", "Teeja", "head"), _row("x.b", "Meshu-Ka", "partner"), guard])
+    assert "x.b: 'Meshu-Ka' is the story's npc.mn09.find-meshu" in "\n".join(_check(tmp_path, story))
+
+
 STORY = {"npc.mn.smith": {"name": "Meshu-Ka", "places": {"x"}, "quest": "mn01"},
          "npc.mn.far": {"name": "Neeshal", "places": {"y"}, "quest": "mn02"}}
 
@@ -76,7 +90,8 @@ def test_the_story_people_are_read_from_the_quest_records(tmp_path):
     (q / "mn01.yaml").write_text("placements:\n- {ref: npc.mn.a, kind: person, name: Okeeh, anchor: {place: x}}\n"
                                  "- {ref: thing.a, kind: thing, name: Jar, anchor: {place: x}}\n")
     (q / "mn02.yaml").write_text("placements:\n- {ref: npc.mn.a, kind: person, name: Okeeh, anchor: {place: y}}\n")
-    assert identities.story_people(tmp_path) == {"npc.mn.a": {"name": "Okeeh", "places": {"x", "y"}, "quest": "mn01"}}
+    assert identities.story_people(tmp_path) == {"npc.mn.a": {"name": "Okeeh", "places": {"x", "y"}, "quest": "mn01",
+                                                              "rows": set()}}
 
 
 def test_a_good_place_passes(tmp_path):
