@@ -32,6 +32,15 @@ dates deliberately open.
   outsiders; it mends in mud, timber and reed. Claywater's landing refuses to
   help mend the Imperial well in stone for this reason (LF83,
   `fact.claywater.stone-is-the-old-way`).
+- Canon (UESP Lore:Stone-Nest, read 2026-12-24): the Stone-Nest of Solstice, whose
+  ancestors left before the Duskfall, "live within and actively maintain stone
+  xanmeers" and "are renowned for their stonework" in the Second Era.
+- Canon (UESP Lore:Tribes of Blackwood: Red-Dream People): "While many Argonians
+  shun stone dwellings, border tribes are often less rigid in their beliefs"; some
+  live in sunken xanmeers and old Ayleid settlements.
+- Living Argonians of ours who work stone have one of the reasons in
+  [places of wonder](../../docs/design/places-of-wonder.md), "Stone".
 
-**Confidence:** CANON_FIXED that Argonians other than the Xit-Xaht stopped
-building in stone and build in mud and reed; the refusal is an application.
+**Confidence:** CANON_FIXED that most Argonians stopped building in stone and
+build in mud and reed, and that a few tribes did not; the refusal is an
+application.

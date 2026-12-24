@@ -15,7 +15,8 @@ places'. They are laid out when the place is built, and the count is then what t
 
 ## 1. The rule
 
-**A place is recognised by its largest masses against the sky, from as far away as a player first sees it.** The mass
+**A place is recognised by its largest masses against the sky, from as far away as a player first sees it.** A place that goes
+down (a pit, a sinkhole, a delve) is recognised by its rim and by what stands on it. The mass
 comes first, the roof line second, and ornament does not count. Two places may share a kit, a people and a family.
 They may not share an outline.
 
@@ -78,7 +79,7 @@ One people's places share a material and a way of building. Within a people each
 | Three Waters | rafts, boats, floating beds of rice | flat, wide and moored, with one tall thing | river peoples who live by boats |
 | Spray-Folk | cliff ledges, net frames, shell | vertical: on, in or down a cliff | the sea coast of Seafalls |
 | Clay-Mound People | the ground itself | earthworks: rings, stairs, a pit, a wave, one great hill | red-clay mound country of Aroxhu |
-| Stone-Sleepers | squared stone taken from xanmeers | one stone building each: a stair, a wall, a gate, a city of blocks | descendants who live on the old stone |
+| Stone-Sleepers | squared stone, quarried in the mesas and raised over old foundations | one stone building each: a stair, a wall, a gate, a city of blocks | descendants who live on the old stone |
 | Mine-Burners | scorched mine timber | the shapes of a mine above ground: trestle, headframe, kiln | the burnt country |
 | Chime-Keepers | Kothringi fieldstone drums | round stone below and reed above, with chimes | they live on Kothringi footings |
 | Agaceph | painted screens, hooped tents, book houses | coloured planes standing in the water | painters and record-writers |
@@ -122,9 +123,11 @@ Measured from the records of the base game and the mods we have, 2026-12-23 (for
 
 **What a design may promise:**
 
-1. People live, sleep, eat and trade in dry rooms and on dry decks. A resident may wade.
-2. The part of a settlement that is under the water is a cellar, a store, a shrine, a street or a hatchery: somewhere to swim
-   through, with things to find and no one at work in it.
+1. People stand, sleep, eat and trade on dry floors and decks, and wade to the waist. A resident below the surface is promised only
+   after the first half-drowned settlement to be built has tried one in the game.
+2. The part of a settlement that is under the water is a landing, a workplace, a store, a garden, a shrine, a street or a hatchery,
+   that its people use and a player swims through, with the signs of use and things to find in it. Six minor places are built round
+   that, each in its own way ([places of wonder](places-of-wonder.md), "Living with the water").
 3. A room that is entered by water has its door above the water or in water up to the waist, and the flooded part lies
    beyond the door, inside, where the water is a placed sheet.
 4. A pocket of air is a dry room or ledge inside. There is none in the open sea.

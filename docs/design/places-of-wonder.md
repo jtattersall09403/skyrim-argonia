@@ -4,12 +4,51 @@ A minor place is every place of the province but a city or a town. This page say
 writer designs to and a reviewer tests by. The evidence for each rule is [the research](../research/places-of-wonder.md) (Q1 to Q33
 are its quotations) and [how places are named](../research/place-names.md). The steps that write a record are the skill
 [place-research](../../.claude/skills/place-research/SKILL.md); the form of the record is
-[FORMAT](../../newworld/sources/research/FORMAT.md). What each people builds, and what
-may be promised in water, is [province-silhouettes](province-silhouettes.md); the marvels that stand already are
+[FORMAT](../../newworld/sources/research/FORMAT.md). What each people builds, and the
+measurements of water, are in [province-silhouettes](province-silhouettes.md); the marvels that stand already are
 [wonders](wonders.md); the words for what the engine does are [minor-place-promises](../research/skyrim/minor-place-promises.md).
 
 ## The owner's words
 
+- On the forms he wants (#131, 2026-12-23; the comment whole is
+  [the owner's comment on the minor places](../research/places-of-wonder-owners-comment.md)): "You have full freedom to change them
+  completely including their type, as long as you obey all my rulings and work towards achieving all my goals". The forms it lists, in
+  its words:
+  - "**Living-root settlements** Habitable spaces between enormous buttress roots, suspended chambers, woven walls supported by living
+    branches and walkways following the natural structure of a Hist."
+  - "**Hollow-tree settlements** Entire communities occupying the interior of immense hollow trees, with vertically stacked dwellings,
+    communal chambers and openings overlooking the surrounding canopy."
+  - "**Floating reed islands** Interconnected artificial islands of woven reeds, buoyant vegetation and timber."
+  - "**Sculpted earth settlements** Connected mud architecture forming organic compounds, branching passageways, domed chambers,
+    ventilation shafts and rooftop terraces."
+  - "**Inhabited xanmeer ruins** Small communities occupying the terraces, courtyards and surviving chambers of enormous pre-Duskfall
+    structures. Modern reed architecture interwoven with monumental ancient masonry."
+  - "**Semi-submerged settlements** Amphibious communities with entrances below the waterline, flooded communal chambers, submerged
+    storage and small breathing platforms for visitors."
+  - "**Canopy settlements** Suspended woven dwellings, rope bridges, elevated communal nests and multiple layers of habitation."
+  - "**Bone settlements** Communities incorporating the remains of enormous marsh creatures into their architecture."
+  - "**Fungal settlements** Habitation beneath enormous fungal growths, with cultivated luminous fungi, natural shelters and fungal
+    gardens."
+  - "**The fallen Hist** A village built inside and along an immense dead Hist trunk spanning a river".
+  - "**The drowned staircase** A village descending into a vast water-filled sinkhole along ancient concentric stone terraces. Its
+    deepest inhabited chambers are accessible only by swimming."
+  - and of these last: "just a few ideas as a bit of inspiration for the *sort* of thing I mean by "discoveries", not a hard and fast
+    list, and the names are rubbish and shouldn't be used anywhere."
+- "what about the examples I liked, in the comment I originally put on the issue? Places carved into cliffsides like that real world
+  town it referenced, places built inside huge hollow trees, places built down into sinkholes (you can patch the terrain) and
+  spiralling round their sides, treehouse/canopy places, various types of delves etc? They won't be fully captured by the silhouettes
+  stuff I don't think." (chat, 2026-12-24)
+- ""Living Argonians do not build in stone" I think we can relax this if we can come up with a lore friendly reason." (chat,
+  2026-12-24)
+- ""People live in the dry" ok but argonians are amphibians and I do want to explore interesting amphibious settlements as part of
+  this game if we can swing it (don't *over* react to this, I don't mean everywhere, I mean designed in nicely as part of the overall
+  set)" (chat, 2026-12-24)
+- "I don't think shipwrecks massively need reauthoring as part of the minor places work, maybe a bit of tweaking if there are
+  interesting things we can build about the seabed or rock formations or attached underwater caves or whatever that will make them
+  interesting, but I do like shipwrecks so I don't want to get rid of them totally. I guess a couple could be overhauled and replaced
+  if the author comes up with some particularly great ideas though" (chat, 2026-12-24)
+- "i was envisioning that our province would have a lot of underground delve type dungeons, of various kinds, some big and sprawling and
+  labyrinthine with a mix of tunnels and caverns and weird unique underground flora and architecture." (#131, 2026-12-19)
 - "Mainly (but not exclusively) I am interested in these places being *physically* places of wonder (because we now know we can do
   interesting physical building kits), although yes also with interesting local story hooks. The lore grounding is as crucial as
   ever." (chat, 2026-12-24)
@@ -35,16 +74,25 @@ may be promised in water, is [province-silhouettes](province-silhouettes.md); th
 
 ## The rules
 
-### 1. The wonder is a thing you can see and walk through
+### 1. The wonder is a form that you can see and walk through
 
-A place is wonderful first as a form: one large mass that a kit builds, told from every other place by its outline alone, that a
-player sees from far off, comes to, and goes into. Design the form before the story, and design it from this ground: the water, the
-slope and the way in.
+A place is wonderful first as a form: what it is cut into, hung from, dug down through, grown out of or built up as. Take the form from
+**The forms** below, or find another that the lore and the ground give, and design it before the story and from this ground: the water,
+the slope, the rock and the way in. The wonder may be met in either of two ways, and the design says which:
 
-*Rests on:* the owner's words; far shape, middle view and near detail on the screen together (Q3, Q4); Bullock drew "silhouette and
-form" first.
-*Test:* describe the place with no people, no history and no custom in it. **Pass** if a player would still walk to it. **Fail** if
-what is left is huts, or if the wonder is in what somebody says, believes, dreams or does each evening.
+- **From afar.** One large mass against the sky, that a player sees, comes to and goes into.
+- **On arriving or inside.** The ground opens at his feet, or a plain door leads into the great space. Something small and particular
+  stands above it to bring him there: the rim, the light, the smoke, a tree growing out of the hole.
+
+Whatever stands above the ground is still told from every other place by its outline alone
+([province-silhouettes](province-silhouettes.md)). A pit is told by its rim and by what stands on it.
+
+*Rests on:* the owner's words; far shape, middle view and near detail on the screen together (Q3, Q4); "Beneath the distinctive
+landmarks on the surface there is always something" (Q30); Bullock drew "silhouette and form" first.
+*Test:* describe the place with no people, no history and no custom in it, from where the wonder is met: from afar, at the rim, or in the
+first great space inside. **Pass** if a player would walk to it, or would not turn back once he saw it. **Fail** if what is left is huts,
+or if the wonder is in what somebody says, believes, dreams or does each evening. A place met at the rim or inside does not fail for
+having no far outline. It fails if nothing above the ground would bring a player to it.
 
 ### 2. The central idea is one documented thing, taken one step further
 
@@ -63,7 +111,7 @@ citation is about something else in the design, or if the extrapolation is itsel
 The facts are the table "Hard facts" in [the research](../research/places-of-wonder.md), and they are read before the first place of
 a batch. The ones broken most: Argonians **breathe water**, without limit; they do not sicken from the marsh; they hatch from the
 tribe's eggs at its Hist; they do not grow with age; a Hist is old, shared and not understood, never a child, a pupil or a friend;
-living Argonians do not build in stone; no Kothringi or Lilmothiit has lived for more than six hundred years; nothing freezes.
+most living Argonians do not build in stone, and those who do have one of the reasons in "Stone" below; no Kothringi or Lilmothiit has lived for more than six hundred years; nothing freezes.
 
 *Rests on:* "The problem with The Wind Waker art style is the lies it told were too big" (Q10).
 *Test:* read each sentence of the record against the table, the jokes and the customs too. One contradiction **fails** the place.
@@ -142,11 +190,148 @@ The design is ambitious in form and promises only what stands still and what the
 - No person or creature is resized, and no person is larger than the races are. A behemoth or a miregaunt stands only where one is held.
 - Nothing of a place moves: no raft drifts, no water rises or drains, no bell swings and no bridge turns. A waterfall, fire, smoke,
   cloth and a waterwheel move, because the game has them.
-- People live, sleep and trade in the dry, whatever the water does round them. A dive that everybody has to make is at most ten
-  metres from air to air. Nobody crawls: a way through is at least 1.8 metres high.
+- Water does what "Living with the water" below says that it can. A dive that everybody has to make is at most ten metres from air to
+  air. Nobody crawls: a way through is at least 1.8 metres high.
 - What a quest or a spell does is one of the [blocks](blocks.md). There are no companions.
 
 *Test:* give each promise its kit piece, held thing or block. One without **fails** the place.
+
+## The forms
+
+Each form is used a planned number of times, so that the province has all of them and none is common. The numbers count the 185 minor
+places that are the author's to change. The cities and towns, the main quest's destinations, the factions' chief places, the wrecks and
+the places already in building are outside them. "Ground" is what the place's own spot must have. A ground change is a local patch
+inside the place.
+
+| Form | Planned | What it is, and the lore it stands on | What the kit makes | What the ground must have |
+|---|---|---|---|---|
+| **Cut into a cliff** | 5 | Rooms, stairs and galleries cut back into a rock face, with fronts, ledges and hung walks outside. Mazzatun's nests "hung along the cliffs" (`fact.mazzatun-uxith`); Bright-Throat and Root-Whisper stood on rocky cliffs (`regions/murkmire.md`); the marsh lies on "soft white limestone" and some Argonians live in caves (UESP Lore:Argonian). Real ones: Vardzia in Georgia, nineteen tiers of rooms along 500 metres of cliff; Uçhisar in Cappadocia, a 60-metre rock full of rooms; the Bandiagara cliffs in Mali | a rock face in sections with the openings modelled in it, ledges, stairs, hung walks; each deep room is a cell behind a door, so it goes as far in as the design wants | a rise of 12 metres or more close by. A sheer or overhanging face is always a rock model, set against the slope |
+| **Down a pit or a sinkhole** | 7 | Homes, ledges or steps going down and round the sides of a hole, with light at the top and water, garden or a door at the bottom. The Swallowed Grove is "a subterranean jungle formed from a sinkhole" with an old ritual chamber deep in it (`fact.swallowed-grove-sinkhole`). Real ones: the cenotes of Yucatán, where a limestone roof has fallen in; Chand Baori in India, thirteen storeys of steps down to a tank | the rock wall in a ring, one spiral ramp or stair wide enough for two, house fronts on the wall, bridges across, the bottom | a patch that digs a bowl. **It is dry only down to the province's one water level**, so its dry depth is the height of the ground there; below that it is a pool. Ground has one height for each 1.8 metres, so the sheer wall is a rock model standing in a wider bowl |
+| **Inside a hollow trunk** | 5 | A whole community, or a hall, inside one tree: floors one over another round an open middle, windows through the bark. The marsh's old trees are cypress, bog willow and mangrove (UESP Lore:Black Marsh), and the Kothringi made drums as large as a wamasu from hollow logs (`topics/kothringi.md`); a trunk of a size to live in is our one change, and its cause is said. It is never a Hist: a Hist is always the held model, and nobody hollows a living one | the trunk outside; inside, one tall cell with a ramp or stair round the wall and rooms off it | flat ground or an island; the trunk is the mass |
+| **In the canopy** | 6 | Houses hung from or built on living trees, on more than one level, joined by bridges, with nothing on the ground but the way up. Murkmire's platforms "sometimes extend high into the air" and climb from the ground (`topics/material-culture.md`); mangroves stand like spiders on their legs (`topics/fauna-hazards.md`) | trunks and crowns, decks, hung round rooms, rope bridges that stand still, a walked stair or ramp up | open water or swamp below; a clear way in |
+| **Living root** | 7 | Rooms between and under great roots, walls trained and pared. Bright-Throat growers pare roots into shapes (`topics/material-culture.md`) | root arches, woven walls, root tunnels | swamp or a bank |
+| **Half in the water** | 6 | See "Living with the water": each of the six is a different kind | see there | the water's edge, or the sea or lake floor |
+| **Afloat** | 4 | Rafts, boats and beds of reed moored together. Hixinoag drifts on the caravan route (`regions/secondary-settlements.md`). Real one: the reed islands of Lake Titicaca | rafts, reed ground, moored boats, all lying still | still water |
+| **Shaped earth** | 10 | Connected clay: domes, stairs, walls, kilns, tunnels. Shadowfen's mud huts (`topics/material-culture.md`) | clay masses with rooms in them | a bank or a mound |
+| **Woven reed** | 9 | One very large light thing of reed over bent poles. Murkmire weaves its houses (`topics/material-culture.md`) | hoops, thatch, screens | any low ground |
+| **On, in or under a xanmeer** | 6 | A pyramid lived in, buried, cut open, stormed, flooded or upside down (`topics/material-culture.md`) | stepped stone, halls, reed houses upon it | a mound, or ground to bury it in |
+| **Bone, shell and carapace** | 9 | Lived in or worked. Rats hollow out a swamp leviathan's remains (`topics/fauna-hazards.md`); a strider's shell carries passengers | the remains at a size that the lore records | shore, mire or bank |
+| **Under great fungus** | 2 | Halls beneath caps, with lit gardens. The Telvanni way of building is never copied | stems, caps, white halls | damp dark ground |
+| **Ships on land** | 6 | Hulls upturned, stranded, sliced or taken apart and lived in | hulls and parts of them | a shore, or a river that has moved |
+| **A delve** | 28 | Little stands above and the place is below: see the next table | the kit of its kind ([underground](underground.md)) | nothing: it is a cell behind a door, a hatch or a cave mouth |
+
+The rest, about 75 places, are halls, towers, forts, farms and open works, or a form that somebody finds. Many of the plain places of rule 6 are
+among them.
+
+**The kinds of delve**, by [underground](underground.md)'s kits, so that no two kinds feel alike:
+
+| Kind | Planned | What a player finds |
+|---|---|---|
+| Fox-folk warrens | 6 | low turf above; below, dug halls and dens of the Lilmothiit, each to its own plan |
+| Ayleid halls | 5 | white stone, wells of light, undead servants |
+| The Wild Deep | 5 | natural caverns: a sunlit valley, a wamasu's cave, a fort fallen into a cavern |
+| The Kothringi Deep | 4 | fieldstone galleries round older white halls, a ship under a hill |
+| Mines, shafts and cut halls | 4 | salt galleries, a pillar hall under a hilltop, a dry shaft |
+| Streets and houses under the ground | 3 | a buried street with its doors, a gate in a hill |
+| Drowned hatcheries and halls | 1 | tiers of niches under black water |
+
+Living-root and xanmeer places go down as well, by the Root-Roads and Drowned Xanmeer kits, and are counted at their own form.
+
+**Wrecks** stay. All eleven have their old records and are outside the share. Each is told from the rest by what is round it, which the kit may add: the shape of the sea floor, a stand of rock, a cave that opens beside the hull. One or two may be
+replaced where the idea is far better.
+
+### The share by region
+
+The ground was measured at each spot (height above the water, the highest ground within 100 metres). A place in **bold** is one whose
+idea is to be replaced and that is to take this form; the others have the form in their design already. The author may move a form to
+another place of the same region, or trade it with another region, if the planned number stands, the ground allows it, and no two
+places of a rare form (cliff, pit, trunk, canopy, half in the water) are within 800 metres of each other.
+
+| Region | Places | Their forms |
+|---|---|---|
+| Althii Archipelago | 18 | pit or sinkhole: Fort Reedmoth; hollow trunk: The Horned Barn; canopy: Palmwine House; half in the water: **Sal-Axan**; shaped earth: Dunhallow; delve: Little Ashiit, The Sleeping Fox, The Gold-Ringed Bull, Tailfall Mound |
+| Arnesian Jungle | 6 | hollow trunk: The Warm Seed, Cutbank Camp; xanmeer: Tselan |
+| Aunike Ridge | 4 | cliff: Tydeos |
+| Banujha Basin | 11 | hollow trunk: Olaxa; living root: Rootsling; shaped earth: The Breath Houses, The Black Mouths; bone and shell: The Basin Horn |
+| Barsaebica | 10 | living root: Vel-Sapha Stand; delve: Orimel, Mirasel, Gandranen, Gemin, Loriasel |
+| Benthic Yobesh | 5 | none: its five are ruins and a trench on the sea floor |
+| Blackwood | 6 | delve: Meliton, Aithros, The House of Doors |
+| Cape Percar | 13 | cliff: The Red Chimney; pit or sinkhole: The Empty Pyramid, Ashfall Cut; woven reed: Naxan; fungus: Blackdrift; ships on land: Acra-Tiin, Chasepoint, Xal-Tarek; delve: Ninth Shaft |
+| Chixathe Mesa | 13 | cliff: Sahlpesh Cave; pit or sinkhole: **Reeka-Veesa**, **Hirecan** (also half in the water), Daystone Cut; canopy: **Yuvexa**; xanmeer: Ayiin; bone and shell: Skull Kiln; delve: Xanuc Diggings |
+| Hatandros Bight | 8 | canopy: Yuva-Goli; delve: Coldbrine Mine |
+| Kotherra Mangroves | 5 | living root: Calyphe; afloat: Hixinoag; delve: Teth-Kasa |
+| Lake Ulaish | 7 | hollow trunk: **Neexa-Lul**; shaped earth: Marzai; bone and shell: The Ribcage |
+| Murkwood | 11 | living root: Tseli-Oon, The Spine; half in the water: **Nemeon**; shaped earth: Mud-Croak Mere; xanmeer: The Naga's Throat; bone and shell: Tzel-Haar; delve: Hutan-Ketu, Salt-Tooth Mound, The Smiling Stones, Gaxu-Reet |
+| Nha Enasa | 10 | cliff: Mnemosa; half in the water: **The Hatch**; shaped earth: Armanias; woven reed: Sarth-Hul Station, The Long Blind; delve: Pelaxis, Dorianth, Nul-Sakeesh Camp |
+| Nushara Bayou | 9 | canopy: Oju; afloat: Xi-Inou; shaped earth: Badal; woven reed: Siluo, Tapauo; bone and shell: Inoio, Shalaia; delve: Nyrath-Ven |
+| Okuwun Rahei | 18 | cliff: Seafalls; pit or sinkhole: Joxhi; living root: Tazhul; half in the water: Yina; afloat: Xibcan, Icalca; shaped earth: Gaweja, Redclay Watch, Renhu; ships on land: Khiar |
+| Sea of Mists | 1 | bone and shell: Mistfall Light |
+| Tulmek Washes | 18 | canopy: Ka-Asei, Natai; living root: Tailhollow; half in the water: Lujei; woven reed: Amalaja; xanmeer: Bucalos, Tarak Shan; bone and shell: Sheh-Ara; ships on land: Khariton, Salaxul; delve: The Kite Hollow, Brushmound, Mudmoth |
+| Ultherus Swamp | 3 | fungus: Orji-Hael |
+| Valley of Storms | 9 | woven reed: Weaverbird, Sedge-Kal Camp, Surkina; xanmeer: The Smallest Gate; bone and shell: Ranvos Landing; delve: Tenmal Pits |
+
+Four of the places in bold are the leading examples of forms that the first draft had only in part:
+
+- **Reeka-Veesa**: the spiral village. Its ground is 11 metres above the water and climbs to 40 within 100 metres. A limestone roof has
+  fallen in, and the homes go down and round the sides to a pool.
+- **Hirecan**: the drowned stair. Its ground is 11 metres up in a river's bend. The upper terraces are dry and the lowest rooms are
+  reached by swimming.
+- **Neexa-Lul**: the community in a trunk. It is on an island four metres high in a lake, so the one trunk stands alone over the water.
+- **Yuvexa**: the canopy village on several levels. Its three trees stand at a lip.
+
+## Stone
+
+After the Duskfall the tribes gave up building in stone. They believe that building in it "is foolish" and make "structures that are
+intended to be temporary" (UESP Lore:Argonian), because the xanmeers were built out of *shunatei*, the fear of death and forgetting (UESP
+Lore:Xanmeer). That is a belief, and a people may differ in it. So mud, reed, root and wood are what a reader expects, and stone is
+the exception that says why. One of these reasons, in the sentence of rule 2, lets living Argonians build, mend or cut stone:
+
+| Reason | The lore | Where it serves |
+|---|---|---|
+| **Their tribe never gave it up** | The Xit-Xaht "continued to build lasting stone structures" (UESP Lore:Xit-Xaht). The Stone-Nest of Solstice "live within and actively maintain stone xanmeers", "are renowned for their stonework", and ask a xanmeer's leave to live in it (UESP Lore:Stone-Nest) | The Stone-Sleepers, whom our record of the culture makes such a tribe (that they are one is ours). They quarry, cut, raise and mend. No other people of ours has this reason |
+| **They look after what the ancients left** | Argonians maintain the xanmeers as warnings (`topics/material-culture.md`); a fifth of ours are lived in (`extrapolation/settlement-register.md`) | mending a stair, a gate or a drain of an old xanmeer. They add in reed and wood, and cut no new blocks |
+| **Another people's stone was standing there** | "While many Argonians shun stone dwellings, border tribes are often less rigid in their beliefs", and ruins give "sturdy, defensible housing" (Red-Dream People) | living in Ayleid, Kothringi, Dunmer or Imperial walls, and taking fallen blocks from them. A xanmeer's stone is never carried off |
+| **They cut into rock and raise nothing** | The marsh's "soft white limestone"; "Some strange and reclusive Argonians take on troglophile lifestyles, living in underground caves" (UESP Lore:Argonian) | homes in a cliff or down a sinkhole. Our extrapolation is the step from living in a cave to widening it. Soft rock crumbles, so the rooms are given up and cut again, which fits a people that builds to be replaced |
+
+These reasons fail: that it looks well, that it lasts (that is *shunatei* itself), that an outsider pays for it, or that the lore does
+not forbid it.
+
+*Test:* where living Argonians have cut, laid or mended stone, which of the four is it, and does the record's `lore` cite it?
+
+## Living with the water
+
+Argonians breathe water, so for them a door under the surface is a door. A planned **six** settlements are built round that, each in its
+own way. Every other settlement on the water is an ordinary one: people wade, swim off the landing and moor boats.
+
+| Kind | Place | What a player finds |
+|---|---|---|
+| Entered from below | **Sal-Axan** (Althii) | round houses standing in the lagoon with walls that go down under the water: the people swim under the rim and come up inside, and a stranger has a plank and a small door |
+| Homes above a landing of water | Lujei (Tulmek) | tall houses in the lake whose lowest floor is water, where a boat or a swimmer comes in, with stairs up to the dry floors |
+| Living above, work below | **The Hatch** (Nha-Enasa) | the shop's dry counter over the drowned half of the building, where its goods and pens are |
+| Boats over a drowned street | **Nemeon** (Murkwood) | a moored village, and under it the old street, swum from house to house |
+| A house of floors, dry to drowned | Yina (Okuwun) | one tall house gone down into the river: dry, then ankle deep, then waist deep, then full |
+| A stair down into the water | **Hirecan** (Chixathe) | terraces round a sinkhole, the lowest rooms beyond a short swim |
+
+What the game can do was measured from the records of the base game and the mods we have
+([the measurements](province-silhouettes.md), section 4):
+
+- **Out of doors the water is one surface at one height.** A house without a floor that stands in it, with its walls going down below
+  the surface, is entered by swimming under the wall. That way is open to everybody when the swim is ten metres or
+  less.
+- **A door stands above the water or in water to the waist**, as the base game's do. The swim lies beyond the door, inside, where the
+  water is a placed sheet and one room may have several at different heights. No door is opened by a swimmer until our first one has been
+  tried in the game.
+- **Air** is a floor or a ledge above the sheet of water in the same room, or a room of its own behind a door. The open sea has none.
+- **People stand, sit, sleep, work and sell on dry floors and decks, and wade to the waist.** The base game has nobody at home, no bed,
+  no chair and no shop in deeper water. A resident below the surface is therefore not promised until the first of the six to be
+  built has tried one in the game. Until then the life under the water is shown by what is there: pens, racks, nets, gardens of weed,
+  stores, egg niches, lamps that need no flame, a street with its doors open.
+- **A stranger who cannot breathe water** always has a dry way to the people, the trade and whatever the main quest needs. What only a
+  swimmer reaches is extra, and good.
+
+*Test:* say what a person who breathes water does in this place that another person cannot, and which bullet above delivers it.
+**Fail** if it is one of the six and there is nothing to say, if its kind is another one's, or if a bullet is broken. A seventh is
+not added.
 
 ## Names
 
@@ -215,9 +400,11 @@ All are from the draft of 2026-12-24.
 A record passes when every answer is as given. The reviewer answers from the record and the research alone, and never from the
 writer's reasons.
 
-1. With the people and the story covered, would a player walk to it? (Yes.)
+1. What is its form, is that form its region's share, and is it met from afar, at the rim or inside? With the people and the story
+   covered, would a player walk to it, or go on once he saw it? (Three plain answers, and yes.)
 2. What is the sentence of rule 2, and does the citation document X? (One sentence, one change, yes.)
-3. Which hard fact does it touch, and does it respect it? (Named, yes.)
+3. Which hard fact does it touch, and does it respect it? Stone cut or laid by living Argonians: which of the four reasons? A settlement
+   half in the water: which of the six kinds? (Said, yes.)
 4. Who or what made it, why here, and where does the player find out? (Three plain answers.)
 5. What does the player do there with his body, and what does he take? (A verb and a part of the place; a give.)
 6. What needs magic to be true? (Nothing; or one documented power, in one of the few.)

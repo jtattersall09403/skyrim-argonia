@@ -164,11 +164,13 @@ field each answer below is written in. The order is:
 2. **The one thing.** Start from the ground and from whose place it is: the tribe's or people's own row in `story/lore/tribes.md` or
    its topic file, the region's page, and what the water, the beasts and the plants do there. Pick one documented thing, open its
    source, and write the sentence of rule 2: the lore has X; here, because of Y, it is X with one thing changed. The change makes a
-   form that a kit builds. Where nothing comes, go back to the lore for another X; never add a marvel to an ordinary place.
+   form that a kit builds. Take the form from places-of-wonder, "The forms": the region's row in its share says which places are
+   the cliff, the sinkhole, the hollow trunk, the canopy and the rest, and the form's row says what the ground must have. Stone in
+   living hands and a settlement half in the water each have their section there. Where nothing comes, go back to the lore for another X; never add a marvel to an ordinary place.
 3. **Above and below.** The kind says only how much stands above the ground, and changes where the design wants another. What
    lies under is designed for this place, of whatever size the idea asks for, and is a different sort of space from what shows.
-4. **The outline, from the ground up.** The one thing gives the place its largest mass, and that mass is like no other
-   place's. An outline or a picture already made for it is a start, changed freely: the design leads
+4. **The outline, from the ground up.** The one thing gives the place its largest mass above the ground, and that mass is like no
+   other place's. A place met at a rim or inside has its rim, and what stands there to bring a player to it, for its outline. An outline or a picture already made for it is a start, changed freely: the design leads
    ([province-silhouettes](../../../docs/design/province-silhouettes.md), "Changing a design").
 5. **What is happening now, what people do there, and the sound, light or smell**, each a consequence of the form (rule 9). Write who or
    what made the place and where a player finds that out (rule 4).

@@ -407,6 +407,24 @@ listed in it. The last column says what kind of place it can honestly become.
 | The old Hist lands lie drowned in the south and east; Ixtaxh had only its topmost chamber above the silt | `regions/murkmire.md`, `regions/waters.md` | a small stone room in a marsh with a pyramid under it |
 | Silyanorn, under Stormhold, was built round a waterfall | `fact.stormhold-waterfall` | falling water inside a ruin |
 
+### What the ground and the lore give for forms
+
+| Documented | Where | The form it bears |
+|---|---|---|
+| The Hist's roots run beneath "the soil and soft white limestone of Black Marsh" | UESP Lore:Argonian | rock that is easily cut, and that falls in: cliff homes and sinkholes |
+| "The Swallowed Grove is a subterranean jungle formed from a sinkhole", with a ritual chamber deep in it; the Argonians call it Ree-An-Wo, a place "where dreams walk" | `fact.swallowed-grove-sinkhole`, `fact.swallowed-grove-dreams` | a place met at the rim and gone down into |
+| Mazzatun's nests "hung along the cliffs at the summit"; Bright-Throat and Root-Whisper stood on rocky cliffs over Oliis Bay | `fact.mazzatun-uxith`, `regions/murkmire.md` | homes on and in a face |
+| "Some strange and reclusive Argonians take on troglophile lifestyles, living in underground caves" | UESP Lore:Argonian | a people in the rock |
+| The Red-Dream people have "Flood Homes" and move to the ruins in dry times, since the ruins "are underwater for significant periods of the year" | UESP Lore:Tribes of Blackwood: Red-Dream People | a settlement with a wet and a dry part |
+| Archon's children play tag and fight under water; Lakemire xanmeer is under water and was an Argonian water mage's | `fact.archon-marsh-tag`, `fact.archon-jaw-beetle-fight`, `fact.lakemire-xanmeer` | rooms under the surface that people use as a matter of course |
+| Cypress, bog willow and mangrove grow in the marsh; the Kothringi made drums as large as a wamasu from hollow logs | UESP Lore:Black Marsh; `topics/kothringi.md` | a hall in a trunk. No source has a village in one: that step is ours |
+
+Real places of the same forms, from Wikipedia: Vardzia ("excavated from the slopes" of a mountain, "some five hundred meters and in up to
+nineteen tiers"); Uçhisar (a "60-metre-high 'castle' which is actually a rock formation", "crisscrossed by numerous underground
+passageways and rooms", perhaps a thousand people); the Bandiagara cliffs, whose villages stand along the foot and whose caves were cut to
+bury the dead above the floods; cenotes ("a collapse of limestone bedrock exposes groundwater"); Chand Baori (3,500 steps down thirteen
+storeys, about thirty metres, to a tank).
+
 ### Hard facts
 
 A place that contradicts one of these is wrong however good it is.
@@ -418,7 +436,8 @@ A place that contradicts one of these is wrong however good it is.
 | Argonians hatch from eggs that the tribe tends together at its Hist, and look like the tribe whose Hist hatched them, not like their parents | UESP Lore:Argonian; `topics/hist-and-sap.md` |
 | An Argonian does not grow with age. The largest people are the Naga, "usually seven to eight feet tall". A larger one is a behemoth, made by a Hist with sap for a purpose | `fact.naga`; `topics/fauna-hazards.md` |
 | The Hist change a body, a tribe or a season through sap and egg. They are old, shared and not understood, and speak in visions, through a tree-minder or a sap-speaker. No Hist is a child, a pupil, a joker or a friend | `topics/hist-and-sap.md` |
-| Since the Duskfall living Argonians do not build in stone, the Xit-Xaht of Mazzatun apart, and metal from after it is very rare | `topics/material-culture.md`, `tribes.md` |
+| Since the Duskfall most Argonians do not build in stone: they believe it foolish, because it comes of the fear of death and forgetting, and "stone is a moral error". It is a belief and not a law. The Xit-Xaht never stopped; the Stone-Nest of Solstice still "live within and actively maintain stone xanmeers" and "are renowned for their stonework"; border tribes of Blackwood live in sunken xanmeers and Ayleid ruins. Stone in living hands needs one of the reasons in [the rules](../design/places-of-wonder.md), "Stone" | UESP Lore:Argonian, Lore:Xanmeer, Lore:Xit-Xaht, Lore:Stone-Nest; `topics/material-culture.md`, `fact.pf-border-ruin-housing` |
+| Metal made since the Duskfall is very rare | `topics/material-culture.md` |
 | No Kothringi, Lilmothiit or Cantemiric Velothi has lived since the Flu of 2E 560; Stillrise's dead are the documented exception | `topics/kothringi.md`, `topics/lost-peoples.md` |
 | Nothing Dwemer is documented in Black Marsh | [place-names](place-names.md), section 2 |
 | The province is tropical. No snow or ice lies in it, and foreign crops fail | `black-marsh-province.md` |
