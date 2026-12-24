@@ -7,15 +7,16 @@ group: main
 tier: 0
 status: concept
 shapes:
-- HEIST
-- INFILTRATION
+- THEFT
 region: tulmek-washes
 settlement: blackrose-prison
 anchorPlaces:
 - blackrose-prison
 - blackrose
-premise: The Toh-Reel-Ka's new Reel-Ka gets into Blackrose Prison as a guest, unseen or by force and takes the first of
-  the kings' seal-stones from the old warden's vault, whose key the Naga chief carries.
+- helstrom
+premise: The first seal-stone is in the old warden's vault in Blackrose Prison, and the raj-kaal of the people who live there
+  has the key on his belt. The player gets into the prison as a guest, unseen or by force, and takes the stone out of the
+  vault before a rival collector can buy it.
 costTier: L
 milestone: 2
 touches:
@@ -27,23 +28,23 @@ touches:
   access: write
 - id: npc.mn.okaz-teel
   access: write
-- id: faction.mn.blackrose-heirs
-  access: write
 - id: thing.mn.seal-stone-thief
   access: write
+- id: quest.main.mn13
+  access: read
 - id: quest.main.mn15
   access: read
 - id: quest.main.mn16
   access: read
 sources:
 - story/design/quests/lines/main-plot.md §5 quest 14
-- §6
-- §9
+- story/design/quests/lines/main-plot.md §6
+- story/design/quests/lines/main-plot.md §9
 essentialTopics:
 - topic.mn14-gate
+- topic.mn14-terms
 - topic.mn14-toll
 - topic.mn14-duel
-- topic.mn14-yield
 startWhen:
   questStage:
   - quest.main.mn13
@@ -51,316 +52,724 @@ startWhen:
   - 90
 start: 10
 recordStatus: design
-foundation: 'Written 2026-11-17 from main-plot.md quest 14, passed by the owner. Starts with MN15 and MN16 on MN13''s last
-  stage (Never-Writes-Twice made the player a Reel-Ka and marked the three places); the order is the player''s. Three ways
-  in (toll, Speech 75 or a duel that ends in a yield; unseen; by force) leave three states inside (guest, unseen, enemy),
-  each its own stage with its own entry. The quest ends when the stone is taken: one end stage says where the other stones lie and where all three go
-  (their quests keep their own markers). When the last stone quest ends, MN17 shows its first step, the report to
-  Never-Writes-Twice in Helstrom (Ka-Deelith and her last order). The Collector''s side quest is not in this record; his
-  offer and what killing him loses are told here.'
+foundation: 'Built from main-plot.md §5 quest 14. Kept: the gate-captain with his toll of 300 gold, his Speech 75 and his
+  duel; the three states inside (guest, unseen, enemy); the raj-kaal''s key at 1,000 gold; the Expert lock; the Collector
+  with his ring and the sapphire he hopes to pay with, which stands in for the plot''s purse of 400 gold and is worth the
+  same. The gate-captain stands out on the way from Blackrose, out of sight of the walls, so his talk and his duel are his
+  own affair. The ten heirs on the walls and in the yard are the ten the place promises. When the player is let in, those
+  ten change from fighters to hosts behind a fade to black, and killing one of them before that ends any bargaining. The Collector''s
+  own errand (main-plot.md §6) is a side quest of its own that is not written yet, so nothing here promises it. The quest
+  ends when the stone is taken, whatever state the player is in. Who the quest cannot go on without: Never-Writes-Twice.'
 recordSources:
-  place: 'python -m tools.newworld.place_card blackrose-prison --mined (Cracked Tusk: two keep interiors, CrackedTuskKeep01
-    as the chief''s hall, CrackedTuskKeep02 as the drowned lower cells; the warden''s vault is added off the hall from Skyrim''s
-    Imperial fort pieces)'
+  places:
+  - the place record blackrose-prison (newworld/story/data/db/place.jsonl, place_note.jsonl, place_give.jsonl), read 24 December
   lore:
-  - story/lore/topics/prisons.md §Blackrose Prison, §The Rose in 4E 201
-  - story/lore/tribes.md §Naga
-  - story/design/quests/lines/main-plot.md §3, §5 quest 13 and 14, §6
-centrepiece: INFILTRATE
+  - story/lore/topics/prisons.md, Blackrose Prison, The Rose in 4E 201
+  - story/lore/tribes.md, Naga
+  - story/design/quests/lines/main-plot.md §3, §5 quests 13 and 14, §6
+centrepiece: HEIST
 actionPlan:
 - skill: Speech
   use: persuade
-  reason: the gate-captain lets a Reel-Ka through for words alone at Speech 75
+  reason: the gate-captain lets a player in for words alone at Speech 75
 - skill: One-Handed
   use: duel
-  reason: the gate-captain duels a challenger and yields when badly hurt (Two-Handed, Destruction or any fighting skill
-    serves alike)
+  reason: the gate-captain takes any challenge and yields when he is badly hurt (any fighting skill)
 - skill: Sneak
-  use: slip-past
-  reason: past the gate and the yard's guards unseen; Illusion's Invisibility serves
+  use: sneak-past
+  reason: the walls, the yard and the hall, for a player nobody has let in (Invisibility alike)
+- skill: Pickpocket
+  use: lift-a-key
+  reason: the vault key on the raj-kaal's belt; the ring on the Collector's hand
 - skill: Lockpicking
   use: pick-a-lock
-  reason: the warden's vault has an Expert lock
-- skill: Pickpocket
-  use: pickpocket
-  reason: the vault key on the Naga chief; the Collector's ring (hard)
+  reason: the vault's Expert lock
 - skill: Archery
-  use: fight
-  reason: 'by force: the garrison in the yard and the chief in his hall (any fighting skill)'
+  use: kill-from-range
+  reason: the heirs on the walls, for a player who comes to fight
 truth:
 - id: t1
   when: when the last of the old kings fell
   who:
-  - the kings' priests
+  - npc.mn.priest-ghost
   where: Teku-Sul Spire
-  what: The three seal-stones of the gate were carried off; one passed from hand to hand until a masked thief who sought
-    the Eye was taken with it.
+  what: The kings' priests sent the three seal-stones of the gate far apart. The first passed from hand to hand for ages,
+    until a masked thief who wanted the Eye got hold of it.
 - id: t2
   when: the Third Era
   who:
   - the masked thief
   where: Blackrose Prison
-  what: The thief died in the Rose's cells. The wardens put his stone in the warden's vault off the great hall, where it
-    has lain since.
+  what: The thief was caught with the stone and died in the prison's cells. The warden locked it in his own vault, off the
+    great hall, and it has been there since.
 - id: t3
   when: generations before 4E 201
   who:
-  - the Blackguards' heirs
+  - npc.mn.corvus-ulvius
+  - npc.mn.okaz-teel
   where: Blackrose Prison
-  what: The prison-born heirs of the Rose's inmates took the fortress. In 4E 201 they live on the upper walls under a Naga
-    raj-kaal, Okaz-Teel, who carries the vault's key on his belt. They attack strangers on sight. Their gate-captain, Corvus
-    Ulvius, stands outside the gate and lets in whom he chooses, for a toll, for good words or for a fight he loses.
+  what: When the Empire left, the descendants of the prison's inmates, the Blackguards' heirs, took the place for their own.
+    They live by tolls and robbery on the Blackrose roads and attack any stranger who comes in without leave. A Naga, Okaz-Teel,
+    is their raj-kaal, or war-chief. He carries the old warden's key. Corvus Ulvius is captain of the gate, and he lets in
+    whoever pays him, talks him round or beats him.
 - id: t4
   when: days before the player comes
   who:
   - npc.mn.ennodius-vanin
-  where: the chief's hall
-  what: The Collector came to buy the stone, paid the gate's toll and is the chief's guest. Okaz-Teel told him to wait while
-    he learns what the stone is worth. He wears a ring of Kothringi silver that helps hands at locks and pockets.
+  where: the raj-kaal's hall
+  what: The Collector paid the toll and offered to buy the stone. Okaz-Teel has put him off, because a man who wants an old
+    stone that much might pay more for it next week. He sits in the hall and waits.
+- id: t5
+  when: a month before the player comes
+  who:
+  - npc.mn.ennodius-vanin
+  where: Black Marsh
+  what: The Collector sold the Unbound what he knew about Orestheia, and they sent people there.
 facts:
 - id: fact.mn14.stone-in-vault
-  claim: The thief's seal-stone lies in the old warden's vault, a locked room off the chief's hall in Blackrose Prison.
+  claim: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
   from: t2
 - id: fact.mn14.key-on-chief
-  claim: Okaz-Teel, the Naga raj-kaal who leads the prison's people, carries the vault's key.
+  claim: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's key on his belt.
   from: t3
 - id: fact.mn14.hostile
-  claim: The Blackguards' heirs who live in the prison attack strangers on sight.
+  claim: The Blackguards' heirs attack any stranger who comes into the prison without leave.
   from: t3
 - id: fact.mn14.gate-ways
-  claim: Corvus Ulvius lets a stranger through the gate as a guest for 300 gold, for good words or if the stranger beats
-    him in a duel; a guest is not attacked inside.
+  claim: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest
+    is not attacked, unless the guest steals or draws blood.
   from: t3
 - id: fact.mn14.collector-here
-  claim: The Collector is Okaz-Teel's guest in the hall, waiting to buy the stone.
+  claim: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
   from: t4
 - id: fact.mn14.ring
-  claim: The Collector's ring of Kothringi silver helps the hands at locks and pockets.
+  claim: The Collector's silver ring makes its wearer better at picking locks.
   from: t4
+- id: fact.mn14.lock
+  claim: The vault's lock is the old warden's own, and only an expert could pick it. The vault door is round a corner from
+    the raj-kaal's chair.
+  from: t4
+- id: fact.mn14.sold-orestheia
+  claim: The Collector sold the Unbound what he knew about Orestheia, a month ago.
+  from: t5
 cast:
 - id: npc.mn.corvus-ulvius
+  name: Corvus Ulvius
+  wants: the toll, and now and then a fight worth telling them about on the walls
+  fears: losing to someone who has not earned it
   persona:
+    invented: true
     race: Imperial
     sex: male
-    role: gate-captain of Blackrose Prison, a Blackguard heir born in the Rose
-    invented: true
-  wants: the gate's toll, and a fight now and then to show the walls he is still the best of them
-  fears: the walls seeing him beaten
+    role: gate-captain of Blackrose Prison, one of the Blackguards' heirs, born in it
+    personality:
+      situation: he stands on the marsh path all day and sees perhaps two people
+      attitude: friendly, because he enjoys his work; he would rather have a fight than the gold
+      cares: his record at the gate, eleven years without a loss
+      register: arch
+      why: he was born in a cell and has made a good joke of it ever since
   knowledge:
     fact.mn14.gate-ways: knows
     fact.mn14.hostile: knows
     fact.mn14.key-on-chief: knows
+    fact.mn14.stone-in-vault: knows
     fact.mn14.collector-here: knows
-  name: Corvus Ulvius
 - id: npc.mn.okaz-teel
+  name: Okaz-Teel
+  wants: the best price for a stone he has no use for
+  fears: looking like a man who can be hurried
   persona:
-    race: Argonian (Naga breed)
-    sex: male
-    role: raj-kaal of the Blackguards' heirs in Blackrose Prison
     invented: true
-  wants: the best price for the stone; the Rose kept the heirs'
-  fears: the Toh-Reel-Ka taking the Rose back for the Xeech-Leel
+    race: Argonian (Naga)
+    sex: male
+    role: raj-kaal, or war-chief, of the Blackguards' heirs in Blackrose Prison
+    personality:
+      situation: two people now want the same old stone, and he means to find out what it is worth
+      attitude: slow, amused, never raises his voice
+      cares: what things fetch, and who had the nerve to ask
+      register: careful
+      why: he came out of the inner swamps with nothing and bargained or killed for everything since
   knowledge:
     fact.mn14.stone-in-vault: knows
     fact.mn14.key-on-chief: knows
     fact.mn14.collector-here: knows
-  name: Okaz-Teel
 - id: npc.mn.ennodius-vanin
-  wants: the Eye, after twenty years of hunting it (main-plot §4)
-  fears: being beaten to it by the Toh-Reel-Ka
+  name: Ennodius Vanin
+  wants: the Eye, after twenty years of hunting it
+  fears: that someone younger will get to it first
+  persona:
+    invented: true
+    race: Imperial
+    sex: male
+    role: a relic-hunter whom people call the Collector
+    personality:
+      situation: he has sat on this bench for days and been offered soup
+      attitude: courteous and frank about his own faults, as if they were a good story
+      cares: the Eye; everything else has a price
+      register: salesman
+      why: he has outlived three partners, and it has left him cheerful
   knowledge:
     fact.mn14.stone-in-vault: knows
+    fact.mn14.key-on-chief: knows
     fact.mn14.collector-here: knows
     fact.mn14.ring: knows
-  name: Ennodius Vanin
+    fact.mn14.lock: knows
+    fact.mn14.sold-orestheia: knows
 - id: npc.mn.never-writes-twice
   name: Never-Writes-Twice
+  persona:
+    status: existing in the Helstrom draft (newworld/places/helstrom/people.jsonl)
+    race: Argonian
+    sex: female
+    role: the order's officer
+  knowledge:
+    fact.mn14.hostile: knows
 things:
-- id: thing.mn.seal-stone-vault
-  kind: item
-  name: Seal-Stone of Orestheia
-  source: 'stated alike in MN14 to MN17: from Orestheia (MN15); the player may carry it already'
-  where: carried
-- id: thing.mn.seal-stone-deep
-  kind: item
-  name: Seal-Stone of Vorannuhl
-  source: 'stated alike in MN14 to MN17: from Vorannuhl (MN16); the player may carry it already'
-  where: carried
 - id: thing.mn.seal-stone-thief
   kind: item
   name: Seal-Stone of Blackrose
-  source: 'new: a quest item on King of the Murkmire''s crystal (main-plot §9, checked there), one of three alike; the gate''s
-    sockets take it in MN18'
+  source: 'new: a stone of our own made model, stated alike in MN14, MN17 and MN18'
+  where: in the Warden's Chest in the warden's vault
   states:
-    before-take: in the vault's chest
-    after-take: carried until MN18 sets it in the gate
-  where: the warden's vault, in thing.mn14.vault-chest
+    before: in the chest
+    after: carried until MN18
 - id: thing.mn14.vault-chest
   kind: container
   name: Warden's Chest
-  source: 'new: an Imperial chest (Skyrim''s) in the warden''s vault, unlocked; owned by Okaz-Teel'
-  states:
-    all: in the vault
+  source: 'new: Skyrim''s strongbox, unlocked, Okaz-Teel''s'
   where: the warden's vault
+  states:
+    all: in the vault; the stone is all that is in it
 - id: thing.mn14.vault-door
   kind: door
   name: Warden's Vault
-  source: 'new: the vault door off the chief''s hall, Expert lock, its key thing.mn14.vault-key (the vault is added from
-    Skyrim''s Imperial fort pieces, main-plot §5 quest 14)'
+  source: the place's own vault door, Expert lock, its key on Okaz-Teel
+  where: round a corner off the raj-kaal's hall
   states:
     all: locked until opened
-  where: the chief's hall
 - id: thing.mn14.vault-key
   kind: item
   name: Warden's Vault Key
-  source: 'new: a key, carried by Okaz-Teel; sold by him to a guest for 1,000 gold'
+  source: new
+  where: on Okaz-Teel
   states:
-    all: on Okaz-Teel, or carried
-  where: Okaz-Teel
+    all: on Okaz-Teel until bought, lifted or taken from his body
 - id: thing.mn14.hall-door
   kind: door
   name: Raj-Kaal's Hall
-  source: the door from the yard into CrackedTuskKeep01 (the source's), named; using it at stage 10 (without leave) sets
-    flag.mn14.inside-unseen
-  where: the prison yard
+  source: the place's own door from the yard into the drum
+  where: the yard
 - id: thing.mn14.collector-ring
   kind: item
-  name: Collector's Ring of Kothringi Silver
-  source: 'new: a silver ring of Skyrim''s, enchanted Fortify Lockpicking 15 and Fortify Pickpocket 15, worn by the Collector;
-    pickpocketed (hard) or taken from his body'
-  where: npc.mn.ennodius-vanin
-- id: thing.mn14.collector-purse
-  kind: item
-  name: Collector's Purse
-  source: 'new: 400 gold in a purse, on the Collector; had only from his body (it is what he came to buy the stone with,
-    short of the chief''s price)'
-  where: npc.mn.ennodius-vanin
+  name: Collector's Silver Ring
+  source: 'new: a copy of Skyrim''s Ring of Major Lockpicking (100E1F:Skyrim.esm) under our name'
+  where: worn by the Collector
 placements:
+- ref: npc.mn.never-writes-twice
+  kind: person
+  enabled: true
+  formKey: helstrom:actor:helstrom.JVCV7101QV5QE2000KQ5RJ8WRY
+  name: Never-Writes-Twice
+  anchor:
+    place: helstrom
+    room: The Xanmeer
+    rule: navmesh
+    need: Never-Writes-Twice at the back desk of the Runners' Room in the Xanmeer, apart from Nesh-Deeka
+  waits:
+    from: 10
+    to: 90
+    at: helstrom:ref:helstrom.XANTALLYOFFICER
+- ref: door.mn.tally-room
+  kind: door
+  enabled: true
+  formKey: helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C
+  anchor:
+    place: helstrom
+    rule: surface
+    need: the east door behind the throne in Helstrom's Xanmeer, named "Runners' Room"
+  placeName: Runners' Room
+- ref: marker.mn13.blackrose-prison
+  kind: marker
+  enabled: true
+  name: Blackrose Prison
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: the gate between two bastions
+- ref: marker.mn14.blackrose
+  kind: marker
+  enabled: true
+  name: Blackrose
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: blackrose
+    rule: navmesh
+    need: the quay where the boat from Korydon ties up
+- ref: marker.mn14.captain
+  kind: marker
+  enabled: true
+  name: The Gate-Captain's Post
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: on the way in from Blackrose, before the gate, behind a bank or a broken wall that shuts off the prison's walls
+      and gate from sight and bowshot
+- ref: marker.mn14.chair
+  kind: marker
+  enabled: true
+  name: The Raj-Kaal's Chair
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: blackrose-prison
+    room: Raj-Kaal's Hall
+    rule: navmesh
+    need: the raj-kaal's chair in the hall
+- ref: marker.mn14.bench
+  kind: marker
+  enabled: true
+  name: The Guest's Bench
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: blackrose-prison
+    room: Raj-Kaal's Hall
+    rule: navmesh
+    need: a guest's bench in the hall, away from the raj-kaal's chair
 - ref: npc.mn.corvus-ulvius
   kind: person
+  enabled: true
   base:
     kind: template_person
-    id: 'to choose: an Imperial bandit chief template (Skyrim)'
+    id: Skyrim.esm:03DF07
+    about: EncBandit06Boss1HImperialM in its own kit
   anchor:
     place: blackrose-prison
     rule: navmesh
-    need: the gate-captain outside the prison's main gate, a step from the road where the player arrives
-  enabled: true
-  level: 30
-  owner: faction.mn.blackrose-heirs
+    need: the gate-captain's post on the way in from Blackrose, out of sight and bowshot of the walls, with room for a fight
   name: Corvus Ulvius
+  level: 30
+  band: faction.mn14.rose
+  killChoice: true
+  waits:
+    from: 10
+    to: 90
+    at: marker.mn14.captain
 - ref: npc.mn.okaz-teel
   kind: person
+  enabled: true
   base:
     kind: template_person
-    id: 'to choose: an Argonian of the Naga breed''s look (our ecology), a chief''s template'
+    id: 020350:ArgoniaNewWorld.esm
+    about: Curse of Cipactli's Naga Elite, a man, in his own kit
   anchor:
     place: blackrose-prison
-    rule: navmesh
-    need: the raj-kaal's seat in the chief's hall (CrackedTuskKeep01)
     room: Raj-Kaal's Hall
-  enabled: true
-  level: 36
-  killChoice: true
+    rule: navmesh
+    need: the raj-kaal's chair, with the vault's door round a corner from it
   name: Okaz-Teel
+  level: 36
+  band: faction.mn14.rose
+  killChoice: true
+  waits:
+    from: 10
+    to: 90
+    at: marker.mn14.chair
 - ref: npc.mn.ennodius-vanin
   kind: person
-  base:
-    kind: template_person
-    id: the Collector's own (MN06 places him first as a note; this is his first standing self)
-  anchor:
-    place: blackrose-prison
-    rule: navmesh
-    need: a guest's bench in the chief's hall, apart from the garrison
-    room: Raj-Kaal's Hall
   enabled: true
-  level: 20
-  killChoice: true
-  name: Ennodius Vanin
-- ref: npc.mn14.heir-guard
-  kind: person
   base:
     kind: template_person
-    id: 'to choose: bandit templates (Skyrim), one per post'
-  count: 8
+    id: Skyrim.esm:102D62
+    about: WERoad02NobleM, an Imperial man in fine clothes, level 4
+  anchor:
+    place: blackrose-prison
+    room: Raj-Kaal's Hall
+    rule: navmesh
+    need: a guest's bench away from the raj-kaal's chair
+  name: Ennodius Vanin
+  level: 20
+  band: faction.mn14.rose
+  killChoice: true
+  waits:
+    from: 10
+    to: 90
+    at: marker.mn14.bench
+- ref: npc.mn14.heir-1
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D1F
+    about: one of Skyrim's bandits of the sixth tier in their own kit
   anchor:
     place: blackrose-prison
     rule: navmesh
-    need: eight Blackguard heirs on the upper walls and in the yard; the vault's side of the hall seen by none of them at
-      night
+    need: a man with a sword at the gate, inside it
   name: Blackguard Heir
   level: 26
   hostile: true
-- ref: thing.mn14.vault-door
+- ref: npc.mn14.host-1
+  kind: person
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D1F
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: 'the same post as npc.mn14.heir-1: a man with a sword at the gate, inside it'
+  name: Blackguard Heir
+  level: 26
+  band: faction.mn14.rose
+- ref: npc.mn14.heir-2
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D25
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: a man with a sword at the gate, on its other side
+  name: Blackguard Heir
+  level: 26
+  hostile: true
+- ref: npc.mn14.host-2
+  kind: person
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D25
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: 'the same post as npc.mn14.heir-2: a man with a sword at the gate, on its other side'
+  name: Blackguard Heir
+  level: 26
+  band: faction.mn14.rose
+- ref: npc.mn14.heir-3
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:037C45
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: an archer on the wall over the gate
+  name: Blackguard Heir
+  level: 26
+  hostile: true
+- ref: npc.mn14.host-3
+  kind: person
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:037C45
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: 'the same post as npc.mn14.heir-3: an archer on the wall over the gate'
+  name: Blackguard Heir
+  level: 26
+  band: faction.mn14.rose
+- ref: npc.mn14.heir-4
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:037C48
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: an archer on the bastion west of the gate
+  name: Blackguard Heir
+  level: 26
+  hostile: true
+- ref: npc.mn14.host-4
+  kind: person
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:037C48
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: 'the same post as npc.mn14.heir-4: an archer on the bastion west of the gate'
+  name: Blackguard Heir
+  level: 26
+  band: faction.mn14.rose
+- ref: npc.mn14.heir-5
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:037C44
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: an archer on the bastion east of the gate
+  name: Blackguard Heir
+  level: 26
+  hostile: true
+- ref: npc.mn14.host-5
+  kind: person
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:037C44
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: 'the same post as npc.mn14.heir-5: an archer on the bastion east of the gate'
+  name: Blackguard Heir
+  level: 26
+  band: faction.mn14.rose
+- ref: npc.mn14.heir-6
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D1E
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: a woman with a sword at the forge in the yard
+  name: Blackguard Heir
+  level: 26
+  hostile: true
+- ref: npc.mn14.host-6
+  kind: person
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D1E
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: 'the same post as npc.mn14.heir-6: a woman with a sword at the forge in the yard'
+  name: Blackguard Heir
+  level: 26
+  band: faction.mn14.rose
+- ref: npc.mn14.heir-7
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D24
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: a woman with a sword walking the ring of the yard
+  name: Blackguard Heir
+  level: 26
+  hostile: true
+- ref: npc.mn14.host-7
+  kind: person
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D24
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: 'the same post as npc.mn14.heir-7: a woman with a sword walking the ring of the yard'
+  name: Blackguard Heir
+  level: 26
+  band: faction.mn14.rose
+- ref: npc.mn14.heir-8
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:037C49
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: an archer over the yard, on the drum's stair
+  name: Blackguard Heir
+  level: 26
+  hostile: true
+- ref: npc.mn14.host-8
+  kind: person
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:037C49
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: 'the same post as npc.mn14.heir-8: an archer over the yard, on the drum''s stair'
+  name: Blackguard Heir
+  level: 26
+  band: faction.mn14.rose
+- ref: npc.mn14.heir-9
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3CA9
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: an Argonian mage by the door to the raj-kaal's hall, with a way past behind the stair
+  name: Blackguard Heir
+  level: 26
+  hostile: true
+- ref: npc.mn14.host-9
+  kind: person
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3CA9
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    rule: navmesh
+    need: 'the same post as npc.mn14.heir-9: an Argonian mage by the door to the raj-kaal''s hall, with a way past behind
+      the stair'
+  name: Blackguard Heir
+  level: 26
+  band: faction.mn14.rose
+- ref: npc.mn14.heir-10
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D1F
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    room: Raj-Kaal's Hall
+    rule: navmesh
+    need: a man with a sword just inside the raj-kaal's hall, at the far end from the vault
+  name: Blackguard Heir
+  level: 26
+  hostile: true
+- ref: npc.mn14.host-10
+  kind: person
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D1F
+    about: one of Skyrim's bandits of the sixth tier in their own kit
+  anchor:
+    place: blackrose-prison
+    room: Raj-Kaal's Hall
+    rule: navmesh
+    need: 'the same post as npc.mn14.heir-10: a man with a sword just inside the raj-kaal''s hall, at the far end from the
+      vault'
+  name: Blackguard Heir
+  level: 26
+  band: faction.mn14.rose
+- ref: thing.mn14.hall-door
   kind: door
+  enabled: true
   base:
     kind: existing_base
-    id: 'to choose: an Imperial fort door (Skyrim)'
+    id: the door from the yard into the drum, up to the raj-kaal's hall, bound by its reference once Blackrose Prison is drafted
   anchor:
     place: blackrose-prison
     rule: surface
-    need: a locked door in the chief's hall wall into a small added room, the warden's vault
+    need: the door from the yard into the drum, named "Raj-Kaal's Hall"
+  placeName: Raj-Kaal's Hall
+- ref: thing.mn14.vault-door
+  kind: door
+  enabled: true
+  base:
+    kind: existing_base
+    id: the vault's iron door, bound by its reference once Blackrose Prison is drafted
+  anchor:
+    place: blackrose-prison
     room: Raj-Kaal's Hall
+    rule: surface
+    need: the vault's iron door, round a corner from the raj-kaal's chair, named "Warden's Vault"
   lock:
     level: expert
     key: thing.mn14.vault-key
-  owner: npc.mn.okaz-teel
   placeName: Warden's Vault
 - ref: thing.mn14.vault-chest
-  kind: container
+  kind: thing
+  enabled: true
   base:
     kind: existing_base
-    id: 'to choose: an Imperial chest (Skyrim)'
+    id: Skyrim.esm:09424C
   anchor:
     place: blackrose-prison
-    rule: surface
-    need: one chest in the warden's vault
     room: Warden's Vault
+    rule: surface
+    need: a strongbox in the vault with the stone in it, apart from the place's own hoard
   owner: npc.mn.okaz-teel
   name: Warden's Chest
 - ref: thing.mn.seal-stone-thief
   kind: thing
+  enabled: true
   base:
     kind: template_item
-    id: 'to choose: King of the Murkmire''s crystal'
+    id: 021CF6:ArgoniaNewWorld.esm
+    model: argonia/vakkastone.nif
   container: thing.mn14.vault-chest
   name: Seal-Stone of Blackrose
 - ref: thing.mn14.vault-key
   kind: thing
+  enabled: true
   base:
     kind: item
     id: thing.mn14.vault-key
   carriedBy: npc.mn.okaz-teel
+  name: Warden's Vault Key
 - ref: thing.mn14.collector-ring
   kind: thing
+  enabled: true
   base:
     kind: template_item
-    id: 'to choose: a silver ring (Skyrim)'
+    id: Skyrim.esm:100E1F
+    about: Ring of Major Lockpicking
   carriedBy: npc.mn.ennodius-vanin
-- ref: thing.mn14.collector-purse
+  name: Collector's Silver Ring
+- ref: thing.mn14.collector-sapphire
   kind: thing
+  enabled: true
   base:
     kind: item
-    id: item.gold
-  count: 400
+    id: 063B44:Skyrim.esm
   carriedBy: npc.mn.ennodius-vanin
-- ref: thing.mn14.hall-door
-  kind: door
-  formKey: the source's door into CrackedTuskKeep01 (to read from the census when built)
-  placeName: Raj-Kaal's Hall
-- ref: marker.mn13.blackrose-prison
-  kind: marker
-  formKey: placed by MN13 (stated alike)
-  placeName: Blackrose Prison
-  name: Blackrose Prison
+  name: Sapphire
 hooks:
 - thing: thing.mn14.hall-door
   hook: activate
   setsFlag: flag.mn14.inside-unseen
-  note: 'counts only at stage 10 (its successor is at 10 alone): the player came in without the gate-captain''s leave'
+  note: counts before anyone has let the player in
 conclusions:
 - id: c1
-  statement: The first stone is in the warden's vault, and the chief's key opens it.
+  statement: The seal-stone is in the vault off the raj-kaal's hall, and he has the key.
   clues:
   - k1
   - k2
@@ -373,6 +782,7 @@ clues:
   - fact.mn14.key-on-chief
   supports:
   - c1
+  kind: lead
 - id: k2
   form: thing
   carrier: thing.mn14.vault-door
@@ -380,40 +790,281 @@ clues:
   - fact.mn14.stone-in-vault
   supports:
   - c1
+  kind: lead
 - id: k3
   form: line
   carrier: npc.mn.ennodius-vanin
   gives:
-  - fact.mn14.stone-in-vault
+  - fact.mn14.lock
   supports:
   - c1
+  kind: lead
 shapeData:
-  target: the thief's seal-stone in the warden's vault
-  guard: the Blackguard heirs on the walls and in the yard; the vault's Expert lock; the key on the raj-kaal
-  ways: the gate as a guest (300 gold, Speech 75 or a duel); unseen past the gate; by force
-  rival: the Collector, the chief's guest, who waits to buy the same stone
+  theftMode: commit
+  prize: the thief's seal-stone, in a strongbox in the old warden's vault
+  kept: off the raj-kaal's hall on the upper floor of the drum, behind an Expert lock; the only key is on the raj-kaal's belt;
+    ten of the Blackguards' heirs are on the walls, in the yard and in the hall
+  tellers:
+  - 'Corvus Ulvius: the vault is off the hall, and the raj-kaal has the key'
+  - 'Okaz-Teel: what the key costs'
+  - 'the Collector: the lock needs an expert, and the raj-kaal can''t see the door from his chair'
+  waysIn:
+  - 'as the gate-captain''s guest: three hundred gold, Speech 75, or a duel he yields'
+  - past the walls unseen, with the hall door unlocked
+  - by force
+  - 'then into the vault: the key bought for a thousand gold, lifted from the raj-kaal or taken from his body, or the lock
+    picked'
+  goesWrong: A player with no leave who is seen has the ten to fight. A guest who is caught stealing is set on by the raj-kaal
+    and his people, and the stone can still be taken from the vault. A lost duel is a death like any other. The stone can
+    be taken in every state.
+  afterwards: Okaz-Teel is a thousand gold richer, or robbed, or dead. The Collector has waited for nothing, and the order
+    has its first stone.
 stages:
 - id: 10
   place: blackrose-prison
-  journal: text.journal.mn14.10
-  journalText: "Never-Writes-Twice sent me after the three seal-stones. The thief's stone lies in the warden's vault at Blackrose Prison, whose people, the Blackguards' heirs, attack strangers on sight. Their gate-captain stands outside the gate. I need to get in past him."
-  objectives:
-  - id: gate
-    text: text.objective.mn14.gate
-    objectiveText: Get into Blackrose Prison; the gate-captain stands at the gate.
-    target: npc.mn.corvus-ulvius, marker.mn13.blackrose-prison
-    completeWhen:
-      questStage:
-      - quest.main.mn14
-      - ≥
-      - 15
+  learns: []
+  directions: 'From far off: a round grey fortress low in the marsh, eight fat towers set close round one that is twice as
+    tall, with fires burning along the tops of them.'
+  sends:
+    from: helstrom
+    to: blackrose-prison
+    lines:
+    - mn13:topic.mn13-report
+    routes:
+    - - by: rootworm
+        to: korydon
+        fare: 25
+      - by: boat
+        to: blackrose
+        fare: 15
+      - by: foot
+        to: blackrose-prison
+        way: country
+        heading: east
+        note: over the marsh from the quay and across a stream
   successors:
   - to: 90
-    until: 90
     when:
       hasItem:
       - thing.mn.seal-stone-thief
       - 1
+    until: 90
+  - to: 11
+    when:
+      topicHeardFrom:
+      - topic.mn14-way
+      - npc.mn.never-writes-twice
+  - to: 12
+    when:
+      topicHeardFrom:
+      - topic.mn14-terms
+      - npc.mn.corvus-ulvius
+  - to: 13
+    when:
+      flag:
+      - flag.mn14.inside-unseen
+      - true
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn.corvus-ulvius
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-1
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-2
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-3
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-4
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-5
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-6
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-7
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-8
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-9
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-10
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.never-writes-twice
+  journal: text.journal.mn14.10
+  journalText: The thief's seal-stone is in the warden's vault at Blackrose Prison. The prison is just east of Blackrose,
+    over the marsh from the quay. The people who live in it attack strangers, but their gate-captain stands outside, on the
+    way from Blackrose, and I may be able to deal with him. Never-Writes-Twice can tell me how to get to Blackrose.
+  objectives:
+  - id: gate
+    text: text.objective.mn14.gate
+    objectiveText: Get into Blackrose Prison.
+    target: npc.mn.corvus-ulvius, thing.mn14.hall-door, marker.mn14.blackrose, npc.mn.never-writes-twice
+    completeWhen:
+      questStage:
+      - quest.main.mn14
+      - ≥
+      - 13
+  information:
+    going: 'One of the three seal-stones that open the Kings'' Gate is in the warden''s vault at Blackrose Prison. The hunt''s
+      aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
+      meet under the sea, before the Unbound do.'
+    next: Go to Blackrose Prison and deal with the gate-captain who stands outside it; Never-Writes-Twice can say how to get
+      there.
+    ways: none yet
+    carriers:
+    - know: the stone and the prison
+      by:
+      - journal
+    - know: the captain outside
+      by:
+      - journal
+      - objective
+      - marker:npc.mn.corvus-ulvius
+    - know: the way
+      by:
+      - journal
+      - ask:topic.mn14-way
+      - marker:marker.mn13.blackrose-prison
+- id: 11
+  place: blackrose-prison
+  told: 10
+  learns:
+  - fact.mn14.hostile
+  successors:
+  - to: 90
+    when:
+      hasItem:
+      - thing.mn.seal-stone-thief
+      - 1
+    until: 90
+  - to: 12
+    when:
+      topicHeardFrom:
+      - topic.mn14-terms
+      - npc.mn.corvus-ulvius
+  - to: 13
+    when:
+      flag:
+      - flag.mn14.inside-unseen
+      - true
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn.corvus-ulvius
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-1
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-2
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-3
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-4
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-5
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-6
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-7
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-8
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-9
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-10
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.never-writes-twice
+  journal: text.journal.mn14.11
+  journalText: Never-Writes-Twice told me the way to Blackrose Prison. I take the rootworm to Korydon for 25 gold and the
+    boat from there to Blackrose for 15. From Blackrose's quay I go east on foot, over the marsh and across one stream. It's
+    a round grey fortress with eight towers set close round a taller one. The gate-captain stands outside, on this side of
+    it. The thief's seal-stone is in the warden's vault inside.
+  objectives:
+  - id: gate
+    text: text.objective.mn14.gate
+    objectiveText: Get into Blackrose Prison.
+    target: npc.mn.corvus-ulvius, thing.mn14.hall-door, marker.mn14.blackrose
+    completeWhen:
+      questStage:
+      - quest.main.mn14
+      - ≥
+      - 13
+  information:
+    going: 'One of the three seal-stones that open the Kings'' Gate is in the warden''s vault at Blackrose Prison. The hunt''s
+      aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
+      meet under the sea, before the Unbound do.'
+    next: Take the rootworm to Korydon and the boat to Blackrose, walk east to the prison and find the gate-captain.
+    ways: none yet
+    carriers:
+    - know: the way
+      by:
+      - journal
+      - line:topic.mn14-way
+      - marker:marker.mn13.blackrose-prison
+    - know: the captain
+      by:
+      - journal
+      - objective
+      - marker:npc.mn.corvus-ulvius
+- id: 12
+  place: blackrose-prison
+  learns:
+  - fact.mn14.gate-ways
+  - fact.mn14.key-on-chief
+  - fact.mn14.stone-in-vault
+  - fact.mn14.collector-here
+  successors:
+  - to: 90
+    when:
+      hasItem:
+      - thing.mn.seal-stone-thief
+      - 1
+    until: 90
   - to: 20
     when:
       all:
@@ -435,7 +1086,7 @@ stages:
       topicHeardFrom:
       - topic.mn14-duel
       - npc.mn.corvus-ulvius
-  - to: 25
+  - to: 13
     when:
       flag:
       - flag.mn14.inside-unseen
@@ -444,137 +1095,390 @@ stages:
     when:
       not:
         npcAlive: npc.mn.corvus-ulvius
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-1
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-2
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-3
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-4
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-5
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-6
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-7
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-8
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-9
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-10
   failForward:
   - to: 95
     when:
       not:
         npcAlive: npc.mn.never-writes-twice
-  directions: Blackrose Prison stands in the marsh water a short walk east of Blackrose's quay, a drum of dark stone with fires
-    on its upper wall. Boats from Helstrom's quay go by Korydon down to Blackrose. The gate-captain stands outside the main gate on
-    the road.
+  journal: text.journal.mn14.12
+  journalText: Corvus Ulvius, the gate-captain of Blackrose Prison, will let me in as a guest for 300 gold, or if I beat him
+    in a duel. His people don't touch a guest who doesn't steal or draw blood. Anyone who goes in without his leave gets killed.
+    The warden's vault is off the hall of their raj-kaal, a Naga called Okaz-Teel, and he has the key on his belt. An Imperial
+    in the hall has already offered to buy what's in it.
+  objectives:
+  - id: gate
+    text: text.objective.mn14.gate
+    objectiveText: Get into Blackrose Prison.
+    target: npc.mn.corvus-ulvius, thing.mn14.hall-door
+    completeWhen:
+      questStage:
+      - quest.main.mn14
+      - ≥
+      - 13
   information:
-    going: The Eye of Argonia, the old kings' jewel, sits at the Root under Teku-Sul, where the roots of every Hist meet;
-      used there it heals every sick tree. The Kings' Gate shuts it in and opens only with three seal-stones. I am a Reel-Ka
-      of the Toh-Reel-Ka, hunting the three seal-stones that open the kings' gate at Teku-Sul before the Unbound get them.
-      One lies in the warden's vault in Blackrose Prison. The prison's people attack strangers.
-    next: get into the prison; the gate-captain outside the gate is the first person to deal with
-    ways: 'pay the gate-captain 300 gold, persuade him (Speech 75) or duel him until he yields: each makes me a guest, and
-      the garrison stops attacking me; or slip past the walls unseen (Sneak, Invisibility), and they attack if they see
-      me; or fight my way in (any fighting skill), and the whole garrison fights me'
+    going: 'One of the three seal-stones that open the Kings'' Gate is in the warden''s vault at Blackrose Prison. The hunt''s
+      aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
+      meet under the sea, before the Unbound do.'
+    next: 'Get into the prison: as the gate-captain''s guest or without him.'
+    ways: Pay him three hundred gold, talk him round, or beat him in a duel, and go in as a guest. Or go in without his leave,
+      past people who attack whoever they see.
     carriers:
-    - know: what the Eye of Argonia, the Root and the seal-stones are
+    - know: his offer
       by:
       - journal
-      - ask:topic.mn-the-hunt
-    - know: the stone is in the warden's vault
+      - line:topic.mn14-terms
+    - know: the vault and the key
       by:
+      - marker:npc.mn.okaz-teel
       - journal
-      - line:topic.mn14-gate
-    - know: the prison's people attack strangers
-      by:
-      - journal
-      - line:topic.mn14-gate
-    - know: the gate-captain is at the gate
+      - line:topic.mn14-terms
+      - ask:topic.mn14-vault
+    - know: get in
       by:
       - journal
       - objective
       - marker:npc.mn.corvus-ulvius
-      - name:npc.mn.corvus-ulvius
-    - know: the three ways in and the state each leaves
-      by:
-      - journal
-      - line:topic.mn14-gate
-  actions:
-  - skill: Speech
-    use: persuade
-    target: Corvus Ulvius
-    note: Speech 75
-  - skill: Sneak
-    use: slip-past
-    target: the walls and the yard
-    note: Illusion's Invisibility serves
   approaches:
   - id: guest
     actions:
     - skill: Speech
       use: persuade
-      target: Corvus Ulvius, or 300 gold, or a duel he yields
+      target: npc.mn.corvus-ulvius
+      note: or three hundred gold, which needs no skill
+  - id: duel
+    actions:
+    - skill: One-Handed
+      use: duel
+      target: npc.mn.corvus-ulvius
+      note: any fighting skill
   - id: unseen
     actions:
     - skill: Sneak
-      use: slip-past
-      target: the walls and the yard
+      use: sneak-past
+      target: npc.mn14.heir-1
+      note: Invisibility alike; if they see the player they attack, and the gate has no lock
   - id: force
+    actions:
+    - skill: Archery
+      use: kill-from-range
+      target: npc.mn14.heir-3
+      note: any fighting skill
+- id: 13
+  place: blackrose-prison
+  learns: []
+  successors:
+  - to: 90
+    when:
+      hasItem:
+      - thing.mn.seal-stone-thief
+      - 1
+    until: 90
+  - to: 20
+    when:
+      all:
+      - topicHeardFrom:
+        - topic.mn14-toll
+        - npc.mn.corvus-ulvius
+      - goldAtLeast: 300
+  - to: 20
+    when:
+      all:
+      - topicHeardFrom:
+        - topic.mn14-persuade
+        - npc.mn.corvus-ulvius
+      - skillAtLeast:
+        - Speech
+        - 75
+  - to: 15
+    when:
+      topicHeardFrom:
+      - topic.mn14-duel
+      - npc.mn.corvus-ulvius
+  - to: 22
+    when:
+      all:
+      - topicHeardFrom:
+        - topic.mn14-buy-key
+        - npc.mn.okaz-teel
+      - goldAtLeast: 1000
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn.corvus-ulvius
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-1
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-2
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-3
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-4
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-5
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-6
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-7
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-8
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-9
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-10
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.never-writes-twice
+  journal: text.journal.mn14.13
+  journalText: I got into the raj-kaal's hall in Blackrose Prison, and nobody gave me leave to be here. The people on the
+    walls will attack me if they see me. The warden's vault is somewhere off this hall, and the thief's seal-stone is in it.
+  objectives:
+  - id: stone
+    text: text.objective.mn14.stone
+    objectiveText: Take the seal-stone from the warden's vault in Blackrose Prison.
+    target: thing.mn14.vault-door, npc.mn.okaz-teel, thing.mn.seal-stone-thief, npc.mn.corvus-ulvius
+    completeWhen:
+      questStage:
+      - quest.main.mn14
+      - ≥
+      - 90
+  information:
+    going: 'One of the three seal-stones that open the Kings'' Gate is in the warden''s vault at Blackrose Prison. The hunt''s
+      aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
+      meet under the sea, before the Unbound do.'
+    next: Get the stone out of the vault without being seen, or go back out to the gate-captain and still deal with him.
+    ways: Pick the vault's lock, lift the key from the raj-kaal, buy it from him, or fight. Being seen by the people in the
+      yard means a fight.
+    carriers:
+    - know: i have no leave
+      by:
+      - journal
+      - line:topic.mn14-okaz-visitor
+    - know: the vault
+      by:
+      - journal
+      - objective
+      - marker:thing.mn14.vault-door
+      - name:thing.mn14.vault-door
+    - know: the key
+      by:
+      - marker:npc.mn.okaz-teel
+      - ask:topic.mn14-okaz-stone
+      - ask:topic.mn14-collector-lock
+  approaches:
+  - id: pick
+    actions:
+    - skill: Lockpicking
+      use: pick-a-lock
+      target: thing.mn14.vault-door
+      note: Expert
+  - id: lift
+    actions:
+    - skill: Pickpocket
+      use: lift-a-key
+      target: npc.mn.okaz-teel
+      note: he fights if he catches the hand
+  - id: fight
     actions:
     - skill: One-Handed
       use: fight
-      target: Corvus Ulvius and the garrison
+      target: npc.mn14.heir-10
+      note: any fighting skill
 - id: 15
   place: blackrose-prison
+  learns: []
+  onEnter:
+  - fightToYield:
+    - npc.mn.corvus-ulvius
+  successors:
+  - to: 90
+    when:
+      hasItem:
+      - thing.mn.seal-stone-thief
+      - 1
+    until: 90
+  - to: 20
+    when:
+      yielded:
+      - npc.mn.corvus-ulvius
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn.corvus-ulvius
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-1
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-2
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-3
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-4
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-5
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-6
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-7
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-8
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-9
+  - to: 30
+    when:
+      not:
+        npcAlive: npc.mn14.heir-10
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn14.15
-  journalText: "Corvus Ulvius, the gate-captain, took up my challenge. He fights until he is badly hurt and then
-    yields. If he yields, I go in as a guest. If I kill him, the whole garrison will fight me. I need to beat him."
+  journalText: Corvus Ulvius took my challenge. We fight until one of us is too badly hurt to go on. If that's him, I go in
+    as a guest. If I kill him, his people will fight me.
   objectives:
   - id: duel
     text: text.objective.mn14.duel
-    objectiveText: Beat Corvus Ulvius in the duel until he yields.
+    objectiveText: Beat Corvus Ulvius.
     target: npc.mn.corvus-ulvius
     completeWhen:
       questStage:
       - quest.main.mn14
       - ≥
       - 20
-  onEnter: []
-  successors:
-  - to: 20
-    when:
-      topicHeardFrom:
-      - topic.mn14-yield
-      - npc.mn.corvus-ulvius
-  - to: 30
-    when:
-      not:
-        npcAlive: npc.mn.corvus-ulvius
-  failForward:
-  - to: 95
-    when:
-      not:
-        npcAlive: npc.mn.never-writes-twice
   information:
-    going: I challenged the gate-captain to a duel to get in as a guest
-    next: beat him until he yields
-    ways: when he yields I am a guest; if I kill him instead, the garrison fights me
+    going: 'One of the three seal-stones that open the Kings'' Gate is in the warden''s vault at Blackrose Prison. The hunt''s
+      aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
+      meet under the sea, before the Unbound do.'
+    next: Fight the gate-captain until he gives in.
+    ways: Any weapon or spell. He gives in when he is badly hurt.
     carriers:
-    - know: he yields when badly hurt; killing him makes the garrison my enemy
+    - know: what ends it
       by:
       - journal
       - line:topic.mn14-duel
     - know: beat him
       by:
+      - journal
       - objective
       - marker:npc.mn.corvus-ulvius
   actions:
   - skill: One-Handed
     use: duel
-    target: Corvus Ulvius
-    note: any fighting skill; he yields badly hurt
+    target: npc.mn.corvus-ulvius
+    note: any fighting skill
 - id: 20
   place: blackrose-prison
-  journal: text.journal.mn14.20
-  journalText: "Corvus Ulvius let me through the gate as a guest. The Blackguards' heirs will not attack me now. The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold. The vault's lock is an Expert one. The garrison watches the vault and kills thieves on sight. The Collector, Ennodius Vanin, waits in the hall as the chief's guest. He wears a ring of Kothringi silver. Whoever wears it picks locks and pockets more easily. If I kill him for it, though, he will never give me work again."
+  learns: []
   onEnter:
-  - makePeace: faction.mn.blackrose-heirs
-  objectives:
-  - id: stone20
-    text: text.objective.mn14.stone20
-    objectiveText: Take the seal-stone from the Warden's Vault in Okaz-Teel's hall.
-    target: thing.mn14.vault-door, npc.mn.okaz-teel
-    completeWhen:
-      questStage:
-      - quest.main.mn14
-      - ≥
-      - 90
+  - fadeToBlack: true
+  - showMessage: Corvus Ulvius walks up to the gate and shouts at the walls. You are a guest of the Rose, and anyone who touches
+      you will answer to him.
+  - disableRef: npc.mn14.heir-1
+  - disableRef: npc.mn14.heir-2
+  - disableRef: npc.mn14.heir-3
+  - disableRef: npc.mn14.heir-4
+  - disableRef: npc.mn14.heir-5
+  - disableRef: npc.mn14.heir-6
+  - disableRef: npc.mn14.heir-7
+  - disableRef: npc.mn14.heir-8
+  - disableRef: npc.mn14.heir-9
+  - disableRef: npc.mn14.heir-10
+  - enableRef: npc.mn14.host-1
+  - enableRef: npc.mn14.host-2
+  - enableRef: npc.mn14.host-3
+  - enableRef: npc.mn14.host-4
+  - enableRef: npc.mn14.host-5
+  - enableRef: npc.mn14.host-6
+  - enableRef: npc.mn14.host-7
+  - enableRef: npc.mn14.host-8
+  - enableRef: npc.mn14.host-9
+  - enableRef: npc.mn14.host-10
   successors:
+  - to: 90
+    when:
+      hasItem:
+      - thing.mn.seal-stone-thief
+      - 1
+    until: 90
   - to: 22
     when:
       all:
@@ -587,376 +1491,588 @@ stages:
     when:
       not:
         npcAlive: npc.mn.never-writes-twice
-  directions: The raj-kaal's hall is the keep's door across the yard from the gate; the vault's door is in the hall's wall.
+  journal: text.journal.mn14.20
+  journalText: I'm a guest in Blackrose Prison now. Corvus Ulvius told his people to leave me alone, and they will as long
+    as I don't steal or draw blood where they can see it. The warden's vault is off the raj-kaal's hall, across the yard from
+    the gate, and the seal-stone is in it.
+  objectives:
+  - id: stone
+    text: text.objective.mn14.stone
+    objectiveText: Take the seal-stone from the warden's vault in Okaz-Teel's hall.
+    target: thing.mn14.hall-door, npc.mn.okaz-teel, thing.mn14.vault-door, thing.mn.seal-stone-thief
+    completeWhen:
+      questStage:
+      - quest.main.mn14
+      - ≥
+      - 90
   information:
-    going: I am inside as a guest; the garrison does not attack me
-    next: get the stone from the warden's vault in Okaz-Teel's hall
-    ways: 'buy the key from Okaz-Teel for 1,000 gold; pickpocket it from him; pick the Expert lock at night; any theft seen
-      turns the garrison on me. The Collector is here too: I can talk to him, lift his ring (hard), kill him for it (losing
-      his side errand) or leave him'
+    going: 'One of the three seal-stones that open the Kings'' Gate is in the warden''s vault at Blackrose Prison. The hunt''s
+      aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
+      meet under the sea, before the Unbound do.'
+    next: Get the seal-stone out of the vault in Okaz-Teel's hall.
+    ways: Buy the key for a thousand gold, lift it from his belt, or pick the vault's lock round the corner from his chair.
+      A theft that they see turns them on the player.
     carriers:
-    - know: I am a guest
+    - know: i am a guest
       by:
       - journal
-      - line:topic.mn14-toll
-      - line:topic.mn14-persuade
-      - ask:topic.mn14-yield
-    - know: key on Okaz-Teel; the vault in his hall
+      - ask:topic.mn14-corvus-guest
+    - know: the vault
       by:
       - journal
       - objective
-      - marker:npc.mn.okaz-teel
       - marker:thing.mn14.vault-door
       - name:thing.mn14.vault-door
-    - know: buy
-      lift or pick: null
-      and a seen theft turns them: null
+    - know: the key
       by:
-      - journal
-      - ask:topic.mn14-okaz-who
-    - know: the Collector's offer and ring
-      by:
-      - line:topic.mn14-collector-greet
-      - ask:topic.mn14-collector-ring
-  actions:
-  - skill: Pickpocket
-    use: pickpocket
-    target: Okaz-Teel
-    note: the vault key
-  - skill: Lockpicking
-    use: pick-a-lock
-    target: the Warden's Vault
-    note: Expert
-    at night: null
+      - marker:npc.mn.okaz-teel
+      - ask:topic.mn14-okaz-stone
+      - ask:topic.mn14-collector-lock
   approaches:
   - id: buy
     actions:
     - skill: Speech
-      use: barter
-      target: Okaz-Teel, 1,000 gold
+      use: bargain
+      target: npc.mn.okaz-teel
+      note: a thousand gold
   - id: lift
     actions:
     - skill: Pickpocket
-      use: pickpocket
-      target: Okaz-Teel
+      use: lift-a-key
+      target: npc.mn.okaz-teel
+      note: if he catches the hand, he and his people attack
   - id: pick
     actions:
     - skill: Lockpicking
       use: pick-a-lock
-      target: the Warden's Vault, Expert
+      target: thing.mn14.vault-door
+      note: Expert; the Collector's ring helps
 - id: 22
   place: blackrose-prison
-  journal: text.journal.mn14.22
-  journalText: "I paid Okaz-Teel 1,000 gold. In return he gave me the key to the warden's vault. The seal-stone is in the vault."
+  learns: []
   onEnter:
   - takeGold: 1000
   - giveItem:
     - thing.mn14.vault-key
     - 1
   - giveOwnership: thing.mn14.vault-chest
+  successors:
+  - to: 90
+    when:
+      hasItem:
+      - thing.mn.seal-stone-thief
+      - 1
+    until: 90
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.never-writes-twice
+  journal: text.journal.mn14.22
+  journalText: I paid Okaz-Teel 1,000 gold for the key to the warden's vault, and he says that whatever is in the strongbox
+    there is mine. The Imperial who wanted it will have to go without.
   objectives:
   - id: stone22
     text: text.objective.mn14.stone22
-    objectiveText: Take the seal-stone from the Warden's Vault.
-    target: thing.mn14.vault-chest
+    objectiveText: Take the seal-stone from the Warden's Chest in the vault.
+    target: thing.mn14.vault-door, thing.mn.seal-stone-thief
     completeWhen:
       questStage:
       - quest.main.mn14
       - ≥
       - 90
-  failForward:
-  - to: 95
-    when:
-      not:
-        npcAlive: npc.mn.never-writes-twice
   information:
-    going: I bought the vault key; the stone is mine to take
-    next: open the Warden's Vault and take the stone
+    going: 'One of the three seal-stones that open the Kings'' Gate is in the warden''s vault at Blackrose Prison. The hunt''s
+      aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
+      meet under the sea, before the Unbound do.'
+    next: Open the vault with the key and take the stone.
     ways: none needed
     carriers:
-    - know: open the vault and take the stone
+    - know: the key is mine
+      by:
+      - journal
+      - line:topic.mn14-buy-key
+    - know: the vault
       by:
       - journal
       - objective
-      - marker:thing.mn14.vault-chest
-- id: 25
+      - marker:thing.mn14.vault-door
+      - marker:thing.mn.seal-stone-thief
+- id: 30
   place: blackrose-prison
-  journal: text.journal.mn14.25
-  journalText: "I got into the raj-kaal's hall without the gate-captain's leave. If a guard sees me, the whole garrison will attack. The vault's key is on Okaz-Teel, the Naga raj-kaal. The vault's lock is an Expert one."
-  objectives:
-  - id: stone25
-    text: text.objective.mn14.stone25
-    objectiveText: "Take the seal-stone from the locked Warden's Vault at Blackrose Prison, past the garrison."
-    target: thing.mn14.vault-door, npc.mn.okaz-teel
-    completeWhen:
-      questStage:
-      - quest.main.mn14
-      - ≥
-      - 90
+  learns: []
+  successors:
+  - to: 90
+    when:
+      hasItem:
+      - thing.mn.seal-stone-thief
+      - 1
+    until: 90
   failForward:
   - to: 95
     when:
       not:
         npcAlive: npc.mn.never-writes-twice
-  information:
-    going: I am inside unseen; the garrison is still hostile and attacks if it sees me
-    next: get the stone from the warden's vault
-    ways: pickpocket the key from Okaz-Teel, pick the Expert lock, or fight him and take it from his body
-    carriers:
-    - know: seen means attacked
-      by:
-      - journal
-    - know: key on Okaz-Teel; the vault
-      by:
-      - journal
-      - objective
-      - marker:npc.mn.okaz-teel
-      - marker:thing.mn14.vault-door
-      - name:thing.mn14.vault-door
-  actions:
-  - skill: Sneak
-    use: slip-past
-    target: the hall
-  - skill: Pickpocket
-    use: pickpocket
-    target: Okaz-Teel
-  - skill: Lockpicking
-    use: pick-a-lock
-    target: the Warden's Vault
-    note: Expert
-  approaches:
-  - id: lift
-    actions:
-    - skill: Pickpocket
-      use: pickpocket
-      target: Okaz-Teel
-  - id: pick
-    actions:
-    - skill: Lockpicking
-      use: pick-a-lock
-      target: the Warden's Vault
-  - id: force
-    actions:
-    - skill: One-Handed
-      use: fight
-      target: Okaz-Teel
-- id: 30
-  place: blackrose-prison
   journal: text.journal.mn14.30
-  journalText: "Corvus Ulvius is dead. The Blackguards' heirs are fighting me. The vault's key is on Okaz-Teel, the Naga raj-kaal, in his hall across the yard. The vault's lock is an Expert one."
+  journalText: I killed one of the Blackguards' heirs. There will be no more talk of guests, and every one of them who sees
+    me will fight me. The seal-stone is still in the warden's vault, off the raj-kaal's hall in the middle of Blackrose Prison.
   objectives:
   - id: stone30
     text: text.objective.mn14.stone30
-    objectiveText: Take the seal-stone from the Warden's Vault in Okaz-Teel's hall.
-    target: npc.mn.okaz-teel, thing.mn14.vault-door
+    objectiveText: Fight or steal a way to the warden's vault and take the seal-stone.
+    target: thing.mn14.hall-door, npc.mn.okaz-teel, thing.mn14.vault-door, thing.mn.seal-stone-thief
     completeWhen:
       questStage:
       - quest.main.mn14
       - ≥
       - 90
-  failForward:
-  - to: 95
-    when:
-      not:
-        npcAlive: npc.mn.never-writes-twice
   information:
-    going: I am the garrison's enemy
-    next: get the key from Okaz-Teel in his hall, or pick the vault
-    ways: fight the guards and the chief and take the key from his body, or pick the Expert lock
+    going: 'One of the three seal-stones that open the Kings'' Gate is in the warden''s vault at Blackrose Prison. The hunt''s
+      aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
+      meet under the sea, before the Unbound do.'
+    next: Get to the vault through the people of the prison and take the stone.
+    ways: Fight them and the raj-kaal, who has the key on his belt, or keep out of their sight and pick the lock.
     carriers:
-    - know: fight to Okaz-Teel and take the key
+    - know: they will fight
+      by:
+      - journal
+      - line:topic.mn14-corvus-war
+    - know: the vault
       by:
       - journal
       - objective
-      - marker:npc.mn.okaz-teel
-    - know: the vault
-      by:
       - marker:thing.mn14.vault-door
       - name:thing.mn14.vault-door
-  actions:
-  - skill: Archery
-    use: fight
-    target: the garrison and Okaz-Teel
-    note: any fighting skill
+    - know: the key
+      by:
+      - marker:npc.mn.okaz-teel
+      - ask:topic.mn14-okaz-war
+      - ask:topic.mn14-collector-lock
+  approaches:
+  - id: fight
+    actions:
+    - skill: One-Handed
+      use: fight
+      target: npc.mn14.heir-6
+      note: any fighting skill
+  - id: unseen
+    actions:
+    - skill: Sneak
+      use: sneak-past
+      target: npc.mn14.heir-9
+    - skill: Lockpicking
+      use: pick-a-lock
+      target: thing.mn14.vault-door
+      note: Expert
 - id: 90
   place: blackrose-prison
-  journal: text.journal.mn14.90
-  journalText: "I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three stones. When I have them, I take them to her in the Runners' Room of Helstrom's Xanmeer. Any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
+  journal: text.journal.mn14.90
+  journalText: I have the Seal-Stone of Blackrose, out of the warden's vault. Never-Writes-Twice wants all three stones brought
+    to her in the Runners' Room of Helstrom's Xanmeer. The boat from Blackrose goes back to Korydon, and the rootworm from
+    there to Helstrom.
+  sends:
+    from: blackrose-prison
+    to: helstrom
+    lines:
+    - topic.mn14-way
+    routes:
+    - - by: foot
+        to: blackrose
+        way: country
+        heading: west
+        note: back over the stream and the marsh to the quay
+      - by: boat
+        to: korydon
+        fare: 15
+      - by: rootworm
+        to: helstrom
+        fare: 25
   information:
-    going: I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in the Runners' Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map.
-    next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
+    going: 'I have the first seal-stone. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every
+      tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound do.'
+    next: Take the stones that are still out there, then bring all three to Never-Writes-Twice in Helstrom.
     ways: none
     carriers:
-    - know: what happened
+    - know: the stone
+      by:
+      - journal
+      - name:thing.mn.seal-stone-thief
+    - know: where it goes
       by:
       - journal
 - id: 95
-  place: blackrose-prison
-  journal: text.journal.mn14.95
-  journalText: Never-Writes-Twice is dead. Nobody is left in the order to tell me what the stones are for.
+  place: helstrom
   ending: failed
-  endingId: e-thread
+  endingId: e-officer-dead
+  journal: text.journal.mn14.95
+  journalText: Never-Writes-Twice is dead. She was the only one in the Toh-Reel-Ka who could read the old kings' signs, and
+    without her I can't follow the trail of the Eye any further.
   information:
-    going: Never-Writes-Twice is dead. Nobody is left in the order to tell me what the stones are for.
-    next: nothing; the main quest cannot go on
-    ways: none
+    going: Never-Writes-Twice, the order's officer, is dead, and the hunt for the Eye cannot go on.
+    next: Nothing more in the main quest; the world stays open.
+    ways: None.
     carriers:
     - know: what happened
       by:
       - journal
 endings:
 - id: e-stone
-  when: the player took the thief's stone
-  seen: 'the stone is carried; the garrison stays as the player left it, friendly to a guest and hostile otherwise; the Collector, if alive, stays in the hall with his side errand open'
-- id: e-thread
+  when: the player took the stone out of the vault, whichever way
+  seen: the stone is in the player's pack; a guest is still a guest, and to anyone else the prison is as hostile as it was;
+    the Collector, if he is alive, has nothing left to wait for
+- id: e-officer-dead
   when: Never-Writes-Twice died
   world:
   - setFlag:
     - flag.main.thread-severed
     - true
-  seen: the main quest's message that the thread is severed
+  seen: the main quest's message
 terms:
 - term: Blackguards' heirs
-  meets: 10, line:topic.mn14-gate
-  told: "the prison-born children of the Rose's old inmates, who rule the prison now"
+  meets: 12 line
+  told: 'topic.mn14-terms and topic.mn14-heirs: the descendants of the prison''s inmates, who live in it now'
   ask: topic.mn14-heirs
 - term: the Rose
-  meets: 10, line:topic.mn14-gate
-  told: that the prison's own people call Blackrose Prison "the Rose"
+  meets: 12 line
+  told: 'topic.mn14-terms: what the people born in Blackrose Prison call it'
   ask: topic.mn14-heirs
 - term: raj-kaal
-  meets: 10, journal
-  told: a Naga war-chief; Okaz-Teel leads the prison's people
-  ask: topic.mn14-okaz-who
+  meets: 12 line
+  told: 'topic.mn14-terms: the leader of the people in the prison; it means war-chief'
+  ask: topic.mn14-raj-kaal
 - term: Naga
-  meets: 10, journal
-  told: a breed of Argonian of the deep swamps
-  ask: topic.mn14-okaz-who
+  meets: 12 journal
+  told: 'topic.mn14-raj-kaal: the big Argonians of the inner swamps'
+  ask: topic.mn14-raj-kaal
 - term: Corvus Ulvius
-  meets: 10, speaks first
-  told: the gate-captain
+  meets: 10 speaks first
+  told: the captain of the gate
   ask: topic.mn14-corvus-who
-- term: the Collector's ring
-  meets: 20, line:topic.mn14-collector-greet
-  told: Kothringi silver that helps the hands at locks and pockets
-  ask: topic.mn14-collector-ring
+- term: Ennodius Vanin
+  meets: MN06
+  told: the Collector, who left the note in the cellar at Gideon South Watch
+  ask: topic.mn-the-collector
 topics:
+- id: topic.mn14-way
+  label: How do I get to Blackrose Prison?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 10
+  essential: false
+  intent: 'Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, and then the boat to Blackrose
+    for fifteen. From Blackrose''s quay it''s on foot, east over the marsh and across one stream. It is a round grey fortress
+    with eight towers set close round a taller one. The Empire built it as a prison, and the people in it now are the descendants
+    of the prisoners. Do not go up to the walls. Find their gate-captain first, on this side of the prison, and see what he
+    wants. Does: sets stage 11.'
+  uses:
+  - fact.mn14.hostile
+  new: true
 - id: topic.mn14-gate
   label: (speaks first)
   person: npc.mn.corvus-ulvius
-  kind: speaks-first
+  core: true
   stages:
   - 10
+  - 11
   essential: true
-  intent: 'Corvus Ulvius, outside the gate. Tells: this is the Rose, and the Blackguards'' heirs born in it hold it now;
-    strangers who walk in are killed on the walls. He lets a stranger in as a guest three ways: 300 gold to him, words good
-    enough to move him, or a duel with him, fists and steel, until one yields. A guest walks the yard and the hall and nobody
-    touches them. Anyone who climbs the walls without his leave is fair game, and anyone who kills him has the whole Rose
-    to fight. If the player asks what they want inside, he says the raj-kaal Okaz-Teel keeps the old warden''s vault in
-    his hall and the key on his belt, and he already has a buyer for what lies in it, the Imperial in the hall. Offers topic.mn14-toll,
-    topic.mn14-persuade and topic.mn14-duel as answers. Does: nothing.'
+  intent: 'Corvus Ulvius, at his post on the marsh path. He speaks first. Tells: that''s far enough; he is captain of the
+    gate here, and anyone who goes past him without his leave is shot from the walls. So what do they want with the Rose (its
+    answer is topic.mn14-terms). Does: nothing.'
+  kind: speaks-first
+  replies:
+  - topic.mn14-terms
+  uses:
+  - fact.mn14.hostile
+  new: true
+- id: topic.mn14-terms
+  label: I need to get into the prison.
+  person: npc.mn.corvus-ulvius
+  core: true
+  stages:
+  - 10
+  - 11
+  essential: true
+  intent: 'Corvus Ulvius, told that the player wants to go in. Tells: the Rose is what people call Blackrose Prison when they
+    were born in it, as he was. There are two ways to have his leave: three hundred gold in his hand, or beating him in a
+    fair fight, which nobody has done in eleven years. Then the player is a guest, and nobody touches a guest who doesn''t
+    steal or draw blood. If it''s the old warden''s vault they''ve come about, they are the second this week. An Imperial
+    is up in the hall now, waiting to buy what''s in it. The vault is off that hall, and the raj-kaal, Okaz-Teel, has its
+    key on his belt. So, gold or a fight. Does: sets stage 12.'
   uses:
   - fact.mn14.hostile
   - fact.mn14.gate-ways
   - fact.mn14.key-on-chief
+  - fact.mn14.stone-in-vault
   - fact.mn14.collector-here
   new: true
+- id: topic.mn14-corvus-waits
+  label: (greeting)
+  person: npc.mn.corvus-ulvius
+  kind: greeting
+  stages:
+  - 12
+  essential: false
+  intent: 'Corvus Ulvius, to a player who has heard his terms. He asks which it is going to be. Does: nothing.'
+  new: true
+- id: topic.mn14-corvus-intruder
+  label: (greeting)
+  person: npc.mn.corvus-ulvius
+  kind: greeting
+  stages:
+  - 13
+  essential: false
+  intent: 'Corvus Ulvius, to a player who has been into the hall without his leave and come out again. Tells: he heard that
+    someone had been walking about upstairs, and he''s impressed. It''s still three hundred gold or a fight if they want his
+    people to stop shooting. Does: nothing.'
+  uses:
+  - fact.mn14.gate-ways
+  new: true
 - id: topic.mn14-toll
-  label: Here is your toll. (300 gold)
+  label: Here's three hundred gold. Let me in.
   person: npc.mn.corvus-ulvius
   stages:
-  - 10
+  - 12
+  - 13
   essential: true
-  intent: 'Corvus. Checks: goldAtLeast 300. Tells: he waves the player in as a guest of the Rose; the walls will let them
-    be. Does: takes 300 gold; sets stage 20.'
-  fallback: No coin, no gate; words or steel are the other ways.
+  intent: 'Corvus Ulvius, handed the money. Checks: three hundred gold. Tells: he counts it, says the player is a guest of
+    the Rose, and says he''ll go and tell the walls. Does: takes 300 gold; sets stage 20.'
+  fallback: He says that isn't three hundred, and that he'll wait here while they find the rest.
   grants:
   - takeGold: 300
   new: true
 - id: topic.mn14-persuade
-  label: (Persuade) The Toh-Reel-Ka can send you a hundred like me. Let one in quietly instead.
+  label: Your raj-kaal has one buyer. He'd get a better price with two.
   person: npc.mn.corvus-ulvius
   stages:
-  - 10
+  - 12
+  - 13
   essential: false
-  intent: 'Corvus. Checks: skillAtLeast [Speech, 75]. Tells: he laughs and lets the player in as a guest, since a quiet
-    Reel-Ka is cheaper than a loud one. Does: sets stage 20.'
-  fallback: Words are wind at this gate.
+  intent: 'Corvus Ulvius, told that the raj-kaal will want a second bidder. Checks: Speech 75. Tells: he laughs, because it''s
+    true, and Okaz-Teel would have his tail if he had one for sending a buyer away. The player goes in as a guest and pays
+    nothing. Does: sets stage 20.'
+  fallback: He says that the raj-kaal can count buyers for himself, and that it's still gold or a fight.
   new: true
 - id: topic.mn14-duel
-  label: I'll fight you for the gate.
+  label: I'll fight you for it.
   person: npc.mn.corvus-ulvius
   stages:
-  - 10
+  - 12
+  - 13
   essential: true
-  intent: 'Corvus. Tells: he likes that; until one of them yields; if he yields, the player walks in as a guest; if the
-    player kills him, the Rose fights them. Does: sets stage 15 (the duel begins, the yield block).'
+  intent: 'Corvus Ulvius, challenged. Tells: good, he was hoping for that. Any weapon they like, and spells if they must.
+    Whoever is too hurt to go on gives in, and that''s the end of it. If they kill him, though, the whole Rose will come after
+    them. Does: sets stage 15, and the fight begins.'
   new: true
-- id: topic.mn14-yield
-  label: You yield, then?
+- id: topic.mn14-corvus-duel
+  label: (greeting)
   person: npc.mn.corvus-ulvius
+  kind: greeting
   stages:
   - 15
-  essential: true
-  when:
-    flag:
-    - flag.mn14.yielded
-    - true
-  intent: 'Corvus, once he has yielded and the fight has stopped. Tells: enough; he gives the gate; the player is a guest
-    of the Rose and nobody on the walls will touch them. Does: sets stage 20.'
+  essential: false
+  intent: 'Corvus Ulvius, spoken to while the duel is still on. He says that they aren''t finished yet. Does: nothing.'
   new: true
-- id: topic.mn14-corvus-who
-  label: Who are you?
+- id: topic.mn14-corvus-guest
+  label: (greeting)
   person: npc.mn.corvus-ulvius
+  kind: greeting
   stages:
-  - 10
-  - 15
   - 20
   - 22
-  - 25
+  essential: false
+  intent: 'Corvus Ulvius, to the guest. Tells: they''re a guest, so go in by the gate and straight across the yard to the
+    big door. Don''t steal and don''t draw blood where anyone can see it, because then he can''t help them. Does: nothing.'
+  uses:
+  - fact.mn14.gate-ways
+  new: true
+- id: topic.mn14-corvus-war
+  label: (greeting)
+  person: npc.mn.corvus-ulvius
+  kind: greeting
+  stages:
+  - 30
+  essential: false
+  intent: 'Corvus Ulvius, to a player who has killed one of his people. Tells: that was someone he grew up with, and there''s
+    no toll for that. Does: he attacks the player.'
+  grants:
+  - speakerHostile: true
+  new: true
+- id: topic.mn14-corvus-end
+  label: (greeting)
+  person: npc.mn.corvus-ulvius
+  kind: greeting
+  stages:
   - 90
-  intent: 'Corvus. Tells: captain of the Rose''s gate, born in its cells like his father and his father''s mother; he keeps
-    the gate because he has not lost a fight at it in eleven years.'
+  - 95
+  essential: false
+  intent: 'Corvus Ulvius, after the stone has gone. Tells: he hears that the vault is empty. He isn''t going to ask, because
+    then he''d have to do something about it. Does: nothing.'
+  new: true
+- id: topic.mn14-vault
+  label: What is in the warden's vault?
+  person: npc.mn.corvus-ulvius
+  stages:
+  - 12
+  - 20
+  essential: false
+  intent: 'Corvus Ulvius. Tells: some thief died in the cells back when the Empire ran the place, and the warden locked up
+    what was found on him. It''s a lump of stone, as far as Corvus knows. He never thought about it until people began to
+    pay to get in and look at it. Okaz-Teel wants to know what it''s worth before he sells. Does: nothing.'
+  uses:
+  - fact.mn14.stone-in-vault
   new: true
 - id: topic.mn14-heirs
-  label: Who are the Blackguards' heirs?
+  label: Who are the people in there?
   person: npc.mn.corvus-ulvius
   stages:
-  - 10
-  - 15
+  - 12
   - 20
   - 22
-  - 25
-  intent: 'Corvus. Tells: the Rose was the Empire''s prison, built for Argonians; when the Empire left, the prisoners''
-    children took it for their own and call it the Rose; they live by the road and the boat, and they answer to the raj-kaal,
-    Okaz-Teel, a Naga of the deep swamp.'
+  essential: false
+  intent: 'Corvus Ulvius. Tells: the Empire filled this place with prisoners and then left them in it, more than once. The
+    prisoners had children, and he is one of those, about eight times over. People in Blackrose call them the Blackguards''
+    heirs, after a gang who ran the cells once. They live on what they take from the road, and he won''t pretend it''s anything
+    else. Does: nothing.'
   new: true
-- id: topic.mn14-okaz-who
-  label: Who are you?
+- id: topic.mn14-corvus-who
+  label: How did you come to be captain of the gate?
+  person: npc.mn.corvus-ulvius
+  stages:
+  - 12
+  - 20
+  - 22
+  essential: false
+  intent: 'Corvus Ulvius. Tells: his mother gave birth to him in the third cell on the left, so he''s the only Imperial he
+    knows of who was sent to prison before he''d done anything. He asked for the gate because everyone interesting has to
+    come past it. Does: nothing.'
+  new: true
+- id: topic.mn14-raj-kaal
+  label: What is a raj-kaal?
+  person: npc.mn.corvus-ulvius
+  stages:
+  - 12
+  - 20
+  - 22
+  essential: false
+  intent: 'Corvus Ulvius. Tells: it means war-chief. Okaz-Teel is a Naga, which is what they call the big Argonians from the
+    inner swamps. He walked in here fourteen years ago with a spear and has been in charge since that evening. He''s fair,
+    and he can''t be hurried. Does: nothing.'
+  new: true
+- id: topic.mn-the-collector
+  label: The Collector
+  person: npc.mn.corvus-ulvius
+  stages:
+  - 12
+  - 20
+  - 22
+  essential: false
+  intent: 'Corvus Ulvius, his row on the shared topic. Tells: the Imperial in the hall gave his name as Ennodius Vanin and
+    paid the three hundred without trying to bring it down, so now they''re all wondering what he''s up to. Does: nothing.'
+  uses:
+  - fact.mn14.collector-here
+  new: false
+- id: topic.mn14-okaz-visitor
+  label: (greeting)
   person: npc.mn.okaz-teel
+  kind: greeting
+  stages:
+  - 10
+  - 11
+  - 12
+  - 13
+  essential: false
+  intent: 'Okaz-Teel, in his chair, to a player whom nobody let in. He leads: there are ten people between the marsh and this
+    chair, and not one of them has said a word to him about a visitor. He finds that he isn''t angry. He says to sit down,
+    tell him what they have come for, and be quick, because the ten will find out. Does: nothing.'
+  uses:
+  - fact.mn14.hostile
+  new: true
+- id: topic.mn14-okaz-guest
+  label: (greeting)
+  person: npc.mn.okaz-teel
+  kind: greeting
   stages:
   - 20
-  - 22
-  - 25
-  intent: 'Okaz-Teel, in his hall (talks only to a guest; at 25 a player who speaks to him is seen). Tells: he is the raj-kaal
-    of the Rose, the war-chief of its people; a Naga is an Argonian of the deep swamp, and he says it with pride. The warden''s
-    vault in his wall holds a thief''s old stone; the Imperial has offered for it and been told to wait; the key is on his
-    belt and goes to whoever pays 1,000 gold first. He watches his own belt, and his people watch the vault, and a thief spotted is a thief killed.'
+  essential: false
+  intent: 'Okaz-Teel, in his chair, to a guest. He leads: Corvus has sent up another one, so it must be a good week for old
+    stones. What will this one pay? Does: nothing.'
+  new: true
+- id: topic.mn14-okaz-stone
+  label: I've heard there is an old stone in your vault.
+  person: npc.mn.okaz-teel
+  stages:
+  - 10
+  - 11
+  - 12
+  - 13
+  - 20
+  essential: false
+  intent: 'Okaz-Teel. Tells: there''s a stone in the old warden''s vault, round that corner. He had never given it a thought
+    until the Imperial on the bench offered him six hundred for it, and he has told him to wait. The key is here, on his belt.
+    A thousand gold buys the key and what''s in the strongbox, and it goes to whoever puts the gold in front of him first.
+    Does: nothing.'
   uses:
   - fact.mn14.stone-in-vault
   - fact.mn14.key-on-chief
+  - fact.mn14.collector-here
   new: true
 - id: topic.mn14-buy-key
-  label: I'll buy the key to the warden's vault. (1000 gold)
+  label: A thousand gold for the key.
+  person: npc.mn.okaz-teel
+  stages:
+  - 13
+  - 20
+  essential: false
+  intent: 'Okaz-Teel, offered the money. Checks: a thousand gold. Tells: sold; here is the key, and whatever is in the strongbox
+    belongs to the player now. The Imperial waited too long, or he did what he was told, it comes to the same. Does: sets
+    stage 22, which takes the thousand gold and gives the key.'
+  fallback: He says that he said a thousand, and that he can see it isn't there.
+  new: true
+- id: topic.mn14-okaz-bought
+  label: (greeting)
+  person: npc.mn.okaz-teel
+  kind: greeting
+  stages:
+  - 22
+  essential: false
+  intent: 'Okaz-Teel, after the sale. Tells: he says that the key turns to the left. Does: nothing.'
+  new: true
+- id: topic.mn14-okaz-who
+  label: How does a Naga come to rule an Imperial prison?
   person: npc.mn.okaz-teel
   stages:
   - 20
+  - 22
   essential: false
-  intent: 'Okaz-Teel. Checks: goldAtLeast 1000. Tells: the Imperial waited too long; he gives the key and says the stone
-    is the player''s. Does: sets stage 22 (takes 1,000 gold, gives the key and the chest''s contents).'
-  fallback: 1,000 gold, not a coin less; the Imperial can still outbid a pauper.
+  intent: 'Okaz-Teel. Tells: the Naga live a long way into the swamp, and most who come out of it end up robbing people on
+    a road. He did that for some years. Then he saw a fortress with no one in charge of it. Does: nothing.'
+  new: true
+- id: topic.mn14-okaz-war
+  label: (greeting)
+  person: npc.mn.okaz-teel
+  kind: greeting
+  stages:
+  - 30
+  essential: false
+  intent: 'Okaz-Teel, in his chair, to a player who has killed one of his people. Tells: he would have sold them the stone.
+    Now they can try to take the key off his belt. Does: he attacks the player.'
+  grants:
+  - speakerHostile: true
+  uses:
+  - fact.mn14.key-on-chief
+  new: true
+- id: topic.mn14-okaz-end
+  label: (greeting)
+  person: npc.mn.okaz-teel
+  kind: greeting
+  stages:
+  - 90
+  - 95
+  essential: false
+  intent: 'Okaz-Teel, after the stone has gone. Tells: he says that the vault is empty now, that he knows who emptied it,
+    and that they had better go while he is still in a good temper. Does: nothing.'
   new: true
 - id: topic.mn14-collector-greet
   label: (greeting)
@@ -964,99 +2080,150 @@ topics:
   kind: greeting
   stages:
   - 10
-  - 15
+  - 11
+  - 12
+  - 13
   - 20
   - 22
-  - 25
   - 30
-  intent: 'The Collector, in the hall (he never fights and never calls the guards). Tells: so the Toh-Reel-Ka''s hound has
-    found him again; he left the player a note in Gideon; he has offered for the stone and been told to wait, and he will
-    not bid against the order. He has a side errand for a capable hand: a riddle, not a road, and the Eye can wait for it;
-    what lies at the end of it is made for whatever guards the Root. (The side quest itself is its own record.)'
+  essential: false
+  intent: 'The Collector, on his bench. He never fights and never calls out. He leads: he is Ennodius Vanin, whom people call
+    the Collector, and he thinks he knows whose errand this is, because somebody has been one step behind him all the way
+    from Gideon. He left a note there. He''d get up, but he was told to sit. Does: nothing.'
   uses:
   - fact.mn14.collector-here
   new: true
-- id: topic.mn14-collector-ring
-  label: That ring on your finger. What is it?
+- id: topic.mn14-collector-stone
+  label: Are you still trying to buy the stone?
   person: npc.mn.ennodius-vanin
   stages:
   - 10
-  - 15
+  - 11
+  - 12
+  - 13
+  - 20
+  - 30
+  essential: false
+  intent: 'The Collector. Tells: he has offered six hundred for the stone, and all he has on him is one sapphire that would
+    fetch four, so he''s grateful for the delay. He has been after the Eye for twenty years and he can''t open that gate with
+    one stone any more than the player can. If they get it, good luck to them; he would rather it went to someone he can find
+    again. Does: nothing.'
+  uses:
+  - fact.mn14.collector-here
+  new: true
+- id: topic.mn14-collector-lock
+  label: What do you know about the vault?
+  person: npc.mn.ennodius-vanin
+  stages:
+  - 10
+  - 11
+  - 12
+  - 13
+  - 20
+  - 30
+  essential: false
+  intent: 'The Collector, quietly. Tells: he has been to look, on his way to the privy. It''s the old warden''s own lock,
+    and it would take an expert. The door is round the corner from the raj-kaal''s chair, so he can''t see it from where he
+    sits. He does have the only key, though, on his belt. Does: nothing.'
+  uses:
+  - fact.mn14.lock
+  - fact.mn14.key-on-chief
+  new: true
+- id: topic.mn14-collector-ring
+  label: What is that ring you are wearing?
+  person: npc.mn.ennodius-vanin
+  stages:
+  - 10
+  - 11
+  - 12
+  - 13
   - 20
   - 22
-  - 25
   - 30
-  - 90
-  intent: 'The Collector. Tells: Kothringi silver, from a knight''s barrow in the Kotherra; it steadies the hand at a lock
-    or a pocket; it is not for sale. If the player asks what he would lose: alive he is worth more to them than the ring,
-    for his errand; a dead man gives no riddles.'
+  essential: false
+  intent: 'The Collector. Tells: it''s silver, off the hand of a Kothringi knight in a barrow, and whoever wears it finds
+    that locks open more easily. It isn''t for sale. He has had to sell nearly everything else he ever found. Does: nothing.'
   uses:
   - fact.mn14.ring
   new: true
-- id: topic.mn-the-collector
-  label: The Collector
-  person: npc.mn.corvus-ulvius
+- id: topic.mn14-collector-orestheia
+  label: Where are the other two stones?
+  person: npc.mn.ennodius-vanin
   stages:
   - 10
-  - 15
+  - 11
+  - 12
+  - 13
   - 20
   - 22
-  - 25
-  intent: 'Corvus. Tells: the Imperial paid the toll like an honest man, which nobody here trusts; he sits in the hall as
-    the raj-kaal''s guest waiting to buy the stone.'
-  new: false
-- id: topic.mn-umbriel
-  label: Umbriel
-  person: npc.mn.corvus-ulvius
-  stages:
-  - 10
-  - 15
-  - 20
-  - 22
-  - 25
-  - 90
-  intent: 'Corvus. Tells: the flying city came down on Lilmoth when his grandmother was a girl; its dead came as far as
-    the Rose''s walls and the walls held.'
-  new: false
-- id: topic.mn-the-hunt
-  label: Remind me what we are hunting, and why.
-  person: npc.mn.never-writes-twice
-  stages:
-  - 10
-  - 15
-  - 20
-  - 22
-  - 25
   - 30
-  intent: 'Never-Writes-Twice, in the Runners'' Room of the Xanmeer. Tells: the Eye of Argonia is the old priest-kings'' jewel,
-    cut from Hist amber. It sits at the Root, the place under the sea below Teku-Sul Spire where the roots of every Hist
-    meet. Used where it sits, it pours strength down every root and heals every sick tree; lifted from its place, it cuts
-    every tree from every other for good. The last king shut it behind the Kings'' Gate, which opens only with its three seal-stones:
-    the thief''s stone in Blackrose Prison, the stone in Orestheia, the Kothringi capital in the heart of Murkwood, behind the singing door of its knights, and the stone in the deepest hall of
-    Vorannuhl. A beast guards the Root; Cuts-the-Old-Knot brews a draught from drained sap strong enough to kill it, so
-    she can reach the Eye. The order''s aim: take the stones first, open the gate, use the Eye in place to heal the trees,
-    bring the stones back to her so the chamber is sealed for good, and stop the Unbound before they reach the Eye. She looks over the stones in the player''s pack and names the places of those still missing.'
-  new: false
+  essential: false
+  intent: 'The Collector. Tells: Orestheia, a dead Kothringi city in the middle of Murkwood. He knew that one of the three
+    stones went there, behind a door that opens to music, and he sold that to the Unbound a month ago for a very good price.
+    They''ll have people sitting in front of the door by now. They can''t open it. He didn''t sell them that part, he told
+    them it for nothing, and they wouldn''t believe him. Does: nothing.'
+  uses:
+  - fact.mn14.sold-orestheia
+  new: true
+- id: topic.mn14-collector-end
+  label: (greeting)
+  person: npc.mn.ennodius-vanin
+  kind: greeting
+  stages:
+  - 90
+  - 95
+  essential: false
+  intent: 'The Collector, after the stone has gone. Tells: so that''s that. He says he''ll finish his soup and then think
+    of somewhere else to be. Does: nothing.'
+  new: true
 review:
-  reviewer: writer's lore checks; quest-reviewer round to follow
   findings:
   - id: L1
     severity: lore
     ids:
     - cast.npc.mn.okaz-teel
     finding: A Naga raj-kaal leads the Blackguards' heirs.
-    answer: 'sourced: blackrose-prison place card (held by the heirs under a Naga raj-kaal); prisons.md (raj-kaal Drakeeh,
-      canon''s precedent)'
+    answer: 'sourced: place record blackrose-prison; prisons.md (the raj-kaal Drakeeh, canon''s precedent)'
   - id: L2
     severity: lore
     ids:
-    - stages.20
-    finding: Making peace with the garrison by a toll, words or a yield.
-    answer: 'main-plot §9: the garrison is placed hostile and the toll, persuasion or yield makes peace with its faction'
+    - truth.t3
+    finding: The prison is held by the descendants of its inmates in 4E 201.
+    answer: 'sourced: prisons.md, The Rose in 4E 201 (the owner''s decision Q3); place record blackrose-prison'
   - id: L3
     severity: lore
     ids:
-    - stages.25
-    finding: Entering unseen is detected by using the hall's door at stage 10.
-    answer: the only allowed trigger for "inside" is a use; flag.mn14.inside-unseen is a use hook on the hall door (thing_hook
-      row when imported). Detection itself is the crime engine and the hostile faction.
+    - truth.t2
+    finding: A masked thief who wanted the Eye died in the cells.
+    answer: 'sourced: main-plot.md §3 and §5 quest 13 (extrapolation)'
+  - id: L4
+    severity: lore
+    ids:
+    - things.thing.mn14.collector-ring
+    finding: A silver ring from a Kothringi barrow.
+    answer: 'sourced: lost-peoples.md (Kothringi crafters; cairns); main-plot.md §5 quest 14'
+playerStart:
+- the Hist
+- the Toh-Reel-Ka
+- the Xeech-Leel
+- the Unbound
+- the Eye of Argonia
+- the Root
+- Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+- the rootworm and Cheeval-Xu
+- Jal-Veesa's sick Hist and its scar
+- the grey paste in the scars
+- the Kothringi keystone from the Pale Harvest
+- Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+- the knight-captain's bronze disc with the mark of Vicrium
+- the grey paste is a paralysis poison
+- Never-Writes-Twice, to whom the player reports
+- Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+- the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+- Ennodius Vanin, the Collector
+- the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+- Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+- 'the three seal-stones that open the Kings'' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the
+  deepest hall of Vorannuhl'
+- Sul-Xeeth, the ghost of a priestess before the gate
+- the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice

@@ -532,6 +532,8 @@ class Compiler:
                 out.append({"do": "fight_to_yield", "ref": self.use(a[0], where)})
             elif term == "killNpc":
                 out.append({"do": "kill", "ref": self.use(a[0], where)})
+            elif term == "speakerHostile":      # a line's only: its speaker attacks the player (the rules refuse it on a stage)
+                out.append({"do": "speaker_hostile"})
             elif term == "setPlayerName":
                 out.append({"do": "character_menu"})
             elif term == "showChoice":

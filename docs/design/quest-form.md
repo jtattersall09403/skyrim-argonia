@@ -436,6 +436,7 @@ hint.
 | `showMessage` [text] | `show_message` |
 | `showChoice` {text, buttons: [{label, sets, when}]} | `choice`; a button's `when` as gates; a `when` that is an `any` is one button per case, each case also holding the opposite of the cases before it, so no two show at once |
 | `fightToYield` [person] in a stage's `onEnter`, and a successor `yielded` [the same person] | `fight_to_yield`, and a `yield` trigger that moves the stage when the person gives up |
+| `speakerHostile` in a topic's `grants` | `speaker_hostile`: the line's speaker attacks the player |
 | `killNpc` [ref]; `fadeToBlack`; `setPlayerName` | `kill`; `fade` to black, with the fade back in as the stage's last result; `character_menu` |
 | `endingScene` {before, messages} | `fade` to black, the `before` results, one `show_message` per message, `fade` back in |
 | `placeEntered` [place] | an `arrive` trigger on a trigger box of the quest at the place (a `marker` ref `zone.<code>.<place>` on defaultSetStageTRIG, anchored at the place) |
