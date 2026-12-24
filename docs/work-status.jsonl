@@ -1338,3 +1338,4 @@
 {"item": "ask:cast-in-order:landed", "state": "done", "evidence": "e7e76fb0a: A place's people are written in the owner's order, and a city's guards by Skyrim's measured numbers", "at": "2026-12-24T11:30:18Z"}
 {"item": "ask:i131-54", "state": "start", "by": "minor places agent ac6dadfc24a52cb6e: overhaul in progress", "evidence": "minor places agent ac6dadfc24a52cb6e: overhaul in progress", "at": "2026-12-24T11:45:52Z"}
 {"item": "ask:i131-47", "state": "start", "by": "lead: the session's orchestration, stays open to the close", "evidence": "lead: the session's orchestration, stays open to the close", "at": "2026-12-24T11:47:32Z"}
+{"item": "ask:i131-roads-kit-method", "state": "start", "by": "lead: waits on the one world run at the close (~/.argonia/state/roads-131-stale.md)", "evidence": "lead: waits on the one world run at the close (~/.argonia/state/roads-131-stale.md)", "at": "2026-12-24T11:50:36Z"}
