@@ -295,6 +295,13 @@ def test_a_change_takes_a_joined_model_apart_and_leaves_what_we_moved(tmp_path, 
         "made": [], "gone": [], "new": [{**piece, "position": [40, 0, 0], "yaw": 1.5, "of": [1, 0, 0]}]}))
     K.changed(tmp_path, {"town": ()}, "gideon", (100.0, 200.0))
     assert {r["id"]: r["rot"] for r in map(json.loads, (place / "refs.jsonl").read_text().splitlines())} == before
+    # and one that stands turned and alone keeps its id
+    alone = {**piece, "position": [90, 0, 0], "yaw": 1.5}
+    (tmp_path / "changed.json").write_text(json.dumps({"made": [], "gone": [], "new": [alone]}))
+    K.changed(tmp_path, {"town": ()}, "gideon", (100.0, 200.0))
+    once = (place / "refs.jsonl").read_text()
+    K.changed(tmp_path, {"town": ()}, "gideon", (100.0, 200.0))
+    assert (place / "refs.jsonl").read_text() == once
 
 
 def test_a_change_stands_where_its_own_place_was_set(tmp_path, monkeypatch):

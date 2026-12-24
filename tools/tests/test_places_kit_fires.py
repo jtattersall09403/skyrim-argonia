@@ -1,5 +1,6 @@
 """A kit's fires at the intake (tools/places/kit_fires.py) and the check that each lies on what the kit built for it."""
 import math
+import re
 
 import numpy as np
 import pytest
@@ -99,3 +100,18 @@ def test_a_pit_too_small_for_logs_takes_the_cook_fires_flame():
     pit = {"id": "p", "kind": "hearth", "at": [0, 0, 0], "width": 0.74, "light": True, "fixture": "x"}
     small, wide = (F.rows([{**pit, "width": w}], "town", "R") for w in (0.74, 1.2))
     assert small[0]["base"] == F.KINDS["cook"]["flame"] and wide[0]["base"] == F.KINDS["hearth"]["flame"]
+
+
+def test_every_bed_the_skill_lists_has_a_flame_and_no_other():
+    """The skill's table is the list of cases a hand-over is read against, so it and the tool say the same."""
+    text = (kit_fires.ROOT / ".claude/skills/place-kit-intake/SKILL.md").read_text()
+    table = {k: (float(lo), float(hi)) for k, lo, hi in re.findall(r"^\| (\w+) \| ([\d.]+) \| ([\d.]+) \|$", text, re.M)}
+    assert set(table) == {k for k, v in kit_fires.KINDS.items() if "bed" in v}
+    for kind, (lo, hi) in table.items():
+        def lay(width):
+            return kit_fires.rows([{"id": 1, "kind": kind, "at": [0, 0, 0], "width": width, "why": "a test"}], "p", "Room")
+        for i in range(21):                                     # no gap between the least bed and the widest
+            assert lay(lo + (hi - lo) * i / 20)
+        for width in (lo - .04, hi + .04):
+            with pytest.raises(SystemExit):
+                lay(width)

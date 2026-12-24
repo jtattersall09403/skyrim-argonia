@@ -228,9 +228,21 @@ flame brings its crackle, so no sound is placed. After the kit changes a row, la
 
 `python -m tools.places.kit_fires <place> [--draft <the kit's draft folder>] [--rooms A,B] --write`
 
-A kind or a bed that no flame of Skyrim's fits stops the intake: the row goes back to the kit agents, and no flame is
-picked by hand for it. A kit city with fixtures and no `fires` goes back the same way. The studio draws a stand-in for
-each flame; the game draws the real one.
+Before a kit's fires are taken in, read each row's kind and `width` against the cases Skyrim has a flame for, in metres:
+
+| `kind` | least bed | widest bed |
+|---|---|---|
+| hearth | 0.56 | 2.34 |
+| brazier | 0.59 | 1.57 |
+| cook | 0.56 | 1.78 |
+| forge | 0.59 | 1.57 |
+| coals | 0.56 | 1.86 |
+
+A hearth under 0.85 m is too small for logs and takes the cook fire's flame by itself. A candle, a lantern, a torch, a
+smoke and a shut oven have no bed. A row outside the table stops the intake. Then either Skyrim has a flame for it,
+and the case joins `KINDS` in `tools/places/kit_fires.py`, this table and `test_places_kit_fires.py` in one change, or
+it has none and the row goes back to the kit agents: no flame is picked by hand for it. A kit city with fixtures and
+no `fires` goes back the same way. The studio draws a stand-in for each flame; the game draws the real one.
 
 The kit's `lights` in `room.json` (daylight at a window, a lamp) go in with the room, round
 the fires' own: `python -m

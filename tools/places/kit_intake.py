@@ -364,7 +364,7 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
     for p in rec["new"]:         # a ring of one model turned about one spot is as many pieces, each with its own id
         k = f"{namespace}/changed/{p['mesh']}/" + "/".join(str(round(v)) for v in p["position"])
         ids = (k, f"{k}/{math.degrees(p['yaw']) % 360:.0f}", *(f"{k}/{n}#" for n in range(len(rec["new"]))))
-        if k in there and math.cos(there[k]["rot"][2] + p["yaw"]) < .9999:      # an earlier change gave the plain id to another of the ring
+        if k in there and math.cos(there[k]["rot"][2] - p["yaw"]) < .9999:      # an earlier change gave the plain id to another of the ring
             ids = ids[1:]
         p["id"] = next(i for i in ids if i not in named)
         named.add(p["id"])
