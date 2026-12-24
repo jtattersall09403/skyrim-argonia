@@ -3076,12 +3076,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Aroxhu is a red hill made by hand, seven terraces high, with a great twisted Hist on the top and lines of smoke going up from every terrace. Thatched clay houses stand round each terrace with their backs to the hill, and ramps wind between them in opposite directions so that one goes up and one comes down. The clay-paved moot-ground is at the foot of the tree. The hill is hollow in places, and the council's own store rooms go in under the tree's roots to the root pool of sap where the rootworm comes. Dry land with the marsh pools below it and fields of madder round the foot. The largest thing that Argonians have made since the xanmeers.",
+     "text": "Aroxhu is a red hill made by hand, seven terraces high, with a great twisted Hist on the top. Thatched clay houses stand round each terrace with their backs to the hill, and smoke goes up from every one. Two ramps wind between them, one for going up and one for coming down. The clay-paved moot-ground is at the foot of the tree. The hill is hollow in places. The council's store rooms go in under the roots to the root pool of sap, where the rootworm comes. Fields of madder lie round the foot of the hill, above the marsh pools.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "About thirty-eight Argonians of the Oxhu-Teeleel live here. Among them is a council of seven elders, each from one village, with a speaker chosen yearly. Potters, dyers, mound-farmers and boatmen make up most of the rest, along with a few visiting Agaceph traders. The Aroxhu Hist is a great gnarled tree on the summit of the hill. The elders lead the hatching rite beneath it, and eggs are laid in warm clay-pits at its roots. The dead go into the mounds beneath their houses, with their stories carved on the stake.",
+     "text": "About thirty-eight Argonians of the Oxhu-Teeleel live here. A council of seven elders, each from one village, chooses a speaker every year. Most of the others are potters, dyers, mound-farmers and boatmen. The elders lead the hatching rite under the Hist, and eggs are laid in warm clay-pits at its roots. The dead go into the mounds beneath their own houses.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3091,12 +3091,12 @@
     },
     {
      "aspect": "present",
-     "text": "The seat of the Oxhu-Teeleel confederacy, a mound-town of red clay with a Hist at its centre, about thirty people, a small city by the standard of the interior. The confederacy was made from many interior tribes whose names outsiders do not know. A busy mound-town. The council meets under the Hist, the potters' kilns burn day and night and the Archwardens must bargain for any road or toll in Oxhu country. A thief has sold a kiln-master's secret madder red to a buyer from Thorn. The council wants the thief found. Families from two villages dispute a mound boundary, and the speaker needs a neutral go-between. The capital of the east: dyes, alchemy and a Hist's gift against all elements.",
+     "text": "The council meets under the Hist, and the potters' kilns burn day and night. A thief has sold a kiln-master's secret madder red to a buyer from Thorn, and the council wants the thief found. Families from two villages dispute where one mound ends and the next begins. The speaker needs a go-between who belongs to neither.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Aroxhu was raised over generations on a clay ridge above the low ground and never had a stone wall. The Arorha and Inoja families moved up to its mounds when raiders burned their lowland villages. From then on it was the confederacy's centre. Every household brings one basket of clay a year to the hill, and has done since before the Kothringi came.",
+     "text": "The confederacy raised Aroxhu over generations on a clay ridge, and never gave it a stone wall. The Arorha and Inoja families moved up to its mounds when raiders burned their villages on the low ground. Every household has brought one basket of clay a year to the hill since before the Kothringi came.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4403,7 +4403,7 @@
       "title": "The 4E 201 state of Argonia",
       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
      },
-     "rests": "East Empire Company departs at the secession (sections 10.1 and 10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (§10.2)"
+     "rests": "East Empire Company departs at the secession (sections 10.1 and 10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (section 10.2)"
     }
    ],
    "gives": [
