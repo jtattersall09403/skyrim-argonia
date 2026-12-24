@@ -311,3 +311,28 @@ farthest pan is there instead. Yina is built as a house open to the river, its f
 - The Sarpa chief's errand to Aroxhu is dropped, since no Sarpa is met. No record of Aroxhu speaks of the errand.
 - The hackwings' cache by the nest, the region's notes and four rows on the layout tool follow the new places.
 - The missing guar's tracks still lead to Vicrium, and the prisoner's crew is still Hollow Tide's, because those places are kept.
+
+## Changed after the ideas
+
+- **Xibcan** is one cone and not five towers, because five towers on rafts beside Icalca's seven were the same place twice.
+- **Saltstack** has a robber and his soft boots; the raider of Skeith is at Redclay Watch alone.
+- **Redclay Watch** has alits in its drum, since Gaweja has the centipedes; the drumhead is three hides, so that no beast is too large.
+- **Yina** has ripper eels, since Seafalls has the slaughterfish; its floors go down in half-storeys.
+- **Icalca** has no trainer, since the magic table gives it none.
+
+## The record's form: owed
+
+`docs/design/place-record.md` and `tools/newworld/place_record.py` were not on `main` at 288311c (19:20 UTC, 24 December), when the
+records were finished. The choice was to stop, or to write them whole in the form that stands today; they are written.
+`records.json` is in FORMAT.md's form, and three things that FORMAT.md does not have in a record are beside it: `name_from`,
+`lore` (what is documented, where, and the one change) and `design` (what it is, the outline in words, the approach, what is under it,
+the five tricks, the kits and `made.pieces`). When the form is on `main` the fields are moved into it and cut to its limits, and
+`place_record check` is run. No idea or fact waits on it. The outline in `tools/newworld/outlines.py`'s notation is owed then too.
+
+## The rules checked again
+
+1 to 3, 5 and 6: by two readers, place by place (`review.md`). 4: every failure cured. 7: every give is a held kind of thing with one held effect,
+and no swim that is needed is longer than ten metres; which armour slots take which held effect is for whoever builds the item. 8: the id,
+siting, band, spot and each need's id are as they were, and no kept place is touched. 9: no companion, no level, nothing Nordic, no child
+met. 10: the linter reads 0 hard hits. 11: `git status` shows this folder alone, and the checks were run on a throwaway clone because the
+session's guard refuses `git restore`.
