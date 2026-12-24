@@ -371,20 +371,20 @@ real models in every draft; Jal-Veesa keeps its spot and its record drops the cr
 3. Sources re-judged for every main-quest place by place-build's "Choose the source" step; the other places'
    source notes rewritten as first ideas that name a close match or say "build from the pool".
 4. Story overviews and quest records made consistent with the corrected records (quest skills).
-5. The Act I drafts (Ashgate Landing, Reed-Sill Weir, Teel-Fen Weir, Jal-Veesa, Karsh-Naal Camp, and Helstrom for
+5. The Act I drafts (Ashgate Landing, Highwater, Teel-Fen, Jal-Veesa, Karsh-Naal Camp, and Helstrom for
    quest 5) redrafted to their records, quest things on real models, checks and renders read against the look;
    the studio loads every place; one owner check posted.
 
 ### Where it stands
 
-- Running: the audit; the outposts lane (Ashgate, Reed-Sill, Teel-Fen); Karsh-Naal and Helstrom; Jal-Veesa on
+- Running: the audit; the outposts lane (Ashgate, Highwater, Teel-Fen); Karsh-Naal and Helstrom; Jal-Veesa on
   Seekhat Yol; the studio's blank-screen fault and quest things as real models.
 
 ### How the Act I places are drafted (agreed 2026-11-21, #82; decision 0041)
 
 Each place is its source carried whole and adapted by hand, by one `place-drafter` agent per place, by the skill
-`place-system`: the source chosen by looking (Reed-Sill Weir and Karsh-Naal Camp from Ree-An-Wo, each adapted to
-feel its own; Teel-Fen Weir from Huluxinoag; Ashgate Landing from the Hjaalmarch military camp with the Imperial
+`place-system`: the source chosen by looking (Highwater and Karsh-Naal Camp from Ree-An-Wo, each adapted to
+feel its own; Teel-Fen from Huluxinoag; Ashgate Landing from the Hjaalmarch military camp with the Imperial
 barge's ship; Helstrom carrying each district's own terrace), the baseline laid by `draft wholesale`, the
 adaptation by hand, the checks once at the end. Jal-Veesa (13 of 17 checks) and Karsh-Naal Camp (17 of 17) were the
 trials; the owner is editing them in the studio. Helstrom and the three outposts on main are drafts of the earlier

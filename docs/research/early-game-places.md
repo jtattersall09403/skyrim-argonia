@@ -156,7 +156,7 @@ new player needs: food, a room, a bench and the main quest's next person.
 The question of #131 item 46, answered from sections 1 to 3. "When it is found" is read from two measures the records
 already hold: the place's danger band (the record's `danger_band_id` and its derived strength, reach and reward bands in
 `place_danger.jsonl`) and its distance from the early main quest places (the places main quests 1 to 6 send the player
-to: Ashgate Landing, Reed-Sill Weir, Jal-Veesa, Teel-Fen Weir, Karsh-Naal Camp, Helstrom, Gideon and its South Watch).
+to: Ashgate Landing, Highwater, Jal-Veesa, Teel-Fen, Karsh-Naal Camp, Helstrom, Gideon and its South Watch).
 
 ### Four roles
 

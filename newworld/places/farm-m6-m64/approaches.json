@@ -14,7 +14,7 @@
  "ways": [
   {
    "id": "road",
-   "name": "the road from Jal-Veesa to Teel-Fen Weir",
+   "name": "the road from Jal-Veesa to Teel-Fen",
    "kind": "road",
    "threshold": [
     -75810,

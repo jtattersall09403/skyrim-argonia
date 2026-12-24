@@ -214,7 +214,7 @@ game's state is written beside the still and burnt into a caption strip under it
 - **The animation panel**: Open Animation Replacer's window (a dark list of "Replacer Mods" on the left) takes every
   key while it is open, and only its X closes it: `-Mouse 'pick,857,29'` on a 1920-wide screen (the still is scaled
   to 1280 wide, so multiply a still's pixel by 1.5).
-- **Move**: `-Console 'coc ANWReedSillWeir'` travels to a place. The cell names are listed in
+- **Move**: `-Console 'coc ANWHelstrom'` travels to a place. The cell names are listed in
   `out/newworld/plugin/map/teleports.md`. The plugin's command
   `-Cmd 'pos=x,y,z|drop=1|angle=pitch,heading|view=first' -Wait` moves the player, puts them on the surface under the
   point and turns them. `-Wait` returns only after the game has finished loading and the player has stood still for

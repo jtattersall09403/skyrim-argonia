@@ -28,7 +28,7 @@ a village's sick Hist. The owner's words: "the actual trees in the actual villag
 fall sick in game as well as the main quest progresses to fit with this."
 
 - **The schedule** is `story/data/sick-hist-schedule.jsonl`: each village whose Hist is sick, and the main-quest stage
-  from which it is. As built: Jal-Veesa and Teel-Fen Weir's young Hist are sick from the game's start (their default
+  from which it is. As built: Jal-Veesa and Teel-Fen's young Hist are sick from the game's start (their default
   states). A village whose tree falls sick later is a row naming the quest and stage, with a sick state of that place
   set by that stage (`place-story`, Quest states), carried by the main quest's stages and the one generic builder.
 - **Every line** of talk, hearing, rumour or journal that names a village's sick tree is a row in
