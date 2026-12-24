@@ -191,7 +191,7 @@ def besides(beside, stands: set) -> list:
     return out
 
 
-def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, after=None, beside=()) -> dict:
+def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, *, after=None, beside=()) -> dict:
     from tools.places import layout
     from tools.places.look.verbs import _filed
     from tools.places.ware import key_of as ware_key
@@ -445,7 +445,7 @@ def main(argv: list[str]) -> int:
     beside = [o for a in argv if a.startswith("--beside=") for f in a[9:].split(",") if f for o in json.loads(Path(f).read_text())]
     argv = [a for a in argv if a not in ("--no-proof", "--people") and not a.startswith("--beside=")]
     place, room, path, out = argv[:4]
-    full = place_layout(place, room, json.loads(Path(path).read_text()), Path(out), proof, beside)
+    full = place_layout(place, room, json.loads(Path(path).read_text()), Path(out), proof, beside=beside)
     for r in full["things"]:
         if r["result"] != "PLACED":
             print(f"  {r['id']:<22} {r['result']:<17} " + "; ".join(w["text"] for w in r["reasons"])[:500])
