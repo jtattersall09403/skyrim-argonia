@@ -6,7 +6,8 @@ the city's programme under its own `site`:
 
     {"room": "<space id>", "site": "<place id, where it is not the programme's>", "use": "<one of USES>",
      "gives": [{"kind": "<a give kind or room kind>", "what": "<what the player gets, plainly>",
-                "seq": <the record's give it is>, "person": "<who gives it>", "quest": "<quest id>"}]}
+                "seq": <the record's give it is>, "person": "<who gives it>", "quest": "<quest id>"}],
+     "errand": "<what somebody here wants done, where the records already tell of it>"}
 
 A kind is one of newworld/sources/research/give_kinds.json (`kinds`, and the few `room_kinds` only a room gives). When a
 room is open and who lives there are never written here: both are read from the place's own files.
@@ -31,7 +32,7 @@ USES = {
     "inn": "a keeper lets beds and sells food", "lodging": "beds for people passing through", "hall": "a public hall or seat",
     "office": "clerks, papers, money or tolls", "temple": "a shrine, a temple or its people's rooms",
     "watch": "a guard house, barracks or jail", "library": "books and papers to read", "store": "goods are kept here",
-    "hideout": "a place kept out of sight", "ship": "a boat's hold or cabin", "ruin": "a ruin or a lair",
+    "hideout": "a place kept out of sight", "ship": "a boat's hold or cabin", "player home": "a house the player can buy", "ruin": "a ruin or a lair",
 }
 # The yardsticks (place-design, measured from Skyrim's 183 buildings in 11 settlements): homes a fifth of a city's
 # buildings and a third of a town's, six doors in ten open by day, four homes in five holding something. The bar is each
