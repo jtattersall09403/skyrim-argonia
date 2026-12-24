@@ -62,7 +62,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **The player:** goes down the crack by the mourners' stair and picks his way between the cairns past snakes that lie coiled about them.
 - **What is under it:** the cavern and, at its far end, a small vault with a bronze gate.
 - **He takes:** the Headman's Axe, a war axe with a head of moonstone (`topics/lost-peoples.md:34` has Kothringi moonstone work; the game's elven
-  make). There is no spell on it, and the edge has not dulled. It lies on the one bier in the vault.
+  make) that strikes with frost. It lies on the one bier in the vault.
 - **Trouble:** the old mender of Tydeos climbs here at dusk to light the summit's watchfire, as the ridge's hamlets have done since they were
   settled. She went down after a noise in the cavern, met the snakes and shut herself behind the vault's gate.
 - **Outline:** a low bald hill with one leaning mast and a wide spread of straight stays.
@@ -194,7 +194,8 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **Form:** canopy. Met from afar.
 - **The sentence:** the lore has Argonian nest-houses that hang along cliffs; here, because the shore is flat sand with one great mangrove
   leaning over it, the nests hang from the tree. One change: what they hang from.
-- **Citation:** `topics/loading-facts.md:255`, "Mazzatun's uxith, or nests, hung along the cliffs at the summit, beneath the roots of its Hist".
+- **Citation:** `topics/loading-facts.md:255`, "Mazzatun's uxith, or nests, hung along the cliffs at the summit, beneath the roots of its Hist". An uxith is a home as
+  well as a nest for eggs: `docs/research/place-names.md:353`, "Nest, home, bed. These three concepts are one and the same to the Saxhleel".
 - **Seen without its people:** a huge old mangrove on arched legs in the shallows, leaning far out over the water, and five round nests as
   large as cottages hung under its boughs at five heights, each shaggy with bark rope, with a lit doorway in its side. Plank bridges go from
   one to the next, and a stair of root and driftwood climbs from the sand to the lowest.
@@ -224,8 +225,8 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
   bins stand by the hearths. A sentry of the Chime-Keepers lives in the stone that he found (another people's stone).
 - **The player:** goes in by a door in the north slope and from hut to hut under the hill, each darker than the last, and fights a snake in a cold hearth.
 - **What is under it:** the four round huts in a row, each coated in its own soot, and a crevice behind the last.
-- **He takes:** the lost scout's case of Frenzy poisons (held potions), which turn a band on itself. He was the sentry before this one and had
-  brewed them for the Naga of Salt-Tooth. He lies in the crevice where the snake left him.
+- **He takes:** the Stoker's Ring, blackened Kothringi silver that makes Destruction cost less (Fortify Destruction), out of the cold ash under
+  the snake. The sentry before this one lies in the crevice with his pack.
 - **Trouble:** a giant snake has nested in the flue of the black hut, so the sentry has no way to call for help.
 - **Outline:** four thin upright chimneys, wide apart, rising in height along a low hill.
 - **Name:** ours, plain English for the four smokes of the watch.
@@ -256,7 +257,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 | Nacydes | cliff with a slanting slot | walks up a street inside a seam | Smithing lessons | mine and a clay wall | cave-dwellers; lost-peoples 25-26, chimes |
 | Aunike Crown | leaning mast and its stays | threads between cairns past snakes | moonstone axe | cairn cavern | lost-peoples 37, cairns |
 | Tydeos | cliff with a folded stair | climbs planks over a drop | bow of fear | store in a rift | lost-peoples 34-35, harpoons |
-| Four Smokes | thin chimneys, wide apart | fights in a cold hearth under a hill | poisons that turn a band on itself | four sunk huts | kothringi 16-17, huts with chimneys |
+| Four Smokes | thin chimneys, wide apart | fights in a cold hearth under a hill | ring for destruction | four sunk huts | kothringi 16-17, huts with chimneys |
 | Arorha | hollow red hill | dives to a drowned kiln | breathing jar | heap of pots | material-culture 71-72, ceramic |
 | Bala Karag | seven towers rising out to sea | crosses from roof to roof over the sea | boots that walk on water | stacked tombs | Lore:Dunmer, ancestral tombs |
 | Kornakim | sunk domes and a hooked tower | climbs in through a roof | ring for conjuring | house full of sand, sea cave | lost-peoples 134-137, never reoccupied |
@@ -271,3 +272,7 @@ No place has a marvel. The dead of five of them only fight.
 - The creature list of the bight (`newworld/sources/ecology/regions/hatandros-bight.json`) still has "Sarpa raiders on the inland margin". No Sarpa
   is met there now. The group is bound in shared tables, so it is left for the lane to drop.
 - Chimes are cast at Nacydes by the README's ruling, and the Banujha set casts them at Oeneas as well.
+- `docs/design/place-record.md` and the tool `place_record` were not on `main` or on any branch when the records were written (last looked on
+  24 December 2026, 19:25 UTC). The records follow FORMAT.md, the form that `region_rewrite` names, with `name_from`, `lore` (what is documented,
+  its source, what is changed) and `design` (the fields that FORMAT.md lists for a design, with `kits` and `made.pieces`) inside each record. The
+  Okuwun records are laid out the same way.
