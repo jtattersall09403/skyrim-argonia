@@ -43,7 +43,7 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 - **One change**: the lore has the timber concessions behind Soulrest, which the tribes destroyed in 3E 427 (`soulrest.md:41-43`); here, because nobody came back to clear the stand, two centuries of growth have closed over the camp.
 - **Who, why, where learnt**: the Empire's fellers built the cookhouse beside a tree that they had not yet cut. A mangrove lets down new legs as it spreads. They came down round the house and through its roof. The company's brand is on the door and scorched beam-ends show which half burned.
 - **Body**: he slips in between two legs and climbs through a window, goes from room to room round the roots that have come down through the ceilings, and down the cellar stair.
-- **Takes**: Weeper, a feller's axe that a root has closed on in the cellar; he works it out of the wood. It drains health to its bearer (a held effect).
+- **Takes**: Weeper, a one-handed feller's axe that a root has closed on in the cellar; he works it out of the wood. It drains health to its bearer (a held effect).
 - **Under it**: the cellar and tool store, hung with root. Marsh rats have it, in numbers.
 - **Now**: a crew from Soulrest camps in the open yard and salvages the company's iron. They sleep in tents and will not sleep in the house, because the upper floor is giving way under the roots.
 - **Outline**: a flat wide crown on eight or nine bowed legs, a square house standing inside them, a crooked pipe out at the shoulder.
@@ -77,7 +77,7 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 
 - **Form**: bone and shell: one leviathan's tusk standing up through the roof of a round hide lodge. Met from afar.
 - **One change**: the lore has the skeletons of swamp leviathans, beasts like "a mountain of spines", with tusks (`topics/fauna-hazards.md:15`); here, because the river cut into its bank and washed one bare, a single tusk stands up out of the mud and a family lives round its foot.
-- **Who, why, where learnt**: the beast died in its wallow. The Kothringi, who made horns of leviathan (`topics/loading-facts.md`, "bugles from the horns of swamp leviathans"), dug down for the other horns and sawed them off, and the stumps with their saw-marks are below. Mine-Burner hide-workers came after for the crocodiles, which lie up in the warm wallow. The tusk is about ten metres on its curve, and three through at the foot.
+- **Who, why, where learnt**: the beast died in its wallow. The Kothringi, who made horns of leviathan (`topics/loading-facts.md`, "bugles from the horns of swamp leviathans"), dug down for the other horns and sawed them off, and the stumps with their saw-marks are below. Mine-Burner hide-workers came after for the crocodiles, which lie up in the warm wallow. The tusk is about ten metres on its curve and three through at the foot; the kit sizes it from the held leviathan when it is made.
 - **Body**: a tusk is hollow at the root. He climbs down inside it and comes out in the wallow under the lodge, waist deep in the dark.
 - **Takes**: the Bull's Brow, a helm of crocodile skull that steadies an archer's hand (a held effect). The hide-worker has it ready from the last bull, and gives it when this one is dead. A horn-cutter's chest in the wallow has a finished leviathan horn "dyed silver-blue" (`topics/kothringi.md:61`).
 - **Under it**: the old wallow, a flooded cave of clay with sawn stumps of horn in its wall, where a bull crocodile lies up. No jaw and no teeth are seen.
@@ -89,12 +89,12 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 
 - **Form**: a form of its own: a spiral of wattle fence standing in the river, higher at each turn, with a tall narrow house at the heart. Met from afar.
 - **One change**: the lore has the Naka-Desh, who fish from rafts with "harnessed osheeja gars (bridled" (`topics/material-culture.md:104`); here, because the river is too wide for a gar to corner anything, they built it a lane to drive the fish along, and the lane winds in to a dead end under the house.
-- **Who, why, where learnt**: a Naka-Desh family that came down from the narrow rivers of Nha-Enasa. The lane narrows as it goes in, which shows what it is for. Bridles hang on pegs at the heart, a worn one for each gar that has been and been eaten (`topics/loading-facts.md`, "old gars eaten"). The live gars are only stock in a pen.
+- **Who, why, where learnt**: a Naka-Desh family of Nha-Enasa's rivers, a day's paddle north, who came because their own water has no gar big enough to train. The lane narrows as it goes in, which shows what it is for. Bridles hang on pegs at the heart, a worn one for each gar that has been and been eaten (`topics/loading-facts.md`, "old gars eaten"). The live gars are only stock in a pen.
 - **Body**: he follows the lane inward, wading and then swimming between walls that rise over his head, or walks the plank along the top of the fence, round and up to the house.
 - **Takes**: Old-Gar, a tusik, the lore's club edged with blades, set here with the teeth of the family's best gar. It drains stamina (a held effect).
 - **Under it**: the end of the lane, a deep closed pool under the house floor, open to the lane by a gap.
-- **Now**: the outer fence has gone in one place and slaughterfish are in the lane. The club went into the pool with the man who took it to them, and he came back without it.
-- **Outline**: a low snail-shell of dark walls in the water, climbing turn by turn to one tall steep roof.
+- **Now**: the outer fence has gone in one place and a ripper eel is in the lane. The club went into the pool with the man who took it to them, and he came back without it.
+- **Outline**: a low snail-shell of dark walls in the water, climbing turn by turn to one tall steep roof near its bank side.
 - **Name**: English, what is done there.
 
 ### 7. Rootsling, `outpost-m9-m99`, D3, swamp
@@ -103,7 +103,7 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 - **One change**: the lore of the inner swamp has root and limb "grafted, bent and tied over years into wall, floor, stair" (`topics/material-culture.md:288-289`); here, because the deep channel leaves no ground for a house, the thing trained is an arch over the water, and the beds hang from it. Real ones: the living root bridges of Meghalaya in India.
 - **Who, why, where learnt**: Root-Folk of Helstrom, who rest their sap-gatherers here on the way to the basin's trees. It is no Hist, and nothing is tapped. The youngest roots are still tied to their cane guides, so the way it was made can be seen from the landing.
 - **Body**: he walks up the back of the arch by its trained steps to the top, and down a rope stair into the hanging baskets.
-- **Takes**: the Bark-Walkers, soft boots of Hist-sap rubber (a plain product in the lore: `topics/hist-and-sap.md`) that the four wear so as not to bruise the root. They muffle a step (a held effect).
+- **Takes**: the Binder's Gloves, thin gloves of Hist-sap rubber (a plain product in the lore: `topics/hist-and-sap.md`) worn for tying in the young roots. They help fine work, locks among it (a held effect).
 - **Under it**: small: a dry store in the hollow between the roots of the older willow.
 - **Now**: hackwings have nested on the crown, where the two sides were grafted last year, and their claws are pulling the graft apart. From the baskets the lookout can see the smugglers' paths at Xul-Uxith.
 - **Outline**: one tall thin-topped arch over open water with a leafy head at each foot, and three long baskets under it.
@@ -112,10 +112,10 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 ### 8. Red Wallow (was The Breath Houses), `tribal-camp-m18-m91`, D2, riverbank
 
 - **Form**: shaped earth: a string of low red domes going down a bank into the river. Met at the bank, and at night by the light in the round vents; the wet rooms inside are the wonder.
-- **One change**: the lore has marsh-born Argonians who wallow "in cool mud" to stop their scales drying (`topics/loading-facts.md:139`); here, because the bank is deep clean clay, a hunting family has roofed its wallow and dug it on, room after room, below the river.
+- **One change**: the lore has marsh-born Argonians who wallow "in cool mud" to stop their scales drying (`topics/loading-facts.md:139`); here, because the bank is deep clean clay, a Paatru hunting family (the map's "Paatru Camp") has roofed its wallow and dug it on, room after room, below the river.
 - **Who, why, where learnt**: hunters who lie out in the sun for days. Finger-marks are in every wall, older and smoother the lower one goes. The whole of the inside is one interior, with its water placed at its own heights.
 - **Body**: he wades from the dry upper rooms down through warm mud, cool mud and at last clear water, coming up under one dome after another, never more than ten metres apart.
-- **Takes**: a bow of black bog-oak from the lowest room. The family lays bow-wood down in the deep mud, which hardens it and lets nothing rot it, and takes it up a generation later. This one was never taken up.
+- **Takes**: a bow of black bog-oak from the lowest room. The family lays bow-wood down in the deep mud, where nothing rots it, and takes it up black and hard a generation later (our extrapolation: no lore line has bow-wood laid in mud). This one was never taken up.
 - **Under it**: the old wallow, with racks of staves in the mud and a store of skins.
 - **Now**: giant leeches have come in by the river door and have the three lowest rooms.
 - **Outline**: seven humps in a falling line, largest at the top, the last awash.
@@ -141,7 +141,7 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 - **Body**: he goes in between the roots, down through the slab that diggers have prised up, and along the shelves of the cellar.
 - **Takes**: the Leaf Pane, a pendant of dyed glass with Dibella's leaf in it, which has the effect of her own amulet.
 - **Under it**: the votive cellar: shelves of small sealed jars, dyed glass and silver mirrors, gifts to Dibella. No dead are in it.
-- **Now**: four diggers from Gideon opened it and fell out over the finds. Ovinius Calo has barred himself in the far end with the best of them. The other three are in the cellar with drawn blades.
+- **Now**: four diggers from Gideon opened it and fell out over the finds. The youngest has barred himself in the far end with the best of them. The other three are in the cellar with drawn blades.
 - **Outline**: a round hump of arched roots standing clear of the ground, broad leaves on its top, with open gaps all round its foot.
 - **Name**: English, given by Gideon's diggers, who sell the leaf-carved stone.
 
@@ -165,7 +165,7 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 - **Body**: he goes in under the hem of the largest, which is as big as a hut, and up the pegs of its pole through the lit rings to its crown.
 - **Takes**: Second Skin, a light cuirass that the daughter stitched and lacquered from her own sheddings. It helps its wearer move in light armour (a held effect). She gives it.
 - **Under it**: small: a cool clay room behind the house, where the sheddings of the living are kept in marked jars.
-- **Now**: a crocodile has taken to lying up inside the largest bell, on ground that the torchbugs' jars keep warm. The bugs are dying in the lower jars, and nobody can go in to change them.
+- **Now**: a giant snake has coiled up inside the largest bell, out of the rain. The bugs are dying in the lower jars, and nobody can go in to change them.
 - **Outline**: three broad pale bells of three sizes, each under its own crook, and one low roof.
 - **Name**: English, what is to be seen.
 
@@ -200,7 +200,7 @@ Quotations were opened on 2026-12-24. Heights are above the water. In every row 
 - **Who, why, where learnt**: each household can point to its piece, all of it timber: the front of a boatman's house from Gideon's quay, the porch of a plantation hall, a ferry's wheelhouse, a delta reed-house on its own stilts. The raft-lashings are still on the beams. Mud and reed close the raw edges.
 - **Body**: he dives off the raft, a short way, and swims in at the open mouth of the stone head on which it has grounded.
 - **Takes**: the Poler's Boots, in which their wearer is slower to tire (a held effect, stamina), from the chest that the first villagers sank there as ballast.
-- **Under it**: a drowned xanmeer. Only the carved reptile head at its top stands clear of the silt. Behind the mouth is one flooded chamber with crabs that have taken pots for shells.
+- **Under it**: a drowned xanmeer. Only the carved reptile head at its top stands clear of the silt. Behind the mouth is one flooded chamber with mudcrabs in it.
 - **Now**: the raft has been fast since the summer, and the mud is rising over the low side.
 - **Outline**: a tall flat house-front, a porch, a wheelhouse and a hut on stilts, shoulder to shoulder on one flat raft.
 - **Name**: in the lore.
@@ -242,18 +242,32 @@ The four marked *mend* take their page's changes. Where a line of the page was n
 - **Red Wallow**: the domes are fired with reed as the reviewer ruled, but the firing is only how they last. Fired houses are Armanias.
 - **Rootsling**: the page has an old Hist root with a sap-speaker. It is a trained willow root for the reason in the table.
 - **Black Mouths**: the page has four chimneys and a town in coal. No lore has coal here, and Four Smokes has the four.
-- **Leafstone Shrine**: the caretaker's ghost, the calmed dead and the flu-dead go. Ovinius Calo stays.
+- **Leafstone Shrine**: the caretaker's ghost, the calmed dead and the flu-dead go. Ovinius Calo is a dealer who lives at Gideon and sells the false Eye in MN06, so he cannot sit in the cellar too: a nameless digger does, and Calo buys the stone.
 - **Xul-Uxith**: the page has a dead Hist. Here it is dying, with one bough in flower, as the faction quest says ("one enormous grey dying tree"), so nothing has to be said of the seed that a Hist leaves at its death.
 
 ## Read down the columns
 
 - **Mass**: roofs leaning to a tree; a house caged in legs; a hung willow; a two-necked clay hill; one tusk; a spiral in the river; an arch; falling humps; five towers; a root dome; a coil; three bells; a bottle tree; glass tubes; a raft of house-fronts; a net tent.
 - **Act**: round through halls; in at a window between legs; up into a crown; down a neck to a street; down a tusk; along a spiral lane; over an arch; room to wetter room; across the top and down; between glass to shelves; over a gap on cables; up inside a bell; up between eggs; down a glass trunk; into a stone mouth; along a statue's arm.
-- **Prize**: paralysis staff; draining axe; lightning sword; fire shield; archer's helm; stamina club; quiet boots; bog-oak bow; silver sword; persuading pendant; carrying gloves; light cuirass; healing robe; burning knife; stamina boots; magicka circlet.
-- **Fights**: blights and smugglers; rats; mudcrab; gold-diggers; a bull crocodile; slaughterfish; hackwings; leeches; death hoppers; quarrelling diggers; spiders; a crocodile; vipers; voriplasm; pot-crabs; slaughterfish.
+- **Prize**: paralysis staff; draining axe; lightning sword; fire shield; archer's helm; stamina club; nimble gloves; bog-oak bow; silver sword; persuading pendant; carrying gloves; light cuirass; healing robe; burning knife; stamina boots; magicka circlet.
+- **Fights**: blights and smugglers; rats; mudcrab; gold-diggers; a bull crocodile; a ripper eel; hackwings; leeches; death hoppers; quarrelling diggers; spiders; a giant snake; vipers; voriplasm; mudcrabs; slaughterfish.
 - **Lore line**: no two rows cite the same sentence for their X. Material-culture:27 (Silvermoth) and :28 (Xul-Uxith) are two facts.
 - **Magic**: none is needed for any idea. Worn and carried things have one effect that the game already has.
 
 ## The readers
 
 - First read, 2026-12-24: 4 passed, 12 failed (twins with other regions above all). All twelve were redesigned and the notes on the four were taken.
+- Second read, 2026-12-24: all sixteen passed. Its notes were taken: Rootsling's prize is gloves, since Flintvine Halls has quiet boots; Gar Pens has an eel and Standing Skins a snake, so that no trouble comes twice; the crabs at Hixinoag are plain mudcrabs.
+
+## For the lane of the minor places
+
+- Giant's Timber (Cape Percar, about 690 metres from Old Cookhouse) also gives an axe from a burnt concession. Weeper stays by this region's page, so that place's prize might change.
+- `story/lore/topics/kothringi.md` names Calyphe (lines 53 and 73). A lore page is not changed by `words.json`: the plain name moves by `names.json`.
+
+- Red Wallow's people are Paatru by the map. No look of theirs is promised, since no toad-like body is held.
+- The ties `said` rows and the Gideon and Helstrom `promises.jsonl` quote the old ties; the promises are remade from the ties by the build.
+
+## Where the work stands
+
+- Steps 1 and 2 are done.
+- Step 3 waits for `docs/design/place-record.md` and `tools/newworld/place_record.py`, which were not on `main` on 2026-12-24 at 19:20 UTC. The brief says to fetch `main` again before step 3.

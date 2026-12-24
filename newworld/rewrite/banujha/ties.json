@@ -1,0 +1,270 @@
+{
+ "rows": [
+  {
+   "id": "gideon.diggers-and-seekers-at-shrine",
+   "who": "diggers of Gideon",
+   "home": "gideon",
+   "other": "kothringi-ruin-m24-m89",
+   "kind": "travels",
+   "people": [
+    "gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
+   ],
+   "tie": "Diggers from Gideon camp on the hummock at Leafstone Shrine. They sell its silver mirrors in Gideon, and Ovinius Calo buys their leaf-carved stone. Four of them opened the cellar and fell out over the finds. One has barred himself in its far end.",
+   "home_owed": "Diggers at Gideon who sell silver mirrors and talk of the four who have not come back.",
+   "other_owed": "Three diggers in the cellar with drawn blades, the fourth behind a barred door, and their camp on the hummock.",
+   "open": "",
+   "said": [
+    "place_note:kothringi-ruin-m24-m89/people",
+    "place_note:kothringi-ruin-m24-m89/economy",
+    "place_note:kothringi-ruin-m24-m89/present",
+    "place_note:kothringi-ruin-m24-m89/hooks"
+   ]
+  },
+  {
+   "id": "hixinoag.lukiul-families",
+   "who": "Hixinoag families",
+   "home": "hixinoag",
+   "other": "gideon",
+   "kind": "kin",
+   "people": [
+    "gideon.00VGN61H54DBBTYDY7P9TAMMN3"
+   ],
+   "tie": "In 4E 48 families from Gideon's quay and the plantation country came to Hixinoag on rafts made from the timbers of their own houses. The house-front of a Gideon boatman still stands in the village.",
+   "home_owed": "Families who tell how they came, and the front of a Gideon boatman's house in the village.",
+   "other_owed": "Talk at Gideon of the families who took their houses to pieces and floated away.",
+   "open": "",
+   "said": [
+    "place_note:hixinoag/history",
+    "person:gideon.00VGN61H54DBBTYDY7P9TAMMN3/backstory"
+   ]
+  },
+  {
+   "id": "logging-camp-m19-m101.timber-and-bark-to-soulrest",
+   "who": "the salvage crew and foreman of Old Cookhouse",
+   "home": "logging-camp-m19-m101",
+   "other": "soulrest",
+   "kind": "trades",
+   "people": [],
+   "tie": "The crew of Old Cookhouse sell old iron, red mangrove timber and bark to Soulrest merchants. Argonians from Soulrest do the work under a Khajiit foreman from the port.",
+   "home_owed": "A foreman and a crew who come from Soulrest and go back to it.",
+   "other_owed": "Merchants at Soulrest who buy iron, red mangrove timber and bark, and the families from whom the crew come.",
+   "open": null,
+   "said": [
+    "place_note:logging-camp-m19-m101/economy",
+    "place_note:logging-camp-m19-m101/people"
+   ]
+  },
+  {
+   "id": "olvani.fish-toll-and-courthouse",
+   "who": "the fishers of Olvani",
+   "home": "olvani",
+   "other": "gideon",
+   "kind": "trades",
+   "people": [
+    "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3"
+   ],
+   "tie": "The fishers of Olvani send fish and eel up the road to Gideon, and their eggs go to Gideon's tree by cart. The net across the harbour's gap has been cut, and the two fishing families blame each other.",
+   "home_owed": "Fishers who sell fish and eel, and the quarrel over the cut net.",
+   "other_owed": "Buyers of the fish and the tree that takes Olvani's eggs.",
+   "open": null,
+   "said": [
+    "place_note:olvani/economy",
+    "place_note:olvani/faith",
+    "place_note:olvani/hooks",
+    "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3/backstory"
+   ]
+  },
+  {
+   "id": "outpost-m11-m102.eggs-and-dead-to-jarecai-banu-veeth",
+   "who": "the family at Black Mouths",
+   "home": "outpost-m11-m102",
+   "other": "jarecai",
+   "kind": "kin",
+   "people": [],
+   "tie": "The family at Black Mouths sends its eggs and its dead to the Hist at Jarecai. The fire has moved a gallery nearer the house since diggers broke in from the river, and the family wants the elders at Jarecai to know.",
+   "home_owed": "Family members who carry eggs, and one with the message to send.",
+   "other_owed": "Give Jarecai the Hist and a person who receives messages.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m11-m102/faith",
+    "place_note:outpost-m11-m102/hooks"
+   ]
+  },
+  {
+   "id": "outpost-m11-m102.toll-on-soulrest-boats",
+   "who": "the family at Black Mouths",
+   "home": "outpost-m11-m102",
+   "other": "soulrest",
+   "kind": "guards",
+   "people": [],
+   "tie": "The family at Black Mouths hails boats from Soulrest at the landing and turns back any that has come to dig. The first of the family was a lookout set against diggers coming back. One crew has got in by the river bank.",
+   "home_owed": "A landing where the family hails boats.",
+   "other_owed": "Diggers and boatmen at Soulrest who talk of being turned back.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m11-m102/history"
+   ]
+  },
+  {
+   "id": "outpost-m13-m96.message-to-jarecai-jal-resh",
+   "who": "the family of Tusk Bend",
+   "home": "outpost-m13-m96",
+   "other": "jarecai",
+   "kind": "kin",
+   "people": [],
+   "tie": "The family of Tusk Bend hatches its eggs and stakes its dead at Jarecai. The husband needs a message carried there by word of mouth: the bull crocodile comes up through the floor at night, and the egg that they are expecting must be hatched away from the house.",
+   "home_owed": "The man of the house, who asks for the message to be carried.",
+   "other_owed": "Give Jarecai the Hist and a person who receives the message.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m13-m96/faith",
+    "place_note:outpost-m13-m96/hooks"
+   ]
+  },
+  {
+   "id": "outpost-m16-m87.message-to-jarecai-xul-banu",
+   "who": "the family of Standing Skins",
+   "home": "outpost-m16-m87",
+   "other": "jarecai",
+   "kind": "kin",
+   "people": [],
+   "tie": "The family of Standing Skins takes its dead back to Jarecai and their stakes, two days by paddle. The widow has a message for the elders there: a snake lies in her mother's bell, and she asks for hunters if no one nearer will come.",
+   "home_owed": "The widow with the message, and the paddle.",
+   "other_owed": "Give Jarecai the elders and the Hist.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m16-m87/faith",
+    "place_note:outpost-m16-m87/hooks"
+   ]
+  },
+  {
+   "id": "outpost-m16-m87.toll-quarrel-with-gul-tej",
+   "who": "the family of Standing Skins",
+   "home": "outpost-m16-m87",
+   "other": "gul-tej",
+   "kind": "trades",
+   "people": [],
+   "tie": "Gul-Tej's boats buy skin lacquer, torchbug jars and light armour at Standing Skins. Their crews complain of the price every time and always pay, and one captain would like to buy a bell for his master's hall.",
+   "home_owed": "The lacquer for sale and the quarrel over its price.",
+   "other_owed": "Gul-Tej crews who complain of the price, and the captain who wants a bell.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m16-m87/economy",
+    "place_note:outpost-m16-m87/hooks"
+   ]
+  },
+  {
+   "id": "outpost-m17-m97.egg-gifts-to-helstrom-olaxa",
+   "who": "the Root-Folk tenders of Xal-Gah",
+   "home": "outpost-m17-m97",
+   "other": "helstrom",
+   "kind": "owes",
+   "people": [],
+   "tie": "The Root-Folk tenders of Xal-Gah send egg-gifts to Helstrom once a year.",
+   "home_owed": "Tenders who make the yearly sending.",
+   "other_owed": "Give Helstrom a tree that receives the gifts.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m17-m97/economy"
+   ]
+  },
+  {
+   "id": "outpost-m19-m103.dead-carried-to-jarecai-deshaa",
+   "who": "the families of Glasswood",
+   "home": "outpost-m19-m103",
+   "other": "jarecai",
+   "kind": "kin",
+   "people": [],
+   "tie": "The families of Glasswood belong to the Jarecai Hist and carry their dead inland to it.",
+   "home_owed": "People of Glasswood who make the long carry.",
+   "other_owed": "The Hist at Jarecai, which receives the dead.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m19-m103/faith"
+   ]
+  },
+  {
+   "id": "outpost-m25-m90.fish-and-rope-to-gideon-boats",
+   "who": "the Naka-Desh of Ropewalk",
+   "home": "outpost-m25-m90",
+   "other": "gideon",
+   "kind": "trades",
+   "people": [
+    "gideon.QYAS53JGQG7SHYKSVRMXE96744"
+   ],
+   "tie": "The Naka-Desh of Ropewalk sell fish and rope to Gideon boats, and Gideon boatmen buy there.",
+   "home_owed": "Give the station Gideon boatmen who buy.",
+   "other_owed": "Give Gideon boat pilots who deal with the station.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m25-m90/economy",
+    "place_note:outpost-m25-m90/history",
+    "person:gideon.QYAS53JGQG7SHYKSVRMXE96744/backstory"
+   ]
+  },
+  {
+   "id": "outpost-m9-m99.lookout-warns-of-smugglers",
+   "who": "the lookout at Rootsling",
+   "home": "outpost-m9-m99",
+   "other": "abandoned-village-m10-m100",
+   "kind": "guards",
+   "people": [],
+   "tie": "The lookout at Rootsling talks of the smugglers of Xul-Uxith and which paths they watch. The smugglers shoot at strangers.",
+   "home_owed": "A lookout who talks of the smugglers.",
+   "other_owed": "Place the smugglers' camp at Xul-Uxith, where they shoot at anyone who comes near.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m9-m99/dangers",
+    "place_note:outpost-m9-m99/hooks"
+   ]
+  },
+  {
+   "id": "outpost-m9-m99.sap-gatherers-rest-and-offering",
+   "who": "sap-gatherers and the four at Rootsling",
+   "home": "outpost-m9-m99",
+   "other": "abandoned-village-m10-m100",
+   "kind": "knows",
+   "people": [],
+   "tie": "Sap-gatherers of the Root-Folk rest at Rootsling on their way to the basin's trees. The four who live there send a share of the first catch to the old shrine stone at Xul-Uxith, and the person who carries it goes by day.",
+   "home_owed": "Hanging baskets for resting sap-gatherers and the habit of the offering.",
+   "other_owed": "The dying Hist and the old shrine stone with fish on it.",
+   "open": "",
+   "said": [
+    "place_note:outpost-m9-m99/history",
+    "place_note:outpost-m9-m99/faith",
+    "place_note:abandoned-village-m10-m100/faith"
+   ]
+  },
+  {
+   "id": "tribal-camp-m18-m91.veshu-taal-skins",
+   "who": "Paatru of Red Wallow",
+   "home": "tribal-camp-m18-m91",
+   "other": "hixinoag",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Paatru of Red Wallow trade skins and herbs to Hixinoag when they go north.",
+   "home_owed": "Give the camp skins and herbs, and hunters who go north.",
+   "other_owed": "Give Hixinoag buyers of skins and herbs.",
+   "open": null,
+   "said": [
+    "place_note:tribal-camp-m18-m91/economy"
+   ]
+  },
+  {
+   "id": "outpost-m17-m97.eggs-from-jarecai",
+   "who": "the tenders of Xal-Gah",
+   "home": "outpost-m17-m97",
+   "other": "jarecai",
+   "kind": "works",
+   "people": [],
+   "tie": "Jarecai's Hist has more eggs brought to it than its ground will take, since Soulrest has no Hist of its own. The rest are carried to Xal-Gah, where the tree's farther roots come up.",
+   "home_owed": "Baskets with the knots of Jarecai and Soulrest on them.",
+   "other_owed": "An egg-tender at Jarecai who sends clutches on to Xal-Gah.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m17-m97/history"
+   ]
+  }
+ ],
+ "drop": []
+}

@@ -1,0 +1,86 @@
+[
+ {
+  "file": "story/design/quests/lines/lamps.md",
+  "old": "and the hatched dead climb out on to\nthe walkways after dark",
+  "new": "and the unstaked dead climb out on to\nthe walkways after dark",
+  "why": "the dead are bog blights whose grave-stakes fell, not hatched from eggs"
+ },
+ {
+  "file": "story/design/quests/lines/lamps.md",
+  "old": "(the design has eight timber halls hauled together at the foot of one enormous grey dying tree)",
+  "new": "(the design has eight timber halls that lean in to the trunk of one enormous grey dying tree)",
+  "why": "the bank sank; nothing hauled the halls"
+ },
+ {
+  "file": "story/design/quests/lines/merchants.md",
+  "old": "a round house of coiled rope on the water under three tall crossed poles;",
+  "new": "a round house of coiled cable on the water with one hoist-beam over it;",
+  "why": "the crossed poles go"
+ },
+ {
+  "file": "story/design/quests/lines/merchants.md",
+  "old": "(the design has five cocoon towers on a ring of old brick, a yard with a\nstockade door, and a toll chain across the road)",
+  "new": "(the design has five tall reed towers on the brick stumps of a Legion fort, a yard with a\nstockade door, and a toll chain across the road)",
+  "why": "the silkworms go"
+ },
+ {
+  "file": "story/design/quests/lines/pirates.md",
+  "old": "(the design has five cocoon towers on a ring of old brick, a yard with a\nstockade door, and a toll chain across the road)",
+  "new": "(the design has five tall reed towers on the brick stumps of a Legion fort, a yard with a\nstockade door, and a toll chain across the road)",
+  "why": "the silkworms go"
+ },
+ {
+  "file": "docs/design/d5-places.md",
+  "old": "a dead village hauled round a dying grey Hist, smugglers in the dry halls, the hatched dead on the walkways at night. | eight timber halls hauled together at the tree's foot, the smugglers' halls, the grey tree | the hatchery in the hollow under the trunk, where the dead are wound into eggs of root | Khajiit smugglers above; the hatched dead on the walkways at night and in the hollow; the old headman, first out of his egg | the Winding Root, a staff that binds a foe (a named unique)",
+  "new": "a dead village leaning in on a dying grey Hist, smugglers in the dry halls, bog blights on the walkways at night. | eight timber halls tipped against the tree, the smugglers' halls, the grey tree | the grave hollow under the trunk, where the grave-stakes have fallen | Khajiit smugglers above; bog blights on the walkways at night and in the hollow; the old headman among them | the Winding Root, the tree-minder's staff, which paralyses a foe (a named unique)",
+  "why": "the hauling and the root-eggs go"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "The Basin Horn is one hall in the mouth of a great horn in a field of sleeping crocodiles, a single hand piece.",
+  "new": "Tusk Bend is one hide lodge round the foot of a leviathan's tusk, a single hand piece.",
+  "why": "new idea"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "The Fetching Pool is one hall behind a giant gar's skull, half in the Banujha, for four people.",
+  "new": "Gar Pens is one house at the heart of a spiral fence in the river, for four people.",
+  "why": "new idea"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Four chimneys with three huts on trestles among them are a few hand pieces, not a layout the generator could help with.",
+  "new": "One clay hill with two necks and a hut on its shoulder are a few hand pieces, not a layout the generator could help with.",
+  "why": "new idea"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "The Standing Skins is one house and a row of tall skin poles on a river bank, a handful of hand pieces.",
+  "new": "Standing Skins is one house and three great bells of skin on a river bank, a handful of hand pieces.",
+  "why": "the row of poles goes"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Rootsling is one arch of root with three hanging pods over a landing, beside the abandoned village of Meris-Keth.",
+  "new": "Rootsling is one arch of trained willow root with three hanging baskets, near the abandoned village of Xul-Uxith.",
+  "why": "new idea"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "The Breath Houses is six Paatru in a heap of hard clear bubble houses on a mud bank.",
+  "new": "Red Wallow is six Paatru in one string of clay domes on a mud bank.",
+  "why": "new idea"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "A single post with a toll gate is one structure, so the generator gains nothing.",
+  "new": "A stand of hollow glass trunks is a set of hand pieces, so the generator gains nothing.",
+  "why": "the record has no post and no toll gate"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Four residents in one round house of coiled rope on the water, which a person places directly.",
+  "new": "Four residents in one round house of coiled cable on the water, which a person places directly.",
+  "why": "the wall is wired cable"
+ }
+]

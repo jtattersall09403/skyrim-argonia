@@ -1,0 +1,57 @@
+[
+ {
+  "id": "abandoned-village-m10-m100",
+  "old": "Meris-Keth",
+  "new": "Xul-Uxith"
+ },
+ {
+  "id": "logging-camp-m19-m101",
+  "old": "The Swallowing Trees",
+  "new": "Old Cookhouse"
+ },
+ {
+  "id": "outpost-m11-m102",
+  "old": "The Black Mouths",
+  "new": "Black Mouths"
+ },
+ {
+  "id": "outpost-m13-m96",
+  "old": "The Basin Horn",
+  "new": "Tusk Bend"
+ },
+ {
+  "id": "outpost-m14-m89",
+  "old": "The Fetching Pool",
+  "new": "Gar Pens"
+ },
+ {
+  "id": "tribal-camp-m18-m91",
+  "old": "The Breath Houses",
+  "new": "Red Wallow"
+ },
+ {
+  "id": "kothringi-ruin-m24-m89",
+  "old": "Calyphe",
+  "new": "Leafstone Shrine"
+ },
+ {
+  "id": "outpost-m25-m90",
+  "old": "Teth-Kasa",
+  "new": "Ropewalk"
+ },
+ {
+  "id": "outpost-m16-m87",
+  "old": "The Standing Skins",
+  "new": "Standing Skins"
+ },
+ {
+  "id": "outpost-m17-m97",
+  "old": "Olaxa",
+  "new": "Xal-Gah"
+ },
+ {
+  "id": "outpost-m19-m103",
+  "old": "Deshaa",
+  "new": "Glasswood"
+ }
+]
