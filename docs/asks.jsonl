@@ -324,3 +324,4 @@
 {"slug": "chat-1224-fort-road", "title": "A road between Fort Thornmoth and Thorn, in the game and on the Atlas", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T17:05:26Z"}
 {"slug": "chat-1224-record-form", "title": "One clear record per place, 3NF data, Atlas text to the writing rules", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T17:07:30Z"}
 {"slug": "chat-1224-coldbrine-marshgate", "title": "Coldbrine Mine and Marshgate Watch reauthored, briefed and built", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T17:09:58Z"}
+{"slug": "chat-1224-sparse-interiors", "title": "Furnished interiors to Skyrim's density by kind of room", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T17:11:47Z"}
