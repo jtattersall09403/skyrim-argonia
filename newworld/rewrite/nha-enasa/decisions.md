@@ -83,7 +83,7 @@ Candidates:
 - **Made by**: rot and the snake. The inside wall is rubbed smooth as high as the snake climbs, and rough wood starts above that line.
   The hunters built their floors above it. Here, because this rise is the one dry ground at the jungle's western edge.
 - **Does**: lifts the bar off the floor hatch and goes down between the taproots into the den.
-- **Takes**: boots sewn from the belly skin, which turn poison (the held Resist Poison effect). Giant snakes spit it.
+- **Takes**: boots sewn from the belly skin, which turn poison (the held Resist Poison effect).
 - **Under it**: small. The root cave: a round earth chamber between the taproots, the snake in it, old skins trodden into its floor.
 - **Outline**: one thick grey trunk, broken off short above the canopy, with long pale skins hung down its sides from the break.
 - **Trouble**: The snake has laid. Travellers are told to stay away from giant snakes in the breeding season (loading-facts.md:679).
@@ -135,7 +135,8 @@ Candidates:
   Aunike Crown and are not used.
 - **Made by**: the crew's own town, of the fieldstone of this valley, for sailors who were brought home drowned. The carved lintel shows
   the wave, the ship and the carrying home. The rains of last winter took the turf and stones off the bow.
-- **Does**: climbs the stone prow and lets himself down through the breach behind it, on to a deck of closed graves.
+- **Does**: walks up the fallen stones to the breach behind the prow and goes down through a hatch to a deck of closed graves.
+  Climbing the prow itself is a second way up.
 - **Takes**: an arm-ring out of the captain's cairn, which gives its wearer more stamina (the held Fortify Stamina ring).
 - **Under it**: large. Three low decks of dry stone, one below another. Closed cairns stand on them in two rows where a crew would sleep.
   The captain's cairn is in the stern, and behind it the builders' passage goes back to a round mourners' hall with a stone table.
@@ -168,8 +169,8 @@ Candidates:
 - **Under it**: small. The drowned half: an open shopfront with its shutters back, benches, tools, and shells soaking on racks, lit by
   glowing fungus. In the bank the cave, waist-deep at its mouth, rising to a dry beach where whole empty shells of dreugh stand along
   the wall. The dreugh that live there are beasts and attack.
-- **What a person who breathes water does here that another cannot**: works at the drowned bench, and buys at the drowned front.
-  Delivered by the shopfront, benches, racks and goods under the surface of the river, in a lower half with no floor that is swum into
+- **What a person who breathes water does here that another cannot**: goes about the drowned half of the shop for as long as he likes, among
+  the benches and racks, and on along the river bed to the cave. He buys at the dry counter like anybody else. Delivered by the shopfront, benches, racks and goods under the surface of the river, in a lower half with no floor that is swum into
   under its wall. The people of the shop stand at the dry counter above, which has a plank walk to the bank. No resident is promised
   below the surface.
 - **Outline**: one long steep thatch on the river side that runs down into the water, a short dry gable on the bank side, and a rack of
@@ -194,11 +195,12 @@ Candidates:
 - **Made by**: a Naka-Desh family of tanners. River traders' ships were wrecked on the gravel bar in a season's flood
   (`story/lore/topics/loading-facts.md:25`: the rivers "flood several feet each season"), and the family tars the masts each year. Broken
   planks and ribs lie in the shallows under the deck.
-- **Does**: dives through a round hole in the river bed below the masts and comes up a flooded stair into a dry cave.
+- **Does**: dives to a round hole in the foot of the bank below the masts and comes up a flooded stair into a dry cave in the bank.
 - **Takes**: the first tanner's cuirass of crocodile hide, light armour that gives its wearer more health (held effect), from her bones
   in the cave.
 - **Under it**: small. A dry cave with a Kothringi floor of river pebbles, laid as a picture of this bend with the round hole in it.
-  Crocodiles nest on the warm sand that has blown over it. The hole is open and has no door, and the dive is under ten metres.
+  Crocodiles nest on the sand that floods have washed over it. The cave's floor is above
+  the level of the river, inside the bank. The hole is open and has no door, and the dive is under ten metres.
 - **The picture on the sail**: the tanners have painted the same bend on the finished hides, copied from the floor that the first of them
   found. It is paint, and a player who reads it finds the hole.
 - **Outline**: tall thin masts with one vast square sail of brown patches hung across them, and a small low camp at its foot.
@@ -298,7 +300,7 @@ Candidates:
 ### 10. Ovezza (`ovezza`). Mend
 
 - **Form**: nine arches going down into a bay, a form that is found. Met from afar, and again inside.
-- **Sentence**: The lore has a great stone building that stands whole under a lake; here, because a clay shore slid into the bay, it is a
+- **Sentence**: The lore has a xanmeer that lies under water; here, because a clay shore slid into the bay, it is a
   harbour hall of the Velothi.
 - **X**: `story/lore/topics/loading-facts.md:478`: "Lakemire Xanmeer in the Deepmire was a picturesque underwater xanmeer". The one
   change is which building went under. The builders are the Cantemiric Velothi of this shore (`story/lore/topics/lost-peoples.md:122-123`).
@@ -363,7 +365,7 @@ Candidates:
   her, a second ship never left the vault that she was built in.
 - **X**: `story/lore/topics/lost-peoples.md:46-47`: "The **Crimson Ship** sailed west with refugees and was never seen again". The one
   change is the number: two.
-- **Made by**: the Kothringi of this quay in 2E 560. The vault is where they had always built, out of the rain and above the floods. A
+- **Made by**: the Kothringi of this quay in 2E 560. The vault is where they had always built, out of the rain. A
   smaller hull, half planked, was left on the slip when they turned to the large one.
 - **Does**: finds the doors behind a fall of stone in the boat-house, and boards a ship under a hill.
 - **Takes**: a cloak cut from her crimson sail, which turns cold (the held Resist Frost effect).
@@ -424,11 +426,12 @@ Candidates:
   feet each season (`story/lore/topics/loading-facts.md:25`). Old flood lines are on the rock outside, below the sill of the gate. They
   painted the cavern's roof as a sky, since they prayed under the open one (`story/lore/topics/kothringi.md`, section 2). The people of the
   country bricked the gate up in 2E 560, with bricks of every kind that was near.
-- **Does**: wades up the drain beside the gate, goes through the dark town and lifts the bars from the inside.
+- **Does**: wades up the drain beside the gate, goes through the dark town and lifts the bars from a wicket door in the gate.
+  The Paatru took the bricks down from the wicket years ago, and it opens on their camp.
 - **Takes**: a round bronze shield from the inner side of the gate, better at blocking than it looks (the held Fortify Block effect).
 - **Under it**: large. A ring street of round houses under a painted sky, tables laid, doors marked. The guard who shut the people in
   still stand in the last stretch before the gate, and they fight.
-- **Outline**: one round-headed stone gate, standing higher than the foot of the hill that it is set in, filled with rough brick, with hide
+- **Outline**: one tall round-headed stone gate in a low hillside, its top above the slope, filled with rough brick, with hide
   tents in front of it. The town's one tall wall is inside, behind it.
 - **Trouble**: the stream has washed the grille out of the drain. There is a way in, and now a way out.
 - **The knock**: a held sound at the gate. It has no set rhythm and no answer.
@@ -443,7 +446,7 @@ Candidates:
 | Canebrake Waystation | plume of cane with a tower in it | enters a sunken house by its upper door | sword, drains stamina | material-culture 28 |
 | Ship Cairn | stone prow out of a hillside | climbs a prow and drops through its breach | arm-ring, stamina | lost-peoples 37 |
 | Shellcutters' Landing | thatch running down into a river | swims in at a drowned shopfront | helm, breath under water | loading-facts 243 |
-| Hide Masts | one huge patched sail on masts | dives through a hole in the river bed | cuirass, health | ecology-encounters 125 |
+| Hide Masts | one huge patched sail on masts | dives through a hole in the river bank | cuirass, health | ecology-encounters 125 |
 | Xal-Jum | banded woven tower round a tree | climbs between two woven walls | necklace against lightning | material-culture 39 |
 | Guxal | one drop hanging from a bough | climbs through rooms of clear gum | bow | place-names 178 |
 | Cutbank Camp | giant trunk with a square bite | climbs a tree's rotten heart | great axe | fauna-hazards 118 |
