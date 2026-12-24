@@ -32,7 +32,7 @@
     },
     {
      "aspect": "people",
-     "text": "The chime-founder, his sister, his nephew and the nephew's wife are Chime-Keepers, Argonians who live in old Kothringi towns. They honour Z'en, the god of toil. A lost guide's daughter lodges here. A cousin stands watch at Four Smokes.",
+     "text": "The chime-founder, his sister, his nephew and the nephew's wife are Chime-Keepers, Argonians of the old Kothringi towns. They honour Z'en, the god of toil. A lost guide's daughter lodges here. Strangers steady the new chimes, which hang there to be heard.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -238,7 +238,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Giant centipedes in the cave, turned back by a smoky fire at its edge. Snakes below. A long fall.",
+     "text": "Giant centipedes in the cave, turned back by the menders' fire at its edge. Snakes below. A long fall.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -556,7 +556,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The chimneys are thin stone, no two of a height, set wide apart along the crown of the hill. Grey smoke stands over the lowest and white over the next. The turf is dark with soot on the side away from the wind. A door with a chime on its post is cut in the north slope.",
+     "text": "The chimneys are thin stone, no two of a height, set wide apart along the hill. Grey smoke from the cooking hearth stands over the lowest and white over the next. The turf is dark with soot on the side away from the wind. A door with a chime on its post is cut in the north slope.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -566,7 +566,7 @@
     },
     {
      "aspect": "people",
-     "text": "One sentry, a Chime-Keeper and a cousin of the family at Nacydes. He asks Kynareth for a steady wind, because smoke that lies flat cannot be read.",
+     "text": "One sentry, a Chime-Keeper and a cousin of the family at Nacydes. He asks Kynareth for a steady wind, because smoke that lies flat cannot be read. When strangers are on the road he burns green bark, which smokes brown.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -701,7 +701,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Seven short kiln chimneys smoke along a flat, ragged rim where samphire grows. Inside, a steep lane winds down past house fronts of painted tile to a quay. The kilns stand behind it. The tree-minder's hut at the end has her name over the door. Voices and paddle-knocks go round and round the clay walls.",
+     "text": "Seven short kiln chimneys smoke along a flat, ragged rim where samphire grows. Inside, a steep lane winds down past house fronts of painted tile to a quay. The kilns stand behind it. The tree-minder's hut at its end has her name over the door. Voices and paddle-knocks go round and round the clay walls.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -716,7 +716,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Pots go to Thorn and Archon, bread and fish to Marshgate. Salt from Coldbrine, kelp and sea-birds' eggs from Yuva-Goli.",
+     "text": "Pots go to Thorn and Archon, bread and fish to Marshgate. Salt, kelp and eggs come from Coldbrine and Yuva-Goli.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -975,7 +975,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Tomb-Mason's Boots, which walk on water, on the bones of the master mason on the scaffold floor of the seventh tower",
+     "detail": "the Tomb-Mason's Boots, whose wearer walks on water, on the bones of the master mason on the scaffold floor of the seventh tower",
      "count": 1,
      "sharp": true
     },
@@ -1122,7 +1122,7 @@
     },
     {
      "aspect": "history",
-     "text": "Velothi built here to warn ships off the shoals, whose names are cut in the watch-room wall. The Flu of 2E 560 killed them. Sand covered the empty house.",
+     "text": "Velothi built here to warn ships off the shoals, whose names are cut in the watch-room wall. The Flu of 2E 560 killed the household. Sand covered the house.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1318,7 +1318,7 @@
     },
     {
      "aspect": "history",
-     "text": "The rebels of the Arnesian War dug the trench and died in it. Argonians retook the ground from 3E 432 and hung up the steel that they dug out.",
+     "text": "Rebels in the Arnesian War dug the trench and died there. Argonians retook the ground from 3E 432, threw Dres bones into one end and hung up the steel.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1485,12 +1485,12 @@
     },
     {
      "aspect": "history",
-     "text": "A rich Velothi family hid a shrine of Mephala from the Argonians behind three walls. They fed captives to its spiders until the Flu killed the family in 2E 560.",
+     "text": "A rich Velothi family hid a shrine of Mephala from the Argonians behind three walls. They fed captives to its spiders until the Flu of 2E 560 killed them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Giant spiders in the courts and the pit, an archer on the reed path and a ghost before the vault.",
+     "text": "Giant spiders in the courts and the pit, an archer on the reed path, and raised dead and a ghost below.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1654,7 +1654,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Kelp, sea salt and sea-birds' eggs go to Arorha for clay.",
+     "text": "Kelp, sea salt and sea-birds' eggs go to Arorha for clay. The brothers carry word to Helstrom twice a year.",
      "tier": "EXTRAPOLATED"
     },
     {

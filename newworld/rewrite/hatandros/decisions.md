@@ -171,7 +171,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **Form:** found: a ruin that spiders have roofed. Met from afar.
 - **The sentence:** the lore has Velothi whom Mephala the Spider led into Black Marsh, and followers of hers who kept giant spiders; here,
   because the Flu killed the keepers and left the spiders, the house has been spun over from wall to wall. One change: how it stands now,
-  after six centuries without its keepers.
+  after more than nine centuries without its keepers.
 - **Citation:** `topics/loading-facts.md:704`, "Mephala, the god unafraid of the Hist, led a third of the Velothi south-east into Black
   Marsh"; UESP Lore:Mephala, "Spider cults often keep giant spiders, which they feed live mortals" and shrines "referred to as 'Mephala's
   Nests'" (read 2026-12-24).
