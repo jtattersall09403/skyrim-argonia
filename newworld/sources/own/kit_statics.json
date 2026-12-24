@@ -25279,7 +25279,7 @@
     164
    ],
    [
-    -118,
+    69,
     864,
     801
    ]
@@ -25856,6 +25856,861 @@
   ],
   "sig": "STAT",
   "kit": "ARGGidRimTie",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0551": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightBCoat2",
+  "model": "Argonia/Gideon/ARGGidochrelightBCoat2.nif",
+  "bounds": [
+   [
+    -113,
+    -22,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightBCoat2",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0552": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightBCoat2_35344eb6c",
+  "model": "Argonia/Gideon/ARGGidochrelightBCoat2_35344eb6c.nif",
+  "bounds": [
+   [
+    -101,
+    -22,
+    0
+   ],
+   [
+    101,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightBCoat2_35344eb6c",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0553": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightBCoat2_81840ef6b",
+  "model": "Argonia/Gideon/ARGGidochrelightBCoat2_81840ef6b.nif",
+  "bounds": [
+   [
+    -113,
+    -22,
+    0
+   ],
+   [
+    113,
+    27,
+    286
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightBCoat2_81840ef6b",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0554": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightBCoat3",
+  "model": "Argonia/Gideon/ARGGidochrelightBCoat3.nif",
+  "bounds": [
+   [
+    -113,
+    -22,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightBCoat3",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0555": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightBCoat3_35344eb6c",
+  "model": "Argonia/Gideon/ARGGidochrelightBCoat3_35344eb6c.nif",
+  "bounds": [
+   [
+    -101,
+    -22,
+    0
+   ],
+   [
+    101,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightBCoat3_35344eb6c",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0556": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightBCoat3_81840ef6b",
+  "model": "Argonia/Gideon/ARGGidochrelightBCoat3_81840ef6b.nif",
+  "bounds": [
+   [
+    -113,
+    -22,
+    0
+   ],
+   [
+    113,
+    27,
+    286
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightBCoat3_81840ef6b",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0557": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat2",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat2.nif",
+  "bounds": [
+   [
+    -113,
+    -22,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat2",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0558": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat2_08da12803",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat2_08da12803.nif",
+  "bounds": [
+   [
+    -102,
+    -22,
+    0
+   ],
+   [
+    102,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat2_08da12803",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0559": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat2_81840ef6b",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat2_81840ef6b.nif",
+  "bounds": [
+   [
+    -113,
+    -22,
+    0
+   ],
+   [
+    113,
+    27,
+    286
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat2_81840ef6b",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E055A": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat2_f119fdb81",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat2_f119fdb81.nif",
+  "bounds": [
+   [
+    -119,
+    -22,
+    0
+   ],
+   [
+    119,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat2_f119fdb81",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E055B": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat3",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat3.nif",
+  "bounds": [
+   [
+    -113,
+    -22,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat3",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E055C": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat3_08da12803",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat3_08da12803.nif",
+  "bounds": [
+   [
+    -102,
+    -22,
+    0
+   ],
+   [
+    102,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat3_08da12803",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E055D": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat3_35344eb6c",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat3_35344eb6c.nif",
+  "bounds": [
+   [
+    -100,
+    -22,
+    0
+   ],
+   [
+    101,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat3_35344eb6c",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E055E": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat3_42c76ae03",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat3_42c76ae03.nif",
+  "bounds": [
+   [
+    -92,
+    -22,
+    0
+   ],
+   [
+    92,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat3_42c76ae03",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E055F": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat3_81840ef6b",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat3_81840ef6b.nif",
+  "bounds": [
+   [
+    -113,
+    -22,
+    0
+   ],
+   [
+    113,
+    27,
+    286
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat3_81840ef6b",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0560": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat3_da12492b9",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat3_da12492b9.nif",
+  "bounds": [
+   [
+    -133,
+    -22,
+    0
+   ],
+   [
+    133,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat3_da12492b9",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0561": {
+  "edid": "ArgoniaKitGideon_ARGGidochrelightCoat3_ee9ace11b",
+  "model": "Argonia/Gideon/ARGGidochrelightCoat3_ee9ace11b.nif",
+  "bounds": [
+   [
+    -101,
+    -22,
+    0
+   ],
+   [
+    101,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochrelightCoat3_ee9ace11b",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0562": {
+  "edid": "ArgoniaKitGideon_ARGGidochresolidCoat2",
+  "model": "Argonia/Gideon/ARGGidochresolidCoat2.nif",
+  "bounds": [
+   [
+    -113,
+    -15,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochresolidCoat2",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0563": {
+  "edid": "ArgoniaKitGideon_ARGGidochresolidCoat2_81840ef6b",
+  "model": "Argonia/Gideon/ARGGidochresolidCoat2_81840ef6b.nif",
+  "bounds": [
+   [
+    -113,
+    -15,
+    0
+   ],
+   [
+    113,
+    27,
+    286
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochresolidCoat2_81840ef6b",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0564": {
+  "edid": "ArgoniaKitGideon_ARGGidochresolidCoat3",
+  "model": "Argonia/Gideon/ARGGidochresolidCoat3.nif",
+  "bounds": [
+   [
+    -113,
+    -15,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochresolidCoat3",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0565": {
+  "edid": "ArgoniaKitGideon_ARGGidochresolidCoat3_08da12803",
+  "model": "Argonia/Gideon/ARGGidochresolidCoat3_08da12803.nif",
+  "bounds": [
+   [
+    -102,
+    -15,
+    0
+   ],
+   [
+    102,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochresolidCoat3_08da12803",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0566": {
+  "edid": "ArgoniaKitGideon_ARGGidochresolidCoat3_81840ef6b",
+  "model": "Argonia/Gideon/ARGGidochresolidCoat3_81840ef6b.nif",
+  "bounds": [
+   [
+    -113,
+    -15,
+    0
+   ],
+   [
+    113,
+    27,
+    286
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochresolidCoat3_81840ef6b",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0567": {
+  "edid": "ArgoniaKitGideon_ARGGidochresolidCoat3_f119fdb81",
+  "model": "Argonia/Gideon/ARGGidochresolidCoat3_f119fdb81.nif",
+  "bounds": [
+   [
+    -120,
+    -15,
+    0
+   ],
+   [
+    120,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidochresolidCoat3_f119fdb81",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0568": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightBCoat2",
+  "model": "Argonia/Gideon/ARGGidplasterlightBCoat2.nif",
+  "bounds": [
+   [
+    -113,
+    -26,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightBCoat2",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0569": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightBCoat2_7c45050f5",
+  "model": "Argonia/Gideon/ARGGidplasterlightBCoat2_7c45050f5.nif",
+  "bounds": [
+   [
+    -104,
+    -26,
+    0
+   ],
+   [
+    104,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightBCoat2_7c45050f5",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E056A": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightBCoat2_89603f8cb",
+  "model": "Argonia/Gideon/ARGGidplasterlightBCoat2_89603f8cb.nif",
+  "bounds": [
+   [
+    -101,
+    -26,
+    0
+   ],
+   [
+    101,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightBCoat2_89603f8cb",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E056B": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightBCoat3",
+  "model": "Argonia/Gideon/ARGGidplasterlightBCoat3.nif",
+  "bounds": [
+   [
+    -113,
+    -27,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightBCoat3",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E056C": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightBCoat3_144257b8d",
+  "model": "Argonia/Gideon/ARGGidplasterlightBCoat3_144257b8d.nif",
+  "bounds": [
+   [
+    -121,
+    -27,
+    0
+   ],
+   [
+    121,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightBCoat3_144257b8d",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E056D": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightBCoat3_89603f8cb",
+  "model": "Argonia/Gideon/ARGGidplasterlightBCoat3_89603f8cb.nif",
+  "bounds": [
+   [
+    -101,
+    -27,
+    0
+   ],
+   [
+    101,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightBCoat3_89603f8cb",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E056E": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightBCoat3_8c08a117a",
+  "model": "Argonia/Gideon/ARGGidplasterlightBCoat3_8c08a117a.nif",
+  "bounds": [
+   [
+    -120,
+    -27,
+    0
+   ],
+   [
+    120,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightBCoat3_8c08a117a",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E056F": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightCoat2",
+  "model": "Argonia/Gideon/ARGGidplasterlightCoat2.nif",
+  "bounds": [
+   [
+    -113,
+    -26,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightCoat2",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0570": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightCoat2_087c94b6c",
+  "model": "Argonia/Gideon/ARGGidplasterlightCoat2_087c94b6c.nif",
+  "bounds": [
+   [
+    -92,
+    -26,
+    0
+   ],
+   [
+    92,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightCoat2_087c94b6c",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0571": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightCoat2_144257b8d",
+  "model": "Argonia/Gideon/ARGGidplasterlightCoat2_144257b8d.nif",
+  "bounds": [
+   [
+    -121,
+    -26,
+    0
+   ],
+   [
+    121,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightCoat2_144257b8d",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0572": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightCoat2_3506029af",
+  "model": "Argonia/Gideon/ARGGidplasterlightCoat2_3506029af.nif",
+  "bounds": [
+   [
+    -126,
+    -26,
+    0
+   ],
+   [
+    126,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightCoat2_3506029af",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0573": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightCoat2_89603f8cb",
+  "model": "Argonia/Gideon/ARGGidplasterlightCoat2_89603f8cb.nif",
+  "bounds": [
+   [
+    -101,
+    -26,
+    0
+   ],
+   [
+    101,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightCoat2_89603f8cb",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0574": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightCoat2_8c08a117a",
+  "model": "Argonia/Gideon/ARGGidplasterlightCoat2_8c08a117a.nif",
+  "bounds": [
+   [
+    -120,
+    -26,
+    0
+   ],
+   [
+    120,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightCoat2_8c08a117a",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0575": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightCoat3",
+  "model": "Argonia/Gideon/ARGGidplasterlightCoat3.nif",
+  "bounds": [
+   [
+    -113,
+    -27,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightCoat3",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0576": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightCoat3_7b64a7c32",
+  "model": "Argonia/Gideon/ARGGidplasterlightCoat3_7b64a7c32.nif",
+  "bounds": [
+   [
+    -112,
+    -27,
+    0
+   ],
+   [
+    112,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightCoat3_7b64a7c32",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0577": {
+  "edid": "ArgoniaKitGideon_ARGGidplasterlightCoat3_7c45050f5",
+  "model": "Argonia/Gideon/ARGGidplasterlightCoat3_7c45050f5.nif",
+  "bounds": [
+   [
+    -104,
+    -27,
+    0
+   ],
+   [
+    104,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplasterlightCoat3_7c45050f5",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0578": {
+  "edid": "ArgoniaKitGideon_ARGGidplastersolidCoat2",
+  "model": "Argonia/Gideon/ARGGidplastersolidCoat2.nif",
+  "bounds": [
+   [
+    -113,
+    -27,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplastersolidCoat2",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E0579": {
+  "edid": "ArgoniaKitGideon_ARGGidplastersolidCoat2_75814f6da",
+  "model": "Argonia/Gideon/ARGGidplastersolidCoat2_75814f6da.nif",
+  "bounds": [
+   [
+    -133,
+    -27,
+    0
+   ],
+   [
+    133,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplastersolidCoat2_75814f6da",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E057A": {
+  "edid": "ArgoniaKitGideon_ARGGidplastersolidCoat2_7b64a7c32",
+  "model": "Argonia/Gideon/ARGGidplastersolidCoat2_7b64a7c32.nif",
+  "bounds": [
+   [
+    -112,
+    -27,
+    0
+   ],
+   [
+    112,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplastersolidCoat2_7b64a7c32",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E057B": {
+  "edid": "ArgoniaKitGideon_ARGGidplastersolidCoat3",
+  "model": "Argonia/Gideon/ARGGidplastersolidCoat3.nif",
+  "bounds": [
+   [
+    -113,
+    -27,
+    0
+   ],
+   [
+    113,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplastersolidCoat3",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E057C": {
+  "edid": "ArgoniaKitGideon_ARGGidplastersolidCoat3_3506029af",
+  "model": "Argonia/Gideon/ARGGidplastersolidCoat3_3506029af.nif",
+  "bounds": [
+   [
+    -126,
+    -27,
+    0
+   ],
+   [
+    126,
+    27,
+    239
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidplastersolidCoat3_3506029af",
+  "namespace": "gideon"
+ },
+ "ArgoniaOwn.esp:0E057D": {
+  "edid": "ArgoniaKitGideon_ARGGidStreetTrough",
+  "model": "Argonia/Gideon/ARGGidStreetTrough.nif",
+  "bounds": [
+   [
+    -46,
+    -17,
+    0
+   ],
+   [
+    46,
+    16,
+    31
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ARGGidStreetTrough",
   "namespace": "gideon"
  },
  "ArgoniaOwn.esp:0F0000": {
