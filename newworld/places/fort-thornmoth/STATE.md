@@ -5,4 +5,4 @@ from Thorn's draft (see `../thorn/STATE.md`: the commits, the split, the pins).
 
 **Done.** The outside, four rooms with their doors paired, the ground, the west and east gates on the road, its people.
 
-**Next.** Furnishing. The cell in the Bond: its bars are furniture, so `draft jail` waits for them.
+**Next.** The build. Furnishing. The cell in the Bond: it holds no prisoner's bed yet, so `draft jail` waits for the furnishing.
