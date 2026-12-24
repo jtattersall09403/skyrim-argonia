@@ -3161,6 +3161,31 @@
      "kind": "trader-innkeeper",
      "detail": "the cook of Cook Row, who sells hot food at the row's hearths and in the market at noon",
      "count": 1
+    },
+    {
+     "kind": "trader-clothier",
+     "detail": "a weaver, an elder's partner, who sells the tunics, reed clothes and hats she weaves at the west Elder's House",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Expert Block trainer, the captain of the elders' watch",
+     "count": 1
+    },
+    {
+     "kind": "fence",
+     "detail": "a stone porter who buys what others will not, by his bunk at the Quarry Bunks in the evening",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Archery trainer, the leader of the hunters",
+     "count": 1
+    },
+    {
+     "kind": "trader-jeweller",
+     "detail": "the polisher of amulets, who sells the carvers' finest pieces and polished stones at her bench in the Carvers' Yard",
+     "count": 1
     }
    ],
    "influences": [

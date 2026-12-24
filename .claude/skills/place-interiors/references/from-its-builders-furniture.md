@@ -14,15 +14,18 @@ front, tops, seats and beds). A piece the table lacks is measured and added by u
 **The run.**
 
     python -m tools.places.placing rooms <place> --from <folder of room folders> --write "<why>"
-    python -m tools.places.placing rooms <place> --from <folder of room folders> --draw A,B
+    python -m tools.places.placing rooms <place> --from <folder of room folders> --draw A,B --held
+    python -m tools.places.placing rooms <place> --hang A,B
     python -m tools.places.placing rooms <place> --from <outdoors folder> --draft <ProjectDraft> [the same words]
 
 The rooms' shells are taken in first (`place-kit-intake` section 4). **Place first, then draw.** The first line places and
-proves every room of the city in one process and puts the clear ones into the place files as one save, about half a
-minute a room, so the beds and work spots its people wait on are there at once; a model used in forty rooms is read once.
+proves every room of the city in one process and puts the clear ones into the place files as one save, so the beds and work spots its people wait on are there at once; a model used in forty rooms is read once.
 The second draws the rooms a reader will look at (`all`, or the ones listed) with their real pieces from their best eyes,
 and hangs them in the gallery with a caption that counts what the picture shows. A room whose files and code are as they
-were is passed over; `--rooms A,B` takes some of them, `--again` takes them whatever has changed. One city at a time.
+were is passed over. With `--keep` a room in the place files stays as it stands unless its own three files or what it gives
+the player changed: use it for every run after a city's first, and take the rooms a cure of the code reaches by name
+(`--rooms A,B --again`). `--at-once 2` places two rooms side by side. The measure is processor seconds a room, in each
+room's `taken.json` (`parts`): one far over the others is asked why before the next city. One city at a time.
 One room alone is `placing furnish <place> <room> --from <its folder>`; one space is `placing space <place> <space>
 --from <its folder> --draft <ProjectDraft>`. After a run the people's beds are given again (`place-npcs`).
 
@@ -35,13 +38,25 @@ One room alone is `placing furnish <place> <room> --from <its folder>`; one spac
   says another. The same words stand in the kit's `kits/core/furnish/words.json`: change both together;
 - which make stands for a plain word: in a temple, a hall and a well-off house a chair, bench, table, bed or cupboard is
   the finer held make of the same size (`words.json`, `fine`); hill stone and reed lodges keep the plain one;
-- where it is drawn from: a market by a buyer's eyes before each counter, a room by the eyes that show most of it, a temple, hall, court or inn from its door and then by
+- where it is drawn from: a market by a buyer's eyes before each counter, a room by the eyes that show most of it, a shop, workshop, temple, hall, court or inn from its door, where its customer stands, and then by
   its builder's own views; never with one piece over a third of the picture or a surface nearer than a metre;
 - how a selling top is set out (`goods: for sale` on a counter, a stall or a table): some of every kind all along it, small
   things in a bowl or a heap, jars two or three together, as many to a metre as Skyrim's shop counters and stalls hold
   (`goods.json`, `amounts`, `metre`; measured by `placing.markets --counters`). A trade with three kinds of its own or more
   sells those alone; one with fewer has the household's beside them, so give a trade its kinds in `trades.json`. A counter
   with no goods row stays bare;
+- the counters and shelves that are part of the building itself: read off its triangles (a window's sill and a stair's
+  tread are neither), a counter set out for the buyer and the shelves behind it filled from the seller's own list
+  (`shelving.py`, `trades.json`), where the builder's rows left them bare. Each thing goes to the nearest spot where its
+  own shape clears the frame, the arch, the grille and its neighbours; a pigeonhole has one ware, and the holes share the
+  shop's wares out between them. The seller's own rooms over the shop are a home's, not a shop's;
+- whose room it is: up to three of its owner's signature things on the tops nearest the door
+  (`newworld/sources/art/whose-rooms.json`, the row's `whose`);
+- how a thing is held, by how it was made to be used. A piece modelled hanging goes only on what it hangs from: a
+  lantern, herbs, a basket or a net from the beam or the roof, on a cord where that is high; a cooking pot from its spit
+  or stand, the frame's feet on the hearth's stones, the bowl over the flame, its cook's feet on the floor before it
+  (`hung.json`, the frames Skyrim's own pots hang from). Where a room has nothing to hang it from it is not placed, and
+  its row says so. `python -m tools.places.placing hangs <place>` reads a place's files for any that is not held;
 - what is round a selling counter out of doors: things hung from its frame and stock at its back and ends, by what it
   sells (`goods.json`, `stalls`), added to what its builder wrote till there is as much as round Skyrim's own stocked
   stalls (`newworld/sources/life/skyrim_markets.json`). A stepped stand is filled board by board, and a drying frame has
@@ -51,10 +66,13 @@ One room alone is `placing furnish <place> <room> --from <its folder>`; one spac
   take it up (`place-look`);
 - what gives way out of doors: the low grass our own seam dressing put where a thing is set down. The ground is as it
   stands, not the builder's level floor, so a thing goes to the nearest spot within a stride that bears it;
-- where a thing stands when its real shape does not quite fit its place: a bed at the nearest clear spot round its berth,
+- where a thing stands: where its builder stood it (the row's `pose`), and only when its real shape does not fit there, the
+  nearest place that keeps the relation he wrote: a bed at the nearest clear spot round its berth,
   a thing against a wall at the nearest clear spot along that same wall, a pot with its cook on the side clear of the flame;
 - what gives way: a bed or a layout a hand of ours stood there before, and the spots and ways the bare shell was first
-  drawn with. The room's reserves, stairs and doors stand;
+  drawn with; and a thing the room can do without, where it stands on the way to one it cannot. The room's stairs and
+  doors stand, and so do a jail's own bed, marker and evidence chests (place.json `draft.jail`): its builder writes no row
+  for those;
 - how each thing lies: as Skyrim's own cells lay it (`resting.json`, measured from every placement we hold; `python -m
   tools.places.placing.resting` measures again when a mod is added). A hammer lies on its side, a jug stands;
 - how many of one thing a surface takes: two of a tool, two to four of anything else, so a stall is never a heap of
@@ -63,10 +81,49 @@ One room alone is `placing furnish <place> <room> --from <its folder>`; one spac
   builder stood no chest gets the city's own chest against a wall by its owner's bed; a skill book, the row's `item`, lies
   on the desk, table or shelf nearest the bed before anything else is laid there. `taken.json` lists every container and
   the book with the id each has in the place, for `place-stock` to fill and lock;
-- how often one hanging or rug comes in a city: in no more than one room in three. The other rooms that ask for it have
+- how often one hanging or rug comes in a city: in no more than one room in six. The other rooms that ask for it have
   one of the word's others by who lives there and how rich, or a bare wall (`words.json`, `else`);
+- how full the room is and how its walls are composed (below);
 - which rows leave out, and why: a bed or a seat nobody could reach, a thing in a doorway or on a street's walk, a
   hanging with no wall behind part of it.
+
+**How full a room is.** Every room is at or over the middle of Skyrim's own rooms of its kind for floor covered and
+walls used, in things that serve the life lived there, never by one thing repeated. The figures by kind are in
+`newworld/sources/life/skyrim_rooms.json` (read from Skyrim's cells by `placing/density.py`). The builder stands the main
+furniture; the run adds what a wall still wants after him, by the trade of whoever lives or works there and by whose
+house it is (`fuller.json`: `trades`, `stand`, `hang`; a new kind of room or trade is a row there), never more than
+two of a word, three of a barrel, crate or sack in a shop, a store or an inn, and leaves out what the proof refuses.
+A place's rooms are held to the figures by one table, emptied to none before the place is handed over:
+
+    ~/.argonia/bin/heavy python -m tools.places.placing.density <place> [--rooms A,B] [--kinds Room=inn,Other=home]
+
+It writes `~/.argonia/state/furnish-density-<place>.md`: each room's kind, its figures, and `Under` for what is short.
+`--kinds` sets the kind where the name misleads. A room still short after its run wants standing furniture: write it into
+its `furnish.json` (a second table, a bed's chest, a work bench, a rack of the trade's tools), or tell its builder by room
+and what is short; then run that room again. A cave, a mine, a ruin or a wreck is read by nobody's table.
+
+**How a wall is composed** (`placing/walls.py`; the reasons and sources in
+[wall-dressing](../../../../docs/research/new-art/wall-dressing.md), Skyrim's own walls in
+`newworld/sources/life/skyrim_walls.json`). A wall is read as bays: flat stretches between posts, windows, doors and
+corners. What stands at its foot carries it, as in Skyrim, where one bay in twenty has something hung:
+
+- *the foot*: a wide piece on the middle of a free stretch, a narrow one in a corner or beside what stands there, none
+  across a window or in a way; the wall a visitor sees first is served first;
+- *over it*: one thing or one group to a bay, on the middle of the furniture under it, else of the bay, half to four fifths
+  as wide, a hand and a half over what stands below, else with its middle at 1.65 m. A small thing alone on a long wall is
+  not hung. Shelves with things on them come before what is only to be looked at, of which a room has one to each 30 m2;
+- *whose it is*: a home hangs its people's own cloths, baskets and shelves; a banner hangs only where a power shows itself
+  (`place-signs`); a cooking wall has tools and nothing for show;
+- *left bare*: whole bays, never slivers.
+
+A builder's row for something only to be looked at says which wall; the run sets it by these rules. What is used from the
+wall (pegs, racks, a lamp by its bench) stands where he wrote it.
+
+**A banner taller than the wall** (a faction's is 2.9 m) is no row: hang it after the run at its scale with `signhang ...
+--kind flat --rod --space <room> --on <the shell's ref>` (`place-signs`), on a stretch of wall seen from the door.
+
+**Stills.** `--held` draws a room's stills and hangs none; `--hang` puts them in the gallery once a reader with no brief has
+passed them for how the walls are composed and how full the room is.
 
 **Reading it.** `clear` is done; `clear, owed <ids>` stands in the place files without those, which its builder said a room
 must have and which found no place: they go back to him like any fault. `to mend` wants a bed or a work place,
@@ -78,9 +135,10 @@ the builder, on the city's pull request, by room and row id, in words (no pictur
 that repository is public). A thing that lies, faces or fills wrongly wherever it is used: to the code or its table here,
 with a test.
 
-**The mark a room stops at.** A reader's mark means something only beside Skyrim's own rooms in the same sitting. Draw
-three of the game's rooms as ours are drawn, `python -m tools.places.placing cell --source skyrim.riverwood
-RiverwoodRiverwoodTrader --out <folder>` (a farmhouse and an inn beside it, any cell of any source), cut every picture to
-one shape and size, shuffle them, and give one `reader` the lot with no word of whose they are. The mean the game's rooms
-get is the 90 line: a room at it or over is done. The same command counts what is in a room, the game's or ours
-(`count.json`): hold a room called thin or crowded against those numbers before asking its builder for more or fewer.
+**Where a city stops.** One sitting for the whole batch: a sample of its rooms, a few of Skyrim's own among them drawn the
+same way (`python -m tools.places.placing cell --source skyrim.riverwood RiverwoodRiverwoodTrader --out <folder>`, any
+cell of any source), read by one reader with no word of whose they are. Before a still is hung, ask of each thing in it
+whether it rests or hangs the way it is made to. Cure, once, in the code or its table, what is plainly broken (floating,
+sunk, through a wall, on the floor when it is made to hang), what stops a player, what breaks a ruling and what keeps
+a room from reading as what it is; write everything else as one line under "left at 90". One look proves the cures, and
+the next city starts. `count.json` of the same command counts what is in a room, the game's or ours, when a room is called thin.

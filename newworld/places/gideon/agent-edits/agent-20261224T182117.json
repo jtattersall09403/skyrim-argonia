@@ -1,0 +1,1688 @@
+{
+ "save_id": "agent-20261224T182117",
+ "place_id": "gideon",
+ "name": "Gideon's rooms filled to Skyrim's own and their walls composed",
+ "at": "2026-12-24T18:21:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAY2F1B35DCD0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2F1B35DCD0PLACE",
+    "base": "Skyrim.esm:10E886",
+    "kind": "container",
+    "pos": [
+     -122.99,
+     167.16,
+     266.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56899
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAY2FCE82D7A8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2FCE82D7A8PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     176.98,
+     -175.72,
+     1.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.13979
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAY40C51182DAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY40C51182DAPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -298.3,
+     -57.11,
+     1.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAY4421417DB3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4421417DB3PLACE",
+    "base": "Skyrim.esm:10E886",
+    "kind": "container",
+    "pos": [
+     -145.65,
+     -161.25,
+     29.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.13989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAY6904E0317APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6904E0317APLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -308.71,
+     44.85,
+     280.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.13741
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAY716F15E28BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY716F15E28BPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -295.45,
+     33.52,
+     280.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.71722
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAY73FBCFDCA3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY73FBCFDCA3PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -302.03,
+     33.84,
+     275.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49988
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAYCE4FDF8665PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCE4FDF8665PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     300.53,
+     40.28,
+     1.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57069
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAYD27A16DCDEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD27A16DCDEPLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -300.22,
+     39.87,
+     238.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71199
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAYE52D8EC9A2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE52D8EC9A2PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -289.15,
+     50.89,
+     276.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.29076
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAYF8C91A0606PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF8C91A0606PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -108.32,
+     -128.1,
+     238.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56749
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAYFC399A7B09PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFC399A7B09PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -306.33,
+     41.36,
+     279.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.63241
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "LAYFE340484F6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFE340484F6PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     298.89,
+     127.75,
+     1.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56899
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "LAY27542134BDPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     -150.81,
+     -160.22,
+     1.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.13989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCE4FDF8665PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -300.78,
+     -61.91,
+     1.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAB414DB139PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     298.89,
+     127.75,
+     1.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56899
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2FCE82D7A8PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -301.25,
+     74.14,
+     238.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71249
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6CB582A78CPLACE",
+    "base": "Skyrim.esm:10E886",
+    "kind": "container",
+    "pos": [
+     78.43,
+     -161.22,
+     266.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14209
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCAF0691BA4PLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     -300.96,
+     57.51,
+     238.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71199
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFE340484F6PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     143.29,
+     -173.4,
+     238.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14129
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF8C91A0606PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     182.28,
+     -175.59,
+     238.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14129
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2F1B35DCD0PLACE",
+    "base": "Skyrim.esm:10E886",
+    "kind": "container",
+    "pos": [
+     -122.84,
+     -128.14,
+     266.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56749
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA65F186C1APLACE",
+    "base": "Skyrim.esm:02E4E6",
+    "kind": "clutter",
+    "pos": [
+     -156.49,
+     -159.57,
+     70.93
+    ],
+    "rot": [
+     4.72699,
+     5.57678,
+     0.09699
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shopfloor",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAY23F3330739PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY23F3330739PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     416.93,
+     76.45,
+     249.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.48711
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAY40BB4E5E62PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY40BB4E5E62PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     419.6,
+     -80.88,
+     238.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57009
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAY664FA0E149PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY664FA0E149PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     430.46,
+     72.33,
+     276.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.63811
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAY7D2BB9CB7BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7D2BB9CB7BPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -343.32,
+     81.26,
+     238.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28289
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAY918F29D918PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY918F29D918PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     419.92,
+     73.62,
+     246.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14214
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAYABAADC5B1DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYABAADC5B1DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     422.66,
+     66.96,
+     279.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.80705
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAYAE3A698756PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAE3A698756PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -378.36,
+     82.36,
+     256.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28289
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAYC63D7958ACPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC63D7958ACPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -334.75,
+     37.0,
+     256.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57059
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAYD4733708ACPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD4733708ACPLACE",
+    "base": "ArgoniaOwn.esp:0F004D",
+    "kind": "static",
+    "pos": [
+     -300.91,
+     85.25,
+     238.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28289
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAYDCCC3B399EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDCCC3B399EPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     419.64,
+     73.67,
+     242.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.65064
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home16",
+   "id": "LAYF3B4146670PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF3B4146670PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     418.31,
+     76.11,
+     238.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57009
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home16",
+   "call": "fault",
+   "ref": {
+    "id": "LAY572B3CC1ABPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     416.38,
+     80.48,
+     238.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00089
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home16",
+   "call": "fault",
+   "ref": {
+    "id": "LAY40CCF53176PLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     -339.38,
+     83.0,
+     238.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28289
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home16",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD4733708ACPLACE",
+    "base": "ArgoniaOwn.esp:0F004D",
+    "kind": "static",
+    "pos": [
+     421.15,
+     -46.23,
+     238.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57009
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home16",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAE3A698756PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -334.75,
+     37.0,
+     256.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57059
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home16",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC63D7958ACPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -260.15,
+     34.9,
+     256.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home16",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 2,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SmithyShop",
+   "id": "LAY297BFD18CBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY297BFD18CBPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     253.82,
+     -173.64,
+     0.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SmithyShop",
+   "id": "LAY6A74AB957FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6A74AB957FPLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -264.08,
+     17.92,
+     9.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SmithyShop",
+   "id": "LAY9079D78688PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9079D78688PLACE",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "static",
+    "pos": [
+     -260.44,
+     -35.0,
+     65.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SmithyShop",
+   "id": "LAYBB4F7AD6A1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBB4F7AD6A1PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -264.04,
+     -87.82,
+     9.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SmithyShop",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCB16C3F661PLACE",
+    "base": "SolsthDungeonPack.esp:165CD5",
+    "kind": "clutter",
+    "pos": [
+     -265.1,
+     9.97,
+     9.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SmithyShop",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6A74AB957FPLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     252.94,
+     -174.51,
+     0.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SmithyShop",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8D54C15B20PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     253.12,
+     -178.86,
+     3.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.44064
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SmithyShop",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE7E5014D14PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     254.04,
+     -175.48,
+     3.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.55753
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SmithyShop",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF0173BB225PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     254.23,
+     -177.47,
+     6.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.06026
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SmithyShop",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEFCAB80A9DPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     248.3,
+     -175.71,
+     9.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.52899
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SmithyShop",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1074D15A9CPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     265.1,
+     -169.36,
+     40.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.40922
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SmithyShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 3,
+   "at": "2026-12-24T18:21:17Z"
+  }
+ ]
+}

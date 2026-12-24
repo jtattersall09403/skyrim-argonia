@@ -54,14 +54,14 @@ what `docs/light-kit.md` in the kit repository (section 4) lists: models and bas
 fires, plants, lights, ground, far models, reserved spots, spaces, expected counts and its cost against the budget. Read the handover
 against that list first; a thing that is missing goes back to the kit agents, never made up here.
 
-**A hand-over is judged by its pictures, never by its counts.** It carries one clean picture from eye height, with no
-stand-in trees, of every district, outwork, outlying building and room, listed in the kit's `draft/seen.json` with what
-a reader who was told nothing said of its form and its materials. `python tools/handover.py check <city>` in the kit's
-checkout finds the big pieces and rooms that stand in no picture, the pictures nobody has read and those found basic or
-broken and not cured; `kit_intake data` and `rooms` refuse the export while it finds any. Send each back to its session
-on its pull request with what looks basic. Where only the pictures or the reading are missing, take them yourself in
-your own kit checkout (its `look.py`, one `reader` agent with the pictures under plain numbers and no word of the place)
-and commit `seen.json` there, so that nothing waits.
+**A hand-over is judged by its pictures, never by its counts, and its own session has judged them.** The session draws one
+clean picture from eye height, with no stand-in trees, of every district, outwork, outlying building and room, starts a
+reader subagent of its own with the message `python tools/handover.py reader <city>` prints, records the rows in
+`draft/seen.json`, cures what is broken or basic and goes on to its next item (the kit repository's `docs/handover.md`).
+It waits for no verdict of ours, and we ask for none. `kit_intake data` and `rooms` run `handover.py check` and refuse the
+export while a big piece or room stands in no picture, a picture is unread, or a finding is not cured. A fault the intake
+itself finds goes on the pull request with its cure and the next item, so that nobody is left idle. Where only the
+pictures or the reading are missing, take them yourself in your own kit checkout, the same way, and commit `seen.json` there.
 
 The remake takes one to four minutes. `statics` and `refs` below read a light kit's one `refs.jsonl` as they read the first kit's
 `refs/cy*.jsonl`.
@@ -565,8 +565,26 @@ in place.json `stations.added`, and the shrine or Hist that blesses in `stations
 alchemy table come with the furnishing of the rooms that are said to have them. The inn's guest bed is furnished before
 the place is first built, as the innkeeper's `room_bed`: the build stops without it.
 
+## Its whole cost, counted
+
+`~/.argonia/bin/heavy python -m tools.kits.view_cost <place[,place]>`, the places a player sees together in one run, counts
+the heaviest view with everything in it: kit, dressing, plants, lamps. Run it when a kit is taken in and again when its dressing is in; `--check` fails over the
+budget (1,520 draws, 1.5 million triangles, 330 textures, 35 lamps, no lamp that casts a shadow outdoors), which is the
+heaviest view of Jal-Veesa, the frame rate every place of ours meets: 38 to 41 frames a second over a walk by day, 33 to
+39 by night, no steady view under 30. It prints which things make the draws. Then, in this order:
+
+1. The kit's own share (750 draws, 1.0 million triangles, 90 sheets) is its session's: put the figures on its pull
+   request with the model that costs most. `tools/handover.py check` there fails over it, so a new hand-over is inside.
+2. The build joins all fixed dressing of a kit place by squares of 20 m (`tools/places/joined.py`); there is nothing to run.
+   It joins a row only when it is a plain static with no more to it than its place: a thing that opens, sways, burns,
+   glows by the hour, is taken, or has its picture swapped by its record costs its draws each time it is placed.
+3. So what is left is goods a hand can take, fires, ferns and shrubs. Fewer fires near one another first; then shrubs of
+   one model in clumps, not singly; goods last, since a full stall is what the place is for.
+4. Lamps and shadow lamps by `place-light`.
+
 ## Tested on
 
 `python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py tools/tests/test_kit_lights.py
 tools/tests/test_kit_ground_walked.py tools/tests/test_kit_economy.py tools/tests/test_places_people_mesh.py
-tools/tests/test_kit_stage.py tools/tests/test_places_kit_plants.py`; then the place's build and `draft check` (`place-check`).
+tools/tests/test_kit_stage.py tools/tests/test_places_kit_plants.py
+tools/tests/test_places_joined.py`; then the place's build and `draft check` (`place-check`).
