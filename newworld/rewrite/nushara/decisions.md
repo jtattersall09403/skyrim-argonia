@@ -29,6 +29,8 @@ Checked again before the finish; the last section says how each came out.
 14. Writing: plain sentences, British spelling, no comma before a joining "and", no closer, no "nobody" or "somebody" in a record, no
     thing that does a person's act, "keep" and "hold" only literally.
 
+The reader (a fresh subagent, given no reasons) passed all 14 ideas on its second reading, 2026-12-24.
+
 ## The set, read down its columns
 
 | Place | Form | Met | Main mass | Act | Prize | Lore line (X) |
@@ -53,17 +55,18 @@ the ground gave. No form is moved.
 
 Asked of the lane of the minor places: The Hide Masts (Nha-Enasa) had a hide patchwork across masts, and Fort Swiftmoth now has a sail
 and hide roof by the review's ruling, so that place should move off it. Echo Deep does not cite the sinking of the coast, which is Rormasu Spire's line.
+Siluo's shape does not cite the totems, which are Tapauo's line.
 
 ## The places
 
 ### Echo Deep (`echo-deep`), new idea
 
-**The sentence.** The lore has blue jaspers that "come from the gizzards of geels-ha butcher eels" (`topics/material-culture.md:67-69`); here, because one deep crack in the sea floor has always been the eels' den, the stones of a thousand years of them lie in it in a bank.
+**The sentence.** The lore has a Kothringi tale that bog-blue jaspers "come from the gizzards of geels-ha butcher eels" (`topics/material-culture.md:67-69`); here, because one deep crack in the sea floor has always been the eels' den, the stones of a thousand years of them lie in it in a bank.
 
 - **Who made it.** The land tore open here when it sank, and the eels moved in. A diver reads the tear from the walls: a band of black root in one face goes on at the same height in the other.
 - **Form, met at the rim.** Flat grey silt, then two lips of white coral as tall as trees that lean together over the dark. The wall goes down in shelves with torn ends of dead Hist root in it, hard as stone. Four wrecks lie on the shelves.
 - **Under it.** The tear runs on inside the rock as a cave: a split as high as a tower and a few strides wide, with black water along its floor and dry ledges one over another up its sides. It is reached by the stair at the foot of Stone Claws. The ledges end at a stone slab against the foundations of Teku-Sul, where the booming is loudest.
-- **What the player does.** He goes along the ledges above the eel's water, dropping from one to the next, to the shelf where the stones lie. He may shoot the eel from the ledge or go by while it lies at the far end. A player who breathes water also swims the wrecks from outside.
+- **What the player does.** He goes along the ledges above the eel's water, to the shelf where the stones lie, by ramps of fallen rock between them that serve for the way back too. He may shoot the eel from the ledge or go by while it lies at the far end. A player who breathes water also swims the wrecks from outside.
 - **What he takes (sharp).** The jaspers, by the handful.
 - **Now.** One of Bell Station's divers followed the booming in by this way, past the dreugh while they lay in their pool. He has not come back. His lamp stands before the slab and his bones are on the shelf below it.
 - **Outline.** A long mouth in the sea bed, its lips set with tall white fangs.
@@ -103,7 +106,7 @@ and hide roof by the review's ruling, so that place should move off it. Echo Dee
 - **Outline.** A pale screw of stone with a long-jawed head just clear of the sea.
 - **Magic.** None. The dead of the sixth room fight, as the dead of a tomb do.
 - **Needs met.** The open way to the Undermarsh, with no sealed door.
-- **Delivered by.** Drowned Xanmeer and Xanmeer Stone kits; held people, skeletons and slaughterfish.
+- **Delivered by.** Drowned Xanmeer and Xanmeer Stone kits; held people, skeletons, slaughterfish and gloves.
 - **Name.** Jel. *Rormasu* is the crocodile, the "big-mouthed reptile that blinks above the water" (Kynes Challenge: A Hunters Companion), which is what the head does. With "Spire", as its neighbours have. Like Ixtaxh Xanmeer (Online:Ixtaxh Xanmeer). Given by the Argonian boatmen of the delta.
 - **Weighed.** (a) *A town's light used by smugglers*, chosen: it is seen from far off, and what it is for can be read on the way down. (b) Wreckers with a false light: Mistfall Light has them. (c) The town's burial tower, all dead inside: Teku-Sul has the priests' dead.
 
@@ -131,7 +134,7 @@ and hide roof by the review's ruling, so that place should move off it. Echo Dee
 
 - **Who made it.** The Dralas family, extinct here since the Knahaten Flu. The hall's door lintel has a ship cut on it with a heap in its hold.
 - **Form, met inside.** Above, a green mound with one black stone dome on it, split from the top to the grass, mangrove roots going in at the crack and thin grey ash blown down the side. A low door on the east with a niche beside it.
-  Inside, the ground falls away: a dug hall under a black vault, forty metres long, floored with grey ash in drifts, with a street of low black tombs standing in it. One blade of green daylight comes down through the crack. Brass lamps hang from the vault, one for each of the dead, set out as the stars stood over the family's old home; the old family in Archon that tends the niche fills those by the door.
+  Inside, the ground falls away: a dug hall under a black vault, forty metres long, floored with grey ash in drifts, with a street of low black tombs standing in it. One blade of green daylight comes down through the crack. Brass lamps hang from the vault, one for each of the dead, set out as the stars stood over the family's old home; an old Dunmer family of Archon, no kin of theirs, tends the niche and fills those by the door.
 - **Under it.** That hall, then the lower end, where the marsh has come in: the ash is grey mud, the last tombs lean in brown water, and a stair in the oldest leads to the founders' vault.
 - **What the player does.** He goes from the green heat outside on to dry ash, wades down the street of tombs, and at the bottom crosses the mud among the roots to the founders' door.
 - **What he takes (sharp).** The founder's ring, black stone, which adds to its wearer's magicka.
@@ -177,7 +180,7 @@ and hide roof by the review's ruling, so that place should move off it. Echo Dee
 
 ### Badal (`badal`), mended
 
-**The sentence.** The lore has river clay that colours what is made of it, the "red clay of the Onkobra delta" (`topics/material-culture.md:72`); here, on another river, because three springs come up through three beds of coloured earth, the clay people dye cloth as well as pots, straight from the ground.
+**The sentence.** The lore has a red river clay, of the Onkobra delta, that "makes distinctive pottery" (`topics/material-culture.md:72`); here, on another river, because three springs come up through three beds of coloured earth, the clay people dye cloth as well as pots, straight from the ground.
 
 - **Who made it.** Mound-builders from Aroxhu, who came for the clay and walled the three springs apart with clay. The walls and the towers are still damp from the last mending.
 - **Form, met from afar.** Three round clay mound houses in a row, where the elder and her neighbours live and the buyer from Archon lodges, and over them three tall clay towers above an inlet, two of them hung with long wet cloth, one red and one yellow. The third is bare. At their feet three pools side by side, red, yellow and blue, with a hand's breadth of clay between them and the brown lake beyond.
@@ -243,7 +246,7 @@ and hide roof by the review's ruling, so that place should move off it. Echo Dee
 
 **The sentence.** The lore has Argonians who "build to be replaced, deliberately" (`topics/material-culture.md:15-16`), in houses woven of reed; here, because a reed house lasts one year in this wet and beasts come out of the beds at night, each spring's new house is woven as a closed ring with rows of sharpened stakes leaning out from it.
 
-- **Who made it.** The reed cutters of the Three Waters, every spring. The bare square in the beds shows where this year's was cut. Giant centipedes are what come, so they finish the ring as one, with a head and feelers.
+- **Who made it.** The reed cutters of the Three Waters, every spring. The bare square in the beds shows where this year's was cut. Giant centipedes are what come, so the gate, where the ring is open, is made as the head of a larger one, to turn them.
 - **Form, met from afar.** Six round thatch humps joined in a ring round a yard, gold and new, on two rows of leaning reed legs with washing hung along them. At the gate the ring ends in a thatch head with two long willow feelers and lamps for eyes. Older rings lie behind, each greyer and lower than the last.
 - **Under it.** The oldest ring has sunk to a black mound. Its rooms are still there under the thatch, propped on their poles, and a giant centipede has denned in them.
 - **What the player does.** He goes in at the slumped mouth of the old house and through its rotted rooms, one after another round the ring, to the beast.
