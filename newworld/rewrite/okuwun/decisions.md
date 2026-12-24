@@ -102,8 +102,8 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 
 ### 5. Uxith-Tzel (`outpost-22-m77`), living root, met from afar. NEW IDEA
 - **Sentence.** The lore has Hist roots that stretch "very far" under the ground (`fact.hist-roots-reach`); here, because the swamp has
-  washed the soil from one of them, **it runs in the open air**, and eggs are tended against it far from any tree.
-- **Made by, and why here.** The root is the Aroxhu Hist's. The Root-Folk wove their lodges in the arches under it and cut nothing.
+  washed the soil from one of them, **it runs in the open air**, and eggs are tended against it far from its tree.
+- **Made by, and why here.** The root is the Helstrom Hist's, whose own people the Root-Folk are. The Root-Folk wove their lodges in the arches under it and cut nothing.
 - **Outline.** One root that humps out of the swamp four times, the second hump the highest.
 - **Under.** The nest gallery, where the root goes back into the bank: a tunnel of rootlets lit by drops of sap, with the clutch in it.
 - **The player** walks up the back of the root from hump to hump, and goes down where it enters the ground to kill the snakes that take
@@ -178,7 +178,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Outline.** A ring of seven tall curved towers like quills, no two of one height, on a flat lake.
 - **Under.** Seven hung bells, each a dry round book room, joined by woven sleeves with a stair in them.
 - **The player** goes down from bell to bell under a lake. **He takes** a tome of Invisibility, from the lowest.
-- **Now.** A crocodile broke the lowest bell's sleeve. The scholars shut the bell with it inside, and the best books with it.
+- **Now.** A crocodile came up through the open foot of the lowest bell. The scholars shut the bell with it inside, and the best books with it.
 - **Gone.** The self-writing reader, the voices, the tower that is not there, the habits.
 
 ### 11. Joxhi, flooded pit, met at the rim. MEND
@@ -246,10 +246,10 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Sentence.** The lore has "wamasu hide into tarps and organs into lanterns" (`topics/ecology-encounters-loot.md`); here, because spray
   puts out every oil lamp on this reef, **the lantern is a lighthouse's**.
 - **Made by, and why here.** The Company left a round tower half built. The wamasu nested on the rock (coastal wamasu do,
-  `fact.wamasu-lightning-eggs`), and its light drew boats on to the reef until the pilots killed it. They raised its hide on ship's
-  spars over the stump, with the light inside.
+  `fact.wamasu-lightning-eggs`), and its light drew boats on to the reef until the pilots killed it. They raised a hood of
+  tarred sail on ship's spars over the stump, with the light inside.
 - **Outline.** A broad round stump of a tower under a hunched black hood with a glow in its mouth.
-- **Under.** The tower's own cellar, open to the sea on one side, where the beast nested: its bed of wrack and its cold eggs.
+- **Under.** The tower's own cellar, open to the sea on one side, where the beast nested: its bed of wrack and its broken eggshells.
 - **The player** climbs an outside stair to a lamp cut out of a beast, and goes down inside the tower to the nest. **He takes** a shield of wamasu
   hide that resists shock.
 - **Now.** The light is weaker every month. The tender has heard that young wamasu are lying by the Renhu road.
@@ -320,14 +320,41 @@ farthest pan is there instead. Yina is built as a house open to the river, its f
 - **Yina** has ripper eels, since Seafalls has the slaughterfish; its floors go down in half-storeys.
 - **Icalca** has no trainer, since the magic table gives it none.
 
-## The record's form: owed
+## Mended when the records were written in the one form
 
-`docs/design/place-record.md` and `tools/newworld/place_record.py` were not on `main` at 288311c (19:20 UTC, 24 December), when the
-records were finished. The choice was to stop, or to write them whole in the form that stands today; they are written.
-`records.json` is in FORMAT.md's form, and three things that FORMAT.md does not have in a record are beside it: `name_from`,
-`lore` (what is documented, where, and the one change) and `design` (what it is, the outline in words, the approach, what is under it,
-the five tricks, the kits and `made.pieces`). When the form is on `main` the fields are moved into it and cut to its limits, and
-`place_record check` is run. No idea or fact waits on it. The outline in `tools/newworld/outlines.py`'s notation is owed then too.
+`docs/design/place-record.md` reached `main` on the evening of 24 December, and all 18 records were written again whole in it. Where an
+idea above failed a rule in the writing, or a reader found that it did, the idea was changed first:
+
+- **Uxith-Tzel**: the root was Aroxhu's Hist's, but Root-Folk of Helstrom tended eggs on it. A tribe's eggs lie at its own Hist (hard
+  fact), so the root is Helstrom's. The one change is the same: a root that runs in the open.
+- **Icalca**: a torn sleeve would let the lake into every bell. The crocodile came up through the open foot of the lowest bell, where the
+  air stands above the water, and the way to that bell is lashed shut.
+- **Seafalls Lighthouse**: the hood is tarred sail and not the hide, because Redclay Watch next to it is a mound under wamasu hide. The
+  hide is the shield. The eggs are broken shells: dark eggs are ready to hatch (`fauna-hazards.md:14`). Its crabs are spider crabs,
+  since Capstan House has the mudcrabs.
+- **Xibcan**: the eldest wants the dead rider's raft and not his pole, because Icalca's eldest wants a pole.
+- **Gaweja**: the lake floods the bottom rooms, and the clay round the buried street shuts it out of that street alone.
+- **Smoking Byre**: the household is the father and his grown son, since the quest there has two adults in the house.
+- **Ald Sethan**: the river tower's stair reaches the far side of the humming door.
+- **Yina**: the ridge of the roof stands clear of the water, or the attic could not be dry.
+- **Khiar**: the kiln burns peat, since the cape has no wood.
+
+**Not taken from the readers, with the reason.** The guar's tracks to Vicrium stay: Vicrium is a kept place, and the brief has our place do
+what the tie says of that end. Xibcan, Icalca and Yina all sell Illusion, because the magic table has them do so; the tomes differ.
+Seafalls keeps its giant clams, by the reviewer's ruling. A beast in the under-part is the trouble at several places: each comes in by
+that place's own way (a flue, a lake wall, an open foot, a sound-mouth, a garden door), and each is another beast.
+
+**Two sessions.** An earlier session had not stopped and wrote the same records into the form at the same time. Both versions are in
+the branch's history. This one's stand, with the other's better lines (more quest needs, the words an outsider would not know) taken in.
+Its reader's report is `reader-3.md`.
+
+## Needed outside this folder
+
+- `discovery` and `place_designs` on `main` still read the designs in `newworld/sources/styles/place_designs.jsonl` and not a record's
+  `made`. The 18 outlines were compared with every design there, and with the outlines of the other regions' open branches: none is
+  over 0.80 like another, and none is over 0.70 like one of its eight nearest. The lane runs the two checks again when the tables read
+  the records.
+- The generated database still has the old places, so the danger check on it has to be run by the lane after its build.
 
 ## The rules checked again
 
