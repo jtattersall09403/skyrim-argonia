@@ -71,6 +71,8 @@ def catalogue(path: Path | None = None) -> dict:
                     b.update(nordic=False, kind=kind(b), source="argonia", has_model=True, text=descriptor(b, "Argonia"))
                     rows[b["key"]] = b
             rows.update(world_copies(rows))
+            for r in jsonl(p.with_name("lights.jsonl")):   # the lights have no model and stand in a list of their own
+                rows.setdefault(r["key"], r)
         _catalogue.update(at=(str(p), m), rows=rows)
     return _catalogue["rows"]
 

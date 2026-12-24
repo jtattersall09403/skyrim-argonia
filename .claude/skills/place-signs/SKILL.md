@@ -28,6 +28,10 @@ trade.
 - **Another faction** hangs its banner on its own hall, post, ship, camp or stall: a room the place's influences give
   it (`hall`), or one whose design row names it as theirs. Where several factions share a place, each area flies
   whoever runs it.
+- **Indoors a banner hangs only where a power shows itself**: a court, a hall, a guard room, a company's house, a temple.
+  Judge the spot by the seat that power sits in: behind it, or on the wall a visitor faces, clear of a stair, a window and a beam, one
+  or a matched pair about the seat. A home or a shop hangs its own people's things (`place-interiors`). A kit's own
+  cloths are read from its design file (`motifs.json`) before another is hung beside them.
 - **A trade's sign** (a woven disc, a trade banner, a board) hangs within 10 m of the door or stall of that trade,
   facing the street: a lodge's mark where someone lets a bed or a mat, an inn board on an inn. Each trader, smith, inn
   and healer by a way's street of a carried place has one (town-approaches.md; the approach check's A6).

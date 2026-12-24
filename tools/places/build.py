@@ -205,6 +205,8 @@ def tool_kind(args: tuple) -> str:
 
 
 def tool(*args: str) -> None:
+    if not TOOL.exists():   # a fresh worktree has not built it yet
+        build_tool()
     with heavy_lock(tool_kind(args)):   # admitted when the memory free covers this step's measured peak
         t0 = time.time()
         r = subprocess.run(["dotnet", str(TOOL), *args], env=DOTNET_ENV, capture_output=True, text=True)
@@ -2029,14 +2031,16 @@ def mesh_navm(I: dict, ids: Ids, verts: list, tris: list) -> dict:
     return {"fid": fid, "nv": n, "space": I["space"], "cell_raw": cell_raw}
 
 
-def generate_interior_navmesh(I: dict, S: dict, ids: Ids, work: Path) -> list[dict]:
+def generate_interior_navmesh(I: dict, S: dict, ids: Ids, work: Path, walk=()) -> list[dict]:
     """An interior's navmesh when its source has none: its own collision meshed (recast_refs, with a ground plane),
     and in a room made new from a kit each stair walked as a ramp (stair_ramps; a carried room keeps its mesher as
-    it was: ramps over its stairs left islands in Helstrom's jail)."""
+    it was: ramps over its stairs left islands in Helstrom's jail). walk: the room's walking zones; an island a join
+    of theirs ties in (a stair's flight, the floor over it) is reached by that join, so it is kept."""
     rows = [r for r in S["refs"] if r["space"] == I["space"] and not r.get("disabled")
             and (r.get("kind") not in ("marker", "light", "door") or collision_box(r))]
     arrivals = [d["door"]["to_pos"] for d in S["refs"] if (d.get("door") or {}).get("to_space") == I["space"]
                 and d["door"].get("to_pos")]
+    arrivals += [p for w in walk if w.get("kind") == "join" for p in w["points"]]
 
     def geometry():
         verts, tris = recast_refs(rows, work, I["space"], ground=True, ramps=bool(I.get("made_new")))
@@ -3322,7 +3326,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
                 wst = join_by_zones(I, got, room_walk)
                 got = got if wst is not None else []
             if not got:
-                got = generate_interior_navmesh(I, S, ids, tmp)
+                got = generate_interior_navmesh(I, S, ids, tmp, room_walk)
                 if got:
                     why = (f"the source's navmesh is in {I['src_islands']} pieces that do not join" if I.get("src_islands", 0) > 1
                            else f"the source's navmesh misses {I['src_uncovered']} of the room's arrivals and furniture "
@@ -3367,6 +3371,10 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     own = plan_own(S["refs"], ids, pid)  # our own bases (the Hist sap pool): the place's copies, the refs swapped to them
     own += blocks
     if not plan_only:
+        from tools.places import joined
+        fixed, said = joined.apply(S["refs"], pid, ids, facts["by_cell"], cell_of)   # what stands fixed, a model a square
+        own += fixed
+        notes += said
         ids.save()  # a plan-only run never writes form ids: it may run beside a build
     plan = {
         "place_id": pid, "world": {"worldspace": facts["worldspace"], "top_cell": facts["top_cell"], "esm": WORLD,
@@ -3494,6 +3502,16 @@ def alone_here(a) -> bool:
     return os.environ.get("ARGONIA_PLACES_ALONE") == "1" or "/.claude/worktrees/" in str(ROOT.resolve())
 
 
+def plan_elsewhere(q: str, out: Path, root: Path) -> Path | None:
+    """Another out's plan of a place, made from the same place files: this tree's own build (which a draft check's own
+    out dir does not see), main's or the shared test's."""
+    from tools.places import navgroup
+    files = built_files(root / q)
+    return next((o / "shards" / q for o in (OUT, navgroup.MAIN_OUT, navgroup.READY_OUT)
+                 if o.resolve() != out.resolve() and (o / "shards" / q / "plan.json").exists()
+                 and _read_json(o / "shards" / q / "files.json") == files), None)
+
+
 def group_shards(out: Path, root: Path, named, games: list[str]) -> list[str]:
     """Every member of a named place's navmesh group is written with it (its cells are carried by one member each),
     and each member's plan takes its exterior rows from the group's store as it stands now. A member with no plan
@@ -3509,10 +3527,7 @@ def group_shards(out: Path, root: Path, named, games: list[str]) -> list[str]:
         sh = out / "shards" / q
         if (sh / "plan.json").exists():
             continue
-        files = built_files(root / q)
-        got = next((o / "shards" / q for o in (OUT, navgroup.MAIN_OUT, navgroup.READY_OUT)   # OUT: this tree's own build, which a draft check's own out dir does not see
-                    if o.resolve() != out.resolve() and (o / "shards" / q / "plan.json").exists()
-                    and _read_json(o / "shards" / q / "files.json") == files), None)
+        got = plan_elsewhere(q, out, root)
         if got is None:
             raise SystemExit(f"write: {q} is in the navmesh group of {', '.join(sorted(named))} and has no plan here, nor one "
                              f"of its present files on main: run `python -m tools.places build {q}` first")
@@ -3547,7 +3562,8 @@ def _read_json(f: Path):
 
 def with_stale_members(out: Path, root: Path, ids: list[str]) -> list[str]:
     """The named places and every member of their navmesh groups whose plan here no longer stands on the world file
-    (world_stands): such a member is planned in this run too, never left out of the write, since each group cell is
+    (world_stands), or who has none here nor on main: such a member is planned in this run too, asked before the long
+    plans are made and never found missing at the write. None is left out of the write, since each group cell is
     carried by one member and a member left out takes its cells with it while the others' meshes still link into them.
     2026-12-20: Gideon's lane plugin left Giovesse out (its plan read world records a rebuild moved); Gideon's 604DEE
     linked 134 times into Giovesse's 604DEF, which the game then held as the world's own mesh."""
@@ -3558,6 +3574,10 @@ def with_stale_members(out: Path, root: Path, ids: list[str]) -> list[str]:
             sh = out / "shards" / q
             if q not in got and (sh / "plan.json").exists() and not world_stands(q, sh):
                 log(f"build: {q} is in {pid}'s navmesh group and its plan reads world records a rebuild moved: planned here too")
+                got.append(q)
+            elif q not in got and not (sh / "plan.json").exists() and (root / q / "place.json").exists() \
+                    and plan_elsewhere(q, out, root) is None:
+                log(f"build: {q} is in {pid}'s navmesh group and has no plan here, nor one of its present files on main: planned here too")
                 got.append(q)
         for q in neighbour_land.ground_group(pid, root):
             sh = out / "shards" / q

@@ -147,3 +147,12 @@ def test_the_grass_under_a_table_gives_way_and_the_tree_beside_it_stands(monkeyp
     monkeypatch.setattr(open_air, "ours_of", lambda place: refs)
     things = [dict(base="table", put_at=dict(pose=[1.0, 0.0, 0.0, 0.0])), dict(base="table", put_at=dict(pose=[10.0, 0.0, 0.0, 0.0], air=True))]
     assert open_air.grown_over("p", things, np.zeros(3), {"table": [1.0, 0.6]}) == ["under"]
+
+
+def test_what_a_promise_points_at_never_gives_way_as_a_plant():
+    from tools.places.placing import open_air
+    purse = "imperial-ruin-m25-m85.LOOK025XCPLACE"
+    assert purse in open_air.promised("imperial-ruin-m25-m85") and open_air.promised("no-such-place") == set()
+    at = next(r for r in open_air.ours_of("imperial-ruin-m25-m85") if r["id"] == purse)["pos"]
+    got = open_air.grown_over("imperial-ruin-m25-m85", [dict(base="b", put_at=dict(pose=[0, 0, 0, 0]))], np.array(at, float), {"b": (1.0, 1.0)})
+    assert purse not in got

@@ -5,7 +5,9 @@
 {"person_id":"farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z","item_id":"King of the Murkmire.esp:005C40","count":4,"why":"saltrice noodles, cooked at her pot from the farm's own rice"}
 {"person_id":"farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z","item_id":"King of the Murkmire.esp:005C41","count":3,"why":"marshmerrow soup from the garden beds, cooked here"}
 {"person_id":"farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z","item_id":"King of the Murkmire.esp:005C43","count":5,"why":"saltrice flatbread for the road, baked here"}
+{"person_id":"farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z","item_id":"Skyrim.esm:01D4EC","count":4,"why":"torches wound here from reed and lamp fat, for a traveller on the causeway after dark"}
 {"person_id":"farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z","item_id":"ccBGSSSE037-Curios.esl:00081A","count":6,"why":"raw saltrice, for a cook's pot or an alchemist's table"}
+{"person_id":"farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z","item_id":"ccBGSSSE037-Curios.esl:00082E","count":3,"why":"hackle-lo leaf from the beds by the house, dried: an alchemist's ingredient"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:012437","count":2,"why":"light Legion greaves"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:012438","count":2,"why":"a light Legion cuirass"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:01243A","count":2,"why":"a light Legion helmet"}
@@ -706,7 +708,6 @@
 {"person_id":"outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V","item_id":"Skyrim.esm:0F2012","count":5,"why":"empty bottles for a buyer who mixes his own"}
 {"person_id":"thorn.0R2RRMNEVAYS2AKVX5Z1JET325","item_id":"Dragonborn.esm:01CD71","count":2,"why":"hopper jelly, for the Tear trade"}
 {"person_id":"thorn.0R2RRMNEVAYS2AKVX5Z1JET325","item_id":"Dragonborn.esm:01CD72","count":2,"why":"netch jelly, for the Tear trade"}
-{"person_id":"thorn.0R2RRMNEVAYS2AKVX5Z1JET325","item_id":"Dragonborn.esm:01CD88","count":1,"why":"chitin gloves left by a lodger"}
 {"person_id":"thorn.0R2RRMNEVAYS2AKVX5Z1JET325","item_id":"Journey to Baan Malur.esp:000A1A","count":6,"why":"greef from Tear"}
 {"person_id":"thorn.0R2RRMNEVAYS2AKVX5Z1JET325","item_id":"Journey to Baan Malur.esp:03DB65","count":6,"why":"crab dumplings, for dinner"}
 {"person_id":"thorn.0R2RRMNEVAYS2AKVX5Z1JET325","item_id":"Journey to Baan Malur.esp:19D459","count":5,"why":"baked ash yam, for dinner"}
@@ -832,7 +833,6 @@
 {"person_id":"thorn.N2RQMR6HRRJRFEBS6YX5Y9SDJ9","item_id":"Skyrim.esm:063B46","count":2,"why":"an amethyst"}
 {"person_id":"thorn.N2RQMR6HRRJRFEBS6YX5Y9SDJ9","item_id":"Skyrim.esm:0E3C16","count":2,"why":"a pick"}
 {"person_id":"thorn.N5WFNQZG8VCCCN4AXSBHFS32NV","item_id":"Dragonborn.esm:017008","count":4,"why":"trama root, for the saints"}
-{"person_id":"thorn.N5WFNQZG8VCCCN4AXSBHFS32NV","item_id":"Dragonborn.esm:01CDAB","count":1,"why":"a Temple robe"}
 {"person_id":"thorn.N5WFNQZG8VCCCN4AXSBHFS32NV","item_id":"Here There Be Monsters - Curse of Cipactli.esp:70CFBE","count":2,"why":"a glowing cap, for the Hist"}
 {"person_id":"thorn.N5WFNQZG8VCCCN4AXSBHFS32NV","item_id":"Journey to Baan Malur.esp:0A9185","count":3,"why":"ash salts, for the Temple's bowls"}
 {"person_id":"thorn.N5WFNQZG8VCCCN4AXSBHFS32NV","item_id":"Skyrim.esm:01D4EC","count":12,"why":"torches"}
@@ -955,7 +955,6 @@
 {"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"Skyrim.esm:00000A","count":15,"why":"lockpicks"}
 {"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"Skyrim.esm:01D4EC","count":6,"why":"torches"}
 {"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"Skyrim.esm:02E4F4","count":2,"why":"a greater soul gem"}
-{"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"Skyrim.esm:02E4FC","count":1,"why":"a grand soul gem, kept under the counter"}
 {"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"Skyrim.esm:03EADE","count":4,"why":"a healing potion made in Tear"}
 {"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"Skyrim.esm:03EAE1","count":3,"why":"a potion of magicka made in Tear"}
 {"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"Skyrim.esm:03EAE3","count":1,"why":"the best of the Tear potions"}
@@ -983,7 +982,6 @@
 {"person_id":"thorn.WNWQ6HRDY7W775XRDFZBKNBHAB","item_id":"King of the Murkmire.esp:0C1E51","count":2,"why":"an amber ring that somebody misses"}
 {"person_id":"thorn.WNWQ6HRDY7W775XRDFZBKNBHAB","item_id":"Skyrim.esm:00000A","count":25,"why":"lockpicks"}
 {"person_id":"thorn.WNWQ6HRDY7W775XRDFZBKNBHAB","item_id":"Skyrim.esm:02E4F3","count":2,"why":"a filled soul gem, and no one asks with what"}
-{"person_id":"thorn.WNWQ6HRDY7W775XRDFZBKNBHAB","item_id":"Skyrim.esm:02E500","count":1,"why":"a black soul gem, wrapped in a cloth"}
 {"person_id":"thorn.WNWQ6HRDY7W775XRDFZBKNBHAB","item_id":"Skyrim.esm:057A7A","count":4,"why":"skooma"}
 {"person_id":"thorn.WNWQ6HRDY7W775XRDFZBKNBHAB","item_id":"Skyrim.esm:063B45","count":2,"why":"a garnet out of its setting"}
 {"person_id":"thorn.WNWQ6HRDY7W775XRDFZBKNBHAB","item_id":"Skyrim.esm:063B46","count":1,"why":"an amethyst out of its setting"}
@@ -1060,7 +1058,6 @@
 {"person_id":"thorn.Y2NSV6RCW59B2ZHFVS58RQ395A","item_id":"Skyrim.esm:02E4E6","count":4,"why":"a common soul gem"}
 {"person_id":"thorn.Y2NSV6RCW59B2ZHFVS58RQ395A","item_id":"Skyrim.esm:02E4F3","count":1,"why":"a common soul gem, filled"}
 {"person_id":"thorn.Y2NSV6RCW59B2ZHFVS58RQ395A","item_id":"Skyrim.esm:02E4F4","count":2,"why":"a greater soul gem"}
-{"person_id":"thorn.Y2NSV6RCW59B2ZHFVS58RQ395A","item_id":"Skyrim.esm:02E4FC","count":1,"why":"a grand soul gem"}
 {"person_id":"thorn.Y2NSV6RCW59B2ZHFVS58RQ395A","item_id":"Skyrim.esm:096598","count":2,"why":"a scroll of firebolt"}
 {"person_id":"thorn.Y2NSV6RCW59B2ZHFVS58RQ395A","item_id":"Skyrim.esm:09659A","count":2,"why":"a scroll of lightning bolt"}
 {"person_id":"thorn.Y2NSV6RCW59B2ZHFVS58RQ395A","item_id":"Skyrim.esm:0965A3","count":2,"why":"a scroll of stoneflesh"}
@@ -1174,6 +1171,28 @@
 {"person_id":"tsonac.8VW6RY8JP04HHA294374GGPDRK","item_id":"Skyrim.esm:03EAE3","count":2,"why":"the best healing draught she mixes"}
 {"person_id":"tsonac.8VW6RY8JP04HHA294374GGPDRK","item_id":"Skyrim.esm:03EAE5","count":4,"why":"a small draught of stamina, which the porters buy"}
 {"person_id":"tsonac.8VW6RY8JP04HHA294374GGPDRK","item_id":"Skyrim.esm:03EAE8","count":1,"why":"the best draught of stamina"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":8,"why":"old drakes dug out of the foundations"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:92C996","count":3,"why":"snake poison, in a jar with no name on it"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:92C99A","count":1,"why":"viper poison"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"King of the Murkmire.esp:0C1E51","count":1,"why":"an amber ring with a scratched-out mark"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Skyrim.esm:00000A","count":14,"why":"lockpicks"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Skyrim.esm:02E4F3","count":2,"why":"a filled soul gem off the raft"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Skyrim.esm:02E4F4","count":1,"why":"a greater soul gem, wrapped in sacking"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Skyrim.esm:063B42","count":1,"why":"a ruby that he says he found on the stair"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Skyrim.esm:063B45","count":2,"why":"a garnet out of its setting"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Skyrim.esm:0877CB","count":1,"why":"a gold ring with a sapphire that somebody in Thorn misses"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Skyrim.esm:0965AB","count":2,"why":"a scroll of muffle that fell off the raft"}
+{"person_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","item_id":"Skyrim.esm:0A44B7","count":1,"why":"a scroll of invisibility out of a traveller's bag"}
+{"person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F69","count":2,"why":"reed clothes for the heat of the terraces"}
+{"person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F6B","count":2,"why":"reed clothes in a closer weave"}
+{"person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F6E","count":3,"why":"a reed hat for the quarry sun"}
+{"person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F6F","count":3,"why":"clothes of split reed, woven in her yard"}
+{"person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","item_id":"King of the Murkmire.esp:08666F","count":2,"why":"a short green tunic, dyed with leaf"}
+{"person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","item_id":"King of the Murkmire.esp:086670","count":2,"why":"a short grey tunic, which doesn't show stone dust"}
+{"person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","item_id":"King of the Murkmire.esp:086676","count":1,"why":"a long brown tunic, her partner's cut"}
+{"person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","item_id":"King of the Murkmire.esp:08667A","count":2,"why":"a long grey tunic with a sash, as the petitioners wear"}
+{"person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","item_id":"King of the Murkmire.esp:08667B","count":1,"why":"a long grey tunic with a wide sash, woven for an elder"}
+{"person_id":"tsonac.9E0FQW84AYYB33MVS32X7GA59B","item_id":"King of the Murkmire.esp:0AD638","count":4,"why":"reed sandals"}
 {"person_id":"tsonac.B5W8KE1TR6C74P340C05VKYAD1","item_id":"Black Marsh North.esp:037E08","count":1,"why":"a scale cuirass with metal plates, his best work"}
 {"person_id":"tsonac.B5W8KE1TR6C74P340C05VKYAD1","item_id":"Black Marsh North.esp:037E0C","count":1,"why":"scale boots"}
 {"person_id":"tsonac.B5W8KE1TR6C74P340C05VKYAD1","item_id":"Black Marsh weapons 2K.esp:000D62","count":3,"why":"a stone sword, cut by the masons"}
@@ -1299,6 +1318,16 @@
 {"person_id":"tsonac.GNB2AD1RETYEFKRBXD73J884PF","item_id":"King of the Murkmire.esp:1C1C86","count":6,"why":"the stew of the day"}
 {"person_id":"tsonac.GNB2AD1RETYEFKRBXD73J884PF","item_id":"Skyrim.esm:034D22","count":5,"why":"garlic"}
 {"person_id":"tsonac.GNB2AD1RETYEFKRBXD73J884PF","item_id":"Skyrim.esm:03EADD","count":2,"why":"a small healing draught, for the quarry hands who eat at the hearths"}
+{"person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","item_id":"Aves SkyAmulet.esp:00659D","count":1,"why":"a bronze amulet set with a green stone, the finest she has finished"}
+{"person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","item_id":"Aves SkyAmulet.esp:00659F","count":1,"why":"a bronze amulet set with a blue stone"}
+{"person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","item_id":"King of the Murkmire.esp:090C07","count":3,"why":"an amulet of the Saxhleel, polished to a shine"}
+{"person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","item_id":"Skyrim.esm:063B44","count":1,"why":"a sapphire that came down out of the hills"}
+{"person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","item_id":"Skyrim.esm:063B45","count":3,"why":"a garnet, cut and polished"}
+{"person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","item_id":"Skyrim.esm:063B46","count":3,"why":"an amethyst, cut and polished"}
+{"person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","item_id":"Skyrim.esm:068521","count":1,"why":"a garnet with no flaw in it"}
+{"person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","item_id":"Skyrim.esm:068522","count":1,"why":"a ruby with no flaw in it, the dearest stone in the yard"}
+{"person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","item_id":"Skyrim.esm:0877A7","count":1,"why":"a silver ring from Thorn, set here with an amethyst"}
+{"person_id":"tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329","item_id":"Skyrim.esm:0877AB","count":1,"why":"a silver ring from Thorn, set here with a garnet"}
 {"person_id":"tsonac.K46QHX3HH2KB3P46H91BPPM0BA","item_id":"Here There Be Monsters - Curse of Cipactli.esp:0F5791","count":2,"why":"a brush boar's tusk, which alchemists buy"}
 {"person_id":"tsonac.K46QHX3HH2KB3P46H91BPPM0BA","item_id":"Here There Be Monsters - Curse of Cipactli.esp:43AECE","count":4,"why":"brush boar, smoked over his fire"}
 {"person_id":"tsonac.K46QHX3HH2KB3P46H91BPPM0BA","item_id":"Here There Be Monsters - Curse of Cipactli.esp:44001F","count":1,"why":"a jaguar pelt his sister brought in"}

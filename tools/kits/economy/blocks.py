@@ -416,7 +416,7 @@ def as_made(f: Path) -> list:
         if s["hidden"] or not s["tris"]:
             continue
         m = np.asarray(s["m"], float).reshape(3, 4)
-        look = short(sorted((k, repr(v)) for k, v in s["shader"].items() if k != "block"), repr(s.get("alpha")))
+        look = short(sorted((k, repr(v)) for k, v in s["shader"].items() if k != "block"), repr(s.get("alpha")), [nifglb.tex_uri(t) if t else "" for t in s["tex"][1:]])
         C = np.asarray(s["C"], "f4") if s["C"] is not None else np.ones((len(s["P"]), 4), "f4")
         n = np.asarray(s["N"], float) @ m[:, :3].T
         out.append(((nifglb.tex_uri(s["tex"][0]), look), f"{f.name}|{i}", (s["P"] @ m[:, :3].T + m[:, 3]) / UNITS,

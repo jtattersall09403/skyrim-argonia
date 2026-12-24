@@ -31,17 +31,25 @@ SIZE = (1280, 930)       # a still less the strip of text at its foot
 
 def stamp(folder: Path, place: str | None = None) -> str:
     """What the room's pictures follow from: its three files, what it gives the player, and the code and lists that lay it."""
-    h = hashlib.sha1()
-    for f in [*(folder / n for n in READ), *(HERE / n for n in CODE)]:
-        h.update(f.read_bytes() if f.exists() else b"-")
+    h, code = hashlib.sha1(), hashlib.sha1()
+    for q, of in ((h, [folder / n for n in READ]), (code, [HERE / n for n in CODE])):
+        for f in of:
+            said = f.read_bytes() if f.exists() else b"-"
+            if f.name == "room.json" and said.startswith(b"{"):         # what the shell cost to make, and what it gives (told by the place's own record), place nothing
+                said = json.dumps({k: v for k, v in json.loads(said).items() if k not in ("cost", "gives")}, sort_keys=True).encode()
+            q.update(said)
     if place and (own := gives.of(place, folder.name)):
         h.update(json.dumps(own, sort_keys=True).encode())
-    return h.hexdigest()[:16]
+    return f"{h.hexdigest()[:16]}.{code.hexdigest()[:8]}"
 
 
-def due(folders: list, last: dict, again: bool = False, place: str | None = None) -> list:
-    """The rooms to do: never done, changed since, or not clear the last time."""
-    return [f for f in folders if again or last.get(f.name, {}).get("stamp") != stamp(f, place) or last[f.name].get("verdict") != "clear"]
+def due(folders: list, last: dict, again: bool = False, place: str | None = None, keep: bool = False) -> list:
+    """The rooms to do: never done, changed since, or not clear the last time. `keep`: a room placed by the code as it was
+    stays, and only one whose own files or gifts changed is done again (a long run gone on with after a cure)."""
+    def same(f):
+        a, b = str(last.get(f.name, {}).get("stamp")), stamp(f, place)
+        return a.split(".")[0] == b.split(".")[0] if keep else a == b
+    return [f for f in folders if again or not same(f) or last[f.name].get("verdict") != "clear"]
 
 
 def counted(shot: dict, loose: list) -> dict:
@@ -98,13 +106,23 @@ def _of(argv: list, name: str, other=None):
     return argv[argv.index(name) + 1] if name in argv else other
 
 
-FULL = 1.5e6        # KB: what one process may hold of a city's models before the next goes on with the rest
+FULL = 1.2e6        # KB: what one process may hold of a city's models before the next goes on with the rest
+
+
+def forget() -> int:
+    """What was read of the room just done is let go (the city's models stay); how much is still held, KB, swapped or not."""
+    import gc
+    for name, of in (("tools.places.placing.scene", "_LOOK"), ("tools.places.use_space", "_FLOOR"), ("tools.places.shape", "_POSED"), ("tools.places.shape", "_SORTED")):
+        if name in sys.modules:
+            getattr(sys.modules[name], of).clear()
+    gc.collect()
+    said = dict(q.split(":", 1) for q in Path("/proc/self/status").read_text().splitlines() if ":" in q)
+    return sum(int(said.get(k, "0").split()[0]) for k in ("VmRSS", "VmSwap"))
 
 
 def batch(argv: list) -> int:
     """The placing pass, one process for a whole city: a model's triangles are read once for all its rooms. Says `@@ <room>`
     as each is done; a room that breaks says why and the rest go on. `--eyes A,B`: rooms whose views are found too."""
-    import resource
     import traceback
     place, src, base = argv[0], Path(_of(argv, "--from")), Path(_of(argv, "--base"))
     draft, eyes = _of(argv, "--draft"), set((_of(argv, "--eyes") or "").split(","))
@@ -124,37 +142,73 @@ def batch(argv: list) -> int:
             (out / "broke.txt").parent.mkdir(parents=True, exist_ok=True)
             (out / "broke.txt").write_text(traceback.format_exc()[-1500:])
         print(f"@@ {room} {time.time() - t0:.1f}", flush=True)
-        if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > FULL:
+        if forget() > FULL:
             break
     return 0
 
 
-def place_all(place: str, src: Path, base: Path, names: list, eyes: set, draft: str | None):
-    """(room, seconds) of each room as it is done, from as many processes one after another as the machine's memory wants."""
-    left = list(names)
-    while left:
-        went = len(left)
-        run = subprocess.Popen([sys.executable, "-m", "tools.places.placing", "batch", place, "--from", str(src), "--base", str(base), "--rooms", ",".join(left),
-                                "--eyes", ",".join(eyes), *(["--draft", draft] if draft else [])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        said = []
-        for line in run.stdout:
-            said.append(line)
-            if line.startswith("@@ "):
-                _, room, took = line.split()
-                if room not in left:
-                    continue
-                left.remove(room)
-                yield room, float(took), ""
-        run.wait()
-        if len(left) == went:       # it did not start, or the first room took the whole process with it
-            yield left.pop(0), 0.0, "".join(said)[-600:]
+def place_all(place: str, src: Path, base: Path, names: list, eyes: set, draft: str | None, at_once: int = 1):
+    """(room, seconds, what was said) of each room as it is done, from `at_once` processes, each let in by the machine's one
+    admission (heavy) and followed by another when it has read as many models as it may hold."""
+    import queue
+    import threading
+    done: queue.Queue = queue.Queue()
+    heavy = Path.home() / ".argonia/bin/heavy"
+
+    def share(left):
+        while left:
+            went = len(left)
+            run = subprocess.Popen([*([str(heavy)] if heavy.exists() else []), sys.executable, "-m", "tools.places.placing", "batch", place, "--from", str(src), "--base", str(base), "--rooms", ",".join(left),
+                                    "--eyes", ",".join(eyes), *(["--draft", draft] if draft else [])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            said = []
+            for line in run.stdout:
+                said.append(line)
+                if line.startswith("@@ "):
+                    _, room, took = line.split()
+                    if room in left:
+                        left.remove(room)
+                        done.put((room, float(took), ""))
+            run.wait()
+            if len(left) == went:       # it did not start, or the first room took the whole process with it
+                done.put((left.pop(0), 0.0, "".join(said)[-600:]))
+    for k in range(at_once):
+        if names[k::at_once]:
+            threading.Thread(target=share, args=(list(names[k::at_once]),), daemon=True).start()
+    for _ in names:
+        yield done.get()
+
+
+def made_for(src: Path, names: list) -> None:
+    """The pieces the city's own session made for these rooms, taken in before any room is placed: each new one gets its key
+    here, once, so that rooms placed side by side never give two pieces one key."""
+    from tools.places.ware import made
+
+    from .furnish import kit_put
+    if not names:
+        return
+    table = kit_put(src / names[0]).table()["pieces"]
+    used = {r.get("piece") for n in names for r in json.loads((src / n / "furnish.json").read_text())["things"]}
+    made.take_in({w: table[w] for w in used if w in table and made.of(table[w]["form"])})
+
+
+PART = 1000         # strokes' rows in one save: the repository takes no file over 1 MB
 
 
 def write(place: str, base: Path, rooms: list, why: str) -> dict:
-    """What each room's run came to put into the committed place files as one save, a stroke a room; no look is opened for it."""
+    """What each room's run came to put into the committed place files, a stroke a room, in saves of about PART rows; no look is
+    opened for it. A room lies whole in one save."""
     from tools.places.look import verbs
-    strokes = [s for r in rooms if (s := json.loads((base / r / "ops.json").read_text()))]
-    return verbs.write_agent_save(place, strokes, why) if strokes else {}
+    parts: list = [[]]
+    for s in (json.loads((base / r / "ops.json").read_text()) for r in rooms):
+        if parts[-1] and sum(map(len, parts[-1])) + len(s) > PART:
+            parts.append([])
+        if s:
+            parts[-1].append(s)
+    got: dict = {}
+    for p in filter(None, parts):
+        one = verbs.write_agent_save(place, p, why)
+        got = dict(save=" ".join(filter(None, (got.get("save"), one["save"]))), ops=got.get("ops", 0) + one["ops"], left_for_owner=[*got.get("left_for_owner", ()), *one["left_for_owner"]])
+    return got
 
 
 def best_of(shots: list, n: int) -> list:
@@ -172,7 +226,7 @@ def best_of(shots: list, n: int) -> list:
     return sorted(out, key=shots.index)         # a great room is seen from its door first
 
 
-def picture_of(place: str, room: str, folder: Path, out: Path, draft, views: int) -> dict:
+def picture_of(place: str, room: str, folder: Path, out: Path, draft, views: int, held: bool = False) -> dict:
     got = json.loads((out / "taken.json").read_text())
     record = json.loads((folder / "room.json").read_text())
     shots = best_of(got["shots"], views)
@@ -181,11 +235,18 @@ def picture_of(place: str, room: str, folder: Path, out: Path, draft, views: int
     shot = [shoot(place, None if draft else room, s, out / f"view{k + 1}.jpg") for k, s in enumerate(shots)]
     stills, undrawn = [p for p, _ in shot], sorted({w for _, lost in shot for w in lost})
     if stills and all(stills):
-        show(f"{place}-{room}", *caption(place, record, room, [counted(s, got["loose"]) for s in shots]), stills)
+        said = [f"{place}-{room}", *caption(place, record, room, [counted(s, got["loose"]) for s in shots]), [str(p) for p in stills]]
+        (out / "still.json").write_text(json.dumps(said))
+        if not held:
+            show(*said)
     return dict(stills=[str(p) for p in stills if p], undrawn=undrawn)
 
 
 def main(argv: list) -> int:
+    if "--hang" in argv:             # stills drawn with --held and since read by a reader go up
+        for n in _of(argv, "--hang").split(","):
+            show(*json.loads((Path.home() / ".argonia/scratch/furnish" / argv[0] / n / "still.json").read_text()))
+        return 0
     place, src = argv[0], Path(_of(argv, "--from"))
     only, draft, why, draw = _of(argv, "--rooms"), _of(argv, "--draft"), _of(argv, "--write"), _of(argv, "--draw", "")
     base = Path.home() / ".argonia/scratch/furnish" / place / ("outdoors" if draft else "")
@@ -198,9 +259,11 @@ def main(argv: list) -> int:
     def has_eyes(n):
         f = base / n / "taken.json"
         return f.exists() and bool(json.loads(f.read_text()).get("shots"))
-    todo = [f.name for f in due([src / n for n in names], last, "--again" in argv, None if draft else place)]
+    todo = [f.name for f in due([src / n for n in names], last, "--again" in argv, None if draft else place, "--keep" in argv)]
     todo += [n for n in names if n in seen and n not in todo and not has_eyes(n)]
     print(f"{place}: {len(todo)} of {len(names)} rooms to place, {len(seen)} to draw", flush=True)
+    if not draft:
+        made_for(src, todo)
     seals = {n: stamp(src / n, None if draft else place) for n in todo}
     for n in todo:
         for old in ("taken.json", "ops.json", "broke.txt"):         # a run that breaks leaves nothing of the last one to be taken for its own
@@ -214,17 +277,18 @@ def main(argv: list) -> int:
         last[row["room"]] = row
         with log.open("a") as h:
             h.write(json.dumps(row) + "\n")
-    for room, took, said in place_all(place, src, base, todo, seen, draft):
+    for room, took, said in place_all(place, src, base, todo, seen if "--draw" in argv else set(), draft, int(_of(argv, "--at-once", 1))):
         out = base / room
         got = json.loads((out / "taken.json").read_text()) if (out / "taken.json").exists() else None
         row = dict(room=room, stamp=seals[room], verdict=got["verdict"] if got else "broke", seconds=round(took, 1), written=False)
         if got is None:
             row["said"] = said or ((out / "broke.txt").read_text()[-600:] if (out / "broke.txt").exists() else "")
         else:
-            row.update(back=got["back"], owed=got["owed"], walking=got["walking"], goods=got["goods_said"], counts=got["counts"], fullness=got.get("fullness"), loose=len(got["loose"]))
+            row.update(thin=got.get("thin") or [], under=got.get("under") or [], back=got["back"], owed=got["owed"], walking=got["walking"], goods=got["goods_said"], counts=got["counts"], fullness=got.get("fullness"), loose=len(got["loose"]))
         keep(row)
         print(f"{room}: {row['verdict']}, {row['seconds']} s{', owed ' + ', '.join(row['owed']) if row.get('owed') else ''}" + "".join(f"\n  {i}: {w}" for i, w in (row.get("back") or {}).items())
-              + "".join(f"\n  {w}" for w in [*(row.get("walking") or []), *(row.get("goods") or [])]) + (f"\n  {row['said']}" if "said" in row else ""), flush=True)
+              + "".join(f"\n  {w}" for w in [*(row.get("walking") or []), *(row.get("goods") or [])]) + (f"\n  {row['said']}" if "said" in row else "")
+              + (f"\n  BARE, its builder's to furnish further: barer than all but the barest tenth of Skyrim's rooms of its kind ({got['like']}): {'; '.join(row['thin'])}" if row.get("thin") else ""), flush=True)
     clear = [n for n in names if last.get(n, {}).get("verdict") == "clear"]
     owed = [n for n in clear if not last[n].get("written", True) and (base / n / "ops.json").exists()]
     if why and owed:
@@ -244,8 +308,8 @@ def main(argv: list) -> int:
             t0 = time.time()
             if not why and not last[n].get("written", True) and (base / n / "ops.json").exists():
                 _look(place, *(() if draft else ("in", n)), "op", str(base / n / "ops.json"))
-            got = picture_of(place, n, src / n, base / n, draft, int(_of(argv, "--views", 2)))
+            got = picture_of(place, n, src / n, base / n, draft, int(_of(argv, "--views", 2)), "--held" in argv)
             print(f"{n}: {len(got['stills'])} stills, {time.time() - t0:.1f} s" + "".join(f"\n  no picture: {w}" for w in got["undrawn"]), flush=True)
         if opened:                       # the look this run opened goes with it, its browser too
             look.kill_daemon()
-    return 0 if len(clear) == len(names) else 1
+    return 0 if len(clear) == len(names) and not any(last[n].get("thin") for n in clear) else 1

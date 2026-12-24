@@ -6,6 +6,7 @@ Coordinates are the game's: units (70 to the metre), X east, Y north, Z up. A pi
 """
 from __future__ import annotations
 
+import functools
 import math
 import re
 
@@ -539,19 +540,31 @@ def _kept_key(p: dict, B: "Boxes", by_id: dict, near: dict, ground, tol: float) 
                          (tol, REACH, FIRE_CONTACT, vessel(p), hangs(p), wall_fixed(p), car, "floors by triangle 2"))
 
 
+@functools.lru_cache(maxsize=6)
+def _in_world(model: str, m: bytes):
+    """A piece's own triangles where it stands and each one's reach, axis by axis: a room's shell is one model asked of for
+    everything in it, so the last few asked are kept."""
+    from tools.places.look.outline import model_tris
+    T = model_tris(model)
+    if T is None or not len(T):
+        return None
+    M = np.frombuffer(m).reshape(4, 4)
+    T = (np.asarray(T, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]).reshape(-1, 3, 3)
+    return T, T.min(1).T.copy(), T.max(1).T.copy()
+
+
 def floor_under(S, q: dict, tol: float) -> bool:
     """Whether a level surface of the piece q, wherever among its floors, meets the underside of S (tol under its lowest
     point to a step over it): read from q's own triangles, for a paved court is two of them and holds few cloud points."""
-    from tools.places.look.outline import model_tris
-    T = model_tris(q.get("model"))
-    if T is None or not len(T):
+    got = _in_world(str(q.get("model")), np.asarray(q["m"], float).tobytes())
+    if got is None:
         return False
-    M, low = np.asarray(q["m"], float), S.low()
+    T, lo, hi = got
+    low = S.low()
     x, y = (S.lo[:2] + S.hi[:2]) / 2
-    T = np.asarray(T, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
-    T = T.reshape(-1, 3, 3)
-    T = T[(T[:, :, 0].min(1) <= x) & (T[:, :, 0].max(1) >= x) & (T[:, :, 1].min(1) <= y) & (T[:, :, 1].max(1) >= y)
-          & (T[:, :, 2].min(1) <= low + shape.STEP) & (T[:, :, 2].max(1) >= low - tol)]
+    k = np.flatnonzero((lo[0] <= x) & (hi[0] >= x))
+    k = k[(lo[1][k] <= y) & (hi[1][k] >= y) & (lo[2][k] <= low + shape.STEP) & (hi[2][k] >= low - tol)]
+    T = T[k].astype(float)
     if not len(T):
         return False
     u, v = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
