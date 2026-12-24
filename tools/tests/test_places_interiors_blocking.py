@@ -100,6 +100,15 @@ def test_no_straight_way_is_kept_to_a_kit_rooms_hearth_nor_to_one_on_another_flo
     assert ways_to([300, 0, 0], "hearth A") and not ways_to([300, 0, 0], interiors.KIT_HEARTH) and not ways_to([300, 0, -240], "hearth A")
 
 
+def test_a_room_a_kit_built_has_its_ways_walked_and_no_straight_line_kept_from_a_door_to_a_stair():
+    got = {k: [w[0] for w in interiors.ways([piece("door", "door", "Leaf", 0, 0, 0)], hearths=[([300, 0, 0], "hearth A")], tris=lambda p: None, walked=k)] for k in (False, True)}
+    gone = [w for w in got[False] if w not in got[True]]
+    assert len(gone) == 1 and "hearth A" in gone[0] and "doorway" in gone[0], gone
+    assert any(w.startswith("the doorway") for w in got[True])
+    kit = type("Room", (), dict(place_id="thorn", space="ResinShop"))
+    assert interiors.kit_walked(kit) and not interiors.kit_walked(type("Room", (), dict(place_id="thorn", space="nowhere")))
+
+
 def test_a_desk_clear_of_a_walls_skirting_by_its_triangles_is_no_cut_and_one_through_it_is():
     from tools.places import shape
     wall = np.concatenate([box((-120, 0, 0), (120, 36, 240)), box((-120, 36, 0), (120, 42, 13))])

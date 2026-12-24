@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -170,11 +171,16 @@ def look_of(place: str, room: str, ops=None):
     return _LOOK[key]
 
 
+def stairs(rec: dict) -> dict:
+    """The ways up and down of a kit's room record, by what each kit calls them (`rise0`, `0.0 stair 1`): {name: its points, foot first}."""
+    return {k: v for k, v in (rec.get("routes") or {}).items() if v and re.search(r"\b(rise|stair)", k)}
+
+
 def as_furnished(rec: dict) -> dict:
     """The record of a room its builder furnished: the stairs' ways and the reserves stand; the spots, ways and objects the shell
     was first drawn with (a desk to copy at, the way to it) give way to his things, whose own users the walk goes to."""
     return {**{k: v for k, v in rec.items() if k not in ("objects", "reserve")}, "checks": {},
-            "routes": {k: v for k, v in (rec.get("routes") or {}).items() if k.startswith(("rise", "stair"))}}
+            "routes": stairs(rec)}
 
 
 def gather(place: str, room: str, ops=None, without=(), his: bool = False) -> Scene:
@@ -207,7 +213,7 @@ def gather(place: str, room: str, ops=None, without=(), his: bool = False) -> Sc
     arrivals = [[float(v) / UNITS for v in pos[:3]] for pos, _ in interiors._arrivals(sc)]
     live = [p for p in sc.pieces if p["id"] not in gone and p["id"].split(".")[-1] not in gone]
     ways = [(lb, [float(v) / UNITS for v in a], [float(v) / UNITS for v in b], float(z) / UNITS)
-            for lb, a, b, z in interiors.ways(live, interiors._arrivals(sc), interiors._hearths(sc))]
+            for lb, a, b, z in interiors.ways(live, interiors._arrivals(sc), interiors._hearths(sc), walked=rd is not None)]
     doors = []
     for p in live:
         if p.get("kind") != "door" or p.get("m") is None:
