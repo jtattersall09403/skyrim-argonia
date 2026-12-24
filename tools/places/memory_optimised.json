@@ -135,5 +135,12 @@
   "before": "2.8 GB Pss, 389 s",
   "after": "0.9 GB Pss, 258 s",
   "source": "tools/tests/test_places_layout.py test_a_rooms_plan_is_drawn_from_its_points_a_part_at_a_time"
+ },
+ "tools.navmesh": {
+  "date": "2026-12-24",
+  "what": "each row of references packed and kept as it is made, no mesh held whole, collision let go before Recast; the walking mesh the same by sha256 at 64, 256 and 1,024 cells. Peaks of whole process trees: 64 cells 0.90 -> 0.75 GB, 256 cells 0.85 -> 0.80 GB, 1,024 cells 1.00 -> 0.94 GB (316 -> 330 s): at 256 the peak is Recast's own, at 1,024 the four workers that make the inputs",
+  "before": "0.90 GB, 186 s (64 cells)",
+  "after": "0.75 GB, 51 s (64 cells)",
+  "source": "tools/tests/test_navmesh_placed.py test_a_build_cut_short_takes_up_where_it_was_and_holds_no_row_whole"
  }
 }
