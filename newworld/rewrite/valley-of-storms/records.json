@@ -15,7 +15,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The Legion cut the stockade of Fort Willowmoth from green bog willow, a wood that does not rot. Every post took root. The fort stands now inside four straight rows of old trees. Their roots have split the cellar wall, behind which the dead of 4E 48 lie buried.",
+   "summary": "The Legion cut the stockade of Fort Willowmoth from green bog willow, a wood that does not rot. Every post took root. The fort stands now inside four straight rows of old trees. Their roots have split the cellar wall, behind which the dead of 4E 48 were buried.",
    "name_from": {
     "from": "map"
    },
@@ -48,7 +48,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Legion's carpenters chose willow because the bank is wet. In 4E 48 Umbriel's dead overran Stormhold. The Argonian wardens who fell were buried in the cells with their captain.",
+     "text": "The Legion's carpenters chose willow for the wet bank. In 4E 48 Umbriel's dead shut the garrison in. Argonian wardens who starved were buried in the cells with their captain.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -74,7 +74,7 @@
       "locator": "story/lore/stormhold.md"
      },
      "section": "History additions: 4E 48",
-     "rests": "Umbriel's dead, who overran the city and killed the wardens buried here"
+     "rests": "Umbriel's dead, who overran the city beside the fort"
     },
     {
      "source": {
@@ -268,7 +268,7 @@
     },
     {
      "aspect": "people",
-     "text": "Four Sedge-Wardens, a tribe of reed-cutters. The eldest knows every trap on the river. One is from Jal-Veesa for a season. A stranger's boat is stopped outside the shade, since the stakes are still sharp.",
+     "text": "Four Sedge-Wardens, whose tribe cuts reed. The eldest knows every trap on the river. One is from Jal-Veesa for a season. A stranger's boat is stopped outside the shade, since the stakes are still sharp.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -278,7 +278,7 @@
     },
     {
      "aspect": "present",
-     "text": "The last flood broke open the lowest barge. Slavers' bones have come up in the eel traps since. Slaughterfish followed them in under the roof. The young wardens will not dive to free the traps snagged on the hulls.",
+     "text": "The last flood broke open the lowest barge. Slaughterfish have moved into it, among the slavers' bones. The young wardens will not dive to free the eel traps that are snagged on the hulls.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -655,7 +655,7 @@
      {
       "word": "Causeway",
       "means": "a raised road over wet ground",
-      "source": "plain English; the stone causeways of Stormhold, story/lore/regions/shadowfen.md"
+      "source": "plain English for what stands there"
      }
     ],
     "means": "the causeway with the bend in it",
@@ -670,7 +670,7 @@
     },
     {
      "aspect": "under",
-     "text": "There is nothing under the farm. The farmhouse is one round room, gold by day where the sun comes through the hide. The curing house has vats of jelly and racks of skins. The calf shed has a loft with a bed. The stone barn is bare and can be locked.",
+     "text": "There is nothing under the farm. The farmhouse is one round room, gold by day where the sun comes through the hide. The curing house has vats of jelly and drying skins. The calf shed has a loft with a bed. The stone barn is bare and can be locked.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -872,7 +872,7 @@
      }
     ],
     "means": "the pits that belong to Tenmal",
-    "like": "Blackrose Prison (Lore:Blackrose Prison), a place called after the older one beside it"
+    "like": "Blackrose Prison (Lore:Blackrose Prison), a place called after the older city of that name"
    },
    "under": "sprawling",
    "notes": [
@@ -898,7 +898,7 @@
     },
     {
      "aspect": "present",
-     "text": "Hollow stones store corruption. Two crews once slept beside a heap of them and had killed one another by morning. Free miners will not work where they are buried. The pit-boss put the three delvers there.",
+     "text": "Hollow stones store corruption. Two crews once slept beside a heap of them and had killed one another by morning. Free miners will not work where the stones are buried. The pit-boss put the three delvers there.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1183,7 +1183,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "Ranor's Prod, the curved spike with which he drove the strider, a dagger that strikes with a small shock and still stands in the dead nerve before the driver's seat, free to whoever pulls it out",
+     "detail": "Ranor's Prod, the curved spike with which he drove the strider, a dagger that strikes with a small shock and still stands in the dead nerve before the driver's seat, where Gulu-Tasa lets a guest take it",
      "count": 1,
      "sharp": true
     },
@@ -1303,7 +1303,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three wardens and a trader. The wardens look after the old stone as a warning against building to last. They add rope and reed but no blocks. Visitors may take what they find, but none of the stone.",
+     "text": "Three wardens and a trader. The wardens look after the old stone as a warning against building to last. They add rope and reed but no blocks. Visitors may take the loose offerings, but none of the stone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1323,7 +1323,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Skeletons of the old priests walk below the fourth terrace. Above it the way is safe.",
+     "text": "The way is safe to the fourth terrace. Below it walk the skeletons of Argonians whom the silt shut in.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1377,7 +1377,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "skeletons of the old priests, on the terraces below the fourth",
+     "detail": "skeletons of those who were shut in when the silt came, on the terraces below the fourth",
      "count": 8,
      "setting": "interior",
      "reward": "treasure"
@@ -1661,7 +1661,7 @@
     },
     {
      "aspect": "history",
-     "text": "Dunmer fled the Tribunal after 1E 700, built a temple here to Boethiah and Vaermina and painted their walk inside its front. Slavers penned captives in its halls.",
+     "text": "Dunmer fled the Tribunal after 1E 700, built a temple to Boethiah and Vaermina and painted their walk inside it. Slavers later penned captives there. Pit workers added the houses.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1720,7 +1720,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "skeletons of the slaves who died there, in the halls inside the hill",
+     "detail": "skeletons of the slaves who died in the halls inside the hill",
      "count": 6,
      "setting": "interior",
      "reward": "treasure"
@@ -1734,7 +1734,7 @@
     },
     {
      "kind": "gold-hoard",
-     "detail": "offerings at the bottom of the well, a short dive down, on a floor painted as a meadow, with gold, garnets and an enchanted dagger",
+     "detail": "offerings at the bottom of the well, a short dive down, on the painted floor, with gold, garnets and an enchanted dagger",
      "count": 1
     },
     {

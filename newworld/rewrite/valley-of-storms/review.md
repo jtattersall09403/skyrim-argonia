@@ -9,35 +9,37 @@ the writer's reasons.
 | 2 | the ideas, cured | 9 of 9 passed |
 | 3 | the finished records | 6 of 9 passed. Thatched Reach, Ranor Landing and Turtle Gate failed |
 | 4 | the finished records, cured | 9 of 9 passed, with ten sentences and two ties to mend |
+| 5 | the records in the one form, by a new reader | 5 of 9 passed. Fort Willowmoth, Crooked Causeway, Tenmal Pits and Tall Sedge failed |
+| 6 | the same, cured | 9 of 9 passed, with thirteen small mends in seven places |
+| 7 | the thirteen mended passages | all sound. 9 of 9 pass, with nothing left to mend |
 
-The ten sentences and the two ties were mended after reading 4, with its smaller advice. They were then run through the checks. The reader said
-that no further whole reading was needed. It has not read the mended lines.
+Readings 6 and 7 were made by the reader of reading 5.
 
-## The last table, from reading 4
+## The last table, from reading 6
 
-The numbers are the eleven questions of `docs/design/places-of-wonder.md`.
+The numbers are the eleven questions of `docs/design/places-of-wonder.md`. "Agrees" is the record with itself, its ties, the quests and the lore.
 
-| Place | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Fort Willowmoth | P | P | P | P | P | P | P | P | P | P | P |
-| Thatched Reach (was Weaverbird) | P | P | P | P | P | P | P | P | P | P | P |
-| Surkina | P | P | P | P | P | P | P | P | P | P | P |
-| Crooked Causeway (was The Crooked Causeway) | P | P | P | P | P | P | P | P | P | P | P |
-| Tenmal Pits | P | P | P | P | P | P | P | P | P | P | P |
-| Ranor Landing (was Ranvos Landing) | P | P | P | P | P | P | P | P | P | P | P |
-| Turtle Gate (was The Smallest Gate) | P | P | P | P | P | P | P | P | P | P | P |
-| Tall Sedge (was Sedge-Kal Camp) | P | P | P | P | P | P | P | P | P | P | P |
-| Tenmal | P | P | P | P | P | P | P | P | P | P | P |
+| Place | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | Agrees |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fort Willowmoth | P | P | P | P | P | P | P | P | P | P | P | P |
+| Thatched Reach (was Weaverbird) | P | P | P | P | P | P | P | P | P | P | P | P |
+| Surkina | P | P | P | P | P | P | P | P | P | P | P | P |
+| Crooked Causeway (was The Crooked Causeway) | P | P | P | P | P | P | P | P | P | P | P | P |
+| Tenmal Pits | P | P | P | P | P | P | P | P | P | P | P | P |
+| Ranor Landing (was Ranvos Landing) | P | P | P | P | P | P | P | P | P | P | P | P |
+| Turtle Gate (was The Smallest Gate) | P | P | P | P | P | P | P | P | P | P | P | P |
+| Tall Sedge (was Sedge-Kal Camp) | P | P | P | P | P | P | P | P | P | P | P | P |
+| Tenmal | P | P | P | P | P | P | P | P | P | P | P | P |
 
 ## The checks
 
 | Check | Result |
 |---|---|
 | `region_rewrite check` and `apply` | 9 of 9 written, 0 faults |
+| `place_record check` | 9 read, 0 faults. The limits of the sections were measured apart, since the check skips them where `main` has the old form |
+| `prose_lint` | 0 hard hits, 9 fields with warnings (semicolons in lists, a letter that a quest needs) |
 | `place_names check` | 9 read, 0 faults |
-| `prose_lint` | 0 hard hits. 12 warnings, from the linter's softer rules |
 | `discovery check` | 9 read, 0 faults |
-| `place_designs check` | passes, on the design rows as they stood before this work |
-| `place_record check` | **not run**: neither the tool nor `docs/design/place-record.md` was on `main` |
+| `place_designs check` | 0 faults, with the outlines of `made` put in the place of the old design rows |
 
-They were run in a throwaway clone, because the repository's guard refuses `git restore`.
+They were run in a throwaway clone.
