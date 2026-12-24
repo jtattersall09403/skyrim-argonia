@@ -1,0 +1,4041 @@
+{
+ "source": "Skyrim.esm, its models as our load order draws them",
+ "unit": "see tools/places/placing/density.py",
+ "kinds": {
+  "general store": {
+   "rooms": 7,
+   "furniture_10m2": [
+    1.97,
+    2.27,
+    3.15
+   ],
+   "small_10m2": [
+    3.28,
+    5.41,
+    7.59
+   ],
+   "things_10m2": [
+    6.3,
+    8.2,
+    12.05
+   ],
+   "hung_10m_wall": [
+    0.66,
+    1.14,
+    2.25
+   ],
+   "wall_used": [
+    0.46,
+    0.62,
+    0.69
+   ],
+   "floor_bare": [
+    0.69,
+    0.8,
+    0.84
+   ],
+   "tops_bare": [
+    0.5,
+    0.63,
+    0.65
+   ],
+   "on_a_top_m2": [
+    0.92,
+    1.9,
+    2.28
+   ]
+  },
+  "apothecary": {
+   "rooms": 8,
+   "furniture_10m2": [
+    1.84,
+    2.58,
+    3.84
+   ],
+   "small_10m2": [
+    4.3,
+    7.86,
+    10.09
+   ],
+   "things_10m2": [
+    6.67,
+    11.58,
+    14.3
+   ],
+   "hung_10m_wall": [
+    0.86,
+    1.31,
+    2.09
+   ],
+   "wall_used": [
+    0.45,
+    0.6,
+    0.72
+   ],
+   "floor_bare": [
+    0.73,
+    0.77,
+    0.82
+   ],
+   "tops_bare": [
+    0.41,
+    0.55,
+    0.59
+   ],
+   "on_a_top_m2": [
+    1.69,
+    2.25,
+    2.83
+   ]
+  },
+  "books and learning": {
+   "rooms": 4,
+   "furniture_10m2": [
+    0.61,
+    1.18,
+    1.94
+   ],
+   "small_10m2": [
+    1.71,
+    3.15,
+    3.73
+   ],
+   "things_10m2": [
+    3.25,
+    4.72,
+    6.67
+   ],
+   "hung_10m_wall": [
+    0.66,
+    1.77,
+    3.31
+   ],
+   "wall_used": [
+    0.16,
+    0.43,
+    0.54
+   ],
+   "floor_bare": [
+    0.78,
+    0.88,
+    0.97
+   ],
+   "tops_bare": [
+    0.6,
+    0.8,
+    0.82
+   ],
+   "on_a_top_m2": [
+    0.54,
+    1.25,
+    1.75
+   ]
+  },
+  "smith": {
+   "rooms": 9,
+   "furniture_10m2": [
+    1.64,
+    2.36,
+    2.63
+   ],
+   "small_10m2": [
+    3.05,
+    4.69,
+    6.61
+   ],
+   "things_10m2": [
+    5.58,
+    8.27,
+    9.77
+   ],
+   "hung_10m_wall": [
+    0.79,
+    1.05,
+    2.66
+   ],
+   "wall_used": [
+    0.44,
+    0.64,
+    0.73
+   ],
+   "floor_bare": [
+    0.7,
+    0.79,
+    0.82
+   ],
+   "tops_bare": [
+    0.47,
+    0.61,
+    0.68
+   ],
+   "on_a_top_m2": [
+    1.06,
+    1.6,
+    2.34
+   ]
+  },
+  "inn": {
+   "rooms": 15,
+   "furniture_10m2": [
+    1.71,
+    2.26,
+    2.49
+   ],
+   "small_10m2": [
+    3.26,
+    4.07,
+    4.63
+   ],
+   "things_10m2": [
+    5.68,
+    7.36,
+    7.79
+   ],
+   "hung_10m_wall": [
+    0.87,
+    1.22,
+    2.01
+   ],
+   "wall_used": [
+    0.38,
+    0.61,
+    0.68
+   ],
+   "floor_bare": [
+    0.74,
+    0.75,
+    0.86
+   ],
+   "tops_bare": [
+    0.59,
+    0.67,
+    0.74
+   ],
+   "on_a_top_m2": [
+    1.2,
+    1.4,
+    1.92
+   ]
+  },
+  "home": {
+   "rooms": 43,
+   "furniture_10m2": [
+    1.52,
+    2.81,
+    3.4
+   ],
+   "small_10m2": [
+    3.48,
+    6.35,
+    8.78
+   ],
+   "things_10m2": [
+    5.77,
+    10.17,
+    14.51
+   ],
+   "hung_10m_wall": [
+    0.68,
+    2.42,
+    4.97
+   ],
+   "wall_used": [
+    0.55,
+    0.73,
+    0.82
+   ],
+   "floor_bare": [
+    0.65,
+    0.72,
+    0.81
+   ],
+   "tops_bare": [
+    0.5,
+    0.62,
+    0.71
+   ],
+   "on_a_top_m2": [
+    1.12,
+    1.8,
+    2.4
+   ]
+  },
+  "rich house": {
+   "rooms": 16,
+   "furniture_10m2": [
+    1.08,
+    2.04,
+    3.24
+   ],
+   "small_10m2": [
+    1.44,
+    4.54,
+    6.2
+   ],
+   "things_10m2": [
+    2.73,
+    6.87,
+    10.84
+   ],
+   "hung_10m_wall": [
+    0.38,
+    0.7,
+    2.31
+   ],
+   "wall_used": [
+    0.44,
+    0.54,
+    0.75
+   ],
+   "floor_bare": [
+    0.68,
+    0.79,
+    0.88
+   ],
+   "tops_bare": [
+    0.57,
+    0.65,
+    0.7
+   ],
+   "on_a_top_m2": [
+    0.8,
+    1.45,
+    2.3
+   ]
+  },
+  "temple": {
+   "rooms": 7,
+   "furniture_10m2": [
+    0.8,
+    1.36,
+    2.17
+   ],
+   "small_10m2": [
+    0.72,
+    2.14,
+    3.83
+   ],
+   "things_10m2": [
+    2.24,
+    4.03,
+    8.32
+   ],
+   "hung_10m_wall": [
+    0.92,
+    1.22,
+    4.53
+   ],
+   "wall_used": [
+    0.35,
+    0.55,
+    0.68
+   ],
+   "floor_bare": [
+    0.66,
+    0.84,
+    0.91
+   ],
+   "tops_bare": [
+    0.7,
+    0.74,
+    0.92
+   ],
+   "on_a_top_m2": [
+    0.18,
+    1.2,
+    1.48
+   ]
+  },
+  "guard room": {
+   "rooms": 8,
+   "furniture_10m2": [
+    1.46,
+    2.76,
+    3.46
+   ],
+   "small_10m2": [
+    1.45,
+    3.2,
+    7.6
+   ],
+   "things_10m2": [
+    3.14,
+    6.75,
+    13.12
+   ],
+   "hung_10m_wall": [
+    0.4,
+    0.81,
+    5.58
+   ],
+   "wall_used": [
+    0.53,
+    0.65,
+    0.81
+   ],
+   "floor_bare": [
+    0.62,
+    0.77,
+    0.83
+   ],
+   "tops_bare": [
+    0.66,
+    0.71,
+    0.82
+   ],
+   "on_a_top_m2": [
+    0.72,
+    1.3,
+    1.53
+   ]
+  },
+  "hall": {
+   "rooms": 8,
+   "furniture_10m2": [
+    0.9,
+    2.08,
+    2.51
+   ],
+   "small_10m2": [
+    1.32,
+    2.98,
+    4.61
+   ],
+   "things_10m2": [
+    2.65,
+    5.7,
+    7.32
+   ],
+   "hung_10m_wall": [
+    0.65,
+    0.68,
+    1.8
+   ],
+   "wall_used": [
+    0.29,
+    0.57,
+    0.68
+   ],
+   "floor_bare": [
+    0.79,
+    0.81,
+    0.91
+   ],
+   "tops_bare": [
+    0.59,
+    0.71,
+    0.76
+   ],
+   "on_a_top_m2": [
+    1.0,
+    1.5,
+    2.25
+   ]
+  },
+  "store or works": {
+   "rooms": 10,
+   "furniture_10m2": [
+    1.73,
+    2.27,
+    2.56
+   ],
+   "small_10m2": [
+    1.06,
+    2.62,
+    8.72
+   ],
+   "things_10m2": [
+    4.06,
+    5.19,
+    12.76
+   ],
+   "hung_10m_wall": [
+    0.49,
+    1.15,
+    2.39
+   ],
+   "wall_used": [
+    0.33,
+    0.59,
+    0.75
+   ],
+   "floor_bare": [
+    0.72,
+    0.76,
+    0.83
+   ],
+   "tops_bare": [
+    0.54,
+    0.73,
+    0.91
+   ],
+   "on_a_top_m2": [
+    0.3,
+    1.45,
+    2.48
+   ]
+  },
+  "bunkhouse": {
+   "rooms": 5,
+   "furniture_10m2": [
+    1.42,
+    1.99,
+    2.76
+   ],
+   "small_10m2": [
+    1.93,
+    3.69,
+    5.6
+   ],
+   "things_10m2": [
+    3.64,
+    6.09,
+    10.0
+   ],
+   "hung_10m_wall": [
+    0.17,
+    0.57,
+    3.02
+   ],
+   "wall_used": [
+    0.49,
+    0.66,
+    0.69
+   ],
+   "floor_bare": [
+    0.66,
+    0.76,
+    0.79
+   ],
+   "tops_bare": [
+    0.63,
+    0.65,
+    0.81
+   ],
+   "on_a_top_m2": [
+    0.5,
+    1.1,
+    1.32
+   ]
+  }
+ },
+ "rooms": {
+  "general store": {
+   "FalkreathGrayPineGoods": {
+    "floor_m2": 152.1,
+    "wall_m": 85.7,
+    "things": 176,
+    "furniture": 36,
+    "containers": 11,
+    "hung": 20,
+    "small": 109,
+    "loose": 105,
+    "kinds": 70,
+    "furniture_10m2": 3.09,
+    "small_10m2": 7.17,
+    "things_10m2": 11.57,
+    "hung_10m_wall": 2.33,
+    "wall_used": 0.68,
+    "floor_bare": 0.72,
+    "tops": 34,
+    "tops_bare": 0.68,
+    "on_a_top_m2": 2.2,
+    "lying": {
+     "on furniture": 98,
+     "on the floor": 8,
+     "on the wall, a ledge or hung": 3
+    }
+   },
+   "MarkarthArnleifandSonsTradingCompany": {
+    "floor_m2": 421.1,
+    "wall_m": 113.8,
+    "things": 279,
+    "furniture": 112,
+    "containers": 14,
+    "hung": 13,
+    "small": 140,
+    "loose": 129,
+    "kinds": 91,
+    "furniture_10m2": 2.99,
+    "small_10m2": 3.32,
+    "things_10m2": 6.62,
+    "hung_10m_wall": 1.14,
+    "wall_used": 0.62,
+    "floor_bare": 0.8,
+    "tops": 75,
+    "tops_bare": 0.63,
+    "on_a_top_m2": 0.5,
+    "lying": {
+     "on the wall, a ledge or hung": 5,
+     "on furniture": 116,
+     "on the floor": 19
+    }
+   },
+   "RiftenPawnedPrawn": {
+    "floor_m2": 223.3,
+    "wall_m": 163.4,
+    "things": 189,
+    "furniture": 23,
+    "containers": 17,
+    "hung": 22,
+    "small": 127,
+    "loose": 126,
+    "kinds": 86,
+    "furniture_10m2": 1.79,
+    "small_10m2": 5.69,
+    "things_10m2": 8.47,
+    "hung_10m_wall": 1.35,
+    "wall_used": 0.7,
+    "floor_bare": 0.8,
+    "tops": 36,
+    "tops_bare": 0.56,
+    "on_a_top_m2": 1.9,
+    "lying": {
+     "on the wall, a ledge or hung": 7,
+     "on furniture": 95,
+     "on the floor": 25
+    }
+   },
+   "RiverwoodRiverwoodTrader": {
+    "floor_m2": 151.8,
+    "wall_m": 90.9,
+    "things": 194,
+    "furniture": 37,
+    "containers": 12,
+    "hung": 20,
+    "small": 125,
+    "loose": 122,
+    "kinds": 71,
+    "furniture_10m2": 3.23,
+    "small_10m2": 8.23,
+    "things_10m2": 12.78,
+    "hung_10m_wall": 2.2,
+    "wall_used": 0.66,
+    "floor_bare": 0.65,
+    "tops": 38,
+    "tops_bare": 0.63,
+    "on_a_top_m2": 2.0,
+    "lying": {
+     "on furniture": 115,
+     "on the wall, a ledge or hung": 3,
+     "on the floor": 7
+    }
+   },
+   "SolitudeBitsandPieces": {
+    "floor_m2": 445.3,
+    "wall_m": 322.7,
+    "things": 365,
+    "furniture": 72,
+    "containers": 29,
+    "hung": 23,
+    "small": 241,
+    "loose": 217,
+    "kinds": 157,
+    "furniture_10m2": 2.27,
+    "small_10m2": 5.41,
+    "things_10m2": 8.2,
+    "hung_10m_wall": 0.71,
+    "wall_used": 0.54,
+    "floor_bare": 0.83,
+    "tops": 67,
+    "tops_bare": 0.4,
+    "on_a_top_m2": 2.4,
+    "lying": {
+     "on the wall, a ledge or hung": 29,
+     "on furniture": 195,
+     "on the floor": 17
+    }
+   },
+   "WhiterunBelethorsGeneralGoods": {
+    "floor_m2": 286.3,
+    "wall_m": 166.5,
+    "things": 174,
+    "furniture": 44,
+    "containers": 19,
+    "hung": 19,
+    "small": 92,
+    "loose": 88,
+    "kinds": 94,
+    "furniture_10m2": 2.2,
+    "small_10m2": 3.21,
+    "things_10m2": 6.08,
+    "hung_10m_wall": 1.14,
+    "wall_used": 0.34,
+    "floor_bare": 0.85,
+    "tops": 44,
+    "tops_bare": 0.57,
+    "on_a_top_m2": 1.2,
+    "lying": {
+     "on the wall, a ledge or hung": 2,
+     "on furniture": 86,
+     "on the floor": 4
+    }
+   },
+   "WindhelmSadrisUsedWares": {
+    "floor_m2": 253.1,
+    "wall_m": 189.3,
+    "things": 163,
+    "furniture": 45,
+    "containers": 8,
+    "hung": 11,
+    "small": 99,
+    "loose": 95,
+    "kinds": 107,
+    "furniture_10m2": 2.09,
+    "small_10m2": 3.91,
+    "things_10m2": 6.44,
+    "hung_10m_wall": 0.58,
+    "wall_used": 0.57,
+    "floor_bare": 0.8,
+    "tops": 46,
+    "tops_bare": 0.63,
+    "on_a_top_m2": 1.3,
+    "lying": {
+     "on the wall, a ledge or hung": 8,
+     "on furniture": 78,
+     "on the floor": 13
+    }
+   }
+  },
+  "apothecary": {
+   "DawnstarMortarandPestle": {
+    "floor_m2": 151.0,
+    "wall_m": 87.4,
+    "things": 194,
+    "furniture": 31,
+    "containers": 10,
+    "hung": 15,
+    "small": 138,
+    "loose": 135,
+    "kinds": 91,
+    "furniture_10m2": 2.71,
+    "small_10m2": 9.14,
+    "things_10m2": 12.84,
+    "hung_10m_wall": 1.72,
+    "wall_used": 0.68,
+    "floor_bare": 0.76,
+    "tops": 26,
+    "tops_bare": 0.54,
+    "on_a_top_m2": 2.8,
+    "lying": {
+     "on furniture": 117,
+     "on the floor": 13,
+     "on the wall, a ledge or hung": 8
+    }
+   },
+   "FalkreathGraveConcoctions": {
+    "floor_m2": 73.9,
+    "wall_m": 48.2,
+    "things": 131,
+    "furniture": 18,
+    "containers": 10,
+    "hung": 12,
+    "small": 91,
+    "loose": 89,
+    "kinds": 73,
+    "furniture_10m2": 3.79,
+    "small_10m2": 12.31,
+    "things_10m2": 17.72,
+    "hung_10m_wall": 2.49,
+    "wall_used": 0.76,
+    "floor_bare": 0.67,
+    "tops": 21,
+    "tops_bare": 0.33,
+    "on_a_top_m2": 2.5,
+    "lying": {
+     "on the floor": 7,
+     "on furniture": 76,
+     "on the wall, a ledge or hung": 8
+    }
+   },
+   "MarkarthHagsCure": {
+    "floor_m2": 254.7,
+    "wall_m": 181.7,
+    "things": 324,
+    "furniture": 73,
+    "containers": 28,
+    "hung": 20,
+    "small": 203,
+    "loose": 181,
+    "kinds": 132,
+    "furniture_10m2": 3.97,
+    "small_10m2": 7.97,
+    "things_10m2": 12.72,
+    "hung_10m_wall": 1.1,
+    "wall_used": 0.57,
+    "floor_bare": 0.77,
+    "tops": 54,
+    "tops_bare": 0.63,
+    "on_a_top_m2": 1.2,
+    "lying": {
+     "on the wall, a ledge or hung": 13,
+     "on furniture": 178,
+     "on the floor": 12
+    }
+   },
+   "MorthalThaumaturgistsHut": {
+    "floor_m2": 151.9,
+    "wall_m": 91.2,
+    "things": 192,
+    "furniture": 30,
+    "containers": 14,
+    "hung": 13,
+    "small": 135,
+    "loose": 130,
+    "kinds": 96,
+    "furniture_10m2": 2.9,
+    "small_10m2": 8.89,
+    "things_10m2": 12.64,
+    "hung_10m_wall": 1.43,
+    "wall_used": 0.64,
+    "floor_bare": 0.76,
+    "tops": 32,
+    "tops_bare": 0.56,
+    "on_a_top_m2": 2.9,
+    "lying": {
+     "on furniture": 118,
+     "on the wall, a ledge or hung": 9,
+     "on the floor": 8
+    }
+   },
+   "RiftenElgrimsElixirs": {
+    "floor_m2": 196.7,
+    "wall_m": 135.7,
+    "things": 180,
+    "furniture": 33,
+    "containers": 15,
+    "hung": 26,
+    "small": 106,
+    "loose": 104,
+    "kinds": 99,
+    "furniture_10m2": 2.44,
+    "small_10m2": 5.39,
+    "things_10m2": 9.15,
+    "hung_10m_wall": 1.92,
+    "wall_used": 0.7,
+    "floor_bare": 0.76,
+    "tops": 42,
+    "tops_bare": 0.57,
+    "on_a_top_m2": 2.0,
+    "lying": {
+     "on the wall, a ledge or hung": 6,
+     "on furniture": 92,
+     "on the floor": 8
+    }
+   },
+   "SolitudeAngelinesAromatics": {
+    "floor_m2": 482.8,
+    "wall_m": 347.1,
+    "things": 508,
+    "furniture": 78,
+    "containers": 22,
+    "hung": 34,
+    "small": 374,
+    "loose": 315,
+    "kinds": 187,
+    "furniture_10m2": 2.07,
+    "small_10m2": 7.75,
+    "things_10m2": 10.52,
+    "hung_10m_wall": 0.98,
+    "wall_used": 0.55,
+    "floor_bare": 0.79,
+    "tops": 89,
+    "tops_bare": 0.44,
+    "on_a_top_m2": 2.8,
+    "lying": {
+     "on the wall, a ledge or hung": 48,
+     "on furniture": 314,
+     "on the floor": 12
+    }
+   },
+   "WhiterunArcadiasCauldron": {
+    "floor_m2": 311.2,
+    "wall_m": 272.0,
+    "things": 219,
+    "furniture": 46,
+    "containers": 14,
+    "hung": 16,
+    "small": 143,
+    "loose": 126,
+    "kinds": 112,
+    "furniture_10m2": 1.93,
+    "small_10m2": 4.59,
+    "things_10m2": 7.04,
+    "hung_10m_wall": 0.59,
+    "wall_used": 0.47,
+    "floor_bare": 0.83,
+    "tops": 50,
+    "tops_bare": 0.54,
+    "on_a_top_m2": 1.9,
+    "lying": {
+     "on the wall, a ledge or hung": 3,
+     "on furniture": 132,
+     "on the floor": 8
+    }
+   },
+   "WindhelmWhitePhial": {
+    "floor_m2": 481.3,
+    "wall_m": 216.3,
+    "things": 280,
+    "furniture": 59,
+    "containers": 20,
+    "hung": 26,
+    "small": 175,
+    "loose": 162,
+    "kinds": 146,
+    "furniture_10m2": 1.64,
+    "small_10m2": 3.64,
+    "things_10m2": 5.82,
+    "hung_10m_wall": 1.2,
+    "wall_used": 0.42,
+    "floor_bare": 0.82,
+    "tops": 55,
+    "tops_bare": 0.58,
+    "on_a_top_m2": 1.9,
+    "lying": {
+     "on the wall, a ledge or hung": 1,
+     "on furniture": 150,
+     "on the floor": 24
+    }
+   }
+  },
+  "books and learning": {
+   "MarkarthWizardsQuarters03": {
+    "floor_m2": 1090.7,
+    "wall_m": 341.6,
+    "things": 295,
+    "furniture": 34,
+    "containers": 9,
+    "hung": 126,
+    "small": 126,
+    "loose": 123,
+    "kinds": 80,
+    "furniture_10m2": 0.39,
+    "small_10m2": 1.16,
+    "things_10m2": 2.7,
+    "hung_10m_wall": 3.69,
+    "wall_used": 0.08,
+    "floor_bare": 1.0,
+    "tops": 106,
+    "tops_bare": 0.82,
+    "on_a_top_m2": 0.3,
+    "lying": {
+     "on furniture": 103,
+     "on the wall, a ledge or hung": 23
+    }
+   },
+   "SolitudeBardsCollege": {
+    "floor_m2": 1790.6,
+    "wall_m": 1283.6,
+    "things": 815,
+    "furniture": 183,
+    "containers": 37,
+    "hung": 59,
+    "small": 536,
+    "loose": 528,
+    "kinds": 250,
+    "furniture_10m2": 1.23,
+    "small_10m2": 2.99,
+    "things_10m2": 4.55,
+    "hung_10m_wall": 0.46,
+    "wall_used": 0.51,
+    "floor_bare": 0.86,
+    "tops": 200,
+    "tops_bare": 0.52,
+    "on_a_top_m2": 1.9,
+    "lying": {
+     "on the wall, a ledge or hung": 39,
+     "on furniture": 435,
+     "on the floor": 62
+    }
+   },
+   "WindhelmCalixtosHouseofCuriosities": {
+    "floor_m2": 204.7,
+    "wall_m": 108.1,
+    "things": 152,
+    "furniture": 36,
+    "containers": 10,
+    "hung": 26,
+    "small": 80,
+    "loose": 74,
+    "kinds": 94,
+    "furniture_10m2": 2.25,
+    "small_10m2": 3.91,
+    "things_10m2": 7.43,
+    "hung_10m_wall": 2.41,
+    "wall_used": 0.55,
+    "floor_bare": 0.75,
+    "tops": 46,
+    "tops_bare": 0.78,
+    "on_a_top_m2": 1.1,
+    "lying": {
+     "on furniture": 70,
+     "on the wall, a ledge or hung": 2,
+     "on the floor": 8
+    }
+   },
+   "WinterholdCollegeArcanaeum": {
+    "floor_m2": 491.6,
+    "wall_m": 214.0,
+    "things": 241,
+    "furniture": 53,
+    "containers": 2,
+    "hung": 24,
+    "small": 162,
+    "loose": 162,
+    "kinds": 89,
+    "furniture_10m2": 1.12,
+    "small_10m2": 3.3,
+    "things_10m2": 4.9,
+    "hung_10m_wall": 1.12,
+    "wall_used": 0.34,
+    "floor_bare": 0.9,
+    "tops": 56,
+    "tops_bare": 0.82,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on furniture": 63,
+     "on the wall, a ledge or hung": 70,
+     "on the floor": 29
+    }
+   }
+  },
+  "smith": {
+   "DawnstarRustleifsHouse": {
+    "floor_m2": 96.2,
+    "wall_m": 43.5,
+    "things": 113,
+    "furniture": 21,
+    "containers": 4,
+    "hung": 18,
+    "small": 70,
+    "loose": 69,
+    "kinds": 60,
+    "furniture_10m2": 2.6,
+    "small_10m2": 7.28,
+    "things_10m2": 11.75,
+    "hung_10m_wall": 4.14,
+    "wall_used": 0.8,
+    "floor_bare": 0.68,
+    "tops": 18,
+    "tops_bare": 0.67,
+    "on_a_top_m2": 2.0,
+    "lying": {
+     "on the floor": 13,
+     "on furniture": 53,
+     "on the wall, a ledge or hung": 4
+    }
+   },
+   "FalkreathLodsHouse": {
+    "floor_m2": 200.6,
+    "wall_m": 100.4,
+    "things": 166,
+    "furniture": 39,
+    "containers": 10,
+    "hung": 23,
+    "small": 94,
+    "loose": 93,
+    "kinds": 77,
+    "furniture_10m2": 2.44,
+    "small_10m2": 4.69,
+    "things_10m2": 8.27,
+    "hung_10m_wall": 2.29,
+    "wall_used": 0.71,
+    "floor_bare": 0.75,
+    "tops": 34,
+    "tops_bare": 0.62,
+    "on_a_top_m2": 1.8,
+    "lying": {
+     "on furniture": 79,
+     "on the floor": 11,
+     "on the wall, a ledge or hung": 4
+    }
+   },
+   "RiftenBlacksmith": {
+    "floor_m2": 304.2,
+    "wall_m": 284.2,
+    "things": 198,
+    "furniture": 36,
+    "containers": 16,
+    "hung": 28,
+    "small": 118,
+    "loose": 116,
+    "kinds": 83,
+    "furniture_10m2": 1.71,
+    "small_10m2": 3.88,
+    "things_10m2": 6.51,
+    "hung_10m_wall": 0.99,
+    "wall_used": 0.62,
+    "floor_bare": 0.8,
+    "tops": 45,
+    "tops_bare": 0.64,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on the wall, a ledge or hung": 9,
+     "on furniture": 79,
+     "on the floor": 30
+    }
+   },
+   "RiverwoodAlvorsHouse": {
+    "floor_m2": 200.4,
+    "wall_m": 102.6,
+    "things": 180,
+    "furniture": 48,
+    "containers": 7,
+    "hung": 22,
+    "small": 103,
+    "loose": 102,
+    "kinds": 85,
+    "furniture_10m2": 2.74,
+    "small_10m2": 5.14,
+    "things_10m2": 8.98,
+    "hung_10m_wall": 2.14,
+    "wall_used": 0.65,
+    "floor_bare": 0.7,
+    "tops": 41,
+    "tops_bare": 0.61,
+    "on_a_top_m2": 1.6,
+    "lying": {
+     "on furniture": 87,
+     "on the floor": 12,
+     "on the wall, a ledge or hung": 4
+    }
+   },
+   "SolitudeBlackSmith": {
+    "floor_m2": 373.1,
+    "wall_m": 257.9,
+    "things": 346,
+    "furniture": 67,
+    "containers": 21,
+    "hung": 28,
+    "small": 230,
+    "loose": 216,
+    "kinds": 120,
+    "furniture_10m2": 2.36,
+    "small_10m2": 6.16,
+    "things_10m2": 9.27,
+    "hung_10m_wall": 1.09,
+    "wall_used": 0.69,
+    "floor_bare": 0.75,
+    "tops": 75,
+    "tops_bare": 0.51,
+    "on_a_top_m2": 2.2,
+    "lying": {
+     "on the wall, a ledge or hung": 10,
+     "on furniture": 184,
+     "on the floor": 36
+    }
+   },
+   "SolitudeFletcher": {
+    "floor_m2": 357.2,
+    "wall_m": 240.4,
+    "things": 328,
+    "furniture": 59,
+    "containers": 16,
+    "hung": 23,
+    "small": 230,
+    "loose": 210,
+    "kinds": 143,
+    "furniture_10m2": 2.1,
+    "small_10m2": 6.44,
+    "things_10m2": 9.18,
+    "hung_10m_wall": 0.96,
+    "wall_used": 0.64,
+    "floor_bare": 0.8,
+    "tops": 60,
+    "tops_bare": 0.33,
+    "on_a_top_m2": 2.9,
+    "lying": {
+     "on the wall, a ledge or hung": 21,
+     "on furniture": 191,
+     "on the floor": 18
+    }
+   },
+   "WhiterunDrunkenHuntsman": {
+    "floor_m2": 247.4,
+    "wall_m": 147.5,
+    "things": 148,
+    "furniture": 44,
+    "containers": 13,
+    "hung": 7,
+    "small": 84,
+    "loose": 73,
+    "kinds": 74,
+    "furniture_10m2": 2.3,
+    "small_10m2": 3.4,
+    "things_10m2": 5.98,
+    "hung_10m_wall": 0.47,
+    "wall_used": 0.51,
+    "floor_bare": 0.79,
+    "tops": 47,
+    "tops_bare": 0.51,
+    "on_a_top_m2": 1.2,
+    "lying": {
+     "on the wall, a ledge or hung": 2,
+     "on furniture": 74,
+     "on the floor": 8
+    }
+   },
+   "WhiterunWarmaidens": {
+    "floor_m2": 218.0,
+    "wall_m": 124.1,
+    "things": 140,
+    "furniture": 46,
+    "containers": 10,
+    "hung": 13,
+    "small": 71,
+    "loose": 60,
+    "kinds": 66,
+    "furniture_10m2": 2.57,
+    "small_10m2": 3.26,
+    "things_10m2": 6.42,
+    "hung_10m_wall": 1.05,
+    "wall_used": 0.45,
+    "floor_bare": 0.81,
+    "tops": 36,
+    "tops_bare": 0.53,
+    "on_a_top_m2": 1.1,
+    "lying": {
+     "on the wall, a ledge or hung": 12,
+     "on furniture": 55,
+     "on the floor": 4
+    }
+   },
+   "WindhelmBlacksmith": {
+    "floor_m2": 386.8,
+    "wall_m": 172.2,
+    "things": 153,
+    "furniture": 49,
+    "containers": 4,
+    "hung": 15,
+    "small": 85,
+    "loose": 83,
+    "kinds": 91,
+    "furniture_10m2": 1.37,
+    "small_10m2": 2.2,
+    "things_10m2": 3.96,
+    "hung_10m_wall": 0.87,
+    "wall_used": 0.39,
+    "floor_bare": 0.85,
+    "tops": 47,
+    "tops_bare": 0.72,
+    "on_a_top_m2": 0.9,
+    "lying": {
+     "on the floor": 26,
+     "on furniture": 54,
+     "on the wall, a ledge or hung": 5
+    }
+   }
+  },
+  "inn": {
+   "DawnstarWindpeakInn": {
+    "floor_m2": 393.6,
+    "wall_m": 261.0,
+    "things": 281,
+    "furniture": 69,
+    "containers": 20,
+    "hung": 45,
+    "small": 147,
+    "loose": 142,
+    "kinds": 71,
+    "furniture_10m2": 2.26,
+    "small_10m2": 3.73,
+    "things_10m2": 7.14,
+    "hung_10m_wall": 1.72,
+    "wall_used": 0.68,
+    "floor_bare": 0.74,
+    "tops": 68,
+    "tops_bare": 0.74,
+    "on_a_top_m2": 1.2,
+    "lying": {
+     "on furniture": 132,
+     "on the floor": 10,
+     "on the wall, a ledge or hung": 5
+    }
+   },
+   "DragonBridgeFourShieldsTavern": {
+    "floor_m2": 393.6,
+    "wall_m": 261.0,
+    "things": 294,
+    "furniture": 70,
+    "containers": 19,
+    "hung": 45,
+    "small": 160,
+    "loose": 154,
+    "kinds": 75,
+    "furniture_10m2": 2.26,
+    "small_10m2": 4.07,
+    "things_10m2": 7.47,
+    "hung_10m_wall": 1.72,
+    "wall_used": 0.68,
+    "floor_bare": 0.74,
+    "tops": 67,
+    "tops_bare": 0.7,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on furniture": 143,
+     "on the wall, a ledge or hung": 5,
+     "on the floor": 12
+    }
+   },
+   "FalkreathDeadMansDrink": {
+    "floor_m2": 404.9,
+    "wall_m": 264.9,
+    "things": 298,
+    "furniture": 87,
+    "containers": 12,
+    "hung": 30,
+    "small": 169,
+    "loose": 164,
+    "kinds": 71,
+    "furniture_10m2": 2.45,
+    "small_10m2": 4.17,
+    "things_10m2": 7.36,
+    "hung_10m_wall": 1.13,
+    "wall_used": 0.63,
+    "floor_bare": 0.74,
+    "tops": 70,
+    "tops_bare": 0.67,
+    "on_a_top_m2": 1.3,
+    "lying": {
+     "on furniture": 143,
+     "on the floor": 23,
+     "on the wall, a ledge or hung": 3
+    }
+   },
+   "IvarsteadVilemyrInn": {
+    "floor_m2": 404.9,
+    "wall_m": 264.9,
+    "things": 267,
+    "furniture": 87,
+    "containers": 11,
+    "hung": 23,
+    "small": 146,
+    "loose": 142,
+    "kinds": 68,
+    "furniture_10m2": 2.42,
+    "small_10m2": 3.61,
+    "things_10m2": 6.59,
+    "hung_10m_wall": 0.87,
+    "wall_used": 0.65,
+    "floor_bare": 0.74,
+    "tops": 69,
+    "tops_bare": 0.75,
+    "on_a_top_m2": 1.3,
+    "lying": {
+     "on furniture": 133,
+     "on the floor": 10,
+     "on the wall, a ledge or hung": 3
+    }
+   },
+   "KynesgroveBraidwoodInn": {
+    "floor_m2": 393.1,
+    "wall_m": 259.9,
+    "things": 297,
+    "furniture": 67,
+    "containers": 19,
+    "hung": 45,
+    "small": 166,
+    "loose": 160,
+    "kinds": 78,
+    "furniture_10m2": 2.19,
+    "small_10m2": 4.22,
+    "things_10m2": 7.56,
+    "hung_10m_wall": 1.73,
+    "wall_used": 0.66,
+    "floor_bare": 0.75,
+    "tops": 65,
+    "tops_bare": 0.72,
+    "on_a_top_m2": 1.3,
+    "lying": {
+     "on the floor": 12,
+     "on furniture": 147,
+     "on the wall, a ledge or hung": 7
+    }
+   },
+   "MarkarthSilverBloodInn": {
+    "floor_m2": 685.5,
+    "wall_m": 215.2,
+    "things": 500,
+    "furniture": 73,
+    "containers": 46,
+    "hung": 90,
+    "small": 291,
+    "loose": 243,
+    "kinds": 124,
+    "furniture_10m2": 1.74,
+    "small_10m2": 4.25,
+    "things_10m2": 7.29,
+    "hung_10m_wall": 4.18,
+    "wall_used": 0.39,
+    "floor_bare": 0.88,
+    "tops": 115,
+    "tops_bare": 0.64,
+    "on_a_top_m2": 0.7,
+    "lying": {
+     "on the wall, a ledge or hung": 43,
+     "on furniture": 236,
+     "on the floor": 12
+    }
+   },
+   "MorthalMoorsideInn": {
+    "floor_m2": 404.7,
+    "wall_m": 263.0,
+    "things": 304,
+    "furniture": 88,
+    "containers": 14,
+    "hung": 32,
+    "small": 170,
+    "loose": 164,
+    "kinds": 80,
+    "furniture_10m2": 2.52,
+    "small_10m2": 4.2,
+    "things_10m2": 7.51,
+    "hung_10m_wall": 1.22,
+    "wall_used": 0.67,
+    "floor_bare": 0.74,
+    "tops": 68,
+    "tops_bare": 0.72,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on furniture": 150,
+     "on the floor": 15,
+     "on the wall, a ledge or hung": 5
+    }
+   },
+   "RiftenBeeandBarb": {
+    "floor_m2": 610.8,
+    "wall_m": 501.4,
+    "things": 396,
+    "furniture": 71,
+    "containers": 32,
+    "hung": 49,
+    "small": 244,
+    "loose": 230,
+    "kinds": 104,
+    "furniture_10m2": 1.69,
+    "small_10m2": 3.99,
+    "things_10m2": 6.48,
+    "hung_10m_wall": 0.98,
+    "wall_used": 0.57,
+    "floor_bare": 0.83,
+    "tops": 83,
+    "tops_bare": 0.63,
+    "on_a_top_m2": 1.8,
+    "lying": {
+     "on the wall, a ledge or hung": 11,
+     "on furniture": 184,
+     "on the floor": 49
+    }
+   },
+   "RiverwoodSleepingGiantInn": {
+    "floor_m2": 484.2,
+    "wall_m": 316.3,
+    "things": 374,
+    "furniture": 108,
+    "containers": 16,
+    "hung": 44,
+    "small": 206,
+    "loose": 197,
+    "kinds": 119,
+    "furniture_10m2": 2.56,
+    "small_10m2": 4.25,
+    "things_10m2": 7.72,
+    "hung_10m_wall": 1.39,
+    "wall_used": 0.61,
+    "floor_bare": 0.75,
+    "tops": 86,
+    "tops_bare": 0.67,
+    "on_a_top_m2": 1.5,
+    "lying": {
+     "on the wall, a ledge or hung": 8,
+     "on furniture": 180,
+     "on the floor": 18
+    }
+   },
+   "RoriksteadFrostfruitInn": {
+    "floor_m2": 393.4,
+    "wall_m": 263.8,
+    "things": 294,
+    "furniture": 73,
+    "containers": 12,
+    "hung": 58,
+    "small": 151,
+    "loose": 146,
+    "kinds": 66,
+    "furniture_10m2": 2.16,
+    "small_10m2": 3.84,
+    "things_10m2": 7.47,
+    "hung_10m_wall": 2.2,
+    "wall_used": 0.68,
+    "floor_bare": 0.73,
+    "tops": 68,
+    "tops_bare": 0.74,
+    "on_a_top_m2": 1.2,
+    "lying": {
+     "on furniture": 131,
+     "on the floor": 15,
+     "on the wall, a ledge or hung": 5
+    }
+   },
+   "SolitudeWinkingSkeever": {
+    "floor_m2": 728.8,
+    "wall_m": 439.3,
+    "things": 644,
+    "furniture": 137,
+    "containers": 35,
+    "hung": 39,
+    "small": 433,
+    "loose": 392,
+    "kinds": 185,
+    "furniture_10m2": 2.36,
+    "small_10m2": 5.94,
+    "things_10m2": 8.84,
+    "hung_10m_wall": 0.89,
+    "wall_used": 0.56,
+    "floor_bare": 0.78,
+    "tops": 136,
+    "tops_bare": 0.53,
+    "on_a_top_m2": 2.4,
+    "lying": {
+     "on the wall, a ledge or hung": 41,
+     "on furniture": 378,
+     "on the floor": 14
+    }
+   },
+   "WhiterunBanneredMare": {
+    "floor_m2": 531.2,
+    "wall_m": 318.9,
+    "things": 416,
+    "furniture": 92,
+    "containers": 37,
+    "hung": 28,
+    "small": 259,
+    "loose": 237,
+    "kinds": 136,
+    "furniture_10m2": 2.43,
+    "small_10m2": 4.88,
+    "things_10m2": 7.83,
+    "hung_10m_wall": 0.88,
+    "wall_used": 0.42,
+    "floor_bare": 0.81,
+    "tops": 107,
+    "tops_bare": 0.59,
+    "on_a_top_m2": 2.0,
+    "lying": {
+     "on the wall, a ledge or hung": 4,
+     "on furniture": 242,
+     "on the floor": 13
+    }
+   },
+   "WindhelmCandlehearthHall": {
+    "floor_m2": 705.2,
+    "wall_m": 295.8,
+    "things": 309,
+    "furniture": 73,
+    "containers": 22,
+    "hung": 36,
+    "small": 178,
+    "loose": 171,
+    "kinds": 117,
+    "furniture_10m2": 1.35,
+    "small_10m2": 2.52,
+    "things_10m2": 4.38,
+    "hung_10m_wall": 1.22,
+    "wall_used": 0.35,
+    "floor_bare": 0.87,
+    "tops": 71,
+    "tops_bare": 0.63,
+    "on_a_top_m2": 1.5,
+    "lying": {
+     "on the wall, a ledge or hung": 7,
+     "on furniture": 132,
+     "on the floor": 39
+    }
+   },
+   "WindhelmNewGnisisCornerclub": {
+    "floor_m2": 380.4,
+    "wall_m": 229.6,
+    "things": 196,
+    "furniture": 54,
+    "containers": 12,
+    "hung": 15,
+    "small": 115,
+    "loose": 111,
+    "kinds": 88,
+    "furniture_10m2": 1.74,
+    "small_10m2": 3.02,
+    "things_10m2": 5.15,
+    "hung_10m_wall": 0.65,
+    "wall_used": 0.37,
+    "floor_bare": 0.85,
+    "tops": 54,
+    "tops_bare": 0.59,
+    "on_a_top_m2": 1.6,
+    "lying": {
+     "on the wall, a ledge or hung": 3,
+     "on furniture": 93,
+     "on the floor": 19
+    }
+   },
+   "WinterholdTheFrozenHearth": {
+    "floor_m2": 391.9,
+    "wall_m": 261.0,
+    "things": 267,
+    "furniture": 78,
+    "containers": 11,
+    "hung": 23,
+    "small": 155,
+    "loose": 149,
+    "kinds": 85,
+    "furniture_10m2": 2.27,
+    "small_10m2": 3.96,
+    "things_10m2": 6.81,
+    "hung_10m_wall": 0.88,
+    "wall_used": 0.55,
+    "floor_bare": 0.79,
+    "tops": 63,
+    "tops_bare": 0.63,
+    "on_a_top_m2": 1.6,
+    "lying": {
+     "on furniture": 143,
+     "on the floor": 10,
+     "on the wall, a ledge or hung": 2
+    }
+   }
+  },
+  "home": {
+   "DawnstarBeitildsHouse": {
+    "floor_m2": 71.0,
+    "wall_m": 37.9,
+    "things": 107,
+    "furniture": 18,
+    "containers": 3,
+    "hung": 19,
+    "small": 67,
+    "loose": 65,
+    "kinds": 54,
+    "furniture_10m2": 2.96,
+    "small_10m2": 9.44,
+    "things_10m2": 15.07,
+    "hung_10m_wall": 5.01,
+    "wall_used": 0.79,
+    "floor_bare": 0.66,
+    "tops": 14,
+    "tops_bare": 0.57,
+    "on_a_top_m2": 2.5,
+    "lying": {
+     "on furniture": 55,
+     "on the wall, a ledge or hung": 4,
+     "on the floor": 8
+    }
+   },
+   "DawnstarBrinasHouse": {
+    "floor_m2": 96.1,
+    "wall_m": 55.6,
+    "things": 115,
+    "furniture": 23,
+    "containers": 8,
+    "hung": 23,
+    "small": 61,
+    "loose": 61,
+    "kinds": 52,
+    "furniture_10m2": 3.23,
+    "small_10m2": 6.35,
+    "things_10m2": 11.97,
+    "hung_10m_wall": 4.14,
+    "wall_used": 0.76,
+    "floor_bare": 0.65,
+    "tops": 25,
+    "tops_bare": 0.64,
+    "on_a_top_m2": 1.5,
+    "lying": {
+     "on the floor": 4,
+     "on furniture": 51,
+     "on the wall, a ledge or hung": 6
+    }
+   },
+   "DawnstarFrukisHouse": {
+    "floor_m2": 71.1,
+    "wall_m": 35.6,
+    "things": 72,
+    "furniture": 21,
+    "containers": 3,
+    "hung": 13,
+    "small": 35,
+    "loose": 34,
+    "kinds": 41,
+    "furniture_10m2": 3.38,
+    "small_10m2": 4.92,
+    "things_10m2": 10.13,
+    "hung_10m_wall": 3.65,
+    "wall_used": 0.88,
+    "floor_bare": 0.68,
+    "tops": 15,
+    "tops_bare": 0.8,
+    "on_a_top_m2": 1.2,
+    "lying": {
+     "on furniture": 28,
+     "on the wall, a ledge or hung": 3,
+     "on the floor": 4
+    }
+   },
+   "DawnstarIrgnirsHouse": {
+    "floor_m2": 95.9,
+    "wall_m": 45.9,
+    "things": 130,
+    "furniture": 31,
+    "containers": 4,
+    "hung": 19,
+    "small": 76,
+    "loose": 75,
+    "kinds": 57,
+    "furniture_10m2": 3.65,
+    "small_10m2": 7.92,
+    "things_10m2": 13.55,
+    "hung_10m_wall": 4.14,
+    "wall_used": 0.83,
+    "floor_bare": 0.67,
+    "tops": 17,
+    "tops_bare": 0.71,
+    "on_a_top_m2": 1.8,
+    "lying": {
+     "on furniture": 47,
+     "on the floor": 20,
+     "on the wall, a ledge or hung": 9
+    }
+   },
+   "DawnstarLeigelfsHouse": {
+    "floor_m2": 71.1,
+    "wall_m": 35.7,
+    "things": 104,
+    "furniture": 19,
+    "containers": 3,
+    "hung": 19,
+    "small": 63,
+    "loose": 62,
+    "kinds": 51,
+    "furniture_10m2": 3.09,
+    "small_10m2": 8.86,
+    "things_10m2": 14.63,
+    "hung_10m_wall": 5.32,
+    "wall_used": 0.87,
+    "floor_bare": 0.65,
+    "tops": 16,
+    "tops_bare": 0.62,
+    "on_a_top_m2": 2.2,
+    "lying": {
+     "on furniture": 49,
+     "on the floor": 10,
+     "on the wall, a ledge or hung": 4
+    }
+   },
+   "DawnstarSilussHouse": {
+    "floor_m2": 96.1,
+    "wall_m": 45.7,
+    "things": 87,
+    "furniture": 28,
+    "containers": 4,
+    "hung": 22,
+    "small": 33,
+    "loose": 32,
+    "kinds": 43,
+    "furniture_10m2": 3.33,
+    "small_10m2": 3.44,
+    "things_10m2": 9.06,
+    "hung_10m_wall": 4.81,
+    "wall_used": 0.74,
+    "floor_bare": 0.81,
+    "tops": 13,
+    "tops_bare": 0.85,
+    "on_a_top_m2": 0.9,
+    "lying": {
+     "on the wall, a ledge or hung": 16,
+     "on furniture": 12,
+     "on the floor": 5
+    }
+   },
+   "DragonBridgeHorgeirsHouse": {
+    "floor_m2": 96.0,
+    "wall_m": 45.6,
+    "things": 120,
+    "furniture": 22,
+    "containers": 5,
+    "hung": 19,
+    "small": 74,
+    "loose": 74,
+    "kinds": 63,
+    "furniture_10m2": 2.81,
+    "small_10m2": 7.71,
+    "things_10m2": 12.49,
+    "hung_10m_wall": 4.17,
+    "wall_used": 0.79,
+    "floor_bare": 0.67,
+    "tops": 18,
+    "tops_bare": 0.56,
+    "on_a_top_m2": 1.8,
+    "lying": {
+     "on furniture": 48,
+     "on the floor": 20,
+     "on the wall, a ledge or hung": 6
+    }
+   },
+   "IvarsteadKlimmeksHouse": {
+    "floor_m2": 163.2,
+    "wall_m": 86.5,
+    "things": 166,
+    "furniture": 32,
+    "containers": 11,
+    "hung": 22,
+    "small": 101,
+    "loose": 98,
+    "kinds": 72,
+    "furniture_10m2": 2.63,
+    "small_10m2": 6.19,
+    "things_10m2": 10.17,
+    "hung_10m_wall": 2.54,
+    "wall_used": 0.81,
+    "floor_bare": 0.71,
+    "tops": 35,
+    "tops_bare": 0.69,
+    "on_a_top_m2": 1.8,
+    "lying": {
+     "on furniture": 83,
+     "on the floor": 15,
+     "on the wall, a ledge or hung": 3
+    }
+   },
+   "KarthwastenEnmonsHouse": {
+    "floor_m2": 151.7,
+    "wall_m": 87.7,
+    "things": 172,
+    "furniture": 32,
+    "containers": 8,
+    "hung": 22,
+    "small": 110,
+    "loose": 110,
+    "kinds": 64,
+    "furniture_10m2": 2.64,
+    "small_10m2": 7.25,
+    "things_10m2": 11.34,
+    "hung_10m_wall": 2.51,
+    "wall_used": 0.65,
+    "floor_bare": 0.74,
+    "tops": 29,
+    "tops_bare": 0.59,
+    "on_a_top_m2": 2.4,
+    "lying": {
+     "on furniture": 98,
+     "on the floor": 7,
+     "on the wall, a ledge or hung": 5
+    }
+   },
+   "MarkarthOgmundsHouse": {
+    "floor_m2": 162.4,
+    "wall_m": 111.6,
+    "things": 163,
+    "furniture": 20,
+    "containers": 6,
+    "hung": 27,
+    "small": 110,
+    "loose": 101,
+    "kinds": 97,
+    "furniture_10m2": 1.6,
+    "small_10m2": 6.77,
+    "things_10m2": 10.04,
+    "hung_10m_wall": 2.42,
+    "wall_used": 0.62,
+    "floor_bare": 0.68,
+    "tops": 24,
+    "tops_bare": 0.54,
+    "on_a_top_m2": 0.4,
+    "lying": {
+     "on the wall, a ledge or hung": 17,
+     "on furniture": 70,
+     "on the floor": 23
+    }
+   },
+   "MorthalAlvasHouse": {
+    "floor_m2": 100.1,
+    "wall_m": 46.2,
+    "things": 99,
+    "furniture": 22,
+    "containers": 11,
+    "hung": 18,
+    "small": 48,
+    "loose": 47,
+    "kinds": 56,
+    "furniture_10m2": 3.3,
+    "small_10m2": 4.8,
+    "things_10m2": 9.89,
+    "hung_10m_wall": 3.9,
+    "wall_used": 0.77,
+    "floor_bare": 0.67,
+    "tops": 21,
+    "tops_bare": 0.71,
+    "on_a_top_m2": 1.1,
+    "lying": {
+     "on furniture": 31,
+     "on the wall, a ledge or hung": 7,
+     "on the floor": 10
+    }
+   },
+   "MorthalFalionsHouse": {
+    "floor_m2": 96.2,
+    "wall_m": 43.3,
+    "things": 110,
+    "furniture": 23,
+    "containers": 4,
+    "hung": 20,
+    "small": 63,
+    "loose": 62,
+    "kinds": 65,
+    "furniture_10m2": 2.81,
+    "small_10m2": 6.55,
+    "things_10m2": 11.44,
+    "hung_10m_wall": 4.62,
+    "wall_used": 0.85,
+    "floor_bare": 0.71,
+    "tops": 19,
+    "tops_bare": 0.68,
+    "on_a_top_m2": 1.8,
+    "lying": {
+     "on furniture": 52,
+     "on the wall, a ledge or hung": 4,
+     "on the floor": 7
+    }
+   },
+   "MorthalJorgenandLamisHouse": {
+    "floor_m2": 71.0,
+    "wall_m": 37.9,
+    "things": 100,
+    "furniture": 19,
+    "containers": 4,
+    "hung": 19,
+    "small": 58,
+    "loose": 57,
+    "kinds": 63,
+    "furniture_10m2": 3.24,
+    "small_10m2": 8.17,
+    "things_10m2": 14.08,
+    "hung_10m_wall": 5.01,
+    "wall_used": 0.82,
+    "floor_bare": 0.63,
+    "tops": 16,
+    "tops_bare": 0.62,
+    "on_a_top_m2": 2.0,
+    "lying": {
+     "on furniture": 44,
+     "on the floor": 10,
+     "on the wall, a ledge or hung": 4
+    }
+   },
+   "MorthalThonnirsHouse": {
+    "floor_m2": 96.1,
+    "wall_m": 45.9,
+    "things": 95,
+    "furniture": 22,
+    "containers": 4,
+    "hung": 19,
+    "small": 50,
+    "loose": 50,
+    "kinds": 53,
+    "furniture_10m2": 2.71,
+    "small_10m2": 5.21,
+    "things_10m2": 9.89,
+    "hung_10m_wall": 4.14,
+    "wall_used": 0.79,
+    "floor_bare": 0.69,
+    "tops": 18,
+    "tops_bare": 0.67,
+    "on_a_top_m2": 1.3,
+    "lying": {
+     "on the floor": 10,
+     "on furniture": 34,
+     "on the wall, a ledge or hung": 6
+    }
+   },
+   "RiftenBollisHouse": {
+    "floor_m2": 286.0,
+    "wall_m": 235.7,
+    "things": 141,
+    "furniture": 28,
+    "containers": 12,
+    "hung": 22,
+    "small": 79,
+    "loose": 78,
+    "kinds": 71,
+    "furniture_10m2": 1.4,
+    "small_10m2": 2.76,
+    "things_10m2": 4.93,
+    "hung_10m_wall": 0.93,
+    "wall_used": 0.63,
+    "floor_bare": 0.83,
+    "tops": 36,
+    "tops_bare": 0.69,
+    "on_a_top_m2": 1.3,
+    "lying": {
+     "on the wall, a ledge or hung": 5,
+     "on furniture": 53,
+     "on the floor": 21
+    }
+   },
+   "RiftenHoneyside": {
+    "floor_m2": 296.3,
+    "wall_m": 228.2,
+    "things": 357,
+    "furniture": 83,
+    "containers": 12,
+    "hung": 45,
+    "small": 217,
+    "loose": 211,
+    "kinds": 172,
+    "furniture_10m2": 3.21,
+    "small_10m2": 7.32,
+    "things_10m2": 12.05,
+    "hung_10m_wall": 1.97,
+    "wall_used": 0.78,
+    "floor_bare": 0.75,
+    "tops": 64,
+    "tops_bare": 0.59,
+    "on_a_top_m2": 1.7,
+    "lying": {
+     "on furniture": 174,
+     "on the wall, a ledge or hung": 19,
+     "on the floor": 24
+    }
+   },
+   "RiftenHouseofMjolltheLioness": {
+    "floor_m2": 327.6,
+    "wall_m": 257.4,
+    "things": 182,
+    "furniture": 29,
+    "containers": 19,
+    "hung": 15,
+    "small": 119,
+    "loose": 117,
+    "kinds": 71,
+    "furniture_10m2": 1.47,
+    "small_10m2": 3.63,
+    "things_10m2": 5.56,
+    "hung_10m_wall": 0.58,
+    "wall_used": 0.72,
+    "floor_bare": 0.81,
+    "tops": 47,
+    "tops_bare": 0.68,
+    "on_a_top_m2": 1.3,
+    "lying": {
+     "on the wall, a ledge or hung": 2,
+     "on furniture": 74,
+     "on the floor": 43
+    }
+   },
+   "RiftenMariseAravelsHouse": {
+    "floor_m2": 151.7,
+    "wall_m": 101.7,
+    "things": 107,
+    "furniture": 16,
+    "containers": 17,
+    "hung": 12,
+    "small": 62,
+    "loose": 60,
+    "kinds": 57,
+    "furniture_10m2": 2.18,
+    "small_10m2": 4.09,
+    "things_10m2": 7.06,
+    "hung_10m_wall": 1.18,
+    "wall_used": 0.73,
+    "floor_bare": 0.78,
+    "tops": 20,
+    "tops_bare": 0.6,
+    "on_a_top_m2": 1.8,
+    "lying": {
+     "on the wall, a ledge or hung": 9,
+     "on furniture": 51,
+     "on the floor": 2
+    }
+   },
+   "RiftenRomlynDrethsHouse": {
+    "floor_m2": 147.7,
+    "wall_m": 102.4,
+    "things": 108,
+    "furniture": 18,
+    "containers": 13,
+    "hung": 18,
+    "small": 59,
+    "loose": 56,
+    "kinds": 61,
+    "furniture_10m2": 2.1,
+    "small_10m2": 3.99,
+    "things_10m2": 7.31,
+    "hung_10m_wall": 1.76,
+    "wall_used": 0.79,
+    "floor_bare": 0.77,
+    "tops": 25,
+    "tops_bare": 0.68,
+    "on_a_top_m2": 2.0,
+    "lying": {
+     "on the wall, a ledge or hung": 12,
+     "on furniture": 44,
+     "on the floor": 3
+    }
+   },
+   "RiftenValindorsHouse": {
+    "floor_m2": 148.0,
+    "wall_m": 103.1,
+    "things": 98,
+    "furniture": 17,
+    "containers": 14,
+    "hung": 9,
+    "small": 58,
+    "loose": 58,
+    "kinds": 51,
+    "furniture_10m2": 2.09,
+    "small_10m2": 3.92,
+    "things_10m2": 6.62,
+    "hung_10m_wall": 0.87,
+    "wall_used": 0.76,
+    "floor_bare": 0.77,
+    "tops": 23,
+    "tops_bare": 0.61,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on the wall, a ledge or hung": 14,
+     "on furniture": 42,
+     "on the floor": 2
+    }
+   },
+   "RiverwoodFaendalsHouse": {
+    "floor_m2": 71.0,
+    "wall_m": 36.8,
+    "things": 137,
+    "furniture": 15,
+    "containers": 6,
+    "hung": 26,
+    "small": 90,
+    "loose": 88,
+    "kinds": 74,
+    "furniture_10m2": 2.96,
+    "small_10m2": 12.67,
+    "things_10m2": 19.29,
+    "hung_10m_wall": 7.07,
+    "wall_used": 0.82,
+    "floor_bare": 0.63,
+    "tops": 15,
+    "tops_bare": 0.53,
+    "on_a_top_m2": 2.4,
+    "lying": {
+     "on furniture": 74,
+     "on the wall, a ledge or hung": 8,
+     "on the floor": 8
+    }
+   },
+   "RiverwoodGerdursHouse": {
+    "floor_m2": 163.2,
+    "wall_m": 86.4,
+    "things": 190,
+    "furniture": 37,
+    "containers": 12,
+    "hung": 25,
+    "small": 116,
+    "loose": 112,
+    "kinds": 81,
+    "furniture_10m2": 3.0,
+    "small_10m2": 7.11,
+    "things_10m2": 11.64,
+    "hung_10m_wall": 2.89,
+    "wall_used": 0.79,
+    "floor_bare": 0.67,
+    "tops": 44,
+    "tops_bare": 0.61,
+    "on_a_top_m2": 1.7,
+    "lying": {
+     "on furniture": 94,
+     "on the wall, a ledge or hung": 4,
+     "on the floor": 18
+    }
+   },
+   "RiverwoodSvensHouse": {
+    "floor_m2": 96.2,
+    "wall_m": 45.0,
+    "things": 126,
+    "furniture": 23,
+    "containers": 7,
+    "hung": 23,
+    "small": 73,
+    "loose": 72,
+    "kinds": 53,
+    "furniture_10m2": 3.12,
+    "small_10m2": 7.59,
+    "things_10m2": 13.1,
+    "hung_10m_wall": 5.11,
+    "wall_used": 0.75,
+    "floor_bare": 0.67,
+    "tops": 23,
+    "tops_bare": 0.65,
+    "on_a_top_m2": 1.8,
+    "lying": {
+     "on furniture": 60,
+     "on the floor": 4,
+     "on the wall, a ledge or hung": 9
+    }
+   },
+   "ShorsStoneFilnjarsHouse": {
+    "floor_m2": 200.5,
+    "wall_m": 100.4,
+    "things": 153,
+    "furniture": 44,
+    "containers": 9,
+    "hung": 23,
+    "small": 77,
+    "loose": 76,
+    "kinds": 75,
+    "furniture_10m2": 2.64,
+    "small_10m2": 3.84,
+    "things_10m2": 7.63,
+    "hung_10m_wall": 2.29,
+    "wall_used": 0.68,
+    "floor_bare": 0.72,
+    "tops": 39,
+    "tops_bare": 0.74,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on the floor": 11,
+     "on furniture": 61,
+     "on the wall, a ledge or hung": 5
+    }
+   },
+   "ShorsStoneOdfelsandGrogmarsHouse": {
+    "floor_m2": 97.0,
+    "wall_m": 56.8,
+    "things": 133,
+    "furniture": 25,
+    "containers": 8,
+    "hung": 26,
+    "small": 74,
+    "loose": 74,
+    "kinds": 53,
+    "furniture_10m2": 3.4,
+    "small_10m2": 7.63,
+    "things_10m2": 13.71,
+    "hung_10m_wall": 4.58,
+    "wall_used": 0.73,
+    "floor_bare": 0.65,
+    "tops": 27,
+    "tops_bare": 0.67,
+    "on_a_top_m2": 1.7,
+    "lying": {
+     "on furniture": 62,
+     "on the wall, a ledge or hung": 9,
+     "on the floor": 3
+    }
+   },
+   "ShorsStoneSylgjasHouse": {
+    "floor_m2": 163.2,
+    "wall_m": 86.3,
+    "things": 160,
+    "furniture": 32,
+    "containers": 12,
+    "hung": 23,
+    "small": 93,
+    "loose": 90,
+    "kinds": 69,
+    "furniture_10m2": 2.7,
+    "small_10m2": 5.7,
+    "things_10m2": 9.8,
+    "hung_10m_wall": 2.67,
+    "wall_used": 0.75,
+    "floor_bare": 0.7,
+    "tops": 37,
+    "tops_bare": 0.68,
+    "on_a_top_m2": 1.7,
+    "lying": {
+     "on furniture": 76,
+     "on the floor": 14,
+     "on the wall, a ledge or hung": 3
+    }
+   },
+   "SolitudeAddvarsHouse": {
+    "floor_m2": 200.9,
+    "wall_m": 110.5,
+    "things": 191,
+    "furniture": 29,
+    "containers": 12,
+    "hung": 21,
+    "small": 129,
+    "loose": 124,
+    "kinds": 90,
+    "furniture_10m2": 2.04,
+    "small_10m2": 6.42,
+    "things_10m2": 9.51,
+    "hung_10m_wall": 1.9,
+    "wall_used": 0.68,
+    "floor_bare": 0.77,
+    "tops": 35,
+    "tops_bare": 0.57,
+    "on_a_top_m2": 2.6,
+    "lying": {
+     "on the wall, a ledge or hung": 7,
+     "on furniture": 112,
+     "on the floor": 10
+    }
+   },
+   "SolitudeEvetteSansHouse": {
+    "floor_m2": 226.1,
+    "wall_m": 143.6,
+    "things": 257,
+    "furniture": 27,
+    "containers": 30,
+    "hung": 25,
+    "small": 175,
+    "loose": 166,
+    "kinds": 106,
+    "furniture_10m2": 2.52,
+    "small_10m2": 7.74,
+    "things_10m2": 11.37,
+    "hung_10m_wall": 1.74,
+    "wall_used": 0.61,
+    "floor_bare": 0.74,
+    "tops": 43,
+    "tops_bare": 0.6,
+    "on_a_top_m2": 2.7,
+    "lying": {
+     "on the wall, a ledge or hung": 9,
+     "on furniture": 151,
+     "on the floor": 15
+    }
+   },
+   "SolitudeJalasHouse": {
+    "floor_m2": 123.6,
+    "wall_m": 83.6,
+    "things": 205,
+    "furniture": 26,
+    "containers": 22,
+    "hung": 22,
+    "small": 135,
+    "loose": 129,
+    "kinds": 83,
+    "furniture_10m2": 3.88,
+    "small_10m2": 10.92,
+    "things_10m2": 16.59,
+    "hung_10m_wall": 2.63,
+    "wall_used": 0.79,
+    "floor_bare": 0.67,
+    "tops": 33,
+    "tops_bare": 0.52,
+    "on_a_top_m2": 2.4,
+    "lying": {
+     "on the wall, a ledge or hung": 12,
+     "on furniture": 113,
+     "on the floor": 10
+    }
+   },
+   "WhiterunAmrensHouse": {
+    "floor_m2": 107.8,
+    "wall_m": 74.9,
+    "things": 100,
+    "furniture": 17,
+    "containers": 15,
+    "hung": 12,
+    "small": 56,
+    "loose": 55,
+    "kinds": 54,
+    "furniture_10m2": 2.97,
+    "small_10m2": 5.19,
+    "things_10m2": 9.27,
+    "hung_10m_wall": 1.6,
+    "wall_used": 0.62,
+    "floor_bare": 0.76,
+    "tops": 22,
+    "tops_bare": 0.55,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on the wall, a ledge or hung": 7,
+     "on furniture": 43,
+     "on the floor": 6
+    }
+   },
+   "WhiterunBreezehome": {
+    "floor_m2": 211.0,
+    "wall_m": 179.4,
+    "things": 243,
+    "furniture": 70,
+    "containers": 16,
+    "hung": 31,
+    "small": 126,
+    "loose": 115,
+    "kinds": 98,
+    "furniture_10m2": 4.08,
+    "small_10m2": 5.97,
+    "things_10m2": 11.52,
+    "hung_10m_wall": 1.73,
+    "wall_used": 0.73,
+    "floor_bare": 0.71,
+    "tops": 79,
+    "tops_bare": 0.65,
+    "on_a_top_m2": 1.1,
+    "lying": {
+     "on furniture": 121,
+     "on the wall, a ledge or hung": 3,
+     "on the floor": 2
+    }
+   },
+   "WhiterunCarlottaValentiasHouse": {
+    "floor_m2": 166.8,
+    "wall_m": 120.4,
+    "things": 185,
+    "furniture": 32,
+    "containers": 18,
+    "hung": 18,
+    "small": 117,
+    "loose": 108,
+    "kinds": 77,
+    "furniture_10m2": 3.0,
+    "small_10m2": 7.01,
+    "things_10m2": 11.09,
+    "hung_10m_wall": 1.5,
+    "wall_used": 0.55,
+    "floor_bare": 0.79,
+    "tops": 37,
+    "tops_bare": 0.41,
+    "on_a_top_m2": 2.7,
+    "lying": {
+     "on the wall, a ledge or hung": 4,
+     "on the floor": 2,
+     "on furniture": 111
+    }
+   },
+   "WhiterunHeimskrsHouse": {
+    "floor_m2": 66.0,
+    "wall_m": 67.7,
+    "things": 64,
+    "furniture": 14,
+    "containers": 4,
+    "hung": 5,
+    "small": 41,
+    "loose": 41,
+    "kinds": 40,
+    "furniture_10m2": 2.73,
+    "small_10m2": 6.21,
+    "things_10m2": 9.7,
+    "hung_10m_wall": 0.74,
+    "wall_used": 0.58,
+    "floor_bare": 0.78,
+    "tops": 14,
+    "tops_bare": 0.64,
+    "on_a_top_m2": 1.6,
+    "lying": {
+     "on the wall, a ledge or hung": 3,
+     "on furniture": 28,
+     "on the floor": 10
+    }
+   },
+   "WhiterunOlavatheFeeblesHouse": {
+    "floor_m2": 65.0,
+    "wall_m": 62.5,
+    "things": 69,
+    "furniture": 11,
+    "containers": 6,
+    "hung": 10,
+    "small": 42,
+    "loose": 38,
+    "kinds": 44,
+    "furniture_10m2": 2.61,
+    "small_10m2": 6.46,
+    "things_10m2": 10.61,
+    "hung_10m_wall": 1.6,
+    "wall_used": 0.56,
+    "floor_bare": 0.78,
+    "tops": 15,
+    "tops_bare": 0.47,
+    "on_a_top_m2": 2.0,
+    "lying": {
+     "on furniture": 38,
+     "on the floor": 4
+    }
+   },
+   "WhiterunSeverioPelagiasHouse": {
+    "floor_m2": 140.5,
+    "wall_m": 96.5,
+    "things": 115,
+    "furniture": 18,
+    "containers": 5,
+    "hung": 12,
+    "small": 80,
+    "loose": 70,
+    "kinds": 55,
+    "furniture_10m2": 1.64,
+    "small_10m2": 5.7,
+    "things_10m2": 8.19,
+    "hung_10m_wall": 1.24,
+    "wall_used": 0.44,
+    "floor_bare": 0.78,
+    "tops": 21,
+    "tops_bare": 0.33,
+    "on_a_top_m2": 2.2,
+    "lying": {
+     "on furniture": 74,
+     "on the floor": 4,
+     "on the wall, a ledge or hung": 2
+    }
+   },
+   "WhiterunUthgerdTheUnbrokensHouse": {
+    "floor_m2": 128.1,
+    "wall_m": 95.4,
+    "things": 145,
+    "furniture": 26,
+    "containers": 14,
+    "hung": 3,
+    "small": 102,
+    "loose": 98,
+    "kinds": 77,
+    "furniture_10m2": 3.12,
+    "small_10m2": 7.96,
+    "things_10m2": 11.32,
+    "hung_10m_wall": 0.31,
+    "wall_used": 0.73,
+    "floor_bare": 0.75,
+    "tops": 33,
+    "tops_bare": 0.55,
+    "on_a_top_m2": 2.1,
+    "lying": {
+     "on the wall, a ledge or hung": 9,
+     "on furniture": 91,
+     "on the floor": 2
+    }
+   },
+   "WhiterunYsoldasHouse": {
+    "floor_m2": 64.3,
+    "wall_m": 71.0,
+    "things": 50,
+    "furniture": 15,
+    "containers": 5,
+    "hung": 6,
+    "small": 24,
+    "loose": 23,
+    "kinds": 39,
+    "furniture_10m2": 3.11,
+    "small_10m2": 3.73,
+    "things_10m2": 7.78,
+    "hung_10m_wall": 0.85,
+    "wall_used": 0.7,
+    "floor_bare": 0.73,
+    "tops": 18,
+    "tops_bare": 0.72,
+    "on_a_top_m2": 0.8,
+    "lying": {
+     "on the wall, a ledge or hung": 2,
+     "on furniture": 17,
+     "on the floor": 5
+    }
+   },
+   "WindhelmAretinoResidence": {
+    "floor_m2": 153.3,
+    "wall_m": 108.6,
+    "things": 69,
+    "furniture": 18,
+    "containers": 5,
+    "hung": 1,
+    "small": 45,
+    "loose": 34,
+    "kinds": 62,
+    "furniture_10m2": 1.5,
+    "small_10m2": 2.94,
+    "things_10m2": 4.5,
+    "hung_10m_wall": 0.09,
+    "wall_used": 0.37,
+    "floor_bare": 0.85,
+    "tops": 15,
+    "tops_bare": 0.67,
+    "on_a_top_m2": 1.2,
+    "lying": {
+     "on the floor": 25,
+     "on furniture": 20
+    }
+   },
+   "WindhelmBelynHlaalusHouse": {
+    "floor_m2": 253.0,
+    "wall_m": 147.4,
+    "things": 99,
+    "furniture": 15,
+    "containers": 14,
+    "hung": 7,
+    "small": 63,
+    "loose": 59,
+    "kinds": 62,
+    "furniture_10m2": 1.15,
+    "small_10m2": 2.49,
+    "things_10m2": 3.91,
+    "hung_10m_wall": 0.47,
+    "wall_used": 0.44,
+    "floor_bare": 0.87,
+    "tops": 24,
+    "tops_bare": 0.58,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on the wall, a ledge or hung": 3,
+     "on the floor": 16,
+     "on furniture": 44
+    }
+   },
+   "WindhelmBrunwulfFreeWintersHouse": {
+    "floor_m2": 190.0,
+    "wall_m": 106.5,
+    "things": 139,
+    "furniture": 23,
+    "containers": 16,
+    "hung": 12,
+    "small": 88,
+    "loose": 77,
+    "kinds": 87,
+    "furniture_10m2": 2.05,
+    "small_10m2": 4.63,
+    "things_10m2": 7.32,
+    "hung_10m_wall": 1.13,
+    "wall_used": 0.64,
+    "floor_bare": 0.8,
+    "tops": 24,
+    "tops_bare": 0.46,
+    "on_a_top_m2": 2.3,
+    "lying": {
+     "on the wall, a ledge or hung": 2,
+     "on furniture": 73,
+     "on the floor": 13
+    }
+   },
+   "WindhelmNiranyesHouse": {
+    "floor_m2": 292.9,
+    "wall_m": 167.8,
+    "things": 133,
+    "furniture": 26,
+    "containers": 18,
+    "hung": 11,
+    "small": 78,
+    "loose": 73,
+    "kinds": 77,
+    "furniture_10m2": 1.5,
+    "small_10m2": 2.66,
+    "things_10m2": 4.54,
+    "hung_10m_wall": 0.66,
+    "wall_used": 0.38,
+    "floor_bare": 0.87,
+    "tops": 32,
+    "tops_bare": 0.69,
+    "on_a_top_m2": 1.7,
+    "lying": {
+     "on furniture": 63,
+     "on the floor": 15
+    }
+   },
+   "WinterholdKorirshouse": {
+    "floor_m2": 96.7,
+    "wall_m": 58.6,
+    "things": 138,
+    "furniture": 22,
+    "containers": 8,
+    "hung": 26,
+    "small": 82,
+    "loose": 82,
+    "kinds": 58,
+    "furniture_10m2": 3.1,
+    "small_10m2": 8.48,
+    "things_10m2": 14.28,
+    "hung_10m_wall": 4.44,
+    "wall_used": 0.75,
+    "floor_bare": 0.66,
+    "tops": 23,
+    "tops_bare": 0.52,
+    "on_a_top_m2": 1.8,
+    "lying": {
+     "on furniture": 69,
+     "on the wall, a ledge or hung": 9,
+     "on the floor": 4
+    }
+   },
+   "WinterholdRanmirshouse": {
+    "floor_m2": 151.7,
+    "wall_m": 90.9,
+    "things": 221,
+    "furniture": 37,
+    "containers": 16,
+    "hung": 27,
+    "small": 141,
+    "loose": 136,
+    "kinds": 90,
+    "furniture_10m2": 3.49,
+    "small_10m2": 9.3,
+    "things_10m2": 14.57,
+    "hung_10m_wall": 2.97,
+    "wall_used": 0.67,
+    "floor_bare": 0.7,
+    "tops": 32,
+    "tops_bare": 0.5,
+    "on_a_top_m2": 2.4,
+    "lying": {
+     "on furniture": 125,
+     "on the floor": 7,
+     "on the wall, a ledge or hung": 9
+    }
+   }
+  },
+  "rich house": {
+   "MarkarthEndonsHouse": {
+    "floor_m2": 266.8,
+    "wall_m": 132.4,
+    "things": 236,
+    "furniture": 61,
+    "containers": 11,
+    "hung": 0,
+    "small": 164,
+    "loose": 158,
+    "kinds": 102,
+    "furniture_10m2": 2.7,
+    "small_10m2": 6.15,
+    "things_10m2": 8.85,
+    "hung_10m_wall": 0.0,
+    "wall_used": 0.67,
+    "floor_bare": 0.72,
+    "tops": 47,
+    "tops_bare": 0.7,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on furniture": 124,
+     "on the wall, a ledge or hung": 12,
+     "on the floor": 28
+    }
+   },
+   "MarkarthNepossHouse": {
+    "floor_m2": 551.7,
+    "wall_m": 305.7,
+    "things": 484,
+    "furniture": 86,
+    "containers": 36,
+    "hung": 75,
+    "small": 287,
+    "loose": 268,
+    "kinds": 144,
+    "furniture_10m2": 2.21,
+    "small_10m2": 5.2,
+    "things_10m2": 8.77,
+    "hung_10m_wall": 2.45,
+    "wall_used": 0.89,
+    "floor_bare": 0.7,
+    "tops": 105,
+    "tops_bare": 0.71,
+    "on_a_top_m2": 0.3,
+    "lying": {
+     "on the wall, a ledge or hung": 15,
+     "on furniture": 244,
+     "on the floor": 28
+    }
+   },
+   "MarkarthVlindrelHall": {
+    "floor_m2": 684.2,
+    "wall_m": 380.1,
+    "things": 708,
+    "furniture": 163,
+    "containers": 33,
+    "hung": 82,
+    "small": 430,
+    "loose": 392,
+    "kinds": 225,
+    "furniture_10m2": 2.86,
+    "small_10m2": 6.29,
+    "things_10m2": 10.35,
+    "hung_10m_wall": 2.16,
+    "wall_used": 0.68,
+    "floor_bare": 0.64,
+    "tops": 156,
+    "tops_bare": 0.65,
+    "on_a_top_m2": 0.7,
+    "lying": {
+     "on the wall, a ledge or hung": 78,
+     "on furniture": 328,
+     "on the floor": 24
+    }
+   },
+   "RiftenBlackBriarManor": {
+    "floor_m2": 863.5,
+    "wall_m": 798.9,
+    "things": 401,
+    "furniture": 90,
+    "containers": 47,
+    "hung": 24,
+    "small": 240,
+    "loose": 233,
+    "kinds": 134,
+    "furniture_10m2": 1.59,
+    "small_10m2": 2.78,
+    "things_10m2": 4.64,
+    "hung_10m_wall": 0.3,
+    "wall_used": 0.58,
+    "floor_bare": 0.82,
+    "tops": 95,
+    "tops_bare": 0.65,
+    "on_a_top_m2": 1.2,
+    "lying": {
+     "on the floor": 66,
+     "on furniture": 171,
+     "on the wall, a ledge or hung": 3
+    }
+   },
+   "RiftenHouseofClanSnowShod": {
+    "floor_m2": 447.2,
+    "wall_m": 443.1,
+    "things": 252,
+    "furniture": 48,
+    "containers": 36,
+    "hung": 24,
+    "small": 144,
+    "loose": 143,
+    "kinds": 89,
+    "furniture_10m2": 1.88,
+    "small_10m2": 3.22,
+    "things_10m2": 5.64,
+    "hung_10m_wall": 0.54,
+    "wall_used": 0.66,
+    "floor_bare": 0.76,
+    "tops": 71,
+    "tops_bare": 0.69,
+    "on_a_top_m2": 1.0,
+    "lying": {
+     "on the wall, a ledge or hung": 4,
+     "on furniture": 108,
+     "on the floor": 32
+    }
+   },
+   "RoriksteadRoriksManor": {
+    "floor_m2": 163.2,
+    "wall_m": 86.3,
+    "things": 185,
+    "furniture": 45,
+    "containers": 14,
+    "hung": 24,
+    "small": 102,
+    "loose": 98,
+    "kinds": 82,
+    "furniture_10m2": 3.62,
+    "small_10m2": 6.25,
+    "things_10m2": 11.34,
+    "hung_10m_wall": 2.78,
+    "wall_used": 0.82,
+    "floor_bare": 0.66,
+    "tops": 41,
+    "tops_bare": 0.59,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on furniture": 89,
+     "on the floor": 10,
+     "on the wall, a ledge or hung": 3
+    }
+   },
+   "SolitudeBrylingsHouse": {
+    "floor_m2": 474.8,
+    "wall_m": 436.8,
+    "things": 424,
+    "furniture": 72,
+    "containers": 40,
+    "hung": 52,
+    "small": 260,
+    "loose": 250,
+    "kinds": 160,
+    "furniture_10m2": 2.36,
+    "small_10m2": 5.48,
+    "things_10m2": 8.93,
+    "hung_10m_wall": 1.19,
+    "wall_used": 0.47,
+    "floor_bare": 0.78,
+    "tops": 104,
+    "tops_bare": 0.59,
+    "on_a_top_m2": 2.1,
+    "lying": {
+     "on the wall, a ledge or hung": 11,
+     "on furniture": 234,
+     "on the floor": 15
+    }
+   },
+   "SolitudeErikursHouse": {
+    "floor_m2": 555.9,
+    "wall_m": 587.6,
+    "things": 362,
+    "furniture": 79,
+    "containers": 46,
+    "hung": 36,
+    "small": 201,
+    "loose": 187,
+    "kinds": 143,
+    "furniture_10m2": 2.25,
+    "small_10m2": 3.62,
+    "things_10m2": 6.51,
+    "hung_10m_wall": 0.61,
+    "wall_used": 0.46,
+    "floor_bare": 0.83,
+    "tops": 104,
+    "tops_bare": 0.62,
+    "on_a_top_m2": 1.8,
+    "lying": {
+     "on furniture": 176,
+     "on the floor": 15,
+     "on the wall, a ledge or hung": 10
+    }
+   },
+   "SolitudeProudspireManor": {
+    "floor_m2": 558.8,
+    "wall_m": 434.5,
+    "things": 651,
+    "furniture": 215,
+    "containers": 32,
+    "hung": 62,
+    "small": 342,
+    "loose": 328,
+    "kinds": 212,
+    "furniture_10m2": 4.42,
+    "small_10m2": 6.12,
+    "things_10m2": 11.65,
+    "hung_10m_wall": 1.43,
+    "wall_used": 0.54,
+    "floor_bare": 0.78,
+    "tops": 186,
+    "tops_bare": 0.68,
+    "on_a_top_m2": 1.6,
+    "lying": {
+     "on furniture": 306,
+     "on the wall, a ledge or hung": 15,
+     "on the floor": 21
+    }
+   },
+   "SolitudeVittoriaVicisHouse": {
+    "floor_m2": 620.0,
+    "wall_m": 554.6,
+    "things": 426,
+    "furniture": 69,
+    "containers": 32,
+    "hung": 43,
+    "small": 282,
+    "loose": 270,
+    "kinds": 150,
+    "furniture_10m2": 1.63,
+    "small_10m2": 4.55,
+    "things_10m2": 6.87,
+    "hung_10m_wall": 0.78,
+    "wall_used": 0.47,
+    "floor_bare": 0.84,
+    "tops": 93,
+    "tops_bare": 0.56,
+    "on_a_top_m2": 2.6,
+    "lying": {
+     "on the wall, a ledge or hung": 12,
+     "on furniture": 255,
+     "on the floor": 15
+    }
+   },
+   "WhiterunHouseBattleBorn": {
+    "floor_m2": 547.7,
+    "wall_m": 311.5,
+    "things": 464,
+    "furniture": 85,
+    "containers": 38,
+    "hung": 15,
+    "small": 326,
+    "loose": 321,
+    "kinds": 151,
+    "furniture_10m2": 2.25,
+    "small_10m2": 5.95,
+    "things_10m2": 8.47,
+    "hung_10m_wall": 0.48,
+    "wall_used": 0.54,
+    "floor_bare": 0.76,
+    "tops": 94,
+    "tops_bare": 0.55,
+    "on_a_top_m2": 2.4,
+    "lying": {
+     "on the wall, a ledge or hung": 9,
+     "on furniture": 311,
+     "on the floor": 6
+    }
+   },
+   "WhiterunHouseGrayMane": {
+    "floor_m2": 488.2,
+    "wall_m": 222.2,
+    "things": 335,
+    "furniture": 60,
+    "containers": 30,
+    "hung": 24,
+    "small": 221,
+    "loose": 220,
+    "kinds": 121,
+    "furniture_10m2": 1.84,
+    "small_10m2": 4.53,
+    "things_10m2": 6.86,
+    "hung_10m_wall": 1.08,
+    "wall_used": 0.53,
+    "floor_bare": 0.8,
+    "tops": 80,
+    "tops_bare": 0.59,
+    "on_a_top_m2": 2.2,
+    "lying": {
+     "on the wall, a ledge or hung": 6,
+     "on the floor": 9,
+     "on furniture": 206
+    }
+   },
+   "WindhelmHjerim": {
+    "floor_m2": 933.9,
+    "wall_m": 271.4,
+    "things": 549,
+    "furniture": 126,
+    "containers": 31,
+    "hung": 56,
+    "small": 336,
+    "loose": 310,
+    "kinds": 198,
+    "furniture_10m2": 1.68,
+    "small_10m2": 3.6,
+    "things_10m2": 5.88,
+    "hung_10m_wall": 2.06,
+    "wall_used": 0.45,
+    "floor_bare": 0.87,
+    "tops": 104,
+    "tops_bare": 0.68,
+    "on_a_top_m2": 1.9,
+    "lying": {
+     "on furniture": 273,
+     "on the floor": 54,
+     "on the wall, a ledge or hung": 9
+    }
+   },
+   "WindhelmHouseofClanCruelSea": {
+    "floor_m2": 1251.3,
+    "wall_m": 389.5,
+    "things": 295,
+    "furniture": 103,
+    "containers": 35,
+    "hung": 24,
+    "small": 133,
+    "loose": 119,
+    "kinds": 114,
+    "furniture_10m2": 1.1,
+    "small_10m2": 1.06,
+    "things_10m2": 2.36,
+    "hung_10m_wall": 0.62,
+    "wall_used": 0.43,
+    "floor_bare": 0.88,
+    "tops": 100,
+    "tops_bare": 0.69,
+    "on_a_top_m2": 0.9,
+    "lying": {
+     "on the wall, a ledge or hung": 3,
+     "on furniture": 100,
+     "on the floor": 30
+    }
+   },
+   "WindhelmHouseofClanShatterShield": {
+    "floor_m2": 889.9,
+    "wall_m": 336.1,
+    "things": 194,
+    "furniture": 68,
+    "containers": 18,
+    "hung": 15,
+    "small": 93,
+    "loose": 78,
+    "kinds": 74,
+    "furniture_10m2": 0.97,
+    "small_10m2": 1.05,
+    "things_10m2": 2.18,
+    "hung_10m_wall": 0.45,
+    "wall_used": 0.45,
+    "floor_bare": 0.89,
+    "tops": 69,
+    "tops_bare": 0.64,
+    "on_a_top_m2": 1.1,
+    "lying": {
+     "on the wall, a ledge or hung": 5,
+     "on furniture": 70,
+     "on the floor": 18
+    }
+   },
+   "WindhelmViolaGiordanosHouse": {
+    "floor_m2": 896.4,
+    "wall_m": 330.1,
+    "things": 278,
+    "furniture": 72,
+    "containers": 24,
+    "hung": 19,
+    "small": 163,
+    "loose": 147,
+    "kinds": 125,
+    "furniture_10m2": 1.07,
+    "small_10m2": 1.82,
+    "things_10m2": 3.1,
+    "hung_10m_wall": 0.58,
+    "wall_used": 0.41,
+    "floor_bare": 0.88,
+    "tops": 79,
+    "tops_bare": 0.72,
+    "on_a_top_m2": 1.5,
+    "lying": {
+     "on the wall, a ledge or hung": 4,
+     "on furniture": 124,
+     "on the floor": 35
+    }
+   }
+  },
+  "temple": {
+   "FalkreathHouseofArkay": {
+    "floor_m2": 96.9,
+    "wall_m": 57.1,
+    "things": 110,
+    "furniture": 26,
+    "containers": 6,
+    "hung": 28,
+    "small": 50,
+    "loose": 50,
+    "kinds": 53,
+    "furniture_10m2": 3.3,
+    "small_10m2": 5.16,
+    "things_10m2": 11.35,
+    "hung_10m_wall": 4.9,
+    "wall_used": 0.72,
+    "floor_bare": 0.68,
+    "tops": 26,
+    "tops_bare": 0.77,
+    "on_a_top_m2": 1.2,
+    "lying": {
+     "on the floor": 4,
+     "on furniture": 37,
+     "on the wall, a ledge or hung": 9
+    }
+   },
+   "MarkarthShrineofTalos": {
+    "floor_m2": 184.3,
+    "wall_m": 130.9,
+    "things": 40,
+    "furniture": 15,
+    "containers": 0,
+    "hung": 16,
+    "small": 9,
+    "loose": 9,
+    "kinds": 12,
+    "furniture_10m2": 0.81,
+    "small_10m2": 0.49,
+    "things_10m2": 2.17,
+    "hung_10m_wall": 1.22,
+    "wall_used": 0.64,
+    "floor_bare": 0.84,
+    "tops": 23,
+    "tops_bare": 1.0,
+    "on_a_top_m2": 0.0,
+    "lying": {
+     "on the wall, a ledge or hung": 8,
+     "on the floor": 1
+    }
+   },
+   "MarkarthTempleofDibella": {
+    "floor_m2": 339.5,
+    "wall_m": 177.6,
+    "things": 214,
+    "furniture": 41,
+    "containers": 7,
+    "hung": 76,
+    "small": 90,
+    "loose": 79,
+    "kinds": 60,
+    "furniture_10m2": 1.41,
+    "small_10m2": 2.65,
+    "things_10m2": 6.3,
+    "hung_10m_wall": 4.28,
+    "wall_used": 0.66,
+    "floor_bare": 0.62,
+    "tops": 58,
+    "tops_bare": 0.74,
+    "on_a_top_m2": 0.3,
+    "lying": {
+     "on the wall, a ledge or hung": 16,
+     "on the floor": 11,
+     "on furniture": 63
+    }
+   },
+   "RiftenTempleofMara": {
+    "floor_m2": 565.4,
+    "wall_m": 400.6,
+    "things": 281,
+    "furniture": 58,
+    "containers": 20,
+    "hung": 36,
+    "small": 167,
+    "loose": 162,
+    "kinds": 90,
+    "furniture_10m2": 1.38,
+    "small_10m2": 2.95,
+    "things_10m2": 4.97,
+    "hung_10m_wall": 0.9,
+    "wall_used": 0.55,
+    "floor_bare": 0.83,
+    "tops": 63,
+    "tops_bare": 0.7,
+    "on_a_top_m2": 1.6,
+    "lying": {
+     "on furniture": 138,
+     "on the floor": 28,
+     "on the wall, a ledge or hung": 1
+    }
+   },
+   "SolitudeTempleoftheDivines": {
+    "floor_m2": 1269.1,
+    "wall_m": 715.6,
+    "things": 511,
+    "furniture": 113,
+    "containers": 60,
+    "hung": 67,
+    "small": 271,
+    "loose": 232,
+    "kinds": 152,
+    "furniture_10m2": 1.36,
+    "small_10m2": 2.14,
+    "things_10m2": 4.03,
+    "hung_10m_wall": 0.94,
+    "wall_used": 0.41,
+    "floor_bare": 0.88,
+    "tops": 143,
+    "tops_bare": 0.7,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on the floor": 24,
+     "on furniture": 205,
+     "on the wall, a ledge or hung": 42
+    }
+   },
+   "WhiterunTempleofKynareth": {
+    "floor_m2": 347.5,
+    "wall_m": 195.4,
+    "things": 95,
+    "furniture": 23,
+    "containers": 4,
+    "hung": 23,
+    "small": 45,
+    "loose": 44,
+    "kinds": 41,
+    "furniture_10m2": 0.78,
+    "small_10m2": 1.3,
+    "things_10m2": 2.73,
+    "hung_10m_wall": 1.18,
+    "wall_used": 0.54,
+    "floor_bare": 0.89,
+    "tops": 23,
+    "tops_bare": 0.7,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on furniture": 41,
+     "on the wall, a ledge or hung": 2,
+     "on the floor": 2
+    }
+   },
+   "WindhelmTempleofTalos": {
+    "floor_m2": 310.5,
+    "wall_m": 90.0,
+    "things": 71,
+    "furniture": 26,
+    "containers": 0,
+    "hung": 18,
+    "small": 27,
+    "loose": 21,
+    "kinds": 32,
+    "furniture_10m2": 0.84,
+    "small_10m2": 0.87,
+    "things_10m2": 2.29,
+    "hung_10m_wall": 2.0,
+    "wall_used": 0.26,
+    "floor_bare": 0.93,
+    "tops": 21,
+    "tops_bare": 0.86,
+    "on_a_top_m2": 0.8,
+    "lying": {
+     "on the wall, a ledge or hung": 7,
+     "on furniture": 16,
+     "on the floor": 4
+    }
+   }
+  },
+  "guard room": {
+   "DawnstarBarracks": {
+    "floor_m2": 162.7,
+    "wall_m": 96.5,
+    "things": 109,
+    "furniture": 39,
+    "containers": 11,
+    "hung": 9,
+    "small": 50,
+    "loose": 50,
+    "kinds": 43,
+    "furniture_10m2": 3.07,
+    "small_10m2": 3.07,
+    "things_10m2": 6.7,
+    "hung_10m_wall": 0.93,
+    "wall_used": 0.6,
+    "floor_bare": 0.77,
+    "tops": 37,
+    "tops_bare": 0.81,
+    "on_a_top_m2": 1.1,
+    "lying": {
+     "on furniture": 45,
+     "on the wall, a ledge or hung": 1,
+     "on the floor": 4
+    }
+   },
+   "DragonBridgePenitusOculatusOutpost": {
+    "floor_m2": 96.2,
+    "wall_m": 43.4,
+    "things": 134,
+    "furniture": 26,
+    "containers": 7,
+    "hung": 28,
+    "small": 73,
+    "loose": 68,
+    "kinds": 54,
+    "furniture_10m2": 3.43,
+    "small_10m2": 7.59,
+    "things_10m2": 13.93,
+    "hung_10m_wall": 6.45,
+    "wall_used": 0.86,
+    "floor_bare": 0.61,
+    "tops": 22,
+    "tops_bare": 0.68,
+    "on_a_top_m2": 1.3,
+    "lying": {
+     "on furniture": 44,
+     "on the wall, a ledge or hung": 13,
+     "on the floor": 16
+    }
+   },
+   "FalkreathBarracks": {
+    "floor_m2": 162.0,
+    "wall_m": 90.1,
+    "things": 110,
+    "furniture": 38,
+    "containers": 6,
+    "hung": 12,
+    "small": 54,
+    "loose": 54,
+    "kinds": 44,
+    "furniture_10m2": 2.72,
+    "small_10m2": 3.33,
+    "things_10m2": 6.79,
+    "hung_10m_wall": 1.33,
+    "wall_used": 0.64,
+    "floor_bare": 0.77,
+    "tops": 33,
+    "tops_bare": 0.73,
+    "on_a_top_m2": 1.3,
+    "lying": {
+     "on furniture": 50,
+     "on the floor": 4
+    }
+   },
+   "MarkarthGuardTower": {
+    "floor_m2": 518.1,
+    "wall_m": 298.1,
+    "things": 165,
+    "furniture": 74,
+    "containers": 8,
+    "hung": 20,
+    "small": 63,
+    "loose": 61,
+    "kinds": 53,
+    "furniture_10m2": 1.58,
+    "small_10m2": 1.22,
+    "things_10m2": 3.18,
+    "hung_10m_wall": 0.67,
+    "wall_used": 0.61,
+    "floor_bare": 0.81,
+    "tops": 59,
+    "tops_bare": 0.85,
+    "on_a_top_m2": 0.3,
+    "lying": {
+     "on furniture": 46,
+     "on the floor": 13,
+     "on the wall, a ledge or hung": 4
+    }
+   },
+   "MorthalGuardhouse": {
+    "floor_m2": 100.2,
+    "wall_m": 46.1,
+    "things": 128,
+    "furniture": 23,
+    "containers": 5,
+    "hung": 24,
+    "small": 76,
+    "loose": 75,
+    "kinds": 46,
+    "furniture_10m2": 2.8,
+    "small_10m2": 7.59,
+    "things_10m2": 12.78,
+    "hung_10m_wall": 5.21,
+    "wall_used": 0.76,
+    "floor_bare": 0.69,
+    "tops": 20,
+    "tops_bare": 0.65,
+    "on_a_top_m2": 1.5,
+    "lying": {
+     "on the floor": 13,
+     "on furniture": 48,
+     "on the wall, a ledge or hung": 15
+    }
+   },
+   "RiftenMistveilBarracks": {
+    "floor_m2": 480.2,
+    "wall_m": 328.2,
+    "things": 259,
+    "furniture": 74,
+    "containers": 27,
+    "hung": 23,
+    "small": 135,
+    "loose": 132,
+    "kinds": 83,
+    "furniture_10m2": 2.1,
+    "small_10m2": 2.81,
+    "things_10m2": 5.39,
+    "hung_10m_wall": 0.7,
+    "wall_used": 0.65,
+    "floor_bare": 0.78,
+    "tops": 63,
+    "tops_bare": 0.73,
+    "on_a_top_m2": 0.9,
+    "lying": {
+     "on the floor": 15,
+     "on the wall, a ledge or hung": 13,
+     "on furniture": 107
+    }
+   },
+   "SolitudeCastleDourTower": {
+    "floor_m2": 168.2,
+    "wall_m": 137.9,
+    "things": 51,
+    "furniture": 13,
+    "containers": 7,
+    "hung": 5,
+    "small": 26,
+    "loose": 21,
+    "kinds": 36,
+    "furniture_10m2": 1.19,
+    "small_10m2": 1.55,
+    "things_10m2": 3.03,
+    "hung_10m_wall": 0.36,
+    "wall_used": 0.37,
+    "floor_bare": 0.86,
+    "tops": 18,
+    "tops_bare": 0.67,
+    "on_a_top_m2": 1.6,
+    "lying": {
+     "on furniture": 21,
+     "on the wall, a ledge or hung": 4,
+     "on the floor": 1
+    }
+   },
+   "WhiterunGuardHouse": {
+    "floor_m2": 70.8,
+    "wall_m": 70.8,
+    "things": 82,
+    "furniture": 13,
+    "containers": 12,
+    "hung": 3,
+    "small": 54,
+    "loose": 52,
+    "kinds": 46,
+    "furniture_10m2": 3.53,
+    "small_10m2": 7.62,
+    "things_10m2": 11.58,
+    "hung_10m_wall": 0.42,
+    "wall_used": 0.79,
+    "floor_bare": 0.62,
+    "tops": 22,
+    "tops_bare": 0.68,
+    "on_a_top_m2": 1.5,
+    "lying": {
+     "on furniture": 51,
+     "on the wall, a ledge or hung": 1,
+     "on the floor": 2
+    }
+   }
+  },
+  "hall": {
+   "DawnstarTheWhiteHall": {
+    "floor_m2": 500.9,
+    "wall_m": 351.5,
+    "things": 353,
+    "furniture": 99,
+    "containers": 32,
+    "hung": 24,
+    "small": 198,
+    "loose": 193,
+    "kinds": 113,
+    "furniture_10m2": 2.62,
+    "small_10m2": 3.95,
+    "things_10m2": 7.05,
+    "hung_10m_wall": 0.68,
+    "wall_used": 0.67,
+    "floor_bare": 0.78,
+    "tops": 105,
+    "tops_bare": 0.72,
+    "on_a_top_m2": 1.7,
+    "lying": {
+     "on the wall, a ledge or hung": 7,
+     "on the floor": 15,
+     "on furniture": 176
+    }
+   },
+   "FalkreathJarlsLonghouse": {
+    "floor_m2": 514.4,
+    "wall_m": 375.4,
+    "things": 271,
+    "furniture": 85,
+    "containers": 25,
+    "hung": 29,
+    "small": 132,
+    "loose": 128,
+    "kinds": 95,
+    "furniture_10m2": 2.14,
+    "small_10m2": 2.57,
+    "things_10m2": 5.27,
+    "hung_10m_wall": 0.77,
+    "wall_used": 0.54,
+    "floor_bare": 0.83,
+    "tops": 72,
+    "tops_bare": 0.79,
+    "on_a_top_m2": 1.3,
+    "lying": {
+     "on the wall, a ledge or hung": 12,
+     "on furniture": 113,
+     "on the floor": 7
+    }
+   },
+   "MorthalHighmoonHall": {
+    "floor_m2": 499.6,
+    "wall_m": 308.9,
+    "things": 306,
+    "furniture": 90,
+    "containers": 25,
+    "hung": 21,
+    "small": 170,
+    "loose": 165,
+    "kinds": 99,
+    "furniture_10m2": 2.3,
+    "small_10m2": 3.4,
+    "things_10m2": 6.13,
+    "hung_10m_wall": 0.68,
+    "wall_used": 0.53,
+    "floor_bare": 0.81,
+    "tops": 89,
+    "tops_bare": 0.74,
+    "on_a_top_m2": 1.7,
+    "lying": {
+     "on the wall, a ledge or hung": 7,
+     "on furniture": 159,
+     "on the floor": 4
+    }
+   },
+   "RiftenMistveilKeep": {
+    "floor_m2": 577.1,
+    "wall_m": 421.5,
+    "things": 459,
+    "furniture": 98,
+    "containers": 18,
+    "hung": 28,
+    "small": 315,
+    "loose": 311,
+    "kinds": 147,
+    "furniture_10m2": 2.01,
+    "small_10m2": 5.46,
+    "things_10m2": 7.95,
+    "hung_10m_wall": 0.66,
+    "wall_used": 0.69,
+    "floor_bare": 0.8,
+    "tops": 73,
+    "tops_bare": 0.47,
+    "on_a_top_m2": 2.6,
+    "lying": {
+     "on the wall, a ledge or hung": 13,
+     "on furniture": 271,
+     "on the floor": 31
+    }
+   },
+   "WhiterunDragonsreach": {
+    "floor_m2": 2307.1,
+    "wall_m": 726.1,
+    "things": 595,
+    "furniture": 194,
+    "containers": 36,
+    "hung": 49,
+    "small": 316,
+    "loose": 307,
+    "kinds": 203,
+    "furniture_10m2": 1.0,
+    "small_10m2": 1.37,
+    "things_10m2": 2.58,
+    "hung_10m_wall": 0.67,
+    "wall_used": 0.36,
+    "floor_bare": 0.9,
+    "tops": 125,
+    "tops_bare": 0.64,
+    "on_a_top_m2": 1.0,
+    "lying": {
+     "on furniture": 296,
+     "on the wall, a ledge or hung": 14,
+     "on the floor": 6
+    }
+   },
+   "WhiterunJorrvaskr": {
+    "floor_m2": 594.5,
+    "wall_m": 207.8,
+    "things": 403,
+    "furniture": 91,
+    "containers": 24,
+    "hung": 36,
+    "small": 252,
+    "loose": 239,
+    "kinds": 133,
+    "furniture_10m2": 1.93,
+    "small_10m2": 4.24,
+    "things_10m2": 6.78,
+    "hung_10m_wall": 1.73,
+    "wall_used": 0.64,
+    "floor_bare": 0.82,
+    "tops": 80,
+    "tops_bare": 0.7,
+    "on_a_top_m2": 2.1,
+    "lying": {
+     "on the wall, a ledge or hung": 9,
+     "on the floor": 15,
+     "on furniture": 228
+    }
+   },
+   "WindhelmPalaceoftheKings": {
+    "floor_m2": 1083.1,
+    "wall_m": 457.3,
+    "things": 290,
+    "furniture": 58,
+    "containers": 12,
+    "hung": 90,
+    "small": 130,
+    "loose": 123,
+    "kinds": 101,
+    "furniture_10m2": 0.65,
+    "small_10m2": 1.2,
+    "things_10m2": 2.68,
+    "hung_10m_wall": 1.97,
+    "wall_used": 0.12,
+    "floor_bare": 0.92,
+    "tops": 69,
+    "tops_bare": 0.64,
+    "on_a_top_m2": 1.0,
+    "lying": {
+     "on furniture": 114,
+     "on the floor": 13,
+     "on the wall, a ledge or hung": 3
+    }
+   },
+   "WinterholdJarlsLonghouse": {
+    "floor_m2": 503.3,
+    "wall_m": 395.4,
+    "things": 264,
+    "furniture": 95,
+    "containers": 29,
+    "hung": 25,
+    "small": 115,
+    "loose": 112,
+    "kinds": 80,
+    "furniture_10m2": 2.46,
+    "small_10m2": 2.28,
+    "things_10m2": 5.25,
+    "hung_10m_wall": 0.63,
+    "wall_used": 0.61,
+    "floor_bare": 0.8,
+    "tops": 93,
+    "tops_bare": 0.75,
+    "on_a_top_m2": 1.1,
+    "lying": {
+     "on the wall, a ledge or hung": 6,
+     "on furniture": 100,
+     "on the floor": 9
+    }
+   }
+  },
+  "store or works": {
+   "DragonBridgeLumberCamp": {
+    "floor_m2": 154.3,
+    "wall_m": 85.3,
+    "things": 165,
+    "furniture": 44,
+    "containers": 13,
+    "hung": 20,
+    "small": 88,
+    "loose": 87,
+    "kinds": 63,
+    "furniture_10m2": 3.69,
+    "small_10m2": 5.7,
+    "things_10m2": 10.7,
+    "hung_10m_wall": 2.34,
+    "wall_used": 0.69,
+    "floor_bare": 0.66,
+    "tops": 32,
+    "tops_bare": 0.75,
+    "on_a_top_m2": 1.6,
+    "lying": {
+     "on furniture": 81,
+     "on the floor": 7
+    }
+   },
+   "RiftenBlackBriarMeadery": {
+    "floor_m2": 614.3,
+    "wall_m": 514.5,
+    "things": 361,
+    "furniture": 99,
+    "containers": 43,
+    "hung": 21,
+    "small": 198,
+    "loose": 189,
+    "kinds": 111,
+    "furniture_10m2": 2.31,
+    "small_10m2": 3.22,
+    "things_10m2": 5.88,
+    "hung_10m_wall": 0.41,
+    "wall_used": 0.56,
+    "floor_bare": 0.8,
+    "tops": 102,
+    "tops_bare": 0.72,
+    "on_a_top_m2": 1.5,
+    "lying": {
+     "on the floor": 51,
+     "on furniture": 144,
+     "on the wall, a ledge or hung": 3
+    }
+   },
+   "RiftenFishery": {
+    "floor_m2": 422.5,
+    "wall_m": 320.6,
+    "things": 128,
+    "furniture": 56,
+    "containers": 5,
+    "hung": 16,
+    "small": 51,
+    "loose": 48,
+    "kinds": 44,
+    "furniture_10m2": 1.44,
+    "small_10m2": 1.21,
+    "things_10m2": 3.03,
+    "hung_10m_wall": 0.5,
+    "wall_used": 0.22,
+    "floor_bare": 0.92,
+    "tops": 22,
+    "tops_bare": 0.55,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on the wall, a ledge or hung": 2,
+     "on the floor": 14,
+     "on furniture": 35
+    }
+   },
+   "RiftenStables": {
+    "floor_m2": 79.2,
+    "wall_m": 62.1,
+    "things": 101,
+    "furniture": 14,
+    "containers": 5,
+    "hung": 14,
+    "small": 68,
+    "loose": 66,
+    "kinds": 60,
+    "furniture_10m2": 2.4,
+    "small_10m2": 8.59,
+    "things_10m2": 12.76,
+    "hung_10m_wall": 2.25,
+    "wall_used": 0.75,
+    "floor_bare": 0.73,
+    "tops": 16,
+    "tops_bare": 0.56,
+    "on_a_top_m2": 2.4,
+    "lying": {
+     "on the wall, a ledge or hung": 3,
+     "on furniture": 62,
+     "on the floor": 3
+    }
+   },
+   "RiftenWarehouse": {
+    "floor_m2": 447.4,
+    "wall_m": 334.4,
+    "things": 201,
+    "furniture": 63,
+    "containers": 29,
+    "hung": 18,
+    "small": 91,
+    "loose": 88,
+    "kinds": 58,
+    "furniture_10m2": 2.06,
+    "small_10m2": 2.03,
+    "things_10m2": 4.49,
+    "hung_10m_wall": 0.54,
+    "wall_used": 0.75,
+    "floor_bare": 0.75,
+    "tops": 79,
+    "tops_bare": 0.86,
+    "on_a_top_m2": 0.7,
+    "lying": {
+     "on furniture": 60,
+     "on the floor": 30,
+     "on the wall, a ledge or hung": 1
+    }
+   },
+   "SolitudeSawmill": {
+    "floor_m2": 161.9,
+    "wall_m": 91.9,
+    "things": 207,
+    "furniture": 26,
+    "containers": 10,
+    "hung": 10,
+    "small": 161,
+    "loose": 153,
+    "kinds": 89,
+    "furniture_10m2": 2.22,
+    "small_10m2": 9.94,
+    "things_10m2": 12.78,
+    "hung_10m_wall": 1.09,
+    "wall_used": 0.63,
+    "floor_bare": 0.76,
+    "tops": 26,
+    "tops_bare": 0.42,
+    "on_a_top_m2": 3.2,
+    "lying": {
+     "on the floor": 25,
+     "on furniture": 126,
+     "on the wall, a ledge or hung": 10
+    }
+   },
+   "WhiterunStables": {
+    "floor_m2": 159.2,
+    "wall_m": 134.0,
+    "things": 128,
+    "furniture": 18,
+    "containers": 10,
+    "hung": 11,
+    "small": 89,
+    "loose": 84,
+    "kinds": 59,
+    "furniture_10m2": 1.76,
+    "small_10m2": 5.59,
+    "things_10m2": 8.04,
+    "hung_10m_wall": 0.82,
+    "wall_used": 0.65,
+    "floor_bare": 0.75,
+    "tops": 23,
+    "tops_bare": 0.57,
+    "on_a_top_m2": 2.1,
+    "lying": {
+     "on the wall, a ledge or hung": 3,
+     "on furniture": 80,
+     "on the floor": 6
+    }
+   },
+   "WindhelmClanShatterShieldOffice": {
+    "floor_m2": 261.1,
+    "wall_m": 110.1,
+    "things": 111,
+    "furniture": 58,
+    "containers": 5,
+    "hung": 20,
+    "small": 28,
+    "loose": 22,
+    "kinds": 53,
+    "furniture_10m2": 2.41,
+    "small_10m2": 1.07,
+    "things_10m2": 4.25,
+    "hung_10m_wall": 1.82,
+    "wall_used": 0.5,
+    "floor_bare": 0.73,
+    "tops": 76,
+    "tops_bare": 0.96,
+    "on_a_top_m2": 0.3,
+    "lying": {
+     "on the wall, a ledge or hung": 1,
+     "on furniture": 20,
+     "on the floor": 7
+    }
+   },
+   "WindhelmEastEmpireCompany": {
+    "floor_m2": 261.4,
+    "wall_m": 108.4,
+    "things": 109,
+    "furniture": 40,
+    "containers": 9,
+    "hung": 13,
+    "small": 47,
+    "loose": 43,
+    "kinds": 55,
+    "furniture_10m2": 1.87,
+    "small_10m2": 1.8,
+    "things_10m2": 4.17,
+    "hung_10m_wall": 1.2,
+    "wall_used": 0.51,
+    "floor_bare": 0.82,
+    "tops": 47,
+    "tops_bare": 0.83,
+    "on_a_top_m2": 0.5,
+    "lying": {
+     "on the wall, a ledge or hung": 2,
+     "on furniture": 29,
+     "on the floor": 16
+    }
+   },
+   "WindhelmWarehouse": {
+    "floor_m2": 263.1,
+    "wall_m": 94.3,
+    "things": 116,
+    "furniture": 49,
+    "containers": 15,
+    "hung": 27,
+    "small": 25,
+    "loose": 23,
+    "kinds": 38,
+    "furniture_10m2": 2.43,
+    "small_10m2": 0.95,
+    "things_10m2": 4.41,
+    "hung_10m_wall": 2.86,
+    "wall_used": 0.34,
+    "floor_bare": 0.78,
+    "tops": 82,
+    "tops_bare": 0.9,
+    "on_a_top_m2": 0.3,
+    "lying": {
+     "on the floor": 9,
+     "on furniture": 15,
+     "on the wall, a ledge or hung": 1
+    }
+   }
+  },
+  "bunkhouse": {
+   "KarthwastenMinersBarracks": {
+    "floor_m2": 97.0,
+    "wall_m": 56.7,
+    "things": 120,
+    "furniture": 23,
+    "containers": 8,
+    "hung": 24,
+    "small": 65,
+    "loose": 65,
+    "kinds": 50,
+    "furniture_10m2": 3.2,
+    "small_10m2": 6.7,
+    "things_10m2": 12.38,
+    "hung_10m_wall": 4.23,
+    "wall_used": 0.63,
+    "floor_bare": 0.63,
+    "tops": 25,
+    "tops_bare": 0.64,
+    "on_a_top_m2": 1.4,
+    "lying": {
+     "on furniture": 57,
+     "on the wall, a ledge or hung": 7,
+     "on the floor": 1
+    }
+   },
+   "LeftHandMineMinersBarracks": {
+    "floor_m2": 57.2,
+    "wall_m": 23.8,
+    "things": 26,
+    "furniture": 11,
+    "containers": 1,
+    "hung": 1,
+    "small": 13,
+    "loose": 12,
+    "kinds": 21,
+    "furniture_10m2": 2.1,
+    "small_10m2": 2.27,
+    "things_10m2": 4.54,
+    "hung_10m_wall": 0.42,
+    "wall_used": 0.7,
+    "floor_bare": 0.71,
+    "tops": 8,
+    "tops_bare": 0.88,
+    "on_a_top_m2": 0.5,
+    "lying": {
+     "on the wall, a ledge or hung": 2,
+     "on the floor": 6,
+     "on furniture": 5
+    }
+   },
+   "RiftenHaelgasBunkhouse": {
+    "floor_m2": 728.7,
+    "wall_m": 529.8,
+    "things": 444,
+    "furniture": 102,
+    "containers": 43,
+    "hung": 30,
+    "small": 269,
+    "loose": 259,
+    "kinds": 104,
+    "furniture_10m2": 1.99,
+    "small_10m2": 3.69,
+    "things_10m2": 6.09,
+    "hung_10m_wall": 0.57,
+    "wall_used": 0.68,
+    "floor_bare": 0.76,
+    "tops": 113,
+    "tops_bare": 0.65,
+    "on_a_top_m2": 1.1,
+    "lying": {
+     "on the wall, a ledge or hung": 13,
+     "on furniture": 199,
+     "on the floor": 57
+    }
+   },
+   "RiftenHonorhallOrphanage": {
+    "floor_m2": 333.3,
+    "wall_m": 248.2,
+    "things": 214,
+    "furniture": 31,
+    "containers": 21,
+    "hung": 30,
+    "small": 132,
+    "loose": 128,
+    "kinds": 80,
+    "furniture_10m2": 1.56,
+    "small_10m2": 3.96,
+    "things_10m2": 6.42,
+    "hung_10m_wall": 1.21,
+    "wall_used": 0.66,
+    "floor_bare": 0.77,
+    "tops": 35,
+    "tops_bare": 0.63,
+    "on_a_top_m2": 1.2,
+    "lying": {
+     "on the floor": 28,
+     "on furniture": 101,
+     "on the wall, a ledge or hung": 3
+    }
+   },
+   "WindhelmArgonianAssemblage": {
+    "floor_m2": 352.5,
+    "wall_m": 146.5,
+    "things": 107,
+    "furniture": 36,
+    "containers": 11,
+    "hung": 0,
+    "small": 60,
+    "loose": 54,
+    "kinds": 69,
+    "furniture_10m2": 1.33,
+    "small_10m2": 1.7,
+    "things_10m2": 3.04,
+    "hung_10m_wall": 0.0,
+    "wall_used": 0.39,
+    "floor_bare": 0.81,
+    "tops": 33,
+    "tops_bare": 0.7,
+    "on_a_top_m2": 0.5,
+    "lying": {
+     "on the floor": 25,
+     "on furniture": 34,
+     "on the wall, a ledge or hung": 1
+    }
+   }
+  }
+ }
+}
