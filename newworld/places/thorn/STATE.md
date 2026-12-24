@@ -9,11 +9,16 @@ to the walls; the roads of the fort, Coldbrine and the toll gate; 151 people wit
 sleep, a bed; the watch of 38, day and night; the Dock Tavern furnished; quest 7's boatman and bench; the one Hist (the held
 model) with its sap pool; the Owing by the south paddies.
 
-**Last checks.** The rules life, doors, ways, lights, floating, promises, seat and rooms were run alone on 24 December and
-their reds cured; the place's build has not been run since the outside of 9f3da1ce came in.
+**Last checks (24 December).** The lane check passes on every changed row; promises and stock have no fault. The build of
+f21076b34 went through. On its mesh every person stands on walkable ground, apart from the three sleepers of Canal 23: one
+of their beds was moved and the two stairs joined by `walk.jsonl` after that build, so the next build is their proof.
 
-**Next.** The build, `people_mesh` and `kit_backs` on it. Then the kit's newer commits by changed pieces only: rooms
-ea263cf3, outside 8ef21d4f. The furnishing of the other 86 rooms (the furnishing agent), then the outdoor goods.
+**Next.** Each hand-over is taken only when the kit's `tools/handover.py check` passes, by changed pieces:
+1. the outside, `build/thorn-exterior` (its draft no longer holds the fort: leave the fort's rows on main alone);
+2. the rooms, `build/thorn-interior` (its newest commit, not ea263cf3);
+3. the fort as a kit of its own, `build/fort-thornmoth` (namespace `thornmoth`, keys 0F6000 on).
+Then blocks, windows, the build, `people_mesh`, `kit_backs` and clean stills. Look then at the heap of ground against the
+palace wall near 207800, 168190, which half fills a blind arch. Furnishing is the furnishing agent's.
 
 **Decisions.** `design.md`. The kit's 35 street lights are its own, so `kit_lights --outside --write` is not run here.
 Beds stand where the kit poses them, moved only to clear a wall, a stair or a walk. Two bunks of the Old Keep and one bed each
