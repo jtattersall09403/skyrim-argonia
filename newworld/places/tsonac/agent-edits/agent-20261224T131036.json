@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261224T131036",
+ "place_id": "tsonac",
+ "name": "three things of the furnishing clear of the kit's new looms, posts and butts",
+ "at": "2026-12-24T13:10:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "ElderWest",
+   "id": "LAY561FCEDFC1PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     464.94,
+     49.42,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     471.96,
+     84.73,
+     18.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T13:10:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HighWatch",
+   "id": "LAYEC2D1F542CPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     381.59,
+     24.47,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     414.85,
+     38.25,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-24T13:10:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HuntersHouse",
+   "id": "LAY8D0CB38582PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     553.65,
+     103.75,
+     0.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     549.21,
+     110.4,
+     -0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-24T13:10:36Z"
+  }
+ ]
+}
