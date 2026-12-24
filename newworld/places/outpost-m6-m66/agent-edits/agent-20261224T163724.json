@@ -1,0 +1,1757 @@
+{
+ "save_id": "agent-20261224T163724",
+ "place_id": "outpost-m6-m66",
+ "name": "the furniture that Teel-Fen's builder set out as it was built",
+ "at": "2026-12-24T16:37:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0AA98E600BPLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -89633.78,
+     140369.58,
+     136.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BodyNorth",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "turned over for a table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3BE1296F0CPLACE",
+    "base": "King of the Murkmire.esp:0A3263",
+    "kind": "clutter",
+    "pos": [
+     -89624.0,
+     140317.0,
+     136.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BodyNorth",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of five, stopped with clay",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC6B0A57025PLACE",
+    "base": "King of the Murkmire.esp:0A3265",
+    "kind": "clutter",
+    "pos": [
+     -89624.0,
+     140404.36,
+     136.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BodyNorth",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of five",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY47C6D98E41PLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -89650.04,
+     140329.6,
+     136.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BodyNorth",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of five",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0256592F02PLACE",
+    "base": "King of the Murkmire.esp:0A3262",
+    "kind": "clutter",
+    "pos": [
+     -89624.0,
+     140292.92,
+     136.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BodyNorth",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of five",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY63FA4F33CCPLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     -89973.98,
+     139539.91,
+     137.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BodySouth",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "brought here by one who does not like the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD97CBB9642PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -89648.51,
+     139616.21,
+     137.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BodySouth",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "meal and dried fish for a week",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9A866F8455PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -76293.87,
+     141471.2,
+     31.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Creek",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for eels, still wet",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 3,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY79DD21E8BEPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -76298.35,
+     141453.73,
+     41.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.64833
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Creek",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with catch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 3,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD692873A7DPLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -76289.57,
+     141458.99,
+     38.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.55159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Creek",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with catch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 3,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0B408C1367PLACE",
+    "base": "ArgoniaOwn.esp:0F002D",
+    "kind": "static",
+    "pos": [
+     -78025.03,
+     141500.02,
+     175.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.77079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "worn through in two places, a knee apart",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2883F73E44PLACE",
+    "base": "King of the Murkmire.esp:0259EE",
+    "kind": "container",
+    "pos": [
+     -78064.83,
+     141614.18,
+     176.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "low enough to reach from the mat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY38BA02A698PLACE",
+    "base": "King of the Murkmire.esp:0A3264",
+    "kind": "clutter",
+    "pos": [
+     -78056.69,
+     141659.97,
+     184.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "swamp fungus in brine",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFECEF864CDPLACE",
+    "base": "King of the Murkmire.esp:0A3265",
+    "kind": "clutter",
+    "pos": [
+     -77911.52,
+     141594.86,
+     181.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a remedy that has to stand for a month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBF43A6D056PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -77884.83,
+     141589.38,
+     180.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moss picked off the oldest ones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5C6E8843DFPLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     -78048.77,
+     141382.19,
+     168.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for whoever has come to buy, or to be taught",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2C2C063829PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -77897.25,
+     141648.96,
+     199.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the stall's stock",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY69E751F1FCPLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -78016.68,
+     141669.79,
+     184.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the stall's stock",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY191C870A27PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -78088.04,
+     141680.03,
+     183.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the stall's stock",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1B42CD57FDPLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -78119.0,
+     141611.27,
+     216.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.23618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA6B565BAF2PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -78106.71,
+     141636.64,
+     216.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.31239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY29CFB0723CPLACE",
+    "base": "Skyrim.esm:07EE01",
+    "kind": "clutter",
+    "pos": [
+     -78085.87,
+     141604.25,
+     215.75
+    ],
+    "rot": [
+     1.24907,
+     0.21116,
+     0.32736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY29CFB0723CPLACEL",
+    "base": "HearthFires.esm:000BC6",
+    "kind": "light",
+    "pos": [
+     -78025.21,
+     141635.63,
+     198.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:07EE01 carries where the game places it",
+    "layout": "Kneel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY416A234E42PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -78070.49,
+     141628.58,
+     235.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.1582
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5592D538F8PLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     -78070.93,
+     141628.63,
+     219.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.7805
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6DDC2E33C9PLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     -78067.66,
+     141629.56,
+     224.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.2957
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9C6F842F00PLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     -78066.45,
+     141627.8,
+     229.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.24866
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5B8779A3C1PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -78040.44,
+     141621.78,
+     216.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.9912
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY36EBD2D3BBPLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -78019.52,
+     141591.11,
+     216.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.16501
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY773CA6A141PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -78053.82,
+     141598.06,
+     216.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.54029
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8C066995E5PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -78007.5,
+     141618.67,
+     216.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.2517
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY80EDF0D4B7PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -77882.15,
+     141594.35,
+     183.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.08302
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with moss",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY91FF168CE5PLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     -77878.39,
+     141579.14,
+     218.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.23563
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with moss",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5D4DB41328PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -77891.1,
+     141589.14,
+     184.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.16007
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with moss",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0766E7AE61PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -77881.8,
+     141590.17,
+     185.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.70803
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with moss",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2D82C0F0A0PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -77885.57,
+     141580.38,
+     220.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.91692
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with moss",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY16DCD23BC2PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -77888.56,
+     141644.0,
+     201.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.04505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench-stock-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE15B8BF36APLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -77906.07,
+     141643.68,
+     201.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.00496
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench-stock-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3DB44A3F5CPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -77907.23,
+     141653.36,
+     202.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.88109
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench-stock-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY13146AAAE2PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -77889.7,
+     141646.39,
+     203.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.15685
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench-stock-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8B2209DF2CPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -78085.75,
+     141678.61,
+     185.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.40208
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench-stock-3",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1100A461FDPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -78078.43,
+     141683.11,
+     220.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.18207
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench-stock-3",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDE0258E658PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -78077.03,
+     141685.4,
+     226.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17381
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench-stock-3",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF9D7974218PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -78096.38,
+     141670.3,
+     221.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.18465
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench-stock-3",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY752C949C1BPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -78092.61,
+     141691.88,
+     223.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.18174
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Kneel",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bench-stock-3",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 4,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5E1DDDA5BAPLACE",
+    "base": "Skyrim.esm:1010B3",
+    "kind": "furniture",
+    "pos": [
+     -77451.73,
+     142562.02,
+     109.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44439
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Lip",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the one pot, always on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 5,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5E1DDDA5BAPLACEL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -77415.6,
+     142557.74,
+     154.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:1010B3 carries where the game places it",
+    "layout": "Lip",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 5,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY88024F57B1PLACE",
+    "base": "ArgoniaOwn.esp:0F004D",
+    "kind": "static",
+    "pos": [
+     -77455.07,
+     142621.44,
+     155.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44439
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Lip",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dead sedge root and drift, cut short",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 5,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2BF9EEBD57PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     -77429.0,
+     142417.31,
+     151.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Lip",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cook's own",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 5,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY573411B94FPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -77495.9,
+     142616.31,
+     158.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44439
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Lip",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "creek water, left to clear",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 5,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7F3A05910EPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -77417.26,
+     142626.37,
+     170.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44439
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Lip",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dried fish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 5,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD287AF2D82PLACE",
+    "base": "Black Marsh.esm:1DE970",
+    "kind": "static",
+    "pos": [
+     -77424.29,
+     142379.56,
+     168.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.01519
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Lip",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a hide on the stretch, out of the rain and in the smoke",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 5,
+   "at": "2026-12-24T16:37:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3F854C49C6PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -77379.13,
+     142631.98,
+     152.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44439
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Lip",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salt",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 5,
+   "at": "2026-12-24T16:37:24Z"
+  }
+ ]
+}

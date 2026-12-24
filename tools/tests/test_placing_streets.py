@@ -119,6 +119,13 @@ class Draft(unittest.TestCase):
         way = next(s for n, s, _m in site.kept if n.startswith("walk/"))
         self.assertAlmostEqual(way.bounds[3] - way.bounds[1], 2.0, places=3)
 
+    def test_a_bed_may_stand_on_its_own_spot(self):
+        spots = [dict(id=i, kind=k, at=[1700, 1500, 70]) for i, k in (("bed.a", "bed"), ("work.a", "stand"))]
+        (Path(self.dir.name) / "spots.json").write_text(json.dumps(spots))
+        kept = {n for n, _s, _m in self.draft.site(self.draft.rows(["market"]), (0, 0), 0).kept}
+        self.assertIn("spot/work.a", kept)
+        self.assertNotIn("spot/bed.a", kept)
+
     def test_a_built_stall_is_a_pitch_turned_as_the_draft_turns_it(self):
         (r, actor), = self.draft.site(self.draft.rows(["market"]), (0, 0), 0).reserves()
         self.assertTrue(r["built"])

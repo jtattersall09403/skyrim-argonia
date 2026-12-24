@@ -61,3 +61,19 @@ def test_a_hands_row_stands_and_a_gone_containers_row_goes(tmp_path):
         f.write_text(t)
     n = fill.level("p", tmp_path / "run", root=tmp_path)
     assert n["written"] == 1 and [c["ref"] for c in json.loads(src.read_text())["containers"]] == ["A", "B", "N"]
+
+
+def test_a_space_outdoors_fills_its_containers_in_the_exterior(tmp_path):
+    for p in ("newworld/sources/stock/scale.json", "newworld/sources/stock/items.json"):
+        (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / p).write_text((ROOT / p).read_text())
+    src, db = tmp_path / "newworld/sources/stock/places/p.json", tmp_path / "newworld/story/data/db"
+    c = {"ref": "N", "piece": "small chest", "contents": "household", "why": "what they have"}
+    for f, t in {src: json.dumps({"containers": []}), db / "person.jsonl": "",
+                 db / "place_wealth.jsonl": json.dumps({"place_id": "p", "ceiling_tier_id": "T2"}), tmp_path / "newworld/places/p/people.jsonl": "",
+                 tmp_path / "run/Egg/taken.json": json.dumps({"space": "Egg", "containers": {"n": c}}),
+                 tmp_path / "run/Lip/taken.json": json.dumps({"space": "Lip", "containers": {}})}.items():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(t)
+    fill.level("p", tmp_path / "run", root=tmp_path)
+    assert [(c["space"], c["ref"]) for c in json.loads(src.read_text())["containers"]] == [("exterior", "N")]

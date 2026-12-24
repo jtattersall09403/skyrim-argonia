@@ -158,8 +158,11 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
     ceiling = next(int(p["ceiling_tier_id"][1:]) for p in rows(root / "newworld/story/data/db/place_wealth.jsonl") if p["place_id"] == place)
     bands = {b["id"]: b for b in scale["person_wealth_bands"]}
     doc = json.loads((root / "newworld/sources/stock/places" / f"{place}.json").read_text())
-    ran = [json.loads(f.read_text()) for f in sorted(Path(taken).glob("*/taken.json"))] if taken else placed(place, doc, folk, table, bases, root)
-    stand = {t["room"]: {c["ref"] for c in (t.get("containers") or {}).values()} for t in ran}
+    ran = [json.loads(f.read_text()) for f in sorted(Path(taken).glob("*/taken.json"))]
+    stand: dict = {}
+    for t in ran:
+        t.setdefault("room", "exterior")         # a space outdoors says its own name as `space`; its things stand in the exterior
+        stand.setdefault(t["room"], set()).update(c["ref"] for c in (t.get("containers") or {}).values() if "ref" in c)
     kept = [c for c in doc.get("containers") or []
             if taken is None or MARK not in (c.get("cites") or []) or not again and c["ref"] in stand.get(c["space"], {c["ref"]})]
     have, n = {(c["space"], c["ref"]) for c in kept}, {"written": 0, "kept": len(kept), "empty": 0}
