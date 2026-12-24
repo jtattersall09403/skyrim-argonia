@@ -124,8 +124,10 @@ a trader sells first what the place itself makes, and each household keeps the t
 - No two people of a place wear the same clothes, unless the place record or its people source says why a group
   shares a piece (a uniform, a local style, a trade's sign), the reason written on each of their stock rows. A place
   has more people than there are garments, so the stock tool gives each further wearer of a garment plain footwear,
-  gloves or a hat made for their race, no two sets alike; a race with none (Dunmer, Imperial) needs its garments added
-  to `item_material.json` `gear` before a town of them is stocked. Otherwise each person's headgear is their own, and headgear that hides the crest and horns is on at most half of
+  gloves or a hat made for their race, no two sets alike. Count each race's people against its garments first; where a race
+  is short, add to `item_material.json` `gear` what Bethesda or a mod we depend on (a row in `mods/dependencies.json`)
+  dresses that people in, with its race, `disenchant` where the record carries an enchantment, `office` where it is a
+  vestment, nothing Nordic, and each piece past `wornmesh.piece_verdict` for a man and a woman. Otherwise each person's headgear is their own, and headgear that hides the crest and horns is on at most half of
   them (`faces` reports `same_dress` and `hidden_face`). People who share a piece still never look alike.
 - Dress and arms follow the wearer's people and office (`item_material.json` `dress`, each rule with its lore source):
   Naga clothes, leathers and flint weapons are worn only by the people of a place whose record says they are Naga (a

@@ -70,10 +70,16 @@
      "why": "quartermaster, seller of arms: a warhammer of T2, bog-iron (the forge hammer, kit smith) (from a neighbour (an import gate or maker, 6 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Dragonborn.esm:03706C",
      "count": 1,
      "worn": true,
-     "why": "quartermaster, seller of arms: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (from a neighbour (an import gate or maker, 6 km by road))"
+     "why": "quartermaster, seller of arms: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (from a neighbour (an import gate or maker, 6 km by road))"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:3037B3",
+     "count": 1,
+     "worn": true,
+     "why": "quartermaster, seller of arms: Dunmer Boots (fine-cloth; worn with the Dunmer outfit) (from a neighbour (an import gate or maker, 6 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",

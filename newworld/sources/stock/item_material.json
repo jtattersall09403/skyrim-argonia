@@ -4379,6 +4379,204 @@
    "races": [
     "*"
    ]
+  },
+  {
+   "item": "Dragonborn.esm:01CDAA",
+   "material": "fine-cloth",
+   "why": "a Dunmer outfit: what Raven Rock's Dunmer wear every day (Dragonborn); its record's enchantment is cleared on our copy: clothing",
+   "races": [
+    "DarkElfRace"
+   ],
+   "disenchant": true
+  },
+  {
+   "item": "Dragonborn.esm:037065",
+   "material": "fine-cloth",
+   "why": "a Dunmer outfit: what Raven Rock's Dunmer wear every day (Dragonborn); its record's enchantment is cleared on our copy: clothing",
+   "races": [
+    "DarkElfRace"
+   ],
+   "disenchant": true
+  },
+  {
+   "item": "Dragonborn.esm:037066",
+   "material": "fine-cloth",
+   "why": "a Dunmer outfit: what Raven Rock's Dunmer wear every day (Dragonborn); its record's enchantment is cleared on our copy: clothing",
+   "races": [
+    "DarkElfRace"
+   ],
+   "disenchant": true
+  },
+  {
+   "item": "Dragonborn.esm:03706A",
+   "material": "fine-cloth",
+   "why": "a Dunmer outfit: what Raven Rock's Dunmer wear every day (Dragonborn); its record's enchantment is cleared on our copy: clothing",
+   "races": [
+    "DarkElfRace"
+   ],
+   "disenchant": true
+  },
+  {
+   "item": "Dragonborn.esm:03706B",
+   "material": "fine-cloth",
+   "why": "a Dunmer outfit: what Raven Rock's Dunmer wear every day (Dragonborn); its record's enchantment is cleared on our copy: clothing",
+   "races": [
+    "DarkElfRace"
+   ],
+   "disenchant": true
+  },
+  {
+   "item": "Dragonborn.esm:03706C",
+   "material": "fine-cloth",
+   "why": "a Dunmer outfit: what Raven Rock's Dunmer wear every day (Dragonborn); its record's enchantment is cleared on our copy: clothing",
+   "races": [
+    "DarkElfRace"
+   ],
+   "disenchant": true
+  },
+  {
+   "item": "Dragonborn.esm:03705A",
+   "material": "fine-cloth",
+   "why": "Dunmer shoes, worn with the Dunmer outfit (Dragonborn): clothing",
+   "races": [
+    "DarkElfRace"
+   ]
+  },
+  {
+   "item": "Journey to Baan Malur.esp:3037B3",
+   "material": "fine-cloth",
+   "why": "Dunmer boots, worn with the Dunmer outfit: clothing",
+   "races": [
+    "DarkElfRace"
+   ]
+  },
+  {
+   "item": "Dragonborn.esm:01CDAB",
+   "material": "fine-cloth",
+   "why": "a Temple priest's robes (Dragonborn); its record's enchantment is cleared on our copy: clothing",
+   "races": [
+    "DarkElfRace"
+   ],
+   "disenchant": true,
+   "office": "temple"
+  },
+  {
+   "item": "Dragonborn.esm:03B04B",
+   "material": "fine-cloth",
+   "why": "a Temple priest's boots (Dragonborn): clothing",
+   "races": [
+    "DarkElfRace"
+   ],
+   "office": "temple"
+  },
+  {
+   "item": "Dragonborn.esm:03B04E",
+   "material": "fine-cloth",
+   "why": "a Temple priest's hood (Dragonborn): clothing",
+   "races": [
+    "DarkElfRace"
+   ],
+   "office": "temple"
+  },
+  {
+   "item": "Skyrim.esm:0F8713",
+   "material": "fine-cloth",
+   "why": "Skyrim's fine clothes in their second colours: the fallback finer dress: clothing",
+   "races": [
+    "*"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:0F8715",
+   "material": "fine-cloth",
+   "why": "Skyrim's fine clothes in their second colours: the fallback finer dress: clothing",
+   "races": [
+    "*"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:06C1D8",
+   "material": "cloth",
+   "why": "Skyrim's farm clothes in their second colours: the plain fallback where no marsh piece fits the wearer: clothing",
+   "races": [
+    "*"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:06C1D9",
+   "material": "cloth",
+   "why": "Skyrim's farm clothes in their second colours: the plain fallback where no marsh piece fits the wearer: clothing",
+   "races": [
+    "*"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:06C1DA",
+   "material": "cloth",
+   "why": "Skyrim's farm clothes in their second colours: the plain fallback where no marsh piece fits the wearer: clothing",
+   "races": [
+    "*"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:10CFEF",
+   "material": "cloth",
+   "why": "Skyrim's monk robes in another colour: the plain fallback where no marsh piece fits the wearer: clothing",
+   "races": [
+    "*"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:10CFF0",
+   "material": "cloth",
+   "why": "Skyrim's monk robes in another colour: the plain fallback where no marsh piece fits the wearer: clothing",
+   "races": [
+    "*"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:10CFF1",
+   "material": "cloth",
+   "why": "Skyrim's monk robes in another colour: the plain fallback where no marsh piece fits the wearer: clothing",
+   "races": [
+    "*"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:086993",
+   "material": "fine-cloth",
+   "why": "the boots of Skyrim's fine clothes, for a wearer in them: clothing",
+   "races": [
+    "DarkElfRace",
+    "ImperialRace"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:0CEE82",
+   "material": "fine-cloth",
+   "why": "the boots of Skyrim's fine clothes, for a wearer in them: clothing",
+   "races": [
+    "DarkElfRace",
+    "ImperialRace"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:01BE1B",
+   "material": "cloth",
+   "why": "the boots of Skyrim's farm clothes, for a wearer in them: clothing",
+   "races": [
+    "DarkElfRace",
+    "ImperialRace"
+   ]
+  },
+  {
+   "item": "Skyrim.esm:0209A5",
+   "material": "cloth",
+   "why": "the boots of Skyrim's farm clothes, for a wearer in them: clothing",
+   "races": [
+    "DarkElfRace",
+    "ImperialRace"
+   ]
   }
  ],
  "wares": [
@@ -5252,6 +5450,14 @@
       "spell-trader"
      ],
      "match": "\\b(mage|wizard|sorcer\\w*|warlock|witch|enchanter|mystic\\w*|spell\\w*|conjur\\w*)\\b"
+    }
+   },
+   "temple": {
+    "label": "Temple vestments",
+    "lore": "story/lore/topics/loading-facts.md:707 (Roris, whom the Tribunal Temple made a saint); place_note thorn/faith (the Dunmer minority still honours the old Temple saints, among them Roris): the vestments belong to a Dunmer who serves a shrine of the Temple",
+    "wearers": {
+     "roles": [],
+     "match": "\\b(priest|healer|acolyte) of (the )?shrine\\b"
     }
    }
   }

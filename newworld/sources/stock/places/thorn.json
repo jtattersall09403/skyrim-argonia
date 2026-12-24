@@ -91,7 +91,13 @@
      "item": "Skyrim.esm:0CEE80",
      "count": 1,
      "worn": true,
-     "why": "factor from Tear, buyer of saltrice: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "factor from Tear, buyer of saltrice: Fine Clothes (fine-cloth; the finer dress of a house or an office) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0CEE82",
+     "count": 1,
+     "worn": true,
+     "why": "factor from Tear, buyer of saltrice: Fine Boots (fine-cloth; worn with fine clothes) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:01CF2B",
@@ -205,7 +211,13 @@
      "item": "Skyrim.esm:086991",
      "count": 1,
      "worn": true,
-     "why": "retired toll clerk: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "retired toll clerk: Fine Clothes (fine-cloth; the finer dress of a house or an office) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "retired toll clerk: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -274,10 +286,16 @@
      "why": "boatman of the Archon, Seafalls and Tsonac runs: a dagger of T1, bone (a rope knife, kit boatman) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Dragonborn.esm:037065",
      "count": 1,
      "worn": true,
-     "why": "boatman of the Archon, Seafalls and Tsonac runs: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "boatman of the Archon, Seafalls and Tsonac runs: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:3037B3",
+     "count": 1,
+     "worn": true,
+     "why": "boatman of the Archon, Seafalls and Tsonac runs: Dunmer Boots (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -526,10 +544,16 @@
      "why": "steward of Thorn Palace: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Skyrim.esm:0F8715",
      "count": 1,
      "worn": true,
-     "why": "steward of Thorn Palace: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "steward of Thorn Palace: Fine Clothes (fine-cloth; the finer dress of a house or an office) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0CEE82",
+     "count": 1,
+     "worn": true,
+     "why": "steward of Thorn Palace: Fine Boots (fine-cloth; worn with fine clothes) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:01CF2B",
@@ -556,10 +580,16 @@
      "why": "lampwick maker: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Skyrim.esm:06C1DA",
      "count": 1,
      "worn": true,
-     "why": "lampwick maker: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "lampwick maker: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "lampwick maker: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -730,10 +760,16 @@
      "why": "buyer of clay, pots and dye: a dagger of T1, bone (a belt knife, kit trader) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Dragonborn.esm:037066",
      "count": 1,
      "worn": true,
-     "why": "buyer of clay, pots and dye: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "buyer of clay, pots and dye: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:03705A",
+     "count": 1,
+     "worn": true,
+     "why": "buyer of clay, pots and dye: Dunmer Shoes (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -874,10 +910,22 @@
      "why": "priest of the shrine of Saint Roris: a dagger of T1, bone (a ritual knife, kit priest) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Dragonborn.esm:01CDAB",
      "count": 1,
      "worn": true,
-     "why": "priest of the shrine of Saint Roris: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "priest of the shrine of Saint Roris: Temple Priest Robes (fine-cloth; the vestments of the Temple's shrine) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:03B04B",
+     "count": 1,
+     "worn": true,
+     "why": "priest of the shrine of Saint Roris: Temple Priest Boots (fine-cloth; the vestments of the Temple's shrine) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:03B04E",
+     "count": 1,
+     "worn": true,
+     "why": "priest of the shrine of Saint Roris: Temple Priest Hood (fine-cloth; the vestments of the Temple's shrine) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -982,10 +1030,16 @@
      "why": "clerk of public papers: a dagger of T1, wood (a belt knife, kit clerk) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Skyrim.esm:0F8713",
      "count": 1,
      "worn": true,
-     "why": "clerk of public papers: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "clerk of public papers: Fine Clothes (fine-cloth; the finer dress of a house or an office) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0CEE82",
+     "count": 1,
+     "worn": true,
+     "why": "clerk of public papers: Fine Boots (fine-cloth; worn with fine clothes) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -1048,10 +1102,16 @@
      "why": "last priest of the chapel of the Nine: a dagger of T1, bone (a ritual knife, kit priest) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Skyrim.esm:10CFF1",
      "count": 1,
      "worn": true,
-     "why": "last priest of the chapel of the Nine: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "last priest of the chapel of the Nine: Grey Robes (cloth; a poor priest's robes) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "last priest of the chapel of the Nine: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -1528,10 +1588,16 @@
      "why": "dealer in iron, tools and cloth: a dagger of T1, bone (a belt knife, kit trader) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Dragonborn.esm:03706A",
      "count": 1,
      "worn": true,
-     "why": "dealer in iron, tools and cloth: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "dealer in iron, tools and cloth: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:3037B3",
+     "count": 1,
+     "worn": true,
+     "why": "dealer in iron, tools and cloth: Dunmer Boots (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:01CF2B",
@@ -1624,10 +1690,16 @@
      "why": "seller of lamp oil, incense and candles: a dagger of T1, bone (a belt knife, kit trader) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Dragonborn.esm:03706B",
      "count": 1,
      "worn": true,
-     "why": "seller of lamp oil, incense and candles: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "seller of lamp oil, incense and candles: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:03705A",
+     "count": 1,
+     "worn": true,
+     "why": "seller of lamp oil, incense and candles: Dunmer Shoes (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -1684,10 +1756,16 @@
      "why": "weaver of saltrice-straw cloth: a dagger of T1, flint (a reed knife, kit weaver) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Dragonborn.esm:01CDAA",
      "count": 1,
      "worn": true,
-     "why": "weaver of saltrice-straw cloth: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "weaver of saltrice-straw cloth: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:03705A",
+     "count": 1,
+     "worn": true,
+     "why": "weaver of saltrice-straw cloth: Dunmer Shoes (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -1942,10 +2020,16 @@
      "why": "dealer in old Velothi things: a dagger of T1, bone (a belt knife, kit trader) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Dragonborn.esm:03706A",
      "count": 1,
      "worn": true,
-     "why": "dealer in old Velothi things: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "dealer in old Velothi things: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:03705A",
+     "count": 1,
+     "worn": true,
+     "why": "dealer in old Velothi things: Dunmer Shoes (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:01CF2B",
@@ -1972,10 +2056,16 @@
      "why": "factor of House Ulvarys at its counting-house: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Skyrim.esm:0F8713",
      "count": 1,
      "worn": true,
-     "why": "factor of House Ulvarys at its counting-house: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "factor of House Ulvarys at its counting-house: Fine Clothes (fine-cloth; the finer dress of a house or an office) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:086993",
+     "count": 1,
+     "worn": true,
+     "why": "factor of House Ulvarys at its counting-house: Fine Boots (fine-cloth; worn with fine clothes) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:0877DC",
@@ -2254,10 +2344,16 @@
      "why": "a wick maker's son: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Skyrim.esm:06C1D9",
      "count": 1,
      "worn": true,
-     "why": "a wick maker's son: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "a wick maker's son: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "a wick maker's son: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -2308,10 +2404,16 @@
      "why": "grandmother of the shrine court: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Dragonborn.esm:037065",
      "count": 1,
      "worn": true,
-     "why": "grandmother of the shrine court: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "grandmother of the shrine court: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:03705A",
+     "count": 1,
+     "worn": true,
+     "why": "grandmother of the shrine court: Dunmer Shoes (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -2341,7 +2443,13 @@
      "item": "Skyrim.esm:086991",
      "count": 1,
      "worn": true,
-     "why": "landlady, of an old Dunmer family: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "landlady, of an old Dunmer family: Fine Clothes (fine-cloth; the finer dress of a house or an office) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:086993",
+     "count": 1,
+     "worn": true,
+     "why": "landlady, of an old Dunmer family: Fine Boots (fine-cloth; worn with fine clothes) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:01CF2B",
@@ -2398,10 +2506,16 @@
      "why": "factor of House Cardruhn, general trader in the market: a dagger of T1, bone (a belt knife, kit trader) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Dragonborn.esm:03706C",
      "count": 1,
      "worn": true,
-     "why": "factor of House Cardruhn, general trader in the market: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "factor of House Cardruhn, general trader in the market: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:03705A",
+     "count": 1,
+     "worn": true,
+     "why": "factor of House Cardruhn, general trader in the market: Dunmer Shoes (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:0877DC",
@@ -2428,10 +2542,16 @@
      "why": "collector of family papers: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Dragonborn.esm:037066",
      "count": 1,
      "worn": true,
-     "why": "collector of family papers: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "collector of family papers: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:3037B3",
+     "count": 1,
+     "worn": true,
+     "why": "collector of family papers: Dunmer Boots (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -2458,10 +2578,16 @@
      "why": "dealer above the hide store, who buys what others will not: a dagger of T1, bone (a belt knife, kit trader) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Dragonborn.esm:01CDAA",
      "count": 1,
      "worn": true,
-     "why": "dealer above the hide store, who buys what others will not: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "dealer above the hide store, who buys what others will not: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:3037B3",
+     "count": 1,
+     "worn": true,
+     "why": "dealer above the hide store, who buys what others will not: Dunmer Boots (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:01CF2B",
@@ -2572,10 +2698,16 @@
      "why": "rope-mender by the market: a dagger of T1, flint (a reed knife, kit weaver) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Dragonborn.esm:03706B",
      "count": 1,
      "worn": true,
-     "why": "rope-mender by the market: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "rope-mender by the market: Dunmer Outfit (fine-cloth; the Dunmer household's everyday dress) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:3037B3",
+     "count": 1,
+     "worn": true,
+     "why": "rope-mender by the market: Dunmer Boots (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -2602,10 +2734,16 @@
      "why": "acolyte of the shrine: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Dragonborn.esm:01CDAB",
      "count": 1,
      "worn": true,
-     "why": "acolyte of the shrine: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "acolyte of the shrine: Temple Priest Robes (fine-cloth; the vestments of the Temple's shrine) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "acolyte of the shrine: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
     }
    ],
    "why": "Savren Dulo: resident, acolyte of the shrine, W1; best tier T1"
@@ -2650,10 +2788,16 @@
      "why": "healer of the shrine: a dagger of T1, bone (a ritual knife, kit priest) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Dragonborn.esm:01CDAB",
      "count": 1,
      "worn": true,
-     "why": "healer of the shrine: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "healer of the shrine: Temple Priest Robes (fine-cloth; the vestments of the Temple's shrine) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:03B04B",
+     "count": 1,
+     "worn": true,
+     "why": "healer of the shrine: Temple Priest Boots (fine-cloth; the vestments of the Temple's shrine) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -2677,7 +2821,13 @@
      "item": "Skyrim.esm:0CEE80",
      "count": 1,
      "worn": true,
-     "why": "apothecary and resin seller: Fine Clothes (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "apothecary and resin seller: Fine Clothes (fine-cloth; the finer dress of a house or an office) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:03705A",
+     "count": 1,
+     "worn": true,
+     "why": "apothecary and resin seller: Dunmer Shoes (fine-cloth; worn with the Dunmer outfit) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:01CF2B",

@@ -103,7 +103,7 @@ def test_every_garment_whose_why_names_a_people_or_an_office_is_tagged_with_it()
             if people in w:
                 assert r.get("people") == people, f"{k}: {r['why']}"
         if "telvanni" in w or "mage" in w or "robe" in w and "monk" not in w and "sacrificial" not in w:
-            assert r.get("office") == "mage" or r.get("people"), f"{k}: {r['why']}"
+            assert r.get("office") == ("temple" if "temple" in w else "mage") or r.get("people"), f"{k}: {r['why']}"
         assert r.get("people", "") in ("", *dress["peoples"]) and r.get("office", "") in ("", *dress["offices"]), k
     for d in (*dress["peoples"].values(), *dress["offices"].values()):
         assert d["lore"].startswith("story/lore/") and "wearers" in d

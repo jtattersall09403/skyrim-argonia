@@ -76,7 +76,9 @@ def test_wearers_of_one_garment_are_set_apart_by_plain_footwear_gloves_and_hats(
     gear = split.item_materials()["gear"]
     assert all("ArgonianRace" in gear[k]["races"] and not gear[k].get("people") for s in keys for k in s)
     assert not any((i.get("slots") or 0) & 0x4 for s in sets for i in s)
-    assert _picker().trimmings(_who("x.a", race="DarkElfRace")) == [[]]
+    dunmer = {i["key"] for s in _picker().trimmings(_who("x.a", race="DarkElfRace")) for i in s}
+    assert "Dragonborn.esm:03705A" in dunmer and all("DarkElfRace" in gear[k]["races"] and not gear[k].get("office") for k in dunmer)
+    assert _picker().trimmings(_who("x.a", race="KhajiitRace")) == [[]]
 
 
 def test_without_a_place_the_pick_is_the_banded_one():
@@ -146,3 +148,23 @@ def test_a_copied_armour_puts_its_beast_addon_first():
     assert re.search(r"if \(dup is Armor \w+\) BeastAddonFirst", src)
     assert "ArgonianRace" in src and "KhajiitRace" in src and "AdditionalRaces" in body
     assert body.index("Where(l => Beast(") < body.index("Concat(")
+
+
+def test_a_cleared_garment_is_plain_and_an_office_wears_its_own(monkeypatch):
+    """A garment whose enchantment our copy clears (`disenchant`) may be issued, and one who holds an office wears
+    the office's garment before a neutral one; nobody else is given it."""
+    from types import SimpleNamespace
+    from tools.places.stock import derive, split
+    gear = {"D:1": {"races": ["DarkElfRace"], "material": "fine-cloth", "disenchant": True},
+            "D:2": {"races": ["DarkElfRace"], "material": "fine-cloth"},
+            "D:3": {"races": ["DarkElfRace"], "material": "fine-cloth", "disenchant": True, "office": "temple"}}
+    monkeypatch.setattr(split, "item_materials", lambda: {"gear": gear})
+    monkeypatch.setattr(split, "material_of", lambda i: ("fine-cloth", ""))
+    p = derive.Picker.__new__(derive.Picker)
+    p.items = [{"key": k, "sig": "ARMO", "keywords": ["ArmorClothing"], "slots": 0x4, "ench": "S:1", "value": 25} for k in gear]
+
+    def person(trade):
+        return SimpleNamespace(id="x." + trade, race_id="DarkElfRace", place_id="none", culture_id=None,
+                               person_role_id="resident", trade=trade)
+    assert p.clothing(["fine-cloth"], person("rope-mender"), 2)["key"] == "D:1"      # D:2 is truly enchanted, D:3 not theirs
+    assert p.clothing(["fine-cloth"], person("acolyte of the shrine"), 2)["key"] == "D:3"

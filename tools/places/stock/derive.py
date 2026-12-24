@@ -72,6 +72,11 @@ def ladder_records():
         return None
 
 
+def _plain(it: dict) -> bool:
+    """Unenchanted in our game: by its record, or because our copy of it is cleared (item_material `disenchant`)."""
+    return not it["ench"] or bool((split.item_materials()["gear"].get(it["key"]) or {}).get("disenchant"))
+
+
 class Picker:
     """Gear from the material ladder (docs/design/items.md): the first item of a tier, slot and type whose material of
     ours the place reaches, the tier's own materials in the ladder's order (scale.json tiers), Black Marsh pieces
@@ -146,7 +151,7 @@ class Picker:
         """A person's one worn outfit: a body piece of clothing filed under the first of `materials` that has one the
         wearer's race fits (item_material `races`: the pieces made for the race first, then those every race wears,
         Skyrim's own) and that is the wearer's to wear (dress.may_wear: a people's or an office's garment only for
-        its own; a person's own people's garments before neutral ones), cheapest for the poorest band and dearer up
+        its own; a person's own people's or office's garments before neutral ones), cheapest for the poorest band and dearer up
         the bands. With `taken` (the garments already given in the place), the piece is one of the alternatives near
         the band's, chosen by a stable hash of the person's id and not one already taken while another is free; the
         garment is added to `taken`."""
@@ -154,13 +159,14 @@ class Picker:
         gear = split.item_materials()["gear"]
         for m in materials:
             body = [i for i in self.items if i["sig"] == "ARMO" and "ArmorClothing" in i["keywords"]
-                    and (i.get("slots") or 0) & 0x4 and not i["ench"] and split.material_of(i)[0] == m
+                    and (i.get("slots") or 0) & 0x4 and _plain(i) and split.material_of(i)[0] == m
                     and i["key"] in gear and gear[i["key"]].get("races")]
             for races in ([race], ["*"]):
                 pool = sorted((i for i in body if set(gear[i["key"]]["races"]) & set(races)
                                and dress.may_wear(gear[i["key"]], person)), key=lambda i: (i["value"], i["key"]))
                 rest = pool
-                pool = [i for i in pool if gear[i["key"]].get("people") in dress.peoples_of(person)] or pool
+                pool = [i for i in pool if gear[i["key"]].get("people") in dress.peoples_of(person)
+                        or gear[i["key"]].get("office")] or pool     # may_wear has settled whose office it is
                 if pool:
                     centre = min(len(pool) - 1, (max(band_rank, 1) - 1) * len(pool) // top_rank)
                     if taken is None:
@@ -188,7 +194,7 @@ class Picker:
         slot = {0x80: "feet", 0x8: "hands", 0x1: "head", 0x2: "head", 0x1000: "head"}
         for i in sorted(self.items, key=lambda i: i["key"]):
             g = gear.get(i["key"]) or {}
-            if (i["sig"] == "ARMO" and "ArmorClothing" in i["keywords"] and not (i.get("slots") or 0) & 0x4 and not i["ench"]
+            if (i["sig"] == "ARMO" and "ArmorClothing" in i["keywords"] and not (i.get("slots") or 0) & 0x4 and _plain(i)
                     and person.race_id in (g.get("races") or []) and not g.get("people") and dress.may_wear(g, person)):
                 at = next((n for b, n in slot.items() if (i.get("slots") or 0) & b), None)
                 if at:
