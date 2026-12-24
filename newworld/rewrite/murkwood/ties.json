@@ -1,19 +1,173 @@
 {
  "rows": [
   {
+   "id": "nacydes.nacydes-bounty-salt-tooth",
+   "who": "Nacydes folk",
+   "home": "nacydes",
+   "other": "tribal-camp-m7-m80",
+   "kind": "wanted",
+   "people": [],
+   "tie": "Nacydes would pay to see the band at White-Tooth Mound gone.",
+   "home_owed": "Give Nacydes a person who offers the pay.",
+   "other_owed": "Place the band at White-Tooth Mound as the targets.",
+   "open": null,
+   "said": [
+    "place_note:tribal-camp-m7-m80/present"
+   ]
+  },
+  {
+   "id": "nemeon.eggs-to-the-tree-at-korydon",
+   "who": "the Nemeon family",
+   "home": "nemeon",
+   "other": "korydon",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Nemeon family lays its eggs at Korydon's Hist, and the boat-wife's sons paddle herbs, fish and mended nets up to Korydon in a canoe.",
+   "home_owed": "Give Nemeon family members who take eggs to the tree.",
+   "other_owed": "Place the Hist tree in Korydon where the Nemeon family lays its eggs.",
+   "open": null,
+   "said": [
+    "place_note:nemeon/economy"
+   ]
+  },
+  {
+   "id": "outpost-m13-m79.hutan-tzel-seer-bounty",
+   "who": "the Hutan-Tzel",
+   "home": "outpost-m13-m79",
+   "other": "tribal-camp-m12-m74",
+   "kind": "wanted",
+   "people": [],
+   "tie": "The Hutan-Tzel pay a bounty for the seer who leads the Naga band.",
+   "home_owed": "Give a Hutan-Tzel bounty-giver at Black-Bone Ferry.",
+   "other_owed": "Place the seer as the band's boss.",
+   "open": "",
+   "said": [
+    "place_note:outpost-m13-m79/present"
+   ]
+  },
+  {
+   "id": "outpost-m15-m73.elder-wants-trench-filled",
+   "who": "the naheesh of Lightning Mast",
+   "home": "outpost-m15-m73",
+   "other": "kothringi-ruin-m14-m71",
+   "kind": "hook",
+   "people": [],
+   "tie": "The naheesh of Lightning Mast wants the diggers at Moonstone Hill stopped and their trench filled, and pays for it.",
+   "home_owed": "Give Lightning Mast its naheesh, who makes the request, talks of the trench and pays for the work.",
+   "other_owed": "Place the Sul-Xan trench on the south side of the ruin, ready to be filled, and the dig-leader whose work it is.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m15-m73/present",
+    "place_note:kothringi-ruin-m14-m71/present"
+   ]
+  },
+  {
    "id": "outpost-m15-m73.hides-to-umpholo",
-   "who": "the people of the Lightning Mast",
+   "who": "the people of Lightning Mast",
    "home": "outpost-m15-m73",
    "other": "umpholo",
    "kind": "trades",
    "people": [],
-   "tie": "The people of the Lightning Mast sell hides and smoked fish to Umpholo.",
+   "tie": "The people of Lightning Mast sell hides and smoked fish to Umpholo.",
    "home_owed": "The hunter of the camp, whose hides and smoked fish go out.",
    "other_owed": "Give Umpholo buyers.",
    "open": null,
    "said": [
     "place_note:outpost-m15-m73/economy",
     "place_note:umpholo/economy"
+   ]
+  },
+  {
+   "id": "outpost-m20-m77.relic-buyer-wants-bowls",
+   "who": "a relic-buyer at the Hide Masts",
+   "home": "outpost-m20-m77",
+   "other": "kothringi-ruin-m23-m76",
+   "kind": "trades",
+   "people": [],
+   "tie": "A relic-buyer from Cyrodiil at the Hide Masts pays well for unbroken Kothringi bowls, and the raiders at Shard Hills sell them to that buyer.",
+   "home_owed": "Give the Hide Masts a relic-buyer who asks for the bowls and pays for them.",
+   "other_owed": "Place unbroken Kothringi bowls to take, the raiders who sell them and their trench.",
+   "open": null,
+   "said": [
+    "place_note:kothringi-ruin-m23-m76/economy"
+   ]
+  },
+  {
+   "id": "tribal-camp-m12-m74.hiss-bank-extort-tzel-haar",
+   "who": "Naga of the Spine",
+   "home": "tribal-camp-m12-m74",
+   "other": "outpost-m13-m79",
+   "kind": "guards",
+   "people": [],
+   "tie": "The Naga of the Spine rob the ferry at Black-Bone Ferry, and their seer tells them when the ferry is full.",
+   "home_owed": "Give the band goods taken from the river boats.",
+   "other_owed": "Place the ferry at Black-Bone Ferry, and a ferryman who speaks of the robbers.",
+   "open": "",
+   "said": [
+    "place_note:outpost-m13-m79/present",
+    "place_note:tribal-camp-m12-m74/economy"
+   ]
+  },
+  {
+   "id": "umpholo.umpholo-river-goods",
+   "who": "Umpholo river folk",
+   "home": "umpholo",
+   "other": "slough-point",
+   "kind": "carries",
+   "people": [],
+   "tie": "The river folk of Umpholo carry river fish, clay pots and reed to Slough Point.",
+   "home_owed": "Give Umpholo folk who carry fish, clay and reed goods out.",
+   "other_owed": "Give Slough Point buyers of fish, pots and reed.",
+   "open": null,
+   "said": [
+    "place_note:umpholo/economy"
+   ]
+  },
+  {
+   "id": "umpholo.white-light",
+   "who": "Umpholo reed-cutters",
+   "home": "umpholo",
+   "other": "ayleid-ruin-m18-m71",
+   "kind": "knows",
+   "people": [],
+   "tie": "Reed-cutters say a white light moves in the flooded hall at night and see its arches from their flats.",
+   "home_owed": "Reed-cutters who tell of the light.",
+   "other_owed": "The white light at night.",
+   "open": null,
+   "said": [
+    "place_note:umpholo/present",
+    "place_note:ayleid-ruin-m18-m71/hooks",
+    "place_note:ayleid-ruin-m18-m71/people"
+   ]
+  },
+  {
+   "id": "outpost-1-m75.last-sap-skin",
+   "who": "the sap-gatherers' kin at Helstrom",
+   "home": "outpost-1-m75",
+   "other": "helstrom",
+   "kind": "hook",
+   "people": [],
+   "tie": "The last skin of sap drawn before the root died hangs in the root-knot hall at Bled Root, and the sap-gatherers' kin at Helstrom ask after it.",
+   "home_owed": "Place the last sap-skin over the gatherers' chest behind the root-knot.",
+   "other_owed": "Give Helstrom talk of the dead root and gatherers' kin who ask after the sap-skin.",
+   "open": null,
+   "said": [
+    "place_note:outpost-1-m75/economy"
+   ]
+  },
+  {
+   "id": "outpost-1-m81.last-clutch",
+   "who": "the egg-tenders who fled Thtithil-Gah",
+   "home": "outpost-1-m81",
+   "other": "helstrom",
+   "kind": "hook",
+   "people": [],
+   "tie": "The egg-tenders' last clutch, marked with the Root-Folk's sap-drop, lies among the Ghost People's stolen eggs under Thtithil-Gah; its kin in Helstrom would give anything to have it back.",
+   "home_owed": "Place the marked clutch in the deepest hall.",
+   "other_owed": "Give Helstrom an egg-tender who fled Thtithil-Gah and grieves the clutch.",
+   "open": null,
+   "said": [
+    "place_note:outpost-1-m81/present"
    ]
   },
   {
@@ -28,7 +182,7 @@
    "other_owed": "Give Ixu-Maan the warden who asks after his brother.",
    "open": null,
    "said": [
-    "place_note:outpost-6-m77/hooks",
+    "place_note:outpost-6-m77/present",
     "place_note:outpost-m2-m79/hooks"
    ]
   },
@@ -44,7 +198,8 @@
    "other_owed": "Give Nacydes the guide's daughter, who waits for word of him.",
    "open": null,
    "said": [
-    "place_note:outpost-m3-m83/hooks"
+    "place_note:outpost-m3-m83/present",
+    "place_note:nacydes/present"
    ]
   },
   {
@@ -59,7 +214,7 @@
    "other_owed": "Give Ixu-Maan talk of the gatherer taken north.",
    "open": null,
    "said": [
-    "place_note:tribal-camp-m2-m71/hooks"
+    "place_note:tribal-camp-m2-m71/present"
    ]
   },
   {
@@ -74,8 +229,8 @@
    "other_owed": "A coil of wire rope beside the bridge.",
    "open": null,
    "said": [
-    "place_note:nemeon/hooks",
-    "place_note:kothringi-ruin-m23-m76/hooks"
+    "place_note:nemeon/present",
+    "place_note:kothringi-ruin-m23-m76/present"
    ]
   },
   {
@@ -85,13 +240,13 @@
    "other": "outpost-m7-m77",
    "kind": "hook",
    "people": [],
-   "tie": "The naheesh of Black-Bone Ferry has had no word since the rains from the six people of the post at Wamasu-Uxith and asks travellers to find out why.",
+   "tie": "The naheesh of Black-Bone Ferry has had no word since the rains from the six people of the post at Wamasu-Uxith and asks travellers why.",
    "home_owed": "The naheesh, who asks after the post.",
    "other_owed": "The six dead of the post and the totem that a storm split.",
    "open": null,
    "said": [
-    "place_note:outpost-m13-m79/hooks",
-    "place_note:outpost-m7-m77/hooks"
+    "place_note:outpost-m13-m79/present",
+    "place_note:outpost-m7-m77/present"
    ]
   },
   {

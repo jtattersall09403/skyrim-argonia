@@ -88,5 +88,23 @@
   "old": "- Salt-Tooth's feather armband moves to the Smiling Stones, where the lost hunter wore it.",
   "new": "- The feather armband is at Medusa Fig, where the lost hunter wore it.",
   "why": "the new names"
+ },
+ {
+  "file": "docs/design/kits-audit.md",
+  "old": "Blackrose Prison, the Naga's Throat, Gideon South Watch",
+  "new": "Blackrose Prison, Gideon South Watch",
+  "why": "the place is a xanmeer now, with no Imperial cellar under it"
+ },
+ {
+  "file": "docs/design/kits-audit.md",
+  "old": "Salt-Tooth Mound, Mud-Croak Mere, Kelp-Mouth",
+  "new": "Leaning Stakes, Black-Bone Ferry, Kelp-Mouth",
+  "why": "the two have an Ayleid hall and clay galleries now, and the Wild Deep makes the clay chamber and the glass cellar"
+ },
+ {
+  "file": "story/design/quests/lines/sisei-xul.md",
+  "old": "the Naga camp at Hiss-Bank",
+  "new": "the Naga camp at the Spine",
+  "why": "the second name of the camp is dropped, and the quest calls it the Spine everywhere else"
  }
 ]
