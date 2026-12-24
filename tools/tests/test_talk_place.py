@@ -1,4 +1,4 @@
-"""Talk for a drafted place of the new world (talk-write): Teel-Fen Weir's talkers and speaker briefs."""
+"""Talk for a drafted place of the new world (talk-write): Teel-Fen's talkers and speaker briefs."""
 import json
 import re
 
@@ -67,7 +67,7 @@ def test_a_building_named_with_its_own_article_is_never_the_the():
 
 
 def _kit_place(tmp_path, monkeypatch, work=None):
-    """Teel-Fen Weir's records with a kit-built placement: one person works in a room whose door names it only by
+    """Teel-Fen's records with a kit-built placement: one person works in a room whose door names it only by
     `door.to_space` (no `door_from`), as Gideon's do."""
     import shutil
     root = tmp_path / "tree"
