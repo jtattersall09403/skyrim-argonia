@@ -205,10 +205,17 @@ def grade(look: str, tod: str, kind: str) -> dict[str, float]:
     return g
 
 
+NIGHT_WARMTH = 0.86         # red to blue in the night's tint: the middle of the 52 weathers `Skyrim*` of Skyrim.esm (.63 to 2.16)
+
+
 def tint(look: str, cid: str, band: str, tod: str, kind: str) -> list[int]:
     """The image space's tint: the hour's sunlight over the horizon, so the grade leans the way the light does."""
     p = palette(look, cid, band, tod, kind)
-    return at(mix(p["SunlightColor"], p["HorizonColor"], 0.5), 200)
+    c = at(mix(p["SunlightColor"], p["HorizonColor"], 0.5), 200)
+    if tod == "Night":      # the night's sky and light are blue already; a blue grade over them takes the warmth from every lamp
+        grey = at([1, 1, 1], 200)
+        c = next(q for k in range(21) if min((q := mix(c, grey, k / 20))[0] / q[2], 1.0) >= NIGHT_WARMTH)
+    return c
 
 
 # ---- the height fog (Community Shaders' Exponential Height Fog, tools/newworld/atmosphere_cs.py) -------------------

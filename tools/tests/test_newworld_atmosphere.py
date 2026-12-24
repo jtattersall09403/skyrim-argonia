@@ -244,3 +244,15 @@ def test_neighbours_differ_by_colour_sight_or_weather():
           "sets": {r: [["W_Fair", 50], ["W_Rain", 50]] for r in "abc"}}
     assert A.neighbours_alike(sp, {"a vs b": 5.0, "a vs c": 5.0}, 10.0) == ["a vs b"]
     assert A.neighbours_alike(sp, {"a vs b": 11.0}, 10.0) == []
+
+
+def test_no_night_grade_is_bluer_than_the_middle_of_skyrims():
+    """Every lamp under Lake Ulaish's fair night looked pink-white (Gideon, walk fault F022): the tint takes the colour out
+    of what it covers, eight parts in ten of it."""
+    from tools.newworld import looks
+    for look in looks.LOOKS:
+        for cid in looks.CLASSES:
+            for band in looks.BANDS:
+                for kind in ("fair", "cloudy", "mist", "rain", "storm"):
+                    r, _, b = looks.tint(look, cid, band, "Night", kind)
+                    assert r / b >= looks.NIGHT_WARMTH - .02, (look, cid, band, kind)
