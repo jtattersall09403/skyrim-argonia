@@ -32,6 +32,11 @@ folder).
 | The stock rules at every place (`python -m tools.places.stock.rules`), when the lane changed a stock rule, `reach.json`, `items.json` or the materials | A rule or a retiered item that some other place's goods now break. | about 40 s, most of it waiting; 10 s of processor |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
 
+One landing command runs at a time in a worktree: `make land` and `land.sh` hold the lock `land.lock` in the worktree's
+git folder, and a second one ends at once, saying which holds it. A step that commits, and the stamp, first ask that HEAD
+is the commit the check read and that no rebase is under way (`head_stands` in `tooling/land_gate.py`); else nothing is
+committed and the check is red.
+
 Each step is a check or a maker. A **check** judges and writes nothing that is committed; the blackout trial skips and
 logs it. A **maker** writes committed files that other things are built from, and judges nothing: the place files in
 canonical order, the world tables, the story digest, the block-shape tally. The makers stand in one function (`makers` in

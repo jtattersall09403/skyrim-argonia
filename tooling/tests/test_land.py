@@ -254,3 +254,37 @@ def test_card_marks_of_an_earlier_try_are_dropped_so_no_row_keeps_a_pre_rebase_s
     assert r.returncode == 0, r.stderr
     log = git(main, "log", "--format=%s", "origin/main")
     assert "the lane's work" in log and "Cards marked: ask:x" not in log
+
+
+def test_one_landing_command_at_a_time_in_a_worktree(tmp_path):
+    """2026-12-24: a lane's `make land` overlapped its own rebase and committed main's old place files (1a65937ae)."""
+    import fcntl
+    main, lane = setup(tmp_path)
+    (lane / "a.txt").write_text("b\n\n\n\nz\n"); git(lane, "commit", "-qam", "lane"); stamp(lane)
+    lock = Path(git(lane, "rev-parse", "--absolute-git-dir")) / "land.lock"
+    with open(lock, "w") as fh:
+        fh.write("make land (pid 1, since 20:00:00)"); fh.flush()
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        r = land(main, lane)
+        assert r.returncode == 1 and "make land (pid 1" in r.stderr and "pushed" not in r.stdout
+        g = subprocess.run([ENV["PY"], "tooling/land_gate.py", "--base", "origin/main"], cwd=lane, capture_output=True, text=True, env=ENV)
+        assert g.returncode == 1 and "REFUSED: make land (pid 1" in g.stderr
+    r = land(main, lane)
+    assert r.returncode == 0 and "pushed" in r.stdout, r.stderr
+
+
+def test_the_check_commits_nothing_when_head_moved_since_it_read(tmp_path):
+    main, lane = setup(tmp_path)
+    code = ("import sys, subprocess, os; sys.path.insert(0, 'tooling'); import land_gate as G; from pathlib import Path\n"
+            "G._HEAD = G._git('rev-parse', 'HEAD')\n"
+            "Path('a.txt').write_text(sys.argv[1] + '\\n')\n"
+            "assert G.commit_own(['a.txt'], 'the first')\n"      # its own commit moves the head it stands on
+            "Path('a.txt').write_text('old\\n')\n"
+            "if sys.argv[1] == 'moved': subprocess.run(['git', 'commit', '-q', '--allow-empty', '-m', 'another hand'])\n"
+            "else: os.makedirs(G._git('rev-parse', '--absolute-git-dir') + '/rebase-merge')\n"
+            "G.commit_own(['a.txt'], 'the second')\n")
+    for how, said in (("moved", "HEAD moved from"), ("rebase", "a rebase is at work")):
+        r = subprocess.run([ENV["PY"], "-c", code, how], cwd=lane, capture_output=True, text=True, env=ENV)
+        assert r.returncode == 1 and said in r.stderr and "a.txt" in r.stderr, r.stderr
+        assert "the second" not in git(lane, "log", "--format=%s")
+        git(lane, "checkout", "-q", "HEAD", "--", "a.txt")

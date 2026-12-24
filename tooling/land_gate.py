@@ -322,6 +322,56 @@ TOOL_WRITTEN = re.compile(r"^newworld/places/(formid_blocks\.json|[^/]+/(formids
                           r"|^newworld/story/(quests|scenes)/formids\.json$")
 
 
+# one lock a worktree over `make land` and `tooling/land.sh` (2026-12-24: a lane's `make land` read the place files while
+# the same lane's rebase had main's old ones checked out, and committed those over Thorn's rows: 1a65937ae). land.sh
+# takes the same file and calls this tool under it (LAND_LOCK_HELD).
+LOCK_ENV = "LAND_LOCK_HELD"
+_LOCK = None          # the open lock file, held until the process ends
+_HEAD: str | None = None   # the commit this check reads; its own commits move it, nothing else may
+
+
+def lock_worktree() -> None:
+    """Hold this worktree's landing lock, or end at once saying which command has it."""
+    global _LOCK
+    import fcntl
+    f = Path(_git("rev-parse", "--absolute-git-dir")) / "land.lock"
+    if _LOCK is not None or os.environ.get(LOCK_ENV) == str(f):
+        return
+    fh = open(f, "a+")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.seek(0)
+        sys.exit(f"LAND GATE REFUSED: {fh.read().strip() or 'another landing command'} is at work in this worktree: "
+                 "wait for it to end, then run this again")
+    fh.truncate(0)
+    fh.write(f"make land (pid {os.getpid()}, since {time.strftime('%H:%M:%S')})")
+    fh.flush()
+    _LOCK = fh
+
+
+def head_stands(files=()) -> None:
+    """End the check when HEAD moved, or a rebase began, since it read its files: what it made is of another commit."""
+    d = Path(_git("rev-parse", "--absolute-git-dir"))
+    busy = any((d / n).exists() for n in ("rebase-merge", "rebase-apply"))
+    now = _git("rev-parse", "HEAD")
+    if _HEAD is None or (now == _HEAD and not busy):
+        return
+    left = f"; it rewrote {' '.join(files)} from the old files: `git checkout HEAD -- <them>` unless an edit of yours is in them" if files else ""
+    sys.exit(f"LAND GATE RED: {'a rebase is at work' if busy else f'HEAD moved from {_HEAD[:9]} to {now[:9]}'} in this worktree "
+             f"since the check read its files: nothing is committed or stamped{left}. Then run make land again, alone")
+
+
+def own_commit(message: str, files: list[str]) -> bool:
+    """A commit of the check's own, by path, only on the commit it read."""
+    global _HEAD
+    head_stands(files)
+    r = subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-m", message, "--", *files])
+    if _HEAD is not None:
+        _HEAD = _git("rev-parse", "HEAD")
+    return r.returncode == 0
+
+
 def commit_tool_written() -> list[str]:
     """Commit, by path, the tracked files the check's own runs changed, when they are the only changes; returns them."""
     # the names alone: a stripped porcelain line loses its first column (" M f" read as "ewworld/..."), which once
@@ -329,8 +379,8 @@ def commit_tool_written() -> list[str]:
     dirty = _git("diff", "--name-only", "HEAD").split()
     if not dirty or not all(TOOL_WRITTEN.match(f) for f in dirty):
         return []
-    subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-m", "The files the lane check's own runs wrote (form ids, "
-                    "time log)\n\nCards: none - written by the check, no card of the board", "--", *dirty])
+    own_commit("The files the lane check's own runs wrote (form ids, time log)\n\n"
+               "Cards: none - written by the check, no card of the board", dirty)
     return dirty
 
 
@@ -344,10 +394,9 @@ def commit_own(files: list[str], what: str) -> bool:
     files = [f for f in files if _git("status", "--porcelain", "--", f)]
     if not files:
         return False
-    r = subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-m", f"{what} (written by the lane check)\n\n"
-                        "Cards: none - written by the check, no card of the board", "--", *files])
+    ok = own_commit(f"{what} (written by the lane check)\n\nCards: none - written by the check, no card of the board", files)
     print(f"land gate: committed {what}: {' '.join(files)}", flush=True)
-    return r.returncode == 0
+    return ok
 
 
 def ledgers() -> list[str]:
@@ -852,6 +901,7 @@ def blackout_gate(a, paths: list[str]) -> int:
     print(blackout.banner(len(skipped)))
     print("LAND GATE " + ("GREEN" if ok else "RED") + f" ({len(paths)} changed files, blackout)")
     if ok and a.base and not a.paths:
+        head_stands()
         wrote = commit_tool_written()
         if wrote:
             print(f"land gate: committed what its own runs wrote: {' '.join(wrote)}")
@@ -879,6 +929,19 @@ def blackout_holds(base: str) -> int:
 
 
 def main(argv=None) -> int:
+    global _HEAD, _LOCK
+    outer = _HEAD is None
+    try:
+        return _main(argv)
+    finally:
+        if outer:      # the check is over (a check inside a landing's step leaves the landing's own hold standing)
+            _HEAD = None
+            if _LOCK is not None:
+                _LOCK.close()
+                _LOCK = None
+
+
+def _main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base")
     ap.add_argument("paths", nargs="*")
@@ -908,6 +971,12 @@ def main(argv=None) -> int:
             print(f"rebase first: main changed what the checks run ({', '.join(behind[:4])}{' ...' if len(behind) > 4 else ''}): "
                   f"`git rebase {a.tooling_behind}`, then run the check")
         return 1 if behind else 0
+    if a.holds or (a.base and not a.paths):   # the forms that commit and stamp: one at a time in a worktree
+        global _HEAD
+        lock_worktree()
+        _HEAD = None
+        head_stands()
+        _HEAD = _git("rev-parse", "HEAD")
     if a.holds and blackout_on():
         return blackout_holds(a.holds)
     if a.holds:
@@ -1177,6 +1246,7 @@ def main(argv=None) -> int:
         import lane_reds
         lane_reds.record(_git("rev-parse", "--abbrev-ref", "HEAD"), RED_STEPS)
     if ok and a.base and not a.paths:
+        head_stands()
         wrote = commit_tool_written()
         if wrote:
             print(f"land gate: committed what its own runs wrote: {' '.join(wrote)}")

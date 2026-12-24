@@ -19,6 +19,12 @@ wt="$(cd "$1" 2>/dev/null && pwd)" || die "no worktree $1"
 branch=$(git -C "$wt" rev-parse --abbrev-ref HEAD)
 main="$(dirname "$(git -C "$wt" rev-parse --path-format=absolute --git-common-dir)")"
 [ "$wt" != "$main" ] || die "the main tree never lands itself: land from a lane's worktree"
+# one landing command at a time in a worktree: the lock `make land` takes too (tooling/land_gate.py, lock_worktree)
+lock="$(git -C "$wt" rev-parse --absolute-git-dir)/land.lock"
+exec 9<>"$lock" || die "the lock $lock could not be opened"
+flock -n 9 || die "$(cat "$lock" 2>/dev/null) is at work in this worktree: wait for it to end, then land again"
+printf 'land.sh (pid %s, since %s)' "$$" "$(date +%H:%M:%S)" > "$lock"
+export LAND_LOCK_HELD="$lock"
 # what a check's own runs wrote (form ids, time-log rows) is committed here, never a reason to refuse a green landing
 tool_re='^newworld/places/(formid_blocks\.json|[^/]+/(formids(\.[0-9]+)?\.json|timelog\.jsonl))$|^newworld/story/(quests|scenes)/formids\.json$'
 dirty=$(git -C "$wt" status --porcelain --untracked-files=no | cut -c4-)
@@ -90,6 +96,7 @@ Cards: none - written by the landing, no card of the board" -- 'newworld/places/
   if git -C "$wt" push -q origin HEAD:main 2>/dev/null; then landed="pushed: origin/main is at $(git -C "$wt" rev-parse --short HEAD); $rerun"; break; fi
 done
 [ -n "$landed" ] || die "push refused five times (main kept moving): land again"
+flock -u 9; exec 9>&-; unset LAND_LOCK_HELD   # let go before the lasting jobs below start: they would inherit it
 echo "land: $landed ($(( $(date +%s) - t0 )) s)"
 # every landing in one log (the audit's table of landings: when, what, how long, what ran again)
 st="${ARGONIA_STATE:-$HOME/.argonia/state}"; mkdir -p "$st" && "$PY" -c 'import json,sys,time; print(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sha": sys.argv[1], "branch": sys.argv[2], "s": int(sys.argv[3]), "landed": sys.argv[4]}))' \
