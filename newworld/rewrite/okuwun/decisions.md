@@ -37,9 +37,9 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 | The House on the Line | Capstan House | Seafalls people, English: the capstan stands in front of the door. Like Broken Tusk |
 | Tazhul | Uxith-Tzel | The Root-Folk, Jel: *uxith* nest, *tzel* place. Like Norg-Tzel |
 | The Bed Nest | Hackwing Nest | Travellers on the Aroxhu track, English, for what is there |
-| Sethiral | Ald Sethan | Dunmer: *ald* old, and the family Sethan (Morrowind:Ancestral Tombs). Like Ald Redaynia |
+| Sethiral | Ald Sethan | Dunmer traders of Thorn, who knew it only as a ruin, Dunmer: *ald* old, and the family Sethan (Morrowind:Ancestral Tombs). Like Ald Redaynia |
 | Mazurath | Maren Tomb | Dunmer: the family Maren (Morrowind:Ancestral Tombs). Like the family tombs of Vvardenfell |
-| Anvadas | Andas Manor | Dunmer: the family Andas (Morrowind:Ancestral Tombs). Like Indarys Manor |
+| Anvadas | Andalas Manor | Dunmer: the family Andalas (Morrowind:Ancestral Tombs). Like Indarys Manor |
 
 ## The set
 
@@ -47,7 +47,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 
 ### 1. Saltstack (`farm-28-m87`), found form, met from afar. NEW IDEA
 - **Sentence.** The lore has Argonians who build what is meant to be temporary (`fact.temporary-building`: "Modern Argonians build
-  structures meant to be temporary"); here, because the flat behind the shore gives no timber, reed or clay, **the house is of salt
+  structures meant to be temporary"); here, because the salt flat itself gives no timber, reed or clay, **the house is of salt
   blocks**, and every rain takes some of it away.
 - **Made by, and why here.** A family of Seafalls, out of the crust of their own pans. The saw-marks are on the newest blocks, and the
   oldest are worn round like soap.
@@ -56,7 +56,8 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
   floor of brine to the waist.
 - **The player** wades the melt cellar and breaks a cured raider out of the salt (a posed body, an activator). **He takes** the raider's
   sword, elven, which drains a foe's stamina.
-- **Now.** One wall of the cellar has slumped, and the raider's boots stick out of it. His crew left him there. Mudcrabs in the brine.
+- **Now.** One wall of the cellar has slumped, and the raider's boots stick out of it. His crew left him there. Hackwings sun themselves on the crust
+  outside, as the lore has them do on rocks.
 - **Not chosen.** (a) A salt grotto dug as a mine: Coldbrine Mine is that. (b) Seaweed ricks as tall as houses, burnt for salt: good
   smoke, but Smoking Byre has the smoke. The chosen one is the better find because the house itself is the salt.
 
@@ -68,8 +69,8 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
   ditches. Hides with the bald rings of sloughskin hang by the door.
 - **Outline.** One long turf-covered barn like a green hill, with smoke standing from a row of vents along its back.
 - **Under.** The flue: a clay tunnel two metres high from the fire-mouth in the bank to the floor of the barn, with side ovens.
-- **The player** walks up the flue in the smoke and clears the crabs that have blocked it. **He takes** gloves of smoked guar hide that
-  resist disease, which a player who is not an Argonian wants early.
+- **The player** walks up the flue in the smoke and clears the rats that have nested in it and blocked it. **He takes** a jerkin of smoked guar
+  hide that resists disease, which a player who is not an Argonian wants early.
 - **Now.** The flue is blocked, half the barn has no smoke, and three guar have sloughskin.
 - **Carries.** Jeen-Wei and the guar, the turf longhouse with the family at one end, one outer door and the chest (Chainbreakers 6).
 - **Not chosen.** (a) Jugs reared from seed, as the review suggests: Teel-Fen has reared seeds. (b) A grazing mound with a ramp above
@@ -80,10 +81,11 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
   silt in the bottom rooms, **the people have gone up instead of away**, and built each new storey on the wall of the last.
 - **Made by, and why here.** The Clay-Mound people, of the lake's own mud. The old flood lines show as bands across the wall.
 - **Outline.** One high thick curved wall on the shore, stepped down at one end, with the clay buttresses running up past the roof as fins.
-- **Under.** The first village: a street under the wall, silted to the knee, its doorways still open and its ovens cold.
+- **Under.** The first village: a street under the wall, silted to the knee, its doorways still open and its ovens cold. The clay that
+  buried it has shut the lake out of it, so it is the driest place in Gaweja, and the seed rice is stored there.
 - **The player** goes through a broken patch of plaster and walks a buried street in at the old doors. **He takes** a jade amulet that
   adds to its wearer's health, from the seed-warden's jar.
-- **Now.** The dry rooms of the old street are the seed store. Giant centipedes have dug in, and planting is near.
+- **Now.** Giant centipedes have tunnelled through the clay from the lake side. Water is coming in along their holes, and planting is near.
 - **Not chosen.** (a) A clay breakwater with rooms in it: no lore of ours. (b) A village of kilns: Armanias, Marzai and Arorha are.
 
 ### 4. Capstan House (`homestead-29-m88`), found form, met at the rim. NEW IDEA
@@ -105,7 +107,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Outline.** One root that humps out of the swamp four times, the second hump the highest.
 - **Under.** The nest gallery, where the root goes back into the bank: a tunnel of rootlets lit by drops of sap, with the clutch in it.
 - **The player** walks up the back of the root from hump to hump, and goes down where it enters the ground to kill the snakes that take
-  eggs. **He takes** the egg-minder's thanks, a hood that makes healing spells cost less.
+  eggs. **He takes** the egg-minder's thanks, gloves that make healing spells cost less.
 - **Now.** Two eggs of the clutch have gone dull. (House Cardruhn 4 and Sisei-Xul 5 say why.)
 - **Carries.** The trap-line path running north, the staked dead along it, two hunters who fight for them.
 - **Not chosen.** (a) Lodges in a cut root, trained as walls: Vel-Sapha Stand and Calyphe are near it. (b) A hatchery in warm mud: no
@@ -115,7 +117,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Sentence.** The lore has hackwings, "giant birds with long saw-like beaks" (`fact.hackwings`); here, because nothing in the marsh
   is strong enough to turn them out, **they have built on the same nest for generations**, and it is as wide as a barn.
 - **Made by, and why here.** The birds, of branches and boat timber from the river, on the only dead trees left standing on this bank.
-  Tribeless Naga camp under it for the hides, which make the best light armour in the marsh (`fact.hackwing-hides`).
+  Tribeless Naga camp under it for the hides, which hunters prize for armour (`fact.hackwing-hides`).
 - **Outline.** An enormous shaggy bowl on three bare trunks, with a fourth fallen against it.
 - **Inside.** The middle trunk has rotted out, and a hole in the nest's floor drops into it. What the birds let fall lies at the bottom.
 - **The player** fights up a fallen trunk into the nest. **He takes** a cuirass of hackwing hide that adds to stamina, from the band's
@@ -127,7 +129,8 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Sentence.** The lore has Dunmer who build heavy curved vaults to outlast disaster ("If you consider disaster inevitable, then
   survivability is a key virtue", `fact.skin-stealer-vaults`); here, because a river ran between the two halves of the holding, **the
   vault carries the river on its back**.
-- **Made by, and why here.** The Sethan family of the Cantemiric Velothi, to close the river to boats. The iron rings of the chain are in
+- **Made by, and why here.** The Sethan family of the Cantemiric Velothi, to close the river to boats. The cited line speaks of Daedric shrines;
+  that a household built its own works the same way is part of our one step. The iron rings of the chain are in
   both towers. The Flu killed them in 2E 560.
 - **Outline.** Two black towers far apart, one on the bank and one standing in the river, with nothing between them but water.
 - **Under.** One long vaulted hall below the river bed, with the family's tombs in its sides, from the foot of one tower to the other.
@@ -135,8 +138,8 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
   which chills and slows.
 - **Now.** The door half-way is shut from the far side, and hums. The weight of the river going over makes it shake, as anyone can
   feel with a hand on the wall. The house's keeper comes and goes by boat.
-- **Carries.** Sisei-Xul 9 whole: the sealed humming door below the river, the bound ghost, the stakes, the keeper; the upper galleries
-  of the bank tower are clear, and Yina's Agaceph read there by day.
+- **Carries.** Sisei-Xul 9 whole: the sealed humming door below the river, the bound ghost, the stakes, the keeper; the Velothi
+  dead in the halls of the bank tower on the way down. Yina's Agaceph read by day on its open roof gallery, above the halls.
 - **Not chosen.** (a) A tower whose lower halls are flooded and dived, as the review suggests: Yina, 64 metres away, is a house of
   floors from dry to drowned. (b) A Velothi bridge: Bala Karag is that.
 
@@ -158,10 +161,10 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 
 ### 9. Xibcan, afloat, met from afar. NEW IDEA
 - **Sentence.** The lore has Agaceph who travel on "razor-thin one-person rafts" (`regions/middle-argonia.md`); here, because the black
-  swamp has no bank to draw them up on, **they stand the rafts on end**, leaned together into houses.
+  swamp has no firm bank to draw them up on, **they stand the rafts on end**, leaned together into houses.
 - **Made by, and why here.** The eight Agaceph of the hamlet and their dead, whose rafts stay in the stack. Each is painted in its owner's own
   colours.
-- **Outline.** Five tall sheaves of upright painted blades on moored decks.
+- **Outline.** Five tall sheaves of upright painted blades, two and three rafts high, on moored decks.
 - **Under.** Small: baskets of eels and a sunk load of mission glass on the swamp floor, under the largest deck.
 - **The player** climbs the ramp that winds up inside the tallest sheaf, between the rafts, to the painters' loft. **He takes** a painted
   hood that makes Illusion spells cost less.
@@ -185,7 +188,8 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
   give up its plot, so their cottage is on the top.
 - **Outline.** A wide low rim, and one thick red pillar standing up out of it with a small thatched house on top.
 - **Under.** The pool has rings of old diggings down to ten metres, for a swimmer. Inside the pillar the tower goes down dry.
-- **The player** crosses a neck of clay over the pool and goes down inside a tower whose outside is under water. **He takes** an elven war
+- **The player** crosses a neck of clay over the pool and goes down inside a tower whose outside is under water, past its traps to its one guardian, a
+  bound storm atronach. **He takes** an elven war
   axe that strikes with lightning.
 - **Now.** The neck broke open last year and showed a door. The diggers went in as far as the round hall, lost two men to its traps, and
   will not go back.
@@ -198,9 +202,9 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Made by, and why here.** The potters, coil on coil, in a kiln built round her. A row of older clay boats on the beach shows how they came to it.
 - **Outline.** A high-prowed ship standing inside half a broken dome.
 - **Under.** The hold, ribbed and red like the inside of a jar; the fire-tunnels of the kiln below her.
-- **The player** boards a ship made of pottery and goes along her hold striking the plates, until one is dull. **He takes** the
+- **The player** boards a ship made of pottery and goes along her hold striking her sides, until one place is dull (a line of text says so). **He takes** the
   boat-wright's hammer, which drives off the walking dead.
-- **Now.** A Dunmer trader of Tear is to fetch her at the new moon, and the boat-wright knows that one plate is bad.
+- **Now.** A Dunmer trader of Tear is to fetch her at the new moon, and the boat-wright knows that there is a flaw in her side.
 - **Gone.** The dead priest who bought her, and the children who died of moon sugar.
 
 ### 13. Redclay Watch (`outpost-28-m86`), shaped earth, met from afar. MEND
@@ -209,7 +213,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Made by, and why here.** The spears of Renhu and Khiar. Five cannot guard the road, so they built what would call fifty.
 - **Outline.** A square block of red earth with a flat overhanging lip and one tall hide tent at the edge.
 - **Under.** The drum room, a round clay chamber under the skin, with sound-mouths out through the sides of the mound, and a bone pit.
-- **The player** goes in by a sound-mouth and fights inside a drum. **He takes** Block lessons from the watch-leader.
+- **The player** goes in by a sound-mouth and fights inside a drum. **He takes** Block lessons from the watch-leader, given on the drumhead, where a pupil hears each bad step.
 - **Now.** They have a raider of Skeith tied to the tent post, and his crew is coming for him.
 - **Carries.** MN10's landmark; Chainbreakers 8 and its safe bed.
 
@@ -233,7 +237,8 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Under.** The cave behind the fall, hung with an ear-shell for each of the dead, and a flooded chart cave below it.
 - **The player** walks behind a waterfall and dives to the pilots' charts, scratched on the inside of shells. **He takes** what a diver
   needs from the pilot-elder: the Waterbreathing tome, potions and scrolls of Swift Swim.
-- **Now.** The fall is so loud that people talk with hands and frills; Jel "is inseparable from body language". A pupil must bring up a
+- **Now.** The fall is so loud that people sign to each other, which the player is told in talk and in text (no new
+  animation); Jel "is inseparable from body language". A pupil must bring up a
   reading from the chart cave to be made a pilot, and slaughterfish have moved in.
 - **Carries.** The boat stop (MN10 and the routes), the pilot-elder (Merchants 10), the burnt barge-store.
 
@@ -241,23 +246,24 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Sentence.** The lore has "wamasu hide into tarps and organs into lanterns" (`topics/ecology-encounters-loot.md`); here, because spray
   puts out every oil lamp on this reef, **the lantern is a lighthouse's**.
 - **Made by, and why here.** The Company left a round tower half built. The wamasu nested on the rock (coastal wamasu do,
-  `fact.wamasu-lightning-eggs`), and its light drew boats on to the reef until the pilots killed it. They raised its hide on its own black
-  ribs over the stump, with the light inside.
+  `fact.wamasu-lightning-eggs`), and its light drew boats on to the reef until the pilots killed it. They raised its hide on ship's
+  spars over the stump, with the light inside.
 - **Outline.** A broad round stump of a tower under a hunched black hood with a glow in its mouth.
-- **Under.** The boat-slip cave, with the beast's nest and its cold eggs.
-- **The player** climbs an outside stair into a rib cage with a lamp in it, and goes down to the nest. **He takes** a shield of wamasu
+- **Under.** The tower's own cellar, open to the sea on one side, where the beast nested: its bed of wrack and its cold eggs.
+- **The player** climbs an outside stair to a lamp cut out of a beast, and goes down inside the tower to the nest. **He takes** a shield of wamasu
   hide that resists shock.
 - **Now.** The light is weaker every month. The tender has heard that young wamasu are lying by the Renhu road.
 
-### 17. Andas Manor (`velothi-ruin-24-m84`), found form, met from afar. MEND
+### 17. Andalas Manor (`velothi-ruin-24-m84`), found form, met from afar. MEND
 - **Sentence.** The lore has "Imperial houses built on the same soil sank" (`topics/material-culture.md`); here, because **the house was a
   Velothi family's and of one piece**, only its corner went down, and it stands tipped.
-- **Made by, and why here.** The Andas family, on what they took for a ridge. The crack where the ground let go is still open.
+- **Made by, and why here.** The Andalas family, on what they took for a ridge. The crack where the ground let go is still open.
 - **Outline.** One massive black house leaning far over, its high corner against the sky and its low corner under the marsh.
 - **Under.** The low rooms are flooded, and everything that slid is there; below them is the vault.
 - **The player** climbs floors that slope like a roof and drops into the heap of three hundred years' furniture. **He takes** a staff
   that makes foes flee.
-- **Now.** The hostile dead of the household, crocodiles in the drowned court, and a tablet that opens the vault.
+- **Now.** The house slipped again last season. A crack has opened in the high wall, wide enough to walk through, and the hostile dead
+  come out by it. Crocodiles came in at the low corner.
 - **Gone.** The levelled tables, the manners, the marble.
 
 ### 18. Yina, half in the water (a house of floors, dry to drowned), met from afar. MEND
@@ -266,19 +272,29 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
   year**, and they use every floor.
 - **Made by, and why here.** The Sethans' river house, slate and brick. Yina's Agaceph moored to its chimneys and moved in from the top.
 - **Outline.** Low raft-houses among a crowd of thin black chimneys of all heights.
-- **Under.** The attic is dry, the next floor ankle deep, the next to the waist, the last full, with a garden door.
+- **Under.** The attic is dry, the next floor ankle deep, the next to the waist, the last full, with an open garden doorway.
 - **The player** walks down through a house until he is swimming. **He takes** a silver ring that makes potions stronger.
 - **What a water-breather does here.** The drowned floor is the larder and eel pen, and the way in and out for whoever lives there. Trade,
   beds and the eldest are on the rafts and in the dry attic.
-- **Now.** The garden door has been forced from outside, and slaughterfish are among the eel pens.
+- **Now.** Something large broke the garden door off its frame, so the doorway stands open, and slaughterfish are among the eel pens.
 - **Carries.** The eldest who pays for the humming door (Sisei-Xul 9); the mooring at Ald Sethan's wall.
 
 ## Read down the columns
 
 - **Lore lines**: eighteen, none used twice in the region.
-- **Marvels**: none. The dead of Ald Sethan, Maren Tomb and Andas Manor only fight. The hum is the river.
+- **Marvels**: none. The dead of Ald Sethan, Maren Tomb and Andalas Manor only fight. The hum is the river.
 - **Masses**: slumped house and stack; smoking turf hill; finned curved wall; house on runners; four-humped root; nest on trunks; two
   towers apart; pierced cliff; painted sheaves; ring of quills; pillar in a pit; ship in a kiln; square drum mound; three mounds on a
   line; two stacks and a fall; hooded stump; tipped house; chimneys and rafts.
 - **Nearest neighbours**: Saltstack, Capstan House and Smoking Byre are three farmsteads within 200 metres, and are a salt house, a house
   on runners and a barn; Yina and Ald Sethan are a house walked down into the water and a road walked under it.
+
+## The reader's first verdict on the ideas, and the cures
+
+Twelve passed. Six failed and are cured above: Gaweja (why seed is stored below, and a trouble that comes from the wall), Ald Sethan (the
+dead stay in the halls, as Sisei-Xul 9 has them), Joxhi (its one guardian), Seafalls (signs are told, not animated), the Lighthouse (spars and
+not ribs), the manor (a trouble that comes from the lean; and Andas became Andalas, since an Andas lives in Thorn), Yina (an open doorway and
+no door under water). Also changed: the crabs are at Capstan House alone of the three farmsteads, and the Lighthouse has no sea cave.
+
+**For the lane of the minor places**, outside this folder's reach: Delta Ferry's row has a way under a river, which is Ald Sethan's act;
+The Weapon Mat's row has a nest on dead trunks, which the ruling gives to Hackwing Nest.
