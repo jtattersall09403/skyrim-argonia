@@ -1,0 +1,16 @@
+"""Sheets of minor places: the quick comparison of outlines is the province's own, and a fault is told."""
+from tools.newworld import outlines as O, place_sheets as S
+
+
+def test_the_quick_comparison_is_the_slow_one(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "CACHE", tmp_path)
+    lines = {"tower": "q0,4,30", "row": "g-10,8,6;g0,8,6;g10,8,6", "hill": "M0,40,12"}
+    quick, slow = S.against("M0,38,13", lines), O.against(O.draw("M0,38,13"), lines)
+    assert max(quick, key=quick.get) == "hill"
+    assert all(abs(quick[i] - slow[i]) < 0.02 for i in lines)
+
+
+def test_an_outline_that_cannot_be_drawn_stops_nobody(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(S, "CACHE", tmp_path)
+    assert list(S.against("M0,38,13", {"bad": "q0", "hill": "M0,40,12"})) == ["hill"]
+    assert "bad" in capsys.readouterr().out

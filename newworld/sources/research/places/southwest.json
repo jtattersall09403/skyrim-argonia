@@ -4972,7 +4972,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Masked shades walk the sickroom and the school, and snakes lie in the flooded holes.",
+     "text": "Masked ghosts walk the sickroom and the school, and snakes lie in the flooded holes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5038,13 +5038,13 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "masked shades of the plague-dead in the sickroom and the school",
+     "detail": "ghosts of the plague-dead, in fox masks, in the sickroom and the school",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the kite-master, a tall shade who climbs the lines",
+     "detail": "the kite-master, a tall ghost in an orange coat",
      "count": 1,
      "reward": "boss-chest"
     },

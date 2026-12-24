@@ -82,7 +82,7 @@ def test_a_riddle_for_what_is_only_there_is_caught():
 
 
 def whole(name, **edit):
-    d = {k: f"{name} {k} thing" for k in D.SAID} | {"what": f"{name} what thing", "landmark": f"A heap of {name} that sings at night.", "under": {"scale": "none", "text": "Solid clay."},
+    d = {k: f"{name}{k} {name}{k}x" for k in D.SAID} | {"what": f"{name} heap of {name}x", "landmark": f"The {name}one {name}two {name}three {name}four {name}five.", "under": {"scale": "none", "text": "Solid clay."},
          "trick": {k: f"{name}{k} {name}{k}x" for k in ("mass", "odd", "under", "does", "takes")}} | edit
     return {"what": d["what"], "only": d["landmark"], "design": d}
 

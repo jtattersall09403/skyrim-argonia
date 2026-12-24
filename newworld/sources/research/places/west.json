@@ -2940,13 +2940,13 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "drowned boatwrights in the boat-house and the rope-walk",
+     "detail": "skeletons of Kothringi boatwrights in the boat-house and the rope-walk",
      "count": 1,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the ship's master at the steering oar, who will not have the drum beaten by a stranger",
+     "detail": "the ship's master, a crowned skeleton at the steering oar, who will not have the drum beaten by a stranger",
      "count": 1,
      "reward": "boss-chest"
     },

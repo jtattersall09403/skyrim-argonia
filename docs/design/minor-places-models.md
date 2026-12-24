@@ -179,7 +179,7 @@ The hill above Tenmal is covered from top to bottom in broken crystal and shines
 - ore-vein: iron in the old drift
 - smelter: in the yard above the adit
 - combat-creature: giant spiders behind the wall, their webs hung with chips
-- combat-boss: the shape in the throne, a priest-shade whose voice comes from the stones
+- combat-boss: the wraith in the throne, a priestess whose voice comes from the stones
 - boss-chest: under the crystal throne
 - unique-item: the Listener, on the throne's arm
 
@@ -233,15 +233,15 @@ A grassy mound in the washes has thin poles standing out of it at all angles, li
 
 **Faith and the dead.** The fox-folk's own rites are lost. Each sleeping-hole has a pawprint in the clay at its back, pressed small and then again larger, once a year.
 
-**Unlike its neighbours.** Brushmound is a maze of thorn, Tailhollow is swum and Ra'tal Den is a school of murder. This one is a sky.
+**Unlike its neighbours.** Brushmound is a bramble that bears swords, Tailhollow is a house of plaited willows and Ra'tal Den is full of straw children. This one is a sky.
 
 **Hooks.** A Natai herb-woman says that her grandmother heard children in the hill. One of the eighty sleeping-holes has been slept in this week.
 
 **Gives.**
 
 - unique-item: the Hider's Mask, in the sickroom, on the smallest bed
-- combat-foes: masked shades of the plague-dead in the sickroom and the school
-- combat-boss: the kite-master, a tall shade who climbs the lines
+- combat-foes: ghosts of the plague-dead, in fox masks, in the sickroom and the school
+- combat-boss: the kite-master, a tall ghost in an orange coat
 - boss-chest: the kite-master's chest, under the ramp
 - combat-creature: giant snakes in the flooded holes
 - harvest-rare: orange dye-root in the kitchen wall
@@ -272,7 +272,7 @@ One dead tree on a round hill by the river is hung with so many tin and copper c
 
 **Water.** The river comes in at the slip and turns to still black water inside, deep enough to float the ship.
 
-**Plants.** Copper-green moss on every chime. The tree has been dead for six hundred years and has not dropped a twig.
+**Plants.** Copper-green moss on every chime. The tree has been dead for close to a thousand years and has not dropped a twig.
 
 **Ground.** Grass over fieldstone. The hill was built.
 
@@ -282,7 +282,7 @@ One dead tree on a round hill by the river is hung with so many tin and copper c
 
 **Now.** Boatwrights from Gideon have been in the boat-house, drawing the half-built hull. They have not found the doors behind it. One of them has started to whistle a tune that he does not know.
 
-**Underneath.** Sprawling: a dock as large as a cathedral, vaulted in round fieldstone, with the red ship afloat in the middle. Galleries lead off it to a rope-walk, a sail-loft with one enormous scarlet sail laid out on the floor, and a ward of stone beds. Sixty silver-skinned dead sit at the oars. The log drum at the stern is as large as a wamasu, and its beater is on the floor.
+**Underneath.** Sprawling: a dock as large as a cathedral, vaulted in round fieldstone, with the red ship afloat in the middle. Galleries lead off it to a rope-walk, a sail-loft with one enormous scarlet sail laid out on the floor, and a ward of stone beds. Sixty skeletons sit at the oars, and the benches are silver with the dust of their skin. The log drum at the stern is as large as a wamasu, and its beater is on the floor.
 
 **The turn.** The player can beat the drum. The dead stand up from their oars together, and then the master comes down from the stern to ask who gave the order.
 
@@ -302,8 +302,8 @@ One dead tree on a round hill by the river is hung with so many tin and copper c
 
 **Gives.**
 
-- combat-foes: drowned boatwrights in the boat-house and the rope-walk
-- combat-boss: the ship's master at the steering oar, who will not have the drum beaten by a stranger
+- combat-foes: skeletons of Kothringi boatwrights in the boat-house and the rope-walk
+- combat-boss: the ship's master, a crowned skeleton at the steering oar, who will not have the drum beaten by a stranger
 - boss-chest: the master's sea-chest in the stern
 - unique-item: the crimson sail-cloak, in the sail-loft
 - combat-creature: crocodiles below the slip
@@ -434,7 +434,7 @@ A river comes out of the top of this xanmeer and goes down it on all four sides.
 - trader-general: an elder who sells food, picks and bows from a niche behind the water
 - fishing: a different fish on each terrace
 - combat-foes: old stone guardians of the waterworks, who wake when a bar is pulled out of order
-- combat-boss: the engine-priest, a dried king in the machine-room
+- combat-boss: the engine-priest, a Xanmeer skeleton in a bronze collar, in the machine-room
 - boss-chest: the vault beside the lit passage
 - treasure: an overturned quarry cart in the ford
 - unique-item: the fourth vakka stone
