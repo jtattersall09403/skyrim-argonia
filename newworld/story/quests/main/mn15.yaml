@@ -292,7 +292,7 @@ placements:
   anchor:
     place: kothringi-ruin-m12-m93
     rule: navmesh
-    need: the foot of the two rows of columns
+    need: the foot of the row of columns
 - ref: marker.mn13.orestheia
   kind: marker
   enabled: true
@@ -964,8 +964,8 @@ stages:
 - id: 10
   place: kothringi-ruin-m12-m93
   learns: []
-  directions: 'From far off: two long rows of tall stone columns stand against the sky with nothing on top of them, taller
-    and taller towards one end.'
+  directions: 'From far off: one row of eight tall stone columns stands against the sky, each with an iron bracket at its
+    head, taller and taller towards one end.'
   sends:
     from: helstrom
     to: kothringi-ruin-m12-m93
@@ -1057,7 +1057,7 @@ stages:
   journalText: Never-Writes-Twice told me the way to Kyrenos. The rootworm goes to Korydon for 25 gold, and a boat goes from
     there to Kharaxos for another 25. I leave Kharaxos by the road north-west, take the signpost's arm for Oeneas and cross
     the bridges to that hamlet. Then I follow the road west over one more bridge and past the signpost for The Turtle's Mouth.
-    Kyrenos is two rows of tall columns against the sky, and steps behind the stage go down to the crypt.
+    Kyrenos is one row of tall columns against the sky, and steps behind the stage go down to the crypt.
   objectives:
   - id: kyrenos
     text: text.objective.mn15.kyrenos
@@ -1603,7 +1603,7 @@ topics:
   intent: 'Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, then the boat to Kharaxos
     for twenty-five more. Leave Kharaxos by the road north-west and take the signpost''s arm for Oeneas. It''s four bridges
     to Oeneas, a hamlet built over the water. From there follow the road west, over one more bridge and past the signpost
-    for The Turtle''s Mouth. Kyrenos is two rows of tall columns against the sky, and there are steps down behind the stage.
+    for The Turtle''s Mouth. Kyrenos is one row of tall columns against the sky, and there are steps down behind the stage.
     The dead walk among the columns after dark. Does: sets stage 12.'
   new: true
 - id: topic.mn15-on-foot

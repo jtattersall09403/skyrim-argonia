@@ -42,7 +42,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 ### (speaks first) (`topic.mn15-thalia-opens`; stages [10, 12]; essential: no refusal band)
 - Intent: The Ghost of Thalia Anthemis, beside her empty frame, as the player comes in. She speaks first: they've stopped. They heard somebody breathing, and it isn't one of them. They'll begin again as soon as the visitor has gone; they've been at it for nearly a thousand years and it gets worse. She is Thalia Anthemis, and she was chime-master of this hall. What has a living person come down here for (its answer is topic.mn15-thalia-door). Does: nothing.
 - May state:
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: two long rows of tall stone columns stand against the sky with nothing on top of them, taller and taller towards one end.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one row of eight tall stone columns stands against the sky, each with an iron bracket at its head, taller and taller towards one end.
 - Thalia Anthemis's knowledge at stage 10:
   - `fact.mn15.door-sings`: knows
   - `fact.mn15.tune`: knows
@@ -77,7 +77,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - May state:
   - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
   - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: two long rows of tall stone columns stand against the sky with nothing on top of them, taller and taller towards one end.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one row of eight tall stone columns stands against the sky, each with an iron bracket at its head, taller and taller towards one end.
 - Thalia Anthemis's knowledge at stage 10:
   - `fact.mn15.door-sings`: knows
   - `fact.mn15.tune`: knows

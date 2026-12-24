@@ -49,7 +49,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Lockpicking: pick-a-lock (thing.mn14.vault-door)
   - Pickpocket: lift-a-key (npc.mn.okaz-teel)
   - One-Handed: fight (npc.mn14.heir-10)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round grey fortress low in the marsh, eight fat towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
 - Okaz-Teel's knowledge at stage 10:
   - `fact.mn14.stone-in-vault`: knows
   - `fact.mn14.key-on-chief`: knows
@@ -137,7 +137,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Speech: bargain (npc.mn.okaz-teel)
   - Pickpocket: lift-a-key (npc.mn.okaz-teel)
   - Lockpicking: pick-a-lock (thing.mn14.vault-door)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round grey fortress low in the marsh, eight fat towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
 - Okaz-Teel's knowledge at stage 10:
   - `fact.mn14.stone-in-vault`: knows
   - `fact.mn14.key-on-chief`: knows

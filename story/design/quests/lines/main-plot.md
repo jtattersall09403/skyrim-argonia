@@ -499,7 +499,7 @@ uses the Eye where it sits sends strength down every root, and whoever lifts it 
 neither act to one hand. A player who reaches the door before Kyrenos strikes the chimes and nothing happens; the journal
 sends them to Kyrenos. Orestheia is a new place, one of "the vast complicated ruins of the Kothringi capitals" that canon puts in the deep interior
 (`topics/lost-peoples.md:17`, `regions/middle-argonia.md:87`); it is built by kit, to its design. Kyrenos is a
-roofless music-hall of rising rows of columns before a stage, with the crypt below the stage.
+roofless music-hall, one rising row of columns before a stage, with the crypt below the stage.
 *Leads on:* the journal marks the last stone.
 
 **16. The Deepest Hall** (Vorannuhl, a Velothi ruin on the Chixathe Mesa). The third stone lies in a vault that a

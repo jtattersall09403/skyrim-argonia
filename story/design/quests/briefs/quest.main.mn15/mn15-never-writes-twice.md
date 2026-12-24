@@ -40,9 +40,9 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### How do I get to Kyrenos? (`topic.mn15-way`; stages [10]; not essential)
-- Intent: Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, then the boat to Kharaxos for twenty-five more. Leave Kharaxos by the road north-west and take the signpost's arm for Oeneas. It's four bridges to Oeneas, a hamlet built over the water. From there follow the road west, over one more bridge and past the signpost for The Turtle's Mouth. Kyrenos is two rows of tall columns against the sky, and there are steps down behind the stage. The dead walk among the columns after dark. Does: sets stage 12.
+- Intent: Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, then the boat to Kharaxos for twenty-five more. Leave Kharaxos by the road north-west and take the signpost's arm for Oeneas. It's four bridges to Oeneas, a hamlet built over the water. From there follow the road west, over one more bridge and past the signpost for The Turtle's Mouth. Kyrenos is one row of tall columns against the sky, and there are steps down behind the stage. The dead walk among the columns after dark. Does: sets stage 12.
 - May state:
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: two long rows of tall stone columns stand against the sky with nothing on top of them, taller and taller towards one end.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one row of eight tall stone columns stands against the sky, each with an iron bracket at its head, taller and taller towards one end.
 - Never-Writes-Twice's knowledge at stage 10:
   - `fact.mn15.city-dead`: knows
 - The player already knows at stage 10 (anything else is explained when first named):
