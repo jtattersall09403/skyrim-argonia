@@ -223,6 +223,11 @@ of a leaf is moved aside, each arrival looks into the open room or street, and e
 it after every `refs`. The plugin is refused while an inn has no bed to rent, so the inn is the first room furnished; until
 then `build --keep-going` gives the walking mesh the people's spots need.
 
+`~/.argonia/bin/heavy python -m tools.places.kit_backs <place> --rooms [Room1,Room2]` looks at each room from every half
+metre of its floor a person can reach, and lists each model of a kit that shows its back there: the shell, and every made
+piece of furniture whoever placed it. The game does not draw a back, so a listed table has no top. Run it when the rooms
+are taken in and again when they are furnished; a listed model goes back to its kit as in 5a, step 1.
+
 A bed or a seat the kit modelled itself is taken in as furniture, never as a static: nobody can lie or sit on a static.
 Its row (`kits/core/furnish/made/<city>.json` in the kit) says `enter`, and `lie` or `sit`.
 `tools/places/ware/use.py` `use_of(row)` gives the held record it is copied from and the marker, whose heading looks to a

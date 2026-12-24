@@ -157,8 +157,11 @@ floors and steps. Stairs: Skyrim's treads are real steps of 14 to 24 units, some
 
 Past the 25 loaded cells the game draws only merged far-off blocks, made from each model's `_lod_0` (and `_1`, `_2`).
 Skyrim's share of the full model is 0.137 at the middle; nine in ten of its blocks hold under 9,327 triangles at the
-first level and 14,263 at the second; a thing under 512 units gets none (`docs/design/lod.md`). Skyrim has no levels
-of detail inside the loaded cells: a full model is drawn whole at any distance up to that edge. This is why the full
+first level and 14,263 at the second; a thing under 512 units gets none (`docs/design/lod.md`). Skyrim's
+buildings have no levels of detail inside the loaded cells: a full model is drawn whole at any distance up to that edge.
+The format has a shape that can lose detail there (BSLODTriShape), and Skyrim uses it on 34 of 20,773 models, plants and
+trees all; its two distances are settings (`fMeshLODLevel1FadeDist`, `fMeshLODLevel2FadeDist`), 4,000 and 1,600 units in
+the game's Low preset, 6,000 and 3,000 in Medium, 999,999 in High and Ultra (Skyrim's own archives and presets, 2026-12-24). This is why the full
 model must be cheap, and why the kit's "distant" cut saves nothing near the player.
 
 A walled town has a second way. Whiterun, Solitude and Windhelm are each a world of their own behind the gate, and the

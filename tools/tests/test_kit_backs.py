@@ -32,3 +32,16 @@ def test_the_land_hides_a_buried_back():
     E = np.array([[0., 0, 1.7]])
     assert B.backs(buried, E)[0][:2].sum() > 0
     assert B.backs(np.concatenate([buried, hill]), E)[0][:2].sum() == 0
+
+
+def test_a_room_is_looked_at_from_its_floor():
+    """Thorn's rooms: table tops and whole floors turned about, in rooms no walker of the streets sees."""
+    c = np.array([[x, y, z] for z in (0, 3.) for y in (-3., 3.) for x in (-3., 3.)])
+    quad = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (1, 5, 7, 3), (3, 7, 6, 2), (2, 6, 4, 0)]       # faces look inwards
+    T = np.array([t for a, b, d, e in quad for t in ([c[a], c[b], c[d]], [c[a], c[d], c[e]])])
+    E = B.floors(T)
+    assert len(E) > 100 and np.allclose(E[:, 2], B.EYE)
+    assert B.backs(T, E, inside=B.OPEN)[0].sum() == 0
+    T[4:6] = T[4:6, ::-1]
+    behind = B.backs(T, E, inside=B.OPEN)[0]
+    assert behind[4:6].all() and behind.sum() == behind[4:6].sum()

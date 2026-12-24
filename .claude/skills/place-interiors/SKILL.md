@@ -179,7 +179,8 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    floating, nonsensical, alone, blocking a way), ranked by how fast a player sees it. Then beside the studies, by the
    placing agent: composition, grouping, fullness for the family, the walls; a carried room also before against after
    (starting point). Then
-   `python -m tools.places interiors <place> check --space <room> --session`.
+   `python -m tools.places interiors <place> check --space <room> --session`. In a room with pieces a kit made, also
+   `kit_backs <place> --rooms <room>` (`place-kit-intake`, section 4) once the session is committed: a made piece that shows its back goes to its kit's agent.
 8. **Loop** steps 5 to 7 until the inspector, the check and the study comparison are all clean. Each round's fault
    list is written down, each fault against the level that made it, and cured there: a piece that faces the wrong
    way or sits off its wall everywhere is the furniture kit's measure of that piece; chairs too far from every
