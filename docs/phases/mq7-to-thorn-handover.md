@@ -20,18 +20,19 @@ walking mesh (`reach ysan`, 24 Dec).
 Low land lies 139 to 218 m due east of Ysan, between it and the wreck (measured on the terrain). The lines send the player to swim to it, cross
 it and dive off its far shore, so the shore opposite the jetty and the shore above the wreck are left free to climb.
 
-## The wreck (`shipwreck-33-m67`), built from our own kit
+## The wreck (`shipwreck-33-m67`), made from Skyrim's Katariah
 
 | What | Record id |
 |---|---|
-| its own hull door, named "The Pale Harvest", bound as `shipwreck-33-m67:door:<key>`, with air behind it | `door.mn07.hull` |
+| the ship's own deck door, named "The Pale Harvest", bound as `shipwreck-33-m67:door:<key>`, with air behind it | `door.mn07.hull` |
 | the map marker | `marker.mn07.place` |
 | the captain at the far end of the hold with his back to his strongbox | `npc.mn07.drowned-captain`, `thing.mn07.strongbox` |
 | four of the crew: three sailors and the mate, bare bones | `npc.mn07.crew-1` to `npc.mn07.crew-4` |
 | stacked cargo that a quiet player can stay behind | none |
-| one cross-yard above the water, with gulls on it, seen from the island | none |
+| three leaning masts above the water, with gulls round them, seen from the island | none |
+| four slaughterfish in the water round the hull | `npc.mn07.slaughterfish-1` to `npc.mn07.slaughterfish-4` |
 
-The ground there is 5 m under the water: the hull is made to lie wholly under it. Its place row expects foes of about level 20; the quest has a
+The bed there is about 20 m under the water: the hull lies wholly under it, and its deck door is 10.8 m down. Its place row expects foes of about level 20; the quest has a
 captain of level 14 and a crew of level 9, in line with quest 8, and the row follows the quest.
 
 ## On the roads between

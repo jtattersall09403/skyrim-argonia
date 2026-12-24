@@ -1033,6 +1033,13 @@ WALL_DISC_SCALE = 1.5                             # a disc laid on a wall: 71 cm
 ROD_SCALE = 0.4                                   # a flat hanging's rod: the beam's log at 57 units, 13 by 11 cm
 
 
+def near_wall(tris: np.ndarray, at, facing: float, off: float = 40.0) -> np.ndarray:
+    """A room is one shell, floor, beams and the wall opposite with it: only what stands within `off` of the wall's face is what
+    a hanging hangs on."""
+    out, _, _ = frame(facing)
+    return tris[((tris - np.asarray(at, float)) @ out < off).all(1)]
+
+
 def _wall_depth(wall_tris: np.ndarray, at: np.ndarray, out: np.ndarray, offsets) -> list[float]:
     """The wall's surface distance out from `at` along out, by rays inward through each offset point (world axes)."""
     deps = []
@@ -1115,7 +1122,8 @@ def _ry(deg: float) -> np.ndarray:
 def _load(place: str, space: str, ref_id: str) -> tuple[dict, dict]:
     root = Path(__file__).resolve().parents[2] / "out" / "places" / "bundles" / f"draft.{place}"
     bases = {}
-    for line in open(root / "bases.jsonl"):
+    drafted = root / "bases.jsonl"         # a worktree that never drafted the place reads its bases from the catalogue (_bounds)
+    for line in open(drafted) if drafted.exists() else ():
         b = json.loads(line)
         bases[b["key"]] = b
     # the place's own files first (a piece placed and committed by `look commit` is there before the bundle is
@@ -1178,6 +1186,8 @@ def main(argv: list[str]) -> int:
     m = np.asarray(xform.matrix(post["pos"], post["rot"], post.get("scale", 1.0)), float)
     Tw = T @ m[:3, :3].T + m[:3, 3]
     at = np.array([float(v) for v in a.at.split(",")])
+    if a.space != "exterior":
+        Tw = near_wall(Tw, at, a.facing)
     bounds = _bounds([BEAM, ROPE, CHIME, a.sign], bases)
     if a.lean is None:
         a.lean = lean_of(bases[a.sign])

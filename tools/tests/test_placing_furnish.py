@@ -121,6 +121,8 @@ def test_a_room_is_done_again_only_when_what_it_follows_from_changed(tmp_path):
     assert rooms.due([a, b], last) == [b]                # a room sent back is tried again
     (a / "furnish.json").write_text("[]")
     assert rooms.due([a, b], last) == [a, b]
+    last = {n: dict(last[n], stamp=rooms.stamp(tmp_path / n).split(".")[0] + ".older", verdict="clear") for n in last}
+    assert rooms.due([a, b], last) == [a, b] and rooms.due([a, b], last, keep=True) == []      # a cure of the code leaves what is placed
 
 
 def test_a_caption_says_what_the_picture_shows_and_no_more():
@@ -192,6 +194,7 @@ def test_a_bed_a_hand_stood_before_the_room_was_furnished_gives_way():
     from tools.places.placing.household import stand_ins
     rows = [{"id": "gideon.LOOK001BQPLACE"}, {"id": "gideon.LAY0", "layout": "BathInn"}, {"id": "LAY9"}, {"id": "gideon.7S48", "kit": {}}, {"id": "gideon.QST1"}]
     assert stand_ins("gideon", "BathInn", rows) == ["gideon.LOOK001BQPLACE", "LAY9"]
+    assert stand_ins("gideon", "BathInn", rows, dict(bed="gideon.LOOK001BQPLACE")) == ["LAY9"]        # the bed a sentence is slept off in
 
 
 def test_a_view_pressed_against_a_shelf_or_filled_by_one_piece_is_no_view_of_the_room():
@@ -373,14 +376,14 @@ def test_a_room_owed_a_locked_chest_gets_the_citys_own_where_its_builder_stood_n
     assert got["put"]["along"] == 0.35 and got["places"][0][0] == 2.5        # nearest the bed, clear of it and its floor
 
 
-def test_no_hanging_or_rug_is_in_more_than_a_third_of_a_citys_rooms(tmp_path):
+def test_no_hanging_or_rug_is_in_more_than_a_sixth_of_a_citys_rooms(tmp_path):
     things = [dict(id="h", piece="small hanging"), dict(id="r", piece="small rug"), dict(id="b", piece="narrow bed")]
     for n in range(30):
         (tmp_path / f"R{n}").mkdir()
         (tmp_path / f"R{n}" / "furnish.json").write_text(json.dumps(dict(things=things)))
     got = [furnish.shared_out(things, f"R{n}", tmp_path / f"R{n}", "saxhleel" if n % 2 else "", 1 + n % 4) for n in range(30)]
     for w in ("small hanging", "small rug"):
-        assert sum(any(r["piece"] == w for r in g) for g in got) == 10
+        assert sum(any(r["piece"] == w for r in g) for g in got) == 5
     assert all(any(r["piece"] == "narrow bed" for r in g) for g in got)                 # what a room is used with is nobody's to share out
     words = json.loads((PLACING / "words.json").read_text())["pieces"]
     assert all(q is None or q in words for w in words.values() for of in (w.get("else") or {}).values() for q in of)
@@ -402,3 +405,37 @@ def test_a_shelf_of_pots_stays_one_of_pots_and_no_bottle_is_sold_off_the_floor(m
     assert set(furnish.wares({"id": "s", "put": {"on": "shelf"}}, sold, [])) == set(sold)
     assert len(furnish.wares({"id": "s", "put": {"on": "shelf"}}, sold, ["pot", "jug"])) == furnish.OWN
     assert furnish.wares({"id": "s", "put": {"against": "s"}}, sold, []) == ["tall"]
+
+
+def test_a_faction_s_room_shows_its_owner_on_the_tops_seen_first(monkeypatch):
+    from types import SimpleNamespace as N
+
+    from tools.places import serves, whose
+    from tools.places.placing import furnish, gives
+    monkeypatch.setattr(serves, "rows", lambda p: [{"room": "Hall", "whose": "o", "side": "front"}])
+    monkeypatch.setattr(whose, "owners", lambda: {"o": {"signature": [
+        {"what": "a ledger", "pieces": {"a": "S.esm:1"}}, {"what": "a wardrobe", "pieces": {"b": "S.esm:2"}},
+        {"what": "bones", "side": "inner", "pieces": {"c": "S.esm:3"}}, {"what": "a purse", "pieces": {"d": "S.esm:4"}}]}})
+    monkeypatch.setattr(furnish, "size", lambda b: (2.0, 1.0, 2.0) if b == "S.esm:2" else (0.3, 0.2, 0.1))
+
+    def top(x, kind="table", lid=False):
+        return N(piece=dict(kind=kind, tops=[1], lid=lid), pose=(x, 0, 0, 0), middle=lambda: (x, 0.0))
+    room = N(record={"arrival": [0, 0, 0]}, things=dict(far=top(5), shelf=top(1, "shelf"), chest=top(0.5, lid=True), near=top(2)))
+    got, owed = gives.signed("p", "Hall", room, [])
+    assert got == {"near": [["S.esm:1"]], "far": [["S.esm:4"]]} and not owed
+    assert gives.signed("p", "Other", room, []) == ({}, [])
+
+
+def test_what_a_room_can_do_without_gives_way_to_what_it_cannot():
+    from tools.places.placing.run import gives_way
+    rows = {"bed": {}, "box": {"optional": True}, "desk": {}, "jar": {"optional": True}}
+    assert gives_way({"bed": ["reach/box user 1", "reach/desk user 1"], "jar": ["reach/box user 1"]}, rows) == {
+        "box": ["reach/box user 1"], "bed": ["reach/desk user 1"], "jar": ["reach/box user 1"]}
+
+
+def test_a_word_of_ours_the_city_has_not_been_given_is_still_placed(monkeypatch):
+    from tools.places.placing import furnish, table
+    monkeypatch.setattr(table, "words", lambda: {"company banner": dict(base="B"), "rug": dict(base="R")})
+    monkeypatch.setattr(table, "kept", lambda w, said: dict(said, measured=True))
+    got = furnish.known({"rug": 1}, [dict(id="a", piece="company banner"), dict(id="b", piece="rug"), dict(id="c", piece="unheard of"), dict(id="d", goods="tools")])
+    assert got == {"rug": 1, "company banner": dict(base="B", measured=True)}

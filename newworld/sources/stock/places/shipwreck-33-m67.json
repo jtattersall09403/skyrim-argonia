@@ -1,0 +1,1229 @@
+{
+ "place_id": "shipwreck-33-m67",
+ "about": "The wreck of the Pale Harvest's stock (place-stock): what a crew of five and a Gideon dealer's cargo leave in the lockers and tables that are still shut. The one great reward is the captain's strongbox, which quest 7 fills. Nobody lives here and nothing is levelled.",
+ "facts": {
+  "wealth": null,
+  "ceiling": "T2",
+  "open": "T1",
+  "danger": "D2",
+  "why": "sunken: no residents' wealth; the reward band D2 sets it (T2 at the hardest spot, T1 along the way)"
+ },
+ "goods": [
+  {
+   "good": "saltrice",
+   "relation": "trades",
+   "why": "one of the Company's saltrice runs from Thorn to Archon (place note: history)",
+   "cites": [
+    "place_note:shipwreck-33-m67/history"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "ref": "Skyrim.esm:0BBB82",
+   "space": "Katariah01",
+   "kind": "cupboard",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T2",
+   "gold": 12,
+   "items": [
+    {
+     "item": "Pirates Wield Cutlasses.esp:000D63",
+     "count": 1,
+     "worn": false,
+     "why": "a sailor's cutlass, put by in the locker on the upper deck"
+    }
+   ],
+   "why": "the upper deck locker: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0BBE2F",
+   "space": "Katariah01",
+   "kind": "end-table",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 9,
+   "items": [
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 4,
+     "worn": false,
+     "why": "the purser's lockpicks: the captain's cabin has the only strongbox"
+    }
+   ],
+   "why": "a table by the galley: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0BBE56",
+   "space": "Katariah01",
+   "kind": "cupboard",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 6,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 1,
+     "worn": false,
+     "why": "ship's physic, still corked"
+    }
+   ],
+   "why": "the ship's medicine cupboard, half way aft: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0BC136",
+   "space": "Katariah01",
+   "kind": "cupboard",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 15,
+   "items": [
+    {
+     "item": "Magic.esp:00081F",
+     "count": 1,
+     "worn": false,
+     "why": "a tome of walking on water, which a Company officer had bought too late to read"
+    }
+   ],
+   "why": "an officer's cupboard on the upper deck: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0BC15A",
+   "space": "Katariah01",
+   "kind": "end-table",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 8,
+   "items": [],
+   "why": "a sailor's table, his pay in it: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0BC15D",
+   "space": "Katariah01",
+   "kind": "cupboard",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 7,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 2,
+     "worn": false,
+     "why": "cheap physic from the crew's own store"
+    }
+   ],
+   "why": "the cupboard in the crew quarters: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0BC38A",
+   "space": "Katariah01",
+   "kind": "end-table",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 11,
+   "items": [
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": false,
+     "why": "a silver ring from the dealer's stock, hidden by a sailor who had been into the crates"
+    }
+   ],
+   "why": "a table on the lowest deck: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0BC40A",
+   "space": "Katariah01",
+   "kind": "cupboard",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 18,
+   "items": [
+    {
+     "item": "Skyrim.esm:05ACE3",
+     "count": 1,
+     "worn": false,
+     "why": "silver for melting, part of the Gideon dealer's stock"
+    }
+   ],
+   "why": "the after store on the lowest deck, where the dealer's goods were put: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0C44CD",
+   "space": "Katariah01",
+   "kind": "end-table",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 10,
+   "items": [],
+   "why": "a sailor's table on the upper deck, his pay in it: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0C44D0",
+   "space": "Katariah01",
+   "kind": "end-table",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 6,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:57AA3C",
+     "count": 1,
+     "worn": false,
+     "why": "a fishing knife, bought on an Argonian quay"
+    }
+   ],
+   "why": "a sailor's table on the upper deck: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0C462D",
+   "space": "Katariah01",
+   "kind": "end-table",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 9,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "worn": false,
+     "why": "a sailor kept his own"
+    }
+   ],
+   "why": "a table in the passage: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0C468E",
+   "space": "Katariah01",
+   "kind": "end-table",
+   "owner_faction": null,
+   "security": "S1",
+   "tier": "T2",
+   "gold": 16,
+   "items": [
+    {
+     "item": "Skyrim.esm:09171B",
+     "count": 1,
+     "worn": false,
+     "why": "a silver necklace from the Gideon dealer's stock"
+    }
+   ],
+   "why": "a table by the after cabins: nobody aboard to own it now",
+   "cites": [
+    "place_wealth:shipwreck-33-m67",
+    "place_note:shipwreck-33-m67/history"
+   ]
+  }
+ ],
+ "loose": [],
+ "possessions": [],
+ "traders": [],
+ "deliveries": [
+  {
+   "give_seq": 0,
+   "by": "record",
+   "status": "delivered",
+   "why": "combat-foes 'drowned crew in the hold': quest 7's own placements at a fixed level: quest.main.mn07/npc.mn07.crew-1, quest.main.mn07/npc.mn07.crew-2, quest.main.mn07/npc.mn07.crew-3, quest.main.mn07/npc.mn07.crew-4"
+  },
+  {
+   "give_seq": 1,
+   "by": "record",
+   "status": "delivered",
+   "why": "combat-creature 'slaughterfish in the shallows around the hull': quest 7's own placements at a fixed level: quest.main.mn07/npc.mn07.slaughterfish-1, quest.main.mn07/npc.mn07.slaughterfish-2, quest.main.mn07/npc.mn07.slaughterfish-3, quest.main.mn07/npc.mn07.slaughterfish-4"
+  },
+  {
+   "give_seq": 2,
+   "by": "record",
+   "status": "delivered",
+   "why": "combat-boss 'the drowned captain beside the strongbox': quest 7's own placement at a fixed level: quest.main.mn07/npc.mn07.drowned-captain"
+  },
+  {
+   "give_seq": 3,
+   "by": "record",
+   "status": "delivered",
+   "why": "boss-chest 'captain's strongbox': quest 7's own strongbox with its coin and the keystone: quest.main.mn07/thing.mn07.strongbox"
+  }
+ ],
+ "taken_out": [
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBB82",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE2F",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BBE56",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC136",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15A",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC15D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC38A",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0BC40A",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44CD",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C44D0",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C462D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0C468E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  }
+ ],
+ "owner_kept": []
+}

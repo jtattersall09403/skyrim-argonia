@@ -10,12 +10,16 @@ talk.services	At the market there's fruit, cloth and lanterns until seven. Cook 
 talk.services	In the Tree-Minders' Hall, Tsixa-Neel sells spell tomes until eight and Akeeta-Sul teaches the stone magic from noon until six.
 talk.services	The carved steps around the Hist will cure you of disease if you lay a hand on them.
 talk.services	By the quay, at any hour, Meesh-Ralai rafts people to Thorn and Uta-Xeel calls the rootworm, a giant worm that people ride to Helstrom.
+talk.workshops	Clothes are woven and sold at the west Elder's House, reed hats among them. That's open until six.
+talk.workshops	At the Carvers' Yard there is a bench for polished amulets and cut stones, also until six.
+talk.workshops	The captain of the watch gives lessons with a shield. The leader of the hunters gives lessons with a bow. You pay for both.
+talk.workshops	If a thing is too odd for the shops, take it to the porters at the Quarry Bunks. One of them buys and sells there from seven at night until ten.
 talk.news	The stone caravan has stopped running. It was attacked on the road in the spring and three of its guards were killed. The bodies haven't been brought home.
 talk.news	Until it runs again, all the stone for Thorn has to go down the river by raft.
 talk.name:tsonac.ZHTH9MTZNNPP9V1372VHBE413T	Akeeta-Sul is the tree-minder. She listens to the sleeping Hist. She sits beside it in the morning and gives lessons in the Tree-Minders' Hall after noon.
 talk.name:tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y	Tsixa-Neel is the tree-minder's pupil. She sells spell tomes at the Tree-Minders' Hall and sleeps there as well.
 talk.name:tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF	Xaleeth-Kur is an elder of the council, once a timber-cutter. Before noon he's in the Xanmeer. Later he takes a slow walk outside it. An old injury makes him limp.
-talk.name:tsonac.9E0FQW84AYYB33MVS32X7GA59B	Nindu-Sei weaves the door mats. She's an elder's partner, too. Go to the yard of the west Elder's House by day, and go hungry.
+talk.name:tsonac.9E0FQW84AYYB33MVS32X7GA59B	Nindu-Sei weaves the door mats. She's an elder's partner, too. She sells clothes too. Go to the yard of the west Elder's House by day, and go hungry.
 talk.name:tsonac.ATNDYX78KSBM78EPBVYCDJD21X	Oxu-Meela is the elder who judges petitions. She is in the Xanmeer all morning and moves out to the petition court at one. The east Elder's House is hers.
 talk.name:tsonac.YNPEJ526S150ANBRVB55AZ5776	Tikka-Lo is a child, the granddaughter of an elder. She plays in Hist Square for most of the day.
 talk.name:tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3	Pel-Jeen is the boy from Oxayo who has the dreams. He sits in the Listening Room first thing, then he plays outside in the square.
@@ -31,7 +35,7 @@ talk.name:tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y	Huzt-Nakal is a potter, the partner 
 talk.name:tsonac.RY7PA4QF2DKPQC15BBECN877EN	Tuxa-Leel carves the amulets of the sleeping tree. She trades in the Carvers' Yard until eight o'clock.
 talk.name:tsonac.124CWKGV5XB1GBJ1SP6NVHVKRF	Nodeex carves the faces over the doors. Look for him in Masons' Lane, or at the Carvers' Homes in the evening.
 talk.name:tsonac.GW0RC6GTASP1932D9W0RJMHN46	Zalaan is the carver who lost his cart to a snake. He works in Masons' Lane, poor man, and he jumps if you startle him.
-talk.name:tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329	Iskeel-Va polishes stone amulets. She's at the Carvers' Yard while it's light, then she goes back to the Carvers' Homes.
+talk.name:tsonac.HK2RAK2WFCZ6RNCN5VZ61EW329	Iskeel-Va polishes stone amulets. She sells them at the Carvers' Yard until six, then she goes back to the Carvers' Homes.
 talk.name:tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3	Veelah-Mai sells fruit under the arcade, on the north side of the market. She packs up at seven.
 talk.name:tsonac.WNX1GBYXT093KF3JK72HTQPYD5	Jootl is the fruit seller's boy, who runs about with baskets. He helps at the stall before noon. Later, try the walk down to the quay.
 talk.name:tsonac.X23N13JSSCWTJBXFF69MF81ZJC	Peexu-Rai sells cloth and tools in the market. Don't ask him about the toll unless you have an hour.
@@ -40,7 +44,7 @@ talk.name:tsonac.MV8RVX63EAJZQK0E5QBN24KG4M	Goh-Tzamei drives the caravan's oxen
 talk.name:tsonac.GNB2AD1RETYEFKRBXD73J884PF	Seetha-Lu is the cook at Cook Row, and she sells hot food there from eight until six. From noon to two she serves it in the market. She lost her partner in the raid on the caravan.
 talk.name:tsonac.XN93223SBNEH2SMW4NG6BZDTW7	Meen-Ka is the little girl with the stake. Her father was one of the caravan guards who were killed. She plays in the market, then waits near the oxen until her mother calls.
 talk.name:tsonac.43FFC932HENKVMTST38GER96P0	Bol-Teeth is the wheelwright. He makes bows and shields too, and sells them at the Wheelwright from eight until six. He'll be delighted to see you.
-talk.name:tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ	Ajum-Wei leads the hunters. She's out by the Tselan gate all morning and in the Smokehouse later. She doesn't care for chatter.
+talk.name:tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ	Ajum-Wei leads the hunters. She's out by the Tselan gate all morning and in the Smokehouse until five. She doesn't care for chatter.
 talk.name:tsonac.K46QHX3HH2KB3P46H91BPPM0BA	Tee-Zahkul scrapes the hides at the Smokehouse. He buys and sells them there from seven until six. He can't walk far, so he's easy to find.
 talk.name:tsonac.YN13YE4XQZPFV0C9637ZYPYPCW	Nal-Ushei is a snarer who works for the hunters. He skins his catch at the Smokehouse after one o'clock. He sets new snares by the Tselan gate at dusk.
 talk.name:tsonac.PFCNJG3T8WWS4BHEMRTR3HFN89	Kosh-Ameel is foreman of the quarry crew. When they're in the city, they work at the breakers' court. He rests by the fountain afterwards.

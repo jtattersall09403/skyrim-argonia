@@ -111,12 +111,16 @@ def holds(when: dict, f: dict) -> bool:
     return True
 
 
-def stand_ins(place: str, room: str, rows=None) -> list:
+def stand_ins(place: str, room: str, rows=None, law=None) -> list:
     """What stands in the room for want of a furnisher: a bedroll put at a kit's spot when the place was taken in, and
-    what a hand of ours laid (LAY) or stood there in the look (LOOK) before the room was furnished. The kit's own pieces, the fire and anything of the owner's are never among them."""
+    what a hand of ours laid (LAY) or stood there in the look (LOOK) before the room was furnished. The kit's own pieces, the fire and anything of the owner's are never among them,
+    nor the cell's bed the place's jail names (place.json `draft.jail`): a prisoner is put to bed in that very row."""
     f = ROOT / "newworld/places" / place / "spaces" / room / "refs.jsonl"
     rows = rows if rows is not None else [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
-    return [r["id"] for r in rows if not r.get("kit") and r.get("layout") != room
+    if law is None:
+        p = ROOT / "newworld/places" / place / "place.json"
+        law = (json.loads(p.read_text()).get("draft") or {}).get("jail") or {} if p.exists() else {}
+    return [r["id"] for r in rows if not r.get("kit") and r.get("layout") != room and r["id"] != law.get("bed")
             and ("(kit_intake spots)" in (r.get("why") or "") or r["id"].split(".")[-1].startswith(("LAY", "LOOK")))]
 
 

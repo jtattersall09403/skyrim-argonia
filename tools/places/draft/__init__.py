@@ -48,6 +48,9 @@ def main(argv: list[str]) -> int:
     if argv[0] == "wholesale":
         from tools.places.draft.wholesale import main as m
         return m(argv[1:])
+    if argv[0] == "heel":
+        from tools.places.draft.heel import main as m
+        return m(argv[1:])
     if argv[0] == "structures":
         from tools.places.draft.structures import main as m
         return m(argv[1:])

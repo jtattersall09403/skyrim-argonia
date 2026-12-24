@@ -1,0 +1,113 @@
+"""The walls of a room composed bay by bay (tools/places/placing/walls.py), on a made-up room."""
+import numpy as np
+
+from tools.places.placing import density, fuller, wallread
+from tools.tests.placing_kit import box, kit_eval, needs_kit, room
+
+CODE = """
+import json
+import numpy as np
+from tools.places.placing import scene, walls
+from tools.places.placing.space import Space
+
+class Thing:
+    def __init__(self, row, piece, pose, on=None):
+        self.id, self.row, self.piece, self.pose, self.on = row['id'], row, piece, [float(v) for v in pose], on
+    def world(self, xy):
+        c, s = np.cos(self.pose[3]), np.sin(self.pose[3])
+        return np.asarray(xy, float) @ np.array([[c, s], [-s, c]]) + self.pose[:2]
+    def way(self, own):
+        c, s = np.cos(self.pose[3]), np.sin(self.pose[3])
+        return np.array([s, -c]) if own == '-y' else np.array([-s, c])
+    def layers(self):
+        return [(l['z'][0] + self.pose[2], l['z'][1] + self.pose[2], [self.world(o) for o in l['outlines']]) for l in self.piece['layers']]
+    def middle(self):
+        return self.world(self.piece['middle'])
+
+def piece(w, d, h, kind):
+    return dict(size=[w, d, h], kind=kind, front='-y', middle=[0, 0], layers=[dict(z=[0, h], outlines=[[[-w/2, -d/2], [w/2, -d/2], [w/2, d/2], [-w/2, d/2]]])])
+
+class Room:
+    pass
+
+sp = Space(scene.synthetic(A['shell'], {}, {'arrival': [0.0, -2.0, 0.0]}))
+r = Room()
+r.pieces = {'chest of drawers': piece(1.2, 0.5, 0.95, 'container'), 'tapestry': piece(1.38, 0.02, 1.2, 'hung'), 'small hanging': piece(0.62, 0.02, 1.0, 'hung'), 'store barrel': piece(0.6, 0.6, 0.9, 'container'), 'tied sack': piece(0.5, 0.4, 0.6, 'store')}
+first = dict(id='drawers', piece='chest of drawers', put={'against': 'n'})
+r.things = {'drawers': Thing(first, r.pieces['chest of drawers'], [0.6, 2.23, 0.0, 0.0])}
+rows = [first]
+if int(A['his']):
+    rows.append(dict(id='cloth', piece='small hanging', put={'hung': 'n'}))
+    r.things['cloth'] = Thing(rows[-1], r.pieces['small hanging'], [1.0, 2.48, 1.3, 0.0])
+c = walls.Composer(sp, r, rows, 'home', '', 2, 'test')
+c.floor = 30
+c.stand(0.14, 0.4)
+c.again()
+c.hang(2)
+out = dict(rows=[q['id'] for q in c.out], things={i: dict(at=t.pose, kind=t.piece['kind'], word=t.row['piece'], size=t.piece['size'], mid=[float(v) for v in t.middle()]) for i, t in r.things.items()}, bays=[[b.width, b.first] for b in c.bays])
+"""
+
+
+def shell():
+    """A room 6 by 5 m with a post in its east wall."""
+    return np.concatenate([room(6.0, 5.0), box(2.85, -0.1, 0.0, 3.0, 0.1, 2.6)])
+
+
+@needs_kit
+def test_the_foot_of_a_wall_is_filled_with_every_way_left_open(tmp_path):
+    got = kit_eval(tmp_path, CODE, shell=shell(), his=np.array(0))
+    stood = {i: t for i, t in got["things"].items() if t["kind"] in ("store", "container") and i != "drawers"}
+    assert len(stood) >= 3, got
+    for t in stood.values():
+        x, y = t["mid"]
+        assert min(3 - abs(x), 2.5 - abs(y)) < 0.45, t            # against a wall
+        assert np.hypot(x, y + 2.0) > 0.5, t                       # and never where a visitor comes in
+    assert max(sum(t["word"] == w for t in stood.values()) for w in {t["word"] for t in stood.values()}) <= 3
+
+
+@needs_kit
+def test_a_builders_cloth_is_brought_onto_the_middle_of_what_stands_under_it(tmp_path):
+    got = kit_eval(tmp_path, CODE, shell=shell(), his=np.array(1))
+    c = got["things"]["cloth"]
+    assert abs(c["mid"][0] - 0.6) < 0.05 and 0.15 < c["at"][2] - 0.95 < 0.75, c
+    shown = [t for t in got["things"].values() if t["kind"] == "hung"]
+    assert len(shown) <= 2, shown                                  # a room of 30 m2 shows no crowd of cloths
+
+
+def test_what_lies_on_a_shelf_is_not_read_as_hung():
+    bay = dict(width=2.0, foot=[dict(what="shelf", name="Shelf", at=0.0, wide=1.5, low=0.0, high=1.8)],
+               hung=[dict(what="tools and pans", name="Basket", at=0.2, wide=0.3, low=1.0, high=1.3), dict(what="cloth", name="Banner", at=0.0, wide=1.0, low=2.1, high=3.2)], window=[])
+    assert [h["name"] for h in wallread.hangs(bay)] == ["Banner"]
+
+
+def test_a_room_barer_than_the_barest_tenth_is_said_in_words():
+    aim = {k: [1.0, 2.0, 3.0] for k in ("furniture_10m2", "small_10m2", "hung_10m_wall")} | {"wall_used": [0.4, 0.6, 0.8], "floor_bare": [0.6, 0.7, 0.8], "tops_bare": [0.5, 0.6, 0.7]}
+    got = dict(furniture_10m2=2.5, small_10m2=2.0, hung_10m_wall=1.5, wall_used=0.3, floor_bare=0.85, tops_bare=0.1)
+    under, bare = fuller.below(got, aim)
+    assert len(under) == 3 and len(bare) == 2 and any("15% floor covered" in w for w in bare)
+
+
+def test_a_places_table_names_the_rooms_under_the_middle_of_their_kind():
+    aim = fuller.measured()["home"]
+    full = dict(floor_bare=aim["floor_bare"][1] - 0.02, wall_used=aim["wall_used"][1] + 0.02, furniture_10m2=3, small_10m2=5)
+    text, short = density.table("nowhere", {"Mirrim": full, "Hessa": dict(full, floor_bare=0.95), "SeaCave": dict(full, floor_bare=1.0)}, {"Mirrim": "home"})
+    assert short == ["Hessa"] and "SeaCave" not in text and "at or over" in text
+
+
+def test_no_word_of_ours_is_a_piece_with_its_makers_script():
+    import pytest
+    import re
+    from pathlib import Path
+
+    from tools.places.stock import split
+    from tools.places.stock.plan import plugins_of
+    from tools.places.stock.records import Records
+    keys = set()
+    for f in ("words.json", "palettes.json", "palettes_outdoors.json"):
+        keys |= set(re.findall(r'"([^"]+\.es[mpl]:[0-9A-F]{6})"', (Path(density.__file__).parent / f).read_text()))
+    try:
+        rec = Records.load(plugins_of(keys))
+    except FileNotFoundError:
+        pytest.skip("a machine without the game's files")
+    fine = split.rules().get("harmless_scripts", ())
+    assert not {k: s for k in keys if (s := [x for x in (rec.item(k) or {}).get("scripts") or [] if x not in fine])}
