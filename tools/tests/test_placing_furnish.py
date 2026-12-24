@@ -446,3 +446,9 @@ def test_goods_on_a_thing_with_no_flat_top_are_said_back():
     room = N(record={}, parts={}, things={"heap": N(piece=dict(kind="store", tops=[]))})
     _, _, odd = furnish.goods({"things": [{"id": "iron", "role": "goods", "goods": "stores", "put": {"on": "heap"}, "why": "."}]}, room, {})[:3]
     assert any("iron: 'heap' has no flat top" in q for q in odd)
+
+
+def test_a_buildings_further_room_is_found_in_the_kits_index():
+    from tools.places.placing import scene
+    index = {"Nine.0.door": dict(shell="Nine"), "Nine.1.door": dict(shell="Nine.1")}
+    assert scene.kit_row(index, "Nine_1")["shell"] == "Nine.1" and scene.kit_row(index, "Nine")["shell"] == "Nine"

@@ -171,6 +171,11 @@ def look_of(place: str, room: str, ops=None):
     return _LOOK[key]
 
 
+def kit_row(index: dict, room: str) -> dict:
+    """The kit's own row of a room of ours: a further room of one building is `Nine.1` to the kit and `Nine_1` to us."""
+    return next(r for r in index.values() if r["shell"].replace(".", "_") == room)
+
+
 def stairs(rec: dict) -> dict:
     """The ways up and down of a kit's room record, by what each kit calls them (`rise0`, `0.0 stair 1`): {name: its points, foot first}."""
     return {k: v for k, v in (rec.get("routes") or {}).items() if v and re.search(r"\b(rise|stair)", k)}
@@ -230,7 +235,7 @@ def gather(place: str, room: str, ops=None, without=(), his: bool = False) -> Sc
         C, nav = kit(work)
         os.chdir(here)
         root = work / "atlas" / "rooms"
-        rec = next(r for r in nav.read(root / "index.json").values() if r["shell"] == room)
+        rec = kit_row(nav.read(root / "index.json"), room)
         rec = as_furnished(rec) if his else rec
         atlas = root / room / "atlas"
         city = nav.read(atlas / "city.json")

@@ -49,7 +49,7 @@ shell = job.get("shell") or job["name"]
 city = None
 if job.get("shell"):   # a room the kit built: its own baked triangles (drawn and collision) and its own programme
     root = Path("atlas/rooms")
-    room = next(r for r in nav.read(root / "index.json").values() if r["shell"] == shell)
+    room = next(r for r in nav.read(root / "index.json").values() if r["shell"].replace(".", "_") == shell)
     atlas = root / shell / "atlas"
     city = nav.read(atlas / "city.json")
     T = {m: np.asarray(nav.geometry(atlas, city, m)) for m in ("render", "collision")}
