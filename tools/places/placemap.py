@@ -335,6 +335,11 @@ def ensure(pid: str, bundles: Path | None = None, maps: Path | None = None, forc
 
 # ---------- the map -------------------------------------------------------------------------------------------------
 
+def jail_space(crime: dict) -> str | None:
+    """The room a crime faction's row jails in (draft jail writes `jail` {space, bed, marker, ...}), or None."""
+    return (crime.get("jail") or {}).get("space")
+
+
 def build(pid: str, k: str, bundles: Path | None = None) -> dict:
     bdir = (bundles or BUNDLES) / f"draft.{pid}"
     meta = json.loads((bdir / "bundle.json").read_text(encoding="utf-8"))
@@ -510,7 +515,7 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
         if f.get("kind") != "crime":
             continue
         ow = f.get("owing") or {}
-        jail = f.get("jail")
+        jail = jail_space(f)
         row = {"kind": "law", "word": "Law", "law": f.get("law") or ("jail" if jail else "native"),
                "detail": f.get("law_why") or (f"a jail at {room_names.get(jail, jail)}" if jail else "the native Owing: work owed, not a cell"),
                "work_at": ow.get("work_at"), "spots": {}}

@@ -128,3 +128,9 @@ def test_two_doors_on_one_building_give_its_model_no_front_for_other_copies():
     doors = [{"id": "d1", "structure": "s1", "arrival": [0.0, 300.0]}, {"id": "d2", "structure": "s1", "arrival": [10.0, 300.0]}]
     got = PM.porches([(ship, None, None), (other, None, None)], doors, {"ship": "ship.nif"})
     assert [p["ref"] for p in got] == ["s1"]
+
+
+def test_a_jail_row_is_read_by_its_room():
+    from tools.places import placemap
+    assert placemap.jail_space({"kind": "crime", "jail": {"space": "Custody", "bed": "t.bed"}}) == "Custody"
+    assert placemap.jail_space({"kind": "crime", "jail": None}) is None
