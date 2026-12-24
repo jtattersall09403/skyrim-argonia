@@ -1,0 +1,114 @@
+{
+ "rows": [
+  {
+   "id": "outpost-m15-m73.hides-to-umpholo",
+   "who": "the people of the Lightning Mast",
+   "home": "outpost-m15-m73",
+   "other": "umpholo",
+   "kind": "trades",
+   "people": [],
+   "tie": "The people of the Lightning Mast sell hides and smoked fish to Umpholo.",
+   "home_owed": "The hunter of the camp, whose hides and smoked fish go out.",
+   "other_owed": "Give Umpholo buyers.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m15-m73/economy",
+    "place_note:umpholo/economy"
+   ]
+  },
+  {
+   "id": "outpost-6-m77.stone-hunters-kin",
+   "who": "the lost hunters' kin",
+   "home": "outpost-6-m77",
+   "other": "outpost-m2-m79",
+   "kind": "hook",
+   "people": [],
+   "tie": "A warden of Ixu-Maan has a brother among the hunters who walked east to Medusa Fig and did not come back. Four of them stand between the trunks of the fig, crusted with lime.",
+   "home_owed": "Place the four crusted hunters on the landing side of the fig, with their gear to be known by, and the fifth hunter's body beside the last pool.",
+   "other_owed": "Give Ixu-Maan the warden who asks after his brother.",
+   "open": null,
+   "said": [
+    "place_note:outpost-6-m77/hooks",
+    "place_note:outpost-m2-m79/hooks"
+   ]
+  },
+  {
+   "id": "outpost-m3-m83.guides-letter",
+   "who": "the lost guide at Leaning Stakes",
+   "home": "outpost-m3-m83",
+   "other": "nacydes",
+   "kind": "hook",
+   "people": [],
+   "tie": "The lost guide's pouch, in the reeds by Leaning Stakes, has a letter in it for his daughter in Nacydes.",
+   "home_owed": "Place the guide's body and pouch in the reeds outside the mound.",
+   "other_owed": "Give Nacydes the guide's daughter, who waits for word of him.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m3-m83/hooks"
+   ]
+  },
+  {
+   "id": "tribal-camp-m2-m71.captive-gatherer",
+   "who": "Naga of Tumbled Xanmeer",
+   "home": "tribal-camp-m2-m71",
+   "other": "outpost-m2-m79",
+   "kind": "hook",
+   "people": [],
+   "tie": "The Naga of Tumbled Xanmeer have a Root-Folk sap-gatherer tied up in a side cellar, and his kin at Ixu-Maan will pay for him.",
+   "home_owed": "Place the captive gatherer in the side cellar, which has a door of its own.",
+   "other_owed": "Give Ixu-Maan talk of the gatherer taken north.",
+   "open": null,
+   "said": [
+    "place_note:tribal-camp-m2-m71/hooks"
+   ]
+  },
+  {
+   "id": "nemeon.wire-rope",
+   "who": "the boat-wife of Nemeon",
+   "home": "nemeon",
+   "other": "kothringi-ruin-m23-m76",
+   "kind": "hook",
+   "people": [],
+   "tie": "The boat-wife of Nemeon needs a coil of Kothringi wire rope, and there is one beside the bridge under Shard Hills.",
+   "home_owed": "The boat-wife, who asks for the rope and gives her collar for it.",
+   "other_owed": "A coil of wire rope beside the bridge.",
+   "open": null,
+   "said": [
+    "place_note:nemeon/hooks",
+    "place_note:kothringi-ruin-m23-m76/hooks"
+   ]
+  },
+  {
+   "id": "outpost-m13-m79.silent-post",
+   "who": "the naheesh of Black-Bone Ferry",
+   "home": "outpost-m13-m79",
+   "other": "outpost-m7-m77",
+   "kind": "hook",
+   "people": [],
+   "tie": "The naheesh of Black-Bone Ferry has had no word since the rains from the six people of the post at Wamasu-Uxith and asks travellers to find out why.",
+   "home_owed": "The naheesh, who asks after the post.",
+   "other_owed": "The six dead of the post and the totem that a storm split.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m13-m79/hooks",
+    "place_note:outpost-m7-m77/hooks"
+   ]
+  },
+  {
+   "id": "tribal-camp-m7-m80.gatherer-from-bled-root",
+   "who": "a captive at White-Tooth Mound",
+   "home": "tribal-camp-m7-m80",
+   "other": "outpost-1-m75",
+   "kind": "knows",
+   "people": [],
+   "tie": "One of the captives at White-Tooth Mound was a sap-gatherer at Bled Root and saw the root die.",
+   "home_owed": "The gatherer among the captives.",
+   "other_owed": "The dead root and its taps.",
+   "open": null,
+   "said": [
+    "place_note:tribal-camp-m7-m80/people"
+   ]
+  }
+ ],
+ "drop": []
+}

@@ -39,6 +39,16 @@ Checked again before the end; the result is at the foot of the page.
 - **Two names in Jel** out of fifteen, both for old or sacred nests: Thtithil-Gah and Wamasu-Uxith. That is the lore's one in eight.
 - **The Kothringi names Meliton and Aithros** go: they are Greek, and the people who found the ruins would have used words of their own.
 
+## Knock-ons, settled on 24 December 2026
+
+- `names.json`: fourteen new names. `ties.json`: four rows written again and three new. The two ties between Clay-Face Mere and Nacydes are
+  written by the session of Hatandros, whose place is the other end, and are right as they stand there: an old shaman wants a chime cast, and
+  the band leaves tin, spawn and mudpots by night for the chimes hung out for it. They are not repeated here.
+- `words.json`: fifteen passages in three design pages. No quest text is untrue. MN13 and MN15 speak of the place by name and of
+  "three huge cups of woven root on stalks where two rivers meet", which stands; House Cardruhn and Sisei-Xul have the den, the
+  expert-locked chest, the seer's key, the landing, the boat and the spot for Neeja as before.
+- Left alone: `docs/design/d5-places-sources.md` (source places, which a kit-built place no longer has).
+
 ## Candidates weighed for each new idea
 
 - **Forty Doors.** (a) The tower as an air shaft over a dug street, chosen: tower, stair and street have one cause, and the way down is a surprise.
