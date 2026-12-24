@@ -84,6 +84,10 @@ REGION_LOOK = "db:region_note{aspect_id=ecology|look|landscape}"
 # the columns of `place` the placed and mapped stages read: its position, size, kind, name and rank
 PLACE_MAP = ("db:place[-summary,-held_by,-status,-population,-danger_band_id,-statement_tier_id,-culture_id,"
              "-read_sure,-siting]")
+# the same without the two columns of names: the plants (place/place.py, farm_places) and the walking mesh
+# (navmesh/world.py) read where a place stands and its kind, so a renamed place re-places and re-meshes nothing
+PLACE_SPOT = ("db:place[-summary,-held_by,-status,-population,-danger_band_id,-statement_tier_id,-culture_id,"
+              "-read_sure,-siting,-name,-map_label]")
 # the read-back's groups that judge other machines' work: the LOD's, the deploy's and the built places' recipes run them
 DOWNSTREAM_GROUPS = "lod,deploy,places"
 # the mod rows the rebuild itself stages (height-fog): left out of what the other stages read of the laid stack
@@ -235,7 +239,7 @@ NARROWED = {PLACE_PEOPLE: "src:newworld/places/*/people.jsonl", PLACE_STATIONS: 
 WIDER = {"out:newworld/relief/read/done.json#content,off": "out:newworld/relief/read/done.json",
          RELIEF_TEX_READS[0]: PATCH_RELIEF_TEX, RELIEF_TEX_READS[1]: PATCH_RELIEF_TEX,
          "out:newworld/relief/manifest.json#content,enabled": "out:newworld/relief/manifest.json",
-         "db:place[id,world_x,world_y,footprint_radius_m,siting,on_water]": "db:place",
+         "db:place[id,world_x,world_y,footprint_radius_m,siting,on_water]": "db:place", PLACE_SPOT: PLACE_MAP,
          "src:newworld/places/*/spaces/exterior/refs.jsonl#exists": "src:newworld/places/*/spaces/exterior/refs.jsonl",
          "src:newworld/places/*/spaces/exterior/refs.jsonl#pos": "src:newworld/places/*/spaces/exterior/refs.jsonl",
          "src:newworld/sources/travel/network.json": "src:newworld/sources/travel/**/*",
@@ -441,7 +445,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/navmesh/bsa.py", "src:tools/navmesh/nif.py", "src:tools/navmesh/solid.py",
                  "src:tools/navmesh/params.py", "src:tools/navmesh/inputs.py",
                  "db:flora_base", "db:flora_class", "db:flora_family", "db:flora_guild", "db:flora_guild_member",
-                 "db:region_flora", "db:habitat", "db:road", "db:road_class", "db:road_node", "db:road_vertex", PLACE_MAP,
+                 "db:region_flora", "db:habitat", "db:road", "db:road_class", "db:road_node", "db:road_vertex", PLACE_SPOT,
                  "db:water_kind", "db:region", "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/__main__.py",
                  "src:tools/newworld/place/place.py", "src:tools/newworld/place/audit.py",
                  "src:tools/newworld/place/texsets.py", IDSPACE_PLACE),
@@ -460,7 +464,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/navmesh/bsa.py", "src:tools/navmesh/nif.py", "src:tools/navmesh/solid.py",
                  "src:tools/navmesh/params.py", "src:tools/navmesh/inputs.py",
                  "db:flora_base", "db:flora_class", "db:flora_family", "db:flora_guild", "db:flora_guild_member",
-                 "db:region_flora", "db:habitat", "db:road", "db:road_class", "db:road_node", "db:road_vertex", PLACE_MAP,
+                 "db:region_flora", "db:habitat", "db:road", "db:road_class", "db:road_node", "db:road_vertex", PLACE_SPOT,
                  "db:water_kind", "db:region", "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/__main__.py",
                  "src:tools/newworld/place/place.py", "src:tools/newworld/place/audit.py",
                  "src:tools/newworld/place/patch.py", "src:tools/newworld/place/seat.py",
@@ -644,7 +648,7 @@ STAGES: tuple[Stage, ...] = (
           redo=(PY, "-m", "tools.navmesh", "count", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh"), grain="placed cell rows",
           reads=(LAND, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
                  "out:newworld/plugin/refs/roads/manifest.json", "out:newworld/plugin/refs/roadkit/manifest.json", "out:newworld/plugin/refs/roadverge/manifest.json", "out:newworld/margin_cells.json", "out:newworld/scope_cells.json", "db:road", "db:road_vertex", LAID_MODELS,
-                 PLACE_MAP, "src:tools/navmesh/ArgoniaNav/**/*.cs", "src:tools/navmesh/*.py",
+                 PLACE_SPOT, "src:tools/navmesh/ArgoniaNav/**/*.cs", "src:tools/navmesh/*.py",
                  "src:tools/newworld/world/units.py"),
           check_reads=("src:tools/newworld/world/navobjects.py",),
           writes=("out:newworld/plugin/navmesh/build.json", "out:newworld/plugin/navmesh/check.json"),

@@ -110,7 +110,7 @@ the one who taught the tombs to stand up and walk." (**X**, from the Dres coast,
 overseers that stayed, [owing-house](owing-house.md).)
 
 **Hostile to strangers, not to members.** The house's own places attack a stranger: the bound dead in the hall at
-Ovezza, the hired Naga at Hiss-Bank Camp and Salt-Tooth Camp, the diggers at Kharraluhl and the herbalist's guards at
+Ovezza, the hired Naga at the Spine and Salt-Tooth Mound, the diggers at Kharraluhl and the herbalist's guards at
 Kaochalit's outer tomb. Each of them is set friendly to the house's faction, so a member walks among them unharmed.
 
 **The door shut.** Find House Cardruhn fails, with a journal entry, when the player finishes **The Walled Gallery**,
@@ -237,7 +237,7 @@ Bride*'s log, and Morvayn wants it before them.
 
 ### Act II: the inner house
 
-**7. The Drowned Coffle** (Wreck of the Silt Bride, a slaver brig off Thorn). Dalvela teaches Command Undead
+**7. The Drowned Coffle** (The Silt Bride, a slaver brig off Thorn). Dalvela teaches Command Undead
 (Conjuration 50, Magic Expanded) and gives the player two potions of waterbreathing (Skyrim's own); an Argonian has no
 need of them. The brig lies on the sea floor a short swim off Thorn (the broken hull is Pilgrims Trench in Skyrim, a
 ship hull of 48 pieces on a rocky shore, and the inside is Icerunner, another Skyrim ship, whose one real interior is
@@ -260,9 +260,9 @@ Dalvela teaches Sun Fire (Dawnguard's), a spell against the undead that a necrom
 player puts the wraith down with it, or with fire and blade. In the inner room Morvayn waits. He takes the log from
 the player, reads his own name in it and says it will go into the fire. He tells the player plainly what he did when
 he was young, and why he thinks the dead owe the living nothing. *Leads on:* Morvayn gives the player Neeja's
-errand: an urn from the Sisei-Xul's hall in Helstrom. Neeja will meet them at Hiss-Bank Camp with the house's boat.
+errand: an urn from the Sisei-Xul's hall in Helstrom. Neeja will meet them at the Spine with the house's boat.
 
-**9. The Urn** (Helstrom, the interior capital; Hiss-Bank Camp, a Naga camp on the western river bank). Neeja teaches
+**9. The Urn** (Helstrom, the interior capital; the Spine, a Naga camp on the western river bank). Neeja teaches
 Necromantic Healing, which heals the player's thralls. Helstrom is a rootworm ride from Aroxhu. This quest brings the
 line's first choice, and the player meets it in this order.
 
@@ -274,7 +274,7 @@ line's first choice, and the player meets it in this order.
   takes the urn unseen and picks the case (Sneak, Lockpicking), or walks in with a thrall and fights. A fight or a
   seen theft gives the player a bounty in Helstrom, which they can pay at the levy's post, so the city stays open to
   them.
-- *At Hiss-Bank Camp*, a walk west along the river bank (the design has a
+- *At the Spine*, a walk west along the river bank (the design has a
   landing on the river bank at the foot of the arch, where the house's boat ties up), the
   house's hired Naga let a member pass. Neeja waits at the landing by the house's boat, and speaks first. The urn
   holds her grandfather, Keel-Vaxa, who sold Morvayn the Owings of forty of his own people and was bound by the First
@@ -310,7 +310,7 @@ order first.
 ### Act III: the house turns
 
 **11. The Night at Ixu-Maan** (Ixu-Maan, the wardens' post south of Helstrom, the last lamp before the heart of the marsh). Dalvela teaches Command Greater
-Undead (Conjuration 75, Magic Expanded). Ixu-Maan is a walk south of Helstrom. The house's Naga from Salt-Tooth Camp
+Undead (Conjuration 75, Magic Expanded). Ixu-Maan is a walk south of Helstrom. The house's Naga from Salt-Tooth Mound
 (Curse of Cipactli's Naga) and Dalvela's dead go into the order's grave-ground with the player, placed beside them.
 Okan-Zeel and two grave-singers stand at the clay nest-pit (the design has the clay nest-pit between the
 second and third rings of stakes). The player leads the
@@ -425,12 +425,12 @@ plays one line or the other.
 | Thorn | the arcane enchanter in the Conclave of the One (an added interior) | 5. The Lord's Urn | The player learns Resist Frost as an enchantment. | Ervyn tells them; a marker |
 | Bala Karag | the lord's ghost with the key, the barred lowest hall with knee-deep water and slaughterfish, and the chest with the lord's ash urn (the record's lord, key and lowest hall; the urn stands for the record's ancestor tablet) | 5. The Lord's Urn | The player wades the lowest hall for the urn. | Ervyn tells them; the urn is a named thing; a marker on the rock |
 | Tselan | the sealed Velothi chamber (an added interior of Redeyn Ancestral Tomb's tomb pieces) with its skeletons and a welkynd stone in its wall; Akeeta-Sul and two quarrymen at its door | 6. The Mason's Stone | The player takes the stone. | Dalvela's word; a marker on the chamber |
-| Wreck of the Silt Bride | the drowned captain with the key, the strongbox with an adept lock, the log, the shackled dead and the drowned crew (the record's strongbox and log in the ship's one interior, Icerunner's) | 7. The Drowned Coffle | The player takes the log. | Dalvela tells them; a marker on the wreck |
+| The Silt Bride | the drowned captain with the key, the strongbox with an adept lock, the log, the shackled dead and the drowned crew (the record's strongbox and log in the ship's one interior, Icerunner's) | 7. The Drowned Coffle | The player takes the log. | Dalvela tells them; a marker on the wreck |
 | Ovezza | the barred cellar behind the market, its door carved with the spider and locked to the key; the house's hall with the bound dead in rows, the loose wraith and Morvayn in the inner room (the record's barred cellar and wraith) | 8. Below the Spider; 12 | The player is let into the inner house. | the key's sign matches the carving on the cellar door; a marker on the cellar |
 | Helstrom | the tree-minders' hall (an added interior of Hist-root pieces), its urn in a case with an expert lock, and two grave-singers | 9. The Urn | The player steals the urn. | Morvayn tells them; a marker on the hall |
-| Hiss-Bank Camp | the house's hired Naga, its boat and boatman at the landing, and Neeja | 9. The Urn | The player gives the urn to Neeja or to the boat. | she speaks first; a marker on the landing |
+| The Spine | the house's hired Naga, its boat and boatman at the landing, and Neeja | 9. The Urn | The player gives the urn to Neeja or to the boat. | she speaks first; a marker on the landing |
 | Virtluush | the steward's ghost with the ring, Dalvela's apprentice and her dead, the Sarpa lookout on the reed-path and the water-filled cistern (the record's ghost, lookout and cistern) | 10. The Steward's Ring | The player takes the ring and finds Ervyn's letter. | Ervyn tells them; a marker on the ruin |
-| Ixu-Maan | the nest-pit, the grave-stakes, Okan-Zeel and two grave-singers at the pit, and the house's Naga from Salt-Tooth Camp placed with the player's side (the record's nest-pit and Naga) | 11. The Night at Ixu-Maan | The player leads the raid and kills the First Grave-Singer. | Morvayn's orders; a marker on the outpost |
+| Ixu-Maan | the nest-pit, the grave-stakes, Okan-Zeel and two grave-singers at the pit, and the house's Naga from Salt-Tooth Mound placed with the player's side (the record's nest-pit and Naga) | 11. The Night at Ixu-Maan | The player leads the raid and kills the First Grave-Singer. | Morvayn's orders; a marker on the outpost |
 | Kharraluhl | Dalvela at the household shrine, her diggers in the upper walls, the bound dead in the lower halls (the record's crew, halls and shrine) | 12. The House Divided | The player kills Dalvela, or spares her. | Dalvela tells them; a marker on the ruin |
 | Thorn | the *Saltrice Queen* at the quay with Ervyn by it and his crew of three (Thorn's ship interior) | 12. The House Divided | The player kills Ervyn, or spares him. | he speaks; a marker on the quay |
 | Kaochalit | the herbalist in the outer tomb, the flu-dead in the lower halls, the risen priestess and Morvayn in the hall under the well, and the spared heir there (the record's outer tomb, halls and boss) | 13. The Old Master | The player kills Morvayn and takes the house. | Morvayn's summons; a marker on the ruin |

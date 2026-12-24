@@ -86,7 +86,7 @@ It promises the player: Boat stop: the river barge at the market ground; General
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. Safe in the town. Pickpockets, and a few Naga road-robbers working alone on the river road. <!-- place_note:inoja/dangers --> <!-- place_law:inoja; place_danger:inoja -->
 
-It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Archon (2.3 km, 30 gold, 2 hours), Arorha (1.9 km, 25 gold, 2 hours) and Noota Nara (860 m, 15 gold, 1 hour). Roads run from it to Arorha (track, 740 m east), Joxhi (track, 900 m north-west), Yuvexa (track, 940 m north), Zeeraxun Roost (track, 1.0 km north-east), Yina (track, 1.0 km south-east) and Gaweja (track, 1.1 km south-west). <!-- travel_stop:inoja/boat; travel_route:archon/inoja/boat; travel_route:arorha/inoja/boat; travel_route:inoja/noota-nara/boat; road_node:place=inoja -->
+It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Archon (2.3 km, 30 gold, 2 hours), Arorha (1.9 km, 25 gold, 2 hours) and Noota Nara (860 m, 15 gold, 1 hour). Roads run from it to Arorha (track, 740 m east), Joxhi (track, 900 m north-west), Yuvexa (track, 940 m north), The Weapon Mat (track, 1.0 km north-east), Yina (track, 1.0 km south-east) and Gaweja (track, 1.1 km south-west). <!-- travel_stop:inoja/boat; travel_route:archon/inoja/boat; travel_route:arorha/inoja/boat; travel_route:inoja/noota-nara/boat; road_node:place=inoja -->
 
 
 ### Seafalls
@@ -103,7 +103,7 @@ It promises the player: Boat stop: a pilot's boat at the landing; General goods 
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Falls from the wet rocks and rope-bridges, slaughterfish in the sea-pool and Skeith pirates who raid the landing. <!-- place_note:seafalls/dangers --> <!-- place_law:seafalls; place_danger:seafalls -->
 
-It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (690 m, 15 gold, 1 hour) and Thorn (3.2 km, 35 gold, 2 hours). Roads run from it to Tidewatch Homestead (track, 280 m north-west). <!-- travel_stop:seafalls/boat; travel_route:archon/seafalls/boat; travel_route:seafalls/thorn/boat; road_node:place=seafalls -->
+It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (690 m, 15 gold, 1 hour) and Thorn (3.2 km, 35 gold, 2 hours). Roads run from it to The Net House (track, 280 m north-west). <!-- travel_stop:seafalls/boat; travel_route:archon/seafalls/boat; travel_route:seafalls/thorn/boat; road_node:place=seafalls -->
 
 
 ### Gaweja
@@ -133,7 +133,7 @@ Joxhi is a red hole with a village going down into it: from the road only a kiln
 
 Built custom from the kit Red-clay mound, to an outline of its own. <!-- place_note:joxhi/source -->
 
-It promises the player: General goods trader: the diggers' stall: picks and shovels, iron tools, clay potion jars and the village's red clay, which fires a deep brick red; Oven: a clay bread oven beside the village kiln; Common harvestables: river reeds and marsh herbs along the bend (x4); Free bed: the guest mound, shared with the diggers; Dangerous wildlife: crocodiles at the river mouth (x2); Lesser treasure: a digger's cache under the buried hall's door. <!-- place_give:joxhi/0; place_give:joxhi/1; place_give:joxhi/2; place_give:joxhi/3; place_give:joxhi/4; place_give:joxhi/5 -->
+It promises the player: General goods trader: the diggers' stall: picks and shovels, iron tools, clay potion jars and the village's red clay, which fires a deep brick red; Oven: a clay bread oven beside the village kiln; Common harvestables: river reeds and marsh herbs along the bend (x4); Free bed: the guest mound, shared with the diggers; Dangerous wildlife: crocodiles at the river mouth (x2); Lesser treasure: behind the buried hall's door on the second ledge, with a digger's cache of old jade and a clay mask with gold teeth. <!-- place_give:joxhi/0; place_give:joxhi/1; place_give:joxhi/2; place_give:joxhi/3; place_give:joxhi/4; place_give:joxhi/5 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Steep pit walls to fall from, crocodiles at the river mouth and Sarpa raiders from the west who come for tools. <!-- place_note:joxhi/dangers --> <!-- place_law:joxhi; place_danger:joxhi -->
 
@@ -154,7 +154,7 @@ It promises the player: General goods trader: the boat-wright's store: fishing s
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles at the inlet, smugglers camped on the cape and the ghosts of Mazurath on the headland. <!-- place_note:khiar/dangers --> <!-- place_law:khiar; place_danger:khiar -->
 
-The nearest stop is the boat stop at Seafalls, 570 m away over water. Roads run from it to Mazurath (track, 470 m east) and Saltmeadow Farm (track, 660 m north-east). <!-- travel_approach:khiar; road_node:place=khiar -->
+The nearest stop is the boat stop at Seafalls, 570 m away over water. Roads run from it to Mazurath (track, 470 m east) and Grassback (track, 660 m north-east). <!-- travel_approach:khiar; road_node:place=khiar -->
 
 
 ### Renhu
@@ -167,7 +167,7 @@ Renhu is three round red islands in a brown inlet, each with a skirt of nets rou
 
 Built custom from the kit Red-clay mound, to an outline of its own. <!-- place_note:renhu/source -->
 
-It promises the player: Innkeeper or food seller: grilled fish, eel and rice at the guesthouse; Rented room: a room in the guesthouse; Fish and clams: estuary fish, eels and clams; Common harvestables: shore reeds and inlet shellfish (x4); Dangerous wildlife: coastal crocodiles and mudcrabs (x3); Lesser treasure: a smugglers' cache on the bluff under the signal light. <!-- place_give:renhu/0; place_give:renhu/1; place_give:renhu/2; place_give:renhu/3; place_give:renhu/4; place_give:renhu/5 -->
+It promises the player: Innkeeper or food seller: grilled fish, eel and rice at the guesthouse; Rented room: a room in the guesthouse, on the biggest of the three; Fish and clams: estuary fish, eels and clams; Common harvestables: shore reeds and inlet shellfish (x4); Dangerous wildlife: coastal crocodiles and mudcrabs (x3); Lesser treasure: a smugglers' cache on the bluff under the signal light. <!-- place_give:renhu/0; place_give:renhu/1; place_give:renhu/2; place_give:renhu/3; place_give:renhu/4; place_give:renhu/5 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Coastal crocodiles, mudcrabs on the inlet shore and smugglers camped on the inlet in the dark. <!-- place_note:renhu/dangers --> <!-- place_law:renhu; place_danger:renhu -->
 
@@ -184,11 +184,11 @@ Vicrium is a hill cut open in four broad terraces, rust, yellow, white and rust 
 
 Built custom from the kits Imperial Workings and Red-clay mound, to an outline of its own. <!-- place_note:vicrium/source -->
 
-It promises the player: Ore or mineral vein: iron ore seams in the upper galleries (x4); Ore or mineral vein: ochre (clay-type) seams in the adit (x3); Smelter: the Company-era smelter by the headframe; Dangerous wildlife: crocodiles in the flooded drift (x3); Hostile occupants: smuggler guards in the lower galleries (x4); Boss fight: the smuggler captain who has taken over the lower galleries; Boss chest: boss chest; Lesser treasure: the knights' old strongbox in the lower galleries and an ore-cart cache. <!-- place_give:vicrium/0; place_give:vicrium/1; place_give:vicrium/2; place_give:vicrium/3; place_give:vicrium/4; place_give:vicrium/5; place_give:vicrium/6; place_give:vicrium/7 -->
+It promises the player: Ore or mineral vein: iron ore seams in the upper galleries (x4); Ore or mineral vein: ochre (clay-type) seams in the adit (x3); Smelter: the Company-era smelter by the headframe; Dangerous wildlife: crocodiles in the flooded drift (x3); Hostile occupants: smuggler guards in the lower galleries (x4); Boss fight: the smuggler captain who has taken over the lower galleries; Boss chest: the smuggler captain's chest in the lower galleries; Lesser treasure: the knights' old strongbox in the lower galleries and an ore-cart cache. <!-- place_give:vicrium/0; place_give:vicrium/1; place_give:vicrium/2; place_give:vicrium/3; place_give:vicrium/4; place_give:vicrium/5; place_give:vicrium/6; place_give:vicrium/7 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Rock-fall traps in the old galleries, a crocodile nest in the flooded drift and smugglers who use the sealed lower galleries as a store. <!-- place_note:vicrium/dangers --> <!-- place_law:vicrium; place_danger:vicrium -->
 
-The nearest stop is the boat stop at Seafalls, 520 m away by road. Roads run from it to Brineflat Farm (track, 90 m south-west) and Redclay Watch (track, 140 m north-west). <!-- travel_approach:vicrium; road_node:place=vicrium -->
+The nearest stop is the boat stop at Seafalls, 520 m away by road. Roads run from it to The White Pans (track, 90 m south-west) and Redclay Watch (track, 140 m north-west). <!-- travel_approach:vicrium; road_node:place=vicrium -->
 
 
 ### Anvadas
@@ -201,7 +201,7 @@ Anvadas has gone down by one corner like a ship, its long black front slanting i
 
 Built custom from the kit Velothi stone, to an outline of its own. <!-- place_note:velothi-ruin-24-m84/source -->
 
-It promises the player: Hostile occupants: skeletal guards and ancestor ghosts, 6; Dangerous wildlife: crocodiles in the drowned courtyard; Boss fight: the household's warden ghost in the tower; Boss chest: boss chest; Rare harvestable: swamp fungal pod in the drowned halls. <!-- place_give:velothi-ruin-24-m84/0; place_give:velothi-ruin-24-m84/1; place_give:velothi-ruin-24-m84/2; place_give:velothi-ruin-24-m84/3; place_give:velothi-ruin-24-m84/4 -->
+It promises the player: Hostile occupants: skeletal guards and ancestor ghosts, 6; Dangerous wildlife: crocodiles in the drowned courtyard; Boss fight: the household's warden ghost in the tower; Boss chest: the family tomb under the heap at the low end, with everything of value that slid; Rare harvestable: swamp fungal pod in the drowned halls. <!-- place_give:velothi-ruin-24-m84/0; place_give:velothi-ruin-24-m84/1; place_give:velothi-ruin-24-m84/2; place_give:velothi-ruin-24-m84/3; place_give:velothi-ruin-24-m84/4 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Ancestor ghosts, skeletal guards and crocodiles in the drowned halls. <!-- place_note:velothi-ruin-24-m84/dangers --> <!-- place_law:velothi-ruin-24-m84; place_danger:velothi-ruin-24-m84 -->
 
@@ -218,11 +218,11 @@ Mazurath goes down a sea cliff in four black tiers like a frozen waterfall, with
 
 Built custom from the kit Velothi stone, to an outline of its own. <!-- place_note:velothi-ruin-28-m92/source -->
 
-It promises the player: Hostile occupants: ancestor ghosts and the smuggling crew, 6; Boss fight: the smuggling crew's captain on the upper tier, beside the captive; Boss chest: boss chest; Common harvestables: sea-bird eggs from the roof. <!-- place_give:velothi-ruin-28-m92/0; place_give:velothi-ruin-28-m92/1; place_give:velothi-ruin-28-m92/2; place_give:velothi-ruin-28-m92/3 -->
+It promises the player: Hostile occupants: ancestor ghosts and the smuggling crew, 6; Boss fight: the smuggling crew's captain on the upper tier, beside the captive; Boss chest: the sea-cave under the lowest terrace, reached by swimming, with contraband Dunmer jewels and a fire-warded robe; Common harvestables: sea-bird eggs from the roof. <!-- place_give:velothi-ruin-28-m92/0; place_give:velothi-ruin-28-m92/1; place_give:velothi-ruin-28-m92/2; place_give:velothi-ruin-28-m92/3 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Ghosts haunt the ruin. In the upper tier rotten floors lie over a drop. The smugglers have their den in a sea-cave, and the only way in is by swimming. <!-- place_note:velothi-ruin-28-m92/dangers --> <!-- place_law:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m92 -->
 
-The nearest stop is the boat stop at Seafalls, 440 m away across the marsh on foot. Roads run from it to Khiar (track, 470 m west) and Saltmeadow Farm (track, 510 m north). <!-- travel_approach:velothi-ruin-28-m92; road_node:place=velothi-ruin-28-m92 -->
+The nearest stop is the boat stop at Seafalls, 440 m away across the marsh on foot. Roads run from it to Khiar (track, 470 m west) and Grassback (track, 510 m north). <!-- travel_approach:velothi-ruin-28-m92; road_node:place=velothi-ruin-28-m92 -->
 
 
 ### Sethiral
@@ -235,7 +235,7 @@ Sethiral is a black cliff of a building straight up from the river, with no wind
 
 Built custom from the kit Velothi stone, to an outline of its own. <!-- place_note:velothi-ruin-28-m82/source -->
 
-It promises the player: Hostile occupants: ancestor ghosts and skeletal guards, 6; Dangerous wildlife: river crocodiles at the landing; Boss fight: the household's ghost behind the humming door; Boss chest: boss chest; Spell tome found: one Illusion tome (Adept) left in an upper niche. <!-- place_give:velothi-ruin-28-m82/0; place_give:velothi-ruin-28-m82/1; place_give:velothi-ruin-28-m82/2; place_give:velothi-ruin-28-m82/3; place_give:velothi-ruin-28-m82/4 -->
+It promises the player: Hostile occupants: ancestor ghosts and skeletal guards, 6; Dangerous wildlife: river crocodiles at the landing; Boss fight: the household's ghost behind the humming door; Boss chest: the household's burial chest behind the humming door; Spell tome found: one Illusion tome (Adept) left in an upper niche. <!-- place_give:velothi-ruin-28-m82/0; place_give:velothi-ruin-28-m82/1; place_give:velothi-ruin-28-m82/2; place_give:velothi-ruin-28-m82/3; place_give:velothi-ruin-28-m82/4 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Ancestor ghosts in the lower halls, a humming sealed door and river crocodiles at the landing. <!-- place_note:velothi-ruin-28-m82/dangers --> <!-- place_law:velothi-ruin-28-m82; place_danger:velothi-ruin-28-m82 -->
 
@@ -252,24 +252,24 @@ Icalca is a wall of painted scales on blue-green water that gets higher as it cu
 
 Built custom from the kit Floating villages with its screen set, to an outline of its own. <!-- place_note:icalca/source -->
 
-It promises the player: Bookseller: Maran lore books and tracts, a shelf of them; Spell vendor: Illusion tomes to Apprentice, scrolls of calm and fear; Skill trainer: Illusion, Journeyman; Fish and clams: lake fish and eels; Dangerous wildlife: lake crocodiles in the shallows; Lesser treasure: a bandit's cache by the reed screens; Hostile occupants: bandits trying the landings, 3 to 4, 120 m east at the lake landings beyond the reed screens. <!-- place_give:icalca/0; place_give:icalca/1; place_give:icalca/2; place_give:icalca/3; place_give:icalca/4; place_give:icalca/5; place_give:icalca/6 -->
+It promises the player: Bookseller: Maran lore books and tracts, a shelf of them; Spell vendor: Illusion tomes to Apprentice, and scrolls of the calm and the fear that the hamlet uses on intruders; Skill trainer: Illusion, Journeyman; Fish and clams: lake fish and eels; Dangerous wildlife: lake crocodiles in the shallows; Lesser treasure: a bandit's cache by the reed screens; Hostile occupants: bandits trying the landings, 3 to 4, 120 m east at the lake landings beyond the reed screens. <!-- place_give:icalca/0; place_give:icalca/1; place_give:icalca/2; place_give:icalca/3; place_give:icalca/4; place_give:icalca/5; place_give:icalca/6 -->
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Illusions that freeze, calm or turn strangers on each other; lake crocodiles in the shallows; and the bandits whom the Agaceph drive away from the hamlet. <!-- place_note:icalca/dangers --> <!-- place_law:icalca; place_danger:icalca -->
 
 The nearest stop is the rootworm stop at Aroxhu, 450 m away across the marsh on foot. Roads run from it to Hokal-Ush (track, 1.3 km west) and Aroxhu (track, 1.3 km east). <!-- travel_approach:icalca; road_node:place=icalca -->
 
 
-### Seth-Alaxh Roost
+### The Great Nest
 
-A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Seth-Alaxh roost; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-19-m79 -->
+A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Great Nest roost; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-19-m79 -->
 
 A permanent Sarpa camp on a high mud-bank west of Aroxhu. The winged hunters roost together in one great nest of sticks and hide on the bank's crown, where they can watch the clay-mound country around them. <!-- place_note:tribal-camp-19-m79/overview --> A camp that is one great nest; Aroxhu's spears and the Sarpa have traded blows here. Fish and clay beads have changed hands between fights. <!-- place_note:tribal-camp-19-m79/present --> About seven Sarpa live on the roost, led by a wing-chief with a scarred crest. <!-- place_note:tribal-camp-19-m79/people --> The Sarpa are winged and hostile to outsiders and live only in Middle Argonia; this camp stands on the edge of Oxhu country, where the confederacy clashes with them often. <!-- place_note:tribal-camp-19-m79/history -->
 
-Seth-Alaxh is one enormous nest of sticks and hide on four crossed trunks, as wide as a house, with a high-backed perch at its rim. The whole band roosts in the one nest. Lines of feathers run down from it to the mud on all sides, and each is tied to a bone that rattles when it is touched. From below the archers cannot see a player who has come in under the nest itself. <!-- place_note:tribal-camp-19-m79/look --> Feathers, eggs and raided goods; they trade fish for clay beads. <!-- place_note:tribal-camp-19-m79/economy --> They look for omens in the wind. They say that the Hist are the roots of the sky. <!-- place_note:tribal-camp-19-m79/faith -->
+The Great Nest is one enormous nest of sticks and hide on four crossed trunks, as wide as a house, with a high-backed perch at its rim. The whole band roosts in the one nest. Lines of feathers run down from it to the mud on all sides, and each is tied to a bone that rattles when it is touched. From below the archers cannot see a player who has come in under the nest itself. <!-- place_note:tribal-camp-19-m79/look --> Feathers, eggs and raided goods; they trade fish for clay beads. <!-- place_note:tribal-camp-19-m79/economy --> They look for omens in the wind. They say that the Hist are the roots of the sky. <!-- place_note:tribal-camp-19-m79/faith -->
 
 Built custom from the kit Canopy and hung rooms with its Roost set, to an outline of its own. <!-- place_note:tribal-camp-19-m79/source -->
 
-It promises the player: Hostile occupants: Sarpa archers and spearmen, 6; Boss fight: the wing-chief with the scarred crest; Boss chest: boss chest; Common harvestables: hawk and swamp-bird feathers on the bank. <!-- place_give:tribal-camp-19-m79/0; place_give:tribal-camp-19-m79/1; place_give:tribal-camp-19-m79/2; place_give:tribal-camp-19-m79/3 -->
+It promises the player: Hostile occupants: Sarpa archers and spearmen, 6; Boss fight: the wing-chief with the scarred crest; Boss chest: the wing-chief's bed at the bottom of the nest, with a pilgrim's gold, amber and gloves of swift drawing; Common harvestables: hawk and swamp-bird feathers on the bank. <!-- place_give:tribal-camp-19-m79/0; place_give:tribal-camp-19-m79/1; place_give:tribal-camp-19-m79/2; place_give:tribal-camp-19-m79/3 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Sarpa archers in the high nest shoot at every stranger on the bank, and the wing-chief's guard rushes down from it. <!-- place_note:tribal-camp-19-m79/dangers --> <!-- place_law:tribal-camp-19-m79; place_danger:tribal-camp-19-m79 -->
 
@@ -307,7 +307,7 @@ It promises the player: Spell vendor: Illusion tomes to Novice, scrolls; General
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Ancestor ghosts in the lower halls, illusions on the approach and river crocodiles. Skeith raiders try the river landings below the hamlet. <!-- place_note:yina/dangers --> <!-- place_law:yina; place_danger:yina -->
 
-The nearest stop is the boat stop at Inoja, 540 m away across the marsh on foot. Roads run from it to Inoja (track, 1.0 km north-west), Arorha (track, 1.0 km north-east), Zeeraxun Roost (track, 1.3 km north), Yuva-Goli (track, 1.7 km north-east), Balormaak (track, 2.5 km north) and Ayiin (track, 2.7 km north). <!-- travel_approach:yina; road_node:place=yina -->
+The nearest stop is the boat stop at Inoja, 540 m away across the marsh on foot. Roads run from it to Inoja (track, 1.0 km north-west), Arorha (track, 1.0 km north-east), The Weapon Mat (track, 1.3 km north), Yuva-Goli (track, 1.7 km north-east), Balormaak (track, 2.5 km north) and Ayiin (track, 2.7 km north). <!-- travel_approach:yina; road_node:place=yina -->
 
 
 ### Redclay Watch
@@ -320,7 +320,7 @@ Redclay Watch is a small sharp-edged red pyramid beside the road with a crown of
 
 Built custom from the kit Red-clay mound, to an outline of its own. <!-- place_note:outpost-28-m86/source -->
 
-It promises the player: Grindstone: a grindstone beside the spear rack; Free bed: spear-watch mats in the tent; Follower: the watch-leader of Khiar, a spear fighter who knows the road; Hostile occupants: smuggler bands on the road (x4), 120 m north-east at the Renhu-Seafalls road beyond the bar; Lesser treasure: the smugglers' cache by the road. <!-- place_give:outpost-28-m86/0; place_give:outpost-28-m86/1; place_give:outpost-28-m86/2; place_give:outpost-28-m86/3; place_give:outpost-28-m86/4 -->
+It promises the player: Grindstone: a grindstone beside the spear rack; Free bed: spear-watch mats in the tent; Skill trainer: Journeyman Block, the watch-leader of Khiar, who teaches it on top of the mound with a spear coming at the shield; Hostile occupants: smuggler bands on the road (x4), 120 m north-east at the Renhu-Seafalls road beyond the bar; Lesser treasure: the smugglers' cache by the road. <!-- place_give:outpost-28-m86/0; place_give:outpost-28-m86/1; place_give:outpost-28-m86/2; place_give:outpost-28-m86/3; place_give:outpost-28-m86/4 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Smuggler bands from the coast and Sarpa raiders from the west. <!-- place_note:outpost-28-m86/dangers --> <!-- place_law:outpost-28-m86; place_danger:outpost-28-m86 -->
 
@@ -354,62 +354,62 @@ Seafalls Lighthouse is a white tower shaped like a chess piece, wide at the foot
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:seafalls-lighthouse/source -->
 
-It promises the player: Free bed: the lamp-tender's hut; Common harvestables: shoal shellfish and driftwood on the point (x3); Hostile occupants: Skeith pirates who have seized the gallery (x3); Lesser treasure: the lamp-tender's salvage chest. <!-- place_give:seafalls-lighthouse/0; place_give:seafalls-lighthouse/1; place_give:seafalls-lighthouse/2; place_give:seafalls-lighthouse/3 -->
+It promises the player: Free bed: the lamp-tender's hut; Common harvestables: shoal shellfish and driftwood on the point (x3); Hostile occupants: Skeith pirates who have seized the gallery (x3); Lesser treasure: the lamp-tender's salvage chest, with ships' brass, pearls and a set of storm-boots. <!-- place_give:seafalls-lighthouse/0; place_give:seafalls-lighthouse/1; place_give:seafalls-lighthouse/2; place_give:seafalls-lighthouse/3 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. Falls from the gallery, slippery rocks and Skeith pirates who have seized the tower. <!-- place_note:seafalls-lighthouse/dangers --> <!-- place_law:seafalls-lighthouse; place_danger:seafalls-lighthouse -->
 
 The nearest stop is the boat stop at Seafalls, 140 m away across the marsh on foot. No road reaches it. <!-- travel_approach:seafalls-lighthouse; road_node:place=seafalls-lighthouse -->
 
 
-### Saltmeadow Farm
+### Grassback
 
 A farm, about 50 m across, sited on inland, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a Seafalls family; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-28-m89 -->
 
 A guar farm on the meadow between Seafalls and the Khiar road. <!-- place_note:farm-28-m89/overview --> A small guar herd and a rice paddy, with a path to Seafalls. <!-- place_note:farm-28-m89/present --> Four Argonians of Seafalls work the meadow, two adults and two hatchlings. <!-- place_note:farm-28-m89/people --> Founded by a Seafalls family who fell out with the pilot-elder and wanted their own ground. <!-- place_note:farm-28-m89/history -->
 
-Saltmeadow's house is a long green ridge in a green field, and it takes the guar standing on the roof to show that it is a house. The reed house is turfed over from the ground up on both sides. The byre is at one end and the family at the other, with a clay fence round the yard. The thieves' bundle is in the paddy ditch, and the stolen guar can be heard from the ridge. <!-- place_note:farm-28-m89/look --> Guar hide, milk and rice, sold at Seafalls. A few of the herd go to Archon on the pilots' boats. <!-- place_note:farm-28-m89/economy --> They keep a clay guar at the door and leave the sea's old stories to the village. <!-- place_note:farm-28-m89/faith -->
+Grassback's house is a long green ridge in a green field, and it takes the guar standing on the roof to show that it is a house. The reed house is turfed over from the ground up on both sides. The byre is at one end and the family at the other, with a clay fence round the yard. The thieves' bundle is in the paddy ditch, and the stolen guar can be heard from the ridge. <!-- place_note:farm-28-m89/look --> Guar hide, milk and rice, sold at Seafalls. A few of the herd go to Archon on the pilots' boats. <!-- place_note:farm-28-m89/economy --> They keep a clay guar at the door and leave the sea's old stories to the village. <!-- place_note:farm-28-m89/faith -->
 
 Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:farm-28-m89/source -->
 
-It promises the player: Common harvestables: marsh herbs and rice on the meadow (x4); Cooking pot: the farmhouse pot; Free bed: a mat in the reed house; Dangerous wildlife: crocodiles in the paddy (x2); Hostile occupants: smuggler thieves with the stolen guar (x3); Lesser treasure: the thieves' hidden bundle. <!-- place_give:farm-28-m89/0; place_give:farm-28-m89/1; place_give:farm-28-m89/2; place_give:farm-28-m89/3; place_give:farm-28-m89/4; place_give:farm-28-m89/5 -->
+It promises the player: Common harvestables: marsh herbs and rice on the meadow, and mushrooms from the north side of the roof (x4); Cooking pot: the farmhouse pot; Free bed: a mat in the reed house; Dangerous wildlife: crocodiles in the paddy (x2); Hostile occupants: smuggler thieves with the stolen guar (x3); Lesser treasure: the thieves' hidden bundle. <!-- place_give:farm-28-m89/0; place_give:farm-28-m89/1; place_give:farm-28-m89/2; place_give:farm-28-m89/3; place_give:farm-28-m89/4; place_give:farm-28-m89/5 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles in the paddy, marsh predators for the herd and smuggler thieves. <!-- place_note:farm-28-m89/dangers --> <!-- place_law:farm-28-m89; place_danger:farm-28-m89 -->
 
-The nearest stop is the boat stop at Seafalls, 190 m away across the marsh on foot. Roads run from it to Brineflat Farm (track, 210 m north), Mazurath (track, 510 m south) and Khiar (track, 660 m south-west). <!-- travel_approach:farm-28-m89; road_node:place=farm-28-m89 -->
+The nearest stop is the boat stop at Seafalls, 190 m away across the marsh on foot. Roads run from it to The White Pans (track, 210 m north), Mazurath (track, 510 m south) and Khiar (track, 660 m south-west). <!-- travel_approach:farm-28-m89; road_node:place=farm-28-m89 -->
 
 
-### Brineflat Farm
+### The White Pans
 
 A farm, about 50 m across, sited on inland, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a Seafalls family; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-28-m87 -->
 
 A farm on the salt flats inland of Seafalls, where the household raises salt-tolerant rice and fowl for the harbour. <!-- place_note:farm-28-m87/overview --> A working holding that sells its salt and sedge to Seafalls. <!-- place_note:farm-28-m87/present --> Three Argonians of Seafalls live here, a mother and her two grown children. <!-- place_note:farm-28-m87/people --> A Seafalls family cleared it for growing the food they cannot fish. <!-- place_note:farm-28-m87/history -->
 
-Brineflat is a field of square mirrors with a tall thin chimney standing in it. The salt-pans are edged with sedge and laid out like a board, and the boiling shed with its stack stands in the middle. The one reed house is on a mound beside it with a mat for a guest. One pan is never raked, and the smugglers' cache is under its crust. <!-- place_note:farm-28-m87/look --> Sea-salt boiled in clay pans, sedge for roofing and hardy marsh vegetables. The family sells to Seafalls. <!-- place_note:farm-28-m87/economy --> They go to Seafalls for the death-dances and keep a painted shell at the door. <!-- place_note:farm-28-m87/faith -->
+The White Pans is a field of square mirrors with a tall thin chimney standing in it. The salt-pans are edged with sedge and laid out like a board, and the boiling shed with its stack stands in the middle. The one reed house is on a mound beside it with a mat for a guest. One pan is never raked, and the smugglers' cache is under its crust. <!-- place_note:farm-28-m87/look --> Sea-salt boiled in clay pans, sedge for roofing and hardy marsh vegetables. The family sells to Seafalls. <!-- place_note:farm-28-m87/economy --> They go to Seafalls for the death-dances and keep a painted shell at the door. <!-- place_note:farm-28-m87/faith -->
 
 Built custom from the kits Woven reed and Red-clay mound, to an outline of its own. <!-- place_note:farm-28-m87/source -->
 
-It promises the player: Common harvestables: salt piles from the pans (x6); Cooking pot: the boiling shed's salt pot; Free bed: a mat in the reed house; Dangerous wildlife: mudcrabs on the pans (x2); Hostile occupants: smugglers who return for the cache (x2); Lesser treasure: the smuggler's cache in the pans. <!-- place_give:farm-28-m87/0; place_give:farm-28-m87/1; place_give:farm-28-m87/2; place_give:farm-28-m87/3; place_give:farm-28-m87/4; place_give:farm-28-m87/5 -->
+It promises the player: Common harvestables: salt piles from the pans (x6); Cooking pot: the boiling shed's salt pot; Free bed: a mat in the reed house; Dangerous wildlife: mudcrabs on the pans (x2); Hostile occupants: smugglers who return for the cache (x2); Lesser treasure: the smugglers' cache under the crust of the pan that is never raked, with Dunmer jewels and an untaxed glass dagger. <!-- place_give:farm-28-m87/0; place_give:farm-28-m87/1; place_give:farm-28-m87/2; place_give:farm-28-m87/3; place_give:farm-28-m87/4; place_give:farm-28-m87/5 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Mudcrabs on the pans and smugglers passing on the road. <!-- place_note:farm-28-m87/dangers --> <!-- place_law:farm-28-m87; place_danger:farm-28-m87 -->
 
-The nearest stop is the boat stop at Seafalls, 430 m away by road. Roads run from it to Vicrium (track, 90 m north-east), Tidewatch Homestead (track, 150 m east) and Saltmeadow Farm (track, 210 m south). <!-- travel_approach:farm-28-m87; road_node:place=farm-28-m87 -->
+The nearest stop is the boat stop at Seafalls, 430 m away by road. Roads run from it to Vicrium (track, 90 m north-east), The Net House (track, 150 m east) and Grassback (track, 210 m south). <!-- travel_approach:farm-28-m87; road_node:place=farm-28-m87 -->
 
 
-### Tidewatch Homestead
+### The Net House
 
 A homestead, about 50 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by a lone Spray-Folk household; 2 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:homestead-29-m88 -->
 
-A single house above the shingle between the farms and the sea, a day's walk from Seafalls. <!-- place_note:homestead-29-m88/overview --> The household sells nets and rope to Seafalls and to coast boats, and sells the walker a meal, a floor to sleep on, fishing spears and the tools the niece salvages off the beach. <!-- place_note:homestead-29-m88/present --> Two Argonians live at Tidewatch, an old net-maker and her niece. They take turns watching the beach. <!-- place_note:homestead-29-m88/people --> A net-maker of Seafalls built the house here because she wanted the quiet of the shore, and her niece came to live with her. <!-- place_note:homestead-29-m88/history -->
+A single house above the shingle between the farms and the sea, a day's walk from Seafalls. <!-- place_note:homestead-29-m88/overview --> The household sells nets and rope to Seafalls and to coast boats, and sells the walker a meal, a floor to sleep on, fishing spears and the tools the niece salvages off the beach. <!-- place_note:homestead-29-m88/present --> Two Argonians live at the Net House, an old net-maker and her niece. They take turns watching the beach. <!-- place_note:homestead-29-m88/people --> A net-maker of Seafalls built the house here because she wanted the quiet of the shore, and her niece came to live with her. <!-- place_note:homestead-29-m88/history -->
 
-Tidewatch is a plank shack tied to a ship's mast that has been set in the shingle, with nets falling from the top on every side like a tent's skirts. The shack is one room on a platform. The nets hang round it all day, and the light inside comes through them in squares. From the mast-step the net-makers can see the smugglers' fire along the beach, and they have never lit a lamp on that side. <!-- place_note:homestead-29-m88/look --> The household twists nets, rope and cord from coast-grass and sells them to Seafalls. They dig clams on the shingle and dry fish on racks. <!-- place_note:homestead-29-m88/economy --> They hang a knotted cord on the fence for every wreck on this coast, in the way of the Spray-Folk. <!-- place_note:homestead-29-m88/faith -->
+The Net House is a plank shack tied to a ship's mast that has been set in the shingle, with nets falling from the top on every side like a tent's skirts. The shack is one room on a platform. The nets hang round it all day, and the light inside comes through them in squares. From the mast-step the net-makers can see the smugglers' fire along the beach, and they have never lit a lamp on that side. <!-- place_note:homestead-29-m88/look --> The household twists nets, rope and cord from coast-grass and sells them to Seafalls. They dig clams on the shingle and dry fish on racks. <!-- place_note:homestead-29-m88/economy --> They hang a knotted cord on the fence for every wreck on this coast, in the way of the Spray-Folk. <!-- place_note:homestead-29-m88/faith -->
 
 Built custom from the kit Wreck timber, to an outline of its own. <!-- place_note:homestead-29-m88/source -->
 
-It promises the player: General goods trader: the net-maker's door: fishing spears, coast-grass nets and rope, clams and dried fish, and salvaged tools the niece finds on the beach; Fish and clams: clams on the shingle, fish from the shallows; Cooking pot: the household hearth pot; Free bed: a pallet by the hearth, offered to a walker; Dangerous wildlife: mudcrabs on the shingle; Hostile occupants: smugglers camped on the shingle, 2 to 3; Lesser treasure: a smugglers' dropped satchel. <!-- place_give:homestead-29-m88/0; place_give:homestead-29-m88/1; place_give:homestead-29-m88/2; place_give:homestead-29-m88/3; place_give:homestead-29-m88/4; place_give:homestead-29-m88/5; place_give:homestead-29-m88/6 -->
+It promises the player: General goods trader: the net-maker's door, with coast-grass nets, rope and fishing spears and the salvaged tools that the niece finds on the beach; Fish and clams: clams on the shingle, fish from the shallows; Cooking pot: the household hearth pot; Free bed: a pallet by the hearth, offered to a walker; Dangerous wildlife: mudcrabs on the shingle; Hostile occupants: smugglers camped on the shingle, 2 to 3; Lesser treasure: a smugglers' dropped satchel. <!-- place_give:homestead-29-m88/0; place_give:homestead-29-m88/1; place_give:homestead-29-m88/2; place_give:homestead-29-m88/3; place_give:homestead-29-m88/4; place_give:homestead-29-m88/5; place_give:homestead-29-m88/6 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Mudcrabs on the shingle, and smugglers who sometimes land at night and take the nets, rope and dried fish they find. <!-- place_note:homestead-29-m88/dangers --> <!-- place_law:homestead-29-m88; place_danger:homestead-29-m88 -->
 
-The nearest stop is the boat stop at Seafalls, 280 m away by road. Roads run from it to Brineflat Farm (track, 150 m west) and Seafalls (track, 280 m south-east). <!-- travel_approach:homestead-29-m88; road_node:place=homestead-29-m88 -->
+The nearest stop is the boat stop at Seafalls, 280 m away by road. Roads run from it to The White Pans (track, 150 m west) and Seafalls (track, 280 m south-east). <!-- travel_approach:homestead-29-m88; road_node:place=homestead-29-m88 -->
 
 
 ## What ranges it
@@ -418,7 +418,7 @@ Crocodiles, giant snakes, Sarpa raiders, smuggler landings and ghosts in the Vel
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 1% safe, 5% settled, 43% wild, 41% dangerous and 10% deadly. <!-- region:okuwun-rahei; cell:region=okuwun-rahei -->
 
-Places that fight a visitor: Anvadas (abandoned, deadly: ruined; what moved in: skeletal guards and ancestor ghosts, 6; crocodiles in the drowned courtyard; the household's warden ghost in the tower); Mazurath (hostile, dangerous: ruined, held by the smuggling crew's captain on the upper tier, beside the captive); Sethiral (abandoned, deadly: ruined; what moved in: ancestor ghosts and skeletal guards, 6; river crocodiles at the landing; the household's ghost behind the humming door); Seth-Alaxh Roost (hostile, deadly: a camp whose own people attack: Sarpa archers and spearmen, 6). <!-- place_danger:velothi-ruin-24-m84; place_danger:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m82; place_danger:tribal-camp-19-m79 -->
+Places that fight a visitor: Anvadas (abandoned, deadly: ruined; what moved in: skeletal guards and ancestor ghosts, 6; crocodiles in the drowned courtyard; the household's warden ghost in the tower); Mazurath (hostile, dangerous: ruined, held by the smuggling crew's captain on the upper tier, beside the captive); Sethiral (abandoned, deadly: ruined; what moved in: ancestor ghosts and skeletal guards, 6; river crocodiles at the landing; the household's ghost behind the humming door); The Great Nest (hostile, deadly: a camp whose own people attack: Sarpa archers and spearmen, 6). <!-- place_danger:velothi-ruin-24-m84; place_danger:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m82; place_danger:tribal-camp-19-m79 -->
 
 ## Hooks the data already holds
 
@@ -509,7 +509,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A Gaweja fisher has taken a raft-pole, valued by the eldest, and the eldest wants it back. <!-- place_note:icalca/hooks -->
 - The eldest also speaks of a ruin in the reeds that no raft has found, and will pay in Illusion tomes to learn where it lies. <!-- place_note:icalca/hooks -->
 
-**Seth-Alaxh Roost.**
+**The Great Nest.**
 
 - The wing-chief wants a stolen perch-pole returned from Aroxhu. <!-- place_note:tribal-camp-19-m79/hooks -->
 - An Aroxhu spear-captain wants peace and needs an envoy. <!-- place_note:tribal-camp-19-m79/hooks -->
@@ -545,16 +545,16 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - He burns fish-oil bought from Archon and sells directions to travellers who have lost their way. <!-- place_note:seafalls-lighthouse/present -->
 - The lamp-tender has a clay lamp for the lost dead and lights it with the beacon. <!-- place_note:seafalls-lighthouse/faith -->
 
-**Saltmeadow Farm.**
+**Grassback.**
 
 - A guar has been taken and tracks lead toward the Vicrium mine. <!-- place_note:farm-28-m89/hooks -->
 - The family carries an old grudge against the pilot-elder. <!-- place_note:farm-28-m89/hooks -->
 
-**Brineflat Farm.**
+**The White Pans.**
 
 - The youngest child has found a smuggler's cache in the pans and is afraid to say a word about it. <!-- place_note:farm-28-m87/hooks -->
 
-**Tidewatch Homestead.**
+**The Net House.**
 
 - The old net-maker once wove a net for a smuggler and knows his boat. <!-- place_note:homestead-29-m88/hooks -->
 - She tells her friends where he beaches it. <!-- place_note:homestead-29-m88/hooks -->

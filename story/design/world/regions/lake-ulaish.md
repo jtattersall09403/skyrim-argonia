@@ -65,7 +65,7 @@ Gysilla fills its islet from edge to edge, a round stone wall standing straight 
 
 Built custom from the kits Imperial frontier (the Gideon kit) with its fort set and Argonian stilt and reed, to an outline of its own. <!-- place_note:fort-gysilla/source -->
 
-It promises the player: Blacksmith trader: the garrison quartermaster: Imperial-pattern iron and steel weapons, arrows and armour of the old drill; Forge: the fort's smithy; Anvil: the fort's smithy; Workbench: the fort's smithy; Grindstone: the fort's smithy; Skill trainer: Journeyman One-handed (the Archein captain); Free bed: the barracks; Dangerous wildlife: skeevers in the bricked-up cellar under the keep (x4); Lesser treasure: Legion stores left in the cellar. <!-- place_give:fort-gysilla/0; place_give:fort-gysilla/1; place_give:fort-gysilla/2; place_give:fort-gysilla/3; place_give:fort-gysilla/4; place_give:fort-gysilla/5; place_give:fort-gysilla/6; place_give:fort-gysilla/7; place_give:fort-gysilla/8 -->
+It promises the player: Blacksmith trader: the garrison quartermaster: Imperial-pattern iron and steel weapons, arrows and armour of the old drill; Forge: the fort's smithy; Anvil: the fort's smithy; Workbench: the fort's smithy; Grindstone: the fort's smithy; Skill trainer: Journeyman One-handed (the Archein captain); Free bed: the barracks; Dangerous wildlife: skeevers in the bricked-up cellar under the keep (x4); Lesser treasure: Legion stores bricked up under the keep, with crossbow bolts, a tower shield and sealed brandy. <!-- place_give:fort-gysilla/0; place_give:fort-gysilla/1; place_give:fort-gysilla/2; place_give:fort-gysilla/3; place_give:fort-gysilla/4; place_give:fort-gysilla/5; place_give:fort-gysilla/6; place_give:fort-gysilla/7; place_give:fort-gysilla/8 -->
 
 Law: foreign law, with cells at Fort Gysilla. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the dangerous band. A fortified post is safe inside; outside lies open water and boat-robbers; the chain and the garrison's tempers are the usual hazards. <!-- place_note:fort-gysilla/dangers --> <!-- place_law:fort-gysilla; place_danger:fort-gysilla -->
 
@@ -89,13 +89,13 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Alten Corimont, 560 m away over water. <!-- travel_approach:marzai -->
 
 
-### Tumnatu Reed Camp
+### The Ribcage
 
 A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by The Tumnatu hunters; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-9-m83 -->
 
-Tumnatu Reed Camp lies near Marzai, in reed shelters slung between the ribs of a swamp leviathan's skeleton on the lake shore. The camp is the Tumnatu tribe's. <!-- place_note:tribal-camp-9-m83/overview --> Eight Tumnatu live in the camp. They are at a cool peace with the people of Marzai and trade eggs with them for pots. <!-- place_note:tribal-camp-9-m83/present --> About eight Tumnatu: fishers, hunters and a headwoman who bargains openly. <!-- place_note:tribal-camp-9-m83/people --> The Tumnatu are a lake tribe. This is their fishing ground on the lake's north shore, older than Marzai. Beyond that, the Tumnatu sing little of it to outsiders. <!-- place_note:tribal-camp-9-m83/history -->
+The Tumnatu camp near Marzai is a row of reed shelters slung between the ribs of a swamp leviathan's skeleton on the lake shore. <!-- place_note:tribal-camp-9-m83/overview --> Eight Tumnatu live in the camp. They are at a cool peace with the people of Marzai and trade eggs with them for pots. <!-- place_note:tribal-camp-9-m83/present --> About eight Tumnatu: fishers, hunters and a headwoman who bargains openly. <!-- place_note:tribal-camp-9-m83/people --> The Tumnatu are a lake tribe. This is their fishing ground on the lake's north shore, older than Marzai. Beyond that, the Tumnatu sing little of it to outsiders. <!-- place_note:tribal-camp-9-m83/history -->
 
-Tumnatu Reed Camp stands inside a ribcage, a double row of grey arches higher than a tower wading out into the lake, with hides stretched between them that glow at dusk. Reed shelters hang between the ribs on ropes, and a rope walk runs along the spine. The jaw is the canoe landing and the skull is the headwoman's hall. Between two of the ribs the hide has never been hung, and the Tumnatu do not say what came out there. <!-- place_note:tribal-camp-9-m83/look --> The Tumnatu on the lake's north shore trade fish, eels and woven reed mats to the townsfolk of Marzai and Julo. <!-- place_note:tribal-camp-9-m83/economy --> Sithis and the lake; the Tumnatu leave a bowl of eel-fat at the waterline. <!-- place_note:tribal-camp-9-m83/faith -->
+The Ribcage stands inside a ribcage, a double row of grey arches higher than a tower wading out into the lake, with hides stretched between them that glow at dusk. Reed shelters hang between the ribs on ropes, and a rope walk runs along the spine. The jaw is the canoe landing and the skull is the headwoman's hall. Between two of the ribs the hide has never been hung, and the Tumnatu do not say what came out there. <!-- place_note:tribal-camp-9-m83/look --> The Tumnatu on the lake's north shore trade fish, eels and woven reed mats to the townsfolk of Marzai and Julo. <!-- place_note:tribal-camp-9-m83/economy --> Sithis and the lake; the Tumnatu leave a bowl of eel-fat at the waterline. <!-- place_note:tribal-camp-9-m83/faith -->
 
 Built custom from the kit Argonian stilt and reed with its Leviathan set, to an outline of its own. <!-- place_note:tribal-camp-9-m83/source -->
 
@@ -133,7 +133,7 @@ Yalugo's three houses have boats for roofs, right way up, with their bows and st
 
 Built custom from the kits Argonian stilt and reed and Wreck timber, to an outline of its own. <!-- place_note:yalugo/source -->
 
-It promises the player: Innkeeper or food seller: farm family selling grain and smoked fish; Common harvestables: saltrice (x4); Cooking pot: the farm hearth; Free bed: the old cook's house. <!-- place_give:yalugo/0; place_give:yalugo/1; place_give:yalugo/2; place_give:yalugo/3 -->
+It promises the player: Innkeeper or food seller: farm family selling grain and smoked fish; Common harvestables: saltrice (x4); Cooking pot: the farm hearth; Free bed: the old cook's house, the one with a reed roof. <!-- place_give:yalugo/0; place_give:yalugo/1; place_give:yalugo/2; place_give:yalugo/3 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Safe by day. Smugglers land on the south bank at night, and mudcrabs come up into the paddies. <!-- place_note:yalugo/dangers --> <!-- place_law:yalugo; place_danger:yalugo -->
 
@@ -150,7 +150,7 @@ Luntoc is one tall cone of reed on a flat island, sharp as a thorn, with smoke c
 
 Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:luntoc/source -->
 
-It promises the player: Fish and clams: eel pots at the landing; Cooking pot: the family hearth; Dangerous wildlife: slaughterfish at the landing (x3); Dangerous wildlife: a giant mudcrab in the causeway reeds; Boss chest: boss chest. <!-- place_give:luntoc/0; place_give:luntoc/1; place_give:luntoc/2; place_give:luntoc/3; place_give:luntoc/4 -->
+It promises the player: Fish and clams: eel pots at the landing; Cooking pot: the family hearth; Dangerous wildlife: slaughterfish at the landing (x3); Dangerous wildlife: a giant mudcrab in the causeway reeds; Boss chest: the chest of a boat that missed the channel, with silver and a good bow, in the reeds where the giant mudcrab feeds. <!-- place_give:luntoc/0; place_give:luntoc/1; place_give:luntoc/2; place_give:luntoc/3; place_give:luntoc/4 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the dangerous band. Slaughterfish near the landing; the shoal causeway runs under knee-deep water and a giant mudcrab lairs in its reeds. <!-- place_note:luntoc/dangers --> <!-- place_law:luntoc; place_danger:luntoc -->
 
@@ -167,7 +167,7 @@ Neexa-Lul is one drowned tree standing in the lake with a round deck in its bare
 
 Built custom from the kit Canopy and hung rooms, to an outline of its own. <!-- place_note:outpost-14-m85/source -->
 
-It promises the player: Fish and clams: the platform's edge; Cooking pot: the drying-rack fire; Free bed: the platform hut; Fence: a smuggler who lands at night; Hostile occupants: smugglers who use the islet at night (x3), 120 m south-west at the far landing of the islet where the smugglers tie up at night; Boss fight: the smugglers' captain, 120 m south-west at the far landing of the islet where the smugglers tie up at night; Boss chest: boss chest. <!-- place_give:outpost-14-m85/0; place_give:outpost-14-m85/1; place_give:outpost-14-m85/2; place_give:outpost-14-m85/3; place_give:outpost-14-m85/4; place_give:outpost-14-m85/5; place_give:outpost-14-m85/6 -->
+It promises the player: Fish and clams: the platform's edge; Cooking pot: the drying-rack fire; Free bed: the platform hut; Fence: a smuggler who lands at night on the side away from the lamp; Hostile occupants: smugglers who use the islet at night (x3), 120 m south-west at the far landing of the islet where the smugglers tie up at night; Boss fight: the smugglers' captain, 120 m south-west at the far landing of the islet where the smugglers tie up at night; Boss chest: the smugglers' store on the islet. <!-- place_give:outpost-14-m85/0; place_give:outpost-14-m85/1; place_give:outpost-14-m85/2; place_give:outpost-14-m85/3; place_give:outpost-14-m85/4; place_give:outpost-14-m85/5; place_give:outpost-14-m85/6 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. Slaughterfish swim in the open water. Smugglers use the islet at night, and the four who live there pretend not to see them. <!-- place_note:outpost-14-m85/dangers --> <!-- place_law:outpost-14-m85; place_danger:outpost-14-m85 -->
 
@@ -184,7 +184,7 @@ Uzu-Tegh is a long tapered basket lying half in the water, wide at one end and p
 
 Built custom from the kits Root and Sap (the Root-Roads) and Woven reed, to an outline of its own. <!-- place_note:outpost-9-m85/source -->
 
-It promises the player: Fish and clams: eel traps round the islet; Innkeeper or food seller: the islet's eel-trappers sell smoked eel; Dangerous wildlife: slaughterfish round the eel traps (x3); Boss chest: boss chest; Boss fight: the boat-robber who emptied the canoe, 120 m south-west at the empty canoe off the islet. <!-- place_give:outpost-9-m85/0; place_give:outpost-9-m85/1; place_give:outpost-9-m85/2; place_give:outpost-9-m85/3; place_give:outpost-9-m85/4 -->
+It promises the player: Fish and clams: eel traps round the islet; Innkeeper or food seller: the islet's eel-trappers sell smoked eel, and jellied eel that restores stamina; Dangerous wildlife: slaughterfish round the eel traps (x3); Boss chest: the boat-robber's chest, with what was in the canoe; Boss fight: the boat-robber who emptied the canoe, 120 m south-west at the empty canoe off the islet. <!-- place_give:outpost-9-m85/0; place_give:outpost-9-m85/1; place_give:outpost-9-m85/2; place_give:outpost-9-m85/3; place_give:outpost-9-m85/4 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. Slaughterfish round the islet's eel-traps; Tumnatu canoes land without leave. <!-- place_note:outpost-9-m85/dangers --> <!-- place_law:outpost-9-m85; place_danger:outpost-9-m85 -->
 
@@ -214,7 +214,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The kiln-fired clay will not set since lake water got into the kiln-pit; Aroxhu's potters want the secret of Marzai's red glaze; the ferryman has seen a lantern on the lake at night where no boat should be. <!-- place_note:marzai/hooks -->
 
-**Tumnatu Reed Camp.**
+**The Ribcage.**
 
 - A net-line has been cut. <!-- place_note:tribal-camp-9-m83/hooks -->
 - The Tumnatu of the camp blame the people of Marzai. <!-- place_note:tribal-camp-9-m83/hooks -->

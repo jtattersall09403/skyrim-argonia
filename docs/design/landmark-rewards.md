@@ -135,7 +135,7 @@ Kinds of thing given, by finds that give one: weapon 15, jewellery 15, coin 14, 
 
 | band | region | landmark | reward, staging | the find | worth / floor | what a player would tell a friend |
 |---|---|---|---|---|---|---|
-| D3 | althii-archipelago | on the tower beside Fort Sallowmoth, at a stone cairn | coin, cairn | ArmorSteelPlateHelmet; ArmorSteelPlateBoots; 240 gold, in Legionary's Strongbox (Adept lock) | 665 / 250 | One Legion soldier at Fort Sallowmoth did not sail home with the rest, but locked his steel plate and his pay in a strongbox under a cairn. |
+| D3 | althii-archipelago | on the tower beside Fort Halfwall, at a stone cairn | coin, cairn | ArmorSteelPlateHelmet; ArmorSteelPlateBoots; 240 gold, in Legionary's Strongbox (Adept lock) | 665 / 250 | One Legion soldier at Fort Halfwall did not sail home with the rest, but locked his steel plate and his pay in a strongbox under a cairn. |
 | D2 | arnesian-jungle | on top of the tall jungle tower west of Tselan, by an Argonian skeleton | story, skeleton | Guardian-Cutter's Frost Hammer; Unsent Letter to Tselan | 230 / 80 | A carver cut the face into the tower west of Tselan, and his bones are still up there beside the frost hammer that he cut it with. |
 | D2 | arnesian-jungle | on top of the tower a short walk east of Xuvagol, at a cold camp with a tent and a fire ring | gear, camp | Canopy-Watcher's Bow; ElvenArrow x6 | 250 / 80 | Climb the tower east of Xuvagol if you want a bow, because the hunters leave one in their hide for whoever watches next. |
 | D2 | arnesian-jungle | on the high tower north-east of Kharraluhl, at a stone cairn | clue, cairn | SpellTomeFastHealing; Priest's Note Under the Cairn | 94 / 80 | Read the note under the cairn on Kharraluhl's high tower, where the priest left a healing spell and wrote down where the town's watchmen went. |
@@ -148,16 +148,16 @@ Kinds of thing given, by finds that give one: weapon 15, jewellery 15, coin 14, 
 | D2 | barsaebica | on the bank behind Reed-Sill Weir, at a drying rack by a fire ring | coin, rack | RestoreHealth02; RestoreStamina02; 88 gold, in Smoke-Rack Takings Jar | 205 / 80 | Behind Reed-Sill Weir the fish-smokers drop their takings in a jar by the drying rack, with a healing draught for burns. |
 | D2 | barsaebica | on the bank behind Vel-Sapha Stand, in a nest of sticks and bones | curio, nest | AmberBee | 250 / 80 | There is a snake's nest on the bank behind Vel-Sapha Stand, and in it a carved amber bee the snake must have stolen. |
 | D3 | barsaebica | on top of the tall tower south-west of Jal-Veesa, at an old altar among rocks | gear, altar | Barsaebic Ceremonial Blade | 550 / 250 | Azhuuk-Ma will not let anyone from Jal-Veesa touch the ceremonial blade on the Ayleid altar south-west of town, so it is still there. |
-| D1 | blackwood | a lone Hist in the marsh west of Salt-Tooth Camp, among great roots | gear, roots | SaxhleelDagger; SoulGemPetty; ArgoniaFatSleeperRaw | 75 / 50 | Captives who escaped Salt-Tooth Camp left a stolen dagger, a soul gem and a fish at the first Hist that they came to. |
+| D1 | blackwood | a lone Hist in the marsh west of Salt-Tooth Mound, among great roots | gear, roots | SaxhleelDagger; SoulGemPetty; ArgoniaFatSleeperRaw | 75 / 50 | Captives who escaped Salt-Tooth Mound left a stolen dagger, a soul gem and a fish at the first Hist that they came to. |
 | D3 | blackwood | on the tower beside the Imperial ruin near Gul-Tej, by an Argonian skeleton | story, skeleton | Smuggler's Light-Finger Chain; Smuggler's Scrawl | 400 / 250 | Above the old Imperial ruin by Gul-Tej a smuggler sat by a broken boat waiting for another, and she is still waiting. |
 | D1 | cape-percar | a great leaning tree at the water's edge west of Oeneas, bent nearly flat, at a stone cairn | coin, cairn | ingotSilver; 37 gold, in Lantern-Maker's Buried Jar | 87 / 50 | Under the leaning tree west of Oeneas a lantern-maker of long ago buried a jar with her silver and her savings. |
-| D1 | cape-percar | an islet in the Banujha waters east of Jal-Resh Post, by a beached boat | gear, boat | ArmorLeatherBoots; HuntingBow; 26 gold, in Ferryman's Strongbox (Novice lock) | 101 / 50 | Under the boat washed up on the islet east of Jal-Resh Post there is a ferryman's strongbox with his fares still in it. |
+| D1 | cape-percar | an islet in the Banujha waters east of the Basin Horn, by a beached boat | gear, boat | ArmorLeatherBoots; HuntingBow; 26 gold, in Ferryman's Strongbox (Novice lock) | 101 / 50 | Under the boat washed up on the islet east of the Basin Horn there is a ferryman's strongbox with his fares still in it. |
 | D2 | cape-percar | on the butte by Ashfall Cut, by an Argonian skeleton | jewel, skeleton | Ash-Proof Necklace | 200 / 80 | A body on the butte by Ashfall Cut still wears a necklace against fire, which is strange, because the fire got him anyway. |
 | D2 | cape-percar | on top of the butte inland of Acra-Tiin, at a cold camp with a tent and a fire ring | jewel, camp | Shoal-Diver's Necklace; ArgoniaFatSleeperCooked | 248 / 80 | From the butte inland of Acra-Tiin the fishers watch for shoals, and an old diving necklace still hangs in their shelter. |
-| D2 | cape-percar | on the knoll beside Ninth Shaft, by an Argonian skeleton | clue, skeleton | Ninth Shaft's Last Word; IngotIron x2; EnchSaxhleelSwordShock03 | 149 / 80 | The Imperial foreman of Ninth Shaft died on the knoll, but first he wrote that he had carried the miners' pay to the knoll above Redbank Quarry. |
+| D2 | cape-percar | on the knoll beside Ninth Shaft, by an Argonian skeleton | clue, skeleton | Ninth Shaft's Last Word; IngotIron x2; EnchSaxhleelSwordShock03 | 149 / 80 | The Imperial foreman of Ninth Shaft died on the knoll, but first he wrote that he had carried the miners' pay to the knoll above the Red Chimney. |
 | D2 | cape-percar | on the bank behind Xal-Tarek, wedged between boulders | trap, cleft | FireballScroll; FlameCloakScroll | 200 / 80 | Those fire scrolls in the rocks at Xal-Tarek are bait, because the mine-burners grew a vine trap round them for raiders. |
-| D3 | cape-percar | on the knoll beside Old Goldseam, wedged between boulders | material, cleft | OreGold x3; IngotGold; 152 gold, in Panner's Strongbox (Adept lock) | 402 / 250 | Gold ore from Old Goldseam is still locked in a strongbox between the boulders on the knoll, where a panner hid it before the mine was burned. |
-| D3 | cape-percar | on the knoll above Redbank Quarry, wedged between boulders | coin, cleft | GemRuby; 166 gold, in Ninth Shaft Pay Box (Novice lock) | 366 / 250 | Ninth Shaft's pay box is hidden in the rocks on the knoll above Redbank Quarry, exactly where its foreman wrote that he left it. |
+| D3 | cape-percar | on the knoll beside the Broken Trestle, wedged between boulders | material, cleft | OreGold x3; IngotGold; 152 gold, in Panner's Strongbox (Adept lock) | 402 / 250 | Gold ore from the Broken Trestle is still locked in a strongbox between the boulders on the knoll, where a panner hid it before the mine was burned. |
+| D3 | cape-percar | on the knoll above the Red Chimney, wedged between boulders | coin, cleft | GemRuby; 166 gold, in Ninth Shaft Pay Box (Novice lock) | 366 / 250 | Ninth Shaft's pay box is hidden in the rocks on the knoll above the Red Chimney, exactly where its foreman wrote that he left it. |
 | D3 | chixathe-mesa | on top of the butte east of Nuxhal, at a cold camp with a tent and a fire ring | material, camp | CrocodilePelt; AnWamasuScales x2 | 420 / 250 | Hides dry on a rack in the hunter's hide on top of the butte east of Nuxhal, crocodile and wamasu both. |
 | D3 | chixathe-mesa | on the butte by Virtluush, wedged between boulders | jewel, cleft | Virtluush Guard's Ring; GemAmethystFlawless | 560 / 250 | When the Sarpa took Virtluush its last guard pushed his ring into a crack on the butte top, and it is still there beside his bones. |
 | D3 | chixathe-mesa | on the tower beside Balormaak, in a hollow stump | spell, stump | SpellTomeMagelight; SpellTomeTransmuteOreMineral | 287 / 250 | Balormaak's lamp-maker left two spell books under the dead tree above the town: one makes light, the other turns iron ore to silver. |
@@ -191,11 +191,11 @@ Kinds of thing given, by finds that give one: weapon 15, jewellery 15, coin 14, 
 | D1 | nushara-bayou | a giant mangrove, the largest tree of the bayou, south-east of Truowa, among great roots | provisions, roots | KotuGavaNectar; SaltriceFlatbread x2 | 69 / 50 | Truowa's people leave nectar and flatbread in the roots of the giant mangrove for whoever walks out that far, and they say it is bad luck not to eat it. |
 | D3 | nushara-bayou | on the tower beside Fort Swiftmoth, wedged between boulders | gear, cleft | ElvenBow; WaterBreathingScroll | 570 / 250 | A Legion archer who deserted from Fort Swiftmoth pushed his elven bow into the rocks on the tower, with a scroll for crossing deep water. |
 | D3 | nushara-bayou | on the tower near Xi-Inou, at a cold camp with a tent and a fire ring | curio, camp | AmberAtronachDoll; Waterbreathing04; SaxhleelTunicShortOrange | 445 / 250 | Above Xi-Inou a Three Waters raftsman camps on the tower with an amber carving he will not let the harbour boatmen see. |
-| D3 | okuwun-rahei | on the bank by Seth-Alaxh Roost, in a nest of sticks and bones | jewel, nest | AmberRing01; GemGarnetFlawless | 510 / 250 | Whatever shines goes into the Sarpa nest on the bank by Seth-Alaxh Roost, so you will find an amber ring there. |
+| D3 | okuwun-rahei | on the bank by the Great Nest, in a nest of sticks and bones | jewel, nest | AmberRing01; GemGarnetFlawless | 510 / 250 | Whatever shines goes into the Sarpa nest on the bank by the Great Nest, so you will find an amber ring there. |
 | D3 | okuwun-rahei | on the tower beside Anvadas, at a mossy Argonian wayshrine | curio, wayshrine | GhostToken; TeeLel; ArgoniaAyotlchinCooked | 260 / 250 | The Clay-Mound People leave offerings at the old wayshrine on the tower above Anvadas, so its ghosts stay down in the ruin. |
 | D3 | okuwun-rahei | on the tower beside Sethiral, in a hollow stump | jewel, stump | Drowned Hall Ring; RestoreMagicka04 | 458 / 250 | Somebody dived into Sethiral's flooded lower halls for a ring and left it in a hollow stump above the ruin. |
 | D1 | tulmek-washes | an islet in the great southern water off Orji-Hael's landing, where the plants grow on its slope | coin, cleft | Waterbreathing01; 30 gold, in Pearl-Diver's Satchel | 76 / 50 | Wade out to the islet off Orji-Hael's landing and look in the rocks, where a pearl-diver hides her satchel. |
-| D1 | valley-of-storms | a great tig tree by the road in the Valley of Storms, east of the Naga's Dry-Fang Camp, at a mossy Argonian wayshrine | spell, wayshrine | SpellTomeOakflesh; RestoreMagicka01 | 64 / 50 | Travellers rest under the great tree by the road in the Valley of Storms, and one left a spell book on the old wayshrine for the next. |
+| D1 | valley-of-storms | a great tig tree by the road in the Valley of Storms, east of the Naga's the Paymaster's Door, at a mossy Argonian wayshrine | spell, wayshrine | SpellTomeOakflesh; RestoreMagicka01 | 64 / 50 | Travellers rest under the great tree by the road in the Valley of Storms, and one left a spell book on the old wayshrine for the next. |
 | D2 | valley-of-storms | on the tower beside Fort Willowmoth, at a shrine of the Nine | blessing, shrine | GemGarnet; Gold001 x47; blessing of Zenithar | 147 / 80 | The soldiers of Fort Willowmoth prayed to Zenithar on the tower above the fort when their pay was late, and his shrine will still bless you. |
 | D2 | valley-of-storms | on the bank north of Stormhold beside the proving ground's hut, by an Argonian skeleton | story, skeleton | KoTMBookImprovedEmperorsGuideToBlackMarsh01; Traveller's Thirsting Sabre | 245 / 80 | North of Stormhold lie the bones of a traveller who trusted a guidebook to the marsh. |
 | D2 | valley-of-storms | on the bank across from Sedge-Kal Camp, in a hollow stump | use, stump | SwampStalkerHide; MilkofSnail; Leather01 | 195 / 80 | The reed-cutters of Sedge-Kal Camp tan hides on a rack beside a hollow stump on the bank, and they left a stalker hide on it you could work into leather. |
@@ -210,7 +210,7 @@ Each line: the nearest place, the direction and distance from it, what the landm
 
 ### althii-archipelago
 
-- D3, coin: 150 m north-east of Fort Sallowmoth, on the tower beside Fort Sallowmoth, at a stone cairn. `cow ArgoniaBlackMarsh 21 -49` then `player.setpos x 89616`, `player.setpos y -200409`, `player.setpos z 1633`.
+- D3, coin: 150 m north-east of Fort Halfwall, on the tower beside Fort Halfwall, at a stone cairn. `cow ArgoniaBlackMarsh 21 -49` then `player.setpos x 89616`, `player.setpos y -200409`, `player.setpos z 1633`.
 
 ### arnesian-jungle
 
@@ -232,19 +232,19 @@ Each line: the nearest place, the direction and distance from it, what the landm
 
 ### blackwood
 
-- D1, gear: 180 m west of Salt-Tooth Camp, a lone Hist in the marsh west of Salt-Tooth Camp, among great roots. `cow ArgoniaBlackMarsh -25 7` then `player.setpos x -99650`, `player.setpos y 30933`, `player.setpos z 563`.
-- D3, story: 220 m north-east of Nahk-Zeel Station, on the tower beside the Imperial ruin near Gul-Tej, by an Argonian skeleton. `cow ArgoniaBlackMarsh -45 15` then `player.setpos x -181542`, `player.setpos y 63225`, `player.setpos z 2057`.
+- D1, gear: 180 m west of Salt-Tooth Mound, a lone Hist in the marsh west of Salt-Tooth Mound, among great roots. `cow ArgoniaBlackMarsh -25 7` then `player.setpos x -99650`, `player.setpos y 30933`, `player.setpos z 563`.
+- D3, story: 220 m north-east of the Hide Masts, on the tower beside the Imperial ruin near Gul-Tej, by an Argonian skeleton. `cow ArgoniaBlackMarsh -45 15` then `player.setpos x -181542`, `player.setpos y 63225`, `player.setpos z 2057`.
 
 ### cape-percar
 
-- D1, gear: 270 m east of Jal-Resh Post, an islet in the Banujha waters east of Jal-Resh Post, by a beached boat. `cow ArgoniaBlackMarsh -29 -26` then `player.setpos x -114867`, `player.setpos y -102691`, `player.setpos z 42`.
+- D1, gear: 270 m east of the Basin Horn, an islet in the Banujha waters east of the Basin Horn, by a beached boat. `cow ArgoniaBlackMarsh -29 -26` then `player.setpos x -114867`, `player.setpos y -102691`, `player.setpos z 42`.
 - D1, coin: 140 m west of Oeneas, a great leaning tree at the water's edge west of Oeneas, bent nearly flat, at a stone cairn. `cow ArgoniaBlackMarsh -28 -17` then `player.setpos x -114256`, `player.setpos y -67362`, `player.setpos z 236`.
 - D2, jewel: 290 m south of Reek-Anu, on the butte by Ashfall Cut, by an Argonian skeleton. `cow ArgoniaBlackMarsh -51 -34` then `player.setpos x -205934`, `player.setpos y -137516`, `player.setpos z 4134`.
 - D2, jewel: 270 m west of Ninth Shaft, on top of the butte inland of Acra-Tiin, at a cold camp with a tent and a fire ring. `cow ArgoniaBlackMarsh -47 -56` then `player.setpos x -189805`, `player.setpos y -229165`, `player.setpos z 3012`.
 - D2, clue: 160 m north of Ninth Shaft, on the knoll beside Ninth Shaft, by an Argonian skeleton. `cow ArgoniaBlackMarsh -41 -55` then `player.setpos x -167492`, `player.setpos y -221399`, `player.setpos z 1222`.
 - D2, trap: 150 m north-east of Xal-Tarek, on the bank behind Xal-Tarek, wedged between boulders. `cow ArgoniaBlackMarsh -35 -56` then `player.setpos x -143122`, `player.setpos y -225330`, `player.setpos z 1248`.
-- D3, material: 160 m south of Old Goldseam, on the knoll beside Old Goldseam, wedged between boulders. `cow ArgoniaBlackMarsh -32 -50` then `player.setpos x -127468`, `player.setpos y -201161`, `player.setpos z 534`.
-- D3, coin: 220 m east of Redbank Quarry, on the knoll above Redbank Quarry, wedged between boulders. `cow ArgoniaBlackMarsh -40 -53` then `player.setpos x -161518`, `player.setpos y -213340`, `player.setpos z 2912`.
+- D3, material: 160 m south of the Broken Trestle, on the knoll beside the Broken Trestle, wedged between boulders. `cow ArgoniaBlackMarsh -32 -50` then `player.setpos x -127468`, `player.setpos y -201161`, `player.setpos z 534`.
+- D3, coin: 220 m east of the Red Chimney, on the knoll above the Red Chimney, wedged between boulders. `cow ArgoniaBlackMarsh -40 -53` then `player.setpos x -161518`, `player.setpos y -213340`, `player.setpos z 2912`.
 
 ### chixathe-mesa
 
@@ -266,7 +266,7 @@ Each line: the nearest place, the direction and distance from it, what the landm
 ### hatandros-bight
 
 - D1, lesson: 210 m east of Hirecan, the ford where the road crosses the river east of Hirecan, wedged between boulders. `cow ArgoniaBlackMarsh 24 18` then `player.setpos x 98968`, `player.setpos y 76723`, `player.setpos z 80`.
-- D2, story: 220 m south of Wreck of the Brindle Gull, on the tower beside Kornakim, by an Argonian skeleton. `cow ArgoniaBlackMarsh 59 25` then `player.setpos x 243066`, `player.setpos y 105411`, `player.setpos z 2189`.
+- D2, story: 220 m south of the Brindle Gull, on the tower beside Kornakim, by an Argonian skeleton. `cow ArgoniaBlackMarsh 59 25` then `player.setpos x 243066`, `player.setpos y 105411`, `player.setpos z 2189`.
 - D2, curio: 270 m south-west of Ysan, on the bank behind Ysan, at a stone cairn. `cow ArgoniaBlackMarsh 51 29` then `player.setpos x 212521`, `player.setpos y 119775`, `player.setpos z 1038`.
 
 ### kotherra-mangroves
@@ -299,7 +299,7 @@ Each line: the nearest place, the direction and distance from it, what the landm
 
 ### okuwun-rahei
 
-- D3, jewel: 200 m south of Seth-Alaxh Roost, on the bank by Seth-Alaxh Roost, in a nest of sticks and bones. `cow ArgoniaBlackMarsh 31 5` then `player.setpos x 130120`, `player.setpos y 21331`, `player.setpos z 1059`.
+- D3, jewel: 200 m south of the Great Nest, on the bank by the Great Nest, in a nest of sticks and bones. `cow ArgoniaBlackMarsh 31 5` then `player.setpos x 130120`, `player.setpos y 21331`, `player.setpos z 1059`.
 - D3, curio: 210 m west of Xibcan, on the tower beside Anvadas, at a mossy Argonian wayshrine. `cow ArgoniaBlackMarsh 37 -4` then `player.setpos x 153056`, `player.setpos y -15305`, `player.setpos z 2163`.
 - D3, jewel: 310 m west of Sethiral, on the tower beside Sethiral, in a hollow stump. `cow ArgoniaBlackMarsh 44 3` then `player.setpos x 180255`, `player.setpos y 15474`, `player.setpos z 2207`.
 
@@ -309,7 +309,7 @@ Each line: the nearest place, the direction and distance from it, what the landm
 
 ### valley-of-storms
 
-- D1, spell: 340 m east of Dry-Fang Camp, a great tig tree by the road in the Valley of Storms, east of the Naga's Dry-Fang Camp, at a mossy Argonian wayshrine. `cow ArgoniaBlackMarsh -5 23` then `player.setpos x -19253`, `player.setpos y 96870`, `player.setpos z 159`.
+- D1, spell: 340 m east of the Paymaster's Door, a great tig tree by the road in the Valley of Storms, east of the Naga's the Paymaster's Door, at a mossy Argonian wayshrine. `cow ArgoniaBlackMarsh -5 23` then `player.setpos x -19253`, `player.setpos y 96870`, `player.setpos z 159`.
 - D2, blessing: 230 m north-east of Fort Willowmoth, on the tower beside Fort Willowmoth, at a shrine of the Nine. `cow ArgoniaBlackMarsh -4 45` then `player.setpos x -15483`, `player.setpos y 186465`, `player.setpos z 2640`.
 - D2, story: 270 m south-east of Proving Ground, on the bank north of Stormhold beside the proving ground's hut, by an Argonian skeleton. `cow ArgoniaBlackMarsh -3 48` then `player.setpos x -10700`, `player.setpos y 198760`, `player.setpos z 1491`.
 - D2, use: 270 m north of Sedge-Kal Camp, on the bank across from Sedge-Kal Camp, in a hollow stump. `cow ArgoniaBlackMarsh -13 52` then `player.setpos x -51092`, `player.setpos y 213899`, `player.setpos z 867`.

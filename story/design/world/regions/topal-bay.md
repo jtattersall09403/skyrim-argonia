@@ -46,11 +46,11 @@ Shellmoth is a low wall across the water on three arches, with an iron gate hang
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:fort-shellmoth/source -->
 
-It promises the player: Blacksmith trader: the garrison quartermaster: arrows, steel weapons and armour; Forge: the fort's forge and anvil; Free bed: a barracks bunk; Skill trainer: Journeyman Heavy Armor trainer, the fort sergeant. <!-- place_give:fort-shellmoth/0; place_give:fort-shellmoth/1; place_give:fort-shellmoth/2; place_give:fort-shellmoth/3 -->
+It promises the player: Blacksmith trader: the garrison quartermaster: arrows, steel weapons and armour; Forge: the fort's forge and anvil; Free bed: a barracks bunk; Skill trainer: Journeyman Heavy Armor, the fort sergeant, who drills recruits up and down the corridor. <!-- place_give:fort-shellmoth/0; place_give:fort-shellmoth/1; place_give:fort-shellmoth/2; place_give:fort-shellmoth/3 -->
 
 Law: foreign law, with cells at Fort Shellmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Bay pirates test the fort's landing at night, and slaughterfish crowd the rocks below its sea wall. <!-- place_note:fort-shellmoth/dangers --> <!-- place_law:fort-shellmoth; place_danger:fort-shellmoth -->
 
-The nearest stop is the boat stop at Soulrest, 210 m away across the marsh on foot. Roads run from it to Acra-Tiin (cart road, 840 m south-east), Redbank Quarry (cart road, 1.6 km east), Chasepoint (cart road, 1.7 km east), Redgum Camp (cart road, 1.7 km east), Blackdrift (cart road, 1.9 km east) and Mistwatch (track, 2.0 km south-east). <!-- travel_approach:fort-shellmoth; road_node:place=fort-shellmoth -->
+The nearest stop is the boat stop at Soulrest, 210 m away across the marsh on foot. Roads run from it to Acra-Tiin (cart road, 840 m south-east), The Red Chimney (cart road, 1.6 km east), Chasepoint (cart road, 1.7 km east), The Treadwheel (cart road, 1.7 km east), Blackdrift (cart road, 1.9 km east) and Two-Lamp Tower (track, 2.0 km south-east). <!-- travel_approach:fort-shellmoth; road_node:place=fort-shellmoth -->
 
 
 ### The Grey Heron
@@ -63,7 +63,7 @@ The Grey Heron is a low broken hull on white sand. Only a stern post stands, cur
 
 Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-m30-m91/source -->
 
-It promises the player: Dangerous wildlife: slaughterfish in the hold; Lesser treasure: Cyrodiilic wine casks and iron ingots in the hold (x3); Fish and clams: clams on the sand round the hull. <!-- place_give:shipwreck-m30-m91/0; place_give:shipwreck-m30-m91/1; place_give:shipwreck-m30-m91/2 -->
+It promises the player: Dangerous wildlife: slaughterfish in the hold; Lesser treasure: iron ingots and whole casks of Cyrodiilic wine in the hold (x3); Fish and clams: clams on the sand round the hull. <!-- place_give:shipwreck-m30-m91/0; place_give:shipwreck-m30-m91/1; place_give:shipwreck-m30-m91/2 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. Slaughterfish nest in the hold, and a diver caught among the fallen beams runs out of breath before finding the way back up. <!-- place_note:shipwreck-m30-m91/dangers --> <!-- place_law:shipwreck-m30-m91; place_danger:shipwreck-m30-m91 -->
 

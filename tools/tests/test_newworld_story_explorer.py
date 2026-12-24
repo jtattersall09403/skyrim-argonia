@@ -160,20 +160,20 @@ The Chainbreakers buy the bound out of their Owing.
 
 | Who | What they want | What they hide |
 |---|---|---|
-| **Never-Sold**, the Chainbreakers' head, at Reedfall | every debtor freed | her own past |
+| **Never-Sold**, the Chainbreakers' head, at Fantail | every debtor freed | her own past |
 
 ## 3. The acts
 
 ### Act I: the gate
 
-1. **The Gate** (Reedfall). The player buys three people out.
+1. **The Gate** (Fantail). The player buys three people out.
 2. **The Broker** (Ussa-Rekh). The broker sells a debt.
 
 ## 4. What it needs
 
 | Place | The thing | Quest |
 |---|---|---|
-| Reedfall | a gate with a keeper | 1. The Gate |
+| Fantail | a gate with a keeper | 1. The Gate |
 """
 
 
@@ -191,7 +191,7 @@ def test_a_plot_form_faction_story_is_read_as_the_main_plot_is(tmp_path):
     assert lines["chainbreakers"]["summary"].startswith("The Chainbreakers buy")
     assert c["quests"] == [] and lines["chainbreakers"]["quests"] == []
     assert "chainbreakers" in next(p for p in c["people"] if p["name"] == "Never-Sold")["docs"]
-    assert "chainbreakers" in next(p for p in c["places"] if p["name"] == "Reedfall")["docs"]
+    assert "chainbreakers" in next(p for p in c["places"] if p["name"] == "Fantail")["docs"]
     assert not any(d["kind"] == "spells" for d in c["docs"])
 
 

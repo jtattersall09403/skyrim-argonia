@@ -48,7 +48,7 @@ Rainbreaker is a cube of grey stone on a rock with its sea side worn round like 
 
 Built custom from the kits Imperial frontier (the Gideon kit) with its fort set and Imperial Workings, to an outline of its own. <!-- place_note:rainbreaker-keep/source -->
 
-It promises the player: Hostile occupants: pirate crew in the hall, stair and jetty (x8); Boss fight: the quartermaster; Boss chest: strong-room chest of prize cargo. <!-- place_give:rainbreaker-keep/0; place_give:rainbreaker-keep/1; place_give:rainbreaker-keep/2 -->
+It promises the player: Hostile occupants: pirate crew in the hall, stair and jetty (x8); Boss fight: the quartermaster; Boss chest: the strong room in the old powder room, with prize cargo, a named captain's sash and glass arrows. <!-- place_give:rainbreaker-keep/0; place_give:rainbreaker-keep/1; place_give:rainbreaker-keep/2 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Pirates attack strangers here. There is a locked strong room, and the stairs are trapped. The pirates let a member of Bramman's Brethren in, and once the player joins, the crews are at peace with the player. <!-- place_note:rainbreaker-keep/dangers --> <!-- place_law:rainbreaker-keep; place_danger:rainbreaker-keep -->
 
@@ -65,7 +65,7 @@ Marque Landing is a road of dead ships: five hulks chained in a line from the ke
 
 Built custom from the kit Wreck timber, to an outline of its own. <!-- place_note:outlaw-camp-38-m77/source -->
 
-It promises the player: Hostile occupants: pirate crews on the hulks and jetty (x8); Dangerous wildlife: slaughterfish under the jetty (x3); Boss fight: Hasha-Jeen, master of the outpost; Boss chest: captain's sea chest; Cooking pot: crew cook fire on the jetty. <!-- place_give:outlaw-camp-38-m77/0; place_give:outlaw-camp-38-m77/1; place_give:outlaw-camp-38-m77/2; place_give:outlaw-camp-38-m77/3; place_give:outlaw-camp-38-m77/4 -->
+It promises the player: Hostile occupants: pirate crews on the hulks and jetty (x8); Dangerous wildlife: slaughterfish under the jetty (x3); Boss fight: Hasha-Jeen, master of the outpost; Boss chest: the captain's sea chest on the master's hulk, with ransom silver and the pin that lets go the chain; Cooking pot: crew cook fire on the jetty. <!-- place_give:outlaw-camp-38-m77/0; place_give:outlaw-camp-38-m77/1; place_give:outlaw-camp-38-m77/2; place_give:outlaw-camp-38-m77/3; place_give:outlaw-camp-38-m77/4 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Lookouts with bows and crossbows, and crews who fight strangers together. The keep above is a stronghold. Slaughterfish crowd the water below the jetty. The crews let a member of Bramman's Brethren in; once the player joins, they are at peace with the player. <!-- place_note:outlaw-camp-38-m77/dangers --> <!-- place_law:outlaw-camp-38-m77; place_danger:outlaw-camp-38-m77 -->
 

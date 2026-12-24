@@ -52,7 +52,7 @@ It promises the player: Boat stop: a flat-boat at the quay; General goods trader
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Inside the village it is calm. On the shore road to the north, mudcrab swarms and giant snakes are the daily trouble. Outlaws from Skeith Isle have raided boats at the quay in the dark. <!-- place_note:arorha/dangers --> <!-- place_law:arorha; place_danger:arorha -->
 
-It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (2.3 km, 30 gold, 2 hours), Hollow Tide Camp (490 m, 15 gold, 1 hour) and Inoja (1.9 km, 25 gold, 2 hours). Roads run from it to Zeeraxun Roost (track, 660 m north-west), Inoja (track, 740 m west), Yina (track, 1.0 km south-west), Yuva-Goli (track, 1.1 km north-east), Balormaak (track, 1.9 km north-west) and Ayiin (track, 2.0 km north-west). <!-- travel_stop:arorha/boat; travel_route:archon/arorha/boat; travel_route:arorha/outlaw-camp-36-m80/boat; travel_route:arorha/inoja/boat; road_node:place=arorha -->
+It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (2.3 km, 30 gold, 2 hours), Hollow Tide Camp (490 m, 15 gold, 1 hour) and Inoja (1.9 km, 25 gold, 2 hours). Roads run from it to The Weapon Mat (track, 660 m north-west), Inoja (track, 740 m west), Yina (track, 1.0 km south-west), Yuva-Goli (track, 1.1 km north-east), Balormaak (track, 1.9 km north-west) and Ayiin (track, 2.0 km north-west). <!-- travel_stop:arorha/boat; travel_route:archon/arorha/boat; travel_route:arorha/outlaw-camp-36-m80/boat; travel_route:arorha/inoja/boat; road_node:place=arorha -->
 
 
 ### Bala Karag
@@ -65,7 +65,7 @@ Bala Karag is a black causeway running out from the shore and rising as it goes,
 
 Built custom from the kit Velothi stone, to an outline of its own. <!-- place_note:bala-karag/source -->
 
-It promises the player: Hostile occupants: Velothi ancestor ghosts and skeletons in the upper halls (x6); Dangerous wildlife: hackwing nests on the cliffs and slaughterfish in the flooded hall (x3); Boss fight: ghost of the holding's last lord, who keeps the key to the lowest hall; Boss chest: lowest-hall boss chest. <!-- place_give:bala-karag/0; place_give:bala-karag/1; place_give:bala-karag/2; place_give:bala-karag/3 -->
+It promises the player: Hostile occupants: Velothi ancestor ghosts and skeletons in the upper halls (x6); Dangerous wildlife: hackwing nests on the cliffs and slaughterfish in the flooded hall (x3); Boss fight: ghost of the holding's last lord, who keeps the key to the lowest hall; Boss chest: the flooded lowest hall, locked by the lord's key, with Velothi heirlooms and an enchanted staff. <!-- place_give:bala-karag/0; place_give:bala-karag/1; place_give:bala-karag/2; place_give:bala-karag/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Ghosts and skeletons in the halls, cliff-nesting hackwings outside and a water-filled lowest hall where slaughterfish have been trapped. <!-- place_note:bala-karag/dangers --> <!-- place_law:bala-karag; place_danger:bala-karag -->
 
@@ -82,7 +82,7 @@ Kornakim is a string of low round black roofs along a headland, half under the s
 
 Built custom from the kits Velothi stone and Wild Deep, to an outline of its own. <!-- place_note:kornakim/source -->
 
-It promises the player: Hostile occupants: Velothi household ghosts at their posts in the inner hall (x5); Dangerous wildlife: mudcrabs and hackwings on the beach (x3); Boss fight: the watch-captain's ghost on the tower stair; Boss chest: sea-cave boss chest. <!-- place_give:kornakim/0; place_give:kornakim/1; place_give:kornakim/2; place_give:kornakim/3 -->
+It promises the player: Hostile occupants: Velothi household ghosts at their posts in the inner hall (x5); Dangerous wildlife: mudcrabs and hackwings on the beach (x3); Boss fight: the watch-captain's ghost on the tower stair; Boss chest: the sea-cave under the open courtyard, with what the watch was set to guard, a Velothi king's helm. <!-- place_give:kornakim/0; place_give:kornakim/1; place_give:kornakim/2; place_give:kornakim/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Ancestor ghosts within, crabs and hackwings on the beach, and in the courtyard floor a hole with a drop to the sea cave beneath. <!-- place_note:kornakim/dangers --> <!-- place_law:kornakim; place_danger:kornakim -->
 
@@ -99,24 +99,24 @@ Virtluush is the tallest black tower in the east, square and thick, with its top
 
 Built custom from the kit Velothi stone, to an outline of its own. <!-- place_note:virtluush/source -->
 
-It promises the player: Hostile occupants: ancestor ghosts and skeletal guards in the lower halls (x6); Hostile occupants: Sarpa lookouts at the ruin's edge (x2); Boss fight: the household steward's ghost; Boss chest: lower-hall vault. <!-- place_give:virtluush/0; place_give:virtluush/1; place_give:virtluush/2; place_give:virtluush/3 -->
+It promises the player: Hostile occupants: ancestor ghosts and skeletal guards in the lower halls (x6); Hostile occupants: Sarpa lookouts at the ruin's edge (x2); Boss fight: the household steward's ghost; Boss chest: the vault under the cistern stair, with the river-fort's toll chest and an ash-glass sword. <!-- place_give:virtluush/0; place_give:virtluush/1; place_give:virtluush/2; place_give:virtluush/3 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Ancestor ghosts, skeletal guards and a Sarpa lookout who shoots every stranger approaching by air or by reed-path. <!-- place_note:virtluush/dangers --> <!-- place_law:virtluush; place_danger:virtluush -->
 
-The nearest stop is the boat stop at Arorha, 420 m away across the marsh on foot. Roads run from it to Zeeraxun Roost (track, 150 m south). <!-- travel_approach:virtluush; road_node:place=virtluush -->
+The nearest stop is the boat stop at Arorha, 420 m away across the marsh on foot. Roads run from it to The Weapon Mat (track, 150 m south). <!-- travel_approach:virtluush; road_node:place=virtluush -->
 
 
-### Zeeraxun Roost
+### The Weapon Mat
 
-A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Zeeraxun roost; 9 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-28-m76 -->
+A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Weapon Mat roost; 9 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-28-m76 -->
 
 A permanent camp of Sarpa, one of the winged interior breeds, on high ground behind the bight. A roost this far east is a long way from the Sarpa's home in the middle of the province. <!-- place_note:tribal-camp-28-m76/overview --> A camp of tents and perches, with scouts on the high perches at dawn. The Sarpa watch the road to Arorha and drive off clay-diggers who come near. <!-- place_note:tribal-camp-28-m76/present --> About nine Sarpa, led by an old female who speaks Jel and a few words of Dunmeri. They are cautiously willing to trade for dye and salt if a visitor approaches openly. <!-- place_note:tribal-camp-28-m76/people --> The Sarpa came out to the eastern edge to roost on the towers and walls of the Virtluush ruin, and stayed beside it. <!-- place_note:tribal-camp-28-m76/history -->
 
-Zeeraxun is a forest of thin poles with a perch on each, and the perches are at so many heights that it looks like a swarm of birds that has stopped in the air. Woven tents hang halfway up between the tallest poles, and nets are slung beneath to catch anything that falls. Only the hoard and the trading mat are on the ground. A stranger who lays his weapons on the mat is traded with, and one who does not is shot from three heights. <!-- place_note:tribal-camp-28-m76/look --> Feathers, bird-eggs and fish; they trade for salt and clay beads at the edge of their ground. Of all their goods, ash-glass picked from Virtluush is the most valuable. <!-- place_note:tribal-camp-28-m76/economy --> The Sarpa believe that the wind is a messenger of the Hist, and they read omens in the patterns of flight. They have set a rack of old Velothi ancestor-bones on a post to mark the edge of their ground. <!-- place_note:tribal-camp-28-m76/faith -->
+The Weapon Mat is a forest of thin poles with a perch on each, and the perches are at so many heights that it looks like a swarm of birds that has stopped in the air. Woven tents hang halfway up between the tallest poles, and nets are slung beneath to catch anything that falls. Only the hoard and the trading mat are on the ground. A stranger who lays his weapons on the mat is traded with, and one who does not is shot from three heights. <!-- place_note:tribal-camp-28-m76/look --> Feathers, bird-eggs and fish; they trade for salt and clay beads at the edge of their ground. Of all their goods, ash-glass picked from Virtluush is the most valuable. <!-- place_note:tribal-camp-28-m76/economy --> The Sarpa believe that the wind is a messenger of the Hist, and they read omens in the patterns of flight. They have set a rack of old Velothi ancestor-bones on a post to mark the edge of their ground. <!-- place_note:tribal-camp-28-m76/faith -->
 
 Built custom from the kit Canopy and hung rooms with its Roost set, to an outline of its own. <!-- place_note:tribal-camp-28-m76/source -->
 
-It promises the player: General goods trader: Sarpa trade at the edge of their ground: feathers and bird-eggs for the alchemist, ash-glass shards picked from Virtluush, bone arrows; they take salt, dye and clay beads; 750 gold; Common harvestables: hawk feathers and hawk eggs from the nests (x4); Hostile occupants: Sarpa archers on the perches, hostile to those who come armed (x4); Boss chest: the roost's hoard chest of ash-glass. <!-- place_give:tribal-camp-28-m76/0; place_give:tribal-camp-28-m76/1; place_give:tribal-camp-28-m76/2; place_give:tribal-camp-28-m76/3 -->
+It promises the player: General goods trader: Sarpa trade for a visitor who has laid down his weapons: feathers and bird-eggs for the alchemist, ash-glass shards picked from Virtluush, bone arrows; they take salt, dye and clay beads; 750 gold; Common harvestables: hawk feathers and hawk eggs from the nests (x4); Hostile occupants: Sarpa archers on the perches, hostile to those who come armed (x4); Boss chest: the roost's hoard chest of ash-glass. <!-- place_give:tribal-camp-28-m76/0; place_give:tribal-camp-28-m76/1; place_give:tribal-camp-28-m76/2; place_give:tribal-camp-28-m76/3 -->
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Sarpa archers shoot intruders from the perches; the camp's boundary poles are marked in feathers and bones. <!-- place_note:tribal-camp-28-m76/dangers --> <!-- place_law:tribal-camp-28-m76; place_danger:tribal-camp-28-m76 -->
 
@@ -137,7 +137,7 @@ It promises the player: General goods trader: a Tsonac stone-trader's store at t
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles in the river mouth and skeevers among the stone stacks. The Tsonac men turn away any trader who asks after labour. <!-- place_note:ysan/dangers --> <!-- place_law:ysan; place_danger:ysan -->
 
-The nearest stop is the boat stop at Thorn, 540 m away across the marsh on foot. Roads run from it to Marshgate Watch (track, 390 m north-west), Ayiin (track, 790 m west), Balormaak (track, 1.1 km south-west), Yuva-Goli (track, 1.6 km south), Zeeraxun Roost (track, 2.4 km south) and Arorha (track, 2.4 km south). <!-- travel_approach:ysan; road_node:place=ysan -->
+The nearest stop is the boat stop at Thorn, 540 m away across the marsh on foot. Roads run from it to Marshgate Watch (track, 390 m north-west), Ayiin (track, 790 m west), Balormaak (track, 1.1 km south-west), Yuva-Goli (track, 1.6 km south), The Weapon Mat (track, 2.4 km south) and Arorha (track, 2.4 km south). <!-- travel_approach:ysan; road_node:place=ysan -->
 
 
 ### Yuva-Goli
@@ -150,11 +150,11 @@ Yuva-Goli is a line of round wicker balls hung along the beach under bent trees,
 
 Built custom from the kits Canopy and hung rooms and Woven reed, to an outline of its own. <!-- place_note:yuva-goli/source -->
 
-It promises the player: General goods trader: the tree-minder's station store: sea-salt and kelp, sea-bird eggs, Hist-sap sent down from Helstrom, shore-wrack salvage and a few healing salves; 750 gold; Common harvestables: salt piles and bird eggs on the shore (x4); Fish and clams: canoe landing fishing spot; Dangerous wildlife: crabs and hackwings on the shore (x4); Boss chest: cove chest; Boss fight: the Skeith outlaw captain whose boat sits in the cove, 120 m south-east at the cove beyond the hamlet where the outlaws keep their beached boat. <!-- place_give:yuva-goli/0; place_give:yuva-goli/1; place_give:yuva-goli/2; place_give:yuva-goli/3; place_give:yuva-goli/4; place_give:yuva-goli/5 -->
+It promises the player: General goods trader: the tree-minder's station store: sea-salt and kelp, sea-bird eggs, Hist-sap sent down from Helstrom, shore-wrack salvage and a few healing salves; 750 gold; Common harvestables: sea-bird eggs, kelp and sea-salt along the shore (x4); Fish and clams: canoe landing fishing spot; Dangerous wildlife: crabs and hackwings on the shore (x4); Boss chest: cove chest; Boss fight: the Skeith outlaw captain whose boat sits in the cove, 120 m south-east at the cove beyond the hamlet where the outlaws keep their beached boat. <!-- place_give:yuva-goli/0; place_give:yuva-goli/1; place_give:yuva-goli/2; place_give:yuva-goli/3; place_give:yuva-goli/4; place_give:yuva-goli/5 -->
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Surf, crabs and hackwings on the shore and Skeith outlaws who keep a boat beached in the cove. The station's folk do not like uninvited visitors and send word of them to Helstrom. <!-- place_note:yuva-goli/dangers --> <!-- place_law:yuva-goli; place_danger:yuva-goli -->
 
-The nearest stop is the boat stop at Arorha, 570 m away across the marsh on foot. Roads run from it to Zeeraxun Roost (track, 1.0 km south-west), Arorha (track, 1.1 km south-west), Balormaak (track, 1.1 km west), Ayiin (track, 1.2 km north-west), Inoja (track, 1.4 km south-west) and Marshgate Watch (track, 1.4 km north-west). <!-- travel_approach:yuva-goli; road_node:place=yuva-goli -->
+The nearest stop is the boat stop at Arorha, 570 m away across the marsh on foot. Roads run from it to The Weapon Mat (track, 1.0 km south-west), Arorha (track, 1.1 km south-west), Balormaak (track, 1.1 km west), Ayiin (track, 1.2 km north-west), Inoja (track, 1.4 km south-west) and Marshgate Watch (track, 1.4 km north-west). <!-- travel_approach:yuva-goli; road_node:place=yuva-goli -->
 
 
 ### Coldbrine Mine
@@ -184,14 +184,14 @@ Marshgate Watch is a squat stone-and-timber box with a round water-butt on top a
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:outpost-29-m66/source -->
 
-It promises the player: Free bed: wardens' bunks in the blockhouse; Cooking pot: garrison cook-fire; Dangerous wildlife: swamp-crocodiles in the ditch and giant snakes (x4); Lesser treasure: smugglers' dropped cargo by the shore. <!-- place_give:outpost-29-m66/0; place_give:outpost-29-m66/1; place_give:outpost-29-m66/2; place_give:outpost-29-m66/3 -->
+It promises the player: Free bed: wardens' bunks in the blockhouse, under the tank; Cooking pot: garrison cook-fire; Dangerous wildlife: swamp-crocodiles in the ditch and giant snakes (x4); Lesser treasure: smugglers' dropped cargo by the shore. <!-- place_give:outpost-29-m66/0; place_give:outpost-29-m66/1; place_give:outpost-29-m66/2; place_give:outpost-29-m66/3 -->
 
 Law: foreign law, with cells at Fort Thornmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Giant snakes, swamp-crocodiles in the ditch and smugglers who camp on the shore and fight when asked to pay. <!-- place_note:outpost-29-m66/dangers --> <!-- place_law:outpost-29-m66; place_danger:outpost-29-m66 -->
 
-The nearest stop is the boat stop at Thorn, 450 m away by road. Roads run from it to Coldbrine Mine (track, 70 m north-west), Ysan (track, 390 m south-east), Ayiin (track, 610 m south-west), Balormaak (track, 930 m south), Yuva-Goli (track, 1.4 km south-east) and Zeeraxun Roost (track, 2.2 km south). <!-- travel_approach:outpost-29-m66; road_node:place=outpost-29-m66 -->
+The nearest stop is the boat stop at Thorn, 450 m away by road. Roads run from it to Coldbrine Mine (track, 70 m north-west), Ysan (track, 390 m south-east), Ayiin (track, 610 m south-west), Balormaak (track, 930 m south), Yuva-Goli (track, 1.4 km south-east) and The Weapon Mat (track, 2.2 km south). <!-- travel_approach:outpost-29-m66; road_node:place=outpost-29-m66 -->
 
 
-### Wreck of the Brindle Gull
+### The Brindle Gull
 
 A shipwreck, about 90 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Ownerless; the drowned dead of the sloop; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-35-m71 -->
 
@@ -201,7 +201,7 @@ The Brindle Gull is broken over a rock like a loaf over a knee, bow and stern ha
 
 Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-35-m71/source -->
 
-It promises the player: Hostile occupants: drowned sloop crew (x3); Dangerous wildlife: slaughterfish over the shoals (x3); Boss fight: the drowned captain; Boss chest: locked strongbox of Skeith coin. <!-- place_give:shipwreck-35-m71/0; place_give:shipwreck-35-m71/1; place_give:shipwreck-35-m71/2; place_give:shipwreck-35-m71/3 -->
+It promises the player: Hostile occupants: drowned sloop crew (x3); Dangerous wildlife: slaughterfish over the shoals (x3); Boss fight: the drowned captain; Boss chest: the locked deckhouse, with Skeith coin and the captain's cutlass, with the captain. <!-- place_give:shipwreck-35-m71/0; place_give:shipwreck-35-m71/1; place_give:shipwreck-35-m71/2; place_give:shipwreck-35-m71/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Slaughterfish and the drowned captain who guards the strongbox. The water is shallow, but the shoal bottom is jagged and the hull is crowded with weed. <!-- place_note:shipwreck-35-m71/dangers --> <!-- place_law:shipwreck-35-m71; place_danger:shipwreck-35-m71 -->
 
@@ -231,7 +231,7 @@ Smuggler landings, mudcrabs, giant snakes and ghosts in the three ruins; the inl
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 24% settled, 65% wild and 11% dangerous. <!-- region:hatandros-bight; cell:region=hatandros-bight -->
 
-Places that fight a visitor: Bala Karag (abandoned, dangerous: ruined; what moved in: Velothi ancestor ghosts and skeletons in the upper halls; hackwing nests on the cliffs and slaughterfish in the flooded hall; ghost of the holding's last lord, who keeps the key to the lowest hall); Kornakim (abandoned, dangerous: ruined; what moved in: Velothi household ghosts at their posts in the inner hall; mudcrabs and hackwings on the beach; the watch-captain's ghost on the tower stair); Virtluush (hostile, deadly: ruined, held by Sarpa lookouts at the ruin's edge); Wreck of the Brindle Gull (abandoned, deadly: sunken; what moved in: drowned sloop crew; slaughterfish over the shoals; the drowned captain); Wreck of the Pale Harvest (abandoned, dangerous: sunken; what moved in: drowned crew in the hold; slaughterfish in the shallows around the hull; the drowned captain beside the strongbox). <!-- place_danger:bala-karag; place_danger:kornakim; place_danger:virtluush; place_danger:shipwreck-35-m71; place_danger:shipwreck-33-m67 -->
+Places that fight a visitor: Bala Karag (abandoned, dangerous: ruined; what moved in: Velothi ancestor ghosts and skeletons in the upper halls; hackwing nests on the cliffs and slaughterfish in the flooded hall; ghost of the holding's last lord, who keeps the key to the lowest hall); Kornakim (abandoned, dangerous: ruined; what moved in: Velothi household ghosts at their posts in the inner hall; mudcrabs and hackwings on the beach; the watch-captain's ghost on the tower stair); Virtluush (hostile, deadly: ruined, held by Sarpa lookouts at the ruin's edge); The Brindle Gull (abandoned, deadly: sunken; what moved in: drowned sloop crew; slaughterfish over the shoals; the drowned captain); Wreck of the Pale Harvest (abandoned, dangerous: sunken; what moved in: drowned crew in the hold; slaughterfish in the shallows around the hull; the drowned captain beside the strongbox). <!-- place_danger:bala-karag; place_danger:kornakim; place_danger:virtluush; place_danger:shipwreck-35-m71; place_danger:shipwreck-33-m67 -->
 
 ## Hooks the data already holds
 
@@ -277,7 +277,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The Sarpa live beside it and take ash-glass and tablets from the edges but will not go into the lower halls. <!-- place_note:virtluush/present -->
 - Velothi ancestor ghosts haunt the lower halls, and the ghost of the household's steward still guards them. <!-- place_note:virtluush/people -->
 
-**Zeeraxun Roost.**
+**The Weapon Mat.**
 
 - The Sarpa want a stolen Velothi bone-flute back from an Arorha potter. <!-- place_note:tribal-camp-28-m76/hooks -->
 - The old female will trade safe passage across the Virtluush ground for it. <!-- place_note:tribal-camp-28-m76/hooks -->
@@ -302,7 +302,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A warden has been letting Skeith smugglers' boats through for pay. <!-- place_note:outpost-29-m66/hooks -->
 - The sergeant wants the man caught before the blame falls on himself. <!-- place_note:outpost-29-m66/hooks -->
 
-**Wreck of the Brindle Gull.**
+**The Brindle Gull.**
 
 - The Hollow Tide crew says the sloop was theirs and the strongbox is owed to them; the Marque Landing captain says his privateers sank her and the strongbox is a prize. <!-- place_note:shipwreck-35-m71/hooks -->
 - Whoever brings it up has both camps asking after it. <!-- place_note:shipwreck-35-m71/hooks -->

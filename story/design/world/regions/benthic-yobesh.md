@@ -44,7 +44,7 @@ Bell Station is one enormous bronze bell hanging in a timber frame on a bare roc
 
 Built custom from the kit Wreck timber, to an outline of its own. <!-- place_note:bell-station/source -->
 
-It promises the player: Boat stop: the station's boat to Lilmoth; Jeweller: the steward trades salvaged jewellery, brass and vakka stones for gold and sells potions of waterbreathing; Innkeeper or food seller: crew mess: fish, rice, grog; Free bed: bunks in the crew hut; Rare harvestable: pearl oysters on the spires, taken by diving (x2); Dangerous wildlife: dreugh among the drowned spires (x3); Boss fight: a great dreugh nesting in the tallest spire; Boss chest: sunken salvage chest; Lesser treasure: salvage crates in the spires. <!-- place_give:bell-station/0; place_give:bell-station/1; place_give:bell-station/2; place_give:bell-station/3; place_give:bell-station/4; place_give:bell-station/5; place_give:bell-station/6; place_give:bell-station/7; place_give:bell-station/8 -->
+It promises the player: Boat stop: the station's boat to Lilmoth; Jeweller: the steward trades salvaged jewellery, brass and vakka stones for gold and sells potions of waterbreathing; Innkeeper or food seller: crew mess: fish, rice, grog; Free bed: bunks in the bell with the dive crew; Rare harvestable: pearl oysters on the spires, taken by diving (x2); Dangerous wildlife: dreugh among the drowned spires (x3); Boss fight: a great dreugh nesting in the tallest spire; Boss chest: sunken salvage chest; Lesser treasure: salvage crates in the spires. <!-- place_give:bell-station/0; place_give:bell-station/1; place_give:bell-station/2; place_give:bell-station/3; place_give:bell-station/4; place_give:bell-station/5; place_give:bell-station/6; place_give:bell-station/7; place_give:bell-station/8 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the dangerous band. There is no danger on the platform. Below it, dreugh live among the spires. A diver can also run out of breath in the deep. <!-- place_note:bell-station/dangers --> <!-- place_law:bell-station; place_danger:bell-station -->
 
@@ -61,62 +61,11 @@ Echo Deep is a black crack in a pale sea floor with coral standing along both ed
 
 Built custom from the kit Wild Deep, to an outline of its own. <!-- place_note:echo-deep/source -->
 
-It promises the player: Dangerous wildlife: dreugh hunting along the rim and in the water above the trench (x4); Boss fight: the old dreugh, lair-mother on the rim; Boss chest: the lair chest; Gold hoard: the drowned hoard on the trench lip, spilled from sunken wrecks; Rare harvestable: dreugh shell and glowing deep kelp, found only below the rim (x3); Common harvestables: salvage from wrecks on the trench lip: brass and ship-iron (x2). <!-- place_give:echo-deep/0; place_give:echo-deep/1; place_give:echo-deep/2; place_give:echo-deep/3; place_give:echo-deep/4; place_give:echo-deep/5 -->
+It promises the player: Dangerous wildlife: dreugh hunting along the rim and in the water above the trench (x4); Boss fight: the old dreugh, lair-mother on the rim; Boss chest: the lair chest; Gold hoard: the drowned hoard on the trench lip, spilled from four broken ships into one drift; Rare harvestable: dreugh shell and glowing deep kelp, found only below the rim (x3); Common harvestables: salvage from wrecks on the trench lip: brass and ship-iron (x2). <!-- place_give:echo-deep/0; place_give:echo-deep/1; place_give:echo-deep/2; place_give:echo-deep/3; place_give:echo-deep/4; place_give:echo-deep/5 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Dreugh, drowning when a diver's breath runs out, and the echo of a diver's own voice coming back up from below. Deeper in, the dreugh have a hive in the last coral cave, and the divers' voices in the water are the hive's calls coming up the cracks. <!-- place_note:echo-deep/dangers --> <!-- place_law:echo-deep; place_danger:echo-deep -->
 
 The nearest stop is the boat stop at Bell Station, 440 m away by diving. <!-- travel_approach:echo-deep -->
-
-
-### Haxtil-Meht Spire
-
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a slaughterfish school and the old fish that leads it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-24-m109 -->
-
-A drowned xanmeer tower standing on the sea floor near Echo Deep, reached by diving. <!-- place_note:sunken-ruin-24-m109/overview --> Weed covers the spire. Bell Station's divers have cleared half of it and work the rest in short dives, because slaughterfish school in the flooded hall. <!-- place_note:sunken-ruin-24-m109/present --> The spire is uninhabited. A school of slaughterfish fills the hall. Salvagers tell of a drowned diver still caught in one gallery. <!-- place_note:sunken-ruin-24-m109/people --> It was a temple-tower of the age of the Nisswo priest-kings. Its four stone arms were carved to point at four stars that no longer rise there. It sank with the land around it. Its tribe is long gone. <!-- place_note:sunken-ruin-24-m109/history -->
-
-Haxtil-Meht stands on the sea floor like an open hand, a tall spire with four curling stone arms rising round it higher than its top. The arms spring from the second tier. They carried a roof of cloth or light once and carry weed now. The hall within is one great room from floor to crown, flooded to its last few metres, with galleries round its walls, one of them ending in a locked grate. At the crown there is air, and the ledge there has every salvager's name but one's scratched in it. <!-- place_note:sunken-ruin-24-m109/look --> Once a temple-tower, now a salvage ground of bronze, vakka stones and bone that Bell Station sells to Lilmoth. The rooms left are the hard ones, at the deep edge. <!-- place_note:sunken-ruin-24-m109/economy --> Divers say that the tower belonged to Sithis and the water-spirits, so they pray before entering. To them, the curling stone arms are an offering reaching out to the deep. <!-- place_note:sunken-ruin-24-m109/faith -->
-
-Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-24-m109/source -->
-
-It promises the player: Dangerous wildlife: Slaughterfish school in the flooded hall (x6); Boss fight: The old bull slaughterfish of the hall; Lesser treasure: Bronze and bone salvage in half-cleared rooms (x3); Boss chest: Salvage chest behind the locked grate. <!-- place_give:sunken-ruin-24-m109/0; place_give:sunken-ruin-24-m109/1; place_give:sunken-ruin-24-m109/2; place_give:sunken-ruin-24-m109/3 -->
-
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Slaughterfish fill the flooded hall. One old fish is far larger than the rest. A salvager who runs out of breath in a dead-end gallery can only escape by swimming back up. <!-- place_note:sunken-ruin-24-m109/dangers --> <!-- place_law:sunken-ruin-24-m109; place_danger:sunken-ruin-24-m109 -->
-
-The nearest stop is the boat stop at Bell Station, 620 m away by diving. <!-- travel_approach:sunken-ruin-24-m109 -->
-
-
-### Naxiil-Ru Spire
-
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Dreugh scouts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-28-m103 -->
-
-A drowned xanmeer tower half buried in silt, north of Bell Station, reached by diving. <!-- place_note:sunken-ruin-28-m103/overview --> Coral caps it, silt half buries it and dreugh scouts guard it. Bell Station's divers give it a wide berth. <!-- place_note:sunken-ruin-28-m103/present --> Dreugh scouts live in the upper rooms, watch the water and keep carved prizes taken from divers. Bell Station's divers tell of an anchor chain cut from below. <!-- place_note:sunken-ruin-28-m103/people --> It was a temple-tower of the Stone-Nest age. Long after the sea came, dreugh took it over. Their scouts now watch the water from it. <!-- place_note:sunken-ruin-28-m103/history -->
-
-Naxiil-Ru is a red coral tree on a silt plain, round-headed and as big as a hill, and only from below can a diver see the four stone faces that it grew on. The spire is buried to its last tier. The coral has roofed that tier over, and the way in is up through the coral from beneath. The dreugh scout-leader has a carved prize in the crown room, and he hung it where the coral lets one ray of light in. <!-- place_note:sunken-ruin-28-m103/look --> It is a salvage ground of bronze, vakka stones and bone. Divers who go there have to fight the dreugh for what they raise. The station's steward sends divers out only in numbers, but few of them come back with a full haul. <!-- place_note:sunken-ruin-28-m103/economy --> Argonian divers pray before going down, since they say it belonged to Sithis and the water-spirits. Now the dreugh have wrapped it in coral to mark it as theirs. <!-- place_note:sunken-ruin-28-m103/faith -->
-
-Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-28-m103/source -->
-
-It promises the player: Hostile occupants: Dreugh scouts in the upper rooms (x4); Boss fight: The dreugh scout-leader who holds the carved prize; Lesser treasure: Bronze and bone in the rooms where the dreugh live (x3); Boss chest: Boss chest in the crown. <!-- place_give:sunken-ruin-28-m103/0; place_give:sunken-ruin-28-m103/1; place_give:sunken-ruin-28-m103/2; place_give:sunken-ruin-28-m103/3 -->
-
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Dreugh scouts strike from the dark. One dreugh grips a carved prize to lure divers in. <!-- place_note:sunken-ruin-28-m103/dangers --> <!-- place_law:sunken-ruin-28-m103; place_danger:sunken-ruin-28-m103 -->
-
-The nearest stop is the boat stop at Bell Station, 550 m away by diving. <!-- travel_approach:sunken-ruin-28-m103 -->
-
-
-### Okhu-Thteel Spire
-
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Slaughterfish, and the dead salvager's lamp; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-30-m101 -->
-
-A lone drowned xanmeer tower on a sand plain, the furthest north-east of the spires, reached by a long dive. <!-- place_note:sunken-ruin-30-m101/overview --> Bell Station's crews come rarely, because the sail from the station is long. A dead salvager's lamp still burns on the sand. <!-- place_note:sunken-ruin-30-m101/present --> Slaughterfish live at the foot of the spire. Divers who come leave offerings of shell and bronze at the summit shrine. <!-- place_note:sunken-ruin-30-m101/people --> Argonians raised it as a temple-tower in the Stone-Nest age. The shrine on its summit was built before the sea rose over the tower. Since they first came here, divers have left the shrine untouched. <!-- place_note:sunken-ruin-30-m101/history -->
-
-Okhu-Thteel is a small steep pyramid of nine tiers on flat white sand, with nothing round it for as far as a diver can see and a lamp burning at its foot. The spire is whole. A stair goes straight up each of its four sides to the Hist-sap shrine at the top, and one door is at the bottom. The lamp at its foot is a dead salvager's grave lamp, and his crew's kin pay to have it lit again. <!-- place_note:sunken-ruin-30-m101/look --> Salvagers work the sand plain around it for bone and bronze, but by custom they do not strip the summit shrine. Few boats make the sail out to it. <!-- place_note:sunken-ruin-30-m101/economy --> On the summit stands a shrine with a basin of Hist-sap. Bell Station's divers refill the basin from the tree at Uluo and pray at the shrine before they go in, in the way of the old faith. <!-- place_note:sunken-ruin-30-m101/faith -->
-
-Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-30-m101/source -->
-
-It promises the player: Dangerous wildlife: Slaughterfish at the spire foot (x4); Lesser treasure: Salvager's cache and bone and bronze on the sand plain (x3); Common harvestables: Pearl clams on the sand plain. <!-- place_give:sunken-ruin-30-m101/0; place_give:sunken-ruin-30-m101/1; place_give:sunken-ruin-30-m101/2 -->
-
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. Slaughterfish strike at the foot of the spire, and the dive is long, so a diver who goes down the full height has used most of his breath before reaching the shrine. <!-- place_note:sunken-ruin-30-m101/dangers --> <!-- place_law:sunken-ruin-30-m101; place_danger:sunken-ruin-30-m101 -->
-
-The nearest stop is the boat stop at Archon, 470 m away by diving. <!-- travel_approach:sunken-ruin-30-m101 -->
 
 
 ### Teku-Sul Spire
@@ -129,11 +78,96 @@ Teku-Sul is a stepped tower snapped off at the shoulder, with its broken top lyi
 
 Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-23-m112/source -->
 
-It promises the player: Dangerous wildlife: Slaughterfish at the lower windows (x3); Boss fight: Giant mudcrab in the gallery; Lesser treasure: Bronze, vakka stone and bone left in the lower galleries (x3); Boss chest: Chest behind the mudcrab; Common harvestables: Pearl clams on the reef; Hostile occupants: the drowned priests' attendants in the east halls (x3). <!-- place_give:sunken-ruin-23-m112/0; place_give:sunken-ruin-23-m112/1; place_give:sunken-ruin-23-m112/2; place_give:sunken-ruin-23-m112/3; place_give:sunken-ruin-23-m112/4; place_give:sunken-ruin-23-m112/5 -->
+It promises the player: Dangerous wildlife: Slaughterfish at the lower windows (x3); Boss fight: Giant mudcrab in the gallery; Lesser treasure: Bronze, vakka stone and bone left in the lower galleries (x3); Boss chest: the chest behind the giant mudcrab, with the drowned priests' amulets and soul gems; Common harvestables: Pearl clams on the reef; Hostile occupants: the drowned priests' attendants in the east halls (x3). <!-- place_give:sunken-ruin-23-m112/0; place_give:sunken-ruin-23-m112/1; place_give:sunken-ruin-23-m112/2; place_give:sunken-ruin-23-m112/3; place_give:sunken-ruin-23-m112/4; place_give:sunken-ruin-23-m112/5 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. A diver can drown on the long spiral stair when his breath gives out. The attendants attack every intruder in the east halls, the giant mudcrab guards its gallery and reef slaughterfish dart out of the lower windows. <!-- place_note:sunken-ruin-23-m112/dangers --> <!-- place_law:sunken-ruin-23-m112; place_danger:sunken-ruin-23-m112 -->
 
 The nearest stop is the boat stop at Lilmoth, 770 m away by diving. <!-- travel_approach:sunken-ruin-23-m112 -->
+
+
+### The Chained Spire (also called Va-Seeth)
+
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by the grave of a failed salvage crew, and slaughterfish; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-30-m108 -->
+
+A drowned xanmeer tower beside Bell Station, the nearest spire to the platform and the easiest to reach. <!-- place_note:sunken-ruin-30-m108/overview --> Around its foot stands a platform made of old salvage, in the shadow of the Company's anchor chains that wrap the spire. Bell Station's divers have taken most of what was valuable above the grave. <!-- place_note:sunken-ruin-30-m108/present --> Only fish live in it. A failed salvage crew lies in the lower gallery. Their names are carved on a grave-stake at the station, but the station's crews never say them aloud. <!-- place_note:sunken-ruin-30-m108/people --> Because Argonians raised it in the Stone-Nest age, the station's founders built over it. Their first diving platform stood at its foot. <!-- place_note:sunken-ruin-30-m108/history -->
+
+Va-Seeth is a stone tower in harness: chains thicker than a man's leg are wrapped round its waist and go up through the water to the light. The Company chained the spire to use it as an anchor. Its upper floors have been emptied, and a platform of old salvage is heaped at its foot. A failed salvage crew lies in the lower gallery on the wrong side of their own cable. <!-- place_note:sunken-ruin-30-m108/look --> Divers from Bell Station have worked it since the station was founded. They take the bronze and the vakka stones that the upper floors still yield. Out of respect, they leave the crew's cache below shut. <!-- place_note:sunken-ruin-30-m108/economy --> Before going down, divers touch the mooring post of the old platform and pray to Sithis and the water-spirits. The station's custom forbids its divers to strip the crew's grave. <!-- place_note:sunken-ruin-30-m108/faith -->
+
+Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-30-m108/source -->
+
+It promises the player: Dangerous wildlife: Slaughterfish in the lower gallery (x3); Lesser treasure: the drowned crew's last net, caught on the wrong side of their own cable, with bronze idols and a diver's enchanted ring (x2); Common harvestables: Kelp and sea-grass around the anchor chains. <!-- place_give:sunken-ruin-30-m108/0; place_give:sunken-ruin-30-m108/1; place_give:sunken-ruin-30-m108/2 -->
+
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. Divers drown in the lower gallery where the crew died. Slaughterfish shelter in the grave-rooms. The lock on the cache is trapped with a poison needle. <!-- place_note:sunken-ruin-30-m108/dangers --> <!-- place_law:sunken-ruin-30-m108; place_danger:sunken-ruin-30-m108 -->
+
+The nearest stop is the boat stop at Bell Station, 120 m away by diving. <!-- travel_approach:sunken-ruin-30-m108 -->
+
+
+### The Coral Temple (also called Naxiil-Ru)
+
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Dreugh scouts; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-28-m103 -->
+
+A drowned xanmeer tower half buried in silt, north of Bell Station, reached by diving. <!-- place_note:sunken-ruin-28-m103/overview --> Coral caps it, silt half buries it and dreugh scouts guard it. Bell Station's divers give it a wide berth. <!-- place_note:sunken-ruin-28-m103/present --> Dreugh scouts live in the upper rooms, watch the water and keep carved prizes taken from divers. Bell Station's divers tell of an anchor chain cut from below. <!-- place_note:sunken-ruin-28-m103/people --> It was a temple-tower of the Stone-Nest age. Long after the sea came, dreugh took it over. Their scouts now watch the water from it. <!-- place_note:sunken-ruin-28-m103/history -->
+
+Naxiil-Ru is a red coral tree on a silt plain, round-headed and as big as a hill, and only from below can a diver see the four stone faces that it grew on. The spire is buried to its last tier. The coral has roofed that tier over, and the way in is up through the coral from beneath. The dreugh scout-leader has a carved prize in the crown room, and he hung it where the coral lets one ray of light in. <!-- place_note:sunken-ruin-28-m103/look --> It is a salvage ground of bronze, vakka stones and bone. Divers who go there have to fight the dreugh for what they raise. The station's steward sends divers out only in numbers, but few of them come back with a full haul. <!-- place_note:sunken-ruin-28-m103/economy --> Argonian divers pray before going down, since they say it belonged to Sithis and the water-spirits. Now the dreugh have wrapped it in coral to mark it as theirs. <!-- place_note:sunken-ruin-28-m103/faith -->
+
+Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-28-m103/source -->
+
+It promises the player: Hostile occupants: Dreugh scouts in the upper rooms (x4); Boss fight: The dreugh scout-leader who holds the carved prize; Lesser treasure: Bronze and bone in the rooms where the dreugh live (x3); Boss chest: the crown room, where the dreugh scout-leader has hung a carved vakka idol in the light. <!-- place_give:sunken-ruin-28-m103/0; place_give:sunken-ruin-28-m103/1; place_give:sunken-ruin-28-m103/2; place_give:sunken-ruin-28-m103/3 -->
+
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Dreugh scouts strike from the dark. One dreugh grips a carved prize to lure divers in. <!-- place_note:sunken-ruin-28-m103/dangers --> <!-- place_law:sunken-ruin-28-m103; place_danger:sunken-ruin-28-m103 -->
+
+The nearest stop is the boat stop at Bell Station, 550 m away by diving. <!-- travel_approach:sunken-ruin-28-m103 -->
+
+
+### The Leaning Nest (also called Zeshul-Tha)
+
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a dreugh and its brood; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-27-m111 -->
+
+A drowned xanmeer tower leaning on the sea floor near Echo Deep, reached by deep diving. <!-- place_note:sunken-ruin-27-m111/overview --> It is dark with weed. A dreugh has its nests in the upper galleries. Bell Station's divers rarely go inside, and never alone. <!-- place_note:sunken-ruin-27-m111/present --> A dreugh and its brood live in it and defend the nests. A dead diver's kit lies at the foot of the stair. <!-- place_note:sunken-ruin-27-m111/people --> Argonians raised it as a temple-tower in the Stone-Nest age. No tribe has lived in it since the sea came. It leans because one corner stood on the edge of the trench when the trench grew. <!-- place_note:sunken-ruin-27-m111/history -->
+
+Zeshul-Tha leans so far that it should have fallen, a dark slab of a tower lying on the water behind it with ragged nests along its upper edge. Its galleries are open on the high side and buried on the low side, and every floor inside is a slope. A swimmer goes up it and not down. The brood-mother's nest is in what was the top room and is now the only level one, because she has filled it level with bones. <!-- place_note:sunken-ruin-27-m111/look --> The bronze and bone of a temple-tower lie where few can reach. The dreugh's hoard in the nest draws the bravest divers. <!-- place_note:sunken-ruin-27-m111/economy --> Argonian divers say that it belonged to Sithis and the water-spirits, so they pray before going in. Many of them believe that the water-spirits sent the dreugh as their answer to the salvagers who come to strip the spire. <!-- place_note:sunken-ruin-27-m111/faith -->
+
+Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-27-m111/source -->
+
+It promises the player: Hostile occupants: Young dreugh in the upper rooms (x3); Boss fight: The brood-mother dreugh; Lesser treasure: Bronze and bone in the leaning galleries (x3); Boss chest: the brood-mother's nest, floored level with bones, with pearls, a dreugh-shell shield and drowned sailors' gold. <!-- place_give:sunken-ruin-27-m111/0; place_give:sunken-ruin-27-m111/1; place_give:sunken-ruin-27-m111/2; place_give:sunken-ruin-27-m111/3 -->
+
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. The dreugh attacks at once on sight. A diver deep in the galleries has no air but the breath in his lungs. Young dreugh swim in its upper rooms. <!-- place_note:sunken-ruin-27-m111/dangers --> <!-- place_law:sunken-ruin-27-m111; place_danger:sunken-ruin-27-m111 -->
+
+The nearest stop is the boat stop at Bell Station, 450 m away by diving. <!-- travel_approach:sunken-ruin-27-m111 -->
+
+
+### The Salvagers' Breath (also called Haxtil-Meht)
+
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a slaughterfish school and the old fish that leads it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-24-m109 -->
+
+A drowned xanmeer tower standing on the sea floor near Echo Deep, reached by diving. <!-- place_note:sunken-ruin-24-m109/overview --> Weed covers the spire. Bell Station's divers have cleared half of it and work the rest in short dives, because slaughterfish school in the flooded hall. <!-- place_note:sunken-ruin-24-m109/present --> The spire is uninhabited. A school of slaughterfish fills the hall. Salvagers tell of a drowned diver still caught in one gallery. <!-- place_note:sunken-ruin-24-m109/people --> It was a temple-tower of the age of the Nisswo priest-kings. Its four stone arms were carved to point at four stars that no longer rise there. It sank with the land around it. Its tribe is long gone. <!-- place_note:sunken-ruin-24-m109/history -->
+
+Haxtil-Meht stands on the sea floor like an open hand, a tall spire with four curling stone arms rising round it higher than its top. The arms spring from the second tier. They carried a roof of cloth or light once and carry weed now. The hall within is one great room from floor to crown, flooded to its last few metres, with galleries round its walls, one of them ending in a locked grate. At the crown there is air, and the ledge there has every salvager's name but one's scratched in it. <!-- place_note:sunken-ruin-24-m109/look --> Once a temple-tower, now a salvage ground of bronze, vakka stones and bone that Bell Station sells to Lilmoth. The rooms left are the hard ones, at the deep edge. <!-- place_note:sunken-ruin-24-m109/economy --> Divers say that the tower belonged to Sithis and the water-spirits, so they pray before entering. To them, the curling stone arms are an offering reaching out to the deep. <!-- place_note:sunken-ruin-24-m109/faith -->
+
+Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-24-m109/source -->
+
+It promises the player: Dangerous wildlife: Slaughterfish school in the flooded hall (x6); Boss fight: The old bull slaughterfish of the hall; Lesser treasure: Bronze and bone salvage in half-cleared rooms (x3); Boss chest: behind the locked grate off the top gallery, with the lost salvager's own haul, vakka stones and pearls. <!-- place_give:sunken-ruin-24-m109/0; place_give:sunken-ruin-24-m109/1; place_give:sunken-ruin-24-m109/2; place_give:sunken-ruin-24-m109/3 -->
+
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Slaughterfish fill the flooded hall. One old fish is far larger than the rest. A salvager who runs out of breath in a dead-end gallery can only escape by swimming back up. <!-- place_note:sunken-ruin-24-m109/dangers --> <!-- place_law:sunken-ruin-24-m109; place_danger:sunken-ruin-24-m109 -->
+
+The nearest stop is the boat stop at Bell Station, 620 m away by diving. <!-- travel_approach:sunken-ruin-24-m109 -->
+
+
+### The Unbroken Spire (also called Okhu-Thteel)
+
+A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Slaughterfish, and the dead salvager's lamp; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-30-m101 -->
+
+A lone drowned xanmeer tower on a sand plain, the furthest north-east of the spires, reached by a long dive. <!-- place_note:sunken-ruin-30-m101/overview --> Bell Station's crews come rarely, because the sail from the station is long. A dead salvager's lamp still burns on the sand. <!-- place_note:sunken-ruin-30-m101/present --> Slaughterfish live at the foot of the spire. Divers who come leave offerings of shell and bronze at the summit shrine. <!-- place_note:sunken-ruin-30-m101/people --> Argonians raised it as a temple-tower in the Stone-Nest age. The shrine on its summit was built before the sea rose over the tower. Since they first came here, divers have left the shrine untouched. <!-- place_note:sunken-ruin-30-m101/history -->
+
+Okhu-Thteel is a small steep pyramid of nine tiers on flat white sand, with nothing round it for as far as a diver can see and a lamp burning at its foot. The spire is whole. A stair goes straight up each of its four sides to the Hist-sap shrine at the top, and one door is at the bottom. The lamp at its foot is a dead salvager's grave lamp, and his crew's kin pay to have it lit again. <!-- place_note:sunken-ruin-30-m101/look --> Salvagers work the sand plain around it for bone and bronze, but by custom they do not strip the summit shrine. Few boats make the sail out to it. <!-- place_note:sunken-ruin-30-m101/economy --> On the summit stands a shrine with a basin of Hist-sap. Bell Station's divers refill the basin from the tree at Uluo and pray at the shrine before they go in, in the way of the old faith. <!-- place_note:sunken-ruin-30-m101/faith -->
+
+Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-30-m101/source -->
+
+It promises the player: Dangerous wildlife: Slaughterfish at the spire foot (x4); Lesser treasure: Salvager's cache and bone and bronze on the sand plain (x3); Common harvestables: Pearl clams on the sand plain; Rare harvestable: clear Hist sap from the shrine at the summit, which lets the drinker breathe water for eight hours. <!-- place_give:sunken-ruin-30-m101/0; place_give:sunken-ruin-30-m101/1; place_give:sunken-ruin-30-m101/2; place_give:sunken-ruin-30-m101/3 -->
+
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. Slaughterfish strike at the foot of the spire, and the dive is long, so a diver who goes down the full height has used most of his breath before reaching the shrine. <!-- place_note:sunken-ruin-30-m101/dangers --> <!-- place_law:sunken-ruin-30-m101; place_danger:sunken-ruin-30-m101 -->
+
+The nearest stop is the boat stop at Archon, 470 m away by diving. <!-- travel_approach:sunken-ruin-30-m101 -->
 
 
 ### Thul-Kesh Spire
@@ -146,45 +180,11 @@ Thul-Kesh is as thin as a needle and white as bone, taller than all the others, 
 
 Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-31-m110/source -->
 
-It promises the player: Hostile occupants: Drowned priests' attendants in the outer galleries (x3); Boss fight: the sea-priest's ghost in the inner gallery; Lesser treasure: Bronze and bone in the outer galleries (x2); Boss chest: the priest's chest in the inner gallery. <!-- place_give:sunken-ruin-31-m110/0; place_give:sunken-ruin-31-m110/1; place_give:sunken-ruin-31-m110/2; place_give:sunken-ruin-31-m110/3 -->
+It promises the player: Hostile occupants: Drowned priests' attendants in the outer galleries (x3); Boss fight: the sea-priest's ghost in the inner gallery; Lesser treasure: Bronze and bone in the outer galleries (x2); Boss chest: the priest's chamber on the sixth floor, with his coral staff, soul gems and temple gold. <!-- place_give:sunken-ruin-31-m110/0; place_give:sunken-ruin-31-m110/1; place_give:sunken-ruin-31-m110/2; place_give:sunken-ruin-31-m110/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. The ghost strikes at every diver who enters the inner gallery. At that depth a diver has little breath left for a fight. <!-- place_note:sunken-ruin-31-m110/dangers --> <!-- place_law:sunken-ruin-31-m110; place_danger:sunken-ruin-31-m110 -->
 
 The nearest stop is the boat stop at Bell Station, 320 m away by diving. <!-- travel_approach:sunken-ruin-31-m110 -->
-
-
-### Va-Seeth Spire
-
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by the grave of a failed salvage crew, and slaughterfish; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-30-m108 -->
-
-A drowned xanmeer tower beside Bell Station, the nearest spire to the platform and the easiest to reach. <!-- place_note:sunken-ruin-30-m108/overview --> Around its foot stands a platform made of old salvage, in the shadow of the Company's anchor chains that wrap the spire. Bell Station's divers have taken most of what was valuable above the grave. <!-- place_note:sunken-ruin-30-m108/present --> Only fish live in it. A failed salvage crew lies in the lower gallery. Their names are carved on a grave-stake at the station, but the station's crews never say them aloud. <!-- place_note:sunken-ruin-30-m108/people --> Because Argonians raised it in the Stone-Nest age, the station's founders built over it. Their first diving platform stood at its foot. <!-- place_note:sunken-ruin-30-m108/history -->
-
-Va-Seeth is a stone tower in harness: chains thicker than a man's leg are wrapped round its waist and go up through the water to the light. The Company chained the spire to use it as an anchor. Its upper floors have been emptied, and a platform of old salvage is heaped at its foot. A failed salvage crew lies in the lower gallery on the wrong side of their own cable. <!-- place_note:sunken-ruin-30-m108/look --> Divers from Bell Station have worked it since the station was founded. They take the bronze and the vakka stones that the upper floors still yield. Out of respect, they leave the crew's cache below shut. <!-- place_note:sunken-ruin-30-m108/economy --> Before going down, divers touch the mooring post of the old platform and pray to Sithis and the water-spirits. The station's custom forbids its divers to strip the crew's grave. <!-- place_note:sunken-ruin-30-m108/faith -->
-
-Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-30-m108/source -->
-
-It promises the player: Dangerous wildlife: Slaughterfish in the lower gallery (x3); Lesser treasure: Remaining salvage in the upper floors (x2); Common harvestables: Kelp and sea-grass around the anchor chains. <!-- place_give:sunken-ruin-30-m108/0; place_give:sunken-ruin-30-m108/1; place_give:sunken-ruin-30-m108/2 -->
-
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. Divers drown in the lower gallery where the crew died. Slaughterfish shelter in the grave-rooms. The lock on the cache is trapped with a poison needle. <!-- place_note:sunken-ruin-30-m108/dangers --> <!-- place_law:sunken-ruin-30-m108; place_danger:sunken-ruin-30-m108 -->
-
-The nearest stop is the boat stop at Bell Station, 120 m away by diving. <!-- travel_approach:sunken-ruin-30-m108 -->
-
-
-### Zeshul-Tha Spire
-
-A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a dreugh and its brood; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-27-m111 -->
-
-A drowned xanmeer tower leaning on the sea floor near Echo Deep, reached by deep diving. <!-- place_note:sunken-ruin-27-m111/overview --> It is dark with weed. A dreugh has its nests in the upper galleries. Bell Station's divers rarely go inside, and never alone. <!-- place_note:sunken-ruin-27-m111/present --> A dreugh and its brood live in it and defend the nests. A dead diver's kit lies at the foot of the stair. <!-- place_note:sunken-ruin-27-m111/people --> Argonians raised it as a temple-tower in the Stone-Nest age. No tribe has lived in it since the sea came. It leans because one corner stood on the edge of the trench when the trench grew. <!-- place_note:sunken-ruin-27-m111/history -->
-
-Zeshul-Tha leans so far that it should have fallen, a dark slab of a tower lying on the water behind it with ragged nests along its upper edge. Its galleries are open on the high side and buried on the low side, and every floor inside is a slope. A swimmer goes up it and not down. The brood-mother's nest is in what was the top room and is now the only level one, because she has filled it level with bones. <!-- place_note:sunken-ruin-27-m111/look --> The bronze and bone of a temple-tower lie where few can reach. The dreugh's hoard in the nest draws the bravest divers. <!-- place_note:sunken-ruin-27-m111/economy --> Argonian divers say that it belonged to Sithis and the water-spirits, so they pray before going in. Many of them believe that the water-spirits sent the dreugh as their answer to the salvagers who come to strip the spire. <!-- place_note:sunken-ruin-27-m111/faith -->
-
-Built custom from the kits Drowned Xanmeer and Xanmeer stone with its Silted set, to an outline of its own. <!-- place_note:sunken-ruin-27-m111/source -->
-
-It promises the player: Hostile occupants: Young dreugh in the upper rooms (x3); Boss fight: The brood-mother dreugh; Lesser treasure: Bronze and bone in the leaning galleries (x3); Boss chest: Chest in the nest. <!-- place_give:sunken-ruin-27-m111/0; place_give:sunken-ruin-27-m111/1; place_give:sunken-ruin-27-m111/2; place_give:sunken-ruin-27-m111/3 -->
-
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. The dreugh attacks at once on sight. A diver deep in the galleries has no air but the breath in his lungs. Young dreugh swim in its upper rooms. <!-- place_note:sunken-ruin-27-m111/dangers --> <!-- place_law:sunken-ruin-27-m111; place_danger:sunken-ruin-27-m111 -->
-
-The nearest stop is the boat stop at Bell Station, 450 m away by diving. <!-- travel_approach:sunken-ruin-27-m111 -->
 
 
 ### The Kelp Lantern (also called Downed Bathysphere)
@@ -197,7 +197,7 @@ The Kelp Lantern lies in two halves on her side, and between them her salvage cr
 
 Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-25-m111/source -->
 
-It promises the player: Dangerous wildlife: Slaughterfish shoal over the wreck (x4); Lesser treasure: Brass-fitting salvage and a few coins in the hull (x2); Common harvestables: Pearl clams in the silt around the hull. <!-- place_give:shipwreck-25-m111/0; place_give:shipwreck-25-m111/1; place_give:shipwreck-25-m111/2 -->
+It promises the player: Dangerous wildlife: Slaughterfish shoal over the wreck (x4); Lesser treasure: Brass-fitting salvage and a few coins in the hull (x2); Common harvestables: pearl clams in the silt round the block, thicker there than anywhere on the sea floor. <!-- place_give:shipwreck-25-m111/0; place_give:shipwreck-25-m111/1; place_give:shipwreck-25-m111/2 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. A slaughterfish shoal circles the wreck, and its hold has no air, so a diver's breath runs out fast inside. <!-- place_note:shipwreck-25-m111/dangers --> <!-- place_law:shipwreck-25-m111; place_danger:shipwreck-25-m111 -->
 
@@ -210,7 +210,7 @@ Dangerous across the floor and deadly at Echo Deep and the outer spires: dreugh,
 
 Away from roads and towns its baseline is dangerous (band 3 of 5, foes about level 20). Its ground, cell by cell: 100% dangerous. <!-- region:benthic-yobesh; cell:region=benthic-yobesh -->
 
-Places that fight a visitor: Echo Deep (abandoned, deadly: sunken; what moved in: dreugh hunting along the rim and in the water above the trench; the old dreugh, lair-mother on the rim); Haxtil-Meht Spire (abandoned, deadly: sunken; what moved in: Slaughterfish school in the flooded hall; The old bull slaughterfish of the hall); Naxiil-Ru Spire (abandoned, deadly: sunken; what moved in: Dreugh scouts in the upper rooms; The dreugh scout-leader who holds the carved prize); Okhu-Thteel Spire (abandoned, dangerous: sunken; what moved in: Slaughterfish at the spire foot); Teku-Sul Spire (abandoned, deadly: sunken; what moved in: Slaughterfish at the lower windows; Giant mudcrab in the gallery; the drowned priests' attendants in the east halls); Thul-Kesh Spire (abandoned, deadly: sunken; what moved in: Drowned priests' attendants in the outer galleries; the sea-priest's ghost in the inner gallery); Va-Seeth Spire (abandoned, dangerous: sunken; what moved in: Slaughterfish in the lower gallery); Zeshul-Tha Spire (abandoned, deadly: sunken; what moved in: Young dreugh in the upper rooms; The brood-mother dreugh); The Kelp Lantern (abandoned, dangerous: sunken; what moved in: Slaughterfish shoal over the wreck). <!-- place_danger:echo-deep; place_danger:sunken-ruin-24-m109; place_danger:sunken-ruin-28-m103; place_danger:sunken-ruin-30-m101; place_danger:sunken-ruin-23-m112; place_danger:sunken-ruin-31-m110; place_danger:sunken-ruin-30-m108; place_danger:sunken-ruin-27-m111; place_danger:shipwreck-25-m111 -->
+Places that fight a visitor: Echo Deep (abandoned, deadly: sunken; what moved in: dreugh hunting along the rim and in the water above the trench; the old dreugh, lair-mother on the rim); Teku-Sul Spire (abandoned, deadly: sunken; what moved in: Slaughterfish at the lower windows; Giant mudcrab in the gallery; the drowned priests' attendants in the east halls); The Chained Spire (abandoned, dangerous: sunken; what moved in: Slaughterfish in the lower gallery); The Coral Temple (abandoned, deadly: sunken; what moved in: Dreugh scouts in the upper rooms; The dreugh scout-leader who holds the carved prize); The Leaning Nest (abandoned, deadly: sunken; what moved in: Young dreugh in the upper rooms; The brood-mother dreugh); The Salvagers' Breath (abandoned, deadly: sunken; what moved in: Slaughterfish school in the flooded hall; The old bull slaughterfish of the hall); The Unbroken Spire (abandoned, dangerous: sunken; what moved in: Slaughterfish at the spire foot); Thul-Kesh Spire (abandoned, deadly: sunken; what moved in: Drowned priests' attendants in the outer galleries; the sea-priest's ghost in the inner gallery); The Kelp Lantern (abandoned, dangerous: sunken; what moved in: Slaughterfish shoal over the wreck). <!-- place_danger:echo-deep; place_danger:sunken-ruin-23-m112; place_danger:sunken-ruin-30-m108; place_danger:sunken-ruin-28-m103; place_danger:sunken-ruin-27-m111; place_danger:sunken-ruin-24-m109; place_danger:sunken-ruin-30-m101; place_danger:sunken-ruin-31-m110; place_danger:shipwreck-25-m111 -->
 
 ## Hooks the data already holds
 
@@ -238,26 +238,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Probably the drowned edge of the land, once the Hist's domain, lost to the sea; Argonian legend says Murkmire was swallowed by the Southern Sea. <!-- place_note:echo-deep/history -->
 - Argonians believe that the drowned dwell in the trench and that the old Hist sings them down. <!-- place_note:echo-deep/faith -->
 
-**Haxtil-Meht Spire.**
-
-- A drowned diver in a gallery still wears the key to a locked grate. <!-- place_note:sunken-ruin-24-m109/hooks -->
-- Behind the grate stands a salvage chest that the divers of Bell Station have never reached. <!-- place_note:sunken-ruin-24-m109/hooks -->
-- A drowned xanmeer tower standing on the sea floor near Echo Deep, reached by diving. <!-- place_note:sunken-ruin-24-m109/overview -->
-- Salvagers tell of a drowned diver still caught in one gallery. <!-- place_note:sunken-ruin-24-m109/people -->
-
-**Naxiil-Ru Spire.**
-
-- A dreugh guards a carved prize in the spire's crown, with a cut anchor chain hanging beside it. <!-- place_note:sunken-ruin-28-m103/hooks -->
-- Below lies the sunken salvage boat, with the remains of the crew that the scouts left still aboard. <!-- place_note:sunken-ruin-28-m103/hooks -->
-- A drowned xanmeer tower half buried in silt, north of Bell Station, reached by diving. <!-- place_note:sunken-ruin-28-m103/overview -->
-
-**Okhu-Thteel Spire.**
-
-- The dead salvager lies buried on the sand under a lamp. <!-- place_note:sunken-ruin-30-m101/hooks -->
-- His crew's kin pay to have the lamp lit again. <!-- place_note:sunken-ruin-30-m101/hooks -->
-- The Hist gives its blessing to a diver who leaves a worthy offering at the summit shrine and touches the sap there. <!-- place_note:sunken-ruin-30-m101/hooks -->
-- A lone drowned xanmeer tower on a sand plain, the furthest north-east of the spires, reached by a long dive. <!-- place_note:sunken-ruin-30-m101/overview -->
-
 **Teku-Sul Spire.**
 
 - A salvage chest left half-opened in the mudcrab's gallery; the great gate with three empty sockets that Bell Station's divers have never forced; the ghost of a priest who stands before it. <!-- place_note:sunken-ruin-23-m112/hooks -->
@@ -265,6 +245,38 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A drowned xanmeer tower standing on the sea floor, reached by diving. <!-- place_note:sunken-ruin-23-m112/overview -->
 - There is still air in its east halls, where the attendants of the drowned priests walk. <!-- place_note:sunken-ruin-23-m112/present -->
 - The drowned priests' attendants guard the east halls. <!-- place_note:sunken-ruin-23-m112/people -->
+
+**The Chained Spire.**
+
+- A failed crew's cache lies in the lower gallery under its trapped lock; the station's first diving platform lies wrecked by the spire. <!-- place_note:sunken-ruin-30-m108/hooks -->
+- A drowned xanmeer tower beside Bell Station, the nearest spire to the platform and the easiest to reach. <!-- place_note:sunken-ruin-30-m108/overview -->
+- A failed salvage crew lies in the lower gallery. <!-- place_note:sunken-ruin-30-m108/people -->
+- The station's custom forbids its divers to strip the crew's grave. <!-- place_note:sunken-ruin-30-m108/faith -->
+
+**The Coral Temple.**
+
+- A dreugh guards a carved prize in the spire's crown, with a cut anchor chain hanging beside it. <!-- place_note:sunken-ruin-28-m103/hooks -->
+- Below lies the sunken salvage boat, with the remains of the crew that the scouts left still aboard. <!-- place_note:sunken-ruin-28-m103/hooks -->
+- A drowned xanmeer tower half buried in silt, north of Bell Station, reached by diving. <!-- place_note:sunken-ruin-28-m103/overview -->
+
+**The Leaning Nest.**
+
+- A dreugh's hoard lies in the nests; the dead diver's kit at the foot of the stair carries a carved diver's token from Bell Station. <!-- place_note:sunken-ruin-27-m111/hooks -->
+- A drowned xanmeer tower leaning on the sea floor near Echo Deep, reached by deep diving. <!-- place_note:sunken-ruin-27-m111/overview -->
+
+**The Salvagers' Breath.**
+
+- A drowned diver in a gallery still wears the key to a locked grate. <!-- place_note:sunken-ruin-24-m109/hooks -->
+- Behind the grate stands a salvage chest that the divers of Bell Station have never reached. <!-- place_note:sunken-ruin-24-m109/hooks -->
+- A drowned xanmeer tower standing on the sea floor near Echo Deep, reached by diving. <!-- place_note:sunken-ruin-24-m109/overview -->
+- Salvagers tell of a drowned diver still caught in one gallery. <!-- place_note:sunken-ruin-24-m109/people -->
+
+**The Unbroken Spire.**
+
+- The dead salvager lies buried on the sand under a lamp. <!-- place_note:sunken-ruin-30-m101/hooks -->
+- His crew's kin pay to have the lamp lit again. <!-- place_note:sunken-ruin-30-m101/hooks -->
+- The Hist gives its blessing to a diver who leaves a worthy offering at the summit shrine and touches the sap there. <!-- place_note:sunken-ruin-30-m101/hooks -->
+- A lone drowned xanmeer tower on a sand plain, the furthest north-east of the spires, reached by a long dive. <!-- place_note:sunken-ruin-30-m101/overview -->
 
 **Thul-Kesh Spire.**
 
@@ -274,18 +286,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The ghost of a drowned sea-priest haunts the inner gallery. <!-- place_note:sunken-ruin-31-m110/people -->
 - The priests' drowned attendants are in the outer galleries. <!-- place_note:sunken-ruin-31-m110/people -->
 - It was a temple-tower of the Stone-Nest age, drowned when the sea came. <!-- place_note:sunken-ruin-31-m110/history -->
-
-**Va-Seeth Spire.**
-
-- A failed crew's cache lies in the lower gallery under its trapped lock; the station's first diving platform lies wrecked by the spire. <!-- place_note:sunken-ruin-30-m108/hooks -->
-- A drowned xanmeer tower beside Bell Station, the nearest spire to the platform and the easiest to reach. <!-- place_note:sunken-ruin-30-m108/overview -->
-- A failed salvage crew lies in the lower gallery. <!-- place_note:sunken-ruin-30-m108/people -->
-- The station's custom forbids its divers to strip the crew's grave. <!-- place_note:sunken-ruin-30-m108/faith -->
-
-**Zeshul-Tha Spire.**
-
-- A dreugh's hoard lies in the nests; the dead diver's kit at the foot of the stair carries a carved diver's token from Bell Station. <!-- place_note:sunken-ruin-27-m111/hooks -->
-- A drowned xanmeer tower leaning on the sea floor near Echo Deep, reached by deep diving. <!-- place_note:sunken-ruin-27-m111/overview -->
 
 **The Kelp Lantern.**
 

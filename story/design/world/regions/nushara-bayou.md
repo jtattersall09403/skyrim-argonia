@@ -65,14 +65,14 @@ Swiftmoth is a square keep with a round stair-tower at its corner whose outer wa
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its ruin set, to an outline of its own. <!-- place_note:fort-swiftmoth/source -->
 
-It promises the player: Hostile occupants: smugglers' watch in the lower hall, bandits' arms and bows (x4); Boss fight: the smuggler captain guarding the cache; Dangerous wildlife: mud-crocodiles in the ditch round the rise (x2); Boss chest: boss chest in the locked strongroom off the lower hall; Lesser treasure: the cache (x2); Common harvestables: reeds and bog plants on the rise (x3). <!-- place_give:fort-swiftmoth/0; place_give:fort-swiftmoth/1; place_give:fort-swiftmoth/2; place_give:fort-swiftmoth/3; place_give:fort-swiftmoth/4; place_give:fort-swiftmoth/5 -->
+It promises the player: Hostile occupants: smugglers' watch in the lower hall, bandits' arms and bows (x4); Boss fight: the smuggler captain guarding the cache; Dangerous wildlife: mud-crocodiles in the ditch round the rise (x2); Boss chest: the strongroom under the turn of the stair, with an Archon merchant's stolen plate and a warhammer of the Legion; Lesser treasure: the smugglers' cache in the lower hall (x2); Common harvestables: reeds and bog plants on the rise (x3). <!-- place_give:fort-swiftmoth/0; place_give:fort-swiftmoth/1; place_give:fort-swiftmoth/2; place_give:fort-swiftmoth/3; place_give:fort-swiftmoth/4; place_give:fort-swiftmoth/5 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. A smugglers' watch guards the lower hall. Mud-crocodiles lie in the ditch round the rise. The stair-tower is broken above the first landing. <!-- place_note:fort-swiftmoth/dangers --> <!-- place_law:fort-swiftmoth; place_danger:fort-swiftmoth -->
 
 The nearest stop is the boat stop at Archon, 940 m away across the marsh on foot. Roads run from it to Siluo (track, 420 m north-west), Inoio (track, 840 m north), Badal (track, 1.1 km north), Truowa (track, 1.9 km north-west) and Shalaia (track, 2.4 km west). <!-- travel_approach:fort-swiftmoth; road_node:place=fort-swiftmoth -->
 
 
-### Ruined Velothi Shrine of Nyrath-Ven
+### Nyrath-Ven
 
 A Cantemiric Velothi ruin, about 100 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by the dead; Velothi ghosts the Flu left behind; Archon's Dunmer families tend one niche, and the harbour folk and the Aroxhu otherwise avoid it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-23-m97 -->
 
@@ -82,7 +82,7 @@ The shrine of Nyrath-Ven is a stepped dome of grey stone like an old beehive, sp
 
 Built custom from the kit Velothi stone, to an outline of its own. <!-- place_note:velothi-ruin-23-m97/source -->
 
-It promises the player: Hostile occupants: Velothi ancestor ghosts and undead guards in the outer and middle walks (x4); Boss fight: the ghost of the shrine's custodian in the inner dome; Boss chest: boss chest in the inner dome; Rare harvestable: nightshade growing on the mound (x3). <!-- place_give:velothi-ruin-23-m97/0; place_give:velothi-ruin-23-m97/1; place_give:velothi-ruin-23-m97/2; place_give:velothi-ruin-23-m97/3 -->
+It promises the player: Hostile occupants: Velothi ancestor ghosts and undead guards in the outer and middle walks (x4); Boss fight: the ghost of the shrine's custodian in the inner dome; Boss chest: the custodian's inner dome, with a Velothi ancestor-mask and soul gems in ash; Rare harvestable: nightshade growing on the mound (x3). <!-- place_give:velothi-ruin-23-m97/0; place_give:velothi-ruin-23-m97/1; place_give:velothi-ruin-23-m97/2; place_give:velothi-ruin-23-m97/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Ancestor ghosts and undead guards walk the walks between the domes, and the fallen side of the outer dome walls off the south walk. <!-- place_note:velothi-ruin-23-m97/dangers --> <!-- place_law:velothi-ruin-23-m97; place_danger:velothi-ruin-23-m97 -->
 
@@ -120,7 +120,7 @@ It promises the player: Innkeeper or food seller: hostel kitchen: fish, rice, al
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Safe in the village; a sea-drake lies off the channel posts, and slaughterfish crowd the shallows. <!-- place_note:oju/dangers --> <!-- place_law:oju; place_danger:oju -->
 
-The nearest stop is the boat stop at Archon, 660 m away across the marsh on foot. Roads run from it to Tapauo (track, 1.2 km south-west) and Ruined Velothi Shrine of Nyrath-Ven (track, 1.5 km south-east). <!-- travel_approach:oju; road_node:place=oju -->
+The nearest stop is the boat stop at Archon, 660 m away across the marsh on foot. Roads run from it to Tapauo (track, 1.2 km south-west) and Nyrath-Ven (track, 1.5 km south-east). <!-- travel_approach:oju; road_node:place=oju -->
 
 
 ### Inoio
@@ -133,7 +133,7 @@ Inoio is a thick rope sagging across a wide brown channel with rags and tokens h
 
 Built custom from the kit Floating villages, to an outline of its own. <!-- place_note:inoio/source -->
 
-It promises the player: General goods trader: the ferry families' store: spare poles and rope, lamp oil, fishing spears and the healing herbs of the bayou; Innkeeper or food seller: Smoked fish and rice sold to travellers waiting for the ferry; Fish and clams: Fish from the channel banks; Dangerous wildlife: Slaughterfish and mud-crabs in the channel (x2); Lesser treasure: A drowned traveller's satchel on the mud banks, with a few coins and iron goods in it. <!-- place_give:inoio/0; place_give:inoio/1; place_give:inoio/2; place_give:inoio/3; place_give:inoio/4 -->
+It promises the player: General goods trader: the ferry families' store: spare poles and rope, lamp oil, fishing spears and the healing herbs of the bayou; Innkeeper or food seller: the elder's kitchen, which the ferry passes through, sells smoked fish and rice to travellers and tells them what lies ahead on the east road; Fish and clams: Fish from the channel banks; Dangerous wildlife: Slaughterfish and mud-crabs in the channel (x2); Lesser treasure: A drowned traveller's satchel on the mud banks, with a few coins and iron goods in it. <!-- place_give:inoio/0; place_give:inoio/1; place_give:inoio/2; place_give:inoio/3; place_give:inoio/4 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. The hamlet is safe by day. Slaughterfish and mud-crabs fill the channel, so a traveller who swims it to save the ferry fee takes a real risk. <!-- place_note:inoio/dangers --> <!-- place_law:inoio; place_danger:inoio -->
 
@@ -150,7 +150,7 @@ Shalaia is a row of small snow-white hills on a grey flat, and each has a door. 
 
 Built custom from the kit Woven reed with its Shell set, to an outline of its own. <!-- place_note:shalaia/source -->
 
-It promises the player: General goods trader: Shellfish, dried fish and salt, pearl-shell and the bayou's herbs; they buy rice and tools; Boat stop: a shellfish raft at the flats; Fish and clams: Clams and cockles from the western mudflats (x2); Common harvestables: Salt from the salt pans and shells from the middens; Rare harvestable: Pearls from the shell banks; Dangerous wildlife: Mud-crabs and slaughterfish on the flats (x2); Lesser treasure: Velothi beads and coin in the old midden. <!-- place_give:shalaia/0; place_give:shalaia/1; place_give:shalaia/2; place_give:shalaia/3; place_give:shalaia/4; place_give:shalaia/5; place_give:shalaia/6 -->
+It promises the player: General goods trader: Shellfish, dried fish and salt, pearl-shell and the bayou's herbs; they buy rice and tools; Boat stop: a shellfish raft at the flats; Fish and clams: Clams and cockles from the western mudflats (x2); Common harvestables: Salt from the salt pans and shells from the middens; Rare harvestable: pearls from the shell banks; Dangerous wildlife: Mud-crabs and slaughterfish on the flats (x2); Lesser treasure: Velothi beads and coin in the old midden. <!-- place_give:shalaia/0; place_give:shalaia/1; place_give:shalaia/2; place_give:shalaia/3; place_give:shalaia/4; place_give:shalaia/5; place_give:shalaia/6 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Mud-crabs and slaughterfish live off the flats. Past the shell banks lies deep water, where a swimmer's breath runs out. A patrol from the fort also passes. The ground is risky. <!-- place_note:shalaia/dangers --> <!-- place_law:shalaia; place_danger:shalaia -->
 
@@ -167,11 +167,11 @@ Tapauo is a green field with straight edges lying on brown water, a long way fro
 
 Built custom from the kit Floating villages, to an outline of its own. <!-- place_note:tapauo/source -->
 
-It promises the player: Common harvestables: Saltrice from the floating beds (x3); General goods trader: Sacks of saltrice, reed rope, the rice-warden's fishing spears and the bayou herbs gathered off the beds; 750 gold, restocked every 48 hours; Innkeeper or food seller: Rice, fish and shellfish cooked for visitors; buys food; Fish and clams: Fish from the channels between the beds; Dangerous wildlife: Slaughterfish in the channels (x2); Lesser treasure: A hidden grain-raft cache. <!-- place_give:tapauo/0; place_give:tapauo/1; place_give:tapauo/2; place_give:tapauo/3; place_give:tapauo/4; place_give:tapauo/5 -->
+It promises the player: Common harvestables: Saltrice from the floating beds (x3); General goods trader: saltrice by the sack, reed rope, the rice-warden's fishing spears and the bayou herbs gathered off the beds; 750 gold, restocked every 48 hours; Innkeeper or food seller: Rice, fish and shellfish cooked for visitors; buys food; Fish and clams: Fish from the channels between the beds; Dangerous wildlife: Slaughterfish in the channels (x2); Lesser treasure: A hidden grain-raft cache. <!-- place_give:tapauo/0; place_give:tapauo/1; place_give:tapauo/2; place_give:tapauo/3; place_give:tapauo/4; place_give:tapauo/5 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Slaughterfish and mud-crabs live in the channels between the beds. Outside the hamlet the ground is risky. <!-- place_note:tapauo/dangers --> <!-- place_law:tapauo; place_danger:tapauo -->
 
-The nearest stop is the boat stop at Uluo, 360 m away across the marsh on foot. Roads run from it to Ruined Velothi Shrine of Nyrath-Ven (track, 840 m north-east) and Oju (track, 1.2 km north-east). <!-- travel_approach:tapauo; road_node:place=tapauo -->
+The nearest stop is the boat stop at Uluo, 360 m away across the marsh on foot. Roads run from it to Nyrath-Ven (track, 840 m north-east) and Oju (track, 1.2 km north-east). <!-- travel_approach:tapauo; road_node:place=tapauo -->
 
 
 ### Xi-Inou
@@ -201,14 +201,14 @@ Siluo is thirty golden stooks on a green hummock, and six of them are lived in. 
 
 Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:siluo/source -->
 
-It promises the player: General goods trader: Reed-cutters sell thatch, mat-reed, eel traps and fishing spears, and the reed-bed herbs; they buy salt, iron hooks and cloth; Common harvestables: Cut reed and thatch bundles on the drying racks; Fish and clams: Eels and crabs from the trap-lines; Dangerous wildlife: Slaughterfish nesting in the reed beds, and mud-crabs (x3); Lesser treasure: a corroded metal strongbox in the mud of the reed bed. <!-- place_give:siluo/0; place_give:siluo/1; place_give:siluo/2; place_give:siluo/3; place_give:siluo/4 -->
+It promises the player: General goods trader: Reed-cutters sell thatch, mat-reed, eel traps and fishing spears, and the reed-bed herbs; they buy salt, iron hooks and cloth; Common harvestables: cut reed and thatch bundles on the drying racks, and the herbs of the reed bed; Fish and clams: Eels and crabs from the trap-lines; Dangerous wildlife: Slaughterfish nesting in the reed beds, and mud-crabs (x3); Lesser treasure: a corroded metal strongbox in the mud of the reed bed. <!-- place_give:siluo/0; place_give:siluo/1; place_give:siluo/2; place_give:siluo/3; place_give:siluo/4 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Slaughterfish and crocodiles live in the reeds. There are no bandits. <!-- place_note:siluo/dangers --> <!-- place_law:siluo; place_danger:siluo -->
 
 The nearest stop is the boat stop at Truowa, 790 m away across the marsh on foot. Roads run from it to Fort Swiftmoth (track, 420 m south-east), Inoio (track, 580 m north-east), Badal (track, 870 m north), Truowa (track, 1.7 km north-west) and Shalaia (track, 2.1 km west). <!-- travel_approach:siluo; road_node:place=siluo -->
 
 
-### Wreck of the Tidewarden
+### The Tidewarden
 
 A shipwreck, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Unclaimed, the haunt of gulls, crabs and beachcombers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-25-m95 -->
 
@@ -218,7 +218,7 @@ The Tidewarden sits upright on a white beach up to her rail in sand, as though s
 
 Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-25-m95/source -->
 
-It promises the player: Dangerous wildlife: mudcrabs on the hull and in the sand (x4); Lesser treasure: the captain's strongbox and cargo left in the hold (x2); Common harvestables: ship's timber, nails and brass fittings to strip and sea salt (x3). <!-- place_give:shipwreck-25-m95/0; place_give:shipwreck-25-m95/1; place_give:shipwreck-25-m95/2 -->
+It promises the player: Dangerous wildlife: mudcrabs on the hull and in the sand (x4); Lesser treasure: the captain's strongbox on the broken lower deck, under the sand, with Leyawiin gold and a Khajiit moon-amulet (x2); Common harvestables: ship's timber, nails and brass fittings to strip and sea salt (x3). <!-- place_give:shipwreck-25-m95/0; place_give:shipwreck-25-m95/1; place_give:shipwreck-25-m95/2 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. Crabs swarm the hull, and the rotten decks hide holes down to the hold. <!-- place_note:shipwreck-25-m95/dangers --> <!-- place_law:shipwreck-25-m95; place_danger:shipwreck-25-m95 -->
 
@@ -231,7 +231,7 @@ Risky away from the road: slaughterfish in every deep channel, crocodilians on t
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 4% safe, 3% settled, 37% wild, 56% dangerous and 1% deadly. <!-- region:nushara-bayou; cell:region=nushara-bayou -->
 
-Places that fight a visitor: Fort Swiftmoth (hostile, deadly: abandoned, held by smugglers' watch in the lower hall, bandits' arms and bows); Ruined Velothi Shrine of Nyrath-Ven (abandoned, deadly: ruined; what moved in: Velothi ancestor ghosts and undead guards in the outer and middle walks; the ghost of the shrine's custodian in the inner dome); Wreck of the Tidewarden (abandoned, wild: ruined; what moved in: mudcrabs on the hull and in the sand). <!-- place_danger:fort-swiftmoth; place_danger:velothi-ruin-23-m97; place_danger:shipwreck-25-m95 -->
+Places that fight a visitor: Fort Swiftmoth (hostile, deadly: abandoned, held by smugglers' watch in the lower hall, bandits' arms and bows); Nyrath-Ven (abandoned, deadly: ruined; what moved in: Velothi ancestor ghosts and undead guards in the outer and middle walks; the ghost of the shrine's custodian in the inner dome); The Tidewarden (abandoned, wild: ruined; what moved in: mudcrabs on the hull and in the sand). <!-- place_danger:fort-swiftmoth; place_danger:velothi-ruin-23-m97; place_danger:shipwreck-25-m95 -->
 
 ## Hooks the data already holds
 
@@ -255,7 +255,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Smugglers use the lower hall as a cache. <!-- place_note:fort-swiftmoth/people -->
 - People come for the stores of the dead garrison, a few rusted Imperial arms and a smugglers' cache. <!-- place_note:fort-swiftmoth/economy -->
 
-**Ruined Velothi Shrine of Nyrath-Ven.**
+**Nyrath-Ven.**
 
 - A ghost by the east niche that will not move until its ashes are carried to the sea. <!-- place_note:velothi-ruin-23-m97/hooks -->
 - Smugglers digging in the mound for grave-goods. <!-- place_note:velothi-ruin-23-m97/hooks -->
@@ -297,7 +297,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A cutter has found something metal in the mud of the reed bed. <!-- place_note:siluo/hooks -->
 - A trapper wants a nest of slaughterfish cleared. <!-- place_note:siluo/hooks -->
 
-**Wreck of the Tidewarden.**
+**The Tidewarden.**
 
 - A sealed strongbox lies in the hold. <!-- place_note:shipwreck-25-m95/hooks -->
 - In the Khajiit captain's logbook is written the name of the Archon pilot who ran her onto the bar. <!-- place_note:shipwreck-25-m95/hooks -->

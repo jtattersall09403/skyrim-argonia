@@ -684,7 +684,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A stone Imperial fort a short walk east of Stormhold. An Archwarden garrison mans it as a toll station and river watch on the Morrowind border road. The eagle still hangs over the gate.",
+   "summary": "A willow has seated itself on top of this fort's river tower, near Stormhold, and its roots have come down through the ceiling of the captain's room. He hangs his cloak on one. The Archwardens take toll here on the Morrowind road and on the river.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -876,15 +876,20 @@
     },
     {
      "kind": "trainer",
-     "detail": "Adept Block trainer, the fort's captain",
-     "count": 1
+     "detail": "Adept Block, the fort's captain, in the room with the roots in the ceiling",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "free-bed",
      "detail": "a bunk in the barracks for a traveller who pays the toll",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "fort with a willow through its tower",
+    "only": "A full-grown willow on top of a tower, with its roots hanging in the captain's room."
+   }
   },
   {
    "id": "surkina",
@@ -896,7 +901,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A village of raised stone farmsteads on the causeway road south of Stormhold, living on saltrice and market vegetables for the city.",
+   "summary": "Each farmhouse of this village is round and stands on a round mound in the paddies, and the causeways between them are the only streets. The square is a rice field. The headman's house has a second door, older than the rest of it, that opens onto the water with no causeway. He bows to it when he goes out by the other.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1121,7 +1126,8 @@
     {
      "kind": "harvest-common",
      "detail": "saltrice paddies and marsh greens on the mounds",
-     "count": 3
+     "count": 3,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -1138,7 +1144,11 @@
      "detail": "a farm wife selling saltrice cakes and smoked eel",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "round farms on round islands",
+    "only": "A rice field for a village square, and a front door that opens onto open water."
+   }
   },
   {
    "id": "tenmal",
@@ -1150,7 +1160,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A village on the river road east of Stormhold, near the old Tenmar Wall junction, living on river trade and the mine at its back.",
+   "summary": "The Tenmar Wall is as thick as a house at this village east of Stormhold, and the houses stand along the top and hang over both sides on struts. There is no longer a border here. The wayhouse has its chimney over the river. Past the last house the wall runs on into the hill, and there is a gate in it bricked up from the village's side.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1385,18 +1395,23 @@
     {
      "kind": "trader-jeweller",
      "detail": "the pit-boss's wife, selling raw Stormhold Crystal (amethyst and garnet) bought from the pits",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
      "detail": "the wayhouse hearth",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village on top of a border wall",
+    "only": "A village along the top of a border wall, with a gate that was bricked up from its own side."
+   }
   },
   {
    "id": "farm-m1-m64",
-   "name": "Vandrel Farm",
+   "name": "The Crooked Causeway",
    "status": "inhabited",
    "held_by": "The Vandrel family, tenants of Stormhold's farm-holders",
    "population": 4,
@@ -1404,14 +1419,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A raised stone farmstead of one Dunmer-descended family, south-west of Fort Willowmoth, growing saltrice for Stormhold.",
+   "summary": "One stone causeway crosses the ringed paddies of this Dunmer farm south-west of Fort Willowmoth, and it bends at every dyke so that a rider cannot charge the door. The Vandrel family built it against raiders in the grandfather's time. They have not come since. The family still mends the bends each year before it mends the roof.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Vandrel Farm is one of the Dunmer-descended smallholdings that ring Stormhold. Stormhold has the oldest Dunmer minority in the province, descended from the colonial slave-trade years and its families farm the raised causeway ground south of the city. The name is Dunmeri, like the family's.",
+     "text": "The Crooked Causeway is one of the Dunmer-descended smallholdings that ring Stormhold. Stormhold has the oldest Dunmer minority in the province, descended from the colonial slave-trade years and its families farm the raised causeway ground south of the city. The name is Dunmeri, like the family's.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1633,15 +1648,20 @@
     },
     {
      "kind": "tanning-rack",
-     "detail": "by the barn",
-     "count": 1
+     "detail": "by the barn, with guar hide to spare for a guest",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "free-bed",
      "detail": "the barn loft, if the family likes the player",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "farm guarded by a bent path",
+    "only": "A causeway bent at every dyke so that a raider on a mount cannot charge the door."
+   }
   },
   {
    "id": "outpost-1-m67",
@@ -1654,7 +1674,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A weir-wardens' camp on the river south-east of Stormhold. Its wardens tend the fish traps and sedge beds that feed the city.",
+   "summary": "The wattle fences of this weir climb out of the river from both banks and close overhead into a dome, and the wardens live on a floor inside it with the fish running under their beds. The catch goes to Stormhold. Something heavy came down in the last flood and stuck beneath them. The crocodiles have been round it ever since.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1866,10 +1886,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "a drowned trader's strongbox under the weir",
-     "count": 1
+     "detail": "the drowned trader's strongbox under the weir's floor, among the crocodiles, with Stormhold silver and a cure-poison ring",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "woven dome over a river",
+    "only": "A dome of wattle over a river, with fish running under the wardens' beds."
+   }
   },
   {
    "id": "outpost-2-m68",
@@ -1881,7 +1906,7 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "A ferry stage and wayhouse on the eastern branch of the river south-east of Stormhold, on the road toward Helstrom.",
+   "summary": "This wayhouse on the road to Helstrom starts at its land end in stone, goes on in mud and reed and finishes in timber on piles over a moored barge. Guests eat at one end and drink at the other. There is a trapdoor in the last room. The best of the smoked meat comes up through it, wet.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2112,14 +2137,19 @@
     },
     {
      "kind": "inn-room",
-     "detail": "a room in the roadhouse",
-     "count": 1
+     "detail": "a room in the roadhouse, in the reed part, where the floor starts to move",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "inn that ends in a barge",
+    "only": "An inn that is stone at one end, mud and reed in the middle and timber over the water at the other."
+   }
   },
   {
    "id": "outpost-m1-m61",
-   "name": "Causeway-Head Post",
+   "name": "The Smallest Gate",
    "status": "inhabited",
    "held_by": "A Vicecanon's reeve and two guards",
    "population": 4,
@@ -2127,14 +2157,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A road post on the northern trunk where it leaves Stormhold's causeway north-west of Fort Willowmoth, taking a small toll on reed and fish cargoes.",
+   "summary": "A toll arch on the road out of Stormhold is so small that the reeve sits inside one leg of it and his stall is inside the other. On top is a lump of stone that was a statue once. Children leave fish at its feet. The reeve says that it is an Ayleid lion or a Dunmer guar, and he charges a copper to argue.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Causeway-Head Post stands where the northern road leaves Stormhold's mounds, north-west of Fort Willowmoth. Stormhold's toll collectors take tolls on its causeways and river, and they have set a bar across the head of the busiest causeway. The post takes its name from where it stands.",
+     "text": "The Smallest Gate stands where the northern road leaves Stormhold's mounds, north-west of Fort Willowmoth. Stormhold's toll collectors take tolls on its causeways and river, and they have set a bar across the head of the busiest causeway. The post takes its name from where it stands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2319,9 +2349,14 @@
     {
      "kind": "trader-general",
      "detail": "the reeve's stall: travel food, torches, iron arrows and the healing herbs carters ask for",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "toll gate under a melted statue",
+    "only": "A toll arch with the reeve in one leg and his stall in the other, and a statue that has lost its shape."
+   }
   },
   {
    "id": "outpost-m3-m60",
@@ -2334,7 +2369,7 @@
    "siting": "swamp",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A cutters' camp on the northern road beyond Jal-Veesa, where the reed is cut for Stormhold's mat-makers.",
+   "summary": "Sedge cut for Stormhold's mat-makers is piled here in long ricks with tunnels through them, and the cutters sleep at the tunnel mouths. Fires are lit on the mud and nowhere else. The gang-master's lean-to backs on the biggest rick. The tunnel behind his bed goes all the way to the boats.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2516,7 +2551,8 @@
     {
      "kind": "harvest-common",
      "detail": "sedge and swamp fungus on the cut beds",
-     "count": 2
+     "count": 2,
+     "sharp": true
     },
     {
      "kind": "free-bed",
@@ -2539,7 +2575,11 @@
      "detail": "the gang-master's strongbox in his lean-to",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "cutters' camp inside the reed ricks",
+    "only": "Tunnels through stacks of cut sedge, and a hidden one from the gang-master's bed to the boats."
+   }
   },
   {
    "id": "mine-5-m64",
@@ -2551,7 +2591,7 @@
    "siting": "hilltop",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "A crystal pit in the hills above Tenmal, worked for Stormhold Crystals by a few households.",
+   "summary": "The chips of amethyst and garnet too small to sell are thrown out at the door of this mine above Tenmal, and the whole slope shines violet and red. The miners' huts stand on stilts out of it. An old wall closes off the deepest gallery. It was built in a hurry, from the miners' side.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2757,7 +2797,8 @@
     {
      "kind": "ore-vein",
      "detail": "geode veins of amethyst and garnet, the Stormhold Crystal",
-     "count": 4
+     "count": 4,
+     "sharp": true
     },
     {
      "kind": "ore-vein",
@@ -2786,7 +2827,11 @@
      "detail": "behind the old wall",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "crystal mine with a glittering tip",
+    "only": "A slope of waste amethyst and garnet that shines violet and red."
+   }
   },
   {
    "id": "nenria",
@@ -2798,7 +2843,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A small Barsaebic Ayleid ruin on a mound in the marsh south of Jal-Veesa, with broken arches and a flooded undercroft.",
+   "summary": "The white columns of this Barsaebic ruin on a mound south of Jal-Veesa once carried a ramp, and now they carry nothing. The tallest is hollow. Daylight goes down it to a welkynd stone in the flooded undercroft and comes back up blue after dark. Travellers on the northern road have camped by it and moved on in the night.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3006,9 +3051,14 @@
     {
      "kind": "boss-chest",
      "detail": "the undercroft altar",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "row of columns with a buried light",
+    "only": "A hollow white column that lights a drowned welkynd stone by day and glows blue after dark."
+   }
   },
   {
    "id": "imperial-ruin-m7-m61",
@@ -3020,7 +3070,7 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "A ruined Imperial road waystation behind the rise north of Jal-Veesa, roofless and half sunk in mud.",
+   "summary": "The Empire changed its horses here on the road north of Jal-Veesa. One low arch still stands between two lengths of broken wall, sunk to the knees in mud, with a worn stone eagle on a plinth beside it. Scavengers sleep in the corners out of the wind. They found the plinth hollow.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3219,7 +3269,8 @@
     {
      "kind": "boss-chest",
      "detail": "in the plinth's hollow",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
    "at": {
@@ -3232,6 +3283,10 @@
     "symbol_id": "icon.imperial-ruin",
     "place_kind_id": "imperial-ruin",
     "why": "moved from the map's mark, 91 m north of Jal-Veesa's centre and 59 m from its nearest placed object, to 270 m north of it behind the rise that hides it from the village: seen from none of Jal-Veesa's 185 placed objects at eye height (a line of sight over the world's heights to a point 4 m above the ground), the site check clean but for the world's missing walking mesh, 3% of the footprint steeper than 25 degrees; the owner agreed the move (#131, 2026-12-20), from his rule on hostiles beside a friendly place (no-hostiles-in-friendly-places)"
+   },
+   "discovery": {
+    "what": "roofless road-station in the mud",
+    "only": "The hollow plinth where the scavengers put what they rob from the northern road."
    }
   },
   {
@@ -3244,7 +3299,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A Naga camp in the marsh south of Stormhold, where the Unbound keep the sap drawn from the Hist by their crews and pay a few tribeless Naga to guard it.",
+   "summary": "Two tall watch platforms stand on either side of a knoll south of Stormhold, with a longhouse between them that was not built by Naga. A few tribeless Naga are paid to guard it. Jars of Hist sap go in by night. The Naga have been told not to drink it, and one of them has.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3536,7 +3591,8 @@
     {
      "kind": "treasure",
      "detail": "the guards' pay and stolen goods in the longhouse",
-     "count": 2
+     "count": 2,
+     "sharp": true
     }
    ],
    "demographics": {
@@ -3546,6 +3602,10 @@
      "ArgonianRace": 4
     },
     "why": {}
+   },
+   "discovery": {
+    "what": "guarded camp of the sap-takers",
+    "only": "The jars of sap drawn by the Unbound, guarded by Naga who have not been told what is in them."
    }
   },
   {
@@ -3559,7 +3619,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A frontier village at the old border crossing, built along the standing half of the Imperial bridge beside a black river, with the census-and-excise post at the landward end. The river's white bridge has lost its middle span. The villagers make their living from the Blackwood Road trade and from the toll fort beside the village.",
+   "summary": "The white Imperial bridge at the old border lost its middle span, and a village has grown along the half that still stands, with a tavern on the deck and mud huts under the first arch. A lamp burns on the far half every night. The Cyrodiilic side has been empty for a hundred years.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3828,8 +3888,9 @@
     },
     {
      "kind": "fence",
-     "detail": "a smuggler in the market who buys stolen goods",
-     "count": 1
+     "detail": "a smuggler who buys stolen goods and lands them by the crane at the bridge's broken end",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-innkeeper",
@@ -3846,7 +3907,11 @@
      "detail": "the Dibella shrine in the old customs house",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village on half a bridge",
+    "only": "A village on half a bridge, with a lamp on the empty half every night."
+   }
   },
   {
    "id": "fort-rustmoth",
@@ -3859,7 +3924,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A stone Imperial keep beside Slough Point, where a garrison runs the western customs fort on the Blackwood Road. The Imperial eagle still hangs over the gate, unchiselled.",
+   "summary": "The iron clamps between the stones of this keep have bled red down every wall. The Imperial eagle still hangs over the gate, because the garrison could not agree on who should take a chisel to it. Every cart on the Blackwood Road stops here to be searched.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4056,10 +4121,15 @@
     },
     {
      "kind": "trainer",
-     "detail": "Adept Heavy Armor trainer, the Archein captain",
-     "count": 1
+     "detail": "Adept Heavy Armor, the Archein captain, who has never taken his own off in company",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "rust-streaked customs keep",
+    "only": "Walls stained red by their own iron, and a search of every cart on the Blackwood Road."
+   }
   },
   {
    "id": "gemin",
@@ -4071,7 +4141,7 @@
    "siting": "swamp",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "The partially flooded, monster-infested ruin of the Conclave of Baal's vaults, north-west of Stormhold, where the tablet that finds Murkwood was kept.",
+   "summary": "Two half-sunk columns lean together over a door in a slope north-west of Stormhold. Behind it go down the vaults of the Conclave of Baal, partly flooded, with a groove worn along the runes where the Conclave felt its way in the dark. The tablet that finds Murkwood was locked up here, and it has been broken.",
    "lore_page": "Lore:Vaults of Gemin",
    "statement_tier_id": "CANON_EXPLICIT",
    "aliases": [
@@ -4289,10 +4359,15 @@
     },
     {
      "kind": "unique-item",
-     "detail": "a fragment of the Murkwood tablet",
-     "count": 1
+     "detail": "a fragment of the Murkwood tablet, which finds what is hidden under water and root",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "vaults where the Murkwood tablet lay",
+    "only": "Vaults with a groove worn along the wall by priests who had to feel their way in the dark."
+   }
   },
   {
    "id": "loriasel",
@@ -4304,7 +4379,7 @@
    "siting": "hilltop",
    "danger_band_id": "D4",
    "importance": 4,
-   "summary": "A Barsaebic Ayleid citadel and amphitheatre on a hill over the Venomous Fens, its keystones and its lamia-infested caverns beneath.",
+   "summary": "A half-circle of white steps is bitten out of a hilltop above the Venomous Fens, and a word spoken beside the standing stone at its centre can be heard from the highest seat. Lamias in the caverns underneath hear it too, and they answer. The dead knights of the citadel need no call.",
    "lore_page": "Lore:Loriasel",
    "statement_tier_id": "CANON_EXPLICIT",
    "aliases": [],
@@ -4530,10 +4605,15 @@
     },
     {
      "kind": "arcane-enchanter",
-     "detail": "the Enchanter's workbench",
-     "count": 1
+     "detail": "the Enchanter's own workbench in the keystone hall behind the stage wall",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "amphitheatre over a lamia nest",
+    "only": "A half-circle of seats where a whisper at the stone is heard in the caves below, and answered."
+   }
   },
   {
    "id": "gandranen",
@@ -4545,7 +4625,7 @@
    "siting": "swamp",
    "danger_band_id": "D4",
    "importance": 4,
-   "summary": "A Barsaebic Ayleid ruin in the fetid mires, with the tomb of a Fenlord and a magical library of shelved books, which a sorceress of Hermaeus Mora built.",
+   "summary": "Shelves of books go up the curve of a cracked Ayleid dome, where a sorceress of Hermaeus Mora set them, and the rain that comes in through the crack has never touched them. The halls below belong to a Fenlord. His undead slaves are still cutting stone for his tomb, and it can be heard from the reading stand.",
    "lore_page": "Lore:Gandranen Ruins",
    "statement_tier_id": "CANON_EXPLICIT",
    "aliases": [],
@@ -4731,8 +4811,9 @@
     },
     {
      "kind": "spell-tome",
-     "detail": "an Adept Alteration tome on a reading stand",
-     "count": 1
+     "detail": "an Adept Alteration tome on the reading stand under the dome",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-foes",
@@ -4751,7 +4832,11 @@
      "detail": "the Fenlord's sarcophagus",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "domed library in a flooded tomb",
+    "only": "A sorceress's library open to the sky, on books that rain does not touch."
+   }
   },
   {
    "id": "agia-nero",
@@ -4763,7 +4848,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "A ruined Imperial post west of Loriasel on the high ground, its walls broken and its yard sunk.",
+   "summary": "The yard of this Imperial post west of Loriasel has sunk a whole storey into the marsh. Its smugglers stoop in through the top of the gate and hang their washing from the battlements at chest height. They have cut a hatch in the tower's floor to reach the rooms that went under.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4844,7 +4929,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Once a road post on the Gideon-Stormhold way, it is now stripped of anything of value and offers only shelter.",
+     "text": "Once a road post on the Gideon-Stormhold way, it was stripped of anything of value long ago, and what is in it now is the smugglers'.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4933,10 +5018,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the cache under the tower",
-     "count": 1
+     "detail": "the room under the tower that used to be its first floor, with smuggled Colovian steel, spirits and gold",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "fort sunk to its gate-top",
+    "only": "A way into a fort through the top of its gate, and a hatch down to the rooms under the mud."
+   }
   },
   {
    "id": "ayleid-ruin-m8-m65",
@@ -4948,7 +5038,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A small Barsaebic Ayleid ruin on a sedge island east of Loriasel, with a ring of white column stumps round a pool and a flooded undercroft.",
+   "summary": "Eleven of the twelve columns round this pool are stumps, and the twelfth fell so that it reaches the stairs on the far side. From the middle of it a light can be seen moving in the flooded rooms below. The Sedge-Wardens have set ward-stakes round the old altar with their faces turned in.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5161,10 +5251,15 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "nirnroot at the water's edge",
-     "count": 2
+     "detail": "nirnroot at the water's edge, which can be heard humming from the path",
+     "count": 2,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "fallen column across a white pool",
+    "only": "A fallen column that can be walked as a bridge over an Ayleid pool."
+   }
   },
   {
    "id": "ayleid-ruin-m15-m69",
@@ -5176,7 +5271,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A small Barsaebic Ayleid ruin on the high ground north-west of Slough Point, with one tall white arch in the reeds and a flooded undercroft.",
+   "summary": "One tall Ayleid arch stands alone in the reeds near Slough Point. At noon its shadow falls on the stair to the flooded rooms, and from the shrine-stone at its foot it frames the tower of Fort Rustmoth. The wraith who has charge of the hall comes up as far as the last dry step.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5385,8 +5480,18 @@
      "kind": "boss-chest",
      "detail": "the flooded lower rooms",
      "count": 1
+    },
+    {
+     "kind": "spell-tome",
+     "detail": "the Expert lightning tome Thundering Grasp, in a dry niche above the flooded rooms",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "white arch that frames a fort",
+    "only": "An Ayleid arch whose shadow at noon falls on the stair to its flooded rooms."
+   }
   },
   {
    "id": "outpost-m11-m63",
@@ -5399,7 +5504,7 @@
    "siting": "riverbank",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A weir-wardens' camp on the creek north-east of Gandranen, where the wardens tend the traps for Jal-Veesa.",
+   "summary": "Three weir-wardens live in hide tents over the creek north-east of Gandranen and tend eel traps for Jal-Veesa. A grey moss called Sithis' beard hangs from the woven fence, and it grows on no other weir. The traps have been robbed at night for a week.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5682,7 +5787,8 @@
     {
      "kind": "harvest-rare",
      "detail": "Sithis' beard, a grey moss hanging on the woven weir",
-     "count": 2
+     "count": 2,
+     "sharp": true
     }
    ],
    "demographics": {
@@ -5706,6 +5812,10 @@
      "tier": "EXTRAPOLATED",
      "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
     }
+   },
+   "discovery": {
+    "what": "weir where Sithis' beard grows",
+    "only": "Sithis' beard, a grey moss that grows on this weir's fence and on no other."
    }
   },
   {
@@ -5720,7 +5830,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "A camp on the river west of Loriasel where reed-cutters serve the Owing, a debt counted in days of work. The old road post's stone hut still stands there. A work barge lies moored at the landing.",
+   "summary": "Reed-cutters work off the Owing, a debt counted in days, at a camp on the river west of Loriasel. The gang-master has the old road post's stone hut and the cutters have tents beside it. Their barge is as long as the whole camp, and the cook sells stew from its hold.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5932,7 +6042,8 @@
     {
      "kind": "trader-general",
      "detail": "the cook's stall in the barge's hold: cooked fish and stew that restore health, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and cooking herbs that are alchemy ingredients",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "free-bed",
@@ -5979,6 +6090,10 @@
      "tier": "EXTRAPOLATED",
      "source": "story/design/quests/lines/main-plot.md section 1"
     }
+   },
+   "discovery": {
+    "what": "reed-cutting gang on a work barge",
+    "only": "A work barge as long as the camp, where a debt is paid off by the day in cut reed."
    }
   },
   {
@@ -5992,7 +6107,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "A sap-tapping and egg-tending station of the Root-Folk, a long way west of Helstrom, at the edge of Barsaebica.",
+   "summary": "A dead stump rotted away inside the roots of the young Hist that grew over it and left a room, and three Root-Folk tenders have moved in with a sap bench and hammocks. The tapping cuts are at the height of a child's hand. Each has a carved plug, and no two are the same.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6174,8 +6289,9 @@
     },
     {
      "kind": "alchemy-lab",
-     "detail": "a sap bench in the root room",
-     "count": 1
+     "detail": "the sap bench in the root room, with the tenders' own fungus and eggshells to buy beside it",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
@@ -6187,7 +6303,11 @@
      "detail": "the Hist's communion, Call Vipers (two tree vipers fight for the player for 60 seconds), given once by the stand's tenders for a deed. A giant snake in the reeds west of the stand takes the egg-tenders' catch, and the deed is to track it and kill it.",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "sap-tappers' room inside living roots",
+    "only": "A room inside the roots of a living Hist, with a carved plug for each tapping cut."
+   }
   },
   {
    "id": "outpost-m6-m66",
@@ -6200,7 +6320,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A weir-wardens' camp of the Veesa-Teeleel on the creek south of Jal-Veesa, round a young Hist that grew from the roots of Jal-Veesa's tree.",
+   "summary": "A young Hist has come up at this weir from the roots of Jal-Veesa's own tree. The Veesa-Teeleel who tend the eel traps look after it too, and Heem-Jasa, its minder, sells remedies and teaches alchemy. The reed hide downstream has been used this week, and none of the wardens built it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6453,7 +6573,8 @@
     {
      "kind": "communion",
      "detail": "the Hist's communion, Wall of Trees (trees rise where the player points and block the way for 30 seconds), given once by the young tree when the player tells Heem-Jasa the truth about her tree or a comfort (main quest 3)",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
    "demographics": {
@@ -6477,6 +6598,10 @@
      "tier": "EXTRAPOLATED",
      "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
     }
+   },
+   "discovery": {
+    "what": "weir beside a Hist's daughter tree",
+    "only": "A young Hist grown from the roots of Jal-Veesa's tree, with a minder of its own."
    }
   },
   {
@@ -6490,7 +6615,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A raised timber farmstead on the road between Jal-Veesa and Teel-Fen Weir, the one roof on that road where a traveller can eat, sleep and hear the news.",
+   "summary": "The road between Jal-Veesa and Teel-Fen Weir has this one roof on it. A Dunmer farmer and his Argonian wife work the mound with a hired hand and let any traveller sleep on the mat in the barn loft. A Hist shoot is drying on a frame between the ancestor stones and the kitchen door.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6682,7 +6807,8 @@
     {
      "kind": "free-bed",
      "detail": "a cloth mat in the barn loft, which the family lets any traveller use",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-innkeeper",
@@ -6704,7 +6830,11 @@
      "detail": "the farmhouse",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "roadside farm with a traveller's loft",
+    "only": "A Hist shoot drying beside the ancestor stones of a family that is half Dunmer and half Argonian."
+   }
   },
   {
    "id": "tribal-camp-m9-m70",
@@ -6716,7 +6846,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A Naga camp in the marsh south of Gandranen, living off the road traffic.",
+   "summary": "Each Naga who joins this band drives his spear into the ground, and the hides that they sleep behind are pegged between the shafts. The number of spears is the number of brothers. Two lie flat by the fire this week, and the road past Gandranen has been quiet.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6927,10 +7057,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "in the leader's hut",
-     "count": 1
+     "detail": "the leader's hut under the pole of heads, with a road's worth of rings, poison and a steel spear with a silver socket",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "Naga camp fenced with brothers' spears",
+    "only": "A fence of spears, one for each living member of the band."
+   }
   },
   {
    "id": "umpholo",
@@ -6943,7 +7078,7 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "A river village at the disused stone chapel of the Maran mission, in the far west. Its people live in and against a roofless church that swamp plants overgrew two centuries ago.",
+   "summary": "Three stilt houses stand down the nave of a Maran mission that lost its roof two centuries ago, and two more lean on the walls outside. The river folk of the far west moved in after the priests died of swamp rot. The family over the altar lifts a floorboard on Mara's day and leaves her a fish.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7148,18 +7283,23 @@
     {
      "kind": "shrine-blessing",
      "detail": "a blessing of waterbreathing from the river folk, at their Hist-shoot shrine beside the chapel",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
      "detail": "by the chapel steps",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "stilt houses inside a roofless chapel",
+    "only": "Stilt houses inside a roofless chapel, with a fish left for Mara under the floor."
+   }
   },
   {
    "id": "outpost-m15-m73",
-   "name": "Hutan-Aru",
+   "name": "The Lightning Mast",
    "culture_id": "magenta",
    "status": "inhabited",
    "held_by": "The Hutan-Tzel under an elder styled naheesh",
@@ -7168,14 +7308,18 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "A fortified outpost of the Hutan-Tzel on a river branch in the far west, one of a chain along the river.",
+   "summary": "A wamasu's bone taller than any tree stands in the middle of this Hutan-Tzel stockade, and the hunters' tents are pitched as far from it as the fence allows. They lean their arrows against the posts beside it before a storm. The heads come out black and glassy.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Hutan-Aru"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Hutan-Aru is a Hutan-Tzel palisade on a river branch in the far west. The story outline makes the Hutan-Tzel river-folk of Blackwood who guard the crossings. This palisade on the branch is one of their posts, and its name is in their style.",
+     "text": "The Lightning Mast is a Hutan-Tzel palisade on a river branch in the far west. The story outline makes the Hutan-Tzel river-folk of Blackwood who guard the crossings. This palisade on the branch is one of their posts, and its name is in their style.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7196,7 +7340,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Hutan-Tzel man a chain of river outposts in the far west and have done so for generations. Hutan-Aru is one link in the chain.",
+     "text": "The Hutan-Tzel man a chain of river outposts in the far west and have done so for generations. The Lightning Mast is one link in the chain.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7259,7 +7403,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hutan-Aru's people hunt and guide travellers across the river branch. They sell hides and smoked fish to the villagers of Umpholo and to the Naka-Desh who come to Meliton. At the landing they bargain hard over the tolls.",
+     "text": "The Lightning Mast's people hunt and guide travellers across the river branch. They sell hides and smoked fish to the villagers of Umpholo and to the Naka-Desh who come to Meliton. At the landing they bargain hard over the tolls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7352,8 +7496,9 @@
    "gives": [
     {
      "kind": "trader-hunter",
-     "detail": "a Hutan-Tzel hunter buying hides and meat",
-     "count": 1
+     "detail": "a Hutan-Tzel hunter who buys hides and meat and sells arrows with glassy heads tempered by lightning",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "tanning-rack",
@@ -7370,11 +7515,15 @@
      "detail": "by the totem",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "stockade with a lightning-bone",
+    "only": "Arrowheads turned to black glass by lightning drawn to a wamasu's bone."
+   }
   },
   {
    "id": "outpost-m21-m74",
-   "name": "Hutan-Veel",
+   "name": "The False Front",
    "culture_id": "magenta",
    "status": "inhabited",
    "held_by": "The Hutan-Tzel under an elder styled naheesh",
@@ -7383,14 +7532,18 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "A second Hutan-Tzel palisade outpost, far west, on the edge of the Cyrodiil border.",
+   "summary": "Travellers from Cyrodiil see a tall curved palisade with painted totems and take the long way round. Behind it there is a river bank, a cooking pot and four Hutan-Tzel watchers. One stake in the line is new wood, where a scout walked in one night and sat down at their fire.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Hutan-Veel"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Hutan-Veel is the Hutan-Tzel post closest to the Cyrodiil border. The tribe deals with Cyrodiilic traders at its gate and does not let them into the marsh.",
+     "text": "The False Front is the Hutan-Tzel post closest to the Cyrodiil border. The tribe deals with Cyrodiilic traders at its gate and does not let them into the marsh.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7462,7 +7615,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Its people earn their living on the far-west border road. They guide travellers, sell meat to the people of Nahk-Zeel Station and bargain with Cyrodiilic traders at the palisade gate. The outpost's people also live on a toll that they take in salt.",
+     "text": "Its people earn their living on the far-west border road. They guide travellers, sell meat to the people of the Hide Masts and bargain with Cyrodiilic traders at the palisade gate. The outpost's people also live on a toll that they take in salt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7544,19 +7697,24 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Sneak trainer, a border scout",
-     "count": 1
+     "detail": "Journeyman Sneak, the border scout who came in through the gap in the stakes and was given a job for it",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
      "detail": "inside the palisade",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "palisade with no back",
+    "only": "A great palisade with nothing behind it but four watchers and a cooking pot."
+   }
   },
   {
    "id": "imperial-ruin-m19-m74",
-   "name": "Aldanus Watchtower",
+   "name": "The Half-Tower",
    "status": "ruined",
    "held_by": "Wild",
    "population": 0,
@@ -7564,14 +7722,14 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "A ruined Imperial watchtower on the border hills in the far west.",
+   "summary": "The western half of this border watchtower slid down the hill and the eastern half did not. Its fireplaces, its coat-hooks and one made bed stand open to the weather, floor above floor. A courier's strongbox can be seen from the road on the fourth. A hackwing nests above it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Aldanus Watchtower is a Third Empire watchtower on the border hills above the Blackwood Road. The Empire watched the road to Leyawiin until the secession, but no garrison has manned the tower since, as it lies so far from the trunk routes.",
+     "text": "The Half-Tower is a Third Empire watchtower on the border hills above the Blackwood Road. The Empire watched the road to Leyawiin until the secession, but no garrison has manned the tower since, as it lies so far from the trunk routes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7628,7 +7786,7 @@
     },
     {
      "aspect": "people",
-     "text": "Aldanus Watchtower has no residents. Hutan-Veel scouts climb it for the view and sleep rough in its yard when they range south.",
+     "text": "The Half-Tower has no residents. The False Front scouts climb it for the view and sleep rough in its yard when they range south.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7645,7 +7803,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The tower was once a border watch of the Empire. Nothing useful is left in it now.",
+     "text": "The tower was once a border watch of the Empire. Travellers have taken everything that can be reached without climbing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7734,10 +7892,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the courier's strongbox",
-     "count": 1
+     "detail": "the courier's strongbox on the fourth floor, reached by the fireplaces, with sealed gold and gloves of archery",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "watchtower sliced from top to bottom",
+    "only": "A tower cut open from top to bottom, with a strongbox on the fourth floor that can be seen from the road."
+   }
   },
   {
    "id": "kothringi-ruin-m14-m71",
@@ -7749,14 +7912,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A dead Kothringi town of cairns and stone footings in the western hills, left empty since the Knahaten Flu of 2E 560.",
+   "summary": "Seven circles of round houses lie one inside another in the western hills, the oldest family at the middle. Glass beads mark the cairns between them. The town has been empty since the Knahaten Flu, and Sul-Xan diggers have now worked in from the south side as far as the fourth ring.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Meliton is a Kothringi town in the western hills. Its name has the same form as Korydon and Toklea. In the lore, this Blackwood country was the Kothringi homeland until the Knahaten Flu emptied it, by 2E 603. The ruin above Hutan-Aru is one of its towns.",
+     "text": "Meliton is a Kothringi town in the western hills. Its name has the same form as Korydon and Toklea. In the lore, this Blackwood country was the Kothringi homeland until the Knahaten Flu emptied it, by 2E 603. The ruin above the Lightning Mast is one of its towns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7778,7 +7941,7 @@
       },
       {
        "kind": "map",
-       "title": "Kothringi-ruin icon above Hutan-Aru",
+       "title": "Kothringi-ruin icon above the Lightning Mast",
        "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       }
      ]
@@ -7808,7 +7971,7 @@
     },
     {
      "aspect": "present",
-     "text": "Cairns and seven rings of round-house footings on a round hill above Hutan-Aru, where Naka-Desh come now and then to hang chimes for the dead.",
+     "text": "Cairns and seven rings of round-house footings on a round hill above the Lightning Mast, where Naka-Desh come now and then to hang chimes for the dead.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7831,7 +7994,7 @@
     },
     {
      "aspect": "people",
-     "text": "The ruin has no residents. The Naka-Desh come on foot from the west. Hutan-Aru hunters do not trouble them.",
+     "text": "The ruin has no residents. The Naka-Desh come on foot from the west. The Lightning Mast hunters do not trouble them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7923,7 +8086,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "In one cairn lies a humming doll, which the Naka-Desh will not discuss. A Hutan-Aru elder wants a Sul-Xan trench filled. The moonstone statue in the cairn hall is the only whole one left in the west.",
+     "text": "In one cairn lies a humming doll, which the Naka-Desh will not discuss. A the Lightning Mast elder wants a Sul-Xan trench filled. The moonstone statue in the cairn hall is the only whole one left in the west.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7980,8 +8143,18 @@
      "kind": "treasure",
      "detail": "bead strings and moonstone in the cairns",
      "count": 2
+    },
+    {
+     "kind": "spell-tome",
+     "detail": "an Expert Illusion tome, Reveal Secrets, on the lap of the moonstone statue under the largest cairn",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "ruin of seven ring-streets",
+    "only": "Seven rings of houses, one inside another, with the oldest family in the middle."
+   }
   },
   {
    "id": "kothringi-ruin-m23-m76",
@@ -7993,7 +8166,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Aithros is a dead Kothringi town of cairns and stone footings above a stream, a day south-west of Hutan-Veel near the Cyrodiil border. The Knahaten Flu of 2E 560 emptied it.",
+   "summary": "The Kothringi of Aithros broke a bowl for each of their dead and heaped the pieces by colour, and the heaps are as high as houses. The Knahaten Flu of 2E 560 ended the custom. Sul-Xan raiders camp in the stream trench near the Cyrodiil border and use the red cairn for target practice.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8029,7 +8202,7 @@
     },
     {
      "aspect": "history",
-     "text": "Aithros was a Kothringi town in the far western hills. The Knahaten Flu of 2E 560 emptied it. It has stood empty ever since. The ruin is a day's walk south-west of Hutan-Veel, close to the Cyrodiil border.",
+     "text": "Aithros was a Kothringi town in the far western hills. The Knahaten Flu of 2E 560 emptied it. It has stood empty ever since. The ruin is a day's walk south-west of the False Front, close to the Cyrodiil border.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8098,7 +8271,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was a craft town with beadwork and a pottery lane. Treasure-diggers and Cyrodilic relic-buyers from Nahk-Zeel Station now visit it.",
+     "text": "It was a craft town with beadwork and a pottery lane. Treasure-diggers and Cyrodilic relic-buyers from the Hide Masts now visit it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8222,15 +8395,20 @@
     },
     {
      "kind": "treasure",
-     "detail": "unbroken Kothringi bowls and coloured glass",
-     "count": 2
+     "detail": "unbroken Kothringi bowls and coloured glass in the cairns, worth more whole than any jeweller nearby can pay",
+     "count": 2,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "clay from the potsherd cairns",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "dead town of coloured pottery cairns",
+    "only": "Heaps of broken bowls as high as houses, sorted by colour, a bowl for each of the dead."
+   }
   },
   {
    "id": "ayleid-ruin-m18-m71",
@@ -8242,7 +8420,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A small Barsaebic ayleid ruin in the western marsh, white arches in the reeds.",
+   "summary": "A forest is growing along the top of these white Barsaebic arches in the western marsh, and its roots hang down between them like curtains. The causeway led into a hall that has sunk. Its roof is an arm's length under the water beside the last arch, with a hole in it wide enough for a man.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8414,10 +8592,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "in the drowned hall, reached by swimming",
-     "count": 1
+     "detail": "the drowned hall under the last arch, through the hole in its roof, with a ghost-knight's Ayleid shield and silver",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "causeway of arches with trees on top",
+    "only": "A row of white arches with a wood growing along the top and its roots hanging between them."
+   }
   }
  ]
 }

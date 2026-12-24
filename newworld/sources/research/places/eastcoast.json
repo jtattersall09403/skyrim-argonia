@@ -10,7 +10,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 4,
-   "summary": "Arorha is a clay-mound village on the southern shore of Hatandros Bight, where the confederacy's goods go out to sea. Its people ship Okuwun-Rahei clay and dye north to Thorn and south to Archon, and take tolls from boats that land.",
+   "summary": "From the sea only the reed roofs of this village can be seen in the tops of clay mounds, because the houses stand inside the rims. The mounds ring a pit dug deeper than the tide. The confederacy ships its red clay and dye from the quay. The clay for the best pots comes from the cool ground at the bottom of the pit.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -228,7 +228,8 @@
     {
      "kind": "boat-stop",
      "detail": "a flat-boat at the quay",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-general",
@@ -256,7 +257,11 @@
      "detail": "smugglers' dropped goods in a shore cache",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "harbour village inside clay cups",
+    "only": "Houses built inside the rims of clay mounds round a pit that is deeper than the tide."
+   }
   },
   {
    "id": "bala-karag",
@@ -268,7 +273,7 @@
    "siting": "island",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Bala Karag is a ruined Cantemiric Velothi stronghold on a small rocky island a day's walk from Thorn. The Knahaten Flu emptied it and its lower halls are flooded.",
+   "summary": "The causeway to this Velothi island hold is a hollow ramp, and the halls are inside it one above another as the road climbs. The Knahaten Flu emptied them. From the broken tower at the top there is a sheer drop through every floor to black water, and the last lord's ghost walks round the hole with a key.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -521,10 +526,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "lowest-hall boss chest",
-     "count": 1
+     "detail": "the flooded lowest hall, locked by the lord's key, with Velothi heirlooms and an enchanted staff",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "stronghold inside its own causeway",
+    "only": "Halls built one above another inside the ramp of a causeway."
+   }
   },
   {
    "id": "kornakim",
@@ -536,7 +546,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Kornakim is a ruined Cantemiric Velothi watch-hold on a sandy headland halfway down Hatandros Bight. Its people abandoned it after the Knahaten Flu. It sits above the surf, and the Skeith smugglers and the clay-men of Arorha shun it.",
+   "summary": "Every second room of this Velothi watch-hold on the headland is full of sand to the ceiling. The watch-captain died of the Knahaten Flu with the rest. His ghost climbs the tower stair each night, faces the sea and gives his report, and he leaves out the same item every time.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -744,10 +754,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "sea-cave boss chest",
-     "count": 1
+     "detail": "the sea-cave under the open courtyard, with what the watch was set to guard, a Velothi king's helm",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "round halls filling with sand",
+    "only": "A captain's ghost who gives the same report to the sea each night and leaves out the same item."
+   }
   },
   {
    "id": "mine-28-m65",
@@ -759,7 +774,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Coldbrine Mine is a rock-salt working in a low bluff south-west of Thorn, worked for Thorn's field-owners under the toll of Fort Thornmoth. Its salt cures the saltrice and fish that Thorn exports.",
+   "summary": "Salt has crusted the headframe, the carts, the ladders and the reed roofs of this mine south-west of Thorn until all of them are white. The crew boils brine through the night and the whole bluff steams. They have walled off one gallery, and an old mudcrab the size of a cart can be heard tapping behind it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -993,7 +1008,8 @@
     {
      "kind": "harvest-common",
      "detail": "Salt Pile harvest in the working face",
-     "count": 6
+     "count": 6,
+     "sharp": true
     },
     {
      "kind": "ore-vein",
@@ -1017,7 +1033,11 @@
      "detail": "stoppered-gallery chest",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "salt mine white with its own crust",
+    "only": "A mine crusted white with salt, and an old mudcrab walled up in one gallery."
+   }
   },
   {
    "id": "outpost-29-m66",
@@ -1029,7 +1049,7 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Marshgate Watch is a road post on the coast road south of Thorn. Wardens check goods and travellers moving between Thorn, the bight villages and Arorha.",
+   "summary": "A water tank stands on top of this blockhouse on the coast road south of Thorn. It has been dry for years. The wardens search carts beneath it and pass what they take up through a hatch, and every carter between Thorn and Arorha knows what is in there and what it costs to buy back.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1256,8 +1276,9 @@
    "gives": [
     {
      "kind": "free-bed",
-     "detail": "wardens' bunks in the blockhouse",
-     "count": 1
+     "detail": "wardens' bunks in the blockhouse, under the tank",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -1275,7 +1296,11 @@
      "detail": "smugglers' dropped cargo by the shore",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "road post under an empty tank",
+    "only": "A dry water tank full of confiscated goods, which every carter knows about."
+   }
   },
   {
    "id": "shipwreck-33-m67",
@@ -1287,7 +1312,7 @@
    "siting": "seabed",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "The Pale Harvest was an East Empire Company saltrice freighter that went down in Hatandros Bight. Its cargo of rotted sacks and a ship's strongbox are still aboard.",
+   "summary": "An East Empire Company freighter went down in Hatandros Bight with her hold full of saltrice. The rice sprouted before it rotted, and pale shoots hang from every sack in the last of the air. Her drowned crew are still in the hold. The captain has not left his strongbox.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1454,21 +1479,26 @@
     {
      "kind": "boss-chest",
      "detail": "captain's strongbox with Company coin and the Gideon relic dealer's best piece",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "rice ship that sprouted in the dark",
+    "only": "A drowned hold where a cargo of rice has sprouted in the last of the air."
+   }
   },
   {
    "id": "tribal-camp-28-m76",
-   "name": "Zeeraxun Roost",
+   "name": "The Weapon Mat",
    "status": "inhabited",
-   "held_by": "The Sarpa of the Zeeraxun roost",
+   "held_by": "The Sarpa of the Weapon Mat roost",
    "population": 9,
    "footprint_radius_m": 45,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Zeeraxun Roost is a camp of the winged Sarpa on a rise in the marsh behind Hatandros Bight. The Sarpa live apart, drive off outsiders and stay near the Virtluush ruin.",
+   "summary": "A mat is spread on the ground under the hanging tents of this Sarpa roost behind the bight. A stranger who lays his weapons on it can buy feathers and ash-glass. Archers on three heights of pole watch those who walk past it with a blade on, and they do not call out first.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1480,7 +1510,7 @@
      "sources": [
       {
        "kind": "uesp",
-       "title": "Lore:Zeeraxun Roost (searched 2026-11-08: no page)",
+       "title": "Lore:The Weapon Mat (searched 2026-11-08: no page)",
        "locator": "no page"
       },
       {
@@ -1695,8 +1725,9 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "Sarpa trade at the edge of their ground: feathers and bird-eggs for the alchemist, ash-glass shards picked from Virtluush, bone arrows; they take salt, dye and clay beads; 750 gold",
-     "count": 1
+     "detail": "Sarpa trade for a visitor who has laid down his weapons: feathers and bird-eggs for the alchemist, ash-glass shards picked from Virtluush, bone arrows; they take salt, dye and clay beads; 750 gold",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
@@ -1714,7 +1745,11 @@
      "detail": "the roost's hoard chest of ash-glass",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "winged traders' roost",
+    "only": "A mat where a stranger lays down his weapons before the Sarpa will sell him anything."
+   }
   },
   {
    "id": "virtluush",
@@ -1726,7 +1761,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Virtluush is a ruined Cantemiric Velothi settlement inland of Hatandros Bight, once a river-fort. A Sarpa roost sits beside it.",
+   "summary": "Three courts lie one inside another at this old Velothi river-fort, and each has a single gate set out of line with the last. A cistern of dark water fills the innermost. The level has dropped since last year and there is now a stair showing. Sarpa from the roost next door pick ash-glass from the walls.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1969,10 +2004,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "lower-hall vault",
-     "count": 1
+     "detail": "the vault under the cistern stair, with the river-fort's toll chest and an ash-glass sword",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "three gates that never line up",
+    "only": "Three gates that never line up, and a stair coming up out of a sinking cistern."
+   }
   },
   {
    "id": "ysan",
@@ -1984,7 +2024,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Ysan is a small coastal landing of Tsonac's stone-building people on Hatandros Bight. Quarried stone and timber come down here by river to be shipped to Thorn.",
+   "summary": "Blocks of Tsonac's stone wait here for a ship, sorted by size into piles as tall as houses, and the few people of the landing pitch their tents in the lanes between them. The jetty is dry-stone and dead straight. Skeevers go in and out under the largest stack with things that were never shipped by Tsonac.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2172,7 +2212,8 @@
     {
      "kind": "trader-general",
      "detail": "a Tsonac stone-trader's store at the landing: hide armour and hunting bows from Tsonac's hunters, iron tools and picks, Hist-sap and jungle ingredients carried down the river, with the landing's own cut stone and lime shipped out to Thorn; 750 gold",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -2190,7 +2231,11 @@
      "detail": "smugglers' stashed goods under the jetty",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "landing among stacks of cut stone",
+    "only": "Lanes between house-high piles of stone blocks that are waiting for a ship."
+   }
   },
   {
    "id": "yuva-goli",
@@ -2202,7 +2247,7 @@
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Yuva-Goli is a Root-Folk station on the outer coast of Hatandros Bight, from which the people of the Hist forest watch the Padomaic. Its few people gather shore-wrack and sea-salt and stand lookout.",
+   "summary": "Woven balls of root hang from the leaning trees of this beach, one to a family, each with a round window facing the Padomaic. The Root-Folk inside have been set to watch the sea since Umbriel came over it. They gather salt and eggs, and they have been watching a boat in the next cove that does not fish.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2394,8 +2439,9 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "salt piles and bird eggs on the shore",
-     "count": 4
+     "detail": "sea-bird eggs, kelp and sea-salt along the shore",
+     "count": 4,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -2424,11 +2470,15 @@
      "bearing_deg": 125,
      "distance_m": 120
     }
-   ]
+   ],
+   "discovery": {
+    "what": "root-ball houses hung over a beach",
+    "only": "Round houses woven of roots, hung from trees over a beach."
+   }
   },
   {
    "id": "shipwreck-32-m62",
-   "name": "Wreck of the Silt Bride",
+   "name": "The Silt Bride",
    "status": "sunken",
    "held_by": "Empty of the living; the drowned dead of the hold",
    "population": 0,
@@ -2436,7 +2486,7 @@
    "siting": "seabed",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Wreck of the Silt Bride is a Dunmer slaver brig lost off the coast of Thorn in the late Third Era, before the Red Year. Shackles still hang in her hold and the drowned crew and captives still walk it.",
+   "summary": "A Dunmer slaver brig went down head first off Thorn before the Red Year, and she stands on the bottom like a tower. Every deck is a wall. The shackles in her hold hang straight out from what was the floor, and those who died in them have climbed to the end of their chains toward the captain's cabin.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2464,7 +2514,7 @@
       },
       {
        "kind": "uesp",
-       "title": "Lore:Wreck of the Silt Bride (searched 2026-11-08: no page)",
+       "title": "Lore:The Silt Bride (searched 2026-11-08: no page)",
        "locator": "no page"
       },
       {
@@ -2699,14 +2749,19 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "captain's strongbox",
-     "count": 1
+     "detail": "the captain's strongbox in the stern cabin, now the highest room, with slave-bracelets, Dunmer gold and an ebony dagger",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "slave ship standing on her bows",
+    "only": "A slave ship standing on her bows, to be climbed deck by deck."
+   }
   },
   {
    "id": "shipwreck-35-m71",
-   "name": "Wreck of the Brindle Gull",
+   "name": "The Brindle Gull",
    "status": "sunken",
    "held_by": "Ownerless; the drowned dead of the sloop",
    "population": 0,
@@ -2714,7 +2769,7 @@
    "siting": "seabed",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Wreck of the Brindle Gull is a smuggler's sloop that went down on the Kornakim shoals running from a rival crew, with her strongbox still locked in the deckhouse.",
+   "summary": "A rock came up through the middle of this smuggler's sloop when she ran onto the Kornakim shoals ahead of a rival crew. Her deckhouse slid down onto the stern half with its door still locked. The captain had gone in for the strongbox.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2742,7 +2797,7 @@
       },
       {
        "kind": "uesp",
-       "title": "Lore:Wreck of the Brindle Gull (searched 2026-11-08: no page)",
+       "title": "Lore:The Brindle Gull (searched 2026-11-08: no page)",
        "locator": "no page"
       },
       {
@@ -2977,8 +3032,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "locked strongbox of Skeith coin",
-     "count": 1
+     "detail": "the locked deckhouse, with Skeith coin and the captain's cutlass, with the captain",
+     "count": 1,
+     "sharp": true
     }
    ],
    "at": {
@@ -2991,11 +3047,15 @@
     "symbol_id": "icon.shipwreck",
     "place_kind_id": "shipwreck",
     "why": "moved from the map's mark (Skyrim cell (63, 25) after the origin move, on the mainland's wall) to the Kornakim shoals closer to the coast (owner, #111, 2026-11-30): 24 m of water at the centre and water all round for 60 m, measured on the world's heights; 5 cells inside the mainland's wall, about 160 m off Kornakim"
+   },
+   "discovery": {
+    "what": "sloop broken over a rock spike",
+    "only": "A sloop with a rock through her middle and her captain's cabin still locked."
    }
   },
   {
    "id": "shipwreck-42-m78",
-   "name": "Wreck of the Resolute Crest",
+   "name": "The Resolute Crest",
    "status": "sunken",
    "held_by": "Abandoned; the drowned marines",
    "population": 0,
@@ -3003,7 +3063,7 @@
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Wreck of the Resolute Crest is a Septim man-of-war of Uriel V's Akavir fleet, sunk in deep water off Skeith Isle with an Akaviri chest still aboard.",
+   "summary": "The largest ship of Uriel V's Akavir fleet sank whole in deep water off Skeith Isle, four decks and three castles, and stands upright on the bottom. Her marines are still drawn up in ranks on the upper deck. An Akaviri chest is lashed in front of them. Their captain faces it with his back to the wheel.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3031,7 +3091,7 @@
       },
       {
        "kind": "uesp",
-       "title": "Lore:Wreck of the Resolute Crest (searched 2026-11-08: no page)",
+       "title": "Lore:The Resolute Crest (searched 2026-11-08: no page)",
        "locator": "no page"
       },
       {
@@ -3271,10 +3331,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "Akaviri tribute chest",
-     "count": 1
+     "detail": "the Akaviri tribute chest lashed on the quarterdeck, with jade, a tasselled katana and the emperor's gold",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "sunken warship with marines in ranks",
+    "only": "A warship of Uriel V's Akavir fleet with her dead marines still drawn up on deck."
+   }
   },
   {
    "id": "outlaw-camp-36-m80",
@@ -3286,7 +3351,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Hollow Tide Camp is the smugglers' beach camp on the south-west of Skeith Isle. Its smugglers run untaxed goods between the isle and the Okuwun-Rahei shore and slip past the customs men of Archon and Thorn.",
+   "summary": "Three boats hung upside down between the boulders are the roofs of this smugglers' camp, with sails for walls, and the whole of it can be put to sea before a customs boat rounds the point. It stands on the south-west beach of Skeith Isle. The crews slip untaxed goods past Archon and Thorn. Arorha's own boatmen land passengers beside it and look the other way.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3517,9 +3582,14 @@
     {
      "kind": "boat-stop",
      "detail": "Arorha's boat at the south-west beach below the camp, crewed by Arorha's own boatmen, who are not of the camp",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "camp ready to sail in minutes",
+    "only": "A smugglers' camp that turns back into three boats."
+   }
   },
   {
    "id": "outlaw-camp-38-m77",
@@ -3531,7 +3601,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Marque Landing is the pirates' camp of hide tents on five moored hulks in the shallows below Rainbreaker Keep, the outpost of Bramman's Brethren on the Archon coast. Its name comes from the chartered crews who lived here before.",
+   "summary": "Five hulks lie chained in a row below Rainbreaker Keep, one for sleeping, one for sails, one for drink, one for prisoners and one for Hasha-Jeen, who is master here for Bramman's Brethren. Plank walks join them. The chain runs through all five and can be let go from the last.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3817,15 +3887,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "captain's sea chest",
-     "count": 1
+     "detail": "the captain's sea chest on the master's hulk, with ransom silver and the pin that lets go the chain",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
      "detail": "crew cook fire on the jetty",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "pirate street of chained hulks",
+    "only": "Five hulks on one chain, with a ship each for sleeping, sails, drink, prisoners and the master."
+   }
   },
   {
    "id": "peak-39-m79",
@@ -3837,7 +3912,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "The Grey Tooth is the one crag on Skeith Isle, a grey-green stone spire that seamen use as a mark. The summit gives a view of the whole coast.",
+   "summary": "Every pilot in the east steers by this grey-green spire of rock, the one crag on Skeith Isle. A goat-path climbs the south face past a pirate campfire to a cairn on the summit. In the north face, where there is no path, a small cave opens high above the surf.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4059,14 +4134,19 @@
     {
      "kind": "boss-chest",
      "detail": "buried cache under the cairn",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "sea-bird eggs and feathers from the nesting ledges",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "sailors' mark with a cairn",
+    "only": "A rock spire that every pilot in the east steers by, with a cave above the surf."
+   }
   },
   {
    "id": "rainbreaker-keep",
@@ -4078,7 +4158,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 4,
-   "summary": "Rainbreaker Keep is an old Imperial sea-watch keep on Skeith Isle, garrisoned by the Archwardens' chartered crews until the Brethren took it in 4E 189. The Brethren of Marque Landing now use it as their strong room.",
+   "summary": "Every window in this old Imperial keep on Skeith Isle faces the Archon coast, and the weather has carved the blind side of it into folds. Bramman's Brethren took it from the Archwardens' crews in 4E 189 and store their prizes under the hall. A lantern from each hangs on the tower. There are forty.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4358,10 +4438,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "strong-room chest of prize cargo",
-     "count": 1
+     "detail": "the strong room in the old powder room, with prize cargo, a named captain's sash and glass arrows",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "sea-keep with its back to the sea",
+    "only": "Forty lanterns from forty captured ships, hung on one tower."
+   }
   },
   {
    "id": "shipwreck-36-m82",
@@ -4373,7 +4458,7 @@
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "The Stormwidow is a privateer galleon wrecked on the south-west beach of Skeith Isle. Scavengers from both camps strip her, but they have not yet found her captain's strongbox.",
+   "summary": "Scavengers from both of Skeith Isle's camps are stripping this privateer galleon on the south-west beach, and they fight over all of her except the carved widow at her bow. They leave flowers for that. The sand under it has been dug in a dozen places by people looking for her captain's strongbox.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4547,9 +4632,14 @@
     {
      "kind": "boss-chest",
      "detail": "captain's sealed strongbox",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "galleon with a lucky face",
+    "only": "A carved widow on a ship's bow, with flowers from the two camps that are robbing the ship."
+   }
   },
   {
    "id": "aroxhu",
@@ -5065,7 +5155,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Joxhi is a village of clay-diggers on a river bend north of Inoja. Its pits give the deepest red clay of the Aroxhu country, and the village is dug into the ledges of its own pit, with a few houses on the spoil.",
+   "summary": "The diggers of Joxhi live in the pit where they dig, with round doors on every ledge and plank bridges across. Their clay is the reddest in the Aroxhu country. On the second ledge they broke through into a stone hall that none of them had made. They have dug round it since.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5293,10 +5383,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "a digger's cache under the buried hall's door",
-     "count": 1
+     "detail": "behind the buried hall's door on the second ledge, with a digger's cache of old jade and a clay mask with gold teeth",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village dug into its own pit",
+    "only": "A village dug down into the red clay that it sells, and a stone hall that the diggers will not go back into."
+   }
   },
   {
    "id": "gaweja",
@@ -5308,7 +5403,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Gaweja is a lakeside clay-mound village on the road between Alten Corimont and Badal. Its people fish, grow rice on the mound slopes and trade fish to the Agaceph.",
+   "summary": "One long mound on the road from Alten Corimont has been cut into flooded steps from its top to the lake, with rice on them, then lilies and then the front doors of the lowest families. Older footings show in the mud under the last step. The elders say that the lake has covered the lowest rice since they were young.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5566,7 +5661,8 @@
     {
      "kind": "free-bed",
      "detail": "a bed in the elders' mound",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -5579,7 +5675,11 @@
      "detail": "a fisher's lockbox on the point",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "lakeside stair of flooded rice",
+    "only": "A mound cut into steps of flooded rice, lilies and front doors down to the lake."
+   }
   },
   {
    "id": "renhu",
@@ -5591,7 +5691,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Renhu is a coastal clay-mound village on an inlet east of Xibcan. Its people farm the mounds, net fish in the estuary and lodge travellers on the Seafalls road.",
+   "summary": "Three clay mounds stand apart in the inlet with a line of stones from each to the next. Each has its own cook, and travellers on the Seafalls road are asked at the first stone whose fish they mean to eat. There is a light on the bluff behind the village at night, and none of the three will admit to it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5798,8 +5898,9 @@
     },
     {
      "kind": "inn-room",
-     "detail": "a room in the guesthouse",
-     "count": 1
+     "detail": "a room in the guesthouse, on the biggest of the three",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -5822,7 +5923,11 @@
      "detail": "a smugglers' cache on the bluff under the signal light",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "three rival islets with stepping stones",
+    "only": "Three islets with three cooks, and a stone where a traveller has to choose between them."
+   }
   },
   {
    "id": "khiar",
@@ -5834,7 +5939,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Khiar is a fishing village of clay-mound people on the southern cape of Okuwun-Rahei, near the Seafalls coast. Its boats supply fish to the mound country.",
+   "summary": "A breakwater of clay curls over the reed houses on this southern cape like a wave about to fall, and the village was built in its shelter. The fishers walk along the inside of the curl to reach their boats. The sea has begun to eat the far end, and something wrapped in oilcloth is showing there.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6037,7 +6142,8 @@
     {
      "kind": "trader-general",
      "detail": "the boat-wright's store: fishing spears and gaffs, hide armour for the boats, salted fish and shellfish, and Seafalls pearls traded for clay",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -6065,7 +6171,11 @@
      "detail": "a smugglers' bundle behind the breakwater",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "fishing village behind a carved wave",
+    "only": "A breakwater of clay shaped like a breaking wave, with a village in its shelter."
+   }
   },
   {
    "id": "outpost-28-m86",
@@ -6077,7 +6187,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Redclay Watch is a mound-top spear-post on the road between Renhu and Seafalls. The confederacy mans it to take tolls on outside goods and to stop coast robbers.",
+   "summary": "The mound country builds round, and this toll post on the Seafalls road is its one square mound, with a bar across the road tied to its foot. Spear-fighters from Khiar and Renhu take turns on top. Their leader is bored, and for a fee she will spend an afternoon trying to get a spear past a stranger's shield.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6288,9 +6398,10 @@
      "count": 1
     },
     {
-     "kind": "follower",
-     "detail": "the watch-leader of Khiar, a spear fighter who knows the road",
-     "count": 1
+     "kind": "trainer",
+     "detail": "Journeyman Block, the watch-leader of Khiar, who teaches it on top of the mound with a spear coming at the shield",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-foes",
@@ -6308,7 +6419,11 @@
      "count": 1,
      "setting": "nearby"
     }
-   ]
+   ],
+   "discovery": {
+    "what": "square clay mound with a road-bar",
+    "only": "A square mound among a people who build round, with a spear lesson on top."
+   }
   },
   {
    "id": "vicrium",
@@ -6320,7 +6435,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "Vicrium is an old ochre and alum mine in the clay country behind Seafalls. The Imperial name has stayed in use. Its lower galleries run deeper than the miners work.",
+   "summary": "The hill of this ochre and alum mine behind Seafalls is cut into benches of rust, yellow and white. The miners' cabins stand along the yellow one. The Imperial name has stayed in use. The lower galleries have been plugged with clay since a roof fall killed two men. The miners have begun to hear boots behind the plug.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6560,15 +6675,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the smuggler captain's chest in the lower galleries",
      "count": 1
     },
     {
      "kind": "treasure",
      "detail": "the knights' old strongbox in the lower galleries and an ore-cart cache",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "striped hill of coloured ochre",
+    "only": "A hill cut into stripes of rust, yellow and white, with boots to be heard behind a sealed gallery."
+   }
   },
   {
    "id": "seafalls",
@@ -6580,7 +6700,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 4,
-   "summary": "Seafalls is a cliff-and-surf village on the coast north of Archon, where a river drops to the sea. Its people pilot ships, run a portage round the falls and live apart from the Hist.",
+   "summary": "The river falls into the sea past the front doors of this village, and the people have grown up talking with their hands. Their houses are pinned to ledges on both sides with rope-bridges across the front of the water. They live out of hearing of any Hist. In a glade at the top they tie questions for the sea to a tree hung with chimes.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6865,7 +6985,8 @@
     {
      "kind": "harvest-rare",
      "detail": "pearls from the shoals",
-     "count": 2
+     "count": 2,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -6888,7 +7009,11 @@
      "detail": "the potion seller: Waterbreathing and Swift Swim scrolls",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "cliff village in a waterfall's noise",
+    "only": "Houses pinned to the rock on both sides of a waterfall, and a people who talk with their hands."
+   }
   },
   {
    "id": "seafalls-lighthouse",
@@ -6900,7 +7025,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Seafalls Lighthouse is the beacon on the point east of the village. Each night the lamp-tender's family lights it to guide ships past the shoals.",
+   "summary": "A lamp-tender's family has lit this beacon every night since the secession, and the tower is lime-washed each year so that it serves by day as well. Skeith pirates came up the stair last week and the lamp is dark. The family can see their boots through the grating of its floor.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7118,14 +7243,19 @@
     },
     {
      "kind": "treasure",
-     "detail": "the lamp-tender's salvage chest",
-     "count": 1
+     "detail": "the lamp-tender's salvage chest, with ships' brass, pearls and a set of storm-boots",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "whitewashed light with a grated gallery",
+    "only": "A lamp-tender's family hiding under the feet of the pirates who took their light."
+   }
   },
   {
    "id": "farm-28-m87",
-   "name": "Brineflat Farm",
+   "name": "The White Pans",
    "status": "inhabited",
    "held_by": "A Seafalls family",
    "population": 3,
@@ -7133,7 +7263,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Brineflat Farm is a salt-and-sedge farm on the flats behind Seafalls, worked by one Spray-Folk family.",
+   "summary": "Salt pans edged with sedge lie behind Seafalls in squares, and at slack weather the sky is in every one of them. A Spray-Folk family rakes and boils the salt and has a mat for a guest. One pan has not been raked for a year. The family would like to be asked about anything else.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7145,7 +7275,7 @@
      "sources": [
       {
        "kind": "uesp",
-       "title": "Lore:Brineflat Farm (searched 2026-11-08: no page)",
+       "title": "Lore:The White Pans (searched 2026-11-08: no page)",
        "locator": "no page"
       },
       {
@@ -7357,14 +7487,19 @@
     },
     {
      "kind": "treasure",
-     "detail": "the smuggler's cache in the pans",
-     "count": 1
+     "detail": "the smugglers' cache under the crust of the pan that is never raked, with Dunmer jewels and an untaxed glass dagger",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "salt pans laid like a board",
+    "only": "Square pans of salt water that reflect the whole sky, and a pan that has not been raked for a year."
+   }
   },
   {
    "id": "farm-28-m89",
-   "name": "Saltmeadow Farm",
+   "name": "Grassback",
    "status": "inhabited",
    "held_by": "A Seafalls family",
    "population": 4,
@@ -7372,7 +7507,7 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "Saltmeadow Farm is a grazing and rice farm south of Brineflat. A Spray-Folk household runs it and herds guar there.",
+   "summary": "The turf comes up both sides of this farmhouse and over the ridge, and the Spray-Folk who live in it put the calves up there to graze. The kitchen ceiling needs propping in wet months. Thieves took a guar last week. On a still evening it can be heard from the ridge.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7384,7 +7519,7 @@
      "sources": [
       {
        "kind": "uesp",
-       "title": "Lore:Saltmeadow Farm (searched 2026-11-08: no page)",
+       "title": "Lore:Grassback (searched 2026-11-08: no page)",
        "locator": "no page"
       },
       {
@@ -7569,8 +7704,9 @@
    "gives": [
     {
      "kind": "harvest-common",
-     "detail": "marsh herbs and rice on the meadow",
-     "count": 4
+     "detail": "marsh herbs and rice on the meadow, and mushrooms from the north side of the roof",
+     "count": 4,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -7599,11 +7735,15 @@
      "detail": "the thieves' hidden bundle",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "farmhouse grazed by guar",
+    "only": "A farmhouse roof of living turf with calves grazing on it."
+   }
   },
   {
    "id": "homestead-29-m88",
-   "name": "Tidewatch Homestead",
+   "name": "The Net House",
    "status": "inhabited",
    "held_by": "A lone Spray-Folk household",
    "population": 2,
@@ -7611,7 +7751,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "Tidewatch Homestead is a lone house on the shore south of Brineflat. Its household twists nets and rope for Seafalls and watches the beach for smugglers.",
+   "summary": "Nets hang on every side of this one-room house on the shore south of Seafalls, and the lamplight comes through them in squares. An old net-maker and her niece twist rope here. They have seen a fire along the beach these last few nights and have not lit a lamp on that side.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7623,7 +7763,7 @@
      "sources": [
       {
        "kind": "uesp",
-       "title": "Lore:Tidewatch Homestead (searched 2026-11-08: no page)",
+       "title": "Lore:The Net House (searched 2026-11-08: no page)",
        "locator": "no page"
       },
       {
@@ -7638,7 +7778,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of Brineflat is open shingle on the map",
+       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of the White Pans is open shingle on the map",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md section 2-3"
       }
      ]
@@ -7660,7 +7800,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of Brineflat is open shingle on the map",
+       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of the White Pans is open shingle on the map",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md section 2-3"
       }
      ]
@@ -7682,14 +7822,14 @@
       },
       {
        "kind": "reasoning",
-       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of Brineflat is open shingle on the map",
+       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of the White Pans is open shingle on the map",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md section 2-3"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Two Argonians live at Tidewatch, an old net-maker and her niece. They take turns watching the beach.",
+     "text": "Two Argonians live at the Net House, an old net-maker and her niece. They take turns watching the beach.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7704,7 +7844,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of Brineflat is open shingle on the map",
+       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of the White Pans is open shingle on the map",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md section 2-3"
       }
      ]
@@ -7726,7 +7866,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of Brineflat is open shingle on the map",
+       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of the White Pans is open shingle on the map",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md section 2-3"
       }
      ]
@@ -7748,7 +7888,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of Brineflat is open shingle on the map",
+       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of the White Pans is open shingle on the map",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md section 2-3"
       }
      ]
@@ -7770,7 +7910,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of Brineflat is open shingle on the map",
+       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of the White Pans is open shingle on the map",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md section 2-3"
       }
      ]
@@ -7792,7 +7932,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of Brineflat is open shingle on the map",
+       "title": "Spray-Folk coast households net-mend for Seafalls (culture pearl); smugglers land on the Padomaic shore (state §2.3 and trade); the coast south of the White Pans is open shingle on the map",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md section 2-3"
       }
      ]
@@ -7808,8 +7948,9 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the net-maker's door: fishing spears, coast-grass nets and rope, clams and dried fish, and salvaged tools the niece finds on the beach",
-     "count": 1
+     "detail": "the net-maker's door, with coast-grass nets, rope and fishing spears and the salvaged tools that the niece finds on the beach",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -7844,7 +7985,11 @@
      "count": 1
     }
    ],
-   "dangers": "Mudcrabs on the shingle. Smugglers who camp on the shore and take what they find."
+   "dangers": "Mudcrabs on the shingle. Smugglers who camp on the shore and take what they find.",
+   "discovery": {
+    "what": "shack hung with drying nets",
+    "only": "A house hung with nets on every side, where two people twist rope by lamplight."
+   }
   },
   {
    "id": "icalca",
@@ -7856,7 +8001,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D4",
    "importance": 2,
-   "summary": "Icalca is a hamlet of Agaceph raft-folk on the western lake. They are illusionists who sell tomes and spells, and who freeze intruders before they decide what to do with them.",
+   "summary": "Painted screens stand along the edge of this raft hamlet on the western lake, each taller than the last. One of them is an illusion and is the way in. The Agaceph freeze intruders where they stand and then sit down to discuss them. A hook-pole has been left sticking out through the false one.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8103,8 +8248,9 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "Illusion tomes to Apprentice, scrolls of calm and fear",
-     "count": 1
+     "detail": "Illusion tomes to Apprentice, and scrolls of the calm and the fear that the hamlet uses on intruders",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trainer",
@@ -8138,7 +8284,11 @@
      "bearing_deg": 101,
      "distance_m": 120
     }
-   ]
+   ],
+   "discovery": {
+    "what": "raft-folk behind a false screen",
+    "only": "A row of painted screens in which one is an illusion and the way in."
+   }
   },
   {
    "id": "xibcan",
@@ -8150,7 +8300,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Xibcan is an Agaceph hamlet on a marsh island. Its people keep a library tent of books taken from a dead Maran outstation and sell some to strangers.",
+   "summary": "The needle-faced Agaceph of this marsh island took the books out of a dead Maran mission and built a tent from the shelves, with hide stretched over the outside. They sell some of the books to strangers. The eldest sleeps on the raft with the coffer beneath it and wakes when it dips.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8363,7 +8513,8 @@
     {
      "kind": "skill-book",
      "detail": "one Illusion skill book on the shelf",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -8393,7 +8544,11 @@
      "detail": "a locked coffer under the eldest's raft",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "library in a raft tent",
+    "only": "A tent made of bookshelves whose books are for sale."
+   }
   },
   {
    "id": "yina",
@@ -8405,7 +8560,7 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Yina is an Agaceph hamlet built round the foot of the Sethiral ruin. Its people live in the lee of the old stones, which they use as a lookout and a fort.",
+   "summary": "Six raft-houses are moored to iron rings in the river wall of Sethiral, a dead Velothi hold. The Agaceph who live on them use its upper halls as a pantry and trade the ash-glass that flakes from the walls. At night one window has a light in it that none of the six families lit.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8653,7 +8808,8 @@
     {
      "kind": "trader-general",
      "detail": "the eldest's trade: ash-glass shards from the upper halls, sharp enough to work into blades, scrolls the Agaceph copy, lake fish",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -8676,7 +8832,11 @@
      "detail": "a raiders' dropped satchel",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "raft hamlet moored to a ruin",
+    "only": "Raft-houses tied to a haunted keep, and a light in a window that none of them lit."
+   }
   },
   {
    "id": "yulca",
@@ -8971,7 +9131,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Tazhul is a small Root-Folk station in the marsh west of Inoja, a hunting and egg-tending post of Helstrom's people far from their Hist.",
+   "summary": "The hollows under a great cypress west of Inoja have been walled with mud and made into lodges. The Root-Folk in them say that this is the last root of Helstrom's Hist and that they hear it in wet weather. Two of their hunters shoot at strangers on the trap line. The rest apologise for it and sell hides.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9184,7 +9344,8 @@
     {
      "kind": "harvest-rare",
      "detail": "swamp fungal pod and bog beacon off the mud-bank",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "free-bed",
@@ -9209,19 +9370,23 @@
      "detail": "a hunter's stash behind the egg-racks",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "lodges in the roots of a cypress",
+    "only": "Lodges in the roots of a cypress whose tenants say that they can hear Helstrom's Hist."
+   }
   },
   {
    "id": "tribal-camp-19-m79",
-   "name": "Seth-Alaxh Roost",
+   "name": "The Great Nest",
    "status": "inhabited",
-   "held_by": "The Sarpa of the Seth-Alaxh roost",
+   "held_by": "The Sarpa of the Great Nest roost",
    "population": 7,
    "footprint_radius_m": 45,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Seth-Alaxh Roost is a winged Sarpa camp in the marsh between Aroxhu and Alten Corimont. They are hostile to strangers and fire down on them from their high nest.",
+   "summary": "A whole band of winged Sarpa sleeps in one nest as wide as a house, on the road between Aroxhu and the great lake. Lines of feathers run down from it to the mud and end in bones that rattle. The archers lean out over the edge to shoot. They cannot see what is directly under them.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9233,7 +9398,7 @@
      "sources": [
       {
        "kind": "uesp",
-       "title": "Lore:Seth-Alaxh Roost (searched 2026-11-08: no page)",
+       "title": "Lore:The Great Nest (searched 2026-11-08: no page)",
        "locator": "no page"
       },
       {
@@ -9470,15 +9635,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
-     "count": 1
+     "detail": "the wing-chief's bed at the bottom of the nest, with a pilgrim's gold, amber and gloves of swift drawing",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "hawk and swamp-bird feathers on the bank",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "warband in one woven nest",
+    "only": "A nest as wide as a house that a whole warband sleeps in."
+   }
   },
   {
    "id": "velothi-ruin-24-m84",
@@ -9490,7 +9660,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Anvadas is a ruined Cantemiric Velothi holding on a mud-ridge in the marsh south of Gaweja. Its only occupants are ghosts, skeletal guards and crocodiles.",
+   "summary": "The stone raft under this Velothi house has tipped, and every chair, urn and coffin in it has slid down to the low end. The courtyard is dry on one side and a pool on the other. Crocodiles use the pool. The warden's ghost still sets the dining table each night and watches it go.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9754,15 +9924,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
-     "count": 1
+     "detail": "the family tomb under the heap at the low end, with everything of value that slid",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
      "detail": "swamp fungal pod in the drowned halls",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "great house tipped on its side",
+    "only": "A tilted house whose furniture and coffins have all slid down to one end."
+   }
   },
   {
    "id": "velothi-ruin-28-m82",
@@ -9774,7 +9949,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Sethiral is a ruined Cantemiric Velothi holding at Yina, on the river bank above the hamlet. Its lower halls are shut. The household's ghosts haunt them.",
+   "summary": "Ash-glass glitters in the cracked upper halls of this Velothi keep, and the hamlet of Yina stores its rice there. The lower halls are shut. A door at the bottom of the keep hums, and the children of the hamlet time their games by it. It has a rest every ninth beat, and lately it has missed one.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -10038,15 +10213,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the household's burial chest behind the humming door",
      "count": 1
     },
     {
      "kind": "spell-tome",
      "detail": "one Illusion tome (Adept) left in an upper niche",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "glittering keep with a humming door",
+    "only": "A door that hums in time, and has begun to miss a beat."
+   }
   },
   {
    "id": "velothi-ruin-28-m92",
@@ -10058,7 +10238,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Mazurath is the ruin of a Cantemiric Velothi estate on the headland south of Khiar. A spell-fire burns on its upper tier. Ghosts haunt the halls and smugglers use them.",
+   "summary": "The oldest terrace of this Velothi estate is at the top of the headland, and each generation built the next one lower until they reached the sea. A fire of no natural colour burns behind a barred window on the upper tier. Smugglers have a captive up there and let him have the room next to it, which none of them wanted.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -10316,15 +10496,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
-     "count": 1
+     "detail": "the sea-cave under the lowest terrace, reached by swimming, with contraband Dunmer jewels and a fire-warded robe",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "sea-bird eggs from the roof",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "clifftop house with a strange fire",
+    "only": "A fire of no natural colour behind a barred window, on the oldest terrace of a house that steps down to the sea."
+   }
   }
  ]
 }

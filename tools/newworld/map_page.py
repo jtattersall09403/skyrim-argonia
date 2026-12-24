@@ -240,6 +240,7 @@ def data(w: db.World) -> dict:
     names = {p.id: p.name for p in w.rows("place")}
     src_place = {s.id: s for s in w.rows("source_place")}
     src_of = {r.place_id: src_place[r.source_place_id] for r in w.rows("place_source") if r.rank == 0}
+    disc = {r.place_id: r for r in w.rows("place_discovery")}
     enc = defaultdict(list)
     for e in w.rows("place_encounter"):
         enc[e.place_id].append(e)
@@ -249,7 +250,10 @@ def data(w: db.World) -> dict:
         pd, c = danger[p.id], ground[(p.cell_x, p.cell_y)]
         places.append({
             "id": p.id, "n": p.name, "label": p.map_label, "x": round(p.px * SCALE, 1), "y": round(p.py * SCALE, 1),
-            "kind": kinds[p.place_kind_id].label, "fam": kinds[p.place_kind_id].family, "kid": p.place_kind_id,
+            "kind": disc[p.id].what.capitalize() if p.id in disc else kinds[p.place_kind_id].label,
+            "type": kinds[p.place_kind_id].label,
+            "disc": ({"only": disc[p.id].only_here, "seq": disc[p.id].give_seq, "role": disc[p.id].role,
+                      "why": disc[p.id].role_why} if p.id in disc else None), "fam": kinds[p.place_kind_id].family, "kid": p.place_kind_id,
             "sym": symbols[p.symbol_id].label, "symid": p.symbol_id,
             "cul": p.culture_id, "reg": p.region_id, "cell": [p.cell_x, p.cell_y],
             "skyrim_cell": [int(p.world_x // f.SKYRIM_CELL_UNITS), int(p.world_y // f.SKYRIM_CELL_UNITS)],

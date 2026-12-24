@@ -45,7 +45,7 @@ part in a playthrough", before its source is chosen or its rooms planned. The ev
    its distance from the early main quest places (the places main quests 1 to 6 send the player to, read from
    `newworld/story/quests/main/mn0[1-6].yaml`), measured from the records' world positions (70 units to the metre),
    and any main quest that routes past it (`sends` and `past` in the quests).
-2. **Its role**, from the two: low band and near is **early help**; low band and far a **waypost**; high band and near
+2. **Its role**, derived from the two in `place_discovery.jsonl` and shown on the Atlas: low band and near is **early help**; low band and far a **waypost**; high band and near
    an **early warning** (heard of or seen early, entered later, its danger plain from outside); high band and far a
    **later goal**. Write where the player is in the main quest on arrival, what they carry and lack.
 3. **What it holds and gives**, chosen for that role: one sharp give the player needs then (a bed that is theirs, food,
@@ -57,7 +57,9 @@ part in a playthrough", before its source is chosen or its rooms planned. The ev
    scale (`newworld/sources/stock/scale.json`; floors in `docs/design/landmark-rewards.md`); nothing is levelled
    against the player ([0035](../../../docs/decisions/0035-nothing-is-levelled-against-the-player.md)), so a hard place
    near the start keeps its full band and its full reward.
-4. **Not a second copy** of the places either side of it on the road: their gives read, and this one's differs.
+4. **Not a second copy**: the design is built on the one thing that is found only there and on the give marked sharp,
+   both in the record ([place-research](../place-research/SKILL.md), "A minor place is a discovery"). Where the design
+   finds a better one, the record is changed first and `python3 -m tools.newworld.discovery check` run on it.
 5. **Hooks only** for its minor local quests, until the owner asks for them to be written.
 
 ## The yardsticks

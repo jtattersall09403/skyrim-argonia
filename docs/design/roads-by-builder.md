@@ -14,7 +14,7 @@ reason and the lore line it rests on (or "ours" and why). The rules, in order:
 | region | Imperial | Dunmer | other | the rest |
 |---|---|---|---|---|
 | Blackwood, Kotherra, Nha-Enasa | main roads; any road to Gideon, Fort Silvermoth, Slough Point, Giovesse, Olvani, Hixinoag (gideon.md:12; roads-and-routes-4e201.md:31) | | | native |
-| Barsaebica, Valley of Storms | to Slough Point, Fort Rustmoth (settlement-register.md:221) | other main roads; to Stormhold, Ashgate Landing (stormhold.md:42) | to Causeway-Head Post: the old stone causeway (shadowfen.md:27) | native |
+| Barsaebica, Valley of Storms | to Slough Point, Fort Rustmoth (settlement-register.md:221) | other main roads; to Stormhold, Ashgate Landing (stormhold.md:42) | to the Smallest Gate: the old stone causeway (shadowfen.md:27) | native |
 | Arnesian Jungle, Hatandros Bight | to a fort | to Thorn and its camps and mine (thorn.md:21) | | native |
 | Cape Percar, Topal Bay, Banujha, Sea of Mists | main roads; to Soulrest and its quarries, Chasepoint, Acra-Tiin, Fort Shellmoth (soulrest.md:43) | | | native |
 | Tulmek Washes | main roads; to Blackrose, its prison, Mir-Xal, the ferry (blackrose.md:14) | | | native |

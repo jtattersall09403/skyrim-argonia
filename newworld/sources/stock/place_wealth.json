@@ -380,7 +380,7 @@
   },
   {
    "id": "estate-15-m110",
-   "name": "Dunhallow Plantation",
+   "name": "Dunhallow",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -393,7 +393,7 @@
   },
   {
    "id": "estate-16-m108",
-   "name": "Silt-Orrel Estate",
+   "name": "Silt-Orrel Boathouse",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -406,7 +406,7 @@
   },
   {
    "id": "estate-23-m106",
-   "name": "Mereweather Estate",
+   "name": "Palmwine House",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -419,7 +419,7 @@
   },
   {
    "id": "farm-14-m112",
-   "name": "Ixa-Ruu Farm",
+   "name": "Gourdhouse",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -432,7 +432,7 @@
   },
   {
    "id": "farm-15-m111",
-   "name": "Seeku Farm",
+   "name": "Guar Ring",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -445,7 +445,7 @@
   },
   {
    "id": "farm-18-m110",
-   "name": "Wattle-Pool Farm",
+   "name": "Honeytree",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -458,7 +458,7 @@
   },
   {
    "id": "farm-22-m104",
-   "name": "Tal-Neesh Farm",
+   "name": "The Horned Barn",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -471,7 +471,7 @@
   },
   {
    "id": "farm-28-m87",
-   "name": "Brineflat Farm",
+   "name": "The White Pans",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -484,7 +484,7 @@
   },
   {
    "id": "farm-28-m89",
-   "name": "Saltmeadow Farm",
+   "name": "Grassback",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -497,7 +497,7 @@
   },
   {
    "id": "farm-6-m97",
-   "name": "Reedfall Farm",
+   "name": "Fantail",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -510,7 +510,7 @@
   },
   {
    "id": "farm-m1-m64",
-   "name": "Vandrel Farm",
+   "name": "The Crooked Causeway",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -783,7 +783,7 @@
   },
   {
    "id": "homestead-29-m88",
-   "name": "Tidewatch Homestead",
+   "name": "The Net House",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -809,7 +809,7 @@
   },
   {
    "id": "imperial-ruin-14-m109",
-   "name": "Fort Sallowmoth",
+   "name": "Fort Halfwall",
    "disposition_id": "hostile",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -822,7 +822,7 @@
   },
   {
    "id": "imperial-ruin-18-m112",
-   "name": "Brackwater Waystation",
+   "name": "The Toppled Tower",
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -848,7 +848,7 @@
   },
   {
    "id": "imperial-ruin-22-m105",
-   "name": "Fort Lowmoth",
+   "name": "The Black Ribs",
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -861,7 +861,7 @@
   },
   {
    "id": "imperial-ruin-m17-m113",
-   "name": "Mistwatch",
+   "name": "Two-Lamp Tower",
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -874,7 +874,7 @@
   },
   {
    "id": "imperial-ruin-m19-m74",
-   "name": "Aldanus Watchtower",
+   "name": "The Half-Tower",
    "disposition_id": "abandoned",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -926,7 +926,7 @@
   },
   {
    "id": "imperial-ruin-m34-m96",
-   "name": "Aphon Signal Tower",
+   "name": "The Loose Stair",
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -1303,7 +1303,7 @@
   },
   {
    "id": "lilmothiit-ruin-12-m110",
-   "name": "Ashiit Den",
+   "name": "The Child's Midden",
    "disposition_id": "abandoned",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -1316,7 +1316,7 @@
   },
   {
    "id": "lilmothiit-ruin-14-m113",
-   "name": "Kitsa Burrow",
+   "name": "Eight Vents",
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -1329,7 +1329,7 @@
   },
   {
    "id": "lilmothiit-ruin-19-m110",
-   "name": "Reknaa-iit Mound",
+   "name": "The Fox Crown",
    "disposition_id": "abandoned",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -1342,7 +1342,7 @@
   },
   {
    "id": "lilmothiit-ruin-20-m105",
-   "name": "Rushiit Den",
+   "name": "The Gold-Ringed Bull",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -1407,7 +1407,7 @@
   },
   {
    "id": "logging-camp-m19-m101",
-   "name": "Redtimber Camp",
+   "name": "The Red Stack",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -1420,7 +1420,7 @@
   },
   {
    "id": "logging-camp-m20-m107",
-   "name": "Redgum Camp",
+   "name": "The Treadwheel",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -1563,7 +1563,7 @@
   },
   {
    "id": "mine-m12-m107",
-   "name": "Old Goldseam",
+   "name": "The Broken Trestle",
    "disposition_id": "hostile",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2018,7 +2018,7 @@
   },
   {
    "id": "outpost-m1-m61",
-   "name": "Causeway-Head Post",
+   "name": "The Smallest Gate",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2031,7 +2031,7 @@
   },
   {
    "id": "outpost-m11-m102",
-   "name": "Banu-Veeth Post",
+   "name": "The Crossed Trunks",
    "disposition_id": "wary",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2083,7 +2083,7 @@
   },
   {
    "id": "outpost-m13-m96",
-   "name": "Jal-Resh Post",
+   "name": "The Basin Horn",
    "disposition_id": "friendly",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2096,7 +2096,7 @@
   },
   {
    "id": "outpost-m14-m89",
-   "name": "Ukeel Station",
+   "name": "The Turtle's Mouth",
    "disposition_id": "wary",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2122,7 +2122,7 @@
   },
   {
    "id": "outpost-m15-m73",
-   "name": "Hutan-Aru",
+   "name": "The Lightning Mast",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2148,7 +2148,7 @@
   },
   {
    "id": "outpost-m16-m87",
-   "name": "Xul-Banu Post",
+   "name": "The Gate of Hands",
    "disposition_id": "wary",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2174,7 +2174,7 @@
   },
   {
    "id": "outpost-m18-m84",
-   "name": "Sakeepa Station",
+   "name": "The Hatch",
    "disposition_id": "wary",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2187,7 +2187,7 @@
   },
   {
    "id": "outpost-m19-m103",
-   "name": "Deshaa Post",
+   "name": "The Purse Beam",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2213,7 +2213,7 @@
   },
   {
    "id": "outpost-m20-m77",
-   "name": "Nahk-Zeel Station",
+   "name": "The Hide Masts",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2226,7 +2226,7 @@
   },
   {
    "id": "outpost-m21-m74",
-   "name": "Hutan-Veel",
+   "name": "The False Front",
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -2330,7 +2330,7 @@
   },
   {
    "id": "outpost-m9-m99",
-   "name": "Zul-Meeka Station",
+   "name": "Rootsling",
    "disposition_id": "wary",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2382,7 +2382,7 @@
   },
   {
    "id": "peak-m11-m84",
-   "name": "Nacydes Watch",
+   "name": "Four Smokes",
    "disposition_id": "friendly",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2434,7 +2434,7 @@
   },
   {
    "id": "quarry-m14-m107",
-   "name": "Stonecut Quarry",
+   "name": "The Governor's Face",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2447,7 +2447,7 @@
   },
   {
    "id": "quarry-m18-m109",
-   "name": "Redbank Quarry",
+   "name": "The Red Chimney",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2551,7 +2551,7 @@
   },
   {
    "id": "shipwreck-0-m111",
-   "name": "Wreck of the Salt Heron",
+   "name": "The Sugar Cat",
    "disposition_id": "abandoned",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2577,7 +2577,7 @@
   },
   {
    "id": "shipwreck-25-m95",
-   "name": "Wreck of the Tidewarden",
+   "name": "The Tidewarden",
    "disposition_id": "abandoned",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -2590,7 +2590,7 @@
   },
   {
    "id": "shipwreck-32-m62",
-   "name": "Wreck of the Silt Bride",
+   "name": "The Silt Bride",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2616,7 +2616,7 @@
   },
   {
    "id": "shipwreck-35-m71",
-   "name": "Wreck of the Brindle Gull",
+   "name": "The Brindle Gull",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2642,7 +2642,7 @@
   },
   {
    "id": "shipwreck-42-m78",
-   "name": "Wreck of the Resolute Crest",
+   "name": "The Resolute Crest",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2655,7 +2655,7 @@
   },
   {
    "id": "shipwreck-m25-m113",
-   "name": "Wreck of the Brine Gull",
+   "name": "The Grown Ship",
    "disposition_id": "abandoned",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2772,7 +2772,7 @@
   },
   {
    "id": "sunken-ruin-24-m109",
-   "name": "Haxtil-Meht Spire",
+   "name": "The Salvagers' Breath",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2785,7 +2785,7 @@
   },
   {
    "id": "sunken-ruin-27-m111",
-   "name": "Zeshul-Tha Spire",
+   "name": "The Leaning Nest",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2798,7 +2798,7 @@
   },
   {
    "id": "sunken-ruin-28-m103",
-   "name": "Naxiil-Ru Spire",
+   "name": "The Coral Temple",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2811,7 +2811,7 @@
   },
   {
    "id": "sunken-ruin-30-m101",
-   "name": "Okhu-Thteel Spire",
+   "name": "The Unbroken Spire",
    "disposition_id": "abandoned",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2824,7 +2824,7 @@
   },
   {
    "id": "sunken-ruin-30-m108",
-   "name": "Va-Seeth Spire",
+   "name": "The Chained Spire",
    "disposition_id": "abandoned",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2954,7 +2954,7 @@
   },
   {
    "id": "tribal-camp-19-m79",
-   "name": "Seth-Alaxh Roost",
+   "name": "The Great Nest",
    "disposition_id": "hostile",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2967,7 +2967,7 @@
   },
   {
    "id": "tribal-camp-28-m76",
-   "name": "Zeeraxun Roost",
+   "name": "The Weapon Mat",
    "disposition_id": "wary",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2980,7 +2980,7 @@
   },
   {
    "id": "tribal-camp-4-m91",
-   "name": "Tumnatu Cattail Camp",
+   "name": "The Knotted Reeds",
    "disposition_id": "wary",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2993,7 +2993,7 @@
   },
   {
    "id": "tribal-camp-9-m83",
-   "name": "Tumnatu Reed Camp",
+   "name": "The Ribcage",
    "disposition_id": "wary",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -3006,7 +3006,7 @@
   },
   {
    "id": "tribal-camp-m12-m74",
-   "name": "Hiss-Bank Camp",
+   "name": "The Spine",
    "disposition_id": "hostile",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -3019,7 +3019,7 @@
   },
   {
    "id": "tribal-camp-m13-m77",
-   "name": "Mud-Croak Camp",
+   "name": "Mud-Croak Mere",
    "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
@@ -3032,7 +3032,7 @@
   },
   {
    "id": "tribal-camp-m16-m82",
-   "name": "Ixha-Neeth Camp",
+   "name": "The Long Blind",
    "disposition_id": "wary",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -3045,7 +3045,7 @@
   },
   {
    "id": "tribal-camp-m18-m91",
-   "name": "Veshu-Taal Camp",
+   "name": "The Wet Ring",
    "disposition_id": "wary",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -3071,7 +3071,7 @@
   },
   {
    "id": "tribal-camp-m2-m71",
-   "name": "Dry-Fang Camp",
+   "name": "The Paymaster's Door",
    "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
@@ -3097,7 +3097,7 @@
   },
   {
    "id": "tribal-camp-m7-m80",
-   "name": "Salt-Tooth Camp",
+   "name": "Salt-Tooth Mound",
    "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
@@ -3214,7 +3214,7 @@
   },
   {
    "id": "velothi-ruin-23-m97",
-   "name": "Ruined Velothi Shrine of Nyrath-Ven",
+   "name": "Nyrath-Ven",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",

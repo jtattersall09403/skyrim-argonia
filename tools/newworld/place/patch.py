@@ -276,7 +276,7 @@ def common_key(recorded: dict | None = None) -> str:
     for spec in specs:
         # the place table reaches the placing only through the road dressing (place.dressing: farms), which a patched
         # cell takes from the base (`pre`); a place's ground reaches it through the cell's own ground window
-        if spec not in CELL_READS_SKIP and spec != rebuild.PLACE_MAP:
+        if spec not in CELL_READS_SKIP and spec != rebuild.PLACE_SPOT:
             h.update(f"{spec}={recorded[spec] if recorded is not None else tree.digest(spec)}\n".encode())
     W = P._W
     h.update(json.dumps([W.grid, W.build_id, W.ox, W.oy, list(W.h.shape)]).encode())

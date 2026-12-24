@@ -648,7 +648,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Fort Thornmoth is a stone fort a short way west of Thorn. The Empire built it; in 4E 201 a small garrison of the Archwardens mans it. It is the toll gate on the road into Thorn and a watch over the bay.",
+   "summary": "The road into Thorn runs through the middle of this fort, under the captain's bedroom. The Archwardens took it over after the secession and hang reed-cord pennants from the old Imperial banner iron. What they confiscate goes into the locked store, and the quartermaster sells the rest of the Legion's steel.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -929,7 +929,8 @@
     {
      "kind": "trainer",
      "detail": "Block, Journeyman, the watch captain",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "free-bed",
@@ -952,6 +953,10 @@
     "why": {
      "DarkElfRace": "the quartermaster, as the record says"
     }
+   },
+   "discovery": {
+    "what": "toll fort built as an archway",
+    "only": "A fort with the road running through it, and the store where the wardens lock what they confiscate."
    }
   },
   {
@@ -964,7 +969,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Cutbank Camp is a timber camp on the steep cut bank of the bay's inner shore, west of Fort Thornmoth. Its crews fell jungle hardwood and raft it to Thorn for the field-holders who pay them.",
+   "summary": "The bunks and drying sheds of this camp are built among the legs of the trestle that carries logs down the bank to the bay. Everything shakes when one goes past. Last year a sawyer rode a log down for a bet, and his pack is still on the bottom where he let go of it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1179,10 +1184,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "a drowned sawyer's pack on the bottom by the landing, reached by swimming, with an iron axe",
-     "count": 1
+     "detail": "the drowned sawyer's pack at the foot of the chute, with his axe, his savings and a potion of waterbreathing he never opened",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "timber camp inside a log chute",
+    "only": "Bunks among the legs of a log chute that shakes whenever a log goes down."
+   }
   },
   {
    "id": "outpost-23-m64",
@@ -1194,7 +1204,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Thornway Watch is a small toll post on the track from Tsonac to Thorn, a day's walk from Fort Thornmoth. A few of the fort's garrison are posted there and take a toll from the stone and timber carts.",
+   "summary": "A long bar on a pivot closes the track from Tsonac to Thorn, and its counterweight is a cage full of carved stones taken in toll. The guards have never looked at what is carved on them. The carver who paid with the last one did not reach Thorn.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1208,7 +1218,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A roadside toll post called Thornway Watch by the garrison, set on the Tsonac track a short way back from the bay's southern shore. Every load of Stone-Sleeper stone bound for Thorn passes its chain.",
+     "text": "A roadside toll post called Thornway Watch by the garrison, set on the Tsonac track a short way back from the bay's southern shore. Every load of Stone-Sleeper stone bound for Thorn passes its bar.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1250,7 +1260,7 @@
     },
     {
      "aspect": "present",
-     "text": "Four of Fort Thornmoth's garrison take turns at the post, standing at the chain to take the toll from each cart and sending runners to the fort when trouble comes up the track.",
+     "text": "Four of Fort Thornmoth's garrison take turns at the post, standing at the bar to take the toll from each cart and sending runners to the fort when trouble comes up the track.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1334,7 +1344,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Guards from the garrison watch the road past the post and stop travellers at the chain. Giant snakes lair at the jungle edge beside the well.",
+     "text": "Guards from the garrison watch the road past the post and stop travellers at the bar. Giant snakes lair at the jungle edge beside the well.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1355,7 +1365,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Tsonac stone-carver's cart found abandoned a mile up the track with its ox killed by a giant snake, and a Stone-Sleeper carter who refuses the toll and blocks the chain with his load.",
+     "text": "A Tsonac stone-carver's cart found abandoned a mile up the track with its ox killed by a giant snake, and a Stone-Sleeper carter who refuses the toll and blocks the bar with his load.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1394,10 +1404,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "the abandoned carver's cart up the track, with a locked chest and carved stone pieces in it",
-     "count": 1
+     "detail": "the abandoned carver's cart up the track, its chest locked, with carved amber, a moonstone and the other half of the stone in the cage",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "toll bar weighted with carved stones",
+    "only": "A toll bar whose weight is a cage of carved stones taken from travellers."
+   }
   },
   {
    "id": "guxal",
@@ -1409,7 +1424,7 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Guxal is a hamlet of three woven nest-houses in one great tree on the south shore of the bay, a hunting and sap-gathering station of Root-Folk families. They trade fish and sap to Thorn but have no other dealings with the city.",
+   "summary": "Families of Root-Folk live in three woven baskets slung from the boughs of a single tree on the south shore of the bay. Dugouts and the smoking fire stay on the ground, and the people go up a rope at dusk. The headwoman teaches archery from the top nest at a target floating in the river.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1651,8 +1666,9 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "Hist-sap resin tapped from the jungle trees behind the hamlet",
-     "count": 3
+     "detail": "Hist-sap resin tapped from the jungle trees behind the hamlet, which the headwoman lets a guest gather",
+     "count": 3,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -1685,7 +1701,11 @@
      "detail": "a dead hunter's cache in a root hollow on the jungle path",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "three nests in one great tree",
+    "only": "Three woven houses hung in one tree, with an archery lesson from the top one."
+   }
   },
   {
    "id": "kharraluhl",
@@ -1697,7 +1717,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Kharraluhl is a ruined Cantemiric Velothi settlement on the high ground north of the bay, a short ride from Thorn. The Knahaten Flu killed its people and it has stood empty since.",
+   "summary": "Curved stone ribs stand over a round plaza north of the bay, where the shell-shaped roofs of the Cantemiric Velothi have come down. The Knahaten Flu killed the whole town. A crew of scavengers from Thorn camps in the upper walls. They have piled stones over the stair, and every morning the stones have been moved.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1917,8 +1937,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest at the household shrine",
-     "count": 1
+     "detail": "the household shrine in the eighth hall, above the river, with Velothi silver, an ancestor's glowing blade and soul gems",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
@@ -1930,7 +1951,11 @@
      "detail": "glowing mushrooms in the cold lower halls",
      "count": 4
     }
-   ]
+   ],
+   "discovery": {
+    "what": "Velothi town of fallen shell-roofs",
+    "only": "A stone plaza under broken shell-shaped roofs, with a stair that has to be blocked again every night."
+   }
   },
   {
    "id": "ovezza",
@@ -1942,7 +1967,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Ovezza is a ruined Cantemiric Velothi town on the south shore of the bay, west of Guxal. The Knahaten Flu emptied it and the jungle has grown into it.",
+   "summary": "Nine arches of a covered Velothi quay run out from the shore west of Guxal. The land has sunk, so the first four are dry, the fifth is waist deep and the last lie on the bottom. A cellar behind the market has a spider carved on its door and is barred from the inside.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2172,10 +2197,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "the ferryman's father's sunken boat, reached by swimming, with the old harpoon and a purse in it",
-     "count": 1
+     "detail": "the ferryman's father's boat under the eighth arch, with his purse and his old harpoon",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "quay that walks into the sea",
+    "only": "A covered quay that runs down into the sea, dry at one end and drowned at the other."
+   }
   },
   {
    "id": "tselan",
@@ -2187,7 +2217,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Tselan is a hamlet of stone and timber on the river west of Tsonac, one of the Stone-Sleepers' outlying hamlets. It supplies Tsonac with quarried stone and river fish.",
+   "summary": "The roof of each row of stone houses is the street of the row above, and children on the top terrace drop pebbles down the smoke-holes below. Tselan cuts building stone for Tsonac. One slab in the second street rocks underfoot, and there has been scratching beneath it since the elder's grandfather laid it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2429,8 +2459,9 @@
     },
     {
      "kind": "ore-vein",
-     "detail": "quarried stone deposit at the hillside quarry (Hearthfire's building stone)",
-     "count": 2
+     "detail": "quarried stone at the hillside quarry (Hearthfire's building stone)",
+     "count": 2,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -2453,7 +2484,11 @@
      "detail": "a Velothi urn of old coin in the chamber",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "hamlet whose roofs are its streets",
+    "only": "A village walked on its own roofs, with something scratching under one of the paving slabs."
+   }
   },
   {
    "id": "tsonac",
@@ -2958,7 +2993,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Xuvagol is a Root-Folk hunting station on a forested rise at the western end of the jungle, a day beyond Tselan. Six people hunt the jungle edge from it and trade hides at Tselan.",
+   "summary": "Six Root-Folk live on three floors inside a dead tree at the western end of the jungle, with hide awnings over the holes. The old trapper has the top. He has shot the same giant snake in the gully eleven times by his own count and it is still there.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3119,7 +3154,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A trapper saw torches moving at night among the Kaochalit ruin, which has no living inhabitants. An old giant snake as thick as a man lives in the ruin; it has taken three of the camp's snares and a hunter's arm.",
+     "text": "A trapper saw torches moving at night among the Kaochalit ruin, which House Cardruhn has taken. An old giant snake as thick as a man lives in the ruin; it has taken three of the camp's snares and a hunter's arm.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3152,8 +3187,9 @@
     },
     {
      "kind": "trainer",
-     "detail": "Archery, Journeyman, the old trapper",
-     "count": 1
+     "detail": "Archery, Journeyman, the old trapper, who teaches from his bed at the top of the trunk",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -3172,7 +3208,11 @@
      "detail": "a dead hunter's bow in the snake's den",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "hunters' house in a hollow trunk",
+    "only": "Three floors of rooms inside a dead tree, and a trapper who has shot the same snake eleven times."
+   }
   },
   {
    "id": "kaochalit",
@@ -3184,7 +3224,7 @@
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 3,
-   "summary": "Kaochalit is a ruined Cantemiric Velothi town on the mesa south of Tsonac, emptied by the Knahaten Flu. House Cardruhn, a Dunmer house that trades in the dead, has made it its seat. Its master sits in the hall under the well. Flu-dead whom he has bound guard him, with a priestess of Mephala whom he has raised.",
+   "summary": "Eleven black houses stand in a ring on the mesa south of Tsonac, and ten have no roof. House Cardruhn, a Dunmer house that trades in the dead, has moved into what is underneath. Some of the graves in the court are freshly turned. A lamp burns in the eleventh house, over the outer tomb, where a herbalist sees everything that is carried in.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3486,8 +3526,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the house's chest in the hall under the well",
-     "count": 1
+     "detail": "the hall under the well, with House Cardruhn's price for the dead, in gold, black soul gems and an ebony mace",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
@@ -3495,7 +3536,11 @@
      "count": 4
     }
    ],
-   "culture_id": "sky-blue"
+   "culture_id": "sky-blue",
+   "discovery": {
+    "what": "necromancers' ring of black houses",
+    "only": "Freshly turned graves in a dead town that a Dunmer house of necromancers has taken over."
+   }
   },
   {
    "id": "balormaak",
@@ -3507,7 +3552,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Balormaak is a ruined Cantemiric Velothi town on the eastern mesa, south of Ayiin. The Knahaten Flu emptied it and jungle has grown over it since.",
+   "summary": "Velothi houses stand wall to wall and four floors high on the eastern mesa, with their front doors on the first floor. The ladders were burned for fuel in the last winter of the Knahaten Flu. The cellars underneath all join, and the dead of the town are down there with the skeevers.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3724,15 +3769,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the tower crypt",
-     "count": 1
+     "detail": "the tower crypt at the end of the joined cellars, with a Velothi captain's chitin plate and ancestral gold",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
      "detail": "old Velothi ironwork and clay goods in the cellars",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "street of ladderless tall houses",
+    "only": "A street of four-storey houses with their front doors on the first floor and the ladders gone."
+   }
   },
   {
    "id": "velothi-ruin-23-m73",
@@ -3744,7 +3794,7 @@
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 3,
-   "summary": "Vorannuhl is the deepest Cantemiric Velothi ruin of the east, half sunk into the mesa's south slope near Middle Argonia. Sarpa raiders shelter among its fallen towers. Below, its deep halls go down past the household's flu-dead to a vault behind a bronze-locked door, where the household's lord waits as a wraith beside one of the seal-stones of the old kings.",
+   "summary": "Toppled towers divide the yard of this Velothi ruin into rooms, and a Sarpa warband camps between them. The household that built it lies below, killed by the Knahaten Flu and still on its feet. Their lord waits behind a door with a bronze lock, beside a seal-stone older than his people.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4052,10 +4102,15 @@
     {
      "kind": "gold-hoard",
      "detail": "the household's hoard in the vault",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
-   "culture_id": "sky-blue"
+   "culture_id": "sky-blue",
+   "discovery": {
+    "what": "town of fallen towers over deep halls",
+    "only": "A yard divided into rooms by fallen towers."
+   }
   },
   {
    "id": "ayiin",
@@ -4067,7 +4122,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Ayiin is a hamlet of seven flat-roofed stone houses built between the piers of an aqueduct on a river on the east side of the mesa, a day south of Thorn. Its families quarry and watch the road to Balormaak.",
+   "summary": "An aqueduct brings water from the mesa cliff to the saw-pits on the river, and seven stone houses fill the bays beneath it. It drips, so there is a garden on every roof. A quarry cart has overturned on the smooth bed of the ford and lies there with its wheels up.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4317,10 +4372,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "the locked chest under the cart in the ford",
-     "count": 1
+     "detail": "the cart under the ford, its chest still locked, with a stone-buyer's gold and a carved jade cup",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "houses between the piers of an aqueduct",
+    "only": "Seven houses under the arches of a working aqueduct, with a garden on every roof where it drips."
+   }
   },
   {
    "id": "cave-11-m71",
@@ -4332,7 +4392,7 @@
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Sahlpesh Cave is a crack in the mesa's western wall where the winged Sarpa nest. The cave does not go down. It goes up, a chimney inside the mesa climbed by ledges and rope bridges to the nest gallery at the top, where the war-leader keeps the warband's own eggs and the eggs that the warband stole.",
+   "summary": "The winged Sarpa nest inside a crack that climbs through the mesa's western wall to the open sky. Rope bridges go from ledge to ledge past their young. The war-leader sits at the top among the stolen eggs, and the bones at the bottom are those of people who were brought up there and dropped.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4600,10 +4660,15 @@
     {
      "kind": "unique-item",
      "detail": "the Wing-Bow of Sahlpesh, the war-leader's bow of horn and sinew",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
-   "culture_id": "sky-blue"
+   "culture_id": "sky-blue",
+   "discovery": {
+    "what": "chimney of winged raiders",
+    "only": "A cave that climbs through a cliff to the sky, with the Sarpa war-leader in sight at the top."
+   }
   },
   {
    "id": "tribal-camp-12-m71",
@@ -4615,7 +4680,7 @@
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Hanaxi Roost is the Sarpa warband's camp on a shelf of the western mesa edge, above a sheer gorge. Across the gorge, on a stack of rock reached only by the warband's rope bridge, stands its sky-shrine, where the chief makes his stand and the warband leaves its best spoils.",
+   "summary": "The Sarpa of this warband hang the guards of the stone caravans on poles facing the road. Their tents are on a shelf of the mesa edge, above a gorge with a stack of rock standing in it. One rope bridge crosses to the stack, where the chief lives among the best of what they have taken.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4882,10 +4947,15 @@
     {
      "kind": "unique-item",
      "detail": "the chief's feather-cloak, which steadies a bow and quiets a step",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
-   "culture_id": "sky-blue"
+   "culture_id": "sky-blue",
+   "discovery": {
+    "what": "warband's shelf and sky-shrine",
+    "only": "A rock stack that can be reached by one rope bridge or by wings."
+   }
   },
   {
    "id": "fort-chalkmoth",
@@ -4897,7 +4967,7 @@
    "siting": "hilltop",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Fort Chalkmoth is a stone fort on the mesa top above Noota Nara. A small garrison of the Archwardens mans it and guards the chalk pit and the road across the mesa.",
+   "summary": "Chalk dust from the pit has whitened this fort so thickly that Noota Nara can see it at midnight. The Archwardens guard the pit and the mesa road from it. Under the barracks lies an old prison, and a trapdoor in the yard leads down to it. The dust on that trapdoor is always disturbed.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5142,7 +5212,8 @@
     {
      "kind": "trainer",
      "detail": "Archery, Journeyman, the wall captain who watches the Sarpa and sits in the keep's hall off watch",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "free-bed",
@@ -5160,7 +5231,11 @@
      "detail": "an Imperial strongbox in the quartermaster's store",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "white fort over an old prison",
+    "only": "A fort so white with chalk that it can be seen at midnight, over a prison that has been forgotten."
+   }
   },
   {
    "id": "noota-nara",
@@ -5172,7 +5247,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Noota Nara is a village below Fort Chalkmoth where, in legend, the villagers once heated spear-tips in a dragon's own fire and killed it. Its walls have been rebuilt. The villagers still resent the loss of the dragon's head.",
+   "summary": "The people of this village heated their spears in a dragon's own fire and killed it with them, and the longest spear stands by the Hist with a gap in the fence beside it where the skull used to hang. The skull is now in a tavern on Stros M'Kai. The smiths still sell fire-hardened points, and they bring up the skull before the price.",
    "lore_page": "Lore:Noota Nara",
    "statement_tier_id": "CANON_EXPLICIT",
    "aliases": [],
@@ -5406,9 +5481,14 @@
     {
      "kind": "communion",
      "detail": "the Hist's communion of Burning Strikes (for 60 seconds a weapon burns for 15 more fire damage), given once by the spear-smith for a deed. The deed is to take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village of the dragon-spear",
+    "only": "The spear that killed a dragon, tempered in its own fire."
+   }
   },
   {
    "id": "hirecan",
@@ -5420,7 +5500,7 @@
    "siting": "riverbank",
    "danger_band_id": "D4",
    "importance": 2,
-   "summary": "Hirecan is a small hamlet of the needle-faced Agaceph, on a river in the south of the mesa. They are travellers and readers, wary of strangers.",
+   "summary": "Each household of these needle-faced Agaceph has one great painted screen standing on the bank, and the pictures tell a single story to a boat coming up the river. The last one has been blank for a hundred and fifty years. The people read books from a dead mission and are slow to come out for strangers.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5655,7 +5735,8 @@
     {
      "kind": "trainer",
      "detail": "Illusion, Expert, the same illusionist",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-bookseller",
@@ -5672,7 +5753,11 @@
      "detail": "from the raft racks",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "raft-folk village of painted shutters",
+    "only": "Painted screens along a river bank that tell one story to a passing boat, with the last one blank."
+   }
   },
   {
    "id": "oxayo",
@@ -5684,7 +5769,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Oxayo is a hamlet in one tapering stone tower-house above a river at the mesa's north-west, between Tselan and the Sarpa lands. It is a quarry hamlet and a lookout on the Sarpa road.",
+   "summary": "The whole hamlet lives in one tapering stone tower above the river, two floors of families over the stores, with a horn-keeper at the top. Four stairs climb the outside corners and never meet. The horn has been blown twice, both times for the winged Sarpa, and the feathers from the second are nailed over the grindstone.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5918,8 +6003,9 @@
     },
     {
      "kind": "grindstone",
-     "detail": "where the quarry tools are mended",
-     "count": 1
+     "detail": "where the quarry tools are mended, under the row of Sarpa feathers",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -5931,7 +6017,11 @@
      "detail": "a bed on the watch-elder's floor of the tower",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village one house wide",
+    "only": "A hamlet stacked in one tower, with a horn that has been blown twice."
+   }
   },
   {
    "id": "mine-16-m69",
@@ -5943,7 +6033,7 @@
    "siting": "hilltop",
    "danger_band_id": "D4",
    "importance": 2,
-   "summary": "Xanuc Diggings is a stone quarry and mine in the mesa wall near Oxayo, worked by Stone-Sleepers. Its galleries run under the mesa top, and the north gallery has broken into an older tunnel.",
+   "summary": "The Stone-Sleepers who work this mesa wall have piled their spoil into a hill with a spiral path, and they eat and store their tools in rooms dug into it. The north gallery has broken through into a tunnel that they did not dig. It goes down, there is running water at the end of it and the crew has moved its lamps.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6195,10 +6285,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the end chamber",
-     "count": 1
+     "detail": "the chest in the end chamber of the older tunnel, with old steel and silver that the Stone-Sleepers did not make",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "hill made of quarry spoil",
+    "only": "A hill of quarry spoil with a spiral path and rooms to live in."
+   }
   },
   {
    "id": "mine-20-m70",
@@ -6210,7 +6305,7 @@
    "siting": "hilltop",
    "danger_band_id": "D4",
    "importance": 2,
-   "summary": "Chalkmoth Pit is the chalk and limestone working that Fort Chalkmoth was built to guard. Noota Nara's families burn its stone to lime for Thorn's mortar and the saltrice pans.",
+   "summary": "Noota Nara's families burn chalk to lime here in a kiln three storeys high with a cart ramp wound round it. At noon the pit is too bright to look at. The flue goes down into older stone with carving on it, and the skeevers that come up beside it are as white as the workers.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6436,7 +6531,8 @@
     {
      "kind": "ore-vein",
      "detail": "quarried stone deposit at the chalk face (Hearthfire's building stone)",
-     "count": 2
+     "count": 2,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -6449,7 +6545,11 @@
      "detail": "an old strongbox and steel tools in the Imperial storeroom",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "chalk pit with a three-storey kiln",
+    "only": "A lime kiln three storeys high on a flue that goes down into older carved stone."
+   }
   },
   {
    "id": "mine-25-m68",
@@ -6461,7 +6561,7 @@
    "siting": "hilltop",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Kalaxo Cut is a stone quarry cut into the mesa's east flank above Ayiin. Its blocks go by cart to Thorn's builders.",
+   "summary": "A quarry shelf above Ayiin gets lower every year as its blocks go off to Thorn, and the finished stone is stacked at its foot like a second cliff. Behind the north wall of the gallery a crack leads back to a cavern. The crew has hung a chime across it and downs tools when it rings.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6708,10 +6808,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the cavern",
-     "count": 1
+     "detail": "the spider's cavern behind the north wall, with a lost surveyor's gold, silver compass and enchanted boots",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "cliff cut to a clean white shelf",
+    "only": "A chime hung over a crack in a quarry, which empties the gallery when it rings."
+   }
   },
   {
    "id": "outpost-25-m71",
@@ -6723,7 +6828,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Yuvexa is a Root-Folk hunters' post on the south lip of the mesa. From it the hunters look out over the Balormaak and Vorannuhl ruins. Its families hunt and guide the few who want to go to the ruins.",
+   "summary": "Three decks of living branches carry a hunters' camp over the south lip of the mesa, with two ruins spread out below. The elder's grandson has watched which paths the ghosts use since he was old enough to be tied to the rail. He went down among them on a dare and has not spoken since, but he will show a visitor how it is done.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6815,7 +6920,7 @@
     },
     {
      "aspect": "people",
-     "text": "Two Root-Folk families from Helstrom's hunting clans, one elder and a few youths, one of whom guides travellers to the ruins for coin.",
+     "text": "Two Root-Folk families from Helstrom's hunting clans, one elder and a few youths, one of whom knows the paths round the ruins.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6956,9 +7061,10 @@
      "count": 1
     },
     {
-     "kind": "follower",
-     "detail": "the elder's grandson, a hunter who guides to Balormaak and Vorannuhl for hire",
-     "count": 1
+     "kind": "trainer",
+     "detail": "Journeyman Sneak, the elder's grandson, who learnt it among the ghosts of Vorannuhl and teaches it by showing",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -6971,7 +7077,11 @@
      "detail": "the snakes' lair under the lip: bones and a dead traveller's purse",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "tree-top camp of ghost guides",
+    "only": "A tree-top deck over two ruins, and a silent youth who has learnt to walk among ghosts."
+   }
   },
   {
    "id": "outpost-6-m65",
@@ -6983,7 +7093,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Nuxhal is a Root-Folk hunters' post on the western mesa, where two families hunt and look out toward the smoke of Tenmal Pits. Its hides and reeds go to Tenmal and the pit crews.",
+   "summary": "Four huts sit like saddles along the trunk of a great leaning tree on the western mesa, and its Root-Folk walk home uphill. The elder sells lamp oil and buys hides. Her youngest was killed in the gully under the tree on his first hunt, and she can see the snakes' den from her door.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7223,10 +7333,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "the dead youth's bow in the den",
-     "count": 1
+     "detail": "the elder's youngest son's bow, in the den of the snakes that killed him",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "street along a leaning tree",
+    "only": "Huts set along the trunk of a leaning tree, to be reached by walking up it."
+   }
   },
   {
    "id": "outpost-7-m69",
@@ -7238,7 +7353,7 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Reeka-Veesa is a Sedge-Warden post on the mesa's far west, on the road from Tenmal to Ranvos Landing. A few families cut reed and take feathers. They do not let their children go near Sahlpesh Cave.",
+   "summary": "From Sahlpesh Cave this post looks like a stand of dead grass. The Sedge-Wardens wove a curved screen as tall as a tree in the grass's colours and put their huts behind it, on the road to Ranvos Landing. The elder has a stool at its one slit and has never been seen by the Sarpa on the other side.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7473,7 +7588,8 @@
     {
      "kind": "trainer",
      "detail": "Sneak, Apprentice, the elder, who has watched the Sarpa unseen for years",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -7486,7 +7602,11 @@
      "detail": "a cocooned Sarpa scout's quiver in the spider's web",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "post behind a woven screen",
+    "only": "A woven screen as tall as a tree that hides a whole post from the Sarpa."
+   }
   }
  ]
 }

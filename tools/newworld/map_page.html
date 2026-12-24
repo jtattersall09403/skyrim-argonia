@@ -651,11 +651,14 @@ function showPlace(id) {
     ["Worldspace", WSP.places[p.id] ? esc(WSP.places[p.id]) + (WSP.worlds[0] && WSP.places[p.id] !== WSP.worlds[0].name ? " (an isle of its own: by boat, a loading screen between)" : "") : null],
     ["Also called", p.alias.length ? p.alias.map(esc).join(", ") : null],
     ["Canon page", p.lore ? `<a href="https://en.uesp.net/wiki/${encodeURIComponent(p.lore.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(p.lore)}</a>` : null],
+    ["Family of place", p.type],
   ].filter(f => f[1] != null && f[1] !== "");
+  const best = p.disc && p.gives[p.disc.seq];
   setBody(`<button class="back" data-home>← Overview</button>
   <h2>${esc(p.n)}</h2>
   <div class="chips"><span class="chip">${esc(p.kind)}</span><span class="chip" title="${esc(D.dispositions[p.disp].about)}">${dispSwatch(p.disp)} ${esc(D.dispositions[p.disp].label)}</span>${bandChip(p.rew, "Reward " + p.rew)}${cul ?`<button class="chip" data-culture="${p.cul}">${esc(cul.n)}</button>` : ""}<button class="chip" data-region="${p.reg}">${esc(reg.n)}</button>${tierTag(p.tier)}</div>
   ${p.sum ? `<p class="lead">${esc(p.sum)}</p>` : `<p class="lead" style="color:var(--muted)">Not researched yet.</p>`}
+  ${p.disc ? `<dl class="facts disc"><dt>Found only here</dt><dd>${esc(p.disc.only)}</dd><dt>Reason to go</dt><dd><b>${esc(best.k)}</b>: ${esc(best.d)}</dd><dt>Its role</dt><dd><b>${esc(p.disc.role[0].toUpperCase() + p.disc.role.slice(1))}</b> <span style="color:var(--muted)">(${esc(p.disc.why)})</span></dd></dl>` : ""}
   ${placeMapHtml(p.id)}
   ${(D.designs || {})[p.id] ? `<details class="design"><summary>The design of the place</summary>${D.designs[p.id]}</details>` : ""}
   <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${typeof v === "number" ? v : (String(v).startsWith("<") ? v : esc(v))}</dd>`).join("")}</dl>
@@ -1058,7 +1061,7 @@ function wireLimit() {
 
 // ---- search ----
 const idx = [
-  ...D.places.map(p => ({ t: p.n, s: `${p.kind} · ${D.regionNames[p.reg]}`, k: [p.n, p.label, ...p.alias].join(" ").toLowerCase(), go: () => { showPlace(p.id); goTo(p.x, p.y, 3); } })),
+  ...D.places.map(p => ({ t: p.n, s: `${p.kind} · ${D.regionNames[p.reg]}`, k: [p.n, p.label, p.type, ...p.alias].join(" ").toLowerCase(), go: () => { showPlace(p.id); goTo(p.x, p.y, 3); } })),
   ...D.regions.map(r => ({ t: r.n, s: "Region", k: r.n.toLowerCase(), go: () => { showRegion(r.id); goTo(r.x, r.y, 1.2); } })),
   ...Object.entries(D.cultures).map(([id, c]) => ({ t: c.n, s: "Culture", k: (c.n + " " + c.people).toLowerCase(), go: () => showCulture(id) })),
 ];

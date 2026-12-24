@@ -14,9 +14,9 @@ no stills were taken for this round, and each place's drafter looks at its sourc
 | Hokal-Ush | Wajeem-Krona (King of the Murkmire) | an Imperial redoubt | an Argonian cave by water for the gorgon's grotto | none |
 | Vesh-Aneel | Ixtaxh-Thtithil-Meht (King of the Murkmire) | (old) | an Argonian shrine interior for the burial passage; Tsonac uses only its door and pillars outside | the burial niches |
 | Hutan-Ketu | Brood Cavern (Skyrim) | Dwemer and Dunmer towers | a cave by water for the flooded pen | none |
-| Dry-Fang Camp | Old Laboratory (King of the Murkmire) | Blizzard Rest | an Imperial ruin by water for the plantation post and cellars | none |
-| Salt-Tooth Camp | Sleeping Tree Camp (Skyrim) | kept | its cave becomes the salt caves | none |
-| Mud-Croak Camp | Bonestrewn Grove (King of the Murkmire) | Largashbur | an Argonian camp by water; Largashbur's longhouse is Orc | the grotto under the mere |
+| The Paymaster's Door | Old Laboratory (King of the Murkmire) | Blizzard Rest | an Imperial ruin by water for the plantation post and cellars | none |
+| Salt-Tooth Mound | Sleeping Tree Camp (Skyrim) | kept | its cave becomes the salt caves | none |
+| Mud-Croak Mere | Bonestrewn Grove (King of the Murkmire) | Largashbur | an Argonian camp by water; Largashbur's longhouse is Orc | the grotto under the mere |
 | Sahlpesh Cave | Cragwater Cavern (Wyrmstooth) | the Black Marsh mod's cave | the Black Marsh mod comes last by rule | the chimney's ledges |
 | Hanaxi Roost | Mor Khazgur (Skyrim) | kept | its shelf above a drop | the rope bridge and the rock stack |
 | Meris-Keth | Root Whisper Village (King of the Murkmire) | kept | | none |

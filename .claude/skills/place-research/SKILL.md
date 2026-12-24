@@ -83,8 +83,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    a source is never counted against it; each place on it is adapted to feel its own (place-plan, "Choose the
    source by looking"), and the cheapest change that makes a place fit is made first. Check: `pytest tools/tests/test_newworld_source_note.py`. Each note is about this
    place alone, drawn from what is particular to it; no sentence is shared with another place, with only the
-   names changed. The overview adds what the summary does not. An unnamed place gets a name in its culture's
-   style, unique in the province. Importance: 5 shapes the province, 4 major, 3 regional, 2 local, 1 local colour.
+   names changed. The overview adds what the summary does not. A place that is not a city or a town is written by "A
+   minor place is a discovery" below: its name, what it is, its summary and the give to go there for. Importance: 5 shapes the province, 4 major, 3 regional, 2 local, 1 local colour.
 6. Design who lives there, by race: the record's `demographics` (FORMAT.md, Demographics; the method is
    `story/design/world/92-demographics.md`). Start from `python -m tools.places demographics suggest <place>`: its
    region's shares of the ten races (`newworld/sources/demographics/regions.json`, each share with why and the lore
@@ -147,6 +147,42 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    names the schools and the highest tier; a `communion` give at a tree its `communion` rows name; nothing of magic
    the table does not hold. A new seller or tree is a row of that table first.
 13. Tier and source every note honestly: canon only where a source states it.
+
+## A minor place is a discovery
+
+A minor place is every place but a city or a town. Each is a find of its own: a player who has seen it could tell a
+friend about it in a sentence that fits nowhere else. Write these five things in this order, from the design's
+landmark, the region's and the people's lore (cited in the notes as step 5 says) and the places either side.
+
+1. **The one thing.** Decide what is here and nowhere else in the province: a way of living, a thing left behind, a
+   twist on its kind (a farm whose family has bees in the crown of its house; a toll bar whose counterweight is the
+   stones taken in toll). It is something done, made or left that can be seen on arrival, and Skyrim can show it. Say
+   it in `discovery.only` as one plain phrase for the thing itself ("Forty lanterns from forty captured ships, hung on
+   one tower"), never as a riddle ("the sky, twice") or a claim ("the only fort with curtains"); the design's `offers`
+   agrees with it. A
+   thing that would do for another place of the kind ("a small watch post that guards the channel") is not it yet:
+   ask what these watchers did here last month, what they took and where they put it.
+2. **What it is** (`discovery.what`), in two to seven plain words: "house built into a guar pen", "bandit tower with
+   giant reeds". The Atlas shows it in place of the kind, on the map, in the lists and in the search, so it says the
+   one thing and never the kind alone ("small outpost"). The kind itself is what the ground and the markers read.
+3. **The name.** A name on Project Tamriel's map stays. For the rest, name the place as travellers would after they
+   have been: by the one thing (the Purse Beam, Honeytree, the Coil). An Argonian name is good where the people name
+   it for themselves; then the traveller's name leads and theirs is an alias. A type word at the end (Post, Camp,
+   Farm, Station) is a sign that the one thing is missing; at most six places of ours share one.
+4. **The summary**, two to four short sentences for a reader who will remember one of them. Open on the thing itself
+   and never on "X is a ...". Say what people do here with it, then one plain fact that is left open: what is under
+   the ford, which door stays shut. Where it lies comes in on the way. Read the summaries of its region before and
+   after: no two take the same shape.
+5. **The give to go there for.** Mark one give `"sharp": true`: a thing got, a service used or knowledge acted on,
+   fit for its role (place-design, "What a minor place gives the player") and unlike the marked give of the places
+   next to it. Its detail says what it is, by whom or from where ("the drowned cellar behind the iron door, with the
+   garrison's steel, still in its grease, and its pay"), never "boss chest" and never a view. Its kind is one of the `kinds` of `give_kinds.json`, never `follower` (the game has no
+   companions); news, a tune or a way
+   past a guard that comes with it is said in the detail. The role itself is derived
+   by the build from the ground's danger and the distance to the main quest's first places.
+
+`python3 -m tools.newworld.discovery check --base origin/main` fails a changed place whose summary, name, type or
+marked give repeats another's; `python3 -m tools.newworld.discovery measure` counts how alike the minor places are.
 
 ## Finish
 

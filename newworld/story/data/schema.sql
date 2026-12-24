@@ -359,6 +359,19 @@ CREATE TABLE "place_give" (
   PRIMARY KEY ("place_id", "seq")
 );
 
+-- What makes a minor place (every place but a city, a town and the proving ground) a discovery of its own: what the
+-- Atlas shows first (tools/newworld/discovery.py; place-research, "A minor place is a discovery").
+CREATE TABLE "place_discovery" (
+  "place_id" TEXT NOT NULL PRIMARY KEY REFERENCES "place"("id"),
+  "what" TEXT NOT NULL UNIQUE,           -- what it is in two to seven plain words, unlike any other place
+  "only_here" TEXT NOT NULL,             -- what is found only there
+  "give_seq" INTEGER NOT NULL,           -- the one give a player would cross the map for
+  "role" TEXT NOT NULL CHECK ("role" IN ('early help', 'waypost', 'early warning', 'later goal')),  -- derived from the
+                                         -- ground's danger and the distance to the main quest's first places
+  "role_why" TEXT NOT NULL,
+  FOREIGN KEY ("place_id", "give_seq") REFERENCES "place_give"("place_id", "seq")
+);
+
 -- Each encounter near a settlement (a place_give with setting 'nearby'), derived with its reasons
 -- (tools/newworld/place_danger.py; docs/design/danger.md): the cell it stands in, its strength and its reward band.
 CREATE TABLE "place_encounter" (

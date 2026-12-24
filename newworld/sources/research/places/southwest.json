@@ -627,7 +627,7 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 4,
-   "summary": "The Rose is the Second Empire's fortress prison, built in a day from the ruins of Lilmothiit Blackrose. In 4E 201 the prison-born heirs of the Blackguards live in it under a Naga raj-kaal. The risen dead of its old inmates haunt its drowned lower levels.",
+   "summary": "The Second Empire built this drum of a prison in a day from the rubble of the fox-folk's city, and small round Lilmothiit doors are built into its walls sideways. The descendants of its inmates live in it now under a Naga raj-kaal. They take tolls on the Blackrose roads. The flooded cells at the bottom belong to the dead.",
    "lore_page": "Lore:Blackrose Prison",
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [
@@ -858,7 +858,8 @@
     {
      "kind": "gold-hoard",
      "detail": "the Rose's highway tolls, in the old warden's vault",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "forge",
@@ -870,7 +871,11 @@
      "detail": "a Lockpicking skill book in the old warden's office",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "prison ruled by its prisoners' heirs",
+    "only": "A prison still lived in by the descendants of its prisoners, with fox-folk doors built into its walls sideways."
+   }
   },
   {
    "id": "toklea",
@@ -1335,7 +1340,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Lujei is a shore village on the west side of the Blackrose lake channels, where the road from the Soulrest side meets the ferry. Its people collect a toll on the crossing for the island core.",
+   "summary": "Boats hang on ropes beneath every house of this shore village, out of reach from the water, and a visitor waits below until one is let down. The people collect a toll at the Blackrose crossing. Under the oldest house is a pen of live fish, and supper is drawn up through a hole in the kitchen floor.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1522,8 +1527,9 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "gar-hide buyer at the landing",
-     "count": 1
+     "detail": "a gar-hide buyer at the landing, who pays for crocodile by the length",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -1540,7 +1546,11 @@
      "detail": "cut reeds and swamp fungus along the channel",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "houses with boats for front steps",
+    "only": "Houses that let down a boat for a visitor who has been waiting below."
+   }
   },
   {
    "id": "lujei-ferry",
@@ -1552,7 +1562,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A ferry landing with a raft moored on the Blackrose channel west of Lujei. Its crew take road traffic across to the island.",
+   "summary": "Three people walking round a great flat wheel haul this raft across the Blackrose channel, and passengers on it stand alone on a bare deck with the crocodiles beside them. The wheel-crew take road traffic to the island for a coin. They will not hurry for a shout. A traveller who dropped his purse last week is still being talked about.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1706,7 +1716,8 @@
     {
      "kind": "boat-stop",
      "detail": "the raft at the landing across the Blackrose channel",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -1724,7 +1735,11 @@
      "detail": "fishing from the landing",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "ferry pulled in by a wheel",
+    "only": "A raft hauled across by three people walking round a wheel on the bank, with no crew aboard."
+   }
   },
   {
    "id": "natai",
@@ -1736,7 +1751,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Natai is a small village at the southern margin of the washes facing the sea, living on shellfish and salt. Its villagers work the shipwreck beyond its shore.",
+   "summary": "The houses on this beach are made of ships' ribs set upright in the sand and meeting at the top. The newest still has the numbers of the Khajiit coaster that it came from. When a gale is blowing the whole village comes out to watch the sea. They have a spare bed for those it brings in.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1918,7 +1933,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "salt-pan family trading salt, shellfish and what the Salt Heron wreck gives up: tools, ingots and the odd weapon",
+     "detail": "salt-pan family trading salt, shellfish and what the Sugar Cat wreck gives up: tools, ingots and the odd weapon",
      "count": 1
     },
     {
@@ -1943,10 +1958,15 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Pickpocket trainer, a salvager who strips the wreck first",
-     "count": 1
+     "detail": "Journeyman Pickpocket, a salvager who strips a wreck, and its other salvagers, before they notice",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village roofed with wreck timber",
+    "only": "Houses made of ships' ribs set upright in the sand."
+   }
   },
   {
    "id": "ka-asei",
@@ -1958,7 +1978,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Ka-Asei is a stilt village over the water at the lake's southeast, a day from Blackrose, sitting where the channel to the delta begins.",
+   "summary": "Every house of this lake village stands high on one trunk with struts spread under its floor, among the eagles' nests. The boatwright's was the first. Its trunk leans a finger further each year, and he cuts a notch to mark it. His neighbours downwind have asked him what he means to do at the last notch.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2140,8 +2160,9 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "boatwright's family selling rope, tools, fish and fishing spears",
-     "count": 1
+     "detail": "the boatwright's family sells rope, tools, fish, fishing spears and long poles for climbing",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -2153,7 +2174,11 @@
      "detail": "fish traps in the channel mouth",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "umbrella houses on single trunks",
+    "only": "Houses on single tall trunks among eagles' nests, with a leaning one that its owner measures each year."
+   }
   },
   {
    "id": "amalaja",
@@ -2165,7 +2190,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Amalaja is a seaward village at the east end of the washes, close to the delta, where Blackrose's channels meet the Lilmoth coast. Its fishers trade fish for the delta's rice.",
+   "summary": "Woven mats twice the height of the huts stand along this dune, all at one slant, and the boats lie in their shelter. The village trades fish to the delta for rice. The oldest woman's mat used to lean the other way. She was right about the wind in the year of the flood.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2357,15 +2382,20 @@
     },
     {
      "kind": "fishing",
-     "detail": "sea fishing off the point",
-     "count": 1
+     "detail": "sea fishing off the point in the lee of the mats, for the red snapper that the delta wants",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "rice and dried fish from the delta swap",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village of slanted windbreaks",
+    "only": "Woven mats twice as high as the huts, which shelter a whole village and its boats from the wind."
+   }
   },
   {
    "id": "tei-kur",
@@ -2377,7 +2407,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Tei-Kur is a delta village north-east of Blackrose in the farm country between the lake and the Lilmoth coast. Its farmers grow rice for the cities and send their own on to Delta Ferry.",
+   "summary": "The rice of this delta village is stored in a barn on one thick leg, with a door on each side and no stair. The terraces go down from it to the channel. One household at a time has the guard of it and hangs a lamp over the door that faces its own hut. A farmhand was sacked over the lamp this month.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2544,8 +2574,9 @@
    "gives": [
     {
      "kind": "trader-innkeeper",
-     "detail": "rice-and-fish seller at the granary",
-     "count": 1
+     "detail": "the rice-and-fish seller at the granary, whose rice-cakes restore more stamina than bread",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -2573,7 +2604,11 @@
      "detail": "a farmhand's lost pouch at the paddy edge",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "granary on a single leg",
+    "only": "A barn on one thick leg and the lamp of whichever household is on guard."
+   }
   },
   {
    "id": "delta-ferry",
@@ -2585,7 +2620,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Delta Ferry is the crossing east of Blackrose where the road to Lilmoth meets the water. Rafts carry freight, rice and travellers across the delta channel.",
+   "summary": "Carts bound for Lilmoth drive in at one door of this building and out at the other, and in between it has crossed the channel. The trader does not leave his counter on the way. A second hauling rope lies beside the first under the water. It goes to a different landing, and he will not discuss it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2744,7 +2779,8 @@
     {
      "kind": "boat-stop",
      "detail": "the delta raft on the Lilmoth road",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-general",
@@ -2761,11 +2797,15 @@
      "detail": "fishing from the raft landing",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "shop on a raft with two doors",
+    "only": "A shop that crosses the river with its customers inside."
+   }
   },
   {
    "id": "farm-6-m97",
-   "name": "Reedfall Farm",
+   "name": "Fantail",
    "status": "inhabited",
    "held_by": "A rice-farming family",
    "population": 4,
@@ -2773,14 +2813,14 @@
    "siting": "riverbank",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A rice farm in the farmed land east of Blackrose, on the road to Tei-Kur. It sells to Tei-Kur and Delta Ferry.",
+   "summary": "The south side of this farm's roof slopes from the ridge to the ground, as wide as a paddy, and the family dries its rice on it. They go up barefoot with rakes. Boats on the river east of Blackrose are loaded from the low edge by pushing. The slope is slippery and the children sell tickets to slide down it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A family rice farm on the channel bank on the road to Tei-Kur, named Reedfall for the reed beds that lean over its landing. The family sells its rice to Blackrose and the travellers on the Lilmoth road.",
+     "text": "A family rice farm on the channel bank on the road to Tei-Kur, named Fantail for the reed beds that lean over its landing. The family sells its rice to Blackrose and the travellers on the Lilmoth road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2924,8 +2964,9 @@
    "gives": [
     {
      "kind": "harvest-common",
-     "detail": "rice from the paddies and reeds on the bank",
-     "count": 1
+     "detail": "rice drying on the roof, by the armful, and reeds on the bank",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -2942,7 +2983,11 @@
      "detail": "the farm family sells rice and fish to passers",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "rice farm under a walkable roof",
+    "only": "A roof as wide as a paddy that is used to dry rice and to load boats."
+   }
   },
   {
    "id": "salaxul",
@@ -2954,7 +2999,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Salaxul is a south-coast village below Mir-Xal, a landing for coastal boats and a salt and shellfish station. It is the south stage of the Soulrest-Mir-Xal road.",
+   "summary": "This south-coast village is walled in with racks of drying fish, and it can be smelled from the road for an hour before a house comes into sight. One gap lets the jetty through. Khajiit coasters put in there with goods for the racks. Customs men from Soulrest have never stayed for a meal.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3134,7 +3179,8 @@
     {
      "kind": "trader-general",
      "detail": "landing trader: salt and shellfish, Khajiit coasters' moon sugar, lockpicks and potions",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -3157,7 +3203,11 @@
      "detail": "a smuggler's purse hidden under the jetty",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village hidden by its fish racks",
+    "only": "A village behind a wall of drying fish that customs men will not go near."
+   }
   },
   {
    "id": "khariton",
@@ -3169,7 +3219,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Khariton is a Kothringi-named town of the resettled interior, abandoned as its channel silted and left to the washes.",
+   "summary": "The stilts of this Chime-Keeper town sank evenly as its channel silted, so every roof is whole and level with the grass and the way in is under the gable. Inside, the shelves are as they were left. The floors are a man's height down in the mud. Three Blackguards from the Rose keep a watch fire on the ridge-poles.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3369,9 +3419,14 @@
     {
      "kind": "ore-vein",
      "detail": "tin and copper ore veins in the dry bank behind the footings, where the chime-makers dug",
-     "count": 3
+     "count": 3,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "town sunk to its eaves",
+    "only": "A town that has sunk level with the grass, with doors under the gables and the shelves still full."
+   }
   },
   {
    "id": "bucalos",
@@ -3383,7 +3438,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Bucalos is a Kothringi-named ruined town of stone footings built against a half-fallen xanmeer beside Toklea, abandoned when its people moved into the larger town.",
+   "summary": "One side of a xanmeer has slid down over the old Kothringi footings beside Toklea, and it was left as it fell. Toklea's people quarry the footings and will not touch the pyramid. They put offerings to Sithis in its cracks, where there is onyx. A voice sings there on some nights in time with their chimes.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3573,14 +3628,19 @@
     {
      "kind": "treasure",
      "detail": "a Kothringi cache of chimes and silver among the footings",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "boss-chest",
      "detail": "the scavenger leader's chest",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "footings below a half-fallen xanmeer",
+    "only": "A half-fallen xanmeer that its neighbours leave as it fell, with onyx offerings in the cracks."
+   }
   },
   {
    "id": "tarak-shan",
@@ -3592,7 +3652,7 @@
    "siting": "swamp",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Tarak Shan is a ruined Argonian stronghold on the water east of the washes, stormed by the Third Legion in the late Second Era.",
+   "summary": "The Third Legion built a stone ramp against this stronghold in the late Second Era and stormed it as far as the third ring. A row of their shields is fused to the timber at the top. The dead of both armies are still there and still fighting. A winged serpent has the great hall and pays them no attention.",
    "lore_page": null,
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [
@@ -3824,9 +3884,14 @@
     {
      "kind": "unique-item",
      "detail": "an old Legion banner-blade from the storming, fixed enchantment",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "stronghold with the siege still in it",
+    "only": "A Legion siege ramp with the shields still fused to the wall, and both armies still fighting."
+   }
   },
   {
    "id": "abandoned-village-2-m104",
@@ -3838,7 +3903,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Sheh-Ara is a half-sunken stilt village east of Lujei, emptied by raiders from the Rose and left to the lake.",
+   "summary": "One round roof covered the whole village of Sheh-Ara until raiders from the Rose burned it. A ring of posts stands in the lake with black tops, and in the middle there is a platform with a floor. The raiders' chest went through the hall floor with the raiders. A very large crocodile lies on it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4036,15 +4101,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the raiders' leavings, sunk under the minder's platform",
-     "count": 1
+     "detail": "the raiders' own chest under the minder's platform, beneath the crocodile, with Blackguard silver and a stolen Hist-amber amulet",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "reed bundles and mudcrabs in the shallows",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "burnt ring-hall in the lake",
+    "only": "A platform in the middle of the lake where a whole village once lived under one roof."
+   }
   },
   {
    "id": "abandoned-village-9-m97",
@@ -4056,7 +4126,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Oru-Neel is an abandoned village of posts and platforms in the north-east farm country, emptied when its dyke failed and salt water came into the rice paddies.",
+   "summary": "The dyke leaked for years before the sea came through it at one place and pushed the whole of Oru-Neel over, and everything in it still leans the way the water went. The roof of the hall lies upside down at the end like a boat. Salt killed the paddies. A wamasu lives in the pool that was left in them.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4101,7 +4171,7 @@
     },
     {
      "aspect": "history",
-     "text": "At Oru-Neel, families grew rice for Lilmoth beside the road between Tei-Kur and Reedfall. Over the years its dyke failed and salt water came into the paddies. The families moved to Tei-Kur.",
+     "text": "At Oru-Neel, families grew rice for Lilmoth beside the road between Tei-Kur and Fantail. Over the years its dyke failed and salt water came into the paddies. The families moved to Tei-Kur.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4139,7 +4209,7 @@
     },
     {
      "aspect": "present",
-     "text": "The hall roof lies upside down in the mud, and brown water sits where the paddies were. Farm families from Reedfall use the dry corner to dry nets.",
+     "text": "The hall roof lies upside down in the mud, and brown water sits where the paddies were. Farm families from Fantail use the dry corner to dry nets.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4266,15 +4336,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the half-buried granary's locked bin",
-     "count": 1
+     "detail": "the locked grain bin under the upturned roof, with rice growing through its lid, with the village's silver, put there on the last night",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "wild rice at the paddy edges",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village swept flat in one direction",
+    "only": "A village hall lying upside down where the sea left it, with a wamasu in the pool beside it."
+   }
   },
   {
    "id": "abandoned-village-m4-m109",
@@ -4286,7 +4361,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Zul-Etha is a drowned village in the southern washes, a carting stage emptied when the Soulrest gold trade ended in 3E 427.",
+   "summary": "A whole street of gabled houses stands under the water of the southern washes, with the posts of its lane in a straight line. Carters lived here until the gold trade out of Soulrest ended in 3E 427. Three roof peaks and one leaning platform are above the surface. Crocodiles lie along the roof-ridges, the oldest on the highest.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4485,14 +4560,19 @@
     {
      "kind": "boss-chest",
      "detail": "a chest under water in the drowned street, with a family's grave-stake in it",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
      "detail": "eel weirs between the posts",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "drowned street of gabled houses",
+    "only": "A lane of gabled houses to swim down, with crocodiles on the roofs."
+   }
   },
   {
    "id": "imperial-ruin-2-m109",
@@ -4504,7 +4584,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Mudmoth is a ruined Imperial road station in the southern washes, abandoned at the secession. The families who run the toll house at Mir-Xal took over the road's toll, so the Archwardens never manned the station again.",
+   "summary": "One tall slab of wall with arrow-holes in it faces the swamp beside the Mir-Xal road. The rest of the station has sunk to its window-sills behind it. The Legion left at the secession. Outlaws sleep in the cellars. Their leader has the stump of the tower for himself and watches the road through the holes and has learned to tell a rich cart by the depth of its ruts.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4705,8 +4785,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the paymaster's iron strongbox in the flooded cellar",
-     "count": 1
+     "detail": "the paymaster's iron strongbox in the flooded cellar, with a year of road-toll in old Septims",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
@@ -4718,7 +4799,11 @@
      "detail": "a cold Legion forge in the yard with its anvil",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "gateless wall of an Imperial station",
+    "only": "A slab of fort wall that an outlaw uses to read the weight of passing carts through the arrow-holes."
+   }
   },
   {
    "id": "lilmothiit-ruin-1-m107",
@@ -4730,7 +4815,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Kit Mounds is a cluster of turf domes near the south. It is a Lilmothiit den, a fox-folk burrow of turf and leaf left from before the Knahaten Flu.",
+   "summary": "The doors of these turf domes are the height of a seated Argonian. Each has one room for sleeping and one for toys, and small clay foxes are still lined up along the walls. The Knahaten Flu came here late. A row of tall poles leads away from the third dome over the marsh and stops at nothing.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4914,15 +4999,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the third dome's grave goods, with a fox-folk mask",
-     "count": 1
+     "detail": "the third dome's grave goods, with a child's fox mask that lets its wearer see in the dark, and clay toys",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
      "detail": "dye roots in the burrow walls",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "fox-folk nursery with toy rooms",
+    "only": "Rooms for fox-folk children, with clay toys still lined up along the walls."
+   }
   },
   {
    "id": "lilmothiit-ruin-10-m103",
@@ -4934,7 +5024,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Brushmound is a bramble-covered den north-east of Ka-Asei. It is a Lilmothiit den, a fox-folk burrow of turf and leaf left from before the Knahaten Flu.",
+   "summary": "One bramble has grown over this fox-folk den until the whole mound is a ball of thorn as high as a house. The fruit is very good. Pickers from Ka-Asei go no further in than an arm's length, because the Lilmothiit who died of the Knahaten Flu are still in the dry hollow under the branches.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4987,7 +5077,7 @@
     },
     {
      "aspect": "present",
-     "text": "Bramble hides the mound's three doorways and the burrows are shallow with standing water. Delta Ferry traders sometimes camp on its dry crown.",
+     "text": "Bramble hides the mound's three doorways and the burrows are shallow with standing water. Delta Ferry traders sometimes camp beside it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5052,7 +5142,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Thorn tangles that hold a person like a net, venomous snakes in the burrow roofs and plague-dead on the crown. The brambles are the worst of it.",
+     "text": "Thorn tangles that hold a person like a net, venomous snakes in the burrow roofs and plague-dead in the hollow under them. The brambles are the worst of it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5106,7 +5196,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "plague-dead on the crown",
+     "detail": "plague-dead in the hollow under the bramble",
      "count": 4,
      "reward": "boss-chest"
     },
@@ -5118,15 +5208,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the buried ferry cache in the brambles",
+     "detail": "the buried ferry cache in the hollow under the bramble, with the ferrymen's silver and a knife that the thorns have not rusted",
      "count": 1
     },
     {
      "kind": "harvest-common",
-     "detail": "bramble fruit on the mound",
-     "count": 4
+     "detail": "bramble fruit on the mound, larger and sweeter than any other in the washes",
+     "count": 4,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "den roofed by one great bramble",
+    "only": "A bramble as big as a barn, grown over the fox-folk who died of the flu."
+   }
   },
   {
    "id": "lilmothiit-ruin-m6-m104",
@@ -5138,7 +5233,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Tailhollow is a waterlogged den in the west washes. It is a Lilmothiit burrow of turf and leaf, left in the fox-folk's long withdrawal and emptied for good by the Knahaten Flu.",
+   "summary": "The roof of this den fell in and the hollow filled, and its round doorways are under water to the lintel. The fox-folk flew kites from here. One of the tunnels rises to a chamber that has stayed full of air and has a kite on its wall. The others do not come up anywhere.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5322,19 +5417,24 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "a sealed clay jar of fox-kite relics in the lower burrow",
-     "count": 1
+     "detail": "a sealed clay jar in the lower burrow, with dry paper kites, a kite-maker's silver knife and a ring of waterbreathing",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "reed and dye plants at the edges",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "warren entered under water",
+    "only": "A paper kite on the wall of a chamber that has stayed dry under a flooded den."
+   }
   },
   {
    "id": "shipwreck-0-m111",
-   "name": "Wreck of the Salt Heron",
+   "name": "The Sugar Cat",
    "status": "sunken",
    "held_by": "Empty; Natai salvagers work the wreck",
    "population": 0,
@@ -5342,14 +5442,14 @@
    "siting": "seabed",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "The Salt Heron is a Khajiit coaster out of Senchal, wrecked off Natai in shallow water. Natai's salvagers work her cargo.",
+   "summary": "Natai's salvagers have taken this Khajiit coaster apart plank by plank down to the waterline and left her ribs standing over it. Below the water she is whole. A sea-drake lives there and uses the hole where her name was as a door. The salvagers work when it is out.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The Salt Heron is a Khajiit coaster from Senchal lying off the south shore of the washes, a short wade from Natai at low tide.",
+     "text": "The Sugar Cat is a Khajiit coaster from Senchal lying off the south shore of the washes, a short wade from Natai at low tide.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5382,7 +5482,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Salt Heron was running to Soulrest on a night of fog when she struck the shoals off Natai. She stuck fast on the bar, and Natai has stripped her planks above the waterline since. Her crew were Khajiit, as most Southern Sea crews are. Two of them came ashore alive.",
+     "text": "The Sugar Cat was running to Soulrest on a night of fog when she struck the shoals off Natai. She stuck fast on the bar, and Natai has stripped her planks above the waterline since. Her crew were Khajiit, as most Southern Sea crews are. Two of them came ashore alive.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5415,7 +5515,7 @@
     },
     {
      "aspect": "present",
-     "text": "Natai's salvagers dive the Salt Heron by turns, each taking a share of the Senchal cloth, brass lamps and salt they bring up.",
+     "text": "Natai's salvagers dive the Sugar Cat by turns, each taking a share of the Senchal cloth, brass lamps and salt they bring up.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5449,7 +5549,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Salt Heron carried Senchal cloth, brass lamps and casks of salt; Natai's divers still bring pieces of it up.",
+     "text": "The Sugar Cat carried Senchal cloth, brass lamps and casks of salt; Natai's divers still bring pieces of it up.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5575,10 +5675,15 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "salt from the broken casks",
-     "count": 1
+     "detail": "salt from the broken casks, heaped on the sandbar beside her",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "wreck stripped to the waterline",
+    "only": "A wreck that is bare ribs above the water and whole below it, with a sea-drake inside."
+   }
   },
   {
    "id": "chasepoint",
@@ -5590,7 +5695,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Chasepoint is the coast road stage east of Soulrest, a wreck-salvage and carting village on the Percar road. It stands where the road meets the first fork of the interior river.",
+   "summary": "Salvagers on the coast road saw wrecks across and bring them home in slices. The inn is the stern of a merchantman, the smithy is a bow and the carters' sheds are ribs with sailcloth on them. The sea cannot be seen from anywhere in the village. One drawer of the captain's desk upstairs has never been opened.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5773,7 +5878,8 @@
     {
      "kind": "trader-general",
      "detail": "salvage trader in the carters' yard: weapons, armour, ingots and tools off the Percar wrecks",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-innkeeper",
@@ -5810,7 +5916,11 @@
      "detail": "Journeyman Smithing trainer, the yard smith",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village built of sawn-up ships",
+    "only": "An inn, a smithy and sheds that are slices of wrecked ships, out of sight of the sea."
+   }
   },
   {
    "id": "acra-tiin",
@@ -5822,7 +5932,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Acra-Tiin is a fishing village on the south shore of the cape, across the water from Soulrest's southern islands. Its fishers send fish and salt to the port.",
+   "summary": "When a boat of this village has gone out for the last time it is turned over on low stone walls and a family moves in. Each household answers to the name that is still painted upside down under its ridge. The biggest was a grain ship and has three families in it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6005,7 +6115,8 @@
     {
      "kind": "boat-stop",
      "detail": "a fishing boat across the bay to Soulrest",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-innkeeper",
@@ -6022,7 +6133,11 @@
      "detail": "sea fishing off the landing",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village of upturned boats",
+    "only": "Houses made from old fishing boats, each with its boat's name painted upside down under the roof."
+   }
   },
   {
    "id": "naxan",
@@ -6034,7 +6149,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Naxan is a small fishing and timber village on the cape's north coast, the western end of the Topal Bay road.",
+   "summary": "One longhouse roof on the cape's north coast covers the whole village, eight families with a door and a ladder each. The season's logs are stood on end along its front to dry. Children use the gap behind them as a street, and they know who has gone by on the Topal Bay road before their parents do.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6236,14 +6351,19 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Two-handed trainer, a log-hauler",
-     "count": 1
+     "detail": "Journeyman Two-handed, a log-hauler who teaches it with his own felling axe",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "eight families under one roof",
+    "only": "Eight families under one roof, with a children's street behind the drying logs."
+   }
   },
   {
    "id": "mine-m12-m107",
-   "name": "Old Goldseam",
+   "name": "The Broken Trestle",
    "status": "abandoned",
    "held_by": "Abandoned; scavengers",
    "population": 0,
@@ -6251,14 +6371,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A derelict gold mine of the Imperial concession, burned out by the tribes in 3E 427.",
+   "summary": "Ore rails run out from this hillside along a trestle and stop in the air, where the sluice has gone. The tribes burned the mine in 3E 427. Outlaws have it now and send their rubbish down the rails. In the lowest gallery a brick wall was broken open from the far side.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Old Goldseam is a high timber trestle of rusted rails that comes out of the hill, crosses half a valley and stops where the sluice stood, with collapsed timber props, flooded shafts and a ruined winch house over the mine mouth. Outlaws from the Percar hills shelter in the mine mouth.",
+     "text": "The Broken Trestle is a high timber trestle of rusted rails that comes out of the hill, crosses half a valley and stops where the sluice stood, with collapsed timber props, flooded shafts and a ruined winch house over the mine mouth. Outlaws from the Percar hills shelter in the mine mouth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6277,8 +6397,8 @@
       },
       {
        "kind": "uesp",
-       "title": "Lore:Old Goldseam: no page (API title lookup and namespace-130 search, 2026-11-08)",
-       "locator": "Lore:Old Goldseam"
+       "title": "Lore:The Broken Trestle: no page (API title lookup and namespace-130 search, 2026-11-08)",
+       "locator": "Lore:The Broken Trestle"
       }
      ]
     },
@@ -6322,7 +6442,7 @@
     },
     {
      "aspect": "people",
-     "text": "Old Goldseam has no residents. A few outlaws from the Percar hills shelter in the mine mouth, and scavengers pass between Stonecut Quarry and Zeh-Orun.",
+     "text": "The Broken Trestle has no residents. A few outlaws from the Percar hills shelter in the mine mouth, and scavengers pass between the Governor's Face and Zeh-Orun.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6339,7 +6459,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Old Goldseam was a gold mine worked under the Soulrest concession until the tribes burned it in 3E 427.",
+     "text": "The Broken Trestle was a gold mine worked under the Soulrest concession until the tribes burned it in 3E 427.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6445,8 +6565,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the outlaw chief's chest",
-     "count": 1
+     "detail": "the sealed gallery behind the bricks, with the Imperial payroll and a miner's enchanted lamp-helm",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
@@ -6458,7 +6579,11 @@
      "detail": "gold ore veins left in the upper gallery",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "gold mine with rails into the air",
+    "only": "A mine railway that runs out from the hill and stops in the air."
+   }
   },
   {
    "id": "mine-m17-m106",
@@ -6470,7 +6595,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A burned timber-and-gold mine in the Percar hills.",
+   "summary": "The headworks of this mine burned in the uprising and dropped straight down the shaft, and the way in is a climb from beam to charred beam. The gold is still in the walls. So is a crew of scavengers, who have hung hammocks in the pile and pull up the lowest ladder when they hear boots.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6653,15 +6778,20 @@
     },
     {
      "kind": "ore-vein",
-     "detail": "gold ore veins in the burned galleries",
-     "count": 2
+     "detail": "gold ore veins in the burned galleries, uncut since the fire",
+     "count": 2,
+     "sharp": true
     },
     {
      "kind": "ore-vein",
      "detail": "iron ore vein near the portal",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "shaft choked by its own headworks",
+    "only": "A shaft filled with its own burnt headworks, to be climbed down from beam to beam."
+   }
   },
   {
    "id": "mine-m17-m112",
@@ -6673,7 +6803,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A numbered Imperial mine on the south side of the cape.",
+   "summary": "A headframe on three legs stands over the south side of the cape with a painted nine on its crossbeam. The other eight shafts were filled in by the tribes who burned the Imperial mines. Smugglers store goods in the galleries of this one and say that the water at the bottom gets lighter as it gets deeper.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6851,15 +6981,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the smugglers' store in the lower galleries",
-     "count": 1
+     "detail": "the smugglers' store in the lower galleries, with moon sugar, stolen jewels and the potions of waterbreathing that they use in the flooded gallery",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "ore-vein",
      "detail": "iron ore veins in the dry upper levels",
      "count": 2
     }
-   ]
+   ],
+   "discovery": {
+    "what": "mine over a daylit underground lake",
+    "only": "A cavern under a mine with a lake and a shaft of daylight."
+   }
   },
   {
    "id": "mine-m22-m103",
@@ -6871,14 +7006,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A burn-scarred open cut near Naxan.",
+   "summary": "A ring of spoil as high as a house hides this open cut from the road near Naxan. Inside, burnt ramps go down bench by bench to a vent shaft that still smokes. The overseer sits beside it. He and his miners burned in 3E 427 and have not stopped work.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ashfall Cut is a black pit with gas shimmering over it. Redtimber loggers pass along its rim on the way to Naxan.",
+     "text": "Ashfall Cut is a black pit with gas shimmering over it. The Red Stack loggers pass along its rim on the way to Naxan.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6932,7 +7067,7 @@
     },
     {
      "aspect": "people",
-     "text": "Ashfall Cut is empty of residents. Redtimber loggers pass along its rim on the way to Naxan, and scavengers camp in the lee of the cut.",
+     "text": "Ashfall Cut is empty of residents. The Red Stack loggers pass along its rim on the way to Naxan, and scavengers camp in the lee of the cut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7059,14 +7194,19 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "fire salts from the burning vents",
-     "count": 2
+     "detail": "fire salts from the burning vents at the bottom bench",
+     "count": 2,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "burning pit ringed with spoil",
+    "only": "Miners who burned at their work and have gone on with it, beside a vent that still smokes."
+   }
   },
   {
    "id": "quarry-m14-m107",
-   "name": "Stonecut Quarry",
+   "name": "The Governor's Face",
    "status": "inhabited",
    "held_by": "A quarry crew of Soulrest-quarter kin",
    "population": 3,
@@ -7074,14 +7214,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A working quarry on the Percar road, worked by a Soulrest-quarter crew for the harbour.",
+   "summary": "A statue of the governor of Soulrest was ordered from this quarry in the last days of the Empire. The face on the unfinished block is the foreman's great-grandmother. The crew lives in a square cave cut into the third bench and carts building stone down to the harbour past a bend where bandits wait.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Stonecut Quarry is a terraced cut with a stone sled track beside the Percar road. Its pale blocks go to Soulrest's harbour works and the coast road.",
+     "text": "The Governor's Face is a terraced cut with a stone sled track beside the Percar road. Its pale blocks go to Soulrest's harbour works and the coast road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7095,14 +7235,14 @@
       },
       {
        "kind": "uesp",
-       "title": "Lore:Stonecut Quarry: no page (API title lookup and namespace-130 search, 2026-11-08)",
-       "locator": "Lore:Stonecut Quarry"
+       "title": "Lore:The Governor's Face: no page (API title lookup and namespace-130 search, 2026-11-08)",
+       "locator": "Lore:The Governor's Face"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Stonecut Quarry was opened in the Third Era to supply stone for the buildings of Soulrest. Its crews have worked it ever since.",
+     "text": "The Governor's Face was opened in the Third Era to supply stone for the buildings of Soulrest. Its crews have worked it ever since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7135,7 +7275,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three Argonian quarrymen work the Stonecut face, living in a shelter cut square into the third bench.",
+     "text": "Three Argonian quarrymen work the Governor's Face face, living in a shelter cut square into the third bench.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7239,8 +7379,9 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the quarry crew sells picks, tools and cut stone",
-     "count": 1
+     "detail": "the quarry crew sells picks, tools and cut stone, and carves a small stone head of a customer who will sit still for an hour",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -7263,11 +7404,15 @@
      "detail": "the bandits' stash by the road",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "quarry with a half-carved head",
+    "only": "A half-carved head that was meant to be the governor and is the foreman's great-grandmother."
+   }
   },
   {
    "id": "quarry-m18-m109",
-   "name": "Redbank Quarry",
+   "name": "The Red Chimney",
    "status": "inhabited",
    "held_by": "A quarry crew of Soulrest-quarter kin",
    "population": 3,
@@ -7275,14 +7420,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A red-stone quarry on the south side of the cape.",
+   "summary": "The good red stone of the cape runs in one thin upright seam, and the crew here has followed it down into a slot hardly wider than a cart. They work on plank stages wedged one above another. One of the planks has been sawn half through from below, and a rival crew's fire can be seen across the valley.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Redbank Quarry is a red-stained cut with a sled track and a short track to the shore. Its blocks are prized for their colour.",
+     "text": "The Red Chimney is a red-stained cut with a sled track and a short track to the shore. Its blocks are prized for their colour.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7296,14 +7441,14 @@
       },
       {
        "kind": "uesp",
-       "title": "Lore:Redbank Quarry: no page (API title lookup and namespace-130 search, 2026-11-08)",
-       "locator": "Lore:Redbank Quarry"
+       "title": "Lore:The Red Chimney: no page (API title lookup and namespace-130 search, 2026-11-08)",
+       "locator": "Lore:The Red Chimney"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Redbank Quarry was opened to cut red stone for Soulrest's builders on the south side of the cape.",
+     "text": "The Red Chimney was opened to cut red stone for Soulrest's builders on the south side of the cape.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7336,7 +7481,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three Argonian quarrymen cut the Redbank face and live in a shed beside the sled track.",
+     "text": "Three Argonian quarrymen cut the Red Chimney face and live in a shed beside the sled track.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7353,7 +7498,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The crew sends red facing stone by barge to Soulrest, for the coast wall and the warehouses. The merchant council protects the shore track. In return the crew gives the council a share of the blocks. Builders prize Redbank blocks for their colour.",
+     "text": "The crew sends red facing stone by barge to Soulrest, for the coast wall and the warehouses. The merchant council protects the shore track. In return the crew gives the council a share of the blocks. Builders prize the Red Chimney blocks for their colour.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7409,7 +7554,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A rival stone crew is breaking Redbank's sleds and cut blocks at night to drive it off the red face.",
+     "text": "A rival stone crew is breaking the Red Chimney's sleds and cut blocks at night to drive it off the red face.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7446,7 +7591,8 @@
     {
      "kind": "ore-vein",
      "detail": "corundum ore vein in the red face",
-     "count": 2
+     "count": 2,
+     "sharp": true
     },
     {
      "kind": "combat-foes",
@@ -7459,11 +7605,15 @@
      "detail": "the saboteurs' stolen tools and coin",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "quarry no wider than a cart",
+    "only": "A quarry hardly wider than a cart, worked on planks wedged one above another."
+   }
   },
   {
    "id": "logging-camp-m20-m107",
-   "name": "Redgum Camp",
+   "name": "The Treadwheel",
    "status": "inhabited",
    "held_by": "A timber crew of Soulrest-quarter kin, cutting for the merchant council",
    "population": 3,
@@ -7471,14 +7621,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Redgum Camp is a timber camp in the Percar hills west of Chasepoint. Its crew cut the red gum and send the logs to Soulrest.",
+   "summary": "In the hills west of Chasepoint a guar walks inside a wheel three times the height of a man to turn the loggers' saw. Red gum goes in at one side and planks for Soulrest come out at the other. The haul track runs on past the camp into the trees, and since last month the crew will go no further than the second bend.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Redgum Camp is a timber camp in the forest of the Percar hills, west of Chasepoint on the cape.",
+     "text": "The Treadwheel is a timber camp in the forest of the Percar hills, west of Chasepoint on the cape.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7498,14 +7648,14 @@
       },
       {
        "kind": "uesp",
-       "title": "Lore:Redgum Camp: no page (API title lookup and namespace-130 search, 2026-11-08)",
-       "locator": "Lore:Redgum Camp"
+       "title": "Lore:The Treadwheel: no page (API title lookup and namespace-130 search, 2026-11-08)",
+       "locator": "Lore:The Treadwheel"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Redgum Camp's loggers carry on the timber trade of the Third Era concession, cutting the same red gum stands.",
+     "text": "The Treadwheel's loggers carry on the timber trade of the Third Era concession, cutting the same red gum stands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7537,7 +7687,7 @@
     },
     {
      "aspect": "people",
-     "text": "Four Argonian loggers live and work at Redgum Camp, sharing a single bunk house.",
+     "text": "Four Argonian loggers live and work at the Treadwheel, sharing a single bunk house.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7644,8 +7794,9 @@
     },
     {
      "kind": "free-bed",
-     "detail": "a bunk in the loggers' bunkhouse",
-     "count": 1
+     "detail": "a bunk in the red shed on the lee side of the wheel, free to a traveller who brings news from the coast",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -7658,11 +7809,15 @@
      "detail": "a lost logger's pack in the forest",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "sawmill driven by a walking guar",
+    "only": "A saw driven by a guar walking inside a wheel."
+   }
   },
   {
    "id": "imperial-ruin-m17-m113",
-   "name": "Mistwatch",
+   "name": "Two-Lamp Tower",
    "status": "abandoned",
    "held_by": "Deserted but for scavengers",
    "population": 0,
@@ -7670,14 +7825,14 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Mistwatch is a ruined Imperial signal tower on the cape's south shore, left at the secession and used by smugglers.",
+   "summary": "Smugglers have lashed a driftwood frame to the stump of an Imperial signal tower on the cape's south shore. They light one lamp for their friends. The other is hung lower, and the hulls on the rocks below came in to that one.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Mistwatch is a broken stone tower on a rise, with a chipped Divines' niche at its base. Its watchmen signalled ships bound for Soulrest when Soulrest was the Imperial capital of the province. Smugglers use it now.",
+     "text": "Two-Lamp Tower is a broken stone tower on a rise, with a chipped Divines' niche at its base. Its watchmen signalled ships bound for Soulrest when Soulrest was the Imperial capital of the province. Smugglers use it now.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7709,7 +7864,7 @@
     },
     {
      "aspect": "history",
-     "text": "Mistwatch was built as a coast watch on the cape's south shore, and was left empty when the Legion withdrew at the secession.",
+     "text": "Two-Lamp Tower was built as a coast watch on the cape's south shore, and was left empty when the Legion withdrew at the secession.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7758,7 +7913,7 @@
     },
     {
      "aspect": "people",
-     "text": "Mistwatch has no residents. Xal-Tarek's patrols pass by, and sea-wreckers sometimes light a fire in the driftwood frame on the tower stump.",
+     "text": "Two-Lamp Tower has no residents. Xal-Tarek's patrols pass by, and sea-wreckers sometimes light a fire in the driftwood frame on the tower stump.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7880,10 +8035,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the smugglers' chest in the tower base",
-     "count": 1
+     "detail": "the signal-keeper's chest in the tower base, with cargo marks cut from forty crates, gold and a captain's spyglass ring",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "wreckers' tower with a second light",
+    "only": "Two lamps on one tower, a true signal for friends and a false one for other ships."
+   }
   },
   {
    "id": "imperial-ruin-m23-m103",
@@ -7895,7 +8055,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Wrackmoth is a ruined Imperial fort on the cape's north coast. It was abandoned at the secession and never garrisoned again.",
+   "summary": "Behind the gatehouse of this ruined fort the whole yard is a square lake, with the Legion's forge on an island in the middle and the barracks doors at water level. Outlaws row between the two on a table. Crocodiles come in through the flooded gate at night.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7983,7 +8143,7 @@
     },
     {
      "aspect": "people",
-     "text": "Wrackmoth has no residents. Naxan fishermen shelter in its gate on wet nights, and scavengers camp in its yard.",
+     "text": "Wrackmoth has no residents. Naxan fishermen shelter in its gate on wet nights, and scavengers camp on the island in its yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8039,7 +8199,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Outlaws camp in the yard and predators come in through the flooded gate.",
+     "text": "Outlaws camp on the island in the yard and predators come in through the flooded gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8087,7 +8247,7 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "outlaws camped in the yard",
+     "detail": "outlaws camped on the island in the yard",
      "count": 6,
      "reward": "boss-chest"
     },
@@ -8110,20 +8270,25 @@
     },
     {
      "kind": "treasure",
-     "detail": "treasure: the outlaws' stash in the yard",
+     "detail": "the outlaws' stash on the island in the yard",
      "count": 1
     },
     {
      "kind": "forge",
-     "detail": "the Legion forge in the yard with its anvil",
-     "count": 1
+     "detail": "the Legion forge on its island in the yard, with the anvil and grindstone still sound",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "grindstone",
      "detail": "grindstone by the Legion forge",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "fort with a lake for a yard",
+    "only": "A fort whose yard is a lake, with a working forge on the island in it."
+   }
   },
   {
    "id": "abandoned-village-m11-m107",
@@ -8135,14 +8300,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A village of timber halls on the cape abandoned after the 3E 427 uprisings.",
+   "summary": "Creepers grew over the eight timber halls of Zeh-Orun after the uprisings of 3E 427, and in half of them the timber has since rotted away and left a house of leaves standing by itself. Scavengers sleep in the dry ones. Something large has been turning round in the biggest.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Zeh-Orun is a ring of rotted halls in the trees above Old Goldseam. The mine's Argonian crews and their families lived there until the tribes burned the concession in 3E 427.",
+     "text": "Zeh-Orun is a ring of rotted halls in the trees above the Broken Trestle. The mine's Argonian crews and their families lived there until the tribes burned the concession in 3E 427.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8163,7 +8328,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "an abandoned village on the map beside the Old Goldseam mine; the tribes burned the Soulrest gold concessions in 3E 427 (Lore:Soulrest), so the crews' village emptied with the mine"
+       "title": "an abandoned village on the map beside the Broken Trestle mine; the tribes burned the Soulrest gold concessions in 3E 427 (Lore:Soulrest), so the crews' village emptied with the mine"
       }
      ]
     },
@@ -8202,7 +8367,7 @@
     },
     {
      "aspect": "people",
-     "text": "Zeh-Orun has no residents. Hunters from the Salaxul road pass through, and Old Goldseam scavengers sleep in its dry halls.",
+     "text": "Zeh-Orun has no residents. Hunters from the Salaxul road pass through, and the Broken Trestle scavengers sleep in its dry halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8219,7 +8384,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Old Goldseam crews and their families once lived in the village. When the mine was lost after the uprisings, the families left the village too. Salvagers from Salaxul now pull timber from the empty halls.",
+     "text": "The Broken Trestle crews and their families once lived in the village. When the mine was lost after the uprisings, the families left the village too. Salvagers from Salaxul now pull timber from the empty halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8318,15 +8483,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the miners' gold buried under a hall floor",
-     "count": 1
+     "detail": "the miners' gold buried under the floor of one hall, where the creeper grows yellow, with nuggets and a gold idol",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "swamp fungus on the rotted halls",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village of hollow leaf houses",
+    "only": "Houses of living creeper that have stood up by themselves since the timber inside them rotted."
+   }
   },
   {
    "id": "outpost-m15-m112",
@@ -8338,7 +8508,7 @@
    "siting": "island",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Xal-Tarek is a mine-burner watch post on the south coast of the cape, in the water, set to watch Soulrest's approaches.",
+   "summary": "The mainmast of an Imperial warship stands in the sea off the cape on three stays of chain. The leader of the Banu-Jaleel watchers has a hut halfway up it, and there is always one of her people in the little seat at the head, looking toward Soulrest. They shoot at Imperial clothes.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8520,10 +8690,15 @@
     },
     {
      "kind": "trainer",
-     "detail": "Expert Archery trainer, the watch leader, once the watchers are friendly",
-     "count": 1
+     "detail": "Expert Archery, the watch leader, once the watchers are friendly",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "ship's mast with a watcher on top",
+    "only": "A watch post on the mast of a sunken warship, held up by three chains."
+   }
   },
   {
    "id": "outpost-m22-m98",
@@ -8535,14 +8710,14 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Reek-Anu is a Naka-Desh river station at the northwest edge of the cape. It is three humped reed houses in a line in the river, joined by a weir walk, whose people tend fish gars and watch the water.",
+   "summary": "Three humped houses of the Naka-Desh stand in the shallows at the edge of the cape, joined by a weir that is also the path. The elder's has two doors. One is for travellers who have answered his riddle and the other is for those who have not.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Reek-Anu is a river station of the Naka-Desh near Naxan, on a bank at the northwest edge of the cape.",
+     "text": "Reek-Anu is a river station of the Naka-Desh near Naxan, in the shallows at the northwest edge of the cape.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8721,10 +8896,15 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Illusion trainer, the station elder",
-     "count": 1
+     "detail": "Journeyman Illusion, the station elder, for those who have answered his riddle",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "three houses that are a riddle",
+    "only": "A house with one door for those who have answered a riddle and another for those who have not."
+   }
   },
   {
    "id": "percar-scar",
@@ -8736,7 +8916,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Percar Scar is a long strip of dead, fire-glassed ground on the Percar hills, left by the Great Burn. Gas vents open across it and black snags stand on it.",
+   "summary": "Nothing has grown on this strip of the Percar hills since the Great Burn. The ground is fused in sheets that ring underfoot, and gas burns at the cracks. The people of the hills will not camp here, but there are burned offerings at the deepest vent. A thing of fire has been standing in it since the day the hills caught light.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8909,15 +9089,20 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "fire salts at the vents",
-     "count": 4
+     "detail": "fire salts at the vents, crusted thick enough to break off by hand",
+     "count": 4,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
      "detail": "sulphur-yellow fungus in the burned soil",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "field of fused glass and gas fires",
+    "only": "Ground melted to glass, with gas burning at the cracks and a creature of fire in the deepest one."
+   }
   },
   {
    "id": "lighthouse-9-m114",
@@ -8929,7 +9114,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Mistfall Light is a lighthouse on the south coast of the Sea of Mists. The Archwardens man it to warn ships off the shoals.",
+   "summary": "The light on this coast stands on one horn of rock and the keepers' house on the other, and a keeper going on watch crosses the sea between them on a rope bridge. The Archwardens pay four of them to do it. Their spare lamp was stolen this week. A second light has been showing on the shore below since then.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9107,14 +9292,19 @@
     },
     {
      "kind": "treasure",
-     "detail": "the wreckers' takings among the shore rocks",
-     "count": 1
+     "detail": "the wreckers' takings among the shore rocks, with a drowned mate's ring, brandy and ship's gold",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "lighthouse across a gap of sea",
+    "only": "A lighthouse on one horn of rock and its keepers' house on the other, joined by a rope bridge."
+   }
   },
   {
    "id": "shipwreck-m25-m113",
-   "name": "Wreck of the Brine Gull",
+   "name": "The Grown Ship",
    "status": "sunken",
    "held_by": "Empty; salvagers from Soulrest work the wreck",
    "population": 0,
@@ -9122,14 +9312,14 @@
    "siting": "seabed",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "The Brine Gull is a Valenwood coaster sunk off the south-west of the cape, on the sea floor near Acra-Tiin's islands.",
+   "summary": "Bosmer shipwrights grew the planking of this coaster and did not saw it, and on the sea floor near Acra-Tiin it has all dissolved. What is left is a keel, a cage of ribs and one cabin of driftwood at the stern. A sea-drake lives inside the cage. It goes in and out between the ribs.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The Brine Gull is a Bosmer coaster from Valenwood lying on the sea floor off the south-west of the cape, near Acra-Tiin's islands.",
+     "text": "The Grown Ship is a Bosmer coaster from Valenwood lying on the sea floor off the south-west of the cape, near Acra-Tiin's islands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9162,7 +9352,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Brine Gull was bound for Soulrest when she struck a reef off the cape in the dark and sank, and her grown planking has since dissolved, leaving her keel, ribs and stern cabin. Her Bosmer crew drowned with her.",
+     "text": "The Grown Ship was bound for Soulrest when she struck a reef off the cape in the dark and sank, and her grown planking has since dissolved, leaving her keel, ribs and stern cabin. Her Bosmer crew drowned with her.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9195,7 +9385,7 @@
     },
     {
      "aspect": "present",
-     "text": "Soulrest salvagers dive the Brine Gull.",
+     "text": "Soulrest salvagers dive the Grown Ship.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9229,7 +9419,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Brine Gull carried Valenwood silk and bundled bows, and Soulrest salvagers still bring up the silk and bows the sea has spared.",
+     "text": "The Grown Ship carried Valenwood silk and bundled bows, and Soulrest salvagers still bring up the silk and bows the sea has spared.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9262,7 +9452,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Acra-Tiin's fishermen will not set nets over the Brine Gull. They say that the Bosmer dead follow their own rites and resent Argonian hands.",
+     "text": "Acra-Tiin's fishermen will not set nets over the Grown Ship. They say that the Bosmer dead follow their own rites and resent Argonian hands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9350,10 +9540,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the Bosmer captain's chest in the stern",
-     "count": 1
+     "detail": "the Bosmer captain's chest in the stern cabin, with moonstone, Valenwood arrows and a bow of grown horn",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "living-wood ship gone to ribs",
+    "only": "The ribs of a ship that was grown from living wood."
+   }
   }
  ]
 }

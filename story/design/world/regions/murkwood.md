@@ -83,28 +83,11 @@ Ixu-Maan is a low cone of sharpened stakes, ring inside ring, with one steady li
 
 Built custom from the kit Argonian stilt and reed with its Lamp-Line set, to an outline of its own. <!-- place_note:outpost-m2-m79/source -->
 
-It promises the player: Free bed: the travellers' hut beside the wardens' huts; Cooking pot: the wardens' fire under the lamp pole; General goods trader: the quartermaster sells arrows, healing and cure-disease potions, poultices against poison and torches for the marsh; Skill trainer: Expert Archery (the warden-captain); Alchemy lab: the egg-tender's bench of salves. <!-- place_give:outpost-m2-m79/0; place_give:outpost-m2-m79/1; place_give:outpost-m2-m79/2; place_give:outpost-m2-m79/3; place_give:outpost-m2-m79/4 -->
+It promises the player: Free bed: the travellers' hut beside the wardens' huts; Cooking pot: the wardens' fire under the lamp pole; General goods trader: the quartermaster sells arrows, healing and cure-disease potions, poultices against poison and torches for the marsh; Skill trainer: Expert Archery, the warden-captain, who will not teach a pupil who means to go further in alone; Alchemy lab: the egg-tender's bench of salves. <!-- place_give:outpost-m2-m79/0; place_give:outpost-m2-m79/1; place_give:outpost-m2-m79/2; place_give:outpost-m2-m79/3; place_give:outpost-m2-m79/4 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses deadly ground; its loot is of the lethal band. Nothing hostile lives on the rise. The heart of the marsh begins at the foot of the south slope: medusas, wamasu, the Ghost People who steal eggs, and the Naga of Salt-Tooth Camp, who raid the nest-pit when the wardens are few. <!-- place_note:outpost-m2-m79/dangers --> <!-- place_law:outpost-m2-m79; place_danger:outpost-m2-m79 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses deadly ground; its loot is of the lethal band. Nothing hostile lives on the rise. The heart of the marsh begins at the foot of the south slope: medusas, wamasu, the Ghost People who steal eggs, and the Naga of Salt-Tooth Mound, who raid the nest-pit when the wardens are few. <!-- place_note:outpost-m2-m79/dangers --> <!-- place_law:outpost-m2-m79; place_danger:outpost-m2-m79 -->
 
 The nearest stop is the boat stop at Helstrom, 620 m away over water. Roads run from it to Helstrom (track, 780 m north-west) and Gaxu-Reet (track, 1.0 km south-east). <!-- travel_approach:outpost-m2-m79; road_node:place=outpost-m2-m79 -->
-
-
-### Dry-Fang Camp
-
-A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a tribeless Naga band; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m2-m71 -->
-
-Dry-Fang Camp is a Naga band's camp north of Helstrom. The dry mound it stands on is the ruin of an Imperial plantation post from the Third Era, with its cellars still under it. <!-- place_note:tribal-camp-m2-m71/overview --> Seven Naga live in hide lean-tos among the fallen walls and prey on the north river arm. They use the upper cellars as a store, but the strongroom's door has a lock none of them can work, and the cistern below it is full of slaughterfish. <!-- place_note:tribal-camp-m2-m71/present --> Seven tribeless Naga, adder-featured and seven to eight feet tall, led by a scarred old female. <!-- place_note:tribal-camp-m2-m71/people --> The Empire ran plantations in the marsh in the Third Era and built posts to guard the roads between them. This post was left when the roads failed. The Naga, who were road-robbers on those same roads, moved onto its dry mound and dug into the cellars for shelter. <!-- place_note:tribal-camp-m2-m71/history -->
-
-Dry-Fang is a tall Imperial gatehouse standing alone on a mound, with strings of bones hung in its arch from top to bottom like a curtain. Behind it the post's walls lie fallen in the grass, and hide lean-tos have been propped against every piece that still stands higher than a man. A stair in the old guardhouse goes down to vaulted cellars; past them is a flooded cistern, and past the cistern the strongroom's iron door. <!-- place_note:tribal-camp-m2-m71/look --> The band lives on river raids and on the sap-skins and cargo it takes from passing boats. The Imperial post once kept the pay for the plantations' guards. <!-- place_note:tribal-camp-m2-m71/economy --> The Naga follow Sithis above all. They lay their dead in the dry ground of the mound, each with a snake's fang for a marker. <!-- place_note:tribal-camp-m2-m71/faith -->
-
-Built custom from the kits Imperial frontier (the Gideon kit) with its ruin set and Imperial Workings, to an outline of its own. <!-- place_note:tribal-camp-m2-m71/source -->
-
-It promises the player: Hostile occupants: Naga raiders among the fallen walls (x6); Lesser treasure: the band's loot in the upper cellar; Boss fight: the scarred old female who leads them, in the guardhouse; Boss chest: the old female's chest in the guardhouse; Dangerous wildlife: slaughterfish in the flooded cistern (x4); Gold hoard: the paymaster's strongbox behind the Master lock; Unique item: the Plantation Captain's Sword, an Imperial officer's blade left in the strongroom. <!-- place_give:tribal-camp-m2-m71/0; place_give:tribal-camp-m2-m71/1; place_give:tribal-camp-m2-m71/2; place_give:tribal-camp-m2-m71/3; place_give:tribal-camp-m2-m71/4; place_give:tribal-camp-m2-m71/5; place_give:tribal-camp-m2-m71/6 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. The Naga ambush boats and lone travellers with poisoned blades and flee from numbers. Slaughterfish fill the cistern. The strongroom's door has a Master lock. <!-- place_note:tribal-camp-m2-m71/dangers --> <!-- place_law:tribal-camp-m2-m71; place_danger:tribal-camp-m2-m71 -->
-
-The nearest stop is the boat stop at Helstrom, 490 m away across the marsh on foot. Roads run from it to Ranvos Landing (track, 760 m north-east). <!-- travel_approach:tribal-camp-m2-m71; road_node:place=tribal-camp-m2-m71 -->
 
 
 ### Gaxu-Reet
@@ -124,11 +107,11 @@ Law: no law. It meets a visitor as hostile (held by people who attack on sight: 
 The nearest stop is the boat stop at Julo, 480 m away over water. Roads run from it to Ixu-Maan (track, 1.0 km north-west) and Helstrom (track, 1.3 km north-west). <!-- travel_approach:outpost-1-m81; road_node:place=outpost-1-m81 -->
 
 
-### Mud-Croak Camp
+### Mud-Croak Mere (also called Mud-Croak)
 
 A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a band of Paatru; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m13-m77 -->
 
-Mud-Croak Camp is a camp of the Paatru, the toad-like Argonians of the interior, on the edge of a brown mere west of Murkwood. A grotto under the mere is their holiest ground. <!-- place_note:tribal-camp-m13-m77/overview --> Seven Paatru live in the mud huts and guard the way down to the grotto. They kill outsiders on sight. They trade only with the Chime-Keepers of Nacydes, whose chimes they hang in the grotto. <!-- place_note:tribal-camp-m13-m77/present --> Seven toad-like Paatru: warriors, and a croaking elder who speaks for the dead. <!-- place_note:tribal-camp-m13-m77/people --> The Paatru have used this mere since before the Empire came. They believe that the dead return as toads, and they give each body to the pools of the grotto so that it may. <!-- place_note:tribal-camp-m13-m77/history -->
+Mud-Croak Mere is a camp of the Paatru, the toad-like Argonians of the interior, on the edge of a brown mere west of Murkwood. A grotto under the mere is their holiest ground. <!-- place_note:tribal-camp-m13-m77/overview --> Seven Paatru live in the mud huts and guard the way down to the grotto. They kill outsiders on sight. They trade only with the Chime-Keepers of Nacydes, whose chimes they hang in the grotto. <!-- place_note:tribal-camp-m13-m77/present --> Seven toad-like Paatru: warriors, and a croaking elder who speaks for the dead. <!-- place_note:tribal-camp-m13-m77/people --> The Paatru have used this mere since before the Empire came. They believe that the dead return as toads, and they give each body to the pools of the grotto so that it may. <!-- place_note:tribal-camp-m13-m77/history -->
 
 Mud-Croak is a handful of wide wet mud huts squatting at the edge of a brown mere, each with two round smoke-holes near the top, so that the whole camp seems to look back. Low broad domes of mud over reed stand half in the water with roofs of reed tufts. The elder's is the widest, and a tunnel of mud slopes down from its floor. At dusk the croaking of the Paatru starts on the bank, and then something in the ground under the player answers it. <!-- place_note:tribal-camp-m13-m77/look --> They hunt, gather frogspawn and mudpot herbs, and trade herbs to Nacydes for tuned chimes. <!-- place_note:tribal-camp-m13-m77/economy --> The Paatru believe the dead live on as toads in the grotto's pools. Their elder sings to them at a mud-shrine hung with chimes. The great frogs of the grotto are sacred to them. <!-- place_note:tribal-camp-m13-m77/faith -->
 
@@ -141,11 +124,11 @@ Law: no law. It meets a visitor as hostile (held by people who attack on sight: 
 The nearest stop is the boat stop at Gul-Tej, 450 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m13-m77; road_node:place=tribal-camp-m13-m77 -->
 
 
-### Salt-Tooth Camp
+### Salt-Tooth Mound (also called Salt-Tooth)
 
 A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a tribeless Naga band and their captives; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m7-m80 -->
 
-Salt-Tooth Camp is a Naga band's camp south-west of Helstrom, on a mound crusted white with salt. A brine spring rises in caves under it, and the band works it with captives. <!-- place_note:tribal-camp-m7-m80/overview --> Seven Naga guard the camp and the pit-head. Below, captives cut salt in the caves and sleep in pens beside the cutting faces. A one-eyed leader trades the salt and stolen fellrunner feathers to smugglers' boats. <!-- place_note:tribal-camp-m7-m80/present --> Seven tribeless Naga, led by a one-eyed male, and their captives: Argonians taken from boats and from the outposts round Helstrom. <!-- place_note:tribal-camp-m7-m80/people --> The band retreated into the deep marsh when the Imperial roads ended. They found the salt spring under the mound and learned that every market of the marsh buys salt. They took captives to cut it. <!-- place_note:tribal-camp-m7-m80/history -->
+Salt-Tooth Mound is a Naga band's camp south-west of Helstrom, on a mound crusted white with salt. A brine spring rises in caves under it, and the band works it with captives. <!-- place_note:tribal-camp-m7-m80/overview --> Seven Naga guard the camp and the pit-head. Below, captives cut salt in the caves and sleep in pens beside the cutting faces. A one-eyed leader trades the salt and stolen fellrunner feathers to smugglers' boats. <!-- place_note:tribal-camp-m7-m80/present --> Seven tribeless Naga, led by a one-eyed male, and their captives: Argonians taken from boats and from the outposts round Helstrom. <!-- place_note:tribal-camp-m7-m80/people --> The band retreated into the deep marsh when the Imperial roads ended. They found the salt spring under the mound and learned that every market of the marsh buys salt. They took captives to cut it. <!-- place_note:tribal-camp-m7-m80/history -->
 
 Salt-Tooth is a white hill split in two in green country, bare and bright as a broken tooth, with a tall timber frame standing in the split. The hide tents are pitched in hollows cut in the salt, so that only smoke can be seen from a distance. The wooden frame stands over the pit-head at the bottom of the cleft. The pit-head drops into the salt caves, where white walls shine in the torchlight, brine pools lie in the hollows and the captives' pens stand along the cutting faces. <!-- place_note:tribal-camp-m7-m80/look --> The band lives by raiding and by selling salt and stolen feathers to smugglers. <!-- place_note:tribal-camp-m7-m80/economy --> The Naga follow Sithis above all. Their dead are sunk in the brine pool with a salt-crusted fang to mark the place. <!-- place_note:tribal-camp-m7-m80/faith -->
 
@@ -156,6 +139,23 @@ It promises the player: Hostile occupants: Naga raiders on the mound and at the 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses lethal ground; its loot is of the lethal band. The Naga attack on sight. In the deepest brine pool the band keeps its river beast, a great armoured thing of the Naga's rivers, which they feed with captives who stop working. <!-- place_note:tribal-camp-m7-m80/dangers --> <!-- place_law:tribal-camp-m7-m80; place_danger:tribal-camp-m7-m80 -->
 
 The nearest stop is the boat stop at Helstrom, 720 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m7-m80; road_node:place=tribal-camp-m7-m80 -->
+
+
+### The Paymaster's Door (also called Dry-Fang)
+
+A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a tribeless Naga band; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m2-m71 -->
+
+The Paymaster's Door is a Naga band's camp north of Helstrom. The dry mound it stands on is the ruin of an Imperial plantation post from the Third Era, with its cellars still under it. <!-- place_note:tribal-camp-m2-m71/overview --> Seven Naga live in hide lean-tos among the fallen walls and prey on the north river arm. They use the upper cellars as a store, but the strongroom's door has a lock none of them can work, and the cistern below it is full of slaughterfish. <!-- place_note:tribal-camp-m2-m71/present --> Seven tribeless Naga, adder-featured and seven to eight feet tall, led by a scarred old female. <!-- place_note:tribal-camp-m2-m71/people --> The Empire ran plantations in the marsh in the Third Era and built posts to guard the roads between them. This post was left when the roads failed. The Naga, who were road-robbers on those same roads, moved onto its dry mound and dug into the cellars for shelter. <!-- place_note:tribal-camp-m2-m71/history -->
+
+Dry-Fang is a tall Imperial gatehouse standing alone on a mound, with strings of bones hung in its arch from top to bottom like a curtain. Behind it the post's walls lie fallen in the grass, and hide lean-tos have been propped against every piece that still stands higher than a man. A stair in the old guardhouse goes down to vaulted cellars; past them is a flooded cistern, and past the cistern the strongroom's iron door. <!-- place_note:tribal-camp-m2-m71/look --> The band lives on river raids and on the sap-skins and cargo it takes from passing boats. The Imperial post once kept the pay for the plantations' guards. <!-- place_note:tribal-camp-m2-m71/economy --> The Naga follow Sithis above all. They lay their dead in the dry ground of the mound, each with a snake's fang for a marker. <!-- place_note:tribal-camp-m2-m71/faith -->
+
+Built custom from the kits Imperial frontier (the Gideon kit) with its ruin set and Imperial Workings, to an outline of its own. <!-- place_note:tribal-camp-m2-m71/source -->
+
+It promises the player: Hostile occupants: Naga raiders among the fallen walls (x6); Lesser treasure: the band's loot in the upper cellar; Boss fight: the scarred old female who leads them, in the guardhouse; Boss chest: the old female's chest in the guardhouse; Dangerous wildlife: slaughterfish in the flooded cistern (x4); Gold hoard: the paymaster's strongbox behind the Master lock; Unique item: the Plantation Captain's Sword, an Imperial officer's blade left in the strongroom. <!-- place_give:tribal-camp-m2-m71/0; place_give:tribal-camp-m2-m71/1; place_give:tribal-camp-m2-m71/2; place_give:tribal-camp-m2-m71/3; place_give:tribal-camp-m2-m71/4; place_give:tribal-camp-m2-m71/5; place_give:tribal-camp-m2-m71/6 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. The Naga ambush boats and lone travellers with poisoned blades and flee from numbers. Slaughterfish fill the cistern. The strongroom's door has a Master lock. <!-- place_note:tribal-camp-m2-m71/dangers --> <!-- place_law:tribal-camp-m2-m71; place_danger:tribal-camp-m2-m71 -->
+
+The nearest stop is the boat stop at Helstrom, 490 m away across the marsh on foot. Roads run from it to Ranvos Landing (track, 760 m north-east). <!-- travel_approach:tribal-camp-m2-m71; road_node:place=tribal-camp-m2-m71 -->
 
 
 ### Tseli-Oon
@@ -185,11 +185,11 @@ Tzel-Haar is five crooked black masts on a river bank, and in a storm the lightn
 
 Built custom from the kit Argonian stilt and reed with its Storm Mast set, to an outline of its own. <!-- place_note:outpost-m13-m79/source -->
 
-It promises the player: Dangerous wildlife: spriggans at the totem's old place (x2); Dangerous wildlife: a spriggan matron; Boss chest: boss chest. <!-- place_give:outpost-m13-m79/0; place_give:outpost-m13-m79/1; place_give:outpost-m13-m79/2 -->
+It promises the player: Dangerous wildlife: spriggans at the totem's old place (x2); Dangerous wildlife: a spriggan matron; Boss chest: the ring of stones where the totem stood, with the Hutan-Tzel's offerings, amber and a storm-tempered axe, under the matron's roots. <!-- place_give:outpost-m13-m79/0; place_give:outpost-m13-m79/1; place_give:outpost-m13-m79/2 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Spriggans stand at the totem's old place; Paatru raiders from the west camp. <!-- place_note:outpost-m13-m79/dangers --> <!-- place_law:outpost-m13-m79; place_danger:outpost-m13-m79 -->
 
-The nearest stop is the boat stop at Gul-Tej, 510 m away across the marsh on foot. Roads run from it to Gul-Tej (track, 890 m west), Hutan-Aru (track, 1.4 km north) and Umpholo (track, 1.4 km north-west). <!-- travel_approach:outpost-m13-m79; road_node:place=outpost-m13-m79 -->
+The nearest stop is the boat stop at Gul-Tej, 510 m away across the marsh on foot. Roads run from it to Gul-Tej (track, 890 m west), The Lightning Mast (track, 1.4 km north) and Umpholo (track, 1.4 km north-west). <!-- travel_approach:outpost-m13-m79; road_node:place=outpost-m13-m79 -->
 
 
 ### Hokal-Ush
@@ -243,17 +243,17 @@ Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever
 The nearest stop is the boat stop at Julo, 910 m away across the marsh on foot. Roads run from it to Nacydes (track, 650 m south-west), Tydeos (track, 1.8 km south), Nemeon (track, 1.9 km south-east), Yalugo (track, 2.6 km south-east) and Myroleon (track, 3.0 km south-east). <!-- travel_approach:outpost-m3-m83; road_node:place=outpost-m3-m83 -->
 
 
-### Hiss-Bank Camp
+### The Spine (also called Hiss-Bank)
 
 A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a tribeless Naga band; 7 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m12-m74 -->
 
-Hiss-Bank Camp is a Naga camp on the western river bank. About seven Naga live in lean-tos under a root arch on a trampled bank, with a seer who reads bones. <!-- place_note:tribal-camp-m12-m74/overview --> Eight Naga camp at a bend of the western river and raid the Hutan-Tzel's boats. <!-- place_note:tribal-camp-m12-m74/present --> About eight Naga, a few young ones and a seer who reads bones. <!-- place_note:tribal-camp-m12-m74/people --> A band of the Naga who left the Panther River road after the plantations ended and settled on this dry rise. <!-- place_note:tribal-camp-m12-m74/history -->
+The Spine is a Naga camp on the western river bank. About seven Naga live in lean-tos under a root arch on a trampled bank, with a seer who reads bones. <!-- place_note:tribal-camp-m12-m74/overview --> Eight Naga camp at a bend of the western river and raid the Hutan-Tzel's boats. <!-- place_note:tribal-camp-m12-m74/present --> About eight Naga, a few young ones and a seer who reads bones. <!-- place_note:tribal-camp-m12-m74/people --> A band of the Naga who left the Panther River road after the plantations ended and settled on this dry rise. <!-- place_note:tribal-camp-m12-m74/history -->
 
 Hiss-Bank is one bare root as thick as a wagon going over the bank in a single arch, bristling along its top with fish bones as tall as men. The Naga's lean-tos are all on the inside of the arch with their backs to the root. The seer has the crown of it, on a platform between two spines, and her den is a hide-roofed hollow under the arch below the platform, with the locked chest. A landing on the river bank at the arch's foot is where the house's boat ties up. The bones on the seer's mat have been thrown for the player before the player arrives, and they are lying in the shape of the camp. <!-- place_note:tribal-camp-m12-m74/look --> The band lives by raids on the Hutan-Tzel's boats, by hunting and by forcing the Hutan-Tzel who run the ferry at Tzel-Haar to pay them. <!-- place_note:tribal-camp-m12-m74/economy --> Sithis, above all. This band has no village tree. Its members bury their dead at the water's edge on the western bank and mark each grave with a snake's fang pushed into the mud. <!-- place_note:tribal-camp-m12-m74/faith -->
 
 Built custom from the kits Argonian stilt and reed with its tribal set and Root and Sap (the Root-Roads), to an outline of its own. <!-- place_note:tribal-camp-m12-m74/source -->
 
-It promises the player: Hostile occupants: Naga raiders (x7); Boss fight: the bone-reading seer; Boss chest: boss chest. <!-- place_give:tribal-camp-m12-m74/0; place_give:tribal-camp-m12-m74/1; place_give:tribal-camp-m12-m74/2 -->
+It promises the player: Hostile occupants: Naga raiders (x7); Boss fight: the bone-reading seer; Boss chest: the seer's chest at the top of the root, with her share of every boat; Spell tome found: a poison tome, Viperbolt, that the seer took from a dead Nisswo and cannot read. <!-- place_give:tribal-camp-m12-m74/0; place_give:tribal-camp-m12-m74/1; place_give:tribal-camp-m12-m74/2; place_give:tribal-camp-m12-m74/3 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Ambush on the river and the ferry; the Hutan-Tzel fight them on sight. <!-- place_note:tribal-camp-m12-m74/dangers --> <!-- place_law:tribal-camp-m12-m74; place_danger:tribal-camp-m12-m74 -->
 
@@ -283,7 +283,7 @@ Medusas in the deep wood, Naga ambushes on the river arms, Paatru who kill on si
 
 Away from roads and towns its baseline is deadly (band 4 of 5, foes about level 35). Its ground, cell by cell: 2% safe, 1% wild, 16% dangerous, 40% deadly and 41% lethal. <!-- region:murkwood; cell:region=murkwood -->
 
-Places that fight a visitor: Orestheia (abandoned, lethal: ruined; what moved in: the knights' restless dead in the lower town's streets; the knights' dead in the barracks; the Unbound rearguard in the royal hall; the knights' dead in the chime galleries and the side hall; slaughterfish in the undercroft's deep water; the knight-captain's wraith in the kings' vault); Dry-Fang Camp (hostile, lethal: occupied: A tribeless Naga band); Gaxu-Reet (hostile, lethal: occupied: Veeskhleel, the Ghost People, who steal eggs to raise as their own); Mud-Croak Camp (hostile, lethal: occupied: A band of Paatru); Salt-Tooth Camp (hostile, lethal: occupied: A tribeless Naga band and their captives); Tseli-Oon (hostile, lethal: occupied: Hist-root zealots who kill every outsider who comes near the dead root); Hokal-Ush (abandoned, lethal: abandoned; what moved in: medusas in the reeds round the hummock; a medusa pair in the grotto's side-pools; the gorgon in the grotto's deepest pool); Hutan-Ketu (abandoned, lethal: abandoned; what moved in: wamasu young in the shallows of the bank; half-grown wamasu on the pen's lower ledges; the storm-wamasu in its flooded pen); Vesh-Aneel (abandoned, lethal: abandoned; what moved in: wisps over the deep pools round the hummock at night; the old dead in the burial niches; the wispmother in the burial chamber); Hiss-Bank Camp (hostile, deadly: a camp whose own people attack: Naga raiders). <!-- place_danger:orestheia; place_danger:tribal-camp-m2-m71; place_danger:outpost-1-m81; place_danger:tribal-camp-m13-m77; place_danger:tribal-camp-m7-m80; place_danger:outpost-1-m75; place_danger:outpost-6-m77; place_danger:outpost-m7-m77; place_danger:outpost-m3-m83; place_danger:tribal-camp-m12-m74 -->
+Places that fight a visitor: Orestheia (abandoned, lethal: ruined; what moved in: the knights' restless dead in the lower town's streets; the knights' dead in the barracks; the Unbound rearguard in the royal hall; the knights' dead in the chime galleries and the side hall; slaughterfish in the undercroft's deep water; the knight-captain's wraith in the kings' vault); Gaxu-Reet (hostile, lethal: occupied: Veeskhleel, the Ghost People, who steal eggs to raise as their own); Mud-Croak Mere (hostile, lethal: occupied: A band of Paatru); Salt-Tooth Mound (hostile, lethal: occupied: A tribeless Naga band and their captives); The Paymaster's Door (hostile, lethal: occupied: A tribeless Naga band); Tseli-Oon (hostile, lethal: occupied: Hist-root zealots who kill every outsider who comes near the dead root); Hokal-Ush (abandoned, lethal: abandoned; what moved in: medusas in the reeds round the hummock; a medusa pair in the grotto's side-pools; the gorgon in the grotto's deepest pool); Hutan-Ketu (abandoned, lethal: abandoned; what moved in: wamasu young in the shallows of the bank; half-grown wamasu on the pen's lower ledges; the storm-wamasu in its flooded pen); Vesh-Aneel (abandoned, lethal: abandoned; what moved in: wisps over the deep pools round the hummock at night; the old dead in the burial niches; the wispmother in the burial chamber); The Spine (hostile, deadly: a camp whose own people attack: Naga raiders). <!-- place_danger:orestheia; place_danger:outpost-1-m81; place_danger:tribal-camp-m13-m77; place_danger:tribal-camp-m7-m80; place_danger:tribal-camp-m2-m71; place_danger:outpost-1-m75; place_danger:outpost-6-m77; place_danger:outpost-m7-m77; place_danger:outpost-m3-m83; place_danger:tribal-camp-m12-m74 -->
 
 ## Hooks the data already holds
 
@@ -313,14 +313,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A warden's brother walked east to Hokal-Ush and has not come back. <!-- place_note:outpost-m2-m79/hooks -->
 - The wardens say the lamp must never go out, because a hunter lost in the marsh walks toward it. <!-- place_note:outpost-m2-m79/faith -->
 
-**Dry-Fang Camp.**
-
-- The paymaster's skeleton lies outside the strongroom with a broken key in the lock; the other half of the key is on the old female's belt. <!-- place_note:tribal-camp-m2-m71/hooks -->
-- A Root-Folk sap-gatherer is tied up in the upper cellar, and his kin at Ixu-Maan will pay for him. <!-- place_note:tribal-camp-m2-m71/hooks -->
-- A soldier scratched his last letter on the cistern wall in Cyrodiilic, and it tells why the post was left. <!-- place_note:tribal-camp-m2-m71/hooks -->
-- This post was left when the roads failed. <!-- place_note:tribal-camp-m2-m71/history -->
-- The band lives on river raids and on the sap-skins and cargo it takes from passing boats. <!-- place_note:tribal-camp-m2-m71/economy -->
-
 **Gaxu-Reet.**
 
 - Among the stolen eggs lies the egg-tenders' last clutch, which they marked with the Root-Folk's sap-drop; carried to Ixu-Maan or Helstrom, it would be a gift beyond price to its kin. <!-- place_note:outpost-1-m81/hooks -->
@@ -333,19 +325,27 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Now nothing leaves it but stolen eggs going south. <!-- place_note:outpost-1-m81/economy -->
 - The Ghost People believe each stolen egg is a child returned to them. <!-- place_note:outpost-1-m81/faith -->
 
-**Mud-Croak Camp.**
+**Mud-Croak Mere.**
 
 - A tuned chime from Nacydes opens the elder's ear, and he will trade the grotto's rarest herbs for it. <!-- place_note:tribal-camp-m13-m77/hooks -->
 - A hunter from Nacydes vanished at the mere's edge; his body lies in the grotto, given to the pools. <!-- place_note:tribal-camp-m13-m77/hooks -->
 - A caravan's goods lie half sunk in the mud of the mere. <!-- place_note:tribal-camp-m13-m77/hooks -->
 
-**Salt-Tooth Camp.**
+**Salt-Tooth Mound.**
 
 - Three captives can be freed from the pens; one is a sap-gatherer from Tseli-Oon who saw the root die. <!-- place_note:tribal-camp-m7-m80/hooks -->
 - The leader scratched a tally of what each smuggler paid him on a board in his tent. <!-- place_note:tribal-camp-m7-m80/hooks -->
 - The leader carries a fang-dagger of salt-white bone. <!-- place_note:tribal-camp-m7-m80/hooks -->
 - A one-eyed leader trades the salt and stolen fellrunner feathers to smugglers' boats. <!-- place_note:tribal-camp-m7-m80/present -->
 - The band lives by raiding and by selling salt and stolen feathers to smugglers. <!-- place_note:tribal-camp-m7-m80/economy -->
+
+**The Paymaster's Door.**
+
+- The paymaster's skeleton lies outside the strongroom with a broken key in the lock; the other half of the key is on the old female's belt. <!-- place_note:tribal-camp-m2-m71/hooks -->
+- A Root-Folk sap-gatherer is tied up in the upper cellar, and his kin at Ixu-Maan will pay for him. <!-- place_note:tribal-camp-m2-m71/hooks -->
+- A soldier scratched his last letter on the cistern wall in Cyrodiilic, and it tells why the post was left. <!-- place_note:tribal-camp-m2-m71/hooks -->
+- This post was left when the roads failed. <!-- place_note:tribal-camp-m2-m71/history -->
+- The band lives on river raids and on the sap-skins and cargo it takes from passing boats. <!-- place_note:tribal-camp-m2-m71/economy -->
 
 **Tseli-Oon.**
 
@@ -378,7 +378,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The lost guide's party lies drowned in the reeds within sight of the fire. <!-- place_note:outpost-m3-m83/people -->
 - A guide took a party across last autumn and lost them at the last crossing. <!-- place_note:outpost-m3-m83/history -->
 
-**Hiss-Bank Camp.**
+**The Spine.**
 
 - The Hutan-Tzel pay a bounty for the seer; a stolen totem-stone is in the camp. <!-- place_note:tribal-camp-m12-m74/hooks -->
 - Eight Naga camp at a bend of the western river and raid the Hutan-Tzel's boats. <!-- place_note:tribal-camp-m12-m74/present -->

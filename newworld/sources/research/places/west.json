@@ -581,7 +581,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Giovesse is a hamlet of squatters' huts at the foot of haunted Castle Giovesse, within arm's reach of Gideon's north gate. Its people live here because the ground is cheap and because they may find stone, iron and urns left behind by the Empire.",
+   "summary": "A few squatters live against the walls of Castle Giovesse, within arm's reach of Gideon's north gate, because the ground is cheap and the Empire left good iron in it. They grow yams in the lee of the towers. None of them sleeps on the side by the old cells.",
    "lore_page": null,
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [
@@ -836,7 +836,8 @@
     {
      "kind": "boss-chest",
      "detail": "the gaoler's chest in Tavia's old cell",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "free-bed",
@@ -874,6 +875,10 @@
      "tier": "EXTRAPOLATED",
      "source": "story/design/quests/lines/main-plot.md (the sixth quest); newworld/story/quests/main/mn06.yaml"
     }
+   },
+   "discovery": {
+    "what": "squatters' huts under a haunted castle",
+    "only": "The haunted castle whose cells the squatters will not sleep beside, with the gaoler's chest still in one of them."
    }
   },
   {
@@ -886,7 +891,7 @@
    "siting": "swamp",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Hixinoag is a raft village on the northern caravan road above Gideon. Its house-rafts are moored to stakes in a ring of channels and joined to the road by a plank causeway. It is Gideon's northern waystation and the first stop for caravans from the lake country.",
+   "summary": "House-rafts are roped end to end in a circle on the black water north of Gideon, with the rest-house at the centre and a plank causeway to the road. The rafters turn the ring when the wind is wrong, so a guest may leave by a different door from the one he came in by. Caravans from the lakes stop here first.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1060,8 +1065,9 @@
     },
     {
      "kind": "inn-room",
-     "detail": "the dry sleeping platform in the rest-house",
-     "count": 1
+     "detail": "the dry sleeping platform in the rest-house, on the hub",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -1089,7 +1095,11 @@
      "detail": "a drowned trader's satchel in the reeds",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "raft wheel with a guest-house hub",
+    "only": "A ring of house-rafts that its people turn when the wind changes."
+   }
   },
   {
    "id": "olvani",
@@ -1101,7 +1111,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Olvani is a coastal fishing village on the estuary west of Gideon, with a ferry landing for the sea road to Aphon Isle. Its people live off eels, mullet and the fares from the ferry to Aphon Isle.",
+   "summary": "Every house on this estuary has a net three times its own size on a swinging frame off the porch, and the whole village dips them together when the mullet run. The post where boats are blessed has a shrine of Dibella. Once a year they lower her into the sea in the net and lift her out again. The ferry to Aphon Isle leaves from the jetty.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1285,7 +1295,8 @@
     {
      "kind": "boat-stop",
      "detail": "the ferry to Aphon Isle",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -1307,7 +1318,11 @@
      "detail": "the shrine of Dibella that Olvani's Nibenese-descended families tend at the boat-blessing post",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village of giant lift-nets",
+    "only": "Giant dipping nets on every porch, and a goddess who is lowered into the sea once a year."
+   }
   },
   {
    "id": "fort-silvermoth",
@@ -1319,7 +1334,7 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Fort Silvermoth is an Imperial-built stone fort on the coast road between Gideon and Soulrest. The Archwardens now run it as a toll station. Its garrison follows Imperial manners and swears Argonian oaths.",
+   "summary": "Forge, stables and barracks share a single long roof in this fort between Gideon and Soulrest, which the Legion built to guard the road. The garrison has curtains and a dinner bell. A silvered moth over the door is polished every morning, and the soldiers give a different answer each time about which side it stood for.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1535,10 +1550,15 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "saltrice from the fort's paddy",
-     "count": 1
+     "detail": "saltrice from the fort's paddy, free to those who have paid the toll",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "courier house under a silver moth",
+    "only": "A garrison with curtains, a dinner bell and a silver moth that it polishes every morning."
+   }
   },
   {
    "id": "armanias",
@@ -1550,7 +1570,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Armanias is a village on the coast road south of Gideon, known for red-clay pottery fired in kilns on the dry ground. Its potters sell their wares in Gideon and to caravans bound for Soulrest.",
+   "summary": "Houses and kilns have the same shape here, a ribbed cone of red clay as high as a tree. When a family dies out its house is fired once and used as a kiln from then on. Strangers on the Soulrest road are asked to knock before they open a door.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1735,7 +1755,8 @@
     {
      "kind": "trader-general",
      "detail": "the potter's stall: clay pots and potion jars, food, iron tools and fishing spears",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "ore-vein",
@@ -1757,7 +1778,11 @@
      "detail": "a bench bed in the caravan rest-house",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village where houses become kilns",
+    "only": "Houses that are fired and used as kilns when the family in them has died out."
+   }
   },
   {
    "id": "gul-tej",
@@ -2005,7 +2030,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Calyphe is a Kothringi ruin in the Kotherra Mangroves. It is a Dibella shrine of leaf-carved stone, half sunk in mangrove roots. It is unclaimed; Gideon's diggers prise out its stone and Naka-Desh hang chimes over the altar.",
+   "summary": "Mangroves rooted on the roof of this Kothringi shrine of Dibella and sent their roots down the walls. The walls have since gone and the roots are standing in their place, leaf for leaf. The Naka-Desh hang chimes over the altar. Gideon's diggers cut them down when they come for the stone.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2208,8 +2233,18 @@
      "detail": "mangrove crocodiles and mudcrabs at the landing",
      "count": 1,
      "reward": "treasure"
+    },
+    {
+     "kind": "spell-tome",
+     "detail": "an Adept Illusion tome, Darkness, in the second shrine room behind the altar",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "shrine held up by mangroves",
+    "only": "A shrine of Dibella whose walls have gone and whose shape is still there in mangrove roots."
+   }
   },
   {
    "id": "kothringi-ruin-m25-m80",
@@ -2221,7 +2256,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Eurydike is a Kothringi ruin in the Kotherra Mangroves. It is the hall of Kothringi knights who served in Gideon's Second-Era garrison. Its dead still walk the barracks, and Gideon's diggers work its tombs.",
+   "summary": "A single row of columns stands here at the height of a mounted man's sword, all broken at one stroke. Kothringi knights in the pay of Second-Era Gideon ate and slept beside them. They still turn out at night. Gideon's diggers work the tombs by day and wolves sleep in the nave.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2420,8 +2455,9 @@
     },
     {
      "kind": "treasure",
-     "detail": "burial urns in the knights' tombs",
-     "count": 3
+     "detail": "burial urns in the knights' tombs, with silver spurs, triskelion rings and garrison pay",
+     "count": 3,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -2429,7 +2465,11 @@
      "count": 1,
      "reward": "treasure"
     }
-   ]
+   ],
+   "discovery": {
+    "what": "mess hall of dead knights",
+    "only": "A row of columns all broken at one stroke, where knights still turn out at night."
+   }
   },
   {
    "id": "kothringi-ruin-m21-m84",
@@ -2441,7 +2481,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Mnemosa is a Kothringi ruin in the Nha Enasa. It is a terrace of burial stones with a ring of chime-posts. The Naka-Desh guard its graves from looters, and its dead rise at night.",
+   "summary": "Six curved terraces of gravestones look down on a shallow pool like an audience. Each has a face carved on the side toward the water. The Naka-Desh come in pairs at the turn of the year to tend the chime-posts and are gone by dusk, when the ones in the seats get up.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2664,9 +2704,14 @@
     {
      "kind": "harvest-rare",
      "detail": "nightshade among the grave-stones (an alchemy ingredient found here alone in the region)",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "theatre of gravestones",
+    "only": "Terraces of gravestones with carved faces, all turned toward one pool."
+   }
   },
   {
    "id": "kothringi-ruin-m17-m86",
@@ -2678,7 +2723,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Pelaxis is a Kothringi ruin in the Nha Enasa. It is a river quay and a boat-house for shallow-draft Kothringi sail-and-paddle boats. Timber-scavengers come for the wood of its rotten quay. Its drowned boatwrights still walk the boat-house.",
+   "summary": "A hull has stood half built on this Kothringi slip for more than six hundred years. The drowned boatwrights come up from the lower shed at night and fix another plank to it. By morning it has gone again. Timber-scavengers who took wood from the quay found some of theirs missing too.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2885,15 +2930,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "an iron-bound boat chest in the lower shed, reached by swimming",
-     "count": 1
+     "detail": "the iron-bound boat chest in the sunken lower shed, with a master boatwright's gold, tools and a ring of water-walking",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
      "detail": "iron fittings and a sailor's purse in the boat-house",
      "count": 2
     }
-   ]
+   ],
+   "discovery": {
+    "what": "boat-yard with a ship half built",
+    "only": "A half-built ship that drowned boatwrights add a plank to every night."
+   }
   },
   {
    "id": "kothringi-ruin-m19-m79",
@@ -2905,7 +2955,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Dorianth is a Kothringi ruin in the Nha Enasa. It is a hall with a leviathan-horn carved on its lintel, the longhouse of a seafaring family. Hunters shelter in it from the rain, and its strongroom door is still shut.",
+   "summary": "A seafaring Kothringi family built this hall inland with walls that curve in to meet in a keel, and carved a leviathan's horn over the door. The keel-beam has fallen the length of the floor. Hunters light fires in the hearth when it rains and leave the back room alone. The strongroom behind the hearth has never been opened.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3089,10 +3139,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "goods in rotted crates in the hall",
-     "count": 2
+     "detail": "goods in rotted crates in the hall, with whale-ivory combs, Kothringi silver and a leviathan-horn drinking cup",
+     "count": 2,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "stone longhouse shaped like a ship",
+    "only": "A stone hall built like a ship, with its keel-beam lying the length of the floor."
+   }
   },
   {
    "id": "kothringi-ruin-m12-m93",
@@ -3104,7 +3159,7 @@
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Kyrenos is a Kothringi music-hall in the Banujha Basin, a long hall of columns open to the sky where a few chimes still turn. Its dead walk the colonnade at night. In the crypt below the stage the ghost of its chime-master, Thalia Anthemis, waits with her four dead players.",
+   "summary": "Travellers hear Kyrenos before they reach it. A few of the chimes still turn in this roofless hall of columns, which grow taller toward the stage. The Kothringi dead walk the colonnade at night, and under the stage the ghost of Thalia Anthemis, who was chime-master here, waits with her four dead players.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3314,11 +3369,16 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the players' chest at the crypt's far end",
-     "count": 1
+     "detail": "the players' chest at the crypt's far end, with their gold and the tune that opens the great door at Orestheia cut inside its lid",
+     "count": 1,
+     "sharp": true
     }
    ],
-   "culture_id": "steel-blue"
+   "culture_id": "steel-blue",
+   "discovery": {
+    "what": "open-air hall that still plays",
+    "only": "Bronze chimes that still play in a roofless hall, over the ghost of their chime-master."
+   }
   },
   {
    "id": "imperial-ruin-m19-m82",
@@ -3330,7 +3390,7 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 2,
-   "summary": "Nine Reeds Waystation is an Imperial ruin in the Nha Enasa, a stone tower with a granary and a signal fire on the road north of Gideon.",
+   "summary": "Nine reeds as thick as barrels have grown up beside this Imperial tower on the road north of Gideon. Bandits hold the tower. They drop a portcullis behind their guests and chain carters in the lower room. One of the reeds sounds hollow all the way up and comes out level with the granary roof.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3520,15 +3580,20 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the bandits' chest in the upper room",
-     "count": 1
+     "detail": "the leader's upper room, with ransom gold, a Gideon merchant's ring and the winch key of the portcullis",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
      "detail": "sacks and purses in the granary",
      "count": 2
     }
-   ]
+   ],
+   "discovery": {
+    "what": "bandit tower with giant reeds",
+    "only": "Reeds as thick as barrels, and a hollow one that comes out level with the bandits' roof."
+   }
   },
   {
    "id": "imperial-ruin-m25-m85",
@@ -3540,7 +3605,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Gideon South Watch is an Imperial ruin in the Kotherra Mangroves, a watch tower on the south side of Gideon built to watch the delta approaches.",
+   "summary": "The Empire built this tower to watch the delta south of Gideon, and it leans toward it now. Smugglers have the lantern floor, from which every boat in the channels can be seen. They land moon sugar at the pier after dark and lower it through a hatch to the cellar.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3800,7 +3865,8 @@
     {
      "kind": "boss-chest",
      "detail": "the smugglers' strongroom chest in the cellar under the hatch",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
@@ -3820,11 +3886,15 @@
      "DarkElfRace": "the Smuggler Boss, a Dunmer who brings moon sugar up the delta from the coast (main quest 6's cast)",
      "ImperialRace": "Marus Venatus, of Gideon's Nibenese-descended families, who knows the town's buyers"
     }
+   },
+   "discovery": {
+    "what": "leaning lantern tower over the delta",
+    "only": "The open lantern floor from which the smugglers watch every boat on the delta."
    }
   },
   {
    "id": "imperial-ruin-m34-m96",
-   "name": "Aphon Signal Tower",
+   "name": "The Loose Stair",
    "status": "occupied",
    "held_by": "Bramman's Brethren: lookouts on the tower",
    "population": 0,
@@ -3832,7 +3902,7 @@
    "siting": "hilltop",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Aphon Signal Tower is an Imperial ruin on Aphon Isle, a signal tower on the island's high ground that the Brethren use as a lookout over the bay.",
+   "summary": "The stair of this Imperial signal tower on Aphon Isle goes up the outside, from the ground to the burnt lamp-room. One step in five is loose, and the Brethren's lookouts know which. Their satchels hang on the ones where they like to sit.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3865,7 +3935,7 @@
     },
     {
      "aspect": "history",
-     "text": "Aphon Signal Tower stands on the high ground of Aphon Isle, paired with the view-house so that a fire on one could be seen from the other across the bay. It was built under the Empire. Its lamp has gone untended since the secession. In 4E 196 the Brethren took it with the Watch.",
+     "text": "The Loose Stair stands on the high ground of Aphon Isle, paired with the view-house so that a fire on one could be seen from the other across the bay. It was built under the Empire. Its lamp has gone untended since the secession. In 4E 196 the Brethren took it with the Watch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4052,14 +4122,19 @@
     },
     {
      "kind": "skill-book",
-     "detail": "a Legion signaller's copy of a Marksman skill book left in the lamp-room",
-     "count": 1
+     "detail": "a Legion signaller's copy of a Marksman skill book, wedged under the lamp-room's one good chair",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "lookout tower with no rail",
+    "only": "A stair up the outside of a tower with one step in five loose."
+   }
   },
   {
    "id": "tribal-camp-m16-m82",
-   "name": "Ixha-Neeth Camp",
+   "name": "The Long Blind",
    "status": "inhabited",
    "held_by": "A Paatru hunting party of the Middle Argonian forest",
    "population": 6,
@@ -4067,10 +4142,14 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Ixha-Neeth Camp is a Paatru hunters' camp in the Nha Enasa. It lies on a riverbank among reeds, with a smoke-rack and a drawn-up boat.",
+   "summary": "The lean-tos of these Paatru hunters are plastered to look like the river bank and open on the water side. Deer come down to drink a spear's length from their beds. They trade hides with travellers at the hearth pit and ask them to keep their voices down.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Ixha-Neeth"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -4271,14 +4350,19 @@
     },
     {
      "kind": "treasure",
-     "detail": "a hunter's cache of hides and coin on a reed platform",
-     "count": 1
+     "detail": "a hunter's cache on the sunk reed platform, with rolled hides, coin and a poisoned bow",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "camp that hunts from bed",
+    "only": "Hides plastered to look like a river bank, where hunters shoot deer from their beds."
+   }
   },
   {
    "id": "tribal-camp-m18-m91",
-   "name": "Veshu-Taal Camp",
+   "name": "The Wet Ring",
    "status": "inhabited",
    "held_by": "A Paatru hunting party of the Middle Argonian forest",
    "population": 6,
@@ -4286,10 +4370,14 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Veshu-Taal Camp is a Paatru hunters' camp in the Banujha Basin. It lies on dry ground at the basin's north edge, close to Mine-Burner land.",
+   "summary": "Every dawn the toad-folk here plaster their hoop shelters with fresh mud by hand, because Paatru skin cracks when a house dries out. They leave meat for the Mine-Burners on a boundary stone and do not go past it. The meat has not been taken for three nights.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Veshu-Taal"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -4469,8 +4557,9 @@
    "gives": [
     {
      "kind": "trader-hunter",
-     "detail": "a Paatru hunter who buys hides and meat",
-     "count": 1
+     "detail": "a Paatru hunter who buys hides and meat and sells frog-skin wraps against poison",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "tanning-rack",
@@ -4498,7 +4587,11 @@
      "detail": "a hide bundle and purse at the boundary stone",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "Paatru huts plastered every morning",
+    "only": "Houses that are plastered with wet mud every dawn, for a people whose skin cracks when it dries."
+   }
   },
   {
    "id": "tribal-camp-m22-m83",
@@ -4510,7 +4603,7 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Nul-Sakeesh Camp is a Paatru hunters' camp in the Nha Enasa. It lies against a Kothringi ruin, whose standing walls the hunters roof for shelter.",
+   "summary": "A band of Paatru has roofed two thirds of a Kothringi roundhouse with skins and sleeps against the third that is still standing. The dead in the inner rooms knock on the wall at night. The hide-seller knocks back. He says that they stop sooner if they are answered.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4708,8 +4801,9 @@
     },
     {
      "kind": "free-bed",
-     "detail": "a hide bedroll in the roofed room",
-     "count": 1
+     "detail": "a hide bedroll in the roofed room, against the wall that knocks",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-foes",
@@ -4722,11 +4816,15 @@
      "detail": "burial urns in the inner rooms",
      "count": 2
     }
-   ]
+   ],
+   "discovery": {
+    "what": "hide tent on a haunted ruin",
+    "only": "A wall that the dead knock on at night, and a hide-seller who knocks back."
+   }
   },
   {
    "id": "outpost-m14-m89",
-   "name": "Ukeel Station",
+   "name": "The Turtle's Mouth",
    "status": "inhabited",
    "held_by": "Naka-Desh river-folk",
    "population": 4,
@@ -4734,14 +4832,14 @@
    "siting": "swamp",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Ukeel Station is a small marsh landing in the Banujha Basin. It stands on the banks of the Banujha, where Naka-Desh fishers net osheeja gar and trade at the water's edge.",
+   "summary": "A Naka-Desh house thatched to the ground sits on the bank like a turtle with its mouth to the water. Fish scales pressed into the clay of the threshold spell out a riddle. The fisher asks it of every customer and charges those who know it already.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ukeel Station is a humped reed house thatched to the ground on the bank of the Banujha, with a fish-rack, a net-drying frame and a boat landing. Five Naka-Desh run it.",
+     "text": "The Turtle's Mouth is a humped reed house thatched to the ground on the bank of the Banujha, with a fish-rack, a net-drying frame and a boat landing. Five Naka-Desh run it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4768,7 +4866,7 @@
     },
     {
      "aspect": "history",
-     "text": "Ukeel Station is a net-mending landing on the Banujha, where the Naka-Desh river-folk meet the Mine-Burners of the basin. The same few families have lived there for generations and rebuild its hoops and thatch when they rot.",
+     "text": "The Turtle's Mouth is a net-mending landing on the Banujha, where the Naka-Desh river-folk meet the Mine-Burners of the basin. The same few families have lived there for generations and rebuild its hoops and thatch when they rot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4931,8 +5029,9 @@
    "gives": [
     {
      "kind": "fishing",
-     "detail": "osheeja gar from the landing",
-     "count": 1
+     "detail": "osheeja gar from the landing, the fattest in the Banujha",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-innkeeper",
@@ -4955,11 +5054,15 @@
      "detail": "a sunken net-chest off the landing",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "humped fish-house with a riddle door",
+    "only": "A riddle set in fish scales on a doorstep, with better prices for a new answer."
+   }
   },
   {
    "id": "outpost-m18-m84",
-   "name": "Sakeepa Station",
+   "name": "The Hatch",
    "status": "inhabited",
    "held_by": "Naka-Desh river-folk",
    "population": 4,
@@ -4967,14 +5070,14 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Sakeepa Station is a small river station in the Nha Enasa. It stands on the Nha Enasa channel east of Gideon, where the river-folk trade with Gul-Tej.",
+   "summary": "Two Naka-Desh families bent poles from both banks of this channel east of Gideon until they met, and they live in the two halves of the arch. Boats trade as they pass underneath. The counter is a hatch in the floor, and goods come down on a line. Purses sometimes miss the boat.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sakeepa Station is a reed-thatched bridge-house arched over a bend of the Nha Enasa channel, with a boat-landing at one end and poled barges moored beneath. Five Naka-Desh live there and run it.",
+     "text": "The Hatch is a reed-thatched bridge-house arched over a bend of the Nha Enasa channel, with a boat-landing at one end and poled barges moored beneath. Five Naka-Desh live there and run it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5001,7 +5104,7 @@
     },
     {
      "aspect": "history",
-     "text": "Sakeepa Station stands at a bend of the channel east of Gideon, where the river-folk meet the boats from Gul-Tej. It is older than the Archwardens, the Xeech-Leel's wardens who man the old Imperial forts as toll stations. The same few families have rebuilt it many times.",
+     "text": "The Hatch stands at a bend of the channel east of Gideon, where the river-folk meet the boats from Gul-Tej. It is older than the Archwardens, the Xeech-Leel's wardens who man the old Imperial forts as toll stations. The same few families have rebuilt it many times.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5159,8 +5262,9 @@
    "gives": [
     {
      "kind": "fishing",
-     "detail": "gar in the channel bend",
-     "count": 1
+     "detail": "gar in the channel bend, straight down through the floor",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-hunter",
@@ -5178,11 +5282,15 @@
      "detail": "a boatman's lost purse under the landing",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "house arched over a channel",
+    "only": "A shop that sells through a hatch in its floor to boats passing underneath."
+   }
   },
   {
    "id": "outpost-m20-m77",
-   "name": "Nahk-Zeel Station",
+   "name": "The Hide Masts",
    "status": "inhabited",
    "held_by": "Naka-Desh river-folk",
    "population": 4,
@@ -5190,14 +5298,18 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Nahk-Zeel Station is a small river station in the Nha Enasa. It stands at the northern edge of Nha Enasa, close to Gul-Tej and the Paatru camps.",
+   "summary": "Hides hang to dry on three masts over this river station and can be counted from a mile off. The Naka-Desh put a price at the foot of each rope and go indoors. Paatru hunters come after dark and leave their skins and take their goods, and the girl who runs messages between the two is not asked what she has seen.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Nahk-Zeel"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Nahk-Zeel Station is a humped reed house at the foot of three masts of drying hides, with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh live there and tend a lamp for passing boats.",
+     "text": "The Hide Masts is a humped reed house at the foot of three masts of drying hides, with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh live there and tend a lamp for passing boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5224,7 +5336,7 @@
     },
     {
      "aspect": "history",
-     "text": "Nahk-Zeel Station stands at the northern edge of the Nha Enasa, where the channels thin out toward Gul-Tej. The Naka-Desh run it as the meeting point where Paatru hunters bring hides down to the river trade.",
+     "text": "The Hide Masts stands at the northern edge of the Nha Enasa, where the channels thin out toward Gul-Tej. The Naka-Desh run it as the meeting point where Paatru hunters bring hides down to the river trade.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5393,8 +5505,9 @@
    "gives": [
     {
      "kind": "trader-hunter",
-     "detail": "a Naka-Desh trader who buys Paatru hides",
-     "count": 1
+     "detail": "a Naka-Desh trader who buys Paatru hides, crocodile above all, at the best price in Nha Enasa",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -5417,7 +5530,11 @@
      "detail": "a hide bundle lost in the reeds",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "hide market on ship's spars",
+    "only": "A market with no seller in sight, where the price hangs at the foot of each rope."
+   }
   },
   {
    "id": "outpost-m25-m90",
@@ -5429,7 +5546,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Teth-Kasa Station is a small river station in the Kotherra Mangroves. It stands among the mangrove channels south of Gideon and is the Naka-Desh's western-most post.",
+   "summary": "The Naka-Desh twist rope in a shed as long as a street over the mangrove channels south of Gideon, walking backwards all day. They sleep at the landing end in hammocks of their own make. A crate from the last great flood is wedged in the roots above their heads, and each year they bet on whether it will fall.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5637,8 +5754,9 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a rope-maker selling rope, fish, mangrove bark as an alchemy ingredient, and fishing spears",
-     "count": 1
+     "detail": "the rope-makers sell rope, nets, fishing spears and iron hatchets, with mangrove bark as an alchemy ingredient",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -5651,7 +5769,11 @@
      "detail": "a drifted crate wedged in the mangrove roots",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "rope-walk over the mangrove channels",
+    "only": "A rope-walk as long as a street, with a crate wedged above it that the makers bet on."
+   }
   },
   {
    "id": "outpost-m23-m80",
@@ -5663,7 +5785,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Sarth-Hul Station is a small Root-Folk hunting and egg-tending station in the Nha Enasa. It lies deep in Nha Enasa's reeds, a bowl-shaped woven nest where hunters tend a Hist sapling and a clutch of eggs.",
+   "summary": "Hunters of the Root-Folk planted a cutting of their forest Hist deep in the reeds of Nha Enasa and wove a bowl round the sapling to sleep in, with their eggs and their fire inside. They add a stone to the ring at its foot for every night that it has been watched. The ring goes back eleven years. One of the hunters is late home.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5888,9 +6010,14 @@
     {
      "kind": "communion",
      "detail": "the Hist's communion Hide in the Reeds (unseen and silent for 30 seconds, broken by any act), given once by the Saxhleel who runs the station for a deed. A hunter is lost in the reeds, hurt, among crocodiles and snakes. The player finds him and heals him or gives him a potion, and then he walks home.",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "bowl of reeds round a young Hist",
+    "only": "A woven bowl round a Hist sapling, and a ring of stones for the nights that it has been guarded."
+   }
   },
   {
    "id": "outpost-m17-m97",
@@ -5902,7 +6029,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Olaxa Station is a small Root-Folk hunting and egg-tending station in the Banujha Basin. It lies in the basin's northern reeds, a woven basket house on a cypress stump with a drying rack and an egg-hut.",
+   "summary": "Clutches from three Root-Folk families hang in woven baskets in the round egg-hut of this station, one egg to a basket, in the smoke of the fish-rack. The tenders say that smoke makes a calm hatchling. Visitors are asked to leave a coin in the bowl and to speak quietly.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6110,8 +6237,9 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "a Root-Folk hunter selling dried fish",
-     "count": 1
+     "detail": "a Root-Folk hunter selling dried gar, and smoked marsh-bird eggs that restore health and magicka",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
@@ -6129,11 +6257,15 @@
      "detail": "an egg-hut offering bowl of coins",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "egg-baskets hung in fish smoke",
+    "only": "Eggs hung one to a basket in fish smoke, to make calm hatchlings."
+   }
   },
   {
    "id": "outpost-m9-m99",
-   "name": "Zul-Meeka Station",
+   "name": "Rootsling",
    "status": "inhabited",
    "held_by": "Root-Folk of Helstrom",
    "population": 4,
@@ -6141,14 +6273,18 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Zul-Meeka Station is a small Root-Folk hunting and egg-tending station in the Banujha Basin. It lies on the south-east basin's edge, near the Lilmothiit den and the abandoned village.",
+   "summary": "A Hist whose trunk is a day's walk away sends one root looping over this corner of the basin, and the station's hut swings from the loop on ropes. Its people tend eggs in the shade beneath. They tell travellers which paths to avoid for Meris-Keth and Ra'tal Den, and how long the last ones who did not listen were gone.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Zul-Meeka"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Zul-Meeka Station is a hut hung in the loop of a trained Hist root at the swamp's edge, with an egg-hut beneath it, from which a lookout watches the path. Four Saxhleel are stationed there.",
+     "text": "Rootsling is a hut hung in the loop of a trained Hist root at the swamp's edge, with an egg-hut beneath it, from which a lookout watches the path. Four Saxhleel are stationed there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6174,7 +6310,7 @@
     },
     {
      "aspect": "history",
-     "text": "Zul-Meeka Station stands on the south-east edge of the Banujha Basin, near an empty Lilmothiit den and the abandoned village of Meris-Keth. The Root-Folk run it so that the Mine-Burners' sap-gatherers have somewhere to rest near the sick Hist of the dead village.",
+     "text": "Rootsling stands on the south-east edge of the Banujha Basin, near an empty Lilmothiit den and the abandoned village of Meris-Keth. The Root-Folk run it so that the Mine-Burners' sap-gatherers have somewhere to rest near the sick Hist of the dead village.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6348,8 +6484,9 @@
    "gives": [
     {
      "kind": "trainer",
-     "detail": "Journeyman Sneak trainer, the station lookout",
-     "count": 1
+     "detail": "Journeyman Sneak, the station's lookout, who learned it fetching eggs back from the Lilmothiit den",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -6372,11 +6509,15 @@
      "detail": "a hunter's cache in a hollow stump",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "hut hanging from a Hist root",
+    "only": "A hut swinging on ropes from a root of a Hist that stands a day's walk away."
+   }
   },
   {
    "id": "outpost-m11-m102",
-   "name": "Banu-Veeth Post",
+   "name": "The Crossed Trunks",
    "status": "inhabited",
    "held_by": "Mine-Burner tribes of the Banujha",
    "population": 4,
@@ -6384,14 +6525,18 @@
    "siting": "riverbank",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Banu-Veeth Post is a small watch post in the Banujha Basin. It stands on the water at the south of the basin, and its watchers guard the channel toward Soulrest.",
+   "summary": "Two great tree-trunks cross in the middle of the channel to Soulrest, with a watch hut in the fork. Six Mine-Burners live up there and take a toll in salt or iron. A smuggler who did not stop for the chain left his boat there, and his crate is still under it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Banu-Veeth"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Banu-Veeth Post is a great X of two crossed tree-trunks standing in the channel, with a watch hut and lookout in its upper fork, a long boat-landing and a toll chain across the channel. Six Mine-Burner watchers live on it.",
+     "text": "The Crossed Trunks is a great X of two crossed tree-trunks standing in the channel, with a watch hut and lookout in its upper fork, a long boat-landing and a toll chain across the channel. Six Mine-Burner watchers live on it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6417,7 +6562,7 @@
     },
     {
      "aspect": "history",
-     "text": "Banu-Veeth Post is a Mine-Burner watch post at the south of the Banujha Basin, and from it the watchers can see across the water toward Soulrest. The tribes who burned the Imperial mines in 3E 427 set the first watch here against Soulrest's diggers.",
+     "text": "The Crossed Trunks is a Mine-Burner watch post at the south of the Banujha Basin, and from it the watchers can see across the water toward Soulrest. The tribes who burned the Imperial mines in 3E 427 set the first watch here against Soulrest's diggers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6588,14 +6733,19 @@
     },
     {
      "kind": "treasure",
-     "detail": "a smuggler's sunken crate by the chain",
-     "count": 1
+     "detail": "the smuggler's crate on the bottom inside the toll chain, with Dunmer glass arrows, skooma and a pilot's gold",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "watch post in two leaning trees",
+    "only": "A watch hut in the fork of two crossed trunks in the middle of a channel."
+   }
   },
   {
    "id": "outpost-m13-m96",
-   "name": "Jal-Resh Post",
+   "name": "The Basin Horn",
    "status": "inhabited",
    "held_by": "Mine-Burner tribes of the Banujha",
    "population": 4,
@@ -6603,14 +6753,18 @@
    "siting": "swamp",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Jal-Resh Post is a small watch post in the Banujha Basin. It stands on the Banujha waters between Jarecai and Kharaxos.",
+   "summary": "A horn as long as a canoe lies on a swivel over the water between Jarecai and Kharaxos. One note calls the warriors of the first town and another those of the second. Two war-canoes hang on ropes under the floor with their paddles already in them.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Jal-Resh"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Jal-Resh Post is a two-room stilt tower at a channel bend, with a signal horn on its roof and two war-canoes hung under its lower floor. Six Mine-Burners stand watch here.",
+     "text": "The Basin Horn is a two-room stilt tower at a channel bend, with a signal horn on its roof and two war-canoes hung under its lower floor. Six Mine-Burners stand watch here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6636,7 +6790,7 @@
     },
     {
      "aspect": "history",
-     "text": "Jal-Resh Post is a Mine-Burner watch post on the water between Jarecai and Kharaxos. The tribes built it to stop diggers from reaching the burned mine ground between the two towns.",
+     "text": "The Basin Horn is a Mine-Burner watch post on the water between Jarecai and Kharaxos. The tribes built it to stop diggers from reaching the burned mine ground between the two towns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6796,8 +6950,9 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "a watcher selling salvaged mine iron and arrows",
-     "count": 1
+     "detail": "a watcher selling salvaged mine iron, arrows and iron war-axes beaten from Imperial rails",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -6810,11 +6965,15 @@
      "detail": "a digger's dropped satchel on the bank",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "great horn on four posts",
+    "only": "A horn as long as a canoe that calls the warriors of two towns."
+   }
   },
   {
    "id": "outpost-m16-m87",
-   "name": "Xul-Banu Post",
+   "name": "The Gate of Hands",
    "status": "inhabited",
    "held_by": "Mine-Burner tribes of the Banujha",
    "population": 4,
@@ -6822,14 +6981,18 @@
    "siting": "riverbank",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Xul-Banu Post is a small watch post in the Banujha Basin. It stands at the basin's north-west edge, facing Nha Enasa and Gul-Tej.",
+   "summary": "A single great hide hangs across the water where the Banujha meets Nha Enasa, and it is raised when the border is open. Each guard who has served here has left a painted hand on it. The oldest prints have four fingers, and the watchers do not know why.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Xul-Banu"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Xul-Banu Post is a tall gate of two leaning mine props with a plank room across its top and a trading float tied between its feet. Six Mine-Burners stand the watch.",
+     "text": "The Gate of Hands is a tall gate of two leaning mine props with a plank room across its top and a trading float tied between its feet. Six Mine-Burners stand the watch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6855,7 +7018,7 @@
     },
     {
      "aspect": "history",
-     "text": "Xul-Banu Post is a Mine-Burner watch post on the basin's north-west edge, where the basin's water meets the Naka-Desh channels. The post has grown with the river trade from Gul-Tej, and the crews of the boats from Gul-Tej pay its watchers a toll.",
+     "text": "The Gate of Hands is a Mine-Burner watch post on the basin's north-west edge, where the basin's water meets the Naka-Desh channels. The post has grown with the river trade from Gul-Tej, and the crews of the boats from Gul-Tej pay its watchers a toll.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6905,7 +7068,7 @@
     },
     {
      "aspect": "people",
-     "text": "Six Mine-Burner Argonians: a post-captain, two watchers, a trader and two youths. They are on good terms with the Naka-Desh of Sakeepa Station.",
+     "text": "Six Mine-Burner Argonians: a post-captain, two watchers, a trader and two youths. They are on good terms with the Naka-Desh of the Hatch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7020,8 +7183,9 @@
    "gives": [
     {
      "kind": "trainer",
-     "detail": "Journeyman Light Armor trainer, the watch-leader",
-     "count": 1
+     "detail": "Journeyman Light Armor, the watch-leader, whose hand is the newest on the hide",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -7039,11 +7203,15 @@
      "detail": "a smuggler's cache under the post",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "border gate of printed hide",
+    "only": "A painted hide raised like a gate, with the handprint of every guard who has served there."
+   }
   },
   {
    "id": "outpost-m19-m103",
-   "name": "Deshaa Post",
+   "name": "The Purse Beam",
    "status": "inhabited",
    "held_by": "Mine-Burner tribes of the Banujha",
    "population": 4,
@@ -7051,14 +7219,14 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Deshaa Post is a small watch post in the Banujha Basin. It stands at the south-west edge of the basin, and its watchers guard the road toward Soulrest and Chasepoint.",
+   "summary": "The road to Chasepoint passes under a watch room on trestles, and the lookout sits above that in the first wagon ever taken here in toll. A row of purses is nailed along the beam that a tall rider has to duck under. Each belonged to a bandit who tried the post at night.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Deshaa Post is a trestle watch room bridging the road, with an Imperial wagon on its roof as a lookout and the toll gate beneath, beside a raised causeway. Six Mine-Burners man it.",
+     "text": "The Purse Beam is a trestle watch room bridging the road, with an Imperial wagon on its roof as a lookout and the toll gate beneath, beside a raised causeway. Six Mine-Burners man it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7084,7 +7252,7 @@
     },
     {
      "aspect": "history",
-     "text": "Deshaa Post is a Mine-Burner watch post at the basin's south-west edge, beside the road toward Soulrest and Chasepoint. The tribes set it there to decide who uses the road out of their basin.",
+     "text": "The Purse Beam is a Mine-Burner watch post at the basin's south-west edge, beside the road toward Soulrest and Chasepoint. The tribes set it there to decide who uses the road out of their basin.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7243,8 +7411,9 @@
    "gives": [
     {
      "kind": "trainer",
-     "detail": "Journeyman One-handed trainer, the watch-leader",
-     "count": 1
+     "detail": "Journeyman One-handed, the watch-leader, who teaches the cut for a rider's belt",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -7269,11 +7438,15 @@
      "count": 1,
      "reward": "treasure",
      "setting": "nearby",
-     "spot": "the road beyond Deshaa Post",
+     "spot": "the road beyond the Purse Beam",
      "bearing_deg": 309,
      "distance_m": 120
     }
-   ]
+   ],
+   "discovery": {
+    "what": "toll bridge with a wagon on top",
+    "only": "A row of dead bandits' purses nailed over the road, under a wagon taken in toll."
+   }
   },
   {
    "id": "jarecai",
@@ -7847,7 +8020,7 @@
    "siting": "island",
    "danger_band_id": "D4",
    "importance": 2,
-   "summary": "Oeneas is a hamlet of the Chime-Keepers on the water of the basin's eastern reaches. Its tin chimes carry across the water.",
+   "summary": "Three families share one round stone tower on the basin's eastern water, a floor each, with the forge at the bottom beside a gate for boats. They beat out its copper roof themselves in one winter. The smith strikes a chime to tell the far shore when he has rings to sell.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8074,8 +8247,9 @@
    "gives": [
     {
      "kind": "trader-jeweller",
-     "detail": "the chime-smith: tin and copper chimes, ingots and rings",
-     "count": 1
+     "detail": "the chime-smith: tin and copper chimes, ingots, rings and amulets ready for an enchanter",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "forge",
@@ -8092,11 +8266,15 @@
      "detail": "the boat-house fire",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "copper-roofed tower on the water",
+    "only": "A copper roof that three families beat out by hand, and a chime for rings."
+   }
   },
   {
    "id": "logging-camp-m19-m101",
-   "name": "Redtimber Camp",
+   "name": "The Red Stack",
    "status": "inhabited",
    "held_by": "Soulrest's timber crew, paying the Mine-Burners in kind",
    "population": 3,
@@ -8104,7 +8282,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Redtimber Camp is a small timber camp at the basin's south edge, worked for Soulrest's merchant council. Its loggers cut red mangrove and stack the logs at a landing on the channel.",
+   "summary": "The loggers of this camp live in two rooms framed inside the pile of red mangrove that they are waiting to sell. When a raft of logs goes to Soulrest they pull down their bedroom and stack another. The foreman's room is behind the logs that he always finds a reason not to sell.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8308,8 +8486,9 @@
     },
     {
      "kind": "free-bed",
-     "detail": "a logger's bunk",
-     "count": 1
+     "detail": "a logger's bunk in the middle of the stack, warm and dry until the timber is sold",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "cooking-pot",
@@ -8327,7 +8506,11 @@
      "detail": "a chest in the foreman's room in the log stack",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "camp inside its own timber",
+    "only": "A camp whose bedrooms are part of the stack of timber that is for sale."
+   }
   },
   {
    "id": "abandoned-village-m10-m100",
@@ -8339,7 +8522,7 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Meris-Keth is a dead stilt village in the south-east Banujha Basin, round a Hist that has gone grey. Its families left without staking their dead, and Khajiit smugglers moved into the dry halls. Under the dead Hist lies the root-hollow where the unstaked dead lie in the water, and at night they climb the walkways.",
+   "summary": "When the Hist of this village went grey and its roots began to rot, the mud sank and every hall in the circle tipped inward. The families left without staking their dead. Khajiit smugglers sleep in the dry halls now, on beds wedged level with crates, and stay off the walkways after dark, when the unstaked dead climb out of the root-hollow.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8612,10 +8795,15 @@
     {
      "kind": "unique-item",
      "detail": "the Last Stake of Meris-Keth, the headman's carved grave-stake, a staff that turns the dead",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
-   "culture_id": "steel-blue"
+   "culture_id": "steel-blue",
+   "discovery": {
+    "what": "tilted village round a dying Hist",
+    "only": "Halls with floors tipped toward a dying Hist, and beds wedged level with crates."
+   }
   },
   {
    "id": "lilmothiit-ruin-m6-m97",
@@ -8627,7 +8815,7 @@
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Ra'tal Den is a grassed dome of the Lilmothiit, the fox-folk who once lived along the southern coast. When an invader came, the fox-folk hid their young in a warren behind its hearth chamber. The Shadowscales now use the dome for their trials, and they have set the warren with traps.",
+   "summary": "Behind the hearth of this grassed dome the Lilmothiit dug a warren to hide their young from an invader. Scraps of orange paper kites still lie in the passages and have not rotted. The Shadowscales set the warren with traps for their own trials, and a giant crab has since moved into the hearth chamber.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8929,10 +9117,15 @@
     {
      "kind": "unique-item",
      "detail": "the Kit-Charm, a fox-folk charm of orange paper and bone that helps its wearer go unseen, in the hidden kit-cache past the traps",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
-   "culture_id": "steel-blue"
+   "culture_id": "steel-blue",
+   "discovery": {
+    "what": "fox-folk warren of hidden children",
+    "only": "A warren that was dug to hide children and that the Shadowscales have set with traps."
+   }
   },
   {
    "id": "aphon-belvedere",
@@ -8945,7 +9138,7 @@
    "siting": "hilltop",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Bramman's Watch is the seat of Bramman's Brethren on Aphon Isle. It is an old Imperial view-house and its tower on the island's rise, which the pirates took from the Xeech-Leel's customs watch in 4E 196.",
+   "summary": "Bramman's Brethren drove the customs watch out of an Imperial view-house on Aphon Isle in 4E 196 and have repainted it white every year since. One-Eye, their captain, sits on the verandah on the side that faces Olvani. A covered ladderway goes down the rock to the tower where the crews live.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [
@@ -9228,10 +9421,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's sea chest in the view-house",
-     "count": 1
+     "detail": "One-Eye's sea chest in the view-house, with the Brethren's prize money, a pearl-handled cutlass and a chart of the bay",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "whitewashed seat of a pirate captain",
+    "only": "A pirate captain's house in an Imperial viewing pavilion that his crews paint white every year."
+   }
   },
   {
    "id": "cave-m32-m92",
@@ -9243,7 +9441,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Kelp-Mouth Cave is a sea cave on Aphon Isle's eastern shore, with a dry outer chamber and a flooded inner one. Bramman's Brethren keep their prize store in it.",
+   "summary": "Bramman's Brethren put their prizes where a thief has to swim for them. Behind the dry chamber where the store crew sleep, a pool goes under a lip of rock to a second cave lit green from a hole in its roof. The mate counts his divers down and counts them back.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9551,8 +9749,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the store chest in the flooded inner chamber, reached by swimming",
-     "count": 1
+     "detail": "the store chest beyond the flooded lip, with the Brethren's best prizes in sealed jars, with a waterbreathing ring",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
@@ -9570,7 +9769,11 @@
      "detail": "kelp and clams at the cave mouth",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "pirate store behind an underwater lip",
+    "only": "A pirate store that can be reached only by swimming under a lip of rock."
+   }
   },
   {
    "id": "shipwreck-m30-m91",
@@ -9582,7 +9785,7 @@
    "siting": "seabed",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "The Grey Heron is the wreck of a Leyawiin merchantman that struck the bar off Gideon's estuary in the last years before the secession. It lies on the floor of Topal Bay with part of its Cyrodiilic cargo still in the hold.",
+   "summary": "A Leyawiin merchantman struck the bar off Gideon's estuary in the last years before the secession and opened from end to end like a pod. Divers have brought up a few casks of her wine, and it was good. The rest is behind fallen beams in the hold with her iron, and a cask that breaks loose comes up by itself in the bay.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9884,8 +10087,9 @@
     },
     {
      "kind": "treasure",
-     "detail": "Cyrodiilic wine casks and iron ingots in the hold",
-     "count": 3
+     "detail": "iron ingots and whole casks of Cyrodiilic wine in the hold",
+     "count": 3,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -9903,6 +10107,10 @@
     "symbol_id": "icon.shipwreck",
     "place_kind_id": "shipwreck",
     "why": "moved from the map's mark (Skyrim cell (-67, -15) after the origin move, outside the mainland's wall) into Topal Bay off Olvani (owner, #111, 2026-11-30: the player dives to it from Olvani's jetty): 30 m of water at the centre and water all round for 60 m, measured on the world's heights; 3.5 cells inside the wall, about 210 m south of Olvani"
+   },
+   "discovery": {
+    "what": "merchantman opened along her keel",
+    "only": "Casks of old Cyrodiilic wine that come up from a wreck by themselves."
    }
   },
   {
@@ -9915,7 +10123,7 @@
    "siting": "seabed",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "The Sallow Anne is a smuggler's sloop wrecked on the rocks off Aphon Isle while a rival crew chased it. Its moon sugar and Valenwood silk lie in the hold, and its captain's strongbox has never been found.",
+   "summary": "A smuggler's crew ran their sloop into a cleft in the rocks off Aphon Isle to spite the rivals who were chasing them, and she hangs there nose down without touching the bottom. The rivals got their share of the silk, but her captain's strongbox has never turned up on any beach.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -10127,10 +10335,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "oilcloth bundles of Valenwood silk and moon sugar in the hold",
-     "count": 2
+     "detail": "oilcloth bundles in the hold, still dry, with Valenwood silk, moon sugar and a pair of muffled boots",
+     "count": 2,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "sloop wedged upright in a sea-cleft",
+    "only": "A sloop hanging nose down in a cleft of rock without touching the bottom."
+   }
   },
   {
    "id": "fort-shellmoth",
@@ -10142,7 +10355,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Fort Shellmoth is an Imperial-built coastal fort near Soulrest. The Archwardens man it as a harbour watch and customs station.",
+   "summary": "The garrison of this fort lives in a corridor inside a wall that crosses the harbour mouth at Soulrest, with the sea going through the arches underneath. Shellfish have covered the bottom half white. Boats are searched from above, by a man on a ladder, as they come through.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -10359,10 +10572,15 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Heavy Armor trainer, the fort sergeant",
-     "count": 1
+     "detail": "Journeyman Heavy Armor, the fort sergeant, who drills recruits up and down the corridor",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "sea-wall fort that ships pass through",
+    "only": "A garrison that lives inside a sea wall while ships pass through the arches under it."
+   }
   }
  ]
 }

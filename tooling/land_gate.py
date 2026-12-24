@@ -1018,6 +1018,11 @@ def main(argv=None) -> int:
         ok = step("sellers' goods (every trader row)", [_py(), "-m", "tools.newworld.seller_lint"],
                   "python -m tools.newworld.seller_lint lists each row: name goods the player can use "
                   "(place-research, step 8)")
+    if ok and any(p.startswith("newworld/sources/research/places/") or p == "tools/newworld/discovery.py" for p in paths):
+        ok = step("every minor place a discovery of its own (changed places)",
+                  [_py(), "-m", "tools.newworld.discovery", "check", "--base", a.base or "HEAD"],
+                  "python -m tools.newworld.discovery check --base <base> lists each repeat: write the one thing found only "
+                  "there (place-research, A minor place is a discovery)")
     if ok and any(p in ("newworld/sources/styles/place_designs.jsonl", "tools/newworld/place_designs.py", "tools/newworld/outlines.py",
                         "newworld/story/data/db/place.jsonl") for p in paths):
         ok = step("every place designed, no two outlines alike", [_py(), "-m", "tools.newworld.place_designs", "check"],

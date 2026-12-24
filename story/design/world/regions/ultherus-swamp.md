@@ -55,17 +55,17 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Blackrose (680 m, 15 gold, 1 hour), Helstrom (3.7 km, 40 gold, 2 hours), Kharaxos (2.0 km, 25 gold, 2 hours) and Truowa (1.6 km, 25 gold, 2 hours). It is a rootworm spoke, kept by root-tenders (a rootworm called to the root pool), with passage to Helstrom (2.2 km, 25 gold, 1 hour). Roads run from it to Tydeos (track, 1.3 km north-west), Orji-Hael (track, 1.3 km south), Kharaxos (track, 1.7 km west), Toklea (track, 1.7 km south) and Oeneas (track, 1.9 km west). <!-- travel_stop:korydon/boat; travel_route:blackrose/korydon/boat; travel_route:helstrom/korydon/boat; travel_route:kharaxos/korydon/boat; travel_route:korydon/truowa/boat; travel_stop:korydon/rootworm; travel_route:helstrom/korydon/rootworm; road_node:place=korydon -->
 
 
-### Tumnatu Cattail Camp
+### The Knotted Reeds
 
 A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by The Tumnatu hunters; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-4-m91 -->
 
-Tumnatu Cattail Camp is a Tumnatu camp on the northern edge of Korydon's ring of water. The camp is the Tumnatu tribe's. <!-- place_note:tribal-camp-4-m91/overview --> Eight Tumnatu hunt the swamp and bargain with Korydon's guild elders for chimes. <!-- place_note:tribal-camp-4-m91/present --> About eight Tumnatu: hunters, a herb-wife and a boy who knows the best channels. <!-- place_note:tribal-camp-4-m91/people --> A swamp-hunters' ground near the dragon's-tongue beds, used by the Tumnatu since before Argonians resettled the Kothringi towns round it. <!-- place_note:tribal-camp-4-m91/history -->
+The Knotted Reeds is a Tumnatu camp on the northern edge of Korydon's ring of water. The camp is the Tumnatu tribe's. <!-- place_note:tribal-camp-4-m91/overview --> Eight Tumnatu hunt the swamp and bargain with Korydon's guild elders for chimes. <!-- place_note:tribal-camp-4-m91/present --> About eight Tumnatu: hunters, a herb-wife and a boy who knows the best channels. <!-- place_note:tribal-camp-4-m91/people --> A swamp-hunters' ground near the dragon's-tongue beds, used by the Tumnatu since before Argonians resettled the Kothringi towns round it. <!-- place_note:tribal-camp-4-m91/history -->
 
-Tumnatu Cattail Camp is a stand of cattails tied together at the top in five places, and the five knots are the camp. The shelters are living cattails bent inward and bound. Nothing is cut and nothing is carried, and from a ten-pace distance there is only marsh. The cattails are still alive and growing in the walls, and there are old knots all over the hummock where other camps have been. <!-- place_note:tribal-camp-4-m91/look --> Herbs including dragon's-tongue, pelts and fish; they trade with Korydon. <!-- place_note:tribal-camp-4-m91/economy --> Sithis and the swamp; each hunter wears a tuft of swamp-moss for luck. <!-- place_note:tribal-camp-4-m91/faith -->
+The Knotted Reeds is a stand of cattails tied together at the top in five places, and the five knots are the camp. The shelters are living cattails bent inward and bound. Nothing is cut and nothing is carried, and from a ten-pace distance there is only marsh. The cattails are still alive and growing in the walls, and there are old knots all over the hummock where other camps have been. <!-- place_note:tribal-camp-4-m91/look --> Herbs including dragon's-tongue, pelts and fish; they trade with Korydon. <!-- place_note:tribal-camp-4-m91/economy --> Sithis and the swamp; each hunter wears a tuft of swamp-moss for luck. <!-- place_note:tribal-camp-4-m91/faith -->
 
 Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:tribal-camp-4-m91/source -->
 
-It promises the player: Apothecary: the herb-wife; Rare harvestable: dragon's-tongue (x5); Hunter buyer: the hunters buy pelts; Dangerous wildlife: giant spiders in the dragon's-tongue beds (x3); Lesser treasure: a dead hunter's pack in the beds. <!-- place_give:tribal-camp-4-m91/0; place_give:tribal-camp-4-m91/1; place_give:tribal-camp-4-m91/2; place_give:tribal-camp-4-m91/3; place_give:tribal-camp-4-m91/4 -->
+It promises the player: Apothecary: the herb-wife; Rare harvestable: dragon's-tongue in the beds behind the camp, unpicked for a year because of the spiders (x5); Hunter buyer: the hunters buy pelts; Dangerous wildlife: giant spiders in the dragon's-tongue beds (x3); Lesser treasure: a dead hunter's pack in the beds. <!-- place_give:tribal-camp-4-m91/0; place_give:tribal-camp-4-m91/1; place_give:tribal-camp-4-m91/2; place_give:tribal-camp-4-m91/3; place_give:tribal-camp-4-m91/4 -->
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the dangerous band. Peaceable with those who come openly; giant spiders nest in the dragon's-tongue beds around the camp. <!-- place_note:tribal-camp-4-m91/dangers --> <!-- place_law:tribal-camp-4-m91; place_danger:tribal-camp-4-m91 -->
 
@@ -82,7 +82,7 @@ Myroleon is a hummock stuck full of poles like a pincushion, each with a dark bu
 
 Built custom from the kit Argonian stilt and reed with its Chime-Keepers' set, to an outline of its own. <!-- place_note:myroleon/source -->
 
-It promises the player: Rare harvestable: dragon's-tongue (x6); Apothecary: herb-gatherer selling dragon's-tongue; Alchemy lab: the herb drying-hut; Dangerous wildlife: a spriggan on the rare-herb hummock; Boss chest: boss chest. <!-- place_give:myroleon/0; place_give:myroleon/1; place_give:myroleon/2; place_give:myroleon/3; place_give:myroleon/4 -->
+It promises the player: Rare harvestable: dragon's-tongue (x6); Apothecary: the herb-gatherers sell dragon's-tongue, and healing and cure-poison potions brewed from it; Alchemy lab: the herb drying-hut; Dangerous wildlife: a spriggan on the rare-herb hummock; Boss chest: the chest in the moored Blackrose boat. <!-- place_give:myroleon/0; place_give:myroleon/1; place_give:myroleon/2; place_give:myroleon/3; place_give:myroleon/4 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. A spriggan guards the dragon's-tongue patches; predators lurk in the channels; Tumnatu parties pass by. <!-- place_note:myroleon/dangers --> <!-- place_law:myroleon; place_danger:myroleon -->
 
@@ -99,7 +99,7 @@ Orji-Hael is three pale giant mushrooms standing over the marsh, wider than keep
 
 Built custom from the kit Spore Tree, to an outline of its own. <!-- place_note:outpost-2-m96/source -->
 
-It promises the player: Free bed: the crews' lodging hut; Rare harvestable: dragon's-tongue (x4); Apothecary: the herb-gatherers; Hostile occupants: robbers at the wreck of the Blackrose boat (x3), 120 m north-east at the wreck of the Blackrose boat on the open water; Boss fight: the robbers' leader, 120 m north-east at the wreck of the Blackrose boat on the open water; Boss chest: boss chest. <!-- place_give:outpost-2-m96/0; place_give:outpost-2-m96/1; place_give:outpost-2-m96/2; place_give:outpost-2-m96/3; place_give:outpost-2-m96/4; place_give:outpost-2-m96/5 -->
+It promises the player: Free bed: the crews' lodging in the lowest hollow of the first stem; Rare harvestable: dragon's-tongue (x4); Apothecary: the herb-gatherers; Hostile occupants: robbers at the wreck of the Blackrose boat (x3), 120 m north-east at the wreck of the Blackrose boat on the open water; Boss fight: the robbers' leader, 120 m north-east at the wreck of the Blackrose boat on the open water; Boss chest: the robbers' chest in the wreck of the Blackrose boat; Alchemy lab: the herb-gatherers' bench in the hollow of the second stem, with dragon's-tongue drying over it. <!-- place_give:outpost-2-m96/0; place_give:outpost-2-m96/1; place_give:outpost-2-m96/2; place_give:outpost-2-m96/3; place_give:outpost-2-m96/4; place_give:outpost-2-m96/5; place_give:outpost-2-m96/6 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Ultherus herb beds hide predators; predators in the open water south; Tumnatu parties. <!-- place_note:outpost-2-m96/dangers --> <!-- place_law:outpost-2-m96; place_danger:outpost-2-m96 -->
 
@@ -123,7 +123,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A Kothringi town until the Knahaten Flu (2E 560 to 603) emptied it. <!-- place_note:korydon/history -->
 - Over the centuries they took up the Kothringi habits that the Hist did not forbid. <!-- place_note:korydon/history -->
 
-**Tumnatu Cattail Camp.**
+**The Knotted Reeds.**
 
 - The herb-wife needs help to harvest dragon's-tongue. <!-- place_note:tribal-camp-4-m91/hooks -->
 - Korydon's elders accuse the people of the camp of stealing a chime. <!-- place_note:tribal-camp-4-m91/hooks -->

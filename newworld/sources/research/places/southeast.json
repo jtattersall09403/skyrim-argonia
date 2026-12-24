@@ -1253,7 +1253,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Inoio is a Three Waters hamlet where the east road meets a bayou channel. The raft families there ferry travellers across. There is no other crossing for days. The ferry families charge no toll, because the elder wants travellers to come through and talk.",
+   "summary": "The guide-rope of this ferry goes in at one front door and out at the next. Passengers on the east road walk through the elder's house to reach the raft and are given rice on the way. The fare can be paid in coin or goods, and the elder asks for the news as well.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1551,8 +1551,9 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "Smoked fish and rice sold to travellers waiting for the ferry",
-     "count": 1
+     "detail": "the elder's kitchen, which the ferry passes through, sells smoked fish and rice to travellers and tells them what lies ahead on the east road",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -1570,7 +1571,11 @@
      "detail": "A drowned traveller's satchel on the mud banks, with a few coins and iron goods in it",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "rope ferry through a kitchen",
+    "only": "A ferry rope that runs through a family's kitchen, with rice for the passengers."
+   }
   },
   {
    "id": "siluo",
@@ -1582,7 +1587,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Siluo is a reed-gatherers' hamlet on a hummock in the bayou west of the road. Its people supply thatch and mat-reed to Uluo and set a trap-line for eels and crabs.",
+   "summary": "Reed is stacked here in tall pointed stooks, and the cutters hollow some out and live in them until they are sold. No house in the hamlet is a year old. Last year's stand is burned at the end of the season, and the ring where one of them stood is still black.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1880,8 +1885,9 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "Cut reed and thatch bundles on the drying racks",
-     "count": 1
+     "detail": "cut reed and thatch bundles on the drying racks, and the herbs of the reed bed",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -1899,7 +1905,11 @@
      "detail": "a corroded metal strongbox in the mud of the reed bed",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village rebuilt every harvest",
+    "only": "Houses hollowed out of reed stacks, sold and built again every year."
+   }
   },
   {
    "id": "shalaia",
@@ -1911,7 +1921,7 @@
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Shalaia is a shellfish hamlet on the western edge of the bayou. Truowa's waters are in sight of it and so is the smoke over Fort Gysilla. The Three Waters people here fish and mostly stay away from the fort.",
+   "summary": "The people of this shore have thrown their shells on the same heaps for so many generations that they have moved inside them. A driftwood spout lets the smoke out of each. One hill is older than the village. Velothi beads turn up a man's height down in it, and it has been left to itself.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2224,8 +2234,9 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "Pearls from the shell banks",
-     "count": 1
+     "detail": "pearls from the shell banks",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -2238,7 +2249,11 @@
      "detail": "Velothi beads and coin in the old midden",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "houses buried in shell heaps",
+    "only": "Houses inside heaps of shells, with Velothi beads deep in the oldest one."
+   }
   },
   {
    "id": "tapauo",
@@ -2250,7 +2265,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Tapauo is a ricefield hamlet on the bayou channels north of Uluo, where the Three Waters people grow saltrice on floating beds. It is the tribe's granary.",
+   "summary": "Forty beds of saltrice float in rows on the bayou north of Uluo, and the Three Waters people tow them to wherever the water is sweetest. They sleep over the grain in round rice-houses on rafts. One of the beds is a week behind the others, and it rides lower.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2548,8 +2563,9 @@
     },
     {
      "kind": "trader-general",
-     "detail": "Sacks of saltrice, reed rope, the rice-warden's fishing spears and the bayou herbs gathered off the beds; 750 gold, restocked every 48 hours",
-     "count": 1
+     "detail": "saltrice by the sack, reed rope, the rice-warden's fishing spears and the bayou herbs gathered off the beds; 750 gold, restocked every 48 hours",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-innkeeper",
@@ -2572,7 +2588,11 @@
      "detail": "A hidden grain-raft cache",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "rice fields that float",
+    "only": "Fields of rice that are towed about the bayou."
+   }
   },
   {
    "id": "xi-inou",
@@ -2584,7 +2604,7 @@
    "siting": "riverbank",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Xi-Inou is a Three Waters hamlet on the west bank of Archon's estuary. Bayou raftsmen and harbour boatmen trade at its landing. Of the bayou's settlements, it is the closest to the sea.",
+   "summary": "A narrow tower of oiled reed stands on a raft at the mouth of Archon's estuary, lit on every floor. A pilot's widow rents out beds in it. On some nights the middle floor is dark. She says that the lamp has blown out, and boats that were waiting in the reeds come in.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2896,14 +2916,19 @@
     {
      "kind": "inn-room",
      "detail": "a bunk above the lantern house",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
      "detail": "estuary fishing from the plank landing",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "lantern house on the estuary",
+    "only": "A lantern-tower inn whose middle floor goes dark when smugglers are due."
+   }
   },
   {
    "id": "oju",
@@ -2915,7 +2940,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Oju is a village of thatched huts and a hostel on one long deck raised high on posts over the strait between Archon's coast and the Althii islands. It is a landing and ferry stop for cargo moving between Archon and Lilmoth.",
+   "summary": "Storm waves in the strait between Archon and the Althii islands rise as high as a house, so this village lives on a single deck a little higher than that. The hostel stands at one end. Ferrymen far below take their orders by drum. A sea-drake has been rubbing its back on the posts.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3159,7 +3184,8 @@
     {
      "kind": "inn-room",
      "detail": "a hostel bed on the long deck",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-general",
@@ -3182,7 +3208,11 @@
      "detail": "an abandoned boat's cargo box",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village on one high deck",
+    "only": "A village on one deck above the storm waves, with drums to call the ferries below."
+   }
   },
   {
    "id": "badal",
@@ -3194,7 +3224,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Badal is a clay-mound village on the shore of an inlet at the north of the bayou, on the road to the mound country. Its potters and dyers send pots and pigment down the rivers to Archon.",
+   "summary": "The inlet below this village runs the colour of whatever was rinsed that morning. Its clay mounds have the dye pits cut in their sides, one colour to a mound, and the families wear their own. They sell cloth and pots to Archon. There is one clay pit behind the kilns that the potter tells his sons not to dig.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3437,7 +3467,8 @@
     {
      "kind": "trader-clothier",
      "detail": "clothes, hoods and wraps dyed on the village's drying racks",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "oven",
@@ -3465,7 +3496,11 @@
      "detail": "a hidden pot of coin and tools in the clay pit",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "dyers' village on a coloured inlet",
+    "only": "Water that changes colour each day with the dye that is rinsed in it."
+   }
   },
   {
    "id": "fort-swiftmoth",
@@ -3478,7 +3513,7 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Fort Swiftmoth is a stone keep on firm ground inland from Archon, empty since the Legion left at the secession and never re-garrisoned by the Archwardens. Smugglers keep goods in its lower hall, and Aroxhu families rest in its dry upper floor.",
+   "summary": "Aroxhu families who are travelling to Archon sleep on the dry upper floor of this abandoned keep. Smugglers have the lower hall. The two pass on the bare round stair without a word, and the families tell their children that the men downstairs are the garrison.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3713,12 +3748,13 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the locked strongroom off the lower hall",
-     "count": 1
+     "detail": "the strongroom under the turn of the stair, with an Archon merchant's stolen plate and a warhammer of the Legion",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
-     "detail": "the cache",
+     "detail": "the smugglers' cache in the lower hall",
      "count": 2
     },
     {
@@ -3726,11 +3762,15 @@
      "detail": "reeds and bog plants on the rise",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "keep shared by smugglers and families",
+    "only": "A ruined keep with travelling families upstairs and smugglers below, who share one open stair."
+   }
   },
   {
    "id": "velothi-ruin-23-m97",
-   "name": "Ruined Velothi Shrine of Nyrath-Ven",
+   "name": "Nyrath-Ven",
    "place_kind_id": "velothi-ruin",
    "status": "ruined",
    "held_by": "The dead; Velothi ghosts the Flu left behind; Archon's Dunmer families tend one niche, and the harbour folk and the Aroxhu otherwise avoid it",
@@ -3739,7 +3779,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A stepped-dome shrine of the Cantemiric Velothi, Dunmer settlers killed by the Knahaten Flu by 2E 603, on dry ground near Archon. It is a ruin with undead and old grave-goods. The Aroxhu avoid it, as do most of the people of Archon.",
+   "summary": "Three domes stand one inside another on dry ground near Archon, and the walk between each goes round the opposite way from the last. The Cantemiric Velothi who prayed here died of the Knahaten Flu. A crack runs through all three walls. The custodian's ghost can be seen through it from the grass, trimming a lamp.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4001,19 +4041,24 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the inner dome",
-     "count": 1
+     "detail": "the custodian's inner dome, with a Velothi ancestor-mask and soul gems in ash",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
      "detail": "nightshade growing on the mound",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "shrine of three nested domes",
+    "only": "Three domes one inside another, with the walks between them turning opposite ways."
+   }
   },
   {
    "id": "shipwreck-25-m95",
-   "name": "Wreck of the Tidewarden",
+   "name": "The Tidewarden",
    "status": "ruined",
    "held_by": "Unclaimed, the haunt of gulls, crabs and beachcombers",
    "population": 0,
@@ -4021,7 +4066,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "The Tidewarden is a Khajiit-crewed merchant cog. It ran aground on the shore north of Archon in the years when Leyawiin was occupied and the Blackwood Road was shut, and was never refloated. It is a beachcombers' site with a few valuables left and a ghost story.",
+   "summary": "A Khajiit merchant cog ran up this beach north of Archon while the Blackwood Road was shut, and she has sat upright in the sand ever since with both her castles whole and her decks rotted through. Beachcombers have dug out her hold more than once. The wind fills it again. They all go home before dark.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4219,15 +4264,20 @@
     },
     {
      "kind": "treasure",
-     "detail": "the captain's strongbox and cargo left in the hold",
-     "count": 2
+     "detail": "the captain's strongbox on the broken lower deck, under the sand, with Leyawiin gold and a Khajiit moon-amulet",
+     "count": 2,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "ship's timber, nails and brass fittings to strip and sea salt",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "merchant ship aground on a dune",
+    "only": "A merchant ship sitting upright on a beach, full of sand that the wind puts back."
+   }
   },
   {
    "id": "karketa",
@@ -4239,7 +4289,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Karketa is a fishing and ferry village on the western coast of the southern Althii island, a few hours' walk from Lilmoth. Its people supply the town with fish and salt and watch the sea road to Southwatch Keep.",
+   "summary": "Eight houses stand in pairs down a long jetty on the southern Althii island, each with its own ladder to the water. The people supply Lilmoth with fish and salt. A sea-drake feeds where the water breaks over the reef, and the village has moved its nets twice this year because of it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4481,8 +4531,9 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "buys hides and raw meat from travellers on the Lilmoth road",
-     "count": 1
+     "detail": "buys hides, raw meat and anything taken off a sea-drake, at better prices than Lilmoth",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -4505,7 +4556,11 @@
      "detail": "a cutpurses' stash",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village strung along one pier",
+    "only": "A village on a jetty where every house has a ladder to the water."
+   }
   },
   {
    "id": "nundi",
@@ -4517,7 +4572,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Nundi is a rice and fish village on the south coast of the northern Althii island, on the road between Uluo and the east. Farmers of the Lilmoth delta and traders of the Three Waters tribe meet here.",
+   "summary": "Each household on this dyke works one gate of the paddies from its own floor. When the dyke was last mended it turned up old bones with their grave goods, and the farmers have laid them on a shelf at the third gate until the right family comes for them. Rice boats cross the strait from here.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4780,10 +4835,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "grave goods turned up with the old bones",
-     "count": 1
+     "detail": "the shelf at the third gate where the grave goods from the dyke wait to be claimed, with silver pins and old coins, and the household there watches it",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "dyke village of sluice-gates",
+    "only": "Houses with a sluice-gate in the floor, and a shelf of old bones waiting for their family."
+   }
   },
   {
    "id": "sal-axan",
@@ -4795,7 +4855,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Sal-Axan is a village on the north coast of the northern Althii island, a short walk from Fort Reedmoth. The villagers sell fish, rice and shell to the garrison. The fort's toll-collectors lodge in the village.",
+   "summary": "Seven round houses near Fort Reedmoth are scaled from eaves to peak with drilled pearl-shell. In the evening light the garrison on the fort's roof can read the hour from their colour. The toll-collectors lodge here and lose their wages at bowls to their landladies.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5037,15 +5097,20 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "a village table with fish stew and ale",
-     "count": 1
+     "detail": "a village table with fish stew and ale, and rice-wine left over from the fort's pay-day",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
      "detail": "north-shore fishing",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "village roofed in pearl-shell",
+    "only": "Roofs of pearl-shell that change colour with the hour, watched from the fort as a clock."
+   }
   },
   {
    "id": "fort-reedmoth",
@@ -5058,7 +5123,7 @@
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "Fort Reedmoth is a stone fort at the east end of the northern Althii island. A small Archwarden garrison mans it as a toll station on the island road and at the chain across the channel facing Archon's coast.",
+   "summary": "A chain thick as a man's leg hangs from a long beam over the channel between the northern Althii island and Archon's coast, and the Archwarden garrison has a winch room at the waterline to stop any boat that has not paid. The fort is a round drum of stone with the smith and the bunks built against its inner wall.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5337,8 +5402,9 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the garrison smith: iron and steel arms, arrows, mended tools",
-     "count": 1
+     "detail": "the garrison smith: iron and steel arms, arrows and mended tools, with boat hooks and chain",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "grindstone",
@@ -5362,7 +5428,11 @@
      "detail": "smugglers' landing goods",
      "count": 2
     }
-   ]
+   ],
+   "discovery": {
+    "what": "round fort with a harbour chain",
+    "only": "A harbour chain hung from a beam over the channel, with its winch room at the waterline."
+   }
   },
   {
    "id": "southwatch-keep",
@@ -5375,7 +5445,7 @@
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "Southwatch Keep is a stone fort at the south-western tip of the southern Althii island, facing the sea road to Lilmoth. A small Archwarden garrison lights its beacon and watches the sea road.",
+   "summary": "Three stone blocks climb a bluff at the south-western tip of the Althii islands, and the stair to the beacon crosses the roof of each. The garrison tends the light for the sea road to Lilmoth. A second light has been seen low on the shore on foggy nights.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5677,19 +5747,24 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the wreckers' sea-cave",
-     "count": 1
+     "detail": "the wreckers' sea-cave, with ship's silver, a captain's sword and the takings of three wrecks",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
      "detail": "salvage from wrecked hulls",
      "count": 2
     }
-   ]
+   ],
+   "discovery": {
+    "what": "keep climbed over its own roofs",
+    "only": "A keep whose stair to the beacon goes over its own roofs."
+   }
   },
   {
    "id": "estate-15-m110",
-   "name": "Dunhallow Plantation",
+   "name": "Dunhallow",
    "place_kind_id": "estate",
    "status": "inhabited",
    "held_by": "A Lilmoth family that took over the empty planter house, worked by tenant kin",
@@ -5698,7 +5773,7 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "Dunhallow is a rice estate north-west of Lilmoth, set in the shell of a Breton planter's house that stood unused from the Third Era. A Lilmoth family took it over in the generations after 4E 48, and tenant kin work its paddies.",
+   "summary": "The ground sank under half of a Breton planter's house north-west of Lilmoth, and the Lilmoth family who took it over after 4E 48 bridged the gap with reed. They live on the upright side, sell rice wine from the veranda and store their rice on the tilted side.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5729,7 +5804,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow Plantation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -5764,7 +5839,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow Plantation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -5799,7 +5874,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow Plantation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -5834,7 +5909,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow Plantation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -5869,7 +5944,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow Plantation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -5904,7 +5979,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow Plantation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -5939,7 +6014,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow Plantation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -5974,7 +6049,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow Plantation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Dunhallow: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6020,14 +6095,19 @@
     },
     {
      "kind": "treasure",
-     "detail": "the planters' strongbox in the walled cellar",
-     "count": 1
+     "detail": "the Breton planter's strongbox in the walled cellar, whose door shows in the crack between the halves, with gold, a silver service and a ring of fire resistance",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "planter's house broken in two",
+    "only": "An upright half of a house to live in and a tilted half full of rice."
+   }
   },
   {
    "id": "estate-16-m108",
-   "name": "Silt-Orrel Estate",
+   "name": "Silt-Orrel Boathouse",
    "place_kind_id": "estate",
    "status": "inhabited",
    "held_by": "An Argonian family of Lilmoth that settled the empty planter house, worked by tenant kin",
@@ -6036,7 +6116,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Silt-Orrel is a small rice and reed estate on the road north of Lilmoth, set in the shell of an Archein planter's house. An Argonian family took the unused house after 4E 48 and hires out its boats to Lilmoth's harbour.",
+   "summary": "Five brick arches on the road north of Lilmoth once sheltered a planter's carriages. The Argonian family who moved in after 4E 48 dug channels up to them and now moor their boats under the dining room. Part of the cellar has been bricked up in the last few years.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6067,7 +6147,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Boathouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6102,7 +6182,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Boathouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6137,7 +6217,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Boathouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6172,7 +6252,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Boathouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6207,7 +6287,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Boathouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6242,7 +6322,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Boathouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6277,7 +6357,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Boathouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6312,7 +6392,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Boathouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6343,14 +6423,19 @@
     },
     {
      "kind": "treasure",
-     "detail": "salvage chest from the drowned quarter in the cellar",
-     "count": 1
+     "detail": "a salvage chest from Lilmoth's drowned quarter behind the new brick wall in the cellar, with old Imperial gold, garnets and a silver ewer",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "harbour under a planter's hall",
+    "only": "Boats moored under a dining room, in what was a planter's carriage house."
+   }
   },
   {
    "id": "estate-23-m106",
-   "name": "Mereweather Estate",
+   "name": "Palmwine House",
    "place_kind_id": "estate",
    "status": "inhabited",
    "held_by": "An Argonian family that settled the empty planter house, with tenant kin",
@@ -6359,7 +6444,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "Mereweather is a coastal rice estate on the south shore of the northern island, near Fort Reedmoth, in the shell of an Archein planter's house. An Argonian family settled it after 4E 48 and sends its rice by lighter to Archon or Lilmoth.",
+   "summary": "The glass roof of an Archein planter's court fell in generations ago and palms rooted in the floor. An Argonian family lives in the dry rooms round them on the shore near Fort Reedmoth. They tap the trees for wine and send their rice by lighter to Archon.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6390,7 +6475,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Mereweather Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Palmwine House: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6425,7 +6510,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Mereweather Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Palmwine House: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6460,7 +6545,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Mereweather Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Palmwine House: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6495,7 +6580,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Mereweather Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Palmwine House: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6530,7 +6615,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Mereweather Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Palmwine House: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6565,7 +6650,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Mereweather Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Palmwine House: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6600,7 +6685,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Mereweather Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Palmwine House: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6635,7 +6720,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Mereweather Estate: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Palmwine House: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6655,8 +6740,9 @@
    "gives": [
     {
      "kind": "trader-innkeeper",
-     "detail": "steward sells cooked rice and palm wine at the landing",
-     "count": 1
+     "detail": "the steward sells palm wine tapped from the trees in the court, which restores stamina, and cooked rice and fowl",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
@@ -6674,11 +6760,15 @@
      "detail": "smugglers' cache by the landing",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "house with palms growing indoors",
+    "only": "Palm trees growing in a planter's court and tapped for wine beside the family's beds."
+   }
   },
   {
    "id": "farm-14-m112",
-   "name": "Ixa-Ruu Farm",
+   "name": "Gourdhouse",
    "place_kind_id": "farm",
    "status": "inhabited",
    "held_by": "A single farm family who look to the Lilmoth coast",
@@ -6687,14 +6777,14 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A small coastal farm at the south end of the southern island, near Southwatch Keep, where a family grows roots and raises fowl.",
+   "summary": "A tunnel of trellis hung with gourds leads to a round clay house with one door and one window, near Southwatch Keep. The hens live in clay copies of it a fifth of the size. The family furnished the place from a wreck that broke up in the shallows below the garden.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A family of three lives at Ixa-Ruu, a round reed-and-clay house shaped like a gourd, with a gourd garden on a rise and chicken coops of the same shape. The family welcome patrols from Southwatch Keep at the door.",
+     "text": "A family of three lives at Gourdhouse, a round reed-and-clay house shaped like a gourd, with a gourd garden on a rise and chicken coops of the same shape. The family welcome patrols from Southwatch Keep at the door.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6714,7 +6804,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ixa-Ruu Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6725,7 +6815,7 @@
     },
     {
      "aspect": "history",
-     "text": "Ixa-Ruu was cleared in the generations after 4E 48, when families spread back to the southern tip of the island. Southwatch Keep stands close by. Its garrison has watched the shore since before the farm existed.",
+     "text": "Gourdhouse was cleared in the generations after 4E 48, when families spread back to the southern tip of the island. Southwatch Keep stands close by. Its garrison has watched the shore since before the farm existed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6745,7 +6835,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ixa-Ruu Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6776,7 +6866,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ixa-Ruu Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6787,7 +6877,7 @@
     },
     {
      "aspect": "people",
-     "text": "Ixa-Ruu is home to a family of three. The farm stands alone at the island's southern tip.",
+     "text": "Gourdhouse is home to a family of three. The farm stands alone at the island's southern tip.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6807,7 +6897,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ixa-Ruu Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6838,7 +6928,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ixa-Ruu Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6869,7 +6959,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ixa-Ruu Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6900,7 +6990,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ixa-Ruu Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6931,7 +7021,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ixa-Ruu Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Gourdhouse: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -6956,8 +7046,9 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "gourds and roots in the garden",
-     "count": 4
+     "detail": "giant gourds and roots in the garden and eggs from the round coops, free to a walker who asks",
+     "count": 4,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -6970,11 +7061,15 @@
      "detail": "salvage from a wreck in the shallows",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "round clay house in a gourd garden",
+    "only": "A house shaped like a gourd, with hen-houses that are small copies of it."
+   }
   },
   {
    "id": "farm-15-m111",
-   "name": "Seeku Farm",
+   "name": "Guar Ring",
    "place_kind_id": "farm",
    "status": "inhabited",
    "held_by": "A single farm family of the Lilmoth coast, under Lilmoth's influence",
@@ -6983,14 +7078,14 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A farm west of Lilmoth on firm ground. Its family grows reed-roots and herds marsh-guar.",
+   "summary": "A herding family west of Lilmoth lives inside its own fence, in a curved house one room deep, and the guar have the middle. Visitors cross the pen to reach the door. A calf was dragged out under the stakes this month and the tracks lead to the marsh.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A family of four farms Seeku, which has a low house, a stockaded guar paddock and a vegetable plot. It lies a short walk from Lilmoth's tree.",
+     "text": "A family of four farms Guar Ring, which has a low house, a stockaded guar paddock and a vegetable plot. It lies a short walk from Lilmoth's tree.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7010,7 +7105,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Seeku Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Guar Ring: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7021,7 +7116,7 @@
     },
     {
      "aspect": "history",
-     "text": "Seeku was cleared in the generations after 4E 48, on the firm ground west of Lilmoth that the town's rebuilders left to smallholders. The guar stock came from the first family's marsh-guar, bred up over the years.",
+     "text": "Guar Ring was cleared in the generations after 4E 48, on the firm ground west of Lilmoth that the town's rebuilders left to smallholders. The guar stock came from the first family's marsh-guar, bred up over the years.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7041,7 +7136,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Seeku Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Guar Ring: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7072,7 +7167,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Seeku Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Guar Ring: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7083,7 +7178,7 @@
     },
     {
      "aspect": "people",
-     "text": "Seeku is the home of a family of four, who tend the guar and a vegetable plot.",
+     "text": "Guar Ring is the home of a family of four, who tend the guar and a vegetable plot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7103,7 +7198,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Seeku Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Guar Ring: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7134,7 +7229,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Seeku Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Guar Ring: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7145,7 +7240,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Seeku's family carries its eggs to Lilmoth's young tree and its dead to burial, an easy walk east. Beside the paddock gate a reed post holds the horns of guar killed by predators.",
+     "text": "Guar Ring's family carries its eggs to Lilmoth's young tree and its dead to burial, an easy walk east. Beside the paddock gate a reed post holds the horns of guar killed by predators.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7165,7 +7260,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Seeku Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Guar Ring: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7196,7 +7291,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Seeku Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Guar Ring: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7227,7 +7322,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Seeku Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Guar Ring: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7247,8 +7342,9 @@
    "gives": [
     {
      "kind": "trader-hunter",
-     "detail": "buys hides and raw meat; sells guar meat and reed-roots",
-     "count": 1
+     "detail": "buys hides and raw meat at the pen gate and sells guar meat, guar hides and reed-roots",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
@@ -7266,11 +7362,15 @@
      "detail": "hoard in a crocodile's den at the marsh edge",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "house built into a guar pen",
+    "only": "A farmhouse that has to be reached through its own herd of guar."
+   }
   },
   {
    "id": "farm-18-m110",
-   "name": "Wattle-Pool Farm",
+   "name": "Honeytree",
    "place_kind_id": "farm",
    "status": "inhabited",
    "held_by": "A single farm family within Lilmoth's sphere on the coast",
@@ -7279,14 +7379,14 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A farm on the island's firm centre, with fruit trees and a pool teeming with fish.",
+   "summary": "Three small rooms share a thatch skirt tied round the trunk of an old fruit tree, half over a spring full of fish. The bees live in the crown and so does the child in the hot months. The family sells honey on the road west of Lilmoth.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A couple and a child live at Wattle-Pool, a small farmhouse built round a fruit tree and over the edge of a spring-fed pond ringed with wattle. They sell honey and fruit at the nearest village.",
+     "text": "A couple and a child live at Honeytree, a small farmhouse built round a fruit tree and over the edge of a spring-fed pond ringed with wattle. They sell honey and fruit at the nearest village.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7306,7 +7406,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Wattle-Pool Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Honeytree: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7317,7 +7417,7 @@
     },
     {
      "aspect": "history",
-     "text": "Wattle-Pool was cleared in the generations after 4E 48, on the island's firm centre, where the settlers could fish in a spring-fed pool and grow fruit. The first couple built the wattle ring round the pool to stop slaughterfish entering the shallows.",
+     "text": "Honeytree was cleared in the generations after 4E 48, on the island's firm centre, where the settlers could fish in a spring-fed pool and grow fruit. The first couple built the wattle ring round the pool to stop slaughterfish entering the shallows.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7337,7 +7437,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Wattle-Pool Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Honeytree: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7368,7 +7468,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Wattle-Pool Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Honeytree: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7379,7 +7479,7 @@
     },
     {
      "aspect": "people",
-     "text": "Wattle-Pool is home to a couple and their child, a small family on the isle's firm centre.",
+     "text": "Honeytree is home to a couple and their child, a small family on the isle's firm centre.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7399,7 +7499,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Wattle-Pool Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Honeytree: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7430,7 +7530,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Wattle-Pool Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Honeytree: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7461,7 +7561,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Wattle-Pool Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Honeytree: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7492,7 +7592,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Wattle-Pool Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Honeytree: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7523,7 +7623,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Wattle-Pool Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Honeytree: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7548,8 +7648,9 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "fruit from the orchard and honey from the hives",
-     "count": 5
+     "detail": "honeycomb from the hives in the crown and fruit from the orchard, picked with the family's leave",
+     "count": 5,
+     "sharp": true
     },
     {
      "kind": "trader-innkeeper",
@@ -7567,11 +7668,15 @@
      "detail": "drowned fisher's box in the pool shallows",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "farmhouse tied to a fruit tree",
+    "only": "A house tied round the trunk of a fruit tree, with bees in the top and fish in the spring below."
+   }
   },
   {
    "id": "farm-22-m104",
-   "name": "Tal-Neesh Farm",
+   "name": "The Horned Barn",
    "place_kind_id": "farm",
    "status": "inhabited",
    "held_by": "A single farm family who fall under Lilmoth's sway on the coast",
@@ -7580,14 +7685,14 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A farm between Sal-Axan and Fort Reedmoth on the island road, growing rice for the fort's garrison.",
+   "summary": "Three farmers sleep under a rice barn whose two roof-horns can be seen from Sal-Axan and from Fort Reedmoth. They grow the garrison's rice. Bandits have been using the loft above their beds as a lookout over the island road, and the farmers are too frightened to say so.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A family of three farms Tal-Neesh, a low plain house beneath a tall saddle-roofed rice barn, with a rice-paddy and a woodpile. They sell rice and eggs to the garrison of Fort Reedmoth.",
+     "text": "A family of three farms the Horned Barn, a low plain house beneath a tall saddle-roofed rice barn, with a rice-paddy and a woodpile. They sell rice and eggs to the garrison of Fort Reedmoth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7607,7 +7712,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Tal-Neesh Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Horned Barn: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7618,7 +7723,7 @@
     },
     {
      "aspect": "history",
-     "text": "Tal-Neesh was cleared in the generations after 4E 48, on the island road between Sal-Axan and Fort Reedmoth. The farm grew as the family supplied the fort's cook-house. The family has outlasted three commanders of the fort.",
+     "text": "The Horned Barn was cleared in the generations after 4E 48, on the island road between Sal-Axan and Fort Reedmoth. The farm grew as the family supplied the fort's cook-house. The family has outlasted three commanders of the fort.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7638,7 +7743,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Tal-Neesh Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Horned Barn: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7669,7 +7774,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Tal-Neesh Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Horned Barn: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7680,7 +7785,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three people of one family farm Tal-Neesh and sell its crops to the garrison of Fort Reedmoth.",
+     "text": "Three people of one family farm the Horned Barn and sell its crops to the garrison of Fort Reedmoth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7700,7 +7805,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Tal-Neesh Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Horned Barn: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7731,7 +7836,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Tal-Neesh Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Horned Barn: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7762,7 +7867,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Tal-Neesh Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Horned Barn: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7793,7 +7898,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Tal-Neesh Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Horned Barn: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7824,7 +7929,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Tal-Neesh Farm: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Horned Barn: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7860,14 +7965,19 @@
     },
     {
      "kind": "treasure",
-     "detail": "bandits' stash in the barn",
-     "count": 1
+     "detail": "the bandits' stash behind the horn of the barn roof that faces the road, with purses, a merchant's rings and healing potions",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "rice barn on six stone-capped posts",
+    "only": "A rice barn on stone-capped posts with three farmers living beneath it and bandits in its loft."
+   }
   },
   {
    "id": "imperial-ruin-14-m109",
-   "name": "Fort Sallowmoth",
+   "name": "Fort Halfwall",
    "place_kind_id": "imperial-ruin",
    "status": "ruined",
    "held_by": "Unheld; smugglers, snakes and the odd squatter",
@@ -7876,14 +7986,14 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 2,
-   "summary": "A ruined Imperial fort on the road between Karketa and Lilmoth, empty since the Legion left at the secession.",
+   "summary": "One corner of an Imperial fort still stands to its full height on the road between Karketa and Lilmoth, and the rest of the walls are knee-high. A stair climbs inside the thickness of the brick to a perch at the point. Squatters post a lookout there, and a boat-builder has set up camp on the landing below him.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Fort Sallowmoth is one corner of wall five storeys high above the knee-high brick footings of a square fort, green with vines on its shaded face. Squatters camp in the sunken yard.",
+     "text": "Fort Halfwall is one corner of wall five storeys high above the knee-high brick footings of a square fort, green with vines on its shaded face. Squatters camp in the sunken yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7902,7 +8012,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Sallowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Halfwall: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7932,7 +8042,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Sallowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Halfwall: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7962,7 +8072,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Sallowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Halfwall: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -7973,7 +8083,7 @@
     },
     {
      "aspect": "people",
-     "text": "Fort Sallowmoth has no residents, but squatters stand watch in the roofless yard and smugglers pass through. Karketa's villagers know their faces but say little to strangers.",
+     "text": "Fort Halfwall has no residents, but squatters stand watch in the roofless yard and smugglers pass through. Karketa's villagers know their faces but say little to strangers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7992,7 +8102,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Sallowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Halfwall: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8022,7 +8132,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Sallowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Halfwall: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8052,7 +8162,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Sallowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Halfwall: a Project Tamriel name"
       },
       {
        "kind": "dossier",
@@ -8087,7 +8197,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Sallowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Halfwall: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8117,7 +8227,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Sallowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Halfwall: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8156,8 +8266,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the locked armoury cage",
-     "count": 1
+     "detail": "the locked iron cage of the armoury on the stair landing, with an officer's sword, a steel plate cuirass and a crossbow with its bolts",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
@@ -8169,11 +8280,15 @@
      "detail": "marsh plants and reeds in the roofless yard",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "last corner of an Imperial fort",
+    "only": "A stair inside the thickness of a wall, up the last corner of a fort."
+   }
   },
   {
    "id": "imperial-ruin-18-m112",
-   "name": "Brackwater Waystation",
+   "name": "The Toppled Tower",
    "place_kind_id": "imperial-ruin",
    "status": "ruined",
    "held_by": "Abandoned to smugglers, snakes and the odd squatter",
@@ -8182,14 +8297,14 @@
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "A ruined Imperial waystation on the south shore east of Lilmoth, once a customs shed and signal tower.",
+   "summary": "An Imperial signal tower fell whole across the south shore east of Lilmoth and lies with its foot in the surf and its lamp-room over the old customs shed. The spiral stair still runs through it, sideways. Smugglers use the sea-cave beneath and come and go by a window that is now a hole in the floor.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Brackwater Waystation is a low brick shed with a toppled signal tower beside it and a sea-cave beneath. Smugglers use the cave.",
+     "text": "The Toppled Tower is a low brick shed with a toppled signal tower beside it and a sea-cave beneath. Smugglers use the cave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8208,7 +8323,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Brackwater Waystation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Toppled Tower: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8238,7 +8353,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Brackwater Waystation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Toppled Tower: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8268,7 +8383,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Brackwater Waystation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Toppled Tower: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8279,7 +8394,7 @@
     },
     {
      "aspect": "people",
-     "text": "Brackwater Waystation has no residents, but smugglers use the sea-cave and fishers from Nundi shelter in the shed during squalls. Both groups know about the sea-cave but do not talk about it.",
+     "text": "The Toppled Tower has no residents, but smugglers use the sea-cave and fishers from Nundi shelter in the shed during squalls. Both groups know about the sea-cave but do not talk about it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8298,7 +8413,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Brackwater Waystation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Toppled Tower: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8328,7 +8443,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Brackwater Waystation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Toppled Tower: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8358,7 +8473,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Brackwater Waystation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Toppled Tower: a Project Tamriel name"
       },
       {
        "kind": "dossier",
@@ -8393,7 +8508,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Brackwater Waystation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Toppled Tower: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8423,7 +8538,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Brackwater Waystation: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Toppled Tower: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8462,12 +8577,13 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest at the back of the sea-cave",
-     "count": 1
+     "detail": "the cache-master's chest at the back of the sea-cave, with uncut gems among its gold",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
-     "detail": "the bonded strongbox and scavenged lamp brass",
+     "detail": "the bonded strongbox bolted to the floor of the customs shed, with scavenged lamp brass",
      "count": 2
     },
     {
@@ -8475,11 +8591,15 @@
      "detail": "clams and sea-grass on the shore below the shed",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "signal tower lying on its side",
+    "only": "A tower lying on its side that is entered along its spiral stair."
+   }
   },
   {
    "id": "imperial-ruin-22-m105",
-   "name": "Fort Lowmoth",
+   "name": "The Black Ribs",
    "place_kind_id": "imperial-ruin",
    "status": "ruined",
    "held_by": "Road bandits, with snakes and the odd squatter",
@@ -8488,14 +8608,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A burnt Imperial fort on the island road near Fort Reedmoth. It lies in ruins because Reedmoth's garrison is too small to man both forts.",
+   "summary": "Fire took an Imperial barracks near Fort Reedmoth and left its oak ribs standing, charred and hard as iron. Road bandits sleep between them under one swinging lamp. The strongroom door has never been forced, and the bandits have worn out four crowbars on it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Fort Lowmoth is a burnt shell of charred timbers and stone footings, built as an outlier of Fort Reedmoth. Road bandits have made it their lair.",
+     "text": "The Black Ribs is a burnt shell of charred timbers and stone footings, built as an outlier of Fort Reedmoth. Road bandits have made it their lair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8514,7 +8634,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Lowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Black Ribs: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8544,7 +8664,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Lowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Black Ribs: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8574,7 +8694,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Lowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Black Ribs: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8585,7 +8705,7 @@
     },
     {
      "aspect": "people",
-     "text": "Fort Lowmoth has no residents, but the bandits who use it as a lair post watchers on the island road. Villagers from Sal-Axan and the farmers of Tal-Neesh pay them in rice without argument.",
+     "text": "The Black Ribs has no residents, but the bandits who use it as a lair post watchers on the island road. Villagers from Sal-Axan and the farmers of the Horned Barn pay them in rice without argument.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8604,7 +8724,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Lowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Black Ribs: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8634,7 +8754,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Lowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Black Ribs: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8664,7 +8784,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Lowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Black Ribs: a Project Tamriel name"
       },
       {
        "kind": "dossier",
@@ -8699,7 +8819,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Lowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Black Ribs: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8729,7 +8849,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Fort Lowmoth: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Black Ribs: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8762,14 +8882,19 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the strongroom behind the iron door",
-     "count": 1
+     "detail": "the drowned cellar behind the iron door, which the fire never reached, with the garrison's steel, still in its grease, and its pay",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "burnt fort of charred oak",
+    "only": "The charred oak ribs of a barracks, with a strongroom that has outlasted four crowbars."
+   }
   },
   {
    "id": "lilmothiit-ruin-12-m110",
-   "name": "Ashiit Den",
+   "name": "The Child's Midden",
    "place_kind_id": "lilmothiit-ruin",
    "status": "ruined",
    "held_by": "Unheld; the spirits of the dead and what has taken to their den",
@@ -8778,14 +8903,18 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A ruined Lilmothiit den-village of turf-and-leaf domes on the south-western shore of the southern island, empty since the Knahaten Flu.",
+   "summary": "Seven cracked turf domes face the sea on the southern island, beside a heap of shells as long as any of them. The Lilmothiit dug a passage into the heap for one burial. The Knahaten Flu emptied the village soon after, and the grave was finished in a hurry with bowls and spoons.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Ashiit"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ashiit Den is a cluster of low turf-and-leaf domes, cracked and weed-grown, below a great midden of shells. Vines cover the domes. Argonians stay away from it.",
+     "text": "The Child's Midden is a cluster of low turf-and-leaf domes, cracked and weed-grown, below a great midden of shells. Vines cover the domes. Argonians stay away from it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8807,7 +8936,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ashiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Child's Midden: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8840,7 +8969,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ashiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Child's Midden: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8851,7 +8980,7 @@
     },
     {
      "aspect": "present",
-     "text": "Ashiit Den stands on the south-western shore of the southern island, half fallen in and swallowed by vine. Argonians who pass along the coast avoid it as a place of the old sickness.",
+     "text": "The Child's Midden stands on the south-western shore of the southern island, half fallen in and swallowed by vine. Argonians who pass along the coast avoid it as a place of the old sickness.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8873,7 +9002,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ashiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Child's Midden: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8906,7 +9035,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ashiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Child's Midden: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8939,7 +9068,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ashiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Child's Midden: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -8972,7 +9101,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ashiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Child's Midden: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9005,7 +9134,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ashiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Child's Midden: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9038,7 +9167,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Ashiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Child's Midden: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9077,8 +9206,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the child's tomb chest",
-     "count": 1
+     "detail": "the child's tomb in the heart of the shell heap, with a fox mask of pearl-shell, silver bells and a ring of the sneak",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
@@ -9090,11 +9220,15 @@
      "detail": "mudcrab chitin and clam shell from the midden, bone meal from the graves",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "fox-folk tomb inside a shell heap",
+    "only": "A child's grave dug into a shell heap, with bowls and spoons for grave goods."
+   }
   },
   {
    "id": "lilmothiit-ruin-14-m113",
-   "name": "Kitsa Burrow",
+   "name": "Eight Vents",
    "place_kind_id": "lilmothiit-ruin",
    "status": "ruined",
    "held_by": "Smugglers in the tunnels, and the spirits of the dead",
@@ -9103,14 +9237,18 @@
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "A small ruined Lilmothiit burrow-village at the southern tip of the island, with tunnels under the dunes that smugglers now use.",
+   "summary": "Eight clay vents poke out of a dune at the island's southern tip. Khajiit and Dunmer smugglers live in the fox-folk tunnels below, behind a square door shored with ship's timber, and cook under the first. The eighth vent is wider than the rest and never smokes.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Kitsa"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Kitsa Burrow is a line of domes buried under a dune, with only their clay vents showing and a door that smugglers have cut into its tunnel.",
+     "text": "Eight Vents is a line of domes buried under a dune, with only their clay vents showing and a door that smugglers have cut into its tunnel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9132,7 +9270,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Eight Vents: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9165,7 +9303,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Eight Vents: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9176,7 +9314,7 @@
     },
     {
      "aspect": "present",
-     "text": "Kitsa Burrow lies at the southern tip of the island. Dune sand buries its domes and half fills its tunnels. Argonians who pass by walk on the water side of the dunes.",
+     "text": "Eight Vents lies at the southern tip of the island. Dune sand buries its domes and half fills its tunnels. Argonians who pass by walk on the water side of the dunes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9198,7 +9336,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Eight Vents: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9209,7 +9347,7 @@
     },
     {
      "aspect": "people",
-     "text": "Kitsa Burrow is uninhabited. Smugglers have cut a door into the tunnel for their own use; most of their crews are Khajiit off the Southern Sea sloops.",
+     "text": "The fox-folk of Eight Vents are gone. Smugglers have cut a door into the tunnel for their own use; most of their crews are Khajiit off the Southern Sea sloops.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9231,7 +9369,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Eight Vents: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9264,7 +9402,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Eight Vents: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9297,7 +9435,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Eight Vents: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9330,7 +9468,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Eight Vents: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9363,7 +9501,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Eight Vents: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9396,8 +9534,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's strongbox",
-     "count": 1
+     "detail": "the captain's room under the eighth vent, with moon sugar, Elsweyr gold and a set of fine lockpicks",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
@@ -9409,11 +9548,15 @@
      "detail": "driftwood and wreck-wood, clam shell and dune grass along the tip",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "smugglers' burrow under the dunes",
+    "only": "Eight clay vents that a smugglers' burrow breathes through, with the captain's room under the last."
+   }
   },
   {
    "id": "lilmothiit-ruin-19-m110",
-   "name": "Reknaa-iit Mound",
+   "name": "The Fox Crown",
    "place_kind_id": "lilmothiit-ruin",
    "status": "ruined",
    "held_by": "Left to the spirits of the dead and what has taken to the mound",
@@ -9422,10 +9565,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A ruined Lilmothiit den-mound in the centre of the southern island, the largest den on the isle, empty since the Flu.",
+   "summary": "The largest den on the Althii islands is a mound of three galleries stacked one on another. The chieftain's leaf roof has fallen into his hall and left the crown open to the rain. Every post of the outer ring fell outward on the same night, and the villagers of Karketa still disagree about which way he left.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Reknaa-iit"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -9451,7 +9598,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Reknaa-iit Mound: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Fox Crown: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9484,7 +9631,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Reknaa-iit Mound: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Fox Crown: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9517,7 +9664,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Reknaa-iit Mound: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Fox Crown: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9528,7 +9675,7 @@
     },
     {
      "aspect": "people",
-     "text": "The mound is empty of residents and no village stands near it. Island farmers like Wattle-Pool's couple see lights there some nights and stay indoors.",
+     "text": "The mound is empty of residents and no village stands near it. Island farmers like Honeytree's couple see lights there some nights and stay indoors.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9550,7 +9697,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Reknaa-iit Mound: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Fox Crown: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9583,7 +9730,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Reknaa-iit Mound: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Fox Crown: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9616,7 +9763,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Reknaa-iit Mound: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Fox Crown: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9649,7 +9796,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Reknaa-iit Mound: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Fox Crown: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9682,7 +9829,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Reknaa-iit Mound: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Fox Crown: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9721,8 +9868,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the chieftain's burial hoard",
-     "count": 1
+     "detail": "the chieftain's burial chamber below the open crown, with an amber torc, gold and a bow of the fox-folk",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
@@ -9734,11 +9882,15 @@
      "detail": "skeever pelts and swamp herbs from the lower galleries",
      "count": 3
     }
-   ]
+   ],
+   "discovery": {
+    "what": "great den of a fox-folk chieftain",
+    "only": "A chieftain's den of three galleries, open to the rain where its leaf roof fell in."
+   }
   },
   {
    "id": "lilmothiit-ruin-20-m105",
-   "name": "Rushiit Den",
+   "name": "The Gold-Ringed Bull",
    "place_kind_id": "lilmothiit-ruin",
    "status": "ruined",
    "held_by": "Left to marsh predators and the restless dead",
@@ -9747,14 +9899,18 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A ruined Lilmothiit den on the northern island's heart, now a lair of marsh predators.",
+   "summary": "Crocodiles have dug three fox-folk mounds into one and worn the passages smooth with their bellies. The old bull at the bottom wears a golden ring on one foot, put there by a Lilmothiit when he was small enough to be a pet. A party from Archon went in after it some years back.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Rushiit"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Rushiit Den is a green hill of three turf-and-leaf mounds dug into one; crocodiles have torn its side open. Crocodiles and skeevers make their lairs in the tunnels.",
+     "text": "The Gold-Ringed Bull is a green hill of three turf-and-leaf mounds dug into one; crocodiles have torn its side open. Crocodiles and skeevers make their lairs in the tunnels.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9776,7 +9932,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Rushiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Gold-Ringed Bull: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9809,7 +9965,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Rushiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Gold-Ringed Bull: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9820,7 +9976,7 @@
     },
     {
      "aspect": "present",
-     "text": "Rushiit Den lies in the heart of the northern island. Its mounds are gnawed open and are now a lair for marsh predators. The Argonians of the area say that something is wrong with the place, and they do not let their children go near it.",
+     "text": "The Gold-Ringed Bull lies in the heart of the northern island. Its mounds are gnawed open and are now a lair for marsh predators. The Argonians of the area say that something is wrong with the place, and they do not let their children go near it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9842,7 +9998,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Rushiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Gold-Ringed Bull: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9875,7 +10031,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Rushiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Gold-Ringed Bull: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9908,7 +10064,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Rushiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Gold-Ringed Bull: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9941,7 +10097,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Rushiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Gold-Ringed Bull: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -9974,7 +10130,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Rushiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Gold-Ringed Bull: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -10007,7 +10163,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Rushiit Den: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Gold-Ringed Bull: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -10046,8 +10202,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the nest-chamber chest",
-     "count": 1
+     "detail": "the nest chamber of the old bull, with the golden ring from his foot and what he has swallowed, enchanted dagger and all",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
@@ -10059,7 +10216,11 @@
      "detail": "crocodile teeth and hide, skeever pelts, bog herbs at the tunnel mouths",
      "count": 4
     }
-   ]
+   ],
+   "discovery": {
+    "what": "crocodile's lair in a fox-folk den",
+    "only": "A crocodile that was a Lilmothiit's pet and still wears the ring."
+   }
   },
   {
    "id": "lilmothiit-ruin-23-m103",
@@ -10072,7 +10233,7 @@
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "A ruined Lilmothiit den on the north-eastern shore of the northern island, close to Fort Reedmoth, where smugglers hide.",
+   "summary": "A single covered passage winds three times round a knoll within sight of Fort Reedmoth. A tail is carved on every doorpost, curling inward. Smugglers live in the outer turn and will not sleep against the wall that closes off the inner one.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -10376,15 +10537,20 @@
     },
     {
      "kind": "treasure",
-     "detail": "tomb-room grave-goods and smuggled cargo: coins",
-     "count": 3
+     "detail": "the tomb-rooms at the centre of the spiral, behind the wall, with carved tail-rings of silver and jet, and coins",
+     "count": 3,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "fish-bone, shell and shore herbs at the doorposts",
      "count": 2
     }
-   ]
+   ],
+   "discovery": {
+    "what": "spiral den with a walled centre",
+    "only": "A passage that winds three times round a knoll to a walled centre, with a carved tail on every doorpost."
+   }
   },
   {
    "id": "bell-station",
@@ -10396,7 +10562,7 @@
    "siting": "island",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "Bell Station is a salvage station of timber huts on a rock islet above the drowned spires of Benthic Yobesh. A small crew from Lilmoth's delta families dive the spires from its landing and stand watch over the deep sea for the merchant council. They pay the council a share of the bronze and vakka stones they raise.",
+   "summary": "A small crew from Lilmoth's delta sleeps inside a bronze diving bell slung over a hole in the rock. A weighted rope goes down from under their bunks to a ledge above the drowned spires. They sell their finds, and potions of waterbreathing to customers who would like to go and look for themselves.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -10652,7 +10818,8 @@
     {
      "kind": "trader-jeweller",
      "detail": "the steward trades salvaged jewellery, brass and vakka stones for gold and sells potions of waterbreathing",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-innkeeper",
@@ -10661,7 +10828,7 @@
     },
     {
      "kind": "free-bed",
-     "detail": "bunks in the crew hut",
+     "detail": "bunks in the bell with the dive crew",
      "count": 1
     },
     {
@@ -10691,7 +10858,11 @@
      "detail": "salvage crates in the spires",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "dive crew living in a bell",
+    "only": "Bunks inside a bronze diving bell, over the hole that the divers go down."
+   }
   },
   {
    "id": "echo-deep",
@@ -10703,7 +10874,7 @@
    "siting": "seabed",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Echo Deep is a trench in the sea floor east of Lilmoth, where sounds echo back out of the dark. Divers who go down to it report voices in the water. Dreugh hunt along its edge.",
+   "summary": "The sea floor east of Lilmoth opens into a trench as long as a town. Divers who shout into it hear their own words come back in a different order. Dreugh hunt along the rim, and far down one wall there are caves with air in them and coral growing over everything.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -11128,8 +11299,9 @@
     },
     {
      "kind": "gold-hoard",
-     "detail": "the drowned hoard on the trench lip, spilled from sunken wrecks",
-     "count": 1
+     "detail": "the drowned hoard on the trench lip, spilled from four broken ships into one drift",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
@@ -11141,7 +11313,11 @@
      "detail": "salvage from wrecks on the trench lip: brass and ship-iron",
      "count": 2
     }
-   ]
+   ],
+   "discovery": {
+    "what": "sea trench that answers back",
+    "only": "A trench under the sea where a shout comes back with its words in a different order."
+   }
   },
   {
    "id": "shipwreck-25-m111",
@@ -11153,7 +11329,7 @@
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "The Kelp Lantern is the wreck of an East Empire Company salvage barge on the sea floor near Echo Deep, lost before the secession. Kelp has grown over its hull, and its brass stern lantern still hangs from the rail.",
+   "summary": "The Kelp Lantern was more crane than ship. The East Empire Company sent her to raise a block of carved xanmeer stone from the floor of Benthic Yobesh, and it pulled her over instead. The hook is still fast to it, and her brass stern lantern hangs from the rail in the kelp.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [
@@ -11389,10 +11565,15 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "Pearl clams in the silt around the hull",
-     "count": 1
+     "detail": "pearl clams in the silt round the block, thicker there than anywhere on the sea floor",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "salvage barge pulled down by her catch",
+    "only": "A salvage ship still hooked to the carved stone that pulled her down."
+   }
   },
   {
    "id": "sunken-ruin-23-m112",
@@ -11405,7 +11586,7 @@
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Teku-Sul Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh. It lies closest to Lilmoth's drowned quarter and is half stripped.",
+   "summary": "Salvagers from Lilmoth have half stripped the drowned xanmeer that lies closest to their city. They work the lower windows and leave when the light goes. The stair inside winds down past them to halls that still have air, and to a carved gate that none of their tools has marked.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -11703,8 +11884,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "Chest behind the mudcrab",
-     "count": 1
+     "detail": "the chest behind the giant mudcrab, with the drowned priests' amulets and soul gems",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
@@ -11717,11 +11899,15 @@
      "count": 3,
      "reward": "treasure"
     }
-   ]
+   ],
+   "discovery": {
+    "what": "stripped spire over the Undermarsh",
+    "only": "A carved gate that no tool has marked, at the bottom of a stripped xanmeer."
+   }
   },
   {
    "id": "sunken-ruin-24-m109",
-   "name": "Haxtil-Meht Spire",
+   "name": "The Salvagers' Breath",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
    "held_by": "A slaughterfish school and the old fish that leads it",
@@ -11730,10 +11916,14 @@
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Haxtil-Meht Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh. It stands near Echo Deep, half cleared, with slaughterfish in its flooded hall.",
+   "summary": "The arms of this xanmeer reach up near enough to the surface to snag a net. Its one great hall is flooded almost to the top, where a pocket of air is left. Salvagers rest on the ledge there and scratch their names in the stone, and one name has been scratched out.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Haxtil-Meht"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -11753,7 +11943,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Haxtil-Meht Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Salvagers' Breath: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -11784,7 +11974,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Haxtil-Meht Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Salvagers' Breath: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -11826,7 +12016,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Haxtil-Meht Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Salvagers' Breath: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -11857,7 +12047,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Haxtil-Meht Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Salvagers' Breath: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -11888,7 +12078,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Haxtil-Meht Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Salvagers' Breath: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -11925,7 +12115,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Haxtil-Meht Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Salvagers' Breath: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -11956,7 +12146,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Haxtil-Meht Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Salvagers' Breath: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -11987,7 +12177,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Haxtil-Meht Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Salvagers' Breath: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12028,14 +12218,19 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "Salvage chest behind the locked grate",
-     "count": 1
+     "detail": "behind the locked grate off the top gallery, with the lost salvager's own haul, vakka stones and pearls",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "drowned tower with air in its crown",
+    "only": "A pocket of air in the roof of a drowned hall, with the names of the salvagers who used it."
+   }
   },
   {
    "id": "sunken-ruin-27-m111",
-   "name": "Zeshul-Tha Spire",
+   "name": "The Leaning Nest",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
    "held_by": "A dreugh and its brood",
@@ -12044,10 +12239,14 @@
    "siting": "seabed",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Zeshul-Tha Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh, near Echo Deep. A dreugh has its nest and hoard inside.",
+   "summary": "This xanmeer near Echo Deep leans so far that its galleries are buried on one side and open on the other. Every floor in it is a slope except one. A brood-mother dreugh has filled the top room level with bones to lay her eggs in.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Zeshul-Tha"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -12067,7 +12266,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Leaning Nest: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12098,7 +12297,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Leaning Nest: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12140,7 +12339,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Leaning Nest: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12171,7 +12370,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Leaning Nest: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12202,7 +12401,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Leaning Nest: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12239,7 +12438,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Leaning Nest: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12270,7 +12469,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Leaning Nest: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12301,7 +12500,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Leaning Nest: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12342,14 +12541,19 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "Chest in the nest",
-     "count": 1
+     "detail": "the brood-mother's nest, floored level with bones, with pearls, a dreugh-shell shield and drowned sailors' gold",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "toppled spire with a dreugh brood",
+    "only": "A tower on such a slant that every floor but one is a slope."
+   }
   },
   {
    "id": "sunken-ruin-28-m103",
-   "name": "Naxiil-Ru Spire",
+   "name": "The Coral Temple",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
    "held_by": "Dreugh scouts",
@@ -12358,10 +12562,14 @@
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Naxiil-Ru Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh, north of Bell Station. Dreugh scouts have made it their post.",
+   "summary": "Coral has roofed over the last tier of a buried xanmeer north of Bell Station, and the way in is from beneath, up through the reef. Dreugh scouts live in the rooms. Their leader has hung a carved idol in the crown room, where one ray of sun reaches it at midday.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Naxiil-Ru"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -12381,7 +12589,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Naxiil-Ru Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12412,7 +12620,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Naxiil-Ru Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12454,7 +12662,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Naxiil-Ru Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12485,7 +12693,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Naxiil-Ru Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12516,7 +12724,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Naxiil-Ru Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12553,7 +12761,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Naxiil-Ru Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12584,7 +12792,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Naxiil-Ru Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12615,7 +12823,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Naxiil-Ru Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Coral Temple: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12656,14 +12864,19 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "Boss chest in the crown",
-     "count": 1
+     "detail": "the crown room, where the dreugh scout-leader has hung a carved vakka idol in the light",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "spire buried under a reef",
+    "only": "A temple under a coral reef, where one ray of sun reaches the idol at midday."
+   }
   },
   {
    "id": "sunken-ruin-30-m101",
-   "name": "Okhu-Thteel Spire",
+   "name": "The Unbroken Spire",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
    "held_by": "Slaughterfish, and the dead salvager's lamp",
@@ -12672,10 +12885,14 @@
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Okhu-Thteel Spire is a lone drowned xanmeer tower on a sand plain, the furthest north-east of the spires, with a Hist-sap shrine on its summit.",
+   "summary": "Every other spire of Benthic Yobesh is broken, chained or leaning. This one stands complete on a plain of sand, with a stair up each side to a shrine of Hist sap that has not clouded. The lamp at its foot marks a dead salvager, and his crew's kin pay to have it relit.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Okhu-Thteel"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -12695,7 +12912,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Okhu-Thteel Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Unbroken Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12726,7 +12943,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Okhu-Thteel Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Unbroken Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12768,7 +12985,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Okhu-Thteel Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Unbroken Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12799,7 +13016,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Okhu-Thteel Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Unbroken Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12830,7 +13047,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Okhu-Thteel Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Unbroken Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12867,7 +13084,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Okhu-Thteel Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Unbroken Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12898,7 +13115,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Okhu-Thteel Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Unbroken Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12929,7 +13146,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Okhu-Thteel Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Unbroken Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -12966,12 +13183,22 @@
      "kind": "harvest-common",
      "detail": "Pearl clams on the sand plain",
      "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "clear Hist sap from the shrine at the summit, which lets the drinker breathe water for eight hours",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "whole pyramid on the sea floor",
+    "only": "A sea-floor shrine of clear Hist sap, on the one spire that is whole."
+   }
   },
   {
    "id": "sunken-ruin-30-m108",
-   "name": "Va-Seeth Spire",
+   "name": "The Chained Spire",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
    "held_by": "The grave of a failed salvage crew, and slaughterfish",
@@ -12980,10 +13207,14 @@
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Va-Seeth Spire is a drowned xanmeer tower beside Bell Station, wrapped in the Company's anchor chains, where a failed salvage crew lies in the lower gallery.",
+   "summary": "The East Empire Company wrapped its anchor chains round this xanmeer beside Bell Station and emptied the upper floors. A later crew chained the lower gallery too, to pull a wall out, and it came down behind them. New divers are brought here first and shown the cable.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Va-Seeth"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -13003,7 +13234,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Chained Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -13034,7 +13265,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Chained Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -13076,7 +13307,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Chained Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -13107,7 +13338,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Chained Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -13138,7 +13369,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Chained Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -13175,7 +13406,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Chained Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -13206,7 +13437,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Chained Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -13237,7 +13468,7 @@
       },
       {
        "kind": "reasoning",
-       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for the Chained Spire: a Project Tamriel name"
       },
       {
        "kind": "reasoning",
@@ -13267,15 +13498,20 @@
     },
     {
      "kind": "treasure",
-     "detail": "Remaining salvage in the upper floors",
-     "count": 2
+     "detail": "the drowned crew's last net, caught on the wrong side of their own cable, with bronze idols and a diver's enchanted ring",
+     "count": 2,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
      "detail": "Kelp and sea-grass around the anchor chains",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "spire used as a ship's anchor",
+    "only": "An anchor chain wrapped round a drowned temple, to climb down hand over hand."
+   }
   },
   {
    "id": "sunken-ruin-31-m110",
@@ -13288,7 +13524,7 @@
    "siting": "seabed",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Thul-Kesh Spire is the outermost drowned xanmeer tower, tall and pale on the edge of the deep, haunted by a sea-priest's ghost.",
+   "summary": "The outermost spire stands tall and pale at the edge of the deep, eleven rooms one above another with a gallery round each. A sea-priest's ghost walks the sixth. He goes round it at the pace of a swimmer, and salvagers have found themselves going round with him.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -13586,10 +13822,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the priest's chest in the inner gallery",
-     "count": 1
+     "detail": "the priest's chamber on the sixth floor, with his coral staff, soul gems and temple gold",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "eleven-storey tower of a drowned priest",
+    "only": "A sea-priest's ghost who swims round the sixth of eleven floors, and draws divers along behind him."
+   }
   }
  ]
 }

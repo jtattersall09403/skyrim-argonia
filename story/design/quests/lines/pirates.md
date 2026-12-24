@@ -355,7 +355,7 @@ divers need a fighter for the *Resolute Crest*. The journal marks Rainbreaker Ke
 
 ### Act III: the war on Gideon
 
-**10. The Akaviri Chest** (Rainbreaker Keep, the Brethren's keep on Skeith Isle; Wreck of the Resolute Crest, a
+**10. The Akaviri Chest** (Rainbreaker Keep, the Brethren's keep on Skeith Isle; the Resolute Crest, a
 Septim man-of-war sunk in deep water off the isle). Two of the island's divers have died trying to reach the
 *Resolute Crest*'s Akaviri tribute chest. One-Eye wants it for the war. In the keep's hall Ixil-Ma, a Seafalls
 diver, says he knows a way into the hull by the stern ports, away from the marines on the main deck, and will sell
@@ -371,7 +371,7 @@ the blade. He says Rajeel-Kosh and he cannot agree about the *Brindle Gull*, and
 before the war. The journal marks the wreck of the *Brindle Gull* on the Kornakim shoals, off the mainland north of Arorha:
 the boat from the isle to Arorha, then a walk up the coast and a short swim out.
 
-**11. The Brindle Gull** (Wreck of the Brindle Gull, a smuggler's sloop sunk on the Kornakim shoals). Rajeel-Kosh says
+**11. The Brindle Gull** (The Brindle Gull, a smuggler's sloop sunk on the Kornakim shoals). Rajeel-Kosh says
 the *Brindle Gull* was his, and her strongbox of Skeith coin is owed to him. Hasha-Jeen says his privateers sank
 her and the strongbox is a prize. The water is shallow, but weed crowds the hull. The deckhouse hatch is barred with
 a timber from outside (the design has a small clinker sloop broken over a rock, with the deckhouse slid onto the
@@ -399,11 +399,11 @@ The player fights in through the gate in heavy armour, or shoots the outlaws in 
 a scroll of Frenzy among them and kills those left standing. The outlaw captain is the last fight. *Leads on:*
 Ma'jirra's crew move into the fort. The player gets a bed in the gatehouse and the use of the Legion forge in the yard
 (the design has the Legion forge on an island in the yard). Ma'jirra says the war needs gold and the Company's
-gold comes from Old Goldseam, which the Company has opened again. The journal marks the mine, a walk east across the
+gold comes from the Broken Trestle, which the Company has opened again. The journal marks the mine, a walk east across the
 cape.
 
-**13. The Company's Gold** (Old Goldseam, a gold mine of the old Imperial concession on Cape Percar). The tribes
-burned the Imperial mines in 3E 427 (`soulrest.md:41-48`). The Company has opened Old Goldseam again with its own
+**13. The Company's Gold** (The Broken Trestle, a gold mine of the old Imperial concession on Cape Percar). The tribes
+burned the Imperial mines in 3E 427 (`soulrest.md:41-48`). The Company has opened the Broken Trestle again with its own
 miners and five sellswords. The overseer keeps the gold in his hut at the shaft head (the design has the winch house
 at the hill end over the mine mouth, with a broken ore trestle). The journal says the player may fight in by the
 mine mouth or swim in by the flooded lower shafts (the lower galleries stand full of water). By the mouth, the
@@ -440,7 +440,7 @@ other's door.
 | Hollow Tide Camp | quest 8: the player runs its cargo and wins its crew | quest 7: the player kills its crew and kills or turns Rajeel-Kosh |
 | Wrackmoth | quest 12: the bay crew's base | quest 8: the Company's post on the cape |
 | the *Resolute Crest*'s Akaviri chest | quest 10: the Brethren's war chest | quest 10: the Company's claim |
-| Old Goldseam | quest 13: the player raids the Company's gold | quest 9: the player opens the mine for the Company |
+| The Broken Trestle | quest 13: the player raids the Company's gold | quest 9: the player opens the mine for the Company |
 | the *Stormwidow*'s letter of marque | quest 7: the player finds the original under the Grey Tooth's cairn | quest 14: the player finds One-Eye's copy in the Brethren's store at Kelp-Mouth Cave |
 | the end | quest 14: Gideon taken, Opilia dead | quests 13 and 14: Aphon Isle taken, One-Eye dead |
 
@@ -501,10 +501,10 @@ stay as they were. Every Company player and trader in the province is gone, so t
 | Ysan | the buyer on the jetty | 8. The Hollow Tide Run | The player hands over the cargo. | the marker on the jetty |
 | Marque Landing | the *Black Kestrel* at anchor off the north shore, with a small boat at her stern, eight privateers and Dravos in his cabin with the chest (Murkwood's ship interior, Black Marsh & Valenwood) | 9. The Black Kestrel | The player boards her and takes the purse. | the ship's name on her door; the marker on the cabin door |
 | Rainbreaker Keep | Ixil-Ma in the hall | 10. The Akaviri Chest | The player buys the way or goes without it. | Hasha-Jeen tells them; the marker on the hall |
-| Wreck of the Resolute Crest | a hull with air inside, a hull door by the main deck and a second door by the stern ports, six drowned marines, their captain and the Akaviri chest (the added interior, with a stern-port door that we add) | 10. The Akaviri Chest | The player takes the chest by either door. | the game names the wreck and the chest; the marker on the wreck |
-| Wreck of the Brindle Gull | the barred deckhouse hatch, the drowned crew and captain inside, the strongbox, its key on the captain | 11. The Brindle Gull | The player raises the strongbox and chooses whom it goes to. | the marker on the wreck; the strongbox is a named thing |
+| The Resolute Crest | a hull with air inside, a hull door by the main deck and a second door by the stern ports, six drowned marines, their captain and the Akaviri chest (the added interior, with a stern-port door that we add) | 10. The Akaviri Chest | The player takes the chest by either door. | the game names the wreck and the chest; the marker on the wreck |
+| The Brindle Gull | the barred deckhouse hatch, the drowned crew and captain inside, the strongbox, its key on the captain | 11. The Brindle Gull | The player raises the strongbox and chooses whom it goes to. | the marker on the wreck; the strongbox is a named thing |
 | Wrackmoth | the outlaws in the yard, the captain in the gatehouse, the flooded gate and the Legion forge (the forge a named addition) | 12. Wrackmoth | The player takes the fort for the bay crew. | the marker on the fort; the forge is in sight |
-| Old Goldseam | the Company's miners and five sellswords, the overseer and his chest in the hut at the shaft head, and the flooded lower shafts (the added shed and the flooded shaft interior) | 13. The Company's Gold | The player takes the Company's gold. | the marker on the mine |
+| The Broken Trestle | the Company's miners and five sellswords, the overseer and his chest in the hut at the shaft head, and the flooded lower shafts (the added shed and the flooded shaft interior) | 13. The Company's Gold | The player takes the Company's gold. | the marker on the mine |
 | Gideon | a large hall on Blackwood Way named the Topal Bay Company House, with a strong room (one of the source city's larger halls, a door named for the Company) | 14. The Taking of Gideon | The player kills Opilia at her strong room. | its door shows the name; the marker on the house |
 | Gideon | the guard-captain at the gate, Gideon's guards and the Company's sellswords on Blackwood Way, One-Eye's crews at the quay | 14. The Taking of Gideon | The assault on the city. | the marker on the gate, then on the house |
 | Gideon | Brethren crews in the guards' places, Selvo's stall on the quay | the ending | The city is the Brethren's. | its look; the crews speak to the player as Captain |
@@ -533,7 +533,7 @@ is the line's hardest fight. The guards and sellswords there are placed at the D
 
 - *Place records* changed with this page: Aphon Belvedere becomes Bramman's Watch, the Brethren's seat, with its
   source note; the Xeech-Leel's customs watch has gone from it to Fort Shellmoth. Kelp-Mouth Cave becomes the
-  Brethren's store and Aphon Signal Tower their lookout, since the main quest has left Aphon Isle. Marque Landing
+  Brethren's store and the Loose Stair their lookout, since the main quest has left Aphon Isle. Marque Landing
   and Rainbreaker Keep become the Brethren's outpost, with no captives and no wet cells. Each place of the Brethren
   says that its crews let a member walk among them. The *Resolute Crest*'s hook no longer names a captive.
 - *Region records* changed with this page: Aphon Isle's (its summary and notes, `newworld/sources/research/regions/west.json`)

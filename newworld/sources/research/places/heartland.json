@@ -1172,7 +1172,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D4",
    "importance": 2,
-   "summary": "Marzai is a clay-mound village on the north-east shore of Lake Ulaish, the western outlier of the Aroxhu mound country. A few households fish the lake, fire pottery and ferry goods toward Aroxhu and Truowa.",
+   "summary": "Eight people live behind two rows of round doors in one long clay mound on Lake Ulaish, with a garden and a small Hist on the roof. The kilns stand at its foot. A Tumnatu canoe lies on the bottom straight below the lowest door. Its owner has not been back for it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1385,9 +1385,14 @@
     {
      "kind": "communion",
      "detail": "the Hist's communion, Blinding Light (foes within 30 feet are blinded for 10 seconds), given once by the mound's minder for a deed. A lantern where no boat should be is a wisp drawing egg-carriers into deep water; killing it starts and ends the deed",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "cliff of round front doors",
+    "only": "Two rows of round front doors in a clay cliff, with a garden and a small Hist on its roof."
+   }
   },
   {
    "id": "julo",
@@ -1399,7 +1404,7 @@
    "siting": "riverbank",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Julo is a hamlet of stone-footed farmhouses at the mouth of the river braid where it enters the north-west corner of Lake Ulaish. A few families farm saltrice and run a ferry across the braid.",
+   "summary": "The causeway to this ferry at the head of Lake Ulaish goes in at the front door and out at the back of five farmhouses in a row. The farmers grow saltrice and are used to it. House Ulvarys, a Dunmer family, owns the sixth, with fighters at its door and huts for the bound workers behind.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1581,7 +1586,8 @@
     {
      "kind": "boat-stop",
      "detail": "the ferryman's raft at the delta crossing",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
@@ -1598,7 +1604,11 @@
      "detail": "the ferry hut",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "causeway through five kitchens",
+    "only": "A road that goes in at the front door and out at the back of five farmhouses."
+   }
   },
   {
    "id": "luntoc",
@@ -1610,7 +1620,7 @@
    "siting": "island",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Luntoc is a hamlet on a low island in the south-west of Lake Ulaish. It is the last dry ground between the lake's western shore and its deep water, and the family there fishes, sets eel traps and guides boats through the shoals.",
+   "summary": "A cone of thatch four storeys high stands on a low island in Lake Ulaish, with one family in the bottom and their eels smoking in the top. Boatmen steer by it. On days when the shoals have shifted the family lets the fire out, and boats wait for it to be lit again.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1813,10 +1823,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
-     "count": 1
+     "detail": "the chest of a boat that missed the channel, with silver and a good bow, in the reeds where the giant mudcrab feeds",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "smoke-tower of an eel family",
+    "only": "An eel smoke-house four storeys high that boatmen steer by."
+   }
   },
   {
    "id": "yalugo",
@@ -1828,7 +1843,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Yalugo is a hamlet on the south shore of Lake Ulaish, on the boat road between Truowa and the Korydon waters. Its stone-footed farms supply rice and fish to Fort Gysilla's garrison and to passing traders.",
+   "summary": "Three stone farmhouses on this shore of Lake Ulaish have grain-boats for roofs, each tied down with a single knot. The families mean to float off in them when the water rises again. A fourth house has plain reed on it. The old cook who lives there will say when her boat left and which of her sons was in it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2024,10 +2039,15 @@
     },
     {
      "kind": "free-bed",
-     "detail": "the old cook's house",
-     "count": 1
+     "detail": "the old cook's house, the one with a reed roof",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "farms roofed with boats",
+    "only": "Farmhouses roofed with grain-boats that are ready to float off."
+   }
   },
   {
    "id": "fort-gysilla",
@@ -2039,7 +2059,7 @@
    "siting": "island",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Fort Gysilla is an old Imperial stone fort on a lake island at the south of Lake Ulaish, now an Archwardens toll and watch station. Its small garrison collects the toll on boat traffic between Truowa and the southern waters and watches the lake.",
+   "summary": "When the keep on this lake island lost its roof in the Great Burn, the Argonian garrison put on a peak of thatch three times as high. It can be seen from every shore of Lake Ulaish. The soldiers take toll on boats. There is a cellar that they have bricked up, and the mortar is still pale.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2261,10 +2281,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "Legion stores left in the cellar",
-     "count": 1
+     "detail": "Legion stores bricked up under the keep, with crossbow bolts, a tower shield and sealed brandy",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "Imperial fort with a thatched peak",
+    "only": "A peak of thatch three times as high as the Imperial keep that wears it."
+   }
   },
   {
    "id": "myroleon",
@@ -2276,7 +2301,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Myroleon is a hamlet at the southern edge of the Ultherus swamp, where the land breaks into channels toward Blackrose. A few families harvest herbs and tend a chime-post. They sound it to guide boats through the maze of water.",
+   "summary": "Drying poles as tall as masts stand over this hamlet with dragon's-tongue on them. One is of tin and copper and has no herbs. That one is a chime, and boats are guided by it through the maze of channels toward Blackrose. The pattern for a left turn is two notes. It hangs still now, because the chime-tender has stopped speaking and will not strike it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2510,8 +2535,9 @@
     },
     {
      "kind": "trader-apothecary",
-     "detail": "herb-gatherer selling dragon's-tongue",
-     "count": 1
+     "detail": "the herb-gatherers sell dragon's-tongue, and healing and cure-poison potions brewed from it",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "alchemy-lab",
@@ -2526,10 +2552,14 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the chest in the moored Blackrose boat",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "herb poles and a signal chime",
+    "only": "A tin and copper pole that is struck to guide boats, and has gone quiet."
+   }
   },
   {
    "id": "nemeon",
@@ -2541,7 +2571,7 @@
    "siting": "swamp",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Nemeon is a hamlet on a small waterway between the lake and Korydon, a staging stop for boats and herb-gatherers. It is quiet and poor. Its name is an old Kothringi one.",
+   "summary": "Six boats are moored in a row on a quiet water between the lake and Korydon, one for the hearth, one for the herbs and four for sleeping. The hamlet moves up a place when the first boat rots. The third is tied to a Kothringi milestone that gives the distance to Orestheia.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2723,7 +2753,8 @@
     {
      "kind": "trader-general",
      "detail": "the boat-wife: herbs her hired picker brings in, healing salves, fishing spears and boat-mending tools",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
@@ -2735,7 +2766,11 @@
      "detail": "the boat-wife's hearth",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "hamlet living in moored boats",
+    "only": "Six moored boats in a row that make a hamlet, and move up a place when the first one rots."
+   }
   },
   {
    "id": "nacydes",
@@ -2747,7 +2782,7 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Nacydes is a hamlet on high ground on the west side of the Aunike Ridge country. It is the last Chime-Keeper settlement before Paatru and Naga territory. The families have marsh-lizards in pens and trade metal chimes for hides.",
+   "summary": "Families of Chime-Keepers live on the last friendly ground before Paatru and Naga country, in stone drums set so deep in the slope that the uphill side needs no wall. They pen marsh-lizards and tune chimes. The Paatru of Mud-Croak kill strangers, but they come to the edge of the reeds to hear a chime from this forge.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2933,15 +2968,20 @@
     },
     {
      "kind": "forge",
-     "detail": "the chime-maker's forge",
-     "count": 1
+     "detail": "the chime-maker's forge, where a chime can be tuned that the Paatru of Mud-Croak will listen to",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "anvil",
      "detail": "the chime-maker's forge",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "hillside forge with lizard pens",
+    "only": "A chime-maker's forge that even the hostile Paatru come close to hear."
+   }
   },
   {
    "id": "tydeos",
@@ -2953,7 +2993,7 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Tydeos is a hamlet on firm ground at the foot of the Aunike Ridge's southern peak. The families have chimes and lizard-pens and look after a path across the ridge to the western waters.",
+   "summary": "Every house at the foot of the Aunike Ridge leans on the one before it, and the first leans on the rock. A rope of chimes runs down the stair past all the doors. At night the hunters at the bottom lie and listen for it, because the spiders that come down the ridge path are too heavy to miss it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3149,8 +3189,9 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Archery (a hunter)",
-     "count": 1
+     "detail": "Journeyman Archery, a hunter who shoots spiders on the ridge path by the sound of the chimes",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -3166,10 +3207,14 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the Kothringi cache under the giant spider",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "stair of houses with a chime rope",
+    "only": "A rope of chimes down a stair that wakes a hamlet when the spiders come."
+   }
   },
   {
    "id": "outpost-1-m75",
@@ -3181,7 +3226,7 @@
    "siting": "riverbank",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Tseli-Oon was a sap station on the river arm north-east of Helstrom until the great root under it died. The rootworm tunnel that the root fed went dead with it, and zealots of the Hist now guard the bank and kill every outsider who comes near. Below the bank the dead tunnel runs down to the root-knot, where something made of sap still moves.",
+   "summary": "The sap-gatherers here took too much, and the great root under them died. A rootworm road died with it. Zealots of the Hist hold a ring of stakes round the hole and kill whoever comes near, and at the bottom of the dead tunnel the last of the sap has got up and walks.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3499,14 +3544,19 @@
     {
      "kind": "unique-item",
      "detail": "Heart of the Dead Root, a lump of the root's last amber worn as a charm, which slowly heals its wearer",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
      "detail": "the last Hist sap in the knot-chamber's cracks",
      "count": 2
     }
-   ]
+   ],
+   "discovery": {
+    "what": "sap station that bled its root dry",
+    "only": "A root that was tapped until it died, and its last sap walking about in the tunnel."
+   }
   },
   {
    "id": "outpost-1-m81",
@@ -3518,7 +3568,7 @@
    "siting": "riverbank",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Gaxu-Reet was the Root-Folk's egg station where the river arms south-east of Helstrom spread into the delta. The Ghost People dug up under its nest-pits from a drowned xanmeer below the junction, and the egg-tenders fled. By day the platforms stand empty; under the water the Ghost People raise stolen clutches in the dark.",
+   "summary": "The nest-pits of this egg station south-east of Helstrom were all broken open in one night, from underneath. The Ghost People had dug up into them out of a xanmeer that lies drowned below the river. The egg-tenders fled. By day the platforms are empty, and there is a ladder of roots going down through the largest pit.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3830,9 +3880,14 @@
     {
      "kind": "unique-item",
      "detail": "the Ghost People's night-hood, which lets its wearer see in the dark and move unheard",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "egg platforms broken from below",
+    "only": "Egg-pits broken open from below by the Ghost People, with a ladder of roots going down."
+   }
   },
   {
    "id": "outpost-6-m77",
@@ -3844,7 +3899,7 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Hokal-Ush was the fellrunner hunters' hummock east of Helstrom. The medusas came out of the wood one night, and the hunters still stand on the hummock, turned to stone where they were caught. Under the hummock is the gorgon's flooded grotto, where the last hunter's feather armband lies.",
+   "summary": "Five feather-hunters camped on this hummock east of Helstrom, and four of them are still there in stone. One is on his knees at the landing with his spear up. The medusas that came out of the wood went back down through the roots, to a flooded grotto where the light is green.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4162,7 +4217,8 @@
     {
      "kind": "unique-item",
      "detail": "the Fellrunner Armband, a band of pale down that hides its wearer's scent and step",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
@@ -4171,7 +4227,11 @@
     }
    ],
    "place_kind_id": "cave",
-   "symbol_id": "icon.cave"
+   "symbol_id": "icon.cave",
+   "discovery": {
+    "what": "hunters turned to stone",
+    "only": "Feather-hunters turned to stone in their own camp by medusas."
+   }
   },
   {
    "id": "outpost-m2-m79",
@@ -4183,7 +4243,7 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 3,
-   "summary": "Ixu-Maan is a staked rise south of Helstrom, where the Root-Folk light the last lamp before the heart of the marsh. Wardens live on the rise, beside the egg-tenders' nest-pit and the grave-ground of the Sisei-Xul. It is the one safe place in the lethal country: travellers sleep, buy and heal there before they go further in.",
+   "summary": "A cage of living torchbugs on a pole marks the last safe bed south of Helstrom, and a chain of smaller ones leads to it from the north road. Wardens of the Root-Folk live here inside three rings of stakes with an egg-tender who is also the quartermaster. Carved grave-stakes cover the south slope, and there are new ones.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4388,7 +4448,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Nothing hostile lives on the rise. The heart of the marsh begins at the foot of the south slope: medusas, wamasu, the Ghost People who steal eggs, and the Naga of Salt-Tooth Camp, who raid the nest-pit when the wardens are few.",
+     "text": "Nothing hostile lives on the rise. The heart of the marsh begins at the foot of the south slope: medusas, wamasu, the Ghost People who steal eggs, and the Naga of Salt-Tooth Mound, who raid the nest-pit when the wardens are few.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4489,15 +4549,20 @@
     },
     {
      "kind": "trainer",
-     "detail": "Expert Archery (the warden-captain)",
-     "count": 1
+     "detail": "Expert Archery, the warden-captain, who will not teach a pupil who means to go further in alone",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "alchemy-lab",
      "detail": "the egg-tender's bench of salves",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "last lamp before the heart",
+    "only": "A lamp of living torchbugs over the last safe bed south of Helstrom."
+   }
   },
   {
    "id": "outpost-m3-m83",
@@ -4509,7 +4574,7 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Vesh-Aneel is the only dry ground for hours in the marsh south-west of Helstrom, and the hunters who camped on it did not know it was a burial mound. A fire burns on the hummock every night with no hand to tend it, and travellers who follow the wisps over the reeds come toward it and into the deep water. Inside the mound the old dead lie in root-wrapped niches round a wispmother.",
+   "summary": "A fire burns every night on the one dry hummock in the marsh south-west of Helstrom. Hunters used to camp beside it, and their huts are empty. Lights drift over the reeds toward the path and away from it. One side of the hummock has slipped, and there are niches in it with the old dead wrapped in roots.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4822,11 +4887,16 @@
     {
      "kind": "unique-item",
      "detail": "the Wispmother's Veil, a hood of pale gauze that wards off cold and quickens its wearer's magicka",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
    "place_kind_id": "cave",
-   "symbol_id": "icon.cave"
+   "symbol_id": "icon.cave",
+   "discovery": {
+    "what": "barrow with a ghostly fire",
+    "only": "A fire that burns every night on an old grave mound and that no living hand lights."
+   }
   },
   {
    "id": "outpost-9-m85",
@@ -4838,7 +4908,7 @@
    "siting": "island",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Uzu-Tegh is a small outpost on a low islet in the lake's northern shallows, set up for eel-trapping and to watch the lake. Every boatman on the lake knows its eel-traps, but few ever land on the islet.",
+   "summary": "The eel-trappers of this islet wove their two huts from live willow, and in a wet spring the walls put on another storey. The back of one runs down into the lake and catches eels. An empty canoe has been pushed in under its leaves, and its owner has not come back to ask for it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5029,8 +5099,9 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the islet's eel-trappers sell smoked eel",
-     "count": 1
+     "detail": "the islet's eel-trappers sell smoked eel, and jellied eel that restores stamina",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-creature",
@@ -5040,7 +5111,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the boat-robber's chest, with what was in the canoe",
      "count": 1,
      "setting": "nearby"
     },
@@ -5054,7 +5125,11 @@
      "bearing_deg": 209,
      "distance_m": 120
     }
-   ]
+   ],
+   "discovery": {
+    "what": "living willow eel-trap house",
+    "only": "A house woven from living willow that grows a storey in a wet spring."
+   }
   },
   {
    "id": "outpost-14-m85",
@@ -5066,7 +5141,7 @@
    "siting": "island",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Neexa-Lul is a small outpost on an islet in the lake's eastern reaches, between Marzai and Truowa, where the Root-Folk watch the lake and tend eggs. Boats crossing between Marzai and Truowa often tie up at its landing.",
+   "summary": "Root-Folk tend eggs and a lamp on a deck in a grey dead tree, on an islet that boats steer by between Marzai and Truowa. The eel line goes down through a hole in the floor. At night other boats tie up on the dark side of the trunk, and the egg-tenders have learned to sleep through it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5267,8 +5342,9 @@
     },
     {
      "kind": "fence",
-     "detail": "a smuggler who lands at night",
-     "count": 1
+     "detail": "a smuggler who lands at night on the side away from the lamp",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "combat-foes",
@@ -5292,11 +5368,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the smugglers' store on the islet",
      "count": 1,
      "setting": "nearby"
     }
-   ]
+   ],
+   "discovery": {
+    "what": "lamp platform in a dead tree",
+    "only": "A lamp and an egg-nursery in a dead tree, with smugglers mooring on its dark side."
+   }
   },
   {
    "id": "outpost-2-m96",
@@ -5308,7 +5388,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Orji-Hael is a small outpost south of Korydon on firm ground by the great southern water. It serves as a waystation. Boats going south toward Blackrose moor at its landing before they leave the sheltered water.",
+   "summary": "The rooms of this waystation are hollows in the stems of three giant mushrooms, with steps of shelf-fungus going up the outside. Boat crews bound for Blackrose sleep in the lowest. In the middle stem there is a doorway that grew shut over the winter, and the herb-gatherers say good night to it on their way to bed.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5494,7 +5574,7 @@
    "gives": [
     {
      "kind": "free-bed",
-     "detail": "the crews' lodging hut",
+     "detail": "the crews' lodging in the lowest hollow of the first stem",
      "count": 1
     },
     {
@@ -5529,11 +5609,21 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the robbers' chest in the wreck of the Blackrose boat",
      "count": 1,
      "setting": "nearby"
+    },
+    {
+     "kind": "alchemy-lab",
+     "detail": "the herb-gatherers' bench in the hollow of the second stem, with dragon's-tongue drying over it",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "inn inside three giant mushrooms",
+    "only": "Bedrooms in the stems of giant mushrooms, and a doorway that grew shut over the winter."
+   }
   },
   {
    "id": "outpost-m13-m79",
@@ -5545,7 +5635,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Tzel-Haar is a small outpost on the Panther River's west bank, north-west of Helstrom, where its people watch the river and trade. It is a stopping point on the water routes through the Panther River country, but few outsiders know it.",
+   "summary": "Every hut of this Hutan-Tzel ferry post has a wamasu's bone for a ridge-pole, running up through the roof to three times its height. Lightning strikes them instead of the river. The people have lately moved their totem to the landing, and spriggans have come up in the ring of stones where it stood.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5743,10 +5833,15 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
-     "count": 1
+     "detail": "the ring of stones where the totem stood, with the Hutan-Tzel's offerings, amber and a storm-tempered axe, under the matron's roots",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "huts under wamasu-bone masts",
+    "only": "Bone masts that draw the lightning away from the huts."
+   }
   },
   {
    "id": "outpost-m7-m77",
@@ -5758,7 +5853,7 @@
    "siting": "riverbank",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Hutan-Ketu was the Hutan-Tzel's go-between post on the river at Murkwood's west edge. The Hutan-Tzel kept a storm-wamasu penned in a flooded cave under the bank by the rule of their rune-totem. The totem was split, and the beast killed the post. Its young now lie in the shallows, and its pen crackles with lightning.",
+   "summary": "The Hutan-Tzel penned a storm-wamasu in a flooded cave under this river bank and ruled it with a rune-carved totem. Then the totem was split. The stockade is burnt in long black streaks and the canoe shed has half fallen in, and at night the water under the bank lights up from below.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6076,15 +6171,20 @@
     {
      "kind": "unique-item",
      "detail": "the Thunder-Totem, the rune-stone of the split totem worn as an amulet, which turns lightning aside",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
    "place_kind_id": "cave",
-   "symbol_id": "icon.cave"
+   "symbol_id": "icon.cave",
+   "discovery": {
+    "what": "broken pen of a storm-beast",
+    "only": "A flooded cave where a storm-beast was penned until its totem was split."
+   }
   },
   {
    "id": "tribal-camp-m2-m71",
-   "name": "Dry-Fang Camp",
+   "name": "The Paymaster's Door",
    "status": "occupied",
    "held_by": "A tribeless Naga band",
    "population": 7,
@@ -6092,14 +6192,18 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Dry-Fang Camp is a Naga camp on a dry mound north of Helstrom, pitched among the fallen walls of an Imperial plantation post. Under the mound lie the post's cellars, a flooded cistern and the paymaster's strongroom, which the Naga have never opened.",
+   "summary": "Thirty years ago a band of Naga pitched camp in the ruins of an Imperial plantation post north of Helstrom, found the paymaster's door in the cellars and sat down to open it. They have not managed it. The scarred old female who leads them was the youngest when they came.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Dry-Fang"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Dry-Fang Camp is a Naga band's camp north of Helstrom. The dry mound it stands on is the ruin of an Imperial plantation post from the Third Era, with its cellars still under it.",
+     "text": "The Paymaster's Door is a Naga band's camp north of Helstrom. The dry mound it stands on is the ruin of an Imperial plantation post from the Third Era, with its cellars still under it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6369,14 +6473,19 @@
     {
      "kind": "unique-item",
      "detail": "the Plantation Captain's Sword, an Imperial officer's blade left in the strongroom",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
-   "culture_id": "forest-green"
+   "culture_id": "forest-green",
+   "discovery": {
+    "what": "Naga camp over a sealed strongroom",
+    "only": "A strongroom door that a Naga band has been trying to open for thirty years."
+   }
   },
   {
    "id": "tribal-camp-m12-m74",
-   "name": "Hiss-Bank Camp",
+   "name": "The Spine",
    "status": "inhabited",
    "held_by": "A tribeless Naga band",
    "population": 7,
@@ -6384,20 +6493,24 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Hiss-Bank Camp is a Naga camp on the western river bank.",
+   "summary": "A Hist root arches out of the western river bank with spines all along it, and Naga raiders have their lean-tos on the inside with their backs to it. A seer sits at the top and throws bones on a mat. She tells the band which boats to stop, and she has been right often enough to eat first.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Hiss-Bank"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Hiss-Bank Camp is a Naga camp on the western river bank. About seven Naga live in lean-tos under a root arch on a trampled bank, with a seer who reads bones.",
+     "text": "The Spine is a Naga camp on the western river bank. About seven Naga live in lean-tos under a root arch on a trampled bank, with a seer who reads bones.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "uesp",
-       "title": "Lore:Hiss-Bank Camp (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Hiss-Bank Camp",
+       "title": "Lore:The Spine (no page)",
+       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for the Spine",
        "url": "https://en.uesp.net/w/index.php?search=Hiss-Bank+Camp"
       },
       {
@@ -6665,14 +6778,24 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the seer's chest at the top of the root, with her share of every boat",
      "count": 1
+    },
+    {
+     "kind": "spell-tome",
+     "detail": "a poison tome, Viperbolt, that the seer took from a dead Nisswo and cannot read",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "camp under an arched root",
+    "only": "A seer on top of an arched Hist root who throws bones to choose which boats are robbed."
+   }
   },
   {
    "id": "tribal-camp-m7-m80",
-   "name": "Salt-Tooth Camp",
+   "name": "Salt-Tooth Mound",
    "status": "occupied",
    "held_by": "A tribeless Naga band and their captives",
    "population": 7,
@@ -6680,14 +6803,18 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Salt-Tooth Camp is a Naga camp on a salt-crusted mound in the marsh south-west of Helstrom. Under the mound a brine spring fills a cave of salt, and the Naga make their captives cut it. They sell the salt and stolen feathers, and they raid the egg-pits at Ixu-Maan for more hands.",
+   "summary": "The mound that these Naga camp on is white with salt, and their tents are sunk in hollows cut out of it. They make their captives dig it from the caves below, where the walls shine by torchlight. The band has been raiding the egg-pits at Ixu-Maan for more hands.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Salt-Tooth"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Salt-Tooth Camp is a Naga band's camp south-west of Helstrom, on a mound crusted white with salt. A brine spring rises in caves under it, and the band works it with captives.",
+     "text": "Salt-Tooth Mound is a Naga band's camp south-west of Helstrom, on a mound crusted white with salt. A brine spring rises in caves under it, and the band works it with captives.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6952,7 +7079,8 @@
     {
      "kind": "unique-item",
      "detail": "Salt-Tooth, the leader's poisoned fang-dagger of salt-white bone",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
@@ -6960,11 +7088,15 @@
      "count": 2
     }
    ],
-   "culture_id": "forest-green"
+   "culture_id": "forest-green",
+   "discovery": {
+    "what": "Naga camp on a white salt mound",
+    "only": "Tents sunk into a mound of white salt, over the caves that captives dig."
+   }
   },
   {
    "id": "tribal-camp-m13-m77",
-   "name": "Mud-Croak Camp",
+   "name": "Mud-Croak Mere",
    "status": "occupied",
    "held_by": "A band of Paatru",
    "population": 7,
@@ -6972,14 +7104,18 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Mud-Croak Camp is a Paatru camp of mud huts on a mere west of Murkwood. The toad-folk believe their dead live on as toads in the pools, and under the mere is the spawning grotto where they give their dead to the water. They kill strangers on sight, but they will hear one who brings a chime tuned by the Chime-Keepers of Nacydes.",
+   "summary": "Two round windows and a wide door give the elder's mud hut the look of a face, half out of the mere. The Paatru here believe that their dead live on as toads. They kill strangers, but they will listen to a chime tuned by the Chime-Keepers of Nacydes. When they begin to croak at dusk, there is an answer from under the ground.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
+   "aliases": [
+    {
+     "alias": "Mud-Croak"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Mud-Croak Camp is a camp of the Paatru, the toad-like Argonians of the interior, on the edge of a brown mere west of Murkwood. A grotto under the mere is their holiest ground.",
+     "text": "Mud-Croak Mere is a camp of the Paatru, the toad-like Argonians of the interior, on the edge of a brown mere west of Murkwood. A grotto under the mere is their holiest ground.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7244,7 +7380,8 @@
     {
      "kind": "unique-item",
      "detail": "the Elder's Mudstone, a smooth stone from the grotto worn on a cord, which lets its wearer breathe under water and shrug off poison",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-rare",
@@ -7252,11 +7389,15 @@
      "count": 3
     }
    ],
-   "culture_id": "forest-green"
+   "culture_id": "forest-green",
+   "discovery": {
+    "what": "toad-folk huts on a croaking mere",
+    "only": "A hut with a face, and croaking at dusk that is answered from under the ground."
+   }
   },
   {
    "id": "tribal-camp-9-m83",
-   "name": "Tumnatu Reed Camp",
+   "name": "The Ribcage",
    "status": "inhabited",
    "held_by": "The Tumnatu hunters",
    "population": 8,
@@ -7264,20 +7405,20 @@
    "siting": "swamp",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Tumnatu Reed Camp is a Tumnatu camp on the lake's north shore.",
+   "summary": "The Tumnatu on the north shore of Lake Ulaish hang their shelters between the ribs of a beast that was longer than a ship. Canoes land in the jaw and the headwoman receives guests in the skull. They have left one gap between the ribs open, where something came out after the beast was dead.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Tumnatu Reed Camp lies near Marzai, in reed shelters slung between the ribs of a swamp leviathan's skeleton on the lake shore. The camp is the Tumnatu tribe's.",
+     "text": "The Tumnatu camp near Marzai is a row of reed shelters slung between the ribs of a swamp leviathan's skeleton on the lake shore.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "uesp",
-       "title": "Lore:Tumnatu Reed Camp (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Tumnatu Reed Camp",
+       "title": "Lore:The Ribcage (no page)",
+       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for the Ribcage",
        "url": "https://en.uesp.net/w/index.php?search=Tumnatu+Reed+Camp"
       },
       {
@@ -7438,7 +7579,8 @@
     {
      "kind": "trader-general",
      "detail": "the headwoman's trade: fish and eels, Tumnatu hide armour and bone arrows, feathers and woven reed mats",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "fishing",
@@ -7461,11 +7603,15 @@
      "detail": "the clay pot of Imperial coin",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "camp inside a giant skeleton",
+    "only": "A camp slung between the ribs of a dead leviathan, with the headwoman in its skull."
+   }
   },
   {
    "id": "tribal-camp-4-m91",
-   "name": "Tumnatu Cattail Camp",
+   "name": "The Knotted Reeds",
    "status": "inhabited",
    "held_by": "The Tumnatu hunters",
    "population": 8,
@@ -7473,20 +7619,20 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Tumnatu Cattail Camp is a Tumnatu camp in the Ultherus swamp near Korydon.",
+   "summary": "The Tumnatu bend living cattails inward and knot them into huts, and when they leave they undo the knots. This camp near Korydon looks like a patch of marsh with smoke in it. Old knots all over the hummock show where others have been. Spiders have the dragon's-tongue beds behind it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Tumnatu Cattail Camp is a Tumnatu camp on the northern edge of Korydon's ring of water. The camp is the Tumnatu tribe's.",
+     "text": "The Knotted Reeds is a Tumnatu camp on the northern edge of Korydon's ring of water. The camp is the Tumnatu tribe's.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "uesp",
-       "title": "Lore:Tumnatu Cattail Camp (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Tumnatu Cattail Camp",
+       "title": "Lore:The Knotted Reeds (no page)",
+       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for the Knotted Reeds",
        "url": "https://en.uesp.net/w/index.php?search=Tumnatu+Cattail+Camp"
       },
       {
@@ -7651,8 +7797,9 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "dragon's-tongue",
-     "count": 5
+     "detail": "dragon's-tongue in the beds behind the camp, unpicked for a year because of the spiders",
+     "count": 5,
+     "sharp": true
     },
     {
      "kind": "trader-hunter",
@@ -7670,7 +7817,11 @@
      "detail": "a dead hunter's pack in the beds",
      "count": 1
     }
-   ]
+   ],
+   "discovery": {
+    "what": "camp tied from living cattails",
+    "only": "Huts knotted from cattails that are still growing."
+   }
   },
   {
    "id": "peak-m4-m90",
@@ -7682,7 +7833,7 @@
    "siting": "hilltop",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Aunike Crown is the high point of the Aunike Ridge, above Tydeos, from which the marsh can be seen for hours.",
+   "summary": "Rings of small cairns circle the highest point of the inner marsh, and the innermost is made of Kothringi glass beads. Travellers have looked at it for six hundred years and gone down again without one. Giant snakes winter in the rocks beneath.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7856,14 +8007,19 @@
     },
     {
      "kind": "treasure",
-     "detail": "the Kothringi bead-cairn",
-     "count": 1
+     "detail": "the inner ring of the bead-cairns, with Kothringi glass and silver beads and an amulet, above a den of giant snakes",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "summit ringed with glass beads",
+    "only": "A ring of Kothringi glass beads on a summit, which travellers have left alone for six hundred years."
+   }
   },
   {
    "id": "peak-m11-m84",
-   "name": "Nacydes Watch",
+   "name": "Four Smokes",
    "status": "garrisoned",
    "held_by": "Chime-Keeper lookout parties",
    "population": 1,
@@ -7871,20 +8027,20 @@
    "siting": "hilltop",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Nacydes Watch is a ridge peak on the west of Aunike Ridge, above Nacydes, overlooking Paatru and Naga ground.",
+   "summary": "Steps cut up the back of a rock finger lead to a seat where the smoke of four camps can be counted, Naga and Paatru both. The sentry from Nacydes knows which fires are cooking and which are not. The scout who sat here before him went down for a closer look and left his pack in a crevice.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Nacydes Watch is a peak on the west of the Aunike Ridge, above Nacydes. A rock seat and a small chime stand at its tip, with a hut wedged in the crack below, where one sentry from Nacydes watches the land.",
+     "text": "Four Smokes is a peak on the west of the Aunike Ridge, above Nacydes. A rock seat and a small chime stand at its tip, with a hut wedged in the crack below, where one sentry from Nacydes watches the land.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "uesp",
-       "title": "Lore:Nacydes Watch (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Nacydes Watch",
+       "title": "Lore:Four Smokes (no page)",
+       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Four Smokes",
        "url": "https://en.uesp.net/w/index.php?search=Nacydes+Watch"
       },
       {
@@ -7957,7 +8113,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Nothing is made on Nacydes Watch. It is a lookout post for the hamlet below and has no trade of its own.",
+     "text": "Nothing is made on Four Smokes. It is a lookout post for the hamlet below and has no trade of its own.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7974,7 +8130,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A small chime hangs at the top of Nacydes Watch. It is the same kind of chime that the people of the hamlet below hang from their huts.",
+     "text": "A small chime hangs at the top of Four Smokes. It is the same kind of chime that the people of the hamlet below hang from their huts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7991,7 +8147,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The summit of Nacydes Watch lies open to Paatru and Naga raiders, and giant snakes den in the crevices below it.",
+     "text": "The summit of Four Smokes lies open to Paatru and Naga raiders, and giant snakes den in the crevices below it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8050,10 +8206,15 @@
     },
     {
      "kind": "treasure",
-     "detail": "the lost scout's pack",
-     "count": 1
+     "detail": "the lost scout's pack in a crevice, with his bow, his poisons and a potion of invisibility",
+     "count": 1,
+     "sharp": true
     }
-   ]
+   ],
+   "discovery": {
+    "what": "sentry's seat on a rock finger",
+    "only": "A seat from which the four deadliest camps of the marsh can be told apart by their smoke."
+   }
   }
  ]
 }

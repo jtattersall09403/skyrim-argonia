@@ -9,7 +9,7 @@ Include some between-place NPC encounters relevant to these places (research Mor
   bundle (`tools/places/extract.py`, whose `WORLD_EDID` names the mainland alone) is extracted from the isle's
   worldspace, and every exterior position and cell the layer writes goes through `worldspaces.to_world` (cells named
   by the isle WRLD's own cell ids). Then the refusal is lifted. The places this unlocks are Bramman's Watch,
-  Kelp-Mouth Cave, the Aphon Signal Tower and the Sallow Anne on Aphon, and Hollow Tide Camp, Marque Landing, the Grey
+  Kelp-Mouth Cave, the Loose Stair and the Sallow Anne on Aphon, and Hollow Tide Camp, Marque Landing, the Grey
   Tooth (main quest 11), Rainbreaker Keep, the Stormwidow and the Resolute Crest on Skeith.
 - **The usable boats.** At both ends of each crossing (Olvani and Bramman's Watch; Arorha's quay and the beach below
   Hollow Tide Camp), the moored boat is an activator carrying the operator's generic crossing script

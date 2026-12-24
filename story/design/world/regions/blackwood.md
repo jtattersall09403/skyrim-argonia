@@ -52,58 +52,58 @@ It promises the player: General goods trader: a potter's stall: clay pots and po
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Umpholo stands in wild country at the far west. Its people fear raiders of the Sul-Xan tribe from the Blackwood frontier. <!-- place_note:umpholo/dangers --> <!-- place_law:umpholo; place_danger:umpholo -->
 
-The nearest stop is the boat stop at Gul-Tej, 820 m away by road. Roads run from it to Hutan-Aru (track, 420 m south-east), Meliton (track, 460 m east), Gul-Tej (cart road, 820 m south), Slough Point (cart road, 870 m north-east) and Tzel-Haar (track, 1.4 km south-east). <!-- travel_approach:umpholo; road_node:place=umpholo -->
+The nearest stop is the boat stop at Gul-Tej, 820 m away by road. Roads run from it to The Lightning Mast (track, 420 m south-east), Meliton (track, 460 m east), Gul-Tej (cart road, 820 m south), Slough Point (cart road, 870 m north-east) and Tzel-Haar (track, 1.4 km south-east). <!-- travel_approach:umpholo; road_node:place=umpholo -->
 
 
-### Hutan-Aru
+### The False Front (also called Hutan-Veel)
+
+An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m21-m74 -->
+
+The False Front is the Hutan-Tzel post closest to the Cyrodiil border. The tribe deals with Cyrodiilic traders at its gate and does not let them into the marsh. <!-- place_note:outpost-m21-m74/overview --> A rune-carved totem stands at the mouth-gate of a curved line of leaning dark stakes on the Cyrodiil border. <!-- place_note:outpost-m21-m74/present --> Hutan-Tzel guards live at the outpost under the elder styled naheesh. <!-- place_note:outpost-m21-m74/people --> Another link in the Hutan-Tzel chain of river outposts, standing on the far-west edge by the Cyrodiil border. <!-- place_note:outpost-m21-m74/history -->
+
+The False Front is a long wall of black stakes twice as high as a man, all leaning toward Cyrodiil, with a carved serpent's head standing over the one gap in it. The stockade is one curved line and not a ring, because the river lies behind it as a defence. The watchers live under it in the shelter that the lean of the stakes makes. One stake in the line is new wood; the scout who trains the player in stealth came in through that gap. <!-- place_note:outpost-m21-m74/look --> Its people earn their living on the far-west border road. They guide travellers, sell meat to the people of the Hide Masts and bargain with Cyrodiilic traders at the palisade gate. The outpost's people also live on a toll that they take in salt. <!-- place_note:outpost-m21-m74/economy --> The guards carve runes on their totems. Outsiders cannot read them. <!-- place_note:outpost-m21-m74/faith -->
+
+Built custom from the kit Argonian stilt and reed with its Storm Mast set, to an outline of its own. <!-- place_note:outpost-m21-m74/source -->
+
+It promises the player: Hunter buyer: the guard at the gate, who buys hides and meat; Skill trainer: Journeyman Sneak, the border scout who came in through the gap in the stakes and was given a job for it; Cooking pot: inside the palisade. <!-- place_give:outpost-m21-m74/0; place_give:outpost-m21-m74/1; place_give:outpost-m21-m74/2 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. The guards warn strangers that beasts will follow a traveller who disturbs a totem. For that reason, travellers do not meddle with the runes. <!-- place_note:outpost-m21-m74/dangers --> <!-- place_law:outpost-m21-m74; place_danger:outpost-m21-m74 -->
+
+The nearest stop is the boat stop at Gul-Tej, 620 m away across the marsh on foot. Roads run from it to The Hide Masts (track, 650 m south), Aithros (track, 830 m south-west) and Sarth-Hul Station (track, 980 m south). <!-- travel_approach:outpost-m21-m74; road_node:place=outpost-m21-m74 -->
+
+
+### The Lightning Mast (also called Hutan-Aru)
 
 An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m15-m73 -->
 
-Hutan-Aru is a Hutan-Tzel palisade on a river branch in the far west. The story outline makes the Hutan-Tzel river-folk of Blackwood who guard the crossings. This palisade on the branch is one of their posts, and its name is in their style. <!-- place_note:outpost-m15-m73/overview --> A few hide tents stand inside a palisade of dark posts round a wamasu-bone mast, with a totem carved in runes at the gate. <!-- place_note:outpost-m15-m73/present --> Hutan-Tzel guards live at the outpost under a local naheesh, an elder of the tribe. <!-- place_note:outpost-m15-m73/people --> The Hutan-Tzel man a chain of river outposts in the far west and have done so for generations. Hutan-Aru is one link in the chain. <!-- place_note:outpost-m15-m73/history -->
+The Lightning Mast is a Hutan-Tzel palisade on a river branch in the far west. The story outline makes the Hutan-Tzel river-folk of Blackwood who guard the crossings. This palisade on the branch is one of their posts, and its name is in their style. <!-- place_note:outpost-m15-m73/overview --> A few hide tents stand inside a palisade of dark posts round a wamasu-bone mast, with a totem carved in runes at the gate. <!-- place_note:outpost-m15-m73/present --> Hutan-Tzel guards live at the outpost under a local naheesh, an elder of the tribe. <!-- place_note:outpost-m15-m73/people --> The Hutan-Tzel man a chain of river outposts in the far west and have done so for generations. The Lightning Mast is one link in the chain. <!-- place_note:outpost-m15-m73/history -->
 
-Hutan-Aru is a square of dark posts with one crooked black bone, taller than any tree near it, standing in the middle. The bone is a wamasu's, set in stone to draw the lightning. The hide tents are placed as far from it as the stockade allows, and a rune-carved totem stands at the gate. The posts nearest to the mast are glassy, and the hunters' arrowheads are tempered by leaning them there before a storm. <!-- place_note:outpost-m15-m73/look --> Hutan-Aru's people hunt and guide travellers across the river branch. They sell hides and smoked fish to the villagers of Umpholo and to the Naka-Desh who come to Meliton. At the landing they bargain hard over the tolls. <!-- place_note:outpost-m15-m73/economy --> The Hutan-Tzel carve their totems with runes that only they can read. <!-- place_note:outpost-m15-m73/faith -->
+The Lightning Mast is a square of dark posts with one crooked black bone, taller than any tree near it, standing in the middle. The bone is a wamasu's, set in stone to draw the lightning. The hide tents are placed as far from it as the stockade allows, and a rune-carved totem stands at the gate. The posts nearest to the mast are glassy, and the hunters' arrowheads are tempered by leaning them there before a storm. <!-- place_note:outpost-m15-m73/look --> The Lightning Mast's people hunt and guide travellers across the river branch. They sell hides and smoked fish to the villagers of Umpholo and to the Naka-Desh who come to Meliton. At the landing they bargain hard over the tolls. <!-- place_note:outpost-m15-m73/economy --> The Hutan-Tzel carve their totems with runes that only they can read. <!-- place_note:outpost-m15-m73/faith -->
 
 Built custom from the kit Argonian stilt and reed with its Storm Mast set, to an outline of its own. <!-- place_note:outpost-m15-m73/source -->
 
-It promises the player: Hunter buyer: a Hutan-Tzel hunter buying hides and meat; Tanning rack: inside the palisade; Skill trainer: Adept Archery trainer, the naheesh's best hunter; Cooking pot: by the totem. <!-- place_give:outpost-m15-m73/0; place_give:outpost-m15-m73/1; place_give:outpost-m15-m73/2; place_give:outpost-m15-m73/3 -->
+It promises the player: Hunter buyer: a Hutan-Tzel hunter who buys hides and meat and sells arrows with glassy heads tempered by lightning; Tanning rack: inside the palisade; Skill trainer: Adept Archery trainer, the naheesh's best hunter; Cooking pot: by the totem. <!-- place_give:outpost-m15-m73/0; place_give:outpost-m15-m73/1; place_give:outpost-m15-m73/2; place_give:outpost-m15-m73/3 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. The Hutan-Tzel tell strangers that beasts come for whoever touches a totem, so travellers do not touch the carvings. <!-- place_note:outpost-m15-m73/dangers --> <!-- place_law:outpost-m15-m73; place_danger:outpost-m15-m73 -->
 
 The nearest stop is the boat stop at Gul-Tej, 580 m away over water. Roads run from it to Umpholo (track, 420 m north-west), Gul-Tej (track, 790 m south-west) and Tzel-Haar (track, 1.4 km south). <!-- travel_approach:outpost-m15-m73; road_node:place=outpost-m15-m73 -->
 
 
-### Hutan-Veel
-
-An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m21-m74 -->
-
-Hutan-Veel is the Hutan-Tzel post closest to the Cyrodiil border. The tribe deals with Cyrodiilic traders at its gate and does not let them into the marsh. <!-- place_note:outpost-m21-m74/overview --> A rune-carved totem stands at the mouth-gate of a curved line of leaning dark stakes on the Cyrodiil border. <!-- place_note:outpost-m21-m74/present --> Hutan-Tzel guards live at the outpost under the elder styled naheesh. <!-- place_note:outpost-m21-m74/people --> Another link in the Hutan-Tzel chain of river outposts, standing on the far-west edge by the Cyrodiil border. <!-- place_note:outpost-m21-m74/history -->
-
-Hutan-Veel is a long wall of black stakes twice as high as a man, all leaning toward Cyrodiil, with a carved serpent's head standing over the one gap in it. The stockade is one curved line and not a ring, because the river lies behind it as a defence. The watchers live under it in the shelter that the lean of the stakes makes. One stake in the line is new wood; the scout who trains the player in stealth came in through that gap. <!-- place_note:outpost-m21-m74/look --> Its people earn their living on the far-west border road. They guide travellers, sell meat to the people of Nahk-Zeel Station and bargain with Cyrodiilic traders at the palisade gate. The outpost's people also live on a toll that they take in salt. <!-- place_note:outpost-m21-m74/economy --> The guards carve runes on their totems. Outsiders cannot read them. <!-- place_note:outpost-m21-m74/faith -->
-
-Built custom from the kit Argonian stilt and reed with its Storm Mast set, to an outline of its own. <!-- place_note:outpost-m21-m74/source -->
-
-It promises the player: Hunter buyer: the guard at the gate, who buys hides and meat; Skill trainer: Journeyman Sneak trainer, a border scout; Cooking pot: inside the palisade. <!-- place_give:outpost-m21-m74/0; place_give:outpost-m21-m74/1; place_give:outpost-m21-m74/2 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. The guards warn strangers that beasts will follow a traveller who disturbs a totem. For that reason, travellers do not meddle with the runes. <!-- place_note:outpost-m21-m74/dangers --> <!-- place_law:outpost-m21-m74; place_danger:outpost-m21-m74 -->
-
-The nearest stop is the boat stop at Gul-Tej, 620 m away across the marsh on foot. Roads run from it to Nahk-Zeel Station (track, 650 m south), Aithros (track, 830 m south-west) and Sarth-Hul Station (track, 980 m south). <!-- travel_approach:outpost-m21-m74; road_node:place=outpost-m21-m74 -->
-
-
 ### Aithros
 
 A Kothringi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Naka-Desh visit to hang chimes; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kothringi-ruin-m23-m76 -->
 
-Aithros is a Kothringi town near the Cyrodiil border and one of the homeland's towns. The Flu left it empty. Its four cairns are for Z'en, Dibella, Mara and Kynareth, after the Kothringi faith in the lore. <!-- place_note:kothringi-ruin-m23-m76/overview --> Footings, cairns and a few walls above a stream; small Naka-Desh parties come from the border road to hang chimes. <!-- place_note:kothringi-ruin-m23-m76/present --> The ruin has no residents. Naka-Desh come in small parties. The villagers of Hixinoag cut wood on the slope below, but they do not cross the ruin. <!-- place_note:kothringi-ruin-m23-m76/people --> Aithros was a Kothringi town in the far western hills. The Knahaten Flu of 2E 560 emptied it. It has stood empty ever since. The ruin is a day's walk south-west of Hutan-Veel, close to the Cyrodiil border. <!-- place_note:kothringi-ruin-m23-m76/history -->
+Aithros is a Kothringi town near the Cyrodiil border and one of the homeland's towns. The Flu left it empty. Its four cairns are for Z'en, Dibella, Mara and Kynareth, after the Kothringi faith in the lore. <!-- place_note:kothringi-ruin-m23-m76/overview --> Footings, cairns and a few walls above a stream; small Naka-Desh parties come from the border road to hang chimes. <!-- place_note:kothringi-ruin-m23-m76/present --> The ruin has no residents. Naka-Desh come in small parties. The villagers of Hixinoag cut wood on the slope below, but they do not cross the ruin. <!-- place_note:kothringi-ruin-m23-m76/people --> Aithros was a Kothringi town in the far western hills. The Knahaten Flu of 2E 560 emptied it. It has stood empty ever since. The ruin is a day's walk south-west of the False Front, close to the Cyrodiil border. <!-- place_note:kothringi-ruin-m23-m76/history -->
 
-Aithros is four coloured domes in a square on the green bank above a stream, the only things for miles that are not brown or green. The cairns are heaps of glazed potsherds, each of one colour, as high as a house. The town's stone footings lie in a loose ring round them, and a tin chime-frame stands by the stream. Behind the chime-frame a passage goes down to a chasm, crossed by a Kothringi bridge of metal-strand rope that has never rotted, with pale Ayleid halls on the far side. <!-- place_note:kothringi-ruin-m23-m76/look --> It was a craft town with beadwork and a pottery lane. Treasure-diggers and Cyrodilic relic-buyers from Nahk-Zeel Station now visit it. <!-- place_note:kothringi-ruin-m23-m76/economy --> The Kothringi's four powers are marked by four great cairns of glazed potsherds in a square at the town's centre, each of a different colour. Naka-Desh chimes hang from one tin frame. <!-- place_note:kothringi-ruin-m23-m76/faith -->
+Aithros is four coloured domes in a square on the green bank above a stream, the only things for miles that are not brown or green. The cairns are heaps of glazed potsherds, each of one colour, as high as a house. The town's stone footings lie in a loose ring round them, and a tin chime-frame stands by the stream. Behind the chime-frame a passage goes down to a chasm, crossed by a Kothringi bridge of metal-strand rope that has never rotted, with pale Ayleid halls on the far side. <!-- place_note:kothringi-ruin-m23-m76/look --> It was a craft town with beadwork and a pottery lane. Treasure-diggers and Cyrodilic relic-buyers from the Hide Masts now visit it. <!-- place_note:kothringi-ruin-m23-m76/economy --> The Kothringi's four powers are marked by four great cairns of glazed potsherds in a square at the town's centre, each of a different colour. Naka-Desh chimes hang from one tin frame. <!-- place_note:kothringi-ruin-m23-m76/faith -->
 
 Built custom from the kits Kothringi stone and Kothringi Deep, to an outline of its own. <!-- place_note:kothringi-ruin-m23-m76/source -->
 
-It promises the player: Hostile occupants: Sul-Xan raiders in the stream trench (x4); Dangerous wildlife: restless dead at the four cairns (x4); Boss fight: the raiders' leader; Boss chest: the raiders' trench; Lesser treasure: unbroken Kothringi bowls and coloured glass (x2); Common harvestables: clay from the potsherd cairns. <!-- place_give:kothringi-ruin-m23-m76/0; place_give:kothringi-ruin-m23-m76/1; place_give:kothringi-ruin-m23-m76/2; place_give:kothringi-ruin-m23-m76/3; place_give:kothringi-ruin-m23-m76/4; place_give:kothringi-ruin-m23-m76/5 -->
+It promises the player: Hostile occupants: Sul-Xan raiders in the stream trench (x4); Dangerous wildlife: restless dead at the four cairns (x4); Boss fight: the raiders' leader; Boss chest: the raiders' trench; Lesser treasure: unbroken Kothringi bowls and coloured glass in the cairns, worth more whole than any jeweller nearby can pay (x2); Common harvestables: clay from the potsherd cairns. <!-- place_give:kothringi-ruin-m23-m76/0; place_give:kothringi-ruin-m23-m76/1; place_give:kothringi-ruin-m23-m76/2; place_give:kothringi-ruin-m23-m76/3; place_give:kothringi-ruin-m23-m76/4; place_give:kothringi-ruin-m23-m76/5 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Restless dead at the four cairns, and Sul-Xan raiders camped in a trench on the stream side. The rope bridge sways over a drop into black water, and the Ayleid halls beyond hold their own guardians. <!-- place_note:kothringi-ruin-m23-m76/dangers --> <!-- place_law:kothringi-ruin-m23-m76; place_danger:kothringi-ruin-m23-m76 -->
 
-The nearest stop is the boat stop at Gul-Tej, 730 m away across the marsh on foot. Roads run from it to Nahk-Zeel Station (track, 540 m east), Sarth-Hul Station (track, 700 m south) and Hutan-Veel (track, 830 m north-east). <!-- travel_approach:kothringi-ruin-m23-m76; road_node:place=kothringi-ruin-m23-m76 -->
+The nearest stop is the boat stop at Gul-Tej, 730 m away across the marsh on foot. Roads run from it to The Hide Masts (track, 540 m east), Sarth-Hul Station (track, 700 m south) and The False Front (track, 830 m north-east). <!-- travel_approach:kothringi-ruin-m23-m76; road_node:place=kothringi-ruin-m23-m76 -->
 
 
 ### Anutasil
@@ -116,7 +116,7 @@ Anutasil is three white arches in a row over black water, carrying a road of ear
 
 Built custom from the kit Ayleid white stone, to an outline of its own. <!-- place_note:ayleid-ruin-m18-m71/source -->
 
-It promises the player: Hostile occupants: Ayleid undead guardians (x4); Dangerous wildlife: giant snakes in the flooded hall (x2); Boss fight: a ghost-knight in the drowned hall; Boss chest: in the drowned hall, reached by swimming. <!-- place_give:ayleid-ruin-m18-m71/0; place_give:ayleid-ruin-m18-m71/1; place_give:ayleid-ruin-m18-m71/2; place_give:ayleid-ruin-m18-m71/3 -->
+It promises the player: Hostile occupants: Ayleid undead guardians (x4); Dangerous wildlife: giant snakes in the flooded hall (x2); Boss fight: a ghost-knight in the drowned hall; Boss chest: the drowned hall under the last arch, through the hole in its roof, with a ghost-knight's Ayleid shield and silver. <!-- place_give:ayleid-ruin-m18-m71/0; place_give:ayleid-ruin-m18-m71/1; place_give:ayleid-ruin-m18-m71/2; place_give:ayleid-ruin-m18-m71/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. In the flooded ruin there are undead guardians and giant snakes. <!-- place_note:ayleid-ruin-m18-m71/dangers --> <!-- place_law:ayleid-ruin-m18-m71; place_danger:ayleid-ruin-m18-m71 -->
 
@@ -127,30 +127,30 @@ The nearest stop is the coach stop at Slough Point, 730 m away over water. <!-- 
 
 A Kothringi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild ground, which the Naka-Desh visit to hang chimes; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kothringi-ruin-m14-m71 -->
 
-Meliton is a Kothringi town in the western hills. Its name has the same form as Korydon and Toklea. In the lore, this Blackwood country was the Kothringi homeland until the Knahaten Flu emptied it, by 2E 603. The ruin above Hutan-Aru is one of its towns. <!-- place_note:kothringi-ruin-m14-m71/overview --> Cairns and seven rings of round-house footings on a round hill above Hutan-Aru, where Naka-Desh come now and then to hang chimes for the dead. <!-- place_note:kothringi-ruin-m14-m71/present --> The ruin has no residents. The Naka-Desh come on foot from the west. Hutan-Aru hunters do not trouble them. <!-- place_note:kothringi-ruin-m14-m71/people --> Meliton was a Kothringi town in the western hills, one of many such towns in the Kothringi homeland. The Knahaten Flu of 2E 560 left it empty. Its people laid their dead in the cairns among its rings of houses. <!-- place_note:kothringi-ruin-m14-m71/history -->
+Meliton is a Kothringi town in the western hills. Its name has the same form as Korydon and Toklea. In the lore, this Blackwood country was the Kothringi homeland until the Knahaten Flu emptied it, by 2E 603. The ruin above the Lightning Mast is one of its towns. <!-- place_note:kothringi-ruin-m14-m71/overview --> Cairns and seven rings of round-house footings on a round hill above the Lightning Mast, where Naka-Desh come now and then to hang chimes for the dead. <!-- place_note:kothringi-ruin-m14-m71/present --> The ruin has no residents. The Naka-Desh come on foot from the west. The Lightning Mast hunters do not trouble them. <!-- place_note:kothringi-ruin-m14-m71/people --> Meliton was a Kothringi town in the western hills, one of many such towns in the Kothringi homeland. The Knahaten Flu of 2E 560 left it empty. Its people laid their dead in the cairns among its rings of houses. <!-- place_note:kothringi-ruin-m14-m71/history -->
 
 Meliton is a round hill ruled with rings of stone like the rings in cut wood, and a single thorn tree stands at the centre. The rings are the footings of round houses set wall to wall, seven circles of them, with cairns of glass beads among them. Under the largest cairn a stair of fieldstone goes down to a cairn hall set with the beads of the dead, and a whole moonstone statue stands at its far end. <!-- place_note:kothringi-ruin-m14-m71/look --> Meliton was once a craft town of glass beads and moonstone. Treasure-diggers now work the ruin. So do the Sul-Xan raiders who come for the cairns. <!-- place_note:kothringi-ruin-m14-m71/economy --> The Kothringi honoured Z'en, Dibella, Mara and Kynareth. Bead strings still lie on their cairns. Naka-Desh chimes hang in a lone thorn tree at the centre of the rings. <!-- place_note:kothringi-ruin-m14-m71/faith -->
 
 Built custom from the kits Kothringi stone and Kothringi Deep, to an outline of its own. <!-- place_note:kothringi-ruin-m14-m71/source -->
 
-It promises the player: Hostile occupants: Sul-Xan diggers on the south side (x4); Dangerous wildlife: restless Kothringi dead at the cairns (x3); Boss fight: the Sul-Xan dig-leader; Boss chest: the diggers' haul; Lesser treasure: bead strings and moonstone in the cairns (x2). <!-- place_give:kothringi-ruin-m14-m71/0; place_give:kothringi-ruin-m14-m71/1; place_give:kothringi-ruin-m14-m71/2; place_give:kothringi-ruin-m14-m71/3; place_give:kothringi-ruin-m14-m71/4 -->
+It promises the player: Hostile occupants: Sul-Xan diggers on the south side (x4); Dangerous wildlife: restless Kothringi dead at the cairns (x3); Boss fight: the Sul-Xan dig-leader; Boss chest: the diggers' haul; Lesser treasure: bead strings and moonstone in the cairns (x2); Spell tome found: an Expert Illusion tome, Reveal Secrets, on the lap of the moonstone statue under the largest cairn. <!-- place_give:kothringi-ruin-m14-m71/0; place_give:kothringi-ruin-m14-m71/1; place_give:kothringi-ruin-m14-m71/2; place_give:kothringi-ruin-m14-m71/3; place_give:kothringi-ruin-m14-m71/4; place_give:kothringi-ruin-m14-m71/5 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Restless dead lie among the oldest cairns, and Sul-Xan diggers work the south side by day. The first of the town's dead lie in the cairn hall and rise when a bead is taken from its wall. <!-- place_note:kothringi-ruin-m14-m71/dangers --> <!-- place_law:kothringi-ruin-m14-m71; place_danger:kothringi-ruin-m14-m71 -->
 
 The nearest stop is the coach stop at Slough Point, 360 m away across the marsh on foot. Roads run from it to Umpholo (track, 460 m west) and Slough Point (track, 930 m north-east). <!-- travel_approach:kothringi-ruin-m14-m71; road_node:place=kothringi-ruin-m14-m71 -->
 
 
-### Aldanus Watchtower
+### The Half-Tower
 
 An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m19-m74 -->
 
-Aldanus Watchtower is a Third Empire watchtower on the border hills above the Blackwood Road. The Empire watched the road to Leyawiin until the secession, but no garrison has manned the tower since, as it lies so far from the trunk routes. <!-- place_note:imperial-ruin-m19-m74/overview --> On the border hills, half a round tower stands open beside its fallen half in a thicket. <!-- place_note:imperial-ruin-m19-m74/present --> Aldanus Watchtower has no residents. Hutan-Veel scouts climb it for the view and sleep rough in its yard when they range south. <!-- place_note:imperial-ruin-m19-m74/people --> The Third Empire built the tower to watch the border hills in the far west. When the Legion marched out at the secession, it left the tower to fall. <!-- place_note:imperial-ruin-m19-m74/history -->
+The Half-Tower is a Third Empire watchtower on the border hills above the Blackwood Road. The Empire watched the road to Leyawiin until the secession, but no garrison has manned the tower since, as it lies so far from the trunk routes. <!-- place_note:imperial-ruin-m19-m74/overview --> On the border hills, half a round tower stands open beside its fallen half in a thicket. <!-- place_note:imperial-ruin-m19-m74/present --> The Half-Tower has no residents. The False Front scouts climb it for the view and sleep rough in its yard when they range south. <!-- place_note:imperial-ruin-m19-m74/people --> The Third Empire built the tower to watch the border hills in the far west. When the Legion marched out at the secession, it left the tower to fall. <!-- place_note:imperial-ruin-m19-m74/history -->
 
-Aldanus Watchtower has been cut in half from top to bottom, and from the road a player can see every one of its floors like shelves in a cupboard. The western half slid down the hill. The eastern half stands with its fireplaces, its hooks and one bed all open to the weather. The courier's strongbox is on the fourth shelf, and the stair to it went with the other half. <!-- place_note:imperial-ruin-m19-m74/look --> The tower was once a border watch of the Empire. Nothing useful is left in it now. <!-- place_note:imperial-ruin-m19-m74/economy --> In the tower base there is a small shrine niche of the Divines, empty now. The Hutan-Tzel do not touch it. <!-- place_note:imperial-ruin-m19-m74/faith -->
+The Half-Tower has been cut in half from top to bottom, and from the road a player can see every one of its floors like shelves in a cupboard. The western half slid down the hill. The eastern half stands with its fireplaces, its hooks and one bed all open to the weather. The courier's strongbox is on the fourth shelf, and the stair to it went with the other half. <!-- place_note:imperial-ruin-m19-m74/look --> The tower was once a border watch of the Empire. Travellers have taken everything that can be reached without climbing. <!-- place_note:imperial-ruin-m19-m74/economy --> In the tower base there is a small shrine niche of the Divines, empty now. The Hutan-Tzel do not touch it. <!-- place_note:imperial-ruin-m19-m74/faith -->
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its ruin set, to an outline of its own. <!-- place_note:imperial-ruin-m19-m74/source -->
 
-It promises the player: Dangerous wildlife: giant spiders in the thicket (x3); Boss fight: a hackwing nesting on the tower's cut top; Boss chest: the courier's strongbox. <!-- place_give:imperial-ruin-m19-m74/0; place_give:imperial-ruin-m19-m74/1; place_give:imperial-ruin-m19-m74/2 -->
+It promises the player: Dangerous wildlife: giant spiders in the thicket (x3); Boss fight: a hackwing nesting on the tower's cut top; Boss chest: the courier's strongbox on the fourth floor, reached by the fireplaces, with sealed gold and gloves of archery. <!-- place_give:imperial-ruin-m19-m74/0; place_give:imperial-ruin-m19-m74/1; place_give:imperial-ruin-m19-m74/2 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. The animals of the thicket around the ruined tower are the main danger. <!-- place_note:imperial-ruin-m19-m74/dangers --> <!-- place_law:imperial-ruin-m19-m74; place_danger:imperial-ruin-m19-m74 -->
 
@@ -163,7 +163,7 @@ Sul-Xan raiders, giant spiders and hackwings make the frontier dangerous away fr
 
 Away from roads and towns its baseline is dangerous (band 3 of 5, foes about level 20). Its ground, cell by cell: 25% settled, 60% wild and 15% dangerous. <!-- region:blackwood; cell:region=blackwood -->
 
-Places that fight a visitor: Aithros (hostile, dangerous: ruined, held by Sul-Xan raiders in the stream trench); Anutasil (abandoned, dangerous: ruined; what moved in: Ayleid undead guardians; giant snakes in the flooded hall; a ghost-knight in the drowned hall); Meliton (hostile, deadly: ruined, held by Sul-Xan diggers on the south side); Aldanus Watchtower (abandoned, dangerous: ruined; what moved in: giant spiders in the thicket; a hackwing nesting on the tower's cut top). <!-- place_danger:kothringi-ruin-m23-m76; place_danger:ayleid-ruin-m18-m71; place_danger:kothringi-ruin-m14-m71; place_danger:imperial-ruin-m19-m74 -->
+Places that fight a visitor: Aithros (hostile, dangerous: ruined, held by Sul-Xan raiders in the stream trench); Anutasil (abandoned, dangerous: ruined; what moved in: Ayleid undead guardians; giant snakes in the flooded hall; a ghost-knight in the drowned hall); Meliton (hostile, deadly: ruined, held by Sul-Xan diggers on the south side); The Half-Tower (abandoned, dangerous: ruined; what moved in: giant spiders in the thicket; a hackwing nesting on the tower's cut top). <!-- place_danger:kothringi-ruin-m23-m76; place_danger:ayleid-ruin-m18-m71; place_danger:kothringi-ruin-m14-m71; place_danger:imperial-ruin-m19-m74 -->
 
 ## Hooks the data already holds
 
@@ -181,15 +181,15 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A visiting Agaceph wants it. <!-- place_note:umpholo/hooks -->
 - A Sul-Xan scout lies hidden in the reeds. <!-- place_note:umpholo/hooks -->
 
-**Hutan-Aru.**
-
-- Travellers bargain here for passage. <!-- place_note:outpost-m15-m73/hooks -->
-- One of the totems has been defaced. <!-- place_note:outpost-m15-m73/hooks -->
-
-**Hutan-Veel.**
+**The False Front.**
 
 - A traveller disappeared from the far side of the camp. <!-- place_note:outpost-m21-m74/hooks -->
 - He is still missing. <!-- place_note:outpost-m21-m74/hooks -->
+
+**The Lightning Mast.**
+
+- Travellers bargain here for passage. <!-- place_note:outpost-m15-m73/hooks -->
+- One of the totems has been defaced. <!-- place_note:outpost-m15-m73/hooks -->
 
 **Aithros.**
 
@@ -205,11 +205,11 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Meliton.**
 
 - In one cairn lies a humming doll, which the Naka-Desh will not discuss. <!-- place_note:kothringi-ruin-m14-m71/hooks -->
-- A Hutan-Aru elder wants a Sul-Xan trench filled. <!-- place_note:kothringi-ruin-m14-m71/hooks -->
+- A the Lightning Mast elder wants a Sul-Xan trench filled. <!-- place_note:kothringi-ruin-m14-m71/hooks -->
 - The moonstone statue in the cairn hall is the only whole one left in the west. <!-- place_note:kothringi-ruin-m14-m71/hooks -->
 - In the lore, this Blackwood country was the Kothringi homeland until the Knahaten Flu emptied it, by 2E 603. <!-- place_note:kothringi-ruin-m14-m71/overview -->
 - So do the Sul-Xan raiders who come for the cairns. <!-- place_note:kothringi-ruin-m14-m71/economy -->
 
-**Aldanus Watchtower.**
+**The Half-Tower.**
 
 - A Legion courier's bones lie in the rubble at the tower's foot, still wearing an officer's silver ring. <!-- place_note:imperial-ruin-m19-m74/hooks -->

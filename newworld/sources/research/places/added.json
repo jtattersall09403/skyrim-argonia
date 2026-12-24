@@ -61,7 +61,7 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 4,
-   "summary": "Orestheia is one of the vast ruins of the Kothringi capitals, in the heart of Murkwood south-east of Helstrom. It was the seat of the knights who served the Kothringi kings, and it has stood empty since the Knahaten Flu. Its dead knights still walk the streets above, and below the royal hall, behind a door that opens only to their music, lie the deep halls and the kings' vault.",
+   "summary": "A stone gate carved all over with the three-legged triskelion stands at the end of a broken causeway in Murkwood, and behind it is the largest dead city in the marsh. The knights of the Kothringi kings still walk its streets. The great door of the royal hall has no lock or handle. It opens to a tune.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -136,7 +136,8 @@
     {
      "kind": "gold-hoard",
      "detail": "the kings' hoard in the vault, with a Kothringi knight's enchanted arms, gold, gems and chime-silver in a great chest and on the plinths",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
    "at": {
@@ -368,7 +369,11 @@
      ]
     }
    ],
-   "culture_id": "forest-green"
+   "culture_id": "forest-green",
+   "discovery": {
+    "what": "dead capital whose doors answer music",
+    "only": "A great door that opens to a tune, in a city where dead knights walk the streets."
+   }
   }
  ]
 }

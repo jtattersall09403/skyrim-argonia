@@ -29,7 +29,7 @@ names. Rebuild after writing: `/home/ubuntu/.argonia/venv/bin/python -m tools.ne
 
 ```json
 {"id": "<place id from the database>",
- "name": "<the map's name; for an unlabelled or bracketed place, a name: AGENT_INVENTED, in the culture's naming style>",
+ "name": "<the map's name; for an unlabelled or bracketed place, a name of ours: AGENT_INVENTED, for what is found there>",
  "place_kind_id": "<only if the research changes the kind, e.g. an unlabelled triangle that is a fort>",
  "status": "inhabited | garrisoned | abandoned | ruined | occupied | sunken | seasonal",
  "held_by": "<who holds or haunts it now>",
@@ -60,7 +60,9 @@ names. Rebuild after writing: `/home/ubuntu/.argonia/venv/bin/python -m tools.ne
                   "why": {"DarkElfRace": "<who they are and why they live here>", "KhajiitRace": "<...>"}},
  "gives": [{"kind": "trainer", "detail": "Expert Alteration trainer", "count": 1},
            {"kind": "combat-boss", "detail": "the smugglers' captain", "count": 1, "reward": "boss-chest"},
-           {"kind": "boss-chest", "detail": "the captain's chest in the stern cabin", "count": 1}]}
+           {"kind": "boss-chest", "detail": "the captain's chest in the stern cabin, with ...", "count": 1, "sharp": true}],
+ "discovery": {"what": "<what the place is, in two to seven plain words of its own>",
+               "only": "<the thing, person or way of living found only there, in one plain phrase>"}}
 ```
 
 Every place carries every field above (aliases and terrain needs may be empty lists), and one note for each of
@@ -105,6 +107,11 @@ differ. A place with no people gives none. The method: `story/design/world/92-de
 `symbol_id` (optional): the Atlas symbol, only where lore or the story sets a tier or kind other than the map
 glyph's, with the reason in the overview's sources (Helstrom, the capital, is a metropolis; Ashgate Landing, a work
 camp of the Owing, is a camp).
+
+Discovery (`place_discovery`, `tools/newworld/discovery.py`): every place but a city, a town and the proving ground
+says `what` it is and marks one of its gives `sharp`, the one to go there for (place-research, "A minor place is a
+discovery"). It says `only`, what is found nowhere else. The build derives its role (early help, waypost, early
+warning or later goal) with the reason. The Atlas shows all four at the top of the place's page.
 
 ## Gives
 

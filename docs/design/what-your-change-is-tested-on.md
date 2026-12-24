@@ -91,6 +91,12 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   are judged by the life rule at the lane check and by the built checks after landing.
 - A seller's give in a place record names goods the player can use, a general trader two beyond food and plain
   wares (**sellers' goods**): `python3 -m tools.newworld.seller_lint` (seconds), run by `make land` on every record change.
+- Every place that is not a city or a town is a discovery of its own (**discoveries**): `python3 -m
+  tools.newworld.discovery check --base origin/main` (seconds), run by `make land` on a change to a record. It
+  fails a changed place whose summary is half like another's or opens "X is a ...", whose name ends in a type word that
+  six others of ours share, whose `discovery.what` or `discovery.only` is missing, a riddle or said elsewhere, or whose marked give is missing, scenery, a
+  bare "boss chest" or the same as a neighbour's. Its cure is the one thing found only there (place-research, "A minor
+  place is a discovery"), never a synonym.
 - Every place has a design whose outline is no other place's: at most 0.80 alike in the province and 0.70 among its eight
   nearest, no mass in the air, every field written (**place designs**): `python3 -m tools.newworld.place_designs check`
   (about half a minute), run by `make land` on a change to the designs or the place records. A pair too alike is cured by the mass, height

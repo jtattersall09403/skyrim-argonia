@@ -301,7 +301,7 @@
    "region": "banujha-basin",
    "zone": "helstrom",
    "tier": "EXTRAPOLATED",
-   "reasoning": "The Mine-Burner tribes burned the Imperial mines in 3E 427 and let no outsider settle in the basin: no Imperial-descended family lives at Jarecai, and ex-Imperial administrators from Soulrest are unwelcome. The one outsider is the Khajiit foreman of Redtimber Camp, come up from the port.",
+   "reasoning": "The Mine-Burner tribes burned the Imperial mines in 3E 427 and let no outsider settle in the basin: no Imperial-descended family lives at Jarecai, and ex-Imperial administrators from Soulrest are unwelcome. The one outsider is the Khajiit foreman of the Red Stack, come up from the port.",
    "shares": {
     "ArgonianRace": 0.986,
     "DarkElfRace": 0.0,
@@ -318,7 +318,7 @@
     "ArgonianRace": "Mine-Burner Argonians, Chime-Keepers, Root-Folk outposts and Paatru hunters.",
     "DarkElfRace": "The Mine-Burners turn outsiders away from the basin.",
     "ImperialRace": "The Mine-Burners turn outsiders away from the basin.",
-    "KhajiitRace": "The Khajiit foreman of Redtimber Camp, who came up from Soulrest.",
+    "KhajiitRace": "The Khajiit foreman of the Red Stack, who came up from Soulrest.",
     "WoodElfRace": "The Mine-Burners turn outsiders away from the basin.",
     "HighElfRace": "The Mine-Burners turn outsiders away from the basin.",
     "BretonRace": "The Mine-Burners turn outsiders away from the basin.",
@@ -1555,7 +1555,7 @@
    "region": "valley-of-storms",
    "zone": "stormhold",
    "tier": "EXTRAPOLATED",
-   "reasoning": "Stormhold has the largest and oldest Dunmer minority in Argonia, about a fifth of the city, descended from a colonial population. Surkina, Tenmal, Tenmal Pits, Vandrel Farm and Ranvos Landing are mixed Argonian and Dunmer families of the river road. Jal-Veesa and the camps are Veesa-Teeleel. The border with Morrowind brings a few Nords, and Stormhold's crystal trade a few buyers.",
+   "reasoning": "Stormhold has the largest and oldest Dunmer minority in Argonia, about a fifth of the city, descended from a colonial population. Surkina, Tenmal, Tenmal Pits, the Crooked Causeway and Ranvos Landing are mixed Argonian and Dunmer families of the river road. Jal-Veesa and the camps are Veesa-Teeleel. The border with Morrowind brings a few Nords, and Stormhold's crystal trade a few buyers.",
    "shares": {
     "ArgonianRace": 0.786,
     "DarkElfRace": 0.16,

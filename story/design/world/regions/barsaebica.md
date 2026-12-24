@@ -48,7 +48,7 @@ Gandranen is a great pale dome sunk to its shoulders in black water and broken o
 
 Built custom from the kits Ayleid white stone and Kothringi Deep, to an outline of its own. <!-- place_note:gandranen/source -->
 
-It promises the player: Skill book: the library's shelves: Alteration, Enchanting and Illusion books (x3); Spell tome found: an Adept Alteration tome on a reading stand; Hostile occupants: the Fenlord's undead slave-guardians (x6); Boss fight: the Fenlord in his tomb; Boss chest: the Fenlord's sarcophagus. <!-- place_give:gandranen/0; place_give:gandranen/1; place_give:gandranen/2; place_give:gandranen/3; place_give:gandranen/4 -->
+It promises the player: Skill book: the library's shelves: Alteration, Enchanting and Illusion books (x3); Spell tome found: an Adept Alteration tome on the reading stand under the dome; Hostile occupants: the Fenlord's undead slave-guardians (x6); Boss fight: the Fenlord in his tomb; Boss chest: the Fenlord's sarcophagus. <!-- place_give:gandranen/0; place_give:gandranen/1; place_give:gandranen/2; place_give:gandranen/3; place_give:gandranen/4 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. The Fenlord's undead slave-guardians walk the tomb halls. The library's own wards guard its shelves. In the deepest hall the Fenlord's undead Argonian slaves still cut and carry stone for him, and turn on any living person who stops their work. <!-- place_note:gandranen/dangers --> <!-- place_law:gandranen; place_danger:gandranen -->
 
@@ -65,7 +65,7 @@ Loriasel is a hilltop bitten out in a half-circle of white steps, with one stand
 
 Built custom from the kits Ayleid white stone and Wild Deep, to an outline of its own. <!-- place_note:loriasel/source -->
 
-It promises the player: Dangerous wildlife: lamias in the caverns (x5); Hostile occupants: Ayleid undead knights (x5); Boss fight: the Enchanter's ghost at the keystone hall; Boss chest: the keystone hall; Gold hoard: the tomb wings' grave goods; Arcane enchanter: the Enchanter's workbench. <!-- place_give:loriasel/0; place_give:loriasel/1; place_give:loriasel/2; place_give:loriasel/3; place_give:loriasel/4; place_give:loriasel/5 -->
+It promises the player: Dangerous wildlife: lamias in the caverns (x5); Hostile occupants: Ayleid undead knights (x5); Boss fight: the Enchanter's ghost at the keystone hall; Boss chest: the keystone hall; Gold hoard: the tomb wings' grave goods; Arcane enchanter: the Enchanter's own workbench in the keystone hall behind the stage wall. <!-- place_give:loriasel/0; place_give:loriasel/1; place_give:loriasel/2; place_give:loriasel/3; place_give:loriasel/4; place_give:loriasel/5 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses settled ground; its loot is of the deadly band. Lamias, undead knights and wards fed by the keystones guard the citadel and the caverns beneath it. The hill is deadly to all who enter. <!-- place_note:loriasel/dangers --> <!-- place_law:loriasel; place_danger:loriasel -->
 
@@ -82,7 +82,7 @@ Rustmoth is a cube of rust-streaked stone with a tower at each corner, sitting i
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:fort-rustmoth/source -->
 
-It promises the player: Blacksmith trader: the quartermaster: steel arms and armour; Forge: the keep yard's forge with its anvil; Grindstone: in the yard; Workbench: in the yard; Skill trainer: Adept Heavy Armor trainer, the Archein captain. <!-- place_give:fort-rustmoth/0; place_give:fort-rustmoth/1; place_give:fort-rustmoth/2; place_give:fort-rustmoth/3; place_give:fort-rustmoth/4 -->
+It promises the player: Blacksmith trader: the quartermaster: steel arms and armour; Forge: the keep yard's forge with its anvil; Grindstone: in the yard; Workbench: in the yard; Skill trainer: Adept Heavy Armor, the Archein captain, who has never taken his own off in company. <!-- place_give:fort-rustmoth/0; place_give:fort-rustmoth/1; place_give:fort-rustmoth/2; place_give:fort-rustmoth/3; place_give:fort-rustmoth/4 -->
 
 Law: foreign law, with cells at Fort Rustmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. The fort is guarded and safe inside; wildlife and hackwings are the hazard on the Blackwood Road outside its walls. <!-- place_note:fort-rustmoth/dangers --> <!-- place_law:fort-rustmoth; place_danger:fort-rustmoth -->
 
@@ -99,7 +99,7 @@ Slough Point is a long white bridge with its middle gone and houses built along 
 
 Built custom from the kits Imperial frontier (the Gideon kit) and Argonian stilt and reed, to an outline of its own. <!-- place_note:slough-point/source -->
 
-It promises the player: Coach stop: a carter at the road head by the broken bridge; General goods trader: a Khajiit trader on the Blackwood Road: Elsweyr's moon sugar, Khajiit scimitars, lockpicks, potions and Imperial tools; Apothecary: a herb-seller at the market; Fence: a smuggler in the market who buys stolen goods; Innkeeper or food seller: the ferry tavern: swamp stew a foreign stomach can manage, ale and bread; Rented room: a room in the ferry tavern; Shrine blessing: the Dibella shrine in the old customs house. <!-- place_give:slough-point/0; place_give:slough-point/1; place_give:slough-point/2; place_give:slough-point/3; place_give:slough-point/4; place_give:slough-point/5; place_give:slough-point/6 -->
+It promises the player: Coach stop: a carter at the road head by the broken bridge; General goods trader: a Khajiit trader on the Blackwood Road: Elsweyr's moon sugar, Khajiit scimitars, lockpicks, potions and Imperial tools; Apothecary: a herb-seller at the market; Fence: a smuggler who buys stolen goods and lands them by the crane at the bridge's broken end; Innkeeper or food seller: the ferry tavern: swamp stew a foreign stomach can manage, ale and bread; Rented room: a room in the ferry tavern; Shrine blessing: the Dibella shrine in the old customs house. <!-- place_give:slough-point/0; place_give:slough-point/1; place_give:slough-point/2; place_give:slough-point/3; place_give:slough-point/4; place_give:slough-point/5; place_give:slough-point/6 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. A guarded crossing; hackwings in clouds, crocodiles in the river, the odd smuggler. <!-- place_note:slough-point/dangers --> <!-- place_law:slough-point; place_danger:slough-point -->
 
@@ -116,7 +116,7 @@ Gemin is a black doorway in a green slope, wide and low, with its lintel cracked
 
 Built custom from the kit Ayleid white stone, to an outline of its own. <!-- place_note:gemin/source -->
 
-It promises the player: Hostile occupants: undead of the sunken vaults (x6); Dangerous wildlife: crocodiles and giant snakes in the flooded halls (x3); Boss fight: the vault's warden, a dread wraith; Boss chest: the lowest hall; Gold hoard: the Conclave's vault store; Unique item: a fragment of the Murkwood tablet. <!-- place_give:gemin/0; place_give:gemin/1; place_give:gemin/2; place_give:gemin/3; place_give:gemin/4; place_give:gemin/5 -->
+It promises the player: Hostile occupants: undead of the sunken vaults (x6); Dangerous wildlife: crocodiles and giant snakes in the flooded halls (x3); Boss fight: the vault's warden, a dread wraith; Boss chest: the lowest hall; Gold hoard: the Conclave's vault store; Unique item: a fragment of the Murkwood tablet, which finds what is hidden under water and root. <!-- place_give:gemin/0; place_give:gemin/1; place_give:gemin/2; place_give:gemin/3; place_give:gemin/4; place_give:gemin/5 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses settled ground; its loot is of the deadly band. Undead walk the flooded halls of the sunken vaults, and crocodiles and giant snakes lurk in the water. Rockfall traps are set in the lower halls. <!-- place_note:gemin/dangers --> <!-- place_law:gemin; place_danger:gemin -->
 
@@ -133,7 +133,7 @@ Ushaan is a thicket of tall spears driven into the mud at every angle, with hide
 
 Built custom from the kit Argonian stilt and reed with its tribal set, to an outline of its own. <!-- place_note:tribal-camp-m9-m70/source -->
 
-It promises the player: Hostile occupants: Naga brigands (x6); Boss fight: the band's leader; Boss chest: in the leader's hut. <!-- place_give:tribal-camp-m9-m70/0; place_give:tribal-camp-m9-m70/1; place_give:tribal-camp-m9-m70/2 -->
+It promises the player: Hostile occupants: Naga brigands (x6); Boss fight: the band's leader; Boss chest: the leader's hut under the pole of heads, with a road's worth of rings, poison and a steel spear with a silver socket. <!-- place_give:tribal-camp-m9-m70/0; place_give:tribal-camp-m9-m70/1; place_give:tribal-camp-m9-m70/2 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Naga warbands camp here and strike travellers on the road. The marsh around the camp is dangerous. <!-- place_note:tribal-camp-m9-m70/dangers --> <!-- place_law:tribal-camp-m9-m70; place_danger:tribal-camp-m9-m70 -->
 
@@ -150,7 +150,7 @@ Mirasel is low and white in the sedge. It is a circle of broken stumps, and one 
 
 Built custom from the kit Ayleid white stone, to an outline of its own. <!-- place_note:ayleid-ruin-m8-m65/source -->
 
-It promises the player: Dangerous wildlife: giant snakes in the reeds (x2); Hostile occupants: Ayleid skeletons in the undercroft (x3); Boss fight: a drowned Ayleid guardian in the undercroft; Boss chest: the undercroft, reached by swimming; Rare harvestable: nirnroot at the water's edge (x2). <!-- place_give:ayleid-ruin-m8-m65/0; place_give:ayleid-ruin-m8-m65/1; place_give:ayleid-ruin-m8-m65/2; place_give:ayleid-ruin-m8-m65/3; place_give:ayleid-ruin-m8-m65/4 -->
+It promises the player: Dangerous wildlife: giant snakes in the reeds (x2); Hostile occupants: Ayleid skeletons in the undercroft (x3); Boss fight: a drowned Ayleid guardian in the undercroft; Boss chest: the undercroft, reached by swimming; Rare harvestable: nirnroot at the water's edge, which can be heard humming from the path (x2). <!-- place_give:ayleid-ruin-m8-m65/0; place_give:ayleid-ruin-m8-m65/1; place_give:ayleid-ruin-m8-m65/2; place_give:ayleid-ruin-m8-m65/3; place_give:ayleid-ruin-m8-m65/4 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Giant snakes in the reeds and undead guardians in the undercroft; the undercroft stairs go down under black water. <!-- place_note:ayleid-ruin-m8-m65/dangers --> <!-- place_law:ayleid-ruin-m8-m65; place_danger:ayleid-ruin-m8-m65 -->
 
@@ -167,7 +167,7 @@ Orimel is a single white arch, thin and very tall, standing alone on the high gr
 
 Built custom from the kit Ayleid white stone, to an outline of its own. <!-- place_note:ayleid-ruin-m15-m69/source -->
 
-It promises the player: Hostile occupants: Ayleid undead guardians (x4); Dangerous wildlife: snakes in the reed edge (x2); Boss fight: the hall's warden, a wraith; Boss chest: the flooded lower rooms. <!-- place_give:ayleid-ruin-m15-m69/0; place_give:ayleid-ruin-m15-m69/1; place_give:ayleid-ruin-m15-m69/2; place_give:ayleid-ruin-m15-m69/3 -->
+It promises the player: Hostile occupants: Ayleid undead guardians (x4); Dangerous wildlife: snakes in the reed edge (x2); Boss fight: the hall's warden, a wraith; Boss chest: the flooded lower rooms; Spell tome found: the Expert lightning tome Thundering Grasp, in a dry niche above the flooded rooms. <!-- place_give:ayleid-ruin-m15-m69/0; place_give:ayleid-ruin-m15-m69/1; place_give:ayleid-ruin-m15-m69/2; place_give:ayleid-ruin-m15-m69/3; place_give:ayleid-ruin-m15-m69/4 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Undead guardians in the arch and snakes in the reed edge. The lower rooms are flooded and the track below is the only safe ground. <!-- place_note:ayleid-ruin-m15-m69/dangers --> <!-- place_law:ayleid-ruin-m15-m69; place_danger:ayleid-ruin-m15-m69 -->
 
@@ -220,7 +220,7 @@ Vel-Sapha is a cage of roots taller than a house, open on all sides, with a youn
 
 Built custom from the kit Root and Sap (the Root-Roads), to an outline of its own. <!-- place_note:outpost-m16-m68/source -->
 
-It promises the player: Shrine blessing: the young Hist's blessing of resist poison, given by its tenders; Apothecary: a sap-gatherer selling Hist sap, swamp fungus and eggshells; Skill trainer: Adept Alchemy trainer, the stand's sap-gatherer; Alchemy lab: a sap bench in the root room; Rare harvestable: Hist sap at the tapping cuts; Hist communion: the Hist's communion, Call Vipers (two tree vipers fight for the player for 60 seconds), given once by the stand's tenders for a deed. A giant snake in the reeds west of the stand takes the egg-tenders' catch, and the deed is to track it and kill it.. <!-- place_give:outpost-m16-m68/0; place_give:outpost-m16-m68/1; place_give:outpost-m16-m68/2; place_give:outpost-m16-m68/3; place_give:outpost-m16-m68/4; place_give:outpost-m16-m68/5 -->
+It promises the player: Shrine blessing: the young Hist's blessing of resist poison, given by its tenders; Apothecary: a sap-gatherer selling Hist sap, swamp fungus and eggshells; Skill trainer: Adept Alchemy trainer, the stand's sap-gatherer; Alchemy lab: the sap bench in the root room, with the tenders' own fungus and eggshells to buy beside it; Rare harvestable: Hist sap at the tapping cuts; Hist communion: the Hist's communion, Call Vipers (two tree vipers fight for the player for 60 seconds), given once by the stand's tenders for a deed. A giant snake in the reeds west of the stand takes the egg-tenders' catch, and the deed is to track it and kill it.. <!-- place_give:outpost-m16-m68/0; place_give:outpost-m16-m68/1; place_give:outpost-m16-m68/2; place_give:outpost-m16-m68/3; place_give:outpost-m16-m68/4; place_give:outpost-m16-m68/5 -->
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Wildlife roams the swamp around the stand. The Root-Folk are wary of strangers. <!-- place_note:outpost-m16-m68/dangers --> <!-- place_law:outpost-m16-m68; place_danger:outpost-m16-m68 -->
 
@@ -269,11 +269,11 @@ An Imperial ruin, about 100 m across, sited on inland, whose culture the data do
 
 Agia Nero is a Third Empire road post on the high ground west of Loriasel, on the Gideon-Stormhold way. The Empire garrisoned that road with posts and forts until the secession. This post was never manned again, because the Archwardens station men only in the forts on the trunk routes. <!-- place_note:agia-nero/overview --> Roofless walls, a tower stump with a tree in it and a yard sunk a storey in set mud under tall reeds; a scavenger camp in the corner. <!-- place_note:agia-nero/present --> The ruin has no residents. Scavengers and smugglers shelter in the broken walls, with a scavenger camp in one corner of the yard. <!-- place_note:agia-nero/people --> An Imperial road post of the Third Empire, empty since the Legion left at the secession. <!-- place_note:agia-nero/history -->
 
-Agia Nero is an arch buried to its shoulders in mud, so that only a half-moon of dark shows, and beside it a stump of tower with a live tree for a roof. The yard has sunk a whole storey. A player stoops through the top of the gate and comes out onto the yard's old roofs. The cache is under the tower, in what used to be the room above the ground floor. <!-- place_note:agia-nero/look --> Once a road post on the Gideon-Stormhold way, it is now stripped of anything of value and offers only shelter. <!-- place_note:agia-nero/economy --> No Hist shoot grows at this Imperial post; only a worn plinth is left of its shrine. <!-- place_note:agia-nero/faith -->
+Agia Nero is an arch buried to its shoulders in mud, so that only a half-moon of dark shows, and beside it a stump of tower with a live tree for a roof. The yard has sunk a whole storey. A player stoops through the top of the gate and comes out onto the yard's old roofs. The cache is under the tower, in what used to be the room above the ground floor. <!-- place_note:agia-nero/look --> Once a road post on the Gideon-Stormhold way, it was stripped of anything of value long ago, and what is in it now is the smugglers'. <!-- place_note:agia-nero/economy --> No Hist shoot grows at this Imperial post; only a worn plinth is left of its shrine. <!-- place_note:agia-nero/faith -->
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its ruin set, to an outline of its own. <!-- place_note:agia-nero/source -->
 
-It promises the player: Hostile occupants: smugglers in the broken walls (x4); Boss fight: the smugglers' chief; Boss chest: the cache under the tower. <!-- place_give:agia-nero/0; place_give:agia-nero/1; place_give:agia-nero/2 -->
+It promises the player: Hostile occupants: smugglers in the broken walls (x4); Boss fight: the smugglers' chief; Boss chest: the room under the tower that used to be its first floor, with smuggled Colovian steel, spirits and gold. <!-- place_give:agia-nero/0; place_give:agia-nero/1; place_give:agia-nero/2 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Wildlife and the odd thief are the dangers of the ruin, which stands on high ground west of Loriasel. <!-- place_note:agia-nero/dangers --> <!-- place_law:agia-nero; place_danger:agia-nero -->
 
@@ -375,3 +375,4 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A smuggler's cache under the tower; a Khajiit runner who hid moon sugar in the wall and wants it back. <!-- place_note:agia-nero/hooks -->
 - Scavengers and smugglers shelter in the broken walls, with a scavenger camp in one corner of the yard. <!-- place_note:agia-nero/people -->
+- Once a road post on the Gideon-Stormhold way, it was stripped of anything of value long ago, and what is in it now is the smugglers'. <!-- place_note:agia-nero/economy -->

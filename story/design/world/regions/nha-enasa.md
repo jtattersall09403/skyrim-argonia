@@ -52,7 +52,7 @@ It promises the player: Boat stop: river boats at the market landing; General go
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. Safe in town; the roads are wild and Paatru camps lie west of the river. <!-- place_note:gul-tej/dangers --> <!-- place_law:gul-tej; place_danger:gul-tej -->
 
-It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Helstrom (1.7 km, 25 gold, 2 hours). It is a coach spoke, kept by carters (a covered cart drawn by a horse-lizard), with passage to Gideon (1.6 km, 20 gold, 2 hours). Roads run from it to Hutan-Aru (track, 790 m north-east), Nine Reeds Waystation (track, 810 m south), Umpholo (cart road, 820 m north), Tzel-Haar (track, 890 m east), Nahk-Zeel Station (track, 960 m west) and Nul-Sakeesh Camp (track, 1.3 km south-west). <!-- travel_stop:gul-tej/boat; travel_route:gul-tej/helstrom/boat; travel_stop:gul-tej/coach; travel_route:gideon/gul-tej/coach; road_node:place=gul-tej -->
+It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Helstrom (1.7 km, 25 gold, 2 hours). It is a coach spoke, kept by carters (a covered cart drawn by a horse-lizard), with passage to Gideon (1.6 km, 20 gold, 2 hours). Roads run from it to The Lightning Mast (track, 790 m north-east), Nine Reeds Waystation (track, 810 m south), Umpholo (cart road, 820 m north), Tzel-Haar (track, 890 m east), The Hide Masts (track, 960 m west) and Nul-Sakeesh Camp (track, 1.3 km south-west). <!-- travel_stop:gul-tej/boat; travel_route:gul-tej/helstrom/boat; travel_stop:gul-tej/coach; travel_route:gideon/gul-tej/coach; road_node:place=gul-tej -->
 
 
 ### Armanias
@@ -82,7 +82,7 @@ Dorianth is one long stone hall like a ship turned over, swelling in the middle 
 
 Built custom from the kits Kothringi stone and Kothringi Deep, to an outline of its own. <!-- place_note:kothringi-ruin-m19-m79/source -->
 
-It promises the player: Dangerous wildlife: a nest of giant snakes in the back room; Boss fight: the family's last head, a silver-skinned dead in the strongroom; Boss chest: the family strongroom's chest; Lesser treasure: goods in rotted crates in the hall (x2). <!-- place_give:kothringi-ruin-m19-m79/0; place_give:kothringi-ruin-m19-m79/1; place_give:kothringi-ruin-m19-m79/2; place_give:kothringi-ruin-m19-m79/3 -->
+It promises the player: Dangerous wildlife: a nest of giant snakes in the back room; Boss fight: the family's last head, a silver-skinned dead in the strongroom; Boss chest: the family strongroom's chest; Lesser treasure: goods in rotted crates in the hall, with whale-ivory combs, Kothringi silver and a leviathan-horn drinking cup (x2). <!-- place_give:kothringi-ruin-m19-m79/0; place_give:kothringi-ruin-m19-m79/1; place_give:kothringi-ruin-m19-m79/2; place_give:kothringi-ruin-m19-m79/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Giant snakes nest in the back room behind the broken roof-beam, and the Paatru will challenge strangers who use the hearth. A pressure plate in the strongroom passage still drops a spiked grate. <!-- place_note:kothringi-ruin-m19-m79/dangers --> <!-- place_law:kothringi-ruin-m19-m79; place_danger:kothringi-ruin-m19-m79 -->
 
@@ -116,11 +116,11 @@ Nine Reeds is a square tower with no roof and a fire on top, standing in a perfe
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its ruin set, to an outline of its own. <!-- place_note:imperial-ruin-m19-m82/source -->
 
-It promises the player: Hostile occupants: road bandits with archers on the tower top; Boss fight: the bandit leader in the tower's upper room; Boss chest: the bandits' chest in the upper room; Lesser treasure: sacks and purses in the granary (x2). <!-- place_give:imperial-ruin-m19-m82/0; place_give:imperial-ruin-m19-m82/1; place_give:imperial-ruin-m19-m82/2; place_give:imperial-ruin-m19-m82/3 -->
+It promises the player: Hostile occupants: road bandits with archers on the tower top; Boss fight: the bandit leader in the tower's upper room; Boss chest: the leader's upper room, with ransom gold, a Gideon merchant's ring and the winch key of the portcullis; Lesser treasure: sacks and purses in the granary (x2). <!-- place_give:imperial-ruin-m19-m82/0; place_give:imperial-ruin-m19-m82/1; place_give:imperial-ruin-m19-m82/2; place_give:imperial-ruin-m19-m82/3 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Bandits camp in it and post archers on the tower top to watch the road. The granary floor is rotten. Smugglers have set traps in the cellar. <!-- place_note:imperial-ruin-m19-m82/dangers --> <!-- place_law:imperial-ruin-m19-m82; place_danger:imperial-ruin-m19-m82 -->
 
-The nearest stop is the boat stop at Gul-Tej, 810 m away by road. Roads run from it to Sakeepa Station (track, 320 m south), Gul-Tej (track, 810 m north), Nahk-Zeel Station (track, 840 m north), Xul-Banu Post (track, 840 m south-east), Nul-Sakeesh Camp (track, 900 m west) and Hixinoag (track, 1.0 km north-west). <!-- travel_approach:imperial-ruin-m19-m82; road_node:place=imperial-ruin-m19-m82 -->
+The nearest stop is the boat stop at Gul-Tej, 810 m away by road. Roads run from it to The Hatch (track, 320 m south), Gul-Tej (track, 810 m north), The Hide Masts (track, 840 m north), The Gate of Hands (track, 840 m south-east), Nul-Sakeesh Camp (track, 900 m west) and Hixinoag (track, 1.0 km north-west). <!-- travel_approach:imperial-ruin-m19-m82; road_node:place=imperial-ruin-m19-m82 -->
 
 
 ### Pelaxis
@@ -133,28 +133,11 @@ Pelaxis is a great curved boat's skeleton standing on dry stone above the river,
 
 Built custom from the kits Kothringi stone and Wreck timber with its whole ships, to an outline of its own. <!-- place_note:kothringi-ruin-m17-m86/source -->
 
-It promises the player: Dangerous wildlife: crocodiles under the quay and slaughterfish off the slip; Hostile occupants: drowned Kothringi boatwrights in the boat-house; Boss fight: the boat-house master's dead, in the sunken lower shed; Boss chest: an iron-bound boat chest in the lower shed, reached by swimming; Lesser treasure: iron fittings and a sailor's purse in the boat-house (x2). <!-- place_give:kothringi-ruin-m17-m86/0; place_give:kothringi-ruin-m17-m86/1; place_give:kothringi-ruin-m17-m86/2; place_give:kothringi-ruin-m17-m86/3; place_give:kothringi-ruin-m17-m86/4 -->
+It promises the player: Dangerous wildlife: crocodiles under the quay and slaughterfish off the slip; Hostile occupants: drowned Kothringi boatwrights in the boat-house; Boss fight: the boat-house master's dead, in the sunken lower shed; Boss chest: the iron-bound boat chest in the sunken lower shed, with a master boatwright's gold, tools and a ring of water-walking; Lesser treasure: iron fittings and a sailor's purse in the boat-house (x2). <!-- place_give:kothringi-ruin-m17-m86/0; place_give:kothringi-ruin-m17-m86/1; place_give:kothringi-ruin-m17-m86/2; place_give:kothringi-ruin-m17-m86/3; place_give:kothringi-ruin-m17-m86/4 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. The planking is rotten and the slip ends over deep water where slaughterfish feed. Crocodiles lie below the quay in the shade of the boat-house. <!-- place_note:kothringi-ruin-m17-m86/dangers --> <!-- place_law:kothringi-ruin-m17-m86; place_danger:kothringi-ruin-m17-m86 -->
 
 The nearest stop is the boat stop at Gul-Tej, 980 m away across the marsh on foot. No road reaches it. <!-- travel_approach:kothringi-ruin-m17-m86; road_node:place=kothringi-ruin-m17-m86 -->
-
-
-### Ixha-Neeth Camp
-
-A tribal camp, about 80 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is inhabited, held by a Paatru hunting party of the Middle Argonian forest; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m16-m82 -->
-
-A Paatru hunters' camp on the western edge of the Hist country: reed lean-tos on a riverbank, a smoke-rack and a drawn-up boat. <!-- place_note:tribal-camp-m16-m82/overview --> A handful of Paatru hunters and an egg-tender live on the bank. The lean-tos stand all year. There is always a hide on the rack. <!-- place_note:tribal-camp-m16-m82/present --> Six Paatru: three hunters, an egg-tender, a hide-curer and a youth learning to net. They are wary of strangers who come by boat and warn them off by banging on a hollow log. <!-- place_note:tribal-camp-m16-m82/people --> The Paatru hunt the forest edge west of the Hist country. This bank is one of their old hunting grounds. The Naka-Desh fish the channels below and never wanted the dry reeds above, so they left the bank to the Paatru. Umbriel, the floating city whose undead overran the south in 4E 48, never reached the interior tribes, so the camp has stood on the same bank for as long as the hunters remember. <!-- place_note:tribal-camp-m16-m82/history -->
-
-Ixha-Neeth is a half-ring of low hoods facing the water, like toads with their mouths open waiting for flies. Reed-and-hide lean-tos, plastered with mud on their backs, stand with their open sides to the river and their hearth pit between them. The cache of hides and coin is on a reed platform just under the water, where only a swimmer or a wader finds it. <!-- place_note:tribal-camp-m16-m82/look --> They hunt along the reeds and cure the hides on the rack for sale at Gul-Tej. Between the hunts they take fish and reed-grubs from the riverbank. <!-- place_note:tribal-camp-m16-m82/economy --> They honour Sithis and the Hist of Low-Crown, and hang feather and reed charms from the smoke-rack. A tiny totem-stone by the landing faces the water. <!-- place_note:tribal-camp-m16-m82/faith -->
-
-Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:tribal-camp-m16-m82/source -->
-
-It promises the player: Hunter buyer: a Paatru hunter who buys hides and raw meat; Tanning rack: by the smoke-rack; Cooking pot: the hearth pit; Fish and clams: mudfish off the bank; Dangerous wildlife: swamp crocodiles and snakes in the reeds near the camp; Lesser treasure: a hunter's cache of hides and coin on a reed platform. <!-- place_give:tribal-camp-m16-m82/0; place_give:tribal-camp-m16-m82/1; place_give:tribal-camp-m16-m82/2; place_give:tribal-camp-m16-m82/3; place_give:tribal-camp-m16-m82/4; place_give:tribal-camp-m16-m82/5 -->
-
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the dangerous band. Hunters on the bank challenge strangers within bow-range. Swamp crocodiles and snakes use the same reeds. <!-- place_note:tribal-camp-m16-m82/dangers --> <!-- place_law:tribal-camp-m16-m82; place_danger:tribal-camp-m16-m82 -->
-
-The nearest stop is the boat stop at Gul-Tej, 550 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m16-m82; road_node:place=tribal-camp-m16-m82 -->
 
 
 ### Nul-Sakeesh Camp
@@ -167,45 +150,28 @@ Nul-Sakeesh is a single curved piece of wall as high as three men, with hides pe
 
 Built custom from the kits Kothringi stone and Argonian stilt and reed with its tribal set, to an outline of its own. <!-- place_note:tribal-camp-m22-m83/source -->
 
-It promises the player: Hunter buyer: a Paatru hide-seller who buys pelts; Tanning rack: in the roofed ruin room; Cooking pot: the camp fire; Free bed: a hide bedroll in the roofed room; Hostile occupants: the Kothringi dead in the ruin's inner rooms; Lesser treasure: burial urns in the inner rooms (x2). <!-- place_give:tribal-camp-m22-m83/0; place_give:tribal-camp-m22-m83/1; place_give:tribal-camp-m22-m83/2; place_give:tribal-camp-m22-m83/3; place_give:tribal-camp-m22-m83/4; place_give:tribal-camp-m22-m83/5 -->
+It promises the player: Hunter buyer: a Paatru hide-seller who buys pelts; Tanning rack: in the roofed ruin room; Cooking pot: the camp fire; Free bed: a hide bedroll in the roofed room, against the wall that knocks; Hostile occupants: the Kothringi dead in the ruin's inner rooms; Lesser treasure: burial urns in the inner rooms (x2). <!-- place_give:tribal-camp-m22-m83/0; place_give:tribal-camp-m22-m83/1; place_give:tribal-camp-m22-m83/2; place_give:tribal-camp-m22-m83/3; place_give:tribal-camp-m22-m83/4; place_give:tribal-camp-m22-m83/5 -->
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. The ruin is haunted by the Kothringi dead, and the hunters shoot at trespassers. Swamp beasts come to the hide-racks at night. <!-- place_note:tribal-camp-m22-m83/dangers --> <!-- place_law:tribal-camp-m22-m83; place_danger:tribal-camp-m22-m83 -->
 
 The nearest stop is the boat stop at Gideon, 650 m away by road. Roads run from it to Mnemosa (track, 120 m south-east), Fort Silvermoth (track, 580 m south), Gideon (track, 650 m west), Hixinoag (track, 680 m north-west), Nine Reeds Waystation (track, 900 m east) and Gul-Tej (track, 1.3 km north-east). <!-- travel_approach:tribal-camp-m22-m83; road_node:place=tribal-camp-m22-m83 -->
 
 
-### Nahk-Zeel Station
+### The Long Blind (also called Ixha-Neeth)
 
-An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m20-m77 -->
+A tribal camp, about 80 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is inhabited, held by a Paatru hunting party of the Middle Argonian forest; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m16-m82 -->
 
-Nahk-Zeel Station is a humped reed house at the foot of three masts of drying hides, with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh live there and tend a lamp for passing boats. <!-- place_note:outpost-m20-m77/overview --> A few Naka-Desh river-folk live there. They trade with the Paatru camps nearby, giving salt and iron for hides. At night they light a lamp so that boats can find the landing. <!-- place_note:outpost-m20-m77/present --> Four Naka-Desh: a salt-trader, a fisher, a lamp-tender and a girl who runs messages to the Paatru camps. They are friendly to hunters but wary of travellers who come with a blade drawn. <!-- place_note:outpost-m20-m77/people --> Nahk-Zeel Station stands at the northern edge of the Nha Enasa, where the channels thin out toward Gul-Tej. The Naka-Desh run it as the meeting point where Paatru hunters bring hides down to the river trade. <!-- place_note:outpost-m20-m77/history -->
+A Paatru hunters' camp on the western edge of the Hist country: reed lean-tos on a riverbank, a smoke-rack and a drawn-up boat. <!-- place_note:tribal-camp-m16-m82/overview --> A handful of Paatru hunters and an egg-tender live on the bank. The lean-tos stand all year. There is always a hide on the rack. <!-- place_note:tribal-camp-m16-m82/present --> Six Paatru: three hunters, an egg-tender, a hide-curer and a youth learning to net. They are wary of strangers who come by boat and warn them off by banging on a hollow log. <!-- place_note:tribal-camp-m16-m82/people --> The Paatru hunt the forest edge west of the Hist country. This bank is one of their old hunting grounds. The Naka-Desh fish the channels below and never wanted the dry reeds above, so they left the bank to the Paatru. Umbriel, the floating city whose undead overran the south in 4E 48, never reached the interior tribes, so the camp has stood on the same bank for as long as the hunters remember. <!-- place_note:tribal-camp-m16-m82/history -->
 
-Nahk-Zeel is a tall frame of drying hides standing over the landing like the sails of a stranded ship, brown, white and black. One humped house lies at the foot of three masts that carry six spars between them. The hides hang on the spars to dry in the wind, and the price of each is on a tag at the foot of its rope. A black hide that is never let down is a Naga's, and Paatru sellers bow to it. <!-- place_note:outpost-m20-m77/look --> The Naka-Desh fish for gar and barter salt and iron with the Paatru camps for hides. <!-- place_note:outpost-m20-m77/economy --> The Naka-Desh hung the landing's chime-post for the Kothringi. The nearby Paatru camps follow another Hist, and the two peoples avoid talk of it. <!-- place_note:outpost-m20-m77/faith -->
+Ixha-Neeth is a half-ring of low hoods facing the water, like toads with their mouths open waiting for flies. Reed-and-hide lean-tos, plastered with mud on their backs, stand with their open sides to the river and their hearth pit between them. The cache of hides and coin is on a reed platform just under the water, where only a swimmer or a wader finds it. <!-- place_note:tribal-camp-m16-m82/look --> They hunt along the reeds and cure the hides on the rack for sale at Gul-Tej. Between the hunts they take fish and reed-grubs from the riverbank. <!-- place_note:tribal-camp-m16-m82/economy --> They honour Sithis and the Hist of Low-Crown, and hang feather and reed charms from the smoke-rack. A tiny totem-stone by the landing faces the water. <!-- place_note:tribal-camp-m16-m82/faith -->
 
-Built custom from the kits Woven reed and Wreck timber, to an outline of its own. <!-- place_note:outpost-m20-m77/source -->
+Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:tribal-camp-m16-m82/source -->
 
-It promises the player: Hunter buyer: a Naka-Desh trader who buys Paatru hides; Fish and clams: gar at the landing; Tanning rack: on the landing; Dangerous wildlife: giant snakes and crocodiles near the landing; Lesser treasure: a hide bundle lost in the reeds. <!-- place_give:outpost-m20-m77/0; place_give:outpost-m20-m77/1; place_give:outpost-m20-m77/2; place_give:outpost-m20-m77/3; place_give:outpost-m20-m77/4 -->
+It promises the player: Hunter buyer: a Paatru hunter who buys hides and raw meat; Tanning rack: by the smoke-rack; Cooking pot: the hearth pit; Fish and clams: mudfish off the bank; Dangerous wildlife: swamp crocodiles and snakes in the reeds near the camp; Lesser treasure: a hunter's cache on the sunk reed platform, with rolled hides, coin and a poisoned bow. <!-- place_give:tribal-camp-m16-m82/0; place_give:tribal-camp-m16-m82/1; place_give:tribal-camp-m16-m82/2; place_give:tribal-camp-m16-m82/3; place_give:tribal-camp-m16-m82/4; place_give:tribal-camp-m16-m82/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Giant snakes and crocodiles near the landing. A Paatru hunter who takes offence is dangerous, and so is the open north reach beyond the lamp. <!-- place_note:outpost-m20-m77/dangers --> <!-- place_law:outpost-m20-m77; place_danger:outpost-m20-m77 -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the dangerous band. Hunters on the bank challenge strangers within bow-range. Swamp crocodiles and snakes use the same reeds. <!-- place_note:tribal-camp-m16-m82/dangers --> <!-- place_law:tribal-camp-m16-m82; place_danger:tribal-camp-m16-m82 -->
 
-The nearest stop is the boat stop at Gul-Tej, 350 m away across the marsh on foot. Roads run from it to Aithros (track, 540 m west), Hutan-Veel (track, 650 m north), Sarth-Hul Station (track, 680 m south-west), Nine Reeds Waystation (track, 840 m south), Gul-Tej (track, 960 m east) and Nul-Sakeesh Camp (track, 1.3 km south). <!-- travel_approach:outpost-m20-m77; road_node:place=outpost-m20-m77 -->
-
-
-### Sakeepa Station
-
-An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m18-m84 -->
-
-Sakeepa Station is a reed-thatched bridge-house arched over a bend of the Nha Enasa channel, with a boat-landing at one end and poled barges moored beneath. Five Naka-Desh live there and run it. <!-- place_note:outpost-m18-m84/overview --> A few Naka-Desh live at the station through the year and trade goods with the boatmen from Gul-Tej. They exchange news with every passing crew and know who has gone up and down the channel. <!-- place_note:outpost-m18-m84/present --> Five Naka-Desh: a trader, a ferryman, two net-menders and a young one learning the channels. They talk with Gul-Tej's merchants in riddles and remember every debt without writing one down. <!-- place_note:outpost-m18-m84/people --> Sakeepa Station stands at a bend of the channel east of Gideon, where the river-folk meet the boats from Gul-Tej. It is older than the Archwardens, the Xeech-Leel's wardens who man the old Imperial forts as toll stations. The same few families have rebuilt it many times. <!-- place_note:outpost-m18-m84/history -->
-
-Sakeepa is a humped bridge of reed over the channel, high enough for a poled barge, and it is also a house. The Riverbacks bent poles from both banks until they met, floored them and thatched them over. Two families live in the two halves, and the trader's counter is a hatch at the top of the arch from which goods go down on a line. The boatman's lost purse is on the bottom exactly beneath the hatch. <!-- place_note:outpost-m18-m84/look --> The five Naka-Desh fish for gar and look after the landing for the boats from Gul-Tej. <!-- place_note:outpost-m18-m84/economy --> At the landing stands a chime-post hung in memory of the Kothringi, who were friends of the river-folk. For hatching and burial they travel to the Naka-Desh tree upriver. <!-- place_note:outpost-m18-m84/faith -->
-
-Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:outpost-m18-m84/source -->
-
-It promises the player: Fish and clams: gar in the channel bend; Hunter buyer: the station trader, who buys hides and fish; Dangerous wildlife: crocodiles and snakes under the landing; Lesser treasure: a boatman's lost purse under the landing. <!-- place_give:outpost-m18-m84/0; place_give:outpost-m18-m84/1; place_give:outpost-m18-m84/2; place_give:outpost-m18-m84/3 -->
-
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles and snakes lurk under the landing. The river-folk watch unfamiliar boats and turn them away with arrows when they come in anger. <!-- place_note:outpost-m18-m84/dangers --> <!-- place_law:outpost-m18-m84; place_danger:outpost-m18-m84 -->
-
-The nearest stop is the boat stop at Gideon, 950 m away across the marsh on foot. Roads run from it to Nine Reeds Waystation (track, 320 m north), Xul-Banu Post (track, 600 m south-east), Ukeel Station (track, 1.4 km south-east) and Nacydes (track, 1.8 km east). <!-- travel_approach:outpost-m18-m84; road_node:place=outpost-m18-m84 -->
+The nearest stop is the boat stop at Gul-Tej, 550 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m16-m82; road_node:place=tribal-camp-m16-m82 -->
 
 
 ### Sarth-Hul Station
@@ -222,7 +188,41 @@ It promises the player: Rare harvestable: Hist-sapling resin (sold as a rare alc
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Crocodiles and snakes lie hidden in the reeds. The four who live at the post challenge strangers and shoot at any who touch the sapling. Few outsiders can find the post. <!-- place_note:outpost-m23-m80/dangers --> <!-- place_law:outpost-m23-m80; place_danger:outpost-m23-m80 -->
 
-The nearest stop is the boat stop at Gideon, 540 m away over water. Roads run from it to Nahk-Zeel Station (track, 680 m north-east), Aithros (track, 700 m north) and Hutan-Veel (track, 980 m north). <!-- travel_approach:outpost-m23-m80; road_node:place=outpost-m23-m80 -->
+The nearest stop is the boat stop at Gideon, 540 m away over water. Roads run from it to The Hide Masts (track, 680 m north-east), Aithros (track, 700 m north) and The False Front (track, 980 m north). <!-- travel_approach:outpost-m23-m80; road_node:place=outpost-m23-m80 -->
+
+
+### The Hatch
+
+An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m18-m84 -->
+
+The Hatch is a reed-thatched bridge-house arched over a bend of the Nha Enasa channel, with a boat-landing at one end and poled barges moored beneath. Five Naka-Desh live there and run it. <!-- place_note:outpost-m18-m84/overview --> A few Naka-Desh live at the station through the year and trade goods with the boatmen from Gul-Tej. They exchange news with every passing crew and know who has gone up and down the channel. <!-- place_note:outpost-m18-m84/present --> Five Naka-Desh: a trader, a ferryman, two net-menders and a young one learning the channels. They talk with Gul-Tej's merchants in riddles and remember every debt without writing one down. <!-- place_note:outpost-m18-m84/people --> The Hatch stands at a bend of the channel east of Gideon, where the river-folk meet the boats from Gul-Tej. It is older than the Archwardens, the Xeech-Leel's wardens who man the old Imperial forts as toll stations. The same few families have rebuilt it many times. <!-- place_note:outpost-m18-m84/history -->
+
+Sakeepa is a humped bridge of reed over the channel, high enough for a poled barge, and it is also a house. The Riverbacks bent poles from both banks until they met, floored them and thatched them over. Two families live in the two halves, and the trader's counter is a hatch at the top of the arch from which goods go down on a line. The boatman's lost purse is on the bottom exactly beneath the hatch. <!-- place_note:outpost-m18-m84/look --> The five Naka-Desh fish for gar and look after the landing for the boats from Gul-Tej. <!-- place_note:outpost-m18-m84/economy --> At the landing stands a chime-post hung in memory of the Kothringi, who were friends of the river-folk. For hatching and burial they travel to the Naka-Desh tree upriver. <!-- place_note:outpost-m18-m84/faith -->
+
+Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:outpost-m18-m84/source -->
+
+It promises the player: Fish and clams: gar in the channel bend, straight down through the floor; Hunter buyer: the station trader, who buys hides and fish; Dangerous wildlife: crocodiles and snakes under the landing; Lesser treasure: a boatman's lost purse under the landing. <!-- place_give:outpost-m18-m84/0; place_give:outpost-m18-m84/1; place_give:outpost-m18-m84/2; place_give:outpost-m18-m84/3 -->
+
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles and snakes lurk under the landing. The river-folk watch unfamiliar boats and turn them away with arrows when they come in anger. <!-- place_note:outpost-m18-m84/dangers --> <!-- place_law:outpost-m18-m84; place_danger:outpost-m18-m84 -->
+
+The nearest stop is the boat stop at Gideon, 950 m away across the marsh on foot. Roads run from it to Nine Reeds Waystation (track, 320 m north), The Gate of Hands (track, 600 m south-east), The Turtle's Mouth (track, 1.4 km south-east) and Nacydes (track, 1.8 km east). <!-- travel_approach:outpost-m18-m84; road_node:place=outpost-m18-m84 -->
+
+
+### The Hide Masts (also called Nahk-Zeel)
+
+An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m20-m77 -->
+
+The Hide Masts is a humped reed house at the foot of three masts of drying hides, with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh live there and tend a lamp for passing boats. <!-- place_note:outpost-m20-m77/overview --> A few Naka-Desh river-folk live there. They trade with the Paatru camps nearby, giving salt and iron for hides. At night they light a lamp so that boats can find the landing. <!-- place_note:outpost-m20-m77/present --> Four Naka-Desh: a salt-trader, a fisher, a lamp-tender and a girl who runs messages to the Paatru camps. They are friendly to hunters but wary of travellers who come with a blade drawn. <!-- place_note:outpost-m20-m77/people --> The Hide Masts stands at the northern edge of the Nha Enasa, where the channels thin out toward Gul-Tej. The Naka-Desh run it as the meeting point where Paatru hunters bring hides down to the river trade. <!-- place_note:outpost-m20-m77/history -->
+
+Nahk-Zeel is a tall frame of drying hides standing over the landing like the sails of a stranded ship, brown, white and black. One humped house lies at the foot of three masts that carry six spars between them. The hides hang on the spars to dry in the wind, and the price of each is on a tag at the foot of its rope. A black hide that is never let down is a Naga's, and Paatru sellers bow to it. <!-- place_note:outpost-m20-m77/look --> The Naka-Desh fish for gar and barter salt and iron with the Paatru camps for hides. <!-- place_note:outpost-m20-m77/economy --> The Naka-Desh hung the landing's chime-post for the Kothringi. The nearby Paatru camps follow another Hist, and the two peoples avoid talk of it. <!-- place_note:outpost-m20-m77/faith -->
+
+Built custom from the kits Woven reed and Wreck timber, to an outline of its own. <!-- place_note:outpost-m20-m77/source -->
+
+It promises the player: Hunter buyer: a Naka-Desh trader who buys Paatru hides, crocodile above all, at the best price in Nha Enasa; Fish and clams: gar at the landing; Tanning rack: on the landing; Dangerous wildlife: giant snakes and crocodiles near the landing; Lesser treasure: a hide bundle lost in the reeds. <!-- place_give:outpost-m20-m77/0; place_give:outpost-m20-m77/1; place_give:outpost-m20-m77/2; place_give:outpost-m20-m77/3; place_give:outpost-m20-m77/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Giant snakes and crocodiles near the landing. A Paatru hunter who takes offence is dangerous, and so is the open north reach beyond the lamp. <!-- place_note:outpost-m20-m77/dangers --> <!-- place_law:outpost-m20-m77; place_danger:outpost-m20-m77 -->
+
+The nearest stop is the boat stop at Gul-Tej, 350 m away across the marsh on foot. Roads run from it to Aithros (track, 540 m west), The False Front (track, 650 m north), Sarth-Hul Station (track, 680 m south-west), Nine Reeds Waystation (track, 840 m south), Gul-Tej (track, 960 m east) and Nul-Sakeesh Camp (track, 1.3 km south). <!-- travel_approach:outpost-m20-m77; road_node:place=outpost-m20-m77 -->
 
 
 ## What ranges it
@@ -269,24 +269,24 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - When the Flu emptied it in 2E 560, the last boat was left half-planked on the slip. <!-- place_note:kothringi-ruin-m17-m86/history -->
 - Now it is a source of ship-timber and iron fittings, and a place where the old Kothringi boat design can still be seen. <!-- place_note:kothringi-ruin-m17-m86/economy -->
 
-**Ixha-Neeth Camp.**
-
-- A stolen egg, a trade for skins or a hunter asking for a guide through the reeds. <!-- place_note:tribal-camp-m16-m82/hooks -->
-
 **Nul-Sakeesh Camp.**
 
 - A Kothringi relic found by the hunters, a claim on the ruin or a boat for hire. <!-- place_note:tribal-camp-m22-m83/hooks -->
 - They tell newcomers that the ruin is haunted and that this is why they stay in the camp. <!-- place_note:tribal-camp-m22-m83/people -->
 
-**Nahk-Zeel Station.**
+**The Long Blind.**
 
-- A message to Gul-Tej, a lost net or a riddle contest with a stranger. <!-- place_note:outpost-m20-m77/hooks -->
-
-**Sakeepa Station.**
-
-- A trade in gar-leather, a Paatru dispute or a Kothringi ruin under the river-folk's watch. <!-- place_note:outpost-m18-m84/hooks -->
-- They talk with Gul-Tej's merchants in riddles and remember every debt without writing one down. <!-- place_note:outpost-m18-m84/people -->
+- A stolen egg, a trade for skins or a hunter asking for a guide through the reeds. <!-- place_note:tribal-camp-m16-m82/hooks -->
 
 **Sarth-Hul Station.**
 
 - An egg to protect, a Hist whisper to follow or a hunter lost in the reeds. <!-- place_note:outpost-m23-m80/hooks -->
+
+**The Hatch.**
+
+- A trade in gar-leather, a Paatru dispute or a Kothringi ruin under the river-folk's watch. <!-- place_note:outpost-m18-m84/hooks -->
+- They talk with Gul-Tej's merchants in riddles and remember every debt without writing one down. <!-- place_note:outpost-m18-m84/people -->
+
+**The Hide Masts.**
+
+- A message to Gul-Tej, a lost net or a riddle contest with a stranger. <!-- place_note:outpost-m20-m77/hooks -->

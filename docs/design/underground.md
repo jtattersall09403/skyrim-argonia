@@ -103,16 +103,16 @@ Gaxu-Reet and Hokal-Ush are not listed again: their belows are ways into the Roo
 | Echo Deep | Benthic Yobesh | big | Wild Deep (a sea trench) | air pockets down a sea trench; the source of the divers' voices, a dreugh hive in a cave of coral |
 | Meris-Keth | Banujha Basin | big | Root-Road, dying | the root-hollow under the grey Hist, as the record has it |
 | Kaochalit | Chixathe Mesa | big | Velothi | the hall under the well (Sisei-Xul 13) |
-| Okhu-Thteel, Naxiil-Ru, Va-Seeth and Zeshul-Tha Spires | Benthic Yobesh | middle each | Drowned xanmeer | each spire goes one tier deeper than the last; a star-table in each |
+| The Unbroken Spire, the Coral Temple, the Chained Spire and the Leaning Nest | Benthic Yobesh | middle each | Drowned xanmeer | each spire goes one tier deeper than the last; a star-table in each |
 | Eurydike | Kotherra Mangroves | middle | Kothringi Deep | the knight-captain's tomb (MN09) |
 | Kyrenos | Banujha Basin | middle | Kothringi Deep | the crypt below the stage, as the record has it |
 | Dorianth, Calyphe | Nha Enasa, Kotherra Mangroves | middle each | Kothringi Deep | a cairn hall at Dorianth; a shrine of Dibella below ground at Calyphe |
 | Vesh-Aneel | Murkwood | middle | Root-Road (a barrow) | the old Argonian dead in root-wrapped niches |
 | Hutan-Ketu | Murkwood | middle | Wild Deep | the flooded pen-cave, its water charged with lightning |
-| Salt-Tooth Camp | Murkwood | middle | Wild Deep | brine caves with captives' pens |
-| Mud-Croak Camp | Murkwood | middle | Wild Deep | the spawning grotto |
-| Dry-Fang Camp | Murkwood | middle | Imperial workings | the paymaster's strongroom |
-| Old Goldseam, Ninth Shaft | Cape Percar | middle each | Imperial workings, then Wild Deep | the Ninth Shaft broke into a natural cavern and was sealed; the seal is open |
+| Salt-Tooth Mound | Murkwood | middle | Wild Deep | brine caves with captives' pens |
+| Mud-Croak Mere | Murkwood | middle | Wild Deep | the spawning grotto |
+| The Paymaster's Door | Murkwood | middle | Imperial workings | the paymaster's strongroom |
+| The Broken Trestle, Ninth Shaft | Cape Percar | middle each | Imperial workings, then Wild Deep | the Ninth Shaft broke into a natural cavern and was sealed; the seal is open |
 | Chalkmoth Pit | Chixathe Mesa | middle | Imperial workings | the lime kiln's flue, cut down into old xanmeer stone |
 | Fort Thornmoth, Rainbreaker Keep | Arnesian Jungle, Skeith Isle | middle each | Imperial workings | the forts' cisterns and powder rooms |
 | Nenria | Valley of Storms | middle | Ayleid | the welkynd well |
@@ -120,7 +120,7 @@ Gaxu-Reet and Hokal-Ush are not listed again: their belows are ways into the Roo
 | Ra'tal Den | Banujha Basin | small | Lilmothiit warren | the kit-charm, as the record has it |
 | Kelp-Mouth Cave | Aphon Isle | small | Wild Deep (a sea cave) | a smugglers' air pocket |
 | Gideon South Watch | Kotherra Mangroves | small | Imperial workings (the Gideon kit's cellar) | the smugglers' strongroom (MN06) |
-| Wrackmoth, Fort Lowmoth | Cape Percar, Althii Archipelago | small each | Imperial workings | a drowned cellar |
+| Wrackmoth, the Black Ribs | Cape Percar, Althii Archipelago | small each | Imperial workings | a drowned cellar |
 | Anvadas, Mazurath | Okuwun-Rahei | small each | Velothi | a family tomb |
 | Kit Mounds | Tulmek Washes | small | Lilmothiit warren | a den of kits' toys |
 
@@ -132,10 +132,10 @@ most because it is the deep marsh of the lethal band (#128). Every other region 
 By the skill `place-research`, each record's look, present and dangers say what is below, how it is reached and what
 is found; the kit that builds it is in the place's design ([province-silhouettes](province-silhouettes.md)):
 
-- **Reauthored with this plan**: Echo Deep, Old Goldseam, Ninth Shaft, Teku-Sul Spire, Thul-Kesh Spire, Xanuc
+- **Reauthored with this plan**: Echo Deep, the Broken Trestle, Ninth Shaft, Teku-Sul Spire, Thul-Kesh Spire, Xanuc
   Diggings, Meliton, Aithros, Gandranen.
 - **Already fit** (their belows were written on #128 or for the main quest): Orestheia, Tseli-Oon, Gaxu-Reet,
-  Hokal-Ush, Vesh-Aneel, Hutan-Ketu, Dry-Fang Camp, Salt-Tooth Camp, Mud-Croak Camp, Meris-Keth, Ra'tal Den, Kaochalit,
+  Hokal-Ush, Vesh-Aneel, Hutan-Ketu, the Paymaster's Door, Salt-Tooth Mound, Mud-Croak Mere, Meris-Keth, Ra'tal Den, Kaochalit,
   Vorannuhl, Sahlpesh Cave, Kyrenos, Eurydike.
 - **Reauthored when their region is drafted** (a small or middle below that the drafter fits to the source): the rest
   of section 5.

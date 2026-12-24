@@ -48,7 +48,7 @@ Bramman's Watch is a white house on the island's rise with a verandah all round 
 
 Built custom from the kits Imperial frontier (the Gideon kit) and Wreck timber, to an outline of its own. <!-- place_note:aphon-belvedere/source -->
 
-It promises the player: Boat stop: the Brethren's boat to Olvani; Fish and clams: bay fish off the landing; Cooking pot: the crews' hearth in the view-house; Hostile occupants: pirate crews on the landing and the tower, who attack strangers (x8); Boss fight: One-Eye, the captain, in the view-house; Boss chest: the captain's sea chest in the view-house. <!-- place_give:aphon-belvedere/0; place_give:aphon-belvedere/1; place_give:aphon-belvedere/2; place_give:aphon-belvedere/3; place_give:aphon-belvedere/4; place_give:aphon-belvedere/5 -->
+It promises the player: Boat stop: the Brethren's boat to Olvani; Fish and clams: bay fish off the landing; Cooking pot: the crews' hearth in the view-house; Hostile occupants: pirate crews on the landing and the tower, who attack strangers (x8); Boss fight: One-Eye, the captain, in the view-house; Boss chest: One-Eye's sea chest in the view-house, with the Brethren's prize money, a pearl-handled cutlass and a chart of the bay. <!-- place_give:aphon-belvedere/0; place_give:aphon-belvedere/1; place_give:aphon-belvedere/2; place_give:aphon-belvedere/3; place_give:aphon-belvedere/4; place_give:aphon-belvedere/5 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. The crews attack strangers who land without the Brethren's word. They let members of Bramman's Brethren come ashore. When the player joins the Brethren, the crews make peace with the player. <!-- place_note:aphon-belvedere/dangers --> <!-- place_law:aphon-belvedere; place_danger:aphon-belvedere -->
 
@@ -65,24 +65,24 @@ Kelp-Mouth is a black slot in a pale cliff with weed hanging across it like hair
 
 Built custom from the kit Wild Deep, to an outline of its own. <!-- place_note:cave-m32-m92/source -->
 
-It promises the player: Hostile occupants: Brethren store crew in the dry outer chamber (x4); Boss fight: the store's mate in the dry outer chamber; Boss chest: the store chest in the flooded inner chamber, reached by swimming; Lesser treasure: the crew's packs by their fire (x2); Dangerous wildlife: slaughterfish in the inner pool; Common harvestables: kelp and clams at the cave mouth. <!-- place_give:cave-m32-m92/0; place_give:cave-m32-m92/1; place_give:cave-m32-m92/2; place_give:cave-m32-m92/3; place_give:cave-m32-m92/4; place_give:cave-m32-m92/5 -->
+It promises the player: Hostile occupants: Brethren store crew in the dry outer chamber (x4); Boss fight: the store's mate in the dry outer chamber; Boss chest: the store chest beyond the flooded lip, with the Brethren's best prizes in sealed jars, with a waterbreathing ring; Lesser treasure: the crew's packs by their fire (x2); Dangerous wildlife: slaughterfish in the inner pool; Common harvestables: kelp and clams at the cave mouth. <!-- place_give:cave-m32-m92/0; place_give:cave-m32-m92/1; place_give:cave-m32-m92/2; place_give:cave-m32-m92/3; place_give:cave-m32-m92/4; place_give:cave-m32-m92/5 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. The crew who guard the store fight intruders who come in without the Brethren's word. The flooded inner chamber is a long swim, with slaughterfish in the water. The crew let members of Bramman's Brethren in. After the player joins the Brethren, the crews are at peace with the player. <!-- place_note:cave-m32-m92/dangers --> <!-- place_law:cave-m32-m92; place_danger:cave-m32-m92 -->
 
-The nearest stop is the boat stop at Bramman's Watch, 370 m away across the marsh on foot. Roads run from it to Aphon Signal Tower (track, 710 m south-west). <!-- travel_approach:cave-m32-m92; road_node:place=cave-m32-m92 -->
+The nearest stop is the boat stop at Bramman's Watch, 370 m away across the marsh on foot. Roads run from it to The Loose Stair (track, 710 m south-west). <!-- travel_approach:cave-m32-m92; road_node:place=cave-m32-m92 -->
 
 
-### Aphon Signal Tower
+### The Loose Stair
 
 An Imperial ruin, about 80 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is occupied, held by Bramman's Brethren: lookouts on the tower; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m34-m96 -->
 
-A ruined Imperial signal tower on the high ground of Aphon Isle, paired with the view-house that is now Bramman's Watch. <!-- place_note:imperial-ruin-m34-m96/overview --> Four Brethren lookouts live in the tower's base and watch the bay from its top. Hired men once lifted the floor of the base in a dig and left it open. <!-- place_note:imperial-ruin-m34-m96/present --> Four lookouts of the Brethren under a mate in the lamp-room. <!-- place_note:imperial-ruin-m34-m96/people --> Aphon Signal Tower stands on the high ground of Aphon Isle, paired with the view-house so that a fire on one could be seen from the other across the bay. It was built under the Empire. Its lamp has gone untended since the secession. In 4E 196 the Brethren took it with the Watch. <!-- place_note:imperial-ruin-m34-m96/history -->
+A ruined Imperial signal tower on the high ground of Aphon Isle, paired with the view-house that is now Bramman's Watch. <!-- place_note:imperial-ruin-m34-m96/overview --> Four Brethren lookouts live in the tower's base and watch the bay from its top. Hired men once lifted the floor of the base in a dig and left it open. <!-- place_note:imperial-ruin-m34-m96/present --> Four lookouts of the Brethren under a mate in the lamp-room. <!-- place_note:imperial-ruin-m34-m96/people --> The Loose Stair stands on the high ground of Aphon Isle, paired with the view-house so that a fire on one could be seen from the other across the bay. It was built under the Empire. Its lamp has gone untended since the secession. In 4E 196 the Brethren took it with the Watch. <!-- place_note:imperial-ruin-m34-m96/history -->
 
-Aphon Signal Tower is a tall thin pencil of stone on a bare crest with its stair wrapped round the outside, so that a man climbing it is seen from the whole bay. The tower has only two rooms: one at the foot and the burnt lamp-room at the top. Everything between them is the open stair, with no rail left. The lookouts' satchels hang on the steps where each of them likes to sit, and one step in five is loose. <!-- place_note:imperial-ruin-m34-m96/look --> A signal post for the bay's shipping, once paid for out of Imperial dues. Today the Brethren use it to sight the Company's ships. <!-- place_note:imperial-ruin-m34-m96/economy --> Sailors who shelter on the isle leave a knot of rope on the tower door for Kynareth and for safe sailing. <!-- place_note:imperial-ruin-m34-m96/faith -->
+The Loose Stair is a tall thin pencil of stone on a bare crest with its stair wrapped round the outside, so that a man climbing it is seen from the whole bay. The tower has only two rooms: one at the foot and the burnt lamp-room at the top. Everything between them is the open stair, with no rail left. The lookouts' satchels hang on the steps where each of them likes to sit, and one step in five is loose. <!-- place_note:imperial-ruin-m34-m96/look --> A signal post for the bay's shipping, once paid for out of Imperial dues. Today the Brethren use it to sight the Company's ships. <!-- place_note:imperial-ruin-m34-m96/economy --> Sailors who shelter on the isle leave a knot of rope on the tower door for Kynareth and for safe sailing. <!-- place_note:imperial-ruin-m34-m96/faith -->
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its ruin set, to an outline of its own. <!-- place_note:imperial-ruin-m34-m96/source -->
 
-It promises the player: Hostile occupants: Brethren lookouts on the stair and the top (x3); Boss fight: the lookouts' mate in the lamp-room; Boss chest: the lookouts' chest in the tower base; Lesser treasure: the lookouts' satchels on the stair (x2); Skill book: a Legion signaller's copy of a Marksman skill book left in the lamp-room. <!-- place_give:imperial-ruin-m34-m96/0; place_give:imperial-ruin-m34-m96/1; place_give:imperial-ruin-m34-m96/2; place_give:imperial-ruin-m34-m96/3; place_give:imperial-ruin-m34-m96/4 -->
+It promises the player: Hostile occupants: Brethren lookouts on the stair and the top (x3); Boss fight: the lookouts' mate in the lamp-room; Boss chest: the lookouts' chest in the tower base; Lesser treasure: the lookouts' satchels on the stair (x2); Skill book: a Legion signaller's copy of a Marksman skill book, wedged under the lamp-room's one good chair. <!-- place_give:imperial-ruin-m34-m96/0; place_give:imperial-ruin-m34-m96/1; place_give:imperial-ruin-m34-m96/2; place_give:imperial-ruin-m34-m96/3; place_give:imperial-ruin-m34-m96/4 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. The climb is steep and open to the wind. The lookouts shoot strangers on the stair. Mudcrabs crowd the rocks around its base. The lookouts let members of Bramman's Brethren through. Once a newcomer joins the Brethren, the crews are at peace with them. <!-- place_note:imperial-ruin-m34-m96/dangers --> <!-- place_law:imperial-ruin-m34-m96; place_danger:imperial-ruin-m34-m96 -->
 
@@ -99,7 +99,7 @@ The Sallow Anne hangs in a crack in the rocks, bow down and stern in the air, we
 
 Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-m36-m95/source -->
 
-It promises the player: Dangerous wildlife: slaughterfish in the rock cleft; Lesser treasure: oilcloth bundles of Valenwood silk and moon sugar in the hold (x2). <!-- place_give:shipwreck-m36-m95/0; place_give:shipwreck-m36-m95/1 -->
+It promises the player: Dangerous wildlife: slaughterfish in the rock cleft; Lesser treasure: oilcloth bundles in the hold, still dry, with Valenwood silk, moon sugar and a pair of muffled boots (x2). <!-- place_give:shipwreck-m36-m95/0; place_give:shipwreck-m36-m95/1 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. Slaughterfish rest in the shade of the cleft. The way into the hold is long enough for a diver to drown. <!-- place_note:shipwreck-m36-m95/dangers --> <!-- place_law:shipwreck-m36-m95; place_danger:shipwreck-m36-m95 -->
 
@@ -112,7 +112,7 @@ The Brethren's crews attack a stranger who lands, and the sea itself threatens s
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 19% settled and 81% wild. <!-- region:aphon-isle; cell:region=aphon-isle -->
 
-Places that fight a visitor: Bramman's Watch (hostile, dangerous: occupied: Bramman's Brethren, the pirates' seat under Captain Wazei-Vos, called One-Eye); Kelp-Mouth Cave (hostile, dangerous: occupied: Bramman's Brethren, whose crew guard their prize store); Aphon Signal Tower (hostile, dangerous: occupied: Bramman's Brethren: lookouts on the tower); The Sallow Anne (abandoned, wild: sunken; what moved in: slaughterfish in the rock cleft). <!-- place_danger:aphon-belvedere; place_danger:cave-m32-m92; place_danger:imperial-ruin-m34-m96; place_danger:shipwreck-m36-m95 -->
+Places that fight a visitor: Bramman's Watch (hostile, dangerous: occupied: Bramman's Brethren, the pirates' seat under Captain Wazei-Vos, called One-Eye); Kelp-Mouth Cave (hostile, dangerous: occupied: Bramman's Brethren, whose crew guard their prize store); The Loose Stair (hostile, dangerous: occupied: Bramman's Brethren: lookouts on the tower); The Sallow Anne (abandoned, wild: sunken; what moved in: slaughterfish in the rock cleft). <!-- place_danger:aphon-belvedere; place_danger:cave-m32-m92; place_danger:imperial-ruin-m34-m96; place_danger:shipwreck-m36-m95 -->
 
 ## Hooks the data already holds
 
@@ -132,7 +132,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The store chest in the flooded inner chamber, where the captain keeps the prize silver and her papers. <!-- place_note:cave-m32-m92/hooks -->
 
-**Aphon Signal Tower.**
+**The Loose Stair.**
 
 - The open dig in the tower's base. <!-- place_note:imperial-ruin-m34-m96/hooks -->
 - The lookouts sight every boat that comes for Aphon before it lands. <!-- place_note:imperial-ruin-m34-m96/hooks -->

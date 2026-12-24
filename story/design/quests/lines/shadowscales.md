@@ -165,9 +165,9 @@ officer sits beside it by day. The journal says: "Take the brass token from the 
 The marker leads to the post. The player waits for the officer to turn to the boats and slips in (Sneak), picks the
 strongbox (a Novice lock), or lifts its key from his belt (Pickpocket). Seen, they fail
 the trial and must pay the officer's fine before trying again. *Leads on:* Hulee-Tah pays 100 gold, makes the player
-a Hatchling and gives the first true contract: a toll sergeant who eats each night at Tal-Neesh Farm.
+a Hatchling and gives the first true contract: a toll sergeant who eats each night at the Horned Barn.
 
-**3. The Supper at Tal-Neesh** (Tal-Neesh Farm, a rice farm on the island road near Fort Reedmoth). The contract is
+**3. The Supper at the Horned Barn** (The Horned Barn, a rice farm on the island road near Fort Reedmoth). The contract is
 the toll sergeant of Fort Reedmoth. He drowned a Shadow-born child of the farm's tenants rather than let the order
 have her, and he eats each night at the farm (the record says the family sells rice to the fort's cooks and soldiers
 trade there on credit) (the design has a tall saddle-roofed rice barn on capped posts with a low house beneath; the
@@ -204,14 +204,14 @@ Hulee-Tah teaches Muffle before the player goes. The journal says: "Kill the bos
 order would have the fisherman live." The bonus way is to free the fisherman (an Adept lock on his cell) before the
 boss dies. With Muffle the player passes the ghosts in the halls unheard. They can also fight the ghosts, or shoot the
 boss from the halls below the tier. *Leads on:* Hulee-Tah pays 400 gold. The next contract is a bandit leader at Fort
-Lowmoth.
+The Black Ribs.
 
-**6. The Burnt Fort** (Fort Lowmoth, a burnt Imperial fort on the island road near Fort Reedmoth). The bandit leader
-of Fort Lowmoth robs the island road and sells young men of Sal-Axan into Owings to whoever pays him, though they owe
+**6. The Burnt Fort** (The Black Ribs, a burnt Imperial fort on the island road near Fort Reedmoth). The bandit leader
+of the Black Ribs robs the island road and sells young men of Sal-Axan into Owings to whoever pays him, though they owe
 nothing. The Reedmoth garrison has a price on his head and will not go into the ruin (the record's hooks). He watches
 the road from the burnt shell, where his bandits hang a lamp over oil burned for light (Skyrim's hanging oil
 lamp and oil pool, placed). A shot that brings the lamp down sets the oil alight under him. The journal says: "Kill
-the bandit leader in the burnt shell of Fort Lowmoth." The player gets close enough to shoot unseen past the lookout,
+the bandit leader in the burnt shell of the Black Ribs." The player gets close enough to shoot unseen past the lookout,
 fights the bandits in the shell, or knifes him at the strongroom's iron door (the design has a burnt barracks hall
 with charred roof-ribs on stone footings, a lookout post of black timber at the road end and the iron strongroom
 door in the one full wall). His chest holds a list of names, and he sold each of those men. *Leads on:* Hulee-Tah
@@ -351,9 +351,9 @@ theirs. *Leads on:* the line ends. Contracts go on, small and repeating, from Hu
   the sergeant's bowl, the sale-notes, the post's horn (Skyrim's horn), the Listener's letter, Marcella's note and
   Vetrix's answer (Skyrim's notes), the jar of eel-slime (the Eelskins' potion).
 - **Traps from Skyrim's own:** a rolling-log trap (Xi-Inou), a rockfall trap with its pull-chain (Tailfall Mound), a
-  hanging oil lamp over spilt oil (Fort Lowmoth and the Lamp-Hall), a portcullis and lever (Nine Reeds Waystation).
+  hanging oil lamp over spilt oil (The Black Ribs and the Lamp-Hall), a portcullis and lever (Nine Reeds Waystation).
   Each is placed, with its rope, chain, lamp or lever as the named thing used.
-- **Creatures:** snakes at Tal-Neesh's marsh edge, the ghosts of Mazurath, the crocodiles of Sheh-Ara, the
+- **Creatures:** snakes at the Horned Barn's marsh edge, the ghosts of Mazurath, the crocodiles of Sheh-Ara, the
   slaughterfish of Xi-Inou's channel, as each place's record names them; the giant mudcrab of Ra'tal Den (Skyrim's).
 - **The order's gear:** Black Marsh & Valenwood's Argonian leathers, Shadowscale Set Reborn's armour, hood and mask,
   Skyrim's bow and gloves and Animated Armoury's whip, under our names ([reward-gear](../reward-gear.md)).
@@ -365,10 +365,10 @@ theirs. *Leads on:* the line ends. Contracts go on, small and repeating, from Hu
 | Xi-Inou | bones and a satchel under the plank landing, Golven Rethan and two crewmen on the quay by night, and a roped stack of logs above the landing | joining; 1. The Drowned Man's Writ | The player finds the test and does the work. | the third rumour; markers |
 | Archon | Beem-Xal's house beside the sealed school, with a back room, an alchemy table, beds and Hulee-Tah (Ukka-Teel too in Act III); the customs post on the quay with its officer and strongbox (a Novice lock) | 2 to 12 | The order's door to the world, and the first trial. | the door shows "Beem-Xal's House"; Archon's people call the school the closed school (the place's record); a marker |
 | Lilmoth | Black-Tongue Brews, whose keeper sells nightshade, poisons and eel-slime to the order | 3, 4, 11 | The order's branch. | its door shows its name; Hulee-Tah tells them |
-| Tal-Neesh Farm | the farmhouse with the sergeant's bowl on the table, a dog at the door and deathbell at the marsh edge | 3. The Supper at Tal-Neesh | The player poisons the sergeant's meal. | Hulee-Tah tells them; a marker on the farm |
+| The Horned Barn | the farmhouse with the sergeant's bowl on the table, a dog at the door and deathbell at the marsh edge | 3. The Supper at the Horned Barn | The player poisons the sergeant's meal. | Hulee-Tah tells them; a marker on the farm |
 | Tailfall Mound | the headman's table in the lower hall under a placed rockfall trap with its chain, a cage with two hatchlings (an Apprentice lock), smugglers at the hall's mouth and stair | 4. The Hatchling Seller | The contract and the freeing. | a marker on the lower hall |
 | Mazurath | the boss and the Khiar fisherman in his cell (an Adept lock) on the upper tier, the ghosts in the halls, the smugglers' sea-cave (in the place's record) | 5. The Spell-Fire | The contract. | a marker on the upper tier |
-| Fort Lowmoth | the bandit leader in the burnt shell under a hanging lamp, a pool of spilt oil at his feet, a lookout and the strongroom's iron door (the record holds the leader, the lookout and the strongroom) | 6. The Burnt Fort | The contract. | a marker on the shell |
+| The Black Ribs | the bandit leader in the burnt shell under a hanging lamp, a pool of spilt oil at his feet, a lookout and the strongroom's iron door (the record holds the leader, the lookout and the strongroom) | 6. The Burnt Fort | The contract. | a marker on the shell |
 | Khariton | the Blackguards' watch post of tents with its captain and a horn on a peg (the post is in the record) | 7. The Watch Captain | The contract. | a marker on the post |
 | Nine Reeds Waystation | the bandit leader at the tower door at dusk, a placed portcullis above it with its lever on the stair, archers on the tower top, carters in shackles in the tower (an Expert lock) | 8. The Signal Tower | The contract and the freeing. | a marker on the tower |
 | Sheh-Ara | a cage of hatchlings on the minder's platform (an Expert lock), four of Vetrix's men, crocodiles in the flooded yard (the minder's platform is an addition and the crocodiles are placed) | 9. The Caged Hatchlings | The player frees the hatchlings. | a marker on the village |

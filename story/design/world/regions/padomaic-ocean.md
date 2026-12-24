@@ -36,7 +36,7 @@ Law here, place by place: 2 under no law. <!-- place_law:region=padomaic-ocean -
 
 Each place below says what its record promises the player, how it is reached, and what it is to be built from: its allocated source place, quoted as the source mining describes it, and the next most similar sources. The mining counts a source's buildings, interiors and people and names its piece families; how many of each kind of building it holds the data does not say.
 
-### Wreck of the Resolute Crest
+### The Resolute Crest
 
 A shipwreck, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Abandoned; the drowned marines; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-42-m78 -->
 
@@ -46,14 +46,14 @@ The Resolute Crest sits level on the bottom with all her gun-less castles standi
 
 Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-42-m78/source -->
 
-It promises the player: Hostile occupants: drowned Septim marines on the decks (x6); Dangerous wildlife: slaughterfish in the lower hold (x3); Boss fight: the drowned marine captain on the quarterdeck; Boss chest: Akaviri tribute chest. <!-- place_give:shipwreck-42-m78/0; place_give:shipwreck-42-m78/1; place_give:shipwreck-42-m78/2; place_give:shipwreck-42-m78/3 -->
+It promises the player: Hostile occupants: drowned Septim marines on the decks (x6); Dangerous wildlife: slaughterfish in the lower hold (x3); Boss fight: the drowned marine captain on the quarterdeck; Boss chest: the Akaviri tribute chest lashed on the quarterdeck, with jade, a tasselled katana and the emperor's gold. <!-- place_give:shipwreck-42-m78/0; place_give:shipwreck-42-m78/1; place_give:shipwreck-42-m78/2; place_give:shipwreck-42-m78/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. A long swim down through dark water to a deep hull, drowned Imperial marines on the decks and slaughterfish in the dark below the quarterdeck. <!-- place_note:shipwreck-42-m78/dangers --> <!-- place_law:shipwreck-42-m78; place_danger:shipwreck-42-m78 -->
 
 The nearest stop is the boat stop at Hollow Tide Camp, 780 m away by diving. It is remote on purpose: The Resolute Crest lies in deep water off Skeith Isle's east shore, beyond any boat route. On the isle, it is a long swim and a dive from Rainbreaker Keep's jetty. <!-- travel_approach:shipwreck-42-m78 -->
 
 
-### Wreck of the Silt Bride
+### The Silt Bride
 
 A shipwreck, about 90 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty of the living; the drowned dead of the hold; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-32-m62 -->
 
@@ -63,7 +63,7 @@ The Silt Bride stands on her bow on the sea floor with her black stern to the li
 
 Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-32-m62/source -->
 
-It promises the player: Hostile occupants: drowned slaver crew and shackled dead in the hold (x5); Dangerous wildlife: slaughterfish around the hull (x3); Boss fight: the drowned captain in the stern cabin; Boss chest: captain's strongbox. <!-- place_give:shipwreck-32-m62/0; place_give:shipwreck-32-m62/1; place_give:shipwreck-32-m62/2; place_give:shipwreck-32-m62/3 -->
+It promises the player: Hostile occupants: drowned slaver crew and shackled dead in the hold (x5); Dangerous wildlife: slaughterfish around the hull (x3); Boss fight: the drowned captain in the stern cabin; Boss chest: the captain's strongbox in the stern cabin, now the highest room, with slave-bracelets, Dunmer gold and an ebony dagger. <!-- place_give:shipwreck-32-m62/0; place_give:shipwreck-32-m62/1; place_give:shipwreck-32-m62/2; place_give:shipwreck-32-m62/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Drowned crew and shackled dead in the hold, slaughterfish around the hull and a captain who keeps his strongbox. The wreck is a short swim from shore. <!-- place_note:shipwreck-32-m62/dangers --> <!-- place_law:shipwreck-32-m62; place_danger:shipwreck-32-m62 -->
 
@@ -76,7 +76,7 @@ Pirates, dreugh, slaughterfish and drowned dead in the wrecks; deep water beyond
 
 Away from roads and towns its baseline is dangerous (band 3 of 5, foes about level 20). Its ground, cell by cell: 100% dangerous. <!-- region:padomaic-ocean; cell:region=padomaic-ocean -->
 
-Places that fight a visitor: Wreck of the Resolute Crest (abandoned, deadly: sunken; what moved in: drowned Septim marines on the decks; slaughterfish in the lower hold; the drowned marine captain on the quarterdeck); Wreck of the Silt Bride (abandoned, deadly: sunken; what moved in: drowned slaver crew and shackled dead in the hold; slaughterfish around the hull; the drowned captain in the stern cabin). <!-- place_danger:shipwreck-42-m78; place_danger:shipwreck-32-m62 -->
+Places that fight a visitor: The Resolute Crest (abandoned, deadly: sunken; what moved in: drowned Septim marines on the decks; slaughterfish in the lower hold; the drowned marine captain on the quarterdeck); The Silt Bride (abandoned, deadly: sunken; what moved in: drowned slaver crew and shackled dead in the hold; slaughterfish around the hull; the drowned captain in the stern cabin). <!-- place_danger:shipwreck-42-m78; place_danger:shipwreck-32-m62 -->
 
 ## Hooks the data already holds
 
@@ -90,7 +90,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Fishing, piloting, salvage, piracy and smuggling; the north-east link between Thorn, Seafalls and Archon is run by sea as well as by road. <!-- region_note:padomaic-ocean/economy -->
 - Sailors leave knotted cords and painted shells on the shore for the lost. <!-- region_note:padomaic-ocean/faith -->
 
-**Wreck of the Resolute Crest.**
+**The Resolute Crest.**
 
 - Two Skeith divers have gone down to it and have not come back. <!-- place_note:shipwreck-42-m78/hooks -->
 - The pirates of Marque Landing will pay the diver who returns with the chest. <!-- place_note:shipwreck-42-m78/hooks -->
@@ -100,7 +100,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - She was lost off Black Marsh in the years of that campaign, long before the secession. <!-- place_note:shipwreck-42-m78/history -->
 - The coast Argonians call the wreck a drowned Imperial's grave and do not touch the figurehead. <!-- place_note:shipwreck-42-m78/faith -->
 
-**Wreck of the Silt Bride.**
+**The Silt Bride.**
 
 - The captain's log, still in the stern cabin, lists the Dunmer families who bought captives from Thorn; some of them still trade there. <!-- place_note:shipwreck-32-m62/hooks -->
 - The Thorn Vicecanon wants the log, and so do the families on its pages. <!-- place_note:shipwreck-32-m62/hooks -->

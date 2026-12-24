@@ -72,7 +72,7 @@ Shadowscales' branch), Archon (the Shadowscales) and Blackrose (the Eelskins' ou
 | House Cardruhn | any conjuration cast before Ervyn in Thorn | the player finishes the Sisei-Xul's 3, The Walled Gallery |
 | Bramman's Brethren | the brawl at Olvani | the player joins the Topal Bay Company |
 | The Topal Bay Company | Nuxal-Tei signs the player on in Gideon | the player joins Bramman's Brethren |
-| The Chainbreakers | Jeen-Wei's roll at Saltmeadow Farm | the player sells that roll to House Ulvarys' factor |
+| The Chainbreakers | Jeen-Wei's roll at Grassback | the player sells that roll to House Ulvarys' factor |
 
 The main quest's door never shuts, and no faction's door turns on a step of the main quest.
 

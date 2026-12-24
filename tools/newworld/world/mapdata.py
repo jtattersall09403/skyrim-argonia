@@ -64,9 +64,9 @@ MARKER_TYPE = {"city": "City", "town": "Town", "village": "Settlement", "hamlet"
 # A place whose record says it is another sort than its kind's usual one takes that sort's type (the why beside it).
 MARKER_TYPE_OF = {
     "outpost-2-m68": "Docks",          # Ranvos Landing: a ferry stage and wayhouse
-    "outpost-m14-m89": "Docks",        # Ukeel Station: a marsh landing, the fishers' trading station
-    "imperial-ruin-14-m109": "Fort",   # Fort Sallowmoth: a ruined Imperial fort, not a tower
-    "imperial-ruin-22-m105": "Fort",   # Fort Lowmoth: a burnt Imperial fort
+    "outpost-m14-m89": "Docks",        # the Turtle's Mouth: a marsh landing, the fishers' trading station
+    "imperial-ruin-14-m109": "Fort",   # Fort Halfwall: a ruined Imperial fort, not a tower
+    "imperial-ruin-22-m105": "Fort",   # the Black Ribs: a burnt Imperial fort
     "imperial-ruin-m23-m103": "Fort",  # Wrackmoth: a ruined fort on the cape
     "proving-ground": "Clearing",      # a clearing with one hut, the quests' proving ground
 }

@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DB = Path("newworld/story/data/db")
 TABLES = (
-    "place", "place_alias", "place_danger", "place_encounter", "place_give", "place_kind", "place_law",
+    "place", "place_alias", "place_danger", "place_discovery", "place_encounter", "place_give", "place_kind", "place_law",
     "place_note", "place_note_source", "place_source", "place_terrain_need", "source_place", "region",
     "region_note", "region_note_source", "culture", "symbol", "cell", "road", "road_vertex", "border_vertex",
     "travel_mode", "travel_operator", "travel_stop", "travel_route",

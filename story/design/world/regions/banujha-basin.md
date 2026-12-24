@@ -52,7 +52,7 @@ It promises the player: Boat stop: a raft-master at the river landing; Blacksmit
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. The town is safe for the tribes' friends. The townsfolk challenge strangers from the coast, question them and sometimes lock them up. The watchers at the outlying posts are hostile. <!-- place_note:jarecai/dangers --> <!-- place_law:jarecai; place_danger:jarecai -->
 
-It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Kharaxos (2.3 km, 30 gold, 2 hours) and Soulrest (4.7 km, 50 gold, 3 hours). Roads run from it to Jal-Resh Post (track, 980 m east), Armanias (track, 2.0 km north-west), Teth-Kasa Station (track, 2.1 km north-west), Naxan (track, 2.8 km south-west), Ashfall Cut (track, 3.2 km south) and Soulrest (track, 3.6 km south-west). <!-- travel_stop:jarecai/boat; travel_route:jarecai/kharaxos/boat; travel_route:jarecai/soulrest/boat; road_node:place=jarecai -->
+It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Kharaxos (2.3 km, 30 gold, 2 hours) and Soulrest (4.7 km, 50 gold, 3 hours). Roads run from it to The Basin Horn (track, 980 m east), Armanias (track, 2.0 km north-west), Teth-Kasa Station (track, 2.1 km north-west), Naxan (track, 2.8 km south-west), Ashfall Cut (track, 3.2 km south) and Soulrest (track, 3.6 km south-west). <!-- travel_stop:jarecai/boat; travel_route:jarecai/kharaxos/boat; travel_route:jarecai/soulrest/boat; road_node:place=jarecai -->
 
 
 ### Kharaxos
@@ -86,7 +86,7 @@ It promises the player: Hostile occupants: Khajiit moon-sugar smugglers in the d
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. The smugglers fight every stranger who comes near their stores. At night the unstaked dead rise from the water under the walkways, and slaughterfish feed in the deep water there. In the root-hollow the first of the dead, the village's old headman, rises against every intruder who touches the roots. <!-- place_note:abandoned-village-m10-m100/dangers --> <!-- place_law:abandoned-village-m10-m100; place_danger:abandoned-village-m10-m100 -->
 
-The nearest stop is the boat stop at Kharaxos, 770 m away across the marsh on foot. Roads run from it to Jal-Resh Post (track, 770 m north-west) and Ra'tal Den (track, 910 m north-east). <!-- travel_approach:abandoned-village-m10-m100; road_node:place=abandoned-village-m10-m100 -->
+The nearest stop is the boat stop at Kharaxos, 770 m away across the marsh on foot. Roads run from it to The Basin Horn (track, 770 m north-west) and Ra'tal Den (track, 910 m north-east). <!-- travel_approach:abandoned-village-m10-m100; road_node:place=abandoned-village-m10-m100 -->
 
 
 ### Oeneas
@@ -99,11 +99,11 @@ Oeneas is one round stone hall rising straight out of the water under a green co
 
 Built custom from the kit Kothringi stone, to an outline of its own. <!-- place_note:oeneas/source -->
 
-It promises the player: Jeweller: the chime-smith: tin and copper chimes, ingots and rings; Forge: the chime-smith's forge and anvil; Skill trainer: Journeyman Smithing trainer, the chime-smith; Cooking pot: the boat-house fire. <!-- place_give:oeneas/0; place_give:oeneas/1; place_give:oeneas/2; place_give:oeneas/3 -->
+It promises the player: Jeweller: the chime-smith: tin and copper chimes, ingots, rings and amulets ready for an enchanter; Forge: the chime-smith's forge and anvil; Skill trainer: Journeyman Smithing trainer, the chime-smith; Cooking pot: the boat-house fire. <!-- place_give:oeneas/0; place_give:oeneas/1; place_give:oeneas/2; place_give:oeneas/3 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses dangerous ground; its loot is of the deadly band. The hamlet is safe, but the reeds of the basin around it are wild. <!-- place_note:oeneas/dangers --> <!-- place_law:oeneas; place_danger:oeneas -->
 
-The nearest stop is the boat stop at Kharaxos, 510 m away over water. Roads run from it to Kyrenos (track, 440 m west), Kharaxos (track, 780 m south-east), Ukeel Station (track, 790 m north-west), Tydeos (track, 1.0 km east), Orji-Hael (track, 1.7 km east) and Korydon (track, 1.9 km east). <!-- travel_approach:oeneas; road_node:place=oeneas -->
+The nearest stop is the boat stop at Kharaxos, 510 m away over water. Roads run from it to Kyrenos (track, 440 m west), Kharaxos (track, 780 m south-east), The Turtle's Mouth (track, 790 m north-west), Tydeos (track, 1.0 km east), Orji-Hael (track, 1.7 km east) and Korydon (track, 1.9 km east). <!-- travel_approach:oeneas; road_node:place=oeneas -->
 
 
 ### Kyrenos
@@ -116,11 +116,11 @@ Kyrenos is two long rows of very tall stone columns with nothing on top of them 
 
 Built custom from the kits Kothringi stone and Kothringi Deep, to an outline of its own. <!-- place_note:kothringi-ruin-m12-m93/source -->
 
-It promises the player: Dangerous wildlife: Kothringi dead who walk the colonnade at night (x4); Lesser treasure: bronze chime-fittings and coins among the leaves; Dangerous wildlife: Thalia's four dead players in the crypt (x4); Boss chest: the players' chest at the crypt's far end. <!-- place_give:kothringi-ruin-m12-m93/0; place_give:kothringi-ruin-m12-m93/1; place_give:kothringi-ruin-m12-m93/2; place_give:kothringi-ruin-m12-m93/3 -->
+It promises the player: Dangerous wildlife: Kothringi dead who walk the colonnade at night (x4); Lesser treasure: bronze chime-fittings and coins among the leaves; Dangerous wildlife: Thalia's four dead players in the crypt (x4); Boss chest: the players' chest at the crypt's far end, with their gold and the tune that opens the great door at Orestheia cut inside its lid. <!-- place_give:kothringi-ruin-m12-m93/0; place_give:kothringi-ruin-m12-m93/1; place_give:kothringi-ruin-m12-m93/2; place_give:kothringi-ruin-m12-m93/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. The hall's dead walk the colonnade at night and attack on sight. In the crypt, Thalia's four dead players walk between her frame and the far end, hostile to the living. Two of the tall columns lean over the floor with their footings cracked. <!-- place_note:kothringi-ruin-m12-m93/dangers --> <!-- place_law:kothringi-ruin-m12-m93; place_danger:kothringi-ruin-m12-m93 -->
 
-The nearest stop is the boat stop at Kharaxos, 740 m away across the marsh on foot. Roads run from it to Oeneas (track, 440 m east) and Ukeel Station (track, 700 m north-west). <!-- travel_approach:kothringi-ruin-m12-m93; road_node:place=kothringi-ruin-m12-m93 -->
+The nearest stop is the boat stop at Kharaxos, 740 m away across the marsh on foot. Roads run from it to Oeneas (track, 440 m east) and The Turtle's Mouth (track, 700 m north-west). <!-- travel_approach:kothringi-ruin-m12-m93; road_node:place=kothringi-ruin-m12-m93 -->
 
 
 ### Ra'tal Den
@@ -137,10 +137,10 @@ It promises the player: Dangerous wildlife: mudcrabs in the dome and crocodiles 
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. The dome's low passages are dark and narrow. Mudcrabs and a giant crab den in the hearth chamber, and crocodiles lie in the pools round the mound. The warren beyond is set with the Shadowscales' traps: swinging blades, pressure plates and darts. <!-- place_note:lilmothiit-ruin-m6-m97/dangers --> <!-- place_law:lilmothiit-ruin-m6-m97; place_danger:lilmothiit-ruin-m6-m97 -->
 
-The nearest stop is the boat stop at Kharaxos, 250 m away across the marsh on foot. Roads run from it to Meris-Keth (track, 910 m south-west) and Jal-Resh Post (track, 1.0 km west). <!-- travel_approach:lilmothiit-ruin-m6-m97; road_node:place=lilmothiit-ruin-m6-m97 -->
+The nearest stop is the boat stop at Kharaxos, 250 m away across the marsh on foot. Roads run from it to Meris-Keth (track, 910 m south-west) and The Basin Horn (track, 1.0 km west). <!-- travel_approach:lilmothiit-ruin-m6-m97; road_node:place=lilmothiit-ruin-m6-m97 -->
 
 
-### Veshu-Taal Camp
+### The Wet Ring (also called Veshu-Taal)
 
 A tribal camp, about 80 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is inhabited, held by a Paatru hunting party of the Middle Argonian forest; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-m18-m91 -->
 
@@ -150,62 +150,11 @@ Veshu-Taal is a ring of low fat humps in the grass, plastered with mud and gleam
 
 Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:tribal-camp-m18-m91/source -->
 
-It promises the player: Hunter buyer: a Paatru hunter who buys hides and meat; Tanning rack: beside the hoop shelters; Cooking pot: the camp fire; Common harvestables: marsh-bird eggs and swamp herbs on the dry ground; Dangerous wildlife: basin crocodiles and giant snakes on the camp's edge; Lesser treasure: a hide bundle and purse at the boundary stone. <!-- place_give:tribal-camp-m18-m91/0; place_give:tribal-camp-m18-m91/1; place_give:tribal-camp-m18-m91/2; place_give:tribal-camp-m18-m91/3; place_give:tribal-camp-m18-m91/4; place_give:tribal-camp-m18-m91/5 -->
+It promises the player: Hunter buyer: a Paatru hunter who buys hides and meat and sells frog-skin wraps against poison; Tanning rack: beside the hoop shelters; Cooking pot: the camp fire; Common harvestables: marsh-bird eggs and swamp herbs on the dry ground; Dangerous wildlife: basin crocodiles and giant snakes on the camp's edge; Lesser treasure: a hide bundle and purse at the boundary stone. <!-- place_give:tribal-camp-m18-m91/0; place_give:tribal-camp-m18-m91/1; place_give:tribal-camp-m18-m91/2; place_give:tribal-camp-m18-m91/3; place_give:tribal-camp-m18-m91/4; place_give:tribal-camp-m18-m91/5 -->
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Hunters watch the camp from the reeds and Mine-Burner watchers are close. Basin crocodiles and giant snakes use the same ground. <!-- place_note:tribal-camp-m18-m91/dangers --> <!-- place_law:tribal-camp-m18-m91; place_danger:tribal-camp-m18-m91 -->
 
 The nearest stop is the boat stop at Jarecai, 400 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m18-m91; road_node:place=tribal-camp-m18-m91 -->
-
-
-### Banu-Veeth Post
-
-An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m11-m102 -->
-
-Banu-Veeth Post is a great X of two crossed tree-trunks standing in the channel, with a watch hut and lookout in its upper fork, a long boat-landing and a toll chain across the channel. Six Mine-Burner watchers live on it. <!-- place_note:outpost-m11-m102/overview --> A few Mine-Burner tribesmen live at the post all year, watching for boats from Soulrest and the coast. They stop every boat and take a toll of salt or iron. <!-- place_note:outpost-m11-m102/present --> Six Mine-Burner Argonians: three watchers, a ferryman, a cook and a boy who runs messages to the basin. They are hostile to those who come from the coast. <!-- place_note:outpost-m11-m102/people --> Banu-Veeth Post is a Mine-Burner watch post at the south of the Banujha Basin, and from it the watchers can see across the water toward Soulrest. The tribes who burned the Imperial mines in 3E 427 set the first watch here against Soulrest's diggers. <!-- place_note:outpost-m11-m102/history -->
-
-Banu-Veeth is a great X of two tree-trunks standing in the channel, with a hut the size of a cart hung in its upper fork. The crossed poles carry the watch hut, the lookout and the wheel of the toll chain. A long plank landing runs out from the bank with a fang charm hung over it, and a lean-to beside it covers the salt that has been taken in toll. The smuggler's crate lies on the bottom just inside the chain, where his boat stopped. <!-- place_note:outpost-m11-m102/look --> Watching, fishing and a small toll on boats heading to Soulrest. <!-- place_note:outpost-m11-m102/economy --> The post's eggs are carried to the Hist at Jarecai to hatch, and its dead go back there to be staked. A fang charm hangs over the landing. <!-- place_note:outpost-m11-m102/faith -->
-
-Built custom from the kit Argonian stilt and reed with its Mine-Burner set, to an outline of its own. <!-- place_note:outpost-m11-m102/source -->
-
-It promises the player: Skill trainer: Journeyman Marksman trainer, the post's watch-leader; Fish and clams: gar in the channel; Dangerous wildlife: crocodiles in the channel below the post; Lesser treasure: a smuggler's sunken crate by the chain. <!-- place_give:outpost-m11-m102/0; place_give:outpost-m11-m102/1; place_give:outpost-m11-m102/2; place_give:outpost-m11-m102/3 -->
-
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. Watchers with bows cover the channel, and a toll chain stretches across it. Crocodiles use the same channel. <!-- place_note:outpost-m11-m102/dangers --> <!-- place_law:outpost-m11-m102; place_danger:outpost-m11-m102 -->
-
-The nearest stop is the boat stop at Mir-Xal, 840 m away across the marsh on foot. No road reaches it. <!-- travel_approach:outpost-m11-m102; road_node:place=outpost-m11-m102 -->
-
-
-### Deshaa Post
-
-An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m19-m103 -->
-
-Deshaa Post is a trestle watch room bridging the road, with an Imperial wagon on its roof as a lookout and the toll gate beneath, beside a raised causeway. Six Mine-Burners man it. <!-- place_note:outpost-m19-m103/overview --> A few Mine-Burner tribesmen man the post. They watch the road and take toll from carts. Carters on the road know them for fair, hard bargaining. <!-- place_note:outpost-m19-m103/present --> Six Mine-Burner Argonians: one who takes the toll, three watchers, a smith who mends axles and a boy with a horn. They know the carters of the road by name. <!-- place_note:outpost-m19-m103/people --> Deshaa Post is a Mine-Burner watch post at the basin's south-west edge, beside the road toward Soulrest and Chasepoint. The tribes set it there to decide who uses the road out of their basin. <!-- place_note:outpost-m19-m103/history -->
-
-Deshaa is a timber bridge over the road with a whole Imperial wagon parked on top of it. The road runs through under the watch room, which stands on four trestles. The first toll collected here was a wagon, and the lookout sits in it. The dead bandits' purses are nailed along the beam that a tall rider has to duck under. <!-- place_note:outpost-m19-m103/look --> The Mine-Burners watch the road toward Soulrest and take a small toll on the carts that use it. <!-- place_note:outpost-m19-m103/economy --> These watchers belong to Jarecai's Hist, so when one of them dies at the post, the others must carry the body a long way inland. A fang-charm is nailed over the toll gate. <!-- place_note:outpost-m19-m103/faith -->
-
-Built custom from the kit Argonian stilt and reed with its Mine-Burner set, to an outline of its own. <!-- place_note:outpost-m19-m103/source -->
-
-It promises the player: Skill trainer: Journeyman One-handed trainer, the watch-leader; Cooking pot: the watch fire; Dangerous wildlife: giant snakes on the causeway; Lesser treasure: bandits' purses; Hostile occupants: road bandits who test the post at night, 120 m north-west at the road beyond Deshaa Post. <!-- place_give:outpost-m19-m103/0; place_give:outpost-m19-m103/1; place_give:outpost-m19-m103/2; place_give:outpost-m19-m103/3; place_give:outpost-m19-m103/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Watchers with bows cover the road. Bandits sometimes test the post at night, and giant snakes cross the causeway. <!-- place_note:outpost-m19-m103/dangers --> <!-- place_law:outpost-m19-m103; place_danger:outpost-m19-m103 -->
-
-The nearest stop is the boat stop at Soulrest, 770 m away over water. Roads run from it to Redtimber Camp (track, 410 m north) and Ashfall Cut (track, 440 m west). <!-- travel_approach:outpost-m19-m103; road_node:place=outpost-m19-m103 -->
-
-
-### Jal-Resh Post
-
-An outpost, about 80 m across, sited on swamp, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m13-m96 -->
-
-Jal-Resh Post is a two-room stilt tower at a channel bend, with a signal horn on its roof and two war-canoes hung under its lower floor. Six Mine-Burners stand watch here. <!-- place_note:outpost-m13-m96/overview --> A few Mine-Burner tribesmen man the post and watch the channel for diggers heading for the ruins. They turn back every traveller who cannot give a reason. <!-- place_note:outpost-m13-m96/present --> Six Mine-Burner Argonians: three bow-watchers, a boatman, a cook and a young one learning to read tracks. They know every digger who has come this way. <!-- place_note:outpost-m13-m96/people --> Jal-Resh Post is a Mine-Burner watch post on the water between Jarecai and Kharaxos. The tribes built it to stop diggers from reaching the burned mine ground between the two towns. <!-- place_note:outpost-m13-m96/history -->
-
-Jal-Resh is a slim stilt tower with an enormous wooden horn on its roof, longer than the tower is wide. Two rooms stand one above the other on four posts, and the horn lies along the roof on a swivel. Two war-canoes hang under the lower floor on ropes, ready to drop. The horn sounds two notes, one for Jarecai and one for Kharaxos. A third note, which has not been sounded since the crisis, is for both. <!-- place_note:outpost-m13-m96/look --> The Mine-Burners watch the channel, fish it and take a small toll on boats between Jarecai and Kharaxos. <!-- place_note:outpost-m13-m96/economy --> Jarecai's Hist is the watchers' tree, a short paddle up the channel, where they hatch their eggs and stake their dead. They leave small offerings at the ruins' edge when passing. <!-- place_note:outpost-m13-m96/faith -->
-
-Built custom from the kit Argonian stilt and reed with its Mine-Burner set, to an outline of its own. <!-- place_note:outpost-m13-m96/source -->
-
-It promises the player: Fish and clams: gar and mudfish; Blacksmith trader: a watcher selling salvaged mine iron and arrows; Dangerous wildlife: crocodiles in the channel; Lesser treasure: a digger's dropped satchel on the bank. <!-- place_give:outpost-m13-m96/0; place_give:outpost-m13-m96/1; place_give:outpost-m13-m96/2; place_give:outpost-m13-m96/3 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Watchers with bows stand over the channel, and a signal horn lies along the tower's roof. The watchers shoot ruin-diggers who ignore the warning. <!-- place_note:outpost-m13-m96/dangers --> <!-- place_law:outpost-m13-m96; place_danger:outpost-m13-m96 -->
-
-The nearest stop is the boat stop at Kharaxos, 790 m away across the marsh on foot. Roads run from it to Meris-Keth (track, 770 m south-east), Jarecai (track, 980 m west), Ra'tal Den (track, 1.0 km east), Armanias (track, 2.5 km north-west), Teth-Kasa Station (track, 2.6 km north-west) and Naxan (track, 3.3 km west). <!-- travel_approach:outpost-m13-m96; road_node:place=outpost-m13-m96 -->
 
 
 ### Olaxa Station
@@ -218,79 +167,130 @@ Olaxa is a single great basket on one stout leg, round and brown among the reeds
 
 Built custom from the kits Canopy and hung rooms and Woven reed, to an outline of its own. <!-- place_note:outpost-m17-m97/source -->
 
-It promises the player: Fish and clams: fish dried on the station rack; Innkeeper or food seller: a Root-Folk hunter selling dried fish; Common harvestables: reed roots and swamp fungal pods; Dangerous wildlife: basin crocodiles and giant snakes on the dry ground; Lesser treasure: an egg-hut offering bowl of coins. <!-- place_give:outpost-m17-m97/0; place_give:outpost-m17-m97/1; place_give:outpost-m17-m97/2; place_give:outpost-m17-m97/3; place_give:outpost-m17-m97/4 -->
+It promises the player: Fish and clams: fish dried on the station rack; Innkeeper or food seller: a Root-Folk hunter selling dried gar, and smoked marsh-bird eggs that restore health and magicka; Common harvestables: reed roots and swamp fungal pods; Dangerous wildlife: basin crocodiles and giant snakes on the dry ground; Lesser treasure: an egg-hut offering bowl of coins. <!-- place_give:outpost-m17-m97/0; place_give:outpost-m17-m97/1; place_give:outpost-m17-m97/2; place_give:outpost-m17-m97/3; place_give:outpost-m17-m97/4 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Basin crocodiles, giant snakes on the dry ground and the Mine-Burners' suspicion of outsiders. The reeds are easy to get lost in. <!-- place_note:outpost-m17-m97/dangers --> <!-- place_law:outpost-m17-m97; place_danger:outpost-m17-m97 -->
 
-The nearest stop is the boat stop at Jarecai, 360 m away across the marsh on foot. Roads run from it to Redtimber Camp (track, 650 m south-west). <!-- travel_approach:outpost-m17-m97; road_node:place=outpost-m17-m97 -->
+The nearest stop is the boat stop at Jarecai, 360 m away across the marsh on foot. Roads run from it to The Red Stack (track, 650 m south-west). <!-- travel_approach:outpost-m17-m97; road_node:place=outpost-m17-m97 -->
 
 
-### Ukeel Station
-
-An outpost, about 80 m across, sited on swamp, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m14-m89 -->
-
-Ukeel Station is a humped reed house thatched to the ground on the bank of the Banujha, with a fish-rack, a net-drying frame and a boat landing. Five Naka-Desh run it. <!-- place_note:outpost-m14-m89/overview --> A handful of Naka-Desh fishers live at the station through the year. They net osheeja gar from the Banujha and trade the catch at the water's edge. From the platform they watch strangers and ask for riddles. <!-- place_note:outpost-m14-m89/present --> Four Naka-Desh: a net-boss, a fisher, a smoker of fish and a child who learns the river's ways. They love a riddle and give a good one in return for a gift of salt. <!-- place_note:outpost-m14-m89/people --> Ukeel Station is a net-mending landing on the Banujha, where the Naka-Desh river-folk meet the Mine-Burners of the basin. The same few families have lived there for generations and rebuild its hoops and thatch when they rot. <!-- place_note:outpost-m14-m89/history -->
-
-Ukeel Station is one round back of reed coming up out of the bank, like a great turtle about to walk into the water. The Naka-Desh build humped houses: poles bent from bank to bank and thatched to the ground, with a door at the water end only. The net-drying frame stands behind it like a tail. Fish scales are pressed into the clay of the threshold in the words of a riddle, and the fisher asks it of every customer. <!-- place_note:outpost-m14-m89/look --> Osheeja gar fishing, smoked fish and barter for salt and iron. <!-- place_note:outpost-m14-m89/economy --> At the landing the river-folk tend a chime-post for the Kothringi and the dead of the river. For hatching and burial they go to their Hist tree, a boat-journey of several days. <!-- place_note:outpost-m14-m89/faith -->
-
-Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:outpost-m14-m89/source -->
-
-It promises the player: Fish and clams: osheeja gar from the landing; Innkeeper or food seller: a Naka-Desh fisher selling smoked gar and buying food; Cooking pot: the smoking fire; Dangerous wildlife: Banujha crocodiles at the landing; Lesser treasure: a sunken net-chest off the landing. <!-- place_give:outpost-m14-m89/0; place_give:outpost-m14-m89/1; place_give:outpost-m14-m89/2; place_give:outpost-m14-m89/3; place_give:outpost-m14-m89/4 -->
-
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Crocodiles lie at the landing, and strangers who mock the Naka-Desh may be turned away by arrow. Mine-Burner watchers are close at hand. <!-- place_note:outpost-m14-m89/dangers --> <!-- place_law:outpost-m14-m89; place_danger:outpost-m14-m89 -->
-
-The nearest stop is the boat stop at Jarecai, 870 m away across the marsh on foot. Roads run from it to Kyrenos (track, 700 m south-east), Oeneas (track, 790 m south-east), Nacydes (track, 1.2 km north-east), Sakeepa Station (track, 1.4 km north-west), Nine Reeds Waystation (track, 1.5 km north-west) and Xul-Banu Post (track, 2.0 km north-west). <!-- travel_approach:outpost-m14-m89; road_node:place=outpost-m14-m89 -->
-
-
-### Xul-Banu Post
-
-An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m16-m87 -->
-
-Xul-Banu Post is a tall gate of two leaning mine props with a plank room across its top and a trading float tied between its feet. Six Mine-Burners stand the watch. <!-- place_note:outpost-m16-m87/overview --> A few Mine-Burner tribesmen live at the post and watch the border with Nha Enasa. They trade with the Naka-Desh across the water, but they let travellers into the basin only with leave. <!-- place_note:outpost-m16-m87/present --> Six Mine-Burner Argonians: a post-captain, two watchers, a trader and two youths. They are on good terms with the Naka-Desh of Sakeepa Station. <!-- place_note:outpost-m16-m87/people --> Xul-Banu Post is a Mine-Burner watch post on the basin's north-west edge, where the basin's water meets the Naka-Desh channels. The post has grown with the river trade from Gul-Tej, and the crews of the boats from Gul-Tej pay its watchers a toll. <!-- place_note:outpost-m16-m87/history -->
-
-Xul-Banu is a tall narrow gate standing alone in shallow water with a square of painted hide hung in it, like a door in a wall that is not there. The gate's two props carry a plank room across the top, and a trading float lies tied between its feet. The hide is raised when the border is open and lowered when it is shut. The hide is printed with the hand of every guard who has served at the gate, and the oldest prints have only four fingers. <!-- place_note:outpost-m16-m87/look --> The watchers guard the Nha Enasa border and take a small toll on caravans. <!-- place_note:outpost-m16-m87/economy --> The watchers were hatched under Jarecai's Hist and go back to it to lay and to bury, a two-day paddle across the Banujha. They burned marks into the gate in honour of the burned mine-mouths. <!-- place_note:outpost-m16-m87/faith -->
-
-Built custom from the kit Argonian stilt and reed with its Mine-Burner set, to an outline of its own. <!-- place_note:outpost-m16-m87/source -->
-
-It promises the player: Skill trainer: Journeyman Light Armor trainer, the watch-leader; Fish and clams: gar at the border water; Dangerous wildlife: crocodiles and marsh snakes at the border water; Lesser treasure: a smuggler's cache under the post. <!-- place_give:outpost-m16-m87/0; place_give:outpost-m16-m87/1; place_give:outpost-m16-m87/2; place_give:outpost-m16-m87/3 -->
-
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. The watchers are armed and treat strangers as suspects. Crocodiles and marsh snakes lie on both sides of the border water. <!-- place_note:outpost-m16-m87/dangers --> <!-- place_law:outpost-m16-m87; place_danger:outpost-m16-m87 -->
-
-The nearest stop is the boat stop at Jarecai, 910 m away across the marsh on foot. Roads run from it to Sakeepa Station (track, 600 m north-west), Nine Reeds Waystation (track, 840 m north-west), Ukeel Station (track, 2.0 km south-east) and Nacydes (track, 2.4 km east). <!-- travel_approach:outpost-m16-m87; road_node:place=outpost-m16-m87 -->
-
-
-### Zul-Meeka Station
+### Rootsling (also called Zul-Meeka)
 
 An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk of Helstrom; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m9-m99 -->
 
-Zul-Meeka Station is a hut hung in the loop of a trained Hist root at the swamp's edge, with an egg-hut beneath it, from which a lookout watches the path. Four Saxhleel are stationed there. <!-- place_note:outpost-m9-m99/overview --> Four Saxhleel live at the post and watch the empty den and the abandoned village. They warn travellers heading for Meris-Keth about the smugglers who use it. <!-- place_note:outpost-m9-m99/present --> Four Root-Folk: two hunters, an egg-tender and a lookout who watches the path to Meris-Keth. They are quick to tell strangers which paths are safe. <!-- place_note:outpost-m9-m99/people --> Zul-Meeka Station stands on the south-east edge of the Banujha Basin, near an empty Lilmothiit den and the abandoned village of Meris-Keth. The Root-Folk run it so that the Mine-Burners' sap-gatherers have somewhere to rest near the sick Hist of the dead village. <!-- place_note:outpost-m9-m99/history -->
+Rootsling is a hut hung in the loop of a trained Hist root at the swamp's edge, with an egg-hut beneath it, from which a lookout watches the path. Four Saxhleel are stationed there. <!-- place_note:outpost-m9-m99/overview --> Four Saxhleel live at the post and watch the empty den and the abandoned village. They warn travellers heading for Meris-Keth about the smugglers who use it. <!-- place_note:outpost-m9-m99/present --> Four Root-Folk: two hunters, an egg-tender and a lookout who watches the path to Meris-Keth. They are quick to tell strangers which paths are safe. <!-- place_note:outpost-m9-m99/people --> Rootsling stands on the south-east edge of the Banujha Basin, near an empty Lilmothiit den and the abandoned village of Meris-Keth. The Root-Folk run it so that the Mine-Burners' sap-gatherers have somewhere to rest near the sick Hist of the dead village. <!-- place_note:outpost-m9-m99/history -->
 
 Zul-Meeka is a great root that comes out of the ground, goes over in one loop and goes back in, with a hut hung in the loop like a bead on a ring. The root is a long runner of a far-off Hist. Its loop was trained by the station's first tenders, and the hut's floor is pegged to nothing and simply hangs. The egg-hut stands in the shade beneath. A hunter's cache is in the hollow stump where a second loop was cut, and the tenders do not talk about who cut it. <!-- place_note:outpost-m9-m99/look --> They hunt along the basin edge, tend a clutch of eggs and trade fish to the Mine-Burners for iron. <!-- place_note:outpost-m9-m99/economy --> The post has a clutch hearth but no Hist of its own, so the Root-Folk who live there carry their hatchlings to a village tree. They leave a share of the first catch at the village's old shrine. <!-- place_note:outpost-m9-m99/faith -->
 
 Built custom from the kit Root and Sap (the Root-Roads), to an outline of its own. <!-- place_note:outpost-m9-m99/source -->
 
-It promises the player: Skill trainer: Journeyman Sneak trainer, the station lookout; Cooking pot: the post's fire; Common harvestables: marsh-bird eggs and reed roots; Dangerous wildlife: giant snakes on the basin edge; Lesser treasure: a hunter's cache in a hollow stump. <!-- place_give:outpost-m9-m99/0; place_give:outpost-m9-m99/1; place_give:outpost-m9-m99/2; place_give:outpost-m9-m99/3; place_give:outpost-m9-m99/4 -->
+It promises the player: Skill trainer: Journeyman Sneak, the station's lookout, who learned it fetching eggs back from the Lilmothiit den; Cooking pot: the post's fire; Common harvestables: marsh-bird eggs and reed roots; Dangerous wildlife: giant snakes on the basin edge; Lesser treasure: a hunter's cache in a hollow stump. <!-- place_give:outpost-m9-m99/0; place_give:outpost-m9-m99/1; place_give:outpost-m9-m99/2; place_give:outpost-m9-m99/3; place_give:outpost-m9-m99/4 -->
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. Giant snakes hunt round the post. The smugglers at Meris-Keth challenge strangers and shoot at those who come too near. <!-- place_note:outpost-m9-m99/dangers --> <!-- place_law:outpost-m9-m99; place_danger:outpost-m9-m99 -->
 
 The nearest stop is the boat stop at Kharaxos, 560 m away over water. <!-- travel_approach:outpost-m9-m99 -->
 
 
-### Redtimber Camp
+### The Basin Horn (also called Jal-Resh)
+
+An outpost, about 80 m across, sited on swamp, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m13-m96 -->
+
+The Basin Horn is a two-room stilt tower at a channel bend, with a signal horn on its roof and two war-canoes hung under its lower floor. Six Mine-Burners stand watch here. <!-- place_note:outpost-m13-m96/overview --> A few Mine-Burner tribesmen man the post and watch the channel for diggers heading for the ruins. They turn back every traveller who cannot give a reason. <!-- place_note:outpost-m13-m96/present --> Six Mine-Burner Argonians: three bow-watchers, a boatman, a cook and a young one learning to read tracks. They know every digger who has come this way. <!-- place_note:outpost-m13-m96/people --> The Basin Horn is a Mine-Burner watch post on the water between Jarecai and Kharaxos. The tribes built it to stop diggers from reaching the burned mine ground between the two towns. <!-- place_note:outpost-m13-m96/history -->
+
+Jal-Resh is a slim stilt tower with an enormous wooden horn on its roof, longer than the tower is wide. Two rooms stand one above the other on four posts, and the horn lies along the roof on a swivel. Two war-canoes hang under the lower floor on ropes, ready to drop. The horn sounds two notes, one for Jarecai and one for Kharaxos. A third note, which has not been sounded since the crisis, is for both. <!-- place_note:outpost-m13-m96/look --> The Mine-Burners watch the channel, fish it and take a small toll on boats between Jarecai and Kharaxos. <!-- place_note:outpost-m13-m96/economy --> Jarecai's Hist is the watchers' tree, a short paddle up the channel, where they hatch their eggs and stake their dead. They leave small offerings at the ruins' edge when passing. <!-- place_note:outpost-m13-m96/faith -->
+
+Built custom from the kit Argonian stilt and reed with its Mine-Burner set, to an outline of its own. <!-- place_note:outpost-m13-m96/source -->
+
+It promises the player: Fish and clams: gar and mudfish; Blacksmith trader: a watcher selling salvaged mine iron, arrows and iron war-axes beaten from Imperial rails; Dangerous wildlife: crocodiles in the channel; Lesser treasure: a digger's dropped satchel on the bank. <!-- place_give:outpost-m13-m96/0; place_give:outpost-m13-m96/1; place_give:outpost-m13-m96/2; place_give:outpost-m13-m96/3 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Watchers with bows stand over the channel, and a signal horn lies along the tower's roof. The watchers shoot ruin-diggers who ignore the warning. <!-- place_note:outpost-m13-m96/dangers --> <!-- place_law:outpost-m13-m96; place_danger:outpost-m13-m96 -->
+
+The nearest stop is the boat stop at Kharaxos, 790 m away across the marsh on foot. Roads run from it to Meris-Keth (track, 770 m south-east), Jarecai (track, 980 m west), Ra'tal Den (track, 1.0 km east), Armanias (track, 2.5 km north-west), Teth-Kasa Station (track, 2.6 km north-west) and Naxan (track, 3.3 km west). <!-- travel_approach:outpost-m13-m96; road_node:place=outpost-m13-m96 -->
+
+
+### The Crossed Trunks (also called Banu-Veeth)
+
+An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m11-m102 -->
+
+The Crossed Trunks is a great X of two crossed tree-trunks standing in the channel, with a watch hut and lookout in its upper fork, a long boat-landing and a toll chain across the channel. Six Mine-Burner watchers live on it. <!-- place_note:outpost-m11-m102/overview --> A few Mine-Burner tribesmen live at the post all year, watching for boats from Soulrest and the coast. They stop every boat and take a toll of salt or iron. <!-- place_note:outpost-m11-m102/present --> Six Mine-Burner Argonians: three watchers, a ferryman, a cook and a boy who runs messages to the basin. They are hostile to those who come from the coast. <!-- place_note:outpost-m11-m102/people --> The Crossed Trunks is a Mine-Burner watch post at the south of the Banujha Basin, and from it the watchers can see across the water toward Soulrest. The tribes who burned the Imperial mines in 3E 427 set the first watch here against Soulrest's diggers. <!-- place_note:outpost-m11-m102/history -->
+
+Banu-Veeth is a great X of two tree-trunks standing in the channel, with a hut the size of a cart hung in its upper fork. The crossed poles carry the watch hut, the lookout and the wheel of the toll chain. A long plank landing runs out from the bank with a fang charm hung over it, and a lean-to beside it covers the salt that has been taken in toll. The smuggler's crate lies on the bottom just inside the chain, where his boat stopped. <!-- place_note:outpost-m11-m102/look --> Watching, fishing and a small toll on boats heading to Soulrest. <!-- place_note:outpost-m11-m102/economy --> The post's eggs are carried to the Hist at Jarecai to hatch, and its dead go back there to be staked. A fang charm hangs over the landing. <!-- place_note:outpost-m11-m102/faith -->
+
+Built custom from the kit Argonian stilt and reed with its Mine-Burner set, to an outline of its own. <!-- place_note:outpost-m11-m102/source -->
+
+It promises the player: Skill trainer: Journeyman Marksman trainer, the post's watch-leader; Fish and clams: gar in the channel; Dangerous wildlife: crocodiles in the channel below the post; Lesser treasure: the smuggler's crate on the bottom inside the toll chain, with Dunmer glass arrows, skooma and a pilot's gold. <!-- place_give:outpost-m11-m102/0; place_give:outpost-m11-m102/1; place_give:outpost-m11-m102/2; place_give:outpost-m11-m102/3 -->
+
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. Watchers with bows cover the channel, and a toll chain stretches across it. Crocodiles use the same channel. <!-- place_note:outpost-m11-m102/dangers --> <!-- place_law:outpost-m11-m102; place_danger:outpost-m11-m102 -->
+
+The nearest stop is the boat stop at Mir-Xal, 840 m away across the marsh on foot. No road reaches it. <!-- travel_approach:outpost-m11-m102; road_node:place=outpost-m11-m102 -->
+
+
+### The Gate of Hands (also called Xul-Banu)
+
+An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m16-m87 -->
+
+The Gate of Hands is a tall gate of two leaning mine props with a plank room across its top and a trading float tied between its feet. Six Mine-Burners stand the watch. <!-- place_note:outpost-m16-m87/overview --> A few Mine-Burner tribesmen live at the post and watch the border with Nha Enasa. They trade with the Naka-Desh across the water, but they let travellers into the basin only with leave. <!-- place_note:outpost-m16-m87/present --> Six Mine-Burner Argonians: a post-captain, two watchers, a trader and two youths. They are on good terms with the Naka-Desh of the Hatch. <!-- place_note:outpost-m16-m87/people --> The Gate of Hands is a Mine-Burner watch post on the basin's north-west edge, where the basin's water meets the Naka-Desh channels. The post has grown with the river trade from Gul-Tej, and the crews of the boats from Gul-Tej pay its watchers a toll. <!-- place_note:outpost-m16-m87/history -->
+
+Xul-Banu is a tall narrow gate standing alone in shallow water with a square of painted hide hung in it, like a door in a wall that is not there. The gate's two props carry a plank room across the top, and a trading float lies tied between its feet. The hide is raised when the border is open and lowered when it is shut. The hide is printed with the hand of every guard who has served at the gate, and the oldest prints have only four fingers. <!-- place_note:outpost-m16-m87/look --> The watchers guard the Nha Enasa border and take a small toll on caravans. <!-- place_note:outpost-m16-m87/economy --> The watchers were hatched under Jarecai's Hist and go back to it to lay and to bury, a two-day paddle across the Banujha. They burned marks into the gate in honour of the burned mine-mouths. <!-- place_note:outpost-m16-m87/faith -->
+
+Built custom from the kit Argonian stilt and reed with its Mine-Burner set, to an outline of its own. <!-- place_note:outpost-m16-m87/source -->
+
+It promises the player: Skill trainer: Journeyman Light Armor, the watch-leader, whose hand is the newest on the hide; Fish and clams: gar at the border water; Dangerous wildlife: crocodiles and marsh snakes at the border water; Lesser treasure: a smuggler's cache under the post. <!-- place_give:outpost-m16-m87/0; place_give:outpost-m16-m87/1; place_give:outpost-m16-m87/2; place_give:outpost-m16-m87/3 -->
+
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. The watchers are armed and treat strangers as suspects. Crocodiles and marsh snakes lie on both sides of the border water. <!-- place_note:outpost-m16-m87/dangers --> <!-- place_law:outpost-m16-m87; place_danger:outpost-m16-m87 -->
+
+The nearest stop is the boat stop at Jarecai, 910 m away across the marsh on foot. Roads run from it to The Hatch (track, 600 m north-west), Nine Reeds Waystation (track, 840 m north-west), The Turtle's Mouth (track, 2.0 km south-east) and Nacydes (track, 2.4 km east). <!-- travel_approach:outpost-m16-m87; road_node:place=outpost-m16-m87 -->
+
+
+### The Purse Beam
+
+An outpost, about 80 m across, sited on riverbank, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is inhabited, held by Mine-Burner tribes of the Banujha; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m19-m103 -->
+
+The Purse Beam is a trestle watch room bridging the road, with an Imperial wagon on its roof as a lookout and the toll gate beneath, beside a raised causeway. Six Mine-Burners man it. <!-- place_note:outpost-m19-m103/overview --> A few Mine-Burner tribesmen man the post. They watch the road and take toll from carts. Carters on the road know them for fair, hard bargaining. <!-- place_note:outpost-m19-m103/present --> Six Mine-Burner Argonians: one who takes the toll, three watchers, a smith who mends axles and a boy with a horn. They know the carters of the road by name. <!-- place_note:outpost-m19-m103/people --> The Purse Beam is a Mine-Burner watch post at the basin's south-west edge, beside the road toward Soulrest and Chasepoint. The tribes set it there to decide who uses the road out of their basin. <!-- place_note:outpost-m19-m103/history -->
+
+Deshaa is a timber bridge over the road with a whole Imperial wagon parked on top of it. The road runs through under the watch room, which stands on four trestles. The first toll collected here was a wagon, and the lookout sits in it. The dead bandits' purses are nailed along the beam that a tall rider has to duck under. <!-- place_note:outpost-m19-m103/look --> The Mine-Burners watch the road toward Soulrest and take a small toll on the carts that use it. <!-- place_note:outpost-m19-m103/economy --> These watchers belong to Jarecai's Hist, so when one of them dies at the post, the others must carry the body a long way inland. A fang-charm is nailed over the toll gate. <!-- place_note:outpost-m19-m103/faith -->
+
+Built custom from the kit Argonian stilt and reed with its Mine-Burner set, to an outline of its own. <!-- place_note:outpost-m19-m103/source -->
+
+It promises the player: Skill trainer: Journeyman One-handed, the watch-leader, who teaches the cut for a rider's belt; Cooking pot: the watch fire; Dangerous wildlife: giant snakes on the causeway; Lesser treasure: bandits' purses; Hostile occupants: road bandits who test the post at night, 120 m north-west at the road beyond the Purse Beam. <!-- place_give:outpost-m19-m103/0; place_give:outpost-m19-m103/1; place_give:outpost-m19-m103/2; place_give:outpost-m19-m103/3; place_give:outpost-m19-m103/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Watchers with bows cover the road. Bandits sometimes test the post at night, and giant snakes cross the causeway. <!-- place_note:outpost-m19-m103/dangers --> <!-- place_law:outpost-m19-m103; place_danger:outpost-m19-m103 -->
+
+The nearest stop is the boat stop at Soulrest, 770 m away over water. Roads run from it to The Red Stack (track, 410 m north) and Ashfall Cut (track, 440 m west). <!-- travel_approach:outpost-m19-m103; road_node:place=outpost-m19-m103 -->
+
+
+### The Turtle's Mouth
+
+An outpost, about 80 m across, sited on swamp, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m14-m89 -->
+
+The Turtle's Mouth is a humped reed house thatched to the ground on the bank of the Banujha, with a fish-rack, a net-drying frame and a boat landing. Five Naka-Desh run it. <!-- place_note:outpost-m14-m89/overview --> A handful of Naka-Desh fishers live at the station through the year. They net osheeja gar from the Banujha and trade the catch at the water's edge. From the platform they watch strangers and ask for riddles. <!-- place_note:outpost-m14-m89/present --> Four Naka-Desh: a net-boss, a fisher, a smoker of fish and a child who learns the river's ways. They love a riddle and give a good one in return for a gift of salt. <!-- place_note:outpost-m14-m89/people --> The Turtle's Mouth is a net-mending landing on the Banujha, where the Naka-Desh river-folk meet the Mine-Burners of the basin. The same few families have lived there for generations and rebuild its hoops and thatch when they rot. <!-- place_note:outpost-m14-m89/history -->
+
+The Turtle's Mouth is one round back of reed coming up out of the bank, like a great turtle about to walk into the water. The Naka-Desh build humped houses: poles bent from bank to bank and thatched to the ground, with a door at the water end only. The net-drying frame stands behind it like a tail. Fish scales are pressed into the clay of the threshold in the words of a riddle, and the fisher asks it of every customer. <!-- place_note:outpost-m14-m89/look --> Osheeja gar fishing, smoked fish and barter for salt and iron. <!-- place_note:outpost-m14-m89/economy --> At the landing the river-folk tend a chime-post for the Kothringi and the dead of the river. For hatching and burial they go to their Hist tree, a boat-journey of several days. <!-- place_note:outpost-m14-m89/faith -->
+
+Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:outpost-m14-m89/source -->
+
+It promises the player: Fish and clams: osheeja gar from the landing, the fattest in the Banujha; Innkeeper or food seller: a Naka-Desh fisher selling smoked gar and buying food; Cooking pot: the smoking fire; Dangerous wildlife: Banujha crocodiles at the landing; Lesser treasure: a sunken net-chest off the landing. <!-- place_give:outpost-m14-m89/0; place_give:outpost-m14-m89/1; place_give:outpost-m14-m89/2; place_give:outpost-m14-m89/3; place_give:outpost-m14-m89/4 -->
+
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Crocodiles lie at the landing, and strangers who mock the Naka-Desh may be turned away by arrow. Mine-Burner watchers are close at hand. <!-- place_note:outpost-m14-m89/dangers --> <!-- place_law:outpost-m14-m89; place_danger:outpost-m14-m89 -->
+
+The nearest stop is the boat stop at Jarecai, 870 m away across the marsh on foot. Roads run from it to Kyrenos (track, 700 m south-east), Oeneas (track, 790 m south-east), Nacydes (track, 1.2 km north-east), The Hatch (track, 1.4 km north-west), Nine Reeds Waystation (track, 1.5 km north-west) and The Gate of Hands (track, 2.0 km north-west). <!-- travel_approach:outpost-m14-m89; road_node:place=outpost-m14-m89 -->
+
+
+### The Red Stack
 
 A logging camp, about 50 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest's timber crew, paying the Mine-Burners in kind; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:logging-camp-m19-m101 -->
 
 A logging camp of one stack-house of red logs and a log-landing. The loggers cut timber for Soulrest's merchant council. <!-- place_note:logging-camp-m19-m101/overview --> Three loggers and a foreman work a stand of red mangrove; the Mine-Burners put up with them for a fee. <!-- place_note:logging-camp-m19-m101/present --> Argonians from Soulrest cut the timber, under a Khajiit foreman who came up from the port. <!-- place_note:logging-camp-m19-m101/people --> The tribes burned Soulrest's timber concessions in 3E 427. The Mine-Burners allow this one small camp, because its loggers cut only the red mangrove at the basin's edge and pay the tribes for it. <!-- place_note:logging-camp-m19-m101/history -->
 
-Redtimber Camp is two triangles of red log-ends, the larger as high as a house on a house, with a door cut in it. The loggers live inside the bigger stack: two rooms framed in the middle of the timber that is waiting to be sold, with a smoke-hole at the peak. When a raft of logs goes, the smaller stack goes with it and a new one is begun. The foreman's chest is in his room in the middle of the stack, behind the logs that he always sells last. <!-- place_note:logging-camp-m19-m101/look --> The loggers sell red mangrove timber and bark to Soulrest's merchants. <!-- place_note:logging-camp-m19-m101/economy --> Sithis, with a Bosmer shipwright's Y'ffre charm over the door. <!-- place_note:logging-camp-m19-m101/faith -->
+The Red Stack is two triangles of red log-ends, the larger as high as a house on a house, with a door cut in it. The loggers live inside the bigger stack: two rooms framed in the middle of the timber that is waiting to be sold, with a smoke-hole at the peak. When a raft of logs goes, the smaller stack goes with it and a new one is begun. The foreman's chest is in his room in the middle of the stack, behind the logs that he always sells last. <!-- place_note:logging-camp-m19-m101/look --> The loggers sell red mangrove timber and bark to Soulrest's merchants. <!-- place_note:logging-camp-m19-m101/economy --> Sithis, with a Bosmer shipwright's Y'ffre charm over the door. <!-- place_note:logging-camp-m19-m101/faith -->
 
 Built custom from the kits Wreck timber and Argonian stilt and reed, to an outline of its own. <!-- place_note:logging-camp-m19-m101/source -->
 
-It promises the player: General goods trader: the foreman, who sells firewood, food and tools; Common harvestables: red mangrove bark and firewood; Free bed: a logger's bunk; Cooking pot: the camp fire; Dangerous wildlife: crocodiles and giant snakes in the stand; Lesser treasure: a chest in the foreman's room in the log stack. <!-- place_give:logging-camp-m19-m101/0; place_give:logging-camp-m19-m101/1; place_give:logging-camp-m19-m101/2; place_give:logging-camp-m19-m101/3; place_give:logging-camp-m19-m101/4; place_give:logging-camp-m19-m101/5 -->
+It promises the player: General goods trader: the foreman, who sells firewood, food and tools; Common harvestables: red mangrove bark and firewood; Free bed: a logger's bunk in the middle of the stack, warm and dry until the timber is sold; Cooking pot: the camp fire; Dangerous wildlife: crocodiles and giant snakes in the stand; Lesser treasure: a chest in the foreman's room in the log stack. <!-- place_give:logging-camp-m19-m101/0; place_give:logging-camp-m19-m101/1; place_give:logging-camp-m19-m101/2; place_give:logging-camp-m19-m101/3; place_give:logging-camp-m19-m101/4; place_give:logging-camp-m19-m101/5 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles and giant snakes prowl the stand, and the Mine-Burners come with bows when the camp's fee is late. <!-- place_note:logging-camp-m19-m101/dangers --> <!-- place_law:logging-camp-m19-m101; place_danger:logging-camp-m19-m101 -->
 
-The nearest stop is the boat stop at Jarecai, 790 m away across the marsh on foot. Roads run from it to Deshaa Post (track, 410 m south), Ashfall Cut (track, 530 m south-west) and Olaxa Station (track, 650 m north-east). <!-- travel_approach:logging-camp-m19-m101; road_node:place=logging-camp-m19-m101 -->
+The nearest stop is the boat stop at Jarecai, 790 m away across the marsh on foot. Roads run from it to The Purse Beam (track, 410 m south), Ashfall Cut (track, 530 m south-west) and Olaxa Station (track, 650 m north-east). <!-- travel_approach:logging-camp-m19-m101; road_node:place=logging-camp-m19-m101 -->
 
 
 ## What ranges it
@@ -355,45 +355,45 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The Shadowscales train their novices here in secret, and have set the warren with the traps of their trial. <!-- place_note:lilmothiit-ruin-m6-m97/present -->
 - The Lilmothiit founded Lilmoth and Blackrose and withdrew inland over many generations. <!-- place_note:lilmothiit-ruin-m6-m97/history -->
 
-**Veshu-Taal Camp.**
+**The Wet Ring.**
 
 - A border quarrel with the Mine-Burners, a hunter's missing son or a hide-trade. <!-- place_note:tribal-camp-m18-m91/hooks -->
 - The Paatru and the Mine-Burners have shared the basin's north edge since before the mines burned in 3E 427. <!-- place_note:tribal-camp-m18-m91/history -->
-
-**Banu-Veeth Post.**
-
-- A toll dispute, a coastal stranger to question or a message for Jarecai. <!-- place_note:outpost-m11-m102/hooks -->
-- The tribes who burned the Imperial mines in 3E 427 set the first watch here against Soulrest's diggers. <!-- place_note:outpost-m11-m102/history -->
-
-**Deshaa Post.**
-
-- A road-warden needs a witness, a smuggler's crate or a Soulrest agent. <!-- place_note:outpost-m19-m103/hooks -->
-
-**Jal-Resh Post.**
-
-- A watch-leader who needs a message carried to Jarecai by word of mouth, a wrecked boat in the channel or a stranger whom the watchers have caught digging and will not let go. <!-- place_note:outpost-m13-m96/hooks -->
-- The tribes built it to stop diggers from reaching the burned mine ground between the two towns. <!-- place_note:outpost-m13-m96/history -->
 
 **Olaxa Station.**
 
 - A clutch at risk, an intruder to turn back or a sap-run to escort. <!-- place_note:outpost-m17-m97/hooks -->
 
-**Ukeel Station.**
-
-- A riddle for passage, a net-snag with a surprise or a gar-hunter asking help. <!-- place_note:outpost-m14-m89/hooks -->
-
-**Xul-Banu Post.**
-
-- A message for Jarecai's elders, a toll quarrel with Gul-Tej's traders or a watch party that went out and has not come back. <!-- place_note:outpost-m16-m87/hooks -->
-- They burned marks into the gate in honour of the burned mine-mouths. <!-- place_note:outpost-m16-m87/faith -->
-
-**Zul-Meeka Station.**
+**Rootsling.**
 
 - A hunter guarding a clutch, a Mine-Burner dispute or a missing sap-gatherer. <!-- place_note:outpost-m9-m99/hooks -->
 - They warn travellers heading for Meris-Keth about the smugglers who use it. <!-- place_note:outpost-m9-m99/present -->
 - The Root-Folk run it so that the Mine-Burners' sap-gatherers have somewhere to rest near the sick Hist of the dead village. <!-- place_note:outpost-m9-m99/history -->
 
-**Redtimber Camp.**
+**The Basin Horn.**
+
+- A watch-leader who needs a message carried to Jarecai by word of mouth, a wrecked boat in the channel or a stranger whom the watchers have caught digging and will not let go. <!-- place_note:outpost-m13-m96/hooks -->
+- The tribes built it to stop diggers from reaching the burned mine ground between the two towns. <!-- place_note:outpost-m13-m96/history -->
+
+**The Crossed Trunks.**
+
+- A toll dispute, a coastal stranger to question or a message for Jarecai. <!-- place_note:outpost-m11-m102/hooks -->
+- The tribes who burned the Imperial mines in 3E 427 set the first watch here against Soulrest's diggers. <!-- place_note:outpost-m11-m102/history -->
+
+**The Gate of Hands.**
+
+- A message for Jarecai's elders, a toll quarrel with Gul-Tej's traders or a watch party that went out and has not come back. <!-- place_note:outpost-m16-m87/hooks -->
+- They burned marks into the gate in honour of the burned mine-mouths. <!-- place_note:outpost-m16-m87/faith -->
+
+**The Purse Beam.**
+
+- A road-warden needs a witness, a smuggler's crate or a Soulrest agent. <!-- place_note:outpost-m19-m103/hooks -->
+
+**The Turtle's Mouth.**
+
+- A riddle for passage, a net-snag with a surprise or a gar-hunter asking help. <!-- place_note:outpost-m14-m89/hooks -->
+
+**The Red Stack.**
 
 - A late fee, a lost log-raft or a body found in the timber could put the camp in trouble. <!-- place_note:logging-camp-m19-m101/hooks -->
 - The tribes burned Soulrest's timber concessions in 3E 427. <!-- place_note:logging-camp-m19-m101/history -->

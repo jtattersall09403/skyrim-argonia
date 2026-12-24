@@ -247,7 +247,7 @@ and cisterns (14); cells and gates (10); ore chutes, winches and carts (10); bro
 seals, walls of new brick across old tunnels (4); fungus on props, rust bloom (8). About **78 pieces**. **Set
 pieces**: a sealed wall, broken open from the other side; a cistern with a stair down into it; the drowned cells of
 Blackrose Prison. **Unlike any other kit**: the Empire's work, losing to the marsh as you watch. **Serves**: 10 mines,
-the forts' and keeps' cellars, Blackrose Prison, Dry-Fang Camp, Gideon South Watch.
+the forts' and keeps' cellars, Blackrose Prison, the Paymaster's Door, Gideon South Watch.
 
 ### Kit 11. Wild Deep
 
@@ -259,7 +259,7 @@ chimneys and shelves (10); root curtains and hanging root cliffs (8); glow-cap s
 pools (14); coral and sea-cave rock (10); fire-vein channels with burning gas (8). About **108 pieces**. **Set pieces**:
 a sinkhole lake with a waterfall coming out of a cliff of roots; a fire-vein lighting a cavern blue; a wamasu nest
 flickering with lightning. **Unlike any other kit**: a cave set that is a jungle under the ground, not grey rock.
-**Serves**: the Chixathe Underways, Echo Deep, Hokal-Ush, Hutan-Ketu, Salt-Tooth Camp, Mud-Croak Camp, Kelp-Mouth
+**Serves**: the Chixathe Underways, Echo Deep, Hokal-Ush, Hutan-Ketu, Salt-Tooth Mound, Mud-Croak Mere, Kelp-Mouth
 Cave, Sahlpesh Cave and the lower layers of Kharraluhl and the Cape Percar mines.
 
 ### Kit 12. Spore Tree
@@ -340,11 +340,11 @@ So, by name and why:
   raised plank platforms with a few Imperial gables and old stone; the reed lodges, platforms and a few Imperial house
   pieces cover them. Hixinoag's house-rafts and Gul-Tej's plank market use the boats and rope walks.
 - **The Legion forts and keeps** (Forts Chalkmoth, Reedmoth, Rustmoth, Shellmoth, Silvermoth, Swiftmoth, Thornmoth,
-  Willowmoth and Gysilla, Southwatch Keep, Rainbreaker Keep, Marshgate Watch, Thornway Watch, Zeeraxun Roost,
+  Willowmoth and Gysilla, Southwatch Keep, Rainbreaker Keep, Marshgate Watch, Thornway Watch, the Weapon Mat,
   Bell Station, Mistfall Light, Coldbrine Mine, Echo Deep, Cutbank Camp): square stone forts with towers and curtain
   walls are what the wall, tower, gate, keep and jail pieces make.
-- **The Imperial ruins** (Calvian Waystation, Aldanus Watchtower, Agia Nero, Brackwater Waystation, Nine Reeds
-  Waystation, Aphon Signal Tower, Mistwatch, Mudmoth, Wrackmoth, Forts Lowmoth and Sallowmoth): the ruined castle,
+- **The Imperial ruins** (Calvian Waystation, the Half-Tower, Agia Nero, the Toppled Tower, Nine Reeds
+  Waystation, the Loose Stair, Two-Lamp Tower, Mudmoth, Wrackmoth, the Black Ribs and Fort Halfwall): the ruined castle,
   wall remains and leaning tower pieces, weathered.
 - **Blackrose and Blackrose Prison**: a walled stone core on an island and a prison; the wall, gaol and quay pieces,
   with stilt villages round it.
@@ -355,8 +355,8 @@ So, by name and why:
   plaster houses and ruin pieces, with stilt houses above.
 - **Thorn's Imperial quarter**, "a walled keep town" in its style row: the walls and keep pieces beside the rest of
   its kit-built city.
-- **The stone parts of the coast's farms, estates, quarries and mines** (Dunhallow Plantation, Mereweather Estate,
-  Silt-Orrel Estate, Redbank and Stonecut Quarries, Old Goldseam, Ninth Shaft).
+- **The stone parts of the coast's farms, estates, quarries and mines** (Dunhallow, Palmwine House,
+  Silt-Orrel Boathouse, the Red Chimney and the Governor's Face, the Broken Trestle, Ninth Shaft).
 
 ## 5. How agents are steered to the kits
 

@@ -30,7 +30,7 @@ Sithis and the Hist among the Chime-Keepers; watchfires on the peaks are a small
 
 Penned marsh-lizards, hides, hunting and tin chimes traded with the Paatru and with Korydon and taken to Helstrom at the Root Talk. <!-- region_note:aunike-ridge/economy -->
 
-In 4E 201 the people of its hamlets watch from the peaks. They trade chimes for hides with the Paatru of the camp to the west. Naga bands from Salt-Tooth Camp range across the ridge. <!-- region_note:aunike-ridge/present -->
+In 4E 201 the people of its hamlets watch from the peaks. They trade chimes for hides with the Paatru of the camp to the west. Naga bands from Salt-Tooth Mound range across the ridge. <!-- region_note:aunike-ridge/present -->
 
 Law here, place by place: 3 under native law and 1 under no law. <!-- place_law:region=aunike-ridge -->
 
@@ -48,7 +48,7 @@ Tydeos is a square crag with a line of half-round stone houses running out from 
 
 Built custom from the kit Kothringi stone, to an outline of its own. <!-- place_note:tydeos/source -->
 
-It promises the player: Hunter buyer: young hunters buy hides and meat; Tanning rack: the hunters' racks; Forge: the chime-menders' forge; Anvil: the chime-menders' forge; Skill trainer: Journeyman Archery (a hunter); Dangerous wildlife: giant spiders on the ridge path (x3); Dangerous wildlife: a giant spider over the Kothringi cache; Boss chest: boss chest. <!-- place_give:tydeos/0; place_give:tydeos/1; place_give:tydeos/2; place_give:tydeos/3; place_give:tydeos/4; place_give:tydeos/5; place_give:tydeos/6; place_give:tydeos/7 -->
+It promises the player: Hunter buyer: young hunters buy hides and meat; Tanning rack: the hunters' racks; Forge: the chime-menders' forge; Anvil: the chime-menders' forge; Skill trainer: Journeyman Archery, a hunter who shoots spiders on the ridge path by the sound of the chimes; Dangerous wildlife: giant spiders on the ridge path (x3); Dangerous wildlife: a giant spider over the Kothringi cache; Boss chest: the Kothringi cache under the giant spider. <!-- place_give:tydeos/0; place_give:tydeos/1; place_give:tydeos/2; place_give:tydeos/3; place_give:tydeos/4; place_give:tydeos/5; place_give:tydeos/6; place_give:tydeos/7 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Naga hunters from the north camps, giant snakes, bad footing at night. <!-- place_note:tydeos/dangers --> <!-- place_law:tydeos; place_danger:tydeos -->
 
@@ -65,26 +65,26 @@ Nacydes is three squat round houses on a bare ridge, and above them one great wh
 
 Built custom from the kit Kothringi stone, to an outline of its own. <!-- place_note:nacydes/source -->
 
-It promises the player: Hunter buyer: the lizard-keepers buy hides; Tanning rack: the hide racks; Forge: the chime-maker's forge; Anvil: the chime-maker's forge. <!-- place_give:nacydes/0; place_give:nacydes/1; place_give:nacydes/2; place_give:nacydes/3 -->
+It promises the player: Hunter buyer: the lizard-keepers buy hides; Tanning rack: the hide racks; Forge: the chime-maker's forge, where a chime can be tuned that the Paatru of Mud-Croak will listen to; Anvil: the chime-maker's forge. <!-- place_give:nacydes/0; place_give:nacydes/1; place_give:nacydes/2; place_give:nacydes/3 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses dangerous ground; its loot is of the deadly band. Paatru and Naga raiders cross the ridge; wild lizards in the pens. <!-- place_note:nacydes/dangers --> <!-- place_law:nacydes; place_danger:nacydes -->
 
-The nearest stop is the boat stop at Kharaxos, 1.2 km away across the marsh on foot. Roads run from it to Vesh-Aneel (track, 650 m north-east), Ukeel Station (track, 1.2 km south-west), Sakeepa Station (track, 1.8 km west), Nine Reeds Waystation (track, 1.9 km west), Tydeos (track, 1.9 km south-east) and Nemeon (track, 2.1 km east). <!-- travel_approach:nacydes; road_node:place=nacydes -->
+The nearest stop is the boat stop at Kharaxos, 1.2 km away across the marsh on foot. Roads run from it to Vesh-Aneel (track, 650 m north-east), The Turtle's Mouth (track, 1.2 km south-west), The Hatch (track, 1.8 km west), Nine Reeds Waystation (track, 1.9 km west), Tydeos (track, 1.9 km south-east) and Nemeon (track, 2.1 km east). <!-- travel_approach:nacydes; road_node:place=nacydes -->
 
 
-### Nacydes Watch
+### Four Smokes
 
 A peak, about 60 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is garrisoned, held by Chime-Keeper lookout parties; 1 person lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:peak-m11-m84 -->
 
-Nacydes Watch is a peak on the west of the Aunike Ridge, above Nacydes. A rock seat and a small chime stand at its tip, with a hut wedged in the crack below, where one sentry from Nacydes watches the land. <!-- place_note:peak-m11-m84/overview --> The people of Nacydes post one sentry at the seat in the summit's tip and in the hut below it. The sentry rings the chime when Paatru or Naga come near the ridge. <!-- place_note:peak-m11-m84/present --> The peak has no residents; a sentry from Nacydes sits in the hut at all times. <!-- place_note:peak-m11-m84/people --> A lookout of the people of Nacydes, who have one sentry on it at all times. <!-- place_note:peak-m11-m84/history -->
+Four Smokes is a peak on the west of the Aunike Ridge, above Nacydes. A rock seat and a small chime stand at its tip, with a hut wedged in the crack below, where one sentry from Nacydes watches the land. <!-- place_note:peak-m11-m84/overview --> The people of Nacydes post one sentry at the seat in the summit's tip and in the hut below it. The sentry rings the chime when Paatru or Naga come near the ridge. <!-- place_note:peak-m11-m84/present --> The peak has no residents; a sentry from Nacydes sits in the hut at all times. <!-- place_note:peak-m11-m84/people --> A lookout of the people of Nacydes, who have one sentry on it at all times. <!-- place_note:peak-m11-m84/history -->
 
-Nacydes Watch is a narrow stone finger with a notch in its tip, and when the sentry is in it the notch is filled. Steps are cut up the back of the finger to a seat in the rock. The hut is wedged in the crack below, roofed with one slab. The lost scout's pack lies in a crevice beside a snake's den just below the seat, and from the seat a player can count four camps by their smoke. <!-- place_note:peak-m11-m84/look --> Nothing is made on Nacydes Watch. It is a lookout post for the hamlet below and has no trade of its own. <!-- place_note:peak-m11-m84/economy --> A small chime hangs at the top of Nacydes Watch. It is the same kind of chime that the people of the hamlet below hang from their huts. <!-- place_note:peak-m11-m84/faith -->
+Four Smokes is a narrow stone finger with a notch in its tip, and when the sentry is in it the notch is filled. Steps are cut up the back of the finger to a seat in the rock. The hut is wedged in the crack below, roofed with one slab. The lost scout's pack lies in a crevice beside a snake's den just below the seat, and from the seat a player can count four camps by their smoke. <!-- place_note:peak-m11-m84/look --> Nothing is made on Four Smokes. It is a lookout post for the hamlet below and has no trade of its own. <!-- place_note:peak-m11-m84/economy --> A small chime hangs at the top of Four Smokes. It is the same kind of chime that the people of the hamlet below hang from their huts. <!-- place_note:peak-m11-m84/faith -->
 
 Built custom from the kit Wild Deep, to an outline of its own. <!-- place_note:peak-m11-m84/source -->
 
-It promises the player: Free bed: the sentry's hut; Dangerous wildlife: a giant snake in the crevice den; Lesser treasure: the lost scout's pack. <!-- place_give:peak-m11-m84/0; place_give:peak-m11-m84/1; place_give:peak-m11-m84/2 -->
+It promises the player: Free bed: the sentry's hut; Dangerous wildlife: a giant snake in the crevice den; Lesser treasure: the lost scout's pack in a crevice, with his bow, his poisons and a potion of invisibility. <!-- place_give:peak-m11-m84/0; place_give:peak-m11-m84/1; place_give:peak-m11-m84/2 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. The summit of Nacydes Watch lies open to Paatru and Naga raiders, and giant snakes den in the crevices below it. <!-- place_note:peak-m11-m84/dangers --> <!-- place_law:peak-m11-m84; place_danger:peak-m11-m84 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. The summit of Four Smokes lies open to Paatru and Naga raiders, and giant snakes den in the crevices below it. <!-- place_note:peak-m11-m84/dangers --> <!-- place_law:peak-m11-m84; place_danger:peak-m11-m84 -->
 
 The nearest stop is the boat stop at Gul-Tej, 1.0 km away across the marsh on foot. No road reaches it. <!-- travel_approach:peak-m11-m84; road_node:place=peak-m11-m84 -->
 
@@ -99,7 +99,7 @@ Aunike Crown is a broad bare head of rock with three whole tree-trunks leaned to
 
 Built custom from the kits Kothringi stone and Wild Deep, to an outline of its own. <!-- place_note:peak-m4-m90/source -->
 
-It promises the player: Dangerous wildlife: giant snakes denning below the summit (x2); Lesser treasure: the Kothringi bead-cairn. <!-- place_give:peak-m4-m90/0; place_give:peak-m4-m90/1 -->
+It promises the player: Dangerous wildlife: giant snakes denning below the summit (x2); Lesser treasure: the inner ring of the bead-cairns, with Kothringi glass and silver beads and an amulet, above a den of giant snakes. <!-- place_give:peak-m4-m90/0; place_give:peak-m4-m90/1 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses deadly ground; its loot is of the deadly band. On the summit path of Aunike Crown there are giant snakes and Naga parties out of the northern camps. <!-- place_note:peak-m4-m90/dangers --> <!-- place_law:peak-m4-m90; place_danger:peak-m4-m90 -->
 
@@ -128,7 +128,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The Paatru camp wants a chime tuned; a Naga band is watching the pass; the old watchman saw a light on the peak where no fire should be. <!-- place_note:nacydes/hooks -->
 
-**Nacydes Watch.**
+**Four Smokes.**
 
 - The sentry saw a light in the Paatru camp that is not a fire; a lost scout's pack lies in a crevice beside a giant snake den. <!-- place_note:peak-m11-m84/hooks -->
 

@@ -234,7 +234,7 @@ get the sack of Coldbrine salt for the spikes from him at Thorn's west gate; Gam
 Okan-Zeel makes the player a Stake-Keeper. She has heard of the *Silt Bride*: if her captain's log names the
 Cardruhns, the Vicecanon of Thorn can close their stall in the market.
 
-**7. The Slaver's Log** (Wreck of the Silt Bride, a slaver brig off Thorn; Thorn, the grassland border city). The
+**7. The Slaver's Log** (The Silt Bride, a slaver brig off Thorn; Thorn, the grassland border city). The
 order teaches Waterbreathing; an Argonian player has no need of it. The brig lies on the sea floor a short swim off
 Thorn's coast, ringed by slaughterfish (the broken hull is Pilgrims Trench in Skyrim, a ship hull of 48 pieces on a
 rocky shore, and the inside is Icerunner, another Skyrim ship, whose one real interior is a hold of crates, barrels
@@ -250,7 +250,7 @@ man before the Vicecanon, but enough to close the Cardruhns' stall (Thorn hangs 
 *Leads on:* the factor shuts the stall the next day. Its trader and goods are switched off. The journal says the
 Cardruhns will answer. Okan-Zeel writes for the player to come to Helstrom at once.
 
-**8. The Empty Niche** (Helstrom, the interior capital; Hiss-Bank Camp, a Naga camp on the western river bank). The
+**8. The Empty Niche** (Helstrom, the interior capital; the Spine, a Naga camp on the western river bank). The
 house has answered. While the player was in the sea, its people broke into the tree-minders' hall and took an urn
 from its niche (a King of the Murkmire Xanmeer urn under our name; Helstrom's own source has two interiors, one an
 Argonian house, so the hall is an interior added from the Hist-root pieces King of the Murkmire's Lilmoth Roots is
@@ -258,7 +258,7 @@ built of, as Helstrom's record lists). This is where the line's choice begins, a
 player meets it in this order.
 
 - *In the hall.* Okan-Zeel tells the player that the urn holds a Hist-poisoner whose soul must never go free. A
-  raftsman saw the thieves pole west to Hiss-Bank Camp, where a tribeless Naga band waits for the house's boat. The
+  raftsman saw the thieves pole west to the Spine, where a tribeless Naga band waits for the house's boat. The
   journal says "recover the urn from the Naga camp at Hiss-Bank", and the marker covers the camp, a walk west along
   the river bank.
 - *At the camp.* The Naga (Curse of Cipactli's Naga) are hired and attack strangers. The journal says the
@@ -308,7 +308,7 @@ journal marks the outpost, a walk south of Helstrom.
 
 **11. The Egg Pools** (Ixu-Maan, the wardens' post south of Helstrom, the last lamp before the heart of the marsh). The order teaches Poison Spray
 (Destruction, Magic Expanded), as old marsh fighters used it. The raid has begun when the player arrives. Naga hired
-from Salt-Tooth Camp swarm the clay nest-pit (the Naga are Curse of Cipactli's; the design has the clay nest-pit
+from Salt-Tooth Mound swarm the clay nest-pit (the Naga are Curse of Cipactli's; the design has the clay nest-pit
 between the second and third rings of stakes), and
 Dalvela Cardruhn's bound dead walk among the grave-stakes (the Cipactli stand-ins). Okan-Zeel stands at the nest-pit
 with two grave-singers, placed there and fighting. The player kills the Naga at the pit, lays the dead and kills the
@@ -347,7 +347,7 @@ dead do when their caster dies. *Leads on:* the ending (section 7).
 
 ## 6. Neeja's offer
 
-The choice that began at Hiss-Bank Camp ends on Thorn's quay, in quest 12. The player meets it in this order.
+The choice that began at the Spine ends on Thorn's quay, in quest 12. The player meets it in this order.
 
 1. The player comes out of the *Saltrice Queen* with the binding-stone. Neeja is standing on the quay, by the marker
   the stage has put on her, and speaks first. She has left the house.
@@ -438,9 +438,9 @@ player plays one line or the other.
 | Joxhi | the buried Ayleid hall, with three of the house's men and the bundle of Tazhul's stakes | 5. Drag-Marks to Joxhi | The player takes the stakes by force or stealth. | the diggers tell them of the hall; a marker on the hall |
 | Helstrom | the tree-minders' hall (an added interior built from King of the Murkmire's Hist-root pieces) with its arcane enchanter, Okan-Zeel, the order's enchanter and an urn niche | 5 to 10, and the ending | The order's mother hall: ranks, teaching and the urn. | its door shows its name; markers |
 | Balormaak | the raised Velothi captain in the tower crypt, with the house's cache and its letter (the record's crypt and boss) | 6. Grave-Iron | The player kills the captain with grave-iron and finds the letter. | Ayiin's children speak of torches; a marker on the cellars |
-| Wreck of the Silt Bride | the drowned captain's strongbox at the stern-cabin end of the ship's one interior (Icerunner's), its key on him, holding the log | 7. The Slaver's Log | The player takes the log. | a marker on the wreck; the log is a named thing |
+| The Silt Bride | the drowned captain's strongbox at the stern-cabin end of the ship's one interior (Icerunner's), its key on him, holding the log | 7. The Slaver's Log | The player takes the log. | a marker on the wreck; the log is a named thing |
 | Thorn | the Vicecanon's factor in the Vicecanons' hall, and the Cardruhns' stall in the market square, which closes after quest 7 | 7. The Slaver's Log | The player hands over the log, and the stall shuts. | markers; the stall's trader and goods switched off |
-| Hiss-Bank Camp | the hired Naga, a chest with an expert lock in the seer's den holding the urn, and Neeja apart at the landing | 8. The Empty Niche | The player takes the urn and hears Neeja. | a marker on the camp, then on Neeja; she speaks first |
+| The Spine | the hired Naga, a chest with an expert lock in the seer's den holding the urn, and Neeja apart at the landing | 8. The Empty Niche | The player takes the urn and hears Neeja. | a marker on the camp, then on Neeja; she speaks first |
 | Sethiral | the humming door with the bound ghost behind it, the house's stakes and the store-keeper with the spider key (the record's door and ghost) | 9. The Humming Door | The player opens the door and takes the key. | Yina's eldest tells them; a marker on the ruin |
 | Ovezza | the barred cellar behind the market, its door carved with the spider and locked to the key; the bound dead in rows and the wraith before the inner room (the record's barred cellar and wraith) | 10. The Barred Cellar | The player breaks into the house's hall and takes Morvayn's letter. | the key's sign matches the carving on the cellar door; a marker on the cellar |
 | Ixu-Maan | the nest-pit with the Salt-Tooth Naga, the bound dead among the grave-stakes, Okan-Zeel and two grave-singers at the pit, and a captain of the house with the orders (the record's nest-pit and Naga) | 11. The Egg Pools | The player breaks the raid. | Okan-Zeel's letter; a marker on the outpost |

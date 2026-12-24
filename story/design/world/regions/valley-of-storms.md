@@ -52,7 +52,7 @@ It promises the player: Boat stop: a riverboat at the quay; General goods trader
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. Inside the walls it is safe; guards see to order there. Outside the gate lie crocodile-infested ravines and sunken marsh. Below the city, outlaws use the Silyanorn tunnels and a sunken Ayleid ruin as a refuge. <!-- place_note:stormhold/dangers --> <!-- place_law:stormhold; place_danger:stormhold -->
 
-It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Helstrom (1.7 km, 25 gold, 2 hours). Roads run from it to Fort Willowmoth (track, 320 m east), Sedge-Kal Camp (track, 320 m north), Causeway-Head Post (cart road, 430 m north-east), Vandrel Farm (track, 480 m south-east) and Jal-Veesa (cart road, 630 m west). <!-- travel_stop:stormhold/boat; travel_route:helstrom/stormhold/boat; road_node:place=stormhold -->
+It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Helstrom (1.7 km, 25 gold, 2 hours). Roads run from it to Fort Willowmoth (track, 320 m east), Sedge-Kal Camp (track, 320 m north), The Smallest Gate (cart road, 430 m north-east), The Crooked Causeway (track, 480 m south-east) and Jal-Veesa (cart road, 630 m west). <!-- travel_stop:stormhold/boat; travel_route:helstrom/stormhold/boat; road_node:place=stormhold -->
 
 
 ### Jal-Veesa
@@ -83,11 +83,11 @@ Willowmoth is a squat grey fort with a tall tower, and a full-grown weeping will
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:fort-willowmoth/source -->
 
-It promises the player: Blacksmith trader: the garrison quartermaster: iron and steel arms, arrows; Forge: the fort yard's forge with its anvil; Grindstone: in the fort yard; Workbench: in the fort yard; Skill trainer: Adept Block trainer, the fort's captain; Free bed: a bunk in the barracks for a traveller who pays the toll. <!-- place_give:fort-willowmoth/0; place_give:fort-willowmoth/1; place_give:fort-willowmoth/2; place_give:fort-willowmoth/3; place_give:fort-willowmoth/4; place_give:fort-willowmoth/5 -->
+It promises the player: Blacksmith trader: the garrison quartermaster: iron and steel arms, arrows; Forge: the fort yard's forge with its anvil; Grindstone: in the fort yard; Workbench: in the fort yard; Skill trainer: Adept Block, the fort's captain, in the room with the roots in the ceiling; Free bed: a bunk in the barracks for a traveller who pays the toll. <!-- place_give:fort-willowmoth/0; place_give:fort-willowmoth/1; place_give:fort-willowmoth/2; place_give:fort-willowmoth/3; place_give:fort-willowmoth/4; place_give:fort-willowmoth/5 -->
 
 Law: foreign law, with cells at Fort Willowmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. The garrison guards the post. Outside the gate there are wild animals by the road and the odd thief. <!-- place_note:fort-willowmoth/dangers --> <!-- place_law:fort-willowmoth; place_danger:fort-willowmoth -->
 
-The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run from it to Stormhold (track, 320 m west), Causeway-Head Post (track, 380 m north-west) and Vandrel Farm (track, 430 m south-west). <!-- travel_approach:fort-willowmoth; road_node:place=fort-willowmoth -->
+The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run from it to Stormhold (track, 320 m west), The Smallest Gate (track, 380 m north-west) and The Crooked Causeway (track, 430 m south-west). <!-- travel_approach:fort-willowmoth; road_node:place=fort-willowmoth -->
 
 
 ### Surkina
@@ -104,7 +104,7 @@ It promises the player: Common harvestables: saltrice paddies and marsh greens o
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Wildlife on the causeway; crocodiles lie in the drowned stretch and take the odd goat. <!-- place_note:surkina/dangers --> <!-- place_law:surkina; place_danger:surkina -->
 
-The nearest stop is the boat stop at Stormhold, 680 m away by road. Roads run from it to Vandrel Farm (track, 200 m north-west) and Sedgeweir (track, 310 m south). <!-- travel_approach:surkina; road_node:place=surkina -->
+The nearest stop is the boat stop at Stormhold, 680 m away by road. Roads run from it to The Crooked Causeway (track, 200 m north-west) and Sedgeweir (track, 310 m south). <!-- travel_approach:surkina; road_node:place=surkina -->
 
 
 ### Tenmal
@@ -121,7 +121,7 @@ It promises the player: Innkeeper or food seller: the long wayhouse: smoked meat
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. Wildlife threatens travellers on the river road east of Stormhold, and the crystal pits above the village are worse, with rockfall traps and the wildlife in the old workings. <!-- place_note:tenmal/dangers --> <!-- place_law:tenmal; place_danger:tenmal -->
 
-The nearest stop is the boat stop at Stormhold, 650 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 550 m south-east), Causeway-Head Post (cart road, 610 m north-west), Nuxhal (track, 610 m south-east), Ranvos Landing (track, 940 m south) and Reeka-Veesa (track, 1.2 km south-east). <!-- travel_approach:tenmal; road_node:place=tenmal -->
+The nearest stop is the boat stop at Stormhold, 650 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 550 m south-east), The Smallest Gate (cart road, 610 m north-west), Nuxhal (track, 610 m south-east), Ranvos Landing (track, 940 m south) and Reeka-Veesa (track, 1.2 km south-east). <!-- travel_approach:tenmal; road_node:place=tenmal -->
 
 
 ### Tenmal Pits
@@ -177,23 +177,6 @@ The nearest stop is the boat stop at Stormhold, 480 m away across the marsh on f
 
 It is to be built from Ranmora in Nyhus.esp (a ruin ayleid: 360 buildings, 2 interiors, 12 residents, 38 hostile, about 46 m across). The source reads: "Ranmora: a ruin ayleid built in ayleid and imperial style with ruin, ship, camp pieces. 12 people live there, 38 hostile. 2 interiors (The Lower Sanctum, The Crown Sanctum). By water." Similar sources: BlackMarshNorth -16,16 (ruin ayleid, 71 buildings, 0 interiors), BlackMarsh 5,0 (ruin ayleid, 108 buildings, 1 interior) and near Teeth of Sithis (ruin ayleid, 15 buildings, 0 interiors). <!-- place_source:nenria/0; source_place:nyhus.cluster.ranmora.55.-43; place_source:nenria/1; place_source:nenria/2; place_source:nenria/3 -->
 
-### Causeway-Head Post
-
-An outpost, about 70 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a Vicecanon's reeve and two guards; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m1-m61 -->
-
-Causeway-Head Post stands where the northern road leaves Stormhold's mounds, north-west of Fort Willowmoth. Stormhold's toll collectors take tolls on its causeways and river, and they have set a bar across the head of the busiest causeway. The post takes its name from where it stands. <!-- place_note:outpost-m1-m61/overview --> A thick stone arch with a toll-house in one leg and a stall in the other, a timber bar across the road, and a lean-to for the guards with room for a cart. <!-- place_note:outpost-m1-m61/present --> A Vicecanon's reeve with two Argonian guards; the reeve knows every carter by face and who still owes the toll. <!-- place_note:outpost-m1-m61/people --> A post where the northern road leaves the mounds north-west of Fort Willowmoth, taking tolls on reed and fish cargoes since the colonial period. <!-- place_note:outpost-m1-m61/history -->
-
-Causeway-Head is a small thick arch of old stone across the end of the causeway, with a lump on top that used to be an animal. The toll-house is inside the arch's right leg and the reeve's stall is in the left, both big enough for one person. The two guards sleep in a lean-to behind the arch, where a cart can stand. Children of Stormhold leave fish on the lump's feet, and the reeve says that it is an Ayleid lion or a Dunmer guar and charges to argue. <!-- place_note:outpost-m1-m61/look --> A toll on goods leaving the city, a lamp-oil trade and a few stalls. <!-- place_note:outpost-m1-m61/economy --> A grave-stake for the post's dead and a Dunmer ancestor-stone from the colonial period. <!-- place_note:outpost-m1-m61/faith -->
-
-Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:outpost-m1-m61/source -->
-
-It promises the player: General goods trader: the reeve's stall: travel food, torches, iron arrows and the healing herbs carters ask for. <!-- place_give:outpost-m1-m61/0 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the dangerous band. Highway wildlife and the odd thief are the only threats at this small guarded toll-house at the head of the causeway. <!-- place_note:outpost-m1-m61/dangers --> <!-- place_law:outpost-m1-m61; place_danger:outpost-m1-m61 -->
-
-The nearest stop is the boat stop at Stormhold, 240 m away across the marsh on foot. Roads run from it to Sedge-Kal Camp (track, 280 m north-west), Fort Willowmoth (track, 380 m south-east), Stormhold (cart road, 430 m south-west), Vandrel Farm (track, 540 m south) and Tenmal (cart road, 610 m south-east). <!-- travel_approach:outpost-m1-m61; road_node:place=outpost-m1-m61 -->
-
-
 ### Sedge-Kal Camp
 
 An outpost, about 80 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel reed-cutters on rotation; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m3-m60 -->
@@ -208,7 +191,7 @@ It promises the player: Common harvestables: sedge and swamp fungus on the cut b
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. The camp is safe. Mudcrabs work the mud bank, and one young crocodile lies in the cut channels. <!-- place_note:outpost-m3-m60/dangers --> <!-- place_law:outpost-m3-m60; place_danger:outpost-m3-m60 -->
 
-The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run from it to Causeway-Head Post (track, 280 m south-east), Stormhold (track, 320 m south) and Jal-Veesa (track, 760 m south-west). <!-- travel_approach:outpost-m3-m60; road_node:place=outpost-m3-m60 -->
+The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run from it to The Smallest Gate (track, 280 m south-east), Stormhold (track, 320 m south) and Jal-Veesa (track, 760 m south-west). <!-- travel_approach:outpost-m3-m60; road_node:place=outpost-m3-m60 -->
 
 
 ### Sedgeweir
@@ -221,28 +204,45 @@ Sedgeweir is one great basket turned upside down in the middle of the river, wit
 
 Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:outpost-1-m67/source -->
 
-It promises the player: Fish and clams: the weir: eels and gar; Cooking pot: by the drying racks; Tanning rack: on the bank; Dangerous wildlife: crocodiles in the weir pool (x3); Lesser treasure: a drowned trader's strongbox under the weir. <!-- place_give:outpost-1-m67/0; place_give:outpost-1-m67/1; place_give:outpost-1-m67/2; place_give:outpost-1-m67/3; place_give:outpost-1-m67/4 -->
+It promises the player: Fish and clams: the weir: eels and gar; Cooking pot: by the drying racks; Tanning rack: on the bank; Dangerous wildlife: crocodiles in the weir pool (x3); Lesser treasure: the drowned trader's strongbox under the weir's floor, among the crocodiles, with Stormhold silver and a cure-poison ring. <!-- place_give:outpost-1-m67/0; place_give:outpost-1-m67/1; place_give:outpost-1-m67/2; place_give:outpost-1-m67/3; place_give:outpost-1-m67/4 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles lie around the weir and hackwings swarm over the drying racks, though the camp itself is safe for the wardens' families. <!-- place_note:outpost-1-m67/dangers --> <!-- place_law:outpost-1-m67; place_danger:outpost-1-m67 -->
 
 The nearest stop is the boat stop at Stormhold, 990 m away by road. Roads run from it to Surkina (track, 310 m north). <!-- travel_approach:outpost-1-m67; road_node:place=outpost-1-m67 -->
 
 
-### Vandrel Farm
+### The Crooked Causeway
 
 A farm, about 50 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Vandrel family, tenants of Stormhold's farm-holders; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-m1-m64 -->
 
-Vandrel Farm is one of the Dunmer-descended smallholdings that ring Stormhold. Stormhold has the oldest Dunmer minority in the province, descended from the colonial slave-trade years and its families farm the raised causeway ground south of the city. The name is Dunmeri, like the family's. <!-- place_note:farm-m1-m64/overview --> One household and two hired hands work a few flooded fields and a stone barn on a mound. <!-- place_note:farm-m1-m64/present --> Dunmer-descended farmer, his Argonian wife and children; seasonal Argonian field labour. <!-- place_note:farm-m1-m64/people --> A smallholding on raised ground since the Dunmer colonial period; the family has worked it through the generations since. <!-- place_note:farm-m1-m64/history -->
+The Crooked Causeway is one of the Dunmer-descended smallholdings that ring Stormhold. Stormhold has the oldest Dunmer minority in the province, descended from the colonial slave-trade years and its families farm the raised causeway ground south of the city. The name is Dunmeri, like the family's. <!-- place_note:farm-m1-m64/overview --> One household and two hired hands work a few flooded fields and a stone barn on a mound. <!-- place_note:farm-m1-m64/present --> Dunmer-descended farmer, his Argonian wife and children; seasonal Argonian field labour. <!-- place_note:farm-m1-m64/people --> A smallholding on raised ground since the Dunmer colonial period; the family has worked it through the generations since. <!-- place_note:farm-m1-m64/history -->
 
 Vandrel is a square stone house and a longer stone barn locked together in an L, tall on a round mound inside three rings of water. The house is two storeys of mud-plaster over stone, and the barn turns its blind back to the north. The rings are paddy dykes, and one stone causeway crosses them and bends at each. The bends are so that nothing can be ridden straight at the door, and the family has not needed them since the grandfather's time and mends them every year. <!-- place_note:farm-m1-m64/look --> Saltrice and eels carried to Stormhold on the causeway; the family pays the causeway toll at the post like any carter. <!-- place_note:farm-m1-m64/economy --> Ancestor stones by the door and a Hist shoot in a clay pot, the family's one concession to both. <!-- place_note:farm-m1-m64/faith -->
 
 Built custom from the kits Imperial frontier (the Gideon kit) and Red-clay mound, to an outline of its own. <!-- place_note:farm-m1-m64/source -->
 
-It promises the player: Common harvestables: saltrice in the flooded fields (x2); Cooking pot: the farmhouse hearth; Tanning rack: by the barn; Free bed: the barn loft, if the family likes the player. <!-- place_give:farm-m1-m64/0; place_give:farm-m1-m64/1; place_give:farm-m1-m64/2; place_give:farm-m1-m64/3 -->
+It promises the player: Common harvestables: saltrice in the flooded fields (x2); Cooking pot: the farmhouse hearth; Tanning rack: by the barn, with guar hide to spare for a guest; Free bed: the barn loft, if the family likes the player. <!-- place_give:farm-m1-m64/0; place_give:farm-m1-m64/1; place_give:farm-m1-m64/2; place_give:farm-m1-m64/3 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles lie in the irrigation ditch. A thief sometimes comes up the valley road at night. Stormhold's patrols ride past the farm. <!-- place_note:farm-m1-m64/dangers --> <!-- place_law:farm-m1-m64; place_danger:farm-m1-m64 -->
 
-The nearest stop is the boat stop at Stormhold, 270 m away across the marsh on foot. Roads run from it to Surkina (track, 200 m south-east), Fort Willowmoth (track, 430 m north-east), Stormhold (track, 480 m north-west) and Causeway-Head Post (track, 540 m north). <!-- travel_approach:farm-m1-m64; road_node:place=farm-m1-m64 -->
+The nearest stop is the boat stop at Stormhold, 270 m away across the marsh on foot. Roads run from it to Surkina (track, 200 m south-east), Fort Willowmoth (track, 430 m north-east), Stormhold (track, 480 m north-west) and The Smallest Gate (track, 540 m north). <!-- travel_approach:farm-m1-m64; road_node:place=farm-m1-m64 -->
+
+
+### The Smallest Gate
+
+An outpost, about 70 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a Vicecanon's reeve and two guards; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m1-m61 -->
+
+The Smallest Gate stands where the northern road leaves Stormhold's mounds, north-west of Fort Willowmoth. Stormhold's toll collectors take tolls on its causeways and river, and they have set a bar across the head of the busiest causeway. The post takes its name from where it stands. <!-- place_note:outpost-m1-m61/overview --> A thick stone arch with a toll-house in one leg and a stall in the other, a timber bar across the road, and a lean-to for the guards with room for a cart. <!-- place_note:outpost-m1-m61/present --> A Vicecanon's reeve with two Argonian guards; the reeve knows every carter by face and who still owes the toll. <!-- place_note:outpost-m1-m61/people --> A post where the northern road leaves the mounds north-west of Fort Willowmoth, taking tolls on reed and fish cargoes since the colonial period. <!-- place_note:outpost-m1-m61/history -->
+
+The Smallest Gate is a small thick arch of old stone across the end of the causeway, with a lump on top that used to be an animal. The toll-house is inside the arch's right leg and the reeve's stall is in the left, both big enough for one person. The two guards sleep in a lean-to behind the arch, where a cart can stand. Children of Stormhold leave fish on the lump's feet, and the reeve says that it is an Ayleid lion or a Dunmer guar and charges to argue. <!-- place_note:outpost-m1-m61/look --> A toll on goods leaving the city, a lamp-oil trade and a few stalls. <!-- place_note:outpost-m1-m61/economy --> A grave-stake for the post's dead and a Dunmer ancestor-stone from the colonial period. <!-- place_note:outpost-m1-m61/faith -->
+
+Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:outpost-m1-m61/source -->
+
+It promises the player: General goods trader: the reeve's stall: travel food, torches, iron arrows and the healing herbs carters ask for. <!-- place_give:outpost-m1-m61/0 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the dangerous band. Highway wildlife and the odd thief are the only threats at this small guarded toll-house at the head of the causeway. <!-- place_note:outpost-m1-m61/dangers --> <!-- place_law:outpost-m1-m61; place_danger:outpost-m1-m61 -->
+
+The nearest stop is the boat stop at Stormhold, 240 m away across the marsh on foot. Roads run from it to Sedge-Kal Camp (track, 280 m north-west), Fort Willowmoth (track, 380 m south-east), Stormhold (cart road, 430 m south-west), The Crooked Causeway (track, 540 m south) and Tenmal (cart road, 610 m south-east). <!-- travel_approach:outpost-m1-m61; road_node:place=outpost-m1-m61 -->
 
 
 ### Ranvos Landing
@@ -255,11 +255,11 @@ Ranvos Landing is a low long wayhouse that starts on the bank and ends in the ri
 
 Built custom from the kits Argonian stilt and reed and Red-clay mound, to an outline of its own. <!-- place_note:outpost-2-m68/source -->
 
-It promises the player: Innkeeper or food seller: the roadhouse: smoked meat and saltrice; Rented room: a room in the roadhouse. <!-- place_give:outpost-2-m68/0; place_give:outpost-2-m68/1 -->
+It promises the player: Innkeeper or food seller: the roadhouse: smoked meat and saltrice; Rented room: a room in the roadhouse, in the reed part, where the floor starts to move. <!-- place_give:outpost-2-m68/0; place_give:outpost-2-m68/1 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. The country around the post is wild, with predators in the sedge. A Naga camp lies a short way south. Its raiders watch the road. <!-- place_note:outpost-2-m68/dangers --> <!-- place_law:outpost-2-m68; place_danger:outpost-2-m68 -->
 
-The nearest stop is the boat stop at Stormhold, 850 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 670 m north-east), Nuxhal (track, 730 m north-east), Dry-Fang Camp (track, 760 m south-west), Tenmal (track, 940 m north) and Reeka-Veesa (track, 1.1 km east). <!-- travel_approach:outpost-2-m68; road_node:place=outpost-2-m68 -->
+The nearest stop is the boat stop at Stormhold, 850 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 670 m north-east), Nuxhal (track, 730 m north-east), The Paymaster's Door (track, 760 m south-west), Tenmal (track, 940 m north) and Reeka-Veesa (track, 1.1 km east). <!-- travel_approach:outpost-2-m68; road_node:place=outpost-2-m68 -->
 
 
 ### Calvian Waystation
@@ -363,11 +363,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The Veesa-Teeleel call it sick ground and do not let their own people go near it. <!-- place_note:nenria/present -->
 - Once an outlying hall of the Ayleid settlement; now a source of loot for scavengers. <!-- place_note:nenria/economy -->
 
-**Causeway-Head Post.**
-
-- A cart with a nailed-shut crate, which the reeve has taken money to wave through. <!-- place_note:outpost-m1-m61/hooks -->
-- A night guard has seen lights on the northern road. <!-- place_note:outpost-m1-m61/hooks -->
-
 **Sedge-Kal Camp.**
 
 - The gang-master keeps a strongbox in his lean-to with the easiest of locks, and its key hangs on his belt. <!-- place_note:outpost-m3-m60/hooks -->
@@ -378,10 +373,15 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - At night the weir stakes are being pulled up, which leaves the crocodiles a way in. <!-- place_note:outpost-1-m67/hooks -->
 - Dunmer traders on a boat ask to cross without paying. <!-- place_note:outpost-1-m67/hooks -->
 
-**Vandrel Farm.**
+**The Crooked Causeway.**
 
 - A missing son who went to the Silyanorn tunnels for crystal; a stranger who asks to rent the barn for a week. <!-- place_note:farm-m1-m64/hooks -->
 - Stormhold has the oldest Dunmer minority in the province, descended from the colonial slave-trade years and its families farm the raised causeway ground south of the city. <!-- place_note:farm-m1-m64/overview -->
+
+**The Smallest Gate.**
+
+- A cart with a nailed-shut crate, which the reeve has taken money to wave through. <!-- place_note:outpost-m1-m61/hooks -->
+- A night guard has seen lights on the northern road. <!-- place_note:outpost-m1-m61/hooks -->
 
 **Ranvos Landing.**
 

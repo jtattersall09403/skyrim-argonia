@@ -59,6 +59,8 @@ def fields(path: str, doc: dict) -> list[tuple[str, str]]:
             add(f, rec.get(f))
         for n in rec.get("notes") or []:
             add(f"note:{n.get('aspect')}", n.get("text"))
+        for k, v in (rec.get("discovery") or {}).items():
+            add(f"discovery:{k}", v)
         for i, g in enumerate(rec.get("gives") or []):
             add(f"give:{g.get('kind')}:{i}", g.get("detail"))
         for i, t in enumerate(rec.get("terrain_needs") or []):

@@ -24,7 +24,7 @@ MAGIC = r"potion|poison|antidote|antivenom|remed|salve|balm|elixir|draught|tonic
         r"tome|scroll|spell|illusion|destruction|restoration|conjuration|alteration|soul ?gem|staff|staves|apparatus|mortar|alembic|egg ?shell"
 CRAFT = r"ingot|\bore\b|hide|leather|pelt|scale|\bgem|ring\b|rings|necklace|amulet|circlet|jewel|crystal|corundum|" \
         r"silver|book|recipe|lockpick|torch|lantern|tool|pick|firewood|feather|animal part|bone|venom"
-WEAR = r"robe|coat|cloak|clothes|clothing|boots|sandal|hood|oilskin|wrap"
+WEAR = r"robe|coat|cloak|clothes|clothing|boots|sandal|hood|oilskin|wrap|masks?\b"
 FOOD = r"food|drink|stew|ale\b|mead|wine|grog|spirit|fish|rice|eel|bread|meat|fowl|shellfish|clam|frog|noodle|loaf|" \
        r"loaves|fruit|honey|egg|gourd|grain|cake|beer|soup|kelp|gar\b|salt\b"
 USEFUL = re.compile("|".join((GEAR, MAGIC, CRAFT, WEAR)), re.I)

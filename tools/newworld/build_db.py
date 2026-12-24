@@ -36,6 +36,7 @@ from PIL import Image
 from tools.argonia_world import db
 from tools.newworld import atmosphere
 from tools.newworld import danger
+from tools.newworld import discovery
 from tools.newworld import flora
 from tools.newworld import needsdb
 from tools.newworld import frame as f
@@ -353,6 +354,8 @@ def build() -> db.World:
         for need in r.get("terrain_needs", []):
             w.insert("place_terrain_need", place_id=p["id"], terrain_need_id=need["id"], radius_m=need["radius_m"],
                      facing_deg=need.get("facing_deg"), why=need["why"])
+
+    w.insert_many("place_discovery", discovery.rows(places_r, list(w.rows("place"))))
 
     roads_and_borders(w)
     danger.assign(w)

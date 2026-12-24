@@ -106,7 +106,7 @@ light, how far you can see, weather, sound and the look of the water and ground;
   the old stones at Barsaebica, glowing fungi on fallen wood in the Arnesian Jungle, crab burrow mounds in the red mud
   at Kotherra. Reply ok if you find them and they sit on the ground.
 - Hist lanterns: lanterns hang in the limbs of Hist trees near places in Murkwood only, since people hung them there.
-  Go to the four places Mud-Croak Camp, Tzel-Haar, Icalca and Hiss-Bank Camp (all under "Places by region",
+  Go to the four places Mud-Croak Mere, Tzel-Haar, Icalca and the Spine (all under "Places by region",
   Murkwood) and look up into the Hist trees' limbs. A lantern may hang through low leaves. Reply ok if you see them hanging from the limbs.
 
 ## Low mist

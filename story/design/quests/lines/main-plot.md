@@ -553,11 +553,11 @@ rewards serve every build: some protect, some heal and some attack.
 
 | Who gives it | Where the riddle leads | The reward, against the guardian |
 |---|---|---|
-| Vosh-Leera, after quest 5 | Mistwatch, an Imperial ruin on Cape Percar | an amulet that turns most of the guardian's venom |
-| Sesk, if freed in quest 4, who then waits for a raft at Helstrom's city landing and owes the player | Kitsa Burrow, a Lilmothiit ruin of the Althii Archipelago | scrolls of a paralysing spell, enough to stop the guardian three times |
-| the Toklea elder, after quest 8 | Va-Seeth Spire, a drowned tower | a spell tome: a spell of ours that burns the guardian far worse than it burns anything else |
+| Vosh-Leera, after quest 5 | Two-Lamp Tower, an Imperial ruin on Cape Percar | an amulet that turns most of the guardian's venom |
+| Sesk, if freed in quest 4, who then waits for a raft at Helstrom's city landing and owes the player | Eight Vents, a Lilmothiit ruin of the Althii Archipelago | scrolls of a paralysing spell, enough to stop the guardian three times |
+| the Toklea elder, after quest 8 | The Chained Spire, a drowned tower | a spell tome: a spell of ours that burns the guardian far worse than it burns anything else |
 | a spared Unbound, after quest 9 | Anutasil, an Ayleid ruin of Blackwood | a quiver of arrows that slow what they strike |
-| Bell Station's steward, after quest 13 | Zeshul-Tha Spire, a drowned tower | scrolls of a storm that strikes every head in reach at once, the roaming heads among them, and potions that cure its venom quickly |
+| Bell Station's steward, after quest 13 | The Leaning Nest, a drowned tower | scrolls of a storm that strikes every head in reach at once, the roaming heads among them, and potions that cure its venom quickly |
 | the Collector, if alive after quest 14 | the Kelp Lantern, a wreck in Benthic Yobesh | a blade that bites deeper into the guardian than into anything else |
 
 ## 7. The twist at the gate

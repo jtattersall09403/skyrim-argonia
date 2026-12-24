@@ -46,7 +46,7 @@ travel stops, the places reached on foot, the places in sight of the way, the qu
 12. Wreck of the Pale Harvest (shipwreck-33-m67), not drafted: MN07: passed on the way from Marshgate Watch
 13. Ysan (ysan), not drafted: MN07: passed on the way from Marshgate Watch
 14. Kornakim (kornakim), not drafted: MN07: passed near the end
-15. Wreck of the Brindle Gull (shipwreck-35-m71), not drafted: MN07: passed near the end
+15. The Brindle Gull (shipwreck-35-m71), not drafted: MN07: passed near the end
 16. Korydon (korydon), not drafted: MN08: a travel stop
 17. Blackrose (blackrose), not drafted: MN08: a travel stop
 18. Blackrose Prison (blackrose-prison), not drafted: MN08: passed on the way from Blackrose
@@ -63,9 +63,9 @@ travel stops, the places reached on foot, the places in sight of the way, the qu
 29. Hixinoag (hixinoag), not drafted: MN09: passed on the way from Gideon
 30. Seafalls (seafalls), not drafted: MN10: a travel stop
 31. Seafalls Lighthouse (seafalls-lighthouse), not drafted: MN10: passed on the way from Seafalls
-32. Tidewatch Homestead (homestead-29-m88), not drafted: MN10: passed on the way from Seafalls
-33. Saltmeadow Farm (farm-28-m89), not drafted: MN10: passed on the way from Seafalls
-34. Brineflat Farm (farm-28-m87), not drafted: MN10: passed on the way from Seafalls
+32. The Net House (homestead-29-m88), not drafted: MN10: passed on the way from Seafalls
+33. Grassback (farm-28-m89), not drafted: MN10: passed on the way from Seafalls
+34. The White Pans (farm-28-m87), not drafted: MN10: passed on the way from Seafalls
 35. Redclay Watch (outpost-28-m86), not drafted: MN10: passed on the way from Seafalls
 36. Renhu (renhu), not drafted: MN10: passed on the way from Seafalls
 37. Vicrium (vicrium), not drafted: MN10: passed on the way from Seafalls
@@ -84,13 +84,13 @@ travel stops, the places reached on foot, the places in sight of the way, the qu
 50. Inoja (inoja), not drafted: MN13: a travel stop
 51. Lilmoth (lilmoth), not drafted: MN13: a travel stop
 52. Bell Station (bell-station), not drafted: MN13: a travel stop
-53. Dunhallow Plantation (estate-15-m110), not drafted: MN13: passed near the end
-54. Ixa-Ruu Farm (farm-14-m112), not drafted: MN13: passed near the end
-55. Seeku Farm (farm-15-m111), not drafted: MN13: passed near the end
-56. Wattle-Pool Farm (farm-18-m110), not drafted: MN13: passed near the end
-57. Brackwater Waystation (imperial-ruin-18-m112), not drafted: MN13: passed near the end
-58. Kitsa Burrow (lilmothiit-ruin-14-m113), not drafted: MN13: passed near the end
-59. Reknaa-iit Mound (lilmothiit-ruin-19-m110), not drafted: MN13: passed near the end
+53. Dunhallow (estate-15-m110), not drafted: MN13: passed near the end
+54. Gourdhouse (farm-14-m112), not drafted: MN13: passed near the end
+55. Guar Ring (farm-15-m111), not drafted: MN13: passed near the end
+56. Honeytree (farm-18-m110), not drafted: MN13: passed near the end
+57. The Toppled Tower (imperial-ruin-18-m112), not drafted: MN13: passed near the end
+58. Eight Vents (lilmothiit-ruin-14-m113), not drafted: MN13: passed near the end
+59. The Fox Crown (lilmothiit-ruin-19-m110), not drafted: MN13: passed near the end
 60. Teku-Sul Spire (sunken-ruin-23-m112), not drafted: MN13 stage 15: the quest's place
 61. Soulrest (soulrest), not drafted: MN13: a travel stop
 62. Jal-Veesa (jal-veesa), drafted: MN15: a travel stop

@@ -248,11 +248,11 @@ level). The player fights in by the flooded gate in heavy armour, or comes over 
 outlaws in the yard with a two-handed weapon. The outlaw captain is the last fight. *Leads on:* the Company's people
 move into the fort. The player is made Factor and given a bed in the gatehouse, the use of the Legion forge (the
 design has the Legion forge on an island in the yard) and a Company trader in the yard. Nuxal-Tei says the Company
-needs gold for the war that is coming, and the gold is in Old Goldseam. The journal marks the mine.
+needs gold for the war that is coming, and the gold is in the Broken Trestle. The journal marks the mine.
 
 ### Act III: the war on Aphon Isle
 
-**9. Gold of Old Goldseam** (Old Goldseam, a derelict gold mine of the old Imperial concession). The Company's smith
+**9. Gold of the Broken Trestle** (The Broken Trestle, a derelict gold mine of the old Imperial concession). The Company's smith
 teaches the player the recipe for the Company's gold signet: one gold ingot. The Company pays its hired swords in
 these rings, and it is hiring for the war. Five outlaws camp at the mine mouth and their chief in the hut at the shaft
 head (the design has the winch house at the hill end over the mine mouth, with a broken ore trestle). The journal
@@ -264,7 +264,7 @@ upper gallery, smelts it at Soulrest's harbour smelter, and makes four signets a
 player. The Septim warship off Skeith Isle carries an Akaviri chest that the Company claims. The journal marks the
 wreck and Seafalls (the boats to Archon, then to Seafalls; the wreck by the boat from Arorha to Skeith Isle).
 
-**10. The Septim Warship** (Seafalls, a pilots' village on the coast north of Archon; Wreck of the Resolute Crest, a
+**10. The Septim Warship** (Seafalls, a pilots' village on the coast north of Archon; the Resolute Crest, a
 Septim man-of-war sunk in deep water off Skeith Isle). Seafalls' pilot-elder knows where the *Resolute Crest* lies
 and sells potions of Waterbreathing (the design has houses and nest-platforms on the cliff ledges and the shoals).
 Two of Skeith's divers have died in her. She tells the player the wreck lies off Skeith Isle's east shore. The
@@ -301,7 +301,7 @@ fallen stone are named additions to the mine), which is the player's if they cle
 Opilia names the night. The Company's sellswords and Gallus's crew will land at Bramman's Watch when the player has
 silenced the lookouts on the Signal Tower. The Company's boatman waits at Olvani's jetty. The journal marks him.
 
-**13. The Landing** (Aphon Signal Tower, the Brethren's lookout on Aphon Isle; Bramman's Watch, the Brethren's seat).
+**13. The Landing** (The Loose Stair, the Brethren's lookout on Aphon Isle; Bramman's Watch, the Brethren's seat).
 The Company's boatman at Olvani asks if the player is ready, and the player says yes. The screen fades, and the
 player stands on the shingle below the Signal Tower, on the side of the isle away from the Watch. Four Brethren
 lookouts live in the tower's base and on its top (the design has a thin signal tower with an outside stair, one room
@@ -334,7 +334,7 @@ The shared events are fixed in the pirates' page, section 6. This line's side of
 - Quest 5, *Guarding the Leyawiin Pride*, is the night of the Brethren's quest 5, on the same ship at anchor.
 - Quest 7, *The Hollow Tide*, kills the crew of the camp that the Brethren's quest 8 wins as an ally.
 - Quest 8, *A Post at Wrackmoth*, takes the fort that the Brethren's quest 12 takes for the bay crew.
-- Quest 9, *Gold of Old Goldseam*, opens the mine that the Brethren's quest 13 raids.
+- Quest 9, *Gold of the Broken Trestle*, opens the mine that the Brethren's quest 13 raids.
 - Quest 10, *The Septim Warship*, takes the chest that the Brethren's quest 10 takes.
 - Quest 14 finds One-Eye's copy of the letter whose original the Brethren's quest 7 finds under the Grey Tooth.
 - Quests 13 and 14 are the end of the Brethren. The Brethren's quest 14 is the end of the Company.
@@ -367,7 +367,7 @@ Company founds a post at the Watch's landing. It grows after the line in
 three stages, as Raven Rock grew after the Dragonborn's work on Solstheim. Each stage is a small job given in the
 view-house:
 
-1. *A pier and a trader*: the player brings twenty logs from Redgum Camp's foreman (the design has a
+1. *A pier and a trader*: the player brings twenty logs from the Treadwheel's foreman (the design has a
 treadwheel saw with a bunkhouse and a half-ring log yard; the foreman is the camp's trader).
 2. *A smith and a forge*: the player brings ten iron ingots.
 3. *Houses and settlers*: the player brings the four Company signets of quest 9, or four more.
@@ -411,13 +411,13 @@ player. Hollow Tide Camp is hostile unless Rajeel-Kosh was turned. The Brethren'
 | Arorha | the Company's boatman at the quay | 7. The Hollow Tide | He lands the player on Skeith Isle. | he speaks of the isle; the marker on the quay |
 | Hollow Tide Camp | the lookouts, the snares, Rajeel-Kosh at the bluff cave and his cache | 7. The Hollow Tide | The player fights the smugglers and kills or turns Rajeel-Kosh. | the marker on the bluff cave |
 | Wrackmoth | outlaws in the yard, the captain in the gatehouse, the Legion forge (the toll chain a named addition; the stockade a locked door in the yard), and a Company trader once taken | 8. A Post at Wrackmoth; 9; 12 | The player takes the fort and uses its forge. | the marker on the fort; the forge is in sight |
-| Old Goldseam | outlaws at the mouth, the chief in the hut at the shaft head, the flooded lower shafts, the gold veins | 9. Gold of Old Goldseam | The player fights the outlaws and mines gold. | the marker on the mine |
+| The Broken Trestle | outlaws at the mouth, the chief in the hut at the shaft head, the flooded lower shafts, the gold veins | 9. Gold of the Broken Trestle | The player fights the outlaws and mines gold. | the marker on the mine |
 | Seafalls | the pilot-elder, who sells potions of Waterbreathing (the pilot-elder placed in the village) | 10. The Septim Warship | The player learns where the wreck lies. | she speaks of the wreck; the marker on her house |
-| Wreck of the Resolute Crest | a hull with air inside, the drowned marines and captain, the Akaviri chest (the added interior) | 10. The Septim Warship | The player takes the chest. | the game names the wreck and the chest; the marker on the wreck |
+| The Resolute Crest | a hull with air inside, the drowned marines and captain, the Akaviri chest (the added interior) | 10. The Septim Warship | The player takes the chest. | the game names the wreck and the chest; the marker on the wreck |
 | Fort Swiftmoth | smugglers in the lower hall, their captain with the strongroom key, the strongroom with the scrolls (a side room of the lowest hall, given a locked door) | 11. The Scroll Store | The player takes the scrolls. | the marker on the lower hall |
 | Blackdrift | scavengers at the portal, the iron vein near it, the sealed gallery with the overseers' gold | 12. Armour for the Landing | The player mines iron and may take the gold. | the marker on the mine |
 | Olvani | the Company's boatman at the jetty | 13. The Landing | He carries the player to Aphon Isle. | the marker on the jetty |
-| Aphon Signal Tower | four Brethren lookouts in the base and on the top | 13. The Landing | The player kills the lookouts. | the marker on the tower |
+| The Loose Stair | four Brethren lookouts in the base and on the top | 13. The Landing | The player kills the lookouts. | the marker on the tower |
 | Bramman's Watch | the Brethren's crews on the landing and the stair, One-Eye in the view-house with her sea chest, Bar-Neeus at the tower on the water, the Company's sellswords and Gallus's crew on the landing | 13. The Landing | The player takes the Watch. | the marker on the landing, then on the view-house |
 | Kelp-Mouth Cave | Selvo and the store crew in the dry chamber, the store chest in the flooded chamber with the letter's copy | 14. The Store at Kelp-Mouth | The player takes the store and finds the letter. | the marker on the cave; the letter is a named thing |
 | Bramman's Watch | the view-house's bed, the Nine shrine, the captain's sea chest | the ending | The Watch becomes the player's stronghold. | the journal; the view-house door bears the player's name |

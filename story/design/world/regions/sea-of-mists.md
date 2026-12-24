@@ -46,24 +46,24 @@ Mistfall Light is a rock with two horns, a stone tower on one and a mud house on
 
 Built custom from the kits Imperial frontier (the Gideon kit) with its fort set and Argonian stilt and reed, to an outline of its own. <!-- place_note:lighthouse-9-m114/source -->
 
-It promises the player: Free bed: a spare bunk in the lamp-tenders' house; Cooking pot: the keepers' cooking pot; Fish and clams: fishing off the point; Hostile occupants: wreckers with the stolen lamp on the shore (x3); Lesser treasure: the wreckers' takings among the shore rocks. <!-- place_give:lighthouse-9-m114/0; place_give:lighthouse-9-m114/1; place_give:lighthouse-9-m114/2; place_give:lighthouse-9-m114/3; place_give:lighthouse-9-m114/4 -->
+It promises the player: Free bed: a spare bunk in the lamp-tenders' house; Cooking pot: the keepers' cooking pot; Fish and clams: fishing off the point; Hostile occupants: wreckers with the stolen lamp on the shore (x3); Lesser treasure: the wreckers' takings among the shore rocks, with a drowned mate's ring, brandy and ship's gold. <!-- place_give:lighthouse-9-m114/0; place_give:lighthouse-9-m114/1; place_give:lighthouse-9-m114/2; place_give:lighthouse-9-m114/3; place_give:lighthouse-9-m114/4 -->
 
 Law: foreign law, with cells at Southwatch Keep. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. Shoals lie off the point. Sea-drakes work the water below the rock. <!-- place_note:lighthouse-9-m114/dangers --> <!-- place_law:lighthouse-9-m114; place_danger:lighthouse-9-m114 -->
 
 The nearest stop is the boat stop at Lilmoth, 900 m away over water. <!-- travel_approach:lighthouse-9-m114 -->
 
 
-### Wreck of the Brine Gull
+### The Grown Ship
 
 A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty; salvagers from Soulrest work the wreck; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-m25-m113 -->
 
-The Brine Gull is a Bosmer coaster from Valenwood lying on the sea floor off the south-west of the cape, near Acra-Tiin's islands. <!-- place_note:shipwreck-m25-m113/overview --> Soulrest salvagers dive the Brine Gull. <!-- place_note:shipwreck-m25-m113/present --> The wreck has no residents. The salvagers who dive her are its only visitors. <!-- place_note:shipwreck-m25-m113/people --> The Brine Gull was bound for Soulrest when she struck a reef off the cape in the dark and sank, and her grown planking has since dissolved, leaving her keel, ribs and stern cabin. Her Bosmer crew drowned with her. <!-- place_note:shipwreck-m25-m113/history -->
+The Grown Ship is a Bosmer coaster from Valenwood lying on the sea floor off the south-west of the cape, near Acra-Tiin's islands. <!-- place_note:shipwreck-m25-m113/overview --> Soulrest salvagers dive the Grown Ship. <!-- place_note:shipwreck-m25-m113/present --> The wreck has no residents. The salvagers who dive her are its only visitors. <!-- place_note:shipwreck-m25-m113/people --> The Grown Ship was bound for Soulrest when she struck a reef off the cape in the dark and sank, and her grown planking has since dissolved, leaving her keel, ribs and stern cabin. Her Bosmer crew drowned with her. <!-- place_note:shipwreck-m25-m113/history -->
 
-The Brine Gull is a wreck of pale curved ribs and no planks, open as a basket on the blue sea floor. Her planking was grown and not sawn, and it has dissolved. The keel, the ribs and the stern cabin of real timber are left. The captain's chest is in the stern, and the creatures living in the hold go in and out between the ribs. <!-- place_note:shipwreck-m25-m113/look --> The Brine Gull carried Valenwood silk and bundled bows, and Soulrest salvagers still bring up the silk and bows the sea has spared. <!-- place_note:shipwreck-m25-m113/economy --> Acra-Tiin's fishermen will not set nets over the Brine Gull. They say that the Bosmer dead follow their own rites and resent Argonian hands. <!-- place_note:shipwreck-m25-m113/faith -->
+The Grown Ship is a wreck of pale curved ribs and no planks, open as a basket on the blue sea floor. Her planking was grown and not sawn, and it has dissolved. The keel, the ribs and the stern cabin of real timber are left. The captain's chest is in the stern, and the creatures living in the hold go in and out between the ribs. <!-- place_note:shipwreck-m25-m113/look --> The Grown Ship carried Valenwood silk and bundled bows, and Soulrest salvagers still bring up the silk and bows the sea has spared. <!-- place_note:shipwreck-m25-m113/economy --> Acra-Tiin's fishermen will not set nets over the Grown Ship. They say that the Bosmer dead follow their own rites and resent Argonian hands. <!-- place_note:shipwreck-m25-m113/faith -->
 
 Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-m25-m113/source -->
 
-It promises the player: Dangerous wildlife: slaughterfish over the wreck (x4); Boss fight: a sea-drake that lairs in the hold; Boss chest: the Bosmer captain's chest in the stern. <!-- place_give:shipwreck-m25-m113/0; place_give:shipwreck-m25-m113/1; place_give:shipwreck-m25-m113/2 -->
+It promises the player: Dangerous wildlife: slaughterfish over the wreck (x4); Boss fight: a sea-drake that lairs in the hold; Boss chest: the Bosmer captain's chest in the stern cabin, with moonstone, Valenwood arrows and a bow of grown horn. <!-- place_give:shipwreck-m25-m113/0; place_give:shipwreck-m25-m113/1; place_give:shipwreck-m25-m113/2 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Sea-drakes hunt over the wreck. Divers can be caught in the weed among her ribs and drown. <!-- place_note:shipwreck-m25-m113/dangers --> <!-- place_law:shipwreck-m25-m113; place_danger:shipwreck-m25-m113 -->
 
@@ -76,7 +76,7 @@ Sea-drakes, shoals, pirates and sudden fog threaten every boat that leaves the s
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 94% wild and 6% dangerous. <!-- region:sea-of-mists; cell:region=sea-of-mists -->
 
-Places that fight a visitor: Wreck of the Brine Gull (abandoned, dangerous: sunken; what moved in: slaughterfish over the wreck; a sea-drake that lairs in the hold). <!-- place_danger:shipwreck-m25-m113 -->
+Places that fight a visitor: The Grown Ship (abandoned, dangerous: sunken; what moved in: slaughterfish over the wreck; a sea-drake that lairs in the hold). <!-- place_danger:shipwreck-m25-m113 -->
 
 ## Hooks the data already holds
 
@@ -93,9 +93,9 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Wreckers show a false light on the shore with a brass lamp stolen from the tower's store. <!-- place_note:lighthouse-9-m114/hooks -->
 - One of the lamp-tenders went to find it but has not come back. <!-- place_note:lighthouse-9-m114/hooks -->
 
-**Wreck of the Brine Gull.**
+**The Grown Ship.**
 
 - A Bosmer captain's chest lies in the stern, and a Soulrest buyer pays for any silk raised dry in its oilcloth. <!-- place_note:shipwreck-m25-m113/hooks -->
 - Her Bosmer crew drowned with her. <!-- place_note:shipwreck-m25-m113/history -->
-- Acra-Tiin's fishermen will not set nets over the Brine Gull. <!-- place_note:shipwreck-m25-m113/faith -->
+- Acra-Tiin's fishermen will not set nets over the Grown Ship. <!-- place_note:shipwreck-m25-m113/faith -->
 - They say that the Bosmer dead follow their own rites and resent Argonian hands. <!-- place_note:shipwreck-m25-m113/faith -->
