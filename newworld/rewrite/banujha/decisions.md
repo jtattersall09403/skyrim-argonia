@@ -269,6 +269,22 @@ The records are the last word. Where a row above differs, this list says how and
 - **Fort Silvermoth**: the captain teaches Block, as Merchants 3 says that he does.
 - **Outlines**: each was drawn and compared with the 259 designs on `main` and with every finished record of the other regions' branches.
 
+### After the first reading of the finished records
+
+Both readers found one story told in about eleven places: a beast has got into the lower room and the household cannot go there. Four places have another trouble now, each made by the form:
+
+- **Old Cookhouse**: a sawyer has cut half through one of the tree's legs, against the Mine-Burners' one condition, and the house has tipped. The rats are only what is in the cellar.
+- **Oeneas**: boatmen have cut down forty tubes for the copper. The crab sits on the slag that is needed to cast more.
+- **Ropewalk**: the family has begun to sell the wall of its own house. The household is a mother, two daughters and a son-in-law, so that it is not the one at Gar Pens.
+- **Standing Skins**: a strip has been cut out of the mother's bell. The widow's son did it for a Gul-Tej captain and has hidden it in his own jar, which a visitor may not open. There is no fight. The daughter gives Second Skin for the strip.
+
+Also changed:
+
+- **Leafstone Shrine**: strings of dyed glass beads instead of panes. The lore has Kothringi glass beads (`topics/kothringi.md:36`) and no panes, so panes were a second change. None is laid with a dead person: that is Aunike Crown's.
+- **Glasswood**: the voriplasm's galleries are ankle deep, since it does not swim. Rain has washed the ground from round the glass, which is why it stands clear.
+- **Hixinoag**: the chamber has air and a ledge, the chest fell from this raft, and spider crabs are there, since Oeneas has the mudcrab.
+- **Tusk Bend**: the bull stays in the wallow, since a crocodile that swims does not walk into a room.
+
 ## Two sets of records
 
 The earlier session woke and pushed its own sixteen records to this branch at 20:16 UTC on 2026-12-24 (commit `a9cfad8`), while its successor was writing these. Both pass the machine checks. These stand, because most of the other set's sections are longer than the limits of `place-record.md`, and five of its prizes are too close to ones in other regions (the list above). The other set is in the branch's history.

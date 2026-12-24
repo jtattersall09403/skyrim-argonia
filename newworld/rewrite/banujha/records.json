@@ -42,7 +42,7 @@
     },
     {
      "aspect": "under",
-     "text": "A hollow opens between the rotted roots. The village staked its dead there, each under a carved post with a small gift beside it. Many posts lie fallen in the mud, each beside an empty pit. The largest pit was the headman's.",
+     "text": "A hollow opens between the rotted roots. The village staked its dead there, each under a carved post. The headman's was the tree-minder's staff. Many posts lie fallen in the mud, each beside an empty pit. His was the largest.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -57,7 +57,7 @@
     },
     {
      "aspect": "present",
-     "text": "Posts fall as the roots rot, and more of the dead get up. The headman took his tree-minder's staff with him. After dark they try the doors. The captain has lost two men but will not leave a season's sugar behind.",
+     "text": "Posts fall as the roots rot, and more of the dead get up. After dark they climb to the walkways and try the doors. The captain has lost two men but will not leave a season's sugar behind.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -421,7 +421,7 @@
     },
     {
      "aspect": "present",
-     "text": "Boatmen cut down forty tubes in one night for the copper. The boughs over the landing are bare. The cousins went to look for the thieves in the market at Kharaxos. The smith wants slag from the cave to cast new ones.",
+     "text": "Boatmen cut down forty tubes in one night for the copper. The boughs over the landing are bare. The cousins are looking for the thieves at Kharaxos. The smith needs slag from the cave to cast more.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -603,7 +603,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The clay lies in bands of brown, red, grey and yellow, one for each generation. The taller neck is sooty at the lip. A timber hut stands on the shoulder between the two, with steps cut down to a landing. Nothing grows on the hill. A door stands open at the foot of the cold neck. The clay smells of struck flint.",
+     "text": "The clay lies in coloured bands, one for each generation. The taller neck is sooty at the lip. A timber hut stands on the shoulder between the two, with steps cut down to a landing. Nothing grows on the hill. A door stands open at the foot of the cold neck. The clay smells of struck flint.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -808,7 +808,7 @@
     },
     {
      "aspect": "people",
-     "text": "A hide-worker, her husband, his mother and a grown son, all Mine-Burners, the tribes who burned the Empire's mines. They walk only on the planks and shout at a guest who steps off, because crocodiles lie in the mud.",
+     "text": "A hide-worker, her husband, his mother and a grown son, all Mine-Burners, of the tribes who burned the Empire's mines. They walk only on the planks and shout at a guest who steps off, because crocodiles lie in the mud.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1491,7 +1491,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The brick stops at one height all round, with bundled reed on tall poles above it. Each tower ends in a wide flat head. Walks of plank and rope sag between them higher than the mangroves. The flag of the Xeech-Leel flies over a square yard, a barred stockade and a chain across the Gideon road.",
+     "text": "The brick stops at one height all round, with bundled reed on tall poles above it. Each tower ends in a wide flat head. Walks of plank and rope sag between them higher than the mangroves. The flag of the Xeech-Leel flies over a square yard, a gate, a barred stockade and a chain across the Gideon road.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1511,7 +1511,7 @@
     },
     {
      "aspect": "present",
-     "text": "The south-west stump is sinking. The captain wants the old arms out of it. Death hoppers have bred in the armoury, but he cannot spare a soldier from the road. Gideon has asked for the smuggler in the stockade.",
+     "text": "The leaning tower's stump is sinking. The captain wants the old arms out of it. Death hoppers have bred in the armoury, but he cannot spare a soldier from the road. Gideon has asked for the smuggler in the stockade.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1605,7 +1605,7 @@
      "asked_by": [
       "Pirates 4, The Stockade"
      ],
-     "needs": "A stockade in the yard with a locked door and Kesh-Ulee behind bars, where he can be spoken to; the key on the sergeant."
+     "needs": "A stockade in the yard with a locked door and Kesh-Ulee behind bars, where he can be spoken to; the key on the sergeant; Captain Hareel Tullan at the chain; a gate that can be closed to the player."
     },
     {
      "asked_by": [
@@ -1667,7 +1667,7 @@
   {
    "id": "kothringi-ruin-m24-m89",
    "name": "Leafstone Shrine",
-   "what": "coloured glass shrine caged in roots",
+   "what": "bead-hung shrine caged in roots",
    "status": "ruined",
    "held_by": "four quarrelling diggers from Gideon",
    "population": 0,
@@ -1678,7 +1678,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Mangrove roots have grown over a ring of old columns and closed above it. Tall panes of dyed glass stand between the columns, gripped fast. The sun comes in low through them, red, blue and gold, on a floor carved with leaves. One slab has been prised up.",
+   "summary": "Mangrove roots have grown over a ring of old columns and closed above it. Strings of dyed glass beads hang between the columns, gripped fast. The sun comes in low through them, red, blue and gold, on a floor carved with leaves. One slab has been prised up.",
    "name_from": {
     "from": "built",
     "by": "the diggers of Gideon, who sell its stone",
@@ -1702,17 +1702,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the water it is a round hump of arched roots with broad leaves on top. The gaps round its foot are wider than a door. Splinters of red glass lie in the mud. A flat altar stands in the middle with a flower cut into it. Frogs call outside. It is cool within and smells of leaves.",
+     "text": "From the water it is a round hump of arched roots with broad leaves on top. The gaps round its foot are wider than a door. Red glass beads lie in the mud. A flat altar stands in the middle with a flower cut into it. Frogs call outside. It is cool within and smells of leaves.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Steps go down under the slab to a cellar of stone shelves. Small sealed jars, silver mirrors and cups of dyed glass stand on them in rows, all gifts to Dibella. A door at the far end is barred from within.",
+     "text": "Steps go down under the slab to a cellar of stone shelves. Small sealed jars, silver mirrors and coils of dyed beads lie on them in rows, all gifts to Dibella. A second room lies behind a door at the far end.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None live here. Diggers from Gideon camp on the hummock while they work. Older people of the city pray to Dibella too and leave flowers on the altar. They count it a theft to take from the shelves.",
+     "text": "None live here. Diggers from Gideon camp on the hummock while they work. Older people of the city, who pray to Dibella, leave flowers on the altar. They count it a theft to take from the shelves.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1753,7 +1753,7 @@
       "locator": "story/lore/topics/lost-peoples.md"
      },
      "section": "Kothringi",
-     "rests": "the Kothringi were peerless crafters who worked in glass"
+     "rests": "the Kothringi were peerless crafters who made beads of glass"
     },
     {
      "rests": "the mangroves have not been cut back since 2E 560, so their roots have roofed an open shrine"
@@ -1762,7 +1762,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Leaf Pane, a pendant of dyed glass that makes its wearer more persuasive, which the youngest digger gives up for a safe way out",
+     "detail": "the Leaf Pane, a pendant of dyed glass beads that makes its wearer more persuasive, which the youngest digger gives up when the other three are dead",
      "count": 1,
      "sharp": true
     },
@@ -1813,9 +1813,15 @@
     "interiors": "The caged ring, open to the air, and a cellar of two rooms.",
     "pieces": [
      "root dome over a ring of columns",
-     "tall pane of dyed glass gripped by roots, whole and broken",
+     "curtain of dyed glass beads gripped by roots, whole and torn",
      "leaf-carved floor with one slab up",
      "votive shelf with sealed jars"
+    ],
+    "blocks": [
+     {
+      "what": "a barred door that is unlocked when the three diggers are dead, with a man behind it who then speaks first",
+      "example": "Thadgeir's and other prisoners' cells, opened by a quest stage"
+     }
     ]
    },
    "terrain_needs": [
@@ -1865,7 +1871,7 @@
     },
     {
      "aspect": "under",
-     "text": "A ledge goes down round the shaft to a single vaulted gallery. Its floor has fallen away in the middle. Half-made cable hangs on hooks along both walls. Thick web fills the near half. The plain rope has gone to dust.",
+     "text": "A ledge goes down round the shaft to a single vaulted gallery. Thick web fills the near half, where the hooks are bare. The middle of the floor has dropped into a flooded pit with steps out. Beyond it half-made cable still hangs. The plain rope is dust.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1890,7 +1896,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Giant spiders in the near half of the hall. A long drop in the middle. Crocodiles in the channel.",
+     "text": "Giant spiders in the near half of the hall. A drop into deep water beyond. Crocodiles in the channel.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2033,7 +2039,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Three great bells of stitched skin hang at Standing Skins, each from its own bent pole and lit from within. A bell is made of the scales that one person shed in a lifetime. The largest is as big as a hut. A strip as wide as a hand has been cut out of its side.",
+   "summary": "Three great bells of stitched skin hang at Standing Skins, lit from within. Each is made of the scales that one person shed in a lifetime. The largest is as big as a hut. A strip as wide as a hand has been cut out of its side.",
    "name_from": {
     "from": "built",
     "by": "boatmen who pass it on the river",
@@ -2057,7 +2063,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The seams run round each bell in rings like a tree's. The scales are small and pale at the crown and wide and dark at the hem. Jars of torchbugs hang inside, which throw a honey-coloured light on the river. Pegs go up the poles. A low house stands among the three. Its yard smells of lacquer.",
+     "text": "Each bell hangs from a bent pole. The seams run round it in rings like a tree's. The scales are small and pale at the crown and wide and dark at the hem. Jars of torchbugs hang inside, and light the river. Pegs go up the poles. A low house stands among the three. Its yard smells of lacquer.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2067,7 +2073,7 @@
     },
     {
      "aspect": "people",
-     "text": "A widow, her daughter, her son and his wife, all Mine-Burners, the tribes who burned the Empire's mines. A visitor may walk in under a dead person's bell. To open a living person's jar is a grave insult.",
+     "text": "A widow, her daughter, her son and his wife, all Mine-Burners, of the tribes who burned the Empire's mines. A visitor may walk in under a dead person's bell. To open a living person's jar is a grave insult.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2201,7 +2207,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Eggs hang in baskets up the inside of a dead cypress at Xal-Gah, ring above ring, round one great lamp. Their shadows lie on the wall, each with a tail. A tender reads aloud to them day and night. In the lowest ring some of the baskets are empty.",
+   "summary": "Eggs hang in baskets up the inside of a dead cypress at Xal-Gah, ring above ring, round one great lamp. Their shadows lie on the wall, each with a tail. The tenders take turns to read aloud to them. In the lowest ring some of the baskets are empty.",
    "name_from": {
     "from": "built",
     "by": "the Root-Folk tenders who hung the first eggs there",
@@ -2250,7 +2256,7 @@
     },
     {
      "aspect": "history",
-     "text": "Soulrest has no Hist, so its eggs come to Jarecai's. When that ground was full, its elders asked for tenders here, where the tree's far roots surface.",
+     "text": "Soulrest has no Hist, so its eggs come to Jarecai's. When that ground was full, Jarecai's elders asked for tenders here, where the tree's far roots surface.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2338,7 +2344,8 @@
      "swollen cypress with a split down one side",
      "round trunk room with a stair up its wall",
      "ring of hung egg baskets, full and empty",
-     "great lamp on a chain that throws the shadows"
+     "great lamp",
+     "painted shadows of eggs for the wall"
     ]
    },
    "demographics": {
@@ -2395,12 +2402,12 @@
     },
     {
      "aspect": "under",
-     "text": "Galleries run from trunk to trunk where fire burned the ground away, among glass casts of roots. One side glows red. The other is flooded. Three Legion soldiers of the First Era stand in the glass of the wall, packs and all.",
+     "text": "Galleries run from trunk to trunk where fire burned the ground away, among glass casts of roots. One side glows red. The other is ankle deep in water. Three Legion soldiers of the First Era stand in the glass of the wall, packs and all.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Five Mine-Burners, the tribes who burned the Empire's mines. No flame is carried past the first trunk, since gas leaks from the ground. A visitor puts his torch out with the wet hide that hangs there.",
+     "text": "Five Mine-Burners, of the tribes who burned the Empire's mines. No flame is carried past the first trunk, since gas leaks from the ground. A visitor puts his torch out with the wet hide that hangs there.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2415,12 +2422,12 @@
     },
     {
      "aspect": "history",
-     "text": "The Great Burn, a peat fire lit at Stormhold in 1E 2828, reached this clay under the ground. Legionaries were sent from Soulrest to look at it.",
+     "text": "The Great Burn, a peat fire lit at Stormhold in 1E 2828, reached here. Legionaries from Soulrest were caught here. Rain has since washed the ground from round the glass.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Voriplasm in the flooded galleries. Gas burns at the red end.",
+     "text": "Voriplasm in the wet galleries. Gas burns at the red side.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2463,7 +2470,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the voriplasm in the flooded gallery",
+     "detail": "the voriplasm in the wet gallery",
      "count": 1,
      "reward": "unique-item",
      "setting": "interior"
@@ -2558,7 +2565,7 @@
     },
     {
      "aspect": "under",
-     "text": "The head is the top of a xanmeer sunk in the silt. Its mouth is open, a short dive from the raft. One flooded chamber lies behind the teeth, with a chest among old ballast stones.",
+     "text": "The head is the top of a xanmeer sunk in the silt. Its mouth is open, a short dive from the raft. The chamber behind the teeth has air under its crown. A chest that fell from the raft lies on a ledge there, among ballast stones.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2568,7 +2575,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Herbs and trodh, a crunchy marsh fish, go to Gideon for salt. Red Wallow's hunters bring skins.",
+     "text": "Herbs and live trodh, a fish poisonous when cooked, go to Gideon for salt. Red Wallow's hunters bring skins.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2624,7 +2631,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the innkeeper sells stew, bread-root, ale and smoked fish behind the boatman's front",
+     "detail": "the innkeeper sells stew, bread-root, ale and smoked eel behind the boatman's front",
      "count": 1
     },
     {
@@ -2728,7 +2735,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The masts came out of ships that the bar wrecked, whose names are still cut in the wood. Low huts on posts stand in a ring under the nets, with an ale-house by the jetty. That runs out across the flat to the deep channel. Upturned punts lie on the mud. At night the water glows green from below.",
+     "text": "The masts came out of ships that the bar wrecked, whose names are still cut in the wood. Low huts on posts stand in a ring under the nets, with an ale-house by the jetty, which runs out across the flat to the deep channel. Upturned punts lie on the mud. At night the water glows green from below.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2738,12 +2745,12 @@
     },
     {
      "aspect": "people",
-     "text": "An ale-wife and her brother, two families of fishers, a divers' household, a Khajiit net-mender and an Imperial boatman. Most are Lukiul, Argonians of Imperial habits. Whoever sails from here dives first to touch the stone hand.",
+     "text": "An ale-wife and her brother, two families of fishers, a divers' household, a Khajiit net-mender and the Company's Imperial boatman. Most are Lukiul, Argonians of Imperial habits. Whoever sails from here dives first to touch the stone hand.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Fish and eel go up the road to Gideon. Its eggs go to Gideon's tree by cart.",
+     "text": "Fish and eel go up the road to Gideon. The village's eggs go by cart to Gideon's tree.",
      "tier": "EXTRAPOLATED"
     },
     {
