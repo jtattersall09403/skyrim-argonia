@@ -374,7 +374,7 @@
     },
     {
      "aspect": "history",
-     "text": "The furthest town of the old country set its harbour light on its highest ground. A carving on the stair has the harbour in it, with boats at the quays.",
+     "text": "This light brought boats home to the furthest town of the drowned coast. It stood on the town's highest ground. A carving on the stair has the harbour in it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -699,7 +699,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Mangrove roots go in at the crack. The door is low, on the east side, with a niche of fresh offerings beside it. One blade of green light falls through it across the hall. Brass lamps hang from the vault, set out as the stars stood over the family's old home. The air is dry and smells of cold fire.",
+     "text": "Mangrove roots go in at the crack. On the east side there is a low door beside a niche of fresh offerings. One blade of green light falls through it across the hall. Brass lamps hang from the vault, set out as the stars stood over the family's old home. The air is dry and smells of cold fire.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -897,7 +897,7 @@
       "title": "story/lore/topics/hist-and-sap.md",
       "locator": "story/lore/topics/hist-and-sap.md:12"
      },
-     "rests": "Most of the Hist's realm was destroyed and sunk into the Padomaic."
+     "rests": "Most of the Hist's country was destroyed and sunk into the Padomaic."
     },
     {
      "source": {
@@ -1030,7 +1030,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Every step of the pyramid is whole, with square panes of yellow glass in it. The sand round its foot is bare, because no weed grows near the heat. The top step is waist-deep and has four posts on it, an altar and a basin of Hist sap. After dark the sea glows green above it.",
+     "text": "Every step of the pyramid is whole, with square panes of yellow glass in it. No weed grows on the sand near it, because of the heat. The top step is waist-deep and has four posts on it, an altar and a basin of Hist sap. After dark the sea glows green above it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1175,7 +1175,7 @@
     },
     {
      "aspect": "under",
-     "text": "A clay stair winds down under each tower to the cavern where its spring comes up. The first is red rock. The second is crusted with yellow sulphur. The third is blue earth, with deep blue water. Galleries tall enough to walk through join all three.",
+     "text": "A clay stair winds down under each tower to the cavern where its spring comes up. One is red rock and one is crusted with yellow sulphur. In the last the earth is blue and the water is deep. Galleries tall enough to walk through join all three.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1348,7 +1348,7 @@
     },
     {
      "aspect": "under",
-     "text": "There is a burrow in the bank under the tail, round and smooth, and wide enough for two people to walk abreast. A shed skin lies along it, longer than a boat. A living serpent is coiled at the end among a hunter's bones.",
+     "text": "A round, smooth burrow goes into the bank under the tail. Two people can walk abreast in it. A shed skin lies along it, longer than a boat. A living serpent is coiled at the end among a hunter's bones.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1652,7 +1652,7 @@
     },
     {
      "aspect": "under",
-     "text": "Behind the old door the houses go down one below another. The first have narrow square doors and a bench of black stone, and were the Velothi's. The lowest are round, with a hearth in the middle and a fox painted on the wall. The Lilmothiit, the fox-folk, built those.",
+     "text": "Behind the old door the houses go down one below another. The first have narrow square doors and a bench of black stone, and were the Velothi's. The lowest rooms have a hearth in the middle and a fox painted on the round wall. The Lilmothiit, the fox-folk, built those.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1672,7 +1672,7 @@
     },
     {
      "aspect": "history",
-     "text": "Timber houses sank in this mud, but shell bears weight. The fox-folk lived on their own heaps. The Velothi dug into those, and the raft families came last.",
+     "text": "Timber houses sank in this mud, but a heap of shell does not. The fox-folk lived on theirs. The Velothi dug into those, and the raft families came last.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1707,7 +1707,7 @@
      "rests": "Velothi settled the eastern shore."
     },
     {
-     "rests": "Each people of this shore has lived in the shell heaps of the one before, because shell bears weight where mud does not."
+     "rests": "Each people of this shore has lived in the shell heaps of the one before, because a heap of shell does not sink in the mud as a house does."
     }
    ],
    "gives": [
@@ -2131,7 +2131,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "One round amber light, as large as a barn, lies on the black water where the channel forks below Archon. Pilots steer by it. Its walls are oiled wamasu hide. The lamp stands in the middle of the floor, and travellers sleep in bunks round it.",
+   "summary": "One round amber light, as large as a barn, lies on the black water where the channel forks below Archon. Pilots steer by it. Its walls are oiled wamasu hide. The lamp stands in the middle of the floor. Travellers sleep in bunks round it.",
    "name_from": {
     "from": "map"
    },
@@ -2139,7 +2139,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The lantern sits on a raft under a flat brass cap with a ring on it. A leviathan, a heron and a boat are painted dark on the lit skin. A gallery runs round inside, under the cap. A plank landing joins the raft to a quay with a shed. Logs are stacked and roped on the bank above.",
+     "text": "The lantern sits on a raft under a flat brass cap with a ring on it. A leviathan, a heron and a boat are painted dark on the lit skin. Inside, a gallery runs under the cap. A plank landing joins the raft to a quay with a shed. Logs are stacked and roped on the bank above.",
      "tier": "EXTRAPOLATED"
     },
     {

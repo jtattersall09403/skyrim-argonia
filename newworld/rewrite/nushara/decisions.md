@@ -292,3 +292,18 @@ Siluo's shape does not cite the totems, which are Tapauo's line.
 - **Needs met.** The Shadowscales' joining and their first quest: bones and satchel under the plank landing, Rethan and two crewmen on the quay by night with his boat, a bank to shoot from, the roped stack of logs above the landing, slaughterfish in the channel. The ties with Archon: pilots, a quiet cargo trade, the raft that did not arrive.
 - **Delivered by.** Floating and stilt-reed kits, a made lantern lit from within; held people and boots.
 - **Name.** Project Tamriel's map.
+
+## What changed when the records were written
+
+The records are the last word. Where an idea above says something else, this is what gave way and why.
+
+- **Echo Deep.** The jaspers lie among old eels' skeletons on a shelf at the edge of the cave's water, so that the bank has a cause that can be seen.
+- **Stone Claws.** Three divers work there, and the fall to a floor is said to be dangerous. A jump that misses the water is higher than a safe fall.
+- **Rormasu Spire.** The smugglers have lost two of their own to the lower rooms, which brings the keepers' dead into what is going on now.
+- **Drowned Tree.** Bell Station's divers sell coral from the lowest boughs and leave the crown, which gives them a custom that comes from the tree.
+- **Badal.** The red coat is for sale. The reward of the fight with the leeches is a strongbox in the blue cavern.
+- **Oju.** The robe is on the body of a weaver who went over for silk. Nobody makes one up to order, because that would need a block of its own.
+- **Siluo.** The stakes stand round the new ring only, as the look has it. The centipede nests in the oldest ring behind it, on the way to the reed beds, and has stopped the cutting.
+- **Inoio.** The new need of the ground is a `rise`, because a place has one row of each need and its `flat-pad` stands already.
+- **The reason (`why`) of a terrain need** is written again where it spoke of stilt houses that are not there. Each need's kind, size and facing are as they were.
+- **Ties.** Every tie that rested on a note of the old form (`faith`, `hooks`) now points to the section that says it. The words of those ties are unchanged.
