@@ -227,14 +227,52 @@ def test_a_selling_top_is_set_out_along_its_whole_length():
     """FruitReturn's eight metres of counter held six jars: a stall has some of every kind all along it, as many to a metre as Skyrim's."""
     import numpy as np
 
-    from tools.places.placing import furnish, lay
+    from tools.places.placing import lay
+    from tools.places.placing.body import Body
     top = np.array([[-4.0, -0.3], [4.0, 0.3]])
     g = lay.Ground.built(lambda o, d, most=30.0: np.full(len(o), 0.08 if d[2] < 0 else most), [0, 0, 0.9], np.array([1.0, 0]), np.array([0, 1.0]), (4, 4, 0.3, 0.3))
-    items = [(b, furnish._body(b)) for b in ("Skyrim.esm:064B2E", "Skyrim.esm:064B2F", "Skyrim.esm:10D666", "_ResourcePack.esl:000119")]
-    bowl = [(b, furnish._body(b)) for b in ("_ResourcePack.esl:000116",)]
+    items = [(b, Body.box(b, w, w, h)) for b, w, h in (("apple", 0.08, 0.08), ("green apple", 0.08, 0.08), ("gourd", 0.2, 0.16), ("root", 0.3, 0.12))]
+    bowl = [("bowl", Body.box("bowl", 0.32, 0.32, 0.1))]
     got = lay.show(g, items, bowl, ["t"], 5.0)
     x = np.sort([p[0] for _, p, _ in got])
     assert 30 <= len(got) <= 70 and np.diff([top[0, 0], *x, top[1, 0]]).max() < 0.9
     assert {b for b, *_ in got} == {q[0] for q in (*items, *bowl)}
     assert all(got[i][2] is None for *_, i in got if i is not None) and any(got[i][0] == bowl[0][0] for *_, i in got if i is not None)
     assert len(lay.show(g, items, bowl, ["u"], 2.3)) < len(got)
+
+
+def test_a_trade_with_goods_of_its_own_sells_no_supper():
+    """The carvers' racks held cooked fish and wine bottles beside their amber figures."""
+    from tools.places.placing.furnish import enough
+    assert enough(3, True, ["trade goods"]) and not enough(2, True, ["trade goods"])
+    assert not enough(3, True, ["shelf goods"]) and not enough(3, False, ["trade tools"])
+
+
+def test_a_base_has_one_key_in_its_plugins_own_spelling():
+    from tools.places.draft_bundle import one_spelling
+    rows = {"ccBGSSSE037-Curios.esl:000D6C": 1, "ccbgssse037-curios.esl:000D6C": 2, "moonpath.esp:01ED1D": 3}
+    assert one_spelling(rows) == {"ccBGSSSE037-Curios.esl:000D6C": 1, "moonpath.esp:01ED1D": 3}
+
+
+def test_what_one_layout_laid_together_is_not_judged_by_its_boxes():
+    from tools.places.check import _source_had
+    stool, table = (dict(id=i, kind="furniture", space="R", pos=[0, 0, 0], layout="R") for i in "ab")
+    assert _source_had(stool, table) and not _source_had(stool, dict(table, layout=None)) and not _source_had(stool, dict(table, layout="S"))
+
+
+def test_a_thing_slides_only_as_far_as_its_own_wall_goes():
+    import types
+
+    from tools.places.placing.body import Body, Posed
+    from tools.places.placing.geom import Rays
+    from tools.places.placing.proposal import Placer
+    chest = Body.box("chest", 1.0, 0.5, 0.6)
+    room = types.SimpleNamespace(space=types.SimpleNamespace(fab_rays=Rays(np.asarray(box((-1.0, 0.3, 0.0), (1.2, 0.4, 3.0)), "f"))))
+    ok = [Placer._same_wall(room, Posed(chest, (s, 0.0, 0.0)), (1.0, 0.0), s) for s in (0.0, 0.6, 0.84)]
+    assert ok == [True, True, False]
+
+
+def test_a_pot_on_a_fire_may_be_turned_about_its_flame_and_a_bed_by_a_candle_is_over_no_fire():
+    record = dict(fires=[dict(kind="candle", at=[0.1, 0, 1]), dict(kind="hearth", at=[3.0, 2.0, 0])])
+    assert furnish._over_fire(record, 0.0, 0.0) is None
+    assert furnish._over_fire(record, 3.1, 2.0)["kind"] == "hearth"

@@ -68,7 +68,7 @@
      "Skyrim.esm:0E42DF",
      "Journey to Baan Malur.esp:2E4CB6",
      "Skyrim.esm:0E42E1",
-     "ccbgssse037-curios.esl:000827"
+     "ccBGSSSE037-Curios.esl:000827"
     ],
     "trade shelf goods": [
      "Skyrim.esm:0E42DF",
@@ -479,6 +479,7 @@
    "cast": {
     "trade goods": [
      "Skyrim.esm:05CAE0",
+     "Skyrim.esm:01397E",
      "Skyrim.esm:05ACE5",
      "Skyrim.esm:05ACE5"
     ],
@@ -912,7 +913,8 @@
    "cast": {
     "trade goods": [
      "Skyrim.esm:0A271E",
-     "Skyrim.esm:0A271A"
+     "Skyrim.esm:0A271A",
+     "Skyrim.esm:01ACF2"
     ],
     "trade shelf goods": [
      "Skyrim.esm:0A271E",
@@ -935,7 +937,7 @@
      "Skyrim.esm:064B2E",
      "Skyrim.esm:064B2F",
      "Skyrim.esm:10D666",
-     "ccbgssse037-curios.esl:000D62",
+     "ccBGSSSE037-Curios.esl:000D62",
      "King of the Murkmire.esp:005C43"
     ],
     "trade stock": [
@@ -946,7 +948,7 @@
      "Skyrim.esm:064B2E",
      "Skyrim.esm:064B2F",
      "Skyrim.esm:10D666",
-     "ccbgssse037-curios.esl:000D62",
+     "ccBGSSSE037-Curios.esl:000D62",
      "King of the Murkmire.esp:005C43"
     ]
    }

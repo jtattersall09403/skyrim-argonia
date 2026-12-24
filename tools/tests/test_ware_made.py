@@ -33,7 +33,7 @@ def test_a_made_bed_is_marked_and_gets_a_base_that_copies_the_games_bed(tmp_path
     assert was.endswith(b"MarkerNode") and made.take_in(pieces, tmp_path, statics)[0] == key and f.read_bytes() == was      # marked once
 
 
-def test_a_bed_in_a_berth_may_stand_a_few_centimetres_off_its_box():
+def test_a_bed_in_a_berth_stands_as_near_its_box_as_the_real_walls_let_it():
     near = furnish._eased(dict(put=dict(fills="berth-1")), [1.0, 2.0, 0.0, 90.0])
-    assert near[0][2:] == [0.0, 90.0] and max(abs(x - 1) for x, *_ in near) < .1 and abs(near[0][0] - 1) + abs(near[0][1] - 2) < .031
+    assert near[0][2:] == [0.0, 90.0] and max(abs(x - 1) for x, *_ in near) < .37 and abs(near[0][0] - 1) + abs(near[0][1] - 2) < .031
     assert furnish._eased(dict(put=dict(against="n")), [1, 2, 0, 0]) == []

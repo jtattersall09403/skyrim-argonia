@@ -62,7 +62,7 @@ def catalogue(path: Path | None = None) -> dict:
     m = p.stat().st_mtime_ns if p.exists() else None
     if _catalogue.get("at") != (str(p), m):
         _catalogue.clear()
-        rows = {r["key"]: r for r in jsonl(p)}
+        rows = one_spelling({r["key"]: r for r in jsonl(p)})
         if rows:   # our own bases as the code has them now, so a base of ours added since the catalogue was built is known
             from tools.places.assets.catalogue import descriptor, kind
             from tools.places.own_bases import own_rows
@@ -73,6 +73,15 @@ def catalogue(path: Path | None = None) -> dict:
             rows.update(world_copies(rows))
         _catalogue.update(at=(str(p), m), rows=rows)
     return _catalogue["rows"]
+
+
+def one_spelling(rows: dict) -> dict:
+    """A base under one key: a plugin named in lower case in another's list of masters gave its bases a second row, and a
+    row written with that spelling asks the build for a file no data folder holds."""
+    def lowered(k):
+        return (n := k.split(":")[0]) == n.lower()
+    twice = {k.lower() for k in rows if not lowered(k)}
+    return {k: r for k, r in rows.items() if not lowered(k) or k.lower() not in twice}
 
 
 WORLD = "ArgoniaNewWorld.esm"

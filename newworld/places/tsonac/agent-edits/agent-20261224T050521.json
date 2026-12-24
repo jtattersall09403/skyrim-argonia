@@ -1,0 +1,3988 @@
+{
+ "save_id": "agent-20261224T050521",
+ "place_id": "tsonac",
+ "name": "Tsonac's rooms furnished from their builder's hand-over",
+ "at": "2026-12-24T05:05:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY17ECA45B98PLACE",
+    "base": "King of the Murkmire.esp:08EAC7",
+    "kind": "static",
+    "pos": [
+     438.41,
+     37.38,
+     28.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the disputed seam lies drawn on it for anyone to see",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5059DC7846PLACE",
+    "base": "King of the Murkmire.esp:0259F2",
+    "kind": "static",
+    "pos": [
+     33.78,
+     122.44,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones, cut and polished",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY04A1DCDA25PLACE",
+    "base": "ArgoniaOwn.esp:0F0024",
+    "kind": "container",
+    "pos": [
+     553.49,
+     188.9,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "contracts and deposits",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY697A088D33PLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     123.83,
+     222.67,
+     -0.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "buyers wait, looking at the samples",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3B9881FF1BPLACE",
+    "base": "King of the Murkmire.esp:0C1E6C",
+    "kind": "static",
+    "pos": [
+     287.98,
+     236.04,
+     126.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the rival mark, larger than the other family's",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7D7F7E03D3PLACE",
+    "base": "ArgoniaOwn.esp:0F143E",
+    "kind": "furniture",
+    "pos": [
+     409.5,
+     408.04,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "behind the plank wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEA7FF3E350PLACE",
+    "base": "ArgoniaOwn.esp:0F143C",
+    "kind": "furniture",
+    "pos": [
+     536.6,
+     344.61,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "by the lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC4616F40D7PLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "static",
+    "pos": [
+     35.42,
+     351.26,
+     28.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the family eats by the hearth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8AB182B6A9PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     80.55,
+     351.35,
+     -0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one each",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY04BC324690PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     273.42,
+     419.12,
+     0.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "meal and oil",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3458C3363BPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     19.39,
+     426.65,
+     19.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "clothes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY18D571E2DAPLACE",
+    "base": "ArgoniaOwn.esp:0F002D",
+    "kind": "static",
+    "pos": [
+     409.49,
+     340.52,
+     0.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1A2A5C2C26PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     15.61,
+     209.09,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample chips to take away",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC4897E3AB9PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     505.31,
+     128.39,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "polishing sand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4C1CF53720PLACE",
+    "base": "King of the Murkmire.esp:0C1E68",
+    "kind": "static",
+    "pos": [
+     29.96,
+     234.57,
+     126.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for luck in contracts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD939FF9966PLACE",
+    "base": "ArgoniaOwn.esp:0F002D",
+    "kind": "static",
+    "pos": [
+     123.82,
+     165.59,
+     0.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "buyers are made comfortable",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY585040D131PLACE",
+    "base": "King of the Murkmire.esp:198D13",
+    "kind": "clutter",
+    "pos": [
+     335.3,
+     63.57,
+     148.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the counter is not always manned",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA6EC95CEA4PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     55.5,
+     423.06,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drinking water",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6F1388C0B0PLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     39.67,
+     287.81,
+     0.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for the hearth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA6450EA6A5PLACE",
+    "base": "ArgoniaOwn.esp:0F0034",
+    "kind": "static",
+    "pos": [
+     49.82,
+     431.24,
+     99.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crocks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2C725CF09CPLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     194.39,
+     277.9,
+     119.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the bread tray",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5CB5224663PLACE",
+    "base": "Skyrim.esm:034D2C",
+    "kind": "plant",
+    "pos": [
+     273.34,
+     422.01,
+     202.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for the pot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA0CD9E2EDCPLACE",
+    "base": "King of the Murkmire.esp:0C1E6C",
+    "kind": "static",
+    "pos": [
+     470.26,
+     278.32,
+     126.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the old family mark, not shown to buyers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY54A9C558F2PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     344.4,
+     81.48,
+     69.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.60871
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a price being worked out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9774961D46PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     326.95,
+     75.9,
+     70.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74063
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a price being worked out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY824EA67689PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     343.44,
+     93.5,
+     69.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.47975
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a price being worked out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY49DE15D0EFPLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     345.53,
+     66.72,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.01242
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a price being worked out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAFBED7E389PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     332.48,
+     54.22,
+     70.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.07238
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a price being worked out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB0016AF2D1PLACE",
+    "base": "King of the Murkmire.esp:098ECC",
+    "kind": "clutter",
+    "pos": [
+     341.64,
+     106.6,
+     71.03
+    ],
+    "rot": [
+     0.14032,
+     0.26447,
+     3.66989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a price being worked out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB7E5B4F89CPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     324.1,
+     105.98,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.63053
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a price being worked out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE20C5FCC44PLACE",
+    "base": "King of the Murkmire.esp:0F26C3",
+    "kind": "clutter",
+    "pos": [
+     339.48,
+     22.52,
+     68.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57844
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a price being worked out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3CACCA97F4PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     342.3,
+     80.08,
+     66.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01364
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a price being worked out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY695829E1BEPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     333.9,
+     115.78,
+     66.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.14089
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a price being worked out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7D9AD43B28PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     499.72,
+     428.34,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.60374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8A1533CE5EPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     485.25,
+     287.41,
+     19.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.8944
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC98CE8BAFAPLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     437.71,
+     42.98,
+     59.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.77943
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the drawing of the seam, weighted at its corners",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC310D85A92PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     448.44,
+     38.51,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.19032
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the drawing of the seam, weighted at its corners",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB4B0052F49PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     425.11,
+     53.48,
+     59.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15787
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the drawing of the seam, weighted at its corners",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB62E142B6FPLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     470.7,
+     33.77,
+     57.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.86297
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the drawing of the seam, weighted at its corners",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6DA4C214A0PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     35.58,
+     75.45,
+     13.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.63695
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCDDC284F15PLACE",
+    "base": "HearthFires.esm:00306C",
+    "kind": "clutter",
+    "pos": [
+     37.93,
+     102.22,
+     17.57
+    ],
+    "rot": [
+     3.06669,
+     0.17361,
+     1.38106
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3D0F95B3EBPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     41.22,
+     125.45,
+     13.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.69053
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB5859F6059PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     34.51,
+     154.34,
+     15.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.50395
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY31BD17B35APLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     35.08,
+     75.45,
+     63.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.50799
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCDD801C786PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     36.33,
+     104.31,
+     63.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.54526
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY661580D3ECPLACE",
+    "base": "HearthFires.esm:00306C",
+    "kind": "clutter",
+    "pos": [
+     41.03,
+     129.24,
+     67.71
+    ],
+    "rot": [
+     3.12024,
+     0.18774,
+     1.67695
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE17565661FPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     36.07,
+     155.11,
+     63.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.76015
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY31121AFA48PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     35.75,
+     68.45,
+     112.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.55943
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA131A3E7BPLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     38.25,
+     103.66,
+     114.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.86155
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY54D2A24FDCPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     36.23,
+     136.83,
+     112.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.79026
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB8340E135FPLACE",
+    "base": "HearthFires.esm:00306C",
+    "kind": "clutter",
+    "pos": [
+     39.0,
+     163.12,
+     116.92
+    ],
+    "rot": [
+     3.07351,
+     0.17638,
+     1.42026
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sample stones",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAAF1424A9DPLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     52.22,
+     351.26,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.70888
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF1E0F6F409PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     45.22,
+     365.26,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.55538
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY23228B3812PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     34.72,
+     351.26,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.06749
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFE3E27FF4BPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     30.52,
+     366.66,
+     58.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.45839
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC50DE97C0DPLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     20.04,
+     347.59,
+     57.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.08653
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5D152E88A4PLACE",
+    "base": "King of the Murkmire.esp:005C41",
+    "kind": "clutter",
+    "pos": [
+     28.42,
+     340.76,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.59686
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB3BD1FDD42PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     43.01,
+     342.48,
+     58.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.46522
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA9188061ACPLACE",
+    "base": "King of the Murkmire.esp:005C41",
+    "kind": "clutter",
+    "pos": [
+     16.52,
+     335.86,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.83846
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9E38A52AD0PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     20.02,
+     360.36,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.10078
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB637F8F307PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     23.22,
+     209.39,
+     18.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.09231
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4DF50555C1PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     14.46,
+     200.21,
+     18.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.012
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5730A36303PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     14.17,
+     217.95,
+     18.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3507
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3F273AC50FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     4.54,
+     207.78,
+     20.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.8644
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0D7C3F94ECPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     21.32,
+     202.03,
+     20.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.19308
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF023B0619FPLACE",
+    "base": "Skyrim.esm:0AEBF4",
+    "kind": "clutter",
+    "pos": [
+     51.17,
+     431.27,
+     119.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.3037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crocks and spoons",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6EC17AC866PLACE",
+    "base": "Skyrim.esm:0AEBF4",
+    "kind": "clutter",
+    "pos": [
+     37.17,
+     432.67,
+     119.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.95145
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crocks and spoons",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA2FDB9B2E6PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     31.57,
+     428.47,
+     119.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18697
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crocks and spoons",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA654E4B4B8PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     59.35,
+     431.41,
+     120.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15335
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crocks and spoons",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY914C145D0BPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     77.07,
+     432.67,
+     120.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.94899
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crocks and spoons",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4CCBA6A196PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     19.49,
+     430.81,
+     120.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.0691
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crocks and spoons",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF2B3DACBE6PLACE",
+    "base": "Skyrim.esm:0AEBF4",
+    "kind": "clutter",
+    "pos": [
+     80.57,
+     425.67,
+     119.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.039
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crocks and spoons",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY976F44738CPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     90.37,
+     431.97,
+     119.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74014
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crocks and spoons",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY645F7CD230PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     7.07,
+     427.77,
+     119.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.5883
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crocks and spoons",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFFB382E842PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     510.93,
+     436.77,
+     20.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.02602
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY085DD61B96PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     490.46,
+     429.11,
+     20.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.49983
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY854C4561A6PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     492.96,
+     418.75,
+     21.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88663
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3245AE65E9PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     486.43,
+     288.88,
+     7.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.55853
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF636DAF541PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "kind": "clutter",
+    "pos": [
+     484.88,
+     286.94,
+     17.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10678
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY83D719BF5FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     480.7,
+     280.09,
+     20.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.33022
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonEast",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1524017903PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     482.21,
+     291.22,
+     21.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.62178
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonEast",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY00DE46F618PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY00DE46F618PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     226.85,
+     200.68,
+     24.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.72822
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY050DE9E974PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY050DE9E974PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     224.24,
+     186.47,
+     74.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.41733
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY06F2808204PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY06F2808204PLACE",
+    "base": "King of the Murkmire.esp:080CB0",
+    "kind": "clutter",
+    "pos": [
+     93.36,
+     13.99,
+     63.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.20281
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY08E9DF1A08PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY08E9DF1A08PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     129.01,
+     27.3,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.41331
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY1286D330B5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1286D330B5PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     222.82,
+     206.28,
+     74.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70054
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY354BDFB991PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY354BDFB991PLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     226.27,
+     207.51,
+     49.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.43072
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY5C30227AF2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5C30227AF2PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     222.49,
+     163.69,
+     25.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.59027
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY702C1E81DAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY702C1E81DAPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     118.51,
+     13.3,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.868
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY7EAD407C06PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7EAD407C06PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     228.82,
+     172.63,
+     98.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35927
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY7F34A91634PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7F34A91634PLACE",
+    "base": "Dawnguard.esm:00A2A7",
+    "kind": "clutter",
+    "pos": [
+     98.92,
+     24.33,
+     68.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0787
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY7FE879A593PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7FE879A593PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     229.88,
+     200.68,
+     98.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.72175
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY827B8A49E0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY827B8A49E0PLACE",
+    "base": "King of the Murkmire.esp:080CB0",
+    "kind": "clutter",
+    "pos": [
+     60.46,
+     19.62,
+     63.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.91279
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY8CDA0CB9F3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8CDA0CB9F3PLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     224.75,
+     169.62,
+     73.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.63942
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAY952B2C1693PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY952B2C1693PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     111.51,
+     30.8,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.27674
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAYA81F815037PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA81F815037PLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     225.3,
+     172.24,
+     49.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57512
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAYA9791F1AC9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA9791F1AC9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     226.41,
+     188.91,
+     50.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69045
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAYB5937CA729PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB5937CA729PLACE",
+    "base": "Dawnguard.esm:00A2A7",
+    "kind": "clutter",
+    "pos": [
+     91.18,
+     34.84,
+     59.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.3122
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CarversYard",
+   "id": "LAYEDD0C08CFEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEDD0C08CFEPLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     223.84,
+     181.34,
+     24.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.73423
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY06F2808204PLACE",
+    "base": "Journey to Baan Malur.esp:1F1B51",
+    "kind": "clutter",
+    "pos": [
+     86.92,
+     17.39,
+     69.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.9152
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY952B2C1693PLACE",
+    "base": "Journey to Baan Malur.esp:1F1B51",
+    "kind": "clutter",
+    "pos": [
+     83.39,
+     29.15,
+     69.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.86931
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY702C1E81DAPLACE",
+    "base": "King of the Murkmire.esp:0F7AE7",
+    "kind": "clutter",
+    "pos": [
+     119.21,
+     22.4,
+     75.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.27674
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE82BFF8F6DPLACE",
+    "base": "King of the Murkmire.esp:0F7AE7",
+    "kind": "clutter",
+    "pos": [
+     138.81,
+     28.7,
+     75.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.41331
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7F34A91634PLACE",
+    "base": "King of the Murkmire.esp:0F7AE8",
+    "kind": "clutter",
+    "pos": [
+     153.81,
+     22.68,
+     69.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.1208
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC10BF27BD4PLACE",
+    "base": "King of the Murkmire.esp:0F7AE8",
+    "kind": "clutter",
+    "pos": [
+     149.75,
+     7.54,
+     69.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.77543
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB5937CA729PLACE",
+    "base": "King of the Murkmire.esp:0F7AE8",
+    "kind": "clutter",
+    "pos": [
+     122.22,
+     38.85,
+     69.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.09508
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCFB35408EBPLACE",
+    "base": "Dawnguard.esm:00A2A7",
+    "kind": "clutter",
+    "pos": [
+     60.48,
+     21.55,
+     68.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.98378
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDC95D8195EPLACE",
+    "base": "Dawnguard.esm:00A2A7",
+    "kind": "clutter",
+    "pos": [
+     46.36,
+     31.34,
+     68.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.48444
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY652A899CB2PLACE",
+    "base": "Dawnguard.esm:00A2A7",
+    "kind": "clutter",
+    "pos": [
+     61.79,
+     14.53,
+     68.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.26271
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY57F48D82A8PLACE",
+    "base": "Skyrim.esm:0F6910",
+    "kind": "clutter",
+    "pos": [
+     136.71,
+     12.6,
+     67.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79499
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY36ABAB96DDPLACE",
+    "base": "Skyrim.esm:0F6910",
+    "kind": "clutter",
+    "pos": [
+     129.71,
+     34.3,
+     59.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.98288
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the piece being argued over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY00DE46F618PLACE",
+    "base": "King of the Murkmire.esp:0F7AE7",
+    "kind": "clutter",
+    "pos": [
+     224.75,
+     201.38,
+     31.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.72822
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEDD0C08CFEPLACE",
+    "base": "King of the Murkmire.esp:0F7AE8",
+    "kind": "clutter",
+    "pos": [
+     224.38,
+     183.93,
+     25.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.73423
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY354BDFB991PLACE",
+    "base": "King of the Murkmire.esp:0F7AE7",
+    "kind": "clutter",
+    "pos": [
+     227.43,
+     201.38,
+     56.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.73608
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA9791F1AC9PLACE",
+    "base": "King of the Murkmire.esp:0F7AE8",
+    "kind": "clutter",
+    "pos": [
+     225.54,
+     183.51,
+     50.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57512
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1286D330B5PLACE",
+    "base": "King of the Murkmire.esp:0F7AE7",
+    "kind": "clutter",
+    "pos": [
+     224.92,
+     199.98,
+     80.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70054
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY050DE9E974PLACE",
+    "base": "King of the Murkmire.esp:0F7AE8",
+    "kind": "clutter",
+    "pos": [
+     224.67,
+     179.44,
+     74.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.73881
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7FE879A593PLACE",
+    "base": "King of the Murkmire.esp:0F7AE8",
+    "kind": "clutter",
+    "pos": [
+     225.93,
+     204.48,
+     99.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37047
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7EAD407C06PLACE",
+    "base": "King of the Murkmire.esp:0F7AE7",
+    "kind": "clutter",
+    "pos": [
+     226.2,
+     184.55,
+     105.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.52509
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversYard",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2189933105PLACE",
+    "base": "King of the Murkmire.esp:0F7AE8",
+    "kind": "clutter",
+    "pos": [
+     225.9,
+     161.98,
+     99.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.58188
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CarversYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small carved beasts and tiles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 2,
+   "at": "2026-12-24T05:05:21Z"
+  }
+ ]
+}

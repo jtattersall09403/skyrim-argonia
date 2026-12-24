@@ -7,8 +7,9 @@ the machine's admission tool.
         a room its builder furnished (furnish.json beside room.json): placed, proved and drawn in one run (furnish.py)
     python -m tools.places.placing space <place> <space> --from <his outdoors/<space> folder> --draft <ProjectDraft> [--out DIR]
         an outdoor space its builder furnished: placed and proved in one run (open_air.py)
-    python -m tools.places.placing rooms <place> --from <folder of room folders> [--rooms A,B] [--views N] [--again]
-        every room its builder handed over: taken in, drawn with its real pieces, put into the gallery (rooms.py)
+    python -m tools.places.placing rooms <place> --from <folder of room folders> [--rooms A,B] [--again] [--write "<why>"] [--draw A,B | all]
+        every room its builder handed over, placed and proved in one process, written into the place files, and then those
+        a reader will look at drawn with their real pieces and put into the gallery (rooms.py)
     python -m tools.places.placing cell --source <source id> <cell> | <place> <room> [--ops ops.json] [--out DIR]
         any furnished interior, the game's own among them, drawn as our rooms are and what is in it counted (measure_room.py)
     python -m tools.places.placing table <out.json>
@@ -46,11 +47,11 @@ def _opt(rest: list, name: str, many: bool = False):
 
 
 def main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "space", "cell", "count",
+    if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "batch", "space", "cell", "count",
                                    "streets"):
         print(__doc__)
         return 2
-    if argv[0] == "rooms":           # it starts each room's own run, and each comes through admission by itself
+    if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
         from . import rooms
         return rooms.main(argv[1:])
     if argv[0] == "cell":
@@ -73,6 +74,9 @@ def main(argv: list[str]) -> int:
         for r in queries.sizes([dict(id=b, base=b) for b in rest if not b.startswith("--")]):
             print(json.dumps(r))
         return 0
+    if verb == "batch":
+        from . import rooms
+        return rooms.batch(rest)
     if verb == "furnish":
         from . import furnish
         return furnish.main(rest)

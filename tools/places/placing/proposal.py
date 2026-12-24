@@ -27,6 +27,7 @@ FAR, NEAREST = 9.0, 10   # a side of the room, or `wall`: its faces within this 
 PITCH = (0.2, 0.4, 0.7, 1.0)      # how far a stall may stand off the middle of a pitch in the open
 CORDS = tuple(range(25, 401, 25))      # the lengths a cord is made in (ware/pieces.py), in centimetres
 NEAR = 1.7               # how far from its set a part may stand when its own side there is taken
+STRIDE = 0.12            # and then a longer one, to 0.84 m, while the same wall is behind it
 SLIDE = 0.03         # a step along its wall for what the drawn shape does not quite let stand where it was put
 AIR = ("hung", "over", "pinned")   # nothing under it holds it
 AIRY = 0.12          # the least air between two hanging things
@@ -321,9 +322,13 @@ class Placer:
         o = self._parent(r["on"], ctx) if r.get("on") else None
         why, none = None, True
         slides = (0.0, *(k * SLIDE for k in (1, -1, 2, -2, 3, -3))) if r.get("along") else (0.0,)
+        if r.get("along") and not o and not r.get("or"):      # none of those: the nearest clear place along the same wall
+            slides += tuple(s for k in range(1, 8) for s in (k * STRIDE, -k * STRIDE))
         for n, ((x, y, z, yaw), s) in enumerate((q, s) for q in (r["pose"], *(r.get("or") or ())) for s in slides):      # `or`: the other spots that would do as well
             dx, dy = (v * s for v in r.get("along") or (0, 0))
             p = self._posed(t, [x + dx, y + dy, z], yaw)
+            if abs(s) >= STRIDE and not self._same_wall(p, r["along"], s):
+                continue
             if not r.get("air"):
                 zz, why = self.space.rest(p, z, o, 0.12, 0.3)
                 if zz is None:
@@ -337,6 +342,16 @@ class Placer:
             yield p, r.get("on"), notes, self._allow(t, ctx)
         if none:
             raise Unplaced(un("NO_SUPPORT", f"where it was put, {why}"))
+
+    def _same_wall(self, p: Posed, along, s: float) -> bool:
+        """Whether the wall a thing was put against still stands behind the whole of it, moved `s` along that wall."""
+        a = np.array([*along, 0.0])
+        lo, hi = p.box()
+        mid, half = (lo + hi) / 2, float(np.abs((hi - lo) @ np.abs(a))) / 2 - 0.05
+        q = np.array([mid - a * s, mid - a * half, mid, mid + a * half])
+        d = [self.space.fab_rays.cast(q, back * np.array([a[1], -a[0], 0.0]))[0] for back in (1.0, -1.0)]
+        d = min(d, key=lambda v: float(v[0]))
+        return bool((np.abs(d[1:] - d[0]) < 0.05).all())
 
     _pinned = _put
 

@@ -136,7 +136,13 @@ class Use:
             got = use_space.faults(piece, others + [me])     # seat bears on it all over is Space.rest's own measure
             return [w for w in got if "of its footprint has floor" not in w] if hasattr(self.sc, "homes") else got
         if self.used(t.id):
-            f = self.on_fire(t.id, faults(me))
+            said = faults(me)
+            f = self.on_fire(t.id, said)
+            if said and not f and any("no way in" in w for w in said):     # its cook would stand in the flame: another side first, where one is clear
+                for x, y, z, yaw in t.raw["put_at"].get("or") or ():
+                    q = self.piece(t.id, p.moved((x, y, p.at[2]), yaw))
+                    if not any("no way in" in w for w in faults(q)):
+                        return no("NO_USE", "its cook would stand in the flame there")
             if f:
                 return no("NO_USE", "a person could not use it there: " + self.plain(f[0]), by=by(f[0]))
         lo, hi = p.box()
@@ -194,7 +200,8 @@ def besides(beside, stands: set) -> list:
     return out
 
 
-def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, *, after=None, beside=()) -> dict:
+def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, *, after=None, beside=(), read=None) -> dict:
+    """`read`: the room as the caller has read it already ((its Space, what it was read without)), taken where it is the same room."""
     from tools.places import layout
     from tools.places.look.verbs import _filed
     from tools.places.ware import key_of as ware_key
@@ -220,9 +227,11 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     session = session + besides(beside, standing_ids(place, room, session) if beside else set())
     old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
     without = set(rid.values()) | {r["id"] for r in old}
-    sc = outdoors.gather(place, lay, session, without=without) if out_ else scene.gather(place, room, session, without=without, his=bool(lay.get("his")))
+    same = read is not None and not out_ and not any(str(q["id"]) in without or str(q["id"]).split(".")[-1] in without for q in read[0].scene.look) and set(read[1]) <= without
+    sc = outdoors.gather(place, lay, session, without=without) if out_ else read[0].scene if same else \
+        scene.gather(place, room, session, without=without, his=bool(lay.get("his")))
     t1 = time.time()
-    sp = outdoors.read(sc) if out_ else Space(sc)
+    sp = outdoors.read(sc) if out_ else read[0] if same else Space(sc)
     lost = sp.name_faces(lay.get("faces"))
     t2 = time.time()
     bodies, meas, wrong = bodies_of(things, seen)

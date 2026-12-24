@@ -24,6 +24,7 @@ from .lay import number
 HERE = Path(__file__).parent
 MOVED = 0.05         # a piece that comes to stand this far from where the kit's check had it is said
 SOLD = 7             # kinds on a selling top: the middle of Skyrim's own shop counters (newworld/sources/life/skyrim_counters.json)
+OWN = 3              # a trade with this many kinds of its own sells those and nothing of the household's
 VARIED = 5           # fewer shapes than this on one top read as one thing copied
 OPEN = ("King of the Murkmire.esp:08EADD", "ware:DeepBasket", "ware:OpenCrate")      # what is seen into from above
 MUST = ("bed",)      # what a room is never without, said `must` or not
@@ -134,11 +135,18 @@ def _along(row: dict, t) -> list | None:
 GREAT = ("temple", "hall", "guard", "office", "inn")      # a room about one thing, which its door looks at
 STANDS = 0.12         # m: a thing lower than this is put on a top, not stood on the floor along a wall
 OVER_FIRE = 0.45      # m: a pot, a spit or a grate this near a fire's middle is that fire's own
-EASE = sorted(((i * 0.03, j * 0.03) for i in range(-3, 4) for j in range(-3, 4) if i or j), key=lambda q: (round(q[0] ** 2 + q[1] ** 2, 6), q))
+LITTLE_FLAMES = ("candle", "lamp", "lantern", "sconce", "torch")
+
+
+def _rings(step: float, n: int, over: int = 0) -> list:
+    return sorted(((i * step, j * step) for i in range(-n, n + 1) for j in range(-n, n + 1) if max(abs(i), abs(j)) > over), key=lambda q: (round(q[0] ** 2 + q[1] ** 2, 6), q))
+
+
+EASE = _rings(0.03, 3) + _rings(0.06, 6, 1)       # to 0.36 m: a pier or a sill the plain box did not know stands a hand and more into a berth
 
 
 def _eased(row: dict, pose: list) -> list:
-    """The other spots of a thing that fills a berth or a niche, the nearest first and none a hand's breadth away: its place
+    """The other spots of a thing that fills a berth or a niche, the nearest first and none half a metre away: its place
     was given for a plain box, and the real wall may lean in or a blanket hang wider than the frame."""
     return [[pose[0] + dx, pose[1] + dy, *pose[2:]] for dx, dy in EASE] if "fills" in row["put"] else []
 
@@ -163,6 +171,11 @@ def let_down(room, t, z: float, top: tuple) -> dict:
     return dict(pose=pose, **({"cord": [cm, [float(x), float(y), head + up - 0.006]]} if cm else {}))
 
 
+def _over_fire(record: dict, x: float, y: float) -> dict | None:
+    """The hearth or oven a thing stands over, never the candle a bed stands by."""
+    return next((f for f in record.get("fires") or [] if f["kind"] not in LITTLE_FLAMES and np.hypot(f["at"][0] - x, f["at"][1] - y) < OVER_FIRE), None)
+
+
 def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
     """The layout's things: each piece where its relation put it, with who stands at it."""
     from . import table as shapes
@@ -184,8 +197,13 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
             row["put_at"]["or"] = near
         if (lean := shapes.words().get(r["piece"], {}).get("tip")):      # a flat thing hung up: a map, a tapestry
             row["tip"] = lean
-        if (room.parts.get(t.on) or {}).get("role") == "light" or any(np.hypot(f["at"][0] - x, f["at"][1] - y) < OVER_FIRE for f in record.get("fires") or []):      # a pot on the fire stands where the fire is
+        fire = _over_fire(record, x, y)
+        if (room.parts.get(t.on) or {}).get("role") == "light" or fire:      # a pot on the fire stands where the fire is
             row["put_at"]["fire"] = True
+            if fire and t.on is None and k != "over":        # the same place with its cook on another side of the flame
+                fx, fy = fire["at"][:2]
+                row["put_at"]["or"] = [*row["put_at"].get("or", []), *([fx + (x - fx) * c - (y - fy) * s, fy + (x - fx) * s + (y - fy) * c, z, float(np.degrees(a)) + n]
+                                       for n, c, s in ((180.0, -1, 0), (90.0, 0, 1), (270.0, 0, -1)))]
         if not (r.get("must") or r.get("role") in MUST):
             row["optional"] = True
         if "use" in t.piece and r["id"] not in sat_at and t.on is None:
@@ -196,6 +214,11 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
             row["put_at"].update(let_down(room, t, z, tip(row["base"])))
         out.append(row)
     return out
+
+
+def enough(n: int, selling: bool, roles: list) -> bool:
+    """Whether a top has kinds enough: a trade with goods of its own sells those, and its shelf holds no supper."""
+    return n >= (SOLD if selling else VARIED) or (selling and n >= OWN and any(r.startswith("trade ") for r in roles))
 
 
 def spread(room, name: str, much: dict, seed: str, items: list, most=None, vessels=None) -> list:
@@ -455,7 +478,8 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
         thing over and over; only what the top has the depth for."""
         got: list = []
         for q in [*(kind.get(where) or ()), *([table["own"]["any"]] if kind.get(where) and where in ("top", "boards", "counter") else ())]:
-            if len(dict.fromkeys(b for v in got for b in shapes[v])) >= (SOLD if kind is kinds["for sale"] else VARIED):
+            n = len(dict.fromkeys(b for v in got for b in shapes[v]))
+            if enough(n, kind is kinds["for sale"], got):
                 break
             got += [v for v in (q if isinstance(q, list) else [q])
                     if v in roles and v not in got and (deep is None or any(min(size(b)[:2]) < deep - 0.02 for b in shapes[v]))]
@@ -565,7 +589,7 @@ def varied(rows: list, room: str) -> None:
             r["base"] = b
 
 
-def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True) -> dict:
+def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eyes: bool = True) -> dict:
     """The room placed, proved and drawn from its builder's furnish.json. What is said back is in `back`."""
     from tools.places import kit_intake, layout
     from tools.places.ware import key_of
@@ -612,10 +636,12 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True) -> 
 
     def after(space, refs, boxes, full):
         from . import picture
+        if not eyes:
+            return
         drawn["shots"] = picture.shots(space, refs, boxes, great=(furnish.get("kind") or "home") in GREAT)
         if sheet:
             drawn.update(picture.draw(space, refs, boxes, f"{room}: furnished by its builder; {full['verdict']}, {full['counts']}", out / "sheet.jpg"))
-    full = run.place_layout(place, room, asked, out, after=after)
+    full = run.place_layout(place, room, asked, out, after=after, read=(sp, set(house["replaces"])))
     by, was = {r["id"]: r for r in full["things"]}, {r["id"]: r for r in rows}
     moved = {}
     for i, r in by.items():

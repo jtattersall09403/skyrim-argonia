@@ -321,44 +321,8 @@
  },
  "agent_saves_applied": [
   "agent-20261224T033700",
-  "agent-20261224T045722"
- ],
- "stations": {
-  "added": [
-   {
-    "station": "anvil",
-    "id": "tsonac.1YCZH1A7WWHT3H8MPQZ28S10WM",
-    "base": "Skyrim.esm:01A2AD",
-    "space": "exterior",
-    "by": "tsonac.B5W8KE1TR6C74P340C05VKYAD1"
-   },
-   {
-    "station": "grindstone",
-    "id": "tsonac.ZFJKS0CQGCC3KXRVDD0QT06F09",
-    "base": "Skyrim.esm:06E9C2",
-    "space": "exterior",
-    "by": "tsonac.B5W8KE1TR6C74P340C05VKYAD1"
-   },
-   {
-    "station": "armour-workbench",
-    "id": "tsonac.37RJKFZJ92A60671FM2EPM7DQ1",
-    "base": "Skyrim.esm:0D932F",
-    "space": "exterior",
-    "by": "tsonac.B5W8KE1TR6C74P340C05VKYAD1"
-   },
-   {
-    "station": "tanning-rack",
-    "id": "tsonac.4AKMD3V7P3MWGEHHHD8CKMWMDB",
-    "base": "King of the Murkmire.esp:0AAE85",
-    "space": "exterior",
-    "by": "tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ"
-   }
-  ],
-  "found": {
-   "shrine": [
-    "tsonac.TJRPZ16Y8WPKEAJTE672QBY4NY"
-   ]
-  },
-  "missing": []
- }
+  "agent-20261224T045722",
+  "agent-20261224T050521",
+  "agent-20261224T051554"
+ ]
 }

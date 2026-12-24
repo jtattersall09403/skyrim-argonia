@@ -70,7 +70,7 @@ def size_of(piece: dict) -> list:
     return [*np.ptp(p, axis=0).round(3).tolist(), round(max(q["z"][1] for q in piece["layers"]), 3)]
 
 
-def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None) -> dict:
+def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None, eyes: bool = True) -> dict:
     from tools.places.ware import key_of
 
     from . import compose, household, outdoors, picture, run
@@ -119,7 +119,8 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
     drawn = {}
 
     def after(area, refs, boxes, full):
-        drawn["shots"] = picture.shots(area, refs, boxes)
+        if eyes:
+            drawn["shots"] = picture.shots(area, refs, boxes)
     full = run.place_layout(place, "exterior", asked, out, after=after)
     was, was_put = {r["id"]: r for r in rows}, {t["id"]: t["put_at"]["pose"] for t in new}
     slid = {}
@@ -133,14 +134,14 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
                 slid[i] = round(d, 3)
     need = {r["id"] for r in furnish["things"] if r.get("must") or r.get("role") in MUST}
     must = [i for i in back if i in need]
-    eyes = [dict(eye=(np.asarray(v[0], float) * UNITS + record["world"]).round(1).tolist(), to=(np.asarray(v[1], float) * UNITS + record["world"]).round(1).tolist())
+    his_eyes = [dict(eye=(np.asarray(v[0], float) * UNITS + record["world"]).round(1).tolist(), to=(np.asarray(v[1], float) * UNITS + record["world"]).round(1).tolist())
             for v in (record.get("views") or {}).values()]
     # with nothing new on the ground there is no walk to prove: what stands is the city's
     still = all(r["result"] == "OPTIONAL_OMITTED" or r["id"] in stands and r["result"] in ("PLACED", "UNVERIFIED") for r in full["things"])
     got = dict(place=place, space=space, verdict="to mend" if must else "clear" if still else full["verdict"], back=back, moved=slid, stale=stale, goods_said=odd + lost + full["stood_up"],
                counts=full["counts"], walking=full["walking"].get("own") or [], seconds=round(time.time() - t0, 1), solve=full["seconds"], peak_gb=full["peak_gb"],
                containers={r["id"]: {k: r.get(k) for k in ("owner", "contents", "lock")} for r in rows if r.get("role") == "container"},
-               people=[dict(q, at=q["at"]) for q in record.get("people") or []], shots=drawn.get("shots") or [], eyes=eyes,
+               people=[dict(q, at=q["at"]) for q in record.get("people") or []], shots=drawn.get("shots") or [], eyes=his_eyes,
                loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith(".cord")))
     if must:
         (out / "ops.json").unlink(missing_ok=True)
