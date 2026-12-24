@@ -155,7 +155,7 @@ It promises the player: Innkeeper or food seller: at the driver's seat: smoked m
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. A Naga camp to the south, and the lodgers. <!-- place_note:outpost-2-m68/dangers --> <!-- place_law:outpost-2-m68; place_danger:outpost-2-m68 -->
 
-The nearest stop is the boat stop at Stormhold, 850 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 670 m north-east), Nuxhal (track, 730 m north-east), The Naga's Throat (track, 760 m south-west), Tenmal (track, 940 m north) and Reeka-Veesa (track, 1.1 km east). <!-- travel_approach:outpost-2-m68; road_node:place=outpost-2-m68 -->
+The nearest stop is the boat stop at Helstrom, 1.1 km away across the marsh on foot. Roads run from it to Weaverbird (track, 140 m north-west), Tenmal Pits (track, 670 m north-east), Nuxhal (track, 730 m north-east), The Naga's Throat (track, 760 m south-west), Tenmal (track, 940 m north) and Reeka-Veesa (track, 1.1 km east). <!-- travel_approach:outpost-2-m68; road_node:place=outpost-2-m68 -->
 
 
 ### Surkina
@@ -241,7 +241,7 @@ It promises the player: Lesser treasure: rings, coins, gems and gold wire that t
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles below the nesting end, fat on fledglings. <!-- place_note:outpost-1-m67/dangers --> <!-- place_law:outpost-1-m67; place_danger:outpost-1-m67 -->
 
-The nearest stop is the boat stop at Stormhold, 990 m away by road. Roads run from it to Surkina (track, 310 m north). <!-- travel_approach:outpost-1-m67; road_node:place=outpost-1-m67 -->
+The nearest stop is the boat stop at Stormhold, 990 m away by road. Roads run from it to Ranvos Landing (track, 140 m south-east) and Surkina (track, 310 m north). <!-- travel_approach:outpost-1-m67; road_node:place=outpost-1-m67 -->
 
 
 ### Nenria
