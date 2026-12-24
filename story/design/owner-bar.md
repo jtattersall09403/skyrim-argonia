@@ -173,6 +173,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - So a place's idea is wonder and discovery from Black Marsh's lore, never tolls, tallies or records. Project Tamriel's
   names may be tweaked. A place's type guides only its above-ground scale; its underground is any size, designed place by
   place. A place promises only what our custom kits can build.
+- Authoring a minor place (chat, 2026-12-24): "90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect. The actual silhouette images should be treated as rough guides, and can be edited or changed - The main thing is that I want all of these places really properly authored and designed as exciting discoveries and experiences, in line with the verbatim comment I put on the issue, and designed in such a way that, from the ground up, metaphorically speaking, they will all have unique silhouettes. So you can use the existing generated silhouette stuff as a guide, but don't design exactly to it necessarily. Or at least, don't let it get in the way of interesting design. The interesting and exciting design is more important. And the end result needs to be unique silhouettes, but the current set of unique silhouettes we have can just be a starting point or an inspiration and can be changed. Do some more research on how Morrowind achieved its level of uniqueness, unusualness, alien experience, and feeling and vibe, and apply to this authoring design work too."
 
 ## Shape of a quest and a line of quests
 
