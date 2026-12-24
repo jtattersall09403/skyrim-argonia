@@ -38,3 +38,20 @@ def test_the_mark_goes_when_the_reading_passes_and_only_a_broken_reading_stops_a
         assert P.main(["--update", "--at", "HEAD"]) == P.main(["--update"]) == rc
         assert ("Hall" in capsys.readouterr().out) == (read != "passed")
         assert P.main(["--update", "--at", "HEAD", "elsewhere"]) == 0
+
+
+def test_a_staged_room_is_marked_from_the_checkout_its_models_link_into(tmp_path, monkeypatch, capsys):
+    """Thorn's rooms are staged outside their checkout, and its `Canal04.1` is our `Canal04_1`."""
+    from tools.places import kit_intake as K
+    kit, stage = tmp_path / "kit", tmp_path / "stage"
+    for d in (kit / "tools", kit / "work/Data", kit / "cities/x/draft", stage):
+        d.mkdir(parents=True)
+    (kit / "tools/register.py").write_text("")
+    (kit / "cities/x/draft/seen.json").write_text(json.dumps([{"room": "Hall.1", "read": "broken", "says": "a hole"}]))
+    for a in (("init", "-q"), ("add", "-A"), ("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x")):
+        subprocess.run(["git", "-C", str(kit), *a], check=True)
+    (stage / "Data").symlink_to(kit / "work/Data")
+    got = []
+    monkeypatch.setattr(P, "mark", lambda place, n, commit, row: got.append((n, len(commit), (row or {}).get("read"))) or "x")
+    K.provisional(stage, "x", ["Hall_1", "Loft"])
+    assert got == [("Hall_1", 40, "broken"), ("Loft", 40, None)]

@@ -118,8 +118,8 @@ def painted(export: Path) -> None:
 
 
 def checkout(export: Path) -> Path | None:
-    """The kit checkout an export was made in."""
-    return next((p for p in export.resolve().parents if (p / "tools" / "register.py").is_file()), None)
+    """The kit checkout an export was made in; a staged one (kit_stage) lies elsewhere and its Data is a link into it."""
+    return next((p for f in (export, export / "Data") for p in f.resolve().parents if (p / "tools" / "register.py").is_file()), None)
 
 
 def unseen_by_a_stranger(export: Path) -> list[str]:
@@ -149,8 +149,8 @@ def provisional(export: Path, place: str, names: list[str]) -> None:
     if root is None:
         raise SystemExit(f"{export} is in no checkout of the kit: the rooms' commit cannot be written")
     commit = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-    rows = {r["room"]: r for f in sorted(root.glob("cities/*/draft/seen.json")) for r in json.loads(f.read_text(encoding="utf-8")) if r.get("room")}
-    said = Counter(mark(place, n, commit, rows.get(n)) for n in names)
+    rows = {re.sub(r"\W", "_", r["room"]): r for f in sorted(root.glob("cities/*/draft/seen.json")) for r in json.loads(f.read_text(encoding="utf-8")) if r.get("room")}
+    said = Counter(mark(place, n, commit, rows.get(re.sub(r"\W", "_", n))) for n in names)
     print(f"kit {commit[:8]}: " + ", ".join(f"{v} {k}" for k, v in said.items()) + "; every one not passed is marked provisional")
 
 

@@ -242,3 +242,7 @@
 {"t": "cmd", "place": "thorn", "verb": "look", "sub": "at", "kind": "looking", "start": 1798145732.99, "end": 1798145807.68, "secs": 74.7, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798083767", "args": "thorn at 205960,164980 --stand 205300,165330 --clean --clear --size 1600x900", "counts": {}}
 {"t": "cmd", "place": "thorn", "verb": "look", "sub": "stop", "kind": "looking", "start": 1798146143.54, "end": 1798146146.29, "secs": 2.8, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798083767", "args": "thorn stop", "counts": {}}
 {"t": "pass", "at": 1798146146.76, "edge": "end", "what": "take Thorn and Fort Thornmoth in from the kit", "pass": "p1798083767"}
+{"t": "pass", "at": 1798152041.59, "edge": "start", "what": "take in Thorn's rooms, then the fort's rooms, then the outside", "id": "p1798152041", "tree": "/home/ubuntu/argonia-wt/thorn-intake", "branch": "thorn-intake"}
+{"t": "phase", "at": 1798152042.05, "name": "rooms 5650f447", "note": "", "pass": "p1798152041"}
+{"t": "cmd", "place": "thorn", "verb": "look", "sub": "at", "kind": "looking", "start": 1798152245.84, "end": 1798152387.96, "secs": 142.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798152041", "args": "thorn at 207800,168190 --help", "counts": {}}
+{"t": "cmd", "place": "thorn", "verb": "look", "sub": "section", "kind": "looking", "start": 1798152745.43, "end": 1798152786.65, "secs": 41.2, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798152041", "args": "thorn section --help", "counts": {}}
