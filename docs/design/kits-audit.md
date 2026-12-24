@@ -425,7 +425,7 @@ queued, 1 blocked); none is verified. The register never repeats those items.
 ## 7. Places made from a source place
 
 Nenria and Urvyn Farm if the lead so decides when each is reached (2026-12-23), and the places already drafted from one (Helstrom, Jal-Veesa,
-Karsh-Naal Camp, Ashgate Landing, Reed-Sill Weir, Teel-Fen Weir). Every other place is built
+Karsh-Naal Camp, Ashgate Landing, Highwater, Teel-Fen). Every other place is built
 custom from its kits, and the match of source places (`newworld/sources/source_match/`) has no row for it.
 
 ## 8. What the Gideon repo cannot yet do (read at 8906367)

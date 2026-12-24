@@ -2044,15 +2044,15 @@
   },
   {
    "id": "outpost-m11-m63",
-   "name": "Reed-Sill Weir",
+   "name": "Highwater",
    "disposition_id": "friendly",
    "reward_band_id": "D1",
    "danger_tier": "T1",
-   "wealth_score": 28,
-   "band": "P1",
+   "wealth_score": 36,
+   "band": "P2",
    "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "score 28 = outpost 6 + importance 1 5 + population 3 6 + trade 8 (2 roads, major, 0 traders) + economy +3 (+market) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D1 T1)",
+   "ceiling_tier": "T2",
+   "why": "score 36 = outpost 6 + importance 3 15 + population 4 7 + trade 8 (2 roads, major, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D1 T1)",
    "owner": null
   },
   {
@@ -2304,15 +2304,15 @@
   },
   {
    "id": "outpost-m6-m66",
-   "name": "Teel-Fen Weir",
-   "disposition_id": "wary",
+   "name": "Teel-Fen",
+   "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
-   "wealth_score": 24,
-   "band": "P1",
+   "wealth_score": 31,
+   "band": "P2",
    "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "score 24 = outpost 6 + importance 1 5 + population 3 6 + trade 4 (1 roads, 1 traders) + economy +3 (+market) -> P1 Poor; ceiling T1 (wary: its people's own goods, its wealth's T1; reward band D2 T2)",
+   "ceiling_tier": "T2",
+   "why": "score 31 = outpost 6 + importance 3 15 + population 3 6 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D2 T2)",
    "owner": null
   },
   {

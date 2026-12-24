@@ -143,9 +143,7 @@
 {"id":"cite-place-give-outpost-m13-m65-0","kind":"reasoning","title":"place_give:outpost-m13-m65/0","locator":"place_give:outpost-m13-m65/0"}
 {"id":"cite-place-give-outpost-m13-m65-2","kind":"reasoning","title":"place_give:outpost-m13-m65/2","locator":"place_give:outpost-m13-m65/2"}
 {"id":"cite-place-give-outpost-m13-m65-5","kind":"reasoning","title":"place_give:outpost-m13-m65/5","locator":"place_give:outpost-m13-m65/5"}
-{"id":"cite-place-give-outpost-m6-m66-1","kind":"reasoning","title":"place_give:outpost-m6-m66/1","locator":"place_give:outpost-m6-m66/1"}
 {"id":"cite-place-give-outpost-m6-m66-3","kind":"reasoning","title":"place_give:outpost-m6-m66/3","locator":"place_give:outpost-m6-m66/3"}
-{"id":"cite-place-give-outpost-m6-m66-4","kind":"reasoning","title":"place_give:outpost-m6-m66/4","locator":"place_give:outpost-m6-m66/4"}
 {"id":"cite-place-give-outpost-m6-m66-6","kind":"reasoning","title":"place_give:outpost-m6-m66/6","locator":"place_give:outpost-m6-m66/6"}
 {"id":"cite-place-give-thorn-0","kind":"reasoning","title":"place_give:thorn/0","locator":"place_give:thorn/0"}
 {"id":"cite-place-give-thorn-1","kind":"reasoning","title":"place_give:thorn/1","locator":"place_give:thorn/1"}
@@ -257,7 +255,6 @@
 {"id":"cite-place-note-mine-25-m68-hooks","kind":"reasoning","title":"place_note:mine-25-m68/hooks","locator":"place_note:mine-25-m68/hooks"}
 {"id":"cite-place-note-mine-28-m65-economy","kind":"reasoning","title":"place_note:mine-28-m65/economy","locator":"place_note:mine-28-m65/economy"}
 {"id":"cite-place-note-outpost-23-m64-hooks","kind":"reasoning","title":"place_note:outpost-23-m64/hooks","locator":"place_note:outpost-23-m64/hooks"}
-{"id":"cite-place-note-outpost-m11-m63-conflict","kind":"reasoning","title":"place_note:outpost-m11-m63/conflict","locator":"place_note:outpost-m11-m63/conflict"}
 {"id":"cite-place-note-outpost-m11-m63-economy","kind":"reasoning","title":"place_note:outpost-m11-m63/economy","locator":"place_note:outpost-m11-m63/economy"}
 {"id":"cite-place-note-outpost-m11-m63-hooks","kind":"reasoning","title":"place_note:outpost-m11-m63/hooks","locator":"place_note:outpost-m11-m63/hooks"}
 {"id":"cite-place-note-outpost-m11-m63-people","kind":"reasoning","title":"place_note:outpost-m11-m63/people","locator":"place_note:outpost-m11-m63/people"}
@@ -267,12 +264,7 @@
 {"id":"cite-place-note-outpost-m13-m65-hooks","kind":"reasoning","title":"place_note:outpost-m13-m65/hooks","locator":"place_note:outpost-m13-m65/hooks"}
 {"id":"cite-place-note-outpost-m13-m65-people","kind":"reasoning","title":"place_note:outpost-m13-m65/people","locator":"place_note:outpost-m13-m65/people"}
 {"id":"cite-place-note-outpost-m13-m65-present","kind":"reasoning","title":"place_note:outpost-m13-m65/present","locator":"place_note:outpost-m13-m65/present"}
-{"id":"cite-place-note-outpost-m6-m66-conflict","kind":"reasoning","title":"place_note:outpost-m6-m66/conflict","locator":"place_note:outpost-m6-m66/conflict"}
-{"id":"cite-place-note-outpost-m6-m66-dangers","kind":"reasoning","title":"place_note:outpost-m6-m66/dangers","locator":"place_note:outpost-m6-m66/dangers"}
-{"id":"cite-place-note-outpost-m6-m66-faith","kind":"reasoning","title":"place_note:outpost-m6-m66/faith","locator":"place_note:outpost-m6-m66/faith"}
-{"id":"cite-place-note-outpost-m6-m66-hooks","kind":"reasoning","title":"place_note:outpost-m6-m66/hooks","locator":"place_note:outpost-m6-m66/hooks"}
 {"id":"cite-place-note-outpost-m6-m66-people","kind":"reasoning","title":"place_note:outpost-m6-m66/people","locator":"place_note:outpost-m6-m66/people"}
-{"id":"cite-place-note-outpost-m6-m66-present","kind":"reasoning","title":"place_note:outpost-m6-m66/present","locator":"place_note:outpost-m6-m66/present"}
 {"id":"cite-place-note-ovezza-hooks","kind":"reasoning","title":"place_note:ovezza/hooks","locator":"place_note:ovezza/hooks"}
 {"id":"cite-place-note-ovezza-people","kind":"reasoning","title":"place_note:ovezza/people","locator":"place_note:ovezza/people"}
 {"id":"cite-place-note-oxayo-economy","kind":"reasoning","title":"place_note:oxayo/economy","locator":"place_note:oxayo/economy"}
@@ -373,7 +365,7 @@
 {"id":"dossier-story-lore-topics-fauna-hazards-md","kind":"dossier","title":"Fauna, flora and hazards","locator":"story/lore/topics/fauna-hazards.md"}
 {"id":"dossier-story-lore-topics-foreign-powers-md","kind":"dossier","title":"foreign-powers.md","locator":"story/lore/topics/foreign-powers.md"}
 {"id":"dossier-story-lore-topics-guilds-and-orders-md","kind":"dossier","title":"guilds-and-orders.md","locator":"story/lore/topics/guilds-and-orders.md"}
-{"id":"dossier-story-lore-topics-hist-and-sap-md","kind":"dossier","title":"hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md"}
+{"id":"dossier-story-lore-topics-hist-and-sap-md","kind":"dossier","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md"}
 {"id":"dossier-story-lore-topics-hist-placement-md","kind":"dossier","title":"Hist placement","locator":"story/lore/topics/hist-placement.md"}
 {"id":"dossier-story-lore-topics-history-timeline-md","kind":"dossier","title":"history-timeline.md","locator":"story/lore/topics/history-timeline.md"}
 {"id":"dossier-story-lore-topics-kothringi-md","kind":"dossier","title":"story/lore/topics/kothringi.md","locator":"story/lore/topics/kothringi.md"}
@@ -393,6 +385,8 @@
 {"id":"extrapolation-docs-design-town-character-md","kind":"extrapolation","title":"the place's character, from its record and the living-towns study","locator":"docs/design/town-character.md"}
 {"id":"extrapolation-extrapolation-a-family-that-grew-one-as-large-as-a-farm","kind":"extrapolation","title":"Extrapolation: a family that grew one as large as a farm"}
 {"id":"extrapolation-extrapolation-a-library-hung-in-air-under-water","kind":"extrapolation","title":"Extrapolation: a library hung in air under water"}
+{"id":"extrapolation-extrapolation-a-lily-with-leaves-as-wide-as-a-barn-and-a-lake-that","kind":"extrapolation","title":"Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"}
+{"id":"extrapolation-extrapolation-a-sapling-hist-that-practises-the-making-of-people-i","kind":"extrapolation","title":"Extrapolation: a sapling Hist that practises the making of people in root"}
 {"id":"extrapolation-extrapolation-a-second-ship","kind":"extrapolation","title":"Extrapolation: a second ship"}
 {"id":"extrapolation-extrapolation-a-xanmeer-built-as-a-waterworks","kind":"extrapolation","title":"Extrapolation: a xanmeer built as a waterworks"}
 {"id":"extrapolation-extrapolation-that-clay-round-burning-trees-fused-to-glass-and-tha","kind":"extrapolation","title":"Extrapolation: that clay round burning trees fused to glass, and that people live in them"}
@@ -400,6 +394,7 @@
 {"id":"extrapolation-extrapolation-that-one-was-missed","kind":"extrapolation","title":"Extrapolation: that one was missed"}
 {"id":"extrapolation-extrapolation-the-coral-tree-it-is-dead-and-speaks-to-no-one-so-no","kind":"extrapolation","title":"Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"}
 {"id":"extrapolation-extrapolation-the-hall-and-the-kites-flown-indoors","kind":"extrapolation","title":"Extrapolation: the hall and the kites flown indoors"}
+{"id":"extrapolation-extrapolation-the-veesa-teeleel-sedge-wardens-of-the-west-are-a-tr","kind":"extrapolation","title":"Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"}
 {"id":"extrapolation-newworld-places-giovesse","kind":"extrapolation","title":"the place's character, from its record, the built huts (codex-city-kit-builder 94ea501, cities/gideon/reedrooms.json) and main quest 6","locator":"newworld/places/giovesse"}
 {"id":"extrapolation-newworld-places-imperial-ruin-m7-m61-design-md","kind":"extrapolation","title":"the place's character, from its record and what is built there","locator":"newworld/places/imperial-ruin-m7-m61/design.md"}
 {"id":"extrapolation-newworld-sources-research-cultures-json","kind":"extrapolation","title":"research/cultures.json: culture rust","locator":"newworld/sources/research/cultures.json"}
@@ -685,7 +680,6 @@
 {"id":"reasoning-uesp-search-of-the-lore-namespace-for-olvani-found-no-page-2026-11-08-","kind":"reasoning","title":"UESP search of the Lore namespace for 'Olvani' found no page (2026-11-08): a Project Tamriel name"}
 {"id":"reasoning-unlabelled-outpost-on-the-map-on-the-tsonac-thorn-track-a-day-from-for","kind":"reasoning","title":"Unlabelled outpost on the map on the Tsonac-Thorn track a day from Fort Thornmoth; the Archwardens' '-moth' forts keep the trunk routes and live on tolls at crossings (spine 10.2); the Stone-Sleepers sell stone to Thorn along this track (culture record)"}
 {"id":"reasoning-unnamed-root-folk-outposts-of-the-jungle","kind":"reasoning","title":"Unnamed Root-Folk outposts of the jungle"}
-{"id":"reasoning-veesa-teeleel-hold-barsaebica-s-weirs-and-guard-its-ruins-spine-10-2-o","kind":"reasoning","title":"Veesa-Teeleel hold Barsaebica's weirs and guard its ruins (spine §10.2); outpost on the creek NE of Gandranen (map)"}
 {"id":"reasoning-veesa-teeleel-hold-the-weirs-of-the-valley-of-storms-spine-10-2-outpos","kind":"reasoning","title":"Veesa-Teeleel hold the weirs of the Valley of Storms (spine §10.2); outpost on a creek south-east of Stormhold (map)"}
 {"id":"reasoning-village-in-the-tulmek-washes-around-blackrose-olive-culture","kind":"reasoning","title":"village in the Tulmek Washes around Blackrose, olive culture"}
 {"id":"reasoning-village-in-the-tulmek-washes-on-the-south-coast-umber-culture","kind":"reasoning","title":"village in the Tulmek Washes on the south coast, umber culture"}

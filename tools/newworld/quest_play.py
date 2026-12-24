@@ -74,7 +74,7 @@ class Play:
         return humanize(i).replace("-", " ") if not i.startswith(("npc.", "thing.", "door.")) else humanize(i)
 
     def place(self, pid) -> str:
-        """A place id named as the world's records name it (outpost-m11-m63 -> Reed-Sill Weir)."""
+        """A place id named as the world's records name it (outpost-m11-m63 -> Highwater)."""
         return one(_PLACE_NAMES().get(str(pid)) or humanize(pid))
 
     def where(self, ref) -> str:

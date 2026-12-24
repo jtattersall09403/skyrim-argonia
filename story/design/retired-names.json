@@ -20,7 +20,7 @@
   {"id": "veiled-reed", "old": "the Veiled Reed; the Reed (as the order); ids veiled_reed, veiledReed", "new": "the Toh-Reel-Ka",
    "kind": "the Xeech-Leel's secret warriors, the main quest's order",
    "match": ["veiled[-_ ]?reed"],
-   "rule": "'Reed' as a plant and in place names (Reed-Sill Weir, Fort Reedmoth) is not the order.",
+   "rule": "'Reed' as a plant and in place names (Fort Reedmoth) is not the order.",
    "source": "owner, 2026-11-17 (docs/owner-rulings.md; story/design/owner-bar.md 'Truth and lore'); story/design/retired-names.json"},
   {"id": "the-reed", "old": "the Reed, as the order ('the Reed's handler', 'Reed safehouse', 'Reed track')", "new": "the Toh-Reel-Ka",
    "kind": "the Xeech-Leel's secret warriors", "case": true,

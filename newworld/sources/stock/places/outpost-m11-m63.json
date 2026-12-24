@@ -1,6 +1,6 @@
 {
  "place_id": "outpost-m11-m63",
- "about": "Reed-Sill Weir's stock (place-stock skill): derived by `stock derive`, read against the place's facts. The fish basket on the landing deck is the household's store (the wardens keep no chest: a camp of five in tents); the Owing's goods chest under the ground is the jail stage's and holds nothing; the thief's sack in the reeds delivers the treasure; the grey moss on the weir delivers the rare harvest. Who the people are is newworld/sources/people/outpost-m11-m63.json.",
+ "about": "Highwater's stock (place-stock skill): derived by `stock derive`, read against the place's facts. The fish basket on the landing deck is the household's store (the wardens keep no chest: a camp of five in tents); the Owing's goods chest under the ground is the jail stage's and holds nothing; the thief's sack in the reeds delivers the treasure; the grey moss on the weir delivers the rare harvest. Who the people are is newworld/sources/people/outpost-m11-m63.json.",
  "facts": {"wealth": "P1", "ceiling": "T1", "open": "T1", "danger": "D1", "why": "score 27 = outpost 6 + importance 1 5 + population 2 5 + trade 8 (2 roads, major, 0 traders) + economy +3 (+market) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D1 T1)"},
  "goods": [
   {"good": "river-fish", "relation": "makes", "why": "Eels and gar from the traps are sold to Jal-Veesa's market and on to Stormhold (place note: economy)", "cites": ["place_note:outpost-m11-m63/economy"]}

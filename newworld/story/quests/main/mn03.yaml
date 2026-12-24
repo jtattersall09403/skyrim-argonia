@@ -14,7 +14,7 @@ settlement: outpost-m6-m66
 anchorPlaces:
 - jal-veesa
 - outpost-m6-m66
-premise: In the vision from Vosh-Leera's cup of sap the player sees a young Hist and a reed hide; at Teel-Fen Weir they find the young tree's
+premise: In the vision from Vosh-Leera's cup of sap the player sees a young Hist and a reed hide; at Teel-Fen they find the young tree's
   scar sealed with a grey paste, take a jar and a note from the hide's sap-takers, and tell the tree's minder the truth
   or a comfort.
 costTier: M
@@ -59,7 +59,7 @@ recordStatus: design
 foundation: 'Built from main-plot.md §5 quest 3. Vosh-Leera gives the player a cup of sap (Skyrim''s potion bottle under
   our name); the player drinks it in front of her by a line. The stage it sets fades the screen to black and shows the vision''s
   words on a message box while it is black (the approved fade-with-message block); the player then tells it to her line
-  by line, and she names Teel-Fen Weir, south of the town, whose young Hist grew from Jal-Veesa''s roots. Heem-Jasa shows
+  by line, and she names Teel-Fen, south of the town, whose young Hist grew from Jal-Veesa''s roots. Heem-Jasa shows
   the grey paste in the young tree''s closed scar and points to the reed hide by the lone dead tree west of the weir, where
   three Unbound sap-takers keep jars of sap. The player fights them, shoots them from cover or passes them by stealth to
   take the note (taking it moves the quest; a jar lies beside it to take as well). Back on the platform Heem-Jasa asks whether
@@ -94,7 +94,7 @@ truth:
   - npc.mn03.sap-taker-1
   - npc.mn03.sap-taker-2
   - npc.mn03.sap-taker-3
-  where: Teel-Fen Weir
+  where: Teel-Fen
   what: Three Unbound sap-takers came by night, cut the young Hist's scar, drained it into clay jars and pressed a grey
     paste into the cut, which closed over it. They keep the jars at a reed hide by a lone dead tree west of the weir, waiting
     for orders to carry them on.
@@ -115,7 +115,7 @@ facts:
   claim: In the vision, the player saw a young Hist beside a platform of tents and a woven weir, and a reed hide beside a lone dead tree.
   from: t3
 - id: fact.mn03.teel-fen
-  claim: The place is Teel-Fen Weir, south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own.
+  claim: The place is Teel-Fen, south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own.
   from: outpost-m6-m66
 - id: fact.mn03.paste
   claim: The young tree's scar closed a few nights ago over a grey paste; someone drained it and sealed it.
@@ -141,7 +141,7 @@ cast:
     status: invented
     race: Argonian
     sex: female
-    role: tree-minder of Teel-Fen Weir; Adept Alchemy trainer; sells swamp fungus and remedies
+    role: tree-minder of Teel-Fen; Adept Alchemy trainer; sells swamp fungus and remedies
     home: outpost-m6-m66
     voice: 'blunt, frightened for her tree'
   wants: her young tree to live (main-plot §4)
@@ -173,17 +173,17 @@ cast:
   name: Unbound Sap-Taker
 - id: npc.mn03.find-hulzeeth
   persona:
-    status: existing in the Teel-Fen Weir draft (newworld/sources/people/outpost-m6-m66.json)
+    status: existing in the Teel-Fen draft (newworld/sources/people/outpost-m6-m66.json)
     race: Argonian
     sex: male
-    role: weir-warden of the levy, night watch; leads the wardens on watch of Teel-Fen Weir
+    role: weir-warden of the levy, night watch; leads the wardens on watch of Teel-Fen
   name: Hulzeeth
 - id: npc.mn03.find-paa-shei
   persona:
-    status: existing in the Teel-Fen Weir draft (newworld/sources/people/outpost-m6-m66.json)
+    status: existing in the Teel-Fen draft (newworld/sources/people/outpost-m6-m66.json)
     race: Argonian
     sex: female
-    role: cook at the pot by the drying rack of Teel-Fen Weir
+    role: cook at the pot by the drying rack of Teel-Fen
   name: Paa-shei
 things:
 - id: thing.mn.cup-of-sap
@@ -198,7 +198,7 @@ things:
   kind: thing
   source: 'new: a small activator of ours on the young Hist''s trunk, grey paste filling a closed cut (Skyrim''s clutter
     under our name); look only, no trigger'
-  where: Teel-Fen Weir, the young Hist on the platform
+  where: Teel-Fen, the young Hist on the platform
 - id: thing.mn.unbound-note
   kind: item
   name: Note to the Sap-Takers
@@ -206,7 +206,7 @@ things:
   states:
     before-60: at the hide
     after-60: carried
-  where: Teel-Fen Weir, the reed hide
+  where: Teel-Fen, the reed hide
   text: "Bring the jars to Karsh-Naal Camp by the next dark moon. Stack them by the longhouse with the others. I will pay you there. Before you move on from a tree, seal the scar you drew its sap from, as she showed you. Leave nothing at the hide. - K."
 - id: thing.mn.sap-jar
   kind: item
@@ -214,7 +214,7 @@ things:
   source: 'new: Skyrim''s clay jar under our name (main-plot §9)'
   states:
     all: at the hide, or carried
-  where: Teel-Fen Weir, the reed hide
+  where: Teel-Fen, the reed hide
 - id: 065A64:Skyrim.esm
   kind: item
   name: Potion of Cure Poison
@@ -342,7 +342,7 @@ placements:
   kind: marker
   formKey: outpost-m6-m66:ref:outpost-m6-m66.TECMVMM2C5ANK6QQ3NW949YDXE
   enabled: true
-  placeName: Teel-Fen Weir
+  placeName: Teel-Fen
 - ref: npc.mn03.find-hulzeeth
   kind: person
   formKey: outpost-m6-m66:actor:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD
@@ -389,7 +389,7 @@ shapeData:
   contaminant: a grey paste pressed into the drained scar (its nature is learned in MN09)
   carrier: the Unbound sap-takers
   cure: none yet
-  victims: the young Hist of Teel-Fen Weir and its eggs
+  victims: the young Hist of Teel-Fen and its eggs
   image: a young Hist beside a platform of tents and a woven weir, and a reed hide beside a lone dead tree
   rule: sap drunk shows what the trees have seen
 stages:
@@ -545,11 +545,11 @@ stages:
   place: outpost-m6-m66
   journal: text.journal.mn03.40
   sends: {"from": "jal-veesa", "to": "outpost-m6-m66", "lines": ["topic.mn03-tell-hide"], "routes": [[{"by": "foot", "way": "road", "heading": "south", "past": ["way:jal-veesa:south", "sign:16", "sign:36"]}]]}
-  journalText: "Vosh-Leera knew the place from what I told her. It is Teel-Fen Weir, a camp of the Sedge-Wardens south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own. I go down the market lane past the smokers' racks to the south road. At the fork just outside town, and again near the weir, I take the signpost's arm for Teel-Fen Weir. I will see the young Hist before anything else. Heem-Jasa looks after it. She kneels on the west side of the tree. Vosh-Leera told me to see what she knows before I go near the hide."
+  journalText: "Vosh-Leera knew the place from what I told her. It is Teel-Fen, a camp of the Sedge-Wardens south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own. I go down the market lane past the smokers' racks to the south road. At the fork just outside town, and again near the weir, I take the signpost's arm for Teel-Fen. I will see the young Hist before anything else. Heem-Jasa looks after it. She kneels on the west side of the tree. Vosh-Leera told me to see what she knows before I go near the hide."
   objectives:
   - id: heem
     text: text.objective.mn03.heem
-    objectiveText: Speak to Heem-Jasa at Teel-Fen Weir.
+    objectiveText: Speak to Heem-Jasa at Teel-Fen.
     target: npc.mn.heem-jasa
     completeWhen:
       questStage:
@@ -569,11 +569,11 @@ stages:
         npcAlive: npc.mn.heem-jasa
   learns:
   - fact.mn03.teel-fen
-  directions: To reach Teel-Fen Weir, go down the market lane past the smokers' racks to the south road, taking the arm for Teel-Fen Weir at both signposts; its tents stand on a platform round
+  directions: To reach Teel-Fen, go down the market lane past the smokers' racks to the south road, taking the arm for Teel-Fen at both signposts; its tents stand on a platform round
     the young tree beside a woven weir.
   information:
-    going: In the vision, I saw Teel-Fen Weir, whose young Hist grew from Jal-Veesa's roots.
-    next: Go south to Teel-Fen Weir and speak to Heem-Jasa, its tree-minder.
+    going: In the vision, I saw Teel-Fen, whose young Hist grew from Jal-Veesa's roots.
+    next: Go south to Teel-Fen and speak to Heem-Jasa, its tree-minder.
     ways: One way.
     carriers:
     - know: the place and who to see
@@ -589,7 +589,7 @@ stages:
   objectives:
   - id: hide
     text: text.objective.mn03.hide
-    objectiveText: Take the note from the reed hide west of Teel-Fen Weir.
+    objectiveText: Take the note from the reed hide west of Teel-Fen.
     target: thing.mn.unbound-note
     completeWhen:
       questStage:
@@ -662,11 +662,11 @@ stages:
   place: outpost-m6-m66
   journal: text.journal.mn03.60
   journalText: "I took the note from the reed hide. The crew's master orders them to bring their jars to Karsh-Naal
-    Camp, and to seal every scar behind them. I should take it to Heem-Jasa, the minder of the young tree on the platform at Teel-Fen Weir, and tell her."
+    Camp, and to seal every scar behind them. I should take it to Heem-Jasa, the minder of the young tree on the platform at Teel-Fen, and tell her."
   objectives:
   - id: back
     text: text.objective.mn03.back
-    objectiveText: Return to Heem-Jasa at Teel-Fen Weir.
+    objectiveText: Return to Heem-Jasa at Teel-Fen.
     target: npc.mn.heem-jasa
     completeWhen:
       questStage:
@@ -715,7 +715,7 @@ stages:
 - id: 90
   place: outpost-m6-m66
   journal: text.journal.mn03.90
-  journalText: "I told Heem-Jasa the truth, that her tree may die. She thanked me for not lying. She will teach me alchemy and sell me swamp fungus and remedies. As I left, a light ran from the young tree into me. With it I knew a new power, Wall of Trees. Next comes Karsh-Naal Camp, the Naga camp in the marsh east of Teel-Fen Weir. The writer of the note wants the jars taken there."
+  journalText: "I told Heem-Jasa the truth, that her tree may die. She thanked me for not lying. She will teach me alchemy and sell me swamp fungus and remedies. As I left, a light ran from the young tree into me. With it I knew a new power, Wall of Trees. Next comes Karsh-Naal Camp, the Naga camp in the marsh east of Teel-Fen. The writer of the note wants the jars taken there."
   onEnter:
   - changeDisposition:
     - npc.mn.heem-jasa
@@ -728,7 +728,7 @@ stages:
   information:
     going: I told Heem-Jasa the truth, that her tree may die. She thanked me for not lying, and will teach me alchemy and
       sell me swamp fungus and remedies. The young tree gave me a power, Wall of Trees.
-    next: Go to Karsh-Naal Camp, east of Teel-Fen Weir (MN04 marks it on the map).
+    next: Go to Karsh-Naal Camp, east of Teel-Fen (MN04 marks it on the map).
     ways: None in this quest.
     carriers:
     - know: what happened and where next
@@ -737,7 +737,7 @@ stages:
 - id: 91
   place: outpost-m6-m66
   journal: text.journal.mn03.91
-  journalText: "I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach me or sell to me. She deals only with those who are straight with her. When I turned to go, a light ran into me from the young tree. Then I knew a new power, Wall of Trees. I go next to Karsh-Naal Camp, the Naga camp in the marsh east of Teel-Fen Weir, because the note's writer wants the jars brought there."
+  journalText: "I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach me or sell to me. She deals only with those who are straight with her. When I turned to go, a light ran into me from the young tree. Then I knew a new power, Wall of Trees. I go next to Karsh-Naal Camp, the Naga camp in the marsh east of Teel-Fen, because the note's writer wants the jars brought there."
   onEnter:
   - giveItem:
     - '065A64:Skyrim.esm'
@@ -749,7 +749,7 @@ stages:
   endingId: e-comfort
   information:
     going: 'I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach me or sell to me. She deals only with those who are straight with her. The young tree gave me a power, Wall of Trees.'
-    next: Go to Karsh-Naal Camp, east of Teel-Fen Weir (MN04 marks it on the map).
+    next: Go to Karsh-Naal Camp, east of Teel-Fen (MN04 marks it on the map).
     ways: None in this quest.
     carriers:
     - know: what happened and where next
@@ -823,14 +823,14 @@ endings:
     - true
   seen: the main quest's message that the thread is severed
 - id: e-vosh-dead
-  when: Vosh-Leera died before she named Teel-Fen Weir
+  when: Vosh-Leera died before she named Teel-Fen
   world:
   - setFlag:
     - flag.main.thread-severed
     - true
   seen: the main quest's message that the thread is severed
 terms:
-- term: Teel-Fen Weir
+- term: Teel-Fen
   meets: 40, topic.mn03-tell-hide
   told: '"a weir-wardens'' camp south of here, where a young Hist grew from our tree''s roots"'
   ask: topic.mn03-teel-fen
@@ -909,14 +909,14 @@ topics:
   stages:
   - 30
   essential: true
-  intent: 'Vosh-Leera. Tells: that is Teel-Fen Weir, a weir-wardens'' camp of the Sedge-Wardens south of the town, reached by the road south with the signposts'' arms for Teel-Fen Weir at both forks, where a young Hist grew from the roots of Jal-Veesa''s own tree. Its minder is Heem-Jasa; go to
+  intent: 'Vosh-Leera. Tells: that is Teel-Fen, a weir-wardens'' camp of the Sedge-Wardens south of the town, reached by the road south with the signposts'' arms for Teel-Fen at both forks, where a young Hist grew from the roots of Jal-Veesa''s own tree. Its minder is Heem-Jasa; go to
     her on the platform round the tree. In the vision the player saw a stack of jars at the entrance of a concealed hide, and it looked like someone might be keeping stolen sap in them; the player is to see what Heem-Jasa
     knows first, and be careful at the hide. Does: sets stage 40. Checks: nothing.'
   uses:
   - fact.mn03.teel-fen
   new: true
 - id: topic.mn03-teel-fen
-  label: Tell me about Teel-Fen Weir.
+  label: Tell me about Teel-Fen.
   person: npc.mn.vosh-leera
   stages:
   - 40
@@ -932,7 +932,7 @@ topics:
   person: npc.mn.heem-jasa
   stages: [50, 90, 91]
   essential: false
-  intent: "Heem-Jasa. Tells: tree-minder of Teel-Fen Weir, with Jal-Veesa north up the road past two signposts; she tends the young tree and makes remedies from the fungus on
+  intent: "Heem-Jasa. Tells: tree-minder of Teel-Fen, with Jal-Veesa north up the road past two signposts; she tends the young tree and makes remedies from the fungus on
     its roots, never its sap, and sells them to the wardens. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn03-heem-who-early
@@ -940,7 +940,7 @@ topics:
   person: npc.mn.heem-jasa
   stages: [10, 20, 30]
   essential: false
-  intent: "Heem-Jasa, met before Vosh-Leera sends the player. Tells: tree-minder of Teel-Fen Weir; she makes remedies
+  intent: "Heem-Jasa, met before Vosh-Leera sends the player. Tells: tree-minder of Teel-Fen; she makes remedies
     from the fungus on the young tree's roots and sells them to the wardens; her tree is not well, and she does not tell
     its troubles to strangers. Checks: nothing. Does: nothing."
   new: true
@@ -952,7 +952,7 @@ topics:
   stages:
   - 40
   essential: true
-  intent: 'Heem-Jasa. Tells: first she welcomes the stranger to Teel-Fen Weir and introduces herself, Heem-Jasa, who tends the young Hist (owner, #128); then she shows the player the young tree''s scar, low on the trunk''s east side above the sap pool: a few nights
+  intent: 'Heem-Jasa. Tells: first she welcomes the stranger to Teel-Fen and introduces herself, Heem-Jasa, who tends the young Hist (owner, #128); then she shows the player the young tree''s scar, low on the trunk''s east side above the sap pool: a few nights
     ago it closed over a grey paste, and none of her people put it there. Someone cut the tree, drained it and sealed the cut.
     Three strangers keep jars of sap at a reed hide, and the wardens keep away from them. A warden heard one call the others
     "Unbound"; Heem-Jasa takes it to mean people with no tree and no kin to answer to, and knows nothing more of them. The player
@@ -1061,7 +1061,7 @@ topics:
   person: npc.mn03.find-hulzeeth
   stages: [40]
   essential: false
-  intent: 'Hulzeeth, weir-warden of the levy, night watch; leads the wardens on watch of Teel-Fen Weir, asked about Heem-Jasa
+  intent: 'Hulzeeth, weir-warden of the levy, night watch; leads the wardens on watch of Teel-Fen, asked about Heem-Jasa
     while the player is sent to them. Tells, in their own words: what they would know of Heem-Jasa and the way to them from
     where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
     Does: nothing.'
@@ -1076,7 +1076,7 @@ topics:
   person: npc.mn03.find-paa-shei
   stages: [40]
   essential: false
-  intent: 'Paa-shei, cook at the pot by the drying rack of Teel-Fen Weir, asked about Heem-Jasa while the player is sent to
+  intent: 'Paa-shei, cook at the pot by the drying rack of Teel-Fen, asked about Heem-Jasa while the player is sent to
     them. Tells, in their own words: what they would know of Heem-Jasa and the way to them from where they stand, by the place''s
     streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
   tells:

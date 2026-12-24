@@ -38,7 +38,7 @@ fine or take an easy swap ([0006](../../../docs/decisions/0006-black-marsh-immer
 
 ## What it is in our world
 
-A Dunmer-descended family's smallholding on a mound beside the road from Jal-Veesa south to Teel-Fen Weir, the
+A Dunmer-descended family's smallholding on a mound beside the road from Jal-Veesa south to Teel-Fen, the
 furthest of the Stormhold causeway farms. The Urvyns came out of Stormhold's Dunmer minority, the oldest and largest in
 the province (quoted: `story/lore/stormhold.md:16`; `story/lore/extrapolation/gap-register.md` G2.2). The farmer
 married an Argonian woman of the Teel-Fen weir-wardens' kin. They cart saltrice and the weir's eels east to Stormhold
@@ -47,8 +47,8 @@ married an Argonian woman of the Teel-Fen weir-wardens' kin. They cart saltrice 
 ## Its part in a playthrough
 
 Measured 2026-12-20 from the records' positions: danger band D3, strength D3, reach D2 (from a minor road), reward
-D3; 244 m from Teel-Fen Weir, 294 m from Jal-Veesa, 621 m from Reed-Sill Weir, 633 m from Karsh-Naal Camp, 1.2 km from
-Helstrom. Road 342, from Jal-Veesa to Teel-Fen Weir, runs 31 m from the farm. Main quest 3, The First Dream, sends the
+D3; 244 m from Teel-Fen, 294 m from Jal-Veesa, 621 m from Highwater, 633 m from Karsh-Naal Camp, 1.2 km from
+Helstrom. Road 342, from Jal-Veesa to Teel-Fen, runs 31 m from the farm. Main quest 3, The First Dream, sends the
 player down that road; quest 4 passes it again, and quest 15 near the end.
 
 Role: **early help** ([early-game-places](../../../docs/research/early-game-places.md), section 4). Its own ground is D2
@@ -64,14 +64,14 @@ What it gives then:
    Skyrim's farmers buy wheat. It keeps paying on every return.
 4. **Saltrice and greens to pick** (give 2), owned by the family: taking them is theft unless bought.
 5. **The way to the fight, pointed out**: the hired hand, at the eel racks on the mound top, tells a player who asks
-   about the road south that the strangers carrying jars pass at dusk toward Teel-Fen Weir's young tree, and points it
+   about the road south that the strangers carrying jars pass at dusk toward Teel-Fen's young tree, and points it
    out from the mound, with the reed bank where they turn off; the player walks on knowing where main quest 3's hide
    lies. The mound top is built to do this job: the tree must be in plain sight from where the hand stands (checked by
    `look <place> at <spot> --stand` at the build).
 6. **One small find of its own**, as each Skyrim farm has one: an Alchemy skill book on the wife's kitchen shelf, worth a
    skill level at any band.
 
-Not a second copy: Jal-Veesa has the market, the inn stall and the trainers; Teel-Fen Weir has the apothecary; Urvyn's
+Not a second copy: Jal-Veesa has the market, the inn stall and the trainers; Teel-Fen has the apothecary; Urvyn's
 gives are the bed between them, the fish sale and the way to the hide.
 
 ## Its people and their days

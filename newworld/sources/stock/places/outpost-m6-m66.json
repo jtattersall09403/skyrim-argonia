@@ -1,6 +1,6 @@
 {
  "place_id": "outpost-m6-m66",
- "about": "Teel-Fen Weir's stock (place-stock skill): derived by `stock derive`, read against the place's facts. The camp chest by the wardens' beds is the household's store; the Owing's goods chest under the ground is the jail stage's and holds nothing; the sap-takers' pack at the reed hide delivers the treasure. Who the people are is newworld/sources/people/outpost-m6-m66.json.",
+ "about": "Teel-Fen's stock (place-stock skill): derived by `stock derive`, read against the place's facts. The camp chest by the wardens' beds is the household's store; the Owing's goods chest under the ground is the jail stage's and holds nothing; the sap-takers' pack at the reed hide delivers the treasure. Who the people are is newworld/sources/people/outpost-m6-m66.json.",
  "facts": {"wealth": "P1", "ceiling": "T1", "open": "T1", "danger": "D3", "why": "score 26 = outpost 6 + importance 1 5 + population 5 8 + trade 4 (1 roads, 1 traders) + economy +3 (+market) -> P1 Poor; ceiling T1 (the database's place_wealth row: the record's population is 5)", "mix_why": "metal 0% against an expected 24%: bog iron stands at T2 on the ladder and the weir's ceiling is T1, so its wardens carry the marsh's own bone, flint and wood; their only bought make is the levy's Saxhleel issue"},
  "goods": [
   {"good": "river-fish", "relation": "makes", "why": "Eels and gar from the traps are sold up river (place note: economy)", "cites": ["place_note:outpost-m6-m66/economy"]}

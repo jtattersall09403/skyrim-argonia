@@ -5547,16 +5547,16 @@
   },
   {
    "id": "outpost-m11-m63",
-   "name": "Reed-Sill Weir",
+   "name": "Highwater",
    "culture_id": "jade",
    "status": "inhabited",
-   "held_by": "Veesa-Teeleel weir-wardens",
-   "population": 3,
+   "held_by": "Three lake-wardens of the Veesa-Teeleel",
+   "population": 4,
    "footprint_radius_m": 55,
    "siting": "riverbank",
    "danger_band_id": "D1",
-   "importance": 1,
-   "summary": "Three weir-wardens live in hide tents over the creek north-east of Gandranen and tend eel traps for Jal-Veesa. A grey moss called Sithis' beard hangs from the woven fence, and it grows on no other weir. The traps have been robbed at night for a week.",
+   "importance": 3,
+   "summary": "A line of green tables stands in the air east of Ashgate, each as wide as a barn and all of them exactly level. They are water lilies. Twenty years ago there was a lake under them, and one night it went down a hole. The leaves stayed up on their stalks. A boat is still moored on one of them. The three wardens of the lake live up there in a dried flower, and they hold their breath when they have to climb down to the ground.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5572,237 +5572,233 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Reed-Sill Weir is a Veesa-Teeleel weir on the creek north-east of Gandranen. The Sedge-Wardens work the creeks of Barsaebica and sell their catch at Jal-Veesa. An outpost on a creek in their country is therefore one of their weirs.",
+     "text": "The lake at Highwater drained away in one night, and its giant water lilies are still standing at the height where the water used to be. Small, a line of giant lily leaves on tall stalks over a hollow between two banks, with a dried flower on the first and a boat on the third.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "Veesa-Teeleel hold Barsaebica's weirs and guard its ruins (spine §10.2); outpost on the creek NE of Gandranen (map)"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "map",
-       "title": "outpost icon on the creek NE of Gandranen",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
        "kind": "extrapolation",
-       "title": "argonia-4e201-state.md §10 (the spine)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The weirs date back to before the Dunmer. The Veesa-Teeleel wardens of Jal-Veesa tend them.",
+     "text": "Sinks-Slowly was warden of the lake before her daughter. On the night it went she was in the house and the other two were asleep on the leaves. She has been told that she can come up. She has answered that a warden stays with her lake.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
        "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Three wardens live here in hide tents on cypress platforms beside a woven weir and a landing, running the eel and fish traps that supply Jal-Veesa's market.",
+     "text": "Jal-Veesa has asked for moss, and there are two young crocodiles under the ninth leaf. The wardens could go down and drive them off if either of them could hold his breath for so long. The ground is the bottom of the lake. A warden takes a breath before climbing down and does not speak until he is up again. Dee-kai was hatched the spring after the lake went and walks about down there talking, and the other two cannot bear to watch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
        "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Veesa-Teeleel families take turns at the weir, sent in rotation from Jal-Veesa, whose market the traps feed.",
+     "text": "Zee-nassa leads the three and lets down the basket. Nur-daro fishes from the edge with a long line, and has fallen off twice. Dee-kai guts the catch and runs the errands on the ground. Sinks-Slowly, who is Zee-nassa's mother, lives in the house below.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
        "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Eels and gar from the traps are sold to Jal-Veesa's market and on to Stormhold.",
+     "text": "Smoked eels, frogs' legs and moss go up the road to Jal-Veesa.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
        "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A Hist-shoot post stands at the landing. The wardens give it the first catch.",
+     "text": "They belong to Jal-Veesa's Hist and touch her tied shoot at the foot of the ramp, with their mouths shut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
        "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "Pale hide tents on cypress platforms on a mud bank and a woven weir across the creek, with a log walk along its top and long grey moss draped on its fences over the water.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
+       "title": "Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"
       },
       {
        "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Two young crocodiles lie below the weir where the offal goes in, mudcrabs work the bank and the log walk is slick. The camp is safe; the creek downstream toward Mirasel is not.",
+     "text": "The crocodiles are young and stay at the eastern end, where Dee-kai throws the guts. There is water under some of the leaves and hard grass under the others.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
        "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The weir traps are being robbed at night, and the wardens want the thief found. Sithis' beard, a moss for the tree-minders' use, hangs on the woven weir, over the shallows where the crocodile lies.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
-      },
-      {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways round a pool, with no rooms to enter. Reed-Sill Weir is built from Ree-An-Wo's low cypress decks on the shore of the pool and the landing among them, set on the creek's mud bank. Ree-An-Wo's own tents stand on its watch towers, and those towers are not used at Reed-Sill. The pale hide tents on Reed-Sill's decks are Black Marsh's own. Ree-An-Wo's fire and cooking pot are laid beside the landing. None of these pieces is Nordic. The rest of Ree-An-Wo is left out. Karsh-Naal Camp is made from the whole camp, with its watch towers, its Xanmeer ruin and its dark tents, dressed with bone totems. Ayiin is rebuilt there in squared stone. Reed-Sill has only a few low decks beside its weir on the creek. Still to add: the woven weir across the creek with a log walk along its top, the long grey moss draped on the weir's fences over the water, the Hist-shoot post at the landing and the hidden sack in the reeds.",
+     "text": "Dee-kai wants to know what is down the hole. The other two have told him that it is only wet. Sinks-Slowly has counted the new leaves on the lake below and thinks that there is a second hole.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
-      }
-     ]
-    },
-    {
-     "aspect": "idea",
-     "text": "Three wardens tend a woven weir in their family's turn. Their traps are being robbed at night. Young crocodiles wait under the log walk for the offal.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
       {
        "kind": "extrapolation",
-       "title": "the place's character, from its record and the living-towns study",
-       "locator": "docs/design/town-character.md"
-      }
-     ]
-    },
-    {
-     "aspect": "conflict",
-     "text": "A thief is robbing the traps. Nur-daro counts them on the landing at dusk, and Dee-kai, who guts the catch, says the thief is a stranger from downstream. Since the robbing began each of them has said that the other one miscounts.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
+       "title": "Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"
+      },
       {
        "kind": "extrapolation",
-       "title": "the place's character, from its record and the living-towns study",
-       "locator": "docs/design/town-character.md"
-      }
-     ]
-    },
-    {
-     "aspect": "arrival",
-     "text": "At dusk Nur-daro counts the traps aloud on the landing while Dee-kai throws the offal in below the weir and the young crocodiles surface for it. Nur-daro finds that three traps are missing, and Dee-kai blames a thief from downstream.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "the place's character, from its record and the living-towns study",
-       "locator": "docs/design/town-character.md"
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     }
@@ -5816,31 +5812,47 @@
    ],
    "gives": [
     {
+     "kind": "player-home",
+     "detail": "the boat on the third leaf, with a dry bunk, a chest and a lantern, for any player who wants it",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "Grey Sithis' Beard, a warm grey moss, hanging along the low rim of the ninth leaf",
+     "count": 1
+    },
+    {
      "kind": "fishing",
-     "detail": "the weir traps: eels and gar",
+     "detail": "long lines and spears at the edge of the first leaf, over the deep part of the pool",
      "count": 1
     },
     {
      "kind": "cooking-pot",
-     "detail": "by the landing",
+     "detail": "the eel pot by the smoke rack on the first leaf",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "mudcrabs on the bank and two young crocodiles below the weir",
+     "detail": "two young crocodiles in the end of the pool below the ninth leaf and two mudcrabs on its bank, far from the flower",
      "count": 4,
+     "setting": "nearby",
+     "spot": "the end of the pool under the ninth leaf",
+     "bearing_deg": 95,
+     "distance_m": 177,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "two blind slaughterfish in the lake below, small ones, by the sunken strongbox",
+     "count": 2,
+     "setting": "interior",
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "a thief's sack of eels from the robbed traps and coin hidden in the reeds",
+     "detail": "a strongbox on the bottom of the lake below with a silver ring, coin, two healing potions and a good steel dagger",
      "count": 1
-    },
-    {
-     "kind": "harvest-rare",
-     "detail": "Sithis' beard, a grey moss hanging on the woven weir",
-     "count": 2,
-     "sharp": true
     }
    ],
    "demographics": {
@@ -5865,10 +5877,7 @@
      "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
     }
    },
-   "discovery": {
-    "what": "weir where Sithis' beard grows",
-    "only": "Sithis' beard, a grey moss that grows on this weir's fence and on no other."
-   }
+   "place_kind_id": "hamlet"
   },
   {
    "id": "outpost-m13-m65",
@@ -6363,16 +6372,16 @@
   },
   {
    "id": "outpost-m6-m66",
-   "name": "Teel-Fen Weir",
+   "name": "Teel-Fen",
    "culture_id": "jade",
    "status": "inhabited",
-   "held_by": "Veesa-Teeleel weir-wardens",
+   "held_by": "Heem-Jasa, minder of the tree",
    "population": 3,
    "footprint_radius_m": 65,
    "siting": "riverbank",
    "danger_band_id": "D3",
-   "importance": 1,
-   "summary": "A young Hist has come up at this weir from the roots of Jal-Veesa's own tree. The Veesa-Teeleel who tend the eel traps look after it too, and Heem-Jasa, its minder, sells remedies and teaches alchemy. The reed hide downstream has been used this week, and none of the wardens built it.",
+   "importance": 3,
+   "summary": "The Argonians say that a Hist made the first people out of lizards. The young Hist at Teel-Fen has eleven years behind it and wants to try. It pushes them up out of the mud. The early ones have too many hands. The next have the right number in the wrong places. They stand in the order in which they were made, from the edge of the marsh to the foot of the tree, and each is a little better than the one behind it. The last is kneeling by the sap pool with its face still smooth. It has not been touched since the night when strangers cut the tree.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6388,187 +6397,233 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Teel-Fen Weir is the Veesa-Teeleel weir closest to Jal-Veesa on the creek south of the town. A young Hist rose here from the roots of Jal-Veesa's tree, and the wardens tend it beside their traps.",
+     "text": "The young Hist at Teel-Fen is teaching itself to make people, and all its bad attempts are standing round it. Small, a young Hist and one root-grown house shaped like an egg, with a long straggling crowd of wooden figures that ends at a hollow wooden beast as big as a barn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "hist-placement.md",
-       "locator": "story/lore/topics/hist-placement.md"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "hist-and-sap.md",
+       "title": "story/lore/topics/hist-and-sap.md",
        "locator": "story/lore/topics/hist-and-sap.md"
       },
       {
-       "kind": "reasoning",
-       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The weirs here belong to the Sedge-Wardens, the Veesa-Teeleel who work the traps for Jal-Veesa.",
+     "text": "The tree is eleven years old. It made the beast in its first summer and was ill for a season afterwards. It has made people since then, three or four in a year.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
        "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Three scale-hide tents stand on cypress platforms, raised on posts round the head of the creek. The camp has a landing, boats, a fire and a drying rack for fish. Plank walkways run from the platforms to the young Hist on the camp's west side. A few nights ago the young Hist's scar closed over a grey paste. The wardens and Heem-Jasa did not put it there.",
+     "text": "A few nights ago the tree was cut and its sap was drained. The cut has closed over a grey paste that none of the wardens put there, and nothing has come up out of the mud since. Heem-Jasa praises every one of them aloud. Paa-shei puts a bowl of broth in front of the newest. Children from Jal-Veesa are brought to find the one that has their own number of toes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
        "kind": "dossier",
-       "title": "hist-and-sap.md",
+       "title": "story/lore/topics/hist-and-sap.md",
        "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Three Veesa-Teeleel live here: a warden, his kin Paa-shei and Heem-Jasa, who minds the young Hist.",
+     "text": "Heem-Jasa tends the tree and kneels beside it from morning to dusk. Hulzeeth walks the line of figures all night with a lantern and says good evening to each. Paa-shei cooks, spears fish in the creek and tells the tree stories, and she feels responsible for the horse.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Eels and gar from the traps are sold up river. The catch goes to Urvyn Farm to be carted to market.",
+     "text": "Fungus remedies and speared gar go up the road to Jal-Veesa and across to Urvyn Farm.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "map",
-       "title": "Barsaebica, the high ground west of Stormhold",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "kind": "reasoning",
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "jade culture: Veesa-Teeleel of Valley of Storms and Barsaebica"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
       },
       {
        "kind": "extrapolation",
-       "title": "argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The young Hist stands on the camp's west side in a pool of its own sap. The wardens hatch their eggs in the sap pool and worship at the Hist.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      }
-     ]
-    },
-    {
-     "aspect": "look",
-     "text": "Dark scale-hide tents stand on cypress platforms round the head of a creek. Plank walkways join them to a young Hist. Below the camp a woven weir crosses the creek. A reed hide stands by a lone dead tree at the edge of a pool, west of the weir over a low rise.",
+     "text": "The tree grew from a root of Jal-Veesa's own Hist, and a clutch of eggs is hatching in its pool. The old people of the town say that a Hist does not need to practise. They have come to look all the same.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
       },
       {
-       "kind": "reasoning",
-       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The wardens are wary of strangers. Strangers wait at a reed hide beside a lone dead tree, by a pool over the rise west of the weir.",
+     "text": "The wardens are wary and do no harm. They never go near the great beast, because they think that the tree is ashamed of it and that it is rude to stare. Three armed strangers have been sleeping in it for a week.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The young Hist is sick. Its scar has closed over a grey paste. Its sap no longer runs. Beside a lone dead tree west of the weir stands a reed hide, where strangers store jars of sap.",
+     "text": "Hulzeeth says good evening to thirty-four figures, and one night last week he came to the end and had said it thirty-five times. A ward-stake has been pulled up at Mirasel, and Hulzeeth thinks that the tree felt it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
-      }
-     ]
-    },
-    {
-     "aspect": "source",
-     "text": "Its main source, Huluxinoag (King of the Murkmire), is an Argonian village round a Hist on platforms and mud-hut walkways by water, with docks and boats. Its great Hist is swapped for King of the Murkmire's young Hist and the young tree's dead twin. Which of the two stands follows the village's own living and dead state, and the endings use that state. Its platforms, walkways, landing and boats are the weir camp. Tents stand in place of its thatch houses and ruins. The scale-hide tents, the fire and cooking set and a tanning rack come from Ree-An-Wo (King of the Murkmire). Added are the Hist's sap pool, the woven weir across the creek with its log boom, a drying rack and the reed hide by a lone dead tree on the west bank, screened with woven reeds. Only Huluxinoag's interior is used at Tailfall Mound, but Teel-Fen has the platforms as well. Still to add: nothing that the record lists.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
+       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+      },
       {
-       "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
-      }
-     ]
-    },
-    {
-     "aspect": "idea",
-     "text": "Teel-Fen Weir is a weir camp that grew up round a young Hist, a daughter of Jal-Veesa's tree, and three nights ago strangers whom the wardens never saw sealed its scar.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
+       "kind": "dossier",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
       {
        "kind": "extrapolation",
-       "title": "the place's character, from its record and the living-towns study",
-       "locator": "docs/design/town-character.md"
-      }
-     ]
-    },
-    {
-     "aspect": "conflict",
-     "text": "Heem-Jasa grieves at her tree and will not leave it, and Hulzeeth counts every stranger who comes up the creek, while the sap-takers wait at their hide over the rise.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
+       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+      },
       {
        "kind": "extrapolation",
-       "title": "the place's character, from its record and the living-towns study",
-       "locator": "docs/design/town-character.md"
-      }
-     ]
-    },
-    {
-     "aspect": "arrival",
-     "text": "Heem-Jasa stands at the young Hist's pool turning the wardens' clutch in the sap, and at noon Paa-shei carries her food there because the minder will not leave the tree.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "the place's character, from its record and the living-towns study",
-       "locator": "docs/design/town-character.md"
+       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
       }
      ]
     }
@@ -6582,51 +6637,55 @@
    ],
    "gives": [
     {
-     "kind": "fishing",
-     "detail": "the traps: eels and carp",
-     "count": 1
-    },
-    {
-     "kind": "cooking-pot",
-     "detail": "by the drying rack",
-     "count": 1
-    },
-    {
-     "kind": "tanning-rack",
-     "detail": "on the platform",
-     "count": 1
+     "kind": "communion",
+     "detail": "the power Wall of Trees, given by the young Hist after the player has spoken with its minder",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-apothecary",
-     "detail": "Heem-Jasa, the tree's minder, selling swamp fungus and remedies",
+     "detail": "Heem-Jasa, beside the tree, sells swamp fungus, cures for poison and rot-lung, dried frog and empty bottles",
      "count": 1
     },
     {
      "kind": "trainer",
-     "detail": "Adept Alchemy trainer, Heem-Jasa",
+     "detail": "Heem-Jasa, who teaches Alchemy to Adept",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "a spear rest at the head of the creek",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "Paa-shei's pot beside the door of the house",
+     "count": 1
+    },
+    {
+     "kind": "tanning-rack",
+     "detail": "a tanning rack behind the house",
      "count": 1
     },
     {
      "kind": "combat-foes",
-     "detail": "three Unbound sap-takers at the reed hide",
+     "detail": "three Unbound sap-takers in the hollow of the great wooden beast, over the rise to the west",
      "count": 3,
-     "reward": "treasure",
      "setting": "nearby",
-     "spot": "the reed hide beside a lone dead tree west of the weir",
-     "bearing_deg": 270,
-     "distance_m": 130
+     "spot": "the hollow of the great wooden beast, over the rise by the western water",
+     "bearing_deg": 265,
+     "distance_m": 186,
+     "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "jars of sap and the sap-takers' packs at the reed hide",
-     "count": 1,
-     "setting": "nearby"
+     "detail": "the sap-takers' knapsack and their jars of sap inside the beast",
+     "count": 1
     },
     {
-     "kind": "communion",
-     "detail": "the Hist's communion, Wall of Trees (trees rise where the player points and block the way for 30 seconds), given once by the young tree when the player tells Heem-Jasa the truth about her tree or a comfort (main quest 3)",
-     "count": 1,
-     "sharp": true
+     "kind": "treasure",
+     "detail": "rings, coin, lockpicks and a silver spoon in the closed hands of the room under the twentieth figure",
+     "count": 1
     }
    ],
    "demographics": {
@@ -6651,10 +6710,7 @@
      "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
     }
    },
-   "discovery": {
-    "what": "weir beside a Hist's daughter tree",
-    "only": "A young Hist grown from the roots of Jal-Veesa's tree, with a minder of its own."
-   }
+   "place_kind_id": "hamlet"
   },
   {
    "id": "farm-m6-m64",

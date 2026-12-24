@@ -1,4 +1,6 @@
 """Sheets of minor places: the quick comparison of outlines is the province's own, and a fault is told."""
+import json
+
 from tools.newworld import outlines as O, place_sheets as S
 
 
@@ -14,3 +16,12 @@ def test_an_outline_that_cannot_be_drawn_stops_nobody(tmp_path, monkeypatch, cap
     monkeypatch.setattr(S, "CACHE", tmp_path)
     assert list(S.against("M0,38,13", {"bad": "q0", "hill": "M0,40,12"})) == ["hill"]
     assert "bad" in capsys.readouterr().out
+
+
+def test_the_check_says_what_the_database_would_refuse_of_a_give(tmp_path, capsys):
+    give = {"kind": "combat-foes", "detail": "three thieves over the rise", "setting": "nearby", "reward": "treasure"}
+    f = tmp_path / "a.json"
+    f.write_text(json.dumps({"places": [{"id": "outpost-m7-m77", "name": "X", "population": 0, "residents": "None.", "gives": [
+        give, {"kind": "treasure", "detail": "their sack", "sharp": True}]}]}))
+    assert S.check([str(f)])
+    assert "bearing_deg" in capsys.readouterr().out

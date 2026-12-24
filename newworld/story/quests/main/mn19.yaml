@@ -117,7 +117,7 @@ things:
   name: Dead Hist
   source: 'main-plot §9: King of the Murkmire''s dead roots or Here There Be Monsters'' dark Hist bark switched on in place
     of the living tree, with the village''s people switched off, at about three in ten Hist places chosen at their builds;
-    Jal-Veesa''s and Teel-Fen Weir''s among them; under flag.mn.trees-parted'
+    Jal-Veesa''s and Teel-Fen''s among them; under flag.mn.trees-parted'
 - id: thing.mn.seal-stone-thief
   kind: item
   name: Seal-Stone of Blackrose
@@ -331,7 +331,7 @@ stages:
   - endingScene: use
     messages:
     - The roots under your hand warm. Light runs out along them, away into the dark, to every tree in the marsh.
-    - At Jal-Veesa the grey bark softens and the scar weeps sap. At Teel-Fen Weir the young tree's pool grows warm again.
+    - At Jal-Veesa the grey bark softens and the scar weeps sap. At Teel-Fen the young tree's pool grows warm again.
       In Lilmoth, in Gideon, in a hundred villages, the trees stand green.
     - Far off, in the cellar of Fort Chalkmoth, the dreamers stir and begin to speak. Through every tree they see everything again.
       The Xeech-Leel's rule is made fast for another age.
@@ -394,7 +394,7 @@ stages:
   - endingScene: use
     messages:
     - The roots under your hand warm. Light runs out along them, away into the dark, to every tree in the marsh.
-    - At Jal-Veesa the grey bark softens and the scar weeps sap. At Teel-Fen Weir the young tree's pool grows warm again.
+    - At Jal-Veesa the grey bark softens and the scar weeps sap. At Teel-Fen the young tree's pool grows warm again.
       In Lilmoth, in Gideon, in a hundred villages, the trees stand green.
     - Far off, in the cellar of Fort Chalkmoth, the dreamers stir and begin to speak. Through every tree they see everything again.
       The Xeech-Leel's rule is made fast for another age.
@@ -457,7 +457,7 @@ stages:
     messages:
     - You lift the Eye. The roots under it go slack, and a sound like a long breath runs away into the dark.
     - 'Across the marsh the trees stand alone. The strong ones stay green. The weak ones grey and blacken: about three in
-      every ten. At Jal-Veesa and at Teel-Fen Weir the pools go cold, and the people leave.'
+      every ten. At Jal-Veesa and at Teel-Fen the pools go cold, and the people leave.'
     - In Fort Chalkmoth the dreamers wake and see nothing. The Unbound break the cellar door. In Helstrom the order's people
       rage, and they will know whose hand did it.
   - setFlag:
@@ -503,7 +503,7 @@ stages:
     messages:
     - You step back. Cuts-the-Old-Knot comes through the far door and lays both hands on the Eye, and lifts it.
     - 'Across the marsh the trees stand alone. The strong ones stay green. The weak ones grey and blacken: about three in
-      every ten. At Jal-Veesa and at Teel-Fen Weir the pools go cold, and the people leave.'
+      every ten. At Jal-Veesa and at Teel-Fen the pools go cold, and the people leave.'
     - In Fort Chalkmoth the dreamers wake and see nothing. The Unbound break the cellar door. In Helstrom the order's people
       rage.
   - setFlag:
@@ -625,8 +625,8 @@ endings:
     Knot-Breaker, the Unbound''s highest rank; their trainers and traders as friends; Cuts-the-Old-Knot''s thanks if
     she lives'
   costs: every member and friend of the Toh-Reel-Ka attacks on sight; no Hist gives a blessing again; about three trees
-    in ten dead, Teel-Fen Weir's and Jal-Veesa's among them
-  seen: dead Hists blackened at their places with their villages empty (Jal-Veesa, Teel-Fen Weir and the others chosen at
+    in ten dead, Teel-Fen's and Jal-Veesa's among them
+  seen: dead Hists blackened at their places with their villages empty (Jal-Veesa, Teel-Fen and the others chosen at
     their builds); the order's people hostile
   world:
   - setFlag:

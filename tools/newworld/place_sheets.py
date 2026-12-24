@@ -14,13 +14,14 @@ import re
 import sys
 from pathlib import Path
 
-from tools.newworld import discovery as D, outlines as O, place_designs as PD, prose_lint
+from tools.newworld import build_db, discovery as D, outlines as O, place_designs as PD, prose_lint
 
 WT = Path(__file__).resolve().parents[2]
 SH = Path.home() / ".argonia/state/minor-sheets"
 
 RP = WT / "newworld/sources/research/places"
 GK = set(re.findall(r'"id": *"([\w-]+)"', (WT / "newworld/sources/research/give_kinds.json").read_text()))
+GIVES = {k["id"]: k for k in build_db.load_give_kinds()}
 KINDS = {json.loads(l)["id"] for l in open(WT / "newworld/story/data/db/place_kind.jsonl")} - {"city", "town"}
 TEXT = ("name what overworld odd made_of summary silhouette approach form water plants ground why custom now surprise sense take "
         "residents history economy faith dangers apart use materials interiors held_by crown stance").split()
@@ -99,6 +100,10 @@ def check(files):
             if not (s.get("trick") or {}).get(k):
                 e(f"trick.{k} is missing")
         gs = s.get("gives") or []
+        try:
+            build_db.place_gives(s["id"], s, GIVES)      # what the database asks of a give, said here before it is applied
+        except (ValueError, KeyError) as x:
+            e(str(x))
         have = {x.get("kind") for x in gs}
         if sum(bool(g.get("sharp")) for g in gs) != 1:
             e("exactly one give is marked sharp")

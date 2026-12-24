@@ -25,7 +25,7 @@ cook of the Owing gang at Ashgate Landing, and Dralin Uveran, its gang-master.
 | **Cuts-the-Old-Knot** | Leader of the Unbound, unseen until the gate | the Eye lifted and every dreamer free |
 | **Ennodius Vanin, the Collector** | An Imperial relic-hunter | the Eye, for himself, after twenty years of hunting it |
 | **Sesk** | A Naga of the Unbound who drew sap for them | out, with the price of a boat |
-| **Heem-Jasa** | Tree-minder of Teel-Fen Weir | her young tree to live |
+| **Heem-Jasa** | Tree-minder of Teel-Fen | her young tree to live |
 
 ## 56. The factions' people
 

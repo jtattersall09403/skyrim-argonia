@@ -14,7 +14,7 @@ settlement: jal-veesa
 anchorPlaces:
 - outpost-m11-m63
 - jal-veesa
-premise: On the road to Jal-Veesa the freed stranger picks Sithis' beard from under the crocodiles at Reed-Sill Weir and
+premise: On the road to Jal-Veesa the freed stranger picks Sithis' beard from under the crocodiles at Highwater and
   brings it to Vosh-Leera, who sends them on with it to the tree-minder of the town's sick Hist; the tree-minder sends
   them back to Vosh-Leera, who tells them whom she answers to, the Toh-Reel-Ka, and offers them work with the order,
   which they may take now or later.
@@ -70,7 +70,7 @@ startWhen:
 start: 10
 recordStatus: design
 foundation: 'Built from main-plot.md §5 quest 2 and §2. Starts as MN01 ends, with the player freed and sent to Vosh-Leera.
-  The player picks Sithis'' beard at Reed-Sill Weir, past or through two young crocodiles (fight, shoot from the log
+  The player picks Sithis'' beard at Highwater, past or through two young crocodiles (fight, shoot from the log
   walk, or sneak), and brings it to Vosh-Leera, who greets them and sends them on with it to Weeltul, Jal-Veesa''s
   tree-minder, at the Hist (owner, 2026-11-18: one place at a time; Vosh-Leera is the early handler). Out of
   order: a player who meets Weeltul first is told the moss goes to Vosh-Leera first; a player who goes to Vosh-Leera
@@ -240,7 +240,7 @@ things:
     before-20: hanging from the weir's log walk
     after-20: carried
     after-30: with Weeltul
-  where: Reed-Sill Weir, on the weir
+  where: Highwater, on the weir
 - id: door.mn02.vosh-leera-house
   kind: door
   name: Vosh-Leera's House
@@ -433,7 +433,7 @@ shapeData:
   carrier: unknown
   cure: none yet; Sithis' beard only warms the pool
   victims: Jal-Veesa's unhatched eggs
-  predator: two young crocodiles below Reed-Sill Weir
+  predator: two young crocodiles below Highwater
   lair: the shallows under the weir where the offal goes in
   hunt: fight them, shoot them from the log walk or keep out of sight while picking the moss
   habit: they lie in the pool below the weir where the wardens throw the offal, and go for anyone
@@ -449,11 +449,11 @@ stages:
   place: outpost-m11-m63
   journal: text.journal.mn02.10
   sends: {"from": "outpost-m13-m65", "to": "outpost-m11-m63", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m13-m65:road", "sign:signs0001"]}]]}
-  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard. It is a grey moss hanging on the woven weir at Reed-Sill Weir. I take the road north-east out of the landing and go on past the first signpost. Where the road meets the creek, there is a lane to the weir. I can see the weir's lantern posts from the road. Crocodiles lie under the weir. I should stay out of their sight, or they will come for me. First I need to pick the moss."
+  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard. It is a grey moss hanging on the woven weir at Highwater. I take the road north-east out of the landing and go on past the first signpost. Where the road meets the creek, there is a lane to the weir. I can see the weir's lantern posts from the road. Crocodiles lie under the weir. I should stay out of their sight, or they will come for me. First I need to pick the moss."
   objectives:
   - id: moss
     text: text.objective.mn02.moss
-    objectiveText: Pick Sithis' beard at Reed-Sill Weir.
+    objectiveText: Pick Sithis' beard at Highwater.
     target: thing.mn02.sithis-beard
     completeWhen:
       questStage:
@@ -471,11 +471,11 @@ stages:
     when:
       not:
         npcAlive: npc.mn.vosh-leera
-  directions: Reed-Sill Weir is the first camp east of Ashgate Landing, where the road meets the creek. The moss hangs on
+  directions: Highwater is the first camp east of Ashgate Landing, where the road meets the creek. The moss hangs on
     the woven weir's fences, over the water.
   information:
     going: I am free; Vosh-Leera of Jal-Veesa had me freed, and she will have work for me if I bring her Sithis' beard.
-    next: Pick Sithis' beard at Reed-Sill Weir, then take it to Vosh-Leera in Jal-Veesa.
+    next: Pick Sithis' beard at Highwater, then take it to Vosh-Leera in Jal-Veesa.
     ways: Fight the crocodiles, shoot them from the log walk, or sneak to the moss behind them.
     carriers:
     - know: who freed me, where she is and what she wants
@@ -516,7 +516,7 @@ stages:
   place: jal-veesa
   journal: text.journal.mn02.20
   sends: {"from": "outpost-m11-m63", "to": "jal-veesa", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m11-m63:road", "sign:signs0002"]}]]}
-  journalText: I picked Sithis' beard at Reed-Sill Weir. I should bring it to Vosh-Leera at her house in Jal-Veesa.
+  journalText: I picked Sithis' beard at Highwater. I should bring it to Vosh-Leera at her house in Jal-Veesa.
     I go back along the lane to the road and on to the signpost for Jal-Veesa; the town is a short way past it. I
     will see the town's Hist above the walks before any house.
   objectives:
@@ -819,7 +819,7 @@ endings:
 terms:
 - term: Sithis' beard
   meets: 10, topic.mn01-dralin-free (MN01, before this quest starts)
-  told: 'topic.mn01-dralin-free: "a grey moss that grows on Reed-Sill Weir"'
+  told: 'topic.mn01-dralin-free: "a grey moss that grows on Highwater"'
 - term: Weeltul
   meets: 10, topic.mn02-vosh-early ("Weeltul, our tree-minder, who tends the Hist")
   told: 'topic.mn02-weeltul-who: Jal-Veesa''s tree-minder'
@@ -857,7 +857,7 @@ topics:
   essential: false
   intent: "Vosh-Leera, if the player comes before they have the moss. Tells: she greets them: she is Vosh-Leera,
     root-herald of Jal-Veesa, and she had their name struck from Dralin's roll. She will give work only to one who
-    helps the town's tree-minder first, and the tree-minder needs Sithis' beard. Go back to Reed-Sill Weir, west down
+    helps the town's tree-minder first, and the tree-minder needs Sithis' beard. Go back to Highwater, west down
     the road, pick the moss that hangs on it, and bring it here. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-vosh-opens
@@ -927,7 +927,7 @@ topics:
   stages: [10, 20]
   essential: false
   intent: "Weeltul, before Vosh-Leera has sent the player to her with the moss. Tells: she is waiting on Sithis' beard
-    from Reed-Sill Weir, back west down the road past the signpost, for her cooling pool. Vosh-Leera
+    from Highwater, back west down the road past the signpost, for her cooling pool. Vosh-Leera
     asked for the moss and will see it before Weeltul does, so a player who comes with the moss (stage 20) is sent to her first. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-give-moss

@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (17%), marsh herb (15%), lily
 
 Veesa-Teeleel reed-wardens, Naga bands and the Lukiul of Slough Point. <!-- region_note:barsaebica/people -->
 
-The places here belong to The Shadowfen Border (Stormhold) (2 places, about 8 people), The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (2 places, about 6 people), The Warden Marches (1 place, about 12 people), The Gideon Frontier (1 place, about 8 people) and The Root-Folk of Helstrom (1 place, about 4 people); 7 places carry no culture in the data. <!-- place:region=barsaebica -->
+The places here belong to The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (2 places, about 7 people), The Shadowfen Border (Stormhold) (2 places, about 8 people), The Warden Marches (1 place, about 12 people), The Gideon Frontier (1 place, about 8 people) and The Root-Folk of Helstrom (1 place, about 4 people); 7 places carry no culture in the data. <!-- place:region=barsaebica -->
 
 ## Its history, faith, trade and the present
 
@@ -106,6 +106,42 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 It is a coach spoke, kept by carters (a covered cart drawn by a horse-lizard), with passage to Gideon (3.3 km, 30 gold, 2 hours). Roads run from it to Umpholo (cart road, 870 m south-west) and Meliton (track, 930 m south-west). <!-- travel_stop:slough-point/coach; travel_route:gideon/slough-point/coach; road_node:place=slough-point -->
 
 
+### Highwater
+
+A hamlet, about 110 m across, sited on riverbank, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Three lake-wardens of the Veesa-Teeleel; 4 people live there. It is drafted: its place files are in newworld/places/outpost-m11-m63. <!-- place:outpost-m11-m63 -->
+
+The lake at Highwater drained away in one night, and its giant water lilies are still standing at the height where the water used to be. Small, a line of giant lily leaves on tall stalks over a hollow between two banks, with a dried flower on the first and a boat on the third. <!-- place_note:outpost-m11-m63/overview --> Jal-Veesa has asked for moss, and there are two young crocodiles under the ninth leaf. The wardens could go down and drive them off if either of them could hold his breath for so long. The ground is the bottom of the lake. A warden takes a breath before climbing down and does not speak until he is up again. Dee-kai was hatched the spring after the lake went and walks about down there talking, and the other two cannot bear to watch. <!-- place_note:outpost-m11-m63/present --> Zee-nassa leads the three and lets down the basket. Nur-daro fishes from the edge with a long line, and has fallen off twice. Dee-kai guts the catch and runs the errands on the ground. Sinks-Slowly, who is Zee-nassa's mother, lives in the house below. <!-- place_note:outpost-m11-m63/people --> Sinks-Slowly was warden of the lake before her daughter. On the night it went she was in the house and the other two were asleep on the leaves. She has been told that she can come up. She has answered that a warden stays with her lake. <!-- place_note:outpost-m11-m63/history -->
+
+A dead flat line drawn across the sky on thin bent legs, with one ragged flower standing at its western end, a small boat in the middle and the last leaf drooping at the east. Nine leaves stand in a curve over a long crooked pool. The north bank rises to their level at the middle, and a step goes across from the grass to the fourth leaf. West of it are the boat and then the flower. The second leaf has lost its footing and leans with its rim on the ground, and it is the wardens' ramp. East of the fourth, planks go from leaf to leaf as far as the eighth. The ninth has a broken stalk. It slopes down to the end of the pool, and its rim trails a curtain of grey moss a little above the water. The lake at Highwater drained away in one night, and its giant water lilies are still standing at the height where the water used to be. <!-- place_note:outpost-m11-m63/look --> Smoked eels, frogs' legs and moss go up the road to Jal-Veesa. <!-- place_note:outpost-m11-m63/economy --> They belong to Jal-Veesa's Hist and touch her tied shoot at the foot of the ramp, with their mouths shut. <!-- place_note:outpost-m11-m63/faith -->
+
+Built custom from the kits Root and Sap (the Root-Roads), Wild Deep and Floating villages, to an outline of its own. <!-- place_note:outpost-m11-m63/source -->
+
+It promises the player: Player home: the boat on the third leaf, with a dry bunk, a chest and a lantern, for any player who wants it; Rare harvestable: Grey Sithis' Beard, a warm grey moss, hanging along the low rim of the ninth leaf; Fish and clams: long lines and spears at the edge of the first leaf, over the deep part of the pool; Cooking pot: the eel pot by the smoke rack on the first leaf; Dangerous wildlife: two young crocodiles in the end of the pool below the ninth leaf and two mudcrabs on its bank, far from the flower (x4), 180 m east at the end of the pool under the ninth leaf; Dangerous wildlife: two blind slaughterfish in the lake below, small ones, by the sunken strongbox (x2), inside; Lesser treasure: a strongbox on the bottom of the lake below with a silver ring, coin, two healing potions and a good steel dagger. <!-- place_give:outpost-m11-m63/0; place_give:outpost-m11-m63/1; place_give:outpost-m11-m63/2; place_give:outpost-m11-m63/3; place_give:outpost-m11-m63/4; place_give:outpost-m11-m63/5; place_give:outpost-m11-m63/6 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are settled (band 1 of 5, foes about level 1), as its record sets them; the calmest way in crosses settled ground; its loot is of the settled band. The crocodiles are young and stay at the eastern end, where Dee-kai throws the guts. A fall from a leaf into the pool does no harm, and there is grass under some of them. <!-- place_note:outpost-m11-m63/dangers --> <!-- place_law:outpost-m11-m63; place_danger:outpost-m11-m63 -->
+
+The nearest stop is the rootworm stop at Jal-Veesa, 520 m away by road. Roads run from it to Ashgate Landing (cart road, 380 m south-west) and Jal-Veesa (cart road, 520 m east). <!-- travel_approach:outpost-m11-m63; road_node:place=outpost-m11-m63 -->
+
+It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Black Rose (hamlet, 8 buildings, 0 interiors) and Hunter's Shack (hamlet, 27 buildings, 0 interiors). <!-- place_source:outpost-m11-m63/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:outpost-m11-m63/1; place_source:outpost-m11-m63/2; place_source:outpost-m11-m63/3 -->
+
+### Teel-Fen
+
+A hamlet, about 130 m across, sited on riverbank, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Heem-Jasa, minder of the tree; 3 people live there. It is drafted: its place files are in newworld/places/outpost-m6-m66. <!-- place:outpost-m6-m66 -->
+
+The young Hist at Teel-Fen is teaching itself to make people, and all its bad attempts are standing round it. Small, a young Hist and one root-grown house shaped like an egg, with a long straggling crowd of wooden figures that ends at a hollow wooden beast as big as a barn. <!-- place_note:outpost-m6-m66/overview --> A few nights ago the tree was cut and its sap was drained. The cut has closed over a grey paste that none of the wardens put there, and nothing has come up out of the mud since. Heem-Jasa praises every one of them aloud. Paa-shei puts a bowl of broth in front of the newest. Children from Jal-Veesa are brought to find the one that has their own number of toes. <!-- place_note:outpost-m6-m66/present --> Heem-Jasa tends the tree and kneels beside it from morning to dusk. Hulzeeth walks the line of figures all night with a lantern and says good evening to each. Paa-shei cooks, spears fish in the creek and tells the tree stories, and she feels responsible for the horse. <!-- place_note:outpost-m6-m66/people --> The tree is eleven years old. It made the beast in its first summer and was ill for a season afterwards. It has made people since then, three or four in a year. <!-- place_note:outpost-m6-m66/history -->
+
+One small round-headed tree with a smooth egg beside it, a ragged line of crooked figures going off to the left with arms at every angle, and at the far end a long low hump with five thick legs sticking out of its side. The tree stands at the head of a creek with its sap pool on the east side. The house is beside it, a smooth hollow egg of root with an open doorway. It has never seen a house, but it knows eggs. Thirty-four figures straggle away from the tree across the flat to the west, close together at first and further apart as they get worse. The last ones are hardly more than posts with fingers. Beyond them, over a low rise and beside another water, is the first thing that the tree ever made. Paa-shei had told it about horses. It is as big as a barn, it is hollow, it has five legs and no head, and it is lying on its side. The young Hist at Teel-Fen is teaching itself to make people, and all its bad attempts are standing round it. <!-- place_note:outpost-m6-m66/look --> Fungus remedies and speared gar go up the road to Jal-Veesa and across to Urvyn Farm. <!-- place_note:outpost-m6-m66/economy --> The tree grew from a root of Jal-Veesa's own Hist, and a clutch of eggs is hatching in its pool. The old people of the town say that a Hist does not need to practise. They have come to look all the same. <!-- place_note:outpost-m6-m66/faith -->
+
+Built custom from the kit Root and Sap (the Root-Roads), to an outline of its own. <!-- place_note:outpost-m6-m66/source -->
+
+It promises the player: Hist communion: the power Wall of Trees, given by the young Hist after the player has spoken with its minder; Apothecary: Heem-Jasa, beside the tree, sells swamp fungus, cures for poison and rot-lung, dried frog and empty bottles; Skill trainer: Heem-Jasa, who teaches Alchemy to Adept; Fish and clams: a spear rest at the head of the creek; Cooking pot: Paa-shei's pot beside the door of the house; Tanning rack: a tanning rack behind the house; Hostile occupants: three Unbound sap-takers in the hollow of the great wooden beast, over the rise to the west (x3), 190 m west at the hollow of the great wooden beast, over the rise by the western water; Lesser treasure: the sap-takers' knapsack and their jars of sap inside the beast; Lesser treasure: rings, coin, lockpicks and a silver spoon in the closed hands of the room under the twentieth figure. <!-- place_give:outpost-m6-m66/0; place_give:outpost-m6-m66/1; place_give:outpost-m6-m66/2; place_give:outpost-m6-m66/3; place_give:outpost-m6-m66/4; place_give:outpost-m6-m66/5; place_give:outpost-m6-m66/6; place_give:outpost-m6-m66/7; place_give:outpost-m6-m66/8 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. The wardens are wary and do no harm. They never go near the great beast, because they think that the tree is ashamed of it and that it is rude to stare. Three armed strangers have been sleeping in it for a week. <!-- place_note:outpost-m6-m66/dangers --> <!-- place_law:outpost-m6-m66; place_danger:outpost-m6-m66 -->
+
+The nearest stop is the rootworm stop at Jal-Veesa, 610 m away by road. Roads run from it to Jal-Veesa (track, 610 m north), Mirasel (track, 640 m north-west) and Ushaan Camp (track, 920 m south-west). <!-- travel_approach:outpost-m6-m66; road_node:place=outpost-m6-m66 -->
+
+It is to be built from Huluxinoag in King of the Murkmire.esp (a ruin argonian: 59 buildings, 1 interior, 0 residents, 40 hostile, about 54 m across). The source reads: "Huluxinoag: a ruin argonian built in argonian and dunmer style with cave, mine, shrine pieces. 0 people live there, 40 hostile. 1 interiors (Huluxinoag Roots). By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Black Rose (hamlet, 8 buildings, 0 interiors). <!-- place_source:outpost-m6-m66/0; source_place:kingofthemurkmire.huluxinoagvillagelocation; place_source:outpost-m6-m66/1; place_source:outpost-m6-m66/2; place_source:outpost-m6-m66/3 -->
+
 ### Gemin (also called Vaults of Gemin)
 
 A Barsaebic Ayleid ruin, about 180 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; haunted; unclaimed; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:gemin -->
@@ -137,7 +173,7 @@ It promises the player: Hostile occupants: Naga brigands (x6); Boss fight: the b
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Naga warbands camp here and strike travellers on the road. The marsh around the camp is dangerous. <!-- place_note:tribal-camp-m9-m70/dangers --> <!-- place_law:tribal-camp-m9-m70; place_danger:tribal-camp-m9-m70 -->
 
-The nearest stop is the coach stop at Slough Point, 360 m away across the marsh on foot. Roads run from it to Teel-Fen Weir (track, 920 m north-east), Jal-Veesa (track, 1.4 km north) and Mirasel (track, 1.4 km north). <!-- travel_approach:tribal-camp-m9-m70; road_node:place=tribal-camp-m9-m70 -->
+The nearest stop is the coach stop at Slough Point, 360 m away across the marsh on foot. Roads run from it to Teel-Fen (track, 920 m north-east), Jal-Veesa (track, 1.4 km north) and Mirasel (track, 1.4 km north). <!-- travel_approach:tribal-camp-m9-m70; road_node:place=tribal-camp-m9-m70 -->
 
 
 ### Mirasel
@@ -154,7 +190,7 @@ It promises the player: Dangerous wildlife: giant snakes in the reeds (x2); Host
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Giant snakes in the reeds and undead guardians in the undercroft; the undercroft stairs go down under black water. <!-- place_note:ayleid-ruin-m8-m65/dangers --> <!-- place_law:ayleid-ruin-m8-m65; place_danger:ayleid-ruin-m8-m65 -->
 
-The nearest stop is the rootworm stop at Jal-Veesa, 330 m away over water. Roads run from it to Jal-Veesa (track, 380 m north), Teel-Fen Weir (track, 640 m south-east) and Ushaan Camp (track, 1.4 km south). <!-- travel_approach:ayleid-ruin-m8-m65; road_node:place=ayleid-ruin-m8-m65 -->
+The nearest stop is the rootworm stop at Jal-Veesa, 330 m away over water. Roads run from it to Jal-Veesa (track, 380 m north), Teel-Fen (track, 640 m south-east) and Ushaan Camp (track, 1.4 km south). <!-- travel_approach:ayleid-ruin-m8-m65; road_node:place=ayleid-ruin-m8-m65 -->
 
 
 ### Orimel
@@ -188,7 +224,7 @@ It promises the player: General goods trader: the cook's stall in the barge's ho
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the settled band. The camp and its landing are safe. The river's mudcrabs and crocodiles stay on the wild banks, well away from both. <!-- place_note:outpost-m13-m65/dangers --> <!-- place_law:outpost-m13-m65; place_danger:outpost-m13-m65 -->
 
-The nearest stop is the coach stop at Slough Point, 470 m away across the marsh on foot. Roads run from it to Loriasel (track, 170 m south-east), Reed-Sill Weir (cart road, 380 m north-east), Vel-Sapha Stand (cart road, 750 m south-west) and Gemin (track, 940 m north). <!-- travel_approach:outpost-m13-m65; road_node:place=outpost-m13-m65 -->
+The nearest stop is the coach stop at Slough Point, 470 m away across the marsh on foot. Roads run from it to Loriasel (track, 170 m south-east), Highwater (cart road, 380 m north-east), Vel-Sapha Stand (cart road, 750 m south-west) and Gemin (track, 940 m north). <!-- travel_approach:outpost-m13-m65; road_node:place=outpost-m13-m65 -->
 
 It is to be built from Military Camp Hjaalmarch Imperial in Skyrim.esm (a camp military: 6 buildings, 0 interiors, 16 residents, 1 hostile, about 29 m across). The source reads: "Military Camp Hjaalmarch Imperial: a camp military built in imperial style with camp, mine, fort pieces. 16 people live there, 1 hostile. Dry ground." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), BlackMarsh 22,-4 (hamlet, 23 buildings, 0 interiors) and Lair of the Kraken (hamlet, 9 buildings, 0 interiors). <!-- place_source:outpost-m13-m65/0; source_place:skyrim.marker.militarycamphjaalmarchimperialmapmarker; place_source:outpost-m13-m65/1; place_source:outpost-m13-m65/2; place_source:outpost-m13-m65/3 -->
 
@@ -226,42 +262,6 @@ Law: native law. It meets a visitor as wary (its people live there and fight onl
 
 The nearest stop is the coach stop at Slough Point, 490 m away across the marsh on foot. Roads run from it to Orimel (cart road, 390 m south-east), Ashgate Landing (cart road, 750 m north-east) and Gemin (track, 1.4 km north-east). <!-- travel_approach:outpost-m16-m68; road_node:place=outpost-m16-m68 -->
 
-
-### Reed-Sill Weir
-
-An outpost, about 110 m across, sited on riverbank, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel weir-wardens; 3 people live there. It is drafted: its place files are in newworld/places/outpost-m11-m63. <!-- place:outpost-m11-m63 -->
-
-Reed-Sill Weir is a Veesa-Teeleel weir on the creek north-east of Gandranen. The Sedge-Wardens work the creeks of Barsaebica and sell their catch at Jal-Veesa. An outpost on a creek in their country is therefore one of their weirs. <!-- place_note:outpost-m11-m63/overview --> Three wardens live here in hide tents on cypress platforms beside a woven weir and a landing, running the eel and fish traps that supply Jal-Veesa's market. <!-- place_note:outpost-m11-m63/present --> Veesa-Teeleel families take turns at the weir, sent in rotation from Jal-Veesa, whose market the traps feed. <!-- place_note:outpost-m11-m63/people --> The weirs date back to before the Dunmer. The Veesa-Teeleel wardens of Jal-Veesa tend them. <!-- place_note:outpost-m11-m63/history -->
-
-Pale hide tents on cypress platforms on a mud bank and a woven weir across the creek, with a log walk along its top and long grey moss draped on its fences over the water. <!-- place_note:outpost-m11-m63/look --> Eels and gar from the traps are sold to Jal-Veesa's market and on to Stormhold. <!-- place_note:outpost-m11-m63/economy --> A Hist-shoot post stands at the landing. The wardens give it the first catch. <!-- place_note:outpost-m11-m63/faith -->
-
-Built from: Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways round a pool, with no rooms to enter. Reed-Sill Weir is built from Ree-An-Wo's low cypress decks on the shore of the pool and the landing among them, set on the creek's mud bank. Ree-An-Wo's own tents stand on its watch towers, and those towers are not used at Reed-Sill. The pale hide tents on Reed-Sill's decks are Black Marsh's own. Ree-An-Wo's fire and cooking pot are laid beside the landing. None of these pieces is Nordic. The rest of Ree-An-Wo is left out. Karsh-Naal Camp is made from the whole camp, with its watch towers, its Xanmeer ruin and its dark tents, dressed with bone totems. Ayiin is rebuilt there in squared stone. Reed-Sill has only a few low decks beside its weir on the creek. Still to add: the woven weir across the creek with a log walk along its top, the long grey moss draped on the weir's fences over the water, the Hist-shoot post at the landing and the hidden sack in the reeds. <!-- place_note:outpost-m11-m63/source -->
-
-It promises the player: Fish and clams: the weir traps: eels and gar; Cooking pot: by the landing; Dangerous wildlife: mudcrabs on the bank and two young crocodiles below the weir (x4); Lesser treasure: a thief's sack of eels from the robbed traps and coin hidden in the reeds; Rare harvestable: Sithis' beard, a grey moss hanging on the woven weir (x2). <!-- place_give:outpost-m11-m63/0; place_give:outpost-m11-m63/1; place_give:outpost-m11-m63/2; place_give:outpost-m11-m63/3; place_give:outpost-m11-m63/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are settled (band 1 of 5, foes about level 1), as its record sets them; the calmest way in crosses settled ground; its loot is of the settled band. Two young crocodiles lie below the weir where the offal goes in, mudcrabs work the bank and the log walk is slick. The camp is safe; the creek downstream toward Mirasel is not. <!-- place_note:outpost-m11-m63/dangers --> <!-- place_law:outpost-m11-m63; place_danger:outpost-m11-m63 -->
-
-The nearest stop is the rootworm stop at Jal-Veesa, 520 m away by road. Roads run from it to Ashgate Landing (cart road, 380 m south-west) and Jal-Veesa (cart road, 520 m east). <!-- travel_approach:outpost-m11-m63; road_node:place=outpost-m11-m63 -->
-
-It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Black Rose (hamlet, 8 buildings, 0 interiors) and Hunter's Shack (hamlet, 27 buildings, 0 interiors). <!-- place_source:outpost-m11-m63/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:outpost-m11-m63/1; place_source:outpost-m11-m63/2; place_source:outpost-m11-m63/3 -->
-
-### Teel-Fen Weir
-
-An outpost, about 130 m across, sited on riverbank, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel weir-wardens; 3 people live there. It is drafted: its place files are in newworld/places/outpost-m6-m66. <!-- place:outpost-m6-m66 -->
-
-Teel-Fen Weir is the Veesa-Teeleel weir closest to Jal-Veesa on the creek south of the town. A young Hist rose here from the roots of Jal-Veesa's tree, and the wardens tend it beside their traps. <!-- place_note:outpost-m6-m66/overview --> Three scale-hide tents stand on cypress platforms, raised on posts round the head of the creek. The camp has a landing, boats, a fire and a drying rack for fish. Plank walkways run from the platforms to the young Hist on the camp's west side. A few nights ago the young Hist's scar closed over a grey paste. The wardens and Heem-Jasa did not put it there. <!-- place_note:outpost-m6-m66/present --> Three Veesa-Teeleel live here: a warden, his kin Paa-shei and Heem-Jasa, who minds the young Hist. <!-- place_note:outpost-m6-m66/people --> The weirs here belong to the Sedge-Wardens, the Veesa-Teeleel who work the traps for Jal-Veesa. <!-- place_note:outpost-m6-m66/history -->
-
-Dark scale-hide tents stand on cypress platforms round the head of a creek. Plank walkways join them to a young Hist. Below the camp a woven weir crosses the creek. A reed hide stands by a lone dead tree at the edge of a pool, west of the weir over a low rise. <!-- place_note:outpost-m6-m66/look --> Eels and gar from the traps are sold up river. The catch goes to Urvyn Farm to be carted to market. <!-- place_note:outpost-m6-m66/economy --> The young Hist stands on the camp's west side in a pool of its own sap. The wardens hatch their eggs in the sap pool and worship at the Hist. <!-- place_note:outpost-m6-m66/faith -->
-
-Built from: Its main source, Huluxinoag (King of the Murkmire), is an Argonian village round a Hist on platforms and mud-hut walkways by water, with docks and boats. Its great Hist is swapped for King of the Murkmire's young Hist and the young tree's dead twin. Which of the two stands follows the village's own living and dead state, and the endings use that state. Its platforms, walkways, landing and boats are the weir camp. Tents stand in place of its thatch houses and ruins. The scale-hide tents, the fire and cooking set and a tanning rack come from Ree-An-Wo (King of the Murkmire). Added are the Hist's sap pool, the woven weir across the creek with its log boom, a drying rack and the reed hide by a lone dead tree on the west bank, screened with woven reeds. Only Huluxinoag's interior is used at Tailfall Mound, but Teel-Fen has the platforms as well. Still to add: nothing that the record lists. <!-- place_note:outpost-m6-m66/source -->
-
-It promises the player: Fish and clams: the traps: eels and carp; Cooking pot: by the drying rack; Tanning rack: on the platform; Apothecary: Heem-Jasa, the tree's minder, selling swamp fungus and remedies; Skill trainer: Adept Alchemy trainer, Heem-Jasa; Hostile occupants: three Unbound sap-takers at the reed hide (x3), 130 m west at the reed hide beside a lone dead tree west of the weir; Lesser treasure: jars of sap and the sap-takers' packs at the reed hide; Hist communion: the Hist's communion, Wall of Trees (trees rise where the player points and block the way for 30 seconds), given once by the young tree when the player tells Heem-Jasa the truth about her tree or a comfort (main quest 3). <!-- place_give:outpost-m6-m66/0; place_give:outpost-m6-m66/1; place_give:outpost-m6-m66/2; place_give:outpost-m6-m66/3; place_give:outpost-m6-m66/4; place_give:outpost-m6-m66/5; place_give:outpost-m6-m66/6; place_give:outpost-m6-m66/7 -->
-
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. The wardens are wary of strangers. Strangers wait at a reed hide beside a lone dead tree, by a pool over the rise west of the weir. <!-- place_note:outpost-m6-m66/dangers --> <!-- place_law:outpost-m6-m66; place_danger:outpost-m6-m66 -->
-
-The nearest stop is the rootworm stop at Jal-Veesa, 610 m away by road. Roads run from it to Jal-Veesa (track, 610 m north), Mirasel (track, 640 m north-west) and Ushaan Camp (track, 920 m south-west). <!-- travel_approach:outpost-m6-m66; road_node:place=outpost-m6-m66 -->
-
-It is to be built from Huluxinoag in King of the Murkmire.esp (a ruin argonian: 59 buildings, 1 interior, 0 residents, 40 hostile, about 54 m across). The source reads: "Huluxinoag: a ruin argonian built in argonian and dunmer style with cave, mine, shrine pieces. 0 people live there, 40 hostile. 1 interiors (Huluxinoag Roots). By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Black Rose (hamlet, 8 buildings, 0 interiors). <!-- place_source:outpost-m6-m66/0; source_place:kingofthemurkmire.huluxinoagvillagelocation; place_source:outpost-m6-m66/1; place_source:outpost-m6-m66/2; place_source:outpost-m6-m66/3 -->
 
 ### Agia Nero
 
@@ -318,6 +318,17 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A Gideon trader who refuses to pay a toll to the Xeech-Leel is locked up at the fort. <!-- place_note:slough-point/hooks -->
 - Road trade to Gideon and Leyawiin, a ferry landing, a market of smugglers and herb-sellers. <!-- place_note:slough-point/economy -->
 
+**Highwater.**
+
+- Dee-kai wants to know what is down the hole. <!-- place_note:outpost-m11-m63/hooks -->
+- The other two have told him that it is only wet. <!-- place_note:outpost-m11-m63/hooks -->
+- Sinks-Slowly has counted the new leaves on the lake below and thinks that there is a second hole. <!-- place_note:outpost-m11-m63/hooks -->
+
+**Teel-Fen.**
+
+- Hulzeeth says good evening to thirty-four figures, and one night last week he came to the end and had said it thirty-five times. <!-- place_note:outpost-m6-m66/hooks -->
+- A ward-stake has been pulled up at Mirasel, and Hulzeeth thinks that the tree felt it. <!-- place_note:outpost-m6-m66/hooks -->
+
 **Gemin.**
 
 - A seal-stone of the old kings in the drowned lowest hall, with a tablet cut beside it; the Murkwood tablet itself; a Stormhold scholar who needs a swimmer for the drowned lowest hall. <!-- place_note:gemin/hooks -->
@@ -358,18 +369,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The sap-gatherers want word carried to Helstrom's Root-Folk that the sapling has set its first eggs. <!-- place_note:outpost-m16-m68/hooks -->
 - A Root-Folk hunter has seen a giant snake in the reeds west of the stand. <!-- place_note:outpost-m16-m68/hooks -->
-
-**Reed-Sill Weir.**
-
-- The weir traps are being robbed at night, and the wardens want the thief found. <!-- place_note:outpost-m11-m63/hooks -->
-- Sithis' beard, a moss for the tree-minders' use, hangs on the woven weir, over the shallows where the crocodile lies. <!-- place_note:outpost-m11-m63/hooks -->
-
-**Teel-Fen Weir.**
-
-- The young Hist is sick. <!-- place_note:outpost-m6-m66/hooks -->
-- Its scar has closed over a grey paste. <!-- place_note:outpost-m6-m66/hooks -->
-- Its sap no longer runs. <!-- place_note:outpost-m6-m66/hooks -->
-- Beside a lone dead tree west of the weir stands a reed hide, where strangers store jars of sap. <!-- place_note:outpost-m6-m66/hooks -->
 
 **Agia Nero.**
 

@@ -249,7 +249,7 @@ WORN_ENVMAP_OK: frozenset[str] = frozenset({
 # what the game showed; a person wearing one fails the worn audit like any other fault
 WORN_PROVEN_BAD: dict[str, str] = {
     "argonia/an-wamasu/2beltedrobe_0.nif": "the game drew huge dark slabs from its wearer and crashed in its skin "
-    "partition on equip (walk of Reed-Sill Weir, Teel-Fen Weir and Jal-Veesa, 2026-12-03, #118)",
+    "partition on equip (walk of Highwater, Teel-Fen and Jal-Veesa, 2026-12-03, #118)",
     "argonia/an-wamasu/2beltedrobe_1.nif": "the _1 half of argonia/an-wamasu/2beltedrobe_0.nif, proven unsound in game",
 }
 MORPH_SPIKE = 30.0  # game units: a vertex the _0 and _1 meshes place further apart than this tears when weight blends

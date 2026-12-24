@@ -8,7 +8,7 @@
    "kingofthemurkmire.seekhatyollocation"
   ],
   "plan": {
-   "source": "Huluxinoag (King of the Murkmire): of the candidates, Huluxinoag alone has a Hist, which is the centre of the place and the object of the quest. The Hist's roots and glands come in a living and a dead state (the dead state is used for the Take and Give endings), and the source also has platforms, mud-hut walkways, a waterside landing and boats. Ree-An-Wo (a palisaded stockade hamlet with no Hist) is already the source for Reed-Sill Weir and Karsh-Naal Camp, and only its tents are used here; argoniaworld-29-29 (no camp) and Black Rose (marble arches) were looked at and rejected. No other place is made from Huluxinoag's exterior (only its Roots room is carried to Tailfall Mound), so no differs entry is owed. The source is placed turned 80 degrees at its own height, so that its waterfront wraps round our creek head.",
+   "source": "Huluxinoag (King of the Murkmire): of the candidates, Huluxinoag alone has a Hist, which is the centre of the place and the object of the quest. The Hist's roots and glands come in a living and a dead state (the dead state is used for the Take and Give endings), and the source also has platforms, mud-hut walkways, a waterside landing and boats. Ree-An-Wo (a palisaded stockade hamlet with no Hist) is already the source for Highwater and Karsh-Naal Camp, and only its tents are used here; argoniaworld-29-29 (no camp) and Black Rose (marble arches) were looked at and rejected. No other place is made from Huluxinoag's exterior (only its Roots room is carried to Tailfall Mound), so no differs entry is owed. The source is placed turned 80 degrees at its own height, so that its waterfront wraps round our creek head.",
    "look": [
     {
      "line": "a young Hist",
@@ -100,7 +100,7 @@
      "cluster": "landing",
      "what": "the waterside: boats, a walkway into the water, crates, the map marker",
      "verdict": "kept",
-     "why": "carried as the landing in the record; a boat left on dry mud moved onto the creek; the map marker given the name Teel-Fen Weir"
+     "why": "carried as the landing in the record; a boat left on dry mud moved onto the creek; the map marker given the name Teel-Fen"
     },
     {
      "cluster": "s01",
@@ -223,7 +223,7 @@
   {
    "id": "outpost-m6-m66.crime",
    "kind": "crime",
-   "name": "Teel-Fen Weir",
+   "name": "Teel-Fen",
    "jail": null,
    "owing": {
     "work": "outpost-m6-m66.FGJW9RNA2DP6V3RT3FGVEA2MR0",

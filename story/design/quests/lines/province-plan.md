@@ -78,8 +78,8 @@ The main quest's door never shuts, and no faction's door turns on a step of the 
 
 ## 4. The order in which a player is likely to meet them
 
-The main quest's first act runs as one road through the settled north, from Ashgate Landing by Reed-Sill Weir to
-Jal-Veesa, Teel-Fen Weir and Karsh-Naal Camp, and then by rootworm to Helstrom. From the first hour the player hears
+The main quest's first act runs as one road through the settled north, from Ashgate Landing by Highwater to
+Jal-Veesa, Teel-Fen and Karsh-Naal Camp, and then by rootworm to Helstrom. From the first hour the player hears
 Owing workers in the fields, and their stories lead to the Chainbreakers. In Helstrom the tree-minders' hall is the
 Sisei-Xul's, and the council house is the Xeech-Leel's.
 

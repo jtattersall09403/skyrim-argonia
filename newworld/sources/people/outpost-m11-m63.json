@@ -1,6 +1,6 @@
 {
  "place_id": "outpost-m11-m63",
- "about": "Reed-Sill Weir's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m11-m63/people.jsonl under the same ids. The camp has no roof of its own: the two wardens on their turn at the weir sleep in its open bedrolls as one household. The two young crocodiles the main quest's second quest places below the weir are the quest's to place.",
+ "about": "Highwater's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m11-m63/people.jsonl under the same ids. The three wardens sleep in the dried flower on the first leaf, one household. Sinks-Slowly, Zee-nassa's mother, lives in the floating house in the cavern below and is cast when that house stands. The two young crocodiles of the main quest's second quest are the quest's to place.",
  "guard_body": "levy",
  "guard_name": "Weir-Watcher",
  "cast_from": "bfa3f3f987ed",
@@ -23,7 +23,7 @@
     "role": "head"
    },
    "role": "guard",
-   "trade": "weir-warden of the levy, day watch; leads the wardens on their turn at the weir",
+   "trade": "lake-warden, who leads the three and stands the day watch from the first leaf",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -31,12 +31,10 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She runs the eel and gar traps by day on her family's turn at the weir and carries the catch to Jal-Veesa's market. She has begun counting the traps each dusk, since they have been found empty at dawn.",
+     "text": "She was out on the leaves on the night the lake drained away, and her mother was in the house that went down with it. She has led the wardens since. Every evening she lets a basket of smoked eel down into the hole on a line and draws it up empty.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/people",
-      "place_note:outpost-m11-m63/economy",
-      "place_note:outpost-m11-m63/hooks"
+      "place_note:outpost-m11-m63/people"
      ]
     }
    ],
@@ -44,21 +42,21 @@
    "age_band_why": "the household's head",
    "age_band": "grown",
    "personality": {
-    "situation": "the traps have been found empty at dawn, so she has begun counting them at dusk on her family's turn at the weir",
+    "situation": "she minds a lake that is not there, and every evening she lowers a basket of eel down the hole that it went down",
     "attitude": "civil",
-    "cares": "the eel and gar traps; carrying the catch to Jal-Veesa's market; keeping her two wardens at the work",
+    "cares": "the leaves and the lines, her two wardens, and what is at the bottom of the hole, which she tells strangers is frogs",
     "register": "careful",
     "ties": [
      {
       "who": "Nur-daro",
-      "how": "the warden who counts the traps at dusk; she trusts his count"
+      "how": "her line-fisher, who has been with her since before the lake went"
      },
      {
       "who": "Dee-kai",
-      "how": "the warden who guts the catch; she lets him blame the stranger and says nothing"
+      "how": "the youngest, whom she cannot bear to watch walking about on the lake bed and talking"
      }
     ],
-    "why": "the grown warden who leads the levy's turn at the weir"
+    "why": "the grown warden who leads the three; her mother lives in the lake below"
    }
   },
   {
@@ -72,7 +70,7 @@
     "role": "lodger"
    },
    "role": "resident",
-   "trade": "weir-warden of the levy; guts the catch at the landing",
+   "trade": "lake-warden, who guts the catch and does what has to be done on the ground",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -80,20 +78,26 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He guts the eels and gar at the landing and throws the offal in below the weir, where the young crocodiles wait for it. He says the thief is a stranger from downstream.",
+     "text": "He was hatched the spring after the lake went. The ground under the leaves has never been water to him, and he walks about on it talking. He guts the eels there and throws the leavings in at the far end of the pool, where the young crocodiles wait.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/people",
-      "place_note:outpost-m11-m63/economy",
-      "place_note:outpost-m11-m63/hooks"
+      "place_note:outpost-m11-m63/people"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Nur-daro and Zee-nassa turn their heads away when he climbs down, and he has given up telling them that there is air.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m11-m63/people"
      ]
     },
     {
      "aspect": "news",
-     "text": "The thief comes from downstream, and Nur-daro's counting will never catch him.",
+     "text": "The other two say that the hole is only wet, and they have never once let him look.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/conflict"
+      "place_note:outpost-m11-m63/people"
      ]
     }
    ],
@@ -101,22 +105,22 @@
    "age_band_why": "the row: 'young'",
    "age_band": "young",
    "personality": {
-    "situation": "traps are being robbed and he is sure the thief is a stranger from downstream",
+    "situation": "he is sent down to the ground for everything, because the other two have to hold their breath there",
     "attitude": "curt",
-    "cares": "gutting the catch at the landing; the young crocodiles that take the offal below the weir",
+    "cares": "finding out what is down the hole, and being believed about the air",
     "register": "brisk",
     "ties": [
      {
       "who": "Nur-daro",
-      "how": "his rival: says Nur-daro's counting will never catch the thief"
+      "how": "his rival, who tells him that he will drown one of these days"
      },
      {
       "who": "Zee-nassa",
-      "how": "leads their turn at the weir"
+      "how": "leads the three, and changes the subject when he asks about the hole"
      }
     ],
-    "plan": "blames a stranger from downstream for the robbed traps",
-    "why": "a young warden, sure of himself and short with anyone who doubts the stranger"
+    "plan": "means to go down the hole when the others are asleep",
+    "why": "a young warden who never saw the lake and is short with people who talk about it"
    }
   },
   {
@@ -130,7 +134,7 @@
     "role": "lodger"
    },
    "role": "resident",
-   "trade": "weir-warden of the levy; counts the traps at dusk",
+   "trade": "lake-warden, who fishes from the edge of the first leaf with a long line",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -138,17 +142,15 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He walked the slick log walk at dusk to count the traps. Then young crocodiles took the water under the weir, and now the wardens keep off the log walk and he counts the traps on the landing. He has fallen in twice this season, and the other wardens call him the eel for it.",
+     "text": "He fishes as he did when there was a lake, sitting on the rim with his feet over. The line is longer. He has fallen off twice and says both times that he was diving.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/people",
-      "place_note:outpost-m11-m63/economy",
-      "place_note:outpost-m11-m63/hooks"
+      "place_note:outpost-m11-m63/people"
      ]
     },
     {
      "aspect": "relationships",
-     "text": "Nur-daro counts the traps at dusk and Dee-kai guts the catch, and since the traps began to be robbed each one says that the other miscounts.",
+     "text": "Nur-daro thinks that Dee-kai will drown, and tells him so whenever he comes up for a meal.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/people"
@@ -156,10 +158,10 @@
     },
     {
      "aspect": "news",
-     "text": "The count was short again this dawn, and Dee-kai cannot count past his own claws.",
+     "text": "The moss on the last leaf is as warm this year as it was on the night the lake went.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/conflict"
+      "place_note:outpost-m11-m63/people"
      ]
     }
    ],
@@ -172,22 +174,21 @@
    "age_band_why": "the row: 'young'",
    "age_band": "young",
    "personality": {
-    "situation": "three traps were missing at tonight's count, and since the crocodiles came he counts them from the landing, not the log walk",
+    "situation": "he fishes a lake that went twenty years ago, with a line long enough to reach what is left of it",
     "attitude": "warm",
-    "cares": "counting the traps; the slick log walk he has fallen off twice this season",
+    "cares": "his line, the evening light on the leaves, and how the water used to feel",
     "register": "plain",
     "ties": [
      {
       "who": "Dee-kai",
-      "how": "his rival: says Dee-kai cannot count past his own claws"
+      "how": "his rival, who walks about down there with his mouth open"
      },
      {
       "who": "Zee-nassa",
-      "how": "leads their turn and trusts his count"
+      "how": "leads the three; he has never asked her about the basket"
      }
     ],
-    "plan": "complains that the count is short again and no one believes him",
-    "why": "a young warden the others call the eel for falling in; friendly, and stung by the quarrel"
+    "why": "old enough to remember swimming here and too polite to say that it is over"
    }
   }
  ]

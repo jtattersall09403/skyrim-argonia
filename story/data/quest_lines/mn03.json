@@ -7,7 +7,7 @@
     "prompt": "Who are you?",
     "lines": [
      "Heem-Jasa. I am the minder of the young Hist. Every Hist is holy to my people, this young tree as much as the oldest. Because it is still young, it needs a minder.",
-     "Teel-Fen Weir is the camp of tents on the platform round the young tree, beside the woven weir. Jal-Veesa lies to the north, along the road.",
+     "Teel-Fen is the camp of tents on the platform round the young tree, beside the woven weir. Jal-Veesa lies to the north, along the road.",
      "The road forks twice on the way. Both times, a signpost has an arm for the town.",
      "I make remedies from the fungus on the tree's roots, never from its sap, and sell them to the wardens."
     ],
@@ -22,7 +22,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "Be welcome at Teel-Fen Weir, stranger. I am Heem-Jasa. I tend this young Hist, and its people come to me when something is wrong with it.",
+     "Be welcome at Teel-Fen, stranger. I am Heem-Jasa. I tend this young Hist, and its people come to me when something is wrong with it.",
      "I do not know your face. Did Vosh-Leera, the root-herald of Jal-Veesa, send you to my tree? If she did, look at the trunk, low on its east side, above the sap pool.",
      "A few nights ago someone cut the tree there and drained its sap. Then they pressed a grey paste into the cut. The bark has since closed over the paste. None of my people did this.",
      "Three strangers keep jars of sap at a reed hide. They watch over it closely. The wardens stay away from them.",
@@ -206,8 +206,8 @@
     "variant": "main",
     "prompt": "West of the weir there was a reed hide by a lone dead tree, with jars stacked in its shade.",
     "lines": [
-     "Then the place is Teel-Fen Weir, a camp of the Sedge-Wardens, south of the town. From my door, take the lane through the market, past the smokers' racks. At its end you are on the south road.",
-     "Just outside the town the road forks. Take the signpost's arm for Teel-Fen Weir there, and again at the next signpost near the weir. You will see their young Hist before anything else.",
+     "Then the place is Teel-Fen, a camp of the Sedge-Wardens, south of the town. From my door, take the lane through the market, past the smokers' racks. At its end you are on the south road.",
+     "Just outside the town the road forks. Take the signpost's arm for Teel-Fen there, and again at the next signpost near the weir. You will see their young Hist before anything else.",
      "That young Hist grew from the roots of our own tree. Its minder is Heem-Jasa. You will find her kneeling on the west side of the tree, on the platform round it.",
      "You saw clay jars stacked at that hide. It looks to me as if someone may be keeping stolen sap in them. Hear what Heem-Jasa knows before you go near the hide. When you do go there, go carefully."
     ],
@@ -222,10 +222,10 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Tell me about Teel-Fen Weir.",
+    "prompt": "Tell me about Teel-Fen.",
     "lines": [
      "The weir-wardens have a few tents there, raised on platforms. They work eel traps in the creek. They are wary of strangers.",
-     "Their Hist is a child of our own tree. It came up from its roots within living memory. To reach the camp, take the road south out of the town. It forks twice. At each fork, follow the signpost's arm marked Teel-Fen Weir.",
+     "Their Hist is a child of our own tree. It came up from its roots within living memory. To reach the camp, take the road south out of the town. It forks twice. At each fork, follow the signpost's arm marked Teel-Fen.",
      "The tents stand on a platform round that tree, beside the woven weir. The reed hide is a short way west, by a lone dead tree at a pool's edge.",
      "Climb the low rise west of the camp and go down its far side to the pool. You cannot see the platform from there, so go with care."
     ],
@@ -240,7 +240,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "This camp is Teel-Fen Weir. My name is Heem-Jasa. The tents stand around our young Hist. My people worship the Hist, the sacred trees. Looking after this young one is my work.",
+     "This camp is Teel-Fen. My name is Heem-Jasa. The tents stand around our young Hist. My people worship the Hist, the sacred trees. Looking after this young one is my work.",
      "I make remedies from the fungus that grows on its roots. The wardens of the weir buy them from me.",
      "My tree is not well. I will not speak of its troubles with someone I do not know."
     ],

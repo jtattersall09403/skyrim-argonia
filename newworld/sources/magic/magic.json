@@ -114,7 +114,7 @@
    ],
    "shutdown_quest": "TVR_PopulateSpellBooks2_Quest",
    "taken": 10,
-   "without": "Teel-Fen Weir's power falls back to Wall of Earth (EDM); Lilmoth's to Command Humanoid"
+   "without": "Teel-Fen's power falls back to Wall of Earth (EDM); Lilmoth's to Command Humanoid"
   },
   {
    "id": "apothecary",
@@ -563,7 +563,7 @@
    "people": "Sedge-Wardens",
    "minder": "Weeltul",
    "kind": "theft from a beast",
-   "deed": "once the main quest has healed the tree, take Sithis' beard from Reed-Sill Weir over the crocodile's shallows, from under its nose or by killing it",
+   "deed": "once the main quest has healed the tree, take Sithis' beard from Highwater from the leaf over the crocodiles, from under their noses or by killing it",
    "blocks": "lines, take, learn_power",
    "power": "Cleanse",
    "effect": "for 60 seconds no poison or disease takes hold, and the magic on you is dispelled",
@@ -906,7 +906,7 @@
   },
   {
    "line": "main-plot",
-   "what": "communion at Teel-Fen Weir after MQ3 and at Jal-Veesa after its healing; the endings change every communion power"
+   "what": "communion at Teel-Fen after MQ3 and at Jal-Veesa after its healing; the endings change every communion power"
   },
   {
    "line": "sisei-xul",

@@ -1,4 +1,4 @@
-# Teel-Fen Weir (outpost-m6-m66): state
+# Teel-Fen (outpost-m6-m66): state
 
 **What it is.** A weir-wardens' camp of the Veesa-Teeleel round a young sick Hist at a creek head. Source: Huluxinoag
 (King of the Murkmire), turned 80 degrees; tents from Ree-An-Wo. Main quest 3 (MN03) takes the player to the Unbound's

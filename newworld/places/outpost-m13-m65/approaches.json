@@ -16,14 +16,14 @@
  "ways": [
   {
    "id": "road",
-   "name": "the road from Reed-Sill Weir",
+   "name": "the road from Highwater",
    "kind": "road",
    "road": "reed-sill",
    "threshold": [
     -131700,
     151350
    ],
-   "why": "the major road from Reed-Sill Weir comes in past the gang-master's hut; the travel power and the map marker land here",
+   "why": "the major road from Highwater comes in past the gang-master's hut; the travel power and the map marker land here",
    "landmark": "barge",
    "route": [
     [
