@@ -8,7 +8,7 @@
   "commit": "4f70706",
   "rooms": {
    "branch": "build/tsonac-interior",
-   "commit": "011748e8",
+   "commit": "e74501b2",
    "heads": {
     "*": {
      "copy_of": "Skyrim.esm/WhiterunAmrensHouse"

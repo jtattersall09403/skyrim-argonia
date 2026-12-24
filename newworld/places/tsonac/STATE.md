@@ -1,7 +1,8 @@
 # Tsonac: state
 
 **What it is.** The Stone-Sleepers' one city, built whole by the city kit and taken in from its branches
-`build/tsonac-exterior` (hand-over 4, 7064c617) and `build/tsonac-interior` (3c56f721). 0,0 of the kit is the
+`build/tsonac-exterior` (hand-over 4, 7064c617) and `build/tsonac-interior` (e74501b2; Wheelwright's shell still 011748e8, its picture read as basic at the kit's
+hand-over and not cured there). 0,0 of the kit is the
 place's pin; water 0.
 
 **Done.** The outside (340 pieces, 31 leaves, 9 signs, plants, fires, street lights), 27 rooms with every door paired,
