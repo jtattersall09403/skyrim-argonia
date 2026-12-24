@@ -157,19 +157,35 @@
    ]
   },
   {
-   "id": "farm-m1-m64.hide-for-rice",
+   "id": "farm-m1-m64.hide-for-eels",
    "who": "Vandrel family",
    "home": "farm-m1-m64",
    "other": "surkina",
    "kind": "trades",
    "people": [],
-   "tie": "The Vandrels give the farmers of Surkina netch hide for rice.",
+   "tie": "The Vandrels give the farmers of Surkina netch hide for eels and beer.",
    "home_owed": "Cured hide set aside for Surkina.",
    "other_owed": "Netch hide in use at Surkina.",
    "open": null,
    "said": [
     "place_note:farm-m1-m64/economy",
     "place_note:surkina/economy"
+   ]
+  },
+  {
+   "id": "outpost-6-m65.hides-to-tenmal",
+   "who": "the hunters of Nuxhal",
+   "home": "outpost-6-m65",
+   "other": "tenmal",
+   "kind": "trades",
+   "people": [],
+   "tie": "The hunters of Nuxhal bring hides and reed to Tenmal and take iron and salt home.",
+   "home_owed": "Give the post hunters who carry goods out.",
+   "other_owed": "Give Tenmal buyers of hides and reed, and sellers of iron and salt.",
+   "open": null,
+   "said": [
+    "place_note:outpost-6-m65/economy",
+    "place_note:outpost-6-m65/hooks"
    ]
   }
  ],

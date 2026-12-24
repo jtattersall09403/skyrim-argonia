@@ -33,7 +33,7 @@ No main quest names a place of this region, and none is owed to it. The Chainbre
 
 | Place | Need (chainbreakers-newworld.md) | How it is met |
 |---|---|---|
-| Fort Willowmoth | 13: a timber jetty with a Dunmer trader's flat barge, a cage under a tarpaulin, Dres shackles, three carters, a garrison that stands back | The jetty and the barge stay. The garrison is busy at the split cellar and lets the barge alone |
+| Fort Willowmoth | 13: a timber jetty with a Dunmer trader's flat barge, a cage under a tarpaulin, Dres shackles, three carters, a garrison that stands back | The jetty and the barge stay. The garrison is busy at the split wall and lets the barge alone |
 | Crooked Causeway | 4: Fenas Ulvarys and two men lodging, Saveri in the stone barn by night, crocodiles in the ditch | All stay. They are the overseer of an Owing and his hired men, which is lawful in 4E 201. Nobody is a slave-catcher. Saveri is a grown man |
 | Tenmal Pits | 3: a locked timber door in the miners' wall, its key in the pit-boss's hut, three delvers beyond it among giant spiders and a brood-mother | All stay, and the form now gives the reason: free miners will not work behind the wall |
 | Tenmal | 3: the wayhouse with a back room of four beds, Beeko-Raj | Both stay |
@@ -46,7 +46,7 @@ No main quest names a place of this region, and none is owed to it. The Chainbre
 | Place | Form, and where it is met | Main mass | Act | Prize | Under it |
 |---|---|---|---|---|---|
 | Fort Willowmoth | a stockade grown into trees; from afar | a square green dome with a flagpole through it | goes down between roots through a split cellar wall | a shield of the fort's own willow | the Legion's cellars |
-| Thatched Reach (was Weaverbird) | woven reed; from afar, then inside | one long thatch across a river | dives from the plank walk into sunken barges | an axe of the Black Fin's Legion | four barges on the river bed |
+| Thatched Reach (was Weaverbird) | woven reed; from afar, then inside | one long thatch across a river | dives from the plank walk into sunken barges | the Shackle Axe | four barges on the river bed |
 | Surkina | woven reed; from afar | five low straw cones and a straw tower | climbs a stair round a roof, finds the odd stake, wades to it | a buried box of a planter's gold | none |
 | Crooked Causeway (was The Crooked Causeway) | a farm; from afar | three hide domes on a hooked bank, netch over them | wades under a low-hanging netch to kill what waits below her | netch jelly | none |
 | Tenmal Pits | delve; from afar, then inside | a cone of broken blue crystal | crosses a floor of buried stones behind a timber door | a healing necklace of filled crystal | sprawling crystal halls |
@@ -74,10 +74,12 @@ does not count.
 - **Act.** The roots have split the brick wall at the back of the cellar. The player goes down between them, through a gap two metres high,
   into the cells behind.
 - **Under it.** The Legion's cells and a store. When Umbriel's dead overran Stormhold in 4E 48 (`history-timeline.md`, the row 4E 48) the
-  Archwardens' garrison drove some of them into the cells and bricked them in. That some are still there is our extrapolation, which
-  `topics/umbriel.md` allows: "undead left in structures along the Black Marsh leg".
-- **Prize.** The Willow Shield, split from one of the living posts for the captain of 4E 48, with Skyrim's Fortify Block. He is among the
-  dead behind the wall and still has it on his arm.
+  Archwardens' garrison drove some of them into the cells and bricked them in. Nobody staked them, so they are
+  bog blights now (`topics/fauna-hazards.md`), a held creature. That some are still there is our extrapolation, which
+  `topics/umbriel.md` allows in general: "undead left in structures along the Black Marsh leg". Stormhold itself is Lore:Stormhold
+  (`story/lore/stormhold.md`, 4E 48).
+- **Prize.** The Willow Shield, split from one of the living posts for the captain of 4E 48, with Skyrim's Fortify Health. It lies in the last
+  cell beside him. (It strengthened blocking until a ring at Nuxhal, the next region's nearest place, was seen to do the same.)
 - **Trouble.** The gap in the wall is wider each week, and cutting the root would bring the cellar roof down.
 - **Outline.** A broad square-shouldered dome to the ground, a thin pole on top, a stone corner standing out at each side.
 - **Name.** Fort Willowmoth, from the map. The willow is now the thing the Legion built it of.
@@ -86,25 +88,25 @@ does not count.
   (c) The rooted stockade. Chosen: people made it, for a reason that can be read in the trunks, and the trouble grows from it.
 - **Apart.** Its nearest neighbours are a bare gate in grass and a hooked farm bank.
 
-### Thatched Reach, `outpost-1-m67` (new idea; woven reed; met from afar, then inside)
+### Thatched Reach, `outpost-1-m67` (was Weaverbird; new idea; woven reed; met from afar, then inside)
 
-- **The sentence.** The lore has Argonians who weave settlements of reed on wooden stilts over the water; here, because Dres slavers brought
-  their captives down this river by barge, the woven roof was put across the river itself.
+- **The sentence.** The lore has Argonians who weave settlements of reed on wooden stilts over the water; here, because the Dres carried
+  captives up this river to Stormhold, the woven roof was put across the river itself.
   `topics/material-culture.md:26-29`: "settlements **woven from reeds**, on **wooden stilts**, with platforms that ... hover above water
-  and marsh". The cause: `fact.shadowfen-contested`, "a fetid mire that the Imperial Legion and Dunmer slavers often fought over", and
-  `fact.keshu-black-fin-legion`, "For seasons it intercepted House Dres slave caravans between Morrowind and Stormhold". One change:
-  what the weaving stands over. That some of those caravans came by river is our extrapolation, from the lore's own line that small boats
-  are the most common way to move people and goods here (`topics/material-culture.md`, "The small-draft doctrine").
-- **Who made it, and why here.** Sedge-Wardens of the Second Era, for the Black Fin's Legion. A barge that came in under the thatch out of the sun was blind, among
-  stakes, with people above it. The stakes and the barges are still in the water, which is where a player learns it. The thatch is
-  woven afresh as it rots, because Argonians build to be replaced. The present wardens go on weaving it because eels lie under a dark roof.
+  and marsh". One change: what the weaving stands over. The cause: `story/lore/stormhold.md`, villages razed to "gather people for the
+  plantations" from the Dres foothold in the city, and `topics/material-culture.md`, "Boats and waterway travel", small-draft boats as
+  "the most common and the fastest form of transportation, both of people and goods".
+- **Who made it, and why here.** Sedge-Wardens of the Second Era. A steersman who came in under the thatch out of the sun could not see,
+  among stakes, with people above him. The river runs here from the southern villages up to the city. The stakes and the barges are still in
+  the water, which is where a player learns it. The thatch is woven afresh as it rots, because Argonians build to be replaced. The
+  present wardens go on weaving it because eels lie under a dark roof.
 - **From afar.** A shaggy loaf of thatch as long as a street, on thin posts, with a river going in at one side and out at the other.
   **Inside**, a dark hall with a river for its floor, a plank walk, racks of eels and light only at the two ends.
 - **Act.** The player dives from the plank walk among the stakes and swims into the hulls. The river bed is
   five metres down. The dive is extra: nothing that a quest or a service needs is down there.
 - **Under it.** Four Dres barges, one on another, with their irons still ringed to the ribs. Slaughterfish are in the lowest.
-- **Prize.** The Shackle Axe, a war axe of the Black Fin's Legion with Skyrim's fear enchantment, still sunk in the rib of the last hull
-  beside a cut chain. (It was a ring of water breathing, which four other regions now have.)
+- **Prize.** The Shackle Axe, a war axe with Skyrim's fear enchantment, still sunk in a rib of the lowest hull beside the chain that it cut.
+  (It was a ring of water breathing, which four other regions now have.)
 - **Trouble.** The irons are being taken from the hulls at night. The wardens found a hull stripped, and a line tied to a post that none
   of them had tied.
 - **Outline.** One long uneven hump on many thin legs, taller at one end, level with both banks.
@@ -190,7 +192,7 @@ does not count.
   The driver's seat, the hooks and the cut edge of the shell are all still there to see.
 - **Act.** The player climbs the stair round the foreleg into the shell and sleeps in the hollow of the tail.
 - **Prize.** Ranor's prod, the curved spike with which a driver touches a strider's nerves (UESP: "a curved vedran-prod"), a dagger with
-  Skyrim's lowest shock enchantment.
+  Skyrim's lowest shock enchantment. It still stands in the dead nerve in front of the driver's seat, and the player pulls it out.
 - **Trouble.** One leg has split at the joint where the flood drives timber against it. It is lashed with the barge's chain, and the shell has
   begun to lean. The two lodgers are the Chainbreakers' matter and stand in the people note.
 - **Cut.** The nerve that still answers, the call and the cooking.
@@ -212,7 +214,8 @@ does not count.
   ours, from the Bright-Throats of Murkmire (`fact.bright-throat-turtle`) and from the carved turtles of all pre-Duskfall Argonians.
 - **Prize.** Amber turtles from the offering shelves at the great gate, past the old priests' skeletons, which only fight. "Turtles carved out of amber by pre-Duskfall Argonians fetch a high
   price from collectors" (UESP Lore:Turtle).
-- **Trouble.** One of the diggers went below the fourth terrace nine days ago. Her rope is still tied there and goes on down.
+- **Trouble.** One of the diggers went below the fourth terrace nine days ago. Her rope is still tied there and goes on down. She lies on the
+  sixth.
 - **Cut.** The laughing and the smile.
 - **Name.** The four who live there, in English, for the stone turtle on the gate. Like Teeth of Sithis, a ruin told by what is carved there.
 
@@ -269,6 +272,23 @@ any inn, and a name on no list) and Tenmal (the lore's building is a temple). Tw
 The second reading passed all nine. It asked for three small cures, which are made above: the Empire's name for Tenmal, a drain that the
 cutters do not know of, and a driver whose name does not sound like Captain Dravos of the pirates' line (Ravos became Ranor, which is on the
 same list).
+
+## The reading of the finished records
+
+A second fresh reader judged the records against the eleven questions, the writing rules, the ties and the quests. Three failed. Thatched
+Reach had captives who drowned (no Argonian does), two extrapolations and slavers going the wrong way along the river. Ranor Landing sold its
+prize by a rule that no block delivers. Turtle Gate promised a missing warden and buildings that nothing delivered. All were cured, as was
+every fault of consistency and nearly every sentence that it marked. What was decided against its advice:
+
+- The names of the places in the quest pages are moved by the lane's own command from `names.json`, so they are not rows of `words.json`.
+- `words.json` is empty. Every passage of the quests and the lore stays true of the new records.
+
+## What the lane of the minor places has to know
+
+- **The record's form.** `docs/design/place-record.md` and its check were not on `main` when these records were written. They stand in the
+  form of `newworld/sources/research/FORMAT.md`, with `discovery` for the headline and the one thing. The mass, act, prize and outline of
+  each place are in the table and the sections above.
+- **The old design rows** in `place_designs.jsonl` and `place_checks.jsonl` describe the old ideas and are not this folder's to change.
 
 For the lane that joins the regions: Balormaak (Chixathe) rests on the strider's carved compartment as Ranor Landing does. Ranor Landing is
 the rules' own worked example. A cutlass at Chasepoint (Percar) and a mace in Nha-Enasa have the fear enchantment of the Shackle Axe. The
