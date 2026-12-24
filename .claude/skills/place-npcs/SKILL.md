@@ -248,7 +248,8 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
    minute; a service-giver's work reached more than 30 minutes late fails), breakfast before opening and dinner
    after closing, Unlock On Arrival set (and Unlock doors at package start, as the Markarth general store's). A
    trader who sells at two posts of one day (a morning stand, an afternoon shop) says so in the people source (their
-   service's `sells: "near_self"`), and both posts are their work stops. A scene meets them before or after their
+   service's `sells: "near_self"`), and both posts are their work stops; one who works longer elsewhere than they sell
+   (a councillor who deals at home in the afternoon) names the room they sell in (`sells: "<space>"`). A scene meets them before or after their
    hours, never between shifts. The keeper may sleep in the shop (Belethor) or come in from home (Arcadia, Angeline).
 4. **The spot they stand on.** On the post's floor where a buyer walks up to them:
    - on the walking mesh the arrival reaches, in a room or outdoors, a body clear of any wall, never in a bench, a table

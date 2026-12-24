@@ -8,6 +8,7 @@ talk.self	I am Moon-Shell, a paddle maker. I shape paddles by hand and sell them
 talk.self	I am also the head of my household. The boatmen pay me. That pays for our food and our roof.
 talk.work	I work at a shaving horse. It is a low bench that I sit astride. When I press down with my foot, a wooden jaw clamps the wood tight. Then I draw a knife toward me along the blade, one thin curl at a time.
 talk.work	A boatman works his paddle from first light. If the blade is too heavy, his arms tire long before the trip is over. If it is too thin, it splits on the first root. So I shave each one until it is light but still strong.
+talk.work	I shape bows and staves on the same bench. A bow is only a paddle that has to bend.
 talk.place	You will hear of the Hist, the great tree that every Argonian reveres. The city quarrels over a cutting of it that grows in the garden.
 talk.place	The boatmen who buy from me talk of little else while they wait. Ask Ree-Sheeh, whose lodge is just south-west of mine, or Heem-Tolu. They know more of it than I do.
 talk.directions	From my lodge, go east to Uxith-Tal's Lodge, on your right, then north to Jeela-Ruus's Lodge, on your left.
@@ -16,4 +17,6 @@ talk.directions	Ma'zahra, who drives the carts, is at the bridge's footing. From
 talk.directions	Seeks-Kesh pilots boats on the channels. From Jeela-Ruus's Lodge go a short way south-east to the Netmakers lane, then south to the Coaster's Cabin.
 talk.news	Now and then I paddle east to an old boatyard called Pelaxis. The Kothringi built their boats there. They were people with silver skin. A plague killed them all long ago.
 talk.news	One of their boats is still on the slip with only half of its planks on. It was made for shallow water, as our own boats are.
-talk.news	I am no boatwright. All the same, I sit in front of that hull for a whole morning and try to work out how they shaped it.
+talk.news	I am no boatwright. All the same, I sit in front of that hull for a whole morning and try to work out how they shaped it. I've drawn the slip and the hull on paper. The drawings are at home in my lodge.
+talk.services	I've bows and staves for sale, and some arrows to go with them. The bamboo bow is light, so start with that. The hunting bow will pull your arm off if you're not used to it.
+talk.services	I work here in my lodge from eight in the morning until six in the evening. I eat at one.

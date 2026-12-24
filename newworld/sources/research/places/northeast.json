@@ -2734,6 +2734,21 @@
      "kind": "trader-general",
      "detail": "a market stall of goods off the Thorn raft: iron, tools, lamps and woven clothes",
      "count": 1
+    },
+    {
+     "kind": "trader-hunter",
+     "detail": "the hide-scraper at the Smokehouse, who sells hides, pelts and smoked meat and buys them too",
+     "count": 1
+    },
+    {
+     "kind": "trader-fletcher",
+     "detail": "the wheelwright, who sells bows, arrows and wooden shields while the caravan is stopped",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the cook of Cook Row, who sells hot food at the row's hearths and in the market at noon",
+     "count": 1
     }
    ],
    "influences": [

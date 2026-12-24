@@ -345,6 +345,26 @@
 {"place_id":"gideon","seq":23,"give_kind_id":"trader-apothecary","detail":"a herb sorter's stall in the Spice market: sorted swamp herbs and fungus","count":1}
 {"place_id":"gideon","seq":24,"give_kind_id":"trader-innkeeper","detail":"the baker's food stand by the arena's west vomitory: bread and skewers","count":1}
 {"place_id":"gideon","seq":25,"give_kind_id":"trader-innkeeper","detail":"the garden ward's stall in the arena's east yard: vegetables, seed grain and game","count":1}
+{"place_id":"gideon","seq":26,"give_kind_id":"trader-bookseller","detail":"a copyist selling books and copied potion recipes at the Hall of Records","count":1}
+{"place_id":"gideon","seq":27,"give_kind_id":"trader-general","detail":"the temple's candle maker, who sells torches, lanterns, honeycomb and flower offerings at the temple entry and at home","count":1}
+{"place_id":"gideon","seq":28,"give_kind_id":"trader-general","detail":"a relic dealer who buys and sells old arms, jewellery and burial masks, at his stall and in his rooms","count":1}
+{"place_id":"gideon","seq":29,"give_kind_id":"trader-general","detail":"a spice broker who sells spice, wine, silver and jewellery at Nerva House in the afternoon","count":1}
+{"place_id":"gideon","seq":30,"give_kind_id":"trader-general","detail":"a Khajiit potter who sells moon sugar, hackle-lo leaf, theilul and Khajiiti goods with her red-clay pots","count":1}
+{"place_id":"gideon","seq":31,"give_kind_id":"trainer","detail":"Journeyman Destruction trainer, the Company's mage, on her practice floor in the evening","count":1}
+{"place_id":"gideon","seq":32,"give_kind_id":"trader-innkeeper","detail":"the arcade eating house: swamp stew, Leyawiin bread, soup and drink at shared tables","count":1}
+{"place_id":"gideon","seq":33,"give_kind_id":"trader-clothier","detail":"a mender who sells patched boots, robes, hats and light armour that nobody came back for","count":1}
+{"place_id":"gideon","seq":34,"give_kind_id":"trader-apothecary","detail":"a basket weaver who sells swamp herbs by the basket to pilgrims, in the Pilgrim court and at home","count":1}
+{"place_id":"gideon","seq":35,"give_kind_id":"trainer","detail":"Journeyman One-handed trainer, the Company's sworn guard, at the straw post in his loft in the evening","count":1}
+{"place_id":"gideon","seq":36,"give_kind_id":"trader-clothier","detail":"a cobbler selling boots, gloves and leather, who also buys hides","count":1}
+{"place_id":"gideon","seq":37,"give_kind_id":"trader-innkeeper","detail":"an eel fisher who sells raw fish, roe and scales in his cutting room in the afternoon","count":1}
+{"place_id":"gideon","seq":38,"give_kind_id":"trader-clothier","detail":"a dyer selling dyed tunics, robes and fine clothes sewn from the weaver's linen","count":1}
+{"place_id":"gideon","seq":39,"give_kind_id":"trader-clothier","detail":"a linen weaver who sells plain clothes and robes and buys linen and cloth from anyone","count":1}
+{"place_id":"gideon","seq":40,"give_kind_id":"trader-fletcher","detail":"a needle maker who sells bone-headed arrows on reed and bamboo shafts from his lodge","count":1}
+{"place_id":"gideon","seq":41,"give_kind_id":"trader-clothier","detail":"a canoe-cloth mender who sells hats, arm wraps, shoes and clothes of waxed canoe cloth","count":1}
+{"place_id":"gideon","seq":42,"give_kind_id":"trainer","detail":"Journeyman Alchemy trainer, a tender of the Hist cutting, at the burner in her lodge","count":1}
+{"place_id":"gideon","seq":43,"give_kind_id":"trader-apothecary","detail":"a tender of the Hist cutting who sells remedies and river herbs in her lodge in the afternoon","count":1}
+{"place_id":"gideon","seq":44,"give_kind_id":"trader-fletcher","detail":"a paddle maker who also shapes bows and staves in his lodge","count":1}
+{"place_id":"gideon","seq":45,"give_kind_id":"trader-apothecary","detail":"the herb dryer, who sells the same dried herbs off the drying beams at home while his partner is at the gate","count":1}
 {"place_id":"giovesse","seq":0,"give_kind_id":"boss-chest","detail":"the gaoler's chest in Tavia's old cell","count":1}
 {"place_id":"giovesse","seq":1,"give_kind_id":"free-bed","detail":"a squatter's bedroll in the one plank hut","count":1}
 {"place_id":"giovesse","seq":2,"give_kind_id":"harvest-common","detail":"yams from the hut beds; swamp fungus on the castle walls","count":1}
@@ -1466,6 +1486,9 @@
 {"place_id":"tsonac","seq":18,"give_kind_id":"rootworm-stop","detail":"the root landing by the quay, a ring of open mud in plain sight of the raft, where a caller stands day and night to call the rootworm","count":1}
 {"place_id":"tsonac","seq":19,"give_kind_id":"trader-innkeeper","detail":"the fruit stall under the market arcade: gourds, yams, sugar cane and leaves from the hamlets","count":1}
 {"place_id":"tsonac","seq":20,"give_kind_id":"trader-general","detail":"a market stall of goods off the Thorn raft: iron, tools, lamps and woven clothes","count":1}
+{"place_id":"tsonac","seq":21,"give_kind_id":"trader-hunter","detail":"the hide-scraper at the Smokehouse, who sells hides, pelts and smoked meat and buys them too","count":1}
+{"place_id":"tsonac","seq":22,"give_kind_id":"trader-fletcher","detail":"the wheelwright, who sells bows, arrows and wooden shields while the caravan is stopped","count":1}
+{"place_id":"tsonac","seq":23,"give_kind_id":"trader-innkeeper","detail":"the cook of Cook Row, who sells hot food at the row's hearths and in the market at noon","count":1}
 {"place_id":"tydeos","seq":0,"give_kind_id":"trader-hunter","detail":"young hunters buy hides and meat","count":1}
 {"place_id":"tydeos","seq":1,"give_kind_id":"tanning-rack","detail":"the hunters' racks","count":1}
 {"place_id":"tydeos","seq":2,"give_kind_id":"forge","detail":"the chime-menders' forge","count":1}

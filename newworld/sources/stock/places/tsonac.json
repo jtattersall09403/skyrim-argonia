@@ -3938,6 +3938,169 @@
     "place_wealth:tsonac",
     "place_give:tsonac/20"
    ]
+  },
+  {
+   "person": "tsonac.K46QHX3HH2KB3P46H91BPPM0BA",
+   "give_seq": 21,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 6,
+     "why": "leather from his own frame"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 10,
+     "why": "leather strips"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:44001F",
+     "count": 1,
+     "why": "a jaguar pelt his sister brought in"
+    },
+    {
+     "item": "King of the Murkmire.esp:000A09",
+     "count": 1,
+     "why": "a crocodile pelt"
+    },
+    {
+     "item": "Skyrim.esm:013911",
+     "count": 1,
+     "why": "a hide coat he sewed in the evenings"
+    },
+    {
+     "item": "Skyrim.esm:013910",
+     "count": 1,
+     "why": "hide boots"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:43AECE",
+     "count": 4,
+     "why": "brush boar, smoked over his fire",
+     "use": "smoked meat: eaten for health"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+     "count": 3,
+     "why": "crocodile, smoked over his fire",
+     "use": "smoked meat: eaten for health"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0F5791",
+     "count": 2,
+     "why": "a brush boar's tusk, which alchemists buy"
+    }
+   ],
+   "why": "the hide-scraper at the Smokehouse, who sells hides, pelts and smoked meat and buys them too (give 21): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:tsonac",
+    "place_give:tsonac/21"
+   ]
+  },
+  {
+   "person": "tsonac.43FFC932HENKVMTST38GER96P0",
+   "give_seq": 22,
+   "gold": 150,
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000828",
+     "count": 1,
+     "why": "a hunting bow of wheel wood"
+    },
+    {
+     "item": "King of the Murkmire.esp:098ECB",
+     "count": 1,
+     "why": "a yellow bow"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7F",
+     "count": 2,
+     "why": "a bamboo bow"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082B",
+     "count": 30,
+     "why": "arrows with bone heads"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7D",
+     "count": 30,
+     "why": "bamboo arrows"
+    },
+    {
+     "item": "Skyrim.esm:013914",
+     "count": 3,
+     "why": "a shield of hide on a wheel's rim"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F87",
+     "count": 1,
+     "why": "a bamboo staff"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000809",
+     "count": 1,
+     "why": "a quarterstaff that was meant for an axle"
+    }
+   ],
+   "why": "the wheelwright, who sells bows, arrows and wooden shields while the caravan is stopped (give 22): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:tsonac",
+    "place_give:tsonac/22"
+   ]
+  },
+  {
+   "person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+   "give_seq": 23,
+   "gold": 150,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:1C1C86",
+     "count": 6,
+     "why": "the stew of the day"
+    },
+    {
+     "item": "King of the Murkmire.esp:102BED",
+     "count": 3,
+     "why": "fat sleeper stew"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C40",
+     "count": 5,
+     "why": "saltrice noodles"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:43AECE",
+     "count": 4,
+     "why": "roast boar from the hunters"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
+     "count": 4,
+     "why": "fried swamp ray"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 6,
+     "why": "saltrice flatbread"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+     "count": 5,
+     "why": "swamp leaf, for the pot or for a potion"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 5,
+     "why": "garlic"
+    }
+   ],
+   "why": "the cook of Cook Row, who sells hot food at the row's hearths and in the market at noon (give 23): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:tsonac",
+    "place_give:tsonac/23"
+   ]
   }
  ],
  "deliveries": [],

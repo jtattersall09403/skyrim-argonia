@@ -10,13 +10,14 @@ talk.self	My house is by the arena, off the south plaza. In the daytime I am up 
 talk.work	I buy spices from the traders of Leyawiin, a town of Cyrodiil, and sell them on to the cooks of Gideon. The carters bring the sacks down the road from Leyawiin. When the monsoon rains arrive, the carters stop making the trip. Then I have little to sell until the road dries.
 talk.work	I once lost a whole cargo, every sack of it. Since then I have bargained hard over every sale, however small.
 talk.work	I also teach the art of the bargain. A trader who knows when to talk and when to wait for the buyer gets the better price. I can teach you both.
-talk.work	I teach in the petition hall of the Governor's Mansion, from eight in the morning until six in the evening. The lessons cost coin. I think you will find I am worth it.
+talk.work	I teach in the petition hall of the Governor's Mansion in the morning, and at Nerva House in the afternoon. The lessons cost coin. I think you'll find I'm worth it.
 talk.place	The city is quarrelling over the cutting of a young Hist, one of the sacred trees of the Argonians. As a councillor and a merchant who trusts filed deeds, I have a stake in how it ends.
 talk.place	I will not tell the whole quarrel. Others tell it better than I would, Ree-Sheeh and Heem-Tolu above all.
 talk.directions	For a cart or the road to Leyawiin, go south a short way to the Letter Writer's House and the Lamp Repairer's House, both on your right. Go east past the Arena Forge to the Coach Gate, at the west end of the East Bridge. Ma'zahra, a carter, waits there.
 talk.directions	For a boat, go south a short way to the Spice Mill, on your left. Go south-west just to the Lamp Repairer's House, then north-west past the Arena Forge and the Fighters' Lodging, all on your left. Go west a short way to Coaster's Cabin, where Seeks-Kesh pilots the coaster.
 talk.directions	For the travellers' stop by the Hist garden, go south a short way to the Letter Writer's House, on your right. Go south past the Spice Mill, the Arena Forge and the Lamp Repairer's House, then south-east a short way. Heem-Tolu has charge of the stop.
-talk.services	By day, at the council's seat in the Governor's Mansion, I teach Speech for a fee. A trader who cannot talk well pays more for everything.
+talk.services	I teach Speech for a fee. A trader who can't talk well pays more for everything.
+talk.services	I also sell spice, wine, silver and jewellery at Nerva House, from two in the afternoon until seven in the evening. None of it is cheap. All of it is what I say it is.
 talk.news	I've been arguing with Soulrest again. That is the old Imperial capital, a port like ours. The merchants on its council would like every cargo on the bay to travel in their ships.
 talk.news	I tell anyone on the quay who will listen that those cargoes should travel in the ships of Gideon. A captain who sails from here pays a crew from here.
 talk.news	The merchants of Soulrest make the same speech about their own captains. They won't give way to me. I don't intend to give way to them either.

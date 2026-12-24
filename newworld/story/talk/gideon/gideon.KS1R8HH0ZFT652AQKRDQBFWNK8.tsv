@@ -9,6 +9,8 @@ talk.self	Now and then I walk out to Dorianth to copy the carved lintel of its h
 talk.self	What the court pays me for copying feeds my whole household.
 talk.work	A deed has to be copied word for word. If I left out a single word, a family might lose its house over it. So I read every line twice before I let it dry.
 talk.work	The lintel at Dorianth is slower work. Nobody pays me for it. The people who carved it are gone. I copy it so that someone has their words on paper.
+talk.work	The oldest registers in the Hall of Records describe Dorianth too. It stands well to the east of Gideon. Hunters shelter from the rain in it.
+talk.work	There's a strongroom in that hall, and its door is still shut. I drew a plan of the place on my last visit and marked the strongroom on it. I'm a scholar, so I left the door alone.
 talk.place	Barsaebic Ayleids, an elven people, founded this city as Twyllbek.
 talk.place	The Kothringi, a people long gone, left a devotion to Dibella that lasts here today.
 talk.place	Imperials built the mansion, the temple and Castle Giovesse, the ruined castle above the reed huts by the north gate.
@@ -20,3 +22,5 @@ talk.directions	For Leyawiin, a city in Cyrodiil, go south-east to the Custody H
 talk.directions	Ma'zahra the carter is by the masonry at the end of the East Bridge. From Carter's House go south-west to the Nerva House, then south-east.
 talk.directions	Seeks-Kesh pilots the coaster. Go north-west to Weaver's House, west to the Dye House, south to the Courthouse, south-west to the Spice Mill, then west to Coaster's Cabin.
 talk.directions	For Heem-Tolu's stop, where riders board the burrowing worm called the rootworm, go to the Courthouse as for Seeks-Kesh, then south-west to the Letter Writer's House. The stop lies just south of it.
+talk.services	I sell books at the Hall of Records, from eight in the morning until six in the evening. I'm at my dinner at one.
+talk.services	I have The Argonian Account in four parts, and a few books that the court took from debtors. I also copy potion recipes for people who want to brew their own. I buy old books as well.

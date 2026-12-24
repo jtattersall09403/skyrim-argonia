@@ -399,6 +399,106 @@
      "kind": "trader-innkeeper",
      "detail": "the garden ward's stall in the arena's east yard: vegetables, seed grain and game",
      "count": 1
+    },
+    {
+     "kind": "trader-bookseller",
+     "detail": "a copyist selling books and copied potion recipes at the Hall of Records",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the temple's candle maker, who sells torches, lanterns, honeycomb and flower offerings at the temple entry and at home",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "a relic dealer who buys and sells old arms, jewellery and burial masks, at his stall and in his rooms",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "a spice broker who sells spice, wine, silver and jewellery at Nerva House in the afternoon",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "a Khajiit potter who sells moon sugar, hackle-lo leaf, theilul and Khajiiti goods with her red-clay pots",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Destruction trainer, the Company's mage, on her practice floor in the evening",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the arcade eating house: swamp stew, Leyawiin bread, soup and drink at shared tables",
+     "count": 1
+    },
+    {
+     "kind": "trader-clothier",
+     "detail": "a mender who sells patched boots, robes, hats and light armour that nobody came back for",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "a basket weaver who sells swamp herbs by the basket to pilgrims, in the Pilgrim court and at home",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman One-handed trainer, the Company's sworn guard, at the straw post in his loft in the evening",
+     "count": 1
+    },
+    {
+     "kind": "trader-clothier",
+     "detail": "a cobbler selling boots, gloves and leather, who also buys hides",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "an eel fisher who sells raw fish, roe and scales in his cutting room in the afternoon",
+     "count": 1
+    },
+    {
+     "kind": "trader-clothier",
+     "detail": "a dyer selling dyed tunics, robes and fine clothes sewn from the weaver's linen",
+     "count": 1
+    },
+    {
+     "kind": "trader-clothier",
+     "detail": "a linen weaver who sells plain clothes and robes and buys linen and cloth from anyone",
+     "count": 1
+    },
+    {
+     "kind": "trader-fletcher",
+     "detail": "a needle maker who sells bone-headed arrows on reed and bamboo shafts from his lodge",
+     "count": 1
+    },
+    {
+     "kind": "trader-clothier",
+     "detail": "a canoe-cloth mender who sells hats, arm wraps, shoes and clothes of waxed canoe cloth",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Alchemy trainer, a tender of the Hist cutting, at the burner in her lodge",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "a tender of the Hist cutting who sells remedies and river herbs in her lodge in the afternoon",
+     "count": 1
+    },
+    {
+     "kind": "trader-fletcher",
+     "detail": "a paddle maker who also shapes bows and staves in his lodge",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "the herb dryer, who sells the same dried herbs off the drying beams at home while his partner is at the gate",
+     "count": 1
     }
    ],
    "influences": [

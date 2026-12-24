@@ -10,7 +10,7 @@ talk.self	I rent the rooms of the Letter Writer's House, just off the south plaz
 talk.work	I deal in relics, which are old things left over from the ages before ours. Some buyers will pay a great deal for one.
 talk.work	The red stone on my counter is the best piece that I have ever had. I call it the Eye of Argonia, after the jewel of the old kings of Black Marsh. Storytellers say that jewel was beyond price.
 talk.work	I would rather sell it soon than let it sit here through another monsoon. I take no offence at a sensible offer.
-talk.work	I am at this counter from six in the morning until ten at night. I even take my afternoon meal here.
+talk.work	I'm at this counter from six in the morning. After my meal at two I go home to the Letter Writer's House and see buyers there, until eight at night.
 talk.place	A clerk in Gideon writes down every sale and every lease. A buyer who thinks he has been cheated takes the seller before the judge, so a dealer here chooses his words with care.
 talk.place	Argonians count a Hist, a living tree, as holy. In the Hist garden the townsfolk are split over a cutting. I stay out of it, because it is no business of my trade. Ree-Sheeh, who tends the herb boat, will tell you about it. So will Heem-Tolu, who runs the rootworm stop.
 talk.directions	For the Blackwood Road, go east from my stall to the Arena Forge, on your left, then north-east to the Fighters' Lodging, on your left. East to the Lamp Repairer's House, on your right. A short way on is the Coach Gate, at the west end of the East Bridge.
@@ -19,3 +19,6 @@ talk.directions	Heem-Tolu looks after the stop of the rootworm, a huge worm that
 talk.news	Some people in Gideon earn their living by digging in old ruins. Now and then I shut the stall and go out with them on a flat boat.
 talk.news	They dig at Pelaxis and Calyphe. Pelaxis was a boatyard and Calyphe was a shrine to Dibella. Both were built by the Kothringi, a silver-skinned people who died out centuries ago.
 talk.news	The diggers come home with pieces of stone that have leaves carved on them. I buy those pieces. It's lovely work. You won't see a mason do anything like it today.
+talk.news	I've marked both places on the maps in my room. Pelaxis is east of the city, and Calyphe is south among the mangroves.
+talk.services	I buy and sell old things. Today I have swords and arrows of the Kothringi, a burial mask and some silver. If you've been down in a ruin, show me what you brought up.
+talk.services	You'll find me here at the stall from six, or in my rooms at the Letter Writer's House between three in the afternoon and eight at night.

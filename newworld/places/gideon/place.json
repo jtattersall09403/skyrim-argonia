@@ -142,6 +142,86 @@
     {
      "kind": "trader-innkeeper",
      "by": "Vibius Tsaxi: the garden ward's stall in the arena's east yard: vegetables, seed grain and game"
+    },
+    {
+     "kind": "trader-bookseller",
+     "by": "Lucan Severinus: a copyist selling books and copied potion recipes at the Hall of Records"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Dips-the-Wick: the temple's candle maker, who sells torches, lanterns, honeycomb and flower offerings at the temple entry and at home"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Ovinius Calo: a relic dealer who buys and sells old arms, jewellery and burial masks, at his stall and in his rooms"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Cassius Nerva: a spice broker who sells spice, wine, silver and jewellery at Nerva House in the afternoon"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Ri'shana: a Khajiit potter who sells moon sugar, hackle-lo leaf, theilul and Khajiiti goods with her red-clay pots"
+    },
+    {
+     "kind": "trainer",
+     "by": "Earanwe: Journeyman Destruction trainer, the Company's mage, on her practice floor in the evening"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Sabina Hissel: the arcade eating house: swamp stew, Leyawiin bread, soup and drink at shared tables"
+    },
+    {
+     "kind": "trader-clothier",
+     "by": "Faustina Ree: a mender who sells patched boots, robes, hats and light armour that nobody came back for"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Neeta Kur: a basket weaver who sells swamp herbs by the basket to pilgrims, in the Pilgrim court and at home"
+    },
+    {
+     "kind": "trainer",
+     "by": "Hamid al-Tarik: Journeyman One-handed trainer, the Company's sworn guard, at the straw post in his loft in the evening"
+    },
+    {
+     "kind": "trader-clothier",
+     "by": "Uta-Meeh: a cobbler selling boots, gloves and leather, who also buys hides"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Okeel-Wan: an eel fisher who sells raw fish, roe and scales in his cutting room in the afternoon"
+    },
+    {
+     "kind": "trader-clothier",
+     "by": "Dyes-Her-Hands: a dyer selling dyed tunics, robes and fine clothes sewn from the weaver's linen"
+    },
+    {
+     "kind": "trader-clothier",
+     "by": "Gemma Ruso: a linen weaver who sells plain clothes and robes and buys linen and cloth from anyone"
+    },
+    {
+     "kind": "trader-fletcher",
+     "by": "Hixal: a needle maker who sells bone-headed arrows on reed and bamboo shafts from his lodge"
+    },
+    {
+     "kind": "trader-clothier",
+     "by": "Weesha-Tel: a canoe-cloth mender who sells hats, arm wraps, shoes and clothes of waxed canoe cloth"
+    },
+    {
+     "kind": "trainer",
+     "by": "Ree-Sheeh: Journeyman Alchemy trainer, a tender of the Hist cutting, at the burner in her lodge"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Ree-Sheeh: a tender of the Hist cutting who sells remedies and river herbs in her lodge in the afternoon"
+    },
+    {
+     "kind": "trader-fletcher",
+     "by": "Moon-Shell: a paddle maker who also shapes bows and staves in his lodge"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Hul-Xeeth: the herb dryer, who sells the same dried herbs off the drying beams at home while his partner is at the gate"
     }
    ],
    "structures": [

@@ -655,10 +655,14 @@ def vendor_where(p: dict, who: str, place_at, trade: str | None = None) -> dict:
     with a room trades in that room (the shop's cell, as Belethor's and the Riverwood Trader's); a stall trader within
     reach of their stall (their main work stop's target, as Alvor's forge marker); one who sells at two places of
     their day (their service's `sells: "near_self"`: a morning stand and an afternoon shop) and anyone else near
-    themselves, over every work stop's hours."""
+    themselves, over every work stop's hours; one who works longer elsewhere than they sell names the room they sell in
+    (`sells: "<space>"`: a councillor who deals at home in the afternoon)."""
     work = [(i, st) for i, st in enumerate(p.get("routine") or []) if st.get("kind") == "work" and st.get("at")]
-    if not work or any(s.get("sells") == "near_self" for s in p.get("services") or [] if s.get("kind") == trade):
+    sells = next((s["sells"] for s in p.get("services") or [] if s.get("sells") and trade in (None, s.get("kind"))), None)
+    if not work or sells == "near_self":
         return {"near_self": 512}
+    if sells:
+        return {"cell": sells}
     i, st = max(work, key=lambda w: (float(w[1].get("hours") or 0), -w[0]))
     sp = st["at"].get("space", "exterior")
     if sp != "exterior":

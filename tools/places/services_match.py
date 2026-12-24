@@ -54,8 +54,9 @@ def said_hours_problems(people: list[dict], pid: str, root: Path = ROOT) -> list
         work = [s for s in p.get("routine") or [] if s.get("kind") == "work" and s.get("at")]
         if not work:
             continue
-        room = max(work, key=lambda s: s["hours"])["at"].get("space", "exterior")
-        hours = vendor_hours([s for s in work if s["at"].get("space", "exterior") == room])
+        sells = next((s["sells"] for s in p["services"] if s.get("sells")), None)
+        room = sells or max(work, key=lambda s: s["hours"])["at"].get("space", "exterior")
+        hours = vendor_hours([s for s in work if s["at"].get("space", "exterior") == room or sells == "near_self"])
         talk = root / "newworld" / "story" / "talk" / pid / f"{p['id']}.tsv"
         said = service_hours.said_hours(talk, names - {p.get("name")})
         if said and tuple(said) != tuple(hours):

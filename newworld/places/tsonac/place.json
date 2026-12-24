@@ -300,6 +300,18 @@
     {
      "kind": "rootworm-stop",
      "by": "Uta-Xeel beside the ring of mud on the quay, the points root-ring and root-caller"
+    },
+    {
+     "kind": "trader-hunter",
+     "by": "Tee-Zahkul: the hide-scraper at the Smokehouse, who sells hides, pelts and smoked meat and buys them too"
+    },
+    {
+     "kind": "trader-fletcher",
+     "by": "Bol-Teeth: the wheelwright, who sells bows, arrows and wooden shields while the caravan is stopped"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Seetha-Lu: the cook of Cook Row, who sells hot food at the row's hearths and in the market at noon"
     }
    ],
    "structures": [

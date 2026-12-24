@@ -5,8 +5,8 @@ talk.place	The market is down by the river, with the quay where the raft lies.
 talk.services	Haj-Tulei sells hot food and lets out a room at the Quay House, from eight in the morning and right through the night.
 talk.services	Gam-Meesh sells arms, armour and tools at the forge in the hearth court from eight until eight. He teaches smithing too.
 talk.services	At The Sap-Seller, Meekta-Xol sells potions and has an alchemy table. She closes at eight.
-talk.services	Tuxa-Leel sells carvings at the Carvers' Yard until eight. Tee-Zahkul has a tanning rack at the Smokehouse.
-talk.services	At the market, Veelah-Mai sells fruit and Peexu-Rai sells cloth and lanterns. Both pack up at seven.
+talk.services	Tuxa-Leel sells carvings at the Carvers' Yard until eight. There are hides and a tanning rack at the Smokehouse.
+talk.services	At the market there's fruit, cloth and lanterns until seven. Cook Row has hot food, and the Wheelwright sells bows.
 talk.services	In the Tree-Minders' Hall, Tsixa-Neel sells spell tomes until eight and Akeeta-Sul teaches the stone magic from noon until six.
 talk.services	The carved steps around the Hist will cure you of disease if you lay a hand on them.
 talk.services	By the quay, at any hour, Meesh-Ralai rafts people to Thorn and Uta-Xeel calls the rootworm, a giant worm that people ride to Helstrom.
@@ -37,11 +37,11 @@ talk.name:tsonac.WNX1GBYXT093KF3JK72HTQPYD5	Jootl is the fruit seller's boy, who
 talk.name:tsonac.X23N13JSSCWTJBXFF69MF81ZJC	Peexu-Rai sells cloth and tools in the market. Don't ask him about the toll unless you have an hour.
 talk.name:tsonac.3TRG2SYGEV16114WN2X99SBBMA	Drexal-Tei owns the stone caravan with her partner. She does the accounts in the Caravan House. At dusk she walks out to look at the carts.
 talk.name:tsonac.MV8RVX63EAJZQK0E5QBN24KG4M	Goh-Tzamei drives the caravan's oxen. He's with them at the cart pass by day. Be gentle with him.
-talk.name:tsonac.GNB2AD1RETYEFKRBXD73J884PF	Seetha-Lu is the cook at Cook Row. She serves her food in the market from noon to two. She lost her partner in the raid on the caravan.
+talk.name:tsonac.GNB2AD1RETYEFKRBXD73J884PF	Seetha-Lu is the cook at Cook Row, and she sells hot food there from eight until six. From noon to two she serves it in the market. She lost her partner in the raid on the caravan.
 talk.name:tsonac.XN93223SBNEH2SMW4NG6BZDTW7	Meen-Ka is the little girl with the stake. Her father was one of the caravan guards who were killed. She plays in the market, then waits near the oxen until her mother calls.
-talk.name:tsonac.43FFC932HENKVMTST38GER96P0	Bol-Teeth is the wheelwright. He works and lives at the Wheelwright. He'll be delighted to see you.
+talk.name:tsonac.43FFC932HENKVMTST38GER96P0	Bol-Teeth is the wheelwright. He makes bows and shields too, and sells them at the Wheelwright from eight until six. He'll be delighted to see you.
 talk.name:tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ	Ajum-Wei leads the hunters. She's out by the Tselan gate all morning and in the Smokehouse later. She doesn't care for chatter.
-talk.name:tsonac.K46QHX3HH2KB3P46H91BPPM0BA	Tee-Zahkul scrapes the hides at the Smokehouse. He can't walk far, so he's easy to find.
+talk.name:tsonac.K46QHX3HH2KB3P46H91BPPM0BA	Tee-Zahkul scrapes the hides at the Smokehouse. He buys and sells them there from seven until six. He can't walk far, so he's easy to find.
 talk.name:tsonac.YN13YE4XQZPFV0C9637ZYPYPCW	Nal-Ushei is a snarer who works for the hunters. He skins his catch at the Smokehouse after one o'clock. He sets new snares by the Tselan gate at dusk.
 talk.name:tsonac.PFCNJG3T8WWS4BHEMRTR3HFN89	Kosh-Ameel is foreman of the quarry crew. When they're in the city, they work at the breakers' court. He rests by the fountain afterwards.
 talk.name:tsonac.GSJWHZW32PVHR756HW8AZQVQBD	Weixul splits stone at the breakers' court. She's deaf on one side and lucky at dice.

@@ -35,6 +35,16 @@ def test_a_trader_trades_in_their_room_or_at_their_stall():
     assert vendor_where({"routine": []}, "p", place_at) == {"near_self": 512}
 
 
+def test_a_trader_who_works_longer_elsewhere_sells_where_the_service_says():
+    day = [{"start": 7, "hours": 5, "kind": "work", "at": {"space": "Yard"}},
+           {"start": 13, "hours": 4, "kind": "work", "at": {"space": "Shop"}}]
+    def person(**s):
+        return {"routine": day, "services": [{"seq": 1, "kind": "trader-general", **s}]}
+    assert vendor_where(person(), "p", lambda at, why: "marker") == {"cell": "Yard"}
+    assert vendor_where(person(sells="Shop"), "p", lambda at, why: "marker") == {"cell": "Shop"}
+    assert vendor_where(person(sells="near_self"), "p", lambda at, why: "marker") == {"near_self": 512}
+
+
 def test_the_check_reads_where_and_when_each_vendor_trades():
     from tools.places.check import vendor_day_problems
     dump = {"factions": [{"fk": "v", "edid": "V", "vendor": True, "plvd": {"cell": "c"}, "vendor_hours": [8, 20]}],

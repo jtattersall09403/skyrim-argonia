@@ -345,6 +345,26 @@
 {"place_id":"gideon","give_seq":23,"seq":0,"by":"person","person_id":"gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y","status":"delivered","why":"Oleen-Ta (resident) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":24,"seq":0,"by":"person","person_id":"gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF","status":"delivered","why":"Pullus Deeh (resident) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":25,"seq":0,"by":"person","person_id":"gideon.HRWPX92WFG2X0N8QWG6B03MM5E","status":"delivered","why":"Vibius Tsaxi (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":26,"seq":0,"by":"person","person_id":"gideon.KS1R8HH0ZFT652AQKRDQBFWNK8","status":"delivered","why":"Lucan Severinus (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":27,"seq":0,"by":"person","person_id":"gideon.D93Y806C7C5RV77M0G8J0NV3W4","status":"delivered","why":"Dips-the-Wick (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":28,"seq":0,"by":"person","person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","status":"delivered","why":"Ovinius Calo (merchant) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":29,"seq":0,"by":"person","person_id":"gideon.VCZM2NTTST2TNH3F2DQTTVKBM6","status":"delivered","why":"Cassius Nerva (trainer) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":30,"seq":0,"by":"person","person_id":"gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK","status":"delivered","why":"Ri'shana (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":31,"seq":0,"by":"person","person_id":"gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW","status":"delivered","why":"Earanwe (spell-trader) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":32,"seq":0,"by":"person","person_id":"gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G","status":"delivered","why":"Sabina Hissel (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":33,"seq":0,"by":"person","person_id":"gideon.E8AWFS8043Z8SHECCS9ZPVEGSE","status":"delivered","why":"Faustina Ree (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":34,"seq":0,"by":"person","person_id":"gideon.00VGN61H54DBBTYDY7P9TAMMN3","status":"delivered","why":"Neeta Kur (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":35,"seq":0,"by":"person","person_id":"gideon.R76VGAAE893Z6S21RM1YF73GSA","status":"delivered","why":"Hamid al-Tarik (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":36,"seq":0,"by":"person","person_id":"gideon.61MS89NJVGW1SKGK60JYMTSMXW","status":"delivered","why":"Uta-Meeh (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":37,"seq":0,"by":"person","person_id":"gideon.JTETGSPPCABYXBF660A51D1FHX","status":"delivered","why":"Okeel-Wan (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":38,"seq":0,"by":"person","person_id":"gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0","status":"delivered","why":"Dyes-Her-Hands (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":39,"seq":0,"by":"person","person_id":"gideon.XVQJTA74MXJDA2E1ZMC942E67Q","status":"delivered","why":"Gemma Ruso (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":40,"seq":0,"by":"person","person_id":"gideon.C9954SNWVQEPT7814WGPQKGDK6","status":"delivered","why":"Hixal (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":41,"seq":0,"by":"person","person_id":"gideon.23D4N8V7P82RYX1SDRK7SMEDF0","status":"delivered","why":"Weesha-Tel (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":42,"seq":0,"by":"person","person_id":"gideon.7ARD3QZYXBM2NH4748F5ESV51V","status":"delivered","why":"Ree-Sheeh (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":43,"seq":0,"by":"person","person_id":"gideon.7ARD3QZYXBM2NH4748F5ESV51V","status":"delivered","why":"Ree-Sheeh (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":44,"seq":0,"by":"person","person_id":"gideon.BD6K01D3J37ETE5C6CPAFWWGKB","status":"delivered","why":"Moon-Shell (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":45,"seq":0,"by":"person","person_id":"gideon.8MXES5GT1P5ZRZ4R67NSBQ39X0","status":"delivered","why":"Hul-Xeeth (resident) gives it (people.jsonl services)"}
 {"place_id":"giovesse","give_seq":0,"seq":0,"by":"container","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","status":"delivered","why":"the gaoler's chest stands in Tavia's old cell in the Gaol under the castle, under its own Adept lock, stocked at T2 with twice its gold"}
 {"place_id":"giovesse","give_seq":1,"seq":0,"by":"ref","ref_id":"giovesse.CA5006CTEERFRBB44ZQ46YYS5J","status":"delivered","why":"the free bedroll in the guest hut (Outshut1), owned by nobody: the kit's own 'freeBedroll'"}
 {"place_id":"giovesse","give_seq":2,"seq":0,"by":"ref","ref_id":"giovesse.LOOK010DHPLACE","status":"delivered","why":"ash yams to pick in both yam beds (LOOK010, LOOK011, LOOK012) and swamp fungus at the castle wall's foot (LOOK013, LOOK014)"}
@@ -1466,6 +1486,9 @@
 {"place_id":"tsonac","give_seq":18,"seq":0,"by":"person","person_id":"tsonac.5KRPZWSTS23JQ59M0418DAFGXY","status":"delivered","why":"Uta-Xeel (resident) gives it (people.jsonl services)"}
 {"place_id":"tsonac","give_seq":19,"seq":0,"by":"person","person_id":"tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3","status":"delivered","why":"Veelah-Mai (merchant) gives it (people.jsonl services)"}
 {"place_id":"tsonac","give_seq":20,"seq":0,"by":"person","person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","status":"delivered","why":"Peexu-Rai (merchant) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":21,"seq":0,"by":"person","person_id":"tsonac.K46QHX3HH2KB3P46H91BPPM0BA","status":"delivered","why":"Tee-Zahkul (resident) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":22,"seq":0,"by":"person","person_id":"tsonac.43FFC932HENKVMTST38GER96P0","status":"delivered","why":"Bol-Teeth (resident) gives it (people.jsonl services)"}
+{"place_id":"tsonac","give_seq":23,"seq":0,"by":"person","person_id":"tsonac.GNB2AD1RETYEFKRBXD73J884PF","status":"delivered","why":"Seetha-Lu (resident) gives it (people.jsonl services)"}
 {"place_id":"tydeos","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: young hunters buy hides and meat)"}
 {"place_id":"tydeos","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: the hunters' racks)"}
 {"place_id":"tydeos","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the chime-menders' forge)"}

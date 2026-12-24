@@ -8,7 +8,7 @@ talk.self	I am Oleen-Ta. I sort herbs for my living. Then I sell them from a sta
 talk.self	The people of Hixinoag send me their herbs. Hixinoag is a little village on the northern caravan route. Its huts drift on the water, so it is never in one place for long.
 talk.self	My household looks to me. Our house is in the north streets, not far from the Castle Gate. What I earn at the stall feeds us all.
 talk.work	A basket of herbs never comes to me in order. I go through it leaf by leaf and throw out anything that has rotted. Each kind then goes into its own pile.
-talk.work	You can find me at my stall in the Spice market from eight in the morning until six at night.
+talk.work	You can find me at my stall in the Spice market in the morning. In the afternoon I sort and sell at home.
 talk.work	Meeh-Sei runs Marsh Physic, the herbalist's shop in the north streets. She is my friend. She knows far more about herbs than I do. I only know which leaf is which.
 talk.place	To our people, every Hist is a holy tree. There is a garden beyond the Causeway Gate. A small Hist grows in it, raised from a cutting. The people of Gideon quarrel over who owns it.
 talk.place	I am no part of that quarrel, so I will not tell it badly. Ree-Sheeh and Heem-Tolu have their own accounts of it. You should hear both.
@@ -20,4 +20,4 @@ talk.directions	Go on to the Arena Forge, then a short way north-west. He is nea
 talk.directions	Heem-Tolu runs the stop of the rootworm, a giant worm that people ride. Go south-west past the Spice Mill, then south past the Lamp Repairer's House.
 talk.directions	Then go south-east past the Tsaxi House.
 talk.services	If you mix potions, look through my sorted herbs. There is nightshade, deathbell, scaly pholiota and swamp fungus, with mucksponge and jungle moss besides. I throw out anything that is not clean.
-talk.services	My stall is open from eight until six. I stop for my meal at one.
+talk.services	I'm at the stall from eight until six, or at home in the Herb Sorters' House. I change over at one, when I eat.

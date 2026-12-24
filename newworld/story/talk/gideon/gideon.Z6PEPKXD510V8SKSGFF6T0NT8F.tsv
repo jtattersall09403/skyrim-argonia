@@ -7,7 +7,7 @@ talk.greet-friend	Ah, my friend comes back to me.
 talk.self	I am Smokes-the-Eel. I smoke eel and other fish. Then I sell them at my stall in the fish court, the market for fish.
 talk.self	My home is the fish smokehouse. It stands in the quarter of the temple, the baths and the harbour. There I hang the fish over a fire of green wood. The smoke dries them, so they do not spoil.
 talk.self	I run my own household. I sell fish at the stall. Everyone in the house eats from what I earn.
-talk.work	From six in the morning until four in the afternoon, I stand at my stall. At eleven I eat my meal there. After that I go on selling.
+talk.work	From six until eleven in the morning, I stand at my stall. Then I go home to eat and light the smoke. After that I sell the eels where they hang.
 talk.work	Tavius Sharp-Tooth has the other stall there. His eel comes fresh from the quay. Mine is smoked. Smoked eel lasts for days in a traveller's pack.
 talk.work	Tavius and I want the same buyers. We do not speak to each other more than we must.
 talk.place	Near the rootworm stop there is a garden with a young Hist in it. A Hist is a sacred tree of my people. This one grew from a cutting of an older tree.
@@ -18,4 +18,4 @@ talk.directions	Ma'zahra has the carts. Take the way to the Coach Gate, then nor
 talk.directions	For the rootworm, a great worm that carries travellers, go to the Letter Writer's House, then a short way south-east to Heem-Tolu.
 talk.directions	For Seeks-Kesh, the boat pilot, go north-west to the fish court, past the Quay backwalk, the Eel Dealer's House and the Salt Lighter's Hold. He is just north, by the Coaster's Cabin.
 talk.services	Smoked eel is what most people want from me. I also smoke swamp ray, trogfish and the fish of the river.
-talk.services	Come before four in the afternoon, because I go home then. I am there from six. My meal is at eleven.
+talk.services	In the morning you'll find me in the fish court. After noon I'm at the Fish Smokehouse. I sell from six until five.

@@ -3041,6 +3041,975 @@
     "place_wealth:gideon",
     "place_give:gideon/25"
    ]
+  },
+  {
+   "person": "gideon.KS1R8HH0ZFT652AQKRDQBFWNK8",
+   "give_seq": 26,
+   "gold": 750,
+   "items": [
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 2,
+     "why": "the first book of The Argonian Account, copied by him"
+    },
+    {
+     "item": "Skyrim.esm:01ACE7",
+     "count": 2,
+     "why": "the second book of The Argonian Account"
+    },
+    {
+     "item": "Skyrim.esm:01AFFC",
+     "count": 2,
+     "why": "the third book of The Argonian Account"
+    },
+    {
+     "item": "Skyrim.esm:01ACE8",
+     "count": 1,
+     "why": "the fourth book of The Argonian Account"
+    },
+    {
+     "item": "Skyrim.esm:01B00F",
+     "count": 1,
+     "why": "a book the court no longer needs",
+     "use": "a skill book: teaches Illusion"
+    },
+    {
+     "item": "Skyrim.esm:01AFCB",
+     "count": 1,
+     "why": "a book left by a debtor and sold by the court",
+     "use": "a skill book: teaches Alteration"
+    },
+    {
+     "item": "Skyrim.esm:02F838",
+     "count": 1,
+     "why": "a book left by a debtor and sold by the court",
+     "use": "a skill book: teaches Enchanting"
+    },
+    {
+     "item": "Skyrim.esm:0F5CAC",
+     "count": 2,
+     "why": "a potion recipe he copied",
+     "use": "a recipe: how to brew a healing potion"
+    },
+    {
+     "item": "Skyrim.esm:0F5CBA",
+     "count": 2,
+     "why": "a potion recipe he copied",
+     "use": "a recipe: how to brew a magicka potion"
+    },
+    {
+     "item": "Skyrim.esm:0F5CB8",
+     "count": 2,
+     "why": "a potion recipe he copied",
+     "use": "a recipe: how to cure disease, the marsh's commonest trouble"
+    },
+    {
+     "item": "Skyrim.esm:0F5CC5",
+     "count": 2,
+     "why": "a potion recipe he copied",
+     "use": "a recipe: how to resist poison"
+    },
+    {
+     "item": "Skyrim.esm:0F5CC3",
+     "count": 1,
+     "why": "a potion recipe he copied",
+     "use": "a recipe: how to resist lightning"
+    },
+    {
+     "item": "Skyrim.esm:0F5CBD",
+     "count": 1,
+     "why": "a potion recipe he copied",
+     "use": "a recipe: how to resist fire"
+    },
+    {
+     "item": "Skyrim.esm:0F5CC6",
+     "count": 1,
+     "why": "a potion recipe he copied",
+     "use": "a recipe: how to carry more"
+    },
+    {
+     "item": "Skyrim.esm:0F5CB3",
+     "count": 1,
+     "why": "a potion recipe he copied",
+     "use": "a recipe: how to brew invisibility"
+    },
+    {
+     "item": "Skyrim.esm:0F5CB1",
+     "count": 1,
+     "why": "a potion recipe he copied",
+     "use": "a recipe: how to brew a paralysis poison"
+    }
+   ],
+   "why": "a copyist selling books and copied potion recipes at the Hall of Records (give 26): vanilla's apothecary gold 500 times P5's 1.5; one dealer's own trade",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/26"
+   ]
+  },
+  {
+   "person": "gideon.D93Y806C7C5RV77M0G8J0NV3W4",
+   "give_seq": 27,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 10,
+     "why": "torches he dips in the wax left over",
+     "use": "a torch: light in the dark"
+    },
+    {
+     "item": "Skyrim.esm:0318EC",
+     "count": 2,
+     "why": "lanterns for the temple steps"
+    },
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 5,
+     "why": "honeycomb, before he melts the wax out of it",
+     "use": "honeycomb: eaten, or brewed for stamina"
+    },
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 4,
+     "why": "the husk of the hives he takes his wax from",
+     "use": "hive husk: an ingredient"
+    },
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 6,
+     "why": "lavender, an offering to Dibella"
+    },
+    {
+     "item": "Skyrim.esm:077E1C",
+     "count": 5,
+     "why": "blue flowers, an offering to Dibella"
+    },
+    {
+     "item": "Skyrim.esm:077E1D",
+     "count": 5,
+     "why": "red flowers, an offering to Dibella"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 5,
+     "why": "purple flowers, an offering to Dibella"
+    }
+   ],
+   "why": "the temple's candle maker, who sells torches, lanterns, honeycomb and flower offerings at the temple entry and at home (give 27): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/27"
+   ]
+  },
+  {
+   "person": "gideon.ZW43GDBJCWZH4V57HPXQH7AJXN",
+   "give_seq": 28,
+   "gold": 750,
+   "items": [
+    {
+     "item": "1AncientImperial.esp:00000A",
+     "count": 1,
+     "why": "an old legion sword the diggers brought back"
+    },
+    {
+     "item": "1AncientImperial.esp:000004",
+     "count": 1,
+     "why": "an old legion helmet the diggers brought back"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:035EEE",
+     "count": 2,
+     "why": "a Kothringi scimitar from the slip at Pelaxis"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:5A996D",
+     "count": 1,
+     "why": "a burial mask of the Kothringi"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1979D1",
+     "count": 1,
+     "why": "a stone knife from a xanmeer"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:035EF9",
+     "count": 20,
+     "why": "arrows with old Kothringi heads"
+    },
+    {
+     "item": "Aves SkyAmulet.esp:00659D",
+     "count": 1,
+     "why": "a bronze necklace with an emerald, sold by a family of Leyawiin"
+    },
+    {
+     "item": "King of the Murkmire.esp:090C04",
+     "count": 1,
+     "why": "an amulet of the Saxhleel"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 3,
+     "why": "a plain silver ring"
+    },
+    {
+     "item": "Skyrim.esm:0877AB",
+     "count": 1,
+     "why": "a silver ring with a garnet"
+    },
+    {
+     "item": "Skyrim.esm:09171B",
+     "count": 1,
+     "why": "an old silver necklace"
+    },
+    {
+     "item": "Skyrim.esm:05ACE3",
+     "count": 2,
+     "why": "old silver melted down"
+    }
+   ],
+   "why": "a relic dealer who buys and sells old arms, jewellery and burial masks, at his stall and in his rooms (give 28): vanilla's apothecary gold 500 times P5's 1.5; one dealer's own trade",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/28"
+   ]
+  },
+  {
+   "person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "give_seq": 29,
+   "gold": 1125,
+   "items": [
+    {
+     "item": "Skyrim.esm:0D8E3F",
+     "count": 3,
+     "why": "moon sugar off the Leyawiin road",
+     "use": "moon sugar: an ingredient"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00082E",
+     "count": 5,
+     "why": "hackle-lo leaf, his dearest spice"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 8,
+     "why": "garlic by the string"
+    },
+    {
+     "item": "Skyrim.esm:03133B",
+     "count": 6,
+     "why": "Alto wine from Cyrodiil"
+    },
+    {
+     "item": "Skyrim.esm:0B91D7",
+     "count": 1,
+     "why": "Cyrodilic brandy"
+    },
+    {
+     "item": "Skyrim.esm:05ACE3",
+     "count": 4,
+     "why": "silver he took in payment"
+    },
+    {
+     "item": "Skyrim.esm:0877D5",
+     "count": 2,
+     "why": "a gold necklace"
+    },
+    {
+     "item": "Skyrim.esm:087834",
+     "count": 1,
+     "why": "a silver necklace set with stones"
+    },
+    {
+     "item": "Skyrim.esm:0877CB",
+     "count": 1,
+     "why": "a gold ring with a sapphire"
+    },
+    {
+     "item": "Skyrim.esm:0877DC",
+     "count": 1,
+     "why": "a gold necklace with rubies"
+    },
+    {
+     "item": "Skyrim.esm:063B44",
+     "count": 1,
+     "why": "a sapphire"
+    },
+    {
+     "item": "Skyrim.esm:063B42",
+     "count": 2,
+     "why": "rubies"
+    }
+   ],
+   "why": "a spice broker who sells spice, wine, silver and jewellery at Nerva House in the afternoon (give 29): vanilla's merchant gold 750 times P5's 1.5; a councillor's purse",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/29"
+   ]
+  },
+  {
+   "person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+   "give_seq": 30,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:0D8E3F",
+     "count": 3,
+     "why": "moon sugar that came up with her pots",
+     "use": "moon sugar: an ingredient"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00082E",
+     "count": 3,
+     "why": "hackle-lo leaf"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+     "count": 4,
+     "why": "theilul in red clay flasks"
+    },
+    {
+     "item": "King of the Murkmire.esp:1C6F52",
+     "count": 3,
+     "why": "tee-lel from the coast"
+    },
+    {
+     "item": "Apex_Khajiit.esp:000824",
+     "count": 20,
+     "why": "Khajiiti arrows"
+    },
+    {
+     "item": "Apex_Khajiit.esp:00081D",
+     "count": 1,
+     "why": "a Khajiiti knife"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 3,
+     "why": "a draught for tired carriers"
+    },
+    {
+     "item": "Kad_MoonMonkRobes.esp:0008DA",
+     "count": 1,
+     "why": "gauntlets from home"
+    },
+    {
+     "item": "Skyrim.esm:0B9BD2",
+     "count": 4,
+     "why": "a red-clay pot of the Onkobra"
+    }
+   ],
+   "why": "a Khajiit potter who sells moon sugar, hackle-lo leaf, theilul and Khajiiti goods with her red-clay pots (give 30): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/30"
+   ]
+  },
+  {
+   "person": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "give_seq": 32,
+   "gold": 150,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:1C1C86",
+     "count": 6,
+     "why": "the swamp stew she serves the arcade"
+    },
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 6,
+     "why": "Leyawiin bread, baked by Pullus Deeh"
+    },
+    {
+     "item": "Skyrim.esm:0F431E",
+     "count": 4,
+     "why": "soup from the garden ward's greens"
+    },
+    {
+     "item": "King of the Murkmire.esp:102BED",
+     "count": 3,
+     "why": "fat sleeper stew, on days the boats bring one in"
+    },
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 6,
+     "why": "ale for the arcade's workers"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 4,
+     "why": "garlic from her kitchen"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 2,
+     "why": "a draught that fighters take before a bout"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 2,
+     "why": "a small healing draught, for fighters after a bout"
+    }
+   ],
+   "why": "the arcade eating house: swamp stew, Leyawiin bread, soup and drink at shared tables (give 32): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/32"
+   ]
+  },
+  {
+   "person": "gideon.E8AWFS8043Z8SHECCS9ZPVEGSE",
+   "give_seq": 33,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:013910",
+     "count": 2,
+     "why": "hide boots a pilgrim left behind"
+    },
+    {
+     "item": "Skyrim.esm:013912",
+     "count": 2,
+     "why": "hide gloves, new at the palms"
+    },
+    {
+     "item": "Skyrim.esm:013911",
+     "count": 1,
+     "why": "a hide coat from a fighter who gave up"
+    },
+    {
+     "item": "Skyrim.esm:013914",
+     "count": 2,
+     "why": "a hide shield, patched"
+    },
+    {
+     "item": "Skyrim.esm:013920",
+     "count": 1,
+     "why": "leather boots a carter never fetched"
+    },
+    {
+     "item": "Skyrim.esm:013922",
+     "count": 1,
+     "why": "a leather helmet with a new strap"
+    },
+    {
+     "item": "Skyrim.esm:0BACF3",
+     "count": 3,
+     "why": "a pilgrim's robe"
+    },
+    {
+     "item": "Skyrim.esm:10CFEF",
+     "count": 2,
+     "why": "a brown robe a pilgrim never fetched"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:4A12F1",
+     "count": 3,
+     "why": "a bamboo hat against the rain"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 3,
+     "why": "plain shoes with new soles"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 6,
+     "why": "leather strips cut from worn-out boots"
+    }
+   ],
+   "why": "a mender who sells patched boots, robes, hats and light armour that nobody came back for (give 33): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/33"
+   ]
+  },
+  {
+   "person": "gideon.00VGN61H54DBBTYDY7P9TAMMN3",
+   "give_seq": 34,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 6,
+     "why": "swamp pad, sold by the basket"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 6,
+     "why": "somnalius fronds"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFB5",
+     "count": 5,
+     "why": "stinkhorn caps"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFBB",
+     "count": 4,
+     "why": "bloatspore, for a traveller's stomach"
+    },
+    {
+     "item": "Skyrim.esm:0E7ED0",
+     "count": 2,
+     "why": "hawk feathers the pilgrims pin to their baskets"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:516174",
+     "count": 6,
+     "why": "grey moss that people call Sithis' beard"
+    }
+   ],
+   "why": "a basket weaver who sells swamp herbs by the basket to pilgrims, in the Pilgrim court and at home (give 34): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/34"
+   ]
+  },
+  {
+   "person": "gideon.61MS89NJVGW1SKGK60JYMTSMXW",
+   "give_seq": 36,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:013920",
+     "count": 3,
+     "why": "leather boots with a thick sole, as the watch has them"
+    },
+    {
+     "item": "Skyrim.esm:013921",
+     "count": 3,
+     "why": "leather gloves"
+    },
+    {
+     "item": "Skyrim.esm:013910",
+     "count": 3,
+     "why": "hide boots, the cheaper pair"
+    },
+    {
+     "item": "Skyrim.esm:013912",
+     "count": 3,
+     "why": "hide gloves"
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "why": "boots of masu skin, a week's work"
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB2",
+     "count": 1,
+     "why": "gloves of masu skin"
+    },
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 6,
+     "why": "leather from Nul-Sakeesh hides"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 10,
+     "why": "leather strips"
+    }
+   ],
+   "why": "a cobbler selling boots, gloves and leather, who also buys hides (give 36): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/36"
+   ]
+  },
+  {
+   "person": "gideon.JTETGSPPCABYXBF660A51D1FHX",
+   "give_seq": 37,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 5,
+     "why": "eelfin from the moat"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:445196",
+     "count": 4,
+     "why": "trogfish, cut that afternoon"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:44519A",
+     "count": 3,
+     "why": "swamp ray"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+     "count": 5,
+     "why": "eel roe, still wet",
+     "use": "eel roe: cooked, or brewed"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:440027",
+     "count": 6,
+     "why": "eel scales, which alchemists buy"
+    },
+    {
+     "item": "Skyrim.esm:03AD70",
+     "count": 5,
+     "why": "slaughterfish scales"
+    },
+    {
+     "item": "Skyrim.esm:106E1A",
+     "count": 2,
+     "why": "a small fish that alchemists ask for"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+     "count": 2,
+     "why": "a young turtle's shell, caught in his net"
+    }
+   ],
+   "why": "an eel fisher who sells raw fish, roe and scales in his cutting room in the afternoon (give 37): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/37"
+   ]
+  },
+  {
+   "person": "gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0",
+   "give_seq": 38,
+   "gold": 150,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08667D",
+     "count": 2,
+     "why": "an orange tunic with a sash, dyed in thin madder"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 2,
+     "why": "a short orange tunic"
+    },
+    {
+     "item": "King of the Murkmire.esp:086674",
+     "count": 2,
+     "why": "a brown tunic with a sash, dipped twice"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 3,
+     "why": "a short brown tunic"
+    },
+    {
+     "item": "King of the Murkmire.esp:086680",
+     "count": 1,
+     "why": "a purple tunic, the dearest dye she has"
+    },
+    {
+     "item": "Skyrim.esm:10CFEF",
+     "count": 2,
+     "why": "a brown robe"
+    },
+    {
+     "item": "Skyrim.esm:10CFF0",
+     "count": 2,
+     "why": "a green robe"
+    },
+    {
+     "item": "Skyrim.esm:086991",
+     "count": 1,
+     "why": "fine clothes sewn for a merchant who never paid"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 3,
+     "why": "sandals to go with them"
+    }
+   ],
+   "why": "a dyer selling dyed tunics, robes and fine clothes sewn from the weaver's linen (give 38): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/38"
+   ]
+  },
+  {
+   "person": "gideon.XVQJTA74MXJDA2E1ZMC942E67Q",
+   "give_seq": 39,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 3,
+     "why": "plain linen clothes off her loom"
+    },
+    {
+     "item": "Skyrim.esm:0209A6",
+     "count": 2,
+     "why": "plain linen clothes with a belt"
+    },
+    {
+     "item": "Skyrim.esm:0BACF3",
+     "count": 2,
+     "why": "a robe like the temple's"
+    },
+    {
+     "item": "Skyrim.esm:10CFF1",
+     "count": 2,
+     "why": "a grey robe"
+    },
+    {
+     "item": "Skyrim.esm:0CEE80",
+     "count": 1,
+     "why": "fine linen clothes"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 8,
+     "why": "linen by the roll"
+    }
+   ],
+   "why": "a linen weaver who sells plain clothes and robes and buys linen and cloth from anyone (give 39): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/39"
+   ]
+  },
+  {
+   "person": "gideon.C9954SNWVQEPT7814WGPQKGDK6",
+   "give_seq": 40,
+   "gold": 150,
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082B",
+     "count": 40,
+     "why": "arrows with bone heads on reed shafts"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7D",
+     "count": 40,
+     "why": "bamboo arrows, the cheap ones"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:035EF9",
+     "count": 15,
+     "why": "Kothringi arrows, their old heads on new shafts"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1979CE",
+     "count": 10,
+     "why": "stone-headed arrows in the old Xanmeer fashion"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 2,
+     "why": "a bone dagger"
+    },
+    {
+     "item": "King of the Murkmire.esp:57AA3D",
+     "count": 1,
+     "why": "a bone dagger with a carved grip"
+    }
+   ],
+   "why": "a needle maker who sells bone-headed arrows on reed and bamboo shafts from his lodge (give 40): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/40"
+   ]
+  },
+  {
+   "person": "gideon.23D4N8V7P82RYX1SDRK7SMEDF0",
+   "give_seq": 41,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:4A12F1",
+     "count": 4,
+     "why": "a bamboo hat that sheds the rain"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 2,
+     "why": "a leather hat"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "count": 4,
+     "why": "arm wraps of canoe cloth"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 3,
+     "why": "clothes of canoe cloth"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 2,
+     "why": "clothes of canoe cloth, waxed twice"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 3,
+     "why": "boots of canoe cloth"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 3,
+     "why": "shoes of canoe cloth"
+    }
+   ],
+   "why": "a canoe-cloth mender who sells hats, arm wraps, shoes and clothes of waxed canoe cloth (give 41): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/41"
+   ]
+  },
+  {
+   "person": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "give_seq": 43,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 4,
+     "why": "a healing draught she brews"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 2,
+     "why": "a stronger healing draught"
+    },
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 3,
+     "why": "a cure for marsh fever"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 2,
+     "why": "a draught for magicka"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 3,
+     "why": "a draught for tired rowers"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:632A97",
+     "count": 4,
+     "why": "bamboo shoots from the channels"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:6605C3",
+     "count": 4,
+     "why": "kraken barnacles off the piles"
+    },
+    {
+     "item": "Skyrim.esm:07E8B7",
+     "count": 5,
+     "why": "swamp fungus"
+    },
+    {
+     "item": "Skyrim.esm:059B86",
+     "count": 1,
+     "why": "a nirnroot, which she heard before she saw"
+    },
+    {
+     "item": "Skyrim.esm:057F91",
+     "count": 6,
+     "why": "hanging moss"
+    }
+   ],
+   "why": "a tender of the Hist cutting who sells remedies and river herbs in her lodge in the afternoon (give 43): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/43"
+   ]
+  },
+  {
+   "person": "gideon.BD6K01D3J37ETE5C6CPAFWWGKB",
+   "give_seq": 44,
+   "gold": 150,
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000828",
+     "count": 1,
+     "why": "a hunting bow"
+    },
+    {
+     "item": "King of the Murkmire.esp:098EC1",
+     "count": 1,
+     "why": "a green bow"
+    },
+    {
+     "item": "King of the Murkmire.esp:098ECA",
+     "count": 1,
+     "why": "a red bow"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7F",
+     "count": 2,
+     "why": "a bamboo bow for a beginner"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F87",
+     "count": 2,
+     "why": "a bamboo staff"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000809",
+     "count": 1,
+     "why": "a wooden quarterstaff, shaved like a paddle"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7D",
+     "count": 30,
+     "why": "bamboo arrows"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082B",
+     "count": 20,
+     "why": "arrows from Hixal's lodge"
+    }
+   ],
+   "why": "a paddle maker who also shapes bows and staves in his lodge (give 44): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/44"
+   ]
+  },
+  {
+   "person": "gideon.8MXES5GT1P5ZRZ4R67NSBQ39X0",
+   "give_seq": 45,
+   "gold": 150,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+     "count": 4,
+     "why": "dried swamp leaf, off the beam",
+     "use": "swamp leaf: eaten, or brewed"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 4,
+     "why": "dried swamp pad"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 4,
+     "why": "dried somnalius fronds",
+     "use": "somnalius: eaten, or brewed"
+    },
+    {
+     "item": "Skyrim.esm:057F91",
+     "count": 4,
+     "why": "dried hanging moss"
+    },
+    {
+     "item": "Skyrim.esm:0516C8",
+     "count": 3,
+     "why": "deathbell, dried apart from the rest"
+    }
+   ],
+   "why": "the herb dryer, who sells the same dried herbs off the drying beams at home while his partner is at the gate (give 45): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",
+   "cites": [
+    "place_wealth:gideon",
+    "place_give:gideon/45"
+   ]
   }
  ],
  "deliveries": [],

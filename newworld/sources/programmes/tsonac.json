@@ -1095,7 +1095,7 @@
     {
      "kind": "trader-hunter",
      "what": "hides, pelts and smoked meat from Tee-Zahkul, who buys them too",
-     "person": "Tee-Zahkul"
+     "seq": 21
     },
     {
      "kind": "treasure",
@@ -1110,7 +1110,7 @@
     {
      "kind": "trader-fletcher",
      "what": "bows, arrows and wooden shields from Bol-Teeth, who has made more wheels than anyone needs",
-     "person": "Bol-Teeth"
+     "seq": 22
     }
    ]
   },
@@ -1232,7 +1232,7 @@
     {
      "kind": "trader-innkeeper",
      "what": "hot food from Seetha-Lu at the row's hearths",
-     "person": "Seetha-Lu"
+     "seq": 23
     },
     {
      "kind": "cooking-pot",

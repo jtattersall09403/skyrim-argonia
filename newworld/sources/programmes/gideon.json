@@ -2845,8 +2845,8 @@
    "gives": [
     {
      "kind": "trader-bookseller",
-     "what": "books and copies of old deeds, bought or read, from Lucan Severinus",
-     "person": "Lucan Severinus"
+     "what": "books and copied potion recipes, bought or sold, from Lucan Severinus",
+     "seq": 26
     },
     {
      "kind": "skill-book",
@@ -2980,8 +2980,8 @@
    "gives": [
     {
      "kind": "trader-general",
-     "what": "candles, torches, lamp oil and offerings from Dips-the-Wick",
-     "person": "Dips-the-Wick"
+     "what": "torches, lanterns, honeycomb and offerings from Dips-the-Wick",
+     "seq": 27
     }
    ]
   },
@@ -2991,8 +2991,8 @@
    "gives": [
     {
      "kind": "trader-general",
-     "what": "relics, old silver and carved stone, bought and sold by Ovinius Calo",
-     "person": "Ovinius Calo"
+     "what": "old arms, jewellery and burial masks, bought and sold by Ovinius Calo",
+     "seq": 28
     },
     {
      "kind": "treasure",
@@ -3026,7 +3026,7 @@
     {
      "kind": "trader-general",
      "what": "spice, wine, silver and jewellery from Cassius Nerva",
-     "person": "Cassius Nerva"
+     "seq": 29
     },
     {
      "kind": "trainer",
@@ -3081,8 +3081,8 @@
    "gives": [
     {
      "kind": "trader-general",
-     "what": "sugar, spice and red clay flasks from Ri'shana",
-     "person": "Ri'shana"
+     "what": "moon sugar, hackle-lo leaf, theilul and Khajiiti goods from Ri'shana",
+     "seq": 30
     },
     {
      "kind": "treasure",
@@ -3143,7 +3143,7 @@
     {
      "kind": "trainer",
      "what": "Earanwe teaches Destruction up to Journeyman, on her practice floor in the evening",
-     "person": "Earanwe"
+     "seq": 31
     },
     {
      "kind": "treasure",
@@ -3163,7 +3163,7 @@
     {
      "kind": "trader-innkeeper",
      "what": "hot food and drink at the shared tables, from Sabina Hissel",
-     "person": "Sabina Hissel"
+     "seq": 32
     },
     {
      "kind": "treasure",
@@ -3177,8 +3177,8 @@
    "gives": [
     {
      "kind": "trader-clothier",
-     "what": "patched boots, cloaks, robes and light armour, cheap, from Faustina Ree",
-     "person": "Faustina Ree"
+     "what": "patched boots, robes, hats and light armour, cheap, from Faustina Ree",
+     "seq": 33
     }
    ]
   },
@@ -3235,7 +3235,7 @@
     {
      "kind": "trader-apothecary",
      "what": "swamp herbs by the basket from Neeta Kur",
-     "person": "Neeta Kur"
+     "seq": 34
     }
    ]
   },
@@ -3246,7 +3246,7 @@
     {
      "kind": "trainer",
      "what": "Hamid al-Tarik teaches One-Handed up to Journeyman, at the straw post in the net loft in the evening",
-     "person": "Hamid al-Tarik"
+     "seq": 35
     },
     {
      "kind": "treasure",
@@ -3271,7 +3271,7 @@
     {
      "kind": "trader-clothier",
      "what": "boots, gloves and leather from Uta-Meeh, who also buys hides",
-     "person": "Uta-Meeh"
+     "seq": 36
     }
    ]
   },
@@ -3297,7 +3297,7 @@
     {
      "kind": "trader-innkeeper",
      "what": "raw fish, roe and scales from Okeel-Wan, to cook or to brew",
-     "person": "Okeel-Wan"
+     "seq": 37
     }
    ]
   },
@@ -3373,8 +3373,8 @@
    "gives": [
     {
      "kind": "trader-clothier",
-     "what": "dyed shirts, gowns, hoods and cloaks from Dyes-Her-Hands",
-     "person": "Dyes-Her-Hands"
+     "what": "dyed tunics, robes and fine clothes from Dyes-Her-Hands",
+     "seq": 38
     }
    ]
   },
@@ -3411,7 +3411,7 @@
     {
      "kind": "trader-apothecary",
      "what": "dried herbs for potions, sold off the drying beams",
-     "seq": 20
+     "seq": 45
     }
    ]
   },
@@ -3421,8 +3421,8 @@
    "gives": [
     {
      "kind": "trader-clothier",
-     "what": "Gemma Ruso buys linen, flax and cloth from anyone",
-     "person": "Gemma Ruso"
+     "what": "plain linen clothes from Gemma Ruso, who buys linen and cloth from anyone",
+     "seq": 39
     },
     {
      "kind": "treasure",
@@ -3448,7 +3448,7 @@
     {
      "kind": "trader-fletcher",
      "what": "bone-headed arrows from Hixal",
-     "person": "Hixal"
+     "seq": 40
     }
    ]
   },
@@ -3458,8 +3458,8 @@
    "gives": [
     {
      "kind": "trader-clothier",
-     "what": "waxed hoods, cloaks and gloves of canoe cloth from Weesha-Tel",
-     "person": "Weesha-Tel"
+     "what": "hats, wraps, shoes and clothes of canoe cloth from Weesha-Tel",
+     "seq": 41
     }
    ]
   },
@@ -3508,12 +3508,12 @@
     {
      "kind": "trainer",
      "what": "Ree-Sheeh teaches Alchemy up to Journeyman",
-     "person": "Ree-Sheeh"
+     "seq": 42
     },
     {
      "kind": "trader-apothecary",
      "what": "remedies and river herbs from Ree-Sheeh",
-     "person": "Ree-Sheeh"
+     "seq": 43
     },
     {
      "kind": "skill-book",
@@ -3529,7 +3529,7 @@
     {
      "kind": "trader-fletcher",
      "what": "bows and staves from Moon-Shell",
-     "person": "Moon-Shell"
+     "seq": 44
     },
     {
      "kind": "knowledge",

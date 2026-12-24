@@ -19,62 +19,68 @@ talk.services	Calvia Ennodius sells spells and teaches Restoration at the temple
 talk.services	There is bread and garden produce at stalls by the arena, fish by the quay and fresh eel inside the Castle Gate.
 talk.services	Ma'zahra drives carts by the Coach Gate. Seeks-Kesh ferries from the quay. Heem-Tolu seats riders on the giant rootworm.
 talk.services	Shops and drivers work from eight until eight, with an hour's break at two. The stalls close earlier in the day.
-talk.services	Cassius Nerva teaches Speech at the Governor's Mansion. Drusus Faleria buys stolen goods under the arena until late.
+talk.services	Drusus Faleria buys stolen goods under the arena until late.
+talk.workshops	You can pay for lessons here. Speech is taught at the Governor's Mansion, and Restoration at the temple.
+talk.workshops	In the evening there's Destruction at the Rope Splicer's House, and sword work at the Net Knotter's House. Alchemy is taught over in the water district.
+talk.workshops	For clothes, try the Dye House or the Weaver's House. The Cobbler's House has boots. The Pilgrim Mender's is cheap.
+talk.workshops	For bows and arrows, go to the lodges in the water district.
+talk.workshops	There are books at the Hall of Records, relics at the Letter Writer's House and jewellery at Nerva House.
+talk.workshops	The Chandler's House has torches. Most workshops open at eight and shut at six.
 talk.news	The whole city argues over the Hist garden beyond the south wall. Heem-Tolu, who works beside it, says the garden is her family's. She has an old deed to prove it.
 talk.news	She brings the deed to the judge every week. The tenders in the water district answer that a Hist belongs to the people who look after it, whatever a clerk wrote.
 talk.news	Council merchants hope the judge honours the old deed. Boatmen and families from the reed lodges say whoever tends the Hist owns it. The judge has had the matter before her for a season now.
-talk.name:gideon.00VGN61H54DBBTYDY7P9TAMMN3	Neeta Kur weaves baskets for carrying herbs. In daylight she sells herbs to pilgrims in the Pilgrim court. She spends her evenings at the Basket Weavers' House.
+talk.name:gideon.00VGN61H54DBBTYDY7P9TAMMN3	Neeta Kur weaves baskets for carrying herbs. In the morning she sells herbs to pilgrims in the Pilgrim court. From one in the afternoon she sells them at the Basket Weavers' House, where she lives.
 talk.name:gideon.0V6CSWM5X5HMQX0A542143TC3Y	Hortensia Vel is the judge of the civic court. She hears cases at the Gideon Courthouse, up on the hill, from eight until six. After that she is at the Packer's House, where she lives.
-talk.name:gideon.23D4N8V7P82RYX1SDRK7SMEDF0	Weesha-Tel mends the cloth that canoes are rigged with. Her work and her bed are both at Weeska's Lodge, on the far side of the harbour.
+talk.name:gideon.23D4N8V7P82RYX1SDRK7SMEDF0	Weesha-Tel mends the cloth that canoes are rigged with. She sells waxed clothes and hats made from it. From eight until six she's at Weesha-Tel's Lodge, on the far side of the harbour. She lives there.
 talk.name:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP	Junia Seeleesh runs the Blackwood Baths and lives in the inn as well. A traveller can find her there at any time.
 talk.name:gideon.37JW3FXFASNX469PKCVWXRMFDV	Titus Faenius is the Nibenese trader who owns Blackwood Way Provisions. He lives at the shop. He serves customers there between eight and eight, with a break at two.
 talk.name:gideon.50FE4VS484CV1YZV605GDPEHN1	Uxith-Tal is a tide watcher. She seldom leaves Uxith-Tal's Lodge, one of the lodges built on piles over the water.
 talk.name:gideon.50ZYHSWK9FVTQ5K4P8Q4Z0F8F8	Jeela-Ruus guides strangers over the rope walks between the lodges. By day she waits for them by the quay. After six she is home at Jeela-Ruus's Lodge.
-talk.name:gideon.61MS89NJVGW1SKGK60JYMTSMXW	Uta-Meeh mends and makes shoes. She works and sleeps at the Cobbler's House by the east wall.
-talk.name:gideon.7ARD3QZYXBM2NH4748F5ESV51V	Ree-Sheeh runs a herb boat. She is the one who says the Hist garden belongs to its tenders. Look for her at Ree-Sheeh's Lodge, over the water, whatever the hour.
+talk.name:gideon.61MS89NJVGW1SKGK60JYMTSMXW	Uta-Meeh makes and mends shoes. From eight until six she sells boots and leather at the Cobbler's House by the east wall. She buys hides too. She lives there as well.
+talk.name:gideon.7ARD3QZYXBM2NH4748F5ESV51V	Ree-Sheeh runs a herb boat. She is the one who says the Hist garden belongs to its tenders. In the morning she's out on the water. From noon she sells remedies and teaches Alchemy at Ree-Sheeh's Lodge.
 talk.name:gideon.AC7CZ7ZADEKY5V61DDDXK9X6XZ	Teeka-Vel collects the tolls at the Coach Gate. He sits at the toll clerk's table inside that gate through the working day. He lodges in the Castle Gate's Toll House.
-talk.name:gideon.C9954SNWVQEPT7814WGPQKGDK6	Hixal carves the needles that nets are knotted with. He makes them at Hixal's Lodge, which is also where he sleeps.
-talk.name:gideon.D93Y806C7C5RV77M0G8J0NV3W4	Dips-the-Wick makes candles for the temple. In the daytime he sells offerings at the entry of the Temple of Dibella. At night he is at the Chandler's House.
+talk.name:gideon.C9954SNWVQEPT7814WGPQKGDK6	Hixal carves the needles that nets are knotted with. He makes arrows too, and sells them from eight until six at Hixal's Lodge in the water district. He sleeps there as well.
+talk.name:gideon.D93Y806C7C5RV77M0G8J0NV3W4	Dips-the-Wick makes candles for the temple. He sells offerings at the entry of the Temple of Dibella in the morning. In the afternoon he sells torches and lanterns at the Chandler's House, where he lives.
 talk.name:gideon.DNMW35MBAWKKFDXTR772KXW7EN	Paxa is the son of the landing guide. The boy stays at Jeela-Ruus's Lodge all day long.
 talk.name:gideon.G1C2JF83N7X3MP6Z37EJJQH84N	Heem-Tolu sees riders onto the rootworm, a worm so big that people travel inside it. Her stop is in the Hist garden, through the Causeway Gate. It is her family that has the old deed to the garden. She works there until eight in the evening and sleeps at Tsaxi House.
 talk.name:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP	Ma'zahra is the Khajiit carter. She waits with her cart just inside the Coach Gate until evening, then leaves for the Carter's House.
-talk.name:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF	Pullus Deeh bakes for the arcade by the arena. From five until three he sells bread at the food stand by the arena's west passage. Later in the day he is back at the Arcade Bakery.
+talk.name:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF	Pullus Deeh bakes for the arcade by the arena. He sells bread at the Arcade Bakery from six until noon. In the afternoon he's at the food stand by the arena's west passage.
 talk.name:gideon.JBXNW9TRZX0HHQ3YVX500AXG3K	Nuxal-Tei looks after the trade of the Topal Bay Company as its factor. She has her desk at the Company's house on the harbour. She lives at the Factor's House and is there after six.
 talk.name:gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G	Sabina Hissel lives at the Arcade Eating House by the arena and serves meals there. Her hours are ten in the morning to nine at night.
 talk.name:gideon.MAC010PX303N4V4XG7BDM7JSMQ	Opilia Cassena is the Master of the Topal Bay Company. She both lives and works at the Topal Bay Company House.
 talk.name:gideon.NEYG65TF7A2V17NN1P76N6YTYZ	Calvia Ennodius is the priestess of Dibella. She serves in the Temple of Dibella until eight in the evening. She sleeps in the Priestess's Cell.
-talk.name:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y	Oleen-Ta sorts herbs. Until six each evening she sells them at the herb stall in the Spice market. Her home is the Herb Sorters' House.
-talk.name:gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0	Dyes-Her-Hands dyes cloth at the Dye House, among the streets near the Castle Gate. She lives in that house as well.
+talk.name:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y	Oleen-Ta sorts herbs. She sells them at the herb stall in the Spice market in the morning. From two until six she sells them at the Herb Sorters' House, where she lives.
+talk.name:gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0	Dyes-Her-Hands dyes cloth at the Dye House, among the streets near the Castle Gate. She sells dyed clothes there from eight until six. She lives in that house as well.
 talk.name:gideon.QYAS53JGQG7SHYKSVRMXE96744	Seeks-Kesh is a pilot who knows the water channels. He is also the man at the helm of the Soulrest coaster. He works at the quay during the day. His bed is at Seeks-Kesh's Lodge.
-talk.name:gideon.R76VGAAE893Z6S21RM1YF73GSA	Hamid al-Tarik is the Redguard sworn to guard the Topal Bay Company. He is on duty at the Company House until eight and sleeps at the Net Knotter's House.
+talk.name:gideon.R76VGAAE893Z6S21RM1YF73GSA	Hamid al-Tarik is the Redguard sworn to guard the Topal Bay Company. He's on duty at the Company House until seven. In the evening he teaches sword work at the Net Knotter's House, where he lives.
 talk.name:gideon.RWM7460DRZB3KHGBQR7Q168N89	Meeh-Sei is the herbalist of the Marsh Physic, in the north part of the city. She lives in the shop and sells there from eight to eight, stopping at two to eat.
-talk.name:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW	Earanwe, a High Elf, sells spells for the Topal Bay Company. Her counter is in the Company House through the day. She lodges at the Rope Splicer's House.
+talk.name:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW	Earanwe, a High Elf, sells spells for the Topal Bay Company. She's at her counter in the Company House through the day. In the evening she teaches Destruction at the Rope Splicer's House, where she lodges.
 talk.name:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY	Marcia Tullus takes the tolls at the Castle Gate from eight till six. Her home is the Toll House near it.
 talk.name:gideon.WFZ3603YP85K0TC6GGKNW5XMR9	Varro Hixeet is the harbour officer at the customs table on the quay. He stands at the table until six o'clock. He lives at the Factor's House.
-talk.name:gideon.XVQJTA74MXJDA2E1ZMC942E67Q	Gemma Ruso lives near the Castle Gate in the Weaver's House, where she weaves linen.
-talk.name:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN	Ovinius Calo deals in relics at the stall in the arena's south yard. He stands at his counter from six in the morning until ten at night. He sleeps at the Letter Writer's House.
+talk.name:gideon.XVQJTA74MXJDA2E1ZMC942E67Q	Gemma Ruso weaves linen in the Weaver's House near the Castle Gate, where she lives. From eight until six she buys linen and cloth from anyone, and sells plain clothes.
+talk.name:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN	Ovinius Calo deals in relics. He's at his stall in the arena's south yard from six in the morning. In the afternoon he sees buyers at the Letter Writer's House, where he lives.
 talk.name:gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP	Gaxeel Ironhand is the smith by the arena, who also works for the Topal Bay Company. You will find him at the Arena Forge until eight. His bed is at the Lamp Repairer's House.
-talk.name:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6	Cassius Nerva is a spice broker and a merchant of the council. He spends the day at the Governor's Mansion. From six in the evening he is at Nerva House.
+talk.name:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6	Cassius Nerva is a spice broker and a merchant of the council. He's at the Governor's Mansion in the morning. From two in the afternoon he sells spice and jewellery at Nerva House.
 talk.name:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH	Drusus Faleria buys stolen goods for the Ruction Ring, a criminal band that works under the arena. He is down there from two in the afternoon until two at night. He sleeps through the morning in the Pilgrims' Wash Room.
 talk.name:gideon.66VS3V4VSRQNTAB4CECYHFH5G7	Faendir is the Wood Elf who carries letters to Leyawiin. When he is in town, he waits for work beside the carters inside the Coach Gate. He lives at the Courier's House.
-talk.name:gideon.8MXES5GT1P5ZRZ4R67NSBQ39X0	Hul-Xeeth dries herbs for his partner to sell. He spends all his hours at the Herb Dryer's House, near the Castle Gate.
+talk.name:gideon.8MXES5GT1P5ZRZ4R67NSBQ39X0	Hul-Xeeth dries herbs at the Herb Dryer's House, near the Castle Gate, where he lives. He sells them there from seven until five. His partner sells them at the gate.
 talk.name:gideon.9MWK8HWRTXD2H97GA11HAPPHP2	Wets-the-Ink counts coin at the Castle Bank as one of its clerks. She is at the bank until six and lodges at the Tally House.
 talk.name:gideon.ANQ3CT8VNFMKEXGFXDW982KYYT	Gaius Torquis is a warder of the watch. He guards the cells of the Custody House by day and lives in that house.
-talk.name:gideon.E8AWFS8043Z8SHECCS9ZPVEGSE	Faustina Ree mends gear for pilgrims and fighters. Her bench is in the arena yard's cloth bay, beneath the shears sign. At the end of the day she goes back to the Pilgrim Mender's.
+talk.name:gideon.E8AWFS8043Z8SHECCS9ZPVEGSE	Faustina Ree mends gear for pilgrims and fighters, and sells what they never collect. In the morning she's in the arena yard's cloth bay, beneath the shears sign. In the afternoon she's at the Pilgrim Mender's.
 talk.name:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V	Ysolde Marrec, a Breton, sings at the Temple of Dibella from ten until six. She lives over at the Quayside Laundry.
-talk.name:gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5	Captain Severus Arrius leads the Gideon watch. By day he stands in the barracks court beside the weapon rack. He sleeps at the Watch Lodging.
-talk.name:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3	Tavius Sharp-Tooth deals in eel at one of the two stalls in the fish court. He is there from six until four in the afternoon. He lives at the Eel Dealer's House.
-talk.name:gideon.HRWPX92WFG2X0N8QWG6B03MM5E	Vibius Tsaxi sorts seed for the garden ward by the arena. He works outdoors there by day and has his home at the Spice Mill.
-talk.name:gideon.JTETGSPPCABYXBF660A51D1FHX	Okeel-Wan fishes for eels at the quay in the morning. After noon he cuts them up in the Fish Cutting Room. He lives at the Eel Seller's House, close to the Castle Gate.
+talk.name:gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5	Captain Severus Arrius leads the Gideon watch. By day he stands in the barracks court beside the weapon rack. From six he hears reports at the Watch Lodging, where he sleeps.
+talk.name:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3	Tavius Sharp-Tooth deals in eel. He sells from the Eel Dealer's House, where he lives, from six until eleven in the morning. In the afternoon he's at his stall in the fish court.
+talk.name:gideon.HRWPX92WFG2X0N8QWG6B03MM5E	Vibius Tsaxi sorts seed for the garden ward by the arena. He sells at the arena's east yard in the morning. In the afternoon he sells at the Spice Mill, where he lives.
+talk.name:gideon.JTETGSPPCABYXBF660A51D1FHX	Okeel-Wan fishes for eels at the quay in the morning. From one until five he cuts them up in the Fish Cutting Room and sells fish, roe and scales there. He lives at the Eel Seller's House, close to the Castle Gate.
 talk.name:gideon.JVDBNYH7PMSBAM735PK943G7S9	Tsalla-Mei sells dried herbs at the Castle Gate court until five. She lives at the Herb Dryer's House.
-talk.name:gideon.KS1R8HH0ZFT652AQKRDQBFWNK8	Lucan Severinus is a copyist who studies old inscriptions. From nine until five he copies deeds at the Hall of Records. He lives at the Copyist's House.
+talk.name:gideon.KS1R8HH0ZFT652AQKRDQBFWNK8	Lucan Severinus is a copyist who studies old inscriptions. From eight until six he copies deeds at the Hall of Records, where he also sells books and potion recipes. He lives at the Copyist's House.
 talk.name:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61	Aurelia Hul-Keeth is the Speaker of the civic council. She speaks for the council at the Governor's Mansion during the day. Her home is the Ink Maker's House.
-talk.name:gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK	Ri'shana is the Khajiit who sells red-clay pots from Onkobra. Her rack of shelves stands in the Spice market. She sleeps in the Book Stitcher's Room.
+talk.name:gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK	Ri'shana is the Khajiit who sells red-clay pots from Onkobra. She sells moon sugar and theilul too. In the morning she's in the Book Stitcher's Room, where she lives. In the afternoon she's at her shelves in the Spice market.
 talk.name:gideon.RWZAQ9MRQ4WGV5PMN46Y9022RM	Tsux-Nei scrapes reed stalks down to their tough threads. He does it at Tsux-Nei's Lodge, where he also lives.
 talk.name:gideon.VAFQBJEWH9K2FZ1QNRT122C9GG	Yusra at-Hadri is a Redguard who clerks for the Castle Bank. She works at the bank by day and lives at the Tally House.
 talk.name:gideon.X0CWJ63Q640E9EE81RQY4GN245	Flavia Castellan is master of the Castle Bank, a counting house that lends coin to merchants. The bank is also her home.
 talk.name:gideon.X4BVTJG92MYC7NSKV32JWV7JS9	Neetra-Ussa, who came from Giovesse, sells eels by the Castle Gate. After five she is at the Eel Seller's House.
 talk.name:gideon.Z0YDY0J1N1A5WCQRXBFSZNCS8E	Seeka-Neth is the warder who watches the cells of the Custody House through the night. She sleeps there by day.
-talk.name:gideon.Z6PEPKXD510V8SKSGFF6T0NT8F	Smokes-the-Eel smokes eel and other fish. He sells it at his stall in the fish court until four. The Fish Smokehouse is his home.
-talk.name:gideon.BD6K01D3J37ETE5C6CPAFWWGKB	Moon-Shell shapes paddles by hand for the boatmen. Both his workbench and his bed are at Moon-Shell's Lodge.
+talk.name:gideon.Z6PEPKXD510V8SKSGFF6T0NT8F	Smokes-the-Eel smokes eel and other fish. He sells it at his stall in the fish court in the morning. From noon until five he sells it at the Fish Smokehouse, where he lives.
+talk.name:gideon.BD6K01D3J37ETE5C6CPAFWWGKB	Moon-Shell shapes paddles by hand for the boatmen. He makes bows and staves too, and sells them from eight until six at Moon-Shell's Lodge. He sleeps there as well.
 talk.name:gideon.1FHTQCXW4NY503ADPTEEVT6ETT	Khajiit-Who-Strikes fights the novice bouts in the Ruction Ring. From noon until ten at night she waits by the arena for her next fight. She sleeps at the Fighters' Lodging.
