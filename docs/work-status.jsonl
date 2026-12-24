@@ -1376,3 +1376,4 @@
 {"item": "ask:chat-1224-stock-rules:landed", "state": "done", "evidence": "1d1c31f99, b36f41abf, 4bf0b56eb on main: stock rules judged on source rows in the lane", "at": "2026-12-24T22:38:05Z"}
 {"item": "ask:chat-1224-rock-kits:landed", "state": "done", "evidence": "c608f07f0, ee19dff71 on main: the rule and the one register of kits", "at": "2026-12-24T22:41:11Z"}
 {"item": "ask:chat-1224-fort-road:landed", "state": "done", "evidence": "e5b8d5e10 on main: road in the network; in game with the next world run", "at": "2026-12-24T22:43:02Z"}
+{"item": "ask:chat-1224-record-form:landed", "state": "done", "evidence": "f785237f4, 5391b7318 on main: one record form, checker, Atlas reads it", "at": "2026-12-24T22:43:21Z"}
