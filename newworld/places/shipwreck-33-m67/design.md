@@ -42,3 +42,10 @@ did in Skyrim. The stern gallery's leaf led to a place we do not bring, so it st
 
 ## Its silhouette
 Three crossed masts leaning together over open water. No other place in the province has them.
+
+## Ways, measured on the built mesh
+
+`python -m tools.places reach`, from the drowned hull door inside, 2026-12-24: every one of quest 7's spots in the ship is reached on
+foot. Crew 1: 39 m. Crew 2: 60 m. The mate (crew 3): 67 m. Crew 4: 64 m. The captain: 85 m. The strongbox: 86 m. The second way out: 74 m.
+No step on the way is higher than 0.11 m. The ship walks on her maker's own mesh: nobody lives aboard, so the mess benches
+that stand off it do not condemn it.
