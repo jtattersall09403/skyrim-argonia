@@ -199,7 +199,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Smoke stands from the ridge of a long turf barn west of Seafalls after sunset. Fleshflies rise from the ditches of the salt meadow at that hour and give guar sloughskin. The herd is shut inside in the smoke until the flies are gone.",
+   "summary": "Smoke stands from the ridge of a long turf barn west of Seafalls after sunset. Fleshflies rise from the ditches of the salt meadow at that hour and give guar a skin rot called sloughskin. The herd is shut inside in the smoke until the flies are gone.",
    "name_from": {
     "from": "built",
     "by": "the people of Seafalls, who see the smoke at dusk",
@@ -399,7 +399,7 @@
     },
     {
      "aspect": "people",
-     "text": "Two elders, a cook, four fishers and two rice-growers of the Clay-Mound confederacy. A guest who asks for a room on the ground is taken upstairs, because the lake has those. Their eggs go to the Hist at Aroxhu.",
+     "text": "Two elders, a cook, four fishers and two rice-growers of the Clay-Mound confederacy. Every household helps to plaster the wall. A guest who refuses a trowel gives offence. Their eggs go to the Hist at Aroxhu.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -900,6 +900,12 @@
     },
     {
      "asked_by": [
+      "mn11"
+     ],
+     "needs": "A station that a walker on the road from Aroxhu passes on the way to Inoja."
+    },
+    {
+     "asked_by": [
       "Sisei-Xul 5, Drag-Marks to Joxhi"
      ],
      "needs": "The egg-minder, who teaches Detect Dead. The stakes pulled, with bog blights low in the reeds and one dropped stake on the path north."
@@ -1268,7 +1274,7 @@
      "asked_by": [
       "Sisei-Xul 9, The Humming Door"
      ],
-     "needs": "An outer door on the landward side. Ghosts in the halls of the bank tower. The sealed door, which hums at night. Behind it the bound ghost, the stakes and the store's hireling with his key. A landing with crocodiles."
+     "needs": "An outer door on the landward side. Ghosts in the halls of the bank tower. The sealed door, which hums at night. Behind it the bound ghost, the stakes and the store's hireling, whose key has a spider on its bow. A landing with crocodiles."
     }
    ],
    "made": {
@@ -1536,7 +1542,7 @@
     },
     {
      "aspect": "present",
-     "text": "The third rider was killed in the silted channel. The eldest wants his pole for the cone. She will also pay in scrolls for a painted prow of her mother's, which was sold to a trader at Seafalls.",
+     "text": "The third rider was killed in the silted channel. The eldest wants his raft found for the cone. She will also pay in scrolls for a painted prow of her mother's, which was sold to a trader at Seafalls.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1574,7 +1580,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Painter's Hood, which makes Illusion spells cost less, in the loft at the top of the cone, given for bringing back the dead rider's pole",
+     "detail": "the Painter's Hood, which makes Illusion spells cost less, in the loft at the top of the cone, given for finding the dead rider's raft",
      "count": 1,
      "sharp": true
     },
@@ -1670,7 +1676,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Seven curved towers stand on rafts in a ring on the western lake. Under them hang seven clay bells, full of air and lined with books. The lowest is lashed shut. A crocodile broke in through its sleeve and is still inside with the best of the library.",
+   "summary": "Seven curved towers stand on rafts in a ring on the western lake. Under them hang seven clay bells, full of air and books. The way to the lowest is lashed shut. A crocodile came up through its open foot and is inside with the best of the library.",
    "name_from": {
     "from": "map"
    },
@@ -1678,7 +1684,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The towers are of reed, narrow as quills and no two of one height. Planks join each raft to the next. The lake lies still, so every tower is seen twice. Pale round shapes lie between them, down in the water. Oil lamps burn in the windows after dark.",
+     "text": "The towers are of reed, narrow as quills and no two of one height. Planks join each raft to the next and run in to the shore. The lake lies still, so every tower is seen twice. Pale round shapes lie between them, down in the water. Oil lamps burn in the windows after dark.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1688,12 +1694,12 @@
     },
     {
      "aspect": "people",
-     "text": "Seven Agaceph scholars, each with a tower to sleep in and a bell to read in. They have read a library of Mara's and do not worship her. A guest who comes in wet is turned back at the stair.",
+     "text": "Seven Agaceph, needle-faced Argonian scholars, with a tower and a bell each. They read the books of Mara's missionaries but do not worship her. A guest who comes in wet is turned back at the stair.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "They sell spells and books that they have finished with. Rafts from Hirecan bring others in exchange.",
+     "text": "They sell spells, and trade the books that they have finished to Hirecan's raft crews for others.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1703,7 +1709,7 @@
     },
     {
      "aspect": "history",
-     "text": "Missionaries of Mara died at Umpholo over two centuries ago and left a library. Agaceph carried it off. The pages rotted in the open air, so the bells were made.",
+     "text": "The missionaries died at Umpholo over two centuries ago and left a library. Agaceph carried it off. The pages rotted in the open air, so the bells were made.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1797,7 +1803,7 @@
     "pieces": [
      "quill tower in four heights",
      "round raft base",
-     "hung bell, outside and inside",
+     "hung bell, outside and inside, and one with an open foot",
      "woven sleeve stair, whole and torn"
     ]
    },
@@ -1843,7 +1849,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "House fronts look out of the pit wall along the top ledge, which is dry. Old ledges go down in rings under deep green water. A neck of clay runs across to the pillar, with a stair cut round it to the thatched cottage. Frogs call from the pool. A pick rings somewhere in the wall.",
+     "text": "House fronts are cut into the pit wall along the top ledge, which is dry. Old ledges go down in rings under deep green water. A neck of clay runs across to the pillar, with a stair cut round it to the thatched cottage. Frogs call from the pool. A pick rings somewhere in the wall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1853,7 +1859,7 @@
     },
     {
      "aspect": "people",
-     "text": "An elder, eight diggers and potters and the last woman of the family on the pillar. Their eggs go to Aroxhu's Hist. A clay figure in the pit wall marks where a digger died and strangers may not touch it.",
+     "text": "An elder, eight diggers and potters and the last woman of the family on the pillar. Their eggs go to Aroxhu's Hist. A clay figure marks where each digger died. Strangers may not touch it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1863,12 +1869,12 @@
     },
     {
      "aspect": "present",
-     "text": "The diggers went in as far as the round hall, lost two men to its traps and will not go back. Strangers have been seen on the neck at night. The woman on the pillar hears footsteps under her floor.",
+     "text": "Two diggers died in traps below the round hall and the rest will not go back. Strangers have been seen on the neck at night. The woman on the pillar hears footsteps under her floor.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Ayleids driven out of Cyrodiil built the tower. The river buried it in clay. The village dug round it for two centuries, because one family would not sell.",
+     "text": "Ayleids exiled from Cyrodiil built the tower. The river buried it in clay. The village dug round it for two centuries, but one family would not sell.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1903,7 +1909,7 @@
      "rests": "red clay and common pottery"
     },
     {
-     "rests": "The diggers of a clay village took the ground from round one Ayleid tower, so it stands bare in their pit."
+     "rests": "The diggers of a clay village took the ground from round one Ayleid tower, so it stands up out of their pit in its last coat of clay."
     }
    ],
    "gives": [
@@ -2043,7 +2049,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A full-sized ship stands on the sand at Khiar in the broken half of a dome. Her prow, her deck and the stump of her mast are all one red pot. The dome is the kiln in which she was fired. A trader comes for her at the new moon.",
+   "summary": "A full-sized ship stands on the sand at Khiar in the broken half of a dome. Her prow, her deck and the stump of her mast are all one red pot. The dome is the kiln in which she was fired. Her buyer comes at the new moon.",
    "name_from": {
     "from": "map"
    },
@@ -2061,17 +2067,17 @@
     },
     {
      "aspect": "people",
-     "text": "A boat-wright, an elder, four potters and two fishers, in rooms inside the kiln wall. Their eggs go to the Hist at Aroxhu. A buyer strikes each pot and listens. One who pays without doing so is thought a fool.",
+     "text": "A boat-wright, an elder, four potters and two fishers, in rooms inside the kiln wall. Their eggs go to the Hist at Aroxhu. Customers strike each pot and listen. One who pays without doing so is thought a fool.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "They sell salted fish at Seafalls for pearls. Strangers have paid the boat-wright in old bronze.",
+     "text": "Salted fish buys pearls at Seafalls. The Redclay spears send fish and clay. Strangers have paid in old bronze.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The buyer is a Dunmer of Tear, who wants a hull that cannot rot. The boat-wright knows of a flaw somewhere in her side. A fisherman who went to look at the fire on Maren Tomb has not returned.",
+     "text": "A Dunmer of Tear wants a hull that cannot rot. The boat-wright has heard a flaw in her side but cannot find it. Khiar believes that the dead lit Maren Tomb's fire. A fisherman went up and is missing.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2109,7 +2115,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "Sounder, the boat-wright's steel warhammer, which turns the walking dead to flight, given for finding the flaw",
+     "detail": "Sounder, the boat-wright's steel warhammer, which turns the walking dead to flight, given for finding the flaw in her side",
      "count": 1,
      "sharp": true
     },
@@ -2148,6 +2154,14 @@
      "detail": "a sealed jar in the reeds at the inlet, with pearls and a silver necklace",
      "count": 1,
      "setting": "nearby"
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Shadowscales 5, The Spell-Fire"
+     ],
+     "needs": "The household of the captive fisherman and the family of the two children who were shot. People who speak of the light on the headland."
     }
    ],
    "made": {
@@ -2234,12 +2248,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A square block of red earth with a flat jutting lip of hide. A tall scale-hide tent stands at the edge, inside a fence of stretched skins. A ramp goes up the back. The road runs under the mound, with a bar across it. The mouths look like doors without steps.",
+     "text": "A square block of red earth with a flat jutting lip of hide. A tall scale-hide tent stands at the edge, inside a fence of stretched skins. A ramp goes up the back. The road runs under the mound, with a bar across it. The mouths look like doors with no steps below them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The drum room is round and smooth, with the skin for its ceiling. Daylight comes red through it. The mouths lead in at a walker's height. A pit in the floor has three wamasu's black bones in it, which still sting whoever touches them.",
+     "text": "The drum room is round and smooth, with the skin for its ceiling. Daylight comes red through it. Each mouth is tall enough to walk into. The black bones of three wamasu lie in a pit in the floor. They still sting a hand that touches them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2249,7 +2263,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fish and clay go from the watch to the elders of both villages for the people whom they spare.",
+     "text": "The watch pays the elders of both villages in fish and clay for the spears that they send.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2259,7 +2273,7 @@
     },
     {
      "aspect": "history",
-     "text": "Three wamasu killed eleven people on this road. The two villages joined to kill the beasts, then built a drum that would call both.",
+     "text": "Three wamasu, reptiles that spit lightning, killed eleven people on this road. The two villages joined to kill the beasts, then built a drum that would call both.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2354,7 +2368,7 @@
      "asked_by": [
       "Chainbreakers 8, Hold the Watch"
      ],
-     "needs": "The mound's top, open to the sky, above the road and its bar. The scale-hide tent with a runaway sheltered beside it and a mat to sleep on. A road's far end out of sight, where attackers come."
+     "needs": "The mound's top, open to the sky, above the road and its bar. The scale-hide tent with a runaway sheltered beside it and a mat to sleep on. A road's far end out of sight, where attackers come. The ramp and the road clear enough for rune scrolls."
     }
    ],
    "made": {
@@ -2418,7 +2432,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A clay road runs from the third island of Renhu straight down into the sea. The villagers use it to carry fish to the dreugh in a cave across the inlet. Fed dreugh do not tear nets. The last three baskets came back with the fish still in them.",
+   "summary": "A clay road runs from the third island of Renhu straight down into the sea. The villagers use it to carry fish to the dreugh, armoured sea-beasts that tear nets when they are hungry. The last three baskets came back with the fish still in them.",
    "name_from": {
     "from": "map"
    },
@@ -2431,12 +2445,12 @@
     },
     {
      "aspect": "under",
-     "text": "The causeway goes on across the bed of the inlet, deep enough to cover a tall man. The last stretch is a short swim. In the cave a ledge stands above the water, beside a flat stone thick with sixty years of fish-scale.",
+     "text": "The causeway runs on along the bed of the inlet, under water that would cover a tall man. The last stretch is a short swim. In the cave a ledge stands above the water, beside a flat stone thick with fish-scale.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Two elders, a cook, six netters and carriers, the guesthouse's landlady and two pilots from Seafalls. Eggs go inland to the Hist at Aroxhu. A guest must not eat fish laid by for the dreugh.",
+     "text": "Two elders, a cook, a landlady, six netters and carriers and two pilots from Seafalls. Others serve at Redclay Watch. Eggs go inland to the Hist at Aroxhu. A guest must not eat fish laid by for the dreugh.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2446,12 +2460,12 @@
     },
     {
      "aspect": "present",
-     "text": "The dreugh stopped eating nine days ago, then tore open a net-boat. The elders want a basket taken the whole way. A dead shark is wedged behind the feeding stone. The water round it is foul.",
+     "text": "The dreugh stopped eating nine days ago, then tore open a net-boat. No carrier has gone in since. The elders want a basket taken into the cave. The water round the feeding stone is foul from a dead shark.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The elders of that day learnt the feeding from a traveller who knew of old Bogmother, where Argonians and dreugh lived side by side. The islets gave the clay.",
+     "text": "Sixty years ago the elders learnt the feeding from a traveller who knew of old Bogmother, where Argonians and dreugh lived side by side. Islet clay built the road.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2580,17 +2594,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The roar comes first, then the spray, then lit stern windows one above another. Each house is part of a different ship or a giant clam standing open on its hinge. The names of nine ships can be read on the walls. The landing lies at the foot.",
+     "text": "The roar comes first, then the spray, then lit stern windows one above another. Each house is part of a different ship or a giant clam standing open on its hinge. The names of nine ships can be read on the walls. The landing lies at the foot, where the road inland begins.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Behind the fall is a dry cave, much quieter than the village, hung with hundreds of ear-shells on cords. A pool in its floor leads by a short dive to the chart cave. The pilots have scratched the shoals on the insides of shells there.",
+     "text": "Behind the fall is a dry cave, much quieter than the village, hung with hundreds of ear-shells on cords. A pool in its floor leads by a short dive to the chart cave. There the pilots have scratched charts of the shoals inside shells.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Fourteen Spray-Folk, out of the Hist's reach, led by an old pilot-elder. They dance their dead out to sea and hang a shell behind the fall for each. A stranger who shouts is answered by signs.",
+     "text": "Fourteen Spray-Folk, out of the Hist's reach. Their old pilot-elder has a house of her own. They dance their dead out to sea and hang a shell behind the fall for each. A stranger who shouts is answered by signs.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2600,7 +2614,7 @@
     },
     {
      "aspect": "present",
-     "text": "A pupil must dive for a reading from the chart cave to become a pilot, but slaughterfish have got in. The burnt barge-store on the shore has not been rebuilt. One ship's cargo does not match her master's story.",
+     "text": "A pupil must read the shoals in the chart cave to become a pilot, but slaughterfish have got in. The burnt barge-store on the shore has not been rebuilt. One ship's cargo does not match her master's story.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2657,7 +2671,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the store at the landing, with hide armour, bows, iron arrows, rope, salt and salvage",
+     "detail": "the store at the landing, with hide armour, bows, iron arrows, rope, salt, salvage and a painted raft-prow",
      "count": 1
     },
     {
@@ -2710,6 +2724,12 @@
       "Merchants 10, The Septim Warship"
      ],
      "needs": "The pilot-elder in a house of her own, who knows where the Resolute Crest lies and sells potions of Waterbreathing."
+    },
+    {
+     "asked_by": [
+      "Pirates 10, The Akaviri Chest"
+     ],
+     "needs": "The home of the diver Ixil-Ma."
     }
    ],
    "made": {
@@ -2782,7 +2802,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The lamp at Seafalls is made of a wamasu's glowing organs. The beast nested in a half-built tower on the reef and boats steered for its glow. The pilots killed it and hung the organs under its own hide on top. The light is failing.",
+   "summary": "The lamp at Seafalls is made of the glowing organs of a wamasu, a reptile that spits lightning. It nested in a half-built tower and boats that steered for its glow were lost. The pilots killed it and hung the organs under its hide. The light is failing.",
    "name_from": {
     "from": "map"
    },
@@ -2790,12 +2810,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A broad round stump of a tower under a hunched black hood, stretched on ship's spars. The glow in its mouth is blue-white and does not flicker. A stair goes up the outside. A kitchen and a sleeping room are within. The hide drums in the wind and the air smells of storms.",
+     "text": "A broad round stump of a tower under a hunched black hood, stretched on ship's spars. The glow in its mouth is blue-white and does not flicker. A stair goes up the outside. A kitchen and a sleeping room are within. The hide creaks in the wind and the air smells of storms.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The cellar is open to the sea on one side. The nest is still there, a ring of wrack and broken planks with four cold black eggs in it. What the beast's victims carried lies among the planks.",
+     "text": "The cellar is open to the sea on one side. The nest is still there, a ring of wrack and broken planks with the broken shells of four eggs in it. What the beast's victims carried lies among the planks.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2805,7 +2825,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The pilots give the tender a share of each wreck's salvage. A merchant in Archon still sends lamp oil.",
+     "text": "The pilots give the tender a share of each wreck's salvage. An Archon merchant's lamp oil lights the stair.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2839,7 +2859,7 @@
       "title": "story/lore/topics/fauna-hazards.md",
       "locator": "story/lore/topics/fauna-hazards.md:14"
      },
-     "rests": "the wamasu's glowing organs and its eggs"
+     "rests": "the wamasu's glowing organs and its nests of eggs"
     },
     {
      "rests": "One such lantern lights a harbour, because spray puts out oil."
@@ -2903,7 +2923,7 @@
      "hide hood on spars",
      "wamasu light organs, hung",
      "cellar open to the sea",
-     "wamasu nest with cold eggs"
+     "wamasu nest with broken eggshells"
     ]
    },
    "demographics": {
@@ -2968,7 +2988,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "It looks like a cliff until the windows show, all of them aslant. The front door opens in the slope. A crack in the high wall is wide enough to walk through. Floors rise inside like roofs, with door frames and stair rails to stand on. Water slaps far down.",
+     "text": "It looks like a cliff until the windows show, all of them aslant. The front door opens in the slope. A crack in the high wall is wide enough to walk through. Floors slope up inside, steep but walkable, past door frames and stair rails. Water slaps far down.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2978,7 +2998,7 @@
     },
     {
      "aspect": "people",
-     "text": "None living. The Clay-Mound people leave offerings on the rise beside the ruin, so that the dead stay inside. A traveller should not take them.",
+     "text": "None living. The Clay-Mound people leave offerings on the rise beside the ruin, so that the dead stay inside. A traveller should leave the offerings where they lie.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2988,12 +3008,12 @@
     },
     {
      "aspect": "present",
-     "text": "The house slipped again last wet season and cracked open. The dead stand in the gap after dark. The family's own tablet opens the vault, but it hung loose and lies somewhere in the heap.",
+     "text": "The house slipped again last wet season and cracked open. The dead stand in the gap after dark. The family's own tablet opens the vault, but it slid away and lies somewhere in the heap.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Andalas family, Velothi settlers, built on what they took for a ridge of rock. It was peat under a crust. The house sank in 2E 559.",
+     "text": "The Andalas, Velothi settlers, built on a crust of peat that they took for rock. The house sank in 2E 559, a year before the Flu killed them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3121,7 +3141,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A crowd of thin black chimneys stands out of the water at all heights. Six low rafts with painted screens are moored among them. The slates show just under the surface. A skylight above it opens on the attic, where hammocks hang.",
+     "text": "A crowd of thin black chimneys stands out of the water at all heights. Six low rafts with painted screens are moored among them. A slate ridge stands clear of the surface, with the eaves showing below it. A skylight in the ridge opens on the attic, where hammocks hang.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3136,17 +3156,17 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell eels, ash-glass and Illusion tomes. A little goes to Renhu.",
+     "text": "They sell eels, ash-glass and Illusion tomes on the rafts, and trade a little with Renhu.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Ripper eels broke the rotten garden door and have eaten a third of the penned eels. The eldest wants them killed. She will also pay to have the humming door under Ald Sethan opened, for she hears it at night.",
+     "text": "Ripper eels broke the rotten garden door and have eaten a third of the penned eels. The eldest wants them killed. At night she hears the humming door under Ald Sethan and will pay to have it opened quietly.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "It was the summer house of the Sethan family, whose towers are just upstream. The river shifted its bed over it after they were dead.",
+     "text": "It was the summer house of the Sethan family, whose towers are just upstream. The river moved over it after they were dead.",
      "tier": "EXTRAPOLATED"
     },
     {
