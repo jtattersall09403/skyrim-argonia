@@ -27,11 +27,10 @@ agents before the intake; a soft one is settled by changing our records to what 
 
 A city built on the light kit is remade by the commands in its own `cities/<city>/draft/handover.md`, and hands over
 what `docs/light-kit.md` in the kit repository (section 4) lists: models and bases, placements, doors by slot, rooms,
-fires, lights, ground, far models, reserved spots, spaces, expected counts and its cost against the budget. Read the handover
+fires, plants, lights, ground, far models, reserved spots, spaces, expected counts and its cost against the budget. Read the handover
 against that list first; a thing that is missing goes back to the kit agents, never made up here. The remake takes one
 to four minutes. `statics` and `refs` below read a light kit's one `refs.jsonl` as they read the first kit's
-`refs/cy*.jsonl`. Its suggested plants (`planting.jsonl`) are a guide to where and how big, filled with held plants by
-`place-grounds`, fewer where the heaviest 25 cells stand over the budget. A city's occlusion planes (`occlusion.json` or
+`refs/cy*.jsonl`. A city's occlusion planes (`occlusion.json` or
 `occluders.json`) go in only wholly inside closed solids, biggest first, at most 45 in any 25 cells
 (`docs/design/skyrim-asset-methods.md`, 2.9).
 
@@ -119,6 +118,21 @@ Every row keeps its `kit` field: by it the checks take the kit's pieces as built
 hung it in its building. A piece of ours laid into a kit piece is still judged, so never copy a `kit` field onto a
 row you add.
 
+The kit models no plant that grows from earth. Each pot, trough, bed and garden tree is a row of `plants.json` (the
+outside) or of `plants` in a `room.json`, by kind and height (`docs/plant-kit.md` in the kit repository). `refs`, `room`
+and `rooms` turn each row into the held plant of its kind that fits the height, the pot and the room beside it. After
+the kit changes a row, plant a place again, alone:
+
+`python -m tools.places.kit_plants <place> [--draft <the kit's draft folder>] [--rooms A,B] --write`
+
+A kind or a size no held plant fits stops the intake, and the row goes back to the kit agents. A city whose export still
+holds plants of its own, or pots with nothing in them, goes back the same way
+(`python kits/core/lite/plants.py check cities/<city>/draft` in the kit repository lists them). A better held plant for a
+kind is added to `KINDS` in `tools/places/kit_plants.py`, looked at and measured from its triangles first, never swapped
+on one place's rows. Creepers and what hangs over a wall are part of the kit's own wall; one that looks flat from along
+its wall is a kit fault. Where the heaviest 25 cells stand over the budget, the kit agents take out rows. What grows
+beyond the kit's pots and beds is `place-grounds`'.
+
 ## 4. Interiors
 
 The kit's rooms are not in `ProjectDraft`: each is exported as a game folder from `work/<City>`,
@@ -150,7 +164,7 @@ so it goes there with the city's own intake.
 A room is ready to furnish when it offers what
 [rooms made to be furnished](../../../docs/design/rooms-for-furnishing.md) lists: its free walls and clear floor by use,
 every fixed fitting built in, nothing loose standing in it, and in `room.json` its arrival, checks, routes, views,
-reserves, `uses`, `built` and `fires`. A room of a new kit that lacks one goes back to the kit agents before it is furnished.
+reserves, `uses`, `built`, `fires` and `plants`. A room of a new kit that lacks one goes back to the kit agents before it is furnished.
 
 The kit models each hearth, fire bowl, forge, candle and lamp with its bed bare, and says in one row where it burns
 (`docs/fire-kit.md` in the kit repository: `fires.json` for the outside, `fires` in a `room.json`). `refs`, `room` and

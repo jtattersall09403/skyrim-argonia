@@ -98,6 +98,11 @@ with it, and mark its spot by the reserve role `light`. At most six lights reach
 spot, and at most four of them cast shadows. Leave two of the six for the furnishing: a lantern over the work and a
 candle at the bed. Every part a person uses after dark has a fixed light or a hearth.
 
+## Plants
+
+Build a pot or a trough with bare earth in it and write its plant as a row of `plants` (`docs/plant-kit.md` in the kit
+repository). The held plant goes there at the intake.
+
 ## What cost most in the baker's house
 
 1. Walls cut into short runs. The west wall of the ground floor is several faces, none longer than 1.04, so nothing
