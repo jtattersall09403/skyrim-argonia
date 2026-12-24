@@ -49,7 +49,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Lockpicking: pick-a-lock (thing.mn14.vault-door)
   - Pickpocket: lift-a-key (npc.mn.okaz-teel)
   - One-Handed: fight (npc.mn14.heir-10)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
 - Okaz-Teel's knowledge at stage 10:
   - `fact.mn14.stone-in-vault`: knows
   - `fact.mn14.key-on-chief`: knows
@@ -137,7 +137,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Speech: bargain (npc.mn.okaz-teel)
   - Pickpocket: lift-a-key (npc.mn.okaz-teel)
   - Lockpicking: pick-a-lock (thing.mn14.vault-door)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
 - Okaz-Teel's knowledge at stage 10:
   - `fact.mn14.stone-in-vault`: knows
   - `fact.mn14.key-on-chief`: knows
@@ -370,7 +370,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
 
 ### (greeting) (`topic.mn14-okaz-end`; stages [90]; not essential)
-- Intent: Okaz-Teel, after the stone has gone. Tells: he says that the vault is empty now, that he can guess who emptied it, and that they had better go while he is still in a good temper. Does: nothing.
+- Intent: Okaz-Teel, after the stone has gone. Tells: he says that his old stone is gone from the vault, that he can guess who has it, and that they had better go while he is still in a good temper. Does: nothing.
 - May state:
 - Okaz-Teel's knowledge at stage 90:
   - `fact.mn14.stone-in-vault`: knows

@@ -988,7 +988,7 @@ stages:
         to: kothringi-ruin-m12-m93
         way: road
         heading: west
-        note: over a bridge and past the signpost for The Turtle's Mouth
+        note: over a bridge and past the signpost for Nacydes
   successors:
   - to: 12
     when:
@@ -1056,8 +1056,8 @@ stages:
   journal: text.journal.mn15.12
   journalText: Never-Writes-Twice told me the way to Kyrenos. The rootworm goes to Korydon for 25 gold, and a boat goes from
     there to Kharaxos for another 25. I leave Kharaxos by the road north-west, take the signpost's arm for Oeneas and cross
-    the bridges to that hamlet. Then I follow the road west over one more bridge and past the signpost for The Turtle's Mouth.
-    Kyrenos is one row of tall columns against the sky, and steps behind the stage go down to the crypt.
+    the bridges to that hamlet. Then I follow the road west over one more bridge and past the signpost for Nacydes. Kyrenos
+    is one row of tall columns against the sky, and steps behind the stage go down to the crypt.
   objectives:
   - id: kyrenos
     text: text.objective.mn15.kyrenos
@@ -1321,9 +1321,10 @@ stages:
         npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn15.32
   journalText: Never-Writes-Twice told me the way to Orestheia. I leave Helstrom by the East Causeway and take the road south-east,
-    past the outpost of Ixu-Maan, to Gaxu-Reet on the river. No road goes on from there. A broken stone causeway runs south
-    through the drowned trees to a carved gate, and that is Orestheia. The knights' dead walk its streets. The door is in
-    the royal hall at the top of the city, and I strike Kynareth, Dibella, Z'en and Mara.
+    past the outpost of Ixu-Maan, to Gaxu-Reet, three huge cups of woven root on stalks where two rivers meet. No road goes
+    on from there. A broken stone causeway runs south through the drowned trees to a carved gate, and that is Orestheia. The
+    knights' dead walk its streets. The door is in the royal hall at the top of the city, and I strike Kynareth, Dibella,
+    Z'en and Mara.
   objectives:
   - id: door
     text: text.objective.mn15.door
@@ -1602,9 +1603,9 @@ topics:
   essential: false
   intent: 'Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, then the boat to Kharaxos
     for twenty-five more. Leave Kharaxos by the road north-west and take the signpost''s arm for Oeneas. It''s four bridges
-    to Oeneas, a hamlet built over the water. From there follow the road west, over one more bridge and past the signpost
-    for The Turtle''s Mouth. Kyrenos is one row of tall columns against the sky, and there are steps down behind the stage.
-    The dead walk among the columns after dark. Does: sets stage 12.'
+    to Oeneas, a hamlet under one great copper willow. From there follow the road west, over one more bridge and past the
+    signpost for Nacydes. Kyrenos is one row of tall columns against the sky, and there are steps down behind the stage. The
+    dead walk among the columns after dark. Does: sets stage 12.'
   new: true
 - id: topic.mn15-on-foot
   label: How do I walk to Kyrenos?
@@ -1624,10 +1625,10 @@ topics:
   - 30
   essential: false
   intent: 'Never-Writes-Twice, once the player has the hymn. Tells: out of Helstrom by the East Causeway, then the road south-east,
-    past the warden post at Ixu-Maan, to the old egg station at Gaxu-Reet on the river. There''s no road after that. A broken
-    stone causeway runs south through the drowned trees and ends at a gate that is carved all over. The knights'' dead walk
-    the streets behind it, and they attack whoever they see. The royal hall is at the top of the city. Eat before they leave
-    Gaxu-Reet, because there is nowhere after it. Does: sets stage 32.'
+    past the warden post at Ixu-Maan, to Gaxu-Reet, three huge cups of woven root on stalks where two rivers meet. There''s
+    no road after that. A broken stone causeway runs south through the drowned trees and ends at a gate that is carved all
+    over. The knights'' dead walk the streets behind it, and they attack whoever they see. The royal hall is at the top of
+    the city. They shouldn''t stop at Gaxu-Reet, because egg-thieves live inside the cups. Does: sets stage 32.'
   uses:
   - fact.mn15.city-dead
   new: true
@@ -1902,7 +1903,7 @@ review:
     ids:
     - quest.main.mn15
     finding: The last fork before Kyrenos was not told.
-    answer: Both say to go past the signpost for The Turtle's Mouth.
+    answer: Both say to go past the signpost for Nacydes.
   - id: L1
     severity: lore
     ids:

@@ -55,7 +55,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - One-Handed: fight (npc.mn14.heir-6)
   - Sneak: sneak-past (npc.mn14.heir-9)
   - Lockpicking: pick-a-lock (thing.mn14.vault-door)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
 - Ennodius Vanin's knowledge at stage 10:
   - `fact.mn14.stone-in-vault`: knows
   - `fact.mn14.key-on-chief`: knows
@@ -146,7 +146,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - One-Handed: fight (npc.mn14.heir-6)
   - Sneak: sneak-past (npc.mn14.heir-9)
   - Lockpicking: pick-a-lock (thing.mn14.vault-door)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
 - Ennodius Vanin's knowledge at stage 10:
   - `fact.mn14.stone-in-vault`: knows
   - `fact.mn14.key-on-chief`: knows
@@ -198,7 +198,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - One-Handed: fight (npc.mn14.heir-6)
   - Sneak: sneak-past (npc.mn14.heir-9)
   - Lockpicking: pick-a-lock (thing.mn14.vault-door)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
 - Ennodius Vanin's knowledge at stage 10:
   - `fact.mn14.stone-in-vault`: knows
   - `fact.mn14.key-on-chief`: knows
@@ -249,7 +249,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - One-Handed: fight (npc.mn14.heir-6)
   - Sneak: sneak-past (npc.mn14.heir-9)
   - Lockpicking: pick-a-lock (thing.mn14.vault-door)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
 - Ennodius Vanin's knowledge at stage 10:
   - `fact.mn14.stone-in-vault`: knows
   - `fact.mn14.key-on-chief`: knows
@@ -300,7 +300,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - One-Handed: fight (npc.mn14.heir-6)
   - Sneak: sneak-past (npc.mn14.heir-9)
   - Lockpicking: pick-a-lock (thing.mn14.vault-door)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
 - Ennodius Vanin's knowledge at stage 10:
   - `fact.mn14.stone-in-vault`: knows
   - `fact.mn14.key-on-chief`: knows

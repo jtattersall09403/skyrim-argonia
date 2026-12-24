@@ -41,7 +41,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Intent: Corvus Ulvius, at his post on the marsh path. He speaks first. Tells: that's far enough; he is captain of the gate here, and anyone who goes past him without his leave is shot from the walls. So what do they want with the Rose (its answer is topic.mn14-terms). Does: nothing.
 - May state:
   - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
 - Corvus Ulvius's knowledge at stage 10:
   - `fact.mn14.gate-ways`: knows
   - `fact.mn14.hostile`: knows
@@ -81,7 +81,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn14.key-on-chief`: Okaz-Teel, the Naga raj-kaal of the prison, carries the vault's two keys himself.
   - `fact.mn14.stone-in-vault`: The thief's seal-stone is in the old warden's vault, a locked room off the raj-kaal's hall in Blackrose Prison.
   - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
 - Corvus Ulvius's knowledge at stage 10:
   - `fact.mn14.gate-ways`: knows
   - `fact.mn14.hostile`: knows
@@ -581,7 +581,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn14.collector-here`: The Collector, Ennodius Vanin, is a guest in the raj-kaal's hall and wants to buy the stone.
 
 ### (greeting) (`topic.mn14-corvus-end`; stages [90]; not essential)
-- Intent: Corvus Ulvius, after the stone has gone. Tells: he hears that the vault is empty. He isn't going to ask, because then he'd have to do something about it. Does: nothing.
+- Intent: Corvus Ulvius, after the stone has gone. Tells: he hears that the old stone is gone from the vault. He isn't going to ask, because then he'd have to do something about it. Does: nothing.
 - May state:
 - Corvus Ulvius's knowledge at stage 90:
   - `fact.mn14.gate-ways`: knows

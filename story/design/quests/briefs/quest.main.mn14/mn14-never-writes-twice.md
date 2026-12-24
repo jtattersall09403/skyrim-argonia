@@ -38,13 +38,47 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### How do I get to Blackrose Prison? (`topic.mn14-way`; stages [10]; not essential)
-- Intent: Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, and then the boat to Blackrose for fifteen. From Blackrose's quay it's on foot, east over the marsh and across one stream. It is a round fortress of dark stone with eight towers set close round a taller one. The Empire built it as a prison, and the people in it now are the descendants of the prisoners. Do not go up to the walls. Find their gate-captain first, on this side of the prison, and see what he wants. The same boat and the same worm bring them back. Does: sets stage 11.
+- Intent: Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, and then the boat to Blackrose for fifteen. From Blackrose's quay it's on foot, east over the marsh and across one stream. It is one great round drum of dark stone with a broken top, on a mound, with eight thick towers set close round it. The Empire built it as a prison, and the people in it now are the descendants of the prisoners. Do not go up to the walls. Find their gate-captain first, on this side of the prison, and see what he wants. The same boat and the same worm bring them back. Does: sets stage 11.
 - May state:
   - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round fortress of dark stone, low in the marsh, with eight thick towers set close round one that is twice as tall, with fires burning along the tops of them.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
 - The way, as a walker meets it (the journal of stage 90 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
   - The usual way: go across country west from Blackrose Prison: across a lake about 240 m wide; then Sheh-Ara (abandoned-village) about 298 m off, on the south side of the way; not drafted yet: if named, promise it, to Blackrose (city) (277 m); then take the boat from Blackrose to Korydon; then take the rootworm from Korydon to Helstrom.
-  - The way with most walking: follow the road north from Blackrose Prison: Blackrose (city) about 277 m off, on the north side of the way; not drafted yet: if named, promise it; then a fork in the road; then Tei-Kur (village) about 203 m off, on the east side of the way; not drafted yet: if named, promise it; then a fork in the road; then Oru-Neel (abandoned-village) about 288 m off, on the east side of the way; not drafted yet: if named, promise it; then a fork in the road; then Myroleon (hamlet) about 230 m off, on the north side of the way; not drafted yet: if named, promise it, to Fantail (farm) (679 m); then go across country north-west from Fantail: across a blackwater swamp about 62 m wide; then Myroleon (hamlet) about 110 m off, on the north-east side of the way; not drafted yet: if named, promise it; then Orji-Hael (outpost) about 203 m off, on the south-west side of the way; not drafted yet: if named, promise it; then across a blackwater swamp about 18 m wide, to Korydon (town) (778 m); then take the rootworm from Korydon to Helstrom.
+  - The way with most walking: follow the road north from Blackrose Prison: Blackrose (city) about 277 m off, on the north side of the way; not drafted yet: if named, promise it; then a fork in the road; then Tei-Kur (village) about 203 m off, on the east side of the way; not drafted yet: if named, promise it; then a fork in the road; then Oru-Neel (abandoned-village) about 288 m off, on the east side of the way; not drafted yet: if named, promise it; then a fork in the road; then Myroleon (hamlet) about 230 m off, on the north side of the way; not drafted yet: if named, promise it, to The Open Hands (farm) (679 m); then go across country north-west from The Open Hands: across a blackwater swamp about 62 m wide; then Myroleon (hamlet) about 110 m off, on the north-east side of the way; not drafted yet: if named, promise it; then Orji-Hael (station) about 203 m off, on the south-west side of the way; not drafted yet: if named, promise it; then across a blackwater swamp about 18 m wide, to Korydon (town) (778 m); then take the rootworm from Korydon to Helstrom.
+- Never-Writes-Twice's knowledge at stage 10:
+  - `fact.mn14.hostile`: knows
+- The player already knows at stage 10 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+
+### How do I walk to Blackrose Prison? (`topic.mn14-on-foot`; stages [10, 11]; not essential)
+- Intent: Never-Writes-Twice. Tells: the rootworm to Korydon all the same, then south over the blackwater swamps, past Orji-Hael, whose people live in three giant mushrooms, until they come to Blackrose. The prison is east over the marsh from its quay. Does: nothing.
+- May state:
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one great round drum of dark stone with a broken top, on a mound above the marsh, with eight thick towers of different heights set close round it and fires burning along the walls.
+- The way, as a walker meets it (the journal of stage 10 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
+  - The usual way: take the rootworm from Helstrom to Korydon; then take the boat from Korydon to Blackrose; then go across country east from Blackrose: Sheh-Ara (abandoned-village) about 289 m off, on the south side of the way; not drafted yet: if named, promise it; then across a stream about 29 m wide, running south-east, to Blackrose Prison (prison) (277 m).
+  - The way with most walking: take the rootworm from Helstrom to Korydon; then go across country south-east from Korydon: across a blackwater swamp about 62 m wide; then across a blackwater swamp about 18 m wide; then Orji-Hael (station) about 203 m off, on the south-west side of the way; not drafted yet: if named, promise it; then Myroleon (hamlet) about 110 m off, on the north-east side of the way; not drafted yet: if named, promise it, to The Open Hands (farm) (778 m); then follow the road south from The Open Hands: Myroleon (hamlet) about 229 m off, on the north side of the way; not drafted yet: if named, promise it; then a fork in the road; then Oru-Neel (abandoned-village) about 287 m off, on the east side of the way; not drafted yet: if named, promise it; then a fork in the road; then Tei-Kur (village) about 204 m off, on the east side of the way; not drafted yet: if named, promise it; then a fork in the road; then Blackrose (city) about 285 m off, on the north side of the way; not drafted yet: if named, promise it, to Blackrose Prison (prison) (679 m).
 - Never-Writes-Twice's knowledge at stage 10:
   - `fact.mn14.hostile`: knows
 - The player already knows at stage 10 (anything else is explained when first named):
