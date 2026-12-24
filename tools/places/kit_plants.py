@@ -69,6 +69,12 @@ def choose(plant: dict) -> dict | None:
     fit = [k for k in near if k["size"] * k["tall"] >= t - 1e-6]
     if fit:
         return fit[int(hashlib.sha1(str(plant["id"]).encode()).hexdigest(), 16) % len(fit)]
+    if near:
+        return max(near, key=lambda k: k["size"] * k["tall"])
+    for k in able if w and plant.get("fixture") else ():       # a narrow pot: the least grown, hanging at most 1.2 of `wide`
+        size = max(k["scale"][0], min(float(w) * 1.05 / k["across"], t / k["tall"]))
+        if k["across"] * size <= float(w) * 1.2 and .6 * t <= k["tall"] * size <= 1.05 * t:
+            near.append({**k, "size": size})
     return max(near, key=lambda k: k["size"] * k["tall"], default=None)
 
 

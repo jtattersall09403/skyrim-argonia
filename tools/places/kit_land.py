@@ -113,6 +113,25 @@ def ground(total: dict):
     return lambda x, y: float(H[g.cy_top * 32 + 32 - y, x - g.cx0 * 32]) + total.get((x, y), 0.0)
 
 
+def record(places: list[str], change: dict, total: dict, held: dict, why: str) -> None:
+    """`change` ({vertex: units}) added to land.jsonl, each cell in the file of the place that writes it already."""
+    cells: dict = defaultdict(lambda: defaultdict(list))
+    for (x, y), d in change.items():
+        for cx in {x // 32, (x - 1) // 32}:
+            for cy in {y // 32, (y - 1) // 32}:
+                p, own = held.get((cx, cy), (places[0], {}))
+                v = (y - cy * 32, x - cx * 32)
+                more = total.get((x, y), 0.0) + d - own.get(v, 0.0)
+                if more:
+                    cells[p][cx, cy].append([*v, more])
+    for p, by in cells.items():
+        f = ROOT / "newworld" / "places" / p / "land.jsonl"
+        text = f.read_text() if f.exists() else ""
+        f.write_text(text + "".join(json.dumps({"cell": list(c), "verts": sorted(v), "by": "agent", "why": why},
+                                               separators=(",", ":")) + "\n" for c, v in sorted(by.items())))
+        print(p, len(by), "cells")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places.kit_land", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -125,21 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     change, n = lowered(P, ground(total))
     print(f"{len(P)} points of paving; the land over it at {n}; {len(change)} vertices to lower, by up to {-min(change.values(), default=0):.0f} units")
     if a.write and change:
-        cells: dict = defaultdict(lambda: defaultdict(list))
-        for (x, y), d in change.items():
-            for cx in {x // 32, (x - 1) // 32}:
-                for cy in {y // 32, (y - 1) // 32}:
-                    p, own = held.get((cx, cy), (places[0], {}))
-                    v = (y - cy * 32, x - cx * 32)
-                    more = total.get((x, y), 0.0) + d - own.get(v, 0.0)
-                    if more:
-                        cells[p][cx, cy].append([*v, more])
-        for p, by in cells.items():
-            f = ROOT / "newworld" / "places" / p / "land.jsonl"
-            text = f.read_text() if f.exists() else ""
-            f.write_text(text + "".join(json.dumps({"cell": list(c), "verts": sorted(v), "by": "agent", "why": WHY},
-                                                   separators=(",", ":")) + "\n" for c, v in sorted(by.items())))
-            print(p, len(by), "cells")
+        record(places, change, total, held, WHY)
     return bool(n)
 
 

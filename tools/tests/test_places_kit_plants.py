@@ -91,3 +91,10 @@ def test_a_root_tree_in_a_narrow_bed_is_the_slimmest_hist():
     assert set(P.HIST_REACH) == set(__import__("tools.places.kit_intake", fromlist=["HELD_HIST"]).HELD_HIST)
     assert P.held_hist(12.5, 8.4)["base"] == "King of the Murkmire.esp:0D72B9"
     assert P.held_hist(12.5)["base"] != "King of the Murkmire.esp:0D72B9"
+
+
+def test_a_narrow_trough_takes_a_held_plant_grown_a_little_less():
+    """17 of the 30 plants of Gideon's street troughs were left out: no held one was as slim as the kit asked."""
+    for kind, tall in (("fern", .55), ("leafy", .78), ("flowering", .72)):
+        k = kit_plants.choose({"id": "t", "kind": kind, "tall": tall, "wide": .8, "fixture": "pot"})
+        assert k and k["across"] * k["size"] <= .96 and .6 * tall <= k["tall"] * k["size"] <= tall * 1.05

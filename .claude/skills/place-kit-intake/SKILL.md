@@ -269,6 +269,10 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    No land stands over the paving: `python -m tools.places.kit_land <place[,place]> --write`, all the places whose ground
    meets in one run, lowers the land under every yard, lane and square to lie just under it, and without `--write` it
    is the check (nought points).
+   No road ends in the air: `python -m tools.places.kit_ends <place[,place]> --land <ProjectDraft>/LAND.npz --write`, the
+   same places in one run, finds paving on the rim of the kit's patch, where its ground gives way to ours, that stands
+   over 40 units above the land with no wall between, and raises the land to it with a fall of 28 in 100 on every open
+   side, so the city's roads run out onto the country; without `--write` it is the check (none printed).
    The base's own rivers and shores drop straight into the water, which beside a wall or a moat stands as a bare cliff
    taller than the city: `python -m tools.places.kit_banks <place[,place]> --write`, the same places in one run, lowers
    such a hill to a bank rising from the shore at Skyrim's pitch, never under water, within 256 units of a piece, or
@@ -337,7 +341,12 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
 
 ## 5a. Its lanterns, and its streets at Skyrim's cost
 
-1. `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the glow Skyrim gives
+1. `~/.argonia/bin/heavy python -m tools.places.kit_backs <place[,place]>` as soon as the refs are in, before the ground
+   and the build are fitted to them: walkers' eyes over the paving and the fields round it list each model that shows
+   them its back, which the game does not draw, so a wall, a road's side or a roof turned about is a hole there. A
+   listed model is refused: it goes back to the kit's session with its spot (its own check is
+   `lite.faces.backs(triangles, eyes)`, and its previews draw one side), and only its model is taken again.
+2. `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the glow Skyrim gives
    a lit window and sets Solitude's street light, brighter by night, at the glass of as many lanterns as can have one
    8.4 m or more from the next. The glass is the kit's texture for it (`--glass`, Gideon's `amber`). It fails on a
    lantern left dark or two lights too near. The same run gives every house window its night, dark
@@ -345,8 +354,8 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    each piece with a window the region Solitude's houses name. A light kit's lamps are lit by its fires, so for it run
    `--windows` in place of `--outside`; its windows come with a picture of their own that glows at every hour until this
    step (Tsonac's glass is `glow`, Thorn's the shapes called `paneglass`). Run it for every place of the kit before the
-   streets are drawn (step 2): a street's joined model takes its glass from these.
-2. Last, once every piece, floor and light above is right, the streets are drawn as one model for each 40 m of ground,
+   streets are drawn (step 3): a street's joined model takes its glass from these.
+3. Last, once every piece, floor and light above is right, the streets are drawn as one model for each 40 m of ground,
    each part cut to the nearest spot a walker can see it from. A picture from a stand shows only what that stand sees,
    so the cut is proved by glances first and looked at second:
    a. `python -m tools.kits.economy.blocks <place[,place]> --out <folder>` makes the cut and changes nothing.
@@ -360,7 +369,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
       behind, and a reader who cannot tell which is which. The stands include a banner, a lit lantern, a thatched roof
       and a tree's moss close to, since those are what a cut spoils.
    e. `blocks` with the same `--mend` and `--write` makes the game models and the place's `kit_blocks.json`. A piece
-      changed later is drawn alone, right but dear, until this step runs again.
+      changed later is drawn alone, right but dear, until this step runs again, so a hand-over's pieces and the
+      streets drawn from them land in one landing, never the pieces first. After a small hand-over start from the last
+      cut's `leaks.json`: only the squares that changed are looked at again.
 
 A light kit places its own street lights, one row each in `fires.json`: `kit_fires` lays them and gives them the night,
 so `kit_lights --outside --write` is not run for it. Its windows still take their night glow
