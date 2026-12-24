@@ -32,7 +32,7 @@
     },
     {
      "aspect": "people",
-     "text": "The chime-founder, his sister, his nephew and the nephew's wife are Chime-Keepers, Argonians of the old Kothringi towns. They honour Z'en, the god of toil. A lost guide's daughter lodges here. Strangers steady the new chimes, which are hung to sound.",
+     "text": "The chime-founder, his sister and nephew and the nephew's wife are Chime-Keepers, Argonians of the old Kothringi towns. They honour Z'en, the god of toil. A lost guide's daughter lodges here. Strangers steady the new chimes, which are hung to sound.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -726,7 +726,7 @@
     },
     {
      "aspect": "history",
-     "text": "The clay-mound people came after the Flu had killed the Velothi of this coast. The coast has clay and no stone. They will not dig where the Velothi lie.",
+     "text": "The clay-mound people came after the Flu had killed the Velothi of this coast. This shore has clay and no stone. They will not dig where the Velothi lie.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -920,12 +920,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Square towers rise straight out of the surf with light between them. An arch without a parapet joins each roof to the next door. A causeway with a fire on it runs from the beach to the rock where they begin. The footings of a house cover the rock from edge to edge. Surf booms in the arches.",
+     "text": "Square towers rise out of the surf, with gaps of sky between them. An arch without a parapet joins each roof to the next door. A causeway with a fire on it runs from the beach to a rock covered by the footings of a house. The first tower's door opens off the rock. Surf booms in the arches.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Narrow halls are stacked round a stair in each tower, with the lords' names cut over their ash pits. Water stands to the knee in the lowest hall, which is barred. A sunk pit in its floor is far deeper. The master mason's bones lie atop the seventh tower.",
+     "text": "Narrow halls are stacked round a stair in each tower, with the lords' names cut over their ash pits. Water stands to the knee in the lowest hall, which is barred. A sunk pit in its floor is far deeper.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -980,7 +980,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Tomb-Mason's Boots, whose wearer walks on water, on the bones of the master mason on the scaffold floor of the seventh tower",
+     "detail": "the Tomb-Mason's Boots, whose wearer walks on water, on the bones of the master mason on the unfinished top floor of the seventh tower",
      "count": 1,
      "sharp": true
     },
@@ -990,6 +990,12 @@
      "count": 6,
      "reward": "boss-chest",
      "setting": "interior"
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "catchers at the fire on the causeway",
+     "count": 3,
+     "reward": "treasure"
     },
     {
      "kind": "combat-creature",
@@ -1011,7 +1017,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the chest in the barred lowest hall, with Velothi jewels, soul gems and an ash urn",
+     "detail": "the chest in the barred lowest hall, with Velothi jewels, soul gems and the last lord's ash urn",
      "count": 1
     }
    ],
@@ -1040,7 +1046,7 @@
     "family": "Velothi black stone",
     "shape": "file of rising towers",
     "crown": "the ragged top of the seventh tower",
-    "outline": "b-33,6,7;b-23.5,6,11;b-14,6,15;b-4.5,6,19;b5,6,23;b14.5,6,27;b24,6,29;q22.5,2.5,3,29;b0,46,1.6",
+    "outline": "b-33,6,7;b-23.5,6,11;b-14,6,15;b-4.5,6,19;b5,6,23;b14.5,6,27;b24,6,29;q22.5,2.5,3,29;b-42,12,1.8",
     "materials": "Black stone, orange lichen, ash.",
     "kits": [
      {
@@ -1056,7 +1062,7 @@
     "pieces": [
      "square tomb tower in seven heights",
      "arch from roof to door",
-     "unfinished tower top with scaffold and stacked stone",
+     "unfinished tower top with stacked stone",
      "ash pit with a name cut over it"
     ]
    },
@@ -1064,12 +1070,12 @@
     {
      "id": "island",
      "radius_m": 80,
-     "why": "the ruin stands on its rocky island"
+     "why": "the rock with the house footings, where the causeway lands"
     },
     {
      "id": "entrance-in-slope",
      "radius_m": 60,
-     "why": "the hall entrance is cut into the rock",
+     "why": "the steps cut in the rock up to the first tower's door",
      "facing_deg": 270
     },
     {
@@ -1094,7 +1100,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Four black domes stand in the sand at Kornakim under a bent tower. One dome is broken. Sand has poured through the break and made a slope down into a house. The table there is laid. In the mornings footprints lead out of the dome.",
+   "summary": "Four black domes stand in the sand at Kornakim under a bent tower. One dome is broken. Sand has poured through the break and made a slope down into a house. The table there is laid. Fresh footprints go down the slope and come back.",
    "name_from": {
     "from": "map"
    },
@@ -1102,7 +1108,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The domes look like boulders in the dune until a walker is among them. The tower is seen from far out to sea. It hooks out past the cliff edge with a cold iron basket at its tip, reached by a railed beam. Sea-holly and marram bind the sand, which hisses down through the broken roof.",
+     "text": "Among the marram and sea-holly the domes look like boulders until a walker is between them. A paved court lies in the middle, half dug out. The tower hooks out past the cliff edge and is seen from far out to sea. A railed beam leads to the cold iron basket at its tip. The wind hisses in the sand.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1112,7 +1118,7 @@
     },
     {
      "aspect": "people",
-     "text": "None alive. The household's dead walk on the beach at night. Smugglers come and go by the cave and dig the court clear.",
+     "text": "None alive. Ghosts of the household are in the buried rooms. Smugglers come and go by the cave and dig the court clear.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1122,12 +1128,12 @@
     },
     {
      "aspect": "present",
-     "text": "The dune is moving. It uncovered the seaward dome this year. The stone that once held the fire's soul is still in the basket and could be filled again. A dealer in Thorn has asked for it.",
+     "text": "Wind uncovered the seaward dome this year. The basket still has the stone whose bound soul once fed the fire. It is spent, but could be filled again. House Cardruhn has a buyer for it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Velothi built here to warn ships off the shoals, whose names are cut in the watch-room wall. The Flu of 2E 560 killed the household. Sand covered the house.",
+     "text": "Velothi built here to warn ships off the shoals, whose names are cut in the watch-room wall. The Flu of 2E 560 killed the household.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1144,7 +1150,7 @@
       "locator": "story/lore/topics/lost-peoples.md"
      },
      "section": "Build implications",
-     "rests": "the villages of this coast went quiet in the Flu and were never lived in again"
+     "rests": "the villages of the Velothi went quiet in the Flu and were never lived in again"
     },
     {
      "source": {
@@ -1221,7 +1227,7 @@
     "family": "Velothi black stone",
     "shape": "hook over low domes",
     "crown": "the bent tip of the tower",
-    "outline": "m-4,60,5;d-19,16,7,3;d-7,11,5,4.2;d17,13,6,3;L4,7,22,3,4;L9.5,5,7,24,6;b17,5,3,28;-b17,2,2,27.5",
+    "outline": "m-4,60,5;d-19,16,7,3;d-7,11,5,4.2;d17,13,6,3;d27,8,4,1.5;L4,7,22,3,4;L9.5,5,7,24,6;b17,5,3,28;-b17,2,2,27.5",
     "materials": "Black stone, blown sand, iron.",
     "kits": [
      {
@@ -1233,12 +1239,12 @@
       "part": "the sea cave"
      }
     ],
-    "interiors": "Five round rooms under the domes, the tower stair with its watch-room and the sea cave.",
+    "interiors": "Four round rooms under the domes, a fifth under the tower, the tower stair with its watch-room and the sea cave.",
     "pieces": [
      "hooked tower with a fire-basket at its tip and a railed beam out to it",
      "dome sunk in a dune, whole and broken",
      "round room filled with sand, three depths",
-     "track of bare footprints in sand"
+     "track of footprints in sand"
     ]
    },
    "terrain_needs": [
@@ -1250,7 +1256,7 @@
     {
      "id": "entrance-in-slope",
      "radius_m": 50,
-     "why": "hall entrance in the headland's landward slope",
+     "why": "the landward slope of the dune, up which a walker comes to the broken dome",
      "facing_deg": 300
     }
    ]
@@ -1269,7 +1275,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The totems here have steel for feathers. Hundreds of swords hang from three crooked poles, points down, over bare ground that is red with rust. They were left in 3E 396, when rebel slaves and a Dunmer army died here together. The smallest pole is half stripped.",
+   "summary": "The totems here have steel for feathers. Hundreds of swords hang from three crooked poles, points down, over bare ground that is red with rust. They were left in 3E 396, when rebel slaves and Dunmer soldiers died here together. The smallest pole is half stripped.",
    "name_from": {
     "from": "built",
     "by": "travellers on the road between Arorha and Inoja, in the Fourth Era",
@@ -1298,7 +1304,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Yoke stands above yoke on each pole, with a mud head and a crocodile's skull at the top. The swords hang on silk cords in overlapping rows, so that the poles look like hunched birds in long yellow grass. Slave irons are nailed round the foot of each. There is a dry clatter overhead in the wind.",
+     "text": "Crossbar stands above crossbar on each pole, with a mud head and a crocodile's skull at the top. The blades hang on silk cords in overlapping rows, and the poles stand hunched in long yellow grass. Slave irons are nailed round the foot of each. There is a dry clatter overhead in the wind.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1308,7 +1314,7 @@
     },
     {
      "aspect": "people",
-     "text": "Nine people of four families, descended from those who took the ground back. All who sleep under a totem give it something. A war-teacher drills the young. Two hunters warn travellers of the spiders at Virtluush. Runaways are sheltered.",
+     "text": "Nine people of four families, descended from those who took the ground back. A guest who sleeps in the trench first hangs up a blade or bone. Two hunters warn of the spiders at Virtluush. The families shelter runaways.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1340,7 +1346,7 @@
       "locator": "story/lore/topics/material-culture.md"
      },
      "section": "Building",
-     "rests": "Argonian totems of wood, mud and plumage; metal is almost unheard of"
+     "rests": "Argonian totems of wood, mud and plumage"
     },
     {
      "source": {
@@ -1420,7 +1426,7 @@
     ],
     "interiors": "The trench, half of it lived in and half shut.",
     "pieces": [
-     "hunched totem trunk with yokes, three heights",
+     "hunched totem trunk with crossbars, three heights",
      "rows of hanging swords on cords",
      "trench wall shored with shields",
      "turf trench roof"
@@ -1457,7 +1463,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The black walls at Virtluush stand one inside another with the spaces between them full of silk. It hangs in sheets, grey with nine hundred summers of dust. The Velothi here fed spiders in a pit. A hole has been burnt in the silk by the first gate.",
+   "summary": "The black walls at Virtluush stand one inside another with the spaces between them full of silk. It hangs in sheets, grey with nine hundred summers of dust. The Velothi here fed spiders in a pit. A hole has been burnt in the silk beside the first gate.",
    "name_from": {
     "from": "map"
    },
@@ -1465,17 +1471,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From across the grass the walls look half full of fog that does not blow away. Each wall is higher than the one outside it. The gates face three ways, so a visitor must walk round every court. In the inmost a tall frame with a stone pulley and a carved spider stands over the pit. No birds sing.",
+     "text": "From across the grass the walls look half full of fog that never lifts. Each wall is higher than the one outside it. The gates face three ways, so a visitor walks round every court. In the inmost a tall frame with a stone pulley and a carved spider stands over the pit. Reeds hide the path from the river.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A ramp winds down the pit past iron cages. Two upper halls open from its foot. A flooded cistern lies between these and the two lower ones, where Dalvela's store and the box of the ring are. The vault is beyond. Silk covers every ceiling.",
+     "text": "A ramp winds down the pit past iron cages to two upper halls. Beyond a flooded cistern are two lower ones. A necromancer of House Cardruhn has her store there. The household's dead steward guards the last door, which leads to the vault. Silk covers every ceiling.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None live here but an apprentice of House Cardruhn and his hired archer. The household served Mephala, the Spider, and scratched her sign beside each name on its wall of tablets. One tablet is missing.",
+     "text": "None live here. An apprentice of House Cardruhn and his hired archer are camped inside. The household served Mephala, the Spider, and scratched her sign beside each name on its wall of tablets. One tablet is missing.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1490,7 +1496,7 @@
     },
     {
      "aspect": "history",
-     "text": "A rich Velothi family hid a shrine of Mephala from the Argonians behind three walls. They fed captives to its spiders until the Flu of 2E 560 killed them.",
+     "text": "A rich Velothi family hid a shrine of Mephala from the Argonians behind three walls. The spiders were fed on captives. The Flu of 2E 560 killed the family.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1587,8 +1593,8 @@
     "method": "kit",
     "family": "Velothi black stone",
     "shape": "nested walls",
-    "crown": "a lone tall door frame",
-    "outline": "b-34,5,7;b34,5,6;b-20,5,12;b20,5,11;V-27,9,5,3;V27,9,4.5,3;V0,35,9,4;A0,10,27,2.4;b0,50,3",
+    "crown": "a lone tall frame over the pit",
+    "outline": "b-34,5,7;b34,5,6;b-20,5,12;b20,5,11;b-10,4,16;b10,4,15;V-27,9,5,3;V27,9,4.5,3;V0,35,9,4;A0,10,27,2.4;b0,50,3",
     "materials": "Black stone, old silk, iron.",
     "kits": [
      {
@@ -1605,7 +1611,7 @@
      "sheet of old silk between walls, four spans",
      "silk ceiling and hanging silk for halls",
      "round pit with ramp and hung cages",
-     "tall door frame with a pulley"
+     "tall frame with a stone pulley"
     ]
    },
    "terrain_needs": [
@@ -1617,7 +1623,7 @@
     {
      "id": "entrance-in-slope",
      "radius_m": 60,
-     "why": "hall entrance cut into the bank",
+     "why": "the bank into which the spiders' pit and its halls are sunk",
      "facing_deg": 200
     }
    ]
@@ -1636,7 +1642,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A tree leans over the sea at Yuva-Goli with houses hanging in it. They are round, shaggy and as large as cottages. Elsewhere Argonians have hung their nests on cliffs, but this shore is flat. Two of the tree's legs are dead, with the bark cut all round.",
+   "summary": "A tree leans over the sea at Yuva-Goli with houses hanging in it. They are round and as large as cottages. At Mazzatun the nests hang on cliffs, but this shore is flat. Two of the tree's legs are dead, with the bark cut all round.",
    "name_from": {
     "from": "map"
    },
@@ -1644,17 +1650,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The old mangrove stands in clear shallows on arched legs at the end of a sandy point. Five nests of woven withies hang at five heights, hung with loose bark rope, each tied back so that it does not swing. Plank bridges rise from one to the next. A stair of root and driftwood climbs to the first.",
+     "text": "The old mangrove stands in clear shallows on arched legs at the end of a sandy point. Five nests of woven withies, shaggy with loose bark rope, hang at five heights, each tied back so that it does not swing. Plank bridges rise from one to the next. A stair of root and driftwood climbs to the first.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Nothing is under the nests but the tree's legs, with moored canoes and fish-pens between them. Storms have left a line there above the height of a man. The topmost nest's floor has tilted.",
+     "text": "Nothing is under the nests but the tree's legs, with moored canoes and fish-pens between them. Storms have left a line of dried weed on the legs, above the height of a man. The topmost nest's floor has tilted.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Root-Folk: an elder, two brothers who fish and a pair just back from carrying their eggs to Helstrom. The elder tastes sap from Helstrom's Hist for counsel. Her jar has gone cloudy. She has told only the brothers.",
+     "text": "Root-Folk: an elder, two brothers who fish and a pair just back from carrying their eggs to Helstrom. The elder tastes sap from Helstrom's Hist for counsel. Her jar of it has gone cloudy. She has told only the brothers.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1664,12 +1670,12 @@
     },
     {
      "aspect": "present",
-     "text": "Outlaws strip the tree's bark at night to tan their sails. The tree leans further than in spring. The pair now sleep in the guest nest. The elder wants Helstrom told of her jar and fresh sap brought.",
+     "text": "Outlaws strip the tree's bark at night to tan their sails. It leans further than in spring. The pair sleep in the guest nest. The brothers stand guard, so the elder needs a traveller to fetch fresh sap from Helstrom.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Helstrom's elders sent the Root-Folk's forebears three lifetimes ago to plant this point against storms. Rows of young mangroves stand along it. The great one was already here.",
+     "text": "Helstrom's elders sent the Root-Folk's forebears three lifetimes ago to plant this point against storms. Their rows of mangroves stand along it. The great one was already here.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1704,7 +1710,7 @@
       "locator": "story/lore/topics/material-culture.md"
      },
      "section": "Building",
-     "rests": "woven houses raised high over the water on the coast"
+     "rests": "woven houses raised high into the air in Murkmire"
     },
     {
      "rests": "the nest-houses hang from a tree, because the shore has no cliff"
@@ -1776,7 +1782,7 @@
    },
    "demographics": {
     "basis": "planned",
-    "reasoning": "Root-Folk posted from Helstrom. No outsider has reason to live on the point.",
+    "reasoning": "Root-Folk posted from Helstrom. No outsider lives on the point.",
     "counts": {
      "ArgonianRace": 5
     },

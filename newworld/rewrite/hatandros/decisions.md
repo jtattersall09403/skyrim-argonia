@@ -106,7 +106,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **Who made it, why here:** the lords of the rock, an islet with room for one house. Each tomb was founded on the sea bed beside the last and
   tied back to it by an arch, and since the bed falls away it had to be a tower to stand clear. Its door is off the roof of the one before,
   so each is a storey higher. The seventh was being built when the Flu came. Its cut
-  stones are still stacked on the sixth roof, and the master mason's bones lie on the scaffold floor of the seventh.
+  stones are still stacked on the sixth roof, and the master mason's bones lie on the unfinished top floor of the seventh.
 - **The player:** crosses from roof to roof over the sea, climbing at each, then goes down inside the last towers, hall below hall.
 - **What is under it:** narrow tomb halls stacked in each tower, joined by a stair, and under the sixth a barred hall with the sea on its floor.
 - **He takes:** the Tomb-Mason's Boots, which walk on water (the Waterwalking boots of the Dragonborn add-on). The masons worked with the sea on every side.
@@ -133,7 +133,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **What is under it:** the house, and below the court a sea cave. Smugglers dug out the old well-head over it and roofed it with a hatch
   against the sand.
 - **He takes:** the Ancestor Ring, which makes conjuring cost less (Fortify Conjuration). The Velothi called on their dead.
-- **Trouble:** the dune is moving off the seaward dome, so the household's dead walk out on to the beach at night.
+- **Trouble:** wind has uncovered the seaward dome, so the house stands open to whoever climbs down. The dead stay in the rooms and only fight.
 - **Kept for the quests:** the fire-stone, a black soul gem in its socket under the cold basket, whose soul once fed the fire and is spent, and which
   can be filled again; the
   watch-captain's ghost on the stair; the household's ghosts; the hole in the court and the cave with its chest. The line "a spell-lit fire
@@ -151,7 +151,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **Citation:** `topics/material-culture.md:30-31`, "wood, mud and plumage, 'rearing up like a malformed golem'". The battle:
   `regions/thornmarsh-and-east.md:45-49`, the Arnesian War of 3E 396, "an Argonian slave revolt", lost, and "By 3E 432 Argonians were
   reclaiming that ground"; its fights on this bight are in the region's own record.
-- **Seen without its people:** three crooked poles in open grass, yoke above yoke on each, hung so thick with swords, points down, that they
+- **Seen without its people:** three crooked poles in open grass, crossbar above crossbar on each, hung so thick with swords, points down, that they
   stand like huge hunched birds in grey feathers. The grass under them is bare, and red with rust.
 - **Who made it, why here:** the Argonians who came back to the lost ground in 3E 432. They turned up the war's swords with every post-hole and
   hung them where riders from Thorn would see them. Slave irons are nailed round the foot of each pole. Their descendants live here still.
@@ -268,6 +268,21 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 | Yuva-Goli | leaning tree with five globes | crosses hung bridges from nest to nest | a house of his own | tree legs only | loading-facts 255, hung nests |
 
 No place has a marvel. The dead of five of them only fight.
+
+## The second session's cures (24 December 2026)
+
+A second session read the finished set again with two new readers. No form or idea changed. What did change:
+
+- **Nacydes:** the miners dug the gap and built stores and a forge in it. The first people to live there are the Chime-Keepers, so the one
+  change stands on what the citation says, that some Argonians live in caves.
+- **Tydeos:** a storm took six steps with their harpoons, which is why twelve harpoons are wanted.
+- **Aunike Crown:** the watchfire has been unlit for two nights. The cairns are underground because the loose stone was there.
+- **Four Smokes:** scrolls of Frenzy take the place of poisons, to which Naga are immune.
+- **Arorha:** the swim to the drowned kiln now has a treasure. The divers sell their jars and never use them.
+- **Kornakim:** the dead no longer walk the beach by night. No block delivers it, and it would have been a marvel (rule 6).
+- **Terrain needs:** the readers asked for three hall entrances to go. The brief keeps every need already there, so each stays and its reason
+  now names a thing that the new form has.
+- **Not taken:** a fight with the bark-cutters at Yuva-Goli, for the reason given below.
 
 ## What the lane of the minor places has to know
 

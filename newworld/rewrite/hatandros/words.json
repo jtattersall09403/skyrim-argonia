@@ -32,19 +32,19 @@
  {
   "file": "story/design/quests/lines/house-cardruhn.md",
   "old": "where knee-deep water has trapped\nslaughterfish (the halls are stacked inside the piers, and sea water covers the floor of the barred lowest hall to the knee)",
-  "new": "where slaughterfish are trapped in a\nflooded burial pit (the halls are stacked inside the towers; sea water covers the floor of the barred lowest hall to the knee, and the pit in it is deep)",
+  "new": "where slaughterfish are trapped in a\nsunk pit (the halls are stacked inside the towers; sea water covers the floor of the barred lowest hall to the knee, and the pit in it is deep)",
   "why": "slaughterfish cannot live in water to the knee; and the ruin's new form"
  },
  {
   "file": "story/design/quests/lines/house-cardruhn.md",
   "old": "with knee-deep water and slaughterfish, and the chest",
-  "new": "with water to the knee, slaughterfish in its flooded pit, and the chest",
+  "new": "with water to the knee, slaughterfish in its sunk pit, and the chest",
   "why": "as above"
  },
  {
   "file": "story/design/quests/lines/house-cardruhn.md",
   "old": "and an apprentice of hers tends it with her\nraised dead (three square courts lie one inside another, the tower is gone and a stair goes down into its shadow as far as a flooded cistern; the steward's ghost is the record's boss). A Sarpa lookout (King of\nthe Murkmire's raider, as the ecology binds the Sarpa) shoots",
-  "new": "and an apprentice of hers tends it with the\ndead he has raised (three square courts lie one inside another under sheets of spider silk, and in the inmost a ramp goes down a spiders' pit to the halls and a flooded cistern; the steward's ghost is the record's boss). A hired archer (King of\nthe Murkmire's raider) shoots",
+  "new": "and an apprentice of hers tends it with the\ndead he has raised (three square courts lie one inside another under sheets of spider silk, and in the inmost a ramp goes down a pit of giant spiders to the halls and a flooded cistern; the steward's ghost is the record's boss). A hired archer (King of\nthe Murkmire's raider) shoots",
   "why": "the shadow of a tower is gone and no Sarpa is met; the courts, the cistern and the ghost stand"
  },
  {
@@ -74,7 +74,7 @@
  {
   "file": "story/design/quests/lines/chainbreakers-newworld.md",
   "old": "(the halls are tall narrow houses for the dead inside the piers, joined by one stair)",
-  "new": "(the halls are tall narrow houses for the dead inside the towers, joined by one stair)",
+  "new": "(the halls are tall narrow houses for the dead inside the towers, each tower with its own stair and joined to the next by an arch)",
   "why": "as above"
  },
  {
@@ -130,5 +130,47 @@
   "old": "\"place_note:virtluush/hooks\"",
   "new": "\"place_note:virtluush/present\"",
   "why": "the one form has no hooks; the relic-seller's buyer is told in present"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "the spell-fire brazier on the tower with its fire-stone",
+  "new": "the cold brazier on the tower with its fire-stone",
+  "why": "the fire is out"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "A hole in the courtyard\nfloor leads down",
+  "new": "A hatch in the courtyard\nfloor leads down",
+  "why": "the record's hatch"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "behind an added door in the hole)",
+  "new": "behind an added door under the hatch)",
+  "why": "the record's hatch"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "the courtyard hole to the sea cave and its cache (the record's brazier, ghost, hole and cache)",
+  "new": "the courtyard hatch to the sea cave and its cache (the record's brazier, ghost, hatch and cache)",
+  "why": "the record's hatch"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "may shoot the lookout or pass him by stealth",
+  "new": "may shoot the archer or pass him by stealth",
+  "why": "the lookout is an archer now"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "(the record's ghost, lookout and cistern)",
+  "new": "(the record's ghost, archer and cistern)",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/sources/research/regions/eastcoast.json",
+  "old": "took place on its northern margin.",
+  "new": "took place on its margins.",
+  "why": "Field of Many Swords is a battlefield of that war at the inland end of the bight"
  }
 ]
