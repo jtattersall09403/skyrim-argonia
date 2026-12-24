@@ -1,0 +1,74 @@
+[
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "**7. The Watch Captain** (Khariton, a grove of trees grown from a stranded fleet in the washes). The Blackguards have a watch post of\ntents at Khariton (tall red-leaved trees rise out of a dozen ships' decks, and the tents stand on two of them),\n",
+  "new": "**7. The Watch Captain** (Khariton, a stranded fleet in the washes with a wood grown up through it). The Blackguards have a watch post of\ntents at Khariton (old cypresses rise out of the holds of a dozen hulls sunk in turf, and the tents stand on two of the decks),\n",
+  "why": "the trees are ordinary cypresses, not masts that rooted"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "since the grove is dark under its red leaves.",
+  "new": "since the wood is dark under its cypresses.",
+  "why": "there are no red leaves"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "or shoot the captain from a ship's rail.",
+  "new": "or shoot the captain from between the ribs of the next hull.",
+  "why": "the hulls are sunk to the rail, with their ribs standing"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "**9. The Caged Hatchlings** (Sheh-Ara, a village sunk in an upturned turtle shell east of Lujei; Lilmoth).",
+  "new": "**9. The Caged Hatchlings** (Broken Shell, a drowned village inside a wall of turtle shells east of Lujei; Lilmoth).",
+  "why": "the giant shell is gone; the place has a new name"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "He keeps hatchlings at\nSheh-Ara before they are shipped. The journal says: \"Free the hatchlings at Sheh-Ara.\" The marker leads to the drowned\nvillage; the boat of Lujei Ferry crosses from the Blackrose side, and Sheh-Ara is a short walk east of Lujei. Four of Vetrix's hired men guard a cage on\nthe minder's platform, and crocodiles lie in the flooded yard below (the design has the ring of burnt posts and the\nminder's platform, with a crocodile under it). The player frees the hatchlings (the cage's Expert lock, or its key\non the men's leader), and the screen fades as they go.",
+  "new": "He keeps hatchlings at\nBroken Shell before they are shipped. The journal says: \"Free the hatchlings at Broken Shell.\" The marker leads to the drowned\nvillage; the boat of Lujei Ferry crosses from the Blackrose side, and Broken Shell is a short walk east of Lujei. Four of Vetrix's hired men guard the\nshut hut on the minder's platform, and crocodiles lie in the flooded yard below (the place has the wall of shells, the\nminder's platform with its hut and the crocodiles). The player opens the hut (its door's Expert lock, or the key\non the men's leader), and the screen fades as the hatchlings go.",
+  "why": "no child's body is held, so the hatchlings are behind a door and are never met"
+ },
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "| Sheh-Ara | a cage of hatchlings on the minder's platform (an Expert lock), four of Vetrix's men, crocodiles in the flooded yard (the minder's platform is an addition and the crocodiles are placed) |",
+  "new": "| Broken Shell | the shut hut on the minder's platform where the hatchlings are (an Expert lock), four of Vetrix's men, crocodiles in the flooded yard (the platform, its hut and the crocodiles are in the record) |",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/thieves.md",
+  "old": "(the family grows rice in the palms of forty giant stone hands, and the shed is inside the one hand that is closed)",
+  "new": "(the family grows rice in the bowls of forty giant stone hands, and the shed is inside the one hand that is closed)",
+  "why": "the hands hold offering bowls"
+ },
+ {
+  "file": "story/design/quests/lines/thieves.md",
+  "old": "(the households live in the trunks of giant trees thrown up on the beach, and the wreck of the Sugar Cat lies off it)",
+  "new": "(the households live among the upright roots of giant trees thrown up on the beach, and the Wreck of the Salt Heron lies off it)",
+  "why": "the houses are up in the roots, and the wreck has its kept name"
+ },
+ {
+  "file": "story/design/quests/lines/thieves.md",
+  "old": "Ka-Asei, a village of boats left high in drowned trees a day from Blackrose",
+  "new": "Ka-Asei, a village of boats raised into drowned trees a day from Blackrose",
+  "why": "the families raised the boats on purpose"
+ },
+ {
+  "file": "story/design/quests/lines/thieves.md",
+  "old": "(two matching houses stand on the two banks, with a plank landing; the lamp post and the rice sacks are added)",
+  "new": "(a tall stilt house stands on each bank round a clay stair-shaft, with a plank landing below the south one; the lamp post and the rice sacks are added)",
+  "why": "the two matching houses are gone"
+ },
+ {
+  "file": "story/design/quests/lines/lamps.md",
+  "old": "(five eels stand upright in the lake as houses, and the ferry boat goes from oar to oar; the kinsman's house is one of the eel houses)",
+  "new": "(five tall houses of eel skin stand in the lake, and a row of the dead ferrymen's oars marks the crossing; the kinsman's house is one of the eel-skin houses)",
+  "why": "the houses are skins on poles, and the oars are grave-stakes"
+ },
+ {
+  "file": "newworld/sources/travel/network.json",
+  "old": "Boatmen pay landing fees at Salaxul's jetty as they work along the south shore (Salaxul record, economy).",
+  "new": "Boatmen put in at Salaxul's jetty for its salt and casks as they work along the south shore (Salaxul record, economy).",
+  "why": "no fee is part of the place"
+ }
+]
