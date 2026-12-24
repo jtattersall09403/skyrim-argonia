@@ -1,8 +1,8 @@
 {
- "idea": "A weir-wardens' camp round a young sick Hist: the Hist and its minder are the first sight, the tents on their waterside platform behind, the woven weir below.",
+ "idea": "A small tree with a smooth egg beside it, and a crowd of crooked wooden people going off across the flat to a great hollow thing with five legs.",
  "heart": [
-  -77420,
-  141336
+  -77650,
+  141420
  ],
  "landmarks": [
   {
@@ -12,19 +12,44 @@
     "outpost-m6-m66.TF70YOUNGHIST",
     "outpost-m6-m66.TF70YOUNGHISTSICK"
    ]
+  },
+  {
+   "id": "egg",
+   "name": "the house like an egg",
+   "refs": [
+    "outpost-m6-m66.Q1JNEEBCV0B94T2BK73E87ZMQF"
+   ]
+  },
+  {
+   "id": "beast",
+   "name": "the hollow beast",
+   "refs": [
+    "outpost-m6-m66.7KJ58GFY6RSKR110G8E3P264WY"
+   ]
   }
  ],
  "ways": [
   {
    "id": "road",
-   "name": "the road from Ushaan Camp",
+   "name": "the road from Jal-Veesa",
    "kind": "road",
    "threshold": [
-    -78100,
-    141930
+    -78130.0,
+    142046.0
    ],
-   "why": "the minor road from Ushaan Camp; the travel power and the map marker land on open mud short of the camp, facing the Hist",
-   "landmark": "hist"
+   "landmark": "hist",
+   "why": "the signposts' arms bring the player down this road; the travel power and the map marker land here, facing the tree"
+  },
+  {
+   "id": "south-east",
+   "name": "the marsh to the south-east",
+   "kind": "path",
+   "threshold": [
+    -74840.0,
+    138126.0
+   ],
+   "landmark": "hist",
+   "why": "clear ground round the creek's head for a player who goes on over the marsh to Karsh-Naal Camp"
   }
  ]
 }
