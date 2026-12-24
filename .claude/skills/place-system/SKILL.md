@@ -305,8 +305,10 @@ with builds and checks run beside his editing:
 - **Two lanes may work one place side by side.** Each takes the next free form id from the map it started from, so
   their new pieces meet on the same ids; the landing settles it: after its rebase, `land.sh` gives the lane's new keys
   ids main has not taken (`python -m tools.places.formids settle origin/main <place>`) and refuses a place where two
-  keys hold one id. A form id is never written by hand: `python -m tools.places.formids clashes [<place>]` lists every
-  id two keys hold, and `formids renumber <place> <the later key>` gives one a fresh id.
+  keys hold one id, or where another place holds its ids. A form id is never written by hand: `python -m
+  tools.places.formids clashes [<place>]` lists both, `formids renumber <place> <the later key>` gives a key a fresh
+  id, and a new place whose block another new place landed with first takes the next free number in
+  `formid_blocks.json` and moves there whole with `formids block <place>`.
 - **Every rebase merges the ledgers by their rows** (the red lessons, the work pile, the owner's items and asks, the
   rulings, each place's owed lists, time log, walk faults and form ids): the merge drivers `.gitattributes` names are
   registered for every worktree by `tooling/git_merge_setup.sh`, which `make land` and `land.sh` run, so a rebase

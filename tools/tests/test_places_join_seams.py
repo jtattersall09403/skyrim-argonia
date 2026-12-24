@@ -103,6 +103,10 @@ def test_a_source_cells_navmeshes_are_copied_whole_with_their_links_when_they_jo
     assert t["flags"] & nvnm.EDGE_LINK[1] and not t["flags"] & (nvnm.EDGE_LINK[0] | nvnm.DOOR) and t["e"][0] == -1
     held.update({"Src.esm:000A01": src(0, 0x01000777), "Src.esm:000A02": src(4096, 0x01000777)})  # two pieces that do not join
     assert B.interior_navmesh(I, {}, Ids()) == [] and I["src_islands"] == 2
+    I["zones"] = True        # a walking zone of ours over their seam: the source's own meshes are kept, made one
+    got = B.interior_navmesh(I, {}, Ids())
+    over = [{"id": "w2", "kind": "walk", "space": "house", "outline": [[3900, 1000, 0], [4300, 1000, 0], [4300, 1400, 0], [3900, 1400, 0]]}]
+    assert B.join_by_zones(I, got, over) is not None and I["src_islands"] == 1 and len(got) == 1
 
 
 def test_a_link_into_a_world_mesh_that_does_not_answer_it_is_opened():

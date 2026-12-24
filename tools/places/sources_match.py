@@ -216,6 +216,9 @@ JUDGED = {
                   "barracks, Ayleid halls below from Feren Tarn, Ranmora and Loreisian (owner #128, option B)"),
     "tribal-camp-12-m71": ("skyrim.morkhazgurlocation",
                            "Mor Khazgur's shelf for the Sarpa camp above the gorge, its Orc pieces replaced"),
+    "farm-m6-m64": ("skyrim.katlasfarmlocation",
+                    "Katlas Farm as Tropical Skyrim leaves it: a house, a barn with a loft room and a silo, which no kit "
+                    "of ours holds (owner #131 item 42; the lead's choice of the source way, 2026-12-24)"),
 }
 for _pid, (_sid, _why) in JUDGED.items():
     FIXED[_pid] = (_sid, re.compile("^" + re.escape(_sid) + "$"))

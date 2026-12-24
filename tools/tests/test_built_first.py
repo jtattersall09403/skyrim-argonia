@@ -116,7 +116,7 @@ def test_a_place_still_owed_is_passed_over_and_no_place_is_added_to_the_list(tmp
     places = _place(tmp_path, [_who(1, None)], settled=False)
     (tmp_path / BF.OWED).write_text(json.dumps({"p": "why"}))
     assert BF.faults("p", places) == []
-    assert set(BF.owed()) <= {"helstrom", "farm-m6-m64"}
+    assert set(BF.owed()) <= {"helstrom"}
 
 
 def test_the_beds_come_from_the_kits_rooms(tmp_path):

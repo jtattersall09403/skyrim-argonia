@@ -57,3 +57,11 @@ def test_the_landing_settles_form_ids_before_it_asks_whether_the_check_holds():
     s = (REPO / "tooling/land.sh").read_text()
     assert s.index("tools.places.formids settle") < s.index("--holds origin/main")
     assert "tools.places.formids clashes" in s
+
+
+def test_two_copied_records_on_one_id_are_found_before_the_build(tmp_path):
+    """2026-12-24: a rebase kept both lanes' rows of copyids.json; only the plugin's writer said so, minutes in."""
+    (tmp_path / "copyids.json").write_text(json.dumps({"ids": {"copy": {"A": "0x001838", "B": "0x001839"}}}))
+    assert F.copy_clashes(tmp_path) == []
+    (tmp_path / "copyids.json").write_text(json.dumps({"ids": {"copy": {"A": "0x001839", "B": "0x001839"}}}))
+    assert len(F.copy_clashes(tmp_path)) == 1

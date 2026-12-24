@@ -1887,6 +1887,16 @@ def uncovered(meshes: dict[str, dict], points: list, missed: list | None = None)
     return miss
 
 
+def join_by_zones(I: dict, got: list[dict], room_walk: list[dict]) -> dict | None:
+    """A source room meshed in pieces its maker never linked (Katlas Farm's stable: the stair's landing and the loft
+    share a corner and no link), joined by our walking zones there: the zones' stats when the room is then one island
+    (`got` changed in place), else None and the room is meshed again."""
+    from tools.places import walknav
+    st = walknav.apply_interior(got, room_walk)
+    I["src_islands"] = nav_islands({0: {"tris": got[0]["nv"].tris, "links": []}})
+    return st if I["src_islands"] == 1 else None
+
+
 def interior_navmesh(I: dict, S: dict, ids: Ids) -> list[dict]:
     """An interior's navmesh: its room's island (a `room` copy); else the source cell's own navmeshes (a cut copy's
     cut to its box, cut_navmesh) when they make one walkable island (a source cell meshed in pieces that do not join is meshed again from its collision by the
@@ -1902,7 +1912,7 @@ def interior_navmesh(I: dict, S: dict, ids: Ids) -> list[dict]:
     if cut:   # a cut copy walks on the source's own mesh inside its box, when that is one island over its stands
         meshes = cut_navmesh(meshes, cut)
     I["src_islands"] = nav_islands(meshes)
-    if I["src_islands"] != 1:
+    if I["src_islands"] != 1 and not I.get("zones"):   # a walking zone of ours may join them (join_by_zones)
         return []
     names, missed = [], []
     stands = room_stands(I, S, names)
@@ -3305,7 +3315,12 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             except SystemExit:
                 pass
         for I in S["interiors"]:
+            room_walk = [r for r in P["walk"] if r.get("space") == I["space"]]
+            I["zones"], wst = bool(room_walk), None
             got = interior_navmesh(I, S, ids)
+            if got and I.get("src_islands", 1) > 1:
+                wst = join_by_zones(I, got, room_walk)
+                got = got if wst is not None else []
             if not got:
                 got = generate_interior_navmesh(I, S, ids, tmp)
                 if got:
@@ -3317,10 +3332,9 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
                 else:
                     problem(f"space {I['space']}: no navmesh (the source has none and its collision gives no floor): "
                             f"nobody can walk in it")
-            room_walk = [r for r in P["walk"] if r.get("space") == I["space"]]
             if room_walk and got:   # the owner's walking zones in the room (walk.jsonl)
                 from tools.places import walknav
-                wst = walknav.apply_interior(got, room_walk)
+                wst = wst if wst is not None else walknav.apply_interior(got, room_walk)
                 nav_info.setdefault("walk_rooms", {})[I["space"]] = wst
                 notes += [f"walking zone in {I['space']}: {w}" for w in wst.get("refused", [])]
             navs += got

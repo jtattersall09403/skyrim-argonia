@@ -104,6 +104,45 @@ def clashes(pdir: Path, ids: dict[str, int] | None = None) -> dict[int, list[str
     return {v: sorted(ks) for v, ks in by.items() if len(ks) > 1}
 
 
+def on_other_places(pdir: Path) -> dict[str, int]:
+    """{another place: how many ids of this one it holds too}. Each place's ids lie in its own block
+    (formid_blocks.json); two lanes that each took the next free block for a new place hold the same ids until the
+    later one moves (`block`). A place's variant (`<place>@<name>`) shares its ids by design."""
+    mine = set(read(pdir).values())
+    out = {}
+    for f in sorted(pdir.parent.glob(f"*/{FIRST}")):
+        if f.parent.name != pdir.name and "@" not in f.parent.name + pdir.name and (n := len(mine & set(read(f.parent).values()))):
+            out[f.parent.name] = n
+    return out
+
+
+def copy_clashes(places: Path) -> list[str]:
+    """Each id of the copied records' one register (copyids.json) that two records hold: two lanes each gave the next
+    free id, and a merge by keys kept both."""
+    p = places / "copyids.json"
+    out = []
+    by: dict[str, str] = {}
+    for m in ((json.loads(p.read_text()) if p.exists() else {}).get("ids") or {}).values():
+        for name, v in m.items():
+            if v in by:
+                out.append(f"newworld/places/copyids.json: {v} held by {by[v]} and {name}: take main's file as it stands "
+                           "(git show origin/main:newworld/places/copyids.json) and build the place again")
+            by.setdefault(v, name)
+    return out
+
+
+def to_block(pdir: Path) -> tuple[int, int]:
+    """Move every id of a place not yet on main into its own block, each at the offset it had: (old first, new)."""
+    from tools.places.build import BLOCK_FIRST, BLOCK_SIZE
+    ids = read(pdir)
+    old = BLOCK_FIRST + (min(ids.values()) - BLOCK_FIRST) // BLOCK_SIZE * BLOCK_SIZE
+    if any(not old <= v < old + BLOCK_SIZE for v in ids.values()):
+        raise SystemExit(f"{pdir.name}: its ids lie in more than one block: not moved")
+    new = BLOCK_FIRST + json.loads((pdir.parent / "formid_blocks.json").read_text())[pdir.name] * BLOCK_SIZE
+    write(pdir, {k: v - old + new for k, v in ids.items()})
+    return old, new
+
+
 def renumber(pdir: Path, keys: list[str], ids: dict[str, int] | None = None, floor: int = 0) -> dict[str, tuple[int, int]]:
     """Give each key a fresh id above the place's highest, its aliases (keys on its old id that are aliases) moving
     with it; writes the map. Returns {key: (old, new)}."""
@@ -154,7 +193,9 @@ def _base_map(ref: str, place: str, root: Path) -> dict[str, int]:
 def main(argv: list[str] | None = None) -> int:
     """python -m tools.places.formids renumber <place> <key> ...   fresh ids for these keys (the later of a clash)
     python -m tools.places.formids settle <main ref> [<place> ...]  this tree's new keys off main's ids (land.sh)
-    python -m tools.places.formids clashes [<place> ...]           every id two non-alias keys hold; exit 1 on any"""
+    python -m tools.places.formids clashes [<place> ...]           every id two non-alias keys hold, and each id a new place
+                                                                    shares with another place; exit 1 on any
+    python -m tools.places.formids block <place>                   a new place's ids moved into its own block"""
     import sys
     argv = sys.argv[1:] if argv is None else argv
     root = Path(__file__).resolve().parents[2]
@@ -163,10 +204,17 @@ def main(argv: list[str] | None = None) -> int:
         for k, (o, n) in renumber(places / argv[1], argv[2:]).items():
             print(f"{argv[1]}: {k} {o:06X} -> {n:06X}")
         return 0
+    if len(argv) == 2 and argv[0] == "block":
+        print("{}: {:06X} -> {:06X}".format(argv[1], *to_block(places / argv[1])))
+        return 0
     if (len(argv) >= 2 and argv[0] == "settle") or (argv[:1] == ["clashes"]):
         names = argv[2:] if argv[0] == "settle" else argv[1:]
         pids = names or sorted(p.name for p in places.iterdir() if (p / FIRST).exists())
         bad = 0
+        if argv[0] == "clashes":
+            for line in copy_clashes(places):
+                print(line)
+                bad = 1
         for pid in pids:
             if not (places / pid / FIRST).exists():
                 continue
@@ -177,6 +225,12 @@ def main(argv: list[str] | None = None) -> int:
                 for v, ks in clashes(places / pid).items():
                     print(f"newworld/places/{pid}: form id {v:06X} held by {', '.join(ks)}: `python -m tools.places."
                           f"formids renumber {pid} <the later key>`")
+                    bad = 1
+                if _base_map("origin/main", pid, root):
+                    continue        # a place landed keeps its ids for life: what it shares, only stale keys hold
+                for other, n in on_other_places(places / pid).items():
+                    print(f"newworld/places/{pid}: {n} form ids are {other}'s too: give it a free block in "
+                          f"formid_blocks.json, then `python -m tools.places.formids block {pid}`")
                     bad = 1
         return bad
     print(main.__doc__)
